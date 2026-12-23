@@ -119,7 +119,7 @@ class _OffsetMap:
         if not 0 <= offset <= self._marks[-1]:
             raise ValueError("offset is outside the document")
         block = bisect_right(self._marks, offset) - 1
-        position = block * _STRIDE
+        position = min(block * _STRIDE, len(self._text))
         units = self._marks[block]
         while units < offset:
             units += self._units(self._text[position])

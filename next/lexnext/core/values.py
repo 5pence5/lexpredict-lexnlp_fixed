@@ -237,8 +237,13 @@ def _hints(cls: Hashable) -> dict[str, Any]:
     return typing.get_type_hints(cls)
 
 
+@cache
+def _names(cls: Hashable) -> tuple[str, ...]:
+    return tuple(f.name for f in fields(cast("Any", cls)))
+
+
 def _write_fields(value: Any) -> dict[str, Json]:
-    return {f.name: _encode(getattr(value, f.name)) for f in fields(value)}
+    return {name: _encode(getattr(value, name)) for name in _names(type(value))}  # type: ignore[arg-type]
 
 
 def _read_fields(cls: type[Any], data: dict[str, Json]) -> Any:
