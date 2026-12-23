@@ -170,6 +170,8 @@ class Resolver:
         self.outline = outline
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
+        # The schedule to a standard master agreement cites the sections of that agreement.
+        self.form = bool(_MASTER.search(outline.text, 0, 6000))
         self.articles = any(c.kind == "article" for c in outline.clauses)
         self.boxes: dict[str | None, dict[tuple[int, ...], list[Clause]]] = {}
         self.attachments: dict[str, list[Clause]] = {}
@@ -548,6 +550,9 @@ _STRUCTURE = re.compile(
     r"|Recital|Definition|Preamble)s?\b",
     re.I,
 )
+_MASTER = re.compile(
+    r"\bISDA\b|\bSCHEDULE\s+to\s+the\s[^.;]{0,80}\bMaster\s+Agreement\b", re.IGNORECASE
+)
 _FORM = re.compile(
     r"\b(?:FORM\s+OF|Form\s+of|AGREEMENT|CONTRACT|DEED|LEASE|GUARANT(?:EE|Y)|INDENTURE"
     r"|This\s+(?:[A-Z][\w-]*\s+){0,4}(?:Agreement|Contract|Deed|Lease|Guarantee)"
@@ -755,7 +760,7 @@ def _fill(
             head = split_label(item.label)[0]
             value = number(re.sub(r"[A-Z]$", "", head)) if head else None
             far = value is not None and value[0] > max(highest + 10, 30)
-            if mention.keyword in {"rule", "item"} or far:
+            if mention.keyword in {"rule", "item"} or far or (resolver.form and head):
                 scope = status = "external"
     if mention.keyword == "rule" and status != "resolved":
         scope, status, targets = "external", "external", ()

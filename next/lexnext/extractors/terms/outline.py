@@ -43,6 +43,10 @@ _NAMED = re.compile(
 _DECIMAL = re.compile(
     r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
 )
+_ROMAN_TITLE = re.compile(
+    r"(?:^|(?<=\n)|(?<=[ \xa0]{2}))(?P<id>[IVXL]{1,7})\.(?=[ \t\xa0]+[A-Z][^\n.]{2,120}?\s"
+    r"(?P<next>\d{1,2})\.\d{1,2}\b)"
+)
 _BRACKET = re.compile(
     r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
     r"|([a-z])\2\2)\)(?!\()"
@@ -117,7 +121,9 @@ def _line_start(text: str, pos: int) -> bool:
     i = pos - 1
     while i >= 0 and text[i] in " \t\xa0":
         i -= 1
-    return i < 0 or text[i] in "\n\r\f"
+    if i < 0 or text[i] in "\n\r\f":
+        return True
+    return i >= 7 and text[i] in "-_=*" and len(set(text[i - 7 : i + 1])) == 1  # a ruled line
 
 
 def _after_page_number(text: str, m: re.Match[str]) -> bool:
@@ -174,6 +180,7 @@ class _Collector:
         self._attachments()
         self._parts()
         self._named()
+        self._romans()
         self._decimals()
         self._brackets()
         self._letters()
@@ -287,6 +294,10 @@ class _Collector:
                 prior in _STOPS
                 or prior == ""
                 or word.isupper()
+                or (
+                    len(value) > 1
+                    and re.search(r"[A-Z]{3}\s+$", text[max(0, m.start() - 6) : m.start()])
+                )
                 or (line and (_blank_line(text, m.start()) or _under_title(text, m.start())))
             ):
                 continue
@@ -304,6 +315,24 @@ class _Collector:
                     word=word.lower(),
                 )
             )
+
+    def _romans(self) -> None:
+        """Find "III. License   3.00 The Company", where 3.00 shows that this is Article III."""
+        if any(m.kind == "article" for m in self.marks):
+            return
+        found = []
+        for m in _ROMAN_TITLE.finditer(self.text):
+            value = number(m["id"])
+            if value is not None and value[0] == int(m["next"]) and not self._cited(m.start("id")):
+                found.append(
+                    _Mark(
+                        *(m.start("id"), m.end("id") + 1, "article", m["id"], value),
+                        line=True,
+                        word="article",
+                    )
+                )
+        if len(found) >= 3:
+            self.marks += found
 
     def _decimals(self) -> None:
         text = self.text
@@ -791,11 +820,11 @@ def _printed(mark: _Mark) -> str:
 
 
 def _succeeds(old: tuple[int, ...], new: tuple[int, ...]) -> bool:
-    if new == (*old, 1):
+    if new in {(*old, 1), (*old, 0)}:
         return True
     for k in range(len(old)):
         up = (*old[:k], old[k] + 1)
-        if new in {up, (*up, 1)}:
+        if new in {up, (*up, 1), (*up, 0)}:
             return True
     return False
 
@@ -884,6 +913,16 @@ def _contents_end(text: str, marks: list[_Mark], first: int) -> int:
     return end
 
 
+def _new_page(text: str, mark: _Mark) -> bool:
+    """Whether a page break stands just above, with at most a stamp or a header between."""
+    return bool(
+        re.search(
+            r"\n[ \t\r]*\n[ \t\r]*\n[ \t\r]*\n\s*(?:[^\n]{1,60}\n\s*)?$",
+            text[max(0, mark.start - 90) : mark.start],
+        )
+    )
+
+
 _SHORT_TEXT = re.compile(r"\S[ \t\r]*\n[ \t\r]*\n[^\n]*\w[^\n]*\.\s*\Z")
 
 
@@ -920,9 +959,12 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
                 rest = text[marks[where[k]].end : marks[where[k]].start + gap[where[k]]].strip(
                     " \n\t.-–—:_*"
                 )
-                own_page = k < j and re.search(
-                    r"\n\s*\n\s*\n\s*$",
-                    text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
+                own_page = k < j and (
+                    re.search(
+                        r"\n\s*\n\s*\n\s*$",
+                        text[max(0, marks[where[k]].start - 12) : marks[where[k]].start],
+                    )
+                    or (_new_page(text, marks[where[k]]) and _new_page(text, marks[where[k + 1]]))
                 )
                 here = marks[where[k]]
                 if names[k] not in later and _SHORT_TEXT.search(

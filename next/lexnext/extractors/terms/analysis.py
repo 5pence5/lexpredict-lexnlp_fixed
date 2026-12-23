@@ -147,7 +147,7 @@ def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], froze
                 or bool(
                     re.search(r"\(\s*this\s+[\"“]?\s*$", text[max(0, d.start - 12) : d.start], re.I)
                 )
-                or not hits
+                or (not hits and (" " not in name or d.start < 1500))
             )
         else:
             this = bool(hits) and hits[0] == "this"

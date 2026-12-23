@@ -125,6 +125,7 @@ class Finding:
     message: str
     related: tuple[Range, ...] = ()
     subject: str = ""  # the term or label the finding is about
+    likely: bool = False  # well supported by the text; the rest are only possible
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -151,6 +152,11 @@ class Analysis:
         yield from self.uses
         yield from self.references
         yield from self.findings
+
+    @property
+    def likely_findings(self) -> tuple[Finding, ...]:
+        """The well-supported findings, which are the ones to show first."""
+        return tuple(f for f in self.findings if f.likely)
 
     def uses_of(self, term: str) -> tuple[Use, ...]:
         """Every use linked to any definition of ``term``."""

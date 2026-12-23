@@ -14,7 +14,7 @@ from .outline import Outline
 
 _OPEN = "\"“”„‟«'‘`"
 _QUOTED = re.compile(
-    r"(?<![\w.])(?:"
+    r"(?:(?<![\w.])|(?<=\.\d)|(?<=\.\d\d))(?:"  # also 1.6"Facilities"
     r"[“„‟](?P<a>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[”\"“]"
     r"|\"(?P<b>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[\"”]"
     r"|``(?P<c>[^`'\n]{1,120}?)''"
@@ -35,7 +35,8 @@ _VERB = re.compile(
     r"|each\s+|collectively\s+|individually\s+)?(?:means?|refers?\s+to|denotes?)\b"
     r"|(?:shall|will)\s+(?:for\s+[^,;.]{3,60}\s+)?be\s+(?:deemed|construed|interpreted"
     r"|understood)\s+(?:to\s+|as\s+)"
-    r"|(?:shall|will)\s+(?=(?:begin|commence|start|run|extend|continue)\b)"
+    r"|(?:shall|will)\s+(?=(?:begin|commence|start|run|extend|continue|consist"
+    r"|exist\s+if|occur\s+(?:if|when|where|with))\b)"
     r"|(?:is|are|shall\s+be|will\s+be)\s+(?:used\s+)?(?:defined\s+)?(?:as|to\s+mean)\b|(?:shall"
     r"|will)\s+be\s+(?=(?:the|a|an|all|any|each|determined|calculated)\s)|(?:is"
     r"|are)\s+(?=(?:the|an?|any|all|each|those|\(\w\))\s))",

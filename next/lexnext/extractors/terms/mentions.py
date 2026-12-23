@@ -33,10 +33,11 @@ _KEYWORD = re.compile(
 )
 
 _GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
-_MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
+_MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
-    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
+    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|(?!(?:is|in|of|to|or|as|by|if"
+    r"|at)\b)[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
     rf"{_MARK}*"
 )
 _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
@@ -44,7 +45,8 @@ NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN",
 _CLAUSE_LABEL = re.compile(
     rf"(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
-    rf"|(?P<decimal>{_DECIMAL})(?![\w%$£€])"
+    rf"|(?P<decimal>{_DECIMAL})(?:(?![\w%$£€])|(?<=\.\d)(?=[a-z]{{2,}}\b)"
+    r"|(?<=\.\d\d)(?=[a-z]{2,}\b))"  # "Section 3.3shall mean"
     rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
     rf"|(?P<word>(?:{_WORD}))\b"
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
@@ -64,6 +66,8 @@ _SEPARATOR = re.compile(
     rf"|[,;]){_GAP}(?:(?:both|either|also|and{_GAP}including|including){_GAP})?",
     re.IGNORECASE,
 )
+# "Sections 4, 5 (as to amounts accrued), 7 and 8"
+_LIST_ASIDE = re.compile(rf"{_GAP}\([a-z]\w+ [^()\n]{{3,80}}\)(?={_GAP}(?:,|and\b|or\b))")
 _NOT_A_LABEL = re.compile(
     rf"{_GAP}(?:\([^()]{{1,12}}\){_GAP})?(?:calendar|business|working|consecutive|days?|weeks?"
     rf"|months?|years?|hours?|minutes?"
@@ -216,6 +220,8 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
             pos = title.end()
         mention.end = max(mention.end, pos)
         sep = _SEPARATOR.match(text, pos)
+        if sep is None and plural and (aside := _LIST_ASIDE.match(text, pos)):
+            sep = _SEPARATOR.match(text, aside.end())
         if sep is None or sep[0] == "," or (not plural and (mention.this or ";" in sep[0])):
             return
         at = sep.end()

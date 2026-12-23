@@ -186,3 +186,23 @@ def test_a_clause_cited_for_something_it_is_not_about(words: str) -> None:
         "3. Termination. Either party may terminate this Agreement by notice."
     )
     assert faults(text) == [("reference_title_mismatch", "2")]
+
+
+def test_well_supported_findings_are_marked() -> None:
+    text = (
+        f'{BASE}2. Fee. The "Rebate" is not described. "Discount" means 5 pounds off Goods.\n'
+        "3. Law. As set out in Schedule 9, this Section 2 is governed by English law."
+    )
+    a = analyze(text)
+    assert [(f.kind, f.subject) for f in a.likely_findings] == [
+        *[("unused_term", "Discount"), ("missing_attachment", "Schedule 9")],
+        ("wrong_self_reference", "2"),
+    ]
+
+
+def test_a_fault_that_a_redaction_may_explain_is_only_possible() -> None:
+    text = (
+        f'{BASE}2. Fee. [***].\n3. Terms. "Rebate" has the meaning set out in Section 2. '
+        "Each Rebate is paid on Goods."
+    )
+    assert analyze(text).likely_findings == ()

@@ -66,6 +66,7 @@ class DraftingFault:
     severity: str
     message: str
     subject: str = ""
+    likely: bool = False  # show these first; the rest are only possible
 
 
 class TermsExtractor:
@@ -165,7 +166,7 @@ def _findings(findings: Iterable[Finding]) -> Iterator[Candidate]:
             kind=FINDING,
             start=f.start,
             end=f.end,
-            value=DraftingFault(f.kind, f.severity, f.message, f.subject),
+            value=DraftingFault(f.kind, f.severity, f.message, f.subject, f.likely),
             rule_id=f.kind,
             evidence=tuple(_span(x) for x in f.related),
         )
