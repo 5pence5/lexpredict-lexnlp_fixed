@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_right
 from typing import Final
 
 from lexnext.core.document import Block, Document, Label
+from lexnext.structure.contents import contents
 from lexnext.structure.mentions import find_mentions
 from lexnext.structure.numbering import Clause, outline_text
 
@@ -30,6 +32,8 @@ KINDS: Final = (
 OUTSIDE_TEXT: Final = ("header", "footer", "footnote", "endnote", "contents", "table")
 """Clauses are not looked for inside these."""
 
+_GOES_ON: Final = re.compile(r"\s*(?:[,;]|[^\W\d_A-Z])")
+_LIST_IN_LINE: Final = re.compile(r"[ \t\xa0]*\([a-zA-Z0-9]{1,4}\)\s*(\w)")
 _FORMS: Final = {"article": "clause.article", "part": "clause.part", "attachment": "attachment"}
 _PREFIX: Final = "outline:"
 
@@ -58,27 +62,30 @@ def outline(document: Document) -> Document:
 def _outline(document: Document) -> Document:
     if any(b.label is not None and is_one_of(b.kind, ("clause",)) for b in document.blocks):
         return document
-    clauses = _clauses(document)
-    if not clauses:
+    listed = () if document.blocks_of("contents") else contents(document.text)
+    clauses = _clauses(document, listed)
+    if not clauses and not listed:
         return document
     first_child: dict[str, int] = {}
     for clause in clauses:
         if clause.parent:
             first_child.setdefault(clause.parent, clause.start)
-    found: list[Block] = []
+    found = [
+        Block(f"{_PREFIX}contents{index}", "contents", start, end)
+        for index, (start, end) in enumerate(listed, 1)
+    ]
     read = any(is_one_of(b.kind, ("paragraph",)) for b in document.blocks)
     headings = [(b.start, b.end) for b in document.blocks if b.kind == "heading"]
     for clause in clauses:
         found.append(_clause(clause))
-        if clause.heading and not any(
-            a < clause.heading[1] and clause.heading[0] < b for a, b in headings
-        ):
-            start, end = clause.heading
+        title = _title(document.text, clause)
+        if title and not any(a < title[1] and title[0] < b for a, b in headings):
+            start, end = title
             found.append(
                 Block(f"{_PREFIX}{clause.id}.heading", "heading", start, end, _PREFIX + clause.id)
             )
         if not read:
-            start = clause.heading[1] if clause.heading else clause.label_end
+            start = title[1] if title else clause.label_end
             own = _own_text(document.text, start, first_child.get(clause.id, clause.end))
             if own:
                 found.append(
@@ -95,14 +102,34 @@ def _outline(document: Document) -> Document:
     )
 
 
-def _clauses(document: Document) -> list[Clause]:
+def _clauses(document: Document, listed: tuple[tuple[int, int], ...]) -> list[Clause]:
     text = document.text
-    for block in document.blocks:
-        if is_one_of(block.kind, OUTSIDE_TEXT):
-            # Blanked, not cut, so that positions stay the same.
-            hidden = "".join(c if c.isspace() else " " for c in text[block.start : block.end])
-            text = text[: block.start] + hidden + text[block.end :]
-    return outline_text(text, find_mentions(text)).clauses
+    hidden = [(b.start, b.end) for b in document.blocks if is_one_of(b.kind, OUTSIDE_TEXT)]
+    pieces: list[str] = []
+    position = 0
+    for start, end in sorted([*hidden, *listed]):
+        # Blanked, not cut, so that positions stay the same.
+        first = max(start, position)
+        pieces.append(text[position:first])
+        pieces.append("".join(c if c.isspace() else " " for c in text[first:end]))
+        position = max(position, end)
+    text = "".join([*pieces, text[position:]])
+    return _without_stray_items(text, outline_text(text, find_mentions(text)).clauses)
+
+
+def _without_stray_items(text: str, clauses: list[Clause]) -> list[Clause]:
+    """Leave out "(i)" in the middle of a sentence that is in no clause, and all inside it."""
+    dropped: set[str] = set()
+    kept: list[Clause] = []
+    for clause in clauses:
+        stray = clause.parent is None and clause.full.startswith("(") and clause.start > 0
+        if clause.parent in dropped or (
+            stray and text[text.rfind("\n", 0, clause.start) + 1 : clause.start].strip()
+        ):
+            dropped.add(clause.id)
+        else:
+            kept.append(clause)
+    return kept
 
 
 def _clause(clause: Clause) -> Block:
@@ -114,6 +141,19 @@ def _clause(clause: Clause) -> Block:
         _PREFIX + clause.parent if clause.parent else None,
         Label(clause.label, clause.full, clause.number, confidence=None),
     )
+
+
+def _title(text: str, clause: Clause) -> tuple[int, int] | None:
+    """Return the title, unless a sentence just runs on, as in "As used in this Agreement"."""
+    if clause.heading is None:
+        return None
+    following = _GOES_ON.match(text, clause.heading[1])
+    if following and (following[0][-1] in ",;" or following[0][-1].islower()):
+        return None
+    item = _LIST_IN_LINE.match(text, clause.heading[1])
+    if item and item[1].islower():
+        return None
+    return clause.heading
 
 
 def _own_text(text: str, start: int, end: int) -> tuple[int, int] | None:

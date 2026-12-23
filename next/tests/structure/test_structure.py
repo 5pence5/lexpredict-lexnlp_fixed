@@ -92,6 +92,25 @@ def test_numbers_in_tables_are_not_clauses():
     assert not outline(document).blocks_of("clause")
 
 
+def test_a_table_of_contents_is_one_block():
+    rows = "8.7 Severability 55\n8.8 Counterparts ..... 56\n8.9 Notices\t57\nARTICLE IX TERM  58\n"
+    text = f"CONTENTS\n{rows}\n8.7 Severability. If any.\n8.8 Counterparts. Many.\n"
+    result = outline(Document(text))
+    (block,) = result.blocks_of("contents")
+    assert text[block.start : block.end] == rows.strip()
+    assert [b.start > block.end for b in result.blocks if b.label] == [True, True]
+
+
+def test_a_price_list_is_not_a_table_of_contents():
+    text = "1 Apples 1.00\n2 Pears 2.00\n3 Plums 3.00\n4 Figs 4.00\n5 Limes 5.00\n"
+    assert not outline(Document(text)).blocks_of("contents")
+
+
+def test_items_inside_a_loose_sentence_are_not_clauses():
+    text = "The holder gets the (i) excess paid per share and (ii) the fee."
+    assert not outline(Document(text)).blocks_of("clause")
+
+
 def test_a_list_stays_with_its_introduction():
     document = Document(CONTRACT)
     assert (
@@ -116,6 +135,30 @@ def test_a_list_stays_with_its_introduction():
         ("Paid by the\n\n- 12 -\n\nBuyer today.", ["Paid by the - 12 - Buyer today."]),
         ("FIRST TITLE\n\nThe Buyer pays.", ["FIRST TITLE", "The Buyer pays."]),
         ("We sell:\n• apples;\n• pears.\nWe buy.", ["We sell: • apples; • pears.", "We buy."]),
+        (
+            "“Effect” means a change that (i) is material or (ii) delays the Closing. It ends.",
+            [
+                "“Effect” means a change that (i) is material or (ii) delays the Closing.",
+                "It ends.",
+            ],
+        ),
+        (
+            "The Supplier shall: (a) deliver; and (b) invoice.",
+            ["The Supplier shall: (a) deliver; and (b) invoice."],
+        ),
+        (
+            "The Supplier shall:\n(a) pay; and\n(b) go.",
+            ["The Supplier shall: (a) pay; and (b) go."],
+        ),
+        ("1. As used\nin this Agreement, it is so.", ["As used in this Agreement, it is so."]),
+        (
+            "1. Such Party (i) shall pay and (ii) may go.",
+            ["Such Party (i) shall pay and (ii) may go."],
+        ),
+        (
+            "1. Term. It ends.\n2. Fees\nThe fee is due.",
+            ["Term", "It ends.", "Fees", "The fee is due."],
+        ),
         ("", []),
         (" \n\n ", []),
     ],

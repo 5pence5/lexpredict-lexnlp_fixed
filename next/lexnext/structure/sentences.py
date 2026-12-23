@@ -164,6 +164,7 @@ _OPENERS: Final = frozenset(
         "your",
     ]
 )
+_OPEN_ENDS: Final = (":", ",", ";", "-", "–", "—")
 _WORD: Final = re.compile(r"[^\W\d_]+")
 
 
@@ -333,7 +334,7 @@ def _sentences(document: Document) -> tuple[Span, ...]:
             closed = _CLOSED.search(text, max(previous.start, previous.end - 8), previous.end)
             lower = text[piece.start].islower()
             if _introduces(text, previous, piece, blocks, lower=lower):
-                until = max(until, previous.clause.end if previous.clause else -1)
+                until = max(until, _list_end(piece, blocks))
                 bullets = piece.bullet
                 joined = True
             elif (piece.start < until and piece.clause is not previous.clause) or (
@@ -349,20 +350,30 @@ def _sentences(document: Document) -> tuple[Span, ...]:
     return tuple(found)
 
 
+def _list_end(piece: _Piece, blocks: dict[str, Block]) -> int:
+    """Return where the list that starts with this item must stop."""
+    if piece.clause is None:
+        return -1
+    parent = piece.clause.parent
+    return blocks[parent].end if parent else piece.clause.end
+
+
 def _introduces(
     text: str, previous: _Piece, piece: _Piece, blocks: dict[str, Block], *, lower: bool
 ) -> bool:
-    """Return whether ``previous`` breaks off and ``piece`` is the first item that completes it."""
+    """Return whether ``previous`` breaks off and ``piece`` is an item that carries it on."""
     end = text[max(previous.start, previous.end - 40) : previous.end]
     if _CLOSED.search(end):
         return False
+    ready = lower or end.endswith(_OPEN_ENDS) or bool(_RUNS_ON.search(end))
     if piece.bullet and not previous.bullet:
-        return end.endswith((":", ",", ";", "-", "–", "—"))
-    if piece.clause is previous.clause or piece.clause is None or previous.clause is None:
+        return end.endswith(_OPEN_ENDS)
+    clause = piece.clause
+    if clause is None or clause is previous.clause or clause.start < previous.end:
         return False
-    above = piece.clause.parent
-    while above is not None and above != previous.clause.id:
+    if clause.label is not None and clause.label.text.startswith("("):
+        return ready or "\n" not in text[previous.end : clause.start]
+    above = clause.parent
+    while above is not None and (previous.clause is None or above != previous.clause.id):
         above = blocks[above].parent
-    if above is None:
-        return False
-    return lower or end.endswith((":", ",", ";", "-", "–", "—")) or bool(_RUNS_ON.search(end))
+    return ready and above is not None
