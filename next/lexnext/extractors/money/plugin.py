@@ -1,0 +1,209 @@
+"""Connects the money reader to the core."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from typing import Any
+
+from lexnext import (
+    Candidate,
+    Context,
+    ExtractorSpec,
+    Link,
+    MoneyValue,
+    NumberValue,
+    Part,
+    PercentValue,
+    Registry,
+    TextView,
+    ValueType,
+)
+
+from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, analyse
+from .expr import (
+    Quantity,
+    from_dict,
+    normal_name,
+    quantity_from_dict,
+    quantity_to_dict,
+    to_dict,
+)
+from .read import Mention
+from .schedule import Payment, PaymentSchedule
+from .words import word_set
+
+__all__ = ["MoneyExtractor", "register"]
+
+_SIMPLE_KINDS = {"money": "money", "percent": "percent", "bps": "percent", "ratio": "ratio"}
+_NOT_MONEY = frozenset({"ownership", "performance", "other"})
+
+
+class MoneyExtractor:
+    """Amounts, percentages, multiples and ratios, and the terms and schedules built from them."""
+
+    spec = ExtractorSpec(
+        id="money.en",
+        version="1.0.0",
+        kinds=word_set(
+            "money percent ratio number.multiple money.term money.cap money.floor money.schedule "
+            "percent.term"
+        ),
+        locales=frozenset({"en"}),
+        relations=frozenset({"money.based_on"}),
+    )
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+        """Yield every quantity, then every term, then every schedule."""
+        found = analyse(view.text)
+        for mention in found.mentions:
+            yield _quantity(mention)
+        yield from _terms(found)
+        for schedule in found.schedules:
+            yield Candidate(
+                kind="money.schedule",
+                start=schedule.start,
+                end=schedule.end,
+                value=schedule.schedule,
+                rule_id="schedule",
+                parts=tuple(Part("payment", p.start, p.end) for p in schedule.schedule.payments),
+            )
+
+
+def _quantity(mention: Mention) -> Candidate:
+    attributes: dict[str, str | int | bool | None] = {}
+    if mention.currency_basis:
+        attributes["currency_basis"] = mention.currency_basis
+    if mention.quantity is None:
+        attributes["blank"] = True
+        if mention.currency:
+            attributes["currency"] = mention.currency
+    if mention.issues:
+        attributes["issues"] = " ".join(mention.issues)
+    if mention.range_end:
+        attributes["range_end"] = mention.range_end
+    return Candidate(
+        kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
+        start=mention.start,
+        end=mention.end,
+        value=_core_value(mention.quantity) if mention.quantity else None,
+        alternatives=tuple(_core_value(q) for q in mention.alternatives),
+        rule_id="blank" if mention.quantity is None else mention.form,
+        attributes=attributes,
+    )
+
+
+def _core_value(quantity: Quantity) -> MoneyValue | PercentValue | NumberValue:
+    if quantity.form == "money":
+        return MoneyValue(quantity.value, quantity.currency)
+    if quantity.form in {"percent", "bps"}:
+        return PercentValue(quantity.value.scaleb(2))
+    return NumberValue(quantity.value)
+
+
+def _kind(found: FoundTerm) -> str:
+    term = found.term
+    only_rates = all(m.form != "money" for m in found.mentions)
+    if only_rates and term.purpose in _NOT_MONEY:
+        return "percent.term"
+    return {"at_most": "money.cap", "at_least": "money.floor"}.get(term.bound, "money.term")
+
+
+def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
+    defined = {normal_name(name) for name in found.definitions}
+    keyed: set[str] = set()
+    for item in found.terms:
+        term = item.term
+        key = normal_name(term.defined_as) if term.defined_as else None
+        if key is None or key not in defined or key in keyed:
+            key = None
+        else:
+            keyed.add(key)
+        parts = [Part("input", v.start, v.end) for v in term.inputs if v.end > v.start]
+        for role, place in (
+            ("bound", item.bound_words),
+            ("purpose", item.purpose_words),
+            ("name", item.name_words),
+        ):
+            if place:
+                parts.append(Part(role, *place))
+        names = {normal_name(v.name) for v in term.inputs} & defined - {key}
+        yield Candidate(
+            kind=_kind(item),
+            start=item.start,
+            end=item.end,
+            value=term,
+            rule_id=type(term.formula).__name__.lower(),
+            parts=tuple(parts),
+            attributes={"bound": term.bound, "purpose": term.purpose},
+            key=key,
+            links=tuple(Link(kind="money.based_on", key=name) for name in sorted(names)),
+        )
+
+
+# ------------------------------------------------------------------------------------------ JSON
+
+
+def _term_to_json(term: MoneyTerm) -> dict[str, Any]:
+    return {
+        "formula": to_dict(term.formula),
+        "bound": term.bound,
+        "purpose": term.purpose,
+        "defined_as": term.defined_as,
+        "issues": list(term.issues),
+    }
+
+
+def _term_from_json(data: dict[str, Any]) -> MoneyTerm:
+    return MoneyTerm(
+        from_dict(data["formula"]),
+        data["bound"],
+        data["purpose"],
+        data["defined_as"],
+        tuple(data["issues"]),
+    )
+
+
+def _schedule_to_json(schedule: PaymentSchedule) -> dict[str, Any]:
+    total = schedule.stated_total
+    return {
+        "payments": [
+            {
+                "amount": to_dict(p.amount) if p.amount else None,
+                "count": p.count,
+                "frequency": p.frequency,
+                "due": p.due,
+                "start": p.start,
+                "end": p.end,
+            }
+            for p in schedule.payments
+        ],
+        "stated_total": quantity_to_dict(total) if total else None,
+        "issues": list(schedule.issues),
+    }
+
+
+def _schedule_from_json(data: dict[str, Any]) -> PaymentSchedule:
+    payments = tuple(
+        Payment(
+            from_dict(p["amount"]) if p["amount"] else None,
+            p["count"],
+            p["frequency"],
+            p["due"],
+            p["start"],
+            p["end"],
+        )
+        for p in data["payments"]
+    )
+    total = quantity_from_dict(data["stated_total"]) if data["stated_total"] else None
+    return PaymentSchedule(payments, total, tuple(data["issues"]))
+
+
+def register(registry: Registry) -> None:
+    """Add the extractor and its value types."""
+    registry.add(MoneyExtractor())
+    registry.add_value_type(
+        ValueType("money.term_value", MoneyTerm, _term_to_json, _term_from_json)
+    )
+    registry.add_value_type(
+        ValueType("money.schedule_value", PaymentSchedule, _schedule_to_json, _schedule_from_json)
+    )

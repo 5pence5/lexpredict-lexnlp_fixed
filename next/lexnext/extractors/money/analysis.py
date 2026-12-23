@@ -1,0 +1,248 @@
+# ruff: noqa: RUF001 - contracts use curly quotes and long dashes, so the word lists do too
+"""Put it together: every amount in a document, with its formula, purpose and limits."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+
+from .expr import Const, Expr, Fx, Input, Quantity, Var, evaluate, normal_name, to_text, variables
+from .formulas import Formula, FormulaReader
+from .meaning import Cue, MeaningReader
+from .read import Mention, Reader
+from .schedule import PaymentSchedule, ScheduleReader
+from .words import word_set
+
+__all__ = ["FoundSchedule", "FoundTerm", "MoneyAnalysis", "MoneyTerm", "analyse"]
+
+
+@dataclass(frozen=True, slots=True)
+class MoneyTerm:
+    """What one amount in a contract means.
+
+    ``formula`` is a single :class:`Const` for a plain figure. ``bound`` says how it limits:
+    ``at_most`` is a cap, ``at_least`` a floor, ``more_than`` and ``less_than`` are triggers.
+    ``purpose`` says what it is for, or ``other`` when the text around it does not tell.
+    """
+
+    formula: Expr
+    bound: str = "exact"
+    purpose: str = "other"
+    defined_as: str | None = None
+    """The name the document gives this amount, such as "Purchase Price"."""
+    issues: tuple[str, ...] = ()
+
+    @property
+    def inputs(self) -> tuple[Var, ...]:
+        """Return what has to be supplied before the formula can be worked out."""
+        return variables(self.formula)
+
+    @property
+    def is_cap(self) -> bool:
+        """Whether this is the most that can be due."""
+        return self.bound == "at_most"
+
+    @property
+    def is_floor(self) -> bool:
+        """Whether this is the least that can be due."""
+        return self.bound == "at_least"
+
+    def evaluate(
+        self,
+        inputs: Mapping[str, Input] | None = None,
+        *,
+        fx: Fx | None = None,
+        definitions: Mapping[str, Expr] | None = None,
+    ) -> Quantity:
+        """Work the amount out. See :func:`lexnext.extractors.money.expr.evaluate`."""
+        return evaluate(self.formula, inputs, fx=fx, definitions=definitions)
+
+    def __str__(self) -> str:
+        sign = {"at_most": "≤ ", "at_least": "≥ ", "more_than": "> ", "less_than": "< "}
+        return f"{self.purpose}: {sign.get(self.bound, '')}{to_text(self.formula)}"
+
+
+@dataclass(frozen=True, slots=True)
+class FoundTerm:
+    """A term, where it is, and the words that decided its meaning."""
+
+    start: int
+    end: int
+    term: MoneyTerm
+    mentions: tuple[Mention, ...]
+    bound_words: tuple[int, int] | None = None
+    purpose_words: tuple[int, int] | None = None
+    name_words: tuple[int, int] | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class FoundSchedule:
+    """A payment schedule and where it is."""
+
+    start: int
+    end: int
+    schedule: PaymentSchedule
+
+
+@dataclass(frozen=True, slots=True)
+class MoneyAnalysis:
+    """Everything about money in one document."""
+
+    text: str
+    mentions: tuple[Mention, ...]
+    terms: tuple[FoundTerm, ...]
+    schedules: tuple[FoundSchedule, ...]
+
+    @property
+    def definitions(self) -> dict[str, Expr]:
+        """Amounts the document names. A name given to two different amounts is left out."""
+        named: dict[str, tuple[str, Expr]] = {}
+        clashes: set[str] = set()
+        for found in self.terms:
+            name = found.term.defined_as
+            if name is None:
+                continue
+            key = normal_name(name)
+            if key in named and named[key][1] != found.term.formula:
+                clashes.add(key)
+            named.setdefault(key, (name, found.term.formula))
+        return {name: expr for key, (name, expr) in named.items() if key not in clashes}
+
+    def evaluate(
+        self,
+        term: MoneyTerm | FoundTerm,
+        inputs: Mapping[str, Input] | None = None,
+        *,
+        fx: Fx | None = None,
+    ) -> Quantity:
+        """Work a term out, filling in amounts that the document itself defines."""
+        inner = term.term if isinstance(term, FoundTerm) else term
+        return inner.evaluate(inputs, fx=fx, definitions=self.definitions)
+
+
+_QUOTES = frozenset({'"', "“", "”", "‘", "’", "'"})
+
+
+def analyse(text: str, *, dollar: str = "USD") -> MoneyAnalysis:
+    """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise."""
+    reader = Reader(text, dollar=dollar)
+    mentions = tuple(reader.mentions())
+    formulas = FormulaReader(reader, mentions)
+    meaning = MeaningReader(reader, mentions)
+    terms: list[FoundTerm] = []
+    used: set[int] = set()
+    for formula in formulas.formulas():
+        members = tuple(m for m in mentions if formula.first <= m.first < formula.last)
+        used.update(m.first for m in members)
+        terms.append(_term(reader, meaning, formula, members))
+    skip = frozenset(used)
+    for m in mentions:
+        if m.first not in skip:
+            terms.append(_term(reader, meaning, _plain(reader, formulas, m), (m,)))
+    terms.sort(key=lambda t: t.start)
+    schedules = tuple(
+        FoundSchedule(reader.tokens[f.first].start, reader.tokens[f.last - 1].end, f.schedule)
+        for f in ScheduleReader(reader, mentions, skip).schedules()
+    )
+    return MoneyAnalysis(text, mentions, tuple(terms), schedules)
+
+
+def _plain(reader: Reader, formulas: FormulaReader, m: Mention) -> Formula:
+    """Return a figure on its own, with its "per annum" or "per share"."""
+    if m.quantity is None:
+        shown = reader.text[m.start : m.end]
+        expr: Expr = Var(shown, shown, m.start, m.end, "blank")
+        return Formula(m.start, m.end, expr, m.first, m.last)
+    last, per = formulas.period_at(m.last)
+    expr = Const(replace(m.quantity, per=per) if per else m.quantity)
+    return Formula(m.start, reader.tokens[last - 1].end, expr, m.first, last)
+
+
+def _term(
+    reader: Reader, meaning: MeaningReader, formula: Formula, members: tuple[Mention, ...]
+) -> FoundTerm:
+    bound = meaning.bound(formula.first, formula.last)
+    lead = members[0] if members else None
+    if len(members) == 1 and lead and bound.last == 0:
+        bound = meaning.bound(lead.first, lead.last)
+    if lead and lead.range_end and len(members) == 1:
+        bound = Cue("at_least" if lead.range_end == "low" else "at_most", bound.first, bound.last)
+    form = lead.form if lead else "money"
+    lead_last = lead.last if lead else formula.first + 1
+    purpose = meaning.purpose(formula.first, lead_last, formula.last, form)
+    name = _defined_after(reader, formula.last) or _defined_before(reader, formula.first)
+    tokens = reader.tokens
+
+    def place(first: int, last: int) -> tuple[int, int] | None:
+        return (tokens[first].start, tokens[last - 1].end) if last > first else None
+
+    issues = tuple(dict.fromkeys((*formula.issues, *(i for m in members for i in m.issues))))
+    label = " ".join(reader.text[slice(*(place(*name) or (0, 0)))].split()) if name else None
+    return FoundTerm(
+        formula.start,
+        formula.end,
+        MoneyTerm(formula.expr, bound.label, purpose.label, label, issues),
+        members,
+        place(bound.first, bound.last),
+        place(purpose.first, purpose.last),
+        place(*name) if name else None,
+    )
+
+
+def _defined_after(reader: Reader, i: int) -> tuple[int, int] | None:
+    """Return the name in ``$5,000,000 (the "Purchase Price")``."""
+    low, tokens = reader.low, reader.tokens
+    while low(i) not in {"(", "", ";", "."} and tokens[i].kind == "word" and i + 1 < len(tokens):
+        if low(i) not in {
+            "per",
+            "month",
+            "annum",
+            "year",
+            "in",
+            "the",
+            "aggregate",
+            "each",
+            "cash",
+        }:
+            return None
+        i += 1
+    if low(i) != "(":
+        return None
+    for j in range(i + 1, min(i + 9, len(tokens))):
+        if low(j) in _QUOTES:
+            end = _closing_quote(reader, j)
+            return (j + 1, end) if end else None
+        if low(j) == ")":
+            return None
+    return None
+
+
+def _closing_quote(reader: Reader, i: int) -> int | None:
+    for j in range(i + 1, min(i + 10, len(reader.tokens))):
+        if reader.low(j) in _QUOTES:
+            return j if j > i + 1 else None
+        if reader.low(j) in {")", ";"}:
+            return None
+    return None
+
+
+_MEANING_VERBS = word_set("means mean equals is be")
+_LEAD_INS = word_set(
+    "means mean equals is be shall will an a the amount equal to of : , sum aggregate "
+    "lesser greater any"
+)
+
+
+def _defined_before(reader: Reader, first: int) -> tuple[int, int] | None:
+    """Return the name in ``"Cap" means $5,000,000``."""
+    low = reader.low
+    k, verb = first - 1, False
+    while k > 0 and first - k < 14 and low(k) in _LEAD_INS:
+        verb = verb or low(k) in _MEANING_VERBS
+        k -= 1
+    if not verb or low(k) not in _QUOTES:
+        return None
+    for j in range(k - 1, max(-1, k - 10), -1):
+        if low(j) in _QUOTES:
+            return (j + 1, k) if k > j + 1 else None
+    return None
