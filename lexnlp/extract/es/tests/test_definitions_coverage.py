@@ -21,7 +21,7 @@ class TestEsGetDefinitionsWrappers(TestCase):
         items = list(result)
         self.assertEqual(1, len(items))
         self.assertIsInstance(items[0], dict)
-        self.assertEqual('"Software"', items[0]["tags"]["Extracted Entity Definition Name"])
+        self.assertEqual("Software", items[0]["tags"]["Extracted Entity Definition Name"])
         self.assertEqual("definition", items[0]["tags"]["Extracted Entity Type"])
 
     def test_get_definition_list_matches_generator(self):
@@ -29,7 +29,7 @@ class TestEsGetDefinitionsWrappers(TestCase):
         self.assertIsInstance(result, list)
         self.assertEqual(1, len(result))
         self.assertEqual(list(get_definitions(self.TEXT)), result)
-        self.assertEqual('"Software"', result[0]["tags"]["Extracted Entity Definition Name"])
+        self.assertEqual("Software", result[0]["tags"]["Extracted Entity Definition Name"])
 
     def test_get_definitions_empty(self):
         self.assertEqual([], list(get_definitions("Hola.")))

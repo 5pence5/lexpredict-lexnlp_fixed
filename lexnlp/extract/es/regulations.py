@@ -1,18 +1,19 @@
 """Regulation extraction for Spanish (es).
 
-Mirrors the architecture of :mod:`lexnlp.extract.pt.regulations`. Adds
-three concrete pattern families on top of the historical trigger-phrase
-matcher:
+Reported are
 
-- formal Spanish citations of state-level norms
-  (``Ley Orgánica 4/2015, de 30 de marzo``, ``Real Decreto 123/2020 de 16
-  de octubre``, ``Decreto-ley 1/2018``);
-- article references (``art. 5``, ``artículo 1.234`` and the
-  paragraph-leading variant ``apartado 2 del art. 14``);
-- constitutional references (``Constitución Española``, ``CE/78``).
+- references to legislation, whole ("artículo 5 de la Ley Orgánica 4/2015, de 30 de marzo"), as
+  :mod:`lexnlp.extract.es.laws` finds them;
+- articles whose law is not named ("art. 5", "apartado 2 del art. 14"), but not the articles of a contract and not the
+  headings of a law;
+- official gazettes ("BOE-A-2018-16673", "BOE núm. 294, de 6 de diciembre de 2018", "DO L 119 de 4.5.2016").
 
-Trigger-phrase matches that fully contain a formal citation are
-suppressed so the canonical ``Ley X/YYYY`` span wins.
+The country is the one the reference tells. "Código Civil" or "art. 5" belong to no certain country: these get the
+country of `region`, and an empty string without it.
+
+Names of authorities ("Comisión Nacional Bancaria y de Valores", "Secretaría de Hacienda y Crédito Público") are no
+regulations. ``RegulationsParser(include_authorities=True)`` reports them by the triggers of
+``lexnlp/config/es/es_regulations.csv``.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -24,6 +25,7 @@ __email__ = "support@contraxsuite.com"
 
 
 import os
+from bisect import bisect
 from collections.abc import Iterator
 
 import regex as re
@@ -31,8 +33,11 @@ from pandas import DataFrame, read_csv
 
 from lexnlp.extract.common.annotations.regulation_annotation import RegulationAnnotation
 from lexnlp.extract.common.base_path import lexnlp_base_path
+from lexnlp.extract.es.laws import COUNTRY_NAMES, EUROPEAN_UNION, PARTS_RE
+from lexnlp.extract.es.laws import parser as laws_parser
 
 # --- formal Spanish citation patterns ----------------------------------------------------
+# The parser finds acts with lexnlp.extract.es.laws. These patterns are kept for callers who import them.
 # Covers state, autonomic and EU-derived norms commonly cited in BOE / DOG /
 # DOGC / DOCM. Number formats: "4/2015" or "12345/2020"; optional "de DD de
 # <mes> de YYYY" trailing tail.
@@ -77,32 +82,68 @@ PARAGRAPH_LEADING_REFERENCE_RE = re.compile(
     re.UNICODE | re.IGNORECASE,
 )
 
-# "Constitución Española", "CE/78", "CE 1978" — case-insensitive and
-# word-bounded so ``constitución española`` / ``ce/78`` match while
-# embedded sequences like ``CECA`` or ``ICE`` do not.
+# "Constitución Española", "CE/78", "CE 1978". "CE" is written in capitals and stands alone: the end of "Directiva
+# 95/46/CE", "(CE)" and "marcado CE" mean the European Community.
 CONSTITUTIONAL_REF_RE = re.compile(
-    r"(?<!\w)(?P<full>Constitución\s+Española(?:\s+de\s+\d{4})?|"
-    r"CE(?:[/\s]\d{2,4})?)(?!\w)",
-    re.UNICODE | re.IGNORECASE,
+    r"(?<![\w/(])(?<!(?i:marcado|marca|directiva|reglamento|norma|conformidad|certificado)\s)"
+    r"(?P<full>(?i:Constitución\s+Española(?:\s+de\s+\d{4})?)|CE(?:[/\s]\d{2,4})?)(?![\w)])"
 )
+
+# --- articles without a law, official gazettes, authorities ------------------------------
+
+_ARTICLE_RE = re.compile(r"(?<!\w)(?i:art[ií]culos?|arts?\.?)\s?[\dIVXLCup]")
+# articles of a contract or of statutes of a company
+_PRIVATE_RE = re.compile(
+    r"\s*+,?\s*+(?:del?\s)?\s*+(?:(?i:el|la|los|las|est[eao]s?|dich[oa]s?|presentes?|citad[oa]s?|mism[oa]s?|nuestros?|sus?)\s++){0,3}"
+    r"(?i:contratos?|acuerdos?|convenio|estatutos(?!\sde\slos)|condiciones|p[oó]liza|pliegos?|bases|anexo|escritura|cl[aá]usulas?|pacto|documento)(?!\w)"
+)
+_HEADING_BEFORE_RE = re.compile(r"(?:\A|\n)[^\S\n]*+\Z")
+_HEADING_AFTER_RE = re.compile(r"\s?(?:\.\s?[-–—]|[-–—:]|\.\s+\p{Lu}|[^\S\n]*+(?:\n|\Z)|\.[^\S\n]*+(?:\n|\Z))")
+
+_GAZETTE_DATE_PTN = r"(?:del?\s++)?(?:(?:fecha|d[ií]a)\s++)?(?:\d{1,2}\s++de\s++\p{Ll}{4,10}(?:\s++del?\s++\d{4})?|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})(?!\d)"
+_GAZETTE_NUMBER_PTN = r"(?:n[uú]ms?\.?|n[uú]mero|n\.?\s?[º°o]\.?|n(?:ro|o)\.)\s?\d{1,3}(?:\.\d{3})?(?![\d/])"
+_GAZETTES = [
+    (r"BOE|B\.O\.E\.|Bolet[ií]n\sOficial\sdel\sEstado", "Spain"),
+    (r"BOCM|BOJA|DOGC|DOGV|BOPV|BOCYL|BOCyL|DOCM|BOIB|BOPA|BOC|BORM|BON|BOR|BOA|DOE|BORME|DOG", "Spain"),
+    (r"DOF|D\.O\.F\.|Diario\sOficial\sde\sla\sFederaci[oó]n", "Mexico"),
+    (r"Bolet[ií]n\sOficial\sde\sla\sRep[uú]blica\sArgentina|BORA", "Argentina"),
+]
+_GAZETTE_RES = [
+    # the identifiers of https://www.boe.es: BOE-A-2018-16673
+    (re.compile(r"(?<![\w-])BO(?:E|CM|RME)-[A-Z]-\d{4}-\d{1,6}(?![\w-])"), "Spain"),
+    *(
+        (
+            re.compile(
+                rf"(?<![\w-])(?:{names})\s?,?\s?(?:{_GAZETTE_NUMBER_PTN}(?:(?:\s*+,)?\s++{_GAZETTE_DATE_PTN})?|(?<=[\s,]){_GAZETTE_DATE_PTN})"
+            ),
+            country,
+        )
+        for names, country in _GAZETTES
+    ),
+    # "DO L 119 de 4.5.2016, p. 1", "DOUE L, 2024/1689"
+    (
+        re.compile(
+            r"(?<![\w-])(?:DOUE|DOCE|DO|Diario\sOficial\sde\sla\sUni[oó]n\sEuropea)\s[LC],?\s(?:n\.?\s?[º°o]\s?)?\d{1,4}(?:/\d{1,4})?(?!\d)"
+            rf"(?:(?:\s*+,)?\s++{_GAZETTE_DATE_PTN})?(?:,\sp(?:[aá]gs?|p)?\.\s\d{{1,4}}(?:[-–]\d{{1,4}})?)?"
+        ),
+        EUROPEAN_UNION,
+    ),
+]
+# "Comisión Nacional Bancaria y de Valores": capitalised words and the small ones between them
+_AUTHORITY_TAIL_PTN = r"(?:\s(?:(?:del?|la|las|los|el|y|e|para|en|a|al|sobre)\s){0,3}\p{Lu}[\p{L}-]++){0,12}+"
 
 
 class RegulationsParser:
-    """Parses Spanish legal references.
+    """Finds Spanish legal references; it keeps no state between calls."""
 
-    ``parse()`` yields :class:`RegulationAnnotation` objects for:
-
-    1. Trigger-word phrases listed in
-       ``lexnlp/config/es/es_regulations.csv`` (backwards-compatible).
-    2. Formal Spanish act citations (``Ley Orgánica 4/2015``).
-    3. Article references (``art. 5``, ``apartado 2 del art. 14``).
-    4. Constitutional references (``Constitución Española``).
-    """
-
-    DEFAULT_COUNTRY = "Spain"
-
-    def __init__(self, regulations_dataframe: DataFrame | None = None):
-        """Initialise the parser, loading triggers from CSV when needed."""
+    def __init__(self, regulations_dataframe: DataFrame | None = None, include_authorities: bool = False):
+        """
+        :param regulations_dataframe: columns ``trigger`` and ``position``. Phrases which begin with one of these
+            triggers (position "start") are reported up to the next punctuation mark.
+        :param include_authorities: without own triggers, report the authorities of ``es_regulations.csv`` too.
+        """
+        self.has_own_triggers = regulations_dataframe is not None
+        self.include_authorities = include_authorities
         self.regulations_dataframe = regulations_dataframe
         self.start_triggers: list[str] = []
         self.reg_start_triggers: list[re.Pattern] = []
@@ -111,20 +152,19 @@ class RegulationsParser:
 
     def setup_regexes(self) -> None:
         """Compile a single regex that matches any registered start trigger."""
-        if not self.start_triggers:
-            self.reg_start_triggers = []
+        self.reg_start_triggers = []
+        if not self.start_triggers or not (self.has_own_triggers or self.include_authorities):
             return
-        triggers_ordered = sorted(self.start_triggers, key=len, reverse=True)
-        triggers_escaped = [re.escape(t) for t in triggers_ordered]
-        triggers_str = "|".join(triggers_escaped)
-        # Spanish acts also use thousand-separating dots ("1.234"). Allow a
-        # period only when followed by a digit so sentence-ending periods
-        # still terminate the match.
-        pattern = re.compile(
-            rf"(?:(?<=\s)|(?<=^))({triggers_str})(?:[^,;.\n]|\.(?=\d))+",
-            re.UNICODE | re.IGNORECASE,
-        )
-        self.reg_start_triggers = [pattern]
+        triggers = sorted(self.start_triggers, key=len, reverse=True)
+        # the only pattern triggers may contain is a capital letter
+        capital = re.escape(r"\p{Lu}")
+        triggers_ptn = "|".join(re.escape(trigger).replace(capital, r"(?-i:\p{Lu})") for trigger in triggers)
+        if self.has_own_triggers:
+            # a full stop is a part of a number only: "1.234"
+            pattern = rf"(?:(?<=\s)|(?<=^))(?i:{triggers_ptn})(?:[^,;.\n]|\.(?=\d))++"
+        else:
+            pattern = rf"(?<![\w-])(?=\p{{Lu}})(?i:{triggers_ptn})(?:(?<=\s(?i:de|para))|(?!\w)){_AUTHORITY_TAIL_PTN}"
+        self.reg_start_triggers = [re.compile(pattern)]
 
     def load_trigger_words(self) -> None:
         """Populate ``start_triggers`` from CSV or injected DataFrame."""
@@ -137,109 +177,85 @@ class RegulationsParser:
                 dtype={"trigger": str, "position": str},
             )
         subset = self.regulations_dataframe[["trigger", "position"]]
-        tuples = [tuple(x) for x in subset.values]
-        self.start_triggers = [t[0] for t in tuples if t[1] == "start"]
-
-    # --- extraction helpers --------------------------------------------
+        self.start_triggers = [trigger for trigger, position in subset.values if position == "start"]
 
     @staticmethod
-    def _annotate(
-        name: str, coords: tuple[int, int], surface: str, locale: str, country: str = "Spain"
-    ) -> RegulationAnnotation:
-        return RegulationAnnotation(
-            name=name,
-            coords=coords,
-            text=surface,
-            locale=locale,
-            country=country,
-        )
-
-    def _parse_trigger_phrases(self, text: str, locale: str) -> Iterator[RegulationAnnotation]:
-        for reg in self.reg_start_triggers:
-            for match in reg.finditer(text):
-                surface = match.group()
-                yield self._annotate(surface, match.span(), surface, locale)
-
-    def _parse_formal_citations(self, text: str, locale: str) -> Iterator[RegulationAnnotation]:
-        for match in FORMAL_CITATION_RE.finditer(text):
-            surface = match.group("full")
-            yield self._annotate(surface, match.span("full"), surface, locale)
-
-    def _parse_article_references(self, text: str, locale: str) -> Iterator[RegulationAnnotation]:
-        # Materialise paragraph-leading spans first so we can suppress
-        # ``art. N`` matches that are nested inside an ``apartado N del art. N``
-        # span — otherwise the same article number would be emitted twice
-        # (once on its own and once as part of the paragraph-leading citation).
-        para_spans: list[tuple[int, int]] = []
-        para_matches: list[tuple[tuple[int, int], str]] = []
-        for match in PARAGRAPH_LEADING_REFERENCE_RE.finditer(text):
-            span = match.span("full")
-            para_spans.append(span)
-            para_matches.append((span, match.group("full")))
-
-        for match in ARTICLE_REFERENCE_RE.finditer(text):
-            span = match.span("full")
-            if any(ps <= span[0] and span[1] <= pe for ps, pe in para_spans):
+    def _find_articles(text: str) -> Iterator[tuple[int, int]]:
+        for match in PARTS_RE.finditer(text):
+            start, end = match.span()
+            if not _ARTICLE_RE.search(match.group()) or _PRIVATE_RE.match(text, end):
                 continue
-            surface = match.group("full")
-            yield self._annotate(surface, span, surface, locale)
+            if _HEADING_BEFORE_RE.search(text, max(0, start - 40), start) and _HEADING_AFTER_RE.match(text, end):
+                continue
+            yield start, end
 
-        for span, surface in para_matches:
-            yield self._annotate(surface, span, surface, locale)
-
-    def _parse_constitutional(self, text: str, locale: str) -> Iterator[RegulationAnnotation]:
-        for match in CONSTITUTIONAL_REF_RE.finditer(text):
-            surface = match.group("full")
-            yield self._annotate(
-                "Constitución Española",
-                match.span("full"),
-                surface,
-                locale,
-            )
+    def _find(self, text: str, region: str | None) -> Iterator[tuple[int, int, str, str]]:
+        """Yield start, end, name and country, the more certain finds first."""
+        default = COUNTRY_NAMES.get(region.upper(), "") if region else ""
+        for reference in laws_parser.parse(text, region):
+            name = reference.name
+            # abbreviations alone and the constitution get their full names
+            if not reference.article and (" " not in name or name.lower().startswith("constitución española")):
+                name = reference.law
+            yield reference.start, reference.end, name, reference.country
+        for pattern, country in _GAZETTE_RES:
+            for match in pattern.finditer(text):
+                yield *match.span(), " ".join(match.group().split()), country
+        for start, end in self._find_articles(text):
+            yield start, end, " ".join(text[start:end].split()), default
+        for pattern in self.reg_start_triggers:
+            for match in pattern.finditer(text):
+                yield *match.span(), match.group(), default
 
     # --- public API ----------------------------------------------------
 
-    def parse(self, text: str, locale: str = "es") -> Iterator[RegulationAnnotation]:
-        """Yield all regulation annotations found in *text*.
-
-        Trigger-phrase matches whose span fully contains a formal citation
-        are dropped so the canonical "Ley X/YYYY" form wins.
-        """
-        formal: list[RegulationAnnotation] = list(self._parse_formal_citations(text, locale))
-        formal_spans = [(ann.coords[0], ann.coords[1]) for ann in formal]
-
-        for trigger in self._parse_trigger_phrases(text, locale):
-            t_start, t_end = trigger.coords
-            if any(t_start <= fs and fe <= t_end for fs, fe in formal_spans):
+    def parse(self, text: str, locale: str = "es", region: str | None = None) -> Iterator[RegulationAnnotation]:
+        """Yield the references found in *text* in their order, without overlaps."""
+        taken: list[tuple[int, int]] = []
+        kept = []
+        for item in self._find(text, region):
+            index = bisect(taken, item[:2])
+            if (index and taken[index - 1][1] > item[0]) or (index < len(taken) and taken[index][0] < item[1]):
                 continue
-            yield trigger
-        yield from formal
-        yield from self._parse_article_references(text, locale)
-        yield from self._parse_constitutional(text, locale)
+            taken.insert(index, item[:2])
+            kept.append(item)
+        for start, end, name, country in sorted(kept):
+            yield RegulationAnnotation(
+                name=name, coords=(start, end), text=text[start:end], locale=locale, country=country
+            )
 
 
 parser = RegulationsParser()
 
 
-def get_regulation_annotations(text: str, language: str = "es") -> Iterator[RegulationAnnotation]:
-    """Yield :class:`RegulationAnnotation` instances found in *text*."""
-    yield from parser.parse(text, language)
+def get_regulation_annotations(
+    text: str, language: str = "es", region: str | None = None
+) -> Iterator[RegulationAnnotation]:
+    """
+    Yield the references to legislation, articles and gazettes found in *text*.
+
+    :param language: becomes the ``locale`` of the annotations
+    :param region: ISO country of the text, reported for references which do not tell their country
+    """
+    yield from parser.parse(text, language, region)
 
 
-def get_regulation_annotation_list(text: str, language: str = "es") -> list[RegulationAnnotation]:
+def get_regulation_annotation_list(
+    text: str, language: str = "es", region: str | None = None
+) -> list[RegulationAnnotation]:
     """Return all regulation annotations from *text* as a list."""
-    return list(parser.parse(text, language))
+    return list(parser.parse(text, language, region))
 
 
-def get_regulations(text: str, language: str = "es") -> Iterator[dict]:
+def get_regulations(text: str, language: str = "es", region: str | None = None) -> Iterator[dict]:
     """Yield regulation annotations as serialisable dictionaries."""
-    for reg in parser.parse(text, language):
+    for reg in parser.parse(text, language, region):
         yield reg.to_dictionary()
 
 
-def get_regulation_list(text: str, language: str | None = None) -> list[dict]:
+def get_regulation_list(text: str, language: str | None = None, region: str | None = None) -> list[dict]:
     """Return all regulation annotations as a list of dictionaries."""
-    return list(get_regulations(text, language or "es"))
+    return list(get_regulations(text, language or "es", region))
 
 
 __all__ = [

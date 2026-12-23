@@ -1,0 +1,348 @@
+{
+ "end": "24|Signed",
+ "notes": "Unsigned template. Neither party has a label of its own: \"the Recipient\" is whichever party is receiving, so it is not an alias. Each party block offers an individual or a company.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "12|1. Each of the parties"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "13|2. Each party to"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "14|3. The Recipient"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "15|4. The Recipient"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "16|5. The undertakings"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "19|6. Nothing in this"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "20|7. The Recipient"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "21|8. Neither this"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "22|9. The undertakings"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "23|10. This Agreement"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "at": "17|a) any information",
+   "parent": "c5"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "at": "18|b) any information",
+   "parent": "c5"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "[NAME OF INDIVIDUAL]",
+   "kind": "other",
+   "at": "5|[NAME OF INDIVIDUAL]",
+   "note": "First party. Blank; may be an individual or, in unit 7, a company."
+  },
+  {
+   "id": "p2",
+   "name": "[NAME OF INDIVIDUAL]",
+   "kind": "other",
+   "at": "9|[NAME OF INDIVIDUAL]",
+   "note": "Second party. Blank; may be an individual or, in unit 11, a company."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|Confidential Information",
+   "meaning": "12|information"
+  },
+  {
+   "id": "d2",
+   "term": "12|Purpose",
+   "meaning": "12|[insert details >> joint venture]"
+  },
+  {
+   "id": "d3",
+   "term": "13|Recipient",
+   "meaning": "13|Each party to this Agreement",
+   "note": "Only when it receives or uses the other party's Confidential Information."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "14|except the Purpose"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "14|without first obtaining the written agreement of the other party"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "15|except to its employees >> this clause 4",
+   "note": "The opening square bracket is never closed."
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "17|any information which is or in future comes into the public domain (unless as a result of the breach of this Agreement)",
+   "note": "Switched off by \"they do not apply to\" in unit 16."
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "18|any information which is already known >> by the other party",
+   "note": "Switched off by \"they do not apply to\" in unit 16."
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "20|on request from the other party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "3|201[ ]",
+   "note": "Blank."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "term",
+   "at": "22|[insert number] years",
+   "unit": "year",
+   "note": "Blank, and an alternative to \"indefinitely\"."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "22|for [insert number] years from the date of this Agreement",
+   "times": [
+    "t2"
+   ],
+   "anchor": "22|date of this Agreement",
+   "note": "An alternative to \"indefinitely\"."
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "14|undertakes not to",
+   "action": "14|use the Confidential Information disclosed by the other party for any purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "15|undertakes to",
+   "action": "15|keep the Confidential Information disclosed by the other party secure",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "15|not to",
+   "action": "15|disclose it to any third party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "19|Nothing in this Agreement will prevent",
+   "action": "19|making any disclosure of the Confidential Information required by law or by any competent authority",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "A permission in the form of a saving."
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20#1|will",
+   "action": "20|return all copies and records >> to the Recipient",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "20|will not",
+   "action": "20|retain any copies or records of the Confidential Information disclosed by the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "21|the right to",
+   "action": "21|copy the Confidential Information disclosed by the other party solely for the Purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "15|clause 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "15|this clause 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "16|clauses 3 and 4",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "22|clauses 3 and 4",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  }
+ ],
+ "consequences": []
+}

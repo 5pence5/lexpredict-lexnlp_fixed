@@ -1,0 +1,1475 @@
+{
+ "contract": "subcontract",
+ "title": "Groundworks and Drainage Subcontract",
+ "date": "2025-08-04",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "Definitions",
+   "parent": null,
+   "starts": "1 Definitions\n1.1",
+   "ends": "shown in Appendix 1."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.1 \"Completion Date\"",
+   "ends": "fixed under clause 6."
+  },
+  {
+   "id": "c-1.2",
+   "label": "1.2",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.2 \"Correction Notice\"",
+   "ends": "comply with this Subcontract."
+  },
+  {
+   "id": "c-1.3",
+   "label": "1.3",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.3 \"Defects Period\"",
+   "ends": "months from Practical Completion."
+  },
+  {
+   "id": "c-1.4",
+   "label": "1.4",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.4 \"Practical Completion\"",
+   "ends": "do not affect use."
+  },
+  {
+   "id": "c-1.5",
+   "label": "1.5",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.5 \"Subcontract Sum\"",
+   "ends": "as this Subcontract provides."
+  },
+  {
+   "id": "c-1.6",
+   "label": "1.6",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.6 \"Working Day\"",
+   "ends": "December to 1 January."
+  },
+  {
+   "id": "c-1.7",
+   "label": "1.7",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.7 \"Works\" means",
+   "ends": "shown in Appendix 1."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "Carrying out the Works",
+   "parent": null,
+   "starts": "2 Carrying out",
+   "ends": "worker not on it."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 The Subcontractor",
+   "ends": "good and workmanlike way."
+  },
+  {
+   "id": "c-2.1(a)",
+   "label": "2.1(a)",
+   "heading": "",
+   "parent": "c-2.1",
+   "starts": "(a) start the",
+   "ends": "the Contractor's written instruction;"
+  },
+  {
+   "id": "c-2.1(b)",
+   "label": "2.1(b)",
+   "heading": "",
+   "parent": "c-2.1",
+   "starts": "(b) reach Practical",
+   "ends": "the Completion Date; and"
+  },
+  {
+   "id": "c-2.1(c)",
+   "label": "2.1(c)",
+   "heading": "",
+   "parent": "c-2.1",
+   "starts": "(c) carry out",
+   "ends": "good and workmanlike way."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 The Subcontractor",
+   "ends": "worker not on it."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "What the Contractor provides",
+   "parent": null,
+   "starts": "3 What the",
+   "ends": "is due to start."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 The Contractor",
+   "ends": "power free of charge."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 Setting-out drawings",
+   "ends": "is due to start."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Safety",
+   "parent": null,
+   "starts": "4 Safety\n4.1",
+   "ends": "more time or money."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 The Subcontractor",
+   "ends": "the site safety plan."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 If there",
+   "ends": "Contractor within 2 hours."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 The Contractor",
+   "ends": "more time or money."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "Late completion",
+   "parent": null,
+   "starts": "5 Late completion",
+   "ends": "due to the Subcontractor."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 If the",
+   "ends": "week until Practical Completion."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 The total",
+   "ends": "of the Subcontract Sum."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 The Contractor",
+   "ends": "due to the Subcontractor."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "More time",
+   "parent": null,
+   "starts": "6 More time",
+   "ends": "a later Completion Date."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 If the",
+   "ends": "start of the delay."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 The Contractor",
+   "ends": "after receiving that notice."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 Unless the",
+   "ends": "a later Completion Date."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Changes",
+   "parent": null,
+   "starts": "7 Changes\n7.1",
+   "ends": "except in an emergency."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 The Contractor",
+   "ends": "Works by written instruction."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 The Subcontractor",
+   "ends": "except in an emergency."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Payment",
+   "parent": null,
+   "starts": "8 Payment\n8.1",
+   "ends": "of the Defects Period."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 The Subcontractor",
+   "ends": "Day of each month."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 A payment",
+   "ends": "becomes the sum due."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 The sum",
+   "ends": "application, less the retention."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.4 The Contractor",
+   "ends": "of the Defects Period."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Late payment",
+   "parent": null,
+   "starts": "9 Late payment",
+   "ends": "until it is paid."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 A sum",
+   "ends": "at 8% a year."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 If the",
+   "ends": "until it is paid."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "Defects",
+   "parent": null,
+   "starts": "10 Defects\n10.1",
+   "ends": "days of the bill."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 The Subcontractor",
+   "ends": "during the Defects Period."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 If it",
+   "ends": "days of the bill."
+  },
+  {
+   "id": "c-11",
+   "label": "11",
+   "heading": "Insurance and indemnity",
+   "parent": null,
+   "starts": "11 Insurance and",
+   "ends": "work under clause 10.2."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.1 Each of",
+   "ends": "of at least £10,000,000."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.2 The Subcontractor",
+   "ends": "2.1 or clause 4."
+  },
+  {
+   "id": "c-11.3",
+   "label": "11.3",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.3 Subject to",
+   "ends": "shall not exceed £2,000,000."
+  },
+  {
+   "id": "c-11.4",
+   "label": "11.4",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.4 Clause 11.3",
+   "ends": "work under clause 10.2."
+  },
+  {
+   "id": "c-12",
+   "label": "12",
+   "heading": "Subletting",
+   "parent": null,
+   "starts": "12 Subletting\n12.1",
+   "ends": "and plant with operators."
+  },
+  {
+   "id": "c-12.1",
+   "label": "12.1",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.1 The Subcontractor",
+   "ends": "Contractor agrees in writing."
+  },
+  {
+   "id": "c-12.2",
+   "label": "12.2",
+   "heading": "",
+   "parent": "c-12",
+   "starts": "12.2 Notwithstanding clause",
+   "ends": "and plant with operators."
+  },
+  {
+   "id": "c-13",
+   "label": "13",
+   "heading": "Termination",
+   "parent": null,
+   "starts": "13 Termination\n13.1",
+   "ends": "within 3 Working Days."
+  },
+  {
+   "id": "c-13.1",
+   "label": "13.1",
+   "heading": "",
+   "parent": "c-13",
+   "starts": "13.1 The Contractor",
+   "ends": "Days of a warning."
+  },
+  {
+   "id": "c-13.2",
+   "label": "13.2",
+   "heading": "",
+   "parent": "c-13",
+   "starts": "13.2 The Subcontractor",
+   "ends": "8.3 within 60 days."
+  },
+  {
+   "id": "c-13.3",
+   "label": "13.3",
+   "heading": "",
+   "parent": "c-13",
+   "starts": "13.3 If its",
+   "ends": "within 3 Working Days."
+  },
+  {
+   "id": "c-14",
+   "label": "14",
+   "heading": "The Employer",
+   "parent": null,
+   "starts": "14 The Employer",
+   "ends": "Contractor may withhold £25,000."
+  },
+  {
+   "id": "c-14.1",
+   "label": "14.1",
+   "heading": "",
+   "parent": "c-14",
+   "starts": "14.1 If the",
+   "ends": "pay the Subcontractor directly."
+  },
+  {
+   "id": "c-14.2",
+   "label": "14.2",
+   "heading": "",
+   "parent": "c-14",
+   "starts": "14.2 The Employer",
+   "ends": "the Subcontractor's prices confidential."
+  },
+  {
+   "id": "c-14.3",
+   "label": "14.3",
+   "heading": "",
+   "parent": "c-14",
+   "starts": "14.3 The Subcontractor",
+   "ends": "Contractor may withhold £25,000."
+  },
+  {
+   "id": "c-15",
+   "label": "15",
+   "heading": "Disputes and law",
+   "parent": null,
+   "starts": "15 Disputes and",
+   "ends": "applies to this Subcontract."
+  },
+  {
+   "id": "c-15.1",
+   "label": "15.1",
+   "heading": "",
+   "parent": "c-15",
+   "starts": "15.1 Any party",
+   "ends": "adjudication at any time."
+  },
+  {
+   "id": "c-15.2",
+   "label": "15.2",
+   "heading": "",
+   "parent": "c-15",
+   "starts": "15.2 The law",
+   "ends": "applies to this Subcontract."
+  },
+  {
+   "id": "c-Appendix-1",
+   "label": "Appendix 1",
+   "heading": "The Works",
+   "parent": null,
+   "starts": "Appendix 1 The",
+   "ends": "manholes, testing and records."
+  },
+  {
+   "id": "c-Appendix-1.1",
+   "label": "Appendix 1.1",
+   "heading": "",
+   "parent": "c-Appendix-1",
+   "starts": "1. Reduced-level excavation",
+   "ends": "spoil from the site."
+  },
+  {
+   "id": "c-Appendix-1.2",
+   "label": "Appendix 1.2",
+   "heading": "",
+   "parent": "c-Appendix-1",
+   "starts": "2. Reinforced concrete",
+   "ends": "strip foundations as drawn."
+  },
+  {
+   "id": "c-Appendix-1.3",
+   "label": "Appendix 1.3",
+   "heading": "",
+   "parent": "c-Appendix-1",
+   "starts": "3. Foul and",
+   "ends": "manholes, testing and records."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Ashgrove Construction Limited",
+   "aliases": ["Contractor"],
+   "forms": ["Ashgrove Construction Limited", "Contractor"],
+   "count": 26,
+   "at": {"clause": null, "quote": "Ashgrove Construction Limited (the \"Contractor\")"}
+  },
+  {
+   "id": "p2",
+   "name": "Pell & Marsh Groundworks Limited",
+   "aliases": ["Subcontractor"],
+   "forms": ["Pell & Marsh Groundworks Limited", "Subcontractor"],
+   "count": 31,
+   "at": {"clause": null, "quote": "Pell & Marsh Groundworks Limited (the \"Subcontractor\")"}
+  },
+  {
+   "id": "p3",
+   "name": "Ashgrove Hospitals NHS Trust",
+   "aliases": ["Employer"],
+   "forms": ["Ashgrove Hospitals NHS Trust", "Employer"],
+   "count": 7,
+   "at": {"clause": null, "quote": "Ashgrove Hospitals NHS Trust (the \"Employer\")"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Subcontract",
+   "forms": ["Subcontract"],
+   "count": 4,
+   "at": {"clause": null, "quote": "This subcontract (the \"Subcontract\") is made on 4 August 2025"}
+  },
+  {
+   "id": "t2",
+   "term": "Contractor",
+   "forms": ["Contractor"],
+   "count": 24,
+   "at": {"clause": null, "quote": "Ashgrove Construction Limited (the \"Contractor\")"}
+  },
+  {
+   "id": "t3",
+   "term": "Subcontractor",
+   "forms": ["Subcontractor"],
+   "count": 29,
+   "at": {"clause": null, "quote": "Pell & Marsh Groundworks Limited (the \"Subcontractor\")"}
+  },
+  {
+   "id": "t4",
+   "term": "Employer",
+   "forms": ["Employer"],
+   "count": 5,
+   "at": {"clause": null, "quote": "Ashgrove Hospitals NHS Trust (the \"Employer\")"}
+  },
+  {
+   "id": "t5",
+   "term": "Completion Date",
+   "forms": ["Completion Date"],
+   "count": 3,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Completion Date\" means 27 February 2026, or any later date fixed under clause 6."
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Correction Notice",
+   "forms": ["Correction Notice"],
+   "count": 1,
+   "at": {
+    "clause": "1.2",
+    "quote": "\"Correction Notice\" means a written notice from the Contractor describing work that does not comply with this Subcontract."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Defects Period",
+   "forms": ["Defects Period"],
+   "count": 2,
+   "at": {"clause": "1.3", "quote": "\"Defects Period\" means twelve months from Practical Completion."}
+  },
+  {
+   "id": "t8",
+   "term": "Practical Completion",
+   "forms": ["Practical Completion"],
+   "count": 4,
+   "at": {
+    "clause": "1.4",
+    "quote": "\"Practical Completion\" means completion of the Works apart from minor items that do not affect use."
+   }
+  },
+  {
+   "id": "t9",
+   "term": "Subcontract Sum",
+   "forms": ["Subcontract Sum"],
+   "count": 1,
+   "at": {
+    "clause": "1.5",
+    "quote": "\"Subcontract Sum\" means £1,340,000, adjusted as this Subcontract provides."
+   }
+  },
+  {
+   "id": "t10",
+   "term": "Working Day",
+   "forms": ["Working Day", "Working Days"],
+   "count": 10,
+   "at": {
+    "clause": "1.6",
+    "quote": "\"Working Day\" means Monday to Friday, excluding public holidays and the period from 24 December to 1 January."
+   }
+  },
+  {
+   "id": "t11",
+   "term": "Works",
+   "forms": ["Works"],
+   "count": 6,
+   "at": {
+    "clause": "1.7",
+    "quote": "\"Works\" means the excavation, foundations and drainage shown in Appendix 1."
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["14"],
+   "relation": "refers_to",
+   "at": {"clause": null, "quote": "clause 14"}
+  },
+  {
+   "id": "r2",
+   "targets": ["6"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "clause 6"}
+  },
+  {
+   "id": "r3",
+   "targets": ["Appendix 1"],
+   "relation": "refers_to",
+   "at": {"clause": "1.7", "quote": "Appendix 1"}
+  },
+  {
+   "id": "r4",
+   "targets": ["4"],
+   "relation": "breach_of",
+   "at": {"clause": "4.3", "quote": "clause 4"}
+  },
+  {
+   "id": "r5",
+   "targets": ["2.1(b)"],
+   "relation": "breach_of",
+   "at": {"clause": "5.1", "quote": "clause 2.1(b)"}
+  },
+  {
+   "id": "r6",
+   "targets": ["5.1"],
+   "relation": "refers_to",
+   "at": {"clause": "5.2", "quote": "clause 5.1"}
+  },
+  {
+   "id": "r7",
+   "targets": ["6.1"],
+   "relation": "breach_of",
+   "at": {"clause": "6.3", "quote": "clause 6.1"}
+  },
+  {
+   "id": "r8",
+   "targets": ["8"],
+   "relation": "refers_to",
+   "at": {"clause": "9.1", "quote": "clause 8"}
+  },
+  {
+   "id": "r9",
+   "targets": ["8.3"],
+   "relation": "breach_of",
+   "at": {"clause": "9.2", "quote": "clause 8.3"}
+  },
+  {
+   "id": "r10",
+   "targets": ["2.1", "4"],
+   "relation": "breach_of",
+   "at": {"clause": "11.2", "quote": "clause 2.1 or clause 4"}
+  },
+  {
+   "id": "r11",
+   "targets": ["11.4"],
+   "relation": "subject_to",
+   "at": {"clause": "11.3", "quote": "Subject to clause 11.4"}
+  },
+  {
+   "id": "r12",
+   "targets": ["11.3"],
+   "relation": "refers_to",
+   "at": {"clause": "11.4", "quote": "Clause 11.3"}
+  },
+  {
+   "id": "r13",
+   "targets": ["10.2"],
+   "relation": "refers_to",
+   "at": {"clause": "11.4", "quote": "clause 10.2"}
+  },
+  {
+   "id": "r14",
+   "targets": ["12.1"],
+   "relation": "notwithstanding",
+   "at": {"clause": "12.2", "quote": "Notwithstanding clause 12.1"}
+  },
+  {
+   "id": "r15",
+   "targets": ["8.3"],
+   "relation": "breach_of",
+   "at": {"clause": "13.2", "quote": "clause 8.3"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1(a)",
+    "quote": "start the Works within 5 Working Days of the Contractor's written instruction"
+   },
+   "bearer": {"clause": "2.1", "quote": "Subcontractor"},
+   "action": {"clause": "2.1(a)", "quote": "start the Works"},
+   "timing": [
+    {"clause": "2.1(a)", "quote": "within 5 Working Days of the Contractor's written instruction"}
+   ]
+  },
+  {
+   "id": "n-2.1(b)-1",
+   "kind": "obligation",
+   "at": {"clause": "2.1(b)", "quote": "reach Practical Completion by the Completion Date"},
+   "bearer": {"clause": "2.1", "quote": "Subcontractor"},
+   "action": {"clause": "2.1(b)", "quote": "reach Practical Completion"},
+   "timing": [{"clause": "2.1(b)", "quote": "by the Completion Date"}]
+  },
+  {
+   "id": "n-2.1(c)-1",
+   "kind": "obligation",
+   "at": {"clause": "2.1(c)", "quote": "carry out the Works in a good and workmanlike way"},
+   "bearer": {"clause": "2.1", "quote": "Subcontractor"},
+   "action": {"clause": "2.1(c)", "quote": "carry out the Works in a good and workmanlike way"}
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "The Subcontractor shall keep a competent supervisor on site at all times"
+   },
+   "bearer": {"clause": "2.2", "quote": "Subcontractor"},
+   "action": {"clause": "2.2", "quote": "keep a competent supervisor on site"},
+   "timing": [{"clause": "2.2", "quote": "at all times"}]
+  },
+  {
+   "id": "n-2.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "shall give the Contractor a list of all workers within 1 Working Day of any change"
+   },
+   "bearer": {"clause": "2.2", "quote": "Subcontractor"},
+   "action": {"clause": "2.2", "quote": "give the Contractor a list of all workers"},
+   "counterparties": [{"clause": "2.2", "quote": "Contractor", "in": "Contractor a"}],
+   "timing": [{"clause": "2.2", "quote": "within 1 Working Day of any change"}]
+  },
+  {
+   "id": "n-2.2-3",
+   "kind": "permission",
+   "at": {
+    "clause": "2.2",
+    "quote": "If the list is out of date, the Contractor may refuse entry to any worker not on it."
+   },
+   "bearer": {"clause": "2.2", "quote": "Contractor", "in": "Contractor may"},
+   "action": {"clause": "2.2", "quote": "refuse entry to any worker not on it"},
+   "conditions": [{"clause": "2.2", "quote": "If the list is out of date"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "The Contractor shall give the Subcontractor possession of the working area by 1 September 2025"
+   },
+   "bearer": {"clause": "3.1", "quote": "Contractor"},
+   "action": {"clause": "3.1", "quote": "give the Subcontractor possession of the working area"},
+   "counterparties": [{"clause": "3.1", "quote": "Subcontractor"}],
+   "timing": [{"clause": "3.1", "quote": "by 1 September 2025"}]
+  },
+  {
+   "id": "n-3.1-2",
+   "kind": "obligation",
+   "at": {"clause": "3.1", "quote": "shall provide welfare facilities, water and power free of charge"},
+   "bearer": {"clause": "3.1", "quote": "Contractor"},
+   "action": {"clause": "3.1", "quote": "provide welfare facilities, water and power free of charge"}
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "Setting-out drawings shall be issued at least 10 Working Days before the work they show is due to start."
+   },
+   "action": {"clause": "3.2", "quote": "issued"},
+   "timing": [
+    {
+     "clause": "3.2",
+     "quote": "at least 10 Working Days before the work they show is due to start"
+    }
+   ]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {"clause": "4.1", "quote": "The Subcontractor shall comply with the site safety plan."},
+   "bearer": {"clause": "4.1", "quote": "Subcontractor"},
+   "action": {"clause": "4.1", "quote": "comply with the site safety plan"}
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "If there is an accident on site, the Subcontractor shall report it to the Contractor within 2 hours."
+   },
+   "bearer": {"clause": "4.2", "quote": "Subcontractor"},
+   "action": {"clause": "4.2", "quote": "report it to the Contractor"},
+   "counterparties": [{"clause": "4.2", "quote": "Contractor"}],
+   "conditions": [{"clause": "4.2", "quote": "If there is an accident on site"}],
+   "timing": [{"clause": "4.2", "quote": "within 2 hours"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.3",
+    "quote": "The Contractor may order work to stop if the Subcontractor is in breach of this clause 4"
+   },
+   "bearer": {"clause": "4.3", "quote": "Contractor"},
+   "action": {"clause": "4.3", "quote": "order work to stop"},
+   "conditions": [{"clause": "4.3", "quote": "if the Subcontractor is in breach of this clause 4"}]
+  },
+  {
+   "id": "n-4.3-2",
+   "kind": "prohibition",
+   "at": {
+    "clause": "4.3",
+    "quote": "in that case the Subcontractor is not entitled to more time or money"
+   },
+   "bearer": {"clause": "4.3", "quote": "Subcontractor", "in": "Subcontractor is not"},
+   "action": {"clause": "4.3", "quote": "more time or money"},
+   "conditions": [{"clause": "4.3", "quote": "in that case"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "If the Subcontractor is in breach of clause 2.1(b), it shall pay the Contractor £4,200 for each week or part of a week until Practical Completion."
+   },
+   "bearer": {"clause": "5.1", "quote": "it"},
+   "action": {
+    "clause": "5.1",
+    "quote": "pay the Contractor £4,200 for each week or part of a week until Practical Completion"
+   },
+   "counterparties": [{"clause": "5.1", "quote": "Contractor"}],
+   "conditions": [{"clause": "5.1", "quote": "If the Subcontractor is in breach of clause 2.1(b)"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "5.2",
+    "quote": "The total paid under clause 5.1 shall not exceed 7.5% of the Subcontract Sum."
+   },
+   "action": {
+    "clause": "5.2",
+    "quote": "The total paid under clause 5.1 shall not exceed 7.5% of the Subcontract Sum"
+   }
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.3",
+    "quote": "The Contractor may deduct those sums from any payment due to the Subcontractor."
+   },
+   "bearer": {"clause": "5.3", "quote": "Contractor"},
+   "action": {"clause": "5.3", "quote": "deduct those sums from any payment due to the Subcontractor"},
+   "counterparties": [{"clause": "5.3", "quote": "Subcontractor"}]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.1",
+    "quote": "If the Works are delayed by a cause outside its control, the Subcontractor shall notify the Contractor within 5 Working Days of the start of the delay."
+   },
+   "bearer": {"clause": "6.1", "quote": "Subcontractor"},
+   "action": {"clause": "6.1", "quote": "notify the Contractor"},
+   "counterparties": [{"clause": "6.1", "quote": "Contractor"}],
+   "conditions": [{"clause": "6.1", "quote": "If the Works are delayed by a cause outside its control"}],
+   "timing": [{"clause": "6.1", "quote": "within 5 Working Days of the start of the delay"}]
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.2",
+    "quote": "The Contractor shall fix a fair later Completion Date within 15 Working Days after receiving that notice."
+   },
+   "bearer": {"clause": "6.2", "quote": "Contractor"},
+   "action": {"clause": "6.2", "quote": "fix a fair later Completion Date"},
+   "timing": [{"clause": "6.2", "quote": "within 15 Working Days after receiving that notice"}]
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "6.3",
+    "quote": "Unless the notice is given in the time stated in clause 6.1, the Subcontractor is not entitled to a later Completion Date."
+   },
+   "bearer": {"clause": "6.3", "quote": "Subcontractor"},
+   "action": {"clause": "6.3", "quote": "a later Completion Date"},
+   "conditions": [{"clause": "6.3", "quote": "Unless the notice is given in the time stated in clause 6.1"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "permission",
+   "at": {"clause": "7.1", "quote": "The Contractor may change the Works by written instruction."},
+   "bearer": {"clause": "7.1", "quote": "Contractor"},
+   "action": {"clause": "7.1", "quote": "change the Works by written instruction"}
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.2",
+    "quote": "The Subcontractor shall price the change within 7 days of the instruction"
+   },
+   "bearer": {"clause": "7.2", "quote": "Subcontractor"},
+   "action": {"clause": "7.2", "quote": "price the change"},
+   "timing": [{"clause": "7.2", "quote": "within 7 days of the instruction"}]
+  },
+  {
+   "id": "n-7.2-2",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7.2",
+    "quote": "no change shall be started before the price is agreed, except in an emergency"
+   },
+   "action": {"clause": "7.2", "quote": "started"},
+   "exceptions": [{"clause": "7.2", "quote": "except in an emergency"}],
+   "timing": [{"clause": "7.2", "quote": "before the price is agreed"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.1",
+    "quote": "The Subcontractor shall send the Contractor an application for payment on the last Working Day of each month."
+   },
+   "bearer": {"clause": "8.1", "quote": "Subcontractor"},
+   "action": {"clause": "8.1", "quote": "send the Contractor an application for payment"},
+   "counterparties": [{"clause": "8.1", "quote": "Contractor"}],
+   "timing": [{"clause": "8.1", "quote": "on the last Working Day of each month"}]
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.2",
+    "quote": "A payment notice shall be issued by the Contractor not later than 5 days after receipt of the application."
+   },
+   "bearer": {"clause": "8.2", "quote": "Contractor"},
+   "action": {"clause": "8.2", "quote": "issued by the Contractor"},
+   "timing": [{"clause": "8.2", "quote": "not later than 5 days after receipt of the application"}]
+  },
+  {
+   "id": "n-8.2-2",
+   "kind": "obligation",
+   "at": {"clause": "8.2", "quote": "If none is issued, the sum applied for becomes the sum due."},
+   "action": {"clause": "8.2", "quote": "the sum applied for becomes the sum due"},
+   "conditions": [{"clause": "8.2", "quote": "If none is issued"}]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.3",
+    "quote": "The sum due shall be paid within 30 days of the application, less the retention."
+   },
+   "action": {"clause": "8.3", "quote": "paid"},
+   "exceptions": [{"clause": "8.3", "quote": "less the retention"}],
+   "timing": [{"clause": "8.3", "quote": "within 30 days of the application"}]
+  },
+  {
+   "id": "n-8.4-1",
+   "kind": "permission",
+   "at": {"clause": "8.4", "quote": "The Contractor may hold back 3% of each payment as retention."},
+   "bearer": {"clause": "8.4", "quote": "Contractor"},
+   "action": {"clause": "8.4", "quote": "hold back 3% of each payment as retention"}
+  },
+  {
+   "id": "n-8.4-2",
+   "kind": "obligation",
+   "at": {"clause": "8.4", "quote": "It shall release half within 14 days of Practical Completion"},
+   "bearer": {"clause": "8.4", "quote": "It"},
+   "action": {"clause": "8.4", "quote": "release half"},
+   "timing": [{"clause": "8.4", "quote": "within 14 days of Practical Completion"}]
+  },
+  {
+   "id": "n-8.4-3",
+   "kind": "obligation",
+   "at": {"clause": "8.4", "quote": "the rest at the end of the Defects Period"},
+   "bearer": {"clause": "8.4", "quote": "It"},
+   "action": {"clause": "8.4", "quote": "rest"},
+   "timing": [{"clause": "8.4", "quote": "at the end of the Defects Period"}]
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "obligation",
+   "at": {"clause": "9.1", "quote": "A sum paid late under clause 8 carries interest at 8% a year."},
+   "action": {"clause": "9.1", "quote": "A sum paid late under clause 8 carries interest at 8% a year"}
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.2",
+    "quote": "If the breach of clause 8.3 lasts more than 7 days after a written warning, the Subcontractor may stop work until it is paid."
+   },
+   "bearer": {"clause": "9.2", "quote": "Subcontractor"},
+   "action": {"clause": "9.2", "quote": "stop work until it is paid"},
+   "conditions": [
+    {
+     "clause": "9.2",
+     "quote": "If the breach of clause 8.3 lasts more than 7 days after a written warning"
+    }
+   ]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.1",
+    "quote": "The Subcontractor shall put right any defect described in a Correction Notice within 10 Working Days of receiving it, if the notice is given during the Defects Period."
+   },
+   "bearer": {"clause": "10.1", "quote": "Subcontractor"},
+   "action": {"clause": "10.1", "quote": "put right any defect described in a Correction Notice"},
+   "conditions": [{"clause": "10.1", "quote": "if the notice is given during the Defects Period"}],
+   "timing": [{"clause": "10.1", "quote": "within 10 Working Days of receiving it"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {"clause": "10.2", "quote": "If it does not, the Contractor may have the work done by others"},
+   "bearer": {"clause": "10.2", "quote": "Contractor"},
+   "action": {"clause": "10.2", "quote": "have the work done by others"},
+   "conditions": [{"clause": "10.2", "quote": "If it does not"}]
+  },
+  {
+   "id": "n-10.2-2",
+   "kind": "obligation",
+   "at": {"clause": "10.2", "quote": "the Subcontractor shall pay the cost within 21 days of the bill"},
+   "bearer": {"clause": "10.2", "quote": "Subcontractor"},
+   "action": {"clause": "10.2", "quote": "pay the cost"},
+   "timing": [{"clause": "10.2", "quote": "within 21 days of the bill"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.1",
+    "quote": "Each of the Contractor and the Subcontractor shall carry public liability insurance of at least £10,000,000."
+   },
+   "bearer": {"clause": "11.1", "quote": "Contractor and the Subcontractor"},
+   "action": {"clause": "11.1", "quote": "carry public liability insurance of at least £10,000,000"}
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.2",
+    "quote": "The Subcontractor shall indemnify the Contractor against any loss resulting from a failure to comply with clause 2.1 or clause 4."
+   },
+   "bearer": {"clause": "11.2", "quote": "Subcontractor"},
+   "action": {"clause": "11.2", "quote": "indemnify the Contractor against any loss"},
+   "counterparties": [{"clause": "11.2", "quote": "Contractor"}],
+   "conditions": [{"clause": "11.2", "quote": "resulting from a failure to comply with clause 2.1 or clause 4"}]
+  },
+  {
+   "id": "n-11.3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "11.3",
+    "quote": "the Subcontractor's total liability under this Subcontract shall not exceed £2,000,000"
+   },
+   "bearer": {"clause": "11.3", "quote": "Subcontractor"},
+   "action": {"clause": "11.3", "quote": "not exceed £2,000,000"}
+  },
+  {
+   "id": "n-12.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "12.1",
+    "quote": "The Subcontractor shall not sublet any of the Works unless the Contractor agrees in writing."
+   },
+   "bearer": {"clause": "12.1", "quote": "Subcontractor"},
+   "action": {"clause": "12.1", "quote": "sublet any of the Works"},
+   "exceptions": [{"clause": "12.1", "quote": "unless the Contractor agrees in writing"}]
+  },
+  {
+   "id": "n-12.2-1",
+   "kind": "permission",
+   "at": {"clause": "12.2", "quote": "the Subcontractor may hire hauliers and plant with operators"},
+   "bearer": {"clause": "12.2", "quote": "Subcontractor"},
+   "action": {"clause": "12.2", "quote": "hire hauliers and plant with operators"}
+  },
+  {
+   "id": "n-13.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "13.1",
+    "quote": "The Contractor may terminate the Subcontractor's employment by notice if the Subcontractor commits a material breach and has not begun to correct it within 5 Working Days of a warning."
+   },
+   "bearer": {"clause": "13.1", "quote": "Contractor"},
+   "action": {"clause": "13.1", "quote": "terminate the Subcontractor's employment by notice"},
+   "conditions": [
+    {
+     "clause": "13.1",
+     "quote": "if the Subcontractor commits a material breach and has not begun to correct it within 5 Working Days of a warning"
+    }
+   ]
+  },
+  {
+   "id": "n-13.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "13.2",
+    "quote": "The Subcontractor may terminate its employment by 14 days' notice if the Contractor has not paid a sum due under clause 8.3 within 60 days."
+   },
+   "bearer": {"clause": "13.2", "quote": "Subcontractor"},
+   "action": {"clause": "13.2", "quote": "terminate its employment by 14 days' notice"},
+   "conditions": [
+    {
+     "clause": "13.2",
+     "quote": "if the Contractor has not paid a sum due under clause 8.3 within 60 days"
+    }
+   ],
+   "timing": [{"clause": "13.2", "quote": "14 days' notice"}]
+  },
+  {
+   "id": "n-13.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "13.3",
+    "quote": "If its employment is terminated, the Subcontractor shall leave the site tidy and safe within 3 Working Days."
+   },
+   "bearer": {"clause": "13.3", "quote": "Subcontractor"},
+   "action": {"clause": "13.3", "quote": "leave the site tidy and safe"},
+   "conditions": [{"clause": "13.3", "quote": "If its employment is terminated"}],
+   "timing": [{"clause": "13.3", "quote": "within 3 Working Days"}]
+  },
+  {
+   "id": "n-14.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "14.1",
+    "quote": "If the Contractor becomes insolvent, the Employer may pay the Subcontractor directly."
+   },
+   "bearer": {"clause": "14.1", "quote": "Employer"},
+   "action": {"clause": "14.1", "quote": "pay the Subcontractor directly"},
+   "counterparties": [{"clause": "14.1", "quote": "Subcontractor"}],
+   "conditions": [{"clause": "14.1", "quote": "If the Contractor becomes insolvent"}]
+  },
+  {
+   "id": "n-14.2-1",
+   "kind": "obligation",
+   "at": {"clause": "14.2", "quote": "The Employer shall keep the Subcontractor's prices confidential."},
+   "bearer": {"clause": "14.2", "quote": "Employer"},
+   "action": {"clause": "14.2", "quote": "keep the Subcontractor's prices confidential"}
+  },
+  {
+   "id": "n-14.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "14.3",
+    "quote": "The Subcontractor shall sign a warranty in favour of the Employer within 10 Working Days of being asked."
+   },
+   "bearer": {"clause": "14.3", "quote": "Subcontractor"},
+   "action": {"clause": "14.3", "quote": "sign a warranty in favour of the Employer"},
+   "counterparties": [{"clause": "14.3", "quote": "Employer"}],
+   "timing": [{"clause": "14.3", "quote": "within 10 Working Days of being asked"}]
+  },
+  {
+   "id": "n-14.3-2",
+   "kind": "permission",
+   "at": {"clause": "14.3", "quote": "Until it has done so, the Contractor may withhold £25,000."},
+   "bearer": {"clause": "14.3", "quote": "Contractor"},
+   "action": {"clause": "14.3", "quote": "withhold £25,000"},
+   "conditions": [{"clause": "14.3", "quote": "Until it has done so"}]
+  },
+  {
+   "id": "n-15.1-1",
+   "kind": "right",
+   "at": {
+    "clause": "15.1",
+    "quote": "Any party has the right to refer a dispute to adjudication at any time."
+   },
+   "bearer": {"clause": "15.1", "quote": "Any party"},
+   "action": {"clause": "15.1", "quote": "refer a dispute to adjudication"},
+   "timing": [{"clause": "15.1", "quote": "at any time"}]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1.1-1",
+   "relation": "on",
+   "date": "2026-02-27",
+   "at": {"clause": "1.1", "quote": "27 February 2026"}
+  },
+  {
+   "id": "d-1.3-1",
+   "relation": "during",
+   "value": 12.0,
+   "unit": "month",
+   "at": {"clause": "1.3", "quote": "twelve months from Practical Completion"},
+   "trigger": {"clause": "1.3", "quote": "Practical Completion"}
+  },
+  {
+   "id": "d-2.1(a)-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "2.1(a)", "quote": "within 5 Working Days of the Contractor's written instruction"},
+   "trigger": {"clause": "2.1(a)", "quote": "the Contractor's written instruction"}
+  },
+  {
+   "id": "d-2.2-1",
+   "relation": "within",
+   "value": 1.0,
+   "unit": "business_day",
+   "at": {"clause": "2.2", "quote": "within 1 Working Day of any change"},
+   "trigger": {"clause": "2.2", "quote": "any change"}
+  },
+  {
+   "id": "d-3.1-1",
+   "relation": "by",
+   "date": "2025-09-01",
+   "at": {"clause": "3.1", "quote": "by 1 September 2025"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "at_least_before",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {
+    "clause": "3.2",
+    "quote": "at least 10 Working Days before the work they show is due to start"
+   },
+   "trigger": {"clause": "3.2", "quote": "the work they show is due to start"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "hour",
+   "at": {"clause": "4.2", "quote": "within 2 hours"}
+  },
+  {
+   "id": "d-6.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "6.1", "quote": "within 5 Working Days of the start of the delay"},
+   "trigger": {"clause": "6.1", "quote": "the start of the delay"}
+  },
+  {
+   "id": "d-6.2-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "6.2", "quote": "within 15 Working Days after receiving that notice"},
+   "trigger": {"clause": "6.2", "quote": "receiving that notice"}
+  },
+  {
+   "id": "d-7.2-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "7.2", "quote": "within 7 days of the instruction"},
+   "trigger": {"clause": "7.2", "quote": "the instruction"}
+  },
+  {
+   "id": "d-8.2-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "day",
+   "at": {"clause": "8.2", "quote": "not later than 5 days after receipt of the application"},
+   "trigger": {"clause": "8.2", "quote": "receipt of the application"}
+  },
+  {
+   "id": "d-8.3-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "8.3", "quote": "within 30 days of the application"},
+   "trigger": {"clause": "8.3", "quote": "the application"}
+  },
+  {
+   "id": "d-8.4-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "8.4", "quote": "within 14 days of Practical Completion"},
+   "trigger": {"clause": "8.4", "quote": "Practical Completion"}
+  },
+  {
+   "id": "d-9.2-1",
+   "relation": "after",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "9.2", "quote": "more than 7 days after a written warning"},
+   "trigger": {"clause": "9.2", "quote": "a written warning"}
+  },
+  {
+   "id": "d-10.1-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "10.1", "quote": "within 10 Working Days of receiving it"},
+   "trigger": {"clause": "10.1", "quote": "receiving it"}
+  },
+  {
+   "id": "d-10.2-1",
+   "relation": "within",
+   "value": 21.0,
+   "unit": "day",
+   "at": {"clause": "10.2", "quote": "within 21 days of the bill"},
+   "trigger": {"clause": "10.2", "quote": "the bill"}
+  },
+  {
+   "id": "d-13.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "13.1", "quote": "within 5 Working Days of a warning"},
+   "trigger": {"clause": "13.1", "quote": "a warning"}
+  },
+  {
+   "id": "d-13.2-1",
+   "relation": "at_least_before",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "13.2", "quote": "14 days' notice"}
+  },
+  {
+   "id": "d-13.2-2",
+   "relation": "within",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "13.2", "quote": "within 60 days"}
+  },
+  {
+   "id": "d-13.3-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "business_day",
+   "at": {"clause": "13.3", "quote": "within 3 Working Days"}
+  },
+  {
+   "id": "d-14.3-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "14.3", "quote": "within 10 Working Days of being asked"},
+   "trigger": {"clause": "14.3", "quote": "being asked"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-1.5-1",
+   "kind": "fixed",
+   "value": "1340000",
+   "currency": "GBP",
+   "at": {"clause": "1.5", "quote": "£1,340,000"}
+  },
+  {
+   "id": "a-5.1-1",
+   "kind": "rate",
+   "value": "4200",
+   "currency": "GBP",
+   "per": "week",
+   "at": {"clause": "5.1", "quote": "£4,200 for each week or part of a week"}
+  },
+  {
+   "id": "a-5.2-1",
+   "kind": "cap",
+   "value": "7.5",
+   "at": {"clause": "5.2", "quote": "7.5% of the Subcontract Sum"},
+   "base": {"clause": "5.2", "quote": "the Subcontract Sum"}
+  },
+  {
+   "id": "a-8.4-1",
+   "kind": "percent",
+   "value": "3",
+   "at": {"clause": "8.4", "quote": "3% of each payment"},
+   "base": {"clause": "8.4", "quote": "each payment"}
+  },
+  {
+   "id": "a-9.1-1",
+   "kind": "rate",
+   "value": "8",
+   "per": "year",
+   "at": {"clause": "9.1", "quote": "8% a year"}
+  },
+  {
+   "id": "a-11.1-1",
+   "kind": "floor",
+   "value": "10000000",
+   "currency": "GBP",
+   "at": {"clause": "11.1", "quote": "at least £10,000,000"}
+  },
+  {
+   "id": "a-11.3-1",
+   "kind": "cap",
+   "value": "2000000",
+   "currency": "GBP",
+   "at": {"clause": "11.3", "quote": "£2,000,000"}
+  },
+  {
+   "id": "a-14.3-1",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "GBP",
+   "at": {"clause": "14.3", "quote": "£25,000"}
+  }
+ ]
+}

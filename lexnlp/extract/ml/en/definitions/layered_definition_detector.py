@@ -22,6 +22,13 @@ from lexnlp.extract.ml.en.definitions.definition_term_detector import Definition
 
 
 class LayeredDefinitionDetector:
+    """
+    Finds definitions with two token classifiers, one for terms and one for the text around them.
+
+    No model of this kind is bundled any more: DefinitionCandidateDetector is smaller and more accurate.
+    The class remains for models which users trained themselves.
+    """
+
     def __init__(self):
         # let the prase be <agrees to serve the Company in such capacity during the
         # term of employment (the "Employment Period”).
@@ -107,7 +114,7 @@ class LayeredDefinitionDetector:
         # get closest definitions for each term
         for term in terms:
             defs = definition_distances[term]
-            df = defs[0] if defs else (term[0], term[1])
+            df = definitions[defs[0][0]] if defs else term
             def_start = min(df[0], term[0])
             def_end = max(df[1], term[1])
 

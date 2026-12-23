@@ -48,7 +48,7 @@ def test_probability_predictor_uses_model_io_loader_for_default_pipeline(monkeyp
 
 def test_is_contract_default_pipeline_tag_no_env(monkeypatch):
     monkeypatch.delenv("LEXNLP_IS_CONTRACT_MODEL_TAG", raising=False)
-    assert ProbabilityPredictorIsContract.get_default_pipeline_tag() == "pipeline/is-contract/0.2"
+    assert ProbabilityPredictorIsContract.get_default_pipeline_tag() == "pipeline/is-contract/0.3"
 
 
 def test_is_contract_default_pipeline_tag_with_env(monkeypatch):
@@ -111,7 +111,7 @@ def test_is_contract_env_override_failure_does_not_trigger_legacy_fallback(monke
 
 def test_contract_type_default_pipeline_tag_no_env(monkeypatch):
     monkeypatch.delenv("LEXNLP_CONTRACT_TYPE_MODEL_TAG", raising=False)
-    assert ProbabilityPredictorContractType.get_default_pipeline_tag() == "pipeline/contract-type/0.1"
+    assert ProbabilityPredictorContractType.get_default_pipeline_tag() == "pipeline/contract-type/0.3"
 
 
 def test_contract_type_default_pipeline_tag_with_env(monkeypatch):
@@ -119,56 +119,23 @@ def test_contract_type_default_pipeline_tag_with_env(monkeypatch):
     assert ProbabilityPredictorContractType.get_default_pipeline_tag() == "pipeline/contract-type/0.2"
 
 
-def test_contract_type_default_pipeline_falls_back_to_runtime_model(monkeypatch):
-    sentinel_pipeline = object()
-
-    def raise_legacy_load_error(cls):
-        raise TypeError("legacy model pickle is incompatible")
-
-    monkeypatch.delenv("LEXNLP_CONTRACT_TYPE_MODEL_TAG", raising=False)
+def test_contract_type_runtime_model_is_corrected_on_load(monkeypatch):
+    raw, corrected = object(), object()
+    monkeypatch.setenv("LEXNLP_CONTRACT_TYPE_MODEL_TAG", runtime_model.RUNTIME_CONTRACT_TYPE_TAG)
+    monkeypatch.setattr(ProbabilityPredictor, "get_default_pipeline", classmethod(lambda cls: raw))
     monkeypatch.setattr(
-        ProbabilityPredictor,
-        "get_default_pipeline",
-        classmethod(raise_legacy_load_error),
+        "lexnlp.extract.en.contracts.predictors.correct_released_pipeline",
+        lambda pipeline: corrected if pipeline is raw else None,
     )
-
-    calls = {"ensure": 0, "load": 0}
-
-    def ensure_runtime(*, target_tag):
-        calls["ensure"] += 1
-        assert target_tag == ProbabilityPredictorContractType._RUNTIME_FALLBACK_PIPELINE
-
-    def load_fallback(tag: str):
-        calls["load"] += 1
-        assert tag == ProbabilityPredictorContractType._RUNTIME_FALLBACK_PIPELINE
-        return sentinel_pipeline
-
-    monkeypatch.setattr(runtime_model, "ensure_runtime_contract_type_model", ensure_runtime)
-    monkeypatch.setattr(runtime_model, "load_pipeline_for_tag", load_fallback)
-
-    result = ProbabilityPredictorContractType.get_default_pipeline()
-    assert result is sentinel_pipeline
-    assert calls == {"ensure": 1, "load": 1}
+    assert ProbabilityPredictorContractType.get_default_pipeline() is corrected
 
 
-def test_contract_type_env_override_failure_does_not_trigger_runtime_fallback(monkeypatch):
-    def raise_override_load_error(cls):
-        raise ValueError("missing override model")
-
+def test_contract_type_env_override_failure_is_reported(monkeypatch):
     monkeypatch.setenv("LEXNLP_CONTRACT_TYPE_MODEL_TAG", "pipeline/contract-type/custom")
-    monkeypatch.setattr(
-        ProbabilityPredictor,
-        "get_default_pipeline",
-        classmethod(raise_override_load_error),
-    )
 
-    called = {"ensure": 0}
+    def missing(tag):
+        raise FileNotFoundError(tag)
 
-    def ensure_runtime(*, target_tag):
-        called["ensure"] += 1
-
-    monkeypatch.setattr(runtime_model, "ensure_runtime_contract_type_model", ensure_runtime)
-
-    with pytest.raises(ValueError, match="missing override model"):
+    monkeypatch.setattr("lexnlp.ml.predictor.get_path_from_catalog", missing)
+    with pytest.raises(FileNotFoundError, match="custom"):
         ProbabilityPredictorContractType.get_default_pipeline()
-    assert called["ensure"] == 0

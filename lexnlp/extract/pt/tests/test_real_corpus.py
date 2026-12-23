@@ -75,15 +75,15 @@ class TestLeiAcessoInformacao(TestCase):
         """
         Verify date extraction yields a sufficient number of annotations and that every extracted year falls in a realistic legislative range.
 
-        Materializes date annotations from the LAI corpus with `strict=False`, asserts more than 10 annotations are found, and asserts all annotation `date.year` values are within the inclusive range 1980 to ``datetime.date.today().year + 1`` (computed at runtime so the test does not bit-rot at year-end).
+        Materializes date annotations from the LAI corpus with `strict=False`, asserts more than 10 annotations are found, and asserts all annotation `date.year` values are within the inclusive range 1950 (Lei nº 1.079) to ``datetime.date.today().year + 1`` (computed at runtime so the test does not bit-rot at year-end).
         """
         dates = list(get_date_annotations(self.text, strict=False))
         self.assertGreater(len(dates), 10)
         years = [d.date.year for d in dates]
-        # LAI is from 2011 and cites laws back to the 80s/90s; cap the upper
+        # LAI is from 2011 and cites laws back to Lei nº 1.079, "de 10 de abril de 1950"; cap the upper
         # bound on the current calendar year so the test doesn't bit-rot.
         upper_year = datetime.date.today().year + 1
-        in_range = [y for y in years if 1980 <= y <= upper_year]
+        in_range = [y for y in years if 1950 <= y <= upper_year]
         # All extracted dates should be in the realistic legislative range.
         self.assertEqual(len(dates), len(in_range))
 
@@ -98,13 +98,14 @@ class TestLeiAcessoInformacao(TestCase):
 
     def test_article_references_present(self):
         """
-        Assert the test corpus contains numerous references to articles (e.g., "Art." or "Artigo").
-
-        Collects regulation annotations from the class-level `text` fixture and verifies there are more than 30 annotations whose `name` begins with "art." or "artigo" (case-insensitive).
+        The law refers to articles 28 times, each once and whole: headings ("Art. 5º ...") are not references.
         """
         regs = list(get_regulation_annotations(self.text))
-        art_refs = [r for r in regs if r.name.lower().startswith(("art.", "artigo"))]
-        self.assertGreater(len(art_refs), 30)
+        art_refs = [r.name for r in regs if re.search(r"\bart", r.name, re.IGNORECASE)]
+        self.assertGreaterEqual(len(art_refs), 25)
+        self.assertIn("inciso II do § 3º do art. 37", art_refs)
+        self.assertIn("§ 2º do art. 216 da Constituição Federal", art_refs)
+        self.assertIn("art. 17 da Lei n o 10.098, de 19 de dezembro de 2000", art_refs)
 
     def test_constitutional_references(self):
         """
@@ -149,12 +150,13 @@ class TestCodigoDefesaConsumidor(TestCase):
 
     def test_regulations_are_plentiful(self):
         """
-        Verify regulation extraction finds a large number of regulation annotations in the CDC corpus.
-
-        Asserts that calling `get_regulation_annotations` on the loaded text yields more than 100 regulation annotations.
+        The code cites legislation some seventy times. Headings and the code's own "deste código" do not count.
         """
         regs = list(get_regulation_annotations(self.text))
-        self.assertGreater(len(regs), 100)
+        self.assertGreater(len(regs), 60)
+        names = [r.name for r in regs]
+        self.assertIn("art. 13 da Lei n° 7.347, de 24 de julho de 1985", names)
+        self.assertEqual([], [name for name in names if re.fullmatch(r"(?i)lei n?[º°.]*", name)])
 
 
 class TestConstituicaoFederal(TestCase):

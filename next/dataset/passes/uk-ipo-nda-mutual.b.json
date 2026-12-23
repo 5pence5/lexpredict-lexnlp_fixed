@@ -1,0 +1,300 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "12|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "13|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "14|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "15#1|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "16|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "19|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "20|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "21|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "22|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "23|10."
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "at": "17|a)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "at": "18|b)",
+   "parent": "c5"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "First party",
+   "kind": "other",
+   "at": "5|[NAME OF INDIVIDUAL] >> [address of office on the Register of Companies]",
+   "note": "blank template with no party labels; either party is the Recipient, so duties are on both"
+  },
+  {
+   "id": "p2",
+   "name": "Second party",
+   "kind": "other",
+   "at": "9|[NAME OF INDIVIDUAL] >> [address of office on the Register of Companies]",
+   "note": "blank template with no party labels; either party is the Recipient, so duties are on both"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|Confidential Information",
+   "meaning": "12|information"
+  },
+  {
+   "id": "d2",
+   "term": "12|Purpose",
+   "meaning": "12|[insert details e.g. discussing >> joint venture]"
+  },
+  {
+   "id": "d3",
+   "term": "13|Recipient",
+   "meaning": "13|Each party to this Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "14|except the Purpose"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "14|without first obtaining the written agreement of the other party"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "15|except to its employees >> in clause 3 above and this clause 4"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "16|do not apply to >> disclosed to the Recipient by the other party"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "20|on request from the other party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "3|201[ ]",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "22|[insert number] years",
+   "unit": "year",
+   "role": "term"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "14|undertakes not to",
+   "action": "14|use the Confidential Information disclosed by the other party for any purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x4"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "15|undertakes to",
+   "action": "15|keep the Confidential Information disclosed by the other party secure",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "15|not to",
+   "action": "15|disclose it to any third party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "19|Nothing in this Agreement will prevent",
+   "action": "19|making any disclosure >> by any competent authority",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20#1|will",
+   "action": "20|return all copies and records >> to the Recipient",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "20|will not",
+   "action": "20|retain any copies or records of the Confidential Information disclosed by the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "21|right to",
+   "action": "21|copy the Confidential Information disclosed by the other party solely for the Purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "15|clause 3",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r2",
+   "at": "15|this clause 4",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r3",
+   "at": "16|clauses 3 and 4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "r4",
+   "at": "22|clauses 3 and 4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  }
+ ],
+ "consequences": [],
+ "end": "24|Signed",
+ "notes": "Written as 'the Recipient' and 'the other party'; each party can be either."
+}

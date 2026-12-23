@@ -37,13 +37,20 @@ __email__ = "support@contraxsuite.com"
 
 import string
 from collections.abc import Generator
-from decimal import Decimal, DecimalTuple, InvalidOperation
+from decimal import Decimal
 
 import nltk
 import regex as re
 from num2words import num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.numbers.fraction_symbols import (  # noqa: F401 (other modules import them from here)
+    fraction_smb_to_string,
+    fraction_smb_to_value,
+    fraction_symbols,
+)
+from lexnlp.extract.common.numbers.reader import read_numbers
+from lexnlp.extract.common.numbers.rounding import quantize_by_float_digit
 from lexnlp.utils.amount_delimiting import infer_delimiters
 from lexnlp.utils.nltk_models import pos_tag
 
@@ -114,31 +121,7 @@ CURRENCY_PREFIX_MAP = {
 }
 allowed_prev_units = list(CURRENCY_SYMBOL_MAP) + list(CURRENCY_PREFIX_MAP)
 
-fraction_smb_to_value = {
-    "½": 1.0 / 2,
-    "⅓": 1.0 / 3,
-    "⅔": 2.0 / 3,
-    "¼": 1.0 / 4,
-    "¾": 3.0 / 4,
-    "⅕": 1.0 / 5,
-    "⅖": 2.0 / 5,
-    "⅗": 3.0 / 5,
-    "⅘": 4.0 / 5,
-    "⅙": 1.0 / 6,
-    "⅚": 5.0 / 6,
-    "⅐": 1.0 / 7,
-    "⅛": 1.0 / 8,
-    "⅜": 3.0 / 8,
-    "⅝": 5.0 / 8,
-    "⅞": 7.0 / 8,
-    "⅑": 1.0 / 9,
-    "⅒": 1.0 / 10,
-}
-fraction_smb_to_string = {k: str(fraction_smb_to_value[k])[1:] for k in fraction_smb_to_value}
-
-fraction_symbols = "".join(fraction_smb_to_value)
 FRACTION_TAIL = rf"\s{{0,2}}[{fraction_symbols}]"
-FRACTION_SYMBOL_RE = re.compile(rf"(?P<whole>\d[\d,]*)?\s{{0,2}}(?P<symbol>[{fraction_symbols}])")
 
 _CARDINALS = "|".join(sorted((num2words(n) for n in SMALL_NUMBERS), key=len, reverse=True))
 _FRACTION_DENOMINATORS = "|".join(
@@ -166,7 +149,8 @@ _NUMBER_AND = (
 # The digits are atomic, so that "2.5xyz" is never cut down to "2" and dates such as "1/1/2010" stay whole.
 _DIGITS = rf"(?>(?:\.?\d+(?:[.,'/]\d+)*(?:\s+\d{{1,2}}/\d{{1,3}}(?![\d/]))?(?:{FRACTION_TAIL})?|[{fraction_symbols}]))"
 _DIGIT_MAGNITUDES = rf"(?:{'|'.join(big_numbers)})(?![^\W\d_])"
-_WORD_TAIL = rf"(?:[\s-]*(?:{_NUMBER_AND}[\s-]+)?(?:{_HALF}|{_DIGIT_FRACTION}|{_NUMBER_WORDS}))*"
+# No number has more words than this, and a cap keeps "one one one ..." from taking forever.
+_WORD_TAIL = rf"(?:[\s-]*(?:{_NUMBER_AND}[\s-]+)?(?:{_HALF}|{_DIGIT_FRACTION}|{_NUMBER_WORDS})){{0,30}}"
 
 # A number without any boundary checks and without capturing groups. Extractors that look for
 # "number + unit" embed this one, so that the unit can follow directly: "5km", "30-day".
@@ -174,12 +158,6 @@ NUM_CORE_PTN = (
     rf"(?:(?<!\w)(?<!\d[.,'/])(?<!\d\.\.){_DIGITS}(?:\s*{_DIGIT_MAGNITUDES})?{_WORD_TAIL}|"
     rf"(?<!\w)(?:{_HALF}|{_NUMBER_WORDS}){_WORD_TAIL})"
 )
-# The same number directly behind a currency, where no word boundary can be asked for: "USD5,000"
-NUM_CORE_PREFIXED_PTN = rf"(?:{_DIGITS}(?:\s*{_DIGIT_MAGNITUDES})?{_WORD_TAIL}|{NUM_CORE_PTN})"
-# A standalone number.
-NUM_PTN = rf"{NUM_CORE_PTN}(?!\w)"
-
-NUM_PTN_RE = re.compile(NUM_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
 NON_WRIT_RE = re.compile(r"[\d\.]+")
 ONLY_DIGITS_AND_DELIMITERS_RE = re.compile(r"[\d.,']+")
@@ -383,22 +361,12 @@ def text2num(
     return Decimal(n + prefix)
 
 
-def _expand_fraction_symbol(match: re.Match) -> str:
-    """Convert "4½" to "4.5" and a standalone "½" to "0.5"."""
-    whole = match.group("whole")
-    return f"{whole or '0'}{fraction_smb_to_string[match.group('symbol')]} "
-
-
 def get_np(text) -> Generator[str]:
     tokens: list[str] = nltk.word_tokenize(text)
     pos_tokens: nltk.tree.Tree = pos_tag(tokens)
     chunks: nltk.tree.Tree = chunker.parse(pos_tokens)
     for subtree in chunks.subtrees(filter=lambda t: t.label() == "NP"):
         yield " ".join(i[0] for i in subtree.leaves())
-
-
-# A longer fractional part comes from a division
-MAX_WRITTEN_DECIMALS = 10
 
 
 #: How much text around an amount is parsed to find its unit. The unit has to
@@ -420,32 +388,6 @@ def following_text(text: str, start: int) -> str:
 def preceding_text(text: str, end: int) -> str:
     """Return the text before ``end`` that can hold an amount's unit."""
     return text[max(0, end - _UNIT_CONTEXT_LENGTH) : end]
-
-
-def quantize_by_float_digit(amount: Decimal, float_digits: int) -> Decimal:
-    """
-    Round the result of a division, such as 1/3, to ``float_digits`` decimals. A number below one which was
-    written out is left as it is: a par value of $0.00001 must not become zero.
-    """
-    amount_as_tuple: DecimalTuple = amount.as_tuple()
-    exponent: int = amount_as_tuple.exponent
-    abs_exponent: int = abs(exponent)
-    try:
-        if abs_exponent == 0:
-            return amount.quantize(Decimal("0.0"))
-        if abs(amount) < 1 and float_digits < abs_exponent <= MAX_WRITTEN_DECIMALS:
-            return amount
-        if abs_exponent > float_digits:
-            if any(amount_as_tuple.digits[exponent:]):
-                return amount.quantize(Decimal(f"0.{'0' * float_digits}"))
-            return amount.quantize(Decimal("0.0"))
-        return amount
-    except InvalidOperation:
-        # TODO: fix this problem in a better way later
-        # raise InvalidOperation(
-        #     f'{amount=}, {float_digits=}, {getcontext().prec=}'
-        # ) from invalid_operation
-        return amount
 
 
 def get_amounts(
@@ -506,22 +448,16 @@ def get_amount_annotations(
     :param float_digits: round float to N digits, don't round if None
     :return: list of amounts
     """
-    for match in NUM_PTN_RE.finditer(text):  # type: re.Match
-        found_item = FRACTION_SYMBOL_RE.sub(_expand_fraction_symbol, match.group())
-
-        try:
-            amount: Decimal | None = text2num(found_item)
-        except (ArithmeticError, RuntimeError, ValueError):
-            continue
-        if amount is None:
-            continue
+    for number in read_numbers(text, "en"):
+        start, end, amount = number.start, number.end, number.value
+        found_item = text[start:end]
 
         if float_digits:
             amount: Decimal = quantize_by_float_digit(amount=amount, float_digits=float_digits)
 
         if extended_sources:
             unit = ""
-            next_text = following_text(text, match.end() + 1)  # skip the character which delimits the number
+            next_text = following_text(text, end + 1)  # skip the character which delimits the number
             if next_text:
                 for np in get_np(next_text):
                     if next_text.startswith(np):
@@ -530,15 +466,15 @@ def get_amount_annotations(
                 if unit:
                     found_item = " ".join([found_item.strip(), unit])
             if not unit:
-                prev_text = preceding_text(text, match.start())
+                prev_text = preceding_text(text, start)
                 prev_text_tags = nltk.word_tokenize(prev_text)
                 if prev_text_tags and prev_text_tags[-1].lower() in allowed_prev_units:
-                    sep = " " if text[match.span()[0] - 1] == " " else ""
+                    sep = " " if text[start - 1] == " " else ""
                     found_item = sep.join([prev_text_tags[-1], found_item.rstrip()])
 
-            yield AmountAnnotation(coords=match.span(), value=amount, text=found_item.strip())
+            yield AmountAnnotation(coords=(start, end), value=amount, text=found_item.strip())
         else:
-            yield AmountAnnotation(coords=match.span(), value=amount, text=match.group().strip())
+            yield AmountAnnotation(coords=(start, end), value=amount, text=found_item)
 
 
 def get_amount_annotation_list(

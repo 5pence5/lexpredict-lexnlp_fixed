@@ -1,0 +1,4386 @@
+[
+  {
+    "abbr": "AC",
+    "variants": [
+      "A.C."
+    ],
+    "name": "Law Reports, Appeal Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1891,
+    "end_year": null
+  },
+  {
+    "abbr": "Ch",
+    "variants": [
+      "Ch."
+    ],
+    "name": "Law Reports, Chancery Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1891,
+    "end_year": null
+  },
+  {
+    "abbr": "QB",
+    "variants": [
+      "Q.B."
+    ],
+    "name": "Law Reports, Queen's Bench Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1891,
+    "end_year": 2022
+  },
+  {
+    "abbr": "KB",
+    "variants": [
+      "K.B."
+    ],
+    "name": "Law Reports, King's Bench Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1901,
+    "end_year": null
+  },
+  {
+    "abbr": "P",
+    "variants": [
+      "P."
+    ],
+    "name": "Law Reports, Probate, Divorce and Admiralty Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1891,
+    "end_year": 1971
+  },
+  {
+    "abbr": "Fam",
+    "variants": [
+      "Fam."
+    ],
+    "name": "Law Reports, Family Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1972,
+    "end_year": null
+  },
+  {
+    "abbr": "WLR",
+    "variants": [
+      "W.L.R."
+    ],
+    "name": "Weekly Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1953,
+    "end_year": null
+  },
+  {
+    "abbr": "WLR (D)",
+    "variants": [
+      "W.L.R. (D.)",
+      "WLR(D)",
+      "W.L.R.(.D.)"
+    ],
+    "name": "Weekly Law Reports (Daily) case summaries",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Bus LR",
+    "variants": [
+      "Bus. L.R."
+    ],
+    "name": "Business Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 2007,
+    "end_year": null
+  },
+  {
+    "abbr": "PTSR",
+    "variants": [
+      "P.T.S.R."
+    ],
+    "name": "Public and Third Sector Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 2009,
+    "end_year": null
+  },
+  {
+    "abbr": "ICR",
+    "variants": [
+      "I.C.R."
+    ],
+    "name": "Industrial Cases Reports (Industrial Court Reports until 1974)",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1972,
+    "end_year": null
+  },
+  {
+    "abbr": "LR RP",
+    "variants": [
+      "L.R. R.P."
+    ],
+    "name": "Law Reports, Restrictive Practices Cases",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1957,
+    "end_year": 1972
+  },
+  {
+    "abbr": "App Cas",
+    "variants": [
+      "App. Cas."
+    ],
+    "name": "Law Reports, Appeal Cases (second series)",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1890
+  },
+  {
+    "abbr": "Ch D",
+    "variants": [
+      "Ch. D.",
+      "ChD",
+      "ChD."
+    ],
+    "name": "Law Reports, Chancery Division (second series)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1890
+  },
+  {
+    "abbr": "QBD",
+    "variants": [
+      "Q.B.D."
+    ],
+    "name": "Law Reports, Queen's Bench Division (second series)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1890
+  },
+  {
+    "abbr": "CPD",
+    "variants": [
+      "C.P.D."
+    ],
+    "name": "Law Reports, Common Pleas Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1880
+  },
+  {
+    "abbr": "Ex D",
+    "variants": [
+      "Ex. D.",
+      "Exch Div",
+      "Exch. Div."
+    ],
+    "name": "Law Reports, Exchequer Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1880
+  },
+  {
+    "abbr": "PD",
+    "variants": [
+      "P.D."
+    ],
+    "name": "Law Reports, Probate Division",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1890
+  },
+  {
+    "abbr": "LR HL",
+    "variants": [
+      "L.R. H.L."
+    ],
+    "name": "Law Reports, English and Irish Appeals (House of Lords)",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR Sc & Div",
+    "variants": [
+      "LR Sc&Div",
+      "L.R. Sc. & Div.",
+      "L.R. Sc.&Div.",
+      "LR HL Sc",
+      "L.R. H.L. Sc.",
+      "LR Sc",
+      "L.R. Sc."
+    ],
+    "name": "Law Reports, Scotch and Divorce Appeals (House of Lords)",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR PC",
+    "variants": [
+      "L.R. P.C."
+    ],
+    "name": "Law Reports, Privy Council Appeals",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR Ch App",
+    "variants": [
+      "L.R. Ch. App.",
+      "Ch App",
+      "Ch. App.",
+      "LR Ch",
+      "L.R. Ch."
+    ],
+    "name": "Law Reports, Chancery Appeal Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR Eq",
+    "variants": [
+      "L.R. Eq."
+    ],
+    "name": "Law Reports, Equity Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR QB",
+    "variants": [
+      "L.R. Q.B."
+    ],
+    "name": "Law Reports, Queen's Bench Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR CP",
+    "variants": [
+      "L.R. C.P."
+    ],
+    "name": "Law Reports, Common Pleas Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR Ex",
+    "variants": [
+      "L.R. Ex.",
+      "LR Exch",
+      "L.R. Exch."
+    ],
+    "name": "Law Reports, Exchequer Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR P & D",
+    "variants": [
+      "LR P&D",
+      "L.R. P. & D.",
+      "L.R. P.&D."
+    ],
+    "name": "Law Reports, Probate and Divorce Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR A & E",
+    "variants": [
+      "LR A&E",
+      "L.R. A. & E.",
+      "L.R. A.&E.",
+      "LR Adm & Ecc",
+      "LR Adm&Ecc",
+      "L.R. Adm. & Ecc.",
+      "L.R. Adm.&Ecc."
+    ],
+    "name": "Law Reports, Admiralty and Ecclesiastical Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR CCR",
+    "variants": [
+      "L.R. C.C.R."
+    ],
+    "name": "Law Reports, Crown Cases Reserved",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1875
+  },
+  {
+    "abbr": "LR Ind App",
+    "variants": [
+      "L.R. Ind. App.",
+      "LR IA",
+      "L.R. I.A."
+    ],
+    "name": "Law Reports, Indian Appeals",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1872,
+    "end_year": 1950
+  },
+  {
+    "abbr": "All ER",
+    "variants": [
+      "All E.R."
+    ],
+    "name": "All England Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1936,
+    "end_year": null
+  },
+  {
+    "abbr": "All ER (Comm)",
+    "variants": [
+      "All E.R. (Comm.)"
+    ],
+    "name": "All England Law Reports (Commercial Cases)",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": null
+  },
+  {
+    "abbr": "All ER (EC)",
+    "variants": [
+      "All E.R. (E.C.)"
+    ],
+    "name": "All England Law Reports (European Cases)",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1995,
+    "end_year": 2015
+  },
+  {
+    "abbr": "All ER (D)",
+    "variants": [
+      "All E.R. (D.)"
+    ],
+    "name": "All England Reporter digests",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "All ER Rep",
+    "variants": [
+      "All E.R. Rep.",
+      "All ER Rep Ext",
+      "All E.R. Rep. Ext."
+    ],
+    "name": "All England Law Reports Reprint",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1558,
+    "end_year": 1935
+  },
+  {
+    "abbr": "ER",
+    "variants": [
+      "E.R.",
+      "Eng Rep",
+      "Eng. Rep."
+    ],
+    "name": "English Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1220,
+    "end_year": 1873
+  },
+  {
+    "abbr": "RR",
+    "variants": [
+      "R.R."
+    ],
+    "name": "Revised Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1785,
+    "end_year": 1866
+  },
+  {
+    "abbr": "TLR",
+    "variants": [
+      "T.L.R."
+    ],
+    "name": "Times Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1884,
+    "end_year": 1952
+  },
+  {
+    "abbr": "LT",
+    "variants": [
+      "L.T.",
+      "LTR",
+      "L.T.R."
+    ],
+    "name": "Law Times Reports, New Series",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1947
+  },
+  {
+    "abbr": "LTOS",
+    "variants": [
+      "L.T.O.S.",
+      "LT (OS)",
+      "L.T. (O.S.)",
+      "LT OS",
+      "L.T. O.S."
+    ],
+    "name": "Law Times Reports, Old Series",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1843,
+    "end_year": 1860
+  },
+  {
+    "abbr": "LJ KB",
+    "variants": [
+      "L.J. K.B.",
+      "LJKB",
+      "L.J.K.B."
+    ],
+    "name": "Law Journal Reports, King's Bench",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1901,
+    "end_year": 1949
+  },
+  {
+    "abbr": "LJ QB",
+    "variants": [
+      "L.J. Q.B.",
+      "LJQB",
+      "L.J.Q.B."
+    ],
+    "name": "Law Journal Reports, Queen's Bench",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1831,
+    "end_year": 1901
+  },
+  {
+    "abbr": "LJ Ch",
+    "variants": [
+      "L.J. Ch.",
+      "LJCh",
+      "LJCh."
+    ],
+    "name": "Law Journal Reports, Chancery",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1946
+  },
+  {
+    "abbr": "LJ CP",
+    "variants": [
+      "L.J. C.P.",
+      "LJCP",
+      "L.J.C.P."
+    ],
+    "name": "Law Journal Reports, Common Pleas",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1880
+  },
+  {
+    "abbr": "LJ Ex",
+    "variants": [
+      "L.J. Ex.",
+      "LJEx",
+      "LJEx."
+    ],
+    "name": "Law Journal Reports, Exchequer",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1831,
+    "end_year": 1880
+  },
+  {
+    "abbr": "LJ P",
+    "variants": [
+      "L.J. P.",
+      "LJP",
+      "L.J.P."
+    ],
+    "name": "Law Journal Reports, Probate, Divorce and Admiralty",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 1946
+  },
+  {
+    "abbr": "LJ PC",
+    "variants": [
+      "L.J. P.C.",
+      "LJPC",
+      "L.J.P.C."
+    ],
+    "name": "Law Journal Reports, Privy Council",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1946
+  },
+  {
+    "abbr": "LJ MC",
+    "variants": [
+      "L.J. M.C.",
+      "LJMC",
+      "L.J.M.C."
+    ],
+    "name": "Law Journal Reports, Magistrates' Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1826,
+    "end_year": 1896
+  },
+  {
+    "abbr": "LJ Bcy",
+    "variants": [
+      "L.J. Bcy.",
+      "LJBcy",
+      "LJBcy."
+    ],
+    "name": "Law Journal Reports, Bankruptcy",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1832,
+    "end_year": 1880
+  },
+  {
+    "abbr": "LJR",
+    "variants": [
+      "L.J.R."
+    ],
+    "name": "Law Journal Reports, consolidated series",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1947,
+    "end_year": 1949
+  },
+  {
+    "abbr": "Jur",
+    "variants": [
+      "Jur."
+    ],
+    "name": "Jurist Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1837,
+    "end_year": 1854
+  },
+  {
+    "abbr": "Jur NS",
+    "variants": [
+      "Jur. N.S.",
+      "Jur (NS)",
+      "Jur. (N.S.)"
+    ],
+    "name": "Jurist Reports, New Series",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1855,
+    "end_year": 1867
+  },
+  {
+    "abbr": "WR",
+    "variants": [
+      "W.R."
+    ],
+    "name": "Weekly Reporter",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1852,
+    "end_year": 1906
+  },
+  {
+    "abbr": "JP",
+    "variants": [
+      "J.P.",
+      "JPR",
+      "J.P.R."
+    ],
+    "name": "Justice of the Peace Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1837,
+    "end_year": 2018
+  },
+  {
+    "abbr": "SJ",
+    "variants": [
+      "S.J.",
+      "Sol Jo",
+      "Sol. Jo.",
+      "Sol J",
+      "Sol. J."
+    ],
+    "name": "Solicitors' Journal",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1857,
+    "end_year": null
+  },
+  {
+    "abbr": "EG",
+    "variants": [
+      "E.G."
+    ],
+    "name": "Estates Gazette",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [
+      "CS"
+    ],
+    "start_year": 1858,
+    "end_year": null
+  },
+  {
+    "abbr": "CLY",
+    "variants": [
+      "C.L.Y."
+    ],
+    "name": "Current Law Year Book",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1947,
+    "end_year": null
+  },
+  {
+    "abbr": "NLJR",
+    "variants": [
+      "N.L.J.R."
+    ],
+    "name": "New Law Journal Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Lloyd's Rep",
+    "variants": [
+      "Lloyd's Rep.",
+      "Lloyds Rep",
+      "Lloyds Rep.",
+      "Lloyd’s Rep",
+      "Lloyd’s Rep."
+    ],
+    "name": "Lloyd's Law Reports (Lloyd's List Law Reports until 1967)",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1951,
+    "end_year": null
+  },
+  {
+    "abbr": "Ll L Rep",
+    "variants": [
+      "Ll. L. Rep.",
+      "LlL Rep",
+      "LlL. Rep.",
+      "Ll L R",
+      "Ll. L. R.",
+      "LlLR",
+      "LlLR.",
+      "Ll LR",
+      "Ll. L.R."
+    ],
+    "name": "Lloyd's List Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1919,
+    "end_year": 1950
+  },
+  {
+    "abbr": "Lloyd's Rep Bank",
+    "variants": [
+      "Lloyd's Rep. Bank.",
+      "Lloyds Rep Bank",
+      "Lloyds Rep. Bank.",
+      "Lloyd’s Rep Bank",
+      "Lloyd’s Rep. Bank."
+    ],
+    "name": "Lloyd's Law Reports: Banking",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": 2003
+  },
+  {
+    "abbr": "Lloyd's Rep FC",
+    "variants": [
+      "Lloyd's Rep. F.C.",
+      "Lloyds Rep FC",
+      "Lloyds Rep. F.C.",
+      "Lloyd’s Rep FC",
+      "Lloyd’s Rep. F.C."
+    ],
+    "name": "Lloyd's Law Reports: Financial Crime",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2008,
+    "end_year": null
+  },
+  {
+    "abbr": "Lloyd's Rep IR",
+    "variants": [
+      "Lloyd's Rep. I.R.",
+      "Lloyds Rep IR",
+      "Lloyds Rep. I.R.",
+      "Lloyd’s Rep IR",
+      "Lloyd’s Rep. I.R."
+    ],
+    "name": "Lloyd's Law Reports: Insurance and Reinsurance",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": null
+  },
+  {
+    "abbr": "Lloyd's Rep Med",
+    "variants": [
+      "Lloyd's Rep. Med.",
+      "Lloyds Rep Med",
+      "Lloyds Rep. Med.",
+      "Lloyd’s Rep Med",
+      "Lloyd’s Rep. Med."
+    ],
+    "name": "Lloyd's Law Reports: Medical",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": 2006
+  },
+  {
+    "abbr": "Lloyd's Rep PN",
+    "variants": [
+      "Lloyd's Rep. P.N.",
+      "Lloyds Rep PN",
+      "Lloyds Rep. P.N.",
+      "Lloyd’s Rep PN",
+      "Lloyd’s Rep. P.N."
+    ],
+    "name": "Lloyd's Law Reports: Professional Negligence",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": 2003
+  },
+  {
+    "abbr": "LRLR",
+    "variants": [
+      "L.R.L.R."
+    ],
+    "name": "Lloyd's Reinsurance Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1995,
+    "end_year": 1997
+  },
+  {
+    "abbr": "Com Cas",
+    "variants": [
+      "Com. Cas."
+    ],
+    "name": "Commercial Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1895,
+    "end_year": 1941
+  },
+  {
+    "abbr": "CLC",
+    "variants": [
+      "C.L.C."
+    ],
+    "name": "Commercial Law Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1994,
+    "end_year": null
+  },
+  {
+    "abbr": "BCLC",
+    "variants": [
+      "B.C.L.C."
+    ],
+    "name": "Butterworths Company Law Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1983,
+    "end_year": null
+  },
+  {
+    "abbr": "BCC",
+    "variants": [
+      "B.C.C."
+    ],
+    "name": "British Company Cases (British Company Law Cases)",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1983,
+    "end_year": null
+  },
+  {
+    "abbr": "BPIR",
+    "variants": [
+      "B.P.I.R."
+    ],
+    "name": "Bankruptcy and Personal Insolvency Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "Morr",
+    "variants": [
+      "Morr."
+    ],
+    "name": "Morrell's Bankruptcy Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1884,
+    "end_year": 1893
+  },
+  {
+    "abbr": "Mans",
+    "variants": [
+      "Mans."
+    ],
+    "name": "Manson's Bankruptcy and Company Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1894,
+    "end_year": 1914
+  },
+  {
+    "abbr": "Asp MLC",
+    "variants": [
+      "Asp. M.L.C.",
+      "Asp Mar Law Cas",
+      "Asp. Mar. Law Cas."
+    ],
+    "name": "Aspinall's Maritime Law Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1870,
+    "end_year": 1940
+  },
+  {
+    "abbr": "CompAR",
+    "variants": [
+      "CompAR.",
+      "Comp AR",
+      "Comp. A.R."
+    ],
+    "name": "Competition Appeal Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "UKCLR",
+    "variants": [
+      "U.K.C.L.R."
+    ],
+    "name": "UK Competition Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "ECC",
+    "variants": [
+      "E.C.C."
+    ],
+    "name": "European Commercial Cases",
+    "jurisdiction": "eu",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1978,
+    "end_year": null
+  },
+  {
+    "abbr": "CTLC",
+    "variants": [
+      "C.T.L.C."
+    ],
+    "name": "Consumer and Trading Law Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Tr LR",
+    "variants": [
+      "Tr. L.R.",
+      "TrLR",
+      "TrLR."
+    ],
+    "name": "Trading Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "CCLR",
+    "variants": [
+      "C.C.L.R."
+    ],
+    "name": "Consumer Credit Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "RPC",
+    "variants": [
+      "R.P.C."
+    ],
+    "name": "Reports of Patent, Design and Trade Mark Cases",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1884,
+    "end_year": null
+  },
+  {
+    "abbr": "FSR",
+    "variants": [
+      "F.S.R."
+    ],
+    "name": "Fleet Street Reports (Fleet Street Patent Law Reports before 1978)",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1963,
+    "end_year": null
+  },
+  {
+    "abbr": "EMLR",
+    "variants": [
+      "E.M.L.R."
+    ],
+    "name": "Entertainment and Media Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1993,
+    "end_year": null
+  },
+  {
+    "abbr": "ETMR",
+    "variants": [
+      "E.T.M.R."
+    ],
+    "name": "European Trade Mark Reports",
+    "jurisdiction": "eu",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "ECDR",
+    "variants": [
+      "E.C.D.R."
+    ],
+    "name": "European Copyright and Design Reports",
+    "jurisdiction": "eu",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": null
+  },
+  {
+    "abbr": "EPOR",
+    "variants": [
+      "E.P.O.R."
+    ],
+    "name": "European Patent Office Reports",
+    "jurisdiction": "int",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "ITCLR",
+    "variants": [
+      "I.T.C.L.R."
+    ],
+    "name": "IT and Communications Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Info TLR",
+    "variants": [
+      "Info. T.L.R."
+    ],
+    "name": "Information Technology Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1997,
+    "end_year": null
+  },
+  {
+    "abbr": "Masons CLR",
+    "variants": [
+      "Masons C.L.R."
+    ],
+    "name": "Masons Computer Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "WPC",
+    "variants": [
+      "W.P.C.",
+      "Web Pat Cas",
+      "Web. Pat. Cas."
+    ],
+    "name": "Webster's Patent Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1601,
+    "end_year": 1855
+  },
+  {
+    "abbr": "IRLR",
+    "variants": [
+      "I.R.L.R."
+    ],
+    "name": "Industrial Relations Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1972,
+    "end_year": null
+  },
+  {
+    "abbr": "ITR",
+    "variants": [
+      "I.T.R."
+    ],
+    "name": "Industrial Tribunal Reports",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1966,
+    "end_year": 1978
+  },
+  {
+    "abbr": "KIR",
+    "variants": [
+      "K.I.R."
+    ],
+    "name": "Knight's Industrial Reports",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1966,
+    "end_year": 1975
+  },
+  {
+    "abbr": "Pens LR",
+    "variants": [
+      "Pens. L.R.",
+      "PLR",
+      "P.L.R."
+    ],
+    "name": "Pensions Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1989,
+    "end_year": null
+  },
+  {
+    "abbr": "OPLR",
+    "variants": [
+      "O.P.L.R."
+    ],
+    "name": "Occupational Pensions Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1992,
+    "end_year": 2006
+  },
+  {
+    "abbr": "BWCC",
+    "variants": [
+      "B.W.C.C."
+    ],
+    "name": "Butterworths Workmen's Compensation Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1908,
+    "end_year": 1949
+  },
+  {
+    "abbr": "P & CR",
+    "variants": [
+      "P&CR",
+      "P. & C.R.",
+      "P.&C.R."
+    ],
+    "name": "Property, Planning and Compensation Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [
+      "DG"
+    ],
+    "start_year": 1949,
+    "end_year": null
+  },
+  {
+    "abbr": "EGLR",
+    "variants": [
+      "E.G.L.R."
+    ],
+    "name": "Estates Gazette Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1975,
+    "end_year": null
+  },
+  {
+    "abbr": "EGCS",
+    "variants": [
+      "E.G.C.S."
+    ],
+    "name": "Estates Gazette Case Summaries",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1988,
+    "end_year": null
+  },
+  {
+    "abbr": "EGD",
+    "variants": [
+      "E.G.D."
+    ],
+    "name": "Estates Gazette Digest of Land and Property Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1902,
+    "end_year": 1984
+  },
+  {
+    "abbr": "HLR",
+    "variants": [
+      "H.L.R."
+    ],
+    "name": "Housing Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1981,
+    "end_year": null
+  },
+  {
+    "abbr": "L & TR",
+    "variants": [
+      "L&TR",
+      "L. & T.R.",
+      "L.&T.R."
+    ],
+    "name": "Landlord and Tenant Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": null
+  },
+  {
+    "abbr": "NPC",
+    "variants": [
+      "N.P.C."
+    ],
+    "name": "New Property Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1986,
+    "end_year": 2011
+  },
+  {
+    "abbr": "PLR",
+    "variants": [
+      "P.L.R."
+    ],
+    "name": "Planning Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1988,
+    "end_year": null
+  },
+  {
+    "abbr": "PLCR",
+    "variants": [
+      "P.L.C.R."
+    ],
+    "name": "Planning Law Case Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": 2002
+  },
+  {
+    "abbr": "JPL",
+    "variants": [
+      "J.P.L."
+    ],
+    "name": "Journal of Planning and Environment Law",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1948,
+    "end_year": null
+  },
+  {
+    "abbr": "Env LR",
+    "variants": [
+      "Env. L.R."
+    ],
+    "name": "Environmental Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [
+      "D"
+    ],
+    "start_year": 1992,
+    "end_year": null
+  },
+  {
+    "abbr": "RA",
+    "variants": [
+      "R.A."
+    ],
+    "name": "Rating Appeals",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1962,
+    "end_year": null
+  },
+  {
+    "abbr": "RVR",
+    "variants": [
+      "R.V.R."
+    ],
+    "name": "Rating and Valuation Reporter",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1961,
+    "end_year": null
+  },
+  {
+    "abbr": "RRC",
+    "variants": [
+      "R.R.C."
+    ],
+    "name": "Ryde's Rating Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1956,
+    "end_year": 1979
+  },
+  {
+    "abbr": "DRA",
+    "variants": [
+      "D.R.A."
+    ],
+    "name": "De-rating and Rating Appeals",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1930,
+    "end_year": 1961
+  },
+  {
+    "abbr": "BLR",
+    "variants": [
+      "B.L.R."
+    ],
+    "name": "Building Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1976,
+    "end_year": null
+  },
+  {
+    "abbr": "Con LR",
+    "variants": [
+      "Con. L.R.",
+      "ConLR",
+      "ConLR."
+    ],
+    "name": "Construction Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1985,
+    "end_year": null
+  },
+  {
+    "abbr": "TCLR",
+    "variants": [
+      "T.C.L.R."
+    ],
+    "name": "Technology and Construction Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": 2003
+  },
+  {
+    "abbr": "CILL",
+    "variants": [
+      "C.I.L.L."
+    ],
+    "name": "Construction Industry Law Letter",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1983,
+    "end_year": null
+  },
+  {
+    "abbr": "Const LJ",
+    "variants": [
+      "Const. L.J."
+    ],
+    "name": "Construction Law Journal reports",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1984,
+    "end_year": null
+  },
+  {
+    "abbr": "Arb LR",
+    "variants": [
+      "Arb. L.R."
+    ],
+    "name": "Arbitration Law Reports and Review",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2001,
+    "end_year": null
+  },
+  {
+    "abbr": "LGR",
+    "variants": [
+      "L.G.R."
+    ],
+    "name": "Local Government Reports (Knight's, later Butterworths)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1902,
+    "end_year": null
+  },
+  {
+    "abbr": "BLGR",
+    "variants": [
+      "B.L.G.R."
+    ],
+    "name": "Butterworths Local Government Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": 2015
+  },
+  {
+    "abbr": "ELR",
+    "variants": [
+      "E.L.R."
+    ],
+    "name": "Education Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1994,
+    "end_year": null
+  },
+  {
+    "abbr": "CCLR",
+    "variants": [
+      "C.C.L.R.",
+      "CCL Rep",
+      "C.C.L. Rep."
+    ],
+    "name": "Community Care Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1997,
+    "end_year": null
+  },
+  {
+    "abbr": "LLR",
+    "variants": [
+      "L.L.R."
+    ],
+    "name": "Licensing Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2001,
+    "end_year": null
+  },
+  {
+    "abbr": "TC",
+    "variants": [
+      "T.C.",
+      "Tax Cas",
+      "Tax. Cas."
+    ],
+    "name": "Reports of Tax Cases",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1875,
+    "end_year": 2014
+  },
+  {
+    "abbr": "STC",
+    "variants": [
+      "S.T.C."
+    ],
+    "name": "Simon's Tax Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1973,
+    "end_year": null
+  },
+  {
+    "abbr": "STC (SCD)",
+    "variants": [
+      "S.T.C. (S.C.D.)"
+    ],
+    "name": "Simon's Tax Cases, Special Commissioners' Decisions",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1995,
+    "end_year": 2009
+  },
+  {
+    "abbr": "SFTD",
+    "variants": [
+      "S.F.T.D."
+    ],
+    "name": "Simon's First-tier Tax Decisions",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2009,
+    "end_year": null
+  },
+  {
+    "abbr": "BTC",
+    "variants": [
+      "B.T.C."
+    ],
+    "name": "British Tax Cases",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1982,
+    "end_year": null
+  },
+  {
+    "abbr": "TR",
+    "variants": [
+      "T.R."
+    ],
+    "name": "Taxation Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1939,
+    "end_year": 1981
+  },
+  {
+    "abbr": "ATC",
+    "variants": [
+      "A.T.C."
+    ],
+    "name": "Annotated Tax Cases",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1922,
+    "end_year": 1975
+  },
+  {
+    "abbr": "ITLR",
+    "variants": [
+      "I.T.L.R."
+    ],
+    "name": "International Tax Law Reports",
+    "jurisdiction": "int",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": null
+  },
+  {
+    "abbr": "ITELR",
+    "variants": [
+      "I.T.E.L.R."
+    ],
+    "name": "International Trust and Estate Law Reports",
+    "jurisdiction": "int",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1998,
+    "end_year": null
+  },
+  {
+    "abbr": "VATTR",
+    "variants": [
+      "V.A.T.T.R."
+    ],
+    "name": "Value Added Tax Tribunal Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1973,
+    "end_year": 1994
+  },
+  {
+    "abbr": "V & DR",
+    "variants": [
+      "V&DR",
+      "V. & D.R.",
+      "V.&D.R."
+    ],
+    "name": "Value Added Tax and Duties Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1995,
+    "end_year": 2009
+  },
+  {
+    "abbr": "WTLR",
+    "variants": [
+      "W.T.L.R."
+    ],
+    "name": "Wills and Trusts Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2000,
+    "end_year": null
+  },
+  {
+    "abbr": "FLR",
+    "variants": [
+      "F.L.R."
+    ],
+    "name": "Family Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1980,
+    "end_year": null
+  },
+  {
+    "abbr": "FCR",
+    "variants": [
+      "F.C.R."
+    ],
+    "name": "Family Court Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1987,
+    "end_year": null
+  },
+  {
+    "abbr": "COPLR",
+    "variants": [
+      "C.O.P.L.R."
+    ],
+    "name": "Court of Protection Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [
+      "Con Vol"
+    ],
+    "start_year": 2008,
+    "end_year": 2023
+  },
+  {
+    "abbr": "MHLR",
+    "variants": [
+      "M.H.L.R."
+    ],
+    "name": "Mental Health Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Cr App R",
+    "variants": [
+      "Cr. App. R."
+    ],
+    "name": "Criminal Appeal Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1908,
+    "end_year": null
+  },
+  {
+    "abbr": "Cr App R (S)",
+    "variants": [
+      "Cr. App. R. (S.)",
+      "Cr App Rep (S)",
+      "Cr. App. Rep. (S.)",
+      "Cr App R(S)",
+      "Cr. App. R.(.S.)"
+    ],
+    "name": "Criminal Appeal Reports (Sentencing)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1979,
+    "end_year": null
+  },
+  {
+    "abbr": "Crim LR",
+    "variants": [
+      "Crim. L.R."
+    ],
+    "name": "Criminal Law Review",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1954,
+    "end_year": null
+  },
+  {
+    "abbr": "Cox CC",
+    "variants": [
+      "Cox. C.C."
+    ],
+    "name": "Cox's Criminal Cases",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1843,
+    "end_year": 1941
+  },
+  {
+    "abbr": "RTR",
+    "variants": [
+      "R.T.R."
+    ],
+    "name": "Road Traffic Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1970,
+    "end_year": null
+  },
+  {
+    "abbr": "PIQR",
+    "variants": [
+      "P.I.Q.R."
+    ],
+    "name": "Personal Injuries and Quantum Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1992,
+    "end_year": null
+  },
+  {
+    "abbr": "PNLR",
+    "variants": [
+      "P.N.L.R."
+    ],
+    "name": "Professional Negligence and Liability Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "Med LR",
+    "variants": [
+      "Med. L.R."
+    ],
+    "name": "Medical Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1989,
+    "end_year": null
+  },
+  {
+    "abbr": "BMLR",
+    "variants": [
+      "B.M.L.R."
+    ],
+    "name": "Butterworths Medico-Legal Reports",
+    "jurisdiction": "gb",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1985,
+    "end_year": null
+  },
+  {
+    "abbr": "Inquest LR",
+    "variants": [
+      "Inquest. L.R."
+    ],
+    "name": "Inquest Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": null,
+    "end_year": null
+  },
+  {
+    "abbr": "Costs LR",
+    "variants": [
+      "Costs L.R."
+    ],
+    "name": "Costs Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [
+      "Core",
+      "Online"
+    ],
+    "start_year": 1997,
+    "end_year": null
+  },
+  {
+    "abbr": "CP Rep",
+    "variants": [
+      "C.P. Rep."
+    ],
+    "name": "Civil Procedure Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1999,
+    "end_year": null
+  },
+  {
+    "abbr": "COD",
+    "variants": [
+      "C.O.D."
+    ],
+    "name": "Crown Office Digest",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1988,
+    "end_year": 2000
+  },
+  {
+    "abbr": "ACD",
+    "variants": [
+      "A.C.D."
+    ],
+    "name": "Administrative Court Digest",
+    "jurisdiction": "gb-eaw",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2001,
+    "end_year": null
+  },
+  {
+    "abbr": "Admin LR",
+    "variants": [
+      "Admin. L.R."
+    ],
+    "name": "Administrative Law Reports",
+    "jurisdiction": "gb-eaw",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1989,
+    "end_year": null
+  },
+  {
+    "abbr": "Imm AR",
+    "variants": [
+      "Imm. A.R."
+    ],
+    "name": "Immigration Appeal Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1970,
+    "end_year": null
+  },
+  {
+    "abbr": "INLR",
+    "variants": [
+      "I.N.L.R."
+    ],
+    "name": "Immigration and Nationality Law Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1997,
+    "end_year": 2023
+  },
+  {
+    "abbr": "EHRR",
+    "variants": [
+      "E.H.R.R."
+    ],
+    "name": "European Human Rights Reports",
+    "jurisdiction": "int",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [
+      "SE",
+      "CD"
+    ],
+    "start_year": 1979,
+    "end_year": null
+  },
+  {
+    "abbr": "BHRC",
+    "variants": [
+      "B.H.R.C."
+    ],
+    "name": "Butterworths Human Rights Cases",
+    "jurisdiction": "int",
+    "year_style": "either",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "HRLR",
+    "variants": [
+      "H.R.L.R."
+    ],
+    "name": "Human Rights Law Reports: UK Cases",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2000,
+    "end_year": null
+  },
+  {
+    "abbr": "UKHRR",
+    "variants": [
+      "U.K.H.R.R."
+    ],
+    "name": "United Kingdom Human Rights Reports",
+    "jurisdiction": "gb",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2000,
+    "end_year": null
+  },
+  {
+    "abbr": "CMLR",
+    "variants": [
+      "C.M.L.R."
+    ],
+    "name": "Common Market Law Reports",
+    "jurisdiction": "eu",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [
+      "AR"
+    ],
+    "start_year": 1962,
+    "end_year": null
+  },
+  {
+    "abbr": "ECR",
+    "variants": [
+      "E.C.R."
+    ],
+    "name": "European Court Reports",
+    "jurisdiction": "eu",
+    "year_style": "square",
+    "volume": "never",
+    "series_suffixes": [
+      "SC"
+    ],
+    "start_year": 1954,
+    "end_year": 2011
+  },
+  {
+    "abbr": "SC",
+    "variants": [
+      "S.C."
+    ],
+    "name": "Session Cases",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [
+      "HL",
+      "PC",
+      "UKSC",
+      "J"
+    ],
+    "start_year": 1907,
+    "end_year": null
+  },
+  {
+    "abbr": "JC",
+    "variants": [
+      "J.C."
+    ],
+    "name": "Justiciary Cases",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1917,
+    "end_year": null
+  },
+  {
+    "abbr": "SLT",
+    "variants": [
+      "S.L.T."
+    ],
+    "name": "Scots Law Times",
+    "jurisdiction": "gb-sct",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [
+      "Sh Ct",
+      "Notes",
+      "News",
+      "Land Ct",
+      "Lands Tr",
+      "Land Tr",
+      "Lyon Ct",
+      "Lyon",
+      "Sh App Ct"
+    ],
+    "start_year": 1893,
+    "end_year": null
+  },
+  {
+    "abbr": "SCLR",
+    "variants": [
+      "S.C.L.R."
+    ],
+    "name": "Scottish Civil Law Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [
+      "Notes",
+      "Sh Ct"
+    ],
+    "start_year": 1987,
+    "end_year": null
+  },
+  {
+    "abbr": "SCCR",
+    "variants": [
+      "S.C.C.R."
+    ],
+    "name": "Scottish Criminal Case Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [
+      "Supp"
+    ],
+    "start_year": 1981,
+    "end_year": null
+  },
+  {
+    "abbr": "SCL",
+    "variants": [
+      "S.C.L."
+    ],
+    "name": "Scottish Criminal Law",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 2008,
+    "end_year": null
+  },
+  {
+    "abbr": "GWD",
+    "variants": [
+      "G.W.D."
+    ],
+    "name": "Green's Weekly Digest",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1986,
+    "end_year": null
+  },
+  {
+    "abbr": "Rep LR",
+    "variants": [
+      "Rep. L.R."
+    ],
+    "name": "Green's Reparation Law Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [
+      "Quantum"
+    ],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "Fam LR",
+    "variants": [
+      "Fam. L.R."
+    ],
+    "name": "Green's Family Law Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1997,
+    "end_year": null
+  },
+  {
+    "abbr": "Hous LR",
+    "variants": [
+      "Hous. L.R."
+    ],
+    "name": "Green's Housing Law Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "none",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1996,
+    "end_year": null
+  },
+  {
+    "abbr": "SLCR",
+    "variants": [
+      "S.L.C.R."
+    ],
+    "name": "Scottish Land Court Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "either",
+    "volume": "optional",
+    "series_suffixes": [
+      "App"
+    ],
+    "start_year": 1913,
+    "end_year": null
+  },
+  {
+    "abbr": "SLR",
+    "variants": [
+      "S.L.R.",
+      "Sc LR",
+      "Sc. L.R."
+    ],
+    "name": "Scottish Law Reporter",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1865,
+    "end_year": 1924
+  },
+  {
+    "abbr": "Sh Ct Rep",
+    "variants": [
+      "Sh. Ct. Rep."
+    ],
+    "name": "Sheriff Court Reports (Scottish Law Review)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1885,
+    "end_year": 1963
+  },
+  {
+    "abbr": "S",
+    "variants": [
+      "S."
+    ],
+    "name": "Session Cases, first series (Shaw)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1821,
+    "end_year": 1838
+  },
+  {
+    "abbr": "D",
+    "variants": [
+      "D."
+    ],
+    "name": "Session Cases, second series (Dunlop)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1838,
+    "end_year": 1862
+  },
+  {
+    "abbr": "M",
+    "variants": [
+      "M.",
+      "Macph",
+      "Macph."
+    ],
+    "name": "Session Cases, third series (Macpherson)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [
+      "HL"
+    ],
+    "start_year": 1862,
+    "end_year": 1873
+  },
+  {
+    "abbr": "R",
+    "variants": [
+      "R."
+    ],
+    "name": "Session Cases, fourth series (Rettie)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [
+      "HL",
+      "J"
+    ],
+    "start_year": 1873,
+    "end_year": 1898
+  },
+  {
+    "abbr": "F",
+    "variants": [
+      "F."
+    ],
+    "name": "Session Cases, fifth series (Fraser)",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [
+      "HL",
+      "J"
+    ],
+    "start_year": 1898,
+    "end_year": 1906
+  },
+  {
+    "abbr": "Mor",
+    "variants": [
+      "Mor.",
+      "M Dict",
+      "M. Dict."
+    ],
+    "name": "Morison's Dictionary of Decisions",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1540,
+    "end_year": 1808
+  },
+  {
+    "abbr": "Macq",
+    "variants": [
+      "Macq."
+    ],
+    "name": "Macqueen's Scotch Appeal Cases",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1851,
+    "end_year": 1865
+  },
+  {
+    "abbr": "Irv",
+    "variants": [
+      "Irv."
+    ],
+    "name": "Irvine's Justiciary Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1851,
+    "end_year": 1868
+  },
+  {
+    "abbr": "Coup",
+    "variants": [
+      "Coup."
+    ],
+    "name": "Couper's Justiciary Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1868,
+    "end_year": 1885
+  },
+  {
+    "abbr": "White",
+    "variants": [],
+    "name": "White's Justiciary Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1885,
+    "end_year": 1893
+  },
+  {
+    "abbr": "Adam",
+    "variants": [],
+    "name": "Adam's Justiciary Reports",
+    "jurisdiction": "gb-sct",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1893,
+    "end_year": 1916
+  },
+  {
+    "abbr": "NI",
+    "variants": [
+      "N.I."
+    ],
+    "name": "Northern Ireland Law Reports",
+    "jurisdiction": "gb-nir",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1925,
+    "end_year": null
+  },
+  {
+    "abbr": "NIJB",
+    "variants": [
+      "N.I.J.B."
+    ],
+    "name": "Northern Ireland Judgments Bulletin",
+    "jurisdiction": "gb-nir",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1970,
+    "end_year": null
+  },
+  {
+    "abbr": "IR",
+    "variants": [
+      "I.R."
+    ],
+    "name": "Irish Reports",
+    "jurisdiction": "ie",
+    "year_style": "square",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1894,
+    "end_year": null
+  },
+  {
+    "abbr": "ILTR",
+    "variants": [
+      "I.L.T.R."
+    ],
+    "name": "Irish Law Times Reports",
+    "jurisdiction": "ie",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1867,
+    "end_year": 1980
+  },
+  {
+    "abbr": "LR Ir",
+    "variants": [
+      "L.R. Ir."
+    ],
+    "name": "Law Reports (Ireland)",
+    "jurisdiction": "ie",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1878,
+    "end_year": 1893
+  },
+  {
+    "abbr": "Ad & El",
+    "variants": [
+      "Ad&El",
+      "Ad. & El.",
+      "Ad.&El.",
+      "A & E",
+      "A&E",
+      "A. & E.",
+      "A.&E.",
+      "Ad & E",
+      "Ad&E",
+      "Ad. & E.",
+      "Ad.&E."
+    ],
+    "name": "Adolphus and Ellis Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1834,
+    "end_year": 1841
+  },
+  {
+    "abbr": "Amb",
+    "variants": [
+      "Amb."
+    ],
+    "name": "Ambler Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1737,
+    "end_year": 1784
+  },
+  {
+    "abbr": "Atk",
+    "variants": [
+      "Atk."
+    ],
+    "name": "Atkyns Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1736,
+    "end_year": 1755
+  },
+  {
+    "abbr": "B & Ad",
+    "variants": [
+      "B&Ad",
+      "B. & Ad.",
+      "B.&Ad.",
+      "Barn & Ad",
+      "Barn&Ad",
+      "Barn. & Ad.",
+      "Barn.&Ad."
+    ],
+    "name": "Barnewall and Adolphus Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1830,
+    "end_year": 1834
+  },
+  {
+    "abbr": "B & Ald",
+    "variants": [
+      "B&Ald",
+      "B. & Ald.",
+      "B.&Ald.",
+      "B & A",
+      "B&A",
+      "B. & A.",
+      "B.&A.",
+      "Barn & Ald",
+      "Barn&Ald",
+      "Barn. & Ald.",
+      "Barn.&Ald."
+    ],
+    "name": "Barnewall and Alderson Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1817,
+    "end_year": 1822
+  },
+  {
+    "abbr": "B & C",
+    "variants": [
+      "B&C",
+      "B. & C.",
+      "B.&C.",
+      "Barn & Cress",
+      "Barn&Cress",
+      "Barn. & Cress.",
+      "Barn.&Cress."
+    ],
+    "name": "Barnewall and Cresswell Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1830
+  },
+  {
+    "abbr": "B & S",
+    "variants": [
+      "B&S",
+      "B. & S.",
+      "B.&S."
+    ],
+    "name": "Best and Smith Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1861,
+    "end_year": 1870
+  },
+  {
+    "abbr": "Beav",
+    "variants": [
+      "Beav."
+    ],
+    "name": "Beavan Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1838,
+    "end_year": 1866
+  },
+  {
+    "abbr": "Bing",
+    "variants": [
+      "Bing."
+    ],
+    "name": "Bingham Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1834
+  },
+  {
+    "abbr": "Bing NC",
+    "variants": [
+      "Bing. N.C.",
+      "Bing (NC)",
+      "Bing. (N.C.)"
+    ],
+    "name": "Bingham, New Cases (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1834,
+    "end_year": 1840
+  },
+  {
+    "abbr": "Bl H",
+    "variants": [
+      "Bl. H.",
+      "H Bl",
+      "H. Bl."
+    ],
+    "name": "Henry Blackstone Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1788,
+    "end_year": 1796
+  },
+  {
+    "abbr": "Bl W",
+    "variants": [
+      "Bl. W.",
+      "W Bl",
+      "W. Bl.",
+      "Wm Bl",
+      "Wm. Bl."
+    ],
+    "name": "William Blackstone Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1746,
+    "end_year": 1780
+  },
+  {
+    "abbr": "Bli NS",
+    "variants": [
+      "Bli. N.S.",
+      "Bligh NS",
+      "Bligh. N.S."
+    ],
+    "name": "Bligh, New Series Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1827,
+    "end_year": 1837
+  },
+  {
+    "abbr": "Bos & P",
+    "variants": [
+      "Bos&P",
+      "Bos. & P.",
+      "Bos.&P.",
+      "B & P",
+      "B&P",
+      "B. & P.",
+      "B.&P.",
+      "Bos & Pul",
+      "Bos&Pul",
+      "Bos. & Pul.",
+      "Bos.&Pul."
+    ],
+    "name": "Bosanquet and Puller Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1796,
+    "end_year": 1804
+  },
+  {
+    "abbr": "Bro CC",
+    "variants": [
+      "Bro. C.C."
+    ],
+    "name": "Brown's Chancery Cases (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1778,
+    "end_year": 1794
+  },
+  {
+    "abbr": "Bro Parl Cas",
+    "variants": [
+      "Bro. Parl. Cas.",
+      "Bro PC",
+      "Bro. P.C."
+    ],
+    "name": "Brown's Parliamentary Cases (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1701,
+    "end_year": 1800
+  },
+  {
+    "abbr": "Burr",
+    "variants": [
+      "Burr."
+    ],
+    "name": "Burrow Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1756,
+    "end_year": 1772
+  },
+  {
+    "abbr": "C & P",
+    "variants": [
+      "C&P",
+      "C. & P.",
+      "C.&P.",
+      "Car & P",
+      "Car&P",
+      "Car. & P.",
+      "Car.&P."
+    ],
+    "name": "Carrington and Payne Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1823,
+    "end_year": 1841
+  },
+  {
+    "abbr": "C & K",
+    "variants": [
+      "C&K",
+      "C. & K.",
+      "C.&K.",
+      "Car & K",
+      "Car&K",
+      "Car. & K.",
+      "Car.&K."
+    ],
+    "name": "Carrington and Kirwan Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1843,
+    "end_year": 1853
+  },
+  {
+    "abbr": "Camp",
+    "variants": [
+      "Camp."
+    ],
+    "name": "Campbell Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1807,
+    "end_year": 1816
+  },
+  {
+    "abbr": "CB",
+    "variants": [
+      "C.B."
+    ],
+    "name": "Common Bench Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1845,
+    "end_year": 1856
+  },
+  {
+    "abbr": "CBNS",
+    "variants": [
+      "C.B.N.S.",
+      "CB (NS)",
+      "C.B. (N.S.)",
+      "CB NS",
+      "C.B. N.S."
+    ],
+    "name": "Common Bench Reports, New Series (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1856,
+    "end_year": 1865
+  },
+  {
+    "abbr": "Cl & Fin",
+    "variants": [
+      "Cl&Fin",
+      "Cl. & Fin.",
+      "Cl.&Fin.",
+      "Cl & F",
+      "Cl&F",
+      "Cl. & F.",
+      "Cl.&F.",
+      "Clark & Fin",
+      "Clark&Fin",
+      "Clark. & Fin.",
+      "Clark.&Fin."
+    ],
+    "name": "Clark and Finnelly Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1831,
+    "end_year": 1846
+  },
+  {
+    "abbr": "Co Rep",
+    "variants": [
+      "Co. Rep."
+    ],
+    "name": "Coke Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1572,
+    "end_year": 1616
+  },
+  {
+    "abbr": "Coll",
+    "variants": [
+      "Coll."
+    ],
+    "name": "Collyer Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1844,
+    "end_year": 1846
+  },
+  {
+    "abbr": "Cowp",
+    "variants": [
+      "Cowp."
+    ],
+    "name": "Cowper Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1774,
+    "end_year": 1778
+  },
+  {
+    "abbr": "Cr & J",
+    "variants": [
+      "Cr&J",
+      "Cr. & J.",
+      "Cr.&J.",
+      "C & J",
+      "C&J",
+      "C. & J.",
+      "C.&J."
+    ],
+    "name": "Crompton and Jervis Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1830,
+    "end_year": 1832
+  },
+  {
+    "abbr": "Cr & M",
+    "variants": [
+      "Cr&M",
+      "Cr. & M.",
+      "Cr.&M.",
+      "C & M",
+      "C&M",
+      "C. & M.",
+      "C.&M."
+    ],
+    "name": "Crompton and Meeson Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1832,
+    "end_year": 1834
+  },
+  {
+    "abbr": "Cr M & R",
+    "variants": [
+      "Cr M&R",
+      "Cr. M. & R.",
+      "Cr. M.&R.",
+      "CM & R",
+      "CM&R",
+      "C.M. & R.",
+      "C.M.&R."
+    ],
+    "name": "Crompton, Meeson and Roscoe Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1834,
+    "end_year": 1835
+  },
+  {
+    "abbr": "Cro Car",
+    "variants": [
+      "Cro. Car."
+    ],
+    "name": "Croke, reign of Charles I Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1625,
+    "end_year": 1641
+  },
+  {
+    "abbr": "Cro Eliz",
+    "variants": [
+      "Cro. Eliz."
+    ],
+    "name": "Croke, reign of Elizabeth I Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1582,
+    "end_year": 1603
+  },
+  {
+    "abbr": "Cro Jac",
+    "variants": [
+      "Cro. Jac."
+    ],
+    "name": "Croke, reign of James I Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1603,
+    "end_year": 1625
+  },
+  {
+    "abbr": "De G & J",
+    "variants": [
+      "De G&J",
+      "De G. & J.",
+      "De G.&J."
+    ],
+    "name": "De Gex and Jones Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1857,
+    "end_year": 1859
+  },
+  {
+    "abbr": "De G & Sm",
+    "variants": [
+      "De G&Sm",
+      "De G. & Sm.",
+      "De G.&Sm."
+    ],
+    "name": "De Gex and Smale Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1846,
+    "end_year": 1852
+  },
+  {
+    "abbr": "De GF & J",
+    "variants": [
+      "De GF&J",
+      "De G.F. & J.",
+      "De G.F.&J.",
+      "De G F & J",
+      "De G F&J",
+      "De G. F. & J.",
+      "De G. F.&J."
+    ],
+    "name": "De Gex, Fisher and Jones Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1862
+  },
+  {
+    "abbr": "De GJ & S",
+    "variants": [
+      "De GJ&S",
+      "De G.J. & S.",
+      "De G.J.&S.",
+      "De G J & S",
+      "De G J&S",
+      "De G. J. & S.",
+      "De G. J.&S.",
+      "De GJ & Sm",
+      "De GJ&Sm",
+      "De G.J. & Sm.",
+      "De G.J.&Sm."
+    ],
+    "name": "De Gex, Jones and Smith Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1862,
+    "end_year": 1866
+  },
+  {
+    "abbr": "De GM & G",
+    "variants": [
+      "De GM&G",
+      "De G.M. & G.",
+      "De G.M.&G.",
+      "De G M & G",
+      "De G M&G",
+      "De G. M. & G.",
+      "De G. M.&G."
+    ],
+    "name": "De Gex, Macnaghten and Gordon Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1851,
+    "end_year": 1857
+  },
+  {
+    "abbr": "Doug",
+    "variants": [
+      "Doug.",
+      "Doug KB",
+      "Doug. K.B."
+    ],
+    "name": "Douglas, King's Bench Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1778,
+    "end_year": 1785
+  },
+  {
+    "abbr": "Dow",
+    "variants": [],
+    "name": "Dow Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1812,
+    "end_year": 1818
+  },
+  {
+    "abbr": "Drew",
+    "variants": [
+      "Drew."
+    ],
+    "name": "Drewry Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1852,
+    "end_year": 1859
+  },
+  {
+    "abbr": "Dr & Sm",
+    "variants": [
+      "Dr&Sm",
+      "Dr. & Sm.",
+      "Dr.&Sm.",
+      "Drew & Sm",
+      "Drew&Sm",
+      "Drew. & Sm.",
+      "Drew.&Sm."
+    ],
+    "name": "Drewry and Smale Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1865
+  },
+  {
+    "abbr": "E & B",
+    "variants": [
+      "E&B",
+      "E. & B.",
+      "E.&B.",
+      "El & Bl",
+      "El&Bl",
+      "El. & Bl.",
+      "El.&Bl."
+    ],
+    "name": "Ellis and Blackburn Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1851,
+    "end_year": 1858
+  },
+  {
+    "abbr": "E & E",
+    "variants": [
+      "E&E",
+      "E. & E.",
+      "E.&E.",
+      "El & El",
+      "El&El",
+      "El. & El.",
+      "El.&El."
+    ],
+    "name": "Ellis and Ellis Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1858,
+    "end_year": 1861
+  },
+  {
+    "abbr": "East",
+    "variants": [],
+    "name": "East's Term Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1800,
+    "end_year": 1812
+  },
+  {
+    "abbr": "EB & E",
+    "variants": [
+      "EB&E",
+      "E.B. & E.",
+      "E.B.&E.",
+      "El Bl & El",
+      "El Bl&El",
+      "El. Bl. & El.",
+      "El. Bl.&El."
+    ],
+    "name": "Ellis, Blackburn and Ellis Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1858,
+    "end_year": 1858
+  },
+  {
+    "abbr": "Eq Ca Abr",
+    "variants": [
+      "Eq. Ca. Abr.",
+      "Eq Cas Abr",
+      "Eq. Cas. Abr."
+    ],
+    "name": "Equity Cases Abridged (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1667,
+    "end_year": 1744
+  },
+  {
+    "abbr": "Esp",
+    "variants": [
+      "Esp."
+    ],
+    "name": "Espinasse Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1793,
+    "end_year": 1807
+  },
+  {
+    "abbr": "Exch",
+    "variants": [
+      "Exch.",
+      "Ex",
+      "Ex.",
+      "Ex Rep",
+      "Ex. Rep."
+    ],
+    "name": "Exchequer Reports (Welsby, Hurlstone and Gordon) (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1847,
+    "end_year": 1856
+  },
+  {
+    "abbr": "F & F",
+    "variants": [
+      "F&F",
+      "F. & F.",
+      "F.&F.",
+      "Fost & Fin",
+      "Fost&Fin",
+      "Fost. & Fin.",
+      "Fost.&Fin."
+    ],
+    "name": "Foster and Finlason Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1856,
+    "end_year": 1867
+  },
+  {
+    "abbr": "Giff",
+    "variants": [
+      "Giff."
+    ],
+    "name": "Giffard Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1857,
+    "end_year": 1865
+  },
+  {
+    "abbr": "H & C",
+    "variants": [
+      "H&C",
+      "H. & C.",
+      "H.&C."
+    ],
+    "name": "Hurlstone and Coltman Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1862,
+    "end_year": 1866
+  },
+  {
+    "abbr": "H & N",
+    "variants": [
+      "H&N",
+      "H. & N.",
+      "H.&N."
+    ],
+    "name": "Hurlstone and Norman Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1856,
+    "end_year": 1862
+  },
+  {
+    "abbr": "H & M",
+    "variants": [
+      "H&M",
+      "H. & M.",
+      "H.&M.",
+      "Hem & M",
+      "Hem&M",
+      "Hem. & M.",
+      "Hem.&M."
+    ],
+    "name": "Hemming and Miller Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1862,
+    "end_year": 1865
+  },
+  {
+    "abbr": "HL Cas",
+    "variants": [
+      "H.L. Cas.",
+      "HLC",
+      "H.L.C.",
+      "HL Cases",
+      "H.L. Cases"
+    ],
+    "name": "House of Lords Cases (Clark) (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1847,
+    "end_year": 1866
+  },
+  {
+    "abbr": "Hag Con",
+    "variants": [
+      "Hag. Con.",
+      "Hagg Con",
+      "Hagg. Con."
+    ],
+    "name": "Haggard, Consistory Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1752,
+    "end_year": 1821
+  },
+  {
+    "abbr": "Hag Ecc",
+    "variants": [
+      "Hag. Ecc.",
+      "Hagg Ecc",
+      "Hagg. Ecc."
+    ],
+    "name": "Haggard, Ecclesiastical Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1827,
+    "end_year": 1833
+  },
+  {
+    "abbr": "Hag Adm",
+    "variants": [
+      "Hag. Adm.",
+      "Hagg Adm",
+      "Hagg. Adm."
+    ],
+    "name": "Haggard, Admiralty Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1838
+  },
+  {
+    "abbr": "Hare",
+    "variants": [
+      "Ha",
+      "Ha."
+    ],
+    "name": "Hare Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1841,
+    "end_year": 1853
+  },
+  {
+    "abbr": "Hob",
+    "variants": [
+      "Hob."
+    ],
+    "name": "Hobart Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1603,
+    "end_year": 1625
+  },
+  {
+    "abbr": "J & H",
+    "variants": [
+      "J&H",
+      "J. & H.",
+      "J.&H.",
+      "John & H",
+      "John&H",
+      "John. & H.",
+      "John.&H."
+    ],
+    "name": "Johnson and Hemming Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1862
+  },
+  {
+    "abbr": "Jac & W",
+    "variants": [
+      "Jac&W",
+      "Jac. & W.",
+      "Jac.&W."
+    ],
+    "name": "Jacob and Walker Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1819,
+    "end_year": 1821
+  },
+  {
+    "abbr": "Johns",
+    "variants": [
+      "Johns.",
+      "John",
+      "John."
+    ],
+    "name": "Johnson Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1859
+  },
+  {
+    "abbr": "K & J",
+    "variants": [
+      "K&J",
+      "K. & J.",
+      "K.&J."
+    ],
+    "name": "Kay and Johnson Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1854,
+    "end_year": 1858
+  },
+  {
+    "abbr": "Keen",
+    "variants": [],
+    "name": "Keen Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1836,
+    "end_year": 1838
+  },
+  {
+    "abbr": "Knapp",
+    "variants": [
+      "Knapp.",
+      "Kn",
+      "Kn."
+    ],
+    "name": "Knapp Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1829,
+    "end_year": 1836
+  },
+  {
+    "abbr": "Ld Raym",
+    "variants": [
+      "Ld. Raym.",
+      "Raym Ld",
+      "Raym. Ld."
+    ],
+    "name": "Lord Raymond Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1694,
+    "end_year": 1732
+  },
+  {
+    "abbr": "Leach",
+    "variants": [
+      "Leach."
+    ],
+    "name": "Leach Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1730,
+    "end_year": 1815
+  },
+  {
+    "abbr": "Lev",
+    "variants": [
+      "Lev."
+    ],
+    "name": "Levinz Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1660,
+    "end_year": 1697
+  },
+  {
+    "abbr": "Lush",
+    "variants": [
+      "Lush."
+    ],
+    "name": "Lushington Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1859,
+    "end_year": 1862
+  },
+  {
+    "abbr": "M & S",
+    "variants": [
+      "M&S",
+      "M. & S.",
+      "M.&S."
+    ],
+    "name": "Maule and Selwyn Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1813,
+    "end_year": 1817
+  },
+  {
+    "abbr": "M & W",
+    "variants": [
+      "M&W",
+      "M. & W.",
+      "M.&W.",
+      "Mees & W",
+      "Mees&W",
+      "Mees. & W.",
+      "Mees.&W."
+    ],
+    "name": "Meeson and Welsby Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1836,
+    "end_year": 1847
+  },
+  {
+    "abbr": "Mac & G",
+    "variants": [
+      "Mac&G",
+      "Mac. & G.",
+      "Mac.&G."
+    ],
+    "name": "Macnaghten and Gordon Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1849,
+    "end_year": 1851
+  },
+  {
+    "abbr": "Madd",
+    "variants": [
+      "Madd."
+    ],
+    "name": "Maddock Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1815,
+    "end_year": 1822
+  },
+  {
+    "abbr": "Man & G",
+    "variants": [
+      "Man&G",
+      "Man. & G.",
+      "Man.&G.",
+      "M & G",
+      "M&G",
+      "M. & G.",
+      "M.&G."
+    ],
+    "name": "Manning and Granger Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1840,
+    "end_year": 1845
+  },
+  {
+    "abbr": "Mer",
+    "variants": [
+      "Mer."
+    ],
+    "name": "Merivale Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1815,
+    "end_year": 1817
+  },
+  {
+    "abbr": "Mod",
+    "variants": [
+      "Mod.",
+      "Mod Rep",
+      "Mod. Rep."
+    ],
+    "name": "Modern Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1669,
+    "end_year": 1755
+  },
+  {
+    "abbr": "Mood & M",
+    "variants": [
+      "Mood&M",
+      "Mood. & M.",
+      "Mood.&M.",
+      "M & M",
+      "M&M",
+      "M. & M.",
+      "M.&M."
+    ],
+    "name": "Moody and Malkin Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1826,
+    "end_year": 1830
+  },
+  {
+    "abbr": "Moo PC",
+    "variants": [
+      "Moo. P.C.",
+      "Moo PCC",
+      "Moo. P.C.C."
+    ],
+    "name": "Moore, Privy Council Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1836,
+    "end_year": 1862
+  },
+  {
+    "abbr": "Moo PCCNS",
+    "variants": [
+      "Moo. P.C.C.N.S.",
+      "Moo PC (NS)",
+      "Moo. P.C. (N.S.)",
+      "Moo PCC (NS)",
+      "Moo. P.C.C. (N.S.)"
+    ],
+    "name": "Moore, Privy Council, New Series Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1862,
+    "end_year": 1873
+  },
+  {
+    "abbr": "Moo Ind App",
+    "variants": [
+      "Moo. Ind. App.",
+      "Moo IA",
+      "Moo. I.A."
+    ],
+    "name": "Moore, Indian Appeals (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1836,
+    "end_year": 1872
+  },
+  {
+    "abbr": "My & Cr",
+    "variants": [
+      "My&Cr",
+      "My. & Cr.",
+      "My.&Cr.",
+      "Myl & Cr",
+      "Myl&Cr",
+      "Myl. & Cr.",
+      "Myl.&Cr."
+    ],
+    "name": "Mylne and Craig Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1835,
+    "end_year": 1841
+  },
+  {
+    "abbr": "My & K",
+    "variants": [
+      "My&K",
+      "My. & K.",
+      "My.&K.",
+      "Myl & K",
+      "Myl&K",
+      "Myl. & K.",
+      "Myl.&K."
+    ],
+    "name": "Mylne and Keen Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1832,
+    "end_year": 1835
+  },
+  {
+    "abbr": "P Wms",
+    "variants": [
+      "P. Wms."
+    ],
+    "name": "Peere Williams Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1695,
+    "end_year": 1735
+  },
+  {
+    "abbr": "Ph",
+    "variants": [
+      "Ph."
+    ],
+    "name": "Phillips Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1841,
+    "end_year": 1849
+  },
+  {
+    "abbr": "Plowd",
+    "variants": [
+      "Plowd.",
+      "Plow",
+      "Plow."
+    ],
+    "name": "Plowden Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1550,
+    "end_year": 1580
+  },
+  {
+    "abbr": "Price",
+    "variants": [
+      "Pri",
+      "Pri."
+    ],
+    "name": "Price Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1814,
+    "end_year": 1824
+  },
+  {
+    "abbr": "Russ",
+    "variants": [
+      "Russ."
+    ],
+    "name": "Russell Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1823,
+    "end_year": 1829
+  },
+  {
+    "abbr": "Russ & M",
+    "variants": [
+      "Russ&M",
+      "Russ. & M.",
+      "Russ.&M."
+    ],
+    "name": "Russell and Mylne Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1829,
+    "end_year": 1831
+  },
+  {
+    "abbr": "Russ & Ry",
+    "variants": [
+      "Russ&Ry",
+      "Russ. & Ry.",
+      "Russ.&Ry.",
+      "R & R",
+      "R&R",
+      "R. & R.",
+      "R.&R."
+    ],
+    "name": "Russell and Ryan Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1799,
+    "end_year": 1824
+  },
+  {
+    "abbr": "Salk",
+    "variants": [
+      "Salk."
+    ],
+    "name": "Salkeld Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1689,
+    "end_year": 1712
+  },
+  {
+    "abbr": "Sim",
+    "variants": [
+      "Sim."
+    ],
+    "name": "Simons Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1826,
+    "end_year": 1852
+  },
+  {
+    "abbr": "Sim NS",
+    "variants": [
+      "Sim. N.S.",
+      "Sim (NS)",
+      "Sim. (N.S.)"
+    ],
+    "name": "Simons, New Series Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1850,
+    "end_year": 1852
+  },
+  {
+    "abbr": "Sim & St",
+    "variants": [
+      "Sim&St",
+      "Sim. & St.",
+      "Sim.&St."
+    ],
+    "name": "Simons and Stuart Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1822,
+    "end_year": 1826
+  },
+  {
+    "abbr": "Sm & G",
+    "variants": [
+      "Sm&G",
+      "Sm. & G.",
+      "Sm.&G."
+    ],
+    "name": "Smale and Giffard Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1852,
+    "end_year": 1857
+  },
+  {
+    "abbr": "Stark",
+    "variants": [
+      "Stark."
+    ],
+    "name": "Starkie Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1814,
+    "end_year": 1823
+  },
+  {
+    "abbr": "Str",
+    "variants": [
+      "Str.",
+      "Stra",
+      "Stra."
+    ],
+    "name": "Strange Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1716,
+    "end_year": 1749
+  },
+  {
+    "abbr": "Sw & Tr",
+    "variants": [
+      "Sw&Tr",
+      "Sw. & Tr.",
+      "Sw.&Tr."
+    ],
+    "name": "Swabey and Tristram Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1858,
+    "end_year": 1865
+  },
+  {
+    "abbr": "Swans",
+    "variants": [
+      "Swans.",
+      "Swan",
+      "Swan."
+    ],
+    "name": "Swanston Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1818,
+    "end_year": 1819
+  },
+  {
+    "abbr": "Taunt",
+    "variants": [
+      "Taunt."
+    ],
+    "name": "Taunton Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1807,
+    "end_year": 1819
+  },
+  {
+    "abbr": "Term Rep",
+    "variants": [
+      "Term. Rep.",
+      "TR",
+      "T.R.",
+      "Durn & E",
+      "Durn&E",
+      "Durn. & E.",
+      "Durn.&E."
+    ],
+    "name": "Term Reports (Durnford and East) (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1785,
+    "end_year": 1800
+  },
+  {
+    "abbr": "Ves",
+    "variants": [
+      "Ves.",
+      "Ves Jun",
+      "Ves. Jun.",
+      "Ves Jr",
+      "Ves. Jr."
+    ],
+    "name": "Vesey Junior Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1789,
+    "end_year": 1817
+  },
+  {
+    "abbr": "Ves Sen",
+    "variants": [
+      "Ves. Sen.",
+      "Ves Sr",
+      "Ves. Sr."
+    ],
+    "name": "Vesey Senior Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1746,
+    "end_year": 1755
+  },
+  {
+    "abbr": "Ves & B",
+    "variants": [
+      "Ves&B",
+      "Ves. & B.",
+      "Ves.&B.",
+      "V & B",
+      "V&B",
+      "V. & B.",
+      "V.&B."
+    ],
+    "name": "Vesey and Beames Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1812,
+    "end_year": 1814
+  },
+  {
+    "abbr": "Vern",
+    "variants": [
+      "Vern."
+    ],
+    "name": "Vernon Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1680,
+    "end_year": 1719
+  },
+  {
+    "abbr": "Wils KB",
+    "variants": [
+      "Wils. K.B.",
+      "Wils",
+      "Wils."
+    ],
+    "name": "Wilson, King's Bench Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1742,
+    "end_year": 1774
+  },
+  {
+    "abbr": "Wms Saund",
+    "variants": [
+      "Wms. Saund.",
+      "Saund",
+      "Saund."
+    ],
+    "name": "Williams' notes to Saunders Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "optional",
+    "series_suffixes": [],
+    "start_year": 1666,
+    "end_year": 1673
+  },
+  {
+    "abbr": "Y & C Ex",
+    "variants": [
+      "Y&C Ex",
+      "Y. & C. Ex.",
+      "Y.&C. Ex."
+    ],
+    "name": "Younge and Collyer, Exchequer Equity Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1834,
+    "end_year": 1842
+  },
+  {
+    "abbr": "Y & CCC",
+    "variants": [
+      "Y&CCC",
+      "Y. & C.C.C.",
+      "Y.&C.C.C.",
+      "Y & C Ch Cas",
+      "Y&C Ch Cas",
+      "Y. & C. Ch. Cas.",
+      "Y.&C. Ch. Cas."
+    ],
+    "name": "Younge and Collyer, Chancery Cases (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1841,
+    "end_year": 1843
+  },
+  {
+    "abbr": "Y & J",
+    "variants": [
+      "Y&J",
+      "Y. & J.",
+      "Y.&J."
+    ],
+    "name": "Younge and Jervis Reports (nominate reports)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1826,
+    "end_year": 1830
+  },
+  {
+    "abbr": "Sel Cas Ch",
+    "variants": [
+      "Sel. Cas. Ch.",
+      "Sel Cas T King"
+    ],
+    "name": "Select Cases in Chancery (tempore King)",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "never",
+    "series_suffixes": [],
+    "start_year": 1724,
+    "end_year": 1733
+  },
+  {
+    "abbr": "St Tr",
+    "variants": [
+      "St. Tr.",
+      "State Tr",
+      "How St Tr"
+    ],
+    "name": "State Trials",
+    "jurisdiction": "gb-eaw",
+    "year_style": "round",
+    "volume": "required",
+    "series_suffixes": [],
+    "start_year": 1163,
+    "end_year": 1820
+  }
+]

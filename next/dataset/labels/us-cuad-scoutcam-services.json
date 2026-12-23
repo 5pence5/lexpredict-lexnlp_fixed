@@ -1,0 +1,2254 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-scoutcam-services",
+ "language": "en",
+ "title": "SCOUTCAMINC 05 12 2020-EX-10.22-SERVICES AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "executive services",
+ "split": "dev",
+ "group": "cuad-scoutcaminc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "1b5779a8d78732df0ef5604e6d5ea62fef8fab11a25d1945cf9469dc3c6d3f44",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Services",
+   "at": {
+    "start": 807,
+    "end": 990,
+    "quote": "1. Services. The Company hereby retains Maimon, and Maimon hereby agrees to make himself available as the Company's CEO, upon the terms and subject to the conditions contained herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Duties",
+   "at": {
+    "start": 991,
+    "end": 1204,
+    "quote": "2. Duties. During the Service Term (as hereinafter defined), the parties agree that Maimon shall serve as the Company's CEO, and shall perform all the duties that are ordinarily and customarily performed by a CEO."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Term",
+   "at": {
+    "start": 1205,
+    "end": 1526,
+    "quote": "3. Term. Subject to the provisions for termination hereinafter provided, the term of this Agreement shall commence on the date hereof (the \"Effective Date\") and shall continue for a minimum period of 12 months (the \"Minimum Period\") and thereafter upon the mutual agreement of the Company and Maimon (the \"Service Term\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Compensation",
+   "at": {
+    "start": 1527,
+    "end": 1804,
+    "quote": "4. Compensation. In consideration of the services to be rendered by Maimon hereunder and for Maimon's service as a director on the Board of Directors of the Company, the Company will pay Maimon a monthly fee of $1,000 during the Minimum Period, beginning on the Effective Date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Termination",
+   "at": {
+    "start": 1805,
+    "end": 2376,
+    "quote": "5. Termination. If Maimon should become unable to serve as CEO, or should fail to perform any of the obligations hereunder for any cause including death or disability, always in the sole judgment and decision of the Company, then the Company shall have the right to terminate this agreement on five days prior written notice. Maimon shall have the right to resign at any time upon 30 days prior written notice. The Company may in its discretion and at its option terminate this Agreement at any time after the Minimum Period upon five days prior written notice to Maimon."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Reimbursement",
+   "at": {
+    "start": 2377,
+    "end": 2530,
+    "quote": "6. Reimbursement. The Company will reimburse Maimon for all reasonable pre- approved out-of-pocket expenses incurred in connection with this Agreement. 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Confidential Information",
+   "at": {
+    "start": 2536,
+    "end": 4833,
+    "quote": "7. Confidential Information. Maimon recognizes and acknowledges that by reason of his retention by and service to the Company, Maimon will have access to certain confidential and proprietary information relating to the Company's business, which may include, but is not limited to, trade secrets, trade \"know-how,\" product development techniques and plans, formulas, customer lists and addresses, financing services, funding programs, cost and pricing information, marketing and sales techniques, strategy and programs, computer programs and software and financial information (collectively referred to as \"Confidential Information\"). Maimon acknowledges that such Confidential Information is a valuable and unique asset of the Company and covenants that he will not, unless expressly authorized in writing by the Company, at any time use any Confidential Information or divulge or disclose any Confidential Information to any person, firm or corporation except in connection with the performance of his duties for the Company and in a manner consistent with the Company's policies regarding Confidential Information. Maimon also covenants that at any time after the termination of this Agreement, directly or indirectly, he will not use any Confidential Information or divulge or disclose any Confidential Information to any person, firm or corporation, unless such information is in the public domain through no fault of his or except when required to do so by applicable law. All written Confidential Information (including, without limitation, in any computer or other electronic format) which comes into Maimon's possession during the Service Term shall remain the property of the Company. Except as required in the performance of Maimon's duties for the Company, or unless expressly authorized in writing by the Company, Maimon shall not remove any written Confidential Information from the Company's premises, except in connection with the performance of his duties for the Company and in a manner consistent with the Company's policies regarding Confidential Information. Upon termination of this Agreement, Maimon agrees to return immediately to the Company all written Confidential Information (including, without limitation, in any computer or other electronic format) in his possession."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Conflicts of Interest, Non-Competition, Non-Solicitation",
+   "at": {
+    "start": 4834,
+    "end": 5887,
+    "quote": "8. Conflicts of Interest, Non-Competition, Non-Solicitation. Maimon agrees during the term of this Agreement not to accept work or enter into a contract or accept an obligation inconsistent or incompatible with Maimon's obligations under this Agreement or with the scope of services to be rendered for the Company. Maimon warrants that to the best of Maimon's knowledge, there is no other contract or duty on Maimon's part now in existence inconsistent with this Agreement. During the term of this Agreement and for a period of two (2) years after expiration or termination for any reason of this Agreement, Maimon agrees not to: (a) compete with the business of the Company, whether individually or through any entity, or to use (or permit the use of) any Confidential Information, directly or indirectly, for the purpose of competing with the business of the Company; or (b) suggest to, induce or persuade any customer, client, vendor, supplier, employee, consultant or agent of the Company to terminate or diminish its relationship with the Company.."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 5464,
+    "end": 5706,
+    "quote": "(a) compete with the business of the Company, whether individually or through any entity, or to use (or permit the use of) any Confidential Information, directly or indirectly, for the purpose of competing with the business of the Company; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 5707,
+    "end": 5887,
+    "quote": "(b) suggest to, induce or persuade any customer, client, vendor, supplier, employee, consultant or agent of the Company to terminate or diminish its relationship with the Company.."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Waiver of Breach",
+   "at": {
+    "start": 5888,
+    "end": 6059,
+    "quote": "9. Waiver of Breach. The waiver by any party hereto of a breach of any provision of this Agreement shall not operate nor be construed as a waiver of any subsequent breach."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Binding Effect; Benefits",
+   "at": {
+    "start": 6060,
+    "end": 6496,
+    "quote": "10. Binding Effect; Benefits. Neither of the parties hereto may assign its or his rights hereunder without the prior written consent of the other party hereto, and any such attempted assignment without such consent shall be null and void and without effect. This Agreement shall inure to the benefit of, and shall be binding upon, the parties hereto and their respective successors, permitted assigns, heirs and legal representatives. 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Entire Agreement; Amendments",
+   "at": {
+    "start": 6502,
+    "end": 6902,
+    "quote": "11. Entire Agreement; Amendments. This Agreement contains the entire agreement and supersedes all prior agreements and understandings, oral or written, between the parties hereto with respect to the subject matter hereof. This Agreement may not be changed orally, but only by an agreement in writing signed by the party against whom any waiver, change, amendment, modification or discharge is sought."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Severability",
+   "at": {
+    "start": 6903,
+    "end": 7228,
+    "quote": "12. Severability. The invalidity of all or any part of any provision of this Agreement shall not render invalid the remainder of this Agreement or the remainder of such provision. If any provision of this Agreement is so broad as to be unenforceable, such provision shall be interpreted to be only so broad as is enforceable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Governing Law; Consent to Jurisdiction",
+   "at": {
+    "start": 7229,
+    "end": 7653,
+    "quote": "13. Governing Law; Consent to Jurisdiction. This Agreement shall be governed by and construed in accordance with the law of the State of New York without giving effect to the principles of conflicts of law thereof. The parties hereto each hereby submits herself or itself for the sole purpose of this Agreement and any controversy arising hereunder to the exclusive jurisdiction of the state courts in the State of New York."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Headings",
+   "at": {
+    "start": 7654,
+    "end": 7856,
+    "quote": "14. Headings. The headings herein are inserted only as a matter of convenience and reference, and in no way define, limit or describe the scope of this Agreement or the intent of the provisions thereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Counterparts",
+   "at": {
+    "start": 7857,
+    "end": 8136,
+    "quote": "15. Counterparts. This Agreement may be executed in one or more counterparts, each of which shall be deemed an original and all of which together shall constitute one and the same instrument. Signatures evidenced by facsimile transmission will be accepted as original signatures."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Idan Maimon",
+   "kind": "person",
+   "at": {
+    "start": 106,
+    "end": 117,
+    "quote": "Idan Maimon"
+   },
+   "role": "Maimon",
+   "aliases": [
+    "Maimon"
+   ],
+   "mentions": [
+    {
+     "start": 106,
+     "end": 117,
+     "quote": "Idan Maimon"
+    },
+    {
+     "start": 120,
+     "end": 126,
+     "quote": "Maimon"
+    },
+    {
+     "start": 240,
+     "end": 246,
+     "quote": "Maimon"
+    },
+    {
+     "start": 392,
+     "end": 398,
+     "quote": "Maimon"
+    },
+    {
+     "start": 561,
+     "end": 567,
+     "quote": "Maimon"
+    },
+    {
+     "start": 782,
+     "end": 788,
+     "quote": "Maimon"
+    },
+    {
+     "start": 847,
+     "end": 853,
+     "quote": "Maimon"
+    },
+    {
+     "start": 859,
+     "end": 865,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1075,
+     "end": 1081,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1498,
+     "end": 1504,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1595,
+     "end": 1601,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1620,
+     "end": 1626,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1714,
+     "end": 1720,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1824,
+     "end": 1830,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2131,
+     "end": 2137,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2369,
+     "end": 2375,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2422,
+     "end": 2428,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2565,
+     "end": 2571,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2663,
+     "end": 2669,
+     "quote": "Maimon"
+    },
+    {
+     "start": 3170,
+     "end": 3176,
+     "quote": "Maimon"
+    },
+    {
+     "start": 3653,
+     "end": 3659,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4144,
+     "end": 4150,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4271,
+     "end": 4277,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4362,
+     "end": 4368,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4651,
+     "end": 4657,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4895,
+     "end": 4901,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5045,
+     "end": 5051,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5149,
+     "end": 5155,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5185,
+     "end": 5191,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5243,
+     "end": 5249,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5442,
+     "end": 5448,
+     "quote": "Maimon"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Intellisense Solutions, Inc.",
+   "kind": "company",
+   "at": {
+    "start": 133,
+    "end": 161,
+    "quote": "Intellisense Solutions, Inc."
+   },
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "INTELLISENSE SOLUTIONS, INC."
+   ],
+   "mentions": [
+    {
+     "start": 133,
+     "end": 161,
+     "quote": "Intellisense Solutions, Inc."
+    },
+    {
+     "start": 190,
+     "end": 197,
+     "quote": "Company"
+    },
+    {
+     "start": 214,
+     "end": 221,
+     "quote": "Company"
+    },
+    {
+     "start": 254,
+     "end": 261,
+     "quote": "Company"
+    },
+    {
+     "start": 324,
+     "end": 331,
+     "quote": "Company"
+    },
+    {
+     "start": 474,
+     "end": 481,
+     "quote": "Company"
+    },
+    {
+     "start": 545,
+     "end": 552,
+     "quote": "Company"
+    },
+    {
+     "start": 584,
+     "end": 591,
+     "quote": "Company"
+    },
+    {
+     "start": 770,
+     "end": 777,
+     "quote": "Company"
+    },
+    {
+     "start": 824,
+     "end": 831,
+     "quote": "Company"
+    },
+    {
+     "start": 913,
+     "end": 920,
+     "quote": "Company"
+    },
+    {
+     "start": 1101,
+     "end": 1108,
+     "quote": "Company"
+    },
+    {
+     "start": 1486,
+     "end": 1493,
+     "quote": "Company"
+    },
+    {
+     "start": 1684,
+     "end": 1691,
+     "quote": "Company"
+    },
+    {
+     "start": 1697,
+     "end": 1704,
+     "quote": "Company"
+    },
+    {
+     "start": 2021,
+     "end": 2028,
+     "quote": "Company"
+    },
+    {
+     "start": 2039,
+     "end": 2046,
+     "quote": "Company"
+    },
+    {
+     "start": 2220,
+     "end": 2227,
+     "quote": "Company"
+    },
+    {
+     "start": 2399,
+     "end": 2406,
+     "quote": "Company"
+    },
+    {
+     "start": 2654,
+     "end": 2661,
+     "quote": "Company"
+    },
+    {
+     "start": 2755,
+     "end": 2762,
+     "quote": "Company"
+    },
+    {
+     "start": 3263,
+     "end": 3270,
+     "quote": "Company"
+    },
+    {
+     "start": 3349,
+     "end": 3356,
+     "quote": "Company"
+    },
+    {
+     "start": 3554,
+     "end": 3561,
+     "quote": "Company"
+    },
+    {
+     "start": 3598,
+     "end": 3605,
+     "quote": "Company"
+    },
+    {
+     "start": 4221,
+     "end": 4228,
+     "quote": "Company"
+    },
+    {
+     "start": 4295,
+     "end": 4302,
+     "quote": "Company"
+    },
+    {
+     "start": 4353,
+     "end": 4360,
+     "quote": "Company"
+    },
+    {
+     "start": 4432,
+     "end": 4439,
+     "quote": "Company"
+    },
+    {
+     "start": 4516,
+     "end": 4523,
+     "quote": "Company"
+    },
+    {
+     "start": 4560,
+     "end": 4567,
+     "quote": "Company"
+    },
+    {
+     "start": 4694,
+     "end": 4701,
+     "quote": "Company"
+    },
+    {
+     "start": 5140,
+     "end": 5147,
+     "quote": "Company"
+    },
+    {
+     "start": 5501,
+     "end": 5508,
+     "quote": "Company"
+    },
+    {
+     "start": 5695,
+     "end": 5702,
+     "quote": "Company"
+    },
+    {
+     "start": 5819,
+     "end": 5826,
+     "quote": "Company"
+    },
+    {
+     "start": 5878,
+     "end": 5885,
+     "quote": "Company"
+    },
+    {
+     "start": 8268,
+     "end": 8296,
+     "quote": "INTELLISENSE SOLUTIONS, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 85,
+    "end": 94,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 33,
+    "end": 51,
+    "quote": "SERVICES AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 85,
+     "end": 94,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1295,
+     "end": 1304,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2283,
+     "end": 2292,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2518,
+     "end": 2527,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3722,
+     "end": 3731,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4640,
+     "end": 4649,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4933,
+     "end": 4942,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5077,
+     "end": 5086,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5297,
+     "end": 5306,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5332,
+     "end": 5341,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5431,
+     "end": 5440,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5977,
+     "end": 5986,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6323,
+     "end": 6332,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6513,
+     "end": 6522,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6541,
+     "end": 6550,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6729,
+     "end": 6738,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6980,
+     "end": 6989,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7037,
+     "end": 7046,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7108,
+     "end": 7117,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7278,
+     "end": 7287,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7530,
+     "end": 7539,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7806,
+     "end": 7815,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7880,
+     "end": 7889,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8186,
+     "end": 8195,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 120,
+    "end": 126,
+    "quote": "Maimon"
+   },
+   "meaning": {
+    "start": 106,
+    "end": 117,
+    "quote": "Idan Maimon"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 111,
+     "end": 117,
+     "quote": "Maimon"
+    },
+    {
+     "start": 120,
+     "end": 126,
+     "quote": "Maimon"
+    },
+    {
+     "start": 240,
+     "end": 246,
+     "quote": "Maimon"
+    },
+    {
+     "start": 392,
+     "end": 398,
+     "quote": "Maimon"
+    },
+    {
+     "start": 561,
+     "end": 567,
+     "quote": "Maimon"
+    },
+    {
+     "start": 782,
+     "end": 788,
+     "quote": "Maimon"
+    },
+    {
+     "start": 847,
+     "end": 853,
+     "quote": "Maimon"
+    },
+    {
+     "start": 859,
+     "end": 865,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1075,
+     "end": 1081,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1498,
+     "end": 1504,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1595,
+     "end": 1601,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1620,
+     "end": 1626,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1714,
+     "end": 1720,
+     "quote": "Maimon"
+    },
+    {
+     "start": 1824,
+     "end": 1830,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2131,
+     "end": 2137,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2369,
+     "end": 2375,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2422,
+     "end": 2428,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2565,
+     "end": 2571,
+     "quote": "Maimon"
+    },
+    {
+     "start": 2663,
+     "end": 2669,
+     "quote": "Maimon"
+    },
+    {
+     "start": 3170,
+     "end": 3176,
+     "quote": "Maimon"
+    },
+    {
+     "start": 3653,
+     "end": 3659,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4144,
+     "end": 4150,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4271,
+     "end": 4277,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4362,
+     "end": 4368,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4651,
+     "end": 4657,
+     "quote": "Maimon"
+    },
+    {
+     "start": 4895,
+     "end": 4901,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5045,
+     "end": 5051,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5149,
+     "end": 5155,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5185,
+     "end": 5191,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5243,
+     "end": 5249,
+     "quote": "Maimon"
+    },
+    {
+     "start": 5442,
+     "end": 5448,
+     "quote": "Maimon"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 190,
+    "end": 197,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 133,
+    "end": 161,
+    "quote": "Intellisense Solutions, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 190,
+     "end": 197,
+     "quote": "Company"
+    },
+    {
+     "start": 214,
+     "end": 221,
+     "quote": "Company"
+    },
+    {
+     "start": 254,
+     "end": 261,
+     "quote": "Company"
+    },
+    {
+     "start": 324,
+     "end": 331,
+     "quote": "Company"
+    },
+    {
+     "start": 474,
+     "end": 481,
+     "quote": "Company"
+    },
+    {
+     "start": 545,
+     "end": 552,
+     "quote": "Company"
+    },
+    {
+     "start": 584,
+     "end": 591,
+     "quote": "Company"
+    },
+    {
+     "start": 770,
+     "end": 777,
+     "quote": "Company"
+    },
+    {
+     "start": 824,
+     "end": 831,
+     "quote": "Company"
+    },
+    {
+     "start": 913,
+     "end": 920,
+     "quote": "Company"
+    },
+    {
+     "start": 1101,
+     "end": 1108,
+     "quote": "Company"
+    },
+    {
+     "start": 1486,
+     "end": 1493,
+     "quote": "Company"
+    },
+    {
+     "start": 1684,
+     "end": 1691,
+     "quote": "Company"
+    },
+    {
+     "start": 1697,
+     "end": 1704,
+     "quote": "Company"
+    },
+    {
+     "start": 2021,
+     "end": 2028,
+     "quote": "Company"
+    },
+    {
+     "start": 2039,
+     "end": 2046,
+     "quote": "Company"
+    },
+    {
+     "start": 2220,
+     "end": 2227,
+     "quote": "Company"
+    },
+    {
+     "start": 2399,
+     "end": 2406,
+     "quote": "Company"
+    },
+    {
+     "start": 2654,
+     "end": 2661,
+     "quote": "Company"
+    },
+    {
+     "start": 2755,
+     "end": 2762,
+     "quote": "Company"
+    },
+    {
+     "start": 3263,
+     "end": 3270,
+     "quote": "Company"
+    },
+    {
+     "start": 3349,
+     "end": 3356,
+     "quote": "Company"
+    },
+    {
+     "start": 3554,
+     "end": 3561,
+     "quote": "Company"
+    },
+    {
+     "start": 3598,
+     "end": 3605,
+     "quote": "Company"
+    },
+    {
+     "start": 4221,
+     "end": 4228,
+     "quote": "Company"
+    },
+    {
+     "start": 4295,
+     "end": 4302,
+     "quote": "Company"
+    },
+    {
+     "start": 4353,
+     "end": 4360,
+     "quote": "Company"
+    },
+    {
+     "start": 4432,
+     "end": 4439,
+     "quote": "Company"
+    },
+    {
+     "start": 4516,
+     "end": 4523,
+     "quote": "Company"
+    },
+    {
+     "start": 4560,
+     "end": 4567,
+     "quote": "Company"
+    },
+    {
+     "start": 4694,
+     "end": 4701,
+     "quote": "Company"
+    },
+    {
+     "start": 5140,
+     "end": 5147,
+     "quote": "Company"
+    },
+    {
+     "start": 5501,
+     "end": 5508,
+     "quote": "Company"
+    },
+    {
+     "start": 5695,
+     "end": 5702,
+     "quote": "Company"
+    },
+    {
+     "start": 5819,
+     "end": 5826,
+     "quote": "Company"
+    },
+    {
+     "start": 5878,
+     "end": 5885,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 290,
+    "end": 293,
+    "quote": "CEO"
+   },
+   "meaning": {
+    "start": 264,
+    "end": 287,
+    "quote": "Chief Executive Officer"
+   },
+   "uses": [
+    {
+     "start": 290,
+     "end": 293,
+     "quote": "CEO"
+    },
+    {
+     "start": 383,
+     "end": 386,
+     "quote": "CEO"
+    },
+    {
+     "start": 426,
+     "end": 429,
+     "quote": "CEO"
+    },
+    {
+     "start": 923,
+     "end": 926,
+     "quote": "CEO"
+    },
+    {
+     "start": 1111,
+     "end": 1114,
+     "quote": "CEO"
+    },
+    {
+     "start": 1200,
+     "end": 1203,
+     "quote": "CEO"
+    },
+    {
+     "start": 1864,
+     "end": 1867,
+     "quote": "CEO"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1345,
+    "end": 1359,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 1323,
+    "end": 1338,
+    "quote": "the date hereof"
+   },
+   "uses": [
+    {
+     "start": 1345,
+     "end": 1359,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 1789,
+     "end": 1803,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1421,
+    "end": 1435,
+    "quote": "Minimum Period"
+   },
+   "meaning": {
+    "start": 1385,
+    "end": 1414,
+    "quote": "a minimum period of 12 months"
+   },
+   "uses": [
+    {
+     "start": 1421,
+     "end": 1435,
+     "quote": "Minimum Period"
+    },
+    {
+     "start": 1756,
+     "end": 1770,
+     "quote": "Minimum Period"
+    },
+    {
+     "start": 2315,
+     "end": 2329,
+     "quote": "Minimum Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1511,
+    "end": 1523,
+    "quote": "Service Term"
+   },
+   "meaning": {
+    "start": 1278,
+    "end": 1504,
+    "quote": "the term of this Agreement shall commence on the date hereof (the \"Effective Date\") and shall continue for a minimum period of 12 months (the \"Minimum Period\") and thereafter upon the mutual agreement of the Company and Maimon"
+   },
+   "uses": [
+    {
+     "start": 1013,
+     "end": 1025,
+     "quote": "Service Term"
+    },
+    {
+     "start": 1511,
+     "end": 1523,
+     "quote": "Service Term"
+    },
+    {
+     "start": 4175,
+     "end": 4187,
+     "quote": "Service Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3142,
+    "end": 3166,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 2690,
+    "end": 3111,
+    "quote": "certain confidential and proprietary information relating to the Company's business, which may include, but is not limited to, trade secrets, trade \"know-how,\" product development techniques and plans, formulas, customer lists and addresses, financing services, funding programs, cost and pricing information, marketing and sales techniques, strategy and programs, computer programs and software and financial information"
+   },
+   "uses": [
+    {
+     "start": 2539,
+     "end": 2563,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3142,
+     "end": 3166,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3200,
+     "end": 3224,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3378,
+     "end": 3402,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3430,
+     "end": 3454,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3627,
+     "end": 3651,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3777,
+     "end": 3801,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 3829,
+     "end": 3853,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4026,
+     "end": 4050,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4398,
+     "end": 4422,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4589,
+     "end": 4613,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 4714,
+     "end": 4738,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 5591,
+     "end": 5615,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1821,
+    "end": 2028,
+    "quote": "If Maimon should become unable to serve as CEO, or should fail to perform any of the obligations hereunder for any cause including death or disability, always in the sole judgment and decision of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 3303,
+    "end": 3356,
+    "quote": "unless expressly authorized in writing by the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 3490,
+    "end": 3651,
+    "quote": "except in connection with the performance of his duties for the Company and in a manner consistent with the Company's policies regarding Confidential Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 3890,
+    "end": 3961,
+    "quote": "unless such information is in the public domain through no fault of his"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 3965,
+    "end": 4012,
+    "quote": "except when required to do so by applicable law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 4230,
+    "end": 4302,
+    "quote": "Except as required in the performance of Maimon's duties for the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 4307,
+    "end": 4360,
+    "quote": "unless expressly authorized in writing by the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 4452,
+    "end": 4613,
+    "quote": "except in connection with the performance of his duties for the Company and in a manner consistent with the Company's policies regarding Confidential Information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 4615,
+    "end": 4649,
+    "quote": "Upon termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 6159,
+    "end": 6218,
+    "quote": "without the prior written consent of the other party hereto"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 6766,
+    "end": 6901,
+    "quote": "but only by an agreement in writing signed by the party against whom any waiver, change, amendment, modification or discharge is sought"
+   },
+   "found_by": "settling"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "agreement",
+   "at": {
+    "start": 65,
+    "end": 78,
+    "quote": "April 1, 2019"
+   },
+   "note": "Also the Effective Date, by clause 3",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 1405,
+    "end": 1414,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 2099,
+    "end": 2108,
+    "quote": "five days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 2186,
+    "end": 2193,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 2335,
+    "end": 2344,
+    "quote": "five days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5362,
+    "end": 5375,
+    "quote": "two (2) years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 1013,
+    "end": 1025,
+    "quote": "Service Term"
+   },
+   "at": {
+    "start": 1002,
+    "end": 1025,
+    "quote": "During the Service Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": {
+    "start": 1756,
+    "end": 1770,
+    "quote": "Minimum Period"
+   },
+   "at": {
+    "start": 1745,
+    "end": 1770,
+    "quote": "during the Minimum Period"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l2b",
+   "relation": "on",
+   "anchor": {
+    "start": 1789,
+    "end": 1803,
+    "quote": "Effective Date"
+   },
+   "at": {
+    "start": 1772,
+    "end": 1803,
+    "quote": "beginning on the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 2096,
+    "end": 2129,
+    "quote": "on five days prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 2181,
+    "end": 2214,
+    "quote": "upon 30 days prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "anchor": {
+    "start": 2315,
+    "end": 2329,
+    "quote": "Minimum Period"
+   },
+   "at": {
+    "start": 2305,
+    "end": 2329,
+    "quote": "after the Minimum Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 2330,
+    "end": 2365,
+    "quote": "upon five days prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "anchor": {
+    "start": 3702,
+    "end": 3731,
+    "quote": "termination of this Agreement"
+   },
+   "at": {
+    "start": 3692,
+    "end": 3731,
+    "quote": "after the termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "anchor": {
+    "start": 4620,
+    "end": 4649,
+    "quote": "termination of this Agreement"
+   },
+   "at": {
+    "start": 4675,
+    "end": 4686,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "anchor": {
+    "start": 4920,
+    "end": 4942,
+    "quote": "term of this Agreement"
+   },
+   "at": {
+    "start": 4909,
+    "end": 4942,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 5382,
+    "end": 5440,
+    "quote": "expiration or termination for any reason of this Agreement"
+   },
+   "at": {
+    "start": 5308,
+    "end": 5440,
+    "quote": "During the term of this Agreement and for a period of two (2) years after expiration or termination for any reason of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": {
+    "start": 1738,
+    "end": 1744,
+    "quote": "$1,000"
+   },
+   "value": "1000",
+   "currency": "USD",
+   "per": "month",
+   "role": "fee",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 873,
+    "end": 882,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 883,
+    "end": 926,
+    "quote": "make himself available as the Company's CEO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1082,
+    "end": 1087,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1088,
+    "end": 1114,
+    "quote": "serve as the Company's CEO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1120,
+    "end": 1125,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1126,
+    "end": 1203,
+    "quote": "perform all the duties that are ordinarily and customarily performed by a CEO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1705,
+    "end": 1709,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1710,
+    "end": 1744,
+    "quote": "pay Maimon a monthly fee of $1,000"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l2b"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2047,
+    "end": 2070,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 2071,
+    "end": 2095,
+    "quote": "terminate this agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 2138,
+    "end": 2161,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 2162,
+    "end": 2168,
+    "quote": "resign"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 2228,
+    "end": 2231,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2268,
+    "end": 2292,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2407,
+    "end": 2411,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2412,
+    "end": 2527,
+    "quote": "reimburse Maimon for all reasonable pre- approved out-of-pocket expenses incurred in connection with this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3293,
+    "end": 3301,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3370,
+    "end": 3402,
+    "quote": "use any Confidential Information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3293,
+    "end": 3301,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3406,
+    "end": 3489,
+    "quote": "divulge or disclose any Confidential Information to any person, firm or corporation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3760,
+    "end": 3768,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3769,
+    "end": 3801,
+    "quote": "use any Confidential Information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3760,
+    "end": 3768,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3805,
+    "end": 3888,
+    "quote": "divulge or disclose any Confidential Information to any person, firm or corporation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4369,
+    "end": 4378,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4379,
+    "end": 4450,
+    "quote": "remove any written Confidential Information from the Company's premises"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4658,
+    "end": 4667,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4668,
+    "end": 4832,
+    "quote": "return immediately to the Company all written Confidential Information (including, without limitation, in any computer or other electronic format) in his possession"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4902,
+    "end": 4908,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 4950,
+    "end": 5147,
+    "quote": "accept work or enter into a contract or accept an obligation inconsistent or incompatible with Maimon's obligations under this Agreement or with the scope of services to be rendered for the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The 'not to' is printed away from 'agrees'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5449,
+    "end": 5462,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 5468,
+    "end": 5552,
+    "quote": "compete with the business of the Company, whether individually or through any entity"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n16b",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5449,
+    "end": 5462,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 5560,
+    "end": 5702,
+    "quote": "use (or permit the use of) any Confidential Information, directly or indirectly, for the purpose of competing with the business of the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5449,
+    "end": 5462,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 5711,
+    "end": 5885,
+    "quote": "suggest to, induce or persuade any customer, client, vendor, supplier, employee, consultant or agent of the Company to terminate or diminish its relationship with the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6120,
+    "end": 6123,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6124,
+    "end": 6158,
+    "quote": "assign its or his rights hereunder"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "The 'not' is in 'Neither'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6739,
+    "end": 6746,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6747,
+    "end": 6764,
+    "quote": "be changed orally"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "A rule of form, stated without an actor",
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7475,
+    "end": 7482,
+    "quote": "submits"
+   },
+   "action": {
+    "start": 7585,
+    "end": 7652,
+    "quote": "exclusive jurisdiction of the state courts in the State of New York"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed place for disputes",
+   "found_by": "b"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 1229,
+    "end": 1276,
+    "quote": "provisions for termination hereinafter provided"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n5",
+   "at": {
+    "start": 1872,
+    "end": 1927,
+    "quote": "should fail to perform any of the obligations hereunder"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

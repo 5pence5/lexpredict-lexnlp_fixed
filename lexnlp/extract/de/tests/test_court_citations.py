@@ -43,15 +43,23 @@ class TestCourtCitationsParser(TestCase):
         text = """
         Die Festsetzung einer Steuer ist aus (im Streitfall allein streitigen) sachlichen Gründen unbillig, wenn sie zwar dem Wortlaut des Gesetzes entspricht, aber den Wertungen des Gesetzes zuwiderläuft (vgl. Urteile des Bundesfinanzhofs - BFH - vom 4.6.2014 I R 21/13, BFHE 246, 130, BStBl II 2015, 293, Rz 10; BFH-Beschluss vom 12.7.2017 VI R 36/15, BFHE 258, 151, BStBl II 2017, 979)
         """
-        items = get_court_citation_list(text)
-        self.assertEqual(2, len(items))
+        self.assertEqual(
+            [
+                "I R 21/13",
+                "BFHE 246, 130",
+                "BStBl II 2015, 293",
+                "VI R 36/15",
+                "BFHE 258, 151",
+                "BStBl II 2017, 979",
+            ],
+            [item.text for item in get_court_citation_list(text)],
+        )
 
     def test_find_beyond_braces(self):
         text = """
         Der IV. Senat des BFH hat im Urteil in BFHE 238, 518, BStBl II 2013, 505 ebenfalls einen Anspruch auf eine Billigkeitsmaßnahme verneint, obwohl der dortige Gewinn auf einem Forderungsverzicht beruhte, durch den der dortigen Klägerin keine Liquidität zugeflossen war.
         """
-        items = get_court_citation_list(text)
-        self.assertEqual(2, len(items))
+        self.assertEqual(["BFHE 238, 518", "BStBl II 2013, 505"], [item.text for item in get_court_citation_list(text)])
 
     def test_parse(self):
         """
