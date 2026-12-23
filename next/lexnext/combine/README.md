@@ -11,7 +11,7 @@ registry = Registry()
 registry.add(Combined("norms.combined", "1.0.0", [rules, model], [chooser]))
 for item in Engine(registry).extract(text, locale="en"):
     item.attribute("doubtful")  # should a person look?
-    item.attribute("sources")  # who saw it, such as "obligations.rules obligations.model"
+    item.attribute("sources")  # who saw it, such as "obligations.rules obligations.guesses"
 ```
 
 - **No model installed?** Give `Combined` the sources you have. The chooser holds separate weights for every set of sources it was fitted on, because "not installed" is not the same as "looked and found nothing".
@@ -39,9 +39,9 @@ NORM = Family(
     kinds=frozenset({"obligation", "prohibition", "permission", "exemption"}),
     main="action",
     cue="trigger",
-    parts_from=(("condition", "obligations.model"), ("timing", "obligations.model")),
+    parts_from=(("condition", "obligations.guesses"), ("timing", "obligations.guesses")),
 )
-chooser = fit(contracts, family=NORM, order=("obligations.rules", "obligations.model"), ...)
+chooser = fit(contracts, family=NORM, order=("obligations.rules", "obligations.guesses"), ...)
 ```
 
 `contracts` are `Labelled`. **A model's finds must come from a run that never trained on that contract.** Otherwise the model looks better than it is and is trusted too much. Contracts that belong together, such as those of one company, share a `unit`.
