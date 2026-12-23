@@ -20,12 +20,13 @@ import random
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
+from dataclasses import replace
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from statistics import fmean
 from typing import Any
 
-from lexnext import Engine, Extraction, Registry
+from lexnext import Engine, Extraction, RangeValue, Registry
 from lexnext.calibration import Observation, Source, fit
 from lexnext.calibration.metrics import Scored, quality
 from lexnext.core.api import load_plugins
@@ -235,6 +236,9 @@ def _agrees(found: Find, contract: dict[str, Any]) -> bool:
         return any(
             _touches(found.start, found.end, label["at"]) for label in contract[_LAYERS[found.kind]]
         )
+    if isinstance(found.value, RangeValue):  # labels give one end, or each end its own label
+        ends = [end for end in (found.value.low, found.value.high) if end is not None]
+        return any(JUDGES[found.kind](replace(found, value=end), contract) for end in ends)
     return JUDGES[found.kind](found, contract)
 
 

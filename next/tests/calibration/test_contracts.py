@@ -15,6 +15,7 @@ from lexnext import (
     ExtractorSpec,
     MoneyValue,
     Part,
+    RangeValue,
     Registry,
     TextValue,
 )
@@ -94,6 +95,10 @@ def rows(kind: str, words: str, value: Any, **parts: str) -> list[dict[str, Any]
     return judge(CONTRACT, Engine(registry).extract(TEXT, locale="en", overlaps="all"))
 
 
+def days(low: int, high: int) -> RangeValue:
+    return RangeValue(DurationValue(Decimal(low), "day"), DurationValue(Decimal(high), "day"))
+
+
 @pytest.mark.parametrize(
     ("kind", "words", "value", "right"),
     [
@@ -102,6 +107,8 @@ def rows(kind: str, words: str, value: Any, **parts: str) -> list[dict[str, Any]
         ("duration", "30 days", DurationValue(Decimal(30), "day"), True),
         ("duration", "30 days", DurationValue(Decimal(30), "month"), False),
         ("duration", "30 days", DurationValue(Decimal(30), "day", business=True), False),
+        ("duration", "30 days", days(20, 30), True),
+        ("duration", "30 days", days(20, 40), False),
         ("money", "$500", MoneyValue(Decimal(500), "USD"), True),
         ("money", "$500", MoneyValue(Decimal(5), "USD"), False),
         ("money", "$500", MoneyValue(Decimal(500), "CAD"), False),
