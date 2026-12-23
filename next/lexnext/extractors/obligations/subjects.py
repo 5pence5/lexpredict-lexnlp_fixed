@@ -15,10 +15,47 @@ class SubjectReader(TextReader):
 
     def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        lo = self._after_number(lo, t.a)
         s = self._subject_of(t, lo, prev)
+        joined = s and not s.person and not t.inverted and self._low(s.b - 2) in ("and", "but")
+        if s and joined and self._low(s.b - 1) in lx.PRONOUNS:  # "... has read this and it shall"
+            return Subject(s.b - 1, s.b, s.b - 2, True)
+        if (s is None or not s.person) and self._low(t.a - 1) == "and" and not t.inverted:
+            s = self._sharing(t.a - 1, lo) or s
+        if (s is None or not s.person) and self._low(t.a - 1) == "," and not t.inverted:
+            e = self.people.full_phrase(lo, t.a)
+            if e and self._low(e) == "," and self._low(e + 1) in ("and", "or"):
+                s = Subject(lo, e, lo, True, self._neg(lo))  # "The Tenant, and any guest, shall"
         if s is None and not t.inverted and t.a > lo:
             s = self._after_opening(t, lo)
         return s
+
+    def _sharing(self, end: int, lo: int) -> Subject | None:
+        """Read "Defendant waives and shall not plead": two verbs with one subject."""
+        for v in range(end - 1, max(lo, end - 6), -1):
+            if (
+                self._low(v) in ("is", "was", "has", "does")
+                or not self._low(v).endswith("s")
+                or not self.toks[v].word
+                or self.toks[v].cap
+            ):
+                continue
+            for s in range(max(lo, v - 6), v):
+                if self.people.full_phrase(s, v) == v and self._low(s - 1) not in lx.PREPOSITIONS:
+                    return Subject(s, v, s, True, self._neg(s))
+        return None
+
+    def _after_number(self, lo: int, end: int) -> int:
+        """Pass over the "Section 10.2" that some clauses open with."""
+        if (
+            self._low(lo) in ("section", "clause", "article", "paragraph")
+            and lo + 2 < end
+            and self.toks[lo + 1].text[0].isdigit()
+        ):
+            k = lo + 2 + (self.toks[lo + 2].text in ".:")
+            if k < end and self.toks[k].cap:
+                return k
+        return lo
 
     def _after_opening(self, t: Trigger, lo: int) -> Subject | None:
         """Read "Upon termination of this Agreement Acme shall", where a comma is missing."""
@@ -27,15 +64,18 @@ class SubjectReader(TextReader):
             e -= 1
         while start < e and toks[start].text[0].isdigit():
             start += 1
-        if start >= e or toks[start].low not in ("upon", "on", "following", "after", "during"):
+        event = self._low(start) == "in" and self._low(start + 2) in ("event", "case")
+        if start >= e or not (
+            event or toks[start].low in ("upon", "on", "following", "after", "during")
+        ):
             return None
         for s in range(start + 2, e):
             before = toks[s - 1]
             if (
                 before.word
-                and before.low in lx.THING_NOUNS
+                and (before.low in lx.THING_NOUNS or (event and s == start + 3))
                 and self.people.full_phrase(s, e) == e
-                and toks[s].cap
+                and (toks[s].cap or (event and toks[s + 1].cap))
             ):
                 return Subject(s, e, start, True, self._neg(s))
         return None
@@ -45,7 +85,7 @@ class SubjectReader(TextReader):
         toks = self.toks
         if t.inverted:
             a, b = t.inverted
-            return Subject(a, b, t.a, self._is_person(a, b))
+            return Subject(a, b, t.a, t.rule == "task" or self._is_person(a, b))
         e = t.a
         while (
             e > lo
@@ -60,6 +100,8 @@ class SubjectReader(TextReader):
             )
         ):
             e -= 1
+        if e - 2 > lo and self._low(e - 1) == "particular" and self._low(e - 2) == "in":
+            e -= 2  # "and in particular must"
         inner: tuple[int, int] | None = None
         if e > lo and toks[e - 1].text == ",":
             j = e - 2
@@ -97,6 +139,8 @@ class SubjectReader(TextReader):
             if depth == 0:
                 if p.text in ',;:—–"”' or p.label:  # noqa: RUF001
                     break
+                if p.text == "-" and p.gap and cs < e and toks[cs].gap:
+                    break  # "Assignment - Neither party will"
                 if (
                     p.text == "."
                     and (toks[cs].gap or toks[cs].cap)
@@ -123,6 +167,20 @@ class SubjectReader(TextReader):
                 ):
                     break
             cs -= 1
+        for j in range(e - 2, max(lo, e - 9), -1):  # "shall have 5 days during which it shall"
+            if self._low(j) == "which" and self._low(j - 1) in ("during", "within"):
+                named = self.people.full_phrase(lo, e)
+                if named is None or self._low(named) not in lx.MODALS | {"has", "have"}:
+                    break
+                if self.people.full_phrase(j + 1, e) == e or self._low(e - 1) in lx.PRONOUNS:
+                    return Subject(j + 1, e, j - 1, True, promisor=(lo, named))
+        if e > lo + 3 and toks[e - 1].low == "and" and prev is None:
+            for j in range(e - 2, lo, -1):
+                if self._low(j) == "that" and self._low(j - 1) in lx.ACK_VERBS:
+                    speaker = self._promisor(j, lo)  # "acknowledges that it is watched and shall"
+                    if speaker:
+                        return Subject(*speaker, e - 1, True, self._neg(speaker[0]))
+                    break
         # "A, B and C shall"
         best = None
         for s in range(lo, e):

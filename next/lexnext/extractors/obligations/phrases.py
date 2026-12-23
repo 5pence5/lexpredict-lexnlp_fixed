@@ -9,6 +9,9 @@ from typing import Literal
 from . import lexicon as lx
 from .tokens import Token
 
+WHOLE = frozenset(("without consent", "without approval"))
+"""Cues that say enough with nothing after them."""
+
 type PhraseKind = Literal["condition", "exception", "timing", "override"]
 
 _CUES_BY_KIND: dict[PhraseKind, str] = {
@@ -296,7 +299,7 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
         if cue == "upon" and _about_time(toks, j, b):
             kind = "timing"
         end = _end(toks, j, b, cue, kind, front)
-        if cue in CLOSED or any(t.low not in ("that", ",") for t in toks[j:end]):
+        if cue in CLOSED | WHOLE or any(t.low not in ("that", ",") for t in toks[j:end]):
             out.append(Phrase(kind, i, end, cue))
         i = max(end, i + 1)
     return out

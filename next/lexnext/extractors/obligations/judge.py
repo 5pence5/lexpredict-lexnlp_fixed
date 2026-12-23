@@ -8,15 +8,82 @@ from .base import TextReader
 from .model import NormKind
 from .phrases import cue_at
 from .records import Subject, Trigger
+from .tokens import Token
+
+type Verdict = tuple[NormKind, tuple[int, int] | None, float]
+"""The kind of a norm, who is bound, and how sure this is."""
+
+RIGHTS = frozenset(("right", "rights", "title", "interest", "ownership", "remedies"))
+MONEY = lx.word_set("""
+    payment payments interest fee fees compensation refund refunds sum sums amount amounts damages
+    charge charges commission bonus penalty benefits reimbursement indemnification
+""")
+
+
+def rest_of(toks: list[Token], verb: int) -> set[str]:
+    """Return the few words after a verb."""
+    return {t.low for t in toks[verb + 1 : verb + 4]}
 
 
 class JudgeReader(TextReader):
     """Separates rules from definitions, facts and predictions."""
 
-    def _judge(  # noqa: PLR0915
+    def _judge(
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
-    ) -> tuple[NormKind, tuple[int, int] | None, float] | None:
+    ) -> Verdict | None:
         """Is this a rule about conduct? If so: its kind, who is bound, and how sure."""
+        found = self._first_look(t, s, b, d_counter)
+        if found and found[0] == "prohibition":
+            return self._ban(t, s, b, found)
+        return found
+
+    def _ban(self, t: Trigger, s: Subject, b: int, found: Verdict) -> Verdict | None:
+        """Turn away what only sounds like a ban, and spot who is spared something."""
+        kind, bearer, score = found
+        about = {self._low(q) for q in range(s.a, s.b)}
+        verb = self._low(t.verb)
+        rest = [self._low(q) for q in range(t.verb + 1, min(b, t.verb + 14))]
+        near = set(rest[:7])
+        who = (s.a, s.b) if s.person else bearer
+        if (
+            "interpretation" in near
+            or (verb == "form" and "part" in near)
+            or (verb in ("acquire", "gain", "obtain") and near & RIGHTS)
+            or (verb == "contain" and about & {"representations", "warranties", "representation"})
+            or (verb == "applied" and about & {"obligation", "obligations", "restrictions"})
+            or (verb == "capped" and about & {"liability", "liabilities"})
+            or (verb == "guarantee" and t.modal in ("can", "cannot"))
+            or (
+                (self._low(t.a - 1) == "and" and self._low(t.a - 2) == "not")
+                and self._low(t.a - 3) in ("does", "do", "did")
+                and verb in ("violate", "conflict", "contravene", "breach", "result", "constitute")
+            )
+        ):
+            return None
+        if t.rule == "promise-not" and self._low(t.verb + 1) == "for":
+            return None  # "accountable to Parliament and not to ministers for ..."
+        spared = (
+            (verb == "incur" and near & {"liability", "liabilities"})
+            or verb in ("penalized", "penalised")
+            or (verb == "held" and near & {"liable", "responsible"})
+            or t.rule == "be-under-duty"
+        )
+        if spared:
+            return "exemption", who, score
+        if (
+            (s.negative and verb in ("paid", "payable", "due", "owed", "owing", "required"))
+            or (verb == "assessed" and t.passive)
+        ) and about & MONEY:
+            return "exemption", bearer, 0.7
+        if t.rule in ("be-entitled", "be-eligible", "have-right", "have-rights") and (
+            verb in ("receive", "any", "a", "an", "the", "further") or verb in MONEY
+        ):
+            return kind, bearer, 0.6  # people differ on whether this bans anything
+        return found
+
+    def _first_look(  # noqa: PLR0915
+        self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
+    ) -> Verdict | None:
         if s.b <= s.a:
             return None
         kind = t.kind
@@ -74,6 +141,10 @@ class JudgeReader(TextReader):
             )
         if special:
             if not s.person:
+                ban = t.rule == "be-to" and kind == "prohibition"
+                ban = ban and verb not in lx.EFFECT_PARTICIPLES
+                if t.passive and (t.rule == "need-not" or ban) and self._low(s.a) != "it":
+                    return kind, None, 0.6  # "the sample need not be removed"
                 if self._low(s.a) == "it" or t.rule in ("promise", "reserve", "be-to"):
                     return None
                 if (
@@ -97,7 +168,8 @@ class JudgeReader(TextReader):
             "by",
         ):
             return None
-        if t.passive and t.modal == "can" and not t.negative:
+        only = any(self._low(q) == "only" for q in range(t.a, t.verb))
+        if t.passive and t.modal == "can" and not t.negative and not only:
             return None
         if s.person and not t.passive and not t.soft and kind == "obligation" and t.verb + 1 < b:
             if self._low(t.verb + 1) == "no" and self._low(t.verb + 2) not in (
@@ -124,7 +196,22 @@ class JudgeReader(TextReader):
                 and not by
             ):
                 return None
-            if verb in lx.EFFECT_PARTICIPLES or (verb in ("based", "located") and not by):
+            near = {self._low(q) for q in range(t.verb + 1, min(b, t.verb + 6))}
+            about = {self._low(q) for q in range(s.a, s.b)}
+            if verb == "limited" and about & {"liability", "liabilities"}:
+                return "exemption", None, 0.7
+            if verb == "given" and about & {"refund", "refunds", "payment", "compensation"}:
+                return kind, by, 0.6
+            if kind == "right" and (
+                near & {"counterpart", "counterparts"} or (verb == "amended" and not s.person)
+            ):
+                return kind, by, 0.4  # label guides disagree on these
+            if verb == "treated" and near & {"confidence", "confidential", "confidentially"}:
+                return kind, by or s.promisor, 0.75
+            hands_over = verb == "given" and s.person  # "the Licensor will be given notice"
+            if (verb in lx.EFFECT_PARTICIPLES and not hands_over) or (
+                verb in ("based", "located") and not by
+            ):
                 return None
             if by:
                 return kind, by, 0.85
@@ -207,11 +294,14 @@ class JudgeReader(TextReader):
                 return None
             return kind, s.promisor, 0.6
         if s.person or (s.promisor and verb in lx.ACTION_VERBS - lx.EFFECT_VERBS):
-            if verb in lx.STATIVE_VERBS:
+            if verb in lx.STATIVE_VERBS and not (verb == "exceed" and t.modal == "may"):
                 return None
             if t.modal == "should":
                 return (kind, bearer, 0.5) if verb in lx.ACTION_VERBS else None
-            if verb == "have" and t.modal == "must":
+            if verb == "have" and (
+                t.modal == "must"
+                or (t.modal in ("shall", "will") and "regard" in rest_of(self.toks, t.verb))
+            ):
                 return kind, bearer, 0.7
             if verb == "have" or (
                 verb == "retain"
@@ -245,10 +335,22 @@ class JudgeReader(TextReader):
             return kind, s.promisor, 0.6
         return None
 
+    def _body(self, s: Subject) -> bool:
+        """Return whether this names an organisation: "the Insolvency Service"."""
+        return (
+            self._low(s.b - 1) in ("service", "office", "gateway", "programme", "fund", "network")
+            and s.b - s.a > 2
+            and all(self.toks[q].cap for q in range(s.a + 1, s.b))
+        )
+
     def _acts(self, s: Subject, verb: str) -> bool:
         """Return whether an unknown name does what only somebody can do: "HFEA will protect"."""
+        if verb in ("ensure", "assess", "provide", "endeavour", "endeavor") and self._body(s):
+            return True
         if verb not in lx.ACTION_VERBS - lx.EFFECT_VERBS - lx.COMPLIANCE_VERBS - lx.STATIVE_VERBS:
             return False
+        if self._body(s):
+            return True
         words = [t for t in self.toks[s.a : s.b] if t.word]
         last = self.toks[s.b - 1]
         if not last.cap or any(t.low in lx.THING_NOUNS | lx.PREPOSITIONS for t in words):
