@@ -1,0 +1,2675 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-kubient-order",
+ "language": "en",
+ "title": "KUBIENT,INC 07 02 2020-EX-10.14-MASTER SERVICES AGREEMENT Part2",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "advertising services",
+ "split": "dev",
+ "group": "cuad-kubientinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "1145d34d95146782b28cc3959f1cf8a5b57d4745b59589c0ca95afaae636cd42",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "NATURE OF ENGAGEMENT",
+   "heading": "NATURE OF ENGAGEMENT",
+   "at": {
+    "start": 321,
+    "end": 497,
+    "quote": "NATURE OF ENGAGEMENT: Customer has retained Kubient to help increase revenue from its consumer offerings, including but not limited to its websites, apps, videos, and podcasts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "SERVICES",
+   "heading": "SERVICES",
+   "at": {
+    "start": 498,
+    "end": 766,
+    "quote": "SERVICES: Kubient shall provide to Customer advertising and related business revenue consultation with respect to the AP News site, AP News mobile app, AP DNE sites and widgets. This includes all categories identified in the threshold table in Schedule 1 to Exhibit B."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "REVENUE SHARE/FEE",
+   "heading": "REVENUE SHARE/FEE",
+   "at": {
+    "start": 767,
+    "end": 1132,
+    "quote": "REVENUE SHARE/FEE: Commencing on March 1, 2020 and thereafter, the Parties shall share revenue generated from Customer's consumer offerings, including but not limited to its content, technology, traffic, data, websites, apps, videos and podcasts, without offset and regardless of which Party is responsible for securing such revenue, as per the attached Schedule 1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "RECONCILIATION/PAYMENT TERMS",
+   "heading": "RECONCILIATION/PAYMENT TERMS",
+   "at": {
+    "start": 1133,
+    "end": 1492,
+    "quote": "RECONCILIATION/PAYMENT TERMS: The Parties agree to reconcile revenue numbers and the revenue share calculations no later than 10 days following the end of each calendar month during which the Services were rendered. Subject to the doctrine of sequential liability, payment shall be made to the appropriate Party net 30 days from the end of the calendar month."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "NON-CIRCUMVENT",
+   "heading": "NON-CIRCUMVENT",
+   "at": {
+    "start": 1493,
+    "end": 3015,
+    "quote": "NON-CIRCUMVENT: As part of the Services provided under the Agreement and any applicable exhibits, Kubient will be working with and introducing certain third-party advertisers, sponsors, agencies, media buyers, service providers, vendors, publishers, affiliates and/or media partners (collectively \"Third-Party\") with whom Customer does not have a pre-existing relationship. During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof, Customer agrees not to work with, directly or indirectly, any Third-Party that Customer comes to know through disclosure by Kubient as part of the Services, without the express written consent of Kubient and compensation to Kubient under the applicable exhibit and/or schedule. Provided however, this provision shall not apply in the event Customer can establish, in writing, that it had a preexisting working relationship with such Third-Party prior to the Agreement and without Kubient's assistance. Customer acknowledges that this provision is reasonable and necessary for the protection of Kubient and that Kubient will be irrevocably damaged if such covenant is not specifically enforced. Customer further agrees that Kubient will be entitled to seek injunctive relief for the purpose of restraining Customer from violating this covenant (and no bond or other security shall be required in connection therewith) in addition to any other relief to which Kubient may be entitled under the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "NON-SOLICITATION",
+   "heading": "NON-SOLICITATION",
+   "at": {
+    "start": 3016,
+    "end": 3972,
+    "quote": "NON-SOLICITATION: During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof, Customer shall not, without Kubient's prior written consent, directly or indirectly (i) solicit or encourage any person to leave the employment or other service of Kubient; or (ii) hire, on behalf of Customer or any other person or entity, any person who has left the employment of Kubient within the one (1) year period following the termination or end of that person's employment. During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof, Customer shall not, whether for its own account or for the account of any other person or entity, interfere with the relationship of Kubient with, or endeavor to entice away from Kubient, any person or entity who was or is a an employee or Third-Party of Kubient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6i",
+   "label": "NON-SOLICITATION(i)",
+   "parent": "c6",
+   "at": {
+    "start": 3264,
+    "end": 3355,
+    "quote": "(i) solicit or encourage any person to leave the employment or other service of Kubient; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6ii",
+   "label": "NON-SOLICITATION(ii)",
+   "parent": "c6",
+   "at": {
+    "start": 3356,
+    "end": 3972,
+    "quote": "(ii) hire, on behalf of Customer or any other person or entity, any person who has left the employment of Kubient within the one (1) year period following the termination or end of that person's employment. During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof, Customer shall not, whether for its own account or for the account of any other person or entity, interfere with the relationship of Kubient with, or endeavor to entice away from Kubient, any person or entity who was or is a an employee or Third-Party of Kubient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "CONFLICTING TERMS",
+   "heading": "CONFLICTING TERMS",
+   "at": {
+    "start": 3973,
+    "end": 4185,
+    "quote": "CONFLICTING TERMS: The Schedule 1 shall supersede the flat fee and Initial Revenue Share set forth in Exhibit A. The payment term provision above shall supersede the payment term provision set forth in Exhibit A."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1",
+   "label": "Schedule 1",
+   "heading": "SCHEDULE 1 TO EXHIBIT 'B'",
+   "at": {
+    "start": 4503,
+    "end": 7600,
+    "quote": "SCHEDULE 1 TO EXHIBIT 'B' This Schedule 1 to Exhibit B (\"Schedule 1\") is entered into as of the 26th day of March, 2020 by and between Kubient, Inc. (\"Kubient\"), and The Associated Press (\"Customer\"). This Schedule 1 is hereby incorporated into and made a part of Exhibit B to the Master Services Agreement between the Parties (Effective Date: February 5, 2020). Monthly Revenue* Below Threshold Above Threshold Type Threshold Customer Kubient Customer Kubient Programmatic/Display $ 300,000.00 90% 10%** 50% 50% Video $ 30,000.00 100% 0 % 50% 50% Direct Deals*** Undertone 100% 0 % 50% 50% Native**** $ 100,000.00 100% 0 % 50% 50% Data/Newsletter $ - 0 % 0 % 50% 50% Podcasts $ - 0 % 0 % 50% 50% Other $ - 0 % 0 % 50% 50% *All \"Revenue\" calculations shall refer to gross revenue actually received by the collecting party less client credits and allowances for returns, but without any deduction or offset for costs incurred by either Party, except for \"Direct Deals\". For \"Direct Deals\", \"Revenue\" shall refer to Net Revenue, defined as gross revenue actually received by the collecting party less client credits and allowances for returns and less any agreed upon costs incurred by either Party in support of a \"Direct Deal\" for such things as production, photography, video, content creation and/or media buying (i.e. Nativo). Programmatic/Display refers to revenue generated by the following clients and any additional clients that AP adds during the term: Google Adexchange, Index Exchange, OpenX, Smaata, Rhythm One; Rubicon; TripleLift; Amazon; DistrictM; AppNexus; Xandr; Media.net; Criteo; Sovm; Saamba; AOL Marketplace **Kubient \"Below Threshold\" monthly compensation shall act as a guaranteed draw against any Kubient \"Above Threshold\" monthly compensation generated from any/all Types of \"Revenue\". This compensation shall expire on September 1, 2020, such that Kubient shall not be entitled to or receive after the month of August. ***\"Direct Deals\" shall refer to any sort of sponsorship or customized off-platform opportunity (e.g., via AP's native or social media channels) introduced by Kubient. Kubient shall have no right to or interest in \"Revenue\" generated from Direct Deals with Regions Bank, Undertone, or Healthgrades. Kubient shall have no right to or interest in \"Revenue\" generated from Nativo, except for new \"Direct Deals\" introduced by Kubient that generate Net Revenue. ****\"Native\" ad-based revenue is generated by Taboola. Kubient shall have no right to or interest in any \"Above Threshold\" Native ad- based revenue generated by Taboola. ACKNOWLEDGEMENT: Customer acknowledges and agrees that the above calculations are based on its own revenue reports and present a fair, reasonable and accurate representation of its monthly average digital revenue. IN WITNESS WHEREOF, the parties hereto have caused this Exhibit B to be executed by their duly authorized representatives as of the 26th day of March, 2020. Kubient Signature: By: /s/ Paul Roberts Its: President Date: 3/27/2020 Customer Signature: By: /s/ Ted Mendelsohn Its: VP, Commercial Mkts Date: 3/27/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cs1a",
+   "label": "ACKNOWLEDGEMENT",
+   "heading": "ACKNOWLEDGEMENT",
+   "parent": "cs1",
+   "at": {
+    "start": 7075,
+    "end": 7600,
+    "quote": "ACKNOWLEDGEMENT: Customer acknowledges and agrees that the above calculations are based on its own revenue reports and present a fair, reasonable and accurate representation of its monthly average digital revenue. IN WITNESS WHEREOF, the parties hereto have caused this Exhibit B to be executed by their duly authorized representatives as of the 26th day of March, 2020. Kubient Signature: By: /s/ Paul Roberts Its: President Date: 3/27/2020 Customer Signature: By: /s/ Ted Mendelsohn Its: VP, Commercial Mkts Date: 3/27/2020"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Kubient, Inc.",
+   "kind": "company",
+   "role": "Kubient",
+   "aliases": [
+    "Kubient"
+   ],
+   "at": {
+    "start": 91,
+    "end": 104,
+    "quote": "Kubient, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 91,
+     "end": 104,
+     "quote": "Kubient, Inc."
+    },
+    {
+     "start": 107,
+     "end": 114,
+     "quote": "Kubient"
+    },
+    {
+     "start": 365,
+     "end": 372,
+     "quote": "Kubient"
+    },
+    {
+     "start": 508,
+     "end": 515,
+     "quote": "Kubient"
+    },
+    {
+     "start": 1591,
+     "end": 1598,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2137,
+     "end": 2144,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2209,
+     "end": 2216,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2237,
+     "end": 2244,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2493,
+     "end": 2500,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2607,
+     "end": 2614,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2624,
+     "end": 2631,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2736,
+     "end": 2743,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2971,
+     "end": 2978,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3208,
+     "end": 3215,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3344,
+     "end": 3351,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3462,
+     "end": 3469,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3842,
+     "end": 3849,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3888,
+     "end": 3895,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3964,
+     "end": 3971,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4343,
+     "end": 4350,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4638,
+     "end": 4651,
+     "quote": "Kubient, Inc."
+    },
+    {
+     "start": 4654,
+     "end": 4661,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4939,
+     "end": 4946,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4956,
+     "end": 4963,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6134,
+     "end": 6141,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6224,
+     "end": 6231,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6377,
+     "end": 6384,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6607,
+     "end": 6614,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6616,
+     "end": 6623,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6747,
+     "end": 6754,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6870,
+     "end": 6877,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6960,
+     "end": 6967,
+     "quote": "Kubient"
+    },
+    {
+     "start": 7446,
+     "end": 7453,
+     "quote": "Kubient"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "The Associated Press",
+   "kind": "company",
+   "role": "Customer",
+   "aliases": [
+    "Customer",
+    "AP"
+   ],
+   "at": {
+    "start": 122,
+    "end": 142,
+    "quote": "The Associated Press"
+   },
+   "not_in": [
+    "AP News",
+    "AP DNE"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 122,
+     "end": 142,
+     "quote": "The Associated Press"
+    },
+    {
+     "start": 145,
+     "end": 153,
+     "quote": "Customer"
+    },
+    {
+     "start": 343,
+     "end": 351,
+     "quote": "Customer"
+    },
+    {
+     "start": 533,
+     "end": 541,
+     "quote": "Customer"
+    },
+    {
+     "start": 877,
+     "end": 885,
+     "quote": "Customer"
+    },
+    {
+     "start": 1815,
+     "end": 1823,
+     "quote": "Customer"
+    },
+    {
+     "start": 2013,
+     "end": 2021,
+     "quote": "Customer"
+    },
+    {
+     "start": 2092,
+     "end": 2100,
+     "quote": "Customer"
+    },
+    {
+     "start": 2353,
+     "end": 2361,
+     "quote": "Customer"
+    },
+    {
+     "start": 2515,
+     "end": 2523,
+     "quote": "Customer"
+    },
+    {
+     "start": 2707,
+     "end": 2715,
+     "quote": "Customer"
+    },
+    {
+     "start": 2818,
+     "end": 2826,
+     "quote": "Customer"
+    },
+    {
+     "start": 3180,
+     "end": 3188,
+     "quote": "Customer"
+    },
+    {
+     "start": 3380,
+     "end": 3388,
+     "quote": "Customer"
+    },
+    {
+     "start": 3709,
+     "end": 3717,
+     "quote": "Customer"
+    },
+    {
+     "start": 4414,
+     "end": 4422,
+     "quote": "Customer"
+    },
+    {
+     "start": 4669,
+     "end": 4689,
+     "quote": "The Associated Press"
+    },
+    {
+     "start": 4692,
+     "end": 4700,
+     "quote": "Customer"
+    },
+    {
+     "start": 4930,
+     "end": 4938,
+     "quote": "Customer"
+    },
+    {
+     "start": 4947,
+     "end": 4955,
+     "quote": "Customer"
+    },
+    {
+     "start": 5939,
+     "end": 5941,
+     "quote": "AP"
+    },
+    {
+     "start": 6555,
+     "end": 6557,
+     "quote": "AP"
+    },
+    {
+     "start": 7092,
+     "end": 7100,
+     "quote": "Customer"
+    },
+    {
+     "start": 7517,
+     "end": 7525,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 107,
+    "end": 114,
+    "quote": "Kubient"
+   },
+   "meaning": {
+    "start": 91,
+    "end": 104,
+    "quote": "Kubient, Inc."
+   },
+   "party": "p1",
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 145,
+    "end": 153,
+    "quote": "Customer"
+   },
+   "meaning": {
+    "start": 122,
+    "end": 142,
+    "quote": "The Associated Press"
+   },
+   "party": "p2",
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 253,
+    "end": 262,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 217,
+    "end": 246,
+    "quote": "the Master Services Agreement"
+   },
+   "uses": [
+    {
+     "start": 237,
+     "end": 246,
+     "quote": "Agreement"
+    },
+    {
+     "start": 253,
+     "end": 262,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1552,
+     "end": 1561,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1912,
+     "end": 1921,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2471,
+     "end": 2480,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3005,
+     "end": 3014,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3079,
+     "end": 3088,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3608,
+     "end": 3617,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4800,
+     "end": 4809,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1791,
+    "end": 1802,
+    "quote": "Third-Party"
+   },
+   "meaning": {
+    "start": 1636,
+    "end": 1775,
+    "quote": "certain third-party advertisers, sponsors, agencies, media buyers, service providers, vendors, publishers, affiliates and/or media partners"
+   },
+   "uses": [
+    {
+     "start": 1791,
+     "end": 1802,
+     "quote": "Third-Party"
+    },
+    {
+     "start": 2075,
+     "end": 2086,
+     "quote": "Third-Party"
+    },
+    {
+     "start": 2446,
+     "end": 2457,
+     "quote": "Third-Party"
+    },
+    {
+     "start": 3949,
+     "end": 3960,
+     "quote": "Third-Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 4560,
+    "end": 4570,
+    "quote": "Schedule 1"
+   },
+   "meaning": {
+    "start": 4529,
+    "end": 4557,
+    "quote": "This Schedule 1 to Exhibit B"
+   },
+   "uses": [
+    {
+     "start": 742,
+     "end": 752,
+     "quote": "Schedule 1"
+    },
+    {
+     "start": 1121,
+     "end": 1131,
+     "quote": "Schedule 1"
+    },
+    {
+     "start": 3996,
+     "end": 4006,
+     "quote": "Schedule 1"
+    },
+    {
+     "start": 4534,
+     "end": 4544,
+     "quote": "Schedule 1"
+    },
+    {
+     "start": 4560,
+     "end": 4570,
+     "quote": "Schedule 1"
+    },
+    {
+     "start": 4709,
+     "end": 4719,
+     "quote": "Schedule 1"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 4654,
+    "end": 4661,
+    "quote": "Kubient"
+   },
+   "meaning": {
+    "start": 4638,
+    "end": 4651,
+    "quote": "Kubient, Inc."
+   },
+   "party": "p1",
+   "id": "dnew2",
+   "uses": [
+    {
+     "start": 91,
+     "end": 98,
+     "quote": "Kubient"
+    },
+    {
+     "start": 107,
+     "end": 114,
+     "quote": "Kubient"
+    },
+    {
+     "start": 365,
+     "end": 372,
+     "quote": "Kubient"
+    },
+    {
+     "start": 508,
+     "end": 515,
+     "quote": "Kubient"
+    },
+    {
+     "start": 1591,
+     "end": 1598,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2137,
+     "end": 2144,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2209,
+     "end": 2216,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2237,
+     "end": 2244,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2493,
+     "end": 2500,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2607,
+     "end": 2614,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2624,
+     "end": 2631,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2736,
+     "end": 2743,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2971,
+     "end": 2978,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3208,
+     "end": 3215,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3344,
+     "end": 3351,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3462,
+     "end": 3469,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3842,
+     "end": 3849,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3888,
+     "end": 3895,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3964,
+     "end": 3971,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4343,
+     "end": 4350,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4638,
+     "end": 4645,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4654,
+     "end": 4661,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4939,
+     "end": 4946,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4956,
+     "end": 4963,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6134,
+     "end": 6141,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6224,
+     "end": 6231,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6377,
+     "end": 6384,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6607,
+     "end": 6614,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6616,
+     "end": 6623,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6747,
+     "end": 6754,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6870,
+     "end": 6877,
+     "quote": "Kubient"
+    },
+    {
+     "start": 6960,
+     "end": 6967,
+     "quote": "Kubient"
+    },
+    {
+     "start": 7446,
+     "end": 7453,
+     "quote": "Kubient"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "term": {
+    "start": 4692,
+    "end": 4700,
+    "quote": "Customer"
+   },
+   "meaning": {
+    "start": 4669,
+    "end": 4689,
+    "quote": "The Associated Press"
+   },
+   "party": "p2",
+   "id": "dnew1",
+   "uses": [
+    {
+     "start": 145,
+     "end": 153,
+     "quote": "Customer"
+    },
+    {
+     "start": 343,
+     "end": 351,
+     "quote": "Customer"
+    },
+    {
+     "start": 533,
+     "end": 541,
+     "quote": "Customer"
+    },
+    {
+     "start": 877,
+     "end": 885,
+     "quote": "Customer"
+    },
+    {
+     "start": 1815,
+     "end": 1823,
+     "quote": "Customer"
+    },
+    {
+     "start": 2013,
+     "end": 2021,
+     "quote": "Customer"
+    },
+    {
+     "start": 2092,
+     "end": 2100,
+     "quote": "Customer"
+    },
+    {
+     "start": 2353,
+     "end": 2361,
+     "quote": "Customer"
+    },
+    {
+     "start": 2515,
+     "end": 2523,
+     "quote": "Customer"
+    },
+    {
+     "start": 2707,
+     "end": 2715,
+     "quote": "Customer"
+    },
+    {
+     "start": 2818,
+     "end": 2826,
+     "quote": "Customer"
+    },
+    {
+     "start": 3180,
+     "end": 3188,
+     "quote": "Customer"
+    },
+    {
+     "start": 3380,
+     "end": 3388,
+     "quote": "Customer"
+    },
+    {
+     "start": 3709,
+     "end": 3717,
+     "quote": "Customer"
+    },
+    {
+     "start": 4414,
+     "end": 4422,
+     "quote": "Customer"
+    },
+    {
+     "start": 4692,
+     "end": 4700,
+     "quote": "Customer"
+    },
+    {
+     "start": 4930,
+     "end": 4938,
+     "quote": "Customer"
+    },
+    {
+     "start": 4947,
+     "end": 4955,
+     "quote": "Customer"
+    },
+    {
+     "start": 7092,
+     "end": 7100,
+     "quote": "Customer"
+    },
+    {
+     "start": 7517,
+     "end": 7525,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 5232,
+    "end": 5239,
+    "quote": "Revenue"
+   },
+   "meaning": {
+    "start": 5269,
+    "end": 5470,
+    "quote": "gross revenue actually received by the collecting party less client credits and allowances for returns, but without any deduction or offset for costs incurred by either Party, except for \"Direct Deals\""
+   },
+   "uses": [
+    {
+     "start": 4048,
+     "end": 4055,
+     "quote": "Revenue"
+    },
+    {
+     "start": 4874,
+     "end": 4881,
+     "quote": "Revenue"
+    },
+    {
+     "start": 5232,
+     "end": 5239,
+     "quote": "Revenue"
+    },
+    {
+     "start": 5493,
+     "end": 5500,
+     "quote": "Revenue"
+    },
+    {
+     "start": 6304,
+     "end": 6311,
+     "quote": "Revenue"
+    },
+    {
+     "start": 6663,
+     "end": 6670,
+     "quote": "Revenue"
+    },
+    {
+     "start": 6794,
+     "end": 6801,
+     "quote": "Revenue"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 5517,
+    "end": 5528,
+    "quote": "Net Revenue"
+   },
+   "meaning": {
+    "start": 5541,
+    "end": 5817,
+    "quote": "gross revenue actually received by the collecting party less client credits and allowances for returns and less any agreed upon costs incurred by either Party in support of a \"Direct Deal\" for such things as production, photography, video, content creation and/or media buying"
+   },
+   "uses": [
+    {
+     "start": 5517,
+     "end": 5528,
+     "quote": "Net Revenue"
+    },
+    {
+     "start": 6892,
+     "end": 6903,
+     "quote": "Net Revenue"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5521,
+    "end": 5528,
+    "quote": "Revenue"
+   },
+   "meaning": {
+    "start": 5517,
+    "end": 5528,
+    "quote": "Net Revenue"
+   },
+   "note": "A second meaning, for Direct Deals only.",
+   "uses": [],
+   "found_by": "b"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 5833,
+    "end": 5853,
+    "quote": "Programmatic/Display"
+   },
+   "meaning": {
+    "start": 5864,
+    "end": 6131,
+    "quote": "revenue generated by the following clients and any additional clients that AP adds during the term: Google Adexchange, Index Exchange, OpenX, Smaata, Rhythm One; Rubicon; TripleLift; Amazon; DistrictM; AppNexus; Xandr; Media.net; Criteo; Sovm; Saamba; AOL Marketplace"
+   },
+   "uses": [
+    {
+     "start": 4964,
+     "end": 4984,
+     "quote": "Programmatic/Display"
+    },
+    {
+     "start": 5833,
+     "end": 5853,
+     "quote": "Programmatic/Display"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 6452,
+    "end": 6464,
+    "quote": "Direct Deals"
+   },
+   "meaning": {
+    "start": 6481,
+    "end": 6614,
+    "quote": "any sort of sponsorship or customized off-platform opportunity (e.g., via AP's native or social media channels) introduced by Kubient"
+   },
+   "uses": [
+    {
+     "start": 5051,
+     "end": 5063,
+     "quote": "Direct Deals"
+    },
+    {
+     "start": 5457,
+     "end": 5469,
+     "quote": "Direct Deals"
+    },
+    {
+     "start": 5477,
+     "end": 5489,
+     "quote": "Direct Deals"
+    },
+    {
+     "start": 6452,
+     "end": 6464,
+     "quote": "Direct Deals"
+    },
+    {
+     "start": 6687,
+     "end": 6699,
+     "quote": "Direct Deals"
+    },
+    {
+     "start": 6842,
+     "end": 6854,
+     "quote": "Direct Deals"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1349,
+    "end": 1396,
+    "quote": "Subject to the doctrine of sequential liability"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2170,
+    "end": 2289,
+    "quote": "without the express written consent of Kubient and compensation to Kubient under the applicable exhibit and/or schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 2324,
+    "end": 2513,
+    "quote": "shall not apply in the event Customer can establish, in writing, that it had a preexisting working relationship with such Third-Party prior to the Agreement and without Kubient's assistance"
+   },
+   "note": "A proviso that switches the ban off.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 3200,
+    "end": 3239,
+    "quote": "without Kubient's prior written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 6826,
+    "end": 6903,
+    "quote": "except for new \"Direct Deals\" introduced by Kubient that generate Net Revenue"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-03-26",
+   "role": "agreement",
+   "at": {
+    "start": 53,
+    "end": 75,
+    "quote": "26th day of March 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2020-02-05",
+   "role": "other",
+   "at": {
+    "start": 302,
+    "end": 318,
+    "quote": "February 5, 2020"
+   },
+   "note": "Effective date of the Master Services Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2020-03-01",
+   "role": "effective",
+   "at": {
+    "start": 800,
+    "end": 813,
+    "quote": "March 1, 2020"
+   },
+   "note": "Start of the revenue share.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 1259,
+    "end": 1266,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 1449,
+    "end": 1456,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 1943,
+    "end": 1955,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3110,
+    "end": 3122,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3481,
+    "end": 3493,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3639,
+    "end": 3651,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2020-03-26",
+   "role": "agreement",
+   "at": {
+    "start": 4318,
+    "end": 4341,
+    "quote": "26th day of March, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2020-03-27",
+   "role": "signature",
+   "at": {
+    "start": 4404,
+    "end": 4413,
+    "quote": "3/27/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2020-03-27",
+   "role": "signature",
+   "at": {
+    "start": 4488,
+    "end": 4497,
+    "quote": "3/27/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2020-03-26",
+   "role": "agreement",
+   "at": {
+    "start": 4599,
+    "end": 4622,
+    "quote": "26th day of March, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2020-02-05",
+   "role": "other",
+   "at": {
+    "start": 4847,
+    "end": 4863,
+    "quote": "February 5, 2020"
+   },
+   "note": "Effective date of the Master Services Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2020-09-01",
+   "role": "expiry",
+   "at": {
+    "start": 6348,
+    "end": 6365,
+    "quote": "September 1, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6440,
+    "end": 6446,
+    "quote": "August"
+   },
+   "note": "No year is printed.",
+   "found_by": "b"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2020-03-26",
+   "role": "agreement",
+   "at": {
+    "start": 7421,
+    "end": 7444,
+    "quote": "26th day of March, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2020-03-27",
+   "role": "signature",
+   "at": {
+    "start": 7507,
+    "end": 7516,
+    "quote": "3/27/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2020-03-27",
+   "role": "signature",
+   "at": {
+    "start": 7591,
+    "end": 7600,
+    "quote": "3/27/2020"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 786,
+    "end": 828,
+    "quote": "Commencing on March 1, 2020 and thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 1277,
+    "end": 1347,
+    "quote": "the end of each calendar month during which the Services were rendered"
+   },
+   "at": {
+    "start": 1245,
+    "end": 1347,
+    "quote": "no later than 10 days following the end of each calendar month during which the Services were rendered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 1462,
+    "end": 1491,
+    "quote": "the end of the calendar month"
+   },
+   "at": {
+    "start": 1445,
+    "end": 1491,
+    "quote": "net 30 days from the end of the calendar month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 1966,
+    "end": 2011,
+    "quote": "the expiration or earlier termination thereof"
+   },
+   "at": {
+    "start": 1867,
+    "end": 2011,
+    "quote": "During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 3133,
+    "end": 3178,
+    "quote": "the expiration or earlier termination thereof"
+   },
+   "at": {
+    "start": 3034,
+    "end": 3178,
+    "quote": "During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 3511,
+    "end": 3561,
+    "quote": "the termination or end of that person's employment"
+   },
+   "at": {
+    "start": 3470,
+    "end": 3561,
+    "quote": "within the one (1) year period following the termination or end of that person's employment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 3662,
+    "end": 3707,
+    "quote": "the expiration or earlier termination thereof"
+   },
+   "at": {
+    "start": 3563,
+    "end": 3707,
+    "quote": "During the Term and any renewal terms of the Agreement, and for a period of one (1) year following the expiration or earlier termination thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": {
+    "start": 6421,
+    "end": 6446,
+    "quote": "after the month of August"
+   },
+   "note": "No year is printed.",
+   "times": [
+    "t19"
+   ],
+   "anchor": {
+    "start": 6427,
+    "end": 6446,
+    "quote": "the month of August"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "300000",
+   "role": "threshold",
+   "at": {
+    "start": 4985,
+    "end": 4997,
+    "quote": "$ 300,000.00"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "90",
+   "role": "customer share",
+   "at": {
+    "start": 4998,
+    "end": 5001,
+    "quote": "90%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "10",
+   "role": "kubient share",
+   "at": {
+    "start": 5002,
+    "end": 5005,
+    "quote": "10%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5008,
+    "end": 5011,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5012,
+    "end": 5015,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "30000",
+   "role": "threshold",
+   "at": {
+    "start": 5022,
+    "end": 5033,
+    "quote": "$ 30,000.00"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "100",
+   "role": "customer share",
+   "at": {
+    "start": 5034,
+    "end": 5038,
+    "quote": "100%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5039,
+    "end": 5042,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5043,
+    "end": 5046,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5047,
+    "end": 5050,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "100",
+   "role": "customer share",
+   "at": {
+    "start": 5077,
+    "end": 5081,
+    "quote": "100%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5082,
+    "end": 5085,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5086,
+    "end": 5089,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5090,
+    "end": 5093,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "100000",
+   "role": "threshold",
+   "at": {
+    "start": 5105,
+    "end": 5117,
+    "quote": "$ 100,000.00"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "value": "100",
+   "role": "customer share",
+   "at": {
+    "start": 5118,
+    "end": 5122,
+    "quote": "100%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5123,
+    "end": 5126,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5127,
+    "end": 5130,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5131,
+    "end": 5134,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "0",
+   "role": "threshold",
+   "at": {
+    "start": 5151,
+    "end": 5154,
+    "quote": "$ -"
+   },
+   "currency": "USD",
+   "note": "Printed as a dash, read as nil.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "percent",
+   "value": "0",
+   "role": "customer share",
+   "at": {
+    "start": 5155,
+    "end": 5158,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5159,
+    "end": 5162,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5163,
+    "end": 5166,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5167,
+    "end": 5170,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "0",
+   "role": "threshold",
+   "at": {
+    "start": 5180,
+    "end": 5183,
+    "quote": "$ -"
+   },
+   "currency": "USD",
+   "note": "Printed as a dash, read as nil.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "percent",
+   "value": "0",
+   "role": "customer share",
+   "at": {
+    "start": 5184,
+    "end": 5187,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a27",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5188,
+    "end": 5191,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a28",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5192,
+    "end": 5195,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a29",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5196,
+    "end": 5199,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "value": "0",
+   "role": "threshold",
+   "at": {
+    "start": 5206,
+    "end": 5209,
+    "quote": "$ -"
+   },
+   "currency": "USD",
+   "note": "Printed as a dash, read as nil.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a31",
+   "kind": "percent",
+   "value": "0",
+   "role": "customer share",
+   "at": {
+    "start": 5210,
+    "end": 5213,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a32",
+   "kind": "percent",
+   "value": "0",
+   "role": "kubient share",
+   "at": {
+    "start": 5214,
+    "end": 5217,
+    "quote": "0 %"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a33",
+   "kind": "percent",
+   "value": "50",
+   "role": "customer share",
+   "at": {
+    "start": 5218,
+    "end": 5221,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a34",
+   "kind": "percent",
+   "value": "50",
+   "role": "kubient share",
+   "at": {
+    "start": 5222,
+    "end": 5225,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 854,
+    "end": 906,
+    "quote": "revenue generated from Customer's consumer offerings"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 516,
+    "end": 521,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 522,
+    "end": 674,
+    "quote": "provide to Customer advertising and related business revenue consultation with respect to the AP News site, AP News mobile app, AP DNE sites and widgets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 842,
+    "end": 847,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 848,
+    "end": 1131,
+    "quote": "share revenue generated from Customer's consumer offerings, including but not limited to its content, technology, traffic, data, websites, apps, videos and podcasts, without offset and regardless of which Party is responsible for securing such revenue, as per the attached Schedule 1"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25",
+    "a26",
+    "a27",
+    "a28",
+    "a29",
+    "a30",
+    "a31",
+    "a32",
+    "a33",
+    "a34"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1175,
+    "end": 1183,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1184,
+    "end": 1244,
+    "quote": "reconcile revenue numbers and the revenue share calculations"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1406,
+    "end": 1411,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1412,
+    "end": 1444,
+    "quote": "be made to the appropriate Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "The payer is whichever party collected the revenue.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1599,
+    "end": 1603,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1604,
+    "end": 1865,
+    "quote": "be working with and introducing certain third-party advertisers, sponsors, agencies, media buyers, service providers, vendors, publishers, affiliates and/or media partners (collectively \"Third-Party\") with whom Customer does not have a pre-existing relationship"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Could be read as a description, but it is said to be part of the Services.",
+   "found_by": "a",
+   "disputed": "\"Kubient will be working with and introducing certain third-party advertisers\" reads as background to the non-circumvent covenant as much as a promise. Should be: no norm"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2022,
+    "end": 2035,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 2036,
+    "end": 2168,
+    "quote": "work with, directly or indirectly, any Third-Party that Customer comes to know through disclosure by Kubient as part of the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 2744,
+    "end": 2763,
+    "quote": "will be entitled to"
+   },
+   "action": {
+    "start": 2764,
+    "end": 2855,
+    "quote": "seek injunctive relief for the purpose of restraining Customer from violating this covenant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": {
+    "start": 2887,
+    "end": 2904,
+    "quote": "shall be required"
+   },
+   "action": {
+    "start": 2861,
+    "end": 2886,
+    "quote": "no bond or other security"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Kubient need not give security when it seeks an injunction.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3189,
+    "end": 3198,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3268,
+    "end": 3351,
+    "quote": "solicit or encourage any person to leave the employment or other service of Kubient"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3189,
+    "end": 3198,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3361,
+    "end": 3469,
+    "quote": "hire, on behalf of Customer or any other person or entity, any person who has left the employment of Kubient"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3718,
+    "end": 3727,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3807,
+    "end": 3971,
+    "quote": "interfere with the relationship of Kubient with, or endeavor to entice away from Kubient, any person or entity who was or is a an employee or Third-Party of Kubient"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": {
+    "start": 6385,
+    "end": 6394,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6395,
+    "end": 6420,
+    "quote": "be entitled to or receive"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "What ends is the Below Threshold monthly compensation, Kubient's 10%.",
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": {
+    "start": 6624,
+    "end": 6661,
+    "quote": "shall have no right to or interest in"
+   },
+   "action": {
+    "start": 6662,
+    "end": 6745,
+    "quote": "\"Revenue\" generated from Direct Deals with Regions Bank, Undertone, or Healthgrades"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": {
+    "start": 6755,
+    "end": 6792,
+    "quote": "shall have no right to or interest in"
+   },
+   "action": {
+    "start": 6793,
+    "end": 6824,
+    "quote": "\"Revenue\" generated from Nativo"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "exemption",
+   "trigger": {
+    "start": 6968,
+    "end": 7005,
+    "quote": "shall have no right to or interest in"
+   },
+   "action": {
+    "start": 7006,
+    "end": 7073,
+    "quote": "any \"Above Threshold\" Native ad- based revenue generated by Taboola"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cs1"
+   ],
+   "at": {
+    "start": 742,
+    "end": 765,
+    "quote": "Schedule 1 to Exhibit B"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cs1"
+   ],
+   "at": {
+    "start": 1121,
+    "end": 1131,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 2309,
+    "end": 2323,
+    "quote": "this provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 2542,
+    "end": 2556,
+    "quote": "this provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 2842,
+    "end": 2855,
+    "quote": "this covenant"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cs1"
+   ],
+   "at": {
+    "start": 3996,
+    "end": 4006,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 4075,
+    "end": 4084,
+    "quote": "Exhibit A"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 4090,
+    "end": 4118,
+    "quote": "payment term provision above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 4175,
+    "end": 4184,
+    "quote": "Exhibit A"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cs1"
+   ],
+   "at": {
+    "start": 4529,
+    "end": 4544,
+    "quote": "This Schedule 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cs1"
+   ],
+   "at": {
+    "start": 4704,
+    "end": 4719,
+    "quote": "This Schedule 1"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n7",
+   "at": {
+    "start": 2832,
+    "end": 2855,
+    "quote": "violating this covenant"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

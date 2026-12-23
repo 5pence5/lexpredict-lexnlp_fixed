@@ -1,0 +1,3322 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-grant-self-help",
+ "language": "en",
+ "title": "Self-Help Technical Assistance Grant Agreement, 7 CFR part 1944 subpart I exhibit A",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "grant",
+ "split": "dev",
+ "group": "cfr-grant-self-help",
+ "publisher": "US Department of Agriculture (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol13/xml/CFR-2025-title7-vol13-part1944.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "5c5005dd04a8b717201770f52ae7f8159d6b9b49c782ee5cfb9a8b5e42471bfc",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cD",
+   "label": "Definitions",
+   "heading": "Definitions",
+   "at": {
+    "start": 1034,
+    "end": 1688,
+    "quote": "Definitions:\n\nDate of Completion means the date when all work under a grant is completed or the date in the TA Grant Agreement, or any supplement or amendment thereto, on which Federal assistance ends.\n\nDisallowed costs are those charges to a grant which the FmHA or its successor agency under Public Law 103-354 determines cannot be authorized.\n\nGrant Closeout is the process by which the grant operation is concluded at the expiration of the grant period or following a decision to terminate the grant.\n\nTermination of a grant means the cancellation of Federal assistance, in whole of in part, under a grant at any time prior to the date of completion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT",
+   "label": "Terms of agreement",
+   "heading": "Terms of agreement",
+   "at": {
+    "start": 1690,
+    "end": 12646,
+    "quote": "Terms of agreement:\n\n(a) This Agreement shall terminate ________ years from this date unless extended or sooner terminated under paragraphs (e) and (f) of this Agreement.\n\n(b) Grantee shall carry out the self-help housing activity described in the application docket which is attached to and made a part of this Agreement. Grantee will be bound by the conditions set forth in the docket, 7 CFR part 1944, subpart I, and the further conditions set forth in this Agreement. If any of the conditions in the docket are inconsistent with those in the Agreement or subpart I of part 1944, the latter will govern. A waiver of any condition must be in writing and must be signed by an authorized representative of FmHA or its successor agency under Public Law 103-354.\n\n(c) Grantee shall use grant funds only for the purposes and activities specified in FmHA or its successor agency under Public Law 103-354 regulations and in the application docket approved by FmHA or its successor agency under Public Law 103-354 including the approved budget. Any uses not provided for in the approved budget must be approved in writing by FmHA or its successor agency under Public Law 103-354 in advance.\n\n(d) If Grantee is a private nonprofit corporation, expenses charged for travel or per diem will not exceed the rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses. If Grantee is a public body, the rates will be those that are allowable under the customary practice in the government of which Grantee is a part; if none are customary, the FmHA or its successor agency under Public Law 103-354 rates will be the maximum allowed.\n\n(e) Grant closeout and termination procedures will be as follows:\n\n(1) Promptly after the date of completion or a decision to terminate a grant, grant closeout actions are to be taken to allow the orderly discontinuation of Grantee activity.\n\n(i) Grantee shall immediately refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds.\n\n(ii) Grantee will furnish to FmHA or its successor agency under Public Law 103-354 within 90 days after the date of completion of the grant a “Financial Status Report”, Form SF-269A. All financial, performance, and other reports required as a condition of the grant will also be completed.\n\n(iii) Grantee shall account for any property acquired with technical assistance (TA) grant funds, or otherwise received from FmHA or its successor agency under Public Law 103-354.\n\n(iv) After the grant closeout, FmHA or its successor agency under Public Law 103-354 retains the right to recover any disallowed costs which may be discovered as a result of any audit.\n\n(2) When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement, the State Director may determine Grantee as “high risk”. A “high risk” Grantee will be supervised to the extent necessary to protect the Government's interest and to help Grantee overcome the deficiencies.\n\n(3) Grant termination will be based on the following:\n\n(i) Termination for cause. This grant may be terminated in whole, or in part, 90 days after a Grantee has been classified as “high risk” if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed. The reasons for termination may include, but are not limited to, such problems as:\n\n(A) Actual TA costs significantly exceeding the amount stipulated in the proposal.\n\n(B) The number of homes being built is significantly less than proposed construction or is not on schedule.\n\n(C) The cost of housing not being appropriate for the self-help program.\n\n(D) Failure of Grantee to only use grant funds for authorized purposes.\n\n(E) Failure of Grantee to submit adequate and timely reports of its operation.\n\n(F) Failure of Grantee to require families to work together in groups by the mutual self-help method in the case of new construction.\n\n(G) Serious or repetitive violation of any of the provisions of any laws administered by FmHA or its successor agency under Public Law 103-354 or any regulation issued under those laws.\n\n(H) Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs.\n\n(I) Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354.\n\n(J) Failure to serve very low-income families.\n\n(K) Failure to recruit families from substandard housing.\n\n(ii) Termination for convenience. FmHA or its successor agency under Public Law 103-354 or Grantee may terminate the grant in whole, or in part, when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds. The two parties shall agree upon the termination conditions, including the effective date and, in case of partial termination, the portion to be terminated.\n\n(4) To terminate a grant for cause, FmHA or its successor agency under Public Law 103-354 shall promptly notify Grantee in writing of the determination and the reasons for and the effective date of the whole or partial termination. Grantee will be advised of its appeal rights under 7 CFR part 1900, subpart B.\n\n(f) An extension of this grant agreement may be approved by FmHA or its successor agency under Public Law 103-354 provided, in its opinion, the extension is justified and there is a likelihood that the Grantee can accomplish the goals set out and approved in the application docket during the period of the extension.\n\n(g) Grant funds may not be used to pay obligations incurred before the date of this Agreement. Grantee will not obligate grant funds after the grant termination or completion date.\n\n(h) As requested and in the manner specified by FmHA or its successor agency under Public Law 103-354, the Grantee must make quarterly reports, exhibit C of this subpart (on 1/15 , 4/15 , 7/15 and 10/15 of each year), and a financial status report at the end of the grant period, and permit on-site inspections of program progress by FmHA or its successor agency under Public Law 103-354 representatives. FmHA or its successor agency under Public Law 103-354 may require progress reports more frequently if it deems necessary. Grantee must also comply with the audit requirements found in § 1944.422 of subpart I of 7 CFR part 1944, if applicable. Grantee will maintain records and accounts, including property, personnel and financial records, to assure a proper accounting of all grant funds. These records will be made available to FmHA or its successor agency under Public Law 103-354 for auditing purposes and will be retained by Grantee for three years after the termination or completion of this grant.\n\n(i) Acquisition and disposal of personal, equipment and supplies should comply with Subpart R of 2 CFR part 200 as adopted by USDA through 2 CFR part 400.\n\n(j) Results of the program assisted by grant funds may be published by Grantee without prior review by FmHA or its successor agency under Public Law 103-354, provided that such publications acknowledge the support provided by funds pursuant to the provisions of Title V of the Housing Act of 1949, 42 U.S.C. 1471, et seq., and that five copies of each such publication are furnished to the local representative of FmHA or its successor agency under Public Law 103-354.\n\n(k) Grantee certifies that no person or organization has been employed or retained to solicit or secure this grant for a commission, percentage, brokerage, or contingent fee.\n\n(l) Grantee shall comply with all civil rights laws and the FmHA or its successor agency under Public Law 103-354 regulations implementing these laws.\n\n(m) In all hiring or employment made possible by or resulting from this grant, Grantee: (1) Will not discriminate against any employee or applicant for employment because of race, religion, color, sex, marital status, national origin, age, or mental or physical handicap, and (2) will take affirmative action to insure that applicants are employed, and that employees are treated during employment without regard to their race, religion, color, sex, marital status, national origin, or mental or physical handicap. This requirement shall apply to, but not be limited to, the following: Employment, upgrading, demotion, or transfer; recruitment or recruitment advertising; layoff or termination; rates of pay or other forms of compensation; and selection for training, including apprenticeship. In the event Grantee signs a contract which would be covered by any Executive Order, law, or regulation prohibiting discrimination, Grantee shall include in the contract the “Equal Employment Clause” as specified by FmHA or its successor agency under Public Law 103-354.\n\n(n) It is understood and agreed by Grantee that any assistance granted under this Agreement will be administered subject to the limitations of Title V of the Housing Act of 1949 as amended, 42 U.S.C. 1471 et seq., and related regulations, and that rights granted to FmHA or its successor agency under Public Law 103-354 in this Agreement or elsewhere may be exercised by it in its sole discretion to carry out the purposes of the assistance, and protect FmHA or its successor agency under Public Law 103-354's financial interest.\n\n(o) Grantee will maintain a code or standards of conduct which will govern the performance of its officers, employees, or agents. Grantee's officers, employees, or agents will neither solicit nor accept gratuities, favors, or anything of monetary value from suppliers, contractors, or others doing business with the grantee. To the extent permissible by State or local law, rules, or regulations such standards will provide for penalties, sanctions, or other disciplinary actions to be taken for violations of such standards.\n\n(p) Grantee shall not hire or permit to be hired any person in a staff position or as a participant if that person or a member of that person's immediate household is employed in an administrative capacity by the organization, unless waived by the State Director. (For the purpose of this section, the term household means all persons sharing the same dwelling, whether related or not).\n\n(q) Grantee's board members or employees shall not directly pr indirectly participate, for financial gain, in any transactions involving the organization or the participating families. This includes activities such as selling real estate, building material, supplies, and services.\n\n(r) Grantee will retain all financial records, supporting documents, statistical records, and other records pertinent to this agreement for 3 years, and affirms that it is fully aware of the provisions of the Administrative Remedies for False Claims and Statements Act, 31 U.S.C. 3801, et seq."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ca",
+   "label": "(a)",
+   "parent": "cT",
+   "at": {
+    "start": 1711,
+    "end": 1860,
+    "quote": "(a) This Agreement shall terminate ________ years from this date unless extended or sooner terminated under paragraphs (e) and (f) of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cb",
+   "label": "(b)",
+   "parent": "cT",
+   "at": {
+    "start": 1862,
+    "end": 2450,
+    "quote": "(b) Grantee shall carry out the self-help housing activity described in the application docket which is attached to and made a part of this Agreement. Grantee will be bound by the conditions set forth in the docket, 7 CFR part 1944, subpart I, and the further conditions set forth in this Agreement. If any of the conditions in the docket are inconsistent with those in the Agreement or subpart I of part 1944, the latter will govern. A waiver of any condition must be in writing and must be signed by an authorized representative of FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cc",
+   "label": "(c)",
+   "parent": "cT",
+   "at": {
+    "start": 2452,
+    "end": 2874,
+    "quote": "(c) Grantee shall use grant funds only for the purposes and activities specified in FmHA or its successor agency under Public Law 103-354 regulations and in the application docket approved by FmHA or its successor agency under Public Law 103-354 including the approved budget. Any uses not provided for in the approved budget must be approved in writing by FmHA or its successor agency under Public Law 103-354 in advance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cd",
+   "label": "(d)",
+   "parent": "cT",
+   "at": {
+    "start": 2876,
+    "end": 3346,
+    "quote": "(d) If Grantee is a private nonprofit corporation, expenses charged for travel or per diem will not exceed the rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses. If Grantee is a public body, the rates will be those that are allowable under the customary practice in the government of which Grantee is a part; if none are customary, the FmHA or its successor agency under Public Law 103-354 rates will be the maximum allowed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce",
+   "label": "(e)",
+   "parent": "cT",
+   "at": {
+    "start": 3348,
+    "end": 7090,
+    "quote": "(e) Grant closeout and termination procedures will be as follows:\n\n(1) Promptly after the date of completion or a decision to terminate a grant, grant closeout actions are to be taken to allow the orderly discontinuation of Grantee activity.\n\n(i) Grantee shall immediately refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds.\n\n(ii) Grantee will furnish to FmHA or its successor agency under Public Law 103-354 within 90 days after the date of completion of the grant a “Financial Status Report”, Form SF-269A. All financial, performance, and other reports required as a condition of the grant will also be completed.\n\n(iii) Grantee shall account for any property acquired with technical assistance (TA) grant funds, or otherwise received from FmHA or its successor agency under Public Law 103-354.\n\n(iv) After the grant closeout, FmHA or its successor agency under Public Law 103-354 retains the right to recover any disallowed costs which may be discovered as a result of any audit.\n\n(2) When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement, the State Director may determine Grantee as “high risk”. A “high risk” Grantee will be supervised to the extent necessary to protect the Government's interest and to help Grantee overcome the deficiencies.\n\n(3) Grant termination will be based on the following:\n\n(i) Termination for cause. This grant may be terminated in whole, or in part, 90 days after a Grantee has been classified as “high risk” if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed. The reasons for termination may include, but are not limited to, such problems as:\n\n(A) Actual TA costs significantly exceeding the amount stipulated in the proposal.\n\n(B) The number of homes being built is significantly less than proposed construction or is not on schedule.\n\n(C) The cost of housing not being appropriate for the self-help program.\n\n(D) Failure of Grantee to only use grant funds for authorized purposes.\n\n(E) Failure of Grantee to submit adequate and timely reports of its operation.\n\n(F) Failure of Grantee to require families to work together in groups by the mutual self-help method in the case of new construction.\n\n(G) Serious or repetitive violation of any of the provisions of any laws administered by FmHA or its successor agency under Public Law 103-354 or any regulation issued under those laws.\n\n(H) Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs.\n\n(I) Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354.\n\n(J) Failure to serve very low-income families.\n\n(K) Failure to recruit families from substandard housing.\n\n(ii) Termination for convenience. FmHA or its successor agency under Public Law 103-354 or Grantee may terminate the grant in whole, or in part, when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds. The two parties shall agree upon the termination conditions, including the effective date and, in case of partial termination, the portion to be terminated.\n\n(4) To terminate a grant for cause, FmHA or its successor agency under Public Law 103-354 shall promptly notify Grantee in writing of the determination and the reasons for and the effective date of the whole or partial termination. Grantee will be advised of its appeal rights under 7 CFR part 1900, subpart B."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce1",
+   "label": "(e)(1)",
+   "parent": "ce",
+   "at": {
+    "start": 3415,
+    "end": 4382,
+    "quote": "(1) Promptly after the date of completion or a decision to terminate a grant, grant closeout actions are to be taken to allow the orderly discontinuation of Grantee activity.\n\n(i) Grantee shall immediately refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds.\n\n(ii) Grantee will furnish to FmHA or its successor agency under Public Law 103-354 within 90 days after the date of completion of the grant a “Financial Status Report”, Form SF-269A. All financial, performance, and other reports required as a condition of the grant will also be completed.\n\n(iii) Grantee shall account for any property acquired with technical assistance (TA) grant funds, or otherwise received from FmHA or its successor agency under Public Law 103-354.\n\n(iv) After the grant closeout, FmHA or its successor agency under Public Law 103-354 retains the right to recover any disallowed costs which may be discovered as a result of any audit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce1i",
+   "label": "(e)(1)(i)",
+   "parent": "ce1",
+   "at": {
+    "start": 3591,
+    "end": 3724,
+    "quote": "(i) Grantee shall immediately refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce1ii",
+   "label": "(e)(1)(ii)",
+   "parent": "ce1",
+   "at": {
+    "start": 3726,
+    "end": 4015,
+    "quote": "(ii) Grantee will furnish to FmHA or its successor agency under Public Law 103-354 within 90 days after the date of completion of the grant a “Financial Status Report”, Form SF-269A. All financial, performance, and other reports required as a condition of the grant will also be completed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce1iii",
+   "label": "(e)(1)(iii)",
+   "parent": "ce1",
+   "at": {
+    "start": 4017,
+    "end": 4196,
+    "quote": "(iii) Grantee shall account for any property acquired with technical assistance (TA) grant funds, or otherwise received from FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce1iv",
+   "label": "(e)(1)(iv)",
+   "parent": "ce1",
+   "at": {
+    "start": 4198,
+    "end": 4382,
+    "quote": "(iv) After the grant closeout, FmHA or its successor agency under Public Law 103-354 retains the right to recover any disallowed costs which may be discovered as a result of any audit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce2",
+   "label": "(e)(2)",
+   "parent": "ce",
+   "at": {
+    "start": 4384,
+    "end": 4695,
+    "quote": "(2) When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement, the State Director may determine Grantee as “high risk”. A “high risk” Grantee will be supervised to the extent necessary to protect the Government's interest and to help Grantee overcome the deficiencies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3",
+   "label": "(e)(3)",
+   "parent": "ce",
+   "at": {
+    "start": 4697,
+    "end": 6778,
+    "quote": "(3) Grant termination will be based on the following:\n\n(i) Termination for cause. This grant may be terminated in whole, or in part, 90 days after a Grantee has been classified as “high risk” if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed. The reasons for termination may include, but are not limited to, such problems as:\n\n(A) Actual TA costs significantly exceeding the amount stipulated in the proposal.\n\n(B) The number of homes being built is significantly less than proposed construction or is not on schedule.\n\n(C) The cost of housing not being appropriate for the self-help program.\n\n(D) Failure of Grantee to only use grant funds for authorized purposes.\n\n(E) Failure of Grantee to submit adequate and timely reports of its operation.\n\n(F) Failure of Grantee to require families to work together in groups by the mutual self-help method in the case of new construction.\n\n(G) Serious or repetitive violation of any of the provisions of any laws administered by FmHA or its successor agency under Public Law 103-354 or any regulation issued under those laws.\n\n(H) Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs.\n\n(I) Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354.\n\n(J) Failure to serve very low-income families.\n\n(K) Failure to recruit families from substandard housing.\n\n(ii) Termination for convenience. FmHA or its successor agency under Public Law 103-354 or Grantee may terminate the grant in whole, or in part, when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds. The two parties shall agree upon the termination conditions, including the effective date and, in case of partial termination, the portion to be terminated."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3i",
+   "label": "(e)(3)(i)",
+   "heading": "Termination for cause",
+   "parent": "ce3",
+   "at": {
+    "start": 4752,
+    "end": 6325,
+    "quote": "(i) Termination for cause. This grant may be terminated in whole, or in part, 90 days after a Grantee has been classified as “high risk” if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed. The reasons for termination may include, but are not limited to, such problems as:\n\n(A) Actual TA costs significantly exceeding the amount stipulated in the proposal.\n\n(B) The number of homes being built is significantly less than proposed construction or is not on schedule.\n\n(C) The cost of housing not being appropriate for the self-help program.\n\n(D) Failure of Grantee to only use grant funds for authorized purposes.\n\n(E) Failure of Grantee to submit adequate and timely reports of its operation.\n\n(F) Failure of Grantee to require families to work together in groups by the mutual self-help method in the case of new construction.\n\n(G) Serious or repetitive violation of any of the provisions of any laws administered by FmHA or its successor agency under Public Law 103-354 or any regulation issued under those laws.\n\n(H) Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs.\n\n(I) Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354.\n\n(J) Failure to serve very low-income families.\n\n(K) Failure to recruit families from substandard housing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iA",
+   "label": "(e)(3)(i)(A)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5132,
+    "end": 5214,
+    "quote": "(A) Actual TA costs significantly exceeding the amount stipulated in the proposal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iB",
+   "label": "(e)(3)(i)(B)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5216,
+    "end": 5323,
+    "quote": "(B) The number of homes being built is significantly less than proposed construction or is not on schedule."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iC",
+   "label": "(e)(3)(i)(C)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5325,
+    "end": 5397,
+    "quote": "(C) The cost of housing not being appropriate for the self-help program."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iD",
+   "label": "(e)(3)(i)(D)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5399,
+    "end": 5470,
+    "quote": "(D) Failure of Grantee to only use grant funds for authorized purposes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iE",
+   "label": "(e)(3)(i)(E)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5472,
+    "end": 5550,
+    "quote": "(E) Failure of Grantee to submit adequate and timely reports of its operation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iF",
+   "label": "(e)(3)(i)(F)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5552,
+    "end": 5685,
+    "quote": "(F) Failure of Grantee to require families to work together in groups by the mutual self-help method in the case of new construction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iG",
+   "label": "(e)(3)(i)(G)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5687,
+    "end": 5872,
+    "quote": "(G) Serious or repetitive violation of any of the provisions of any laws administered by FmHA or its successor agency under Public Law 103-354 or any regulation issued under those laws."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iH",
+   "label": "(e)(3)(i)(H)",
+   "parent": "ce3i",
+   "at": {
+    "start": 5874,
+    "end": 6102,
+    "quote": "(H) Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iI",
+   "label": "(e)(3)(i)(I)",
+   "parent": "ce3i",
+   "at": {
+    "start": 6104,
+    "end": 6218,
+    "quote": "(I) Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iJ",
+   "label": "(e)(3)(i)(J)",
+   "parent": "ce3i",
+   "at": {
+    "start": 6220,
+    "end": 6266,
+    "quote": "(J) Failure to serve very low-income families."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3iK",
+   "label": "(e)(3)(i)(K)",
+   "parent": "ce3i",
+   "at": {
+    "start": 6268,
+    "end": 6325,
+    "quote": "(K) Failure to recruit families from substandard housing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce3ii",
+   "label": "(e)(3)(ii)",
+   "heading": "Termination for convenience",
+   "parent": "ce3",
+   "at": {
+    "start": 6327,
+    "end": 6778,
+    "quote": "(ii) Termination for convenience. FmHA or its successor agency under Public Law 103-354 or Grantee may terminate the grant in whole, or in part, when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds. The two parties shall agree upon the termination conditions, including the effective date and, in case of partial termination, the portion to be terminated."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce4",
+   "label": "(e)(4)",
+   "parent": "ce",
+   "at": {
+    "start": 6780,
+    "end": 7090,
+    "quote": "(4) To terminate a grant for cause, FmHA or its successor agency under Public Law 103-354 shall promptly notify Grantee in writing of the determination and the reasons for and the effective date of the whole or partial termination. Grantee will be advised of its appeal rights under 7 CFR part 1900, subpart B."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cf",
+   "label": "(f)",
+   "parent": "cT",
+   "at": {
+    "start": 7092,
+    "end": 7409,
+    "quote": "(f) An extension of this grant agreement may be approved by FmHA or its successor agency under Public Law 103-354 provided, in its opinion, the extension is justified and there is a likelihood that the Grantee can accomplish the goals set out and approved in the application docket during the period of the extension."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cg",
+   "label": "(g)",
+   "parent": "cT",
+   "at": {
+    "start": 7411,
+    "end": 7591,
+    "quote": "(g) Grant funds may not be used to pay obligations incurred before the date of this Agreement. Grantee will not obligate grant funds after the grant termination or completion date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ch",
+   "label": "(h)",
+   "parent": "cT",
+   "at": {
+    "start": 7593,
+    "end": 8602,
+    "quote": "(h) As requested and in the manner specified by FmHA or its successor agency under Public Law 103-354, the Grantee must make quarterly reports, exhibit C of this subpart (on 1/15 , 4/15 , 7/15 and 10/15 of each year), and a financial status report at the end of the grant period, and permit on-site inspections of program progress by FmHA or its successor agency under Public Law 103-354 representatives. FmHA or its successor agency under Public Law 103-354 may require progress reports more frequently if it deems necessary. Grantee must also comply with the audit requirements found in § 1944.422 of subpart I of 7 CFR part 1944, if applicable. Grantee will maintain records and accounts, including property, personnel and financial records, to assure a proper accounting of all grant funds. These records will be made available to FmHA or its successor agency under Public Law 103-354 for auditing purposes and will be retained by Grantee for three years after the termination or completion of this grant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ci",
+   "label": "(i)",
+   "parent": "cT",
+   "at": {
+    "start": 8604,
+    "end": 8758,
+    "quote": "(i) Acquisition and disposal of personal, equipment and supplies should comply with Subpart R of 2 CFR part 200 as adopted by USDA through 2 CFR part 400."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cj",
+   "label": "(j)",
+   "parent": "cT",
+   "at": {
+    "start": 8760,
+    "end": 9228,
+    "quote": "(j) Results of the program assisted by grant funds may be published by Grantee without prior review by FmHA or its successor agency under Public Law 103-354, provided that such publications acknowledge the support provided by funds pursuant to the provisions of Title V of the Housing Act of 1949, 42 U.S.C. 1471, et seq., and that five copies of each such publication are furnished to the local representative of FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ck",
+   "label": "(k)",
+   "parent": "cT",
+   "at": {
+    "start": 9230,
+    "end": 9404,
+    "quote": "(k) Grantee certifies that no person or organization has been employed or retained to solicit or secure this grant for a commission, percentage, brokerage, or contingent fee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cl",
+   "label": "(l)",
+   "parent": "cT",
+   "at": {
+    "start": 9406,
+    "end": 9556,
+    "quote": "(l) Grantee shall comply with all civil rights laws and the FmHA or its successor agency under Public Law 103-354 regulations implementing these laws."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cm",
+   "label": "(m)",
+   "parent": "cT",
+   "at": {
+    "start": 9558,
+    "end": 10622,
+    "quote": "(m) In all hiring or employment made possible by or resulting from this grant, Grantee: (1) Will not discriminate against any employee or applicant for employment because of race, religion, color, sex, marital status, national origin, age, or mental or physical handicap, and (2) will take affirmative action to insure that applicants are employed, and that employees are treated during employment without regard to their race, religion, color, sex, marital status, national origin, or mental or physical handicap. This requirement shall apply to, but not be limited to, the following: Employment, upgrading, demotion, or transfer; recruitment or recruitment advertising; layoff or termination; rates of pay or other forms of compensation; and selection for training, including apprenticeship. In the event Grantee signs a contract which would be covered by any Executive Order, law, or regulation prohibiting discrimination, Grantee shall include in the contract the “Equal Employment Clause” as specified by FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cm1",
+   "label": "(m)(1)",
+   "parent": "cm",
+   "at": {
+    "start": 9646,
+    "end": 9833,
+    "quote": "(1) Will not discriminate against any employee or applicant for employment because of race, religion, color, sex, marital status, national origin, age, or mental or physical handicap, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cm2",
+   "label": "(m)(2)",
+   "parent": "cm",
+   "at": {
+    "start": 9834,
+    "end": 10622,
+    "quote": "(2) will take affirmative action to insure that applicants are employed, and that employees are treated during employment without regard to their race, religion, color, sex, marital status, national origin, or mental or physical handicap. This requirement shall apply to, but not be limited to, the following: Employment, upgrading, demotion, or transfer; recruitment or recruitment advertising; layoff or termination; rates of pay or other forms of compensation; and selection for training, including apprenticeship. In the event Grantee signs a contract which would be covered by any Executive Order, law, or regulation prohibiting discrimination, Grantee shall include in the contract the “Equal Employment Clause” as specified by FmHA or its successor agency under Public Law 103-354."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cn",
+   "label": "(n)",
+   "parent": "cT",
+   "at": {
+    "start": 10624,
+    "end": 11153,
+    "quote": "(n) It is understood and agreed by Grantee that any assistance granted under this Agreement will be administered subject to the limitations of Title V of the Housing Act of 1949 as amended, 42 U.S.C. 1471 et seq., and related regulations, and that rights granted to FmHA or its successor agency under Public Law 103-354 in this Agreement or elsewhere may be exercised by it in its sole discretion to carry out the purposes of the assistance, and protect FmHA or its successor agency under Public Law 103-354's financial interest."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "co",
+   "label": "(o)",
+   "parent": "cT",
+   "at": {
+    "start": 11155,
+    "end": 11680,
+    "quote": "(o) Grantee will maintain a code or standards of conduct which will govern the performance of its officers, employees, or agents. Grantee's officers, employees, or agents will neither solicit nor accept gratuities, favors, or anything of monetary value from suppliers, contractors, or others doing business with the grantee. To the extent permissible by State or local law, rules, or regulations such standards will provide for penalties, sanctions, or other disciplinary actions to be taken for violations of such standards."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cp",
+   "label": "(p)",
+   "parent": "cT",
+   "at": {
+    "start": 11682,
+    "end": 12068,
+    "quote": "(p) Grantee shall not hire or permit to be hired any person in a staff position or as a participant if that person or a member of that person's immediate household is employed in an administrative capacity by the organization, unless waived by the State Director. (For the purpose of this section, the term household means all persons sharing the same dwelling, whether related or not)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cq",
+   "label": "(q)",
+   "parent": "cT",
+   "at": {
+    "start": 12070,
+    "end": 12351,
+    "quote": "(q) Grantee's board members or employees shall not directly pr indirectly participate, for financial gain, in any transactions involving the organization or the participating families. This includes activities such as selling real estate, building material, supplies, and services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cr",
+   "label": "(r)",
+   "parent": "cT",
+   "at": {
+    "start": 12353,
+    "end": 12646,
+    "quote": "(r) Grantee will retain all financial records, supporting documents, statistical records, and other records pertinent to this agreement for 3 years, and affirms that it is fully aware of the provisions of the Administrative Remedies for False Claims and Statements Act, 31 U.S.C. 3801, et seq."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Grantee",
+   "kind": "company",
+   "role": "Grantee",
+   "aliases": [
+    "GRANTEE",
+    "grantee"
+   ],
+   "at": {
+    "start": 192,
+    "end": 199,
+    "quote": "Grantee"
+   },
+   "note": "The name is left blank. A nonprofit corporation, though paragraph (d) allows for a public body",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 192,
+     "end": 199,
+     "quote": "Grantee"
+    },
+    {
+     "start": 602,
+     "end": 609,
+     "quote": "Grantee"
+    },
+    {
+     "start": 879,
+     "end": 886,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1866,
+     "end": 1873,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2013,
+     "end": 2020,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2456,
+     "end": 2463,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2883,
+     "end": 2890,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3087,
+     "end": 3094,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3212,
+     "end": 3219,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3572,
+     "end": 3579,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3595,
+     "end": 3602,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3731,
+     "end": 3738,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4023,
+     "end": 4030,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4427,
+     "end": 4434,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4523,
+     "end": 4530,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4561,
+     "end": 4568,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4661,
+     "end": 4668,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4846,
+     "end": 4853,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4927,
+     "end": 4934,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5414,
+     "end": 5421,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5487,
+     "end": 5494,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5567,
+     "end": 5574,
+     "quote": "Grantee"
+    },
+    {
+     "start": 6418,
+     "end": 6425,
+     "quote": "Grantee"
+    },
+    {
+     "start": 6892,
+     "end": 6899,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7012,
+     "end": 7019,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7294,
+     "end": 7301,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7506,
+     "end": 7513,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7700,
+     "end": 7707,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8120,
+     "end": 8127,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8241,
+     "end": 8248,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8528,
+     "end": 8535,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8831,
+     "end": 8838,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9234,
+     "end": 9241,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9410,
+     "end": 9417,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9637,
+     "end": 9644,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10365,
+     "end": 10372,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10484,
+     "end": 10491,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10659,
+     "end": 10666,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11159,
+     "end": 11166,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11285,
+     "end": 11292,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11471,
+     "end": 11478,
+     "quote": "grantee"
+    },
+    {
+     "start": 11686,
+     "end": 11693,
+     "quote": "Grantee"
+    },
+    {
+     "start": 12074,
+     "end": 12081,
+     "quote": "Grantee"
+    },
+    {
+     "start": 12357,
+     "end": 12364,
+     "quote": "Grantee"
+    },
+    {
+     "start": 12674,
+     "end": 12681,
+     "quote": "GRANTEE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Farmers Home Administration",
+   "kind": "public_body",
+   "role": "FmHA",
+   "aliases": [
+    "FmHA or its successor agency under Public Law 103-354",
+    "FmHA",
+    "FARMERS HOME ADMINISTRATION",
+    "United States of America",
+    "Government"
+   ],
+   "at": {
+    "start": 315,
+    "end": 342,
+    "quote": "Farmers Home Administration"
+   },
+   "note": "The contracting party is the United States acting through this agency or its successor",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 271,
+     "end": 295,
+     "quote": "United States of America"
+    },
+    {
+     "start": 315,
+     "end": 342,
+     "quote": "Farmers Home Administration"
+    },
+    {
+     "start": 372,
+     "end": 376,
+     "quote": "FmHA"
+    },
+    {
+     "start": 545,
+     "end": 598,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 966,
+     "end": 1019,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 1293,
+     "end": 1346,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 2396,
+     "end": 2449,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 2536,
+     "end": 2589,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 2644,
+     "end": 2697,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 2809,
+     "end": 2862,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 2998,
+     "end": 3051,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 3258,
+     "end": 3311,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 3631,
+     "end": 3684,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 3755,
+     "end": 3808,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 4142,
+     "end": 4195,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 4229,
+     "end": 4282,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 4627,
+     "end": 4637,
+     "quote": "Government"
+    },
+    {
+     "start": 5776,
+     "end": 5829,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 5962,
+     "end": 6015,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 6039,
+     "end": 6092,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 6164,
+     "end": 6217,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 6361,
+     "end": 6414,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 6816,
+     "end": 6869,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 7152,
+     "end": 7205,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 7641,
+     "end": 7694,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 7927,
+     "end": 7980,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 7998,
+     "end": 8051,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 8428,
+     "end": 8481,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 8863,
+     "end": 8916,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 9174,
+     "end": 9227,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 9466,
+     "end": 9519,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 10568,
+     "end": 10621,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 10890,
+     "end": 10943,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 11078,
+     "end": 11131,
+     "quote": "FmHA or its successor agency under Public Law 103-354"
+    },
+    {
+     "start": 12709,
+     "end": 12736,
+     "quote": "FARMERS HOME ADMINISTRATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "State Director",
+   "kind": "person",
+   "role": "State Director",
+   "at": {
+    "start": 4494,
+    "end": 4508,
+    "quote": "State Director"
+   },
+   "note": "An FmHA official with powers of their own",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4494,
+     "end": 4508,
+     "quote": "State Director"
+    },
+    {
+     "start": 4896,
+     "end": 4910,
+     "quote": "State Director"
+    },
+    {
+     "start": 11930,
+     "end": 11944,
+     "quote": "State Director"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 192,
+    "end": 199,
+    "quote": "Grantee"
+   },
+   "meaning": {
+    "start": 112,
+    "end": 124,
+    "quote": "____________"
+   },
+   "party": "p1",
+   "note": "A blank for the name",
+   "uses": [
+    {
+     "start": 192,
+     "end": 199,
+     "quote": "Grantee"
+    },
+    {
+     "start": 602,
+     "end": 609,
+     "quote": "Grantee"
+    },
+    {
+     "start": 879,
+     "end": 886,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1866,
+     "end": 1873,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2013,
+     "end": 2020,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2456,
+     "end": 2463,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2883,
+     "end": 2890,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3087,
+     "end": 3094,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3212,
+     "end": 3219,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3572,
+     "end": 3579,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3595,
+     "end": 3602,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3731,
+     "end": 3738,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4023,
+     "end": 4030,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4427,
+     "end": 4434,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4523,
+     "end": 4530,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4561,
+     "end": 4568,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4661,
+     "end": 4668,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4846,
+     "end": 4853,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4927,
+     "end": 4934,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5414,
+     "end": 5421,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5487,
+     "end": 5494,
+     "quote": "Grantee"
+    },
+    {
+     "start": 5567,
+     "end": 5574,
+     "quote": "Grantee"
+    },
+    {
+     "start": 6418,
+     "end": 6425,
+     "quote": "Grantee"
+    },
+    {
+     "start": 6892,
+     "end": 6899,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7012,
+     "end": 7019,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7294,
+     "end": 7301,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7506,
+     "end": 7513,
+     "quote": "Grantee"
+    },
+    {
+     "start": 7700,
+     "end": 7707,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8120,
+     "end": 8127,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8241,
+     "end": 8248,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8528,
+     "end": 8535,
+     "quote": "Grantee"
+    },
+    {
+     "start": 8831,
+     "end": 8838,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9234,
+     "end": 9241,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9410,
+     "end": 9417,
+     "quote": "Grantee"
+    },
+    {
+     "start": 9637,
+     "end": 9644,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10365,
+     "end": 10372,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10484,
+     "end": 10491,
+     "quote": "Grantee"
+    },
+    {
+     "start": 10659,
+     "end": 10666,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11159,
+     "end": 11166,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11285,
+     "end": 11292,
+     "quote": "Grantee"
+    },
+    {
+     "start": 11686,
+     "end": 11693,
+     "quote": "Grantee"
+    },
+    {
+     "start": 12074,
+     "end": 12081,
+     "quote": "Grantee"
+    },
+    {
+     "start": 12357,
+     "end": 12364,
+     "quote": "Grantee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 372,
+    "end": 376,
+    "quote": "FmHA"
+   },
+   "meaning": {
+    "start": 315,
+    "end": 342,
+    "quote": "Farmers Home Administration"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 372,
+     "end": 376,
+     "quote": "FmHA"
+    },
+    {
+     "start": 545,
+     "end": 549,
+     "quote": "FmHA"
+    },
+    {
+     "start": 966,
+     "end": 970,
+     "quote": "FmHA"
+    },
+    {
+     "start": 1293,
+     "end": 1297,
+     "quote": "FmHA"
+    },
+    {
+     "start": 2396,
+     "end": 2400,
+     "quote": "FmHA"
+    },
+    {
+     "start": 2536,
+     "end": 2540,
+     "quote": "FmHA"
+    },
+    {
+     "start": 2644,
+     "end": 2648,
+     "quote": "FmHA"
+    },
+    {
+     "start": 2809,
+     "end": 2813,
+     "quote": "FmHA"
+    },
+    {
+     "start": 2998,
+     "end": 3002,
+     "quote": "FmHA"
+    },
+    {
+     "start": 3258,
+     "end": 3262,
+     "quote": "FmHA"
+    },
+    {
+     "start": 3631,
+     "end": 3635,
+     "quote": "FmHA"
+    },
+    {
+     "start": 3755,
+     "end": 3759,
+     "quote": "FmHA"
+    },
+    {
+     "start": 4142,
+     "end": 4146,
+     "quote": "FmHA"
+    },
+    {
+     "start": 4229,
+     "end": 4233,
+     "quote": "FmHA"
+    },
+    {
+     "start": 5776,
+     "end": 5780,
+     "quote": "FmHA"
+    },
+    {
+     "start": 5962,
+     "end": 5966,
+     "quote": "FmHA"
+    },
+    {
+     "start": 6039,
+     "end": 6043,
+     "quote": "FmHA"
+    },
+    {
+     "start": 6164,
+     "end": 6168,
+     "quote": "FmHA"
+    },
+    {
+     "start": 6361,
+     "end": 6365,
+     "quote": "FmHA"
+    },
+    {
+     "start": 6816,
+     "end": 6820,
+     "quote": "FmHA"
+    },
+    {
+     "start": 7152,
+     "end": 7156,
+     "quote": "FmHA"
+    },
+    {
+     "start": 7641,
+     "end": 7645,
+     "quote": "FmHA"
+    },
+    {
+     "start": 7927,
+     "end": 7931,
+     "quote": "FmHA"
+    },
+    {
+     "start": 7998,
+     "end": 8002,
+     "quote": "FmHA"
+    },
+    {
+     "start": 8428,
+     "end": 8432,
+     "quote": "FmHA"
+    },
+    {
+     "start": 8863,
+     "end": 8867,
+     "quote": "FmHA"
+    },
+    {
+     "start": 9174,
+     "end": 9178,
+     "quote": "FmHA"
+    },
+    {
+     "start": 9466,
+     "end": 9470,
+     "quote": "FmHA"
+    },
+    {
+     "start": 10568,
+     "end": 10572,
+     "quote": "FmHA"
+    },
+    {
+     "start": 10890,
+     "end": 10894,
+     "quote": "FmHA"
+    },
+    {
+     "start": 11078,
+     "end": 11082,
+     "quote": "FmHA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 507,
+    "end": 518,
+    "quote": "Grant Funds"
+   },
+   "meaning": {
+    "start": 450,
+    "end": 497,
+    "quote": "financial assistance in the amount of $________"
+   },
+   "uses": [
+    {
+     "start": 507,
+     "end": 518,
+     "quote": "Grant Funds"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1048,
+    "end": 1066,
+    "quote": "Date of Completion"
+   },
+   "meaning": {
+    "start": 1073,
+    "end": 1234,
+    "quote": "the date when all work under a grant is completed or the date in the TA Grant Agreement, or any supplement or amendment thereto, on which Federal assistance ends"
+   },
+   "uses": [
+    {
+     "start": 1048,
+     "end": 1066,
+     "quote": "Date of Completion"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1237,
+    "end": 1253,
+    "quote": "Disallowed costs"
+   },
+   "meaning": {
+    "start": 1258,
+    "end": 1378,
+    "quote": "those charges to a grant which the FmHA or its successor agency under Public Law 103-354 determines cannot be authorized"
+   },
+   "uses": [
+    {
+     "start": 1237,
+     "end": 1253,
+     "quote": "Disallowed costs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1381,
+    "end": 1395,
+    "quote": "Grant Closeout"
+   },
+   "meaning": {
+    "start": 1399,
+    "end": 1537,
+    "quote": "the process by which the grant operation is concluded at the expiration of the grant period or following a decision to terminate the grant"
+   },
+   "uses": [
+    {
+     "start": 1381,
+     "end": 1395,
+     "quote": "Grant Closeout"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1540,
+    "end": 1562,
+    "quote": "Termination of a grant"
+   },
+   "meaning": {
+    "start": 1569,
+    "end": 1687,
+    "quote": "the cancellation of Federal assistance, in whole of in part, under a grant at any time prior to the date of completion"
+   },
+   "uses": [
+    {
+     "start": 1540,
+     "end": 1562,
+     "quote": "Termination of a grant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4098,
+    "end": 4100,
+    "quote": "TA"
+   },
+   "meaning": {
+    "start": 4076,
+    "end": 4096,
+    "quote": "technical assistance"
+   },
+   "uses": [
+    {
+     "start": 1142,
+     "end": 1144,
+     "quote": "TA"
+    },
+    {
+     "start": 4098,
+     "end": 4100,
+     "quote": "TA"
+    },
+    {
+     "start": 5143,
+     "end": 5145,
+     "quote": "TA"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 11989,
+    "end": 11998,
+    "quote": "household"
+   },
+   "meaning": {
+    "start": 12005,
+    "end": 12066,
+    "quote": "all persons sharing the same dwelling, whether related or not"
+   },
+   "uses": [
+    {
+     "start": 11836,
+     "end": 11845,
+     "quote": "household"
+    },
+    {
+     "start": 11989,
+     "end": 11998,
+     "quote": "household"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2880,
+    "end": 2925,
+    "quote": "If Grantee is a private nonprofit corporation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3084,
+    "end": 3111,
+    "quote": "If Grantee is a public body"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3231,
+    "end": 3252,
+    "quote": "if none are customary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4388,
+    "end": 4488,
+    "quote": "When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4889,
+    "end": 5046,
+    "quote": "if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6472,
+    "end": 6620,
+    "quote": "when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6784,
+    "end": 6814,
+    "quote": "To terminate a grant for cause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 7206,
+    "end": 7408,
+    "quote": "provided, in its opinion, the extension is justified and there is a likelihood that the Grantee can accomplish the goals set out and approved in the application docket during the period of the extension"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7597,
+    "end": 7609,
+    "quote": "As requested"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8097,
+    "end": 8118,
+    "quote": "if it deems necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 8226,
+    "end": 8239,
+    "quote": "if applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 8918,
+    "end": 9227,
+    "quote": "provided that such publications acknowledge the support provided by funds pursuant to the provisions of Title V of the Housing Act of 1949, 42 U.S.C. 1471, et seq., and that five copies of each such publication are furnished to the local representative of FmHA or its successor agency under Public Law 103-354"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 9562,
+    "end": 9635,
+    "quote": "In all hiring or employment made possible by or resulting from this grant"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10352,
+    "end": 10482,
+    "quote": "In the event Grantee signs a contract which would be covered by any Executive Order, law, or regulation prohibiting discrimination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 11480,
+    "end": 11550,
+    "quote": "To the extent permissible by State or local law, rules, or regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 11782,
+    "end": 11907,
+    "quote": "if that person or a member of that person's immediate household is employed in an administrative capacity by the organization"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 11909,
+    "end": 11944,
+    "quote": "unless waived by the State Director"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 111,
+    "end": 139,
+    "quote": "____________________, 19____"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 1746,
+    "end": 1760,
+    "quote": "________ years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3816,
+    "end": 3823,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4830,
+    "end": 4837,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 7767,
+    "end": 7771,
+    "quote": "1/15"
+   },
+   "note": "Falls every year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 7774,
+    "end": 7778,
+    "quote": "4/15"
+   },
+   "note": "Falls every year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 7781,
+    "end": 7785,
+    "quote": "7/15"
+   },
+   "note": "Falls every year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 7790,
+    "end": 7795,
+    "quote": "10/15"
+   },
+   "note": "Falls every year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 8540,
+    "end": 8551,
+    "quote": "three years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 12493,
+    "end": 12500,
+    "quote": "3 years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": {
+    "start": 2863,
+    "end": 2873,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "anchor": {
+    "start": 3434,
+    "end": 3491,
+    "quote": "the date of completion or a decision to terminate a grant"
+   },
+   "at": {
+    "start": 3419,
+    "end": 3491,
+    "quote": "Promptly after the date of completion or a decision to terminate a grant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 3609,
+    "end": 3620,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3830,
+    "end": 3865,
+    "quote": "the date of completion of the grant"
+   },
+   "at": {
+    "start": 3809,
+    "end": 3865,
+    "quote": "within 90 days after the date of completion of the grant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "anchor": {
+    "start": 4209,
+    "end": 4227,
+    "quote": "the grant closeout"
+   },
+   "at": {
+    "start": 4203,
+    "end": 4227,
+    "quote": "After the grant closeout"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4844,
+    "end": 4888,
+    "quote": "a Grantee has been classified as “high risk”"
+   },
+   "at": {
+    "start": 4830,
+    "end": 4888,
+    "quote": "90 days after a Grantee has been classified as “high risk”"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 6876,
+    "end": 6884,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "anchor": {
+    "start": 7550,
+    "end": 7590,
+    "quote": "the grant termination or completion date"
+   },
+   "at": {
+    "start": 7544,
+    "end": 7590,
+    "quote": "after the grant termination or completion date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "times": [
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+   ],
+   "at": {
+    "start": 7764,
+    "end": 7808,
+    "quote": "on 1/15 , 4/15 , 7/15 and 10/15 of each year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "anchor": {
+    "start": 7844,
+    "end": 7871,
+    "quote": "the end of the grant period"
+   },
+   "at": {
+    "start": 7841,
+    "end": 7871,
+    "quote": "at the end of the grant period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 8558,
+    "end": 8601,
+    "quote": "the termination or completion of this grant"
+   },
+   "at": {
+    "start": 8536,
+    "end": 8601,
+    "quote": "for three years after the termination or completion of this grant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 12489,
+    "end": 12500,
+    "quote": "for 3 years"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "grant",
+   "at": {
+    "start": 488,
+    "end": 497,
+    "quote": "$________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "role": "travel and per diem",
+   "at": {
+    "start": 2987,
+    "end": 3082,
+    "quote": "rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "travel and per diem",
+   "at": {
+    "start": 3131,
+    "end": 3229,
+    "quote": "those that are allowable under the customary practice in the government of which Grantee is a part"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "role": "travel and per diem",
+   "at": {
+    "start": 3258,
+    "end": 3317,
+    "quote": "FmHA or its successor agency under Public Law 103-354 rates"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 887,
+    "end": 891,
+    "quote": "will"
+   },
+   "action": {
+    "start": 892,
+    "end": 1031,
+    "quote": "provide such a program in accordance with the terms of this Agreement and FmHA or its successor agency under Public Law 103-354 regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1874,
+    "end": 1879,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1880,
+    "end": 2011,
+    "quote": "carry out the self-help housing activity described in the application docket which is attached to and made a part of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2021,
+    "end": 2025,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2026,
+    "end": 2160,
+    "quote": "be bound by the conditions set forth in the docket, 7 CFR part 1944, subpart I, and the further conditions set forth in this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2464,
+    "end": 2469,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2470,
+    "end": 2727,
+    "quote": "use grant funds only for the purposes and activities specified in FmHA or its successor agency under Public Law 103-354 regulations and in the application docket approved by FmHA or its successor agency under Public Law 103-354 including the approved budget"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2778,
+    "end": 2782,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2783,
+    "end": 2862,
+    "quote": "be approved in writing by FmHA or its successor agency under Public Law 103-354"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Applies to uses not in the approved budget",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2967,
+    "end": 2975,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 2976,
+    "end": 3082,
+    "quote": "exceed the rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3123,
+    "end": 3127,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3128,
+    "end": 3229,
+    "quote": "be those that are allowable under the customary practice in the government of which Grantee is a part"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3318,
+    "end": 3322,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3323,
+    "end": 3345,
+    "quote": "be the maximum allowed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3516,
+    "end": 3525,
+    "quote": "are to be"
+   },
+   "action": {
+    "start": 3526,
+    "end": 3588,
+    "quote": "taken to allow the orderly discontinuation of Grantee activity"
+   },
+   "deadlines": [
+    "l2"
+   ],
+   "note": "The text doesn't say who takes these actions",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3603,
+    "end": 3608,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3621,
+    "end": 3723,
+    "quote": "refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 3739,
+    "end": 3743,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3744,
+    "end": 3907,
+    "quote": "furnish to FmHA or its successor agency under Public Law 103-354 within 90 days after the date of completion of the grant a “Financial Status Report”, Form SF-269A"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3992,
+    "end": 3996,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4002,
+    "end": 4014,
+    "quote": "be completed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4031,
+    "end": 4036,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4037,
+    "end": 4195,
+    "quote": "account for any property acquired with technical assistance (TA) grant funds, or otherwise received from FmHA or its successor agency under Public Law 103-354"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4283,
+    "end": 4303,
+    "quote": "retains the right to"
+   },
+   "action": {
+    "start": 4304,
+    "end": 4381,
+    "quote": "recover any disallowed costs which may be discovered as a result of any audit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 4509,
+    "end": 4512,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4513,
+    "end": 4545,
+    "quote": "determine Grantee as “high risk”"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4569,
+    "end": 4573,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4574,
+    "end": 4694,
+    "quote": "be supervised to the extent necessary to protect the Government's interest and to help Grantee overcome the deficiencies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The supervisor is taken to be the agency",
+   "found_by": "ab",
+   "disputed": "Later readers split on conditions: high-risk status, and so supervision, arises only through this \"When\" / \"When there is reasonable evidence\" governs the determination, not the supervision sentence. Should be: \"When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement\" [27]"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 4790,
+    "end": 4793,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4794,
+    "end": 4828,
+    "quote": "be terminated in whole, or in part"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Passive. Items (A) to (K) are examples of reasons, not a closed list",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 6426,
+    "end": 6429,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6430,
+    "end": 6470,
+    "quote": "terminate the grant in whole, or in part"
+   },
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6870,
+    "end": 6875,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6885,
+    "end": 7010,
+    "quote": "notify Grantee in writing of the determination and the reasons for and the effective date of the whole or partial termination"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7020,
+    "end": 7024,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7025,
+    "end": 7089,
+    "quote": "be advised of its appeal rights under 7 CFR part 1900, subpart B"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 7133,
+    "end": 7136,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7137,
+    "end": 7205,
+    "quote": "be approved by FmHA or its successor agency under Public Law 103-354"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7427,
+    "end": 7434,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7435,
+    "end": 7504,
+    "quote": "be used to pay obligations incurred before the date of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7514,
+    "end": 7522,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7523,
+    "end": 7543,
+    "quote": "obligate grant funds"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 7708,
+    "end": 7712,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7713,
+    "end": 7762,
+    "quote": "make quarterly reports, exhibit C of this subpart"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 7708,
+    "end": 7712,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7815,
+    "end": 7840,
+    "quote": "a financial status report"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 7708,
+    "end": 7712,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7877,
+    "end": 7996,
+    "quote": "permit on-site inspections of program progress by FmHA or its successor agency under Public Law 103-354 representatives"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 8052,
+    "end": 8055,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8056,
+    "end": 8096,
+    "quote": "require progress reports more frequently"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8128,
+    "end": 8132,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8138,
+    "end": 8224,
+    "quote": "comply with the audit requirements found in § 1944.422 of subpart I of 7 CFR part 1944"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8249,
+    "end": 8253,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8254,
+    "end": 8386,
+    "quote": "maintain records and accounts, including property, personnel and financial records, to assure a proper accounting of all grant funds"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 8402,
+    "end": 8406,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8407,
+    "end": 8503,
+    "quote": "be made available to FmHA or its successor agency under Public Law 103-354 for auditing purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8508,
+    "end": 8512,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8513,
+    "end": 8535,
+    "quote": "be retained by Grantee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8669,
+    "end": 8675,
+    "quote": "should"
+   },
+   "action": {
+    "start": 8676,
+    "end": 8757,
+    "quote": "comply with Subpart R of 2 CFR part 200 as adopted by USDA through 2 CFR part 400"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 8811,
+    "end": 8814,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8815,
+    "end": 8916,
+    "quote": "be published by Grantee without prior review by FmHA or its successor agency under Public Law 103-354"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 9418,
+    "end": 9423,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9424,
+    "end": 9555,
+    "quote": "comply with all civil rights laws and the FmHA or its successor agency under Public Law 103-354 regulations implementing these laws"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9650,
+    "end": 9658,
+    "quote": "Will not"
+   },
+   "action": {
+    "start": 9659,
+    "end": 9828,
+    "quote": "discriminate against any employee or applicant for employment because of race, religion, color, sex, marital status, national origin, age, or mental or physical handicap"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9838,
+    "end": 9842,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9843,
+    "end": 10071,
+    "quote": "take affirmative action to insure that applicants are employed, and that employees are treated during employment without regard to their race, religion, color, sex, marital status, national origin, or mental or physical handicap"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 10492,
+    "end": 10497,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10498,
+    "end": 10621,
+    "quote": "include in the contract the “Equal Employment Clause” as specified by FmHA or its successor agency under Public Law 103-354"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 10975,
+    "end": 10978,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10979,
+    "end": 11152,
+    "quote": "be exercised by it in its sole discretion to carry out the purposes of the assistance, and protect FmHA or its successor agency under Public Law 103-354's financial interest"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 11167,
+    "end": 11171,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11172,
+    "end": 11283,
+    "quote": "maintain a code or standards of conduct which will govern the performance of its officers, employees, or agents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11326,
+    "end": 11338,
+    "quote": "will neither"
+   },
+   "action": {
+    "start": 11339,
+    "end": 11478,
+    "quote": "solicit nor accept gratuities, favors, or anything of monetary value from suppliers, contractors, or others doing business with the grantee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The duty is on Grantee's officers, employees and agents",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 11566,
+    "end": 11570,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11571,
+    "end": 11679,
+    "quote": "provide for penalties, sanctions, or other disciplinary actions to be taken for violations of such standards"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11694,
+    "end": 11703,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11704,
+    "end": 11781,
+    "quote": "hire or permit to be hired any person in a staff position or as a participant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12111,
+    "end": 12120,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12121,
+    "end": 12253,
+    "quote": "directly pr indirectly participate, for financial gain, in any transactions involving the organization or the participating families"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The duty is on Grantee's board members and employees",
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 12365,
+    "end": 12369,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12370,
+    "end": 12488,
+    "quote": "retain all financial records, supporting documents, statistical records, and other records pertinent to this agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "ce",
+    "cf"
+   ],
+   "at": {
+    "start": 1819,
+    "end": 1841,
+    "quote": "paragraphs (e) and (f)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1938,
+    "end": 1956,
+    "quote": "application docket"
+   },
+   "note": "Attached to and made part of the agreement, but not printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 2070,
+    "end": 2076,
+    "quote": "docket"
+   },
+   "note": "Attached to and made part of the agreement, but not printed",
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 2194,
+    "end": 2200,
+    "quote": "docket"
+   },
+   "note": "Attached to and made part of the agreement, but not printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 2613,
+    "end": 2631,
+    "quote": "application docket"
+   },
+   "note": "Attached to and made part of the agreement, but not printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 7355,
+    "end": 7373,
+    "quote": "application docket"
+   },
+   "note": "Attached to and made part of the agreement, but not printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 7737,
+    "end": 7762,
+    "quote": "exhibit C of this subpart"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cp"
+   ],
+   "at": {
+    "start": 11966,
+    "end": 11978,
+    "quote": "this section"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": {
+    "start": 4427,
+    "end": 4488,
+    "quote": "Grantee has failed to comply with the terms of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n16",
+   "at": {
+    "start": 4427,
+    "end": 4488,
+    "quote": "Grantee has failed to comply with the terms of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n17",
+   "at": {
+    "start": 4927,
+    "end": 4978,
+    "quote": "Grantee has failed to correct previous deficiencies"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n17",
+   "at": {
+    "start": 5403,
+    "end": 5469,
+    "quote": "Failure of Grantee to only use grant funds for authorized purposes"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n25",
+   "norm": "n17",
+   "at": {
+    "start": 5476,
+    "end": 5549,
+    "quote": "Failure of Grantee to submit adequate and timely reports of its operation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n26",
+   "norm": "n17",
+   "at": {
+    "start": 5476,
+    "end": 5549,
+    "quote": "Failure of Grantee to submit adequate and timely reports of its operation"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: \"timely reports of its operation\" are the quarterly reports, not the final financial one / High risk rests on failing Agreement terms; listed reasons \"are not limited to\". Should be: n25"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n17",
+   "at": {
+    "start": 5878,
+    "end": 6101,
+    "quote": "Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: \"nondiscrimination or equal opportunity requirement\" matches the civil rights duty in [53] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\". Should be: n35"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n36",
+   "norm": "n17",
+   "at": {
+    "start": 5878,
+    "end": 6101,
+    "quote": "Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: \"Violation of any nondiscrimination\" requirement matches \"Will not discriminate\" in [54] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\". Should be: n36"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n37",
+   "norm": "n17",
+   "at": {
+    "start": 5878,
+    "end": 6101,
+    "quote": "Violation of any nondiscrimination or equal opportunity requirement administered by FmHA or its successor agency under Public Law 103-354 in connection with any FmHA or its successor agency under Public Law 103-354 programs"
+   },
+   "found_by": "settling",
+   "disputed": "Later readers split on duty: \"equal opportunity requirement\" matches the affirmative action duty in [54] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\". Should be: n37"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n17",
+   "at": {
+    "start": 6108,
+    "end": 6217,
+    "quote": "Failure to establish an accounting system acceptable to FmHA or its successor agency under Public Law 103-354"
+   },
+   "found_by": "settling",
+   "disputed": "Later readers split on duty: \"accounting system\" matches keeping records and accounts for proper accounting in [48] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\". Should be: n30"
+  }
+ ]
+}

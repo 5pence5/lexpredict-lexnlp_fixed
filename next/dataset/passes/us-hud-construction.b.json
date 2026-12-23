@@ -1,0 +1,2695 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5|Article 1:",
+   "heading": "Scope of Contract"
+  },
+  {
+   "id": "c1.A",
+   "label": "1.A",
+   "at": "6|A. The Contract",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.B",
+   "label": "1.B",
+   "at": "9|B. Except",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.C",
+   "label": "1.C",
+   "at": "10|C. The Contract",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "11|Article 2:",
+   "heading": "Identification of Contract Documents"
+  },
+  {
+   "id": "c2.A",
+   "label": "2.A",
+   "at": "12|A. The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.B",
+   "label": "2.B",
+   "at": "25|B. The Drawings",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.C",
+   "label": "2.C",
+   "at": "26|C. A master",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.D",
+   "label": "2.D",
+   "at": "27|D. Changes",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.A(1)",
+   "label": "2.A(1)",
+   "at": "13|(1) This",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(2)",
+   "label": "2.A(2)",
+   "at": "14|(2) The General",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(3)",
+   "label": "2.A(3)",
+   "at": "15|(3) The Supplementary",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(4)",
+   "label": "2.A(4)",
+   "at": "16|(4) The Drawings",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(5)",
+   "label": "2.A(5)",
+   "at": "18|(5) The Specifications",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(6)",
+   "label": "2.A(6)",
+   "at": "19|(6) The Contractor",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(7)",
+   "label": "2.A(7)",
+   "at": "20|(7) The Prevailing",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(8)",
+   "label": "2.A(8)",
+   "at": "21|(8) Completed",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(9)",
+   "label": "2.A(9)",
+   "at": "22|(9) Any change",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(10)",
+   "label": "2.A(10)",
+   "at": "23|(10) If applicable",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c2.A(11)",
+   "label": "2.A(11)",
+   "at": "24|(11) If applicable",
+   "parent": "c2.A"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "28|Article 3:",
+   "heading": "Time"
+  },
+  {
+   "id": "c3.A",
+   "label": "3.A",
+   "at": "29|A. Contractor",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.B",
+   "label": "3.B",
+   "at": "30|B. “Project",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.C",
+   "label": "3.C",
+   "at": "33|C. The Project",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.D",
+   "label": "3.D",
+   "at": "34|D. Contractor",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.E",
+   "label": "3.E",
+   "at": "38|E. If Contractor",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.F",
+   "label": "3.F",
+   "at": "42|F. Applicable",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "45|Article 4",
+   "heading": "Contract Sum -- Cost Plus Contract"
+  },
+  {
+   "id": "c4.A",
+   "label": "4.A",
+   "at": "46|A. Subject",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.B",
+   "label": "4.B",
+   "at": "50|B. In addition",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.C",
+   "label": "4.C",
+   "at": "53|C. If Contractor",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.D",
+   "label": "4.D",
+   "at": "54|D. [Applicable",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.A(1)",
+   "label": "4.A(1)",
+   "at": "47|(1) The Actual",
+   "parent": "c4.A"
+  },
+  {
+   "id": "c4.A(2)",
+   "label": "4.A(2)",
+   "at": "48|(2) Builder",
+   "parent": "c4.A"
+  },
+  {
+   "id": "c4.B(1)",
+   "label": "4.B(1)",
+   "at": "51|(1) A promissory",
+   "parent": "c4.B"
+  },
+  {
+   "id": "c4.B(2)",
+   "label": "4.B(2)",
+   "at": "52|(2) $",
+   "parent": "c4.B"
+  },
+  {
+   "id": "c4.C(a)",
+   "label": "4.C(a)",
+   "at": "53|(a) the Actual",
+   "parent": "c4.C"
+  },
+  {
+   "id": "c4.C(b)",
+   "label": "4.C(b)",
+   "at": "53|(b) the Builder",
+   "parent": "c4.C"
+  },
+  {
+   "id": "c4.D(1)",
+   "label": "4.D(1)",
+   "at": "55|(1) If the Work",
+   "parent": "c4.D"
+  },
+  {
+   "id": "c4.D(2)",
+   "label": "4.D(2)",
+   "at": "59|(2) If Contractor",
+   "parent": "c4.D"
+  },
+  {
+   "id": "c4.D(3)",
+   "label": "4.D(3)",
+   "at": "60|(3) The Incentive",
+   "parent": "c4.D"
+  },
+  {
+   "id": "c4.D(2)(a)",
+   "label": "4.D(2)(a)",
+   "at": "59|(a) the Actual",
+   "parent": "c4.D(2)"
+  },
+  {
+   "id": "c4.D(2)(b)",
+   "label": "4.D(2)(b)",
+   "at": "59|(b) the Builder",
+   "parent": "c4.D(2)"
+  },
+  {
+   "id": "c4.D(1) (alternative)",
+   "label": "4.D(1) (alternative)",
+   "at": "63|(1) The cash",
+   "parent": "c4.D"
+  },
+  {
+   "id": "c4.D(2) (alternative)",
+   "label": "4.D(2) (alternative)",
+   "at": "64|(2) If the aggregate",
+   "parent": "c4.D"
+  },
+  {
+   "id": "c4 (alternative)",
+   "label": "4 (alternative)",
+   "at": "65|Article 4",
+   "heading": "Contract Sum -- Lump Sum Contract"
+  },
+  {
+   "id": "c4.A (alternative)",
+   "label": "4.A (alternative)",
+   "at": "66|A. Owner shall",
+   "parent": "c4 (alternative)"
+  },
+  {
+   "id": "c4.B (alternative)",
+   "label": "4.B (alternative)",
+   "at": "67|B. “Incentive",
+   "parent": "c4 (alternative)"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "71|Article 5:",
+   "heading": "Requisition and Payment Procedures"
+  },
+  {
+   "id": "c5.A",
+   "label": "5.A",
+   "at": "72|A. Each month",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.B",
+   "label": "5.B",
+   "at": "75|B. With its",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.C",
+   "label": "5.C",
+   "at": "76|C. The balance",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.A(1)",
+   "label": "5.A(1)",
+   "at": "73|(1) the total",
+   "parent": "c5.A"
+  },
+  {
+   "id": "c5.A(2)",
+   "label": "5.A(2)",
+   "at": "73|(2) the value",
+   "parent": "c5.A"
+  },
+  {
+   "id": "c5.A(3)",
+   "label": "5.A(3)",
+   "at": "73|(3) the value",
+   "parent": "c5.A"
+  },
+  {
+   "id": "c5.A(4)",
+   "label": "5.A(4)",
+   "at": "73|(4) ten",
+   "parent": "c5.A"
+  },
+  {
+   "id": "c5.A(5)",
+   "label": "5.A(5)",
+   "at": "74|(5) prior",
+   "parent": "c5.A"
+  },
+  {
+   "id": "c5.C(1)",
+   "label": "5.C(1)",
+   "at": "77|(1) all Work",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c5.C(2)",
+   "label": "5.C(2)",
+   "at": "78|(2) all certificates",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c5.C(3)",
+   "label": "5.C(3)",
+   "at": "78|(3) Permission",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c5.C(4)",
+   "label": "5.C(4)",
+   "at": "79|(4) where",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c5.C(5)",
+   "label": "5.C(5)",
+   "at": "79|(5) as- built",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c5.C(6)",
+   "label": "5.C(6)",
+   "at": "79|(6) all executed",
+   "parent": "c5.C"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "80|Article 6:",
+   "heading": "Receipts, Releases of Liens & Payments for Materials & Equipment"
+  },
+  {
+   "id": "c6.A",
+   "label": "6.A",
+   "at": "81|A. Contractor",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.B",
+   "label": "6.B",
+   "at": "83|B. Owner may",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.C",
+   "label": "6.C",
+   "at": "84|C. Contractor",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.D",
+   "label": "6.D",
+   "at": "85|D. Concurrently",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "86|Article 7:",
+   "heading": "Obligations of Contractor"
+  },
+  {
+   "id": "c7.A",
+   "label": "7.A",
+   "at": "87|A. {Insert",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.B",
+   "label": "7.B",
+   "at": "90|B. If Contractor",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.C",
+   "label": "7.C",
+   "at": "92|C. Upon",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.D",
+   "label": "7.D",
+   "at": "96|D. Contractor",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.E",
+   "label": "7.E",
+   "at": "98|E. There",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "99|Article 8:",
+   "heading": "Assurance of Completion"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "102|Article 9:",
+   "heading": "Waiver of Lien or Claim"
+  },
+  {
+   "id": "c9.A",
+   "label": "9.A",
+   "at": "103|A. In",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.B",
+   "label": "9.B",
+   "at": "104|B. In",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "106|Article 10:",
+   "heading": "Right of Entry"
+  },
+  {
+   "id": "c10.A",
+   "label": "10.A",
+   "at": "107|A. At all",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "109|Article 11:",
+   "heading": "Assignments, Subcontracts and Termination"
+  },
+  {
+   "id": "c11.A",
+   "label": "11.A",
+   "at": "110|A. This",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.B",
+   "label": "11.B",
+   "at": "111|B. Contractor",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.C",
+   "label": "11.C",
+   "at": "112|C. Upon",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.D",
+   "label": "11.D",
+   "at": "113|D. Contractor",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.E",
+   "label": "11.E",
+   "at": "114|E. Contractor",
+   "parent": "c11"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "116|Article 12:",
+   "heading": "Roles of HUD and Lender"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "118|Article 13",
+   "heading": "Certification of Actual Cost -- Cost Plus Contract"
+  },
+  {
+   "id": "c13.A",
+   "label": "13.A",
+   "at": "119|A. The",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.B",
+   "label": "13.B",
+   "at": "122|B. Contractor",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.C",
+   "label": "13.C",
+   "at": "123|C. With",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.D",
+   "label": "13.D",
+   "at": "124|D. Contractor",
+   "parent": "c13"
+  },
+  {
+   "id": "c13 (alternative)",
+   "label": "13 (alternative)",
+   "at": "125|Article 13",
+   "heading": "Cost Certification -- Lump Sum Contract"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "126|Article 14:",
+   "heading": "Designation of Representatives"
+  },
+  {
+   "id": "c14.A",
+   "label": "14.A",
+   "at": "127|A. Owner",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.B",
+   "label": "14.B",
+   "at": "128|B. Contractor",
+   "parent": "c14"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "129|Article 15:",
+   "heading": "Dispute Resolution"
+  },
+  {
+   "id": "c15.A",
+   "label": "15.A",
+   "at": "130|A. Any",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.B",
+   "label": "15.B",
+   "at": "131|B. Section",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.C",
+   "label": "15.C",
+   "at": "132|C. The Parties",
+   "parent": "c15"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "133|Article 16:",
+   "heading": "Headings and Titles"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "135|Article 17:",
+   "heading": "Severability"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Contractor",
+   "kind": "company",
+   "at": "1|Contractor”",
+   "role": "Contractor",
+   "aliases": [
+    "CONTRACTOR"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Owner",
+   "kind": "company",
+   "at": "1|Owner”",
+   "role": "Owner",
+   "aliases": [
+    "Borrower",
+    "OWNER"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "HUD",
+   "kind": "public_body",
+   "at": "8|HUD",
+   "role": "HUD",
+   "not_in": [
+    "HUD-92442M",
+    "HUD- 92554M",
+    "HUD-92554M",
+    "HUD-2328",
+    "HUD- 92443",
+    "HUD-92443",
+    "HUD-92485",
+    "HUD-95379",
+    "HUD-92448",
+    "HUD-92264",
+    "HUD- 92264",
+    "HUD Project No."
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Lender",
+   "kind": "company",
+   "at": "10#1|Lender",
+   "role": "Lender"
+  },
+  {
+   "id": "p5",
+   "name": "Architect",
+   "kind": "company",
+   "at": "25#2|Architect”",
+   "role": "Architect",
+   "not_in": [
+    "Design Architect"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1#3|Contract",
+   "meaning": "1|CONSTRUCTION CONTRACT"
+  },
+  {
+   "id": "d2",
+   "term": "1|Contractor",
+   "meaning": "1#1|________________________________",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1|Owner",
+   "meaning": "1#2|________________________________",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "1|Parties",
+   "meaning": "1|________________________________ (“Contractor”) and ________________________________ (“Owner”)"
+  },
+  {
+   "id": "d5",
+   "term": "2#1|Project",
+   "meaning": "2|the same definition as in the Regulatory Agreement between Borrower (Owner) and HUD"
+  },
+  {
+   "id": "d6",
+   "term": "2|Program Obligations",
+   "meaning": "2|(1) all applicable statutes >> provisions from such document"
+  },
+  {
+   "id": "d7",
+   "term": "6|Contract Documents",
+   "meaning": "6|this Contract and the other documents identified in Article 2 below"
+  },
+  {
+   "id": "d8",
+   "term": "14#2|General Conditions",
+   "meaning": "14|The General Conditions of the Contract for Construction, AIA Document A201"
+  },
+  {
+   "id": "d9",
+   "term": "24|Incentive Payment Addendum",
+   "meaning": "24|the Construction Contract Incentive Payment (HUD- 92443) form"
+  },
+  {
+   "id": "d10",
+   "term": "25|Design Architect",
+   "meaning": "25#1|____________________"
+  },
+  {
+   "id": "d11",
+   "term": "25#2|Architect",
+   "meaning": "25|The architect administering the Construction Contract",
+   "party": "p5"
+  },
+  {
+   "id": "d12",
+   "term": "29|Project Substantial Completion Deadline",
+   "meaning": "29|____________, 20___"
+  },
+  {
+   "id": "d13",
+   "term": "30|Project Substantial Completion",
+   "meaning": "30|the date that the HUD Representative >> Authorized Agent of FHA"
+  },
+  {
+   "id": "d14",
+   "term": "31|Substantial Completion",
+   "meaning": "31|the stage in the progress >> Authorized Agent of FHA"
+  },
+  {
+   "id": "d15",
+   "term": "34|Certificate of Substantial Completion",
+   "meaning": "34|any executed Permission to Occupy in HUD-92485"
+  },
+  {
+   "id": "d16",
+   "term": "35|Date of Final Completion",
+   "meaning": "35|the date the HUD representative >> Construction Manager"
+  },
+  {
+   "id": "d17",
+   "term": "38|Liquidated Damages",
+   "meaning": "38|$_______ per unit for each day of delay until Project Substantial Completion"
+  },
+  {
+   "id": "d18",
+   "term": "40#2|Actual Damages",
+   "meaning": "40|the actual cost of interest >> approved by HUD"
+  },
+  {
+   "id": "d19",
+   "term": "42|Incentive Payment",
+   "meaning": "42|an additional sum to Contractor >> extended by approved change order"
+  },
+  {
+   "id": "d20",
+   "term": "113|Lender",
+   "meaning": "113#1|____________________",
+   "party": "p4"
+  },
+  {
+   "id": "d21",
+   "term": "119|Actual Cost of Construction",
+   "meaning": "119|all items of cost and expense incurred by Contractor in the performance of this Contract"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "9|Except to the extent specifically indicated in the Contract Documents to be the responsibility of others"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "10|without the prior written approval of Lender and HUD"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "27|only with the prior written approval of Lender and HUD, and under such conditions as either Lender or HUD may establish"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "33|only with the prior written approval of HUD through a HUD-approved change order"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "44|if HUD determines that Contractor’s cost certification is fraudulent or materially misrepresents Contractor’s Actual Cost of Construction"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "44|In cases requiring cost certification by Contractor"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "53|If Contractor shall have received cash payments in excess of >> under the provisions of paragraph B"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "55|If the Work is completed prior to the Project Substantial Completion Deadline"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "59|If Contractor shall have received cash payments in excess of >> paragraph D(1) above"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "60|if Contractor’s cost certification is found by HUD to be either fraudulent or to materially misrepresent the Actual Cost of Construction"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "67|If the Work is completed prior to the Project Substantial Completion Deadline"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "70|if Contractor’s cost certification is found by HUD to be either fraudulent or to materially misrepresent the Actual Cost of Construction"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "73|Subject to the approval of Lender and HUD"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "76|provided the following have occurred: >> have been submitted."
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "85|if permitted by state law"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "89|upon request"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "90|If Contractor observes that the Drawings and Specifications are at variance >> protective covenants"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "91|If Contractor performs any Work knowing it to be contrary >> without giving such notice to Architect"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "92|Upon completion of construction"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "94|To the extent such data shows that the Contractor has deviated from the Plans and Specifications"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "95|when Owner so requires"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "103|In jurisdictions where permitted by law"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "104|In jurisdictions where permitted by law"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "110|without the prior written consent of the other party, Lender and HUD"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "110|except that Owner may assign this Contract, or any rights hereunder, to Lender or HUD"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "111|without the prior written consent of Owner, Lender and HUD"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "112|Upon request by Owner, Lender or HUD"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "114|in the event of the failure of Owner to perform its obligations to Lender thereunder"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "122|upon demand"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "124|in the event HUD determines there is an Identity of Interest between either Owner or Contractor and any such subcontractor, equipment lessor or supplier"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "125|In the event HUD determines that there is an Identity of Interest between Contractor and Owner"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "1|____________ day of __________, 20____"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "19|____________, 20____"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "20|____________, 20____"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "29|fourteen (14) days"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "deadline",
+   "at": "29|____________, 20___"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "34#1|twelve (12) months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "34#2|twelve (12) months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "36|twelve >> (12) months"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "73|15 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "75|15 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "76|thirty (30) days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "81|fifteen (15) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "29|within fourteen (14) days of this Contract",
+   "times": [
+    "t4"
+   ],
+   "anchor": "29#2|this Contract"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": "29|by ____________, 20___",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "34|within twelve (12) months from Project Substantial Completion",
+   "times": [
+    "t6"
+   ],
+   "anchor": "34#1|Project Substantial Completion"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "40|When Owner submits to HUD its Cost Certification",
+   "anchor": "40|Owner submits to HUD its Cost Certification"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "at": "72|Each month after the commencement of Work hereunder",
+   "anchor": "72|commencement of Work"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "at": "73|at least 15 days before the date payment is desired",
+   "times": [
+    "t9"
+   ],
+   "anchor": "73|date payment is desired"
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": "75|With its final application for payment by Owner",
+   "anchor": "75|final application for payment"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "75|within 15 days following receipt of final payment",
+   "times": [
+    "t10"
+   ],
+   "anchor": "75|receipt of final payment"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "at": "76|upon the expiration of thirty (30) days after the Work hereunder is fully completed",
+   "times": [
+    "t11"
+   ],
+   "anchor": "76|Work hereunder is fully completed"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "81|within fifteen (15) days following receipt of each monthly payment",
+   "times": [
+    "t12"
+   ],
+   "anchor": "81|receipt of each monthly payment"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": "85|Concurrently with the final payment",
+   "anchor": "85|final payment"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "89|immediately"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "90|promptly"
+  },
+  {
+   "id": "l14",
+   "relation": "until",
+   "at": "96|until such time >> finally completed",
+   "anchor": "96|both Parties to this Contract shall receive written notice from HUD"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": "107|At all times during construction",
+   "anchor": "107|construction"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "at": "123|With its final application for payment",
+   "anchor": "123|final application for payment"
+  },
+  {
+   "id": "l17",
+   "relation": "before",
+   "at": "104|prior to the commencement of construction",
+   "anchor": "104|commencement of construction"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": "38|$_______ per unit for each day",
+   "role": "liquidated damages",
+   "currency": "USD",
+   "per": "day"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "40|the actual cost of interest >> net operating income",
+   "role": "damages"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": "41|The lesser of the Liquidated Damages or Actual Damages",
+   "role": "damages"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "47|The Actual Cost of Construction",
+   "role": "price"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "at": "48|$ __________________",
+   "role": "builder's profit",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "cap",
+   "at": "49|$___________________",
+   "role": "price cap",
+   "currency": "USD"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "at": "51|$ _______",
+   "role": "promissory note",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "at": "52|$______",
+   "role": "price",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "at": "53|in excess of >> under the provisions of paragraph B",
+   "role": "refund"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "at": "55|determined according to Exhibit __, Incentive Payment Addendum",
+   "role": "incentive"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "at": "59|in excess of >> under the provisions of paragraph D(1) above",
+   "role": "refund"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "at": "63|$_____________",
+   "role": "cost estimate",
+   "currency": "USD"
+  },
+  {
+   "id": "a13",
+   "kind": "cap",
+   "at": "63|the Actual Cost of Construction",
+   "role": "price cap"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "at": "66|$_____________________",
+   "role": "price",
+   "currency": "USD"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "at": "67|____%",
+   "role": "incentive",
+   "base": "67|the amount by which the sum >> these same items",
+   "cap": "a16"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "at": "67|50%",
+   "value": "50",
+   "role": "maximum incentive"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "at": "67|$______________",
+   "role": "cost estimate",
+   "currency": "USD"
+  },
+  {
+   "id": "a18",
+   "kind": "formula",
+   "at": "73|an amount equal to >> (5) prior payments",
+   "role": "payment"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "at": "73|ten >> (10) percent",
+   "value": "10",
+   "role": "holdback"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "at": "82|ten (10) percent",
+   "value": "10",
+   "role": "maximum holdback",
+   "base": "82|the payment due each subcontractor"
+  },
+  {
+   "id": "a21",
+   "kind": "formula",
+   "at": "98|an amount satisfactory to Lender and HUD",
+   "role": "withholding"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8|shall",
+   "action": "8|be disclosed to HUD",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|furnish all of the materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|perform all of the Work shown on, and in accordance with, the Drawings and Specifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "10|shall not",
+   "action": "10|be amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "27#1|may",
+   "action": "27|be effected",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|commence the Work to be performed under this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|bring the Work to Project Substantial Completion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "32|remains liable to",
+   "action": "32|complete items of incomplete construction as approved in HUD’s sole discretion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|be extended in accordance with the terms of the General Conditions",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "34#1|shall",
+   "action": "34|correct any defects due to faulty materials or workmanship",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": "39|shall not",
+   "action": "39|be assessed against any of the Work that has reached Substantial Completion (if applicable) in accordance with Program Obligations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": "44|shall not be",
+   "action": "44|entitled to any Incentive Payment resulting from early completion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6",
+    "x5"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|pay to Contractor for the performance of this Contract the following items in cash",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4",
+    "a5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": "49|In no event",
+   "action": "49|shall the total cash payable pursuant to this paragraph A exceed $___________________",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|pay to Contractor, by means other than cash, the following",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a7",
+    "a8"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "53#2|shall",
+   "action": "53|be refunded to Owner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "55#1|shall",
+   "action": "55|make an incentive payment to Contractor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "59#2|shall",
+   "action": "59|be refunded to Owner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a11"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "trigger": "60|shall not",
+   "action": "60|be allowed on savings in costs disallowed by HUD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "also applies to savings in costs disallowed by HUD"
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": "63|in no event",
+   "action": "63|shall the total cash payable exceed the Actual Cost of Construction as approved by HUD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a13"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "66|shall",
+   "action": "66|pay Contractor for the performance of this Contract, hereinafter provided, the sum of $_____________________",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|pay to Contractor >> which estimate is $______________",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "amounts": [
+    "a15",
+    "a16",
+    "a17"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "exemption",
+   "trigger": "70|shall not",
+   "action": "70|be allowed on savings in costs disallowed by HUD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "also applies to savings in costs disallowed by HUD"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "72|shall",
+   "action": "72|make a monthly request on HUD-92448 for payment by Owner for Work done during the preceding month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "73#1|shall",
+   "action": "73|be filed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "73|shall be entitled to",
+   "action": "73|payment thereon in an amount equal to >> (5) prior payments",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "amounts": [
+    "a18",
+    "a19"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "75#1|shall",
+   "action": "75|disclose, on a form prescribed by HUD, all unpaid obligations contracted in connection with the Work performed under this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "75#2|shall",
+   "action": "75|pay such obligations in cash",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "75#2|shall",
+   "action": "75|furnish satisfactory evidence of such payment to Owner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "76|shall",
+   "action": "76|be payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "81|shall",
+   "action": "81|pay in full and in cash all obligations >> covered by such monthly payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "82|may",
+   "action": "82|withhold retainage from the payment due each subcontractor",
+   "bearers": [
+    "p1"
+   ],
+   "amounts": [
+    "a20"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "83|may",
+   "action": "83|require Contractor to attach to each request for payment >> covered by the previous payment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "84|no",
+   "action": "84|materials or equipment required by the Specifications shall be purchased >> title or lien retention instrument",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "85#1|shall",
+   "action": "85|execute a waiver or release of lien for all the Work performed and materials furnished hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "85#2|shall",
+   "action": "85|require Contractor to obtain similar waivers or releases from all subcontractors and material suppliers",
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "87#1|shall",
+   "action": "87|furnish, at its own expense, all building and other permits",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "note": "template: either Contractor or Owner is inserted"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "87#2|shall",
+   "action": "87|furnish, at its own expense, all licenses, tools, equipment and temporary structures necessary for the construction of the Project",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "88#1|shall",
+   "action": "88|give all required notices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "88#2|shall",
+   "action": "88|comply with all applicable codes, laws, ordinances, rules and regulations, and protective covenants",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "89#1|shall",
+   "action": "89|comply with the provisions of the Occupational Safety and Health Act of 1970",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "89#2|shall",
+   "action": "89|notify Owner, Lender and HUD of the delivery >> regardless of to whom issued",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p3"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "89#3|shall",
+   "action": "89|cause them to be displayed to Owner, Lender and HUD",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "90#1|shall",
+   "action": "90|notify Architect in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "90#2|shall",
+   "action": "90|be made as provided in this Contract for changes in the Drawings and Specifications",
+   "conditions": [
+    "x17"
+   ],
+   "note": "the text does not say who makes the changes"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "91|shall",
+   "action": "91|bear all costs arising therefrom",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "92|shall",
+   "action": "92|furnish to Owner a land survey map >> all existing utility easements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "93#1|shall",
+   "action": "93|be prepared by a licensed surveyor >> right-of- way of others",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "94|shall",
+   "action": "94|be responsible, at its own expense (or Owner’s expense, if applicable), for correcting any such deviations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "95|shall",
+   "action": "95|furnish additional surveys",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "96#1|shall",
+   "action": "96|assume full responsibility for the maintenance of all landscaping that may be required by the Drawings and Specifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "97|agrees to",
+   "action": "97|make available to the Contractor >> water, hose and sprinkler",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "98|shall",
+   "action": "98|be withheld from the final payment an amount satisfactory to Lender and HUD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a21"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "100|shall",
+   "action": "100|furnish to Owner assurance of completion of the Work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "101#1|shall",
+   "action": "101|run to HUD, Owner and Lender as obligees >> assigned to HUD",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "prohibition",
+   "trigger": "103|shall not",
+   "action": "103|file a mechanic’s or materialman’s lien or maintain any claim >> under this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "103#2|shall",
+   "action": "103|include in each subcontract a clause which shall impose this requirement on the subcontractor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "104|may",
+   "action": "104|require Contractor to execute a waiver of liens that shall be recorded",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "prohibition",
+   "trigger": "105|agrees not to",
+   "action": "105|file or maintain mechanics’ liens or claims >> labor performed or materials provided by them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "trigger": "107|shall have the right",
+   "action": "107|of entry and free access to the Project",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "107|the right to",
+   "action": "107|inspect all Work done >> about the Project",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "108|shall",
+   "action": "108|furnish such enclosed working space >> size, accommodations and furnishings",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "prohibition",
+   "trigger": "110|shall not",
+   "action": "110|be assigned by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24",
+    "x25"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "trigger": "110|may",
+   "action": "110|assign this Contract, or any rights hereunder, to Lender or HUD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "prohibition",
+   "trigger": "111|shall not",
+   "action": "111|subcontract all of the Work to be performed hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "112|shall",
+   "action": "112|disclose the names of all persons >> to be furnished hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p3"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "right",
+   "trigger": "114|may",
+   "action": "114|undertake the completion of the Project in accordance with this Contract",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "exemption",
+   "trigger": "117|have no",
+   "action": "117|liability to Contractor or Owner under the Contract Documents",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "122#1|shall",
+   "action": "122|keep accurate records of account of the Actual Cost of Construction",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "122#2|shall",
+   "action": "122|make such records >> available for inspection by Owner, Lender and HUD",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p3"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "123#1|shall",
+   "action": "123|furnish to Owner a completed >> in form acceptable to HUD",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "124|shall",
+   "action": "124|include in all subcontracts, equipment leases and purchase orders a provision >> in connection with the Project",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "125|shall",
+   "action": "125|certify, on a form prescribed by HUD, its cost incurred in the performance of the Work under this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "132|shall",
+   "action": "132|be litigation in a court of competent jurisdiction",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "6|Article 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "14|Exhibit __"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "15|Exhibit __"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "16|Exhibit"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "18|Exhibit"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "19|Exhibit __"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "20|Exhibit"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "21|Exhibit __"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "23|Exhibit"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "24|Exhibit"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "55|Exhibit __"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "74|Retainage Reduction Rider"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "23|Retainage Reduction Rider"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": "26|Article 11"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "27|Article 3"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c3.E"
+   ],
+   "at": "31|Article 3.E"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "38|Article 4 (either Option 1 or Option 2)",
+   "targets": [
+    "c4",
+    "c4 (alternative)"
+   ]
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "42|Article 4 (Option 1 or Option 2)",
+   "targets": [
+    "c4",
+    "c4 (alternative)"
+   ]
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "43#1|Article 4",
+   "targets": [
+    "c4",
+    "c4 (alternative)"
+   ]
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "43|Article 4 [Option 1, paragraph D] [Option 2, paragraph B]",
+   "targets": [
+    "c4.D",
+    "c4.B (alternative)"
+   ]
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": "47|Article 13"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c4.A"
+   ],
+   "at": "49|this paragraph A"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c4.A"
+   ],
+   "at": "50|paragraph A"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c4.B"
+   ],
+   "at": "53|paragraph B"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c4.B"
+   ],
+   "at": "59|paragraph B"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c4.D(1)"
+   ],
+   "at": "59|paragraph D(1)"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c4.A"
+   ],
+   "at": "63|paragraph A"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "at": "64|paragraph D(1)",
+   "targets": [
+    "c4.D(1) (alternative)"
+   ]
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": "67|paragraph A",
+   "targets": [
+    "c4.A (alternative)"
+   ]
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c5.A(1)",
+    "c5.A(2)",
+    "c5.A(3)"
+   ],
+   "at": "74|(1), (2) and (3)"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "c5.A(4)"
+   ],
+   "at": "82|item (4) of Article 5, paragraph A"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "at": "56|Steps 1(a) and 3(b)",
+   "external": true
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "at": "56|Section G",
+   "external": true
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "at": "57|Section G",
+   "external": true
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "at": "64|line 53",
+   "external": true
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "at": "68|Section G",
+   "external": true
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "at": "69|Section G",
+   "external": true
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "at": "115|§ 14.2",
+   "external": true
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "at": "115|§ 14.4",
+   "external": true
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "at": "131|Section 15.3.3",
+   "external": true
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n46",
+   "duty": "n44",
+   "at": "91|performs any Work knowing it to be contrary >> without giving such notice to Architect"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n51",
+   "duty": "n3",
+   "at": "94|Contractor has deviated from the Plans and Specifications"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n10",
+   "duty": "n3",
+   "at": "34|defects due to faulty materials or workmanship"
+  }
+ ],
+ "end": "136|IN WITNESS",
+ "notes": "Template. Drafting instructions in units 56-58 and 68-69 give no norms. Price adjustments (liquidated damages, incentive increase) are not norms, so the missed completion deadline has no consequence record."
+}

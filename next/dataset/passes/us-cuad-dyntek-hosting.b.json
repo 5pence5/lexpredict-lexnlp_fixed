@@ -1,0 +1,2112 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|Section 1.",
+   "heading": "SERVICES"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "11|Section 2.",
+   "heading": "COMPENSATION"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "16|Section 3.",
+   "heading": "TERM"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "at": "17|(a)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "at": "18|(b)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "at": "20|(c)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "at": "28|(d)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3e",
+   "label": "3(e)",
+   "at": "35|(e)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3f",
+   "label": "3(f)",
+   "at": "41|(f)",
+   "parent": "c3"
+  },
+  {
+   "id": "c3ci",
+   "label": "3(c)(i)",
+   "at": "21|(i)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3cii",
+   "label": "3(c)(ii)",
+   "at": "22|(ii)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3ciii",
+   "label": "3(c)(iii)",
+   "at": "23|(iii)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3civ",
+   "label": "3(c)(iv)",
+   "at": "24|(iv)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3cv",
+   "label": "3(c)(v)",
+   "at": "26|(v)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3cvi",
+   "label": "3(c)(vi)",
+   "at": "27|(vi)",
+   "parent": "c3c"
+  },
+  {
+   "id": "c3di",
+   "label": "3(d)(i)",
+   "at": "29|(i)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3dii",
+   "label": "3(d)(ii)",
+   "at": "30|(ii)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3diii",
+   "label": "3(d)(iii)",
+   "at": "31|(iii)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3div",
+   "label": "3(d)(iv)",
+   "at": "32|(iv)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3dv",
+   "label": "3(d)(v)",
+   "at": "33|(v)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3dvi",
+   "label": "3(d)(vi)",
+   "at": "34|(vi)",
+   "parent": "c3d"
+  },
+  {
+   "id": "c3ei",
+   "label": "3(e)(i)",
+   "at": "38|(i) the term",
+   "parent": "c3e"
+  },
+  {
+   "id": "c3eii",
+   "label": "3(e)(ii)",
+   "at": "38|(ii) the term",
+   "parent": "c3e"
+  },
+  {
+   "id": "c3eiii",
+   "label": "3(e)(iii)",
+   "at": "38|(iii) the term",
+   "parent": "c3e"
+  },
+  {
+   "id": "c3eA",
+   "label": "3(e)(A)",
+   "at": "39|(A)",
+   "parent": "c3e"
+  },
+  {
+   "id": "c3eB",
+   "label": "3(e)(B)",
+   "at": "39|(B)",
+   "parent": "c3e"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "42|Section 4.",
+   "heading": "RECORDS AND ACCOUNTS"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "49|Section 5.",
+   "heading": "NO RESTRICTIONS"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "51|Section 6.",
+   "heading": "INDEPENDENT CONTRACTORS"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "54|Section 7.",
+   "heading": "CONFIDENTIALITY"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "at": "55|(a) such",
+   "parent": "c7"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "at": "55|(b) disclosure",
+   "parent": "c7"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "at": "55|(c) in the opinion",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "56|Section 8.",
+   "heading": "PROPRIETARY RIGHTS OF TADEO"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "62|Section 9.",
+   "heading": "DISPUTE RESOLUTION"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "at": "63|(a)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "at": "67|(b)",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "69|Section 10.",
+   "heading": "MISCELLANEOUS"
+  },
+  {
+   "id": "c10a",
+   "label": "10(a)",
+   "at": "70|(a)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10b",
+   "label": "10(b)",
+   "at": "75|(b)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10c",
+   "label": "10(c)",
+   "at": "76|(c)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10d",
+   "label": "10(d)",
+   "at": "80|(d)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10e",
+   "label": "10(e)",
+   "at": "81|(e)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10f",
+   "label": "10(f)",
+   "at": "87|(f)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10g",
+   "label": "10(g)",
+   "at": "88|(g)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10h",
+   "label": "10(h)",
+   "at": "89|(h)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10i",
+   "label": "10(i)",
+   "at": "91|(i)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10j",
+   "label": "10(j)",
+   "at": "92|(j)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10k",
+   "label": "10(k)",
+   "at": "93|(k)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10l",
+   "label": "10(l)",
+   "at": "94|(l)",
+   "parent": "c10"
+  },
+  {
+   "id": "c10ca",
+   "label": "10(c)(a)",
+   "at": "76|(a) the courts",
+   "parent": "c10c"
+  },
+  {
+   "id": "c10cb",
+   "label": "10(c)(b)",
+   "at": "76|(b) the Untied",
+   "parent": "c10c"
+  },
+  {
+   "id": "c10ci",
+   "label": "10(c)(i)",
+   "at": "79|(i) the courts",
+   "parent": "c10c"
+  },
+  {
+   "id": "c10cii",
+   "label": "10(c)(ii)",
+   "at": "79|(ii) the United",
+   "parent": "c10c"
+  },
+  {
+   "id": "c10ei",
+   "label": "10(e)(i)",
+   "at": "83|(i)",
+   "parent": "c10e"
+  },
+  {
+   "id": "c10eii",
+   "label": "10(e)(ii)",
+   "at": "85|(ii)",
+   "parent": "c10e"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "at": "103|EXHIBIT A",
+   "heading": "ONLINE HOSTING SERVICES"
+  },
+  {
+   "id": "cAa",
+   "label": "Exhibit A(a)",
+   "at": "106|(a)",
+   "parent": "cA",
+   "heading": "Scope and Description of Services"
+  },
+  {
+   "id": "cAb",
+   "label": "Exhibit A(b)",
+   "at": "111|(b)",
+   "parent": "cA",
+   "heading": "Price"
+  },
+  {
+   "id": "cAc",
+   "label": "Exhibit A(c)",
+   "at": "112|(c)",
+   "parent": "cA",
+   "heading": "Payment and Accounting"
+  },
+  {
+   "id": "cA1",
+   "label": "Exhibit A-1",
+   "at": "113|EXHIBIT A-1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Diplomat Direct Marketing Corporation",
+   "kind": "company",
+   "role": "Diplomat",
+   "aliases": [
+    "Diplomat",
+    "DIPLOMAT DIRECT MARKETING CORP."
+   ],
+   "at": "3|Diplomat Direct Marketing Corporation"
+  },
+  {
+   "id": "p2",
+   "name": "Tadeo E-Commerce Corp.",
+   "kind": "company",
+   "role": "Tadeo",
+   "aliases": [
+    "Tadeo",
+    "TADEO E-COMMERCE CORP."
+   ],
+   "at": "3|Tadeo E-Commerce Corp."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|Online Hosting Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|\"Diplomat\"",
+   "meaning": "3|Diplomat Direct Marketing Corporation",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|\"Tadeo\"",
+   "meaning": "3|Tadeo E-Commerce Corp.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5|Direct Access Business",
+   "meaning": "5|the business of offering >> its web site"
+  },
+  {
+   "id": "d5",
+   "term": "6|Web Agreement",
+   "meaning": "6|a Web Design and Consulting Agreement of even date herewith"
+  },
+  {
+   "id": "d6",
+   "term": "6|Web Site",
+   "meaning": "6|Diplomat's web site"
+  },
+  {
+   "id": "d7",
+   "term": "7|\"Services\"",
+   "meaning": "7|various online hosting services"
+  },
+  {
+   "id": "d8",
+   "term": "17|Effective Date",
+   "meaning": "17|the date hereof"
+  },
+  {
+   "id": "d9",
+   "term": "17|\"Period\"",
+   "meaning": "17|a period of 12 months thereafter"
+  },
+  {
+   "id": "d10",
+   "term": "18|Additional Period",
+   "meaning": "18|an additional one year"
+  },
+  {
+   "id": "d11",
+   "term": "35|Threshold",
+   "meaning": "35|at least 20%"
+  },
+  {
+   "id": "d12",
+   "term": "37#2|Exchange Act",
+   "meaning": "37#1|the Securities Exchange Act of 1934, as amended"
+  },
+  {
+   "id": "d13",
+   "term": "37#3|group",
+   "meaning": "35|any person or >> successor provision thereof"
+  },
+  {
+   "id": "d14",
+   "term": "37|\"Trust\"",
+   "meaning": "37|The Rubin Family Irrevocable >> the State of New York"
+  },
+  {
+   "id": "d15",
+   "term": "38|\"Rubin\"",
+   "meaning": "37|Robert M. >> Rubin"
+  },
+  {
+   "id": "d16",
+   "term": "38|beneficial ownership",
+   "meaning": "38|the meaning set forth in Rule 13d-3 >> successor provisions thereof"
+  },
+  {
+   "id": "d17",
+   "term": "38|voting securities",
+   "meaning": "38|the common Stock >> directors of Diplomat"
+  },
+  {
+   "id": "d18",
+   "term": "38|\"affiliate\"",
+   "meaning": "38|a person or entity >> with another person"
+  },
+  {
+   "id": "d19",
+   "term": "39#1|Tax-Free Spin-Off",
+   "meaning": "39|a dividend intended to be on a tax-free basis"
+  },
+  {
+   "id": "d20",
+   "term": "59|Host Materials",
+   "meaning": "57|All materials >> appurtenant thereto"
+  },
+  {
+   "id": "d21",
+   "term": "63|\"AAA\"",
+   "meaning": "63|American Arbitration Association"
+  },
+  {
+   "id": "d22",
+   "term": "74#1|Permitted Assignee",
+   "meaning": "72|any entity that acquires it >> substantially all of its assets"
+  },
+  {
+   "id": "d23",
+   "term": "110|\"Commerce Web Subsite\"",
+   "meaning": "110|a web site through which >> for Diplomat products"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "14|In the event that Diplomat terminates this Agreement other than in accordance with Section 3"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "18|if such party is not in default of the terms of this Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "18|provided the extending party >> before the end of the Period"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "21|Diplomat is in material breach >> of such breach"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "22|The Web Agreement is terminated >> in accordance with the terms of the Web Agreement"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "22|but not if >> other than in accordance with the terms of the Web Agreement"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "23|Diplomat is the subject >> creditors, if such petition or proceeding is not dismissed within 60 days of filing"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "24|Diplomat involuntarily dissolves or is dissolved"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "26|Diplomat is judicially adjudicated >> benefit of its creditors"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "27|Upon Tadeo giving >> termination of this Agreement"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "29|Tadeo is in material breach >> of such breach"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "30|The Web Agreement is terminated >> in accordance with the terms of the Web Agreement"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "30|but not if >> other than in accordance with the terms of the Web Agreement"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "31|Tadeo is the subject >> creditors, if such petition or proceeding is not dismissed within 60 days of filing"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "32|Tadeo involuntarily dissolves or is dissolved"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "33|Tadeo is judicially adjudicated >> benefit of its creditors"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "34|Upon Diplomat giving >> termination of this Agreement"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": "35|following the acquisition of all or substantially all >> affiliate of Rubin or the Trust"
+  },
+  {
+   "id": "x41",
+   "kind": "exception",
+   "at": "37|other than The Rubin Family >> affiliate of Rubin or the Trust"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": "46|If Diplomat's examination is not completed within one month from commencement"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": "48|PROVIDED that Tadeo has cooperated >> books and records"
+  },
+  {
+   "id": "x44",
+   "kind": "exception",
+   "at": "53|without the other's prior written consent"
+  },
+  {
+   "id": "x45",
+   "kind": "exception",
+   "at": "55|except to the extent that (a) such information has been in the public domain through no fault of Tadeo or Diplomat, as the case may be"
+  },
+  {
+   "id": "x46",
+   "kind": "exception",
+   "at": "55|(b) disclosure or release is compelled by judicial or administrative process"
+  },
+  {
+   "id": "x47",
+   "kind": "exception",
+   "at": "55|(c) in the opinion of counsel >> applicable to Tadeo or Diplomat, as the case may be"
+  },
+  {
+   "id": "x48",
+   "kind": "condition",
+   "at": "63|In the event that any party >> settle by agreement between themselves"
+  },
+  {
+   "id": "x49",
+   "kind": "condition",
+   "at": "63|to the extent that the relief sought by such party is for monetary damages or awards"
+  },
+  {
+   "id": "x50",
+   "kind": "condition",
+   "at": "67|in the event that a party against whom >> similar proceedings"
+  },
+  {
+   "id": "x51",
+   "kind": "condition",
+   "at": "67|subject to applicable laws"
+  },
+  {
+   "id": "x52",
+   "kind": "exception",
+   "at": "70|without the other party's prior written consent"
+  },
+  {
+   "id": "x53",
+   "kind": "condition",
+   "at": "74|PROVIDED, that any such Permitted Assignee >> under this Agreement"
+  },
+  {
+   "id": "x54",
+   "kind": "exception",
+   "at": "92|except by an instrument in writing signed on behalf of each of the parties hereto"
+  },
+  {
+   "id": "x55",
+   "kind": "condition",
+   "at": "105|If requested by Diplomat"
+  },
+  {
+   "id": "x56",
+   "kind": "condition",
+   "at": "109|If a consumer places an order >> Direct Access Business product"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "effective",
+   "at": "3|1st day of June, 1999",
+   "value": "1999-06-01"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "term",
+   "at": "17|12 months",
+   "value": "12",
+   "unit": "month"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "renewal",
+   "at": "18|one year",
+   "value": "1",
+   "unit": "year"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "notice",
+   "at": "18|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "21|five days",
+   "value": "5",
+   "unit": "day"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "23#1|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "23#2|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": "27|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "29|five days",
+   "value": "5",
+   "unit": "day"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "31#1|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "31#2|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "notice",
+   "at": "34|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "notice",
+   "at": "35|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "other",
+   "at": "37|April 30, 1997",
+   "value": "1997-04-30"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "role": "notice",
+   "at": "46|five business days",
+   "value": "5",
+   "unit": "business_day"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "46|one month",
+   "value": "1",
+   "unit": "month"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "role": "notice",
+   "at": "48|seven days",
+   "value": "7",
+   "unit": "day"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "66|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "role": "period",
+   "at": "81|three days",
+   "value": "3",
+   "unit": "day"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "role": "period",
+   "at": "81|one business day",
+   "value": "1",
+   "unit": "business_day"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "role": "signature",
+   "at": "98|June 30, 1999",
+   "value": "1999-06-30"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "112|15 days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "112|30 days",
+   "value": "30",
+   "unit": "day"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "14|throughout the balance of the Period",
+   "times": []
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "18|at least sixty (60) days advance written notice before the end of the Period",
+   "times": [
+    "t4"
+   ],
+   "anchor": "18|end of the Period"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "21|within five days of receipt of written notice from Tadeo of such breach",
+   "times": [
+    "t5"
+   ],
+   "anchor": "21|receipt of written notice from Tadeo of such breach"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "23#1|within 60 days of filing",
+   "times": [
+    "t6"
+   ],
+   "anchor": "23#1|filing"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "23#2|within 60 days of filing",
+   "times": [
+    "t7"
+   ],
+   "anchor": "23#2|filing"
+  },
+  {
+   "id": "l14",
+   "relation": "at_least_before",
+   "at": "27|at least sixty (60) days advance",
+   "times": [
+    "t8"
+   ]
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": "29|within five days of receipt of written notice from Diplomat of such breach",
+   "times": [
+    "t9"
+   ],
+   "anchor": "29|receipt of written notice from Diplomat of such breach"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": "31#1|within 60 days of filing",
+   "times": [
+    "t10"
+   ],
+   "anchor": "31#1|filing"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "at": "31#2|within 60 days of filing",
+   "times": [
+    "t11"
+   ],
+   "anchor": "31#2|filing"
+  },
+  {
+   "id": "l24",
+   "relation": "at_least_before",
+   "at": "34|at least sixty (60) days advance",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "at": "35|upon 60 days written notice to Diplomat",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "at": "45|during Tadeo's usual business hours",
+   "times": []
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "at": "46|at least five business days before the date of planned examination",
+   "times": [
+    "t15"
+   ],
+   "anchor": "46|date of planned examination"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "46|within one month from commencement",
+   "times": [
+    "t16"
+   ],
+   "anchor": "46|commencement"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "46|on >> seven days' notice to Diplomat",
+   "times": [
+    "t17"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "66|within sixty (60) days following the initial written reference of the related dispute to AAA arbitration",
+   "times": [
+    "t18"
+   ],
+   "anchor": "66|initial written reference of the related dispute to AAA arbitration"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "112|within 15 days of the end of each month",
+   "times": [
+    "t22"
+   ],
+   "anchor": "112|end of each month"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "112|within 30 days of receipt",
+   "times": [
+    "t23"
+   ],
+   "anchor": "112|receipt"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": "15|fifteen (15%) percent per annum",
+   "role": "interest",
+   "value": "15",
+   "per": "year"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "35|20%",
+   "role": "minimum threshold",
+   "value": "20",
+   "base": "35|voting power represented by the voting securities of Diplomat"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": "38|$.0001 per share",
+   "role": "par value",
+   "value": "0.0001",
+   "currency": "USD",
+   "per": "share"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "40|an amount equal to the percentage >> immediately following such transaction",
+   "role": "threshold"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "109|100%",
+   "role": "order share",
+   "value": "100",
+   "base": "109|order's value"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "at": "111|$____________",
+   "role": "price",
+   "currency": "USD",
+   "per": "month"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "10|provide, directly or through >> conditions as set forth on EXHIBIT A",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "10|shall"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "12|pay to Tadeo when due >> relating to each such Service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a6"
+   ],
+   "trigger": "12|will"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "14|pay for the Services in accordance with >> through the balance of the Period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "trigger": "14|shall be obligated to",
+   "note": "The deadline phrase sits in the middle of the action."
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "action": "18|extend the term of this Agreement for an additional one year",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [],
+   "trigger": "18|may"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "action": "20|terminate this Agreement and the rights granted to Diplomat hereunder",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17"
+   ],
+   "deadlines": [
+    "l11",
+    "l12",
+    "l13",
+    "l14"
+   ],
+   "amounts": [],
+   "trigger": "20|shall have the right",
+   "note": "The six printed grounds are alternatives, not cumulative conditions."
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "action": "28|terminate this Agreement and the rights granted to Tadeo hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22",
+    "x23",
+    "x24",
+    "x25",
+    "x26",
+    "x27"
+   ],
+   "deadlines": [
+    "l21",
+    "l22",
+    "l23",
+    "l24"
+   ],
+   "amounts": [],
+   "trigger": "28|shall have the right",
+   "note": "The six printed grounds are alternatives, not cumulative conditions."
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "action": "35|terminate this Agreement and the rights granted to Diplomat hereunder",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x40",
+    "x41"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "trigger": "35|will have the right"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": "41|exercise its right to terminate >> written notice to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "41|may"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "43|maintain accurate books >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "43|will"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "action": "43|examine and copy those books and records as provided in this Section 4",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "43|may"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "44|be maintained in a manner >> Tadeo's other operations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "44#1|will"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "44|reflect such information >> by governmental agencies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "44|will reflect"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "action": "45|make examinations pursuant hereto >> keeps these books and records",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [],
+   "trigger": "45|may"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "46|notify Tadeo",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [],
+   "trigger": "46|will be required to"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "action": "46|require Diplomat to terminate such examination",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x42",
+    "x43"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "46|may"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "action": "50|engage directly or indirectly >> trust or association",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "'Nothing in this Agreement shall limit or restrict the right of ... to engage'. Also covers each party's directors, officers and employees."
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "action": "53|bind the other or incur obligations on the other's behalf",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x44"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "53|Neither Tadeo nor Diplomat shall have the power"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "55#1|hold in strict confidence >> obligations provided for under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x45",
+    "x46",
+    "x47"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "55|agree to"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "action": "61|provide to third parties services which are the same or similar to the Tadeo Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "61|shall have the right"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "action": "61|use or otherwise exploit any Host Materials in providing such services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "61|shall have the right"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "63|determined by arbitration >> in New York, New York",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x48",
+    "x49"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "63|shall be determined"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "64|be borne equally by both Tadeo and Diplomat",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x48"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "64|shall"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "65|pay the fees, costs and expenses of its own counsel >> in connection with such arbitration",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [],
+   "conditions": [
+    "x48"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "65|shall"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "66|be prescribed such that a decision shall be rendered",
+   "bearers": [],
+   "counterparties": [],
+   "conditions": [],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [],
+   "trigger": "66#1|shall",
+   "note": "Passive; the contract does not say who prescribes the parameters."
+  },
+  {
+   "id": "n25",
+   "type": "exemption",
+   "action": "67|obligations under this Section 8",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x50"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "67|shall have no"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "action": "67|assert such claim, right or cause of action in the manner and forum it deems appropriate",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x50",
+    "x51"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "67|may"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "action": "68|obtain or seek in any appropriate forum >> or money damages",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "Phrased as 'No determination ... shall limit or restrict the ability of any party'."
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "action": "70|assign this Agreement, or their respective rights and obligations hereunder, in whole or in part",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x52"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "70|Neither party any",
+   "note": "'any' is plainly a slip for 'may'."
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "action": "71|assign all of its rights >> affiliated entity",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "71|shall be entitled to",
+   "note": "'without the consent of Diplomat' removes the consent requirement."
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "action": "72|assign this Agreement or all >> (a \"Permitted Assignee\")",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x53"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "72|may"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": "75|comply in all respects with all laws >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "75#2|shall"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "76|exclusive jurisdiction of >> contemplated hereby or thereby",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76|irrevocably submits"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "77|commence any such action >> State of New York County",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "77|agrees to"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "action": "79|plead or claim in any such court >> inconvenient forum",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "79|agrees not to"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "81|be in writing and shall be delivered >> overnight courier service",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "81#1|shall"
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "action": "90|liable or bound to any other party >> set forth herein",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "90|Neither party shall be"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "action": "92|be amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x54"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "92|may not"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": "105|provide, by itself or through its subsidiaries or affiliates, the Services described below",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x55"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "105|will"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "106|provide Diplomat with all online hosting services >> conformance with Tadeo's instructions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "106|will"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": "107|confer, from time to time >> on the subject web site",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "107|will"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "109|transmit such order to Diplomat's Direct Access Business network",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x56"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "109|agrees to"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": "109|convert that order to a message >> internally processed fulfillment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x56"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": "109|will"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": "111|pay Tadeo a monthly fee >> annexed as EXHIBIT A-1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a6"
+   ],
+   "trigger": "111|will"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": "112|invoice Diplomat",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [],
+   "trigger": "112#1|will"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": "112|pay such invoice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [],
+   "trigger": "112#2|will"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "10#1|EXHIBIT A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "10#2|EXHIBIT A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "12|EXHIBIT A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "12|Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "14|Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "14|EXHIBIT A",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "17|this Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "35|Section 9(a)",
+   "targets": [
+    "c9a"
+   ],
+   "note": "Permitted Assignee is in fact defined in 10(a); target follows the printed number."
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "39|this Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "41#1|this Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "41#2|this Section",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "41#2|this Section 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "43|this Section 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "66|this Section 8",
+   "targets": [
+    "c9"
+   ],
+   "note": "Printed 8; it is the section this sits in, 9."
+  },
+  {
+   "id": "r15",
+   "relation": "notwithstanding",
+   "at": "67#1|this Section 8",
+   "targets": [
+    "c9"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "67#2|this Section 8",
+   "targets": [
+    "c9"
+   ]
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "68|this Section 8",
+   "targets": [
+    "c9"
+   ]
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "74|this Section 9(a)",
+   "targets": [
+    "c10a"
+   ],
+   "note": "Printed 9(a); it sits in 10(a)."
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "74|Section 3(d)",
+   "targets": [
+    "c3d"
+   ]
+  },
+  {
+   "id": "r20",
+   "relation": "notwithstanding",
+   "at": "76|Section 8",
+   "targets": [
+    "c8"
+   ],
+   "note": "Probably means Section 9; target follows the printed number."
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": "78|this Section 9(c)",
+   "targets": [
+    "c10c"
+   ],
+   "note": "Printed 9(c); it is 10(c)."
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "87|Sections 7, 8 and 9",
+   "targets": [
+    "c7",
+    "c8",
+    "c9"
+   ]
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "89|Exhibit",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": "95|All Exhibits",
+   "targets": [
+    "cA",
+    "cA1"
+   ]
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "at": "111|EXHIBIT A-1",
+   "targets": [
+    "cA1"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n5",
+   "at": "21|Diplomat is in material breach >> of such breach"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n6",
+   "at": "29|Tadeo is in material breach >> of such breach"
+  }
+ ],
+ "end": "98|IN WITNESS"
+}

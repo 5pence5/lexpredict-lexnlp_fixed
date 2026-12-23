@@ -1271,6 +1271,7 @@
     "end": 247,
     "quote": "Secretary of State for the Home Department"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 184,
@@ -1706,6 +1707,7 @@
     "quote": "Supplier"
    },
    "note": "Unnamed in the template; may be a person, firm or company.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 634,

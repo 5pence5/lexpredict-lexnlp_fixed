@@ -1,0 +1,7131 @@
+{
+ "format": "1.0",
+ "id": "us-doj-wise-services",
+ "language": "en",
+ "title": "Settlement Agreement, Wise Services, Inc. (False Claims Act, MOX project, 2022)",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-wise-services",
+ "publisher": "US Department of Justice",
+ "page": "https://www.justice.gov/legalpolicies",
+ "url": "https://www.justice.gov/opa/file/1553931/dl",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "6018516999327c9d596ee024db0480f86fa85a8df09ffe85886ed7a4f08fa9b5",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cTerms-and-Conditions",
+   "label": "Terms and Conditions",
+   "heading": "TERMS AND CONDITIONS",
+   "at": {
+    "start": 2655,
+    "end": 23886,
+    "quote": "TERMS AND CONDITIONS\n\n1. Defendant agrees to pay the United States the sum of $302,500 (three hundred two thousand five hundred dollars) (the Settlement Amount). Within thirty (30) days of the Effective Date of this Agreement, Defendant will make a payment to the United States in the amount of $50,000 (fifty thousand dollars).\n\nA. Over a period of five (5) years, Defendant will pay the remaining $252,500 (two hundred fifty-two thousand five hundred dollars), plus interest at one percent (1%) per annum, pursuant to the payment schedule identified below (the “Payments Over Time”).\n\nB. Schedule of Payments Over Time\n\n1. The first annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2023.\n\n2. The second annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2024.\n\n3. The third annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2025.\n\n4. The fourth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2026.\n\n5. The fifth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2027.\n\nC. Interest shall accrue on the unpaid Settlement Amount as indicated above.\n\nCollectively the Settlement Amount and interest received by the United States shall be referred to as the Settlement Payments.\n\nD. In addition to the Settlement Payments, the Parties agree that:\n\n1. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”) (collectively referred to as the\n\n“Company”) consolidated revenues as shown on its independent\n\naccountant’s review report exceed $6,000,000 in any one year, the Company shall pay the United States an amount equal to four percent (4%) of the amount in excess of $6,000,000 (\"Revenue\n\nContingency\"). The Company will submit to the Financial\n\nLitigation Unit of the United States Attorney’s Office for the District of South Carolina its independent accountant’s review report, federal tax returns, and any other supporting documentation requested by the United States within one hundred fifty (150) days after the Company's fiscal year end and any payment due under this Revenue Contingency will be due and payable to the United States within one hundred eighty (180) days of the Company’s fiscal year end. (Example: If consolidated revenues total\n\n$7,000,000, the Company will remit $40,000 (calculated as:\n\n$7,000,000-$6,000,000=$1,000,000 x 4%= $40,000)).\n\n2. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, WCCI’s and/or DFA’s assets, including without limitation equipment or real estate, including vacant lots and other land, are sold, liquidated, or transferred into a non-\n\naffiliated entity, then the Company shall pay the United States ten percent (10%) of the net sale proceeds. Net sale proceeds is defined as gross sales proceeds less any federal, state, and local taxes or fees, and transaction closing costs. (Example: If net sale proceeds total $3,000,000, the Company will remit $300,000\n\n(calculated as: $3,000,000 x 10% = $300,000)). This paragraph shall not apply where the gross sale proceeds of a particular transaction are less than $10,000.\n\n3. If, within the five (5) years from the Effective Date of this Agreement, Wise, WCCI, and/or DFA sells (or has sold during the preceding fiscal year end) assets that constitute fifty percent (50%) or more of the total assets of the Company, then the Company shall pay the United States ten percent (10%) of the net sale proceeds and all payments remaining under the Settlement Agreement will become due and payable to the United States within fifteen (15) days after the transaction.\n\nE. The Settlement Amount may be prepaid, in whole or in part, without penalty or premium.\n\n2. Subject to the exceptions in Paragraph 3 (concerning reserved claims) below and subject to Paragraph 4 (concerning disclosure of assets), Paragraph 8 (concerning default), and Paragraph 9 (concerning bankruptcy) below, and upon the United States’ receipt of the Settlement Amount, plus interest due under Paragraph 1, the United States releases Defendant Wise together with its corporate successors and assigns, current and former parent companies, direct and indirect subsidiaries affiliated companies, corporate divisions, or current and former corporate owners, in each case, from any civil or administrative monetary claim the United States has for the Covered Conduct under the False Claims Act, 31 U.S.C. §§ 3729-3733; the Anti-Kickback Act, 41 U.S.C. §§ 8701-8707; the Program Fraud Civil Remedies Act, 31 U.S.C. §§ 3801-3812;\n\nor the common law theories of breach of contract, payment by mistake, unjust enrichment, and fraud.\n\n3. Notwithstanding the releases given in Paragraph 2 of this Agreement, or any other term of this Agreement, the following claims and rights of the United States are specifically reserved and are not released:\n\na. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);\n\nb. Any criminal liability;\n\nc. Except as explicitly stated in this Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;\n\nd. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;\n\ne. Any liability based upon obligations created by this Agreement;\n\nf. Any liability of individuals;\n\ng. Any liability for express or implied warranty claims or other claims for defective or deficient products or services, including quality of goods and services; and\n\nh. Any liability for personal injury or property damage or for other consequential damages arising from the Covered Conduct.\n\n4. Defendant has provided sworn financial disclosures and supporting documents (the “Financial Disclosures”) to the United States and the United States has relied on the accuracy and completeness of those Financial Disclosures in reaching this Agreement. Defendant warrants that the Financial Disclosures are complete, accurate, and current as of the Effective Date of this Agreement. If within the five (5) years from the Effective Date of this Agreement the United States learns of asset(s) in which Defendant had an interest of any kind as of the Effective Date of this Agreement (including, but not limited to, promises by insurers or other third parties to satisfy Defendant’s obligations under this Agreement) that were not disclosed in the Financial Disclosures, or if the United States learns of any false statement or misrepresentation by Defendant on, or in connection with, the Financial Disclosures, and if such nondisclosure, false statement, or misrepresentation changes the estimated net worth set forth in the Financial Disclosures by $50,000 (fifty thousand dollars) or more, the United States may at its option: (a) rescind this Agreement and reinstate its suit or file suit based on the Covered Conduct or (b) collect the full Settlement Amount in accordance with the Agreement plus one hundred percent (100%) of the net value of Defendant’s previously undisclosed assets. Defendant agrees not to contest any collection action undertaken by the United States pursuant to this provision, and agrees that it will immediately pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected in the collection action, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States, pursuant to this paragraph rescinds this Agreement, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any civil or administrative claims that\n\n(a) are filed by the United States within one hundred twenty (120) calendar days of written notification to Defendant that this Agreement has been rescinded, and (b) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016.\n\n5. Defendant waives and shall not assert any defenses Defendant may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action.\n\n6. Defendant fully and finally releases the United States, its agencies, officers, agents, employees, and servants, from any claims (including attorneys’ fees, costs, and expenses of every kind and however denominated) that Defendant has asserted, could have asserted, or may assert in the future against the United States, its agencies, officers, agents, employees, and servants, related to the Covered Conduct or the United States’ investigation or prosecution thereof.\n\n7. a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendant, and its present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement and any related plea agreement;\n\n(2) the United States’ audit(s) civil and any criminal\n\ninvestigation(s) of the matters covered by this Agreement;\n\n(3) Defendant’s investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil [and any criminal] investigation(s) in connection with the matters covered by this Agreement (including\n\nattorneys’ fees);\n\n(4) the negotiation and performance of this Agreement; and\n\n(5) the payment Defendant makes to the United States pursuant to this Agreement, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs).\n\nb. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendant, and Defendant shall not charge such Unallowable Costs directly or indirectly to any contract with the United States.\n\nc. Treatment of Unallowable Costs Previously Submitted for Payment: Within ninety (90) days of the Effective Date of this Agreement, Defendant shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendant or any of its subsidiaries or affiliates from the United States. Defendant agrees that the United States, at a minimum, shall be entitled to recoup from Defendant any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendant’s books and records and to disagree with any calculations submitted by Defendant or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendant, or the effect of any such Unallowable Costs on the amount of such payments.\n\n8. The Settlement Amount represents the amount the United States is willing to accept in compromise of its civil claims arising from the Covered Conduct due solely to Defendant’s financial condition as reflected in the Financial Disclosures referenced in Paragraph 4.\n\na. In the event that Defendant fails to pay the Settlement Amount as provided in the payment schedule set forth in Paragraph 1 above, Defendant shall be in Default of Defendant’s payment obligations (“Default”). The United States will provide a written Notice of Default, and Defendant shall have an opportunity to cure such Default within twenty-one (21) calendar days from the date of receipt of the Notice of Default by making the payment due under the payment schedule and paying any additional interest accruing under the Settlement Agreement up to the date of payment. Notice of Default will be delivered to Defendant, or to such other representative as Defendant shall designate in advance in writing. If Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default and in the absence of an agreement with the United States to a modified payment schedule (“Uncured Default”), the remaining unpaid balance of the Settlement Amount shall become immediately due and payable, and interest on the remaining unpaid balance shall thereafter accrue at the rate of twelve percent (12%) per annum, compounded daily from the date of Default, on the remaining unpaid total (principal and interest balance).\n\nb. In the event of Uncured Default, Defendant agrees that the United States, at its sole discretion, may (i) retain any payments previously made, rescind this Agreement and pursue the Civil Action or bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above, with any recovery reduced by the amount of any payments previously made by Defendant to the United States under this Agreement; (ii) take any action to enforce this Agreement in a new action or by reinstating the Civil Action; (iii) offset the remaining unpaid balance from any amounts due and owing to Defendant and/or affiliated companies by any department, agency, or agent of the United States at the time of Default or subsequently; and/or (iv) exercise any other right granted by law, or under the terms of this Agreement, or recognizable at common law or in equity. The United States shall be entitled to any other rights granted by law or in equity by reason of Default, including referral of this matter for private collection. In the event the United States pursues a collection action, Defendant agrees immediately to pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States opts to rescind this Agreement pursuant to this paragraph, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses of statute of limitations, laches, estoppel or similar theories, to any civil or administrative claims that are (i) filed by the United States against Defendant within one hundred twenty (120) days of written notification that this Agreement has been rescinded, and (ii) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016.\n\nDefendant agrees not to contest any offset, recoupment, and/or collection action undertaken by the United States pursuant to this paragraph, either administratively or in any state or federal court, except on the grounds of actual payment to the United States.\n\n9. In exchange for valuable consideration provided in this Agreement, Defendant acknowledges the following:\n\na. Defendant has reviewed its financial situation and warrants that it is solvent within the meaning of 11 U.S.C. §§ 547(b)(3) and 548(a)(1)(B)(ii)(I) and shall remain solvent following payment to the United States of the Settlement Amount.\n\nb. In evaluating whether to execute this Agreement, the Parties intend that the mutual promises, covenants, and obligations set forth herein constitute a contemporaneous exchange for new value given to Defendant, within the meaning of 11 U.S.C. § 547(c)(1), and the Parties conclude that these mutual promises, covenants, and obligations do, in fact, constitute such a contemporaneous exchange.\n\nc. The mutual promises, covenants, and obligations set forth herein are intended by the Parties to, and do in fact, constitute a reasonably equivalent exchange of value.\n\nd. The Parties do not intend to hinder, delay, or defraud any entity to which Defendant was or became indebted to on or after the date of any transfer contemplated in this Agreement, within the meaning of 11 U.S.C. § 548(a)(1).\n\ne. If Defendant’s obligations under this Agreement are avoided for any reason (including but not limited to, through the exercise of a trustee’s avoidance powers under the Bankruptcy Code) or if, before the Settlement Amount is paid in full, Defendant or a third party commences a case, proceeding, or other action under any law relating to bankruptcy, insolvency, reorganization, or relief of debtors seeking any order for relief of Defendant’s debts, or to adjudicate Defendant as bankrupt or insolvent; or seeking appointment of a receiver, trustee, custodian, or other similar official for Defendant or for all or any substantial part of Defendant’s assets:\n\n(i) the United States may rescind the releases in this Agreement and bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above;\n\n(ii) the United States has an undisputed, noncontingent, and liquidated allowed claim against Defendant in the amount of $11,047,135.49, less any payments received pursuant to Paragraph 1 of this Agreement, provided, however, that such payments are not otherwise avoided and recovered from the United States by a receiver, trustee, creditor, custodian, or similar official.\n\nf. Defendant agrees that any civil and/or administrative claim, action, or proceeding brought by the United States under Paragraph 9.e is not subject to an \"automatic stay\" pursuant to 11 U.S.C. § 362(a) because it would be an exercise of the United States’ police and regulatory power. Defendant shall not argue or otherwise contend that the United States' claim, action, or proceeding is subject to an automatic stay and, to the extent necessary, consents to relief from the automatic stay for cause under 11 U.S.C. § 362(d)(1). Defendant waives and shall not plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any such civil or administrative claim, action, or proceeding brought by the United States within one hundred twenty (120) days of written notification to Defendant that the releases have been rescinded pursuant to this paragraph, except to the extent such defenses were available on June 22, 2016.\n\n10. This Agreement is intended to be for the benefit of the Parties only, and their respective successors, transferees, heirs, and assigns.\n\n11. Upon receipt of the initial $50,000 payment described in Paragraph 1 above, the Parties shall promptly sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1).\n\n12. Each Party shall bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement.\n\n13. Each Party and signatory to this Agreement represents that it freely and voluntarily enters into this Agreement without any degree of duress or compulsion.\n\n14. This Agreement is governed by the laws of the United States. The exclusive venue for any dispute relating to this Agreement is the United States District Court for the District of South Carolina. For purposes of construing this Agreement, this Agreement shall be deemed to have been drafted by all Parties to this Agreement and shall not, therefore, be construed against any Party for that reason in any subsequent dispute.\n\n15. This Agreement constitutes the complete agreement between the Parties.\n\nThis Agreement may not be amended except by written consent of the Parties.\n\n16. The undersigned counsel represent and warrant that they are fully authorized to execute this Agreement on behalf of the persons and entities indicated below.\n\n17. This Agreement may be executed in counterparts, each of which constitutes an original and all of which constitute one and the same Agreement.\n\n18. This Agreement is binding on Defendant’s successors, transferees, heirs, and assigns.\n\n19. All Parties consent to the United States’ disclosure of this Agreement, and information about this Agreement, to the public.\n\n20. This Agreement is effective on the date of signature of the last signatory to the Agreement (Effective Date of this Agreement). Facsimiles of signatures shall constitute acceptable, binding signatures for purposes of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 2677,
+    "end": 7162,
+    "quote": "1. Defendant agrees to pay the United States the sum of $302,500 (three hundred two thousand five hundred dollars) (the Settlement Amount). Within thirty (30) days of the Effective Date of this Agreement, Defendant will make a payment to the United States in the amount of $50,000 (fifty thousand dollars).\n\nA. Over a period of five (5) years, Defendant will pay the remaining $252,500 (two hundred fifty-two thousand five hundred dollars), plus interest at one percent (1%) per annum, pursuant to the payment schedule identified below (the “Payments Over Time”).\n\nB. Schedule of Payments Over Time\n\n1. The first annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2023.\n\n2. The second annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2024.\n\n3. The third annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2025.\n\n4. The fourth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2026.\n\n5. The fifth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2027.\n\nC. Interest shall accrue on the unpaid Settlement Amount as indicated above.\n\nCollectively the Settlement Amount and interest received by the United States shall be referred to as the Settlement Payments.\n\nD. In addition to the Settlement Payments, the Parties agree that:\n\n1. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”) (collectively referred to as the\n\n“Company”) consolidated revenues as shown on its independent\n\naccountant’s review report exceed $6,000,000 in any one year, the Company shall pay the United States an amount equal to four percent (4%) of the amount in excess of $6,000,000 (\"Revenue\n\nContingency\"). The Company will submit to the Financial\n\nLitigation Unit of the United States Attorney’s Office for the District of South Carolina its independent accountant’s review report, federal tax returns, and any other supporting documentation requested by the United States within one hundred fifty (150) days after the Company's fiscal year end and any payment due under this Revenue Contingency will be due and payable to the United States within one hundred eighty (180) days of the Company’s fiscal year end. (Example: If consolidated revenues total\n\n$7,000,000, the Company will remit $40,000 (calculated as:\n\n$7,000,000-$6,000,000=$1,000,000 x 4%= $40,000)).\n\n2. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, WCCI’s and/or DFA’s assets, including without limitation equipment or real estate, including vacant lots and other land, are sold, liquidated, or transferred into a non-\n\naffiliated entity, then the Company shall pay the United States ten percent (10%) of the net sale proceeds. Net sale proceeds is defined as gross sales proceeds less any federal, state, and local taxes or fees, and transaction closing costs. (Example: If net sale proceeds total $3,000,000, the Company will remit $300,000\n\n(calculated as: $3,000,000 x 10% = $300,000)). This paragraph shall not apply where the gross sale proceeds of a particular transaction are less than $10,000.\n\n3. If, within the five (5) years from the Effective Date of this Agreement, Wise, WCCI, and/or DFA sells (or has sold during the preceding fiscal year end) assets that constitute fifty percent (50%) or more of the total assets of the Company, then the Company shall pay the United States ten percent (10%) of the net sale proceeds and all payments remaining under the Settlement Agreement will become due and payable to the United States within fifteen (15) days after the transaction.\n\nE. The Settlement Amount may be prepaid, in whole or in part, without penalty or premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.A",
+   "label": "1.A",
+   "parent": "c1",
+   "at": {
+    "start": 2985,
+    "end": 3240,
+    "quote": "A. Over a period of five (5) years, Defendant will pay the remaining $252,500 (two hundred fifty-two thousand five hundred dollars), plus interest at one percent (1%) per annum, pursuant to the payment schedule identified below (the “Payments Over Time”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B",
+   "label": "1.B",
+   "heading": "Schedule of Payments Over Time",
+   "parent": "c1",
+   "at": {
+    "start": 3242,
+    "end": 4452,
+    "quote": "B. Schedule of Payments Over Time\n\n1. The first annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2023.\n\n2. The second annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2024.\n\n3. The third annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2025.\n\n4. The fourth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2026.\n\n5. The fifth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2027."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B.1",
+   "label": "1.B.1",
+   "parent": "c1.B",
+   "at": {
+    "start": 3277,
+    "end": 3522,
+    "quote": "1. The first annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2023."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B.2",
+   "label": "1.B.2",
+   "parent": "c1.B",
+   "at": {
+    "start": 3524,
+    "end": 3770,
+    "quote": "2. The second annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2024."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B.3",
+   "label": "1.B.3",
+   "parent": "c1.B",
+   "at": {
+    "start": 3772,
+    "end": 4017,
+    "quote": "3. The third annual amount of the Payment Over Time shall be $80,833 (eighty thousand eight hundred thirty-three dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2025."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B.4",
+   "label": "1.B.4",
+   "parent": "c1.B",
+   "at": {
+    "start": 4019,
+    "end": 4235,
+    "quote": "4. The fourth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2026."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.B.5",
+   "label": "1.B.5",
+   "parent": "c1.B",
+   "at": {
+    "start": 4237,
+    "end": 4452,
+    "quote": "5. The fifth annual amount of the Payment Over Time shall be $5,000 (five thousand dollars) and shall be paid in four equal quarterly installments on or before March 31, June 30, September 30, and December 31, 2027."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.C",
+   "label": "1.C",
+   "parent": "c1",
+   "at": {
+    "start": 4454,
+    "end": 4658,
+    "quote": "C. Interest shall accrue on the unpaid Settlement Amount as indicated above.\n\nCollectively the Settlement Amount and interest received by the United States shall be referred to as the Settlement Payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.D",
+   "label": "1.D",
+   "parent": "c1",
+   "at": {
+    "start": 4660,
+    "end": 7071,
+    "quote": "D. In addition to the Settlement Payments, the Parties agree that:\n\n1. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”) (collectively referred to as the\n\n“Company”) consolidated revenues as shown on its independent\n\naccountant’s review report exceed $6,000,000 in any one year, the Company shall pay the United States an amount equal to four percent (4%) of the amount in excess of $6,000,000 (\"Revenue\n\nContingency\"). The Company will submit to the Financial\n\nLitigation Unit of the United States Attorney’s Office for the District of South Carolina its independent accountant’s review report, federal tax returns, and any other supporting documentation requested by the United States within one hundred fifty (150) days after the Company's fiscal year end and any payment due under this Revenue Contingency will be due and payable to the United States within one hundred eighty (180) days of the Company’s fiscal year end. (Example: If consolidated revenues total\n\n$7,000,000, the Company will remit $40,000 (calculated as:\n\n$7,000,000-$6,000,000=$1,000,000 x 4%= $40,000)).\n\n2. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, WCCI’s and/or DFA’s assets, including without limitation equipment or real estate, including vacant lots and other land, are sold, liquidated, or transferred into a non-\n\naffiliated entity, then the Company shall pay the United States ten percent (10%) of the net sale proceeds. Net sale proceeds is defined as gross sales proceeds less any federal, state, and local taxes or fees, and transaction closing costs. (Example: If net sale proceeds total $3,000,000, the Company will remit $300,000\n\n(calculated as: $3,000,000 x 10% = $300,000)). This paragraph shall not apply where the gross sale proceeds of a particular transaction are less than $10,000.\n\n3. If, within the five (5) years from the Effective Date of this Agreement, Wise, WCCI, and/or DFA sells (or has sold during the preceding fiscal year end) assets that constitute fifty percent (50%) or more of the total assets of the Company, then the Company shall pay the United States ten percent (10%) of the net sale proceeds and all payments remaining under the Settlement Agreement will become due and payable to the United States within fifteen (15) days after the transaction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.D.1",
+   "label": "1.D.1",
+   "parent": "c1.D",
+   "at": {
+    "start": 4728,
+    "end": 5845,
+    "quote": "1. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”) (collectively referred to as the\n\n“Company”) consolidated revenues as shown on its independent\n\naccountant’s review report exceed $6,000,000 in any one year, the Company shall pay the United States an amount equal to four percent (4%) of the amount in excess of $6,000,000 (\"Revenue\n\nContingency\"). The Company will submit to the Financial\n\nLitigation Unit of the United States Attorney’s Office for the District of South Carolina its independent accountant’s review report, federal tax returns, and any other supporting documentation requested by the United States within one hundred fifty (150) days after the Company's fiscal year end and any payment due under this Revenue Contingency will be due and payable to the United States within one hundred eighty (180) days of the Company’s fiscal year end. (Example: If consolidated revenues total\n\n$7,000,000, the Company will remit $40,000 (calculated as:\n\n$7,000,000-$6,000,000=$1,000,000 x 4%= $40,000))."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.D.2",
+   "label": "1.D.2",
+   "parent": "c1.D",
+   "at": {
+    "start": 5847,
+    "end": 6584,
+    "quote": "2. If, within the five (5) years from the Effective Date of this Agreement, Wise’s, WCCI’s and/or DFA’s assets, including without limitation equipment or real estate, including vacant lots and other land, are sold, liquidated, or transferred into a non-\n\naffiliated entity, then the Company shall pay the United States ten percent (10%) of the net sale proceeds. Net sale proceeds is defined as gross sales proceeds less any federal, state, and local taxes or fees, and transaction closing costs. (Example: If net sale proceeds total $3,000,000, the Company will remit $300,000\n\n(calculated as: $3,000,000 x 10% = $300,000)). This paragraph shall not apply where the gross sale proceeds of a particular transaction are less than $10,000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.D.3",
+   "label": "1.D.3",
+   "parent": "c1.D",
+   "at": {
+    "start": 6586,
+    "end": 7071,
+    "quote": "3. If, within the five (5) years from the Effective Date of this Agreement, Wise, WCCI, and/or DFA sells (or has sold during the preceding fiscal year end) assets that constitute fifty percent (50%) or more of the total assets of the Company, then the Company shall pay the United States ten percent (10%) of the net sale proceeds and all payments remaining under the Settlement Agreement will become due and payable to the United States within fifteen (15) days after the transaction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.E",
+   "label": "1.E",
+   "parent": "c1",
+   "at": {
+    "start": 7073,
+    "end": 7162,
+    "quote": "E. The Settlement Amount may be prepaid, in whole or in part, without penalty or premium."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 7164,
+    "end": 8101,
+    "quote": "2. Subject to the exceptions in Paragraph 3 (concerning reserved claims) below and subject to Paragraph 4 (concerning disclosure of assets), Paragraph 8 (concerning default), and Paragraph 9 (concerning bankruptcy) below, and upon the United States’ receipt of the Settlement Amount, plus interest due under Paragraph 1, the United States releases Defendant Wise together with its corporate successors and assigns, current and former parent companies, direct and indirect subsidiaries affiliated companies, corporate divisions, or current and former corporate owners, in each case, from any civil or administrative monetary claim the United States has for the Covered Conduct under the False Claims Act, 31 U.S.C. §§ 3729-3733; the Anti-Kickback Act, 41 U.S.C. §§ 8701-8707; the Program Fraud Civil Remedies Act, 31 U.S.C. §§ 3801-3812;\n\nor the common law theories of breach of contract, payment by mistake, unjust enrichment, and fraud."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 8103,
+    "end": 9119,
+    "quote": "3. Notwithstanding the releases given in Paragraph 2 of this Agreement, or any other term of this Agreement, the following claims and rights of the United States are specifically reserved and are not released:\n\na. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);\n\nb. Any criminal liability;\n\nc. Except as explicitly stated in this Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;\n\nd. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;\n\ne. Any liability based upon obligations created by this Agreement;\n\nf. Any liability of individuals;\n\ng. Any liability for express or implied warranty claims or other claims for defective or deficient products or services, including quality of goods and services; and\n\nh. Any liability for personal injury or property damage or for other consequential damages arising from the Covered Conduct."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.a",
+   "label": "3.a",
+   "parent": "c3",
+   "at": {
+    "start": 8314,
+    "end": 8389,
+    "quote": "a. Any liability arising under Title 26, U.S. Code (Internal Revenue Code);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.b",
+   "label": "3.b",
+   "parent": "c3",
+   "at": {
+    "start": 8391,
+    "end": 8417,
+    "quote": "b. Any criminal liability;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.c",
+   "label": "3.c",
+   "parent": "c3",
+   "at": {
+    "start": 8419,
+    "end": 8619,
+    "quote": "c. Except as explicitly stated in this Agreement, any administrative liability or enforcement right, or any administrative remedy, including the suspension and debarment rights of any federal\n\nagency;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.d",
+   "label": "3.d",
+   "parent": "c3",
+   "at": {
+    "start": 8621,
+    "end": 8724,
+    "quote": "d. Any liability to the United States (or its agencies) for any conduct other than the Covered Conduct;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.e",
+   "label": "3.e",
+   "parent": "c3",
+   "at": {
+    "start": 8726,
+    "end": 8792,
+    "quote": "e. Any liability based upon obligations created by this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.f",
+   "label": "3.f",
+   "parent": "c3",
+   "at": {
+    "start": 8794,
+    "end": 8826,
+    "quote": "f. Any liability of individuals;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.g",
+   "label": "3.g",
+   "parent": "c3",
+   "at": {
+    "start": 8828,
+    "end": 8993,
+    "quote": "g. Any liability for express or implied warranty claims or other claims for defective or deficient products or services, including quality of goods and services; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.h",
+   "label": "3.h",
+   "parent": "c3",
+   "at": {
+    "start": 8995,
+    "end": 9119,
+    "quote": "h. Any liability for personal injury or property damage or for other consequential damages arising from the Covered Conduct."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 9121,
+    "end": 11478,
+    "quote": "4. Defendant has provided sworn financial disclosures and supporting documents (the “Financial Disclosures”) to the United States and the United States has relied on the accuracy and completeness of those Financial Disclosures in reaching this Agreement. Defendant warrants that the Financial Disclosures are complete, accurate, and current as of the Effective Date of this Agreement. If within the five (5) years from the Effective Date of this Agreement the United States learns of asset(s) in which Defendant had an interest of any kind as of the Effective Date of this Agreement (including, but not limited to, promises by insurers or other third parties to satisfy Defendant’s obligations under this Agreement) that were not disclosed in the Financial Disclosures, or if the United States learns of any false statement or misrepresentation by Defendant on, or in connection with, the Financial Disclosures, and if such nondisclosure, false statement, or misrepresentation changes the estimated net worth set forth in the Financial Disclosures by $50,000 (fifty thousand dollars) or more, the United States may at its option: (a) rescind this Agreement and reinstate its suit or file suit based on the Covered Conduct or (b) collect the full Settlement Amount in accordance with the Agreement plus one hundred percent (100%) of the net value of Defendant’s previously undisclosed assets. Defendant agrees not to contest any collection action undertaken by the United States pursuant to this provision, and agrees that it will immediately pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected in the collection action, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States, pursuant to this paragraph rescinds this Agreement, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any civil or administrative claims that\n\n(a) are filed by the United States within one hundred twenty (120) calendar days of written notification to Defendant that this Agreement has been rescinded, and (b) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 10251,
+    "end": 10345,
+    "quote": "(a) rescind this Agreement and reinstate its suit or file suit based on the Covered Conduct or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 10346,
+    "end": 10699,
+    "quote": "(b) collect the full Settlement Amount in accordance with the Agreement plus one hundred percent (100%) of the net value of Defendant’s previously undisclosed assets. Defendant agrees not to contest any collection action undertaken by the United States pursuant to this provision, and agrees that it will immediately pay the United States the greater of"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.i",
+   "label": "4(i)",
+   "parent": "c4",
+   "at": {
+    "start": 10700,
+    "end": 10821,
+    "quote": "(i) a ten percent (10%) surcharge of the amount collected in the collection action, as allowed by 28 U.S.C. § 3011(a), or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.ii",
+   "label": "4(ii)",
+   "parent": "c4",
+   "at": {
+    "start": 10822,
+    "end": 11211,
+    "quote": "(ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States, pursuant to this paragraph rescinds this Agreement, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any civil or administrative claims that"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a2",
+   "label": "4(a) (alternative)",
+   "parent": "c4",
+   "at": {
+    "start": 11213,
+    "end": 11374,
+    "quote": "(a) are filed by the United States within one hundred twenty (120) calendar days of written notification to Defendant that this Agreement has been rescinded, and"
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b2",
+   "label": "4(b) (alternative)",
+   "parent": "c4",
+   "at": {
+    "start": 11375,
+    "end": 11478,
+    "quote": "(b) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016."
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 11480,
+    "end": 11946,
+    "quote": "5. Defendant waives and shall not assert any defenses Defendant may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 11948,
+    "end": 12419,
+    "quote": "6. Defendant fully and finally releases the United States, its agencies, officers, agents, employees, and servants, from any claims (including attorneys’ fees, costs, and expenses of every kind and however denominated) that Defendant has asserted, could have asserted, or may assert in the future against the United States, its agencies, officers, agents, employees, and servants, related to the Covered Conduct or the United States’ investigation or prosecution thereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 12421,
+    "end": 14658,
+    "quote": "7. a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendant, and its present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement and any related plea agreement;\n\n(2) the United States’ audit(s) civil and any criminal\n\ninvestigation(s) of the matters covered by this Agreement;\n\n(3) Defendant’s investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil [and any criminal] investigation(s) in connection with the matters covered by this Agreement (including\n\nattorneys’ fees);\n\n(4) the negotiation and performance of this Agreement; and\n\n(5) the payment Defendant makes to the United States pursuant to this Agreement, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs).\n\nb. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendant, and Defendant shall not charge such Unallowable Costs directly or indirectly to any contract with the United States.\n\nc. Treatment of Unallowable Costs Previously Submitted for Payment: Within ninety (90) days of the Effective Date of this Agreement, Defendant shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendant or any of its subsidiaries or affiliates from the United States. Defendant agrees that the United States, at a minimum, shall be entitled to recoup from Defendant any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendant’s books and records and to disagree with any calculations submitted by Defendant or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendant, or the effect of any such Unallowable Costs on the amount of such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "heading": "Unallowable Costs Defined",
+   "parent": "c7",
+   "at": {
+    "start": 12424,
+    "end": 13369,
+    "quote": "a. Unallowable Costs Defined: All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendant, and its present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement and any related plea agreement;\n\n(2) the United States’ audit(s) civil and any criminal\n\ninvestigation(s) of the matters covered by this Agreement;\n\n(3) Defendant’s investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil [and any criminal] investigation(s) in connection with the matters covered by this Agreement (including\n\nattorneys’ fees);\n\n(4) the negotiation and performance of this Agreement; and\n\n(5) the payment Defendant makes to the United States pursuant to this Agreement, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a.1",
+   "label": "7.a(1)",
+   "parent": "c7.a",
+   "at": {
+    "start": 12681,
+    "end": 12754,
+    "quote": "(1) the matters covered by this Agreement and any related plea agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a.2",
+   "label": "7.a(2)",
+   "parent": "c7.a",
+   "at": {
+    "start": 12756,
+    "end": 12870,
+    "quote": "(2) the United States’ audit(s) civil and any criminal\n\ninvestigation(s) of the matters covered by this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a.3",
+   "label": "7.a(3)",
+   "parent": "c7.a",
+   "at": {
+    "start": 12872,
+    "end": 13121,
+    "quote": "(3) Defendant’s investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil [and any criminal] investigation(s) in connection with the matters covered by this Agreement (including\n\nattorneys’ fees);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a.4",
+   "label": "7.a(4)",
+   "parent": "c7.a",
+   "at": {
+    "start": 13123,
+    "end": 13181,
+    "quote": "(4) the negotiation and performance of this Agreement; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a.5",
+   "label": "7.a(5)",
+   "parent": "c7.a",
+   "at": {
+    "start": 13183,
+    "end": 13369,
+    "quote": "(5) the payment Defendant makes to the United States pursuant to this Agreement, are unallowable costs for government contracting purposes (hereinafter referred to as Unallowable Costs)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "heading": "Future Treatment of Unallowable Costs",
+   "parent": "c7",
+   "at": {
+    "start": 13371,
+    "end": 13609,
+    "quote": "b. Future Treatment of Unallowable Costs: Unallowable Costs will be separately determined and accounted for by Defendant, and Defendant shall not charge such Unallowable Costs directly or indirectly to any contract with the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "heading": "Treatment of Unallowable Costs Previously Submitted for Payment",
+   "parent": "c7",
+   "at": {
+    "start": 13611,
+    "end": 14658,
+    "quote": "c. Treatment of Unallowable Costs Previously Submitted for Payment: Within ninety (90) days of the Effective Date of this Agreement, Defendant shall identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendant or any of its subsidiaries or affiliates from the United States. Defendant agrees that the United States, at a minimum, shall be entitled to recoup from Defendant any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment. The United States, including the Department of Justice and/or the affected agencies, reserves its rights to audit, examine, or re-examine Defendant’s books and records and to disagree with any calculations submitted by Defendant or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendant, or the effect of any such Unallowable Costs on the amount of such payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 14660,
+    "end": 18422,
+    "quote": "8. The Settlement Amount represents the amount the United States is willing to accept in compromise of its civil claims arising from the Covered Conduct due solely to Defendant’s financial condition as reflected in the Financial Disclosures referenced in Paragraph 4.\n\na. In the event that Defendant fails to pay the Settlement Amount as provided in the payment schedule set forth in Paragraph 1 above, Defendant shall be in Default of Defendant’s payment obligations (“Default”). The United States will provide a written Notice of Default, and Defendant shall have an opportunity to cure such Default within twenty-one (21) calendar days from the date of receipt of the Notice of Default by making the payment due under the payment schedule and paying any additional interest accruing under the Settlement Agreement up to the date of payment. Notice of Default will be delivered to Defendant, or to such other representative as Defendant shall designate in advance in writing. If Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default and in the absence of an agreement with the United States to a modified payment schedule (“Uncured Default”), the remaining unpaid balance of the Settlement Amount shall become immediately due and payable, and interest on the remaining unpaid balance shall thereafter accrue at the rate of twelve percent (12%) per annum, compounded daily from the date of Default, on the remaining unpaid total (principal and interest balance).\n\nb. In the event of Uncured Default, Defendant agrees that the United States, at its sole discretion, may (i) retain any payments previously made, rescind this Agreement and pursue the Civil Action or bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above, with any recovery reduced by the amount of any payments previously made by Defendant to the United States under this Agreement; (ii) take any action to enforce this Agreement in a new action or by reinstating the Civil Action; (iii) offset the remaining unpaid balance from any amounts due and owing to Defendant and/or affiliated companies by any department, agency, or agent of the United States at the time of Default or subsequently; and/or (iv) exercise any other right granted by law, or under the terms of this Agreement, or recognizable at common law or in equity. The United States shall be entitled to any other rights granted by law or in equity by reason of Default, including referral of this matter for private collection. In the event the United States pursues a collection action, Defendant agrees immediately to pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States opts to rescind this Agreement pursuant to this paragraph, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses of statute of limitations, laches, estoppel or similar theories, to any civil or administrative claims that are (i) filed by the United States against Defendant within one hundred twenty (120) days of written notification that this Agreement has been rescinded, and (ii) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016.\n\nDefendant agrees not to contest any offset, recoupment, and/or collection action undertaken by the United States pursuant to this paragraph, either administratively or in any state or federal court, except on the grounds of actual payment to the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "parent": "c8",
+   "at": {
+    "start": 14929,
+    "end": 16178,
+    "quote": "a. In the event that Defendant fails to pay the Settlement Amount as provided in the payment schedule set forth in Paragraph 1 above, Defendant shall be in Default of Defendant’s payment obligations (“Default”). The United States will provide a written Notice of Default, and Defendant shall have an opportunity to cure such Default within twenty-one (21) calendar days from the date of receipt of the Notice of Default by making the payment due under the payment schedule and paying any additional interest accruing under the Settlement Agreement up to the date of payment. Notice of Default will be delivered to Defendant, or to such other representative as Defendant shall designate in advance in writing. If Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default and in the absence of an agreement with the United States to a modified payment schedule (“Uncured Default”), the remaining unpaid balance of the Settlement Amount shall become immediately due and payable, and interest on the remaining unpaid balance shall thereafter accrue at the rate of twelve percent (12%) per annum, compounded daily from the date of Default, on the remaining unpaid total (principal and interest balance)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "parent": "c8",
+   "at": {
+    "start": 16180,
+    "end": 18422,
+    "quote": "b. In the event of Uncured Default, Defendant agrees that the United States, at its sole discretion, may (i) retain any payments previously made, rescind this Agreement and pursue the Civil Action or bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above, with any recovery reduced by the amount of any payments previously made by Defendant to the United States under this Agreement; (ii) take any action to enforce this Agreement in a new action or by reinstating the Civil Action; (iii) offset the remaining unpaid balance from any amounts due and owing to Defendant and/or affiliated companies by any department, agency, or agent of the United States at the time of Default or subsequently; and/or (iv) exercise any other right granted by law, or under the terms of this Agreement, or recognizable at common law or in equity. The United States shall be entitled to any other rights granted by law or in equity by reason of Default, including referral of this matter for private collection. In the event the United States pursues a collection action, Defendant agrees immediately to pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States opts to rescind this Agreement pursuant to this paragraph, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses of statute of limitations, laches, estoppel or similar theories, to any civil or administrative claims that are (i) filed by the United States against Defendant within one hundred twenty (120) days of written notification that this Agreement has been rescinded, and (ii) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016.\n\nDefendant agrees not to contest any offset, recoupment, and/or collection action undertaken by the United States pursuant to this paragraph, either administratively or in any state or federal court, except on the grounds of actual payment to the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.i",
+   "label": "8.b(i)",
+   "parent": "c8.b",
+   "at": {
+    "start": 16285,
+    "end": 16686,
+    "quote": "(i) retain any payments previously made, rescind this Agreement and pursue the Civil Action or bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above, with any recovery reduced by the amount of any payments previously made by Defendant to the United States under this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.ii",
+   "label": "8.b(ii)",
+   "parent": "c8.b",
+   "at": {
+    "start": 16687,
+    "end": 16785,
+    "quote": "(ii) take any action to enforce this Agreement in a new action or by reinstating the Civil Action;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.iii",
+   "label": "8.b(iii)",
+   "parent": "c8.b",
+   "at": {
+    "start": 16786,
+    "end": 17003,
+    "quote": "(iii) offset the remaining unpaid balance from any amounts due and owing to Defendant and/or affiliated companies by any department, agency, or agent of the United States at the time of Default or subsequently; and/or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.iv",
+   "label": "8.b(iv)",
+   "parent": "c8.b",
+   "at": {
+    "start": 17004,
+    "end": 17424,
+    "quote": "(iv) exercise any other right granted by law, or under the terms of this Agreement, or recognizable at common law or in equity. The United States shall be entitled to any other rights granted by law or in equity by reason of Default, including referral of this matter for private collection. In the event the United States pursues a collection action, Defendant agrees immediately to pay the United States the greater of"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.i2",
+   "label": "8.b(i) (alternative)",
+   "parent": "c8.b",
+   "at": {
+    "start": 17425,
+    "end": 17521,
+    "quote": "(i) a ten percent (10%) surcharge of the amount collected, as allowed by 28 U.S.C. § 3011(a), or"
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.ii2",
+   "label": "8.b(ii) (alternative)",
+   "parent": "c8.b",
+   "at": {
+    "start": 17522,
+    "end": 17901,
+    "quote": "(ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action. In the event that the United States opts to rescind this Agreement pursuant to this paragraph, Defendant waives and agrees not to plead, argue, or otherwise raise any defenses of statute of limitations, laches, estoppel or similar theories, to any civil or administrative claims that are"
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.i3",
+   "label": "8.b(i) (alternative 2)",
+   "parent": "c8.b",
+   "at": {
+    "start": 17902,
+    "end": 18055,
+    "quote": "(i) filed by the United States against Defendant within one hundred twenty (120) days of written notification that this Agreement has been rescinded, and"
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.ii3",
+   "label": "8.b(ii) (alternative 2)",
+   "parent": "c8.b",
+   "at": {
+    "start": 18056,
+    "end": 18422,
+    "quote": "(ii) relate to the Covered Conduct, except to the extent these defenses were available on June 22, 2016.\n\nDefendant agrees not to contest any offset, recoupment, and/or collection action undertaken by the United States pursuant to this paragraph, either administratively or in any state or federal court, except on the grounds of actual payment to the United States."
+   },
+   "note": "The document prints this number again inside the same paragraph",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 18424,
+    "end": 21852,
+    "quote": "9. In exchange for valuable consideration provided in this Agreement, Defendant acknowledges the following:\n\na. Defendant has reviewed its financial situation and warrants that it is solvent within the meaning of 11 U.S.C. §§ 547(b)(3) and 548(a)(1)(B)(ii)(I) and shall remain solvent following payment to the United States of the Settlement Amount.\n\nb. In evaluating whether to execute this Agreement, the Parties intend that the mutual promises, covenants, and obligations set forth herein constitute a contemporaneous exchange for new value given to Defendant, within the meaning of 11 U.S.C. § 547(c)(1), and the Parties conclude that these mutual promises, covenants, and obligations do, in fact, constitute such a contemporaneous exchange.\n\nc. The mutual promises, covenants, and obligations set forth herein are intended by the Parties to, and do in fact, constitute a reasonably equivalent exchange of value.\n\nd. The Parties do not intend to hinder, delay, or defraud any entity to which Defendant was or became indebted to on or after the date of any transfer contemplated in this Agreement, within the meaning of 11 U.S.C. § 548(a)(1).\n\ne. If Defendant’s obligations under this Agreement are avoided for any reason (including but not limited to, through the exercise of a trustee’s avoidance powers under the Bankruptcy Code) or if, before the Settlement Amount is paid in full, Defendant or a third party commences a case, proceeding, or other action under any law relating to bankruptcy, insolvency, reorganization, or relief of debtors seeking any order for relief of Defendant’s debts, or to adjudicate Defendant as bankrupt or insolvent; or seeking appointment of a receiver, trustee, custodian, or other similar official for Defendant or for all or any substantial part of Defendant’s assets:\n\n(i) the United States may rescind the releases in this Agreement and bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above;\n\n(ii) the United States has an undisputed, noncontingent, and liquidated allowed claim against Defendant in the amount of $11,047,135.49, less any payments received pursuant to Paragraph 1 of this Agreement, provided, however, that such payments are not otherwise avoided and recovered from the United States by a receiver, trustee, creditor, custodian, or similar official.\n\nf. Defendant agrees that any civil and/or administrative claim, action, or proceeding brought by the United States under Paragraph 9.e is not subject to an \"automatic stay\" pursuant to 11 U.S.C. § 362(a) because it would be an exercise of the United States’ police and regulatory power. Defendant shall not argue or otherwise contend that the United States' claim, action, or proceeding is subject to an automatic stay and, to the extent necessary, consents to relief from the automatic stay for cause under 11 U.S.C. § 362(d)(1). Defendant waives and shall not plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any such civil or administrative claim, action, or proceeding brought by the United States within one hundred twenty (120) days of written notification to Defendant that the releases have been rescinded pursuant to this paragraph, except to the extent such defenses were available on June 22, 2016."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.a",
+   "label": "9.a",
+   "parent": "c9",
+   "at": {
+    "start": 18533,
+    "end": 18773,
+    "quote": "a. Defendant has reviewed its financial situation and warrants that it is solvent within the meaning of 11 U.S.C. §§ 547(b)(3) and 548(a)(1)(B)(ii)(I) and shall remain solvent following payment to the United States of the Settlement Amount."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b",
+   "label": "9.b",
+   "parent": "c9",
+   "at": {
+    "start": 18775,
+    "end": 19169,
+    "quote": "b. In evaluating whether to execute this Agreement, the Parties intend that the mutual promises, covenants, and obligations set forth herein constitute a contemporaneous exchange for new value given to Defendant, within the meaning of 11 U.S.C. § 547(c)(1), and the Parties conclude that these mutual promises, covenants, and obligations do, in fact, constitute such a contemporaneous exchange."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.c",
+   "label": "9.c",
+   "parent": "c9",
+   "at": {
+    "start": 19171,
+    "end": 19340,
+    "quote": "c. The mutual promises, covenants, and obligations set forth herein are intended by the Parties to, and do in fact, constitute a reasonably equivalent exchange of value."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.d",
+   "label": "9.d",
+   "parent": "c9",
+   "at": {
+    "start": 19342,
+    "end": 19569,
+    "quote": "d. The Parties do not intend to hinder, delay, or defraud any entity to which Defendant was or became indebted to on or after the date of any transfer contemplated in this Agreement, within the meaning of 11 U.S.C. § 548(a)(1)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.e",
+   "label": "9.e",
+   "parent": "c9",
+   "at": {
+    "start": 19571,
+    "end": 20856,
+    "quote": "e. If Defendant’s obligations under this Agreement are avoided for any reason (including but not limited to, through the exercise of a trustee’s avoidance powers under the Bankruptcy Code) or if, before the Settlement Amount is paid in full, Defendant or a third party commences a case, proceeding, or other action under any law relating to bankruptcy, insolvency, reorganization, or relief of debtors seeking any order for relief of Defendant’s debts, or to adjudicate Defendant as bankrupt or insolvent; or seeking appointment of a receiver, trustee, custodian, or other similar official for Defendant or for all or any substantial part of Defendant’s assets:\n\n(i) the United States may rescind the releases in this Agreement and bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above;\n\n(ii) the United States has an undisputed, noncontingent, and liquidated allowed claim against Defendant in the amount of $11,047,135.49, less any payments received pursuant to Paragraph 1 of this Agreement, provided, however, that such payments are not otherwise avoided and recovered from the United States by a receiver, trustee, creditor, custodian, or similar official."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.e.i",
+   "label": "9.e(i)",
+   "parent": "c9.e",
+   "at": {
+    "start": 20234,
+    "end": 20481,
+    "quote": "(i) the United States may rescind the releases in this Agreement and bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.e.ii",
+   "label": "9.e(ii)",
+   "parent": "c9.e",
+   "at": {
+    "start": 20483,
+    "end": 20856,
+    "quote": "(ii) the United States has an undisputed, noncontingent, and liquidated allowed claim against Defendant in the amount of $11,047,135.49, less any payments received pursuant to Paragraph 1 of this Agreement, provided, however, that such payments are not otherwise avoided and recovered from the United States by a receiver, trustee, creditor, custodian, or similar official."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.f",
+   "label": "9.f",
+   "parent": "c9",
+   "at": {
+    "start": 20858,
+    "end": 21852,
+    "quote": "f. Defendant agrees that any civil and/or administrative claim, action, or proceeding brought by the United States under Paragraph 9.e is not subject to an \"automatic stay\" pursuant to 11 U.S.C. § 362(a) because it would be an exercise of the United States’ police and regulatory power. Defendant shall not argue or otherwise contend that the United States' claim, action, or proceeding is subject to an automatic stay and, to the extent necessary, consents to relief from the automatic stay for cause under 11 U.S.C. § 362(d)(1). Defendant waives and shall not plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any such civil or administrative claim, action, or proceeding brought by the United States within one hundred twenty (120) days of written notification to Defendant that the releases have been rescinded pursuant to this paragraph, except to the extent such defenses were available on June 22, 2016."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 21854,
+    "end": 21993,
+    "quote": "10. This Agreement is intended to be for the benefit of the Parties only, and their respective successors, transferees, heirs, and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 21995,
+    "end": 22215,
+    "quote": "11. Upon receipt of the initial $50,000 payment described in Paragraph 1 above, the Parties shall promptly sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 22217,
+    "end": 22374,
+    "quote": "12. Each Party shall bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 22376,
+    "end": 22535,
+    "quote": "13. Each Party and signatory to this Agreement represents that it freely and voluntarily enters into this Agreement without any degree of duress or compulsion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 22537,
+    "end": 22964,
+    "quote": "14. This Agreement is governed by the laws of the United States. The exclusive venue for any dispute relating to this Agreement is the United States District Court for the District of South Carolina. For purposes of construing this Agreement, this Agreement shall be deemed to have been drafted by all Parties to this Agreement and shall not, therefore, be construed against any Party for that reason in any subsequent dispute."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 22966,
+    "end": 23117,
+    "quote": "15. This Agreement constitutes the complete agreement between the Parties.\n\nThis Agreement may not be amended except by written consent of the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 23119,
+    "end": 23280,
+    "quote": "16. The undersigned counsel represent and warrant that they are fully authorized to execute this Agreement on behalf of the persons and entities indicated below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 23282,
+    "end": 23427,
+    "quote": "17. This Agreement may be executed in counterparts, each of which constitutes an original and all of which constitute one and the same Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 23429,
+    "end": 23518,
+    "quote": "18. This Agreement is binding on Defendant’s successors, transferees, heirs, and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 23520,
+    "end": 23648,
+    "quote": "19. All Parties consent to the United States’ disclosure of this Agreement, and information about this Agreement, to the public."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cTerms-and-Conditions",
+   "at": {
+    "start": 23650,
+    "end": 23886,
+    "quote": "20. This Agreement is effective on the date of signature of the last signatory to the Agreement (Effective Date of this Agreement). Facsimiles of signatures shall constitute acceptable, binding signatures for purposes of this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "United States",
+   "aliases": [
+    "United States",
+    "LINITED STATES OI-'AMEI{ICA"
+   ],
+   "not_in": [
+    "United States Department of Justice",
+    "United States Department of Energy",
+    "United States District Court",
+    "United States Attorney",
+    "laws of the United States"
+   ],
+   "at": {
+    "start": 88,
+    "end": 112,
+    "quote": "United States of America"
+   },
+   "note": "Acts through the Department of Justice and on behalf of the NNSA. Neither is given its own duties, so neither is a party. One alias is a scanning error in the signature block",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 88,
+     "end": 112,
+     "quote": "United States of America"
+    },
+    {
+     "start": 250,
+     "end": 263,
+     "quote": "United States"
+    },
+    {
+     "start": 392,
+     "end": 405,
+     "quote": "United States"
+    },
+    {
+     "start": 1574,
+     "end": 1587,
+     "quote": "United States"
+    },
+    {
+     "start": 1668,
+     "end": 1681,
+     "quote": "United States"
+    },
+    {
+     "start": 1790,
+     "end": 1803,
+     "quote": "United States"
+    },
+    {
+     "start": 2357,
+     "end": 2370,
+     "quote": "United States"
+    },
+    {
+     "start": 2708,
+     "end": 2721,
+     "quote": "United States"
+    },
+    {
+     "start": 2919,
+     "end": 2932,
+     "quote": "United States"
+    },
+    {
+     "start": 4596,
+     "end": 4609,
+     "quote": "United States"
+    },
+    {
+     "start": 5073,
+     "end": 5086,
+     "quote": "United States"
+    },
+    {
+     "start": 5441,
+     "end": 5454,
+     "quote": "United States"
+    },
+    {
+     "start": 5609,
+     "end": 5622,
+     "quote": "United States"
+    },
+    {
+     "start": 6152,
+     "end": 6165,
+     "quote": "United States"
+    },
+    {
+     "start": 6860,
+     "end": 6873,
+     "quote": "United States"
+    },
+    {
+     "start": 7010,
+     "end": 7023,
+     "quote": "United States"
+    },
+    {
+     "start": 7399,
+     "end": 7412,
+     "quote": "United States"
+    },
+    {
+     "start": 7489,
+     "end": 7502,
+     "quote": "United States"
+    },
+    {
+     "start": 7798,
+     "end": 7811,
+     "quote": "United States"
+    },
+    {
+     "start": 8251,
+     "end": 8264,
+     "quote": "United States"
+    },
+    {
+     "start": 8645,
+     "end": 8658,
+     "quote": "United States"
+    },
+    {
+     "start": 9237,
+     "end": 9250,
+     "quote": "United States"
+    },
+    {
+     "start": 9259,
+     "end": 9272,
+     "quote": "United States"
+    },
+    {
+     "start": 9581,
+     "end": 9594,
+     "quote": "United States"
+    },
+    {
+     "start": 9901,
+     "end": 9914,
+     "quote": "United States"
+    },
+    {
+     "start": 10218,
+     "end": 10231,
+     "quote": "United States"
+    },
+    {
+     "start": 10585,
+     "end": 10598,
+     "quote": "United States"
+    },
+    {
+     "start": 10671,
+     "end": 10684,
+     "quote": "United States"
+    },
+    {
+     "start": 10831,
+     "end": 10844,
+     "quote": "United States"
+    },
+    {
+     "start": 10936,
+     "end": 10949,
+     "quote": "United States"
+    },
+    {
+     "start": 11234,
+     "end": 11247,
+     "quote": "United States"
+    },
+    {
+     "start": 11992,
+     "end": 12005,
+     "quote": "United States"
+    },
+    {
+     "start": 12257,
+     "end": 12270,
+     "quote": "United States"
+    },
+    {
+     "start": 12367,
+     "end": 12380,
+     "quote": "United States"
+    },
+    {
+     "start": 12764,
+     "end": 12777,
+     "quote": "United States"
+    },
+    {
+     "start": 12965,
+     "end": 12978,
+     "quote": "United States"
+    },
+    {
+     "start": 13222,
+     "end": 13235,
+     "quote": "United States"
+    },
+    {
+     "start": 13595,
+     "end": 13608,
+     "quote": "United States"
+    },
+    {
+     "start": 13959,
+     "end": 13972,
+     "quote": "United States"
+    },
+    {
+     "start": 14000,
+     "end": 14013,
+     "quote": "United States"
+    },
+    {
+     "start": 14232,
+     "end": 14245,
+     "quote": "United States"
+    },
+    {
+     "start": 14711,
+     "end": 14724,
+     "quote": "United States"
+    },
+    {
+     "start": 15145,
+     "end": 15158,
+     "quote": "United States"
+    },
+    {
+     "start": 15794,
+     "end": 15807,
+     "quote": "United States"
+    },
+    {
+     "start": 16242,
+     "end": 16255,
+     "quote": "United States"
+    },
+    {
+     "start": 16651,
+     "end": 16664,
+     "quote": "United States"
+    },
+    {
+     "start": 16943,
+     "end": 16956,
+     "quote": "United States"
+    },
+    {
+     "start": 17136,
+     "end": 17149,
+     "quote": "United States"
+    },
+    {
+     "start": 17313,
+     "end": 17326,
+     "quote": "United States"
+    },
+    {
+     "start": 17396,
+     "end": 17409,
+     "quote": "United States"
+    },
+    {
+     "start": 17531,
+     "end": 17544,
+     "quote": "United States"
+    },
+    {
+     "start": 17636,
+     "end": 17649,
+     "quote": "United States"
+    },
+    {
+     "start": 17919,
+     "end": 17932,
+     "quote": "United States"
+    },
+    {
+     "start": 18261,
+     "end": 18274,
+     "quote": "United States"
+    },
+    {
+     "start": 18408,
+     "end": 18421,
+     "quote": "United States"
+    },
+    {
+     "start": 18734,
+     "end": 18747,
+     "quote": "United States"
+    },
+    {
+     "start": 20242,
+     "end": 20255,
+     "quote": "United States"
+    },
+    {
+     "start": 20492,
+     "end": 20505,
+     "quote": "United States"
+    },
+    {
+     "start": 20777,
+     "end": 20790,
+     "quote": "United States"
+    },
+    {
+     "start": 20959,
+     "end": 20972,
+     "quote": "United States"
+    },
+    {
+     "start": 21101,
+     "end": 21114,
+     "quote": "United States"
+    },
+    {
+     "start": 21201,
+     "end": 21214,
+     "quote": "United States"
+    },
+    {
+     "start": 21631,
+     "end": 21644,
+     "quote": "United States"
+    },
+    {
+     "start": 23551,
+     "end": 23564,
+     "quote": "United States"
+    },
+    {
+     "start": 23892,
+     "end": 23919,
+     "quote": "LINITED STATES OI-'AMEI{ICA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Wise Services, Inc.",
+   "kind": "company",
+   "role": "Defendant",
+   "aliases": [
+    "Wise",
+    "Defendant",
+    "WtSE SERVICES, INC.",
+    "Wise Services, lnc.",
+    "Defendant Wise"
+   ],
+   "not_in": [
+    "Wise Construction Company"
+   ],
+   "at": {
+    "start": 270,
+    "end": 289,
+    "quote": "Wise Services, Inc."
+   },
+   "note": "Two aliases are scanning errors in the signature block",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 270,
+     "end": 289,
+     "quote": "Wise Services, Inc."
+    },
+    {
+     "start": 292,
+     "end": 296,
+     "quote": "Wise"
+    },
+    {
+     "start": 342,
+     "end": 346,
+     "quote": "Wise"
+    },
+    {
+     "start": 376,
+     "end": 385,
+     "quote": "Defendant"
+    },
+    {
+     "start": 414,
+     "end": 423,
+     "quote": "Defendant"
+    },
+    {
+     "start": 1078,
+     "end": 1092,
+     "quote": "Defendant Wise"
+    },
+    {
+     "start": 1168,
+     "end": 1172,
+     "quote": "Wise"
+    },
+    {
+     "start": 1324,
+     "end": 1328,
+     "quote": "Wise"
+    },
+    {
+     "start": 1523,
+     "end": 1527,
+     "quote": "Wise"
+    },
+    {
+     "start": 1712,
+     "end": 1731,
+     "quote": "Wise Services, Inc."
+    },
+    {
+     "start": 1854,
+     "end": 1858,
+     "quote": "Wise"
+    },
+    {
+     "start": 1906,
+     "end": 1910,
+     "quote": "Wise"
+    },
+    {
+     "start": 2001,
+     "end": 2005,
+     "quote": "Wise"
+    },
+    {
+     "start": 2082,
+     "end": 2086,
+     "quote": "Wise"
+    },
+    {
+     "start": 2200,
+     "end": 2204,
+     "quote": "Wise"
+    },
+    {
+     "start": 2327,
+     "end": 2331,
+     "quote": "Wise"
+    },
+    {
+     "start": 2680,
+     "end": 2689,
+     "quote": "Defendant"
+    },
+    {
+     "start": 2882,
+     "end": 2891,
+     "quote": "Defendant"
+    },
+    {
+     "start": 3021,
+     "end": 3030,
+     "quote": "Defendant"
+    },
+    {
+     "start": 4804,
+     "end": 4808,
+     "quote": "Wise"
+    },
+    {
+     "start": 5923,
+     "end": 5927,
+     "quote": "Wise"
+    },
+    {
+     "start": 6662,
+     "end": 6666,
+     "quote": "Wise"
+    },
+    {
+     "start": 7512,
+     "end": 7526,
+     "quote": "Defendant Wise"
+    },
+    {
+     "start": 9124,
+     "end": 9133,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9376,
+     "end": 9385,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9623,
+     "end": 9632,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9791,
+     "end": 9800,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9969,
+     "end": 9978,
+     "quote": "Defendant"
+    },
+    {
+     "start": 10470,
+     "end": 10479,
+     "quote": "Defendant"
+    },
+    {
+     "start": 10513,
+     "end": 10522,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11003,
+     "end": 11012,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11321,
+     "end": 11330,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11483,
+     "end": 11492,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11534,
+     "end": 11543,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11951,
+     "end": 11960,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12172,
+     "end": 12181,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12566,
+     "end": 12575,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12876,
+     "end": 12885,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13199,
+     "end": 13208,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13482,
+     "end": 13491,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13497,
+     "end": 13506,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13744,
+     "end": 13753,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13899,
+     "end": 13908,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13974,
+     "end": 13983,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14062,
+     "end": 14071,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14366,
+     "end": 14375,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14447,
+     "end": 14456,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14572,
+     "end": 14581,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14827,
+     "end": 14836,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14950,
+     "end": 14959,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15063,
+     "end": 15072,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15096,
+     "end": 15105,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15205,
+     "end": 15214,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15543,
+     "end": 15552,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15589,
+     "end": 15598,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15641,
+     "end": 15650,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16216,
+     "end": 16225,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16455,
+     "end": 16464,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16634,
+     "end": 16643,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16862,
+     "end": 16871,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17356,
+     "end": 17365,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17709,
+     "end": 17718,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17941,
+     "end": 17950,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18162,
+     "end": 18171,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18494,
+     "end": 18503,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18536,
+     "end": 18545,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18977,
+     "end": 18986,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19420,
+     "end": 19429,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19577,
+     "end": 19586,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19813,
+     "end": 19822,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20005,
+     "end": 20014,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20041,
+     "end": 20050,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20165,
+     "end": 20174,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20213,
+     "end": 20222,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20378,
+     "end": 20387,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20577,
+     "end": 20586,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20861,
+     "end": 20870,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21145,
+     "end": 21154,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21389,
+     "end": 21398,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21709,
+     "end": 21718,
+     "quote": "Defendant"
+    },
+    {
+     "start": 23462,
+     "end": 23471,
+     "quote": "Defendant"
+    },
+    {
+     "start": 24200,
+     "end": 24219,
+     "quote": "WtSE SERVICES, INC."
+    },
+    {
+     "start": 24334,
+     "end": 24353,
+     "quote": "Wise Services, lnc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Wise Construction Company, Inc.",
+   "kind": "company",
+   "aliases": [
+    "WCCI"
+   ],
+   "at": {
+    "start": 4812,
+    "end": 4843,
+    "quote": "Wise Construction Company, Inc."
+   },
+   "note": "Has duties as part of the \"Company\"; not named as a signatory Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 4812,
+     "end": 4843,
+     "quote": "Wise Construction Company, Inc."
+    },
+    {
+     "start": 4848,
+     "end": 4852,
+     "quote": "WCCI"
+    },
+    {
+     "start": 5931,
+     "end": 5935,
+     "quote": "WCCI"
+    },
+    {
+     "start": 6668,
+     "end": 6672,
+     "quote": "WCCI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "D.F.A. Properties",
+   "kind": "company",
+   "aliases": [
+    "DFA"
+   ],
+   "at": {
+    "start": 4862,
+    "end": 4879,
+    "quote": "D.F.A. Properties"
+   },
+   "note": "Has duties as part of the \"Company\"; not named as a signatory Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 4862,
+     "end": 4879,
+     "quote": "D.F.A. Properties"
+    },
+    {
+     "start": 4883,
+     "end": 4886,
+     "quote": "DFA"
+    },
+    {
+     "start": 5945,
+     "end": 5948,
+     "quote": "DFA"
+    },
+    {
+     "start": 6681,
+     "end": 6684,
+     "quote": "DFA"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 50,
+    "end": 59,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 22,
+    "end": 47,
+    "quote": "This Settlement Agreement"
+   },
+   "uses": [
+    {
+     "start": 38,
+     "end": 47,
+     "quote": "Agreement"
+    },
+    {
+     "start": 50,
+     "end": 59,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2277,
+     "end": 2286,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2600,
+     "end": 2609,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6965,
+     "end": 6974,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8164,
+     "end": 8173,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8201,
+     "end": 8210,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8458,
+     "end": 8467,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8782,
+     "end": 8791,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9365,
+     "end": 9374,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9826,
+     "end": 9835,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10268,
+     "end": 10277,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10408,
+     "end": 10417,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10992,
+     "end": 11001,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11341,
+     "end": 11350,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11861,
+     "end": 11870,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12713,
+     "end": 12722,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12860,
+     "end": 12869,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13082,
+     "end": 13091,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13167,
+     "end": 13176,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13253,
+     "end": 13262,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15467,
+     "end": 15476,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16339,
+     "end": 16348,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16676,
+     "end": 16685,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16724,
+     "end": 16733,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17077,
+     "end": 17086,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17671,
+     "end": 17680,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18022,
+     "end": 18031,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18483,
+     "end": 18492,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18816,
+     "end": 18825,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19514,
+     "end": 19523,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19612,
+     "end": 19621,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20289,
+     "end": 20298,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20679,
+     "end": 20688,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21863,
+     "end": 21872,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22364,
+     "end": 22373,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22413,
+     "end": 22422,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22482,
+     "end": 22491,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22546,
+     "end": 22555,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22655,
+     "end": 22664,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22769,
+     "end": 22778,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22785,
+     "end": 22794,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22855,
+     "end": 22864,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22975,
+     "end": 22984,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23047,
+     "end": 23056,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23216,
+     "end": 23225,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23291,
+     "end": 23300,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23417,
+     "end": 23426,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23438,
+     "end": 23447,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23585,
+     "end": 23594,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23623,
+     "end": 23632,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23659,
+     "end": 23668,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23736,
+     "end": 23745,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23876,
+     "end": 23885,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 250,
+    "end": 263,
+    "quote": "United States"
+   },
+   "meaning": {
+    "start": 88,
+    "end": 112,
+    "quote": "United States of America"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 88,
+     "end": 101,
+     "quote": "United States"
+    },
+    {
+     "start": 133,
+     "end": 146,
+     "quote": "United States"
+    },
+    {
+     "start": 250,
+     "end": 263,
+     "quote": "United States"
+    },
+    {
+     "start": 392,
+     "end": 405,
+     "quote": "United States"
+    },
+    {
+     "start": 543,
+     "end": 556,
+     "quote": "United States"
+    },
+    {
+     "start": 1574,
+     "end": 1587,
+     "quote": "United States"
+    },
+    {
+     "start": 1611,
+     "end": 1624,
+     "quote": "United States"
+    },
+    {
+     "start": 1668,
+     "end": 1681,
+     "quote": "United States"
+    },
+    {
+     "start": 1790,
+     "end": 1803,
+     "quote": "United States"
+    },
+    {
+     "start": 2357,
+     "end": 2370,
+     "quote": "United States"
+    },
+    {
+     "start": 2708,
+     "end": 2721,
+     "quote": "United States"
+    },
+    {
+     "start": 2919,
+     "end": 2932,
+     "quote": "United States"
+    },
+    {
+     "start": 4596,
+     "end": 4609,
+     "quote": "United States"
+    },
+    {
+     "start": 5073,
+     "end": 5086,
+     "quote": "United States"
+    },
+    {
+     "start": 5253,
+     "end": 5266,
+     "quote": "United States"
+    },
+    {
+     "start": 5441,
+     "end": 5454,
+     "quote": "United States"
+    },
+    {
+     "start": 5609,
+     "end": 5622,
+     "quote": "United States"
+    },
+    {
+     "start": 6152,
+     "end": 6165,
+     "quote": "United States"
+    },
+    {
+     "start": 6860,
+     "end": 6873,
+     "quote": "United States"
+    },
+    {
+     "start": 7010,
+     "end": 7023,
+     "quote": "United States"
+    },
+    {
+     "start": 7399,
+     "end": 7412,
+     "quote": "United States"
+    },
+    {
+     "start": 7489,
+     "end": 7502,
+     "quote": "United States"
+    },
+    {
+     "start": 7798,
+     "end": 7811,
+     "quote": "United States"
+    },
+    {
+     "start": 8251,
+     "end": 8264,
+     "quote": "United States"
+    },
+    {
+     "start": 8645,
+     "end": 8658,
+     "quote": "United States"
+    },
+    {
+     "start": 9237,
+     "end": 9250,
+     "quote": "United States"
+    },
+    {
+     "start": 9259,
+     "end": 9272,
+     "quote": "United States"
+    },
+    {
+     "start": 9581,
+     "end": 9594,
+     "quote": "United States"
+    },
+    {
+     "start": 9901,
+     "end": 9914,
+     "quote": "United States"
+    },
+    {
+     "start": 10218,
+     "end": 10231,
+     "quote": "United States"
+    },
+    {
+     "start": 10585,
+     "end": 10598,
+     "quote": "United States"
+    },
+    {
+     "start": 10671,
+     "end": 10684,
+     "quote": "United States"
+    },
+    {
+     "start": 10831,
+     "end": 10844,
+     "quote": "United States"
+    },
+    {
+     "start": 10936,
+     "end": 10949,
+     "quote": "United States"
+    },
+    {
+     "start": 11234,
+     "end": 11247,
+     "quote": "United States"
+    },
+    {
+     "start": 11992,
+     "end": 12005,
+     "quote": "United States"
+    },
+    {
+     "start": 12257,
+     "end": 12270,
+     "quote": "United States"
+    },
+    {
+     "start": 12367,
+     "end": 12380,
+     "quote": "United States"
+    },
+    {
+     "start": 12764,
+     "end": 12777,
+     "quote": "United States"
+    },
+    {
+     "start": 12965,
+     "end": 12978,
+     "quote": "United States"
+    },
+    {
+     "start": 13222,
+     "end": 13235,
+     "quote": "United States"
+    },
+    {
+     "start": 13595,
+     "end": 13608,
+     "quote": "United States"
+    },
+    {
+     "start": 13959,
+     "end": 13972,
+     "quote": "United States"
+    },
+    {
+     "start": 14000,
+     "end": 14013,
+     "quote": "United States"
+    },
+    {
+     "start": 14232,
+     "end": 14245,
+     "quote": "United States"
+    },
+    {
+     "start": 14711,
+     "end": 14724,
+     "quote": "United States"
+    },
+    {
+     "start": 15145,
+     "end": 15158,
+     "quote": "United States"
+    },
+    {
+     "start": 15794,
+     "end": 15807,
+     "quote": "United States"
+    },
+    {
+     "start": 16242,
+     "end": 16255,
+     "quote": "United States"
+    },
+    {
+     "start": 16651,
+     "end": 16664,
+     "quote": "United States"
+    },
+    {
+     "start": 16943,
+     "end": 16956,
+     "quote": "United States"
+    },
+    {
+     "start": 17136,
+     "end": 17149,
+     "quote": "United States"
+    },
+    {
+     "start": 17313,
+     "end": 17326,
+     "quote": "United States"
+    },
+    {
+     "start": 17396,
+     "end": 17409,
+     "quote": "United States"
+    },
+    {
+     "start": 17531,
+     "end": 17544,
+     "quote": "United States"
+    },
+    {
+     "start": 17636,
+     "end": 17649,
+     "quote": "United States"
+    },
+    {
+     "start": 17919,
+     "end": 17932,
+     "quote": "United States"
+    },
+    {
+     "start": 18261,
+     "end": 18274,
+     "quote": "United States"
+    },
+    {
+     "start": 18408,
+     "end": 18421,
+     "quote": "United States"
+    },
+    {
+     "start": 18734,
+     "end": 18747,
+     "quote": "United States"
+    },
+    {
+     "start": 20242,
+     "end": 20255,
+     "quote": "United States"
+    },
+    {
+     "start": 20492,
+     "end": 20505,
+     "quote": "United States"
+    },
+    {
+     "start": 20777,
+     "end": 20790,
+     "quote": "United States"
+    },
+    {
+     "start": 20959,
+     "end": 20972,
+     "quote": "United States"
+    },
+    {
+     "start": 21101,
+     "end": 21114,
+     "quote": "United States"
+    },
+    {
+     "start": 21201,
+     "end": 21214,
+     "quote": "United States"
+    },
+    {
+     "start": 21631,
+     "end": 21644,
+     "quote": "United States"
+    },
+    {
+     "start": 22587,
+     "end": 22600,
+     "quote": "United States"
+    },
+    {
+     "start": 22672,
+     "end": 22685,
+     "quote": "United States"
+    },
+    {
+     "start": 23551,
+     "end": 23564,
+     "quote": "United States"
+    },
+    {
+     "start": 24119,
+     "end": 24132,
+     "quote": "United States"
+    },
+    {
+     "start": 24142,
+     "end": 24155,
+     "quote": "United States"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 292,
+    "end": 296,
+    "quote": "Wise"
+   },
+   "meaning": {
+    "start": 270,
+    "end": 289,
+    "quote": "Wise Services, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 270,
+     "end": 274,
+     "quote": "Wise"
+    },
+    {
+     "start": 292,
+     "end": 296,
+     "quote": "Wise"
+    },
+    {
+     "start": 342,
+     "end": 346,
+     "quote": "Wise"
+    },
+    {
+     "start": 1088,
+     "end": 1092,
+     "quote": "Wise"
+    },
+    {
+     "start": 1168,
+     "end": 1172,
+     "quote": "Wise"
+    },
+    {
+     "start": 1324,
+     "end": 1328,
+     "quote": "Wise"
+    },
+    {
+     "start": 1712,
+     "end": 1716,
+     "quote": "Wise"
+    },
+    {
+     "start": 1854,
+     "end": 1858,
+     "quote": "Wise"
+    },
+    {
+     "start": 1906,
+     "end": 1910,
+     "quote": "Wise"
+    },
+    {
+     "start": 2082,
+     "end": 2086,
+     "quote": "Wise"
+    },
+    {
+     "start": 2200,
+     "end": 2204,
+     "quote": "Wise"
+    },
+    {
+     "start": 2327,
+     "end": 2331,
+     "quote": "Wise"
+    },
+    {
+     "start": 4804,
+     "end": 4808,
+     "quote": "Wise"
+    },
+    {
+     "start": 4812,
+     "end": 4816,
+     "quote": "Wise"
+    },
+    {
+     "start": 5923,
+     "end": 5927,
+     "quote": "Wise"
+    },
+    {
+     "start": 6662,
+     "end": 6666,
+     "quote": "Wise"
+    },
+    {
+     "start": 7522,
+     "end": 7526,
+     "quote": "Wise"
+    },
+    {
+     "start": 24334,
+     "end": 24338,
+     "quote": "Wise"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 376,
+    "end": 385,
+    "quote": "Defendant"
+   },
+   "meaning": {
+    "start": 342,
+    "end": 346,
+    "quote": "Wise"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 376,
+     "end": 385,
+     "quote": "Defendant"
+    },
+    {
+     "start": 414,
+     "end": 423,
+     "quote": "Defendant"
+    },
+    {
+     "start": 1078,
+     "end": 1087,
+     "quote": "Defendant"
+    },
+    {
+     "start": 2680,
+     "end": 2689,
+     "quote": "Defendant"
+    },
+    {
+     "start": 2882,
+     "end": 2891,
+     "quote": "Defendant"
+    },
+    {
+     "start": 3021,
+     "end": 3030,
+     "quote": "Defendant"
+    },
+    {
+     "start": 7512,
+     "end": 7521,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9124,
+     "end": 9133,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9376,
+     "end": 9385,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9623,
+     "end": 9632,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9791,
+     "end": 9800,
+     "quote": "Defendant"
+    },
+    {
+     "start": 9969,
+     "end": 9978,
+     "quote": "Defendant"
+    },
+    {
+     "start": 10470,
+     "end": 10479,
+     "quote": "Defendant"
+    },
+    {
+     "start": 10513,
+     "end": 10522,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11003,
+     "end": 11012,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11321,
+     "end": 11330,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11483,
+     "end": 11492,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11534,
+     "end": 11543,
+     "quote": "Defendant"
+    },
+    {
+     "start": 11951,
+     "end": 11960,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12172,
+     "end": 12181,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12566,
+     "end": 12575,
+     "quote": "Defendant"
+    },
+    {
+     "start": 12876,
+     "end": 12885,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13199,
+     "end": 13208,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13482,
+     "end": 13491,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13497,
+     "end": 13506,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13744,
+     "end": 13753,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13899,
+     "end": 13908,
+     "quote": "Defendant"
+    },
+    {
+     "start": 13974,
+     "end": 13983,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14062,
+     "end": 14071,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14366,
+     "end": 14375,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14447,
+     "end": 14456,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14572,
+     "end": 14581,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14827,
+     "end": 14836,
+     "quote": "Defendant"
+    },
+    {
+     "start": 14950,
+     "end": 14959,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15063,
+     "end": 15072,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15096,
+     "end": 15105,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15205,
+     "end": 15214,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15543,
+     "end": 15552,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15589,
+     "end": 15598,
+     "quote": "Defendant"
+    },
+    {
+     "start": 15641,
+     "end": 15650,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16216,
+     "end": 16225,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16455,
+     "end": 16464,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16634,
+     "end": 16643,
+     "quote": "Defendant"
+    },
+    {
+     "start": 16862,
+     "end": 16871,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17356,
+     "end": 17365,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17709,
+     "end": 17718,
+     "quote": "Defendant"
+    },
+    {
+     "start": 17941,
+     "end": 17950,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18162,
+     "end": 18171,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18494,
+     "end": 18503,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18536,
+     "end": 18545,
+     "quote": "Defendant"
+    },
+    {
+     "start": 18977,
+     "end": 18986,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19420,
+     "end": 19429,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19577,
+     "end": 19586,
+     "quote": "Defendant"
+    },
+    {
+     "start": 19813,
+     "end": 19822,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20005,
+     "end": 20014,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20041,
+     "end": 20050,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20165,
+     "end": 20174,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20213,
+     "end": 20222,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20378,
+     "end": 20387,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20577,
+     "end": 20586,
+     "quote": "Defendant"
+    },
+    {
+     "start": 20861,
+     "end": 20870,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21145,
+     "end": 21154,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21389,
+     "end": 21398,
+     "quote": "Defendant"
+    },
+    {
+     "start": 21709,
+     "end": 21718,
+     "quote": "Defendant"
+    },
+    {
+     "start": 23462,
+     "end": 23471,
+     "quote": "Defendant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 471,
+    "end": 478,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 388,
+    "end": 423,
+    "quote": "The United States and the Defendant"
+   },
+   "uses": [
+    {
+     "start": 471,
+     "end": 478,
+     "quote": "Parties"
+    },
+    {
+     "start": 2615,
+     "end": 2622,
+     "quote": "Parties"
+    },
+    {
+     "start": 4707,
+     "end": 4714,
+     "quote": "Parties"
+    },
+    {
+     "start": 18831,
+     "end": 18838,
+     "quote": "Parties"
+    },
+    {
+     "start": 19041,
+     "end": 19048,
+     "quote": "Parties"
+    },
+    {
+     "start": 19259,
+     "end": 19266,
+     "quote": "Parties"
+    },
+    {
+     "start": 19349,
+     "end": 19356,
+     "quote": "Parties"
+    },
+    {
+     "start": 21914,
+     "end": 21921,
+     "quote": "Parties"
+    },
+    {
+     "start": 22079,
+     "end": 22086,
+     "quote": "Parties"
+    },
+    {
+     "start": 22839,
+     "end": 22846,
+     "quote": "Parties"
+    },
+    {
+     "start": 23032,
+     "end": 23039,
+     "quote": "Parties"
+    },
+    {
+     "start": 23109,
+     "end": 23116,
+     "quote": "Parties"
+    },
+    {
+     "start": 23528,
+     "end": 23535,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 580,
+    "end": 583,
+    "quote": "DOE"
+   },
+   "meaning": {
+    "start": 543,
+    "end": 577,
+    "quote": "United States Department of Energy"
+   },
+   "uses": [
+    {
+     "start": 580,
+     "end": 583,
+     "quote": "DOE"
+    },
+    {
+     "start": 1279,
+     "end": 1282,
+     "quote": "DOE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1007,
+    "end": 1018,
+    "quote": "MOX Project"
+   },
+   "meaning": {
+    "start": 959,
+    "end": 1000,
+    "quote": "the Mixed Oxide Fuel Fabrication Facility"
+   },
+   "uses": [
+    {
+     "start": 1007,
+     "end": 1018,
+     "quote": "MOX Project"
+    },
+    {
+     "start": 1505,
+     "end": 1516,
+     "quote": "MOX Project"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1427,
+    "end": 1430,
+    "quote": "MOX"
+   },
+   "meaning": {
+    "start": 1359,
+    "end": 1424,
+    "quote": "MOX Services, LLC, formerly known as CB&I AREVA MOX Services, LLC"
+   },
+   "uses": [
+    {
+     "start": 1359,
+     "end": 1362,
+     "quote": "MOX"
+    },
+    {
+     "start": 1407,
+     "end": 1410,
+     "quote": "MOX"
+    },
+    {
+     "start": 1427,
+     "end": 1430,
+     "quote": "MOX"
+    },
+    {
+     "start": 1474,
+     "end": 1477,
+     "quote": "MOX"
+    },
+    {
+     "start": 1690,
+     "end": 1693,
+     "quote": "MOX"
+    },
+    {
+     "start": 1960,
+     "end": 1963,
+     "quote": "MOX"
+    },
+    {
+     "start": 2090,
+     "end": 2093,
+     "quote": "MOX"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1523,
+    "end": 1540,
+    "quote": "Wise Subcontracts"
+   },
+   "meaning": {
+    "start": 1450,
+    "end": 1516,
+    "quote": "three subcontracts with MOX to perform services at the MOX Project"
+   },
+   "uses": [
+    {
+     "start": 1523,
+     "end": 1540,
+     "quote": "Wise Subcontracts"
+    },
+    {
+     "start": 2001,
+     "end": 2018,
+     "quote": "Wise Subcontracts"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1766,
+    "end": 1778,
+    "quote": "Civil Action"
+   },
+   "meaning": {
+    "start": 1594,
+    "end": 1759,
+    "quote": "an action in the United States District Court of South Carolina captioned United States v. CB&I MOX Services, LLC and Wise Services, Inc., C.A. No. 1:19-cv-00444-TLW"
+   },
+   "uses": [
+    {
+     "start": 1766,
+     "end": 1778,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 1879,
+     "end": 1891,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 2243,
+     "end": 2255,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 2380,
+     "end": 2392,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 16364,
+     "end": 16376,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 16772,
+     "end": 16784,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 22123,
+     "end": 22135,
+     "quote": "Civil Action"
+    },
+    {
+     "start": 22176,
+     "end": 22188,
+     "quote": "Civil Action"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2177,
+    "end": 2192,
+    "quote": "Covered Conduct"
+   },
+   "meaning": {
+    "start": 1906,
+    "end": 2170,
+    "quote": "Wise’s submission of false and fraudulent invoices to MOX for non-existent materials under the Wise Subcontracts and arising from allegations of improper kickbacks provided by Wise to MOX personnel, during the period from January 1, 2008, through December 31, 2015"
+   },
+   "uses": [
+    {
+     "start": 2177,
+     "end": 2192,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 7824,
+     "end": 7839,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 8708,
+     "end": 8723,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 9103,
+     "end": 9118,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 10327,
+     "end": 10342,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 11393,
+     "end": 11408,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 11622,
+     "end": 11637,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 12344,
+     "end": 12359,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 14797,
+     "end": 14812,
+     "quote": "Covered Conduct"
+    },
+    {
+     "start": 18075,
+     "end": 18090,
+     "quote": "Covered Conduct"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2797,
+    "end": 2814,
+    "quote": "Settlement Amount"
+   },
+   "meaning": {
+    "start": 2722,
+    "end": 2791,
+    "quote": "the sum of $302,500 (three hundred two thousand five hundred dollars)"
+   },
+   "uses": [
+    {
+     "start": 2797,
+     "end": 2814,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 4493,
+     "end": 4510,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 4549,
+     "end": 4566,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 7080,
+     "end": 7097,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 7429,
+     "end": 7446,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 10367,
+     "end": 10384,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 14667,
+     "end": 14684,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 14977,
+     "end": 14994,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 15896,
+     "end": 15913,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 18755,
+     "end": 18772,
+     "quote": "Settlement Amount"
+    },
+    {
+     "start": 19778,
+     "end": 19795,
+     "quote": "Settlement Amount"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3219,
+    "end": 3237,
+    "quote": "Payments Over Time"
+   },
+   "meaning": {
+    "start": 3040,
+    "end": 3212,
+    "quote": "the remaining $252,500 (two hundred fifty-two thousand five hundred dollars), plus interest at one percent (1%) per annum, pursuant to the payment schedule identified below"
+   },
+   "uses": [
+    {
+     "start": 3219,
+     "end": 3237,
+     "quote": "Payments Over Time"
+    },
+    {
+     "start": 3257,
+     "end": 3275,
+     "quote": "Payments Over Time"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 4638,
+    "end": 4657,
+    "quote": "Settlement Payments"
+   },
+   "meaning": {
+    "start": 4545,
+    "end": 4609,
+    "quote": "the Settlement Amount and interest received by the United States"
+   },
+   "uses": [
+    {
+     "start": 4638,
+     "end": 4657,
+     "quote": "Settlement Payments"
+    },
+    {
+     "start": 4682,
+     "end": 4701,
+     "quote": "Settlement Payments"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 4848,
+    "end": 4852,
+    "quote": "WCCI"
+   },
+   "meaning": {
+    "start": 4812,
+    "end": 4843,
+    "quote": "Wise Construction Company, Inc."
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 4848,
+     "end": 4852,
+     "quote": "WCCI"
+    },
+    {
+     "start": 5931,
+     "end": 5935,
+     "quote": "WCCI"
+    },
+    {
+     "start": 6668,
+     "end": 6672,
+     "quote": "WCCI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 4883,
+    "end": 4886,
+    "quote": "DFA"
+   },
+   "meaning": {
+    "start": 4862,
+    "end": 4879,
+    "quote": "D.F.A. Properties"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 4883,
+     "end": 4886,
+     "quote": "DFA"
+    },
+    {
+     "start": 5945,
+     "end": 5948,
+     "quote": "DFA"
+    },
+    {
+     "start": 6681,
+     "end": 6684,
+     "quote": "DFA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 4924,
+    "end": 4931,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 4804,
+    "end": 4888,
+    "quote": "Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”)"
+   },
+   "uses": [
+    {
+     "start": 4830,
+     "end": 4837,
+     "quote": "Company"
+    },
+    {
+     "start": 4924,
+     "end": 4931,
+     "quote": "Company"
+    },
+    {
+     "start": 5051,
+     "end": 5058,
+     "quote": "Company"
+    },
+    {
+     "start": 5192,
+     "end": 5199,
+     "quote": "Company"
+    },
+    {
+     "start": 5501,
+     "end": 5508,
+     "quote": "Company"
+    },
+    {
+     "start": 5667,
+     "end": 5674,
+     "quote": "Company"
+    },
+    {
+     "start": 5752,
+     "end": 5759,
+     "quote": "Company"
+    },
+    {
+     "start": 6130,
+     "end": 6137,
+     "quote": "Company"
+    },
+    {
+     "start": 6397,
+     "end": 6404,
+     "quote": "Company"
+    },
+    {
+     "start": 6820,
+     "end": 6827,
+     "quote": "Company"
+    },
+    {
+     "start": 6838,
+     "end": 6845,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 5164,
+    "end": 5184,
+    "quote": "Revenue\n\nContingency"
+   },
+   "meaning": {
+    "start": 5087,
+    "end": 5161,
+    "quote": "an amount equal to four percent (4%) of the amount in excess of $6,000,000"
+   },
+   "uses": [
+    {
+     "start": 5164,
+     "end": 5184,
+     "quote": "Revenue\n\nContingency"
+    },
+    {
+     "start": 5558,
+     "end": 5577,
+     "quote": "Revenue Contingency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 6210,
+    "end": 6227,
+    "quote": "Net sale proceeds"
+   },
+   "meaning": {
+    "start": 6242,
+    "end": 6342,
+    "quote": "gross sales proceeds less any federal, state, and local taxes or fees, and transaction closing costs"
+   },
+   "uses": [
+    {
+     "start": 6210,
+     "end": 6227,
+     "quote": "Net sale proceeds"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 9206,
+    "end": 9227,
+    "quote": "Financial Disclosures"
+   },
+   "meaning": {
+    "start": 9147,
+    "end": 9199,
+    "quote": "sworn financial disclosures and supporting documents"
+   },
+   "uses": [
+    {
+     "start": 9206,
+     "end": 9227,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 9326,
+     "end": 9347,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 9404,
+     "end": 9425,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 9868,
+     "end": 9889,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 10010,
+     "end": 10031,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 10147,
+     "end": 10168,
+     "quote": "Financial Disclosures"
+    },
+    {
+     "start": 14879,
+     "end": 14900,
+     "quote": "Financial Disclosures"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 13350,
+    "end": 13367,
+    "quote": "Unallowable Costs"
+   },
+   "meaning": {
+    "start": 12454,
+    "end": 13262,
+    "quote": "All costs (as defined in the Federal Acquisition Regulation, 48 C.F.R. § 31.205-47) incurred by or on behalf of Defendant, and its present or former officers, directors, employees, shareholders, and agents in connection with:\n\n(1) the matters covered by this Agreement and any related plea agreement;\n\n(2) the United States’ audit(s) civil and any criminal\n\ninvestigation(s) of the matters covered by this Agreement;\n\n(3) Defendant’s investigation, defense, and corrective actions undertaken in response to the United States’ audit(s) and civil [and any criminal] investigation(s) in connection with the matters covered by this Agreement (including\n\nattorneys’ fees);\n\n(4) the negotiation and performance of this Agreement; and\n\n(5) the payment Defendant makes to the United States pursuant to this Agreement"
+   },
+   "uses": [
+    {
+     "start": 12427,
+     "end": 12444,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13350,
+     "end": 13367,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13394,
+     "end": 13411,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13413,
+     "end": 13430,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13529,
+     "end": 13546,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13627,
+     "end": 13644,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 13839,
+     "end": 13856,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 14164,
+     "end": 14181,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 14512,
+     "end": 14529,
+     "quote": "Unallowable Costs"
+    },
+    {
+     "start": 14609,
+     "end": 14626,
+     "quote": "Unallowable Costs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 15130,
+    "end": 15137,
+    "quote": "Default"
+   },
+   "meaning": {
+    "start": 15085,
+    "end": 15127,
+    "quote": "Default of Defendant’s payment obligations"
+   },
+   "note": "Arises when the Defendant fails to pay under the schedule in Paragraph 1",
+   "uses": [
+    {
+     "start": 15085,
+     "end": 15092,
+     "quote": "Default"
+    },
+    {
+     "start": 15130,
+     "end": 15137,
+     "quote": "Default"
+    },
+    {
+     "start": 15192,
+     "end": 15199,
+     "quote": "Default"
+    },
+    {
+     "start": 15254,
+     "end": 15261,
+     "quote": "Default"
+    },
+    {
+     "start": 15341,
+     "end": 15348,
+     "quote": "Default"
+    },
+    {
+     "start": 15514,
+     "end": 15521,
+     "quote": "Default"
+    },
+    {
+     "start": 15669,
+     "end": 15676,
+     "quote": "Default"
+    },
+    {
+     "start": 15742,
+     "end": 15749,
+     "quote": "Default"
+    },
+    {
+     "start": 16106,
+     "end": 16113,
+     "quote": "Default"
+    },
+    {
+     "start": 16972,
+     "end": 16979,
+     "quote": "Default"
+    },
+    {
+     "start": 17229,
+     "end": 17236,
+     "quote": "Default"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d23",
+   "term": {
+    "start": 15841,
+    "end": 15856,
+    "quote": "Uncured Default"
+   },
+   "meaning": {
+    "start": 15641,
+    "end": 15838,
+    "quote": "Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default and in the absence of an agreement with the United States to a modified payment schedule"
+   },
+   "uses": [
+    {
+     "start": 15841,
+     "end": 15856,
+     "quote": "Uncured Default"
+    },
+    {
+     "start": 16199,
+     "end": 16214,
+     "quote": "Uncured Default"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d24",
+   "term": {
+    "start": 23747,
+    "end": 23779,
+    "quote": "Effective Date of this Agreement"
+   },
+   "meaning": {
+    "start": 23685,
+    "end": 23745,
+    "quote": "the date of signature of the last signatory to the Agreement"
+   },
+   "uses": [
+    {
+     "start": 2848,
+     "end": 2880,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 4770,
+     "end": 4802,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 5889,
+     "end": 5921,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 6628,
+     "end": 6660,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 9472,
+     "end": 9504,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 9544,
+     "end": 9576,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 9671,
+     "end": 9703,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 13710,
+     "end": 13742,
+     "quote": "Effective Date of this Agreement"
+    },
+    {
+     "start": 23747,
+     "end": 23779,
+     "quote": "Effective Date of this Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4731,
+    "end": 5045,
+    "quote": "If, within the five (5) years from the Effective Date of this Agreement, Wise’s, Wise Construction Company, Inc.’s (“WCCI”) and/or D.F.A. Properties’ (“DFA”) (collectively referred to as the\n\n“Company”) consolidated revenues as shown on its independent\n\naccountant’s review report exceed $6,000,000 in any one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5850,
+    "end": 6119,
+    "quote": "If, within the five (5) years from the Effective Date of this Agreement, Wise’s, WCCI’s and/or DFA’s assets, including without limitation equipment or real estate, including vacant lots and other land, are sold, liquidated, or transferred into a non-\n\naffiliated entity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 6488,
+    "end": 6583,
+    "quote": "shall not apply where the gross sale proceeds of a particular transaction are less than $10,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6589,
+    "end": 6827,
+    "quote": "If, within the five (5) years from the Effective Date of this Agreement, Wise, WCCI, and/or DFA sells (or has sold during the preceding fiscal year end) assets that constitute fifty percent (50%) or more of the total assets of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 9506,
+    "end": 9889,
+    "quote": "If within the five (5) years from the Effective Date of this Agreement the United States learns of asset(s) in which Defendant had an interest of any kind as of the Effective Date of this Agreement (including, but not limited to, promises by insurers or other third parties to satisfy Defendant’s obligations under this Agreement) that were not disclosed in the Financial Disclosures"
+   },
+   "note": "Either this or the false statement condition",
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 9894,
+    "end": 10031,
+    "quote": "if the United States learns of any false statement or misrepresentation by Defendant on, or in connection with, the Financial Disclosures"
+   },
+   "note": "Either this or the undisclosed asset condition",
+   "found_by": "a"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 10037,
+    "end": 10212,
+    "quote": "if such nondisclosure, false statement, or misrepresentation changes the estimated net worth set forth in the Financial Disclosures by $50,000 (fifty thousand dollars) or more"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 10914,
+    "end": 11001,
+    "quote": "In the event that the United States, pursuant to this paragraph rescinds this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 11410,
+    "end": 11477,
+    "quote": "except to the extent these defenses were available on June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 14932,
+    "end": 15061,
+    "quote": "In the event that Defendant fails to pay the Settlement Amount as provided in the payment schedule set forth in Paragraph 1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 15638,
+    "end": 15749,
+    "quote": "If Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 15754,
+    "end": 15838,
+    "quote": "in the absence of an agreement with the United States to a modified payment schedule"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on kind: joined by \"and\" to \"If Defendant fails to cure\": a second cumulative condition / \"in the absence of\" works like \"without\": an exception Should be: condition"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 16183,
+    "end": 16214,
+    "quote": "In the event of Uncured Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 17216,
+    "end": 17236,
+    "quote": "by reason of Default"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 17296,
+    "end": 17354,
+    "quote": "In the event the United States pursues a collection action"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 17614,
+    "end": 17707,
+    "quote": "In the event that the United States opts to rescind this Agreement pursuant to this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 18092,
+    "end": 18159,
+    "quote": "except to the extent these defenses were available on June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 18361,
+    "end": 18421,
+    "quote": "except on the grounds of actual payment to the United States"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 19574,
+    "end": 19759,
+    "quote": "If Defendant’s obligations under this Agreement are avoided for any reason (including but not limited to, through the exercise of a trustee’s avoidance powers under the Bankruptcy Code)"
+   },
+   "note": "Any of these",
+   "found_by": "a"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 19763,
+    "end": 20231,
+    "quote": "if, before the Settlement Amount is paid in full, Defendant or a third party commences a case, proceeding, or other action under any law relating to bankruptcy, insolvency, reorganization, or relief of debtors seeking any order for relief of Defendant’s debts, or to adjudicate Defendant as bankrupt or insolvent; or seeking appointment of a receiver, trustee, custodian, or other similar official for Defendant or for all or any substantial part of Defendant’s assets"
+   },
+   "note": "Any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 20690,
+    "end": 20855,
+    "quote": "provided, however, that such payments are not otherwise avoided and recovered from the United States by a receiver, trustee, creditor, custodian, or similar official"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 21785,
+    "end": 21851,
+    "quote": "except to the extent such defenses were available on June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 21999,
+    "end": 22073,
+    "quote": "Upon receipt of the initial $50,000 payment described in Paragraph 1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 23076,
+    "end": 23116,
+    "quote": "except by written consent of the Parties"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2019-02-14",
+   "role": "other",
+   "at": {
+    "start": 1551,
+    "end": 1568,
+    "quote": "February 14, 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2008-01-01",
+   "role": "period",
+   "at": {
+    "start": 2128,
+    "end": 2143,
+    "quote": "January 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2015-12-31",
+   "role": "period",
+   "at": {
+    "start": 2153,
+    "end": 2170,
+    "quote": "December 31, 2015"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2824,
+    "end": 2840,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3005,
+    "end": 3019,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2023-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 3467,
+    "end": 3475,
+    "quote": "March 31"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2023-06-30",
+   "role": "deadline",
+   "at": {
+    "start": 3477,
+    "end": 3484,
+    "quote": "June 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2023-09-30",
+   "role": "deadline",
+   "at": {
+    "start": 3486,
+    "end": 3498,
+    "quote": "September 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2023-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 3504,
+    "end": 3521,
+    "quote": "December 31, 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2024-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 3715,
+    "end": 3723,
+    "quote": "March 31"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2024-06-30",
+   "role": "deadline",
+   "at": {
+    "start": 3725,
+    "end": 3732,
+    "quote": "June 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2024-09-30",
+   "role": "deadline",
+   "at": {
+    "start": 3734,
+    "end": 3746,
+    "quote": "September 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2024-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 3752,
+    "end": 3769,
+    "quote": "December 31, 2024"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2025-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 3962,
+    "end": 3970,
+    "quote": "March 31"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2025-06-30",
+   "role": "deadline",
+   "at": {
+    "start": 3972,
+    "end": 3979,
+    "quote": "June 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2025-09-30",
+   "role": "deadline",
+   "at": {
+    "start": 3981,
+    "end": 3993,
+    "quote": "September 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2025-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 3999,
+    "end": 4016,
+    "quote": "December 31, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2026-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 4180,
+    "end": 4188,
+    "quote": "March 31"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2026-06-30",
+   "role": "deadline",
+   "at": {
+    "start": 4190,
+    "end": 4197,
+    "quote": "June 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2026-09-30",
+   "role": "deadline",
+   "at": {
+    "start": 4199,
+    "end": 4211,
+    "quote": "September 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "2026-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 4217,
+    "end": 4234,
+    "quote": "December 31, 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "value": "2027-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 4397,
+    "end": 4405,
+    "quote": "March 31"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "value": "2027-06-30",
+   "role": "deadline",
+   "at": {
+    "start": 4407,
+    "end": 4414,
+    "quote": "June 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "value": "2027-09-30",
+   "role": "deadline",
+   "at": {
+    "start": 4416,
+    "end": 4428,
+    "quote": "September 30"
+   },
+   "note": "The year is printed once, at the end of the list",
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "value": "2027-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 4434,
+    "end": 4451,
+    "quote": "December 31, 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 4746,
+    "end": 4760,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5037,
+    "end": 5045,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t28",
+   "kind": "duration",
+   "value": "150",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5462,
+    "end": 5490,
+    "quote": "one hundred fifty (150) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5630,
+    "end": 5659,
+    "quote": "one hundred eighty (180) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5865,
+    "end": 5879,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t31",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6604,
+    "end": 6618,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t32",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7031,
+    "end": 7048,
+    "quote": "fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t33",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 9520,
+    "end": 9534,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "value": "120",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11255,
+    "end": 11293,
+    "quote": "one hundred twenty (120) calendar days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t35",
+   "kind": "date",
+   "value": "2016-06-22",
+   "role": "other",
+   "at": {
+    "start": 11464,
+    "end": 11477,
+    "quote": "June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t46",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13686,
+    "end": 13702,
+    "quote": "ninety (90) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t36",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 15269,
+    "end": 15298,
+    "quote": "twenty-one (21) calendar days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t37",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 15684,
+    "end": 15714,
+    "quote": "twenty-one\n\n(21) calendar days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t38",
+   "kind": "duration",
+   "value": "120",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 17958,
+    "end": 17987,
+    "quote": "one hundred twenty (120) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t39",
+   "kind": "date",
+   "value": "2016-06-22",
+   "role": "other",
+   "at": {
+    "start": 18146,
+    "end": 18159,
+    "quote": "June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t40",
+   "kind": "duration",
+   "value": "120",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 21652,
+    "end": 21681,
+    "quote": "one hundred twenty (120) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t41",
+   "kind": "date",
+   "value": "2016-06-22",
+   "role": "other",
+   "at": {
+    "start": 21838,
+    "end": 21851,
+    "quote": "June 22, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t42",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 23928,
+    "end": 23939,
+    "quote": "ll l,,l10>\\"
+   },
+   "note": "Handwritten date, unreadable in the scan",
+   "found_by": "a"
+  },
+  {
+   "id": "t43",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 24070,
+    "end": 24080,
+    "quote": "ir lt!zrzz"
+   },
+   "note": "Handwritten date, unreadable in the scan",
+   "found_by": "a"
+  },
+  {
+   "id": "t44",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 24221,
+    "end": 24226,
+    "quote": "DATED"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t45",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 24262,
+    "end": 24267,
+    "quote": "DATED"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 2844,
+    "end": 2880,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 2817,
+    "end": 2880,
+    "quote": "Within thirty (30) days of the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 2988,
+    "end": 3019,
+    "quote": "Over a period of five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "times": [
+    "t6",
+    "t7",
+    "t8",
+    "t9"
+   ],
+   "at": {
+    "start": 3454,
+    "end": 3521,
+    "quote": "on or before March 31, June 30, September 30, and December 31, 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t10",
+    "t11",
+    "t12",
+    "t13"
+   ],
+   "at": {
+    "start": 3702,
+    "end": 3769,
+    "quote": "on or before March 31, June 30, September 30, and December 31, 2024"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "times": [
+    "t14",
+    "t15",
+    "t16",
+    "t17"
+   ],
+   "at": {
+    "start": 3949,
+    "end": 4016,
+    "quote": "on or before March 31, June 30, September 30, and December 31, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "times": [
+    "t18",
+    "t19",
+    "t20",
+    "t21"
+   ],
+   "at": {
+    "start": 4167,
+    "end": 4234,
+    "quote": "on or before March 31, June 30, September 30, and December 31, 2026"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "times": [
+    "t22",
+    "t23",
+    "t24",
+    "t25"
+   ],
+   "at": {
+    "start": 4384,
+    "end": 4451,
+    "quote": "on or before March 31, June 30, September 30, and December 31, 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t26"
+   ],
+   "anchor": {
+    "start": 4766,
+    "end": 4802,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 4735,
+    "end": 4802,
+    "quote": "within the five (5) years from the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t28"
+   ],
+   "anchor": {
+    "start": 5497,
+    "end": 5526,
+    "quote": "the Company's fiscal year end"
+   },
+   "at": {
+    "start": 5455,
+    "end": 5526,
+    "quote": "within one hundred fifty (150) days after the Company's fiscal year end"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t29"
+   ],
+   "anchor": {
+    "start": 5663,
+    "end": 5692,
+    "quote": "the Company’s fiscal year end"
+   },
+   "at": {
+    "start": 5623,
+    "end": 5692,
+    "quote": "within one hundred eighty (180) days of the Company’s fiscal year end"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t30"
+   ],
+   "anchor": {
+    "start": 5885,
+    "end": 5921,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 5854,
+    "end": 5921,
+    "quote": "within the five (5) years from the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t31"
+   ],
+   "anchor": {
+    "start": 6624,
+    "end": 6660,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 6593,
+    "end": 6660,
+    "quote": "within the five (5) years from the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t32"
+   ],
+   "anchor": {
+    "start": 7055,
+    "end": 7070,
+    "quote": "the transaction"
+   },
+   "at": {
+    "start": 7024,
+    "end": 7070,
+    "quote": "within fifteen (15) days after the transaction"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t33"
+   ],
+   "anchor": {
+    "start": 9540,
+    "end": 9576,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 9509,
+    "end": 9576,
+    "quote": "within the five (5) years from the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 10651,
+    "end": 10662,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t34"
+   ],
+   "anchor": {
+    "start": 11297,
+    "end": 11369,
+    "quote": "written notification to Defendant that this Agreement has been rescinded"
+   },
+   "at": {
+    "start": 11248,
+    "end": 11369,
+    "quote": "within one hundred twenty (120) calendar days of written notification to Defendant that this Agreement has been rescinded"
+   },
+   "note": "Limits the claims by when the United States files them",
+   "found_by": "a"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t46"
+   ],
+   "anchor": {
+    "start": 13706,
+    "end": 13742,
+    "quote": "the Effective Date of this Agreement"
+   },
+   "at": {
+    "start": 13679,
+    "end": 13742,
+    "quote": "Within ninety (90) days of the Effective Date of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t36"
+   ],
+   "anchor": {
+    "start": 15316,
+    "end": 15348,
+    "quote": "receipt of the Notice of Default"
+   },
+   "at": {
+    "start": 15262,
+    "end": 15348,
+    "quote": "within twenty-one (21) calendar days from the date of receipt of the Notice of Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t37"
+   ],
+   "anchor": {
+    "start": 15718,
+    "end": 15749,
+    "quote": "receiving the Notice of Default"
+   },
+   "at": {
+    "start": 15677,
+    "end": 15749,
+    "quote": "within twenty-one\n\n(21) calendar days of receiving the Notice of Default"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": {
+    "start": 15927,
+    "end": 15938,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": {
+    "start": 17373,
+    "end": 17384,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "times": [
+    "t38"
+   ],
+   "anchor": {
+    "start": 17991,
+    "end": 18050,
+    "quote": "written notification that this Agreement has been rescinded"
+   },
+   "at": {
+    "start": 17951,
+    "end": 18050,
+    "quote": "within one hundred twenty (120) days of written notification that this Agreement has been rescinded"
+   },
+   "note": "Limits the claims by when the United States files them",
+   "found_by": "a"
+  },
+  {
+   "id": "l23",
+   "relation": "after",
+   "anchor": {
+    "start": 18719,
+    "end": 18772,
+    "quote": "payment to the United States of the Settlement Amount"
+   },
+   "at": {
+    "start": 18709,
+    "end": 18772,
+    "quote": "following payment to the United States of the Settlement Amount"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "times": [
+    "t40"
+   ],
+   "anchor": {
+    "start": 21685,
+    "end": 21783,
+    "quote": "written notification to Defendant that the releases have been rescinded pursuant to this paragraph"
+   },
+   "at": {
+    "start": 21645,
+    "end": 21783,
+    "quote": "within one hundred twenty (120) days of written notification to Defendant that the releases have been rescinded pursuant to this paragraph"
+   },
+   "note": "Limits the claims by when the United States brings them",
+   "found_by": "a"
+  },
+  {
+   "id": "l25",
+   "relation": "within",
+   "at": {
+    "start": 22093,
+    "end": 22101,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "302500",
+   "currency": "USD",
+   "role": "settlement",
+   "at": {
+    "start": 2733,
+    "end": 2791,
+    "quote": "$302,500 (three hundred two thousand five hundred dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "50000",
+   "currency": "USD",
+   "role": "initial payment",
+   "at": {
+    "start": 2950,
+    "end": 2982,
+    "quote": "$50,000 (fifty thousand dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "252500",
+   "currency": "USD",
+   "role": "remaining payment",
+   "at": {
+    "start": 3054,
+    "end": 3116,
+    "quote": "$252,500 (two hundred fifty-two thousand five hundred dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "value": "1",
+   "per": "year",
+   "base": {
+    "start": 3040,
+    "end": 3116,
+    "quote": "the remaining $252,500 (two hundred fifty-two thousand five hundred dollars)"
+   },
+   "role": "interest",
+   "at": {
+    "start": 3135,
+    "end": 3161,
+    "quote": "one percent (1%) per annum"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "80833",
+   "currency": "USD",
+   "role": "instalment",
+   "at": {
+    "start": 3338,
+    "end": 3398,
+    "quote": "$80,833 (eighty thousand eight hundred thirty-three dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "80833",
+   "currency": "USD",
+   "role": "instalment",
+   "at": {
+    "start": 3586,
+    "end": 3646,
+    "quote": "$80,833 (eighty thousand eight hundred thirty-three dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "80833",
+   "currency": "USD",
+   "role": "instalment",
+   "at": {
+    "start": 3833,
+    "end": 3893,
+    "quote": "$80,833 (eighty thousand eight hundred thirty-three dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "instalment",
+   "at": {
+    "start": 4081,
+    "end": 4111,
+    "quote": "$5,000 (five thousand dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "instalment",
+   "at": {
+    "start": 4298,
+    "end": 4328,
+    "quote": "$5,000 (five thousand dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "6000000",
+   "currency": "USD",
+   "role": "revenue threshold",
+   "at": {
+    "start": 5019,
+    "end": 5029,
+    "quote": "$6,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "4",
+   "base": {
+    "start": 5127,
+    "end": 5161,
+    "quote": "the amount in excess of $6,000,000"
+   },
+   "role": "revenue share",
+   "at": {
+    "start": 5106,
+    "end": 5123,
+    "quote": "four percent (4%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "6000000",
+   "currency": "USD",
+   "role": "revenue threshold",
+   "at": {
+    "start": 5151,
+    "end": 5161,
+    "quote": "$6,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "7000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5736,
+    "end": 5746,
+    "quote": "$7,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "value": "40000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5771,
+    "end": 5778,
+    "quote": "$40,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "7000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5796,
+    "end": 5806,
+    "quote": "$7,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "6000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5807,
+    "end": 5817,
+    "quote": "$6,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "1000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5818,
+    "end": 5828,
+    "quote": "$1,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "value": "4",
+   "base": {
+    "start": 5818,
+    "end": 5828,
+    "quote": "$1,000,000"
+   },
+   "role": "example",
+   "at": {
+    "start": 5831,
+    "end": 5833,
+    "quote": "4%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "40000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 5835,
+    "end": 5842,
+    "quote": "$40,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "value": "10",
+   "base": {
+    "start": 6187,
+    "end": 6208,
+    "quote": "the net sale proceeds"
+   },
+   "role": "sale proceeds share",
+   "at": {
+    "start": 6166,
+    "end": 6183,
+    "quote": "ten percent (10%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "3000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 6381,
+    "end": 6391,
+    "quote": "$3,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "300000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 6416,
+    "end": 6424,
+    "quote": "$300,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "value": "3000000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 6442,
+    "end": 6452,
+    "quote": "$3,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "value": "10",
+   "base": {
+    "start": 6442,
+    "end": 6452,
+    "quote": "$3,000,000"
+   },
+   "role": "example",
+   "at": {
+    "start": 6455,
+    "end": 6458,
+    "quote": "10%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "300000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 6461,
+    "end": 6469,
+    "quote": "$300,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "value": "10000",
+   "currency": "USD",
+   "role": "sale threshold",
+   "at": {
+    "start": 6576,
+    "end": 6583,
+    "quote": "$10,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a27",
+   "kind": "percent",
+   "value": "50",
+   "base": {
+    "start": 6796,
+    "end": 6827,
+    "quote": "the total assets of the Company"
+   },
+   "role": "minimum assets sold",
+   "at": {
+    "start": 6765,
+    "end": 6784,
+    "quote": "fifty percent (50%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a28",
+   "kind": "percent",
+   "value": "10",
+   "base": {
+    "start": 6895,
+    "end": 6916,
+    "quote": "the net sale proceeds"
+   },
+   "role": "sale proceeds share",
+   "at": {
+    "start": 6874,
+    "end": 6891,
+    "quote": "ten percent (10%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "value": "50000",
+   "currency": "USD",
+   "role": "net worth threshold",
+   "at": {
+    "start": 10172,
+    "end": 10204,
+    "quote": "$50,000 (fifty thousand dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a30",
+   "kind": "percent",
+   "value": "100",
+   "base": {
+    "start": 10453,
+    "end": 10511,
+    "quote": "the net value of Defendant’s previously undisclosed assets"
+   },
+   "role": "undisclosed assets",
+   "at": {
+    "start": 10423,
+    "end": 10449,
+    "quote": "one hundred percent (100%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a31",
+   "kind": "percent",
+   "value": "10",
+   "base": {
+    "start": 10737,
+    "end": 10782,
+    "quote": "the amount collected in the collection action"
+   },
+   "role": "surcharge",
+   "at": {
+    "start": 10706,
+    "end": 10723,
+    "quote": "ten percent (10%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a32",
+   "kind": "rate",
+   "value": "12",
+   "per": "year",
+   "base": {
+    "start": 16118,
+    "end": 16177,
+    "quote": "the remaining unpaid total (principal and interest balance)"
+   },
+   "role": "default interest",
+   "at": {
+    "start": 16040,
+    "end": 16070,
+    "quote": "twelve percent (12%) per annum"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a33",
+   "kind": "percent",
+   "value": "10",
+   "base": {
+    "start": 17462,
+    "end": 17482,
+    "quote": "the amount collected"
+   },
+   "role": "surcharge",
+   "at": {
+    "start": 17431,
+    "end": 17448,
+    "quote": "ten percent (10%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "value": "11047135.49",
+   "currency": "USD",
+   "role": "claim",
+   "at": {
+    "start": 20604,
+    "end": 20618,
+    "quote": "$11,047,135.49"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "value": "50000",
+   "currency": "USD",
+   "role": "initial payment",
+   "at": {
+    "start": 22027,
+    "end": 22034,
+    "quote": "$50,000"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2690,
+    "end": 2699,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2700,
+    "end": 2791,
+    "quote": "pay the United States the sum of $302,500 (three hundred two thousand five hundred dollars)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2892,
+    "end": 2896,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2897,
+    "end": 2982,
+    "quote": "make a payment to the United States in the amount of $50,000 (fifty thousand dollars)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3031,
+    "end": 3035,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3036,
+    "end": 3212,
+    "quote": "pay the remaining $252,500 (two hundred fifty-two thousand five hundred dollars), plus interest at one percent (1%) per annum, pursuant to the payment schedule identified below"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3403,
+    "end": 3408,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3409,
+    "end": 3453,
+    "quote": "be paid in four equal quarterly installments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3651,
+    "end": 3656,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3657,
+    "end": 3701,
+    "quote": "be paid in four equal quarterly installments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3898,
+    "end": 3903,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3904,
+    "end": 3948,
+    "quote": "be paid in four equal quarterly installments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4116,
+    "end": 4121,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4122,
+    "end": 4166,
+    "quote": "be paid in four equal quarterly installments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4333,
+    "end": 4338,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4339,
+    "end": 4383,
+    "quote": "be paid in four equal quarterly installments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4466,
+    "end": 4471,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4472,
+    "end": 4510,
+    "quote": "accrue on the unpaid Settlement Amount"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "note": "Interest is payable by the Defendant",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5059,
+    "end": 5064,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5065,
+    "end": 5161,
+    "quote": "pay the United States an amount equal to four percent (4%) of the amount in excess of $6,000,000"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l8",
+    "l9"
+   ],
+   "amounts": [
+    "a11",
+    "a10",
+    "a12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5200,
+    "end": 5204,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5205,
+    "end": 5454,
+    "quote": "submit to the Financial\n\nLitigation Unit of the United States Attorney’s Office for the District of South Carolina its independent accountant’s review report, federal tax returns, and any other supporting documentation requested by the United States"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "Sent to the Financial Litigation Unit of the United States Attorney's Office, treated as part of the United States",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 6138,
+    "end": 6143,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6144,
+    "end": 6208,
+    "quote": "pay the United States ten percent (10%) of the net sale proceeds"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a20",
+    "a26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6846,
+    "end": 6851,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6852,
+    "end": 6916,
+    "quote": "pay the United States ten percent (10%) of the net sale proceeds"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a28",
+    "a27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 6975,
+    "end": 6979,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6980,
+    "end": 7023,
+    "quote": "become due and payable to the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "amounts": [
+    "a27"
+   ],
+   "note": "What falls due is all payments remaining under the Settlement Agreement, which the Defendant owes",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: remaining Settlement Agreement payments are owed by Defendant, [15]-[16], not the wider \"Company\" / Sentence's Company means Wise, WCCI and/or DFA, who owe remaining payments Should be: Wise Services, Inc."
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 7098,
+    "end": 7101,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7102,
+    "end": 7161,
+    "quote": "be prepaid, in whole or in part, without penalty or premium"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 10232,
+    "end": 10235,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10255,
+    "end": 10342,
+    "quote": "rescind this Agreement and reinstate its suit or file suit based on the Covered Conduct"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6",
+    "x7"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [
+    "a29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 10232,
+    "end": 10235,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10350,
+    "end": 10511,
+    "quote": "collect the full Settlement Amount in accordance with the Agreement plus one hundred percent (100%) of the net value of Defendant’s previously undisclosed assets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6",
+    "x7"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [
+    "a1",
+    "a30",
+    "a29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10523,
+    "end": 10536,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 10537,
+    "end": 10625,
+    "quote": "contest any collection action undertaken by the United States pursuant to this provision"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 10646,
+    "end": 10650,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10663,
+    "end": 10912,
+    "quote": "pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected in the collection action, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "amounts": [
+    "a31"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11024,
+    "end": 11037,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 11038,
+    "end": 11408,
+    "quote": "plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any civil or administrative claims that\n\n(a) are filed by the United States within one hundred twenty (120) calendar days of written notification to Defendant that this Agreement has been rescinded, and (b) relate to the Covered Conduct"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11504,
+    "end": 11513,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11514,
+    "end": 11945,
+    "quote": "assert any defenses Defendant may have to any criminal prosecution or administrative action relating to the Covered Conduct that may be based in whole or in part on a contention that, under the Double Jeopardy Clause in the Fifth Amendment of the Constitution, or under the Excessive Fines Clause in the Eighth Amendment of the Constitution, this Agreement bars a remedy sought in such criminal prosecution or administrative action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 13431,
+    "end": 13435,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13436,
+    "end": 13491,
+    "quote": "be separately determined and accounted for by Defendant"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13507,
+    "end": 13516,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13517,
+    "end": 13608,
+    "quote": "charge such Unallowable Costs directly or indirectly to any contract with the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 13754,
+    "end": 13759,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13760,
+    "end": 13972,
+    "quote": "identify and repay by adjustment to future claims for payment or otherwise any Unallowable Costs included in payments previously sought by Defendant or any of its subsidiaries or affiliates from the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "note": "Identifying and repaying are read as one act with one object",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 14029,
+    "end": 14049,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 14050,
+    "end": 14226,
+    "quote": "recoup from Defendant any overpayment plus applicable interest and penalties as a result of the inclusion of such Unallowable Costs on previously-submitted requests for payment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 14313,
+    "end": 14335,
+    "quote": "reserves its rights to"
+   },
+   "action": {
+    "start": 14336,
+    "end": 14395,
+    "quote": "audit, examine, or re-examine Defendant’s books and records"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 14313,
+    "end": 14335,
+    "quote": "reserves its rights to"
+   },
+   "action": {
+    "start": 14403,
+    "end": 14657,
+    "quote": "disagree with any calculations submitted by Defendant or any of its subsidiaries or affiliates regarding any Unallowable Costs included in payments previously sought by Defendant, or the effect of any such Unallowable Costs on the amount of such payments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 15159,
+    "end": 15163,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15164,
+    "end": 15199,
+    "quote": "provide a written Notice of Default"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 15215,
+    "end": 15243,
+    "quote": "shall have an opportunity to"
+   },
+   "action": {
+    "start": 15244,
+    "end": 15502,
+    "quote": "cure such Default within twenty-one (21) calendar days from the date of receipt of the Notice of Default by making the payment due under the payment schedule and paying any additional interest accruing under the Settlement Agreement up to the date of payment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 15522,
+    "end": 15526,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15527,
+    "end": 15636,
+    "quote": "be delivered to Defendant, or to such other representative as Defendant shall designate in advance in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 15914,
+    "end": 15919,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15920,
+    "end": 15954,
+    "quote": "become immediately due and payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ],
+   "deadlines": [
+    "l19",
+    "l20"
+   ],
+   "note": "What falls due is the remaining unpaid balance of the Settlement Amount",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 16001,
+    "end": 16006,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16007,
+    "end": 16177,
+    "quote": "thereafter accrue at the rate of twelve percent (12%) per annum, compounded daily from the date of Default, on the remaining unpaid total (principal and interest balance)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [
+    "a32"
+   ],
+   "note": "Default interest payable by the Defendant",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 16281,
+    "end": 16284,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16289,
+    "end": 16685,
+    "quote": "retain any payments previously made, rescind this Agreement and pursue the Civil Action or bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above, with any recovery reduced by the amount of any payments previously made by Defendant to the United States under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 16281,
+    "end": 16284,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16692,
+    "end": 16784,
+    "quote": "take any action to enforce this Agreement in a new action or by reinstating the Civil Action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 16281,
+    "end": 16284,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16792,
+    "end": 16995,
+    "quote": "offset the remaining unpaid balance from any amounts due and owing to Defendant and/or affiliated companies by any department, agency, or agent of the United States at the time of Default or subsequently"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 16281,
+    "end": 16284,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17009,
+    "end": 17130,
+    "quote": "exercise any other right granted by law, or under the terms of this Agreement, or recognizable at common law or in equity"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 17150,
+    "end": 17170,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 17171,
+    "end": 17294,
+    "quote": "any other rights granted by law or in equity by reason of Default, including referral of this matter for private collection"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 17366,
+    "end": 17387,
+    "quote": "agrees immediately to"
+   },
+   "action": {
+    "start": 17388,
+    "end": 17612,
+    "quote": "pay the United States the greater of (i) a ten percent (10%) surcharge of the amount collected, as allowed by 28 U.S.C. § 3011(a), or (ii) the United States’ reasonable attorneys’ fees and expenses incurred in such an action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [
+    "a33"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17730,
+    "end": 17743,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 17744,
+    "end": 18090,
+    "quote": "plead, argue, or otherwise raise any defenses of statute of limitations, laches, estoppel or similar theories, to any civil or administrative claims that are (i) filed by the United States against Defendant within one hundred twenty (120) days of written notification that this Agreement has been rescinded, and (ii) relate to the Covered Conduct"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18172,
+    "end": 18185,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 18186,
+    "end": 18359,
+    "quote": "contest any offset, recoupment, and/or collection action undertaken by the United States pursuant to this paragraph, either administratively or in any state or federal court"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 18688,
+    "end": 18693,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18694,
+    "end": 18708,
+    "quote": "remain solvent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "note": "A promise about the future inside a warranty",
+   "found_by": "a"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 20256,
+    "end": 20259,
+    "quote": "may"
+   },
+   "action": {
+    "start": 20260,
+    "end": 20480,
+    "quote": "rescind the releases in this Agreement and bring any civil and/or administrative claim, action, or proceeding against Defendant for the claims that would otherwise be covered by the releases provided in Paragraph 2 above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "action": {
+    "start": 20506,
+    "end": 20688,
+    "quote": "has an undisputed, noncontingent, and liquidated allowed claim against Defendant in the amount of $11,047,135.49, less any payments received pursuant to Paragraph 1 of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20",
+    "x21"
+   ],
+   "amounts": [
+    "a34"
+   ],
+   "note": "States an entitlement without a trigger word",
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 21155,
+    "end": 21164,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 21165,
+    "end": 21276,
+    "quote": "argue or otherwise contend that the United States' claim, action, or proceeding is subject to an automatic stay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 21410,
+    "end": 21419,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 21420,
+    "end": 21783,
+    "quote": "plead, argue, or otherwise raise any defenses under the theories of statute of limitations, laches, estoppel, or similar theories, to any such civil or administrative claim, action, or proceeding brought by the United States within one hundred twenty (120) days of written notification to Defendant that the releases have been rescinded pursuant to this paragraph"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 22087,
+    "end": 22092,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22102,
+    "end": 22214,
+    "quote": "sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l25"
+   ],
+   "amounts": [
+    "a35"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on amounts: $50,000 only identifies the triggering payment; signing and filing involves no sum / \"initial $50,000 payment\" receipt triggers the filing duty Should be: (none)"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 22232,
+    "end": 22237,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22238,
+    "end": 22373,
+    "quote": "bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": {
+    "start": 22606,
+    "end": 22735,
+    "quote": "exclusive venue for any dispute relating to this Agreement is the United States District Court for the District of South Carolina"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": {
+    "start": 23057,
+    "end": 23064,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 23065,
+    "end": 23075,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c1.B"
+   ],
+   "at": {
+    "start": 3179,
+    "end": 3212,
+    "quote": "payment schedule identified below"
+   },
+   "note": "Names the Schedule of Payments Over Time without its number",
+   "found_by": "b"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.D.2"
+   ],
+   "at": {
+    "start": 6473,
+    "end": 6487,
+    "quote": "This paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "subject_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 7196,
+    "end": 7207,
+    "quote": "Paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 7258,
+    "end": 7269,
+    "quote": "Paragraph 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 7305,
+    "end": 7316,
+    "quote": "Paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 7343,
+    "end": 7354,
+    "quote": "Paragraph 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 7472,
+    "end": 7483,
+    "quote": "Paragraph 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 8144,
+    "end": 8155,
+    "quote": "Paragraph 2"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 10611,
+    "end": 10625,
+    "quote": "this provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 10963,
+    "end": 10977,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 14915,
+    "end": 14926,
+    "quote": "Paragraph 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 15044,
+    "end": 15055,
+    "quote": "Paragraph 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 16540,
+    "end": 16551,
+    "quote": "Paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c8.b"
+   ],
+   "at": {
+    "start": 17693,
+    "end": 17707,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c8.b"
+   ],
+   "at": {
+    "start": 18287,
+    "end": 18301,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 20463,
+    "end": 20474,
+    "quote": "Paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 20659,
+    "end": 20670,
+    "quote": "Paragraph 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c9.e"
+   ],
+   "at": {
+    "start": 20979,
+    "end": 20992,
+    "quote": "Paragraph 9.e"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c9.f"
+   ],
+   "at": {
+    "start": 21769,
+    "end": 21783,
+    "quote": "this paragraph"
+   },
+   "note": "The right to rescind the releases is in 9.e",
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 22056,
+    "end": 22067,
+    "quote": "Paragraph 1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n28",
+   "at": {
+    "start": 14950,
+    "end": 15061,
+    "quote": "Defendant fails to pay the Settlement Amount as provided in the payment schedule set forth in Paragraph 1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n31",
+   "at": {
+    "start": 15641,
+    "end": 15749,
+    "quote": "Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n32",
+   "at": {
+    "start": 15641,
+    "end": 15749,
+    "quote": "Defendant fails to cure the Default within twenty-one\n\n(21) calendar days of receiving the Notice of Default"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n33",
+   "at": {
+    "start": 16199,
+    "end": 16214,
+    "quote": "Uncured Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n34",
+   "at": {
+    "start": 16199,
+    "end": 16214,
+    "quote": "Uncured Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n35",
+   "at": {
+    "start": 16199,
+    "end": 16214,
+    "quote": "Uncured Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n36",
+   "at": {
+    "start": 16199,
+    "end": 16214,
+    "quote": "Uncured Default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q8",
+   "scope": "clause",
+   "clause": "c1",
+   "norm": "n37",
+   "at": {
+    "start": 17229,
+    "end": 17236,
+    "quote": "Default"
+   },
+   "found_by": "a"
+  }
+ ]
+}

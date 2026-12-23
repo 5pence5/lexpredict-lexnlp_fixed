@@ -1,0 +1,4831 @@
+{
+ "format": "1.0",
+ "id": "uk-s106-housing",
+ "language": "en",
+ "title": "Draft affordable housing schedule for full planning permission (section 106)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "planning obligation",
+ "split": "dev",
+ "group": "s106-housing",
+ "publisher": "Ministry of Housing, Communities and Local Government",
+ "page": "https://www.gov.uk/government/consultations/standard-planning-agreements-for-medium-sized-sites",
+ "url": "https://assets.publishing.service.gov.uk/media/6a8c5b5a08705e34a95daa68/Draft_Affordable_Housing_Schedule_for_Full_Planning_Permission.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "647191ec7f30a1ce237207c4bc64c4500192779e87b32cc807e1e37d6c63f29c",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cS",
+   "label": "Schedule 1",
+   "heading": "Affordable Housing",
+   "at": {
+    "start": 0,
+    "end": 24007,
+    "quote": "Schedule 1 Affordable Housing [full planning permission version1]\n\n1. Definitions2\n\n1.1 Unless the context otherwise requires, the following terms have the following meanings:\n\n“Affordable Housing” means housing for sale or rent within the Council’s administrative area for those whose needs are not met by the market and which complies with the definition of Affordable Housing in Annex 2 of the National Planning Policy Framework3 as the same may be updated from time to time;\n\n[“Affordable Housing means a financial sum to be paid by the Owner to the Council in Contribution” lieu of the provision of any or all of the Affordable Housing Units, such sum to be used by the Council for the provision or improvement of Affordable Housing within the Council’s administrative area and [which shall be £[X] [Index Linked]] [such sum to be calculated in accordance with the Council’s policy document entitled [ ]] [such sum to be equal to the difference between (A) the Market Value of the relevant Dwellings and (B) the value at which those units would reasonably have been disposed of to an Affordable Housing Provider as an Affordable Housing Unit (in accordance with the Affordable Housing Mix), each assessed at the time the payment is due] [such sum to be equal to x% of the Market Value of the relevant [insert relevant tenure definition] Units and y% of the Market Value of the [insert relevant tenure definition] Units4;]\n\nThis template is suitable for full planning permissions. There is a separate template for use with outline planning permissions.\n\nWhile example definitions of common affordable housing tenures are set out in this template, local authorities may have specific tenure definitions and requirements for each of the tenures required, as well as affordability and eligibility requirements set out in local policy and based on local need. Model clauses for First Homes are available at the following link and are not replicated in this template: First Homes: Model Section 106 Agreement (for developer contributions) - GOV.UK.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nLocal planning authorities generally have their own approaches to calculating financial contributions towards affordable housing. The definition provides some common options. Where the Council has an adopted policy, it is recommended that this methodology is adopted.\n\n“Affordable Housing Mix” means the mix of tenures and sizes (by reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] as set out in Annex 1 to this Schedule or such amended mix as may be agreed in writing by the Council whether by approval of an Alternative Affordable Housing Mix or otherwise5;\n\n“Affordable Housing means the plan attached to this Deed at Annex 2 showing the Plan[s]6” locations of the Affordable Housing Units7;\n\n“Affordable Housing means: Provider”\n\n(a) an organisation which provides Affordable Housing and is registered in accordance with the Housing and Regeneration Act 2008 (which shall include the Council if so registered); or\n\n(b) a body proposing to provide Affordable Housing under equivalent arrangements which is approved or accredited by Homes England or an equivalent successor body whose terms of approval or accreditation have been evidenced to the satisfaction of the Council in writing; or\n\n(c) any other provider approved in writing by the Council8;\n\n“Affordable Housing means the Dwellings which are to be provided as Affordable Units” Housing in accordance with this Schedule;\n\n“Affordable Rented Unit” means an Affordable Housing Unit provided by an Affordable Housing Provider that meets the conditions for ‘other affordable housing for rent’ set out in paragraph b of Annex 29 of the NPPF10 and rented to eligible households;\n\nThis form of this definition allows for amendments to be made to the mix without requiring a deed of variation.\n\nThis definition is appropriate if it is agreed that specific units should be identified in the agreement; the plan should show the location and details (tenure and size) of the Affordable Housing Units within the Development. However, a plan is not always necessary to show the locations of the units, and it may be satisfactory to simply describe the locations in words in the Affordable Housing Mix without the need for a plan, for example by identifying which blocks or buildings the units are to be located within.\n\nImposing requirements in relation to matters such as design details and requirements to provide specified numbers of affordable housing units as wheelchair accessible or adaptable units should be dealt with by planning conditions.\n\nSome Councils have an approved list of affordable housing providers; if this is the case, this definition should simply list those providers.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nAs explained in footnote 2, local planning authorities may have their own bespoke definition of Affordable Rented Units.\n\n“Allocations Policy” means the Council’s policy for allocating tenants to the Affordable Housing Units (applicable at the relevant time);\n\n“Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix” reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] indicating (where relevant) if any of the Affordable Housing Units have been transferred or are subject to an unconditional contract for their transfer to an Affordable Housing Provider, such scheme to be submitted to the Council for approval pursuant to the provisions of this Schedule;\n\n“Dwelling” means any residential dwelling (including a house, flat or bungalow) permitted by the Planning Permission11;\n\n“Market Housing Unit” means a Dwelling which is not an Affordable Housing Unit12;\n\n“Nominations Agreement” means an agreement entered into by an Affordable Housing Provider with the Council which permits the Council to nominate prospective tenants or lessees for the Affordable Housing Units ;\n\n[“Market Value”14 means the estimated amount for which the relevant Dwelling could exchange on the valuation date assuming:\n\n(a) a willing buyer and a willing seller;\n\n(b) an arm’s length transaction;\n\n(c) that the Dwelling is disposed of free of the Affordable Housing obligations and restrictions in this Schedule;\n\n(d) proper marketing and the parties having acted knowledgeably, prudently and without compulsion;]\n\n“Practically Complete” means the issue of a certificate of practical completion by the Developer’s architect, engineer or other certifying officer as the case may be under the relevant building contract entered into in\n\n“Planning Permission”, “Planning Application”, and “Development” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nThis template does not deal with types of residential development other than private market housing such as build to rent (which often require discount market rent as the affordable product).\n\nThe Council’s model agreement or draft form of nomination agreement may be attached but this is not a requirement.\n\nDefinition to be included if required for the definition of Affordable Housing Contribution.\n\nrespect of the Development [or particular Phase15] or part thereof;\n\n[“Residential Phase” means a Phase which includes Dwellings;]\n\n\"Shared Ownership Unit\" means an Affordable Housing Unit provided by an Affordable Housing Provider to eligible households pursuant to shared ownership arrangements within the meaning of Section 70(4) of the Housing and Regeneration Act 2008, where a proportion of the equity is sold on a long lease to the purchaser and the remainder of the equity is retained by the Affordable Housing Provider subject to rent being charged on the retained equity, on terms that entitle the purchaser to acquire up to [ ] %16 of the equity in the relevant unit;\n\n\"Social Rented Unit\" means the Affordable Housing Units provided by an Affordable Housing Provider as social rented housing to eligible households and which conform with guideline target rents determined through, and subject to the controls specified in, the national rent regime;\n\n2. Owner’s covenants\n\n2.1 The Owner shall provide the Affordable Housing Units in accordance with the Affordable Housing Mix [in the locations shown on the Affordable Housing Plan].\n\n2.2 Unless otherwise agreed in writing with the Council, the Owner shall not Occupy or permit the Occupation of more than [[x] percent] of the Market Housing Units] / [number] Market Housing Units]17 [within a Residential Phase] until:\n\n(a) [[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and\n\n(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into.\n\n2.3 Any transfer of the Affordable Housing Units to an Affordable Housing Provider shall be:\n\n“Phase” and “Phasing Plan” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nIn most circumstances this number will be 100% but there are some circumstances in which this number may be less than 100%, such as for schemes located in Designated Protected Areas. Please see relevant Homes England guidance in this regard.\n\nIt may be appropriate to have two delivery deadlines for the development so that a certain percentage of the affordable housing units is to be provided prior to occupation of a certain percentage or number of the market housing units, with the remainder to be provided prior to occupation of a further percentage or number of the market housing units. In this case, paragraph 2.2(a) and (b) should be replicated and completed with the second set of percentages or number of units. For development of this scale setting out precise numbers of units may be preferable to specifying a percentage to avoid ambiguity.\n\n(a) with full title guarantee and with vacant possession;\n\n(b) free of all financial charges and of any restrictive covenants or other third-party rights which would prevent the use of the Affordable Housing Units for the purpose for which they are transferred; and\n\n(c) with the benefit of all necessary easements, rights and utilities.\n\n2.4 The Owner shall not Occupy or permit the Occupation of [a Social Rented Unit18] [and / or] [an Affordable Rented Unit] [until a Nominations Agreement relating to the unit has been entered into and the Owner shall not permit the granting of a tenancy, letting or any other disposal in respect of the unit otherwise than in accordance with the terms of a Nominations Agreement] / [by a tenant otherwise than in accordance with the Allocations Policy].\n\n2.5 Subject to paragraph 4.2 of this Schedule 1, the Owner shall not Occupy or permit the Occupation of:\n\n(a) the Affordable Housing Units for any purpose other than as Affordable Housing; [(b) the Social Rented Units for any purpose other than as Social Rented Units;] [(c) the Affordable Rented Units for any purpose other than as Affordable Rented Units;] [(d) the Shared Ownership Units for any purpose other than as Shared Ownership Units.]\n\n3. [Cascade19\n\n3.1 The Owner shall use reasonable endeavours for a period of no less than six (6) months to enter into an unconditional legally binding contract with an Affordable Housing Provider for the transfer of the Affordable Housing Units on reasonable commercial terms. For the avoidance of doubt this may include offering the Affordable Housing Units to the Council in its capacity as an Affordable Housing Provider.\n\n3.2 If the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of one or more of the Affordable Housing Units by the date of expiry of the six (6) month period referred to in paragraph 3.1 above, the Owner may:\n\n(a) notify the Council in writing of the expiry of the six (6) month period;\n\n(b) set out in writing the reason why the Owner has been unable to enter into an unconditional contract for the relevant Affordable Housing Units, supported by details of the steps taken and responses received and appropriate documentary evidence to demonstrate the Owner has used reasonable endeavours in accordance with paragraph 3.1 above; and Social Rented Units will generally always be subject to a nominations agreement. Other intermediate rented tenures are also sometimes subject to nominations agreements and this paragraph can be adapted accordingly to capture all appropriate tenure to be subject to a nominations agreement.\n\nParagraph 3 sets out a cascade mechanism to allow for circumstances where it has not been possible to dispose of the Affordable Housing to an Affordable Housing Provider. It sets out a process to agree an amended Affordable Housing Mix with the Council if the mix is the reason that it has not been possible to find an Affordable Housing Provider to buy the relevant units, and ultimately to allow for a financial contribution to be paid if it is still not possible to find a buyer. Inclusion of the cascade mechanism is not mandatory, but it can be used where appropriate to local circumstances.\n\n(c) if the reason an unconditional contract has not been entered into is identified as being the Affordable Housing Mix, submit an Alternative Affordable Housing Mix to the Council for approval.\n\n3.3 If following consideration of the information provided under paragraph 3.2, the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1:\n\n(a) the Council shall notify the Owner and provide reasons for its decision in writing; and\n\n(b) the Council may require the Owner in writing to use reasonable endeavours to enter into an unconditional legally binding contract for the transfer of the relevant Affordable Housing Units for a further period of time having regard to the reasons provided by the Council for its decision, PROVIDED THAT the Council shall not require this period to exceed three (3) months.\n\n3.4 If the Owner uses reasonable endeavours for a further period pursuant to paragraph 3.3 but is still unable to enter into an unconditional contract with an Affordable Housing Provider to transfer the relevant Affordable Housing Units, paragraph 3.2 shall apply with any necessary changes. If following consideration of the information provided, the Council is still not satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract for the transfer of the Affordable Housing Units the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution).\n\n3.5 If the Council confirms in writing that an Alternative Affordable Housing Mix submitted to it is not approved, the Owner may submit an amended mix to the Council for approval. If that amended mix is not approved by the Council the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution).\n\n3.6 If the matters in paragraphs 3.4 and/or 3.5 above are referred to an expert pursuant to clause 26 (Dispute Resolution), such referral shall require that if the expert determines that:\n\n(a) the Owner has not used reasonable endeavours in accordance with paragraph 3.4, the expert shall provide directions to the Owner of the steps necessary to satisfactorily demonstrate use of such reasonable endeavours; and/or (as applicable);\n\n(b) the Alternative Affordable Housing Mix should not be approved, the expert shall provide directions to the Owner setting out the amendments required to the submitted Alternative Affordable Housing Mix to make it acceptable.\n\n3.7 If the Owner is directed pursuant to:\n\n(a) paragraph 3.6(a) above, the Owner may take the steps prescribed by the expert and submit documentary evidence of compliance with the directions supported by details of the steps taken for approval to the Council; and/or (as applicable)\n\n(b) paragraph 3.6(b) above, the Owner may submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert.\n\n3.8 If the Council is satisfied that the directions from the expert have been complied with by the Owner in accordance with paragraph 3.7(a) above, it shall confirm in writing that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units. If the Council is not satisfied that the directions have been complied with the matter may be referred to the expert again as necessary pursuant to Clause 26.\n\n3.9 If the Owner submits an amended Alternative Affordable Housing Mix to the Council pursuant to paragraph 3.7(b) above which accords with the directions of the expert the Council shall promptly and in writing approve the Alternative Affordable Housing Mix. If the Council does not approve the Alternative Affordable Housing Mix the matter may referred to the expert again as necessary pursuant to Clause 26.\n\n3.10 If an Alternative Affordable Housing Mix is submitted and the Council or an expert (as applicable, in each case) notifies the Owner in writing that:\n\n(a) it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so; and\n\n(b) an Alternative Affordable Housing Mix is approved, the Owner shall use reasonable endeavours for a period of three (3) months to enter an unconditional legally binding contract for the transfer of the Affordable Housing Units on reasonable commercial terms and in accordance with the provisions of this Schedule and the approved Alternative Affordable Housing Mix.\n\n3.11 If:\n\n(a) the Council or an expert (as applicable, in each case) notifies the Owner in writing that it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so, and the reason an unconditional contract has not been entered into is not identified as being the Affordable Housing Mix; or\n\n(b) the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10 with the approved Alternative Affordable Housing Mix, the Owner may elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units [and shall submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement]20.\n\n3.12 If the Owner elects to pay the Affordable Housing Contribution pursuant to paragraph 2.16 payment of such contribution shall constitute compliance with the requirements of paragraph 2 to the extent of the [number/percentage] of Affordable Housing Units which the Affordable Housing Contribution is paid in lieu of.\n\n3.13 If the agreed Affordable Housing Contribution is to be paid in lieu of provision within the Development of all the Affordable Housing Units, the contribution shall be paid in accordance with the deadlines and restrictions set out in paragraph 2.2. If the agreed Affordable Housing Contribution is to be paid in lieu of some but not all of the Affordable Housing Units, the Affordable Housing Units that are to be provided on Site within the Development and the Affordable Housing Contribution shall be provided and (as applicable) paid in a manner and at the times required so as to comply with those same deadlines and restrictions in paragraph 2.2.\n\n3.14 Upon receipt by the Council of the Affordable Housing Contribution in respect of the relevant Affordable Housing Units, the provisions of this paragraph 2 shall no longer apply to those Dwellings and the Owner shall be entitled to dispose of the same on the open market as Market Housing Units free of the obligations and restrictions in this Schedule.]\n\nThis wording in square brackets will not be required where the sum of the Affordable Housing Contribution has already been calculated and is set as a fixed amount.\n\n4. Enforceability21\n\n4.1 None of the provisions contained at paragraph 2 [or 3] of this Schedule shall be binding on a mortgagee or chargee (or any receiver (including an administrative receiver) appointed by such mortgagee or chargee or any other person appointed under any security documentation to enable such mortgagee or chargee to realise its security or any administrator (howsoever appointed) including a housing administrator (each a “Receiver”)) of the whole or any part of the Affordable Housing Units or any persons or bodies deriving title through such mortgagee or chargee or Receiver PROVIDED THAT:\n\n(a) such mortgagee or chargee or Receiver shall first give written notice to the Council of its intention to dispose of the Affordable Housing Units and shall have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses; and\n\n(b) if such disposal has not been completed within the three (3) month period, the mortgagee, chargee or Receiver shall be entitled to dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule which provisions shall determine absolutely in relation to those Affordable Housing Units only.\n\n4.2 The provisions contained in paragraph 2 [or 3] of this Schedule shall not bind nor be enforceable against the following:\n\n(a) any owner or tenant of an Affordable Housing Unit who has exercised a statutory or equivalent right to acquire or right to buy or preserved right to buy;\n\n(b) any part or parts of the Affordable Housing Units disposed of in accordance with paragraph [4.1 / 4.1];\n\n(c) [any Shared Ownership Unit22 where the tenant has acquired all the equity in the relevant Shared Ownership Unit]23; or\n\n(d) any successors in title to or any persons deriving title through any of the persons referred to in sub-paragraphs (a)-(c) above.\n\nThis is based on the National Housing Federation Mortgagee in Possession clause. For strategic schemes in London there is also a GLA model Mortgagee in Possession clause.\n\nThis may also apply to other intermediate products where there is a right to purchase equity in the unit and become the full owner.\n\nThis will not apply and can be deleted where purchasing 100% of the equity in a Shared Ownership Unit is not permitted, see footnote 14 above.\n\nSchedule 1: ANNEX 1\n\nAffordable Housing Mix\n\nTenure Size (by number of bedrooms) Number [Social Rented Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Social Rented Units]\n\n[Affordable Rented Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Affordable Rented Units]\n\n[Shared Ownership Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Shared Ownership Units]\n\nTOTAL [All tenures and sizes]\n\n[Schedule 1: ANNEX 2 Affordable Housing Plan]\n\nThis table is an example only and should be amended to insert the relevant tenures, sizes and totals of each."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "parent": "cS",
+   "at": {
+    "start": 67,
+    "end": 8407,
+    "quote": "1. Definitions2\n\n1.1 Unless the context otherwise requires, the following terms have the following meanings:\n\n“Affordable Housing” means housing for sale or rent within the Council’s administrative area for those whose needs are not met by the market and which complies with the definition of Affordable Housing in Annex 2 of the National Planning Policy Framework3 as the same may be updated from time to time;\n\n[“Affordable Housing means a financial sum to be paid by the Owner to the Council in Contribution” lieu of the provision of any or all of the Affordable Housing Units, such sum to be used by the Council for the provision or improvement of Affordable Housing within the Council’s administrative area and [which shall be £[X] [Index Linked]] [such sum to be calculated in accordance with the Council’s policy document entitled [ ]] [such sum to be equal to the difference between (A) the Market Value of the relevant Dwellings and (B) the value at which those units would reasonably have been disposed of to an Affordable Housing Provider as an Affordable Housing Unit (in accordance with the Affordable Housing Mix), each assessed at the time the payment is due] [such sum to be equal to x% of the Market Value of the relevant [insert relevant tenure definition] Units and y% of the Market Value of the [insert relevant tenure definition] Units4;]\n\nThis template is suitable for full planning permissions. There is a separate template for use with outline planning permissions.\n\nWhile example definitions of common affordable housing tenures are set out in this template, local authorities may have specific tenure definitions and requirements for each of the tenures required, as well as affordability and eligibility requirements set out in local policy and based on local need. Model clauses for First Homes are available at the following link and are not replicated in this template: First Homes: Model Section 106 Agreement (for developer contributions) - GOV.UK.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nLocal planning authorities generally have their own approaches to calculating financial contributions towards affordable housing. The definition provides some common options. Where the Council has an adopted policy, it is recommended that this methodology is adopted.\n\n“Affordable Housing Mix” means the mix of tenures and sizes (by reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] as set out in Annex 1 to this Schedule or such amended mix as may be agreed in writing by the Council whether by approval of an Alternative Affordable Housing Mix or otherwise5;\n\n“Affordable Housing means the plan attached to this Deed at Annex 2 showing the Plan[s]6” locations of the Affordable Housing Units7;\n\n“Affordable Housing means: Provider”\n\n(a) an organisation which provides Affordable Housing and is registered in accordance with the Housing and Regeneration Act 2008 (which shall include the Council if so registered); or\n\n(b) a body proposing to provide Affordable Housing under equivalent arrangements which is approved or accredited by Homes England or an equivalent successor body whose terms of approval or accreditation have been evidenced to the satisfaction of the Council in writing; or\n\n(c) any other provider approved in writing by the Council8;\n\n“Affordable Housing means the Dwellings which are to be provided as Affordable Units” Housing in accordance with this Schedule;\n\n“Affordable Rented Unit” means an Affordable Housing Unit provided by an Affordable Housing Provider that meets the conditions for ‘other affordable housing for rent’ set out in paragraph b of Annex 29 of the NPPF10 and rented to eligible households;\n\nThis form of this definition allows for amendments to be made to the mix without requiring a deed of variation.\n\nThis definition is appropriate if it is agreed that specific units should be identified in the agreement; the plan should show the location and details (tenure and size) of the Affordable Housing Units within the Development. However, a plan is not always necessary to show the locations of the units, and it may be satisfactory to simply describe the locations in words in the Affordable Housing Mix without the need for a plan, for example by identifying which blocks or buildings the units are to be located within.\n\nImposing requirements in relation to matters such as design details and requirements to provide specified numbers of affordable housing units as wheelchair accessible or adaptable units should be dealt with by planning conditions.\n\nSome Councils have an approved list of affordable housing providers; if this is the case, this definition should simply list those providers.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nAs explained in footnote 2, local planning authorities may have their own bespoke definition of Affordable Rented Units.\n\n“Allocations Policy” means the Council’s policy for allocating tenants to the Affordable Housing Units (applicable at the relevant time);\n\n“Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix” reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] indicating (where relevant) if any of the Affordable Housing Units have been transferred or are subject to an unconditional contract for their transfer to an Affordable Housing Provider, such scheme to be submitted to the Council for approval pursuant to the provisions of this Schedule;\n\n“Dwelling” means any residential dwelling (including a house, flat or bungalow) permitted by the Planning Permission11;\n\n“Market Housing Unit” means a Dwelling which is not an Affordable Housing Unit12;\n\n“Nominations Agreement” means an agreement entered into by an Affordable Housing Provider with the Council which permits the Council to nominate prospective tenants or lessees for the Affordable Housing Units ;\n\n[“Market Value”14 means the estimated amount for which the relevant Dwelling could exchange on the valuation date assuming:\n\n(a) a willing buyer and a willing seller;\n\n(b) an arm’s length transaction;\n\n(c) that the Dwelling is disposed of free of the Affordable Housing obligations and restrictions in this Schedule;\n\n(d) proper marketing and the parties having acted knowledgeably, prudently and without compulsion;]\n\n“Practically Complete” means the issue of a certificate of practical completion by the Developer’s architect, engineer or other certifying officer as the case may be under the relevant building contract entered into in\n\n“Planning Permission”, “Planning Application”, and “Development” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nThis template does not deal with types of residential development other than private market housing such as build to rent (which often require discount market rent as the affordable product).\n\nThe Council’s model agreement or draft form of nomination agreement may be attached but this is not a requirement.\n\nDefinition to be included if required for the definition of Affordable Housing Contribution.\n\nrespect of the Development [or particular Phase15] or part thereof;\n\n[“Residential Phase” means a Phase which includes Dwellings;]\n\n\"Shared Ownership Unit\" means an Affordable Housing Unit provided by an Affordable Housing Provider to eligible households pursuant to shared ownership arrangements within the meaning of Section 70(4) of the Housing and Regeneration Act 2008, where a proportion of the equity is sold on a long lease to the purchaser and the remainder of the equity is retained by the Affordable Housing Provider subject to rent being charged on the retained equity, on terms that entitle the purchaser to acquire up to [ ] %16 of the equity in the relevant unit;\n\n\"Social Rented Unit\" means the Affordable Housing Units provided by an Affordable Housing Provider as social rented housing to eligible households and which conform with guideline target rents determined through, and subject to the controls specified in, the national rent regime;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 84,
+    "end": 8407,
+    "quote": "1.1 Unless the context otherwise requires, the following terms have the following meanings:\n\n“Affordable Housing” means housing for sale or rent within the Council’s administrative area for those whose needs are not met by the market and which complies with the definition of Affordable Housing in Annex 2 of the National Planning Policy Framework3 as the same may be updated from time to time;\n\n[“Affordable Housing means a financial sum to be paid by the Owner to the Council in Contribution” lieu of the provision of any or all of the Affordable Housing Units, such sum to be used by the Council for the provision or improvement of Affordable Housing within the Council’s administrative area and [which shall be £[X] [Index Linked]] [such sum to be calculated in accordance with the Council’s policy document entitled [ ]] [such sum to be equal to the difference between (A) the Market Value of the relevant Dwellings and (B) the value at which those units would reasonably have been disposed of to an Affordable Housing Provider as an Affordable Housing Unit (in accordance with the Affordable Housing Mix), each assessed at the time the payment is due] [such sum to be equal to x% of the Market Value of the relevant [insert relevant tenure definition] Units and y% of the Market Value of the [insert relevant tenure definition] Units4;]\n\nThis template is suitable for full planning permissions. There is a separate template for use with outline planning permissions.\n\nWhile example definitions of common affordable housing tenures are set out in this template, local authorities may have specific tenure definitions and requirements for each of the tenures required, as well as affordability and eligibility requirements set out in local policy and based on local need. Model clauses for First Homes are available at the following link and are not replicated in this template: First Homes: Model Section 106 Agreement (for developer contributions) - GOV.UK.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nLocal planning authorities generally have their own approaches to calculating financial contributions towards affordable housing. The definition provides some common options. Where the Council has an adopted policy, it is recommended that this methodology is adopted.\n\n“Affordable Housing Mix” means the mix of tenures and sizes (by reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] as set out in Annex 1 to this Schedule or such amended mix as may be agreed in writing by the Council whether by approval of an Alternative Affordable Housing Mix or otherwise5;\n\n“Affordable Housing means the plan attached to this Deed at Annex 2 showing the Plan[s]6” locations of the Affordable Housing Units7;\n\n“Affordable Housing means: Provider”\n\n(a) an organisation which provides Affordable Housing and is registered in accordance with the Housing and Regeneration Act 2008 (which shall include the Council if so registered); or\n\n(b) a body proposing to provide Affordable Housing under equivalent arrangements which is approved or accredited by Homes England or an equivalent successor body whose terms of approval or accreditation have been evidenced to the satisfaction of the Council in writing; or\n\n(c) any other provider approved in writing by the Council8;\n\n“Affordable Housing means the Dwellings which are to be provided as Affordable Units” Housing in accordance with this Schedule;\n\n“Affordable Rented Unit” means an Affordable Housing Unit provided by an Affordable Housing Provider that meets the conditions for ‘other affordable housing for rent’ set out in paragraph b of Annex 29 of the NPPF10 and rented to eligible households;\n\nThis form of this definition allows for amendments to be made to the mix without requiring a deed of variation.\n\nThis definition is appropriate if it is agreed that specific units should be identified in the agreement; the plan should show the location and details (tenure and size) of the Affordable Housing Units within the Development. However, a plan is not always necessary to show the locations of the units, and it may be satisfactory to simply describe the locations in words in the Affordable Housing Mix without the need for a plan, for example by identifying which blocks or buildings the units are to be located within.\n\nImposing requirements in relation to matters such as design details and requirements to provide specified numbers of affordable housing units as wheelchair accessible or adaptable units should be dealt with by planning conditions.\n\nSome Councils have an approved list of affordable housing providers; if this is the case, this definition should simply list those providers.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nAs explained in footnote 2, local planning authorities may have their own bespoke definition of Affordable Rented Units.\n\n“Allocations Policy” means the Council’s policy for allocating tenants to the Affordable Housing Units (applicable at the relevant time);\n\n“Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix” reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] indicating (where relevant) if any of the Affordable Housing Units have been transferred or are subject to an unconditional contract for their transfer to an Affordable Housing Provider, such scheme to be submitted to the Council for approval pursuant to the provisions of this Schedule;\n\n“Dwelling” means any residential dwelling (including a house, flat or bungalow) permitted by the Planning Permission11;\n\n“Market Housing Unit” means a Dwelling which is not an Affordable Housing Unit12;\n\n“Nominations Agreement” means an agreement entered into by an Affordable Housing Provider with the Council which permits the Council to nominate prospective tenants or lessees for the Affordable Housing Units ;\n\n[“Market Value”14 means the estimated amount for which the relevant Dwelling could exchange on the valuation date assuming:\n\n(a) a willing buyer and a willing seller;\n\n(b) an arm’s length transaction;\n\n(c) that the Dwelling is disposed of free of the Affordable Housing obligations and restrictions in this Schedule;\n\n(d) proper marketing and the parties having acted knowledgeably, prudently and without compulsion;]\n\n“Practically Complete” means the issue of a certificate of practical completion by the Developer’s architect, engineer or other certifying officer as the case may be under the relevant building contract entered into in\n\n“Planning Permission”, “Planning Application”, and “Development” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nThis template does not deal with types of residential development other than private market housing such as build to rent (which often require discount market rent as the affordable product).\n\nThe Council’s model agreement or draft form of nomination agreement may be attached but this is not a requirement.\n\nDefinition to be included if required for the definition of Affordable Housing Contribution.\n\nrespect of the Development [or particular Phase15] or part thereof;\n\n[“Residential Phase” means a Phase which includes Dwellings;]\n\n\"Shared Ownership Unit\" means an Affordable Housing Unit provided by an Affordable Housing Provider to eligible households pursuant to shared ownership arrangements within the meaning of Section 70(4) of the Housing and Regeneration Act 2008, where a proportion of the equity is sold on a long lease to the purchaser and the remainder of the equity is retained by the Affordable Housing Provider subject to rent being charged on the retained equity, on terms that entitle the purchaser to acquire up to [ ] %16 of the equity in the relevant unit;\n\n\"Social Rented Unit\" means the Affordable Housing Units provided by an Affordable Housing Provider as social rented housing to eligible households and which conform with guideline target rents determined through, and subject to the controls specified in, the national rent regime;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1pa",
+   "label": "1.1(a)",
+   "parent": "c1.1",
+   "at": {
+    "start": 2983,
+    "end": 3166,
+    "quote": "(a) an organisation which provides Affordable Housing and is registered in accordance with the Housing and Regeneration Act 2008 (which shall include the Council if so registered); or"
+   },
+   "note": "Item inside the definition of Affordable Housing Provider.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1pb",
+   "label": "1.1(b)",
+   "parent": "c1.1",
+   "at": {
+    "start": 3168,
+    "end": 3440,
+    "quote": "(b) a body proposing to provide Affordable Housing under equivalent arrangements which is approved or accredited by Homes England or an equivalent successor body whose terms of approval or accreditation have been evidenced to the satisfaction of the Council in writing; or"
+   },
+   "note": "Item inside the definition of Affordable Housing Provider.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1pc",
+   "label": "1.1(c)",
+   "parent": "c1.1",
+   "at": {
+    "start": 3442,
+    "end": 6327,
+    "quote": "(c) any other provider approved in writing by the Council8;\n\n“Affordable Housing means the Dwellings which are to be provided as Affordable Units” Housing in accordance with this Schedule;\n\n“Affordable Rented Unit” means an Affordable Housing Unit provided by an Affordable Housing Provider that meets the conditions for ‘other affordable housing for rent’ set out in paragraph b of Annex 29 of the NPPF10 and rented to eligible households;\n\nThis form of this definition allows for amendments to be made to the mix without requiring a deed of variation.\n\nThis definition is appropriate if it is agreed that specific units should be identified in the agreement; the plan should show the location and details (tenure and size) of the Affordable Housing Units within the Development. However, a plan is not always necessary to show the locations of the units, and it may be satisfactory to simply describe the locations in words in the Affordable Housing Mix without the need for a plan, for example by identifying which blocks or buildings the units are to be located within.\n\nImposing requirements in relation to matters such as design details and requirements to provide specified numbers of affordable housing units as wheelchair accessible or adaptable units should be dealt with by planning conditions.\n\nSome Councils have an approved list of affordable housing providers; if this is the case, this definition should simply list those providers.\n\nThis will be updated to “Annex B” or as necessary when the new NPPF is published.\n\nAs explained in footnote 2, local planning authorities may have their own bespoke definition of Affordable Rented Units.\n\n“Allocations Policy” means the Council’s policy for allocating tenants to the Affordable Housing Units (applicable at the relevant time);\n\n“Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix” reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] indicating (where relevant) if any of the Affordable Housing Units have been transferred or are subject to an unconditional contract for their transfer to an Affordable Housing Provider, such scheme to be submitted to the Council for approval pursuant to the provisions of this Schedule;\n\n“Dwelling” means any residential dwelling (including a house, flat or bungalow) permitted by the Planning Permission11;\n\n“Market Housing Unit” means a Dwelling which is not an Affordable Housing Unit12;\n\n“Nominations Agreement” means an agreement entered into by an Affordable Housing Provider with the Council which permits the Council to nominate prospective tenants or lessees for the Affordable Housing Units ;\n\n[“Market Value”14 means the estimated amount for which the relevant Dwelling could exchange on the valuation date assuming:"
+   },
+   "note": "Item inside the definition of Affordable Housing Provider.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1ma",
+   "label": "1.1(a) (alternative)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6329,
+    "end": 6370,
+    "quote": "(a) a willing buyer and a willing seller;"
+   },
+   "note": "Item inside the definition of Market Value. The letters start again in each definition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1mb",
+   "label": "1.1(b) (alternative)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6372,
+    "end": 6404,
+    "quote": "(b) an arm’s length transaction;"
+   },
+   "note": "Item inside the definition of Market Value. The letters start again in each definition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1mc",
+   "label": "1.1(c) (alternative)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6406,
+    "end": 6520,
+    "quote": "(c) that the Dwelling is disposed of free of the Affordable Housing obligations and restrictions in this Schedule;"
+   },
+   "note": "Item inside the definition of Market Value. The letters start again in each definition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1md",
+   "label": "1.1(d)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6522,
+    "end": 8407,
+    "quote": "(d) proper marketing and the parties having acted knowledgeably, prudently and without compulsion;]\n\n“Practically Complete” means the issue of a certificate of practical completion by the Developer’s architect, engineer or other certifying officer as the case may be under the relevant building contract entered into in\n\n“Planning Permission”, “Planning Application”, and “Development” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nThis template does not deal with types of residential development other than private market housing such as build to rent (which often require discount market rent as the affordable product).\n\nThe Council’s model agreement or draft form of nomination agreement may be attached but this is not a requirement.\n\nDefinition to be included if required for the definition of Affordable Housing Contribution.\n\nrespect of the Development [or particular Phase15] or part thereof;\n\n[“Residential Phase” means a Phase which includes Dwellings;]\n\n\"Shared Ownership Unit\" means an Affordable Housing Unit provided by an Affordable Housing Provider to eligible households pursuant to shared ownership arrangements within the meaning of Section 70(4) of the Housing and Regeneration Act 2008, where a proportion of the equity is sold on a long lease to the purchaser and the remainder of the equity is retained by the Affordable Housing Provider subject to rent being charged on the retained equity, on terms that entitle the purchaser to acquire up to [ ] %16 of the equity in the relevant unit;\n\n\"Social Rented Unit\" means the Affordable Housing Units provided by an Affordable Housing Provider as social rented housing to eligible households and which conform with guideline target rents determined through, and subject to the controls specified in, the national rent regime;"
+   },
+   "note": "Item inside the definition of Market Value.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Owner’s covenants",
+   "parent": "cS",
+   "at": {
+    "start": 8409,
+    "end": 11581,
+    "quote": "2. Owner’s covenants\n\n2.1 The Owner shall provide the Affordable Housing Units in accordance with the Affordable Housing Mix [in the locations shown on the Affordable Housing Plan].\n\n2.2 Unless otherwise agreed in writing with the Council, the Owner shall not Occupy or permit the Occupation of more than [[x] percent] of the Market Housing Units] / [number] Market Housing Units]17 [within a Residential Phase] until:\n\n(a) [[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and\n\n(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into.\n\n2.3 Any transfer of the Affordable Housing Units to an Affordable Housing Provider shall be:\n\n“Phase” and “Phasing Plan” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nIn most circumstances this number will be 100% but there are some circumstances in which this number may be less than 100%, such as for schemes located in Designated Protected Areas. Please see relevant Homes England guidance in this regard.\n\nIt may be appropriate to have two delivery deadlines for the development so that a certain percentage of the affordable housing units is to be provided prior to occupation of a certain percentage or number of the market housing units, with the remainder to be provided prior to occupation of a further percentage or number of the market housing units. In this case, paragraph 2.2(a) and (b) should be replicated and completed with the second set of percentages or number of units. For development of this scale setting out precise numbers of units may be preferable to specifying a percentage to avoid ambiguity.\n\n(a) with full title guarantee and with vacant possession;\n\n(b) free of all financial charges and of any restrictive covenants or other third-party rights which would prevent the use of the Affordable Housing Units for the purpose for which they are transferred; and\n\n(c) with the benefit of all necessary easements, rights and utilities.\n\n2.4 The Owner shall not Occupy or permit the Occupation of [a Social Rented Unit18] [and / or] [an Affordable Rented Unit] [until a Nominations Agreement relating to the unit has been entered into and the Owner shall not permit the granting of a tenancy, letting or any other disposal in respect of the unit otherwise than in accordance with the terms of a Nominations Agreement] / [by a tenant otherwise than in accordance with the Allocations Policy].\n\n2.5 Subject to paragraph 4.2 of this Schedule 1, the Owner shall not Occupy or permit the Occupation of:\n\n(a) the Affordable Housing Units for any purpose other than as Affordable Housing; [(b) the Social Rented Units for any purpose other than as Social Rented Units;] [(c) the Affordable Rented Units for any purpose other than as Affordable Rented Units;] [(d) the Shared Ownership Units for any purpose other than as Shared Ownership Units.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 8431,
+    "end": 8590,
+    "quote": "2.1 The Owner shall provide the Affordable Housing Units in accordance with the Affordable Housing Mix [in the locations shown on the Affordable Housing Plan]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 8592,
+    "end": 9226,
+    "quote": "2.2 Unless otherwise agreed in writing with the Council, the Owner shall not Occupy or permit the Occupation of more than [[x] percent] of the Market Housing Units] / [number] Market Housing Units]17 [within a Residential Phase] until:\n\n(a) [[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and\n\n(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2(a)",
+   "label": "2.2(a)",
+   "parent": "c2.2",
+   "at": {
+    "start": 8829,
+    "end": 8974,
+    "quote": "(a) [[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2(b)",
+   "label": "2.2(b)",
+   "parent": "c2.2",
+   "at": {
+    "start": 8976,
+    "end": 9226,
+    "quote": "(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 9228,
+    "end": 10679,
+    "quote": "2.3 Any transfer of the Affordable Housing Units to an Affordable Housing Provider shall be:\n\n“Phase” and “Phasing Plan” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nIn most circumstances this number will be 100% but there are some circumstances in which this number may be less than 100%, such as for schemes located in Designated Protected Areas. Please see relevant Homes England guidance in this regard.\n\nIt may be appropriate to have two delivery deadlines for the development so that a certain percentage of the affordable housing units is to be provided prior to occupation of a certain percentage or number of the market housing units, with the remainder to be provided prior to occupation of a further percentage or number of the market housing units. In this case, paragraph 2.2(a) and (b) should be replicated and completed with the second set of percentages or number of units. For development of this scale setting out precise numbers of units may be preferable to specifying a percentage to avoid ambiguity.\n\n(a) with full title guarantee and with vacant possession;\n\n(b) free of all financial charges and of any restrictive covenants or other third-party rights which would prevent the use of the Affordable Housing Units for the purpose for which they are transferred; and\n\n(c) with the benefit of all necessary easements, rights and utilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3(a)",
+   "label": "2.3(a)",
+   "parent": "c2.3",
+   "at": {
+    "start": 10342,
+    "end": 10399,
+    "quote": "(a) with full title guarantee and with vacant possession;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3(b)",
+   "label": "2.3(b)",
+   "parent": "c2.3",
+   "at": {
+    "start": 10401,
+    "end": 10607,
+    "quote": "(b) free of all financial charges and of any restrictive covenants or other third-party rights which would prevent the use of the Affordable Housing Units for the purpose for which they are transferred; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3(c)",
+   "label": "2.3(c)",
+   "parent": "c2.3",
+   "at": {
+    "start": 10609,
+    "end": 10679,
+    "quote": "(c) with the benefit of all necessary easements, rights and utilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 10681,
+    "end": 11134,
+    "quote": "2.4 The Owner shall not Occupy or permit the Occupation of [a Social Rented Unit18] [and / or] [an Affordable Rented Unit] [until a Nominations Agreement relating to the unit has been entered into and the Owner shall not permit the granting of a tenancy, letting or any other disposal in respect of the unit otherwise than in accordance with the terms of a Nominations Agreement] / [by a tenant otherwise than in accordance with the Allocations Policy]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": {
+    "start": 11136,
+    "end": 11581,
+    "quote": "2.5 Subject to paragraph 4.2 of this Schedule 1, the Owner shall not Occupy or permit the Occupation of:\n\n(a) the Affordable Housing Units for any purpose other than as Affordable Housing; [(b) the Social Rented Units for any purpose other than as Social Rented Units;] [(c) the Affordable Rented Units for any purpose other than as Affordable Rented Units;] [(d) the Shared Ownership Units for any purpose other than as Shared Ownership Units.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5(a)",
+   "label": "2.5(a)",
+   "parent": "c2.5",
+   "at": {
+    "start": 11242,
+    "end": 11326,
+    "quote": "(a) the Affordable Housing Units for any purpose other than as Affordable Housing; ["
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5(b)",
+   "label": "2.5(b)",
+   "parent": "c2.5",
+   "at": {
+    "start": 11326,
+    "end": 11407,
+    "quote": "(b) the Social Rented Units for any purpose other than as Social Rented Units;] ["
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5(c)",
+   "label": "2.5(c)",
+   "parent": "c2.5",
+   "at": {
+    "start": 11407,
+    "end": 11496,
+    "quote": "(c) the Affordable Rented Units for any purpose other than as Affordable Rented Units;] ["
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5(d)",
+   "label": "2.5(d)",
+   "parent": "c2.5",
+   "at": {
+    "start": 11496,
+    "end": 11581,
+    "quote": "(d) the Shared Ownership Units for any purpose other than as Shared Ownership Units.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Cascade",
+   "parent": "cS",
+   "at": {
+    "start": 11583,
+    "end": 20706,
+    "quote": "3. [Cascade19\n\n3.1 The Owner shall use reasonable endeavours for a period of no less than six (6) months to enter into an unconditional legally binding contract with an Affordable Housing Provider for the transfer of the Affordable Housing Units on reasonable commercial terms. For the avoidance of doubt this may include offering the Affordable Housing Units to the Council in its capacity as an Affordable Housing Provider.\n\n3.2 If the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of one or more of the Affordable Housing Units by the date of expiry of the six (6) month period referred to in paragraph 3.1 above, the Owner may:\n\n(a) notify the Council in writing of the expiry of the six (6) month period;\n\n(b) set out in writing the reason why the Owner has been unable to enter into an unconditional contract for the relevant Affordable Housing Units, supported by details of the steps taken and responses received and appropriate documentary evidence to demonstrate the Owner has used reasonable endeavours in accordance with paragraph 3.1 above; and Social Rented Units will generally always be subject to a nominations agreement. Other intermediate rented tenures are also sometimes subject to nominations agreements and this paragraph can be adapted accordingly to capture all appropriate tenure to be subject to a nominations agreement.\n\nParagraph 3 sets out a cascade mechanism to allow for circumstances where it has not been possible to dispose of the Affordable Housing to an Affordable Housing Provider. It sets out a process to agree an amended Affordable Housing Mix with the Council if the mix is the reason that it has not been possible to find an Affordable Housing Provider to buy the relevant units, and ultimately to allow for a financial contribution to be paid if it is still not possible to find a buyer. Inclusion of the cascade mechanism is not mandatory, but it can be used where appropriate to local circumstances.\n\n(c) if the reason an unconditional contract has not been entered into is identified as being the Affordable Housing Mix, submit an Alternative Affordable Housing Mix to the Council for approval.\n\n3.3 If following consideration of the information provided under paragraph 3.2, the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1:\n\n(a) the Council shall notify the Owner and provide reasons for its decision in writing; and\n\n(b) the Council may require the Owner in writing to use reasonable endeavours to enter into an unconditional legally binding contract for the transfer of the relevant Affordable Housing Units for a further period of time having regard to the reasons provided by the Council for its decision, PROVIDED THAT the Council shall not require this period to exceed three (3) months.\n\n3.4 If the Owner uses reasonable endeavours for a further period pursuant to paragraph 3.3 but is still unable to enter into an unconditional contract with an Affordable Housing Provider to transfer the relevant Affordable Housing Units, paragraph 3.2 shall apply with any necessary changes. If following consideration of the information provided, the Council is still not satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract for the transfer of the Affordable Housing Units the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution).\n\n3.5 If the Council confirms in writing that an Alternative Affordable Housing Mix submitted to it is not approved, the Owner may submit an amended mix to the Council for approval. If that amended mix is not approved by the Council the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution).\n\n3.6 If the matters in paragraphs 3.4 and/or 3.5 above are referred to an expert pursuant to clause 26 (Dispute Resolution), such referral shall require that if the expert determines that:\n\n(a) the Owner has not used reasonable endeavours in accordance with paragraph 3.4, the expert shall provide directions to the Owner of the steps necessary to satisfactorily demonstrate use of such reasonable endeavours; and/or (as applicable);\n\n(b) the Alternative Affordable Housing Mix should not be approved, the expert shall provide directions to the Owner setting out the amendments required to the submitted Alternative Affordable Housing Mix to make it acceptable.\n\n3.7 If the Owner is directed pursuant to:\n\n(a) paragraph 3.6(a) above, the Owner may take the steps prescribed by the expert and submit documentary evidence of compliance with the directions supported by details of the steps taken for approval to the Council; and/or (as applicable)\n\n(b) paragraph 3.6(b) above, the Owner may submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert.\n\n3.8 If the Council is satisfied that the directions from the expert have been complied with by the Owner in accordance with paragraph 3.7(a) above, it shall confirm in writing that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units. If the Council is not satisfied that the directions have been complied with the matter may be referred to the expert again as necessary pursuant to Clause 26.\n\n3.9 If the Owner submits an amended Alternative Affordable Housing Mix to the Council pursuant to paragraph 3.7(b) above which accords with the directions of the expert the Council shall promptly and in writing approve the Alternative Affordable Housing Mix. If the Council does not approve the Alternative Affordable Housing Mix the matter may referred to the expert again as necessary pursuant to Clause 26.\n\n3.10 If an Alternative Affordable Housing Mix is submitted and the Council or an expert (as applicable, in each case) notifies the Owner in writing that:\n\n(a) it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so; and\n\n(b) an Alternative Affordable Housing Mix is approved, the Owner shall use reasonable endeavours for a period of three (3) months to enter an unconditional legally binding contract for the transfer of the Affordable Housing Units on reasonable commercial terms and in accordance with the provisions of this Schedule and the approved Alternative Affordable Housing Mix.\n\n3.11 If:\n\n(a) the Council or an expert (as applicable, in each case) notifies the Owner in writing that it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so, and the reason an unconditional contract has not been entered into is not identified as being the Affordable Housing Mix; or\n\n(b) the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10 with the approved Alternative Affordable Housing Mix, the Owner may elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units [and shall submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement]20.\n\n3.12 If the Owner elects to pay the Affordable Housing Contribution pursuant to paragraph 2.16 payment of such contribution shall constitute compliance with the requirements of paragraph 2 to the extent of the [number/percentage] of Affordable Housing Units which the Affordable Housing Contribution is paid in lieu of.\n\n3.13 If the agreed Affordable Housing Contribution is to be paid in lieu of provision within the Development of all the Affordable Housing Units, the contribution shall be paid in accordance with the deadlines and restrictions set out in paragraph 2.2. If the agreed Affordable Housing Contribution is to be paid in lieu of some but not all of the Affordable Housing Units, the Affordable Housing Units that are to be provided on Site within the Development and the Affordable Housing Contribution shall be provided and (as applicable) paid in a manner and at the times required so as to comply with those same deadlines and restrictions in paragraph 2.2.\n\n3.14 Upon receipt by the Council of the Affordable Housing Contribution in respect of the relevant Affordable Housing Units, the provisions of this paragraph 2 shall no longer apply to those Dwellings and the Owner shall be entitled to dispose of the same on the open market as Market Housing Units free of the obligations and restrictions in this Schedule.]\n\nThis wording in square brackets will not be required where the sum of the Affordable Housing Contribution has already been calculated and is set as a fixed amount."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 11598,
+    "end": 12008,
+    "quote": "3.1 The Owner shall use reasonable endeavours for a period of no less than six (6) months to enter into an unconditional legally binding contract with an Affordable Housing Provider for the transfer of the Affordable Housing Units on reasonable commercial terms. For the avoidance of doubt this may include offering the Affordable Housing Units to the Council in its capacity as an Affordable Housing Provider."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 12010,
+    "end": 13793,
+    "quote": "3.2 If the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of one or more of the Affordable Housing Units by the date of expiry of the six (6) month period referred to in paragraph 3.1 above, the Owner may:\n\n(a) notify the Council in writing of the expiry of the six (6) month period;\n\n(b) set out in writing the reason why the Owner has been unable to enter into an unconditional contract for the relevant Affordable Housing Units, supported by details of the steps taken and responses received and appropriate documentary evidence to demonstrate the Owner has used reasonable endeavours in accordance with paragraph 3.1 above; and Social Rented Units will generally always be subject to a nominations agreement. Other intermediate rented tenures are also sometimes subject to nominations agreements and this paragraph can be adapted accordingly to capture all appropriate tenure to be subject to a nominations agreement.\n\nParagraph 3 sets out a cascade mechanism to allow for circumstances where it has not been possible to dispose of the Affordable Housing to an Affordable Housing Provider. It sets out a process to agree an amended Affordable Housing Mix with the Council if the mix is the reason that it has not been possible to find an Affordable Housing Provider to buy the relevant units, and ultimately to allow for a financial contribution to be paid if it is still not possible to find a buyer. Inclusion of the cascade mechanism is not mandatory, but it can be used where appropriate to local circumstances.\n\n(c) if the reason an unconditional contract has not been entered into is identified as being the Affordable Housing Mix, submit an Alternative Affordable Housing Mix to the Council for approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": {
+    "start": 12285,
+    "end": 12361,
+    "quote": "(a) notify the Council in writing of the expiry of the six (6) month period;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": {
+    "start": 12363,
+    "end": 13597,
+    "quote": "(b) set out in writing the reason why the Owner has been unable to enter into an unconditional contract for the relevant Affordable Housing Units, supported by details of the steps taken and responses received and appropriate documentary evidence to demonstrate the Owner has used reasonable endeavours in accordance with paragraph 3.1 above; and Social Rented Units will generally always be subject to a nominations agreement. Other intermediate rented tenures are also sometimes subject to nominations agreements and this paragraph can be adapted accordingly to capture all appropriate tenure to be subject to a nominations agreement.\n\nParagraph 3 sets out a cascade mechanism to allow for circumstances where it has not been possible to dispose of the Affordable Housing to an Affordable Housing Provider. It sets out a process to agree an amended Affordable Housing Mix with the Council if the mix is the reason that it has not been possible to find an Affordable Housing Provider to buy the relevant units, and ultimately to allow for a financial contribution to be paid if it is still not possible to find a buyer. Inclusion of the cascade mechanism is not mandatory, but it can be used where appropriate to local circumstances."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": {
+    "start": 13599,
+    "end": 13793,
+    "quote": "(c) if the reason an unconditional contract has not been entered into is identified as being the Affordable Housing Mix, submit an Alternative Affordable Housing Mix to the Council for approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 13795,
+    "end": 14453,
+    "quote": "3.3 If following consideration of the information provided under paragraph 3.2, the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1:\n\n(a) the Council shall notify the Owner and provide reasons for its decision in writing; and\n\n(b) the Council may require the Owner in writing to use reasonable endeavours to enter into an unconditional legally binding contract for the transfer of the relevant Affordable Housing Units for a further period of time having regard to the reasons provided by the Council for its decision, PROVIDED THAT the Council shall not require this period to exceed three (3) months."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3(a)",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": {
+    "start": 13985,
+    "end": 14076,
+    "quote": "(a) the Council shall notify the Owner and provide reasons for its decision in writing; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3(b)",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": {
+    "start": 14078,
+    "end": 14453,
+    "quote": "(b) the Council may require the Owner in writing to use reasonable endeavours to enter into an unconditional legally binding contract for the transfer of the relevant Affordable Housing Units for a further period of time having regard to the reasons provided by the Council for its decision, PROVIDED THAT the Council shall not require this period to exceed three (3) months."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": {
+    "start": 14455,
+    "end": 15058,
+    "quote": "3.4 If the Owner uses reasonable endeavours for a further period pursuant to paragraph 3.3 but is still unable to enter into an unconditional contract with an Affordable Housing Provider to transfer the relevant Affordable Housing Units, paragraph 3.2 shall apply with any necessary changes. If following consideration of the information provided, the Council is still not satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract for the transfer of the Affordable Housing Units the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": {
+    "start": 15060,
+    "end": 15376,
+    "quote": "3.5 If the Council confirms in writing that an Alternative Affordable Housing Mix submitted to it is not approved, the Owner may submit an amended mix to the Council for approval. If that amended mix is not approved by the Council the matter shall be referred to an expert pursuant to clause 26 (Dispute Resolution)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "parent": "c3",
+   "at": {
+    "start": 15378,
+    "end": 16038,
+    "quote": "3.6 If the matters in paragraphs 3.4 and/or 3.5 above are referred to an expert pursuant to clause 26 (Dispute Resolution), such referral shall require that if the expert determines that:\n\n(a) the Owner has not used reasonable endeavours in accordance with paragraph 3.4, the expert shall provide directions to the Owner of the steps necessary to satisfactorily demonstrate use of such reasonable endeavours; and/or (as applicable);\n\n(b) the Alternative Affordable Housing Mix should not be approved, the expert shall provide directions to the Owner setting out the amendments required to the submitted Alternative Affordable Housing Mix to make it acceptable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6(a)",
+   "label": "3.6(a)",
+   "parent": "c3.6",
+   "at": {
+    "start": 15567,
+    "end": 15810,
+    "quote": "(a) the Owner has not used reasonable endeavours in accordance with paragraph 3.4, the expert shall provide directions to the Owner of the steps necessary to satisfactorily demonstrate use of such reasonable endeavours; and/or (as applicable);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6(b)",
+   "label": "3.6(b)",
+   "parent": "c3.6",
+   "at": {
+    "start": 15812,
+    "end": 16038,
+    "quote": "(b) the Alternative Affordable Housing Mix should not be approved, the expert shall provide directions to the Owner setting out the amendments required to the submitted Alternative Affordable Housing Mix to make it acceptable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "parent": "c3",
+   "at": {
+    "start": 16040,
+    "end": 16483,
+    "quote": "3.7 If the Owner is directed pursuant to:\n\n(a) paragraph 3.6(a) above, the Owner may take the steps prescribed by the expert and submit documentary evidence of compliance with the directions supported by details of the steps taken for approval to the Council; and/or (as applicable)\n\n(b) paragraph 3.6(b) above, the Owner may submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7(a)",
+   "label": "3.7(a)",
+   "parent": "c3.7",
+   "at": {
+    "start": 16083,
+    "end": 16322,
+    "quote": "(a) paragraph 3.6(a) above, the Owner may take the steps prescribed by the expert and submit documentary evidence of compliance with the directions supported by details of the steps taken for approval to the Council; and/or (as applicable)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7(b)",
+   "label": "3.7(b)",
+   "parent": "c3.7",
+   "at": {
+    "start": 16324,
+    "end": 16483,
+    "quote": "(b) paragraph 3.6(b) above, the Owner may submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "parent": "c3",
+   "at": {
+    "start": 16485,
+    "end": 17000,
+    "quote": "3.8 If the Council is satisfied that the directions from the expert have been complied with by the Owner in accordance with paragraph 3.7(a) above, it shall confirm in writing that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units. If the Council is not satisfied that the directions have been complied with the matter may be referred to the expert again as necessary pursuant to Clause 26."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "parent": "c3",
+   "at": {
+    "start": 17002,
+    "end": 17411,
+    "quote": "3.9 If the Owner submits an amended Alternative Affordable Housing Mix to the Council pursuant to paragraph 3.7(b) above which accords with the directions of the expert the Council shall promptly and in writing approve the Alternative Affordable Housing Mix. If the Council does not approve the Alternative Affordable Housing Mix the matter may referred to the expert again as necessary pursuant to Clause 26."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "parent": "c3",
+   "at": {
+    "start": 17413,
+    "end": 18171,
+    "quote": "3.10 If an Alternative Affordable Housing Mix is submitted and the Council or an expert (as applicable, in each case) notifies the Owner in writing that:\n\n(a) it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so; and\n\n(b) an Alternative Affordable Housing Mix is approved, the Owner shall use reasonable endeavours for a period of three (3) months to enter an unconditional legally binding contract for the transfer of the Affordable Housing Units on reasonable commercial terms and in accordance with the provisions of this Schedule and the approved Alternative Affordable Housing Mix."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10(a)",
+   "label": "3.10(a)",
+   "parent": "c3.10",
+   "at": {
+    "start": 17568,
+    "end": 17801,
+    "quote": "(a) it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10(b)",
+   "label": "3.10(b)",
+   "parent": "c3.10",
+   "at": {
+    "start": 17803,
+    "end": 18171,
+    "quote": "(b) an Alternative Affordable Housing Mix is approved, the Owner shall use reasonable endeavours for a period of three (3) months to enter an unconditional legally binding contract for the transfer of the Affordable Housing Units on reasonable commercial terms and in accordance with the provisions of this Schedule and the approved Alternative Affordable Housing Mix."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "parent": "c3",
+   "at": {
+    "start": 18173,
+    "end": 19203,
+    "quote": "3.11 If:\n\n(a) the Council or an expert (as applicable, in each case) notifies the Owner in writing that it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so, and the reason an unconditional contract has not been entered into is not identified as being the Affordable Housing Mix; or\n\n(b) the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10 with the approved Alternative Affordable Housing Mix, the Owner may elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units [and shall submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement]20."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11(a)",
+   "label": "3.11(a)",
+   "parent": "c3.11",
+   "at": {
+    "start": 18183,
+    "end": 18627,
+    "quote": "(a) the Council or an expert (as applicable, in each case) notifies the Owner in writing that it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so, and the reason an unconditional contract has not been entered into is not identified as being the Affordable Housing Mix; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11(b)",
+   "label": "3.11(b)",
+   "parent": "c3.11",
+   "at": {
+    "start": 18629,
+    "end": 19203,
+    "quote": "(b) the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10 with the approved Alternative Affordable Housing Mix, the Owner may elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units [and shall submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement]20."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "parent": "c3",
+   "at": {
+    "start": 19205,
+    "end": 19524,
+    "quote": "3.12 If the Owner elects to pay the Affordable Housing Contribution pursuant to paragraph 2.16 payment of such contribution shall constitute compliance with the requirements of paragraph 2 to the extent of the [number/percentage] of Affordable Housing Units which the Affordable Housing Contribution is paid in lieu of."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "parent": "c3",
+   "at": {
+    "start": 19526,
+    "end": 20181,
+    "quote": "3.13 If the agreed Affordable Housing Contribution is to be paid in lieu of provision within the Development of all the Affordable Housing Units, the contribution shall be paid in accordance with the deadlines and restrictions set out in paragraph 2.2. If the agreed Affordable Housing Contribution is to be paid in lieu of some but not all of the Affordable Housing Units, the Affordable Housing Units that are to be provided on Site within the Development and the Affordable Housing Contribution shall be provided and (as applicable) paid in a manner and at the times required so as to comply with those same deadlines and restrictions in paragraph 2.2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "parent": "c3",
+   "at": {
+    "start": 20183,
+    "end": 20706,
+    "quote": "3.14 Upon receipt by the Council of the Affordable Housing Contribution in respect of the relevant Affordable Housing Units, the provisions of this paragraph 2 shall no longer apply to those Dwellings and the Owner shall be entitled to dispose of the same on the open market as Market Housing Units free of the obligations and restrictions in this Schedule.]\n\nThis wording in square brackets will not be required where the sum of the Affordable Housing Contribution has already been calculated and is set as a fixed amount."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Enforceability",
+   "parent": "cS",
+   "at": {
+    "start": 20708,
+    "end": 23329,
+    "quote": "4. Enforceability21\n\n4.1 None of the provisions contained at paragraph 2 [or 3] of this Schedule shall be binding on a mortgagee or chargee (or any receiver (including an administrative receiver) appointed by such mortgagee or chargee or any other person appointed under any security documentation to enable such mortgagee or chargee to realise its security or any administrator (howsoever appointed) including a housing administrator (each a “Receiver”)) of the whole or any part of the Affordable Housing Units or any persons or bodies deriving title through such mortgagee or chargee or Receiver PROVIDED THAT:\n\n(a) such mortgagee or chargee or Receiver shall first give written notice to the Council of its intention to dispose of the Affordable Housing Units and shall have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses; and\n\n(b) if such disposal has not been completed within the three (3) month period, the mortgagee, chargee or Receiver shall be entitled to dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule which provisions shall determine absolutely in relation to those Affordable Housing Units only.\n\n4.2 The provisions contained in paragraph 2 [or 3] of this Schedule shall not bind nor be enforceable against the following:\n\n(a) any owner or tenant of an Affordable Housing Unit who has exercised a statutory or equivalent right to acquire or right to buy or preserved right to buy;\n\n(b) any part or parts of the Affordable Housing Units disposed of in accordance with paragraph [4.1 / 4.1];\n\n(c) [any Shared Ownership Unit22 where the tenant has acquired all the equity in the relevant Shared Ownership Unit]23; or\n\n(d) any successors in title to or any persons deriving title through any of the persons referred to in sub-paragraphs (a)-(c) above.\n\nThis is based on the National Housing Federation Mortgagee in Possession clause. For strategic schemes in London there is also a GLA model Mortgagee in Possession clause.\n\nThis may also apply to other intermediate products where there is a right to purchase equity in the unit and become the full owner.\n\nThis will not apply and can be deleted where purchasing 100% of the equity in a Shared Ownership Unit is not permitted, see footnote 14 above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 20729,
+    "end": 22228,
+    "quote": "4.1 None of the provisions contained at paragraph 2 [or 3] of this Schedule shall be binding on a mortgagee or chargee (or any receiver (including an administrative receiver) appointed by such mortgagee or chargee or any other person appointed under any security documentation to enable such mortgagee or chargee to realise its security or any administrator (howsoever appointed) including a housing administrator (each a “Receiver”)) of the whole or any part of the Affordable Housing Units or any persons or bodies deriving title through such mortgagee or chargee or Receiver PROVIDED THAT:\n\n(a) such mortgagee or chargee or Receiver shall first give written notice to the Council of its intention to dispose of the Affordable Housing Units and shall have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses; and\n\n(b) if such disposal has not been completed within the three (3) month period, the mortgagee, chargee or Receiver shall be entitled to dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule which provisions shall determine absolutely in relation to those Affordable Housing Units only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1(a)",
+   "label": "4.1(a)",
+   "parent": "c4.1",
+   "at": {
+    "start": 21323,
+    "end": 21889,
+    "quote": "(a) such mortgagee or chargee or Receiver shall first give written notice to the Council of its intention to dispose of the Affordable Housing Units and shall have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1(b)",
+   "label": "4.1(b)",
+   "parent": "c4.1",
+   "at": {
+    "start": 21891,
+    "end": 22228,
+    "quote": "(b) if such disposal has not been completed within the three (3) month period, the mortgagee, chargee or Receiver shall be entitled to dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule which provisions shall determine absolutely in relation to those Affordable Housing Units only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 22230,
+    "end": 23329,
+    "quote": "4.2 The provisions contained in paragraph 2 [or 3] of this Schedule shall not bind nor be enforceable against the following:\n\n(a) any owner or tenant of an Affordable Housing Unit who has exercised a statutory or equivalent right to acquire or right to buy or preserved right to buy;\n\n(b) any part or parts of the Affordable Housing Units disposed of in accordance with paragraph [4.1 / 4.1];\n\n(c) [any Shared Ownership Unit22 where the tenant has acquired all the equity in the relevant Shared Ownership Unit]23; or\n\n(d) any successors in title to or any persons deriving title through any of the persons referred to in sub-paragraphs (a)-(c) above.\n\nThis is based on the National Housing Federation Mortgagee in Possession clause. For strategic schemes in London there is also a GLA model Mortgagee in Possession clause.\n\nThis may also apply to other intermediate products where there is a right to purchase equity in the unit and become the full owner.\n\nThis will not apply and can be deleted where purchasing 100% of the equity in a Shared Ownership Unit is not permitted, see footnote 14 above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2(a)",
+   "label": "4.2(a)",
+   "parent": "c4.2",
+   "at": {
+    "start": 22356,
+    "end": 22513,
+    "quote": "(a) any owner or tenant of an Affordable Housing Unit who has exercised a statutory or equivalent right to acquire or right to buy or preserved right to buy;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2(b)",
+   "label": "4.2(b)",
+   "parent": "c4.2",
+   "at": {
+    "start": 22515,
+    "end": 22622,
+    "quote": "(b) any part or parts of the Affordable Housing Units disposed of in accordance with paragraph [4.1 / 4.1];"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2(c)",
+   "label": "4.2(c)",
+   "parent": "c4.2",
+   "at": {
+    "start": 22624,
+    "end": 22746,
+    "quote": "(c) [any Shared Ownership Unit22 where the tenant has acquired all the equity in the relevant Shared Ownership Unit]23; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2(d)",
+   "label": "4.2(d)",
+   "parent": "c4.2",
+   "at": {
+    "start": 22748,
+    "end": 23329,
+    "quote": "(d) any successors in title to or any persons deriving title through any of the persons referred to in sub-paragraphs (a)-(c) above.\n\nThis is based on the National Housing Federation Mortgagee in Possession clause. For strategic schemes in London there is also a GLA model Mortgagee in Possession clause.\n\nThis may also apply to other intermediate products where there is a right to purchase equity in the unit and become the full owner.\n\nThis will not apply and can be deleted where purchasing 100% of the equity in a Shared Ownership Unit is not permitted, see footnote 14 above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Annex 1",
+   "heading": "Affordable Housing Mix",
+   "parent": "cS",
+   "at": {
+    "start": 23331,
+    "end": 23849,
+    "quote": "Schedule 1: ANNEX 1\n\nAffordable Housing Mix\n\nTenure Size (by number of bedrooms) Number [Social Rented Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Social Rented Units]\n\n[Affordable Rented Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Affordable Rented Units]\n\n[Shared Ownership Units] [1 bedroom Dwelling] [ ]\n\n[2 bedroom Dwelling] [ ]\n\n[3 bedroom Dwelling] [ ]\n\nTotal [Shared Ownership Units]\n\nTOTAL [All tenures and sizes]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "Annex 2",
+   "heading": "Affordable Housing Plan",
+   "parent": "cS",
+   "at": {
+    "start": 23851,
+    "end": 24007,
+    "quote": "[Schedule 1: ANNEX 2 Affordable Housing Plan]\n\nThis table is an example only and should be amended to insert the relevant tenures, sizes and totals of each."
+   },
+   "found_by": "b"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p2",
+   "name": "Council",
+   "kind": "public_body",
+   "at": {
+    "start": 240,
+    "end": 247,
+    "quote": "Council"
+   },
+   "role": "Council",
+   "note": "Named in the main deed, not here.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 240,
+     "end": 247,
+     "quote": "Council"
+    },
+    {
+     "start": 554,
+     "end": 561,
+     "quote": "Council"
+    },
+    {
+     "start": 675,
+     "end": 682,
+     "quote": "Council"
+    },
+    {
+     "start": 749,
+     "end": 756,
+     "quote": "Council"
+    },
+    {
+     "start": 870,
+     "end": 877,
+     "quote": "Council"
+    },
+    {
+     "start": 2317,
+     "end": 2324,
+     "quote": "Council"
+    },
+    {
+     "start": 2725,
+     "end": 2732,
+     "quote": "Council"
+    },
+    {
+     "start": 3137,
+     "end": 3144,
+     "quote": "Council"
+    },
+    {
+     "start": 3418,
+     "end": 3425,
+     "quote": "Council"
+    },
+    {
+     "start": 5128,
+     "end": 5135,
+     "quote": "Council"
+    },
+    {
+     "start": 5721,
+     "end": 5728,
+     "quote": "Council"
+    },
+    {
+     "start": 6091,
+     "end": 6098,
+     "quote": "Council"
+    },
+    {
+     "start": 6117,
+     "end": 6124,
+     "quote": "Council"
+    },
+    {
+     "start": 7241,
+     "end": 7248,
+     "quote": "Council"
+    },
+    {
+     "start": 8640,
+     "end": 8647,
+     "quote": "Council"
+    },
+    {
+     "start": 11950,
+     "end": 11957,
+     "quote": "Council"
+    },
+    {
+     "start": 12300,
+     "end": 12307,
+     "quote": "Council"
+    },
+    {
+     "start": 13246,
+     "end": 13253,
+     "quote": "Council"
+    },
+    {
+     "start": 13772,
+     "end": 13779,
+     "quote": "Council"
+    },
+    {
+     "start": 13879,
+     "end": 13886,
+     "quote": "Council"
+    },
+    {
+     "start": 13993,
+     "end": 14000,
+     "quote": "Council"
+    },
+    {
+     "start": 14086,
+     "end": 14093,
+     "quote": "Council"
+    },
+    {
+     "start": 14344,
+     "end": 14351,
+     "quote": "Council"
+    },
+    {
+     "start": 14388,
+     "end": 14395,
+     "quote": "Council"
+    },
+    {
+     "start": 14807,
+     "end": 14814,
+     "quote": "Council"
+    },
+    {
+     "start": 15071,
+     "end": 15078,
+     "quote": "Council"
+    },
+    {
+     "start": 15218,
+     "end": 15225,
+     "quote": "Council"
+    },
+    {
+     "start": 15283,
+     "end": 15290,
+     "quote": "Council"
+    },
+    {
+     "start": 16291,
+     "end": 16298,
+     "quote": "Council"
+    },
+    {
+     "start": 16427,
+     "end": 16434,
+     "quote": "Council"
+    },
+    {
+     "start": 16496,
+     "end": 16503,
+     "quote": "Council"
+    },
+    {
+     "start": 16849,
+     "end": 16856,
+     "quote": "Council"
+    },
+    {
+     "start": 17080,
+     "end": 17087,
+     "quote": "Council"
+    },
+    {
+     "start": 17175,
+     "end": 17182,
+     "quote": "Council"
+    },
+    {
+     "start": 17268,
+     "end": 17275,
+     "quote": "Council"
+    },
+    {
+     "start": 17480,
+     "end": 17487,
+     "quote": "Council"
+    },
+    {
+     "start": 18191,
+     "end": 18198,
+     "quote": "Council"
+    },
+    {
+     "start": 19178,
+     "end": 19185,
+     "quote": "Council"
+    },
+    {
+     "start": 20208,
+     "end": 20215,
+     "quote": "Council"
+    },
+    {
+     "start": 21404,
+     "end": 21411,
+     "quote": "Council"
+    },
+    {
+     "start": 21688,
+     "end": 21695,
+     "quote": "Council"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Owner",
+   "kind": "other",
+   "at": {
+    "start": 541,
+    "end": 546,
+    "quote": "Owner"
+   },
+   "role": "Owner",
+   "note": "Named in the main deed, not here.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 541,
+     "end": 546,
+     "quote": "Owner"
+    },
+    {
+     "start": 8412,
+     "end": 8417,
+     "quote": "Owner"
+    },
+    {
+     "start": 8439,
+     "end": 8444,
+     "quote": "Owner"
+    },
+    {
+     "start": 8653,
+     "end": 8658,
+     "quote": "Owner"
+    },
+    {
+     "start": 10689,
+     "end": 10694,
+     "quote": "Owner"
+    },
+    {
+     "start": 10886,
+     "end": 10891,
+     "quote": "Owner"
+    },
+    {
+     "start": 11189,
+     "end": 11194,
+     "quote": "Owner"
+    },
+    {
+     "start": 11606,
+     "end": 11611,
+     "quote": "Owner"
+    },
+    {
+     "start": 12021,
+     "end": 12026,
+     "quote": "Owner"
+    },
+    {
+     "start": 12273,
+     "end": 12278,
+     "quote": "Owner"
+    },
+    {
+     "start": 12405,
+     "end": 12410,
+     "quote": "Owner"
+    },
+    {
+     "start": 12629,
+     "end": 12634,
+     "quote": "Owner"
+    },
+    {
+     "start": 13913,
+     "end": 13918,
+     "quote": "Owner"
+    },
+    {
+     "start": 14018,
+     "end": 14023,
+     "quote": "Owner"
+    },
+    {
+     "start": 14110,
+     "end": 14115,
+     "quote": "Owner"
+    },
+    {
+     "start": 14466,
+     "end": 14471,
+     "quote": "Owner"
+    },
+    {
+     "start": 14847,
+     "end": 14852,
+     "quote": "Owner"
+    },
+    {
+     "start": 15179,
+     "end": 15184,
+     "quote": "Owner"
+    },
+    {
+     "start": 15575,
+     "end": 15580,
+     "quote": "Owner"
+    },
+    {
+     "start": 15693,
+     "end": 15698,
+     "quote": "Owner"
+    },
+    {
+     "start": 15922,
+     "end": 15927,
+     "quote": "Owner"
+    },
+    {
+     "start": 16051,
+     "end": 16056,
+     "quote": "Owner"
+    },
+    {
+     "start": 16115,
+     "end": 16120,
+     "quote": "Owner"
+    },
+    {
+     "start": 16356,
+     "end": 16361,
+     "quote": "Owner"
+    },
+    {
+     "start": 16584,
+     "end": 16589,
+     "quote": "Owner"
+    },
+    {
+     "start": 16670,
+     "end": 16675,
+     "quote": "Owner"
+    },
+    {
+     "start": 17013,
+     "end": 17018,
+     "quote": "Owner"
+    },
+    {
+     "start": 17544,
+     "end": 17549,
+     "quote": "Owner"
+    },
+    {
+     "start": 17597,
+     "end": 17602,
+     "quote": "Owner"
+    },
+    {
+     "start": 17862,
+     "end": 17867,
+     "quote": "Owner"
+    },
+    {
+     "start": 18255,
+     "end": 18260,
+     "quote": "Owner"
+    },
+    {
+     "start": 18302,
+     "end": 18307,
+     "quote": "Owner"
+    },
+    {
+     "start": 18637,
+     "end": 18642,
+     "quote": "Owner"
+    },
+    {
+     "start": 18941,
+     "end": 18946,
+     "quote": "Owner"
+    },
+    {
+     "start": 19217,
+     "end": 19222,
+     "quote": "Owner"
+    },
+    {
+     "start": 20392,
+     "end": 20397,
+     "quote": "Owner"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "expert",
+   "kind": "other",
+   "at": {
+    "start": 15008,
+    "end": 15014,
+    "quote": "expert"
+   },
+   "note": "Appointed under clause 26 of the main deed.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 15008,
+     "end": 15014,
+     "quote": "expert"
+    },
+    {
+     "start": 15326,
+     "end": 15332,
+     "quote": "expert"
+    },
+    {
+     "start": 15451,
+     "end": 15457,
+     "quote": "expert"
+    },
+    {
+     "start": 15542,
+     "end": 15548,
+     "quote": "expert"
+    },
+    {
+     "start": 15654,
+     "end": 15660,
+     "quote": "expert"
+    },
+    {
+     "start": 15883,
+     "end": 15889,
+     "quote": "expert"
+    },
+    {
+     "start": 16158,
+     "end": 16164,
+     "quote": "expert"
+    },
+    {
+     "start": 16476,
+     "end": 16482,
+     "quote": "expert"
+    },
+    {
+     "start": 16546,
+     "end": 16552,
+     "quote": "expert"
+    },
+    {
+     "start": 16952,
+     "end": 16958,
+     "quote": "expert"
+    },
+    {
+     "start": 17164,
+     "end": 17170,
+     "quote": "expert"
+    },
+    {
+     "start": 17363,
+     "end": 17369,
+     "quote": "expert"
+    },
+    {
+     "start": 17494,
+     "end": 17500,
+     "quote": "expert"
+    },
+    {
+     "start": 18205,
+     "end": 18211,
+     "quote": "expert"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "mortgagee or chargee",
+   "kind": "class",
+   "at": {
+    "start": 20827,
+    "end": 20847,
+    "quote": "mortgagee or chargee"
+   },
+   "aliases": [
+    "mortgagee, chargee"
+   ],
+   "note": "Given duties and rights together with a Receiver in paragraph 4.1.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 20827,
+     "end": 20847,
+     "quote": "mortgagee or chargee"
+    },
+    {
+     "start": 20922,
+     "end": 20942,
+     "quote": "mortgagee or chargee"
+    },
+    {
+     "start": 21021,
+     "end": 21041,
+     "quote": "mortgagee or chargee"
+    },
+    {
+     "start": 21274,
+     "end": 21294,
+     "quote": "mortgagee or chargee"
+    },
+    {
+     "start": 21332,
+     "end": 21352,
+     "quote": "mortgagee or chargee"
+    },
+    {
+     "start": 21974,
+     "end": 21992,
+     "quote": "mortgagee, chargee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Receiver",
+   "kind": "class",
+   "at": {
+    "start": 20856,
+    "end": 20864,
+    "quote": "receiver"
+   },
+   "role": "Receiver",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 21152,
+     "end": 21160,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21298,
+     "end": 21306,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21356,
+     "end": 21364,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21996,
+     "end": 22004,
+     "quote": "Receiver"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 178,
+    "end": 196,
+    "quote": "Affordable Housing"
+   },
+   "meaning": {
+    "start": 204,
+    "end": 477,
+    "quote": "housing for sale or rent within the Council’s administrative area for those whose needs are not met by the market and which complies with the definition of Affordable Housing in Annex 2 of the National Planning Policy Framework3 as the same may be updated from time to time"
+   },
+   "uses": [
+    {
+     "start": 11,
+     "end": 29,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 178,
+     "end": 196,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 360,
+     "end": 378,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 622,
+     "end": 640,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 719,
+     "end": 737,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 1089,
+     "end": 1107,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 1123,
+     "end": 1141,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 2509,
+     "end": 2527,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 2548,
+     "end": 2566,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 2611,
+     "end": 2629,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 2917,
+     "end": 2935,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 3018,
+     "end": 3036,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 3200,
+     "end": 3218,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 3666,
+     "end": 3684,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 3705,
+     "end": 3723,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 4174,
+     "end": 4192,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5175,
+     "end": 5193,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5377,
+     "end": 5395,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5416,
+     "end": 5434,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5479,
+     "end": 5497,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5541,
+     "end": 5559,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5657,
+     "end": 5675,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 5964,
+     "end": 5982,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 6054,
+     "end": 6072,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 6176,
+     "end": 6194,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 6455,
+     "end": 6473,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 7005,
+     "end": 7023,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 7413,
+     "end": 7431,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 7612,
+     "end": 7630,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 7651,
+     "end": 7669,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 7947,
+     "end": 7965,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8158,
+     "end": 8176,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8198,
+     "end": 8216,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8463,
+     "end": 8481,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8565,
+     "end": 8583,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8854,
+     "end": 8872,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8892,
+     "end": 8910,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 8986,
+     "end": 9004,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 9072,
+     "end": 9090,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 9252,
+     "end": 9270,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 9283,
+     "end": 9301,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 9446,
+     "end": 9464,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 10531,
+     "end": 10549,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11250,
+     "end": 11268,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11305,
+     "end": 11323,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11752,
+     "end": 11770,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11804,
+     "end": 11822,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11918,
+     "end": 11936,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 11980,
+     "end": 11998,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 12091,
+     "end": 12109,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 12158,
+     "end": 12176,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 12484,
+     "end": 12502,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 13118,
+     "end": 13136,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 13143,
+     "end": 13161,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 13320,
+     "end": 13338,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 14245,
+     "end": 14263,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 14614,
+     "end": 14632,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 14667,
+     "end": 14685,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 14948,
+     "end": 14966,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 16755,
+     "end": 16773,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 16816,
+     "end": 16834,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 17682,
+     "end": 17700,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 17743,
+     "end": 17761,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18008,
+     "end": 18026,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18387,
+     "end": 18405,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18448,
+     "end": 18466,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18707,
+     "end": 18725,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18768,
+     "end": 18786,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 18979,
+     "end": 18997,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19052,
+     "end": 19070,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19139,
+     "end": 19157,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19241,
+     "end": 19259,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19438,
+     "end": 19456,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19473,
+     "end": 19491,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19545,
+     "end": 19563,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19646,
+     "end": 19664,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19793,
+     "end": 19811,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19874,
+     "end": 19892,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19904,
+     "end": 19922,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 19992,
+     "end": 20010,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 20223,
+     "end": 20241,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 20282,
+     "end": 20300,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 20617,
+     "end": 20635,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 21196,
+     "end": 21214,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 21447,
+     "end": 21465,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 21614,
+     "end": 21632,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 21650,
+     "end": 21668,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 22041,
+     "end": 22059,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 22198,
+     "end": 22216,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 22386,
+     "end": 22404,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 22544,
+     "end": 22562,
+     "quote": "Affordable Housing"
+    },
+    {
+     "start": 23872,
+     "end": 23890,
+     "quote": "Affordable Housing"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 482,
+    "end": 577,
+    "quote": "Affordable Housing means a financial sum to be paid by the Owner to the Council in Contribution"
+   },
+   "meaning": {
+    "start": 507,
+    "end": 1424,
+    "quote": "a financial sum to be paid by the Owner to the Council in Contribution” lieu of the provision of any or all of the Affordable Housing Units, such sum to be used by the Council for the provision or improvement of Affordable Housing within the Council’s administrative area and [which shall be £[X] [Index Linked]] [such sum to be calculated in accordance with the Council’s policy document entitled [ ]] [such sum to be equal to the difference between (A) the Market Value of the relevant Dwellings and (B) the value at which those units would reasonably have been disposed of to an Affordable Housing Provider as an Affordable Housing Unit (in accordance with the Affordable Housing Mix), each assessed at the time the payment is due] [such sum to be equal to x% of the Market Value of the relevant [insert relevant tenure definition] Units and y% of the Market Value of the [insert relevant tenure definition] Units4"
+   },
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term.",
+   "uses": [
+    {
+     "start": 482,
+     "end": 577,
+     "quote": "Affordable Housing means a financial sum to be paid by the Owner to the Council in Contribution"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 2402,
+    "end": 2424,
+    "quote": "Affordable Housing Mix"
+   },
+   "meaning": {
+    "start": 2432,
+    "end": 2807,
+    "quote": "the mix of tenures and sizes (by reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] as set out in Annex 1 to this Schedule or such amended mix as may be agreed in writing by the Council whether by approval of an Alternative Affordable Housing Mix or otherwise5"
+   },
+   "uses": [
+    {
+     "start": 1171,
+     "end": 1193,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 2402,
+     "end": 2424,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 2771,
+     "end": 2793,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 4375,
+     "end": 4397,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 8511,
+     "end": 8533,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 13214,
+     "end": 13236,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 13696,
+     "end": 13718,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 13742,
+     "end": 13764,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 15119,
+     "end": 15141,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 15832,
+     "end": 15854,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 15993,
+     "end": 16015,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 16397,
+     "end": 16419,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 17050,
+     "end": 17072,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 17237,
+     "end": 17259,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 17309,
+     "end": 17331,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 17436,
+     "end": 17458,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 17822,
+     "end": 17844,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 18148,
+     "end": 18170,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 18601,
+     "end": 18623,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 18913,
+     "end": 18935,
+     "quote": "Affordable Housing Mix"
+    },
+    {
+     "start": 23352,
+     "end": 23374,
+     "quote": "Affordable Housing Mix"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 2811,
+    "end": 2897,
+    "quote": "Affordable Housing means the plan attached to this Deed at Annex 2 showing the Plan[s]"
+   },
+   "meaning": {
+    "start": 2836,
+    "end": 2942,
+    "quote": "the plan attached to this Deed at Annex 2 showing the Plan[s]6” locations of the Affordable Housing Units7"
+   },
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term.",
+   "uses": [
+    {
+     "start": 2811,
+     "end": 2897,
+     "quote": "Affordable Housing means the plan attached to this Deed at Annex 2 showing the Plan[s]"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2946,
+    "end": 2980,
+    "quote": "Affordable Housing means: Provider"
+   },
+   "meaning": {
+    "start": 2987,
+    "end": 3500,
+    "quote": "an organisation which provides Affordable Housing and is registered in accordance with the Housing and Regeneration Act 2008 (which shall include the Council if so registered); or\n\n(b) a body proposing to provide Affordable Housing under equivalent arrangements which is approved or accredited by Homes England or an equivalent successor body whose terms of approval or accreditation have been evidenced to the satisfaction of the Council in writing; or\n\n(c) any other provider approved in writing by the Council8"
+   },
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term.",
+   "uses": [
+    {
+     "start": 2946,
+     "end": 2980,
+     "quote": "Affordable Housing means: Provider"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 3504,
+    "end": 3587,
+    "quote": "Affordable Housing means the Dwellings which are to be provided as Affordable Units"
+   },
+   "meaning": {
+    "start": 3529,
+    "end": 3629,
+    "quote": "the Dwellings which are to be provided as Affordable Units” Housing in accordance with this Schedule"
+   },
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term.",
+   "uses": [
+    {
+     "start": 3504,
+     "end": 3587,
+     "quote": "Affordable Housing means the Dwellings which are to be provided as Affordable Units"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3633,
+    "end": 3655,
+    "quote": "Affordable Rented Unit"
+   },
+   "meaning": {
+    "start": 3663,
+    "end": 3881,
+    "quote": "an Affordable Housing Unit provided by an Affordable Housing Provider that meets the conditions for ‘other affordable housing for rent’ set out in paragraph b of Annex 29 of the NPPF10 and rented to eligible households"
+   },
+   "uses": [
+    {
+     "start": 3633,
+     "end": 3655,
+     "quote": "Affordable Rented Unit"
+    },
+    {
+     "start": 10780,
+     "end": 10802,
+     "quote": "Affordable Rented Unit"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 5098,
+    "end": 5116,
+    "quote": "Allocations Policy"
+   },
+   "meaning": {
+    "start": 5124,
+    "end": 5233,
+    "quote": "the Council’s policy for allocating tenants to the Affordable Housing Units (applicable at the relevant time)"
+   },
+   "uses": [
+    {
+     "start": 5098,
+     "end": 5116,
+     "quote": "Allocations Policy"
+    },
+    {
+     "start": 11114,
+     "end": 11132,
+     "quote": "Allocations Policy"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 5237,
+    "end": 5331,
+    "quote": "Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix"
+   },
+   "meaning": {
+    "start": 5266,
+    "end": 5785,
+    "quote": "a scheme setting out the mix of tenures and sizes (by Housing Mix” reference to the number of bedrooms) of the Affordable Housing and the numbers of [Affordable Housing Units] / [habitable rooms to be provided as Affordable Housing] indicating (where relevant) if any of the Affordable Housing Units have been transferred or are subject to an unconditional contract for their transfer to an Affordable Housing Provider, such scheme to be submitted to the Council for approval pursuant to the provisions of this Schedule"
+   },
+   "note": "Two-column layout splits the term; the span runs over part of the meaning so as to hold the whole term.",
+   "uses": [
+    {
+     "start": 5237,
+     "end": 5331,
+     "quote": "Alternative Affordable means a scheme setting out the mix of tenures and sizes (by Housing Mix"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5789,
+    "end": 5797,
+    "quote": "Dwelling"
+   },
+   "meaning": {
+    "start": 5805,
+    "end": 5906,
+    "quote": "any residential dwelling (including a house, flat or bungalow) permitted by the Planning Permission11"
+   },
+   "uses": [
+    {
+     "start": 5789,
+     "end": 5797,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 5939,
+     "end": 5947,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 6272,
+     "end": 6280,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 6419,
+     "end": 6427,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23452,
+     "end": 23460,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23478,
+     "end": 23486,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23504,
+     "end": 23512,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23585,
+     "end": 23593,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23611,
+     "end": 23619,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23637,
+     "end": 23645,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23721,
+     "end": 23729,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23747,
+     "end": 23755,
+     "quote": "Dwelling"
+    },
+    {
+     "start": 23773,
+     "end": 23781,
+     "quote": "Dwelling"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 5910,
+    "end": 5929,
+    "quote": "Market Housing Unit"
+   },
+   "meaning": {
+    "start": 5937,
+    "end": 5989,
+    "quote": "a Dwelling which is not an Affordable Housing Unit12"
+   },
+   "uses": [
+    {
+     "start": 5910,
+     "end": 5929,
+     "quote": "Market Housing Unit"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 5993,
+    "end": 6014,
+    "quote": "Nominations Agreement"
+   },
+   "meaning": {
+    "start": 6022,
+    "end": 6200,
+    "quote": "an agreement entered into by an Affordable Housing Provider with the Council which permits the Council to nominate prospective tenants or lessees for the Affordable Housing Units"
+   },
+   "uses": [
+    {
+     "start": 5993,
+     "end": 6014,
+     "quote": "Nominations Agreement"
+    },
+    {
+     "start": 10813,
+     "end": 10834,
+     "quote": "Nominations Agreement"
+    },
+    {
+     "start": 11038,
+     "end": 11059,
+     "quote": "Nominations Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 6206,
+    "end": 6218,
+    "quote": "Market Value"
+   },
+   "meaning": {
+    "start": 6228,
+    "end": 6619,
+    "quote": "the estimated amount for which the relevant Dwelling could exchange on the valuation date assuming:\n\n(a) a willing buyer and a willing seller;\n\n(b) an arm’s length transaction;\n\n(c) that the Dwelling is disposed of free of the Affordable Housing obligations and restrictions in this Schedule;\n\n(d) proper marketing and the parties having acted knowledgeably, prudently and without compulsion"
+   },
+   "uses": [
+    {
+     "start": 966,
+     "end": 978,
+     "quote": "Market Value"
+    },
+    {
+     "start": 1277,
+     "end": 1289,
+     "quote": "Market Value"
+    },
+    {
+     "start": 1362,
+     "end": 1374,
+     "quote": "Market Value"
+    },
+    {
+     "start": 6206,
+     "end": 6218,
+     "quote": "Market Value"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 6624,
+    "end": 6644,
+    "quote": "Practically Complete"
+   },
+   "meaning": {
+    "start": 6652,
+    "end": 7513,
+    "quote": "the issue of a certificate of practical completion by the Developer’s architect, engineer or other certifying officer as the case may be under the relevant building contract entered into in\n\n“Planning Permission”, “Planning Application”, and “Development” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nThis template does not deal with types of residential development other than private market housing such as build to rent (which often require discount market rent as the affordable product).\n\nThe Council’s model agreement or draft form of nomination agreement may be attached but this is not a requirement.\n\nDefinition to be included if required for the definition of Affordable Housing Contribution.\n\nrespect of the Development [or particular Phase15] or part thereof"
+   },
+   "note": "Footnotes interrupt the meaning.",
+   "uses": [
+    {
+     "start": 6624,
+     "end": 6644,
+     "quote": "Practically Complete"
+    },
+    {
+     "start": 8949,
+     "end": 8969,
+     "quote": "Practically Complete"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 7518,
+    "end": 7535,
+    "quote": "Residential Phase"
+   },
+   "meaning": {
+    "start": 7543,
+    "end": 7575,
+    "quote": "a Phase which includes Dwellings"
+   },
+   "uses": [
+    {
+     "start": 7518,
+     "end": 7535,
+     "quote": "Residential Phase"
+    },
+    {
+     "start": 8802,
+     "end": 8819,
+     "quote": "Residential Phase"
+    },
+    {
+     "start": 8926,
+     "end": 8943,
+     "quote": "Residential Phase"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 7580,
+    "end": 7601,
+    "quote": "Shared Ownership Unit"
+   },
+   "meaning": {
+    "start": 7609,
+    "end": 8124,
+    "quote": "an Affordable Housing Unit provided by an Affordable Housing Provider to eligible households pursuant to shared ownership arrangements within the meaning of Section 70(4) of the Housing and Regeneration Act 2008, where a proportion of the equity is sold on a long lease to the purchaser and the remainder of the equity is retained by the Affordable Housing Provider subject to rent being charged on the retained equity, on terms that entitle the purchaser to acquire up to [ ] %16 of the equity in the relevant unit"
+   },
+   "uses": [
+    {
+     "start": 7580,
+     "end": 7601,
+     "quote": "Shared Ownership Unit"
+    },
+    {
+     "start": 22718,
+     "end": 22739,
+     "quote": "Shared Ownership Unit"
+    },
+    {
+     "start": 23267,
+     "end": 23288,
+     "quote": "Shared Ownership Unit"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 8128,
+    "end": 8146,
+    "quote": "Social Rented Unit"
+   },
+   "meaning": {
+    "start": 8154,
+    "end": 8406,
+    "quote": "the Affordable Housing Units provided by an Affordable Housing Provider as social rented housing to eligible households and which conform with guideline target rents determined through, and subject to the controls specified in, the national rent regime"
+   },
+   "uses": [
+    {
+     "start": 8128,
+     "end": 8146,
+     "quote": "Social Rented Unit"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 21152,
+    "end": 21160,
+    "quote": "Receiver"
+   },
+   "meaning": {
+    "start": 20852,
+    "end": 21142,
+    "quote": "any receiver (including an administrative receiver) appointed by such mortgagee or chargee or any other person appointed under any security documentation to enable such mortgagee or chargee to realise its security or any administrator (howsoever appointed) including a housing administrator"
+   },
+   "party": "p5",
+   "uses": [
+    {
+     "start": 21152,
+     "end": 21160,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21298,
+     "end": 21306,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21356,
+     "end": 21364,
+     "quote": "Receiver"
+    },
+    {
+     "start": 21996,
+     "end": 22004,
+     "quote": "Receiver"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 8596,
+    "end": 8647,
+    "quote": "Unless otherwise agreed in writing with the Council"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 10989,
+    "end": 11059,
+    "quote": "otherwise than in accordance with the terms of a Nominations Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 11076,
+    "end": 11132,
+    "quote": "otherwise than in accordance with the Allocations Policy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 11291,
+    "end": 11323,
+    "quote": "other than as Affordable Housing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 11370,
+    "end": 11403,
+    "quote": "other than as Social Rented Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 11455,
+    "end": 11492,
+    "quote": "other than as Affordable Rented Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 11543,
+    "end": 11579,
+    "quote": "other than as Shared Ownership Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 12014,
+    "end": 12267,
+    "quote": "If the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of one or more of the Affordable Housing Units by the date of expiry of the six (6) month period referred to in paragraph 3.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 13603,
+    "end": 13718,
+    "quote": "if the reason an unconditional contract has not been entered into is identified as being the Affordable Housing Mix"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 13799,
+    "end": 13982,
+    "quote": "If following consideration of the information provided under paragraph 3.2, the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 14747,
+    "end": 14972,
+    "quote": "If following consideration of the information provided, the Council is still not satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract for the transfer of the Affordable Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 15064,
+    "end": 15173,
+    "quote": "If the Council confirms in writing that an Alternative Affordable Housing Mix submitted to it is not approved"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 15240,
+    "end": 15290,
+    "quote": "If that amended mix is not approved by the Council"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 15382,
+    "end": 15500,
+    "quote": "If the matters in paragraphs 3.4 and/or 3.5 above are referred to an expert pursuant to clause 26 (Dispute Resolution)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 15535,
+    "end": 15648,
+    "quote": "if the expert determines that:\n\n(a) the Owner has not used reasonable endeavours in accordance with paragraph 3.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 15816,
+    "end": 15877,
+    "quote": "the Alternative Affordable Housing Mix should not be approved"
+   },
+   "note": "Second branch of the if in the opening words of 3.6.",
+   "found_by": "a"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 16044,
+    "end": 16109,
+    "quote": "If the Owner is directed pursuant to:\n\n(a) paragraph 3.6(a) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 16328,
+    "end": 16350,
+    "quote": "paragraph 3.6(b) above"
+   },
+   "note": "Second branch of the if in the opening words of 3.7.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 16489,
+    "end": 16631,
+    "quote": "If the Council is satisfied that the directions from the expert have been complied with by the Owner in accordance with paragraph 3.7(a) above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 16842,
+    "end": 16917,
+    "quote": "If the Council is not satisfied that the directions have been complied with"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 17006,
+    "end": 17170,
+    "quote": "If the Owner submits an amended Alternative Affordable Housing Mix to the Council pursuant to paragraph 3.7(b) above which accords with the directions of the expert"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 17261,
+    "end": 17331,
+    "quote": "If the Council does not approve the Alternative Affordable Housing Mix"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 17418,
+    "end": 17856,
+    "quote": "If an Alternative Affordable Housing Mix is submitted and the Council or an expert (as applicable, in each case) notifies the Owner in writing that:\n\n(a) it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so; and\n\n(b) an Alternative Affordable Housing Mix is approved"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 18178,
+    "end": 18935,
+    "quote": "If:\n\n(a) the Council or an expert (as applicable, in each case) notifies the Owner in writing that it is satisfied that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units but has been unable to do so, and the reason an unconditional contract has not been entered into is not identified as being the Affordable Housing Mix; or\n\n(b) the Owner has been unable to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10 with the approved Alternative Affordable Housing Mix"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 19531,
+    "end": 19670,
+    "quote": "If the agreed Affordable Housing Contribution is to be paid in lieu of provision within the Development of all the Affordable Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 19779,
+    "end": 19898,
+    "quote": "If the agreed Affordable Housing Contribution is to be paid in lieu of some but not all of the Affordable Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 20188,
+    "end": 20306,
+    "quote": "Upon receipt by the Council of the Affordable Housing Contribution in respect of the relevant Affordable Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 21307,
+    "end": 21884,
+    "quote": "PROVIDED THAT:\n\n(a) such mortgagee or chargee or Receiver shall first give written notice to the Council of its intention to dispose of the Affordable Housing Units and shall have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 21895,
+    "end": 21968,
+    "quote": "if such disposal has not been completed within the three (3) month period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 11673,
+    "end": 11687,
+    "quote": "six (6) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12212,
+    "end": 12225,
+    "quote": "six (6) month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 12340,
+    "end": 12353,
+    "quote": "six (6) month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 14436,
+    "end": 14452,
+    "quote": "three (3) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 17916,
+    "end": 17932,
+    "quote": "three (3) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 18822,
+    "end": 18837,
+    "quote": "three (3) month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 21531,
+    "end": 21547,
+    "quote": "three (3) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 21946,
+    "end": 21961,
+    "quote": "three (3) month"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": {
+    "start": 8833,
+    "end": 9225,
+    "quote": "[[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and\n\n(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into"
+   },
+   "at": {
+    "start": 8821,
+    "end": 9225,
+    "quote": "until:\n\n(a) [[x] percent] of the Affordable Housing Units] / [[number] Affordable Housing Units] [in the Residential Phase] are Practically Complete; and\n\n(b) those Affordable Housing Units have been transferred in accordance with paragraph 2.3 to an Affordable Housing Provider by way of a transfer of the freehold or grant of a lease or an unconditional contract for such transfer has been entered into"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": {
+    "start": 10811,
+    "end": 10877,
+    "quote": "a Nominations Agreement relating to the unit has been entered into"
+   },
+   "at": {
+    "start": 10805,
+    "end": 10877,
+    "quote": "until a Nominations Agreement relating to the unit has been entered into"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t1"
+   ],
+   "at": {
+    "start": 11644,
+    "end": 11687,
+    "quote": "for a period of no less than six (6) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 12198,
+    "end": 12232,
+    "quote": "expiry of the six (6) month period"
+   },
+   "at": {
+    "start": 12183,
+    "end": 12267,
+    "quote": "by the date of expiry of the six (6) month period referred to in paragraph 3.1 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 14429,
+    "end": 14452,
+    "quote": "exceed three (3) months"
+   },
+   "note": "Longest further period the Council may set.",
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 17189,
+    "end": 17197,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 17900,
+    "end": 17932,
+    "quote": "for a period of three (3) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 18808,
+    "end": 18844,
+    "quote": "expiry of the three (3) month period"
+   },
+   "at": {
+    "start": 18793,
+    "end": 18882,
+    "quote": "by the date of expiry of the three (3) month period undertaken pursuant to paragraph 3.10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": {
+    "start": 19703,
+    "end": 19777,
+    "quote": "in accordance with the deadlines and restrictions set out in paragraph 2.2"
+   },
+   "note": "Paragraph 2.2 bars occupation past a set share of the market homes until the affordable homes are delivered.",
+   "found_by": "b"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "at": {
+    "start": 20083,
+    "end": 20180,
+    "quote": "at the times required so as to comply with those same deadlines and restrictions in paragraph 2.2"
+   },
+   "note": "As for paragraph 2.2 above.",
+   "found_by": "b"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 21553,
+    "end": 21583,
+    "quote": "the date of the written notice"
+   },
+   "at": {
+    "start": 21514,
+    "end": 21583,
+    "quote": "over a period of three (3) months from the date of the written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 21935,
+    "end": 21968,
+    "quote": "within the three (3) month period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "contribution",
+   "at": {
+    "start": 799,
+    "end": 803,
+    "quote": "£[X]"
+   },
+   "currency": "GBP",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "contribution",
+   "at": {
+    "start": 821,
+    "end": 908,
+    "quote": "such sum to be calculated in accordance with the Council’s policy document entitled [ ]"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "contribution",
+   "at": {
+    "start": 935,
+    "end": 1240,
+    "quote": "the difference between (A) the Market Value of the relevant Dwellings and (B) the value at which those units would reasonably have been disposed of to an Affordable Housing Provider as an Affordable Housing Unit (in accordance with the Affordable Housing Mix), each assessed at the time the payment is due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "role": "contribution",
+   "at": {
+    "start": 1267,
+    "end": 1269,
+    "quote": "x%"
+   },
+   "base": {
+    "start": 1273,
+    "end": 1347,
+    "quote": "the Market Value of the relevant [insert relevant tenure definition] Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "role": "contribution",
+   "at": {
+    "start": 1352,
+    "end": 1354,
+    "quote": "y%"
+   },
+   "base": {
+    "start": 1358,
+    "end": 1424,
+    "quote": "the Market Value of the [insert relevant tenure definition] Units4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "role": "maximum equity share",
+   "at": {
+    "start": 8082,
+    "end": 8087,
+    "quote": "[ ] %"
+   },
+   "base": {
+    "start": 8093,
+    "end": 8124,
+    "quote": "the equity in the relevant unit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "role": "maximum occupation",
+   "at": {
+    "start": 8715,
+    "end": 8726,
+    "quote": "[x] percent"
+   },
+   "base": {
+    "start": 8735,
+    "end": 8755,
+    "quote": "Market Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "role": "minimum completion",
+   "at": {
+    "start": 8834,
+    "end": 8845,
+    "quote": "[x] percent"
+   },
+   "base": {
+    "start": 8854,
+    "end": 8878,
+    "quote": "Affordable Housing Units"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "100",
+   "role": "maximum equity share",
+   "at": {
+    "start": 9527,
+    "end": 9531,
+    "quote": "100%"
+   },
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "100",
+   "role": "maximum equity share",
+   "at": {
+    "start": 9603,
+    "end": 9607,
+    "quote": "100%"
+   },
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "disposal price",
+   "at": {
+    "start": 21730,
+    "end": 21884,
+    "quote": "the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "100",
+   "role": "equity share",
+   "base": {
+    "start": 23251,
+    "end": 23288,
+    "quote": "the equity in a Shared Ownership Unit"
+   },
+   "at": {
+    "start": 23243,
+    "end": 23247,
+    "quote": "100%"
+   },
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 8445,
+    "end": 8450,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8451,
+    "end": 8589,
+    "quote": "provide the Affordable Housing Units in accordance with the Affordable Housing Mix [in the locations shown on the Affordable Housing Plan]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8659,
+    "end": 8668,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8669,
+    "end": 8820,
+    "quote": "Occupy or permit the Occupation of more than [[x] percent] of the Market Housing Units] / [number] Market Housing Units]17 [within a Residential Phase]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a7",
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 9311,
+    "end": 9316,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9317,
+    "end": 10678,
+    "quote": "be:\n\n“Phase” and “Phasing Plan” are defined in the boilerplate templates and the same definitions are intended to apply for this Affordable Housing Schedule template.\n\nIn most circumstances this number will be 100% but there are some circumstances in which this number may be less than 100%, such as for schemes located in Designated Protected Areas. Please see relevant Homes England guidance in this regard.\n\nIt may be appropriate to have two delivery deadlines for the development so that a certain percentage of the affordable housing units is to be provided prior to occupation of a certain percentage or number of the market housing units, with the remainder to be provided prior to occupation of a further percentage or number of the market housing units. In this case, paragraph 2.2(a) and (b) should be replicated and completed with the second set of percentages or number of units. For development of this scale setting out precise numbers of units may be preferable to specifying a percentage to avoid ambiguity.\n\n(a) with full title guarantee and with vacant possession;\n\n(b) free of all financial charges and of any restrictive covenants or other third-party rights which would prevent the use of the Affordable Housing Units for the purpose for which they are transferred; and\n\n(c) with the benefit of all necessary easements, rights and utilities"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Three qualities of one transfer, so one norm. Footnotes interrupt the action.",
+   "found_by": "b"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10695,
+    "end": 10704,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10705,
+    "end": 10803,
+    "quote": "Occupy or permit the Occupation of [a Social Rented Unit18] [and / or] [an Affordable Rented Unit]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10695,
+    "end": 10704,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10705,
+    "end": 11075,
+    "quote": "Occupy or permit the Occupation of [a Social Rented Unit18] [and / or] [an Affordable Rented Unit] [until a Nominations Agreement relating to the unit has been entered into and the Owner shall not permit the granting of a tenancy, letting or any other disposal in respect of the unit otherwise than in accordance with the terms of a Nominations Agreement] / [by a tenant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Template alternative to the Nominations Agreement wording.",
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10892,
+    "end": 10901,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10902,
+    "end": 10988,
+    "quote": "permit the granting of a tenancy, letting or any other disposal in respect of the unit"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11195,
+    "end": 11204,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11246,
+    "end": 11290,
+    "quote": "the Affordable Housing Units for any purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11195,
+    "end": 11204,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11330,
+    "end": 11369,
+    "quote": "the Social Rented Units for any purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11195,
+    "end": 11204,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11411,
+    "end": 11454,
+    "quote": "the Affordable Rented Units for any purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11195,
+    "end": 11204,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11500,
+    "end": 11542,
+    "quote": "the Shared Ownership Units for any purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 11612,
+    "end": 11617,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11618,
+    "end": 11859,
+    "quote": "use reasonable endeavours for a period of no less than six (6) months to enter into an unconditional legally binding contract with an Affordable Housing Provider for the transfer of the Affordable Housing Units on reasonable commercial terms"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 12279,
+    "end": 12282,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12289,
+    "end": 12360,
+    "quote": "notify the Council in writing of the expiry of the six (6) month period"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 12279,
+    "end": 12282,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12367,
+    "end": 12704,
+    "quote": "set out in writing the reason why the Owner has been unable to enter into an unconditional contract for the relevant Affordable Housing Units, supported by details of the steps taken and responses received and appropriate documentary evidence to demonstrate the Owner has used reasonable endeavours in accordance with paragraph 3.1 above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 12279,
+    "end": 12282,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13720,
+    "end": 13792,
+    "quote": "submit an Alternative Affordable Housing Mix to the Council for approval"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 14001,
+    "end": 14006,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14007,
+    "end": 14071,
+    "quote": "notify the Owner and provide reasons for its decision in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 14094,
+    "end": 14097,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14098,
+    "end": 14368,
+    "quote": "require the Owner in writing to use reasonable endeavours to enter into an unconditional legally binding contract for the transfer of the relevant Affordable Housing Units for a further period of time having regard to the reasons provided by the Council for its decision"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14396,
+    "end": 14405,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 14406,
+    "end": 14452,
+    "quote": "require this period to exceed three (3) months"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 14984,
+    "end": 14989,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14990,
+    "end": 15057,
+    "quote": "be referred to an expert pursuant to clause 26 (Dispute Resolution)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes.",
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 15185,
+    "end": 15188,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15189,
+    "end": 15238,
+    "quote": "submit an amended mix to the Council for approval"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 15302,
+    "end": 15307,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15308,
+    "end": 15375,
+    "quote": "be referred to an expert pursuant to clause 26 (Dispute Resolution)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes.",
+   "found_by": "a"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 15661,
+    "end": 15666,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15667,
+    "end": 15785,
+    "quote": "provide directions to the Owner of the steps necessary to satisfactorily demonstrate use of such reasonable endeavours"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 15890,
+    "end": 15895,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15896,
+    "end": 16037,
+    "quote": "provide directions to the Owner setting out the amendments required to the submitted Alternative Affordable Housing Mix to make it acceptable"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 16121,
+    "end": 16124,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16125,
+    "end": 16164,
+    "quote": "take the steps prescribed by the expert"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 16121,
+    "end": 16124,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16169,
+    "end": 16298,
+    "quote": "submit documentary evidence of compliance with the directions supported by details of the steps taken for approval to the Council"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 16362,
+    "end": 16365,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16366,
+    "end": 16482,
+    "quote": "submit the amended Alternative Affordable Housing Mix to the Council in accordance with the directions of the expert"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 16636,
+    "end": 16641,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16642,
+    "end": 16840,
+    "quote": "confirm in writing that the Owner has used reasonable endeavours to enter into an unconditional contract with an Affordable Housing Provider for the transfer of the relevant Affordable Housing Units"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 16929,
+    "end": 16932,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16933,
+    "end": 16999,
+    "quote": "be referred to the expert again as necessary pursuant to Clause 26"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes.",
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 17183,
+    "end": 17188,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17202,
+    "end": 17259,
+    "quote": "in writing approve the Alternative Affordable Housing Mix"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 17343,
+    "end": 17346,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17347,
+    "end": 17410,
+    "quote": "referred to the expert again as necessary pursuant to Clause 26"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "Who refers is not stated. Read as open to both, like an agreed forum for disputes.",
+   "found_by": "a"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 17868,
+    "end": 17873,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17874,
+    "end": 18170,
+    "quote": "use reasonable endeavours for a period of three (3) months to enter an unconditional legally binding contract for the transfer of the Affordable Housing Units on reasonable commercial terms and in accordance with the provisions of this Schedule and the approved Alternative Affordable Housing Mix"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 18947,
+    "end": 18950,
+    "quote": "may"
+   },
+   "action": {
+    "start": 18951,
+    "end": 19076,
+    "quote": "elect in writing to pay the Affordable Housing Contribution in lieu of the provision of the relevant Affordable Housing Units"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 19082,
+    "end": 19087,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19088,
+    "end": 19199,
+    "quote": "submit confirmation of the proposed quantum of the Affordable Housing Contribution to the Council for agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 19689,
+    "end": 19694,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19695,
+    "end": 19777,
+    "quote": "be paid in accordance with the deadlines and restrictions set out in paragraph 2.2"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 20024,
+    "end": 20029,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20030,
+    "end": 20041,
+    "quote": "be provided"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The units that are to be provided on Site.",
+   "found_by": "b"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 20024,
+    "end": 20029,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20062,
+    "end": 20180,
+    "quote": "paid in a manner and at the times required so as to comply with those same deadlines and restrictions in paragraph 2.2"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The Affordable Housing Contribution.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 20398,
+    "end": 20418,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 20419,
+    "end": 20539,
+    "quote": "dispose of the same on the open market as Market Housing Units free of the obligations and restrictions in this Schedule"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": {
+    "start": 20805,
+    "end": 20810,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20733,
+    "end": 21306,
+    "quote": "None of the provisions contained at paragraph 2 [or 3] of this Schedule shall be binding on a mortgagee or chargee (or any receiver (including an administrative receiver) appointed by such mortgagee or chargee or any other person appointed under any security documentation to enable such mortgagee or chargee to realise its security or any administrator (howsoever appointed) including a housing administrator (each a “Receiver”)) of the whole or any part of the Affordable Housing Units or any persons or bodies deriving title through such mortgagee or chargee or Receiver"
+   },
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 21365,
+    "end": 21370,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21377,
+    "end": 21471,
+    "quote": "give written notice to the Council of its intention to dispose of the Affordable Housing Units"
+   },
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 21476,
+    "end": 21481,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21482,
+    "end": 21884,
+    "quote": "have used reasonable endeavours over a period of three (3) months from the date of the written notice to complete a disposal of the Affordable Housing Units to another Affordable Housing Provider or to the Council for a consideration not less than the amount due and outstanding under the terms of the relevant security documentation including all accrued principle monies, interest, costs and expenses"
+   },
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 22005,
+    "end": 22025,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 22026,
+    "end": 22132,
+    "quote": "dispose of the Affordable Housing Units free from the provisions contained at paragraph 2 of this Schedule"
+   },
+   "bearers": [
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "trigger": {
+    "start": 22298,
+    "end": 22307,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 22308,
+    "end": 22879,
+    "quote": "bind nor be enforceable against the following:\n\n(a) any owner or tenant of an Affordable Housing Unit who has exercised a statutory or equivalent right to acquire or right to buy or preserved right to buy;\n\n(b) any part or parts of the Affordable Housing Units disposed of in accordance with paragraph [4.1 / 4.1];\n\n(c) [any Shared Ownership Unit22 where the tenant has acquired all the equity in the relevant Shared Ownership Unit]23; or\n\n(d) any successors in title to or any persons deriving title through any of the persons referred to in sub-paragraphs (a)-(c) above"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Protects the classes listed in (a) to (d), who are not parties.",
+   "found_by": "b"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 382,
+    "end": 432,
+    "quote": "Annex 2 of the National Planning Policy Framework3"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "at": {
+    "start": 2074,
+    "end": 2081,
+    "quote": "Annex B"
+   },
+   "external": true,
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": {
+    "start": 2645,
+    "end": 2669,
+    "quote": "Annex 1 to this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA2"
+   ],
+   "at": {
+    "start": 2870,
+    "end": 2877,
+    "quote": "Annex 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 3616,
+    "end": 3629,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 3810,
+    "end": 3847,
+    "quote": "paragraph b of Annex 29 of the NPPF10"
+   },
+   "external": true,
+   "note": "The 9 in 29 is a footnote mark. Annex 2 is meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "at": {
+    "start": 4917,
+    "end": 4924,
+    "quote": "Annex B"
+   },
+   "external": true,
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 5772,
+    "end": 5785,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 6506,
+    "end": 6519,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": {
+    "start": 9052,
+    "end": 9065,
+    "quote": "paragraph 2.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r42",
+   "relation": "refers_to",
+   "at": {
+    "start": 10094,
+    "end": 10118,
+    "quote": "paragraph 2.2(a) and (b)"
+   },
+   "targets": [
+    "c2.2(a)",
+    "c2.2(b)"
+   ],
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r9",
+   "relation": "subject_to",
+   "targets": [
+    "c4.2"
+   ],
+   "at": {
+    "start": 11151,
+    "end": 11183,
+    "quote": "paragraph 4.2 of this Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 12248,
+    "end": 12261,
+    "quote": "paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 12685,
+    "end": 12698,
+    "quote": "paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r43",
+   "relation": "refers_to",
+   "at": {
+    "start": 13001,
+    "end": 13012,
+    "quote": "Paragraph 3"
+   },
+   "targets": [
+    "c3"
+   ],
+   "note": "In a drafting footnote.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 13860,
+    "end": 13873,
+    "quote": "paragraph 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 13969,
+    "end": 13982,
+    "quote": "paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c3.3"
+   ],
+   "at": {
+    "start": 14532,
+    "end": 14545,
+    "quote": "paragraph 3.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 14693,
+    "end": 14706,
+    "quote": "paragraph 3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": {
+    "start": 15027,
+    "end": 15036,
+    "quote": "clause 26"
+   },
+   "external": true,
+   "note": "In the main deed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 15345,
+    "end": 15354,
+    "quote": "clause 26"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4",
+    "c3.5"
+   ],
+   "at": {
+    "start": 15400,
+    "end": 15425,
+    "quote": "paragraphs 3.4 and/or 3.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": {
+    "start": 15470,
+    "end": 15479,
+    "quote": "clause 26"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c3.4"
+   ],
+   "at": {
+    "start": 15635,
+    "end": 15648,
+    "quote": "paragraph 3.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6(a)"
+   ],
+   "at": {
+    "start": 16087,
+    "end": 16103,
+    "quote": "paragraph 3.6(a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6(b)"
+   ],
+   "at": {
+    "start": 16328,
+    "end": 16344,
+    "quote": "paragraph 3.6(b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c3.7(a)"
+   ],
+   "at": {
+    "start": 16609,
+    "end": 16625,
+    "quote": "paragraph 3.7(a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": {
+    "start": 16990,
+    "end": 16999,
+    "quote": "Clause 26"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c3.7(b)"
+   ],
+   "at": {
+    "start": 17100,
+    "end": 17116,
+    "quote": "paragraph 3.7(b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": {
+    "start": 17401,
+    "end": 17410,
+    "quote": "Clause 26"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 18105,
+    "end": 18118,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c3.10"
+   ],
+   "at": {
+    "start": 18868,
+    "end": 18882,
+    "quote": "paragraph 3.10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": {
+    "start": 19285,
+    "end": 19299,
+    "quote": "paragraph 2.16"
+   },
+   "note": "No such paragraph; 3.11 seems meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 19382,
+    "end": 19393,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 19764,
+    "end": 19777,
+    "quote": "paragraph 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 20167,
+    "end": 20180,
+    "quote": "paragraph 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 20326,
+    "end": 20342,
+    "quote": "this paragraph 2"
+   },
+   "note": "Sits in paragraph 3.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 20526,
+    "end": 20539,
+    "quote": "this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": {
+    "start": 20769,
+    "end": 20804,
+    "quote": "paragraph 2 [or 3] of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 22104,
+    "end": 22132,
+    "quote": "paragraph 2 of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "at": {
+    "start": 22262,
+    "end": 22297,
+    "quote": "paragraph 2 [or 3] of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": {
+    "start": 22600,
+    "end": 22621,
+    "quote": "paragraph [4.1 / 4.1]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "targets": [
+    "c4.2(a)",
+    "c4.2(b)",
+    "c4.2(c)"
+   ],
+   "at": {
+    "start": 22851,
+    "end": 22873,
+    "quote": "sub-paragraphs (a)-(c)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n17",
+   "at": {
+    "start": 13875,
+    "end": 13982,
+    "quote": "the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n18",
+   "at": {
+    "start": 13875,
+    "end": 13982,
+    "quote": "the Council is not satisfied that the Owner has used reasonable endeavours in accordance with paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n20",
+   "at": {
+    "start": 14803,
+    "end": 14883,
+    "quote": "the Council is still not satisfied that the Owner has used reasonable endeavours"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on real: referral follows Council finding reasonable endeavours were not used / Referral follows \"still not satisfied\" after the further period, not 3.1. Should be: yes"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n23",
+   "at": {
+    "start": 15571,
+    "end": 15648,
+    "quote": "the Owner has not used reasonable endeavours in accordance with paragraph 3.4"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on real: \"has not used reasonable endeavours\" is the failure; expert's directions follow / Directions follow failure \"in accordance with paragraph 3.4\", not the 3.1 duty. Should be: yes"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n30",
+   "norm": "n31",
+   "at": {
+    "start": 17264,
+    "end": 17331,
+    "quote": "the Council does not approve the Alternative Affordable Housing Mix"
+   },
+   "found_by": "a"
+  }
+ ]
+}

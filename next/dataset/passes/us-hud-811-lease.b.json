@@ -1,0 +1,2485 @@
+{
+ "notes": "Blank HUD model lease template; (A)-(O) are fill-in blanks. Units 108-120 are signature block and HUD burden notice, not clauses.",
+ "end": "108|WITNESS:",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "10|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "11|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "12|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "19|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "22|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "23|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "25|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "26|8."
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": "27|(a)"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": "28|(b)"
+  },
+  {
+   "id": "c8(b)(1)",
+   "label": "8(b)(1)",
+   "parent": "c8(b)",
+   "at": "29|(1)"
+  },
+  {
+   "id": "c8(b)(2)",
+   "label": "8(b)(2)",
+   "parent": "c8(b)",
+   "at": "33|(2)"
+  },
+  {
+   "id": "c8(c)",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": "34|(c)"
+  },
+  {
+   "id": "c8(d)",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": "35|(d)"
+  },
+  {
+   "id": "c8(d)(1)",
+   "label": "8(d)(1)",
+   "parent": "c8(d)",
+   "at": "35|(1) one or more"
+  },
+  {
+   "id": "c8(d)(2)",
+   "label": "8(d)(2)",
+   "parent": "c8(d)",
+   "at": "35|(2) repeated"
+  },
+  {
+   "id": "c8(d)(3)",
+   "label": "8(d)(3)",
+   "parent": "c8(d)",
+   "at": "35|(3) failure"
+  },
+  {
+   "id": "c8(e)",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": "38|(e)"
+  },
+  {
+   "id": "c8(f)",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": "39|(f)"
+  },
+  {
+   "id": "c8(f)(1)",
+   "label": "8(f)(1)",
+   "parent": "c8(f)",
+   "at": "39|(1) state"
+  },
+  {
+   "id": "c8(f)(2)",
+   "label": "8(f)(2)",
+   "parent": "c8(f)",
+   "at": "39|(2) state"
+  },
+  {
+   "id": "c8(f)(3)",
+   "label": "8(f)(3)",
+   "parent": "c8(f)",
+   "at": "39|(3) advise"
+  },
+  {
+   "id": "c8(f)(4)",
+   "label": "8(f)(4)",
+   "parent": "c8(f)",
+   "at": "39|(4) be served"
+  },
+  {
+   "id": "c8(g)",
+   "label": "8(g)",
+   "parent": "c8",
+   "at": "40|(g)"
+  },
+  {
+   "id": "c8(g)(1)",
+   "label": "8(g)(1)",
+   "parent": "c8(g)",
+   "at": "40|(1) sending"
+  },
+  {
+   "id": "c8(g)(2)",
+   "label": "8(g)(2)",
+   "parent": "c8(g)",
+   "at": "40|(2) serving"
+  },
+  {
+   "id": "c8(h)",
+   "label": "8(h)",
+   "parent": "c8",
+   "at": "42|(h)"
+  },
+  {
+   "id": "c8(i)",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": "46|(i)"
+  },
+  {
+   "id": "c8(i)(1)",
+   "label": "8(i)(1)",
+   "parent": "c8(i)",
+   "at": "47|1."
+  },
+  {
+   "id": "c8(i)(2)",
+   "label": "8(i)(2)",
+   "parent": "c8(i)",
+   "at": "48|2."
+  },
+  {
+   "id": "c8(i)(3)",
+   "label": "8(i)(3)",
+   "parent": "c8(i)",
+   "at": "49|3."
+  },
+  {
+   "id": "c8(i)(4)",
+   "label": "8(i)(4)",
+   "parent": "c8(i)",
+   "at": "50|4."
+  },
+  {
+   "id": "c8(i)(5)",
+   "label": "8(i)(5)",
+   "parent": "c8(i)",
+   "at": "53|5."
+  },
+  {
+   "id": "c8(i)(6)",
+   "label": "8(i)(6)",
+   "parent": "c8(i)",
+   "at": "54|6."
+  },
+  {
+   "id": "c8(i)(7)",
+   "label": "8(i)(7)",
+   "parent": "c8(i)",
+   "at": "55|7."
+  },
+  {
+   "id": "c8(i)(8)",
+   "label": "8(i)(8)",
+   "parent": "c8(i)",
+   "at": "56|8."
+  },
+  {
+   "id": "c8(i)(4)(a)",
+   "label": "8(i)(4)(a)",
+   "parent": "c8(i)(4)",
+   "at": "51|(a)"
+  },
+  {
+   "id": "c8(i)(4)(b)",
+   "label": "8(i)(4)(b)",
+   "parent": "c8(i)(4)",
+   "at": "52|(b)"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "57|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "58|10."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "60|11."
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "61|12."
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "62|13."
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "70|14."
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "79|15."
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "80|16."
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "83|17."
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "86|18."
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "88|19."
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "89|20."
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "90|21."
+  },
+  {
+   "id": "c12(a)",
+   "label": "12(a)",
+   "parent": "c12",
+   "at": "61|(a)"
+  },
+  {
+   "id": "c12(b)",
+   "label": "12(b)",
+   "parent": "c12",
+   "at": "61|(b)"
+  },
+  {
+   "id": "c13(a)",
+   "label": "13(a)",
+   "parent": "c13",
+   "at": "63|(a)"
+  },
+  {
+   "id": "c13(b)",
+   "label": "13(b)",
+   "parent": "c13",
+   "at": "64|(b)"
+  },
+  {
+   "id": "c13(c)",
+   "label": "13(c)",
+   "parent": "c13",
+   "at": "65|(c)"
+  },
+  {
+   "id": "c13(d)",
+   "label": "13(d)",
+   "parent": "c13",
+   "at": "66|(d)"
+  },
+  {
+   "id": "c13(e)",
+   "label": "13(e)",
+   "parent": "c13",
+   "at": "67|(e)"
+  },
+  {
+   "id": "c13(f)",
+   "label": "13(f)",
+   "parent": "c13",
+   "at": "68|(f)"
+  },
+  {
+   "id": "c13(g)",
+   "label": "13(g)",
+   "parent": "c13",
+   "at": "69|(g)"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Tenant Income Verification",
+   "at": "91|22."
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Tenants’ rights to organize",
+   "at": "92|23."
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "heading": "Interim recertifications",
+   "at": "93|24."
+  },
+  {
+   "id": "c24.a",
+   "label": "24.a",
+   "parent": "c24",
+   "at": "94|a."
+  },
+  {
+   "id": "c24.a.1",
+   "label": "24.a.1",
+   "parent": "c24.a",
+   "at": "95|1."
+  },
+  {
+   "id": "c24.a.2",
+   "label": "24.a.2",
+   "parent": "c24.a",
+   "at": "96|2."
+  },
+  {
+   "id": "c24.a.3",
+   "label": "24.a.3",
+   "parent": "c24.a",
+   "at": "97|3."
+  },
+  {
+   "id": "c24.b",
+   "label": "24.b",
+   "parent": "c24",
+   "at": "98|b."
+  },
+  {
+   "id": "c24.c",
+   "label": "24.c",
+   "parent": "c24",
+   "at": "101|c."
+  },
+  {
+   "id": "c24.d",
+   "label": "24.d",
+   "parent": "c24",
+   "at": "102|d."
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "heading": "Attachments to the Agreement",
+   "at": "103|25."
+  },
+  {
+   "id": "c25.a",
+   "label": "25.a",
+   "parent": "c25",
+   "at": "104|a."
+  },
+  {
+   "id": "c25.b",
+   "label": "25.b",
+   "parent": "c25",
+   "at": "105|b."
+  },
+  {
+   "id": "c25.c",
+   "label": "25.c",
+   "parent": "c25",
+   "at": "106|c."
+  },
+  {
+   "id": "c25.d",
+   "label": "25.d",
+   "parent": "c25",
+   "at": "107|d."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "LANDLORD",
+   "kind": "company",
+   "role": "LANDLORD",
+   "aliases": [
+    "Landlord",
+    "LANDORD",
+    "Project owners"
+   ],
+   "at": "4|LANDLORD"
+  },
+  {
+   "id": "p2",
+   "name": "Tenant",
+   "kind": "person",
+   "role": "Tenant",
+   "aliases": [
+    "TENANT",
+    "TENANTS",
+    "TENTANT"
+   ],
+   "at": "4|Tenant"
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of Housing and Urban Development",
+   "kind": "public_body",
+   "role": "Secretary",
+   "aliases": [
+    "Secretary",
+    "HUD"
+   ],
+   "not_in": [
+    "HUD Regulation",
+    "HUD-Owned",
+    "HUD-50059"
+   ],
+   "at": "6|Secretary of Housing and Urban Development"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|LANDLORD",
+   "meaning": "3|________(B)___________________",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "4|Tenant",
+   "meaning": "4|___________(C)________________________",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "6|HUD",
+   "meaning": "6|Secretary of Housing and Urban Development",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "6#2|Secretary",
+   "meaning": "6|Secretary of Housing and Urban Development",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "7|PRAC",
+   "meaning": "7|Project Rental Assistance Contract"
+  },
+  {
+   "id": "d6",
+   "term": "11|Contract Rent",
+   "meaning": "11|The total rent"
+  },
+  {
+   "id": "d7",
+   "term": "28#1|HUD Regulation",
+   "meaning": "28|the regulation of the Secretary at 24 CFR 891.430 and Part 247"
+  },
+  {
+   "id": "d8",
+   "term": "35|material noncompliance with this Agreement",
+   "meaning": "35|(1) one or more >> inaccurate information)"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|If the Utility Allowance exceeds >> schedule and criteria"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "23|except reasonable wear"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "23|when billed"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "24|Upon termination of this Lease"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "27|Whenever the LANDLORD has been in material noncompliance with this Agreement"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "31|When the termination of the tenancy is based on other good cause"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "32|Where the termination notice is based on >> landlord and tenant act"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "33|whenever the TENANT has been in material noncompliance with this Agreement"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "34|If the TENANT does not vacate the premises >> termination of this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "42|with the prior approval of HUD"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "66|if any damage to the property shall be caused by his/her acts or neglect"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "66|should the TENANT fall or refuse >> occurrence of such damage"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "68|without the prior approval of the LANDLORD"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "69|in the event of a breach >> of this lease"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "74|do not apply to an animal >> visitor’s disability"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "78|does not apply to individual residents of 811 Group Homes"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "75|only if the LANDLORD has received >> project is located"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "76|If there is not State or local authority >> tenancy as a whole"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "76|if necessary"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "77|only if the LANDLORD requests >> removal request"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "82|reasonable wear and tear excepted"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": "83|without the prior consent of the LANDLORD in writing"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "85|if a requested structural modification does pose >> administrative hardship"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "86|without the prior permission of the LANDLORD in writing"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "87|If such permission is obtained"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "87|upon termination of the lease"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "90|In return for the TENANT's continued fulfillment >> of this Agreement"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "94|if any of the following changes occur"
+  },
+  {
+   "id": "x29",
+   "kind": "exception",
+   "at": "98|Unless the LANDLORD has confirmation >> less than one month"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "99|if the TENANT’S income will be partially or fully restored within two months"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "102|If the TENANT requests such a meeting"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "3|_____(A)________ day of ______________________, 20___"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "10|one year"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "effective",
+   "at": "10|_____ day of ________(E)___________________, 20__"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": "10|_____ day of _________(F)____________, 20__"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": "23|one month's",
+   "note": "measure of the deposit"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "renewal",
+   "at": "26|One month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "27|30 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "31|30 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "43|30 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "44|30 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "59|30 days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "76|30 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "period",
+   "at": "98|one month"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "period",
+   "at": "99|two months"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "100|thirty days"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": "111|Date"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "signature",
+   "at": "113|Date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": "18|receipt of funds from HUD",
+   "at": "18|upon receipt of funds from HUD"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": "22|on or before the first day of each month"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "23|execution of this Agreement",
+   "at": "23|at the time of execution of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "anchor": "27|end of the initial term or any successive term",
+   "at": "27|30 days written notice in advance"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": "31|receipt by the TENANT of the notice",
+   "at": "31|no case earlier than 30 days after receipt by the TENANT of the notice"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "anchor": "43|last date on which the TENANT has the right to terminate the tenancy",
+   "at": "43|at least 30 days prior to the last date >> terms and conditions"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t10"
+   ],
+   "anchor": "44|its effective date",
+   "at": "44|at least 30 days prior to its effective date"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t11"
+   ],
+   "at": "59|30 days written notice"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "at": "63|promptly when due"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "at": "66|forthwith"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "anchor": "66|occurrence of such damage",
+   "at": "66|within a reasonable time after the occurrence of such damage"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "at": "66|thereupon"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "anchor": "75|reasonable notice to the TENANT",
+   "at": "75|after reasonable notice to the TENANT"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "75|during reasonable hours"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "times": [
+    "t12"
+   ],
+   "at": "76|for a period not to exceed 30 days"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "at": "77|immediately"
+  },
+  {
+   "id": "l17",
+   "relation": "on",
+   "anchor": "82|end of the occupancy",
+   "at": "82|at the end of the occupancy hereunder"
+  },
+  {
+   "id": "l18",
+   "relation": "on",
+   "at": "91|promptly"
+  },
+  {
+   "id": "l19",
+   "relation": "on",
+   "at": "94|immediately"
+  },
+  {
+   "id": "l20",
+   "relation": "until",
+   "anchor": "99|new income is known",
+   "at": "99|until the new income is known"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "100|receiving written notice of any rent due",
+   "at": "100|thirty days after receiving written notice of any rent due"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "currency": "USD",
+   "per": "month",
+   "role": "rent",
+   "at": "11|$___(G)_______ per month"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "utility allowance",
+   "at": "15|$_(I)___"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "utility reimbursement",
+   "at": "18|amount of such excess"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "assistance payment",
+   "at": "19|$___(K)______"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "tenant rent",
+   "at": "19|$______(L)______"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "deposit",
+   "at": "23|one month's total TENANT payment or $50, whichever is greater"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "deposit",
+   "at": "23|$____(N)______________"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "damages",
+   "at": "23|full amount of any such damage"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "back rent",
+   "at": "61|any rental which should have been paid"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "reimbursement",
+   "at": "66|total cost of the damages so caused"
+  },
+  {
+   "id": "a11",
+   "kind": "rate",
+   "value": "200",
+   "currency": "USD",
+   "per": "month",
+   "role": "income threshold",
+   "at": "97|$200 or more a month"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "10|leases from",
+   "action": "10|dwelling unit in the project >> (D)_______________________",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "the grant of the lease, treated like a licence grant"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "18|are to be",
+   "action": "18|paid directly by the TENANT >> providing such service(s)",
+   "bearers": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|pay the TENANT the amount of such excess on behalf of the Government",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "19#1|shall",
+   "action": "19|be payable by or at the direction of HUD as project rental assistance payments on behalf of the TENANT",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4",
+    "a1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "19#2|shall",
+   "action": "19|be payable by the TENANT",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|be due and payable >> to the LANDLORD, or to such other person or persons or at such places as the LANDLORD may from time to time designate in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "22|may",
+   "action": "22|from time to time designate in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|be required",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ],
+   "note": "covers 'hereby makes a deposit'"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "23|agrees to",
+   "action": "23|pay when billed the full amount of any such damage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "24|is to be",
+   "action": "24|refunded to the TENANT or to be applied to any such damage or any rent delinquency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|comply with all State and local laws regarding interest payments on security deposits",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "25|shall not",
+   "action": "25|discriminate against the TENANT >> national origin, or disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "27#1|may",
+   "action": "27#1|terminate this Agreement >> written notice in advance to the LANDLORD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "27#2|may",
+   "action": "27|terminate this Agreement by so advising the LANDLORD in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "29|may",
+   "action": "29|terminate, effective at the end >> accordingly terminated",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30|must",
+   "action": "30|be based upon either material noncompliance >> or other good cause",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|so state",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|be in accordance with the previous sentence or State law, whichever is later",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "time of service of the landlord's notice"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|in accordance with State law >> paragraph (g) below",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "34|may",
+   "action": "34|pursue all judicial remedies >> requirements in the HUD Regulation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "38#2|shall",
+   "action": "38|be served on the TENANT in the manner prescribed in paragraph (g) below",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|be in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|state that the Agreement is terminated on a date specified therein",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|state the reasons for the LANDLORD's action >> prepare a defense",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|advise the TENANT that >> may present a defense",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "39#2|shall",
+   "action": "39|be served on the TENANT >> paragraph (g) below",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|sending a letter >> proper return address",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|serving a copy of said notice >> affixing the notice to the door",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|modify the terms and conditions >> revising the existing Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "43#2|shall",
+   "action": "43|be served on the TENANT (as defined in paragraph (g))",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "44#1|may",
+   "action": "44|accept it by executing the tendered revised agreement or addendum",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "44#2|may",
+   "action": "44|reject it by giving the LANDLORD written notice >> terminate the tenancy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|be accomplished by sending a letter >> at his/her address",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "46|may",
+   "action": "46|terminate this Agreement for the following reasons",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "items 1-8 are alternative grounds, not separate norms"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "57#2|shall",
+   "action": "57|be made to the LANDLORD annually >> regulations and requirements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "recertification of income"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "58|agrees to",
+   "action": "58|be bound by such adjustment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "59|agrees to",
+   "action": "59|give 30 days written notice >> required to pay",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "60|shall not",
+   "action": "60|assign this lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "60|shall not",
+   "action": "60|sublet the premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "60|shall not",
+   "action": "60|give accommodation to any roomers or-lodgers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": "60|shall not",
+   "action": "60|permit the use of the premises >> his/her family",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "60|agrees to",
+   "action": "60|reside in this unit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "60#2|agrees",
+   "action": "60|this unit shall be the TENANT's >> place of residence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "61|agrees to",
+   "action": "61|pay the LANDLORD any rental >> requested by the LANDLORD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "63|pay the rent herein stated >> demand for the same",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "64|keep the premises in a clean and sanitary condition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "64|comply with all obligations >> premises and appurtenances",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "64|save the LANDLORD harmless >> violations or noncompliance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": "65|Not to",
+   "action": "65|use premises for any purpose >> insurance thereon",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "66#2|shall",
+   "action": "66|repair such damage at his/her own expense",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|make such repairs and charge the cost thereof to the TENANT",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "66#3|shall",
+   "action": "66|reimburse the LANDLORD for the total cost of the damages so caused",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "67|permit the LANDLORD >> repairs and replacements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": "68|Not to",
+   "action": "68|install a washing machine, clothes dryer, or air conditioning unit in the apartment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "62|agrees",
+   "action": "69|permit the LANDLORD or his/her agents to bring appropriate legal action",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "70|is permitted to",
+   "action": "70|keep common household pets >> 24 CFR 5.315)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "71|may",
+   "action": "71|limit the number of common household pets to one pet in each group home",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "72|agrees to",
+   "action": "72|comply with these rules",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "72|may be grounds for",
+   "action": "72|removal of the pet or termination >> tenancy (or both)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|enter and inspect the premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x16"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "76#1|may",
+   "action": "76|enter the premises (if necessary), remove the pet >> not to exceed 30 days",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x19",
+    "x16"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|enter the premises and remove the pet or take such other permissible action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x16"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "78|shall",
+   "action": "78|be paid as provided in 24 CFR 5.363",
+   "note": "payer not stated"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "79|agrees to",
+   "action": "79|comply with the requirement of all applicable >> building codes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "79|agrees to",
+   "action": "79|deliver and maintain the premises in safe, sanitary decent condition",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "exemption",
+   "trigger": "81|will not be required to",
+   "action": "81|repaint, replaster, or otherwise perform >> performed for the TENANT",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "82|agrees",
+   "action": "82|to deliver up and surrender said premises >> as when received",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "prohibition",
+   "trigger": "83|shall",
+   "action": "83|be made in or to the premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "83|agrees to",
+   "action": "83|provide reasonable accommodation >> unit or common areas",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "exemption",
+   "trigger": "84|is not required to",
+   "action": "84|provide accommodations that constitute >> administrative hardship",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "85|must",
+   "action": "85|allow the tenant to make and pay >> Fair Housing Act",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "86|agrees not to",
+   "action": "86|waste utilities furnished by the LANDLORD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": "86#2|not to",
+   "action": "86|use utilities or equipment for any improper or unauthorized purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "prohibition",
+   "trigger": "86#3|not to",
+   "action": "86|place fixtures, signs, or fences in or about the premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "87|agrees",
+   "action": "87|to remove any fixtures >> damage to the premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "88|agrees to",
+   "action": "88|execute any such instrument without cost >> mortgage or mortgages",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "88|shall entitle",
+   "action": "88|canceling this Agreement without incurring any expense or damage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "right",
+   "trigger": "90|may",
+   "action": "90|at all times, while this Agreement remains in effect, have and enjoy >> described property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "91|must",
+   "action": "91|provide the LANDLORD with any letter >> HUD requirements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "92|agrees to",
+   "action": "92|allow TENANT organizers >> HUD requirements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "94|agrees to",
+   "action": "94|advise the LANDLORD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "right",
+   "trigger": "98|may",
+   "action": "98|report any decrease in income >> Tenant’s rent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "98#2|will",
+   "action": "98|verify the information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "98#2|will",
+   "action": "98|make the appropriate rent reduction",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "right",
+   "trigger": "99#1|may",
+   "action": "99|delay the certification process",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "prohibition",
+   "trigger": "99|may not",
+   "action": "99|evict the TENANT for nonpayment of rent >> completion of the certification process",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": "100|has",
+   "action": "100|to pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n88",
+   "type": "right",
+   "trigger": "100|can",
+   "action": "100|evict for nonpayment of rent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "right",
+   "trigger": "101#2|may",
+   "action": "101|evict TENANT only in accordance with >> subsidy programs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n90",
+   "type": "right",
+   "trigger": "102|may",
+   "action": "102|request to meet with the LANDLORD >> assistance payment, if any",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": "102|agrees to",
+   "action": "102|meet with the TENANT and explain >> was computed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "12|Paragraph 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)"
+   ],
+   "at": "29|paragraph (g)"
+  },
+  {
+   "id": "r3",
+   "relation": "notwithstanding",
+   "targets": [
+    "c8(b)(1)"
+   ],
+   "at": "33|subparagraph (1)"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)"
+   ],
+   "at": "33|paragraph (g)"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)"
+   ],
+   "at": "38|paragraph (g)"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)"
+   ],
+   "at": "39|paragraph (g)"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)(1)"
+   ],
+   "at": "41|clause (1)"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)(2)"
+   ],
+   "at": "41|clause (2)"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c8(g)"
+   ],
+   "at": "43|paragraph (g)"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ],
+   "at": "78|Paragraph 14"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n14",
+   "at": "27|the LANDLORD has been in material noncompliance with this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": "33|the TENANT has been in material noncompliance with this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n44",
+   "at": "61|TENANT's failure to supply income recertification when required"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n47",
+   "norm": "n48",
+   "at": "64|violations or noncompliance by TENANT"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n50",
+   "norm": "n51",
+   "at": "66|the TENANT fall or refuse to make such repairs"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n50",
+   "norm": "n52",
+   "at": "66|the TENANT fall or refuse to make such repairs"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n55",
+   "at": "69|a breach or threatened breach by the TENANT of any of the covenants or provisions of this lease"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n58",
+   "norm": "n59",
+   "at": "72|A violation of these rules"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n67",
+   "norm": "n20",
+   "at": "34|the TENANT does not vacate the premises"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n76",
+   "norm": "n77",
+   "at": "88|a refusal to execute such instruments"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "duty": "n87",
+   "norm": "n88",
+   "at": "100|or the LANDLORD can evict"
+  },
+  {
+   "id": "q12",
+   "scope": "duty",
+   "duty": "n81",
+   "norm": "n89",
+   "at": "101|If the TENANT does not advise the LANDLORD >> increase in income"
+  }
+ ]
+}

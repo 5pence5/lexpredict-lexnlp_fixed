@@ -1,0 +1,1392 @@
+{
+ "clauses": [
+  {
+   "id": "cBackground",
+   "label": "Background",
+   "at": "25|BACKGROUND",
+   "heading": "BACKGROUND"
+  },
+  {
+   "id": "cA",
+   "label": "A",
+   "at": "26|(A)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "at": "27|(B)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cC",
+   "label": "C",
+   "at": "28|(C)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cD",
+   "label": "D",
+   "at": "29|(D)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cE",
+   "label": "E",
+   "at": "30|(E)",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "33|1. DEFINITIONS",
+   "heading": "DEFINITIONS AND INTERPRETATION"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "34|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.1(a)",
+   "label": "1.1(a)",
+   "at": "40|(a) the date",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1(b)",
+   "label": "1.1(b)",
+   "at": "41|(b) (in all",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1(c)",
+   "label": "1.1(c)",
+   "at": "42|(c) (in all",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1(i)",
+   "label": "1.1(i)",
+   "at": "44|(i) by the guidance",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1(ii)",
+   "label": "1.1(ii)",
+   "at": "44|(ii) where the application",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "49|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "at": "50|1.2.1",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "at": "51|1.2.2",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "at": "52|1.2.3",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "at": "53|1.2.4",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "at": "54|1.2.5",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.6",
+   "label": "1.2.6",
+   "at": "55|1.2.6",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.7",
+   "label": "1.2.7",
+   "at": "56|1.2.7",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.8",
+   "label": "1.2.8",
+   "at": "57|1.2.8",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.9",
+   "label": "1.2.9",
+   "at": "58|1.2.9",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.10",
+   "label": "1.2.10",
+   "at": "60|1.2.10",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "61|2. EXERCISE",
+   "heading": "EXERCISE OF SKILL AND CARE"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "62|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "64|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "65|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "66|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "67|3. OBLIGATIONS",
+   "heading": "OBLIGATIONS PRIOR TO TERMINATION OF THE APPOINTMENT"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "68|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "69|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "72|3.3",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "73|4. INTELLECTUAL",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "77|5. INSURANCE",
+   "heading": "INSURANCE"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "78|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "79|5.2",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "80|5.3",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "81|5.4",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "84|6. HEALTH",
+   "heading": "HEALTH AND SAFETY"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "86|7. EXCLUDED",
+   "heading": "EXCLUDED MATERIALS"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "87|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "at": "88|7.1.1",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "at": "89|7.1.2",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.3",
+   "label": "7.1.3",
+   "at": "90|7.1.3",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.4",
+   "label": "7.1.4",
+   "at": "91|7.1.4",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "92|8. COMMUNICATIONS",
+   "heading": "COMMUNICATIONS"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "93|8.1",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "94|8.2",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2.1",
+   "label": "8.2.1",
+   "at": "95|8.2.1",
+   "parent": "c8.2"
+  },
+  {
+   "id": "c8.2.2",
+   "label": "8.2.2",
+   "at": "96|8.2.2",
+   "parent": "c8.2"
+  },
+  {
+   "id": "c8.2.3",
+   "label": "8.2.3",
+   "at": "97|8.2.3",
+   "parent": "c8.2"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "at": "98|8.3",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "at": "99|8.4",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "at": "100|8.5",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.6",
+   "label": "8.6",
+   "at": "101|8.6",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.7",
+   "label": "8.7",
+   "at": "102|8.7",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "103|9. CONCURRENT",
+   "heading": "CONCURRENT LIABILITIES"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "105|10. ASSIGNMENT",
+   "heading": "ASSIGNMENT"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "106|10.1",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.1.1",
+   "label": "10.1.1",
+   "at": "107|10.1.1",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.1.2",
+   "label": "10.1.2",
+   "at": "108|10.1.2",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.1.3",
+   "label": "10.1.3",
+   "at": "109|10.1.3",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "110|10.2",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "at": "111|10.3",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "at": "112|10.4",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "113|11. LIMITATION",
+   "heading": "LIMITATION PERIOD"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "115|12. EMPLOYER",
+   "heading": "EMPLOYER"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "117|13. GOVERNING",
+   "heading": "GOVERNING LAW AND JURISDICTION"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "118|13.1",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": "119|13.2",
+   "parent": "c13"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "120|14. RIGHTS",
+   "heading": "RIGHTS OF THIRD PARTIES"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "123|15. ELECTRONIC",
+   "heading": "ELECTRONIC SIGNATURE"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "125|16. COUNTERPARTS",
+   "heading": "COUNTERPARTS"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "INSERT GCO COMPANY NAME",
+   "kind": "company",
+   "aliases": [
+    "Consultant"
+   ],
+   "at": "22|INSERT GCO COMPANY NAME",
+   "role": "Consultant",
+   "note": "Blank template name"
+  },
+  {
+   "id": "p2",
+   "name": "INSERT RE NAME",
+   "kind": "company",
+   "aliases": [
+    "Employer"
+   ],
+   "at": "23|INSERT RE NAME",
+   "role": "Employer",
+   "note": "Blank template name"
+  },
+  {
+   "id": "p3",
+   "name": "Homes and Communities Agency",
+   "kind": "public_body",
+   "aliases": [
+    "Homes England"
+   ],
+   "at": "24|HOMES AND COMMUNITIES AGENCY",
+   "role": "Homes England"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "22|Consultant",
+   "meaning": "22|INSERT GCO COMPANY NAME",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "23|Employer",
+   "meaning": "23|INSERT RE NAME",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "24|Homes England",
+   "meaning": "24|THE HOMES AND COMMUNITIES AGENCY",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "27#1|CSS",
+   "meaning": "27|Cladding Safety Scheme"
+  },
+  {
+   "id": "d5",
+   "term": "29|Funding Agreement",
+   "meaning": "29|a funding agreement >> between Homes England and the Employer"
+  },
+  {
+   "id": "d6",
+   "term": "35#1|Appointment",
+   "meaning": "35|the appointment between the Employer >> by way of variation or otherwise"
+  },
+  {
+   "id": "d7",
+   "term": "36|Building Control Sign-",
+   "meaning": "36|the issue of completion certificate >> Building Regulations 2010"
+  },
+  {
+   "id": "d8",
+   "term": "36|Business Day",
+   "meaning": "36|a day which is not >> holiday in England"
+  },
+  {
+   "id": "d9",
+   "term": "37|Cladding",
+   "meaning": "37|the components that are attached >> sheathing boards"
+  },
+  {
+   "id": "d10",
+   "term": "38#1|Construction Products",
+   "meaning": "38|the Construction Products Regulations 2013 >> (89/109/EC)",
+   "note": "Term wraps in the column: Construction Products Regulations"
+  },
+  {
+   "id": "d11",
+   "term": "39|Contract",
+   "meaning": "39|the building contract >> by way of variation or otherwise"
+  },
+  {
+   "id": "d12",
+   "term": "39|Date of Practical Completion",
+   "meaning": "39|the latest of >> Exit FRA is obtained"
+  },
+  {
+   "id": "d13",
+   "term": "43|Exit FRA",
+   "meaning": "43|a suitable and sufficient fire risk assessment >> time to time))"
+  },
+  {
+   "id": "d14",
+   "term": "43|FRAEW",
+   "meaning": "44#1|a fire risk appraisal >> supplemented by the Guidance"
+  },
+  {
+   "id": "d15",
+   "term": "45|Funding Agreement",
+   "meaning": "45|the meaning ascribed in recital (D)"
+  },
+  {
+   "id": "d16",
+   "term": "46|Material",
+   "meaning": "46|all designs, drawings >> for any purpose relating to the Remedial Works and/or Site"
+  },
+  {
+   "id": "d17",
+   "term": "47|Practical Completion",
+   "meaning": "47|the date of practical completion >> in accordance with the Funding Agreement"
+  },
+  {
+   "id": "d18",
+   "term": "48|Programme",
+   "meaning": "48|the Cladding Safety Scheme >> 11 metres or higher"
+  },
+  {
+   "id": "d19",
+   "term": "48#1|Remedial Works",
+   "meaning": "48|the works undertaken >> life critical fire safety risks"
+  },
+  {
+   "id": "d20",
+   "term": "48#2|Site",
+   "meaning": "48|the building(s) known as >> are to be performed"
+  },
+  {
+   "id": "d21",
+   "term": "82|commercially reasonable rates",
+   "meaning": "82|such level of premium rates >> take out such insurance"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "58|if the Consultant is a partnership"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "63|Save as expressly provided for in this Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "68|without giving to Homes England >> termination and/or discontinuance"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "74|subject to the Consultant having been paid >> under the Appointment"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "79|As and when reasonably required by Homes England"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "81|if the insurance referred to in Clause 5.1 >> rates and terms"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "93|Except as otherwise provided for in this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "93|unless otherwise stated"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "94|Where communications are sent by letter >> recorded postal delivery"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "114|save in relation to any claims >> prior thereto"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "1|____________________"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "2|16_04_25",
+   "value": "2025-04-16"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "agreement",
+   "at": "20|DATE………………………………….."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": "29|Insert date"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": "35|Insert Date of Appointment"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "notice",
+   "at": "68|28 days",
+   "value": "28",
+   "unit": "day"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "period",
+   "at": "78|6 years",
+   "value": "6",
+   "unit": "year"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": "98|five Business Days",
+   "value": "5",
+   "unit": "business_day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "other",
+   "at": "99|second Business Day",
+   "value": "2",
+   "unit": "business_day"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "period",
+   "at": "114|6 years",
+   "value": "6",
+   "unit": "year"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "at": "68|not less than 28 days' notice",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "78|throughout the duration of the Remedial Works"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "78|for a period of 6 years following Date of Practical Completion",
+   "times": [
+    "t7"
+   ],
+   "anchor": "78|Date of Practical Completion"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "81|as soon as reasonably practicable"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "at": "98|not less than five Business Days' notice",
+   "times": [
+    "t8"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "at": "114|6 years following Date of Practical Completion",
+   "times": [
+    "t10"
+   ],
+   "anchor": "114|Date of Practical Completion"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": "32|£1"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": "78|not less than that set out in the Appointment"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "58|be jointly and severally liable under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "trigger": "58#1|shall",
+   "conditions": [
+    "x1"
+   ],
+   "note": "Falls on each partner of the Consultant"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "62|continue to observe and perform >> implied by the Appointment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "62|shall"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "action": "63|as being no greater or longer >> instead of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "63|is to be treated",
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "action": "63|to raise equivalent rights of defence of liability as it would have against the Employer under the Appointment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "63|shall be entitled",
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "action": "63|raise any such arguments >> made by Homes England",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "63|undertakes not to"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "64|continue to exercise in the performance >> timescale to the Remedial Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "64|shall"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "action": "68|exercise or seek to exercise >> the part of the Employer)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "68|shall not",
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": "74|an irrevocable, royalty-free >> repair of the Remedial Works",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "74|shall have",
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "action": "75|Homes England and its appointee to copy and use >> extension of the Remedial Works",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "75|shall enable",
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "action": "75|include any right or licence to reproduce >> extension of the Remedial Works",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "75|shall not"
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "action": "76|be liable for any such use >> for which they were prepared",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "76|shall not"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "78|maintain throughout >> under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "78|shall continue to",
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "79|provide satisfactory documentary evidence >> maintain at all times the insurance referred to in Clause 5.1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "79#1|shall",
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "79|confirm that payment has been made >> under such insurance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "79#3|shall",
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "80|observe all of the conditions >> in the Appointment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "80|shall continue to"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "81|inform Homes England",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "81#1|shall",
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "81|obtain such reduced cover >> for the Consultant to obtain",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "81#2|shall",
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "85|comply with all of its obligations >> Regulations 2015",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "85|shall"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "87|continue to exercise the standard >> Construction Products Regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "87|will"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "93|be in writing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "93|shall",
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "action": "93|be made by letter or by electronic mail",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "93|may",
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "95|be to the address specified >> to the other parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "95|shall",
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "96|be to the address specified >> to the other parties",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "96|shall",
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "97|be to the address specified >> to the other parties",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "97|shall",
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "98|be made to the email address specified in the signature block for the relevant party",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "98|shall"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "action": "98|be supplied by them to the other parties",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "98|may",
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "action": "106|assign transfer and/or charge >> one other occasion only",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "106|may"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "action": "111|contend that any person >> named party under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "111|shall not be entitled to"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "action": "112|assign, transfer and/or charge >> out of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "112|shall not be entitled to"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "action": "114|cease",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "114|shall",
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "action": "116|take any steps >> rights under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "116|shall not"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "119|exclusive jurisdiction of the courts of England and Wales",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "119|submit to"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "45|recital (D)",
+   "targets": [
+    "cD"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "notwithstanding",
+   "at": "64|Clause 2.1",
+   "targets": [
+    "c2.1"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "65|this Clause 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "71|Clause 3.1",
+   "targets": [
+    "c3.1"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "72|Clause 3.1",
+   "targets": [
+    "c3.1"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "79#1|Clause 5.1",
+   "targets": [
+    "c5.1"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "79#2|Clause 5.1",
+   "targets": [
+    "c5.1"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "80|Clause 5.1",
+   "targets": [
+    "c5.1"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "81|Clause 5.1",
+   "targets": [
+    "c5.1"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "82|this Clause 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "100|clause 8.3",
+   "targets": [
+    "c8.3"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "101|clause 8.3",
+   "targets": [
+    "c8.3"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "111|Clause 10.1",
+   "targets": [
+    "c10.1"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "116|Clause 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "122|This Clause 14",
+   "targets": [
+    "c14"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "122|Clause 10",
+   "targets": [
+    "c10"
+   ]
+  }
+ ],
+ "consequences": [],
+ "end": "127#1|Signed for",
+ "notes": "Template. Units 69-70 are margin drafting notes run into clause 3.2."
+}

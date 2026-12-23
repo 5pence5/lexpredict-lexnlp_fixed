@@ -1,0 +1,3905 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-airfield-use",
+ "language": "en",
+ "title": "Sample joint-use agreement between an airport sponsor and the US Air Force, 32 CFR part 855 attachment 4",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "facility use",
+ "split": "test",
+ "group": "cfr-airfield-use",
+ "publisher": "US Department of the Air Force (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title32-vol6/xml/CFR-2025-title32-vol6-part855.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "6aae5146f8d9b53d7b36532416d3c8eea04ebea09110c3c191e66e905da0aeda",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 1408,
+    "end": 5596,
+    "quote": "1. Joint Use\n\na. The Air Force hereby authorizes Sponsor to permit aircraft equipped with two-way radios capable of communicating with the WAFB Control Tower to use the flying facilities at WAFB, subject to the terms and conditions set forth in this Agreement and those Federal Aviation Regulations (FAR) applicable to civil aircraft operations. Civil aircraft operations are limited to 20,000 per calendar year. An operation is a landing or a takeoff. Civil aircraft using the flying facilities of WAFB on official Government business as provided in Air Force Instruction (AFI) 10-1001, Civil Aircraft Landing Permits, are not subject to this Agreement.\n\nb. Aircraft using the flying facilities of WAFB under the authority granted to Sponsor by this Agreement shall be entitled to use those for landings, takeoffs, and movement of aircraft and will normally park only in the area made available to Sponsor and designated by them for that purpose.\n\nc. Government aircraft taking off and landing at WAFB will have priority over all civil aircraft at all times.\n\nd. All ground and air movements of civil aircraft using the flying facilities of WAFB under this Agreement, and movements of all other vehicles across Air Force taxiways, will be controlled by the WAFB Control Tower. Civil aircraft activity will coincide with the WAFB Control Tower hours of operation. Any additional hours of the WAFB Control Tower or other essential airfield management, or operational requirements beyond those needed by the Air Force, shall be arranged and funded (or reimbursed) by Sponsor. These charges, if any, shall be in addition to the annual charge in paragraph 2 and payable not less frequently than quarterly.\n\ne. No civil aircraft may use the flying facilities for training.\n\nf. Air Force-owned airfield pavements made available for use under this Agreement shall be for use on an “as is, where is” basis. The Air Force will be responsible for snow removal only as required for Government mission accomplishment.\n\ng. Dust or any other erosion or nuisance that is created by, or arises out of, activities or operations by civil aircraft authorized use of the flying facilities under this Agreement will be corrected by Sponsor at no expense to the Air Force, using standard engineering methods and procedures.\n\nh. All phases of planning and construction of new runways and primary taxiways on Sponsor property must be coordinated with the WAFB Base Civil Engineer. Those intended to be jointly used by Air Force aircraft will be designed to support the type of military aircraft assigned to or commonly transient through WAFB.\n\ni. Coordination with the WAFB Base Civil Engineer is required for planning and construction of new structures or exterior alteration of existing structures that are owned or leased by Sponsor.\n\nj. Sponsor shall comply with the procedural and substantive requirements established by the Air Force, and Federal, State, interstate, and local laws, for the flying facilities of WAFB and any runway and flight facilities on Sponsor property with respect to the control of air and water pollution; noise; hazardous and solid waste management and disposal; and hazardous materials management.\n\nk. Sponsor shall implement civil aircraft noise mitigation plans and controls at no expense to and as directed by the Air Force, pursuant to the requirements of the WAFB Air Installation Compatible Use Zone (AICUZ) study; the FAA part 150 study; and environmental impact statements and environmental assessments, including supplements, applicable to aircraft operations at WAFB.\n\nl. Sponsor shall comply, at no expense to the Air Force, with all applicable FAA security measures and procedures as described in the Airport Security Program for WAFB.\n\nm. Sponsor shall not post any notices or erect any billboards or signs, nor authorize the posting of any notices or the erection of any billboards or signs at the airfield of any nature whatsoever, other than identification signs attached to buildings, without prior written approval from the WAFB Base Civil Engineer.\n\nn. Sponsor shall neither transfer nor assign this Agreement without the prior written consent of the Air Force."
+   },
+   "heading": "Joint Use",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a",
+   "label": "1.a",
+   "at": {
+    "start": 1422,
+    "end": 2062,
+    "quote": "a. The Air Force hereby authorizes Sponsor to permit aircraft equipped with two-way radios capable of communicating with the WAFB Control Tower to use the flying facilities at WAFB, subject to the terms and conditions set forth in this Agreement and those Federal Aviation Regulations (FAR) applicable to civil aircraft operations. Civil aircraft operations are limited to 20,000 per calendar year. An operation is a landing or a takeoff. Civil aircraft using the flying facilities of WAFB on official Government business as provided in Air Force Instruction (AFI) 10-1001, Civil Aircraft Landing Permits, are not subject to this Agreement."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.b",
+   "label": "1.b",
+   "at": {
+    "start": 2064,
+    "end": 2355,
+    "quote": "b. Aircraft using the flying facilities of WAFB under the authority granted to Sponsor by this Agreement shall be entitled to use those for landings, takeoffs, and movement of aircraft and will normally park only in the area made available to Sponsor and designated by them for that purpose."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.c",
+   "label": "1.c",
+   "at": {
+    "start": 2357,
+    "end": 2467,
+    "quote": "c. Government aircraft taking off and landing at WAFB will have priority over all civil aircraft at all times."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.d",
+   "label": "1.d",
+   "at": {
+    "start": 2469,
+    "end": 3109,
+    "quote": "d. All ground and air movements of civil aircraft using the flying facilities of WAFB under this Agreement, and movements of all other vehicles across Air Force taxiways, will be controlled by the WAFB Control Tower. Civil aircraft activity will coincide with the WAFB Control Tower hours of operation. Any additional hours of the WAFB Control Tower or other essential airfield management, or operational requirements beyond those needed by the Air Force, shall be arranged and funded (or reimbursed) by Sponsor. These charges, if any, shall be in addition to the annual charge in paragraph 2 and payable not less frequently than quarterly."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.e",
+   "label": "1.e",
+   "at": {
+    "start": 3111,
+    "end": 3175,
+    "quote": "e. No civil aircraft may use the flying facilities for training."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.f",
+   "label": "1.f",
+   "at": {
+    "start": 3177,
+    "end": 3413,
+    "quote": "f. Air Force-owned airfield pavements made available for use under this Agreement shall be for use on an “as is, where is” basis. The Air Force will be responsible for snow removal only as required for Government mission accomplishment."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.g",
+   "label": "1.g",
+   "at": {
+    "start": 3415,
+    "end": 3709,
+    "quote": "g. Dust or any other erosion or nuisance that is created by, or arises out of, activities or operations by civil aircraft authorized use of the flying facilities under this Agreement will be corrected by Sponsor at no expense to the Air Force, using standard engineering methods and procedures."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.h",
+   "label": "1.h",
+   "at": {
+    "start": 3711,
+    "end": 4026,
+    "quote": "h. All phases of planning and construction of new runways and primary taxiways on Sponsor property must be coordinated with the WAFB Base Civil Engineer. Those intended to be jointly used by Air Force aircraft will be designed to support the type of military aircraft assigned to or commonly transient through WAFB."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.i",
+   "label": "1.i",
+   "at": {
+    "start": 4028,
+    "end": 4220,
+    "quote": "i. Coordination with the WAFB Base Civil Engineer is required for planning and construction of new structures or exterior alteration of existing structures that are owned or leased by Sponsor."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.j",
+   "label": "1.j",
+   "at": {
+    "start": 4222,
+    "end": 4613,
+    "quote": "j. Sponsor shall comply with the procedural and substantive requirements established by the Air Force, and Federal, State, interstate, and local laws, for the flying facilities of WAFB and any runway and flight facilities on Sponsor property with respect to the control of air and water pollution; noise; hazardous and solid waste management and disposal; and hazardous materials management."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.k",
+   "label": "1.k",
+   "at": {
+    "start": 4615,
+    "end": 4993,
+    "quote": "k. Sponsor shall implement civil aircraft noise mitigation plans and controls at no expense to and as directed by the Air Force, pursuant to the requirements of the WAFB Air Installation Compatible Use Zone (AICUZ) study; the FAA part 150 study; and environmental impact statements and environmental assessments, including supplements, applicable to aircraft operations at WAFB."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.l",
+   "label": "1.l",
+   "at": {
+    "start": 4995,
+    "end": 5163,
+    "quote": "l. Sponsor shall comply, at no expense to the Air Force, with all applicable FAA security measures and procedures as described in the Airport Security Program for WAFB."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.m",
+   "label": "1.m",
+   "at": {
+    "start": 5165,
+    "end": 5483,
+    "quote": "m. Sponsor shall not post any notices or erect any billboards or signs, nor authorize the posting of any notices or the erection of any billboards or signs at the airfield of any nature whatsoever, other than identification signs attached to buildings, without prior written approval from the WAFB Base Civil Engineer."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.n",
+   "label": "1.n",
+   "at": {
+    "start": 5485,
+    "end": 5596,
+    "quote": "n. Sponsor shall neither transfer nor assign this Agreement without the prior written consent of the Air Force."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 5598,
+    "end": 6672,
+    "quote": "2. Payment\n\na. For the purpose of reimbursing the Air Force for Sponsor's share of the cost of maintaining and operating the flying facilities of WAFB as provided in this Agreement, Sponsor shall pay, with respect to civil aircraft authorized to use those facilities under this Agreement, the sum of (specify sum) annually. Payment shall be made quarterly, in equal installments.\n\nb. All payments due pursuant to this Agreement shall be payable to the order of the Treasurer of the United States of America, and shall be made to the Accounting and Finance Officer, WAFB, within thirty (30) days after each quarter. Quarters are deemed to end on December 31, March 31, June 30, and September 30. Payment shall be made promptly when due, without any deduction or setoff. Interest at the rate prescribed by the Secretary of the Treasury of the United States shall be due and payable on any payment required to be made under this Agreement that is not paid within ten (10) days after the date on which such payment is due and end on the day payment is received by the Air Force."
+   },
+   "heading": "Payment",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.a",
+   "label": "2.a",
+   "at": {
+    "start": 5610,
+    "end": 5977,
+    "quote": "a. For the purpose of reimbursing the Air Force for Sponsor's share of the cost of maintaining and operating the flying facilities of WAFB as provided in this Agreement, Sponsor shall pay, with respect to civil aircraft authorized to use those facilities under this Agreement, the sum of (specify sum) annually. Payment shall be made quarterly, in equal installments."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.b",
+   "label": "2.b",
+   "at": {
+    "start": 5979,
+    "end": 6672,
+    "quote": "b. All payments due pursuant to this Agreement shall be payable to the order of the Treasurer of the United States of America, and shall be made to the Accounting and Finance Officer, WAFB, within thirty (30) days after each quarter. Quarters are deemed to end on December 31, March 31, June 30, and September 30. Payment shall be made promptly when due, without any deduction or setoff. Interest at the rate prescribed by the Secretary of the Treasury of the United States shall be due and payable on any payment required to be made under this Agreement that is not paid within ten (10) days after the date on which such payment is due and end on the day payment is received by the Air Force."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 6674,
+    "end": 7177,
+    "quote": "3. Services\n\nSponsor shall be responsible for providing services, maintenance, and emergency repairs for civil aircraft authorized to use the flying facilities of WAFB under this Agreement at no cost to the Air Force. If Air Force assistance is required to repair an aircraft, Sponsor shall reimburse the Air Force for all expenses of such services. Any required reimbursement shall be paid not less frequently than quarterly. These charges are in addition to the annual charge specified in paragraph 2."
+   },
+   "heading": "Services",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 7179,
+    "end": 10063,
+    "quote": "4. Fire Protection and Crash Rescue\n\na. The Air Force maintains the level of fire fighting, crash, and rescue capability required to support the military mission at WAFB. The Air Force agrees to respond to fire, crash, and rescue emergencies involving civil aircraft outside the hangars or other structures within the limits of its existing capabilities, equipment, and available personnel, only at the request of Sponsor, and subject to subparagraphs b, c, and d below. Air Force fire fighting, crash, and rescue equipment and personnel shall not be routinely located in the airfield movement area during nonemergency landings by civil aircraft.\n\nb. Sponsor shall be responsible for installing, operating, and maintaining, at no cost to the Air Force, the equipment and safety devices required for all aspects of handling and support for aircraft on the ground as specified in the FARs and National Fire Protection Association procedures and standards.\n\nc. Sponsor agrees to release, acquit, and forever discharge the Air Force, its officers, agents, and employees from all liability arising out of or connected with the use of or failure to supply in individual cases, Air Force fire fighting and or crash and rescue equipment or personnel for fire control and crash and rescue activities pursuant to this Agreement. Sponsor further agrees to indemnify, defend, and hold harmless the Air Force, its officers, agents, and employees against any and all claims, of whatever description, arising out of or connected with such use of, or failure to supply Air Force fire fighting and or crash and rescue equipment or personnel.\n\nd. Sponsor will reimburse the Air Force for expenses incurred by the Air Force for fire fighting and or crash and rescue materials expended in connection with providing such service to civil aircraft. The Air Force may, at its option, with concurrence of the National Transportation Safety Board, remove crashed civil aircraft from Air Force-owned pavements or property and shall follow existing Air Force directives and or instructions in recovering the cost of such removal.\n\ne. Failure to comply with the above conditions upon reasonable notice to cure or termination of this Agreement under the provisions of paragraph 7 may result in termination of fire protection and crash and rescue response by the Air Force.\n\nf. The Air Force commitment to assist Sponsor with fire protection shall continue only so long as a fire fighting and crash and rescue organization is authorized for military operations at WAFB. The Air Force shall have no obligation to maintain or provide a fire fighting, and crash and rescue organization or fire fighting and crash and rescue equipment; or to provide any increase in fire fighting and crash and rescue equipment or personnel; or to conduct training or inspections for purposes of assisting Sponsor with fire protection."
+   },
+   "heading": "Fire Protection and Crash Rescue",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.a",
+   "label": "4.a",
+   "at": {
+    "start": 7216,
+    "end": 7825,
+    "quote": "a. The Air Force maintains the level of fire fighting, crash, and rescue capability required to support the military mission at WAFB. The Air Force agrees to respond to fire, crash, and rescue emergencies involving civil aircraft outside the hangars or other structures within the limits of its existing capabilities, equipment, and available personnel, only at the request of Sponsor, and subject to subparagraphs b, c, and d below. Air Force fire fighting, crash, and rescue equipment and personnel shall not be routinely located in the airfield movement area during nonemergency landings by civil aircraft."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.b",
+   "label": "4.b",
+   "at": {
+    "start": 7827,
+    "end": 8132,
+    "quote": "b. Sponsor shall be responsible for installing, operating, and maintaining, at no cost to the Air Force, the equipment and safety devices required for all aspects of handling and support for aircraft on the ground as specified in the FARs and National Fire Protection Association procedures and standards."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.c",
+   "label": "4.c",
+   "at": {
+    "start": 8134,
+    "end": 8803,
+    "quote": "c. Sponsor agrees to release, acquit, and forever discharge the Air Force, its officers, agents, and employees from all liability arising out of or connected with the use of or failure to supply in individual cases, Air Force fire fighting and or crash and rescue equipment or personnel for fire control and crash and rescue activities pursuant to this Agreement. Sponsor further agrees to indemnify, defend, and hold harmless the Air Force, its officers, agents, and employees against any and all claims, of whatever description, arising out of or connected with such use of, or failure to supply Air Force fire fighting and or crash and rescue equipment or personnel."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.d",
+   "label": "4.d",
+   "at": {
+    "start": 8805,
+    "end": 9281,
+    "quote": "d. Sponsor will reimburse the Air Force for expenses incurred by the Air Force for fire fighting and or crash and rescue materials expended in connection with providing such service to civil aircraft. The Air Force may, at its option, with concurrence of the National Transportation Safety Board, remove crashed civil aircraft from Air Force-owned pavements or property and shall follow existing Air Force directives and or instructions in recovering the cost of such removal."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.e",
+   "label": "4.e",
+   "at": {
+    "start": 9283,
+    "end": 9522,
+    "quote": "e. Failure to comply with the above conditions upon reasonable notice to cure or termination of this Agreement under the provisions of paragraph 7 may result in termination of fire protection and crash and rescue response by the Air Force."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.f",
+   "label": "4.f",
+   "at": {
+    "start": 9524,
+    "end": 10063,
+    "quote": "f. The Air Force commitment to assist Sponsor with fire protection shall continue only so long as a fire fighting and crash and rescue organization is authorized for military operations at WAFB. The Air Force shall have no obligation to maintain or provide a fire fighting, and crash and rescue organization or fire fighting and crash and rescue equipment; or to provide any increase in fire fighting and crash and rescue equipment or personnel; or to conduct training or inspections for purposes of assisting Sponsor with fire protection."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 10065,
+    "end": 12056,
+    "quote": "5. Liability and Insurance\n\na. Sponsor will assume all risk of loss and or damage to property or injury to or death of persons by reason of civil aviation use of the flying facilities of WAFB under this Agreement, including, but not limited to, risks connected with the provision of services or goods by the Air Force to Sponsor or to any user under this Agreement. Sponsor further agrees to indemnify and hold harmless the Air Force against, and to defend at Sponsor expense, all claims for loss, damage, injury, or death sustained by any individual or corporation or other entity and arising out of the use of the flying facilities of WAFB and or the provision of services or goods by the Air Force to Sponsor or to any user, whether the claims be based in whole, or in part, on the negligence or fault of the Air Force or its contractors or any of their officers, agents, and employees, or based on any concept of strict or absolute liability, or otherwise.\n\nb. Sponsor will carry a policy of liability and indemnity insurance satisfactory to the Air Force, naming the United States of America as an additional insured party, to protect the Government against any of the aforesaid losses and or liability, in the sum of not less than (specify sum) bodily injury and property damage combined for any one accident. Sponsor shall provide the Air Force with a certificate of insurance evidencing such coverage. A new certificate must be provided on the occasion of policy renewal or change in coverage. All policies shall provide that: (1) No cancellation, reduction in amount, or material change in coverage thereof shall be effective until at least thirty (30) days after receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB, (2) any losses shall be payable notwithstanding any act or failure to act or negligence of Sponsor or the Air Force or any other person, and (3) the insurer shall have no right of subrogation against the United States."
+   },
+   "heading": "Liability and Insurance",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a",
+   "label": "5.a",
+   "at": {
+    "start": 10093,
+    "end": 11025,
+    "quote": "a. Sponsor will assume all risk of loss and or damage to property or injury to or death of persons by reason of civil aviation use of the flying facilities of WAFB under this Agreement, including, but not limited to, risks connected with the provision of services or goods by the Air Force to Sponsor or to any user under this Agreement. Sponsor further agrees to indemnify and hold harmless the Air Force against, and to defend at Sponsor expense, all claims for loss, damage, injury, or death sustained by any individual or corporation or other entity and arising out of the use of the flying facilities of WAFB and or the provision of services or goods by the Air Force to Sponsor or to any user, whether the claims be based in whole, or in part, on the negligence or fault of the Air Force or its contractors or any of their officers, agents, and employees, or based on any concept of strict or absolute liability, or otherwise."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b",
+   "label": "5.b",
+   "at": {
+    "start": 11027,
+    "end": 12056,
+    "quote": "b. Sponsor will carry a policy of liability and indemnity insurance satisfactory to the Air Force, naming the United States of America as an additional insured party, to protect the Government against any of the aforesaid losses and or liability, in the sum of not less than (specify sum) bodily injury and property damage combined for any one accident. Sponsor shall provide the Air Force with a certificate of insurance evidencing such coverage. A new certificate must be provided on the occasion of policy renewal or change in coverage. All policies shall provide that: (1) No cancellation, reduction in amount, or material change in coverage thereof shall be effective until at least thirty (30) days after receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB, (2) any losses shall be payable notwithstanding any act or failure to act or negligence of Sponsor or the Air Force or any other person, and (3) the insurer shall have no right of subrogation against the United States."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b(1)",
+   "label": "5.b(1)",
+   "at": {
+    "start": 11600,
+    "end": 11837,
+    "quote": "(1) No cancellation, reduction in amount, or material change in coverage thereof shall be effective until at least thirty (30) days after receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB,"
+   },
+   "parent": "c5.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b(2)",
+   "label": "5.b(2)",
+   "at": {
+    "start": 11838,
+    "end": 11978,
+    "quote": "(2) any losses shall be payable notwithstanding any act or failure to act or negligence of Sponsor or the Air Force or any other person, and"
+   },
+   "parent": "c5.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b(3)",
+   "label": "5.b(3)",
+   "at": {
+    "start": 11979,
+    "end": 12056,
+    "quote": "(3) the insurer shall have no right of subrogation against the United States."
+   },
+   "parent": "c5.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 12058,
+    "end": 12503,
+    "quote": "6. Term of Agreement\n\nThis Agreement shall become effective immediately and shall remain in force and effect for a term of 25 years, unless otherwise renegotiated or terminated under the provisions of paragraph 7, but in no event shall the Agreement survive the termination or expiration of Sponsor's right to use, by license, lease, or transfer of ownership, of the land areas used in connection with joint use of the flying facilities of WAFB."
+   },
+   "heading": "Term of Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 12505,
+    "end": 14585,
+    "quote": "7. Renegotiation and Termination\n\na. If significant change in circumstances or conditions relevant to this Agreement should occur, the Air Force and Sponsor may enter into negotiations to revise the provisions of this Agreement, including financial and insurance provisions, upon sixty (60) days written notice to the other party. Any such revision or modification of this Agreement shall require the written mutual agreement and signatures of both parties. Unless such agreement is reached, the existing agreement shall continue in full force and effect, subject to termination or suspension under this section.\n\nb. Notwithstanding any other provision of this Agreement, the Air Force may terminate this Agreement: (1) At any time by the Secretary of the Air Force, giving ninety (90) days written notice to Sponsor, provided that the Secretary of the Air Force determines, in writing, that paramount military necessity requires that joint use be terminated, or (2) at any time during any national emergency, present or future, declared by the President or the Congress of the United States, or (3) in the event that Sponsor ceases operation of the civil activities at WAFB for a period of one (1) year, or (4) in the event Sponsor violates any of the terms and conditions of this Agreement and continues and persists therein for thirty (30) days after written notification to cure such violation. In addition to the above rights, the Air Force may at any time suspend this agreement if violations of its terms and conditions by Sponsor create a significant danger to safety, public health, or the environment at WAFB.\n\nc. The failure of either the Air Force or Sponsor to insist, in any one or more instances, upon the strict performance of any of the terms, conditions, or provisions of this Agreement shall not be construed as a waiver or relinquishment of the right to the future performance of any such terms, conditions, or provisions. No provision of this Agreement shall be deemed to have been waived by either party unless such waiver be in writing signed by such party."
+   },
+   "heading": "Renegotiation and Termination",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": {
+    "start": 12539,
+    "end": 13117,
+    "quote": "a. If significant change in circumstances or conditions relevant to this Agreement should occur, the Air Force and Sponsor may enter into negotiations to revise the provisions of this Agreement, including financial and insurance provisions, upon sixty (60) days written notice to the other party. Any such revision or modification of this Agreement shall require the written mutual agreement and signatures of both parties. Unless such agreement is reached, the existing agreement shall continue in full force and effect, subject to termination or suspension under this section."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": {
+    "start": 13119,
+    "end": 14124,
+    "quote": "b. Notwithstanding any other provision of this Agreement, the Air Force may terminate this Agreement: (1) At any time by the Secretary of the Air Force, giving ninety (90) days written notice to Sponsor, provided that the Secretary of the Air Force determines, in writing, that paramount military necessity requires that joint use be terminated, or (2) at any time during any national emergency, present or future, declared by the President or the Congress of the United States, or (3) in the event that Sponsor ceases operation of the civil activities at WAFB for a period of one (1) year, or (4) in the event Sponsor violates any of the terms and conditions of this Agreement and continues and persists therein for thirty (30) days after written notification to cure such violation. In addition to the above rights, the Air Force may at any time suspend this agreement if violations of its terms and conditions by Sponsor create a significant danger to safety, public health, or the environment at WAFB."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b(1)",
+   "label": "7.b(1)",
+   "at": {
+    "start": 13221,
+    "end": 13467,
+    "quote": "(1) At any time by the Secretary of the Air Force, giving ninety (90) days written notice to Sponsor, provided that the Secretary of the Air Force determines, in writing, that paramount military necessity requires that joint use be terminated, or"
+   },
+   "parent": "c7.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b(2)",
+   "label": "7.b(2)",
+   "at": {
+    "start": 13468,
+    "end": 13600,
+    "quote": "(2) at any time during any national emergency, present or future, declared by the President or the Congress of the United States, or"
+   },
+   "parent": "c7.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b(3)",
+   "label": "7.b(3)",
+   "at": {
+    "start": 13601,
+    "end": 13712,
+    "quote": "(3) in the event that Sponsor ceases operation of the civil activities at WAFB for a period of one (1) year, or"
+   },
+   "parent": "c7.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b(4)",
+   "label": "7.b(4)",
+   "at": {
+    "start": 13713,
+    "end": 14124,
+    "quote": "(4) in the event Sponsor violates any of the terms and conditions of this Agreement and continues and persists therein for thirty (30) days after written notification to cure such violation. In addition to the above rights, the Air Force may at any time suspend this agreement if violations of its terms and conditions by Sponsor create a significant danger to safety, public health, or the environment at WAFB."
+   },
+   "parent": "c7.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": {
+    "start": 14126,
+    "end": 14585,
+    "quote": "c. The failure of either the Air Force or Sponsor to insist, in any one or more instances, upon the strict performance of any of the terms, conditions, or provisions of this Agreement shall not be construed as a waiver or relinquishment of the right to the future performance of any such terms, conditions, or provisions. No provision of this Agreement shall be deemed to have been waived by either party unless such waiver be in writing signed by such party."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 14587,
+    "end": 15028,
+    "quote": "8. Notices\n\na. No notice, order, direction, determination, requirement, consent, or approval under this Agreement shall be of any effect unless it is in writing and addressed as provided herein.\n\nb. Written communication to Sponsor shall be delivered or mailed to Sponsor addressed: The Sponsor, 9000 Airport Blvd, USA.\n\nc. Written communication to the Air Force shall be delivered or mailed to the Air Force addressed: Commander, WAFB, USA."
+   },
+   "heading": "Notices",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": {
+    "start": 14599,
+    "end": 14781,
+    "quote": "a. No notice, order, direction, determination, requirement, consent, or approval under this Agreement shall be of any effect unless it is in writing and addressed as provided herein."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": {
+    "start": 14783,
+    "end": 14906,
+    "quote": "b. Written communication to Sponsor shall be delivered or mailed to Sponsor addressed: The Sponsor, 9000 Airport Blvd, USA."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "at": {
+    "start": 14908,
+    "end": 15028,
+    "quote": "c. Written communication to the Air Force shall be delivered or mailed to the Air Force addressed: Commander, WAFB, USA."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 15030,
+    "end": 15138,
+    "quote": "9. Other Agreements not Affected\n\nThis Agreement does not affect the WAFB-Sponsor Fire Mutual Aid Agreement."
+   },
+   "heading": "Other Agreements not Affected",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of the Air Force",
+   "kind": "public_body",
+   "at": {
+    "start": 230,
+    "end": 256,
+    "quote": "Secretary of the Air Force"
+   },
+   "role": "Air Force",
+   "aliases": [
+    "Air Force",
+    "United States Air Force",
+    "UNITED STATES AIR FORCE",
+    "United States of America",
+    "United States",
+    "Government"
+   ],
+   "not_in": [
+    "Warbucks Air Force Base",
+    "Air Force Instruction",
+    "Deputy Assistant Secretary of the Air Force",
+    "Treasurer of the United States of America",
+    "Secretary of the Treasury of the United States",
+    "Congress of the United States"
+   ],
+   "note": "Signs for and on behalf of the United States of America, and the label covers both. Its Base Civil Engineer and Control Tower are treated as the Air Force.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 108,
+     "end": 131,
+     "quote": "United States Air Force"
+    },
+    {
+     "start": 230,
+     "end": 256,
+     "quote": "Secretary of the Air Force"
+    },
+    {
+     "start": 283,
+     "end": 307,
+     "quote": "United States of America"
+    },
+    {
+     "start": 310,
+     "end": 319,
+     "quote": "Air Force"
+    },
+    {
+     "start": 423,
+     "end": 432,
+     "quote": "Air Force"
+    },
+    {
+     "start": 805,
+     "end": 814,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1004,
+     "end": 1013,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1429,
+     "end": 1438,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1924,
+     "end": 1934,
+     "quote": "Government"
+    },
+    {
+     "start": 2360,
+     "end": 2370,
+     "quote": "Government"
+    },
+    {
+     "start": 2620,
+     "end": 2629,
+     "quote": "Air Force"
+    },
+    {
+     "start": 2914,
+     "end": 2923,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3180,
+     "end": 3189,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3311,
+     "end": 3320,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3379,
+     "end": 3389,
+     "quote": "Government"
+    },
+    {
+     "start": 3648,
+     "end": 3657,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3902,
+     "end": 3911,
+     "quote": "Air Force"
+    },
+    {
+     "start": 4314,
+     "end": 4323,
+     "quote": "Air Force"
+    },
+    {
+     "start": 4733,
+     "end": 4742,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5041,
+     "end": 5050,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5586,
+     "end": 5595,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5648,
+     "end": 5657,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6662,
+     "end": 6671,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6881,
+     "end": 6890,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6895,
+     "end": 6904,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6979,
+     "end": 6988,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7223,
+     "end": 7232,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7354,
+     "end": 7363,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7650,
+     "end": 7659,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7921,
+     "end": 7930,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8198,
+     "end": 8207,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8350,
+     "end": 8359,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8565,
+     "end": 8574,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8732,
+     "end": 8741,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8835,
+     "end": 8844,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8874,
+     "end": 8883,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9010,
+     "end": 9019,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9137,
+     "end": 9146,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9201,
+     "end": 9210,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9512,
+     "end": 9521,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9531,
+     "end": 9540,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9723,
+     "end": 9732,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10373,
+     "end": 10382,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10489,
+     "end": 10498,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10756,
+     "end": 10765,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10877,
+     "end": 10886,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11115,
+     "end": 11124,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11137,
+     "end": 11161,
+     "quote": "United States of America"
+    },
+    {
+     "start": 11209,
+     "end": 11219,
+     "quote": "Government"
+    },
+    {
+     "start": 11407,
+     "end": 11416,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11944,
+     "end": 11953,
+     "quote": "Air Force"
+    },
+    {
+     "start": 12042,
+     "end": 12055,
+     "quote": "United States"
+    },
+    {
+     "start": 12640,
+     "end": 12649,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13181,
+     "end": 13190,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13244,
+     "end": 13270,
+     "quote": "Secretary of the Air Force"
+    },
+    {
+     "start": 13341,
+     "end": 13367,
+     "quote": "Secretary of the Air Force"
+    },
+    {
+     "start": 13941,
+     "end": 13950,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14155,
+     "end": 14164,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14940,
+     "end": 14949,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14986,
+     "end": 14995,
+     "quote": "Air Force"
+    },
+    {
+     "start": 15325,
+     "end": 15348,
+     "quote": "UNITED STATES AIR FORCE"
+    }
+   ],
+   "found_by": "ab",
+   "disputed": "\"Government\" also appears in \"Government aircraft\", \"official Government business\" and \"Government mission\", which are not mentions of the Secretary. Should be: drop Government"
+  },
+  {
+   "id": "p2",
+   "name": "Sponsor",
+   "kind": "public_body",
+   "at": {
+    "start": 329,
+    "end": 344,
+    "quote": "airport sponsor"
+   },
+   "role": "Sponsor",
+   "aliases": [
+    "Sponsor",
+    "airport sponsor",
+    "Airport Sponsor"
+   ],
+   "not_in": [
+    "WAFB-Sponsor Fire Mutual Aid Agreement"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 84,
+     "end": 99,
+     "quote": "Airport Sponsor"
+    },
+    {
+     "start": 329,
+     "end": 344,
+     "quote": "airport sponsor"
+    },
+    {
+     "start": 347,
+     "end": 354,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 595,
+     "end": 602,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1090,
+     "end": 1097,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1367,
+     "end": 1374,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1457,
+     "end": 1464,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2143,
+     "end": 2150,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2307,
+     "end": 2314,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2973,
+     "end": 2980,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 3619,
+     "end": 3626,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 3793,
+     "end": 3800,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4212,
+     "end": 4219,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4225,
+     "end": 4232,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4447,
+     "end": 4454,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4618,
+     "end": 4625,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4998,
+     "end": 5005,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5168,
+     "end": 5175,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5488,
+     "end": 5495,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5662,
+     "end": 5669,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5780,
+     "end": 5787,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 6687,
+     "end": 6694,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 6951,
+     "end": 6958,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 7593,
+     "end": 7600,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 7830,
+     "end": 7837,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8137,
+     "end": 8144,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8498,
+     "end": 8505,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8808,
+     "end": 8815,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 9562,
+     "end": 9569,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10034,
+     "end": 10041,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10096,
+     "end": 10103,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10386,
+     "end": 10393,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10431,
+     "end": 10438,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10525,
+     "end": 10532,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10769,
+     "end": 10776,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11030,
+     "end": 11037,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11381,
+     "end": 11388,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11929,
+     "end": 11936,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 12349,
+     "end": 12356,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 12654,
+     "end": 12661,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13314,
+     "end": 13321,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13623,
+     "end": 13630,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13730,
+     "end": 13737,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14035,
+     "end": 14042,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14168,
+     "end": 14175,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14811,
+     "end": 14818,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14851,
+     "end": 14858,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14874,
+     "end": 14881,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 15435,
+     "end": 15442,
+     "quote": "Sponsor"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 310,
+    "end": 319,
+    "quote": "Air Force"
+   },
+   "meaning": {
+    "start": 226,
+    "end": 256,
+    "quote": "the Secretary of the Air Force"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 122,
+     "end": 131,
+     "quote": "Air Force"
+    },
+    {
+     "start": 247,
+     "end": 256,
+     "quote": "Air Force"
+    },
+    {
+     "start": 310,
+     "end": 319,
+     "quote": "Air Force"
+    },
+    {
+     "start": 423,
+     "end": 432,
+     "quote": "Air Force"
+    },
+    {
+     "start": 551,
+     "end": 560,
+     "quote": "Air Force"
+    },
+    {
+     "start": 805,
+     "end": 814,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1004,
+     "end": 1013,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1429,
+     "end": 1438,
+     "quote": "Air Force"
+    },
+    {
+     "start": 1959,
+     "end": 1968,
+     "quote": "Air Force"
+    },
+    {
+     "start": 2620,
+     "end": 2629,
+     "quote": "Air Force"
+    },
+    {
+     "start": 2914,
+     "end": 2923,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3180,
+     "end": 3189,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3311,
+     "end": 3320,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3648,
+     "end": 3657,
+     "quote": "Air Force"
+    },
+    {
+     "start": 3902,
+     "end": 3911,
+     "quote": "Air Force"
+    },
+    {
+     "start": 4314,
+     "end": 4323,
+     "quote": "Air Force"
+    },
+    {
+     "start": 4733,
+     "end": 4742,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5041,
+     "end": 5050,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5586,
+     "end": 5595,
+     "quote": "Air Force"
+    },
+    {
+     "start": 5648,
+     "end": 5657,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6662,
+     "end": 6671,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6881,
+     "end": 6890,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6895,
+     "end": 6904,
+     "quote": "Air Force"
+    },
+    {
+     "start": 6979,
+     "end": 6988,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7223,
+     "end": 7232,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7354,
+     "end": 7363,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7650,
+     "end": 7659,
+     "quote": "Air Force"
+    },
+    {
+     "start": 7921,
+     "end": 7930,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8198,
+     "end": 8207,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8350,
+     "end": 8359,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8565,
+     "end": 8574,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8732,
+     "end": 8741,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8835,
+     "end": 8844,
+     "quote": "Air Force"
+    },
+    {
+     "start": 8874,
+     "end": 8883,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9010,
+     "end": 9019,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9137,
+     "end": 9146,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9201,
+     "end": 9210,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9512,
+     "end": 9521,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9531,
+     "end": 9540,
+     "quote": "Air Force"
+    },
+    {
+     "start": 9723,
+     "end": 9732,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10373,
+     "end": 10382,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10489,
+     "end": 10498,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10756,
+     "end": 10765,
+     "quote": "Air Force"
+    },
+    {
+     "start": 10877,
+     "end": 10886,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11115,
+     "end": 11124,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11407,
+     "end": 11416,
+     "quote": "Air Force"
+    },
+    {
+     "start": 11944,
+     "end": 11953,
+     "quote": "Air Force"
+    },
+    {
+     "start": 12640,
+     "end": 12649,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13181,
+     "end": 13190,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13261,
+     "end": 13270,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13358,
+     "end": 13367,
+     "quote": "Air Force"
+    },
+    {
+     "start": 13941,
+     "end": 13950,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14155,
+     "end": 14164,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14940,
+     "end": 14949,
+     "quote": "Air Force"
+    },
+    {
+     "start": 14986,
+     "end": 14995,
+     "quote": "Air Force"
+    },
+    {
+     "start": 15396,
+     "end": 15405,
+     "quote": "Air Force"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 347,
+    "end": 354,
+    "quote": "Sponsor"
+   },
+   "meaning": {
+    "start": 326,
+    "end": 344,
+    "quote": "an airport sponsor"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 92,
+     "end": 99,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 347,
+     "end": 354,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 595,
+     "end": 602,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1090,
+     "end": 1097,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1367,
+     "end": 1374,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1457,
+     "end": 1464,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2143,
+     "end": 2150,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2307,
+     "end": 2314,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 2973,
+     "end": 2980,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 3619,
+     "end": 3626,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 3793,
+     "end": 3800,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4212,
+     "end": 4219,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4225,
+     "end": 4232,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4447,
+     "end": 4454,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4618,
+     "end": 4625,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 4998,
+     "end": 5005,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5168,
+     "end": 5175,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5488,
+     "end": 5495,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5662,
+     "end": 5669,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 5780,
+     "end": 5787,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 6687,
+     "end": 6694,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 6951,
+     "end": 6958,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 7593,
+     "end": 7600,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 7830,
+     "end": 7837,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8137,
+     "end": 8144,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8498,
+     "end": 8505,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 8808,
+     "end": 8815,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 9562,
+     "end": 9569,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10034,
+     "end": 10041,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10096,
+     "end": 10103,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10386,
+     "end": 10393,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10431,
+     "end": 10438,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10525,
+     "end": 10532,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 10769,
+     "end": 10776,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11030,
+     "end": 11037,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11381,
+     "end": 11388,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 11929,
+     "end": 11936,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 12349,
+     "end": 12356,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 12654,
+     "end": 12661,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13314,
+     "end": 13321,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13623,
+     "end": 13630,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 13730,
+     "end": 13737,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14035,
+     "end": 14042,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14168,
+     "end": 14175,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14811,
+     "end": 14818,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14851,
+     "end": 14858,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 14874,
+     "end": 14881,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 15104,
+     "end": 15111,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 15435,
+     "end": 15442,
+     "quote": "Sponsor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 511,
+    "end": 528,
+    "quote": "flying facilities"
+   },
+   "meaning": {
+    "start": 451,
+    "end": 495,
+    "quote": "the runways and associated flight facilities"
+   },
+   "uses": [
+    {
+     "start": 511,
+     "end": 528,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 622,
+     "end": 639,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 914,
+     "end": 931,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 1577,
+     "end": 1594,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 1886,
+     "end": 1903,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 2086,
+     "end": 2103,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 2529,
+     "end": 2546,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 3144,
+     "end": 3161,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 3559,
+     "end": 3576,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 4381,
+     "end": 4398,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 5723,
+     "end": 5740,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 6816,
+     "end": 6833,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 10231,
+     "end": 10248,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 10681,
+     "end": 10698,
+     "quote": "flying facilities"
+    },
+    {
+     "start": 12477,
+     "end": 12494,
+     "quote": "flying facilities"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 573,
+    "end": 577,
+    "quote": "WAFB"
+   },
+   "meaning": {
+    "start": 542,
+    "end": 570,
+    "quote": "Warbucks Air Force Base, USA"
+   },
+   "uses": [
+    {
+     "start": 573,
+     "end": 577,
+     "quote": "WAFB"
+    },
+    {
+     "start": 643,
+     "end": 647,
+     "quote": "WAFB"
+    },
+    {
+     "start": 935,
+     "end": 939,
+     "quote": "WAFB"
+    },
+    {
+     "start": 1547,
+     "end": 1551,
+     "quote": "WAFB"
+    },
+    {
+     "start": 1598,
+     "end": 1602,
+     "quote": "WAFB"
+    },
+    {
+     "start": 1907,
+     "end": 1911,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2107,
+     "end": 2111,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2406,
+     "end": 2410,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2550,
+     "end": 2554,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2666,
+     "end": 2670,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2733,
+     "end": 2737,
+     "quote": "WAFB"
+    },
+    {
+     "start": 2800,
+     "end": 2804,
+     "quote": "WAFB"
+    },
+    {
+     "start": 3839,
+     "end": 3843,
+     "quote": "WAFB"
+    },
+    {
+     "start": 4021,
+     "end": 4025,
+     "quote": "WAFB"
+    },
+    {
+     "start": 4053,
+     "end": 4057,
+     "quote": "WAFB"
+    },
+    {
+     "start": 4402,
+     "end": 4406,
+     "quote": "WAFB"
+    },
+    {
+     "start": 4780,
+     "end": 4784,
+     "quote": "WAFB"
+    },
+    {
+     "start": 4988,
+     "end": 4992,
+     "quote": "WAFB"
+    },
+    {
+     "start": 5158,
+     "end": 5162,
+     "quote": "WAFB"
+    },
+    {
+     "start": 5458,
+     "end": 5462,
+     "quote": "WAFB"
+    },
+    {
+     "start": 5744,
+     "end": 5748,
+     "quote": "WAFB"
+    },
+    {
+     "start": 6163,
+     "end": 6167,
+     "quote": "WAFB"
+    },
+    {
+     "start": 6837,
+     "end": 6841,
+     "quote": "WAFB"
+    },
+    {
+     "start": 7344,
+     "end": 7348,
+     "quote": "WAFB"
+    },
+    {
+     "start": 9713,
+     "end": 9717,
+     "quote": "WAFB"
+    },
+    {
+     "start": 10252,
+     "end": 10256,
+     "quote": "WAFB"
+    },
+    {
+     "start": 10702,
+     "end": 10706,
+     "quote": "WAFB"
+    },
+    {
+     "start": 11832,
+     "end": 11836,
+     "quote": "WAFB"
+    },
+    {
+     "start": 12498,
+     "end": 12502,
+     "quote": "WAFB"
+    },
+    {
+     "start": 13675,
+     "end": 13679,
+     "quote": "WAFB"
+    },
+    {
+     "start": 14119,
+     "end": 14123,
+     "quote": "WAFB"
+    },
+    {
+     "start": 15018,
+     "end": 15022,
+     "quote": "WAFB"
+    },
+    {
+     "start": 15099,
+     "end": 15103,
+     "quote": "WAFB"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1708,
+    "end": 1711,
+    "quote": "FAR"
+   },
+   "meaning": {
+    "start": 1678,
+    "end": 1706,
+    "quote": "Federal Aviation Regulations"
+   },
+   "uses": [
+    {
+     "start": 1708,
+     "end": 1711,
+     "quote": "FAR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1824,
+    "end": 1833,
+    "quote": "operation"
+   },
+   "meaning": {
+    "start": 1837,
+    "end": 1859,
+    "quote": "a landing or a takeoff"
+   },
+   "uses": [
+    {
+     "start": 1824,
+     "end": 1833,
+     "quote": "operation"
+    },
+    {
+     "start": 2761,
+     "end": 2770,
+     "quote": "operation"
+    },
+    {
+     "start": 13638,
+     "end": 13647,
+     "quote": "operation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1982,
+    "end": 1985,
+    "quote": "AFI"
+   },
+   "meaning": {
+    "start": 1959,
+    "end": 1980,
+    "quote": "Air Force Instruction"
+   },
+   "uses": [
+    {
+     "start": 1982,
+     "end": 1985,
+     "quote": "AFI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4823,
+    "end": 4828,
+    "quote": "AICUZ"
+   },
+   "meaning": {
+    "start": 4785,
+    "end": 4821,
+    "quote": "Air Installation Compatible Use Zone"
+   },
+   "uses": [
+    {
+     "start": 4823,
+     "end": 4828,
+     "quote": "AICUZ"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 5363,
+    "end": 5416,
+    "quote": "other than identification signs attached to buildings"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 5418,
+    "end": 5482,
+    "quote": "without prior written approval from the WAFB Base Civil Engineer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 5545,
+    "end": 5595,
+    "quote": "without the prior written consent of the Air Force"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6534,
+    "end": 6615,
+    "quote": "that is not paid within ten (10) days after the date on which such payment is due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6892,
+    "end": 6949,
+    "quote": "If Air Force assistance is required to repair an aircraft"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7570,
+    "end": 7600,
+    "quote": "only at the request of Sponsor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9040,
+    "end": 9100,
+    "quote": "with concurrence of the National Transportation Safety Board"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 9286,
+    "end": 9360,
+    "quote": "Failure to comply with the above conditions upon reasonable notice to cure"
+   },
+   "note": "Either this or termination.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 9364,
+    "end": 9429,
+    "quote": "termination of this Agreement under the provisions of paragraph 7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 9606,
+    "end": 9717,
+    "quote": "only so long as a fire fighting and crash and rescue organization is authorized for military operations at WAFB"
+   },
+   "note": "Stated in 4.f, and limits the commitment in 4.a.",
+   "found_by": "a"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 11510,
+    "end": 11565,
+    "quote": "on the occasion of policy renewal or change in coverage"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12542,
+    "end": 12634,
+    "quote": "If significant change in circumstances or conditions relevant to this Agreement should occur"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 13323,
+    "end": 13463,
+    "quote": "provided that the Secretary of the Air Force determines, in writing, that paramount military necessity requires that joint use be terminated"
+   },
+   "note": "Any of (1) to (4).",
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 13472,
+    "end": 13596,
+    "quote": "at any time during any national emergency, present or future, declared by the President or the Congress of the United States"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 13605,
+    "end": 13708,
+    "quote": "in the event that Sponsor ceases operation of the civil activities at WAFB for a period of one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 13717,
+    "end": 13902,
+    "quote": "in the event Sponsor violates any of the terms and conditions of this Agreement and continues and persists therein for thirty (30) days after written notification to cure such violation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 13990,
+    "end": 14123,
+    "quote": "if violations of its terms and conditions by Sponsor create a significant danger to safety, public health, or the environment at WAFB"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 188,
+    "end": 209,
+    "quote": "____ day of ____ 19__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 6176,
+    "end": 6192,
+    "quote": "thirty (30) days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6243,
+    "end": 6254,
+    "quote": "December 31"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6256,
+    "end": 6264,
+    "quote": "March 31"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6266,
+    "end": 6273,
+    "quote": "June 30"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6279,
+    "end": 6291,
+    "quote": "September 30"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 6558,
+    "end": 6571,
+    "quote": "ten (10) days"
+   },
+   "value": "10",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 11715,
+    "end": 11731,
+    "quote": "thirty (30) days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "term",
+   "at": {
+    "start": 12181,
+    "end": 12189,
+    "quote": "25 years"
+   },
+   "value": "25",
+   "unit": "year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 12785,
+    "end": 12800,
+    "quote": "sixty (60) days"
+   },
+   "value": "60",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 13279,
+    "end": 13295,
+    "quote": "ninety (90) days"
+   },
+   "value": "90",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 13696,
+    "end": 13708,
+    "quote": "one (1) year"
+   },
+   "value": "1",
+   "unit": "year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 13836,
+    "end": 13852,
+    "quote": "thirty (30) days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 15350,
+    "end": 15354,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 15423,
+    "end": 15427,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 3074,
+    "end": 3108,
+    "quote": "not less frequently than quarterly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 5944,
+    "end": 5953,
+    "quote": "quarterly"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 6169,
+    "end": 6211,
+    "quote": "within thirty (30) days after each quarter"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 6199,
+    "end": 6211,
+    "quote": "each quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 6315,
+    "end": 6332,
+    "quote": "promptly when due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6551,
+    "end": 6615,
+    "quote": "within ten (10) days after the date on which such payment is due"
+   },
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 6578,
+    "end": 6615,
+    "quote": "the date on which such payment is due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "at": {
+    "start": 6620,
+    "end": 6671,
+    "quote": "end on the day payment is received by the Air Force"
+   },
+   "anchor": {
+    "start": 6635,
+    "end": 6671,
+    "quote": "payment is received by the Air Force"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 7065,
+    "end": 7099,
+    "quote": "not less frequently than quarterly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": {
+    "start": 11700,
+    "end": 11836,
+    "quote": "until at least thirty (30) days after receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 11738,
+    "end": 11836,
+    "quote": "receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB"
+   },
+   "note": "A term the policy must contain.",
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": {
+    "start": 12780,
+    "end": 12834,
+    "quote": "upon sixty (60) days written notice to the other party"
+   },
+   "times": [
+    "t10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "at": {
+    "start": 13272,
+    "end": 13321,
+    "quote": "giving ninety (90) days written notice to Sponsor"
+   },
+   "times": [
+    "t11"
+   ],
+   "note": "Attached to ground (1) only.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": {
+    "start": 13680,
+    "end": 13708,
+    "quote": "for a period of one (1) year"
+   },
+   "times": [
+    "t12"
+   ],
+   "note": "How long operations must have stopped under ground (3).",
+   "found_by": "a"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 13832,
+    "end": 13902,
+    "quote": "for thirty (30) days after written notification to cure such violation"
+   },
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 13859,
+    "end": 13902,
+    "quote": "written notification to cure such violation"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": {
+    "start": 5898,
+    "end": 5920,
+    "quote": "(specify sum) annually"
+   },
+   "per": "year",
+   "role": "annual charge",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "at": {
+    "start": 6383,
+    "end": 6452,
+    "quote": "rate prescribed by the Secretary of the Treasury of the United States"
+   },
+   "role": "interest",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "floor",
+   "at": {
+    "start": 11302,
+    "end": 11315,
+    "quote": "(specify sum)"
+   },
+   "role": "minimum insurance",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "action": {
+    "start": 1468,
+    "end": 1602,
+    "quote": "permit aircraft equipped with two-way radios capable of communicating with the WAFB Control Tower to use the flying facilities at WAFB"
+   },
+   "trigger": {
+    "start": 1439,
+    "end": 1456,
+    "quote": "hereby authorizes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": {
+    "start": 1795,
+    "end": 1819,
+    "quote": "20,000 per calendar year"
+   },
+   "trigger": {
+    "start": 1780,
+    "end": 1794,
+    "quote": "are limited to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "A cap on civil aircraft operations, which the Sponsor permits.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "action": {
+    "start": 2190,
+    "end": 2248,
+    "quote": "use those for landings, takeoffs, and movement of aircraft"
+   },
+   "trigger": {
+    "start": 2169,
+    "end": 2189,
+    "quote": "shall be entitled to"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Held by aircraft using the facilities under the Sponsor's authority. Their operators are not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": {
+    "start": 2258,
+    "end": 2354,
+    "quote": "normally park only in the area made available to Sponsor and designated by them for that purpose"
+   },
+   "trigger": {
+    "start": 2253,
+    "end": 2257,
+    "quote": "will"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Falls on the aircraft using the facilities under the Sponsor's authority. Their operators are not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "action": {
+    "start": 2421,
+    "end": 2466,
+    "quote": "priority over all civil aircraft at all times"
+   },
+   "trigger": {
+    "start": 2411,
+    "end": 2420,
+    "quote": "will have"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": {
+    "start": 2645,
+    "end": 2684,
+    "quote": "be controlled by the WAFB Control Tower"
+   },
+   "trigger": {
+    "start": 2640,
+    "end": 2644,
+    "quote": "will"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Control Tower is part of the Air Force.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": {
+    "start": 2715,
+    "end": 2770,
+    "quote": "coincide with the WAFB Control Tower hours of operation"
+   },
+   "trigger": {
+    "start": 2710,
+    "end": 2714,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Stated of civil aircraft activity, which the Sponsor permits.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": {
+    "start": 2931,
+    "end": 2980,
+    "quote": "be arranged and funded (or reimbursed) by Sponsor"
+   },
+   "trigger": {
+    "start": 2925,
+    "end": 2930,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "action": {
+    "start": 3136,
+    "end": 3174,
+    "quote": "use the flying facilities for training"
+   },
+   "trigger": {
+    "start": 3132,
+    "end": 3135,
+    "quote": "may"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'No civil aircraft' carries the negative. Civil aircraft operators are not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": {
+    "start": 3345,
+    "end": 3412,
+    "quote": "snow removal only as required for Government mission accomplishment"
+   },
+   "trigger": {
+    "start": 3321,
+    "end": 3344,
+    "quote": "will be responsible for"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": {
+    "start": 3603,
+    "end": 3708,
+    "quote": "be corrected by Sponsor at no expense to the Air Force, using standard engineering methods and procedures"
+   },
+   "trigger": {
+    "start": 3598,
+    "end": 3602,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": {
+    "start": 3815,
+    "end": 3863,
+    "quote": "be coordinated with the WAFB Base Civil Engineer"
+   },
+   "trigger": {
+    "start": 3810,
+    "end": 3814,
+    "quote": "must"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The Base Civil Engineer is on the Air Force staff.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": {
+    "start": 3926,
+    "end": 4025,
+    "quote": "be designed to support the type of military aircraft assigned to or commonly transient through WAFB"
+   },
+   "trigger": {
+    "start": 3921,
+    "end": 3925,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": {
+    "start": 4031,
+    "end": 4077,
+    "quote": "Coordination with the WAFB Base Civil Engineer"
+   },
+   "trigger": {
+    "start": 4078,
+    "end": 4089,
+    "quote": "is required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The action stands before the trigger. The Base Civil Engineer is on the Air Force staff.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": {
+    "start": 4239,
+    "end": 4612,
+    "quote": "comply with the procedural and substantive requirements established by the Air Force, and Federal, State, interstate, and local laws, for the flying facilities of WAFB and any runway and flight facilities on Sponsor property with respect to the control of air and water pollution; noise; hazardous and solid waste management and disposal; and hazardous materials management"
+   },
+   "trigger": {
+    "start": 4233,
+    "end": 4238,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": {
+    "start": 4632,
+    "end": 4992,
+    "quote": "implement civil aircraft noise mitigation plans and controls at no expense to and as directed by the Air Force, pursuant to the requirements of the WAFB Air Installation Compatible Use Zone (AICUZ) study; the FAA part 150 study; and environmental impact statements and environmental assessments, including supplements, applicable to aircraft operations at WAFB"
+   },
+   "trigger": {
+    "start": 4626,
+    "end": 4631,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": {
+    "start": 5012,
+    "end": 5162,
+    "quote": "comply, at no expense to the Air Force, with all applicable FAA security measures and procedures as described in the Airport Security Program for WAFB"
+   },
+   "trigger": {
+    "start": 5006,
+    "end": 5011,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "action": {
+    "start": 5186,
+    "end": 5235,
+    "quote": "post any notices or erect any billboards or signs"
+   },
+   "trigger": {
+    "start": 5176,
+    "end": 5185,
+    "quote": "shall not"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "action": {
+    "start": 5241,
+    "end": 5361,
+    "quote": "authorize the posting of any notices or the erection of any billboards or signs at the airfield of any nature whatsoever"
+   },
+   "trigger": {
+    "start": 5176,
+    "end": 5185,
+    "quote": "shall not"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "note": "Introduced by 'nor'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "action": {
+    "start": 5510,
+    "end": 5544,
+    "quote": "transfer nor assign this Agreement"
+   },
+   "trigger": {
+    "start": 5496,
+    "end": 5509,
+    "quote": "shall neither"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": {
+    "start": 5794,
+    "end": 5920,
+    "quote": "pay, with respect to civil aircraft authorized to use those facilities under this Agreement, the sum of (specify sum) annually"
+   },
+   "trigger": {
+    "start": 5788,
+    "end": 5793,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Its second sentence, 'Payment shall be made quarterly, in equal installments', says when the same sum is paid, so it is not a second norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": {
+    "start": 6032,
+    "end": 6104,
+    "quote": "be payable to the order of the Treasurer of the United States of America"
+   },
+   "trigger": {
+    "start": 6026,
+    "end": 6031,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": {
+    "start": 6116,
+    "end": 6167,
+    "quote": "be made to the Accounting and Finance Officer, WAFB"
+   },
+   "trigger": {
+    "start": 6110,
+    "end": 6115,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": {
+    "start": 6307,
+    "end": 6365,
+    "quote": "be made promptly when due, without any deduction or setoff"
+   },
+   "trigger": {
+    "start": 6301,
+    "end": 6306,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": {
+    "start": 6459,
+    "end": 6533,
+    "quote": "be due and payable on any payment required to be made under this Agreement"
+   },
+   "trigger": {
+    "start": 6453,
+    "end": 6458,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "The subject is 'Interest at the rate prescribed'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": {
+    "start": 6720,
+    "end": 6890,
+    "quote": "providing services, maintenance, and emergency repairs for civil aircraft authorized to use the flying facilities of WAFB under this Agreement at no cost to the Air Force"
+   },
+   "trigger": {
+    "start": 6695,
+    "end": 6719,
+    "quote": "shall be responsible for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": {
+    "start": 6965,
+    "end": 7022,
+    "quote": "reimburse the Air Force for all expenses of such services"
+   },
+   "trigger": {
+    "start": 6959,
+    "end": 6964,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": {
+    "start": 7374,
+    "end": 7568,
+    "quote": "respond to fire, crash, and rescue emergencies involving civil aircraft outside the hangars or other structures within the limits of its existing capabilities, equipment, and available personnel"
+   },
+   "trigger": {
+    "start": 7364,
+    "end": 7373,
+    "quote": "agrees to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "action": {
+    "start": 7727,
+    "end": 7824,
+    "quote": "be routinely located in the airfield movement area during nonemergency landings by civil aircraft"
+   },
+   "trigger": {
+    "start": 7717,
+    "end": 7726,
+    "quote": "shall not"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": {
+    "start": 7863,
+    "end": 8131,
+    "quote": "installing, operating, and maintaining, at no cost to the Air Force, the equipment and safety devices required for all aspects of handling and support for aircraft on the ground as specified in the FARs and National Fire Protection Association procedures and standards"
+   },
+   "trigger": {
+    "start": 7838,
+    "end": 7862,
+    "quote": "shall be responsible for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": {
+    "start": 8155,
+    "end": 8496,
+    "quote": "release, acquit, and forever discharge the Air Force, its officers, agents, and employees from all liability arising out of or connected with the use of or failure to supply in individual cases, Air Force fire fighting and or crash and rescue equipment or personnel for fire control and crash and rescue activities pursuant to this Agreement"
+   },
+   "trigger": {
+    "start": 8145,
+    "end": 8154,
+    "quote": "agrees to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": {
+    "start": 8524,
+    "end": 8802,
+    "quote": "indemnify, defend, and hold harmless the Air Force, its officers, agents, and employees against any and all claims, of whatever description, arising out of or connected with such use of, or failure to supply Air Force fire fighting and or crash and rescue equipment or personnel"
+   },
+   "trigger": {
+    "start": 8514,
+    "end": 8523,
+    "quote": "agrees to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": {
+    "start": 8821,
+    "end": 9004,
+    "quote": "reimburse the Air Force for expenses incurred by the Air Force for fire fighting and or crash and rescue materials expended in connection with providing such service to civil aircraft"
+   },
+   "trigger": {
+    "start": 8816,
+    "end": 8820,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": {
+    "start": 9102,
+    "end": 9174,
+    "quote": "remove crashed civil aircraft from Air Force-owned pavements or property"
+   },
+   "trigger": {
+    "start": 9020,
+    "end": 9023,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": {
+    "start": 9185,
+    "end": 9280,
+    "quote": "follow existing Air Force directives and or instructions in recovering the cost of such removal"
+   },
+   "trigger": {
+    "start": 9179,
+    "end": 9184,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "action": {
+    "start": 9444,
+    "end": 9521,
+    "quote": "termination of fire protection and crash and rescue response by the Air Force"
+   },
+   "trigger": {
+    "start": 9430,
+    "end": 9443,
+    "quote": "may result in"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "action": {
+    "start": 9761,
+    "end": 9879,
+    "quote": "maintain or provide a fire fighting, and crash and rescue organization or fire fighting and crash and rescue equipment"
+   },
+   "trigger": {
+    "start": 9733,
+    "end": 9760,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "exemption",
+   "action": {
+    "start": 9887,
+    "end": 9968,
+    "quote": "provide any increase in fire fighting and crash and rescue equipment or personnel"
+   },
+   "trigger": {
+    "start": 9733,
+    "end": 9760,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "exemption",
+   "action": {
+    "start": 9976,
+    "end": 10062,
+    "quote": "conduct training or inspections for purposes of assisting Sponsor with fire protection"
+   },
+   "trigger": {
+    "start": 9733,
+    "end": 9760,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": {
+    "start": 10109,
+    "end": 10429,
+    "quote": "assume all risk of loss and or damage to property or injury to or death of persons by reason of civil aviation use of the flying facilities of WAFB under this Agreement, including, but not limited to, risks connected with the provision of services or goods by the Air Force to Sponsor or to any user under this Agreement"
+   },
+   "trigger": {
+    "start": 10104,
+    "end": 10108,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": {
+    "start": 10457,
+    "end": 11024,
+    "quote": "indemnify and hold harmless the Air Force against, and to defend at Sponsor expense, all claims for loss, damage, injury, or death sustained by any individual or corporation or other entity and arising out of the use of the flying facilities of WAFB and or the provision of services or goods by the Air Force to Sponsor or to any user, whether the claims be based in whole, or in part, on the negligence or fault of the Air Force or its contractors or any of their officers, agents, and employees, or based on any concept of strict or absolute liability, or otherwise"
+   },
+   "trigger": {
+    "start": 10447,
+    "end": 10456,
+    "quote": "agrees to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": {
+    "start": 11043,
+    "end": 11379,
+    "quote": "carry a policy of liability and indemnity insurance satisfactory to the Air Force, naming the United States of America as an additional insured party, to protect the Government against any of the aforesaid losses and or liability, in the sum of not less than (specify sum) bodily injury and property damage combined for any one accident"
+   },
+   "trigger": {
+    "start": 11038,
+    "end": 11042,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": {
+    "start": 11395,
+    "end": 11473,
+    "quote": "provide the Air Force with a certificate of insurance evidencing such coverage"
+   },
+   "trigger": {
+    "start": 11389,
+    "end": 11394,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": {
+    "start": 11498,
+    "end": 11509,
+    "quote": "be provided"
+   },
+   "trigger": {
+    "start": 11493,
+    "end": 11497,
+    "quote": "must"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The subject is 'A new certificate'.",
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": {
+    "start": 11586,
+    "end": 12055,
+    "quote": "provide that: (1) No cancellation, reduction in amount, or material change in coverage thereof shall be effective until at least thirty (30) days after receipt of notice of such cancellation, reduction, or change by the installation commander at WAFB, (2) any losses shall be payable notwithstanding any act or failure to act or negligence of Sponsor or the Air Force or any other person, and (3) the insurer shall have no right of subrogation against the United States"
+   },
+   "trigger": {
+    "start": 11580,
+    "end": 11585,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "action": {
+    "start": 12666,
+    "end": 12778,
+    "quote": "enter into negotiations to revise the provisions of this Agreement, including financial and insurance provisions"
+   },
+   "trigger": {
+    "start": 12662,
+    "end": 12665,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "action": {
+    "start": 13195,
+    "end": 13219,
+    "quote": "terminate this Agreement"
+   },
+   "trigger": {
+    "start": 13191,
+    "end": 13194,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x13",
+    "x14",
+    "x15"
+   ],
+   "deadlines": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "note": "Any one of the four grounds is enough.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "action": {
+    "start": 13967,
+    "end": 13989,
+    "quote": "suspend this agreement"
+   },
+   "trigger": {
+    "start": 13951,
+    "end": 13954,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": {
+    "start": 14825,
+    "end": 14905,
+    "quote": "be delivered or mailed to Sponsor addressed: The Sponsor, 9000 Airport Blvd, USA"
+   },
+   "trigger": {
+    "start": 14819,
+    "end": 14824,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": {
+    "start": 14956,
+    "end": 15027,
+    "quote": "be delivered or mailed to the Air Force addressed: Commander, WAFB, USA"
+   },
+   "trigger": {
+    "start": 14950,
+    "end": 14955,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 3050,
+    "end": 3061,
+    "quote": "paragraph 2"
+   },
+   "targets": [
+    "c2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 7165,
+    "end": 7176,
+    "quote": "paragraph 2"
+   },
+   "targets": [
+    "c2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "at": {
+    "start": 7617,
+    "end": 7642,
+    "quote": "subparagraphs b, c, and d"
+   },
+   "targets": [
+    "c4.b",
+    "c4.c",
+    "c4.d"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 9418,
+    "end": 9429,
+    "quote": "paragraph 7"
+   },
+   "targets": [
+    "c7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 12259,
+    "end": 12270,
+    "quote": "paragraph 7"
+   },
+   "targets": [
+    "c7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 13104,
+    "end": 13116,
+    "quote": "this section"
+   },
+   "targets": [
+    "c7"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n26",
+   "at": {
+    "start": 6542,
+    "end": 6615,
+    "quote": "not paid within ten (10) days after the date on which such payment is due"
+   },
+   "duty": "n25",
+   "note": "Covers 'any payment required to be made under this Agreement', so linked to the duty to pay promptly when due.",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "norm": "n37",
+   "at": {
+    "start": 9286,
+    "end": 9329,
+    "quote": "Failure to comply with the above conditions"
+   },
+   "clause": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n48",
+   "at": {
+    "start": 13730,
+    "end": 13796,
+    "quote": "Sponsor violates any of the terms and conditions of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n49",
+   "at": {
+    "start": 13993,
+    "end": 14042,
+    "quote": "violations of its terms and conditions by Sponsor"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

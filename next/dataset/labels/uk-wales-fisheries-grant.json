@@ -1,0 +1,4937 @@
+{
+ "format": "1.0",
+ "id": "uk-wales-fisheries-grant",
+ "language": "en",
+ "title": "EMFF Standard Costs Scheme, Added Value: contract terms and conditions",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "grant",
+ "split": "dev",
+ "group": "wales-fisheries-grant",
+ "publisher": "Welsh Government",
+ "page": "https://www.gov.wales/copyright-statement",
+ "url": "https://www.gov.wales/support-added-value-product-quality-and-use-unwanted-catches-contract-terms-and-conditions-html",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "d932e5e5da94ba9fd3facdad751350356287f691a37fae62dc5e3c19cdb13007",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cIntroduction",
+   "label": "Introduction",
+   "heading": "Introduction",
+   "at": {
+    "start": 67,
+    "end": 868,
+    "quote": "Introduction\n\nThe Terms and Conditions of Grant for The EMFF Standard Costs Scheme – Added Value are detailed below. Please read the Terms and Conditions before you accept the Contract.\n\nThe Welsh Ministers shall make a EMFF Standard Costs Scheme Added Value contract offer subject at all times to the following conditions:\n\nThe acceptance of the grant contract awarded must be made via the RPW Online blue button within 30 days of the date of the Contract offer letter.\n\nThe Contract offer is made on the basis of statements made by you or your representatives in the application form and subsequent correspondence.\n\nThe EMFF Fund is subject to a range of relevant legislation. Both the Welsh Government and the applicant and the end recipient of support must act in accordance with that legislation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "General terms and conditions of grant",
+   "at": {
+    "start": 870,
+    "end": 5095,
+    "quote": "1. General terms and conditions of grant\n\nThe maximum period for this project will not usually exceed 120 days from the offer of contract.\n\nThe award is made on the basis of statements made by you or your representatives in the application form and subsequent correspondence.\n\nThe making of false or misleading statements is an offence.\n\nYou must not purchase any items applied for before your contract has been issued.\n\nYou cannot amend the items that you have selected after your contract has been issued.\n\nYou must purchase all the items included in your contract.\n\nYou must make one claim for all the items at the same time.\n\nClaims must be submitted via the RPW online claim form and supported by all documentary evidence as required by the scheme.\n\nYou must meet any legal obligations imposed under EU and UK law, including hygiene legislation.\n\nNo alterations may be made to the project, without the written approval of Welsh Government\n\nNo equipment purchased with grant aid must be disposed of, transferred or sold without the prior written consent of Welsh Government during for five years from when the investment is made. This includes indirect changes e.g. where a premises or vessel changes ownership or where the location of any funded items changes.\n\nIt is your responsibility as the original applicant to inform the new owners of the funding obligations attached to the item. The new owners will be required to take on the terms and conditions of the funding for the time remaining up to 5 years from the date the original offer of funding was accepted.\n\nIf the new owner of the item or items does not accept the terms and conditions of the funding then it is deemed that the item has not fulfilled its obligations to the scheme and therefore recovery proceedings may be started and funding recovered from you as the original applicant.\n\nYou must adhere to the requirements set out in the scheme Contract.\n\nSupporting invoices and evidence of defrayment must be submitted in support of your claim and via your RPW Online account.\n\nThe claim must be submitted no later than the date provided in the Contract. If the claim is not made within this period the grant offer may be automatically terminated.\n\nYou must comply with the rules on eligible activity as detailed in the Scheme Guidance Note.\n\nBy accepting the contract, you are confirming that no other public funding (whether from EU or UK sources) has been sought for the same costs.\n\nProjects should be completed within the timetable agreed with Welsh Government. You cannot change this without written agreement from Welsh Government.\n\nYou must confirm that none of the items covered by the application are replacements under an insurance claim.\n\nAny publicity given to the project must make reference to the part played by both the European Union and Welsh Government in funding it.\n\nRecords concerning the activity of the business and the investment, including all original invoices and other related documents must be retained until the end of six years after the last payment of financial assistance made to you in relation to the investment.\n\nYou must allow representatives of Welsh Government, the Auditor General for Wales, Audit Commission and the European Court of Auditors to inspect the project. On request, you must provide them with information and/or access to original documentation in relation to the investment.\n\nThe information provided in the application and any supporting documentation is subject to the requirements of the Welsh Government’s Code of Practice on Public Access to Information, the Freedom of Information Act 2000 and the Environmental Information Regulations 2004.\n\nYou should be aware that if successful, Welsh Government and the EC reserve the right to publish the name of your business or company, the amount of grant you were awarded and a summary of your project.\n\nThe information provided in the application and any supporting documentation is subject to the Privacy Notice available at European Maritime and Fisheries Fund (EMFF): privacy notice. The Privacy Notice explains the Welsh Government’s processing and use of your personal data and your rights under the General Data Protection Regulation (GDPR)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Amendments to this contract",
+   "at": {
+    "start": 5097,
+    "end": 5441,
+    "quote": "2. Amendments to this contract\n\nNo amendment or variation to the terms and conditions of the offer of grant as set out in the contract will be effective unless confirmed in writing by the grantor.\n\nThe grantor reserves the right to amend the terms and conditions of the offer of grant as set out in the contract by giving written notice to you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Changes to the project",
+   "at": {
+    "start": 5443,
+    "end": 6333,
+    "quote": "3. Changes to the project\n\nAny change to the project must be agreed by the grantor in writing. If you notify us that your Project has changed in any way, we will write to you to tell you how we will treat the changes.\n\nFailure to notify the grantor may result in the termination of grant and you may be required to repay part or the whole of any grant paid. No grant will be paid in respect of any changes to the project until those changes have been approved by the grantor.\n\nThe applicant is required to notify the grantor at the earliest opportunity if the project undergoes a substantial modification within 5 years of the Contract End Date that:\n\naffects its nature or implementation conditions or gives undue advantage to a firm or public body results either from a change in the nature of ownership of an item of infrastructure or the cessation or relocation of a productive activity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Payment of grant",
+   "at": {
+    "start": 6335,
+    "end": 7557,
+    "quote": "4. Payment of grant\n\nThe grant will be paid in accordance with the terms and conditions\n\nYou must purchase and claim for all the items on your contract via your RPW online account 120 calendar days of the date of the contract offer.\n\nClaims will only be paid when the Welsh Government is satisfied the relevant expenditure has taken place. Payment will be made by electronic transfer to your bank account\n\nWithout prejudice to any other provision in these Terms and Conditions or Contract, the grantor may withhold any or all of the grant payments and/or require all or part of the grant to be repaid if it considers that you have not complied with:\n\nany of the terms and conditions any European Community obligation which applies to you or the Project you have failed to take sufficient measures to investigate and resolve any reported irregularity.\n\nAny over-payment of the grant must be repaid to the grantor on demand by us, or if you become aware that the grant has been over-paid, whichever first occurs.\n\nThe grantor will make every effort to pay claims promptly but accepts no liability in respect of loss attributable to delay in the payment of claims or to any suspension, reduction or cancellation of the grant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Accounting and retention of records",
+   "at": {
+    "start": 7559,
+    "end": 8697,
+    "quote": "5. Accounting and retention of records\n\nThe applicant is required to comply with Article 125 (4) (b) of EC Regulation 1303/2013 which requires the applicant to maintain either a separate accounting system or an adequate accounting code for all transactions relating to the operation.\n\nThe application must ensure that all supporting documentation relating to activities and expenditure supported by the grant, is available to us, the European Commission and the European Court of Auditors. The applicant must ensure that all supporting documentation is maintained in an acceptable format, including with regard to electronic documents within the meaning of EU rules. Documents include records of outputs and results\n\nThe applicant must also comply with regulation 10 of the 2016 Regulations which set out domestic requirements on retention of documents. Original documents relating to the implementation of the Project and its financing should be retained for audit purposes until the end of six years after the last payment of financial assistance made to the beneficiary pursuant to the 2016 Regulations relating to an approved project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Audit",
+   "at": {
+    "start": 8699,
+    "end": 8996,
+    "quote": "6. Audit\n\nIf so requested by the grantor, applicants must submit copies of annual audited accounts within 6 months of the end of their financial year. The notes to the accounts shall specifically itemise grant receipts.\n\nFailure to submit a claim form, on time will result in non-payment of grant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Project monitoring",
+   "at": {
+    "start": 8998,
+    "end": 9307,
+    "quote": "7. Project monitoring\n\nProgress of the project will be monitored against the targets in the Contract. You will be required to report progress against these targets. However you must comply with the deadlines that we set for any requests for information in whatever form concerning the progress of the Project."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Inspection rights and documentation",
+   "at": {
+    "start": 9309,
+    "end": 10614,
+    "quote": "8. Inspection rights and documentation\n\nIn the continuous assessment of a project, it may be deemed necessary to make an inspection visit to the project site to verify the status of the project against information provided, or examine records in relation to the same, or to ascertain whether and what sum of financial assistance is payable or recoverable.\n\nWithout prejudice in this contract , the grantor, Welsh Government, the Auditor General for Wales, Audit Commission, National Audit Office, the European Commission and the European Court of Auditors or their representatives have the following rights:\n\nto inspect the project and to require such further information in relation to the project as they think fit to be provided with original documentation relating to the project to include if requested, original accounts\n\nYou must keep full records in a form agreed with the grantor so as to provide an adequate audit trail. Original documents relating to the implementation of this project and its financing must be retained for at least six years after the final payment date to you in relation to this project.\n\nYou must allow officials from Welsh Government and the European Commission, or their representatives, to inspect the purchased items at any reasonable time within this five year period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Withholding and/or repayment of grant",
+   "at": {
+    "start": 10616,
+    "end": 11978,
+    "quote": "9. Withholding and/or repayment of grant\n\nGrant shall be withheld by the grantor and/or, insofar as payment has been made, the applicant shall repay grant on demand either in whole or in part, where:\n\na domestic check by the grantor, Welsh Government, the Auditor General for Wales, the National Audit Office, Audit Commission appointed auditors, the European Commission or the Court of Auditors, identifies circumstances whereby a full or partial de-commitment of grant is due or, if the Commission otherwise requires the grant to be withheld, reduced, cancelled or recovered the grantor and/or Welsh Government considers that the assistance is in breach of European Community State Aid rules or if the European Community Authorities consider that any grant paid should not have been paid; or if a decision of the European Court of Justice requires payment to be withheld, reduced, cancelled or recovered there has been an overpayment of grant grant is not used for the purposes of the Project\n\na factor on which the original grant was calculated has changed the grantor has reasonable grounds to believe that the future of the Project is in jeopardy information provided in the application for grant or in subsequent or supporting correspondence is found to be incorrect, misleading or incomplete there is unsatisfactory progress towards completing the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Incorrect claims and penalties",
+   "at": {
+    "start": 11980,
+    "end": 12234,
+    "quote": "10. Incorrect claims and penalties\n\nThe applicant is responsible for submitting correct claims; that it is only for defrayed expenditure (the money has gone from your bank account); that all the items and costs are eligible and that the claim is on time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Termination",
+   "at": {
+    "start": 12236,
+    "end": 16108,
+    "quote": "11. Termination the Grantor reserves the right to terminate this agreement at any time upon giving fourteen (14) working days written notice to the applicant. Where notice is given, termination shall take effect at the end of the period of notice.\n\nWhere any payment of financial assistance has been made, an amount equal to the whole or any part of such payment may be recovered on demand, where:\n\naccess to the project site or any records has been denied to personnel authorised by the grantor or persons referred to at 8.2\n\nany information provided by the applicant and/or his representative is found to be false or misleading in a material respect the applicant and/or his representative has intentionally or by negligence committed a substantial irregularity in performing the agreement and by fraud, corruption or any other illegal activity or omission on the part of the applicant, has resulted in the Welsh Government and/or European Union suffering a financial loss the applicant and/or his representative has failed, within the period specified by the grantor to supply any information requested by the grantor there has been a substantial change in the nature, scale, costs or timing of the project the grantor has reasonable grounds to believe that project has not been or is not being properly carried out with a view to fulfilling the aims of the project as stated in the application form the project has been or is being unreasonably delayed or is unlikely to be completed by the date of completion specified in the Contract\n\na domestic check by the grantor, the Auditor General for Wales, the National Audit Office, Audit Commission appointed auditors, the European Commission or the Court of Auditors, identifies circumstances whereby a full or partial de-commitment of grant is due or, if the Commission otherwise requires the EMFF assistance to be withheld, reduced, cancelled or recovered.\n\nthe grantor considers that the assistance is in breach of European Community State Aid rules or if the European Community Authorities consider that any grant paid should not have been paid; or if a decision of the European Court of Justice requires payment to be withheld, reduced, cancelled or recovered.\n\nduring its economic life, the Project undergoes substantial change defined as being used for purposes other than those specified in the application or having a change of owner. The economic life is the period up to the last payment of grant or achievement of the last of the targets or 5 years from the end date of the project whichever is the later within the period beginning on the date of this contract and during the economic lifetime of the Project any of the following events occur, of which the grantor must be informed as soon as possible the applicant ceases to be a subsidiary of any company of which it is a subsidiary at the date of this contract or the applicant becomes a subsidiary of any company of which it is not a subsidiary at the date of this contract. The word \"subsidiary\" shall be interpreted in accordance with the definition in Section 736 of the Companies Act 1985 as substituted by Section 1159 of the Companies Act 2006\n\nthe applicant is the subject of a proposal for voluntary arrangement or has a petition for an Administration Order or a petition for a Winding-up Order brought against it or passes a resolution to wind-up or makes any composition, arrangement, conveyance or assignment for the benefit of its creditors or purports to do so, or if a receiver or any other person is appointed in respect of its undertaking or any of its property\n\nOn termination of the agreement, the applicant shall:\n\nrepay within 28 working days the whole or part of any grant paid which has not, at the date of termination been spent for approved purposes and comply with the provisions of any demand for repayment served by the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Interest",
+   "at": {
+    "start": 16110,
+    "end": 16195,
+    "quote": "12. Interest\n\nWhere it is decided that a recovery is to be made, interest will apply."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Research and evaluation",
+   "at": {
+    "start": 16197,
+    "end": 16928,
+    "quote": "13. Research and evaluation\n\nIn order to gauge its effectiveness all European funds assistance must be the subject of research and evaluation. Welsh Government, or independent contractors acting on behalf of Welsh Government, may ask you to co-operate with them in carrying out such research. You are expected to comply with all such reasonable requests. In particular, you must, upon request, supply the grantor, Welsh Government, (or the contractor conducting the study), with basic details about the project.\n\nAll information provided will be treated in the strictest confidence; the findings of research and evaluation studies will not identify individual projects or beneficiaries and individual projects will not be compared."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Inventory of assets",
+   "at": {
+    "start": 16930,
+    "end": 17715,
+    "quote": "14. Inventory of assets\n\nThe applicant must establish and maintain an inventory of all fixed assets acquired, built, or improved wholly or partly using the grant. An asset is defined as an item that will not be used up within 12 months and which is not intended to be sold before the end of its useful life. Assets below £10,000 can be excluded.\n\nThe inventory should show the:\n\ndate of purchase description of asset price paid net recoverable VAT\n\namount of grant paid location of the title deeds serial or identification numbers location of the asset date of disposal sale of proceeds net of VAT\n\nNo equipment and/or asset acquired with grant aid must be disposed of, transferred or dissipated within 5 years of the Contract End Date without the prior written consent of the grantor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cSpecial-Conditions",
+   "label": "Special Conditions",
+   "heading": "Special Conditions",
+   "at": {
+    "start": 17717,
+    "end": 17862,
+    "quote": "Special Conditions\n\nThe applicant is required to comply with any special conditions listed in the contract otherwise no special conditions apply."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "EU requirements",
+   "at": {
+    "start": 17864,
+    "end": 21187,
+    "quote": "15. EU requirements\n\nThe following is a summary of the EU regulations, rules and directives that apply to this grant. They may be amended from time to time. The applicant should take his/her own legal advice in connection with them.\n\nEuropean Maritime and Fisheries Fund Regulations\n\nRegulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund\n\nRegulation (EU) No 1379/2013 of the European Parliament and of the Council on the common organisation of the markets in fishery and aquaculture products\n\nRegulation (EU) No 1380/2013 of the European Parliament and of the Council on the Common Fisheries Policy\n\nRegulation (EU) No 508/2014 of the European Parliament and of the Council on the European Maritime and Fisheries Fund\n\nCommission Implementing Regulation (EU) No 772/2014 laying down the rules on intensity of public aid to be applied to the total eligible expenditure of certain operations financed under the European Maritime and Fisheries Fund\n\nCommission Delegated Regulation (EU) 2015/288 of the European Parliament and of the Council on the European Maritime and Fisheries Fund with regard to the period of time and the dates for the inadmissibility of applications (Amended by Commission Delegated Regulation (EU) 2015/2252)\n\nCommission Delegated Regulation (EU) 2015/531 of the European Parliament and of the Council identifying the costs eligible for support from the European Maritime and Fisheries Fund in order to improve hygiene, health, safety and working conditions of fishermen, protect and restore marine biodiversity and ecosystems, mitigate climate change and increase the energy efficiency of fishing vessels\n\nCommission Delegated Regulation (EU) No 2015/852 of the European Parliament and of the Council as regards the cases of non-compliance and the cases of serious non-compliance with the rules of the Common Fisheries Policy that may lead to an interruption of a payment deadline or suspension of payments under the European Maritime and Fisheries Fund\n\nCommission Delegated Regulation (EU) No 2015/1930 of the European Parliament and of the Council on the European Maritime and Fisheries Fund as regards the criteria for establishing the level of financial corrections and for applying flat rate financial corrections, and amending Commission Regulation (EC) No 665/2008\n\nCommission Implementing Regulation (EU) No 1243/2014 of the European Parliament and of the Council on the European Maritime and Fisheries Fund with regard to the information to be sent by Member States, as well as on data needs and synergies between potential data sources\n\n2014/464/EU: Commission Implementing Decision of 15 July 2014 identifying the priorities of the Union for enforcement and control policy in the framework of the European Maritime and Fisheries Fund\n\nCommission Regulation (EU) No 717/2014 on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to de minimis aid in the fishery and aquaculture sector\n\nCommission Recommendation 2003/361/EC of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cEuropean-Maritime-and-Fisheries-Fund-Regulations",
+   "label": "European Maritime and Fisheries Fund Regulations",
+   "heading": "European Maritime and Fisheries Fund Regulations",
+   "parent": "c15",
+   "at": {
+    "start": 18098,
+    "end": 21187,
+    "quote": "European Maritime and Fisheries Fund Regulations\n\nRegulation (EU) No 1303/2013 of the European Parliament and of the Council laying down common provisions on the European Regional Development Fund, the European Social Fund, the Cohesion Fund, the European Agricultural Fund for Rural Development and the European Maritime and Fisheries Fund\n\nRegulation (EU) No 1379/2013 of the European Parliament and of the Council on the common organisation of the markets in fishery and aquaculture products\n\nRegulation (EU) No 1380/2013 of the European Parliament and of the Council on the Common Fisheries Policy\n\nRegulation (EU) No 508/2014 of the European Parliament and of the Council on the European Maritime and Fisheries Fund\n\nCommission Implementing Regulation (EU) No 772/2014 laying down the rules on intensity of public aid to be applied to the total eligible expenditure of certain operations financed under the European Maritime and Fisheries Fund\n\nCommission Delegated Regulation (EU) 2015/288 of the European Parliament and of the Council on the European Maritime and Fisheries Fund with regard to the period of time and the dates for the inadmissibility of applications (Amended by Commission Delegated Regulation (EU) 2015/2252)\n\nCommission Delegated Regulation (EU) 2015/531 of the European Parliament and of the Council identifying the costs eligible for support from the European Maritime and Fisheries Fund in order to improve hygiene, health, safety and working conditions of fishermen, protect and restore marine biodiversity and ecosystems, mitigate climate change and increase the energy efficiency of fishing vessels\n\nCommission Delegated Regulation (EU) No 2015/852 of the European Parliament and of the Council as regards the cases of non-compliance and the cases of serious non-compliance with the rules of the Common Fisheries Policy that may lead to an interruption of a payment deadline or suspension of payments under the European Maritime and Fisheries Fund\n\nCommission Delegated Regulation (EU) No 2015/1930 of the European Parliament and of the Council on the European Maritime and Fisheries Fund as regards the criteria for establishing the level of financial corrections and for applying flat rate financial corrections, and amending Commission Regulation (EC) No 665/2008\n\nCommission Implementing Regulation (EU) No 1243/2014 of the European Parliament and of the Council on the European Maritime and Fisheries Fund with regard to the information to be sent by Member States, as well as on data needs and synergies between potential data sources\n\n2014/464/EU: Commission Implementing Decision of 15 July 2014 identifying the priorities of the Union for enforcement and control policy in the framework of the European Maritime and Fisheries Fund\n\nCommission Regulation (EU) No 717/2014 on the application of Articles 107 and 108 of the Treaty on the Functioning of the European Union to de minimis aid in the fishery and aquaculture sector\n\nCommission Recommendation 2003/361/EC of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "European Community State Aid Rules",
+   "at": {
+    "start": 21189,
+    "end": 23099,
+    "quote": "16. European Community State Aid Rules\n\nPrinciples\n\nThe European Commission has considerable powers to monitor, control and restrict the forms and levels of aid given by all Member States to their industries. The principles underlying State Aid are set out in Articles 107, 108 and 109 of the Treaty of the Functioning of the European Union (TFEU). Detailed guidance on State Aid rules can be found in “European Community State Aids: Guidance for all Departments and Agencies” published by DTI in March 2001 and the various frameworks and guidelines issued by the Commission on the application of the rules. All State Aid (other than those covered by de minimis provisions or a block exemption – see below) must be notified to and approved by the Commission in advance of implementation, otherwise it is illegal.\n\nApplicants are required to abide by any State Aid limits which are applicable. No grant will be paid in respect of the project until the grantor has been informed of the Commission’s approval of the project under the notification of the state aids procedure pursuant to Article 108(3) of the TFEU, or the grantor has formed the view that such notification is not required. Recipients of illegal aid will risk being required to repay aid together with interest in the event the project is found to have infringed the State Aid rules, and also risk actions for damages from third parties. If you are in any doubt contact the Welsh Government.\n\nNotification\n\nWhere a Project will use public expenditure (including EMFF funds) either directly or indirectly to provide subsidised benefits to the private sector, e.g. grants to firms for investment, training and a reduced cost business consultancy, the assistance provided to the project will normally need to conform to the State Aid rules\n\nThis grant is awarded in accordance with the State Aid cover as set out in the relevant Scheme Guidance note."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cPrinciples",
+   "label": "Principles",
+   "heading": "Principles",
+   "parent": "c16",
+   "at": {
+    "start": 21229,
+    "end": 22643,
+    "quote": "Principles\n\nThe European Commission has considerable powers to monitor, control and restrict the forms and levels of aid given by all Member States to their industries. The principles underlying State Aid are set out in Articles 107, 108 and 109 of the Treaty of the Functioning of the European Union (TFEU). Detailed guidance on State Aid rules can be found in “European Community State Aids: Guidance for all Departments and Agencies” published by DTI in March 2001 and the various frameworks and guidelines issued by the Commission on the application of the rules. All State Aid (other than those covered by de minimis provisions or a block exemption – see below) must be notified to and approved by the Commission in advance of implementation, otherwise it is illegal.\n\nApplicants are required to abide by any State Aid limits which are applicable. No grant will be paid in respect of the project until the grantor has been informed of the Commission’s approval of the project under the notification of the state aids procedure pursuant to Article 108(3) of the TFEU, or the grantor has formed the view that such notification is not required. Recipients of illegal aid will risk being required to repay aid together with interest in the event the project is found to have infringed the State Aid rules, and also risk actions for damages from third parties. If you are in any doubt contact the Welsh Government."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cNotification",
+   "label": "Notification",
+   "heading": "Notification",
+   "parent": "c16",
+   "at": {
+    "start": 22645,
+    "end": 23099,
+    "quote": "Notification\n\nWhere a Project will use public expenditure (including EMFF funds) either directly or indirectly to provide subsidised benefits to the private sector, e.g. grants to firms for investment, training and a reduced cost business consultancy, the assistance provided to the project will normally need to conform to the State Aid rules\n\nThis grant is awarded in accordance with the State Aid cover as set out in the relevant Scheme Guidance note."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Publicity requirements",
+   "at": {
+    "start": 23101,
+    "end": 24735,
+    "quote": "17. Publicity requirements\n\nPress Releases and publicity about project activity\n\nIn accordance with Article 115 and Annex XII of Council Regulation 1303/2013 the applicant must when entering into publicity in relation to this project, acknowledge the support being made by the European Union through Welsh Ministers. Such publicity should refer to the Welsh Government.\n\nPublicity, for these purposes, shall include; formal and informal announcements; brochures, pamphlets, leaflets and all other printed material; job recruitment advertisements; press and journal articles and press releases, media interviews (television and radio) and official launches and openings.\n\nIf you decide to accept this offer, as contained in this contract, you may be contacted by the Welsh Government Communications Team to discuss this publicity requirement. If you decide to enter into publicity before a member of the communication team has a chance to contact you, please contact XXXXXXXXXXXXXXXXXXXXXX in the first instance, to discuss your proposals.\n\nAdditionally, you must publicise the fact that the European Union, through Welsh Ministers, is part-funding your project. This publicity should ensure that beneficiaries are fully aware that the project in which they are participating has been partly financed by the European Union and that you raise awareness of the European Union funding amongst potential beneficiaries and the general public.\n\nAs a minimum this must include the Welsh Government logo; the European Union logo and the following wording:\n\nCronfeydd Strwythurol a Buddsoddi Ewropeaidd\n\nEuropean Structural and Investment Funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cPress-Releases-and-publicity-about-project-activity",
+   "label": "Press Releases and publicity about project activity",
+   "heading": "Press Releases and publicity about project activity",
+   "parent": "c17",
+   "at": {
+    "start": 23129,
+    "end": 24735,
+    "quote": "Press Releases and publicity about project activity\n\nIn accordance with Article 115 and Annex XII of Council Regulation 1303/2013 the applicant must when entering into publicity in relation to this project, acknowledge the support being made by the European Union through Welsh Ministers. Such publicity should refer to the Welsh Government.\n\nPublicity, for these purposes, shall include; formal and informal announcements; brochures, pamphlets, leaflets and all other printed material; job recruitment advertisements; press and journal articles and press releases, media interviews (television and radio) and official launches and openings.\n\nIf you decide to accept this offer, as contained in this contract, you may be contacted by the Welsh Government Communications Team to discuss this publicity requirement. If you decide to enter into publicity before a member of the communication team has a chance to contact you, please contact XXXXXXXXXXXXXXXXXXXXXX in the first instance, to discuss your proposals.\n\nAdditionally, you must publicise the fact that the European Union, through Welsh Ministers, is part-funding your project. This publicity should ensure that beneficiaries are fully aware that the project in which they are participating has been partly financed by the European Union and that you raise awareness of the European Union funding amongst potential beneficiaries and the general public.\n\nAs a minimum this must include the Welsh Government logo; the European Union logo and the following wording:\n\nCronfeydd Strwythurol a Buddsoddi Ewropeaidd\n\nEuropean Structural and Investment Funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Publication of information about grant awards",
+   "at": {
+    "start": 24737,
+    "end": 26366,
+    "quote": "18. Publication of information about grant awards\n\nIn accordance with Council Regulation (EC) No 1303/2013 and Council Regulation (EC) No 508/2014, the Welsh Government is obliged to publish, at least every six months, details about the beneficiaries receiving EMFF payments. The details published will be:\n\nthe first name and surname of the beneficiary or the name of the company, partnership or organisation which is the beneficiary the Community fleet register (CFR) identification number (where the project is linked to a fishing vessel)\n\nthe project name and a summary of the project the project start date and end date the total eligible expenditure and the contribution from the EMFF\n\nthe Post Code for the project and the country where the project is located the name of the Union Priority the date of the last update of the list of projects\n\nThis information will be published on European Maritime and Fisheries Fund: transparency report.\n\nAll requests to the Welsh Government for the disclosure of information (including that related to this grant application or award) will be considered in accordance with the Welsh Government’s Code of Practice on Access to Information (‘the Code’) and the Welsh Government’s statutory obligations under the Freedom of Information Act 2000 (FOIA), Environmental Information Regulations 2004 (EIR) and General Data Protection Regulation 2018 (GDPR). The Code reflects the Welsh Government’s approach to open government and provides guidance on how the Welsh Government will respond to requests for information from members of the public whether they fall under the FOIA, EIR or GDPR."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Welsh Ministers",
+   "kind": "public_body",
+   "role": "grantor",
+   "aliases": [
+    "grantor",
+    "Grantor"
+   ],
+   "at": {
+    "start": 258,
+    "end": 273,
+    "quote": "Welsh Ministers"
+   },
+   "note": "The link between 'grantor' and the Welsh Ministers is inferred.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 258,
+     "end": 273,
+     "quote": "Welsh Ministers"
+    },
+    {
+     "start": 5285,
+     "end": 5292,
+     "quote": "grantor"
+    },
+    {
+     "start": 5299,
+     "end": 5306,
+     "quote": "grantor"
+    },
+    {
+     "start": 5518,
+     "end": 5525,
+     "quote": "grantor"
+    },
+    {
+     "start": 5684,
+     "end": 5691,
+     "quote": "grantor"
+    },
+    {
+     "start": 5910,
+     "end": 5917,
+     "quote": "grantor"
+    },
+    {
+     "start": 5960,
+     "end": 5967,
+     "quote": "grantor"
+    },
+    {
+     "start": 6829,
+     "end": 6836,
+     "quote": "grantor"
+    },
+    {
+     "start": 7239,
+     "end": 7246,
+     "quote": "grantor"
+    },
+    {
+     "start": 7351,
+     "end": 7358,
+     "quote": "grantor"
+    },
+    {
+     "start": 8732,
+     "end": 8739,
+     "quote": "grantor"
+    },
+    {
+     "start": 9707,
+     "end": 9714,
+     "quote": "grantor"
+    },
+    {
+     "start": 10190,
+     "end": 10197,
+     "quote": "grantor"
+    },
+    {
+     "start": 10689,
+     "end": 10696,
+     "quote": "grantor"
+    },
+    {
+     "start": 10841,
+     "end": 10848,
+     "quote": "grantor"
+    },
+    {
+     "start": 11197,
+     "end": 11204,
+     "quote": "grantor"
+    },
+    {
+     "start": 11680,
+     "end": 11687,
+     "quote": "grantor"
+    },
+    {
+     "start": 12256,
+     "end": 12263,
+     "quote": "Grantor"
+    },
+    {
+     "start": 12724,
+     "end": 12731,
+     "quote": "grantor"
+    },
+    {
+     "start": 13298,
+     "end": 13305,
+     "quote": "grantor"
+    },
+    {
+     "start": 13349,
+     "end": 13356,
+     "quote": "grantor"
+    },
+    {
+     "start": 13450,
+     "end": 13457,
+     "quote": "grantor"
+    },
+    {
+     "start": 13801,
+     "end": 13808,
+     "quote": "grantor"
+    },
+    {
+     "start": 14151,
+     "end": 14158,
+     "quote": "grantor"
+    },
+    {
+     "start": 14957,
+     "end": 14964,
+     "quote": "grantor"
+    },
+    {
+     "start": 16101,
+     "end": 16108,
+     "quote": "grantor"
+    },
+    {
+     "start": 16602,
+     "end": 16609,
+     "quote": "grantor"
+    },
+    {
+     "start": 17707,
+     "end": 17714,
+     "quote": "grantor"
+    },
+    {
+     "start": 22140,
+     "end": 22147,
+     "quote": "grantor"
+    },
+    {
+     "start": 22308,
+     "end": 22315,
+     "quote": "grantor"
+    },
+    {
+     "start": 23401,
+     "end": 23416,
+     "quote": "Welsh Ministers"
+    },
+    {
+     "start": 24216,
+     "end": 24231,
+     "quote": "Welsh Ministers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Welsh Government",
+   "kind": "public_body",
+   "at": {
+    "start": 755,
+    "end": 771,
+    "quote": "Welsh Government"
+   },
+   "note": "Listed beside the grantor in sections 8, 9 and 13, so kept apart.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 755,
+     "end": 771,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 1797,
+     "end": 1813,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 1931,
+     "end": 1947,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 3389,
+     "end": 3405,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 3461,
+     "end": 3477,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 3696,
+     "end": 3712,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 4026,
+     "end": 4042,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 4389,
+     "end": 4405,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 4587,
+     "end": 4603,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 4967,
+     "end": 4983,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 6603,
+     "end": 6619,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 9716,
+     "end": 9732,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 10460,
+     "end": 10476,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 10850,
+     "end": 10866,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 11212,
+     "end": 11228,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 13145,
+     "end": 13161,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 16340,
+     "end": 16356,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 16405,
+     "end": 16421,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 16611,
+     "end": 16627,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 22626,
+     "end": 22642,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 23453,
+     "end": 23469,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 23867,
+     "end": 23883,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 24574,
+     "end": 24590,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 24889,
+     "end": 24905,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 25706,
+     "end": 25722,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 25859,
+     "end": 25875,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 25941,
+     "end": 25957,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 26155,
+     "end": 26171,
+     "quote": "Welsh Government"
+    },
+    {
+     "start": 26235,
+     "end": 26251,
+     "quote": "Welsh Government"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "p3",
+   "name": "applicant",
+   "kind": "company",
+   "role": "applicant",
+   "aliases": [
+    "Applicant",
+    "applicants",
+    "Applicants"
+   ],
+   "at": {
+    "start": 780,
+    "end": 789,
+    "quote": "applicant"
+   },
+   "note": "No name is given; mostly called 'you'. Could be a person or a business.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 780,
+     "end": 789,
+     "quote": "applicant"
+    },
+    {
+     "start": 2179,
+     "end": 2188,
+     "quote": "applicant"
+    },
+    {
+     "start": 2713,
+     "end": 2722,
+     "quote": "applicant"
+    },
+    {
+     "start": 5924,
+     "end": 5933,
+     "quote": "applicant"
+    },
+    {
+     "start": 7603,
+     "end": 7612,
+     "quote": "applicant"
+    },
+    {
+     "start": 7706,
+     "end": 7715,
+     "quote": "applicant"
+    },
+    {
+     "start": 8053,
+     "end": 8062,
+     "quote": "applicant"
+    },
+    {
+     "start": 8280,
+     "end": 8289,
+     "quote": "applicant"
+    },
+    {
+     "start": 8741,
+     "end": 8751,
+     "quote": "applicants"
+    },
+    {
+     "start": 10743,
+     "end": 10752,
+     "quote": "applicant"
+    },
+    {
+     "start": 12020,
+     "end": 12029,
+     "quote": "applicant"
+    },
+    {
+     "start": 12384,
+     "end": 12393,
+     "quote": "applicant"
+    },
+    {
+     "start": 12795,
+     "end": 12804,
+     "quote": "applicant"
+    },
+    {
+     "start": 12892,
+     "end": 12901,
+     "quote": "applicant"
+    },
+    {
+     "start": 13114,
+     "end": 13123,
+     "quote": "applicant"
+    },
+    {
+     "start": 13215,
+     "end": 13224,
+     "quote": "applicant"
+    },
+    {
+     "start": 15006,
+     "end": 15015,
+     "quote": "applicant"
+    },
+    {
+     "start": 15121,
+     "end": 15130,
+     "quote": "applicant"
+    },
+    {
+     "start": 15409,
+     "end": 15418,
+     "quote": "applicant"
+    },
+    {
+     "start": 15870,
+     "end": 15879,
+     "quote": "applicant"
+    },
+    {
+     "start": 16959,
+     "end": 16968,
+     "quote": "applicant"
+    },
+    {
+     "start": 17741,
+     "end": 17750,
+     "quote": "applicant"
+    },
+    {
+     "start": 18025,
+     "end": 18034,
+     "quote": "applicant"
+    },
+    {
+     "start": 22003,
+     "end": 22013,
+     "quote": "Applicants"
+    },
+    {
+     "start": 23263,
+     "end": 23272,
+     "quote": "applicant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Auditor General for Wales",
+   "kind": "public_body",
+   "at": {
+    "start": 4048,
+    "end": 4073,
+    "quote": "Auditor General for Wales"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4048,
+     "end": 4073,
+     "quote": "Auditor General for Wales"
+    },
+    {
+     "start": 9738,
+     "end": 9763,
+     "quote": "Auditor General for Wales"
+    },
+    {
+     "start": 10872,
+     "end": 10897,
+     "quote": "Auditor General for Wales"
+    },
+    {
+     "start": 13814,
+     "end": 13839,
+     "quote": "Auditor General for Wales"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Audit Commission",
+   "kind": "public_body",
+   "not_in": [
+    "Audit Commission appointed auditors"
+   ],
+   "at": {
+    "start": 4075,
+    "end": 4091,
+    "quote": "Audit Commission"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4075,
+     "end": 4091,
+     "quote": "Audit Commission"
+    },
+    {
+     "start": 9765,
+     "end": 9781,
+     "quote": "Audit Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "European Court of Auditors",
+   "kind": "public_body",
+   "aliases": [
+    "Court of Auditors"
+   ],
+   "at": {
+    "start": 4100,
+    "end": 4126,
+    "quote": "European Court of Auditors"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4100,
+     "end": 4126,
+     "quote": "European Court of Auditors"
+    },
+    {
+     "start": 8021,
+     "end": 8047,
+     "quote": "European Court of Auditors"
+    },
+    {
+     "start": 9838,
+     "end": 9864,
+     "quote": "European Court of Auditors"
+    },
+    {
+     "start": 10994,
+     "end": 11011,
+     "quote": "Court of Auditors"
+    },
+    {
+     "start": 13936,
+     "end": 13953,
+     "quote": "Court of Auditors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "European Commission",
+   "kind": "public_body",
+   "aliases": [
+    "Commission",
+    "EC"
+   ],
+   "not_in": [
+    "Audit Commission",
+    "Commission Implementing Regulation",
+    "Commission Delegated Regulation",
+    "Commission Regulation",
+    "Commission Recommendation",
+    "Commission Implementing Decision",
+    "EC Regulation",
+    "(EC)",
+    "2003/361/EC"
+   ],
+   "at": {
+    "start": 7993,
+    "end": 8012,
+    "quote": "European Commission"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 4612,
+     "end": 4614,
+     "quote": "EC"
+    },
+    {
+     "start": 7993,
+     "end": 8012,
+     "quote": "European Commission"
+    },
+    {
+     "start": 9810,
+     "end": 9829,
+     "quote": "European Commission"
+    },
+    {
+     "start": 10485,
+     "end": 10504,
+     "quote": "European Commission"
+    },
+    {
+     "start": 10967,
+     "end": 10986,
+     "quote": "European Commission"
+    },
+    {
+     "start": 11105,
+     "end": 11115,
+     "quote": "Commission"
+    },
+    {
+     "start": 13909,
+     "end": 13928,
+     "quote": "European Commission"
+    },
+    {
+     "start": 14047,
+     "end": 14057,
+     "quote": "Commission"
+    },
+    {
+     "start": 21245,
+     "end": 21264,
+     "quote": "European Commission"
+    },
+    {
+     "start": 21753,
+     "end": 21763,
+     "quote": "Commission"
+    },
+    {
+     "start": 21936,
+     "end": 21946,
+     "quote": "Commission"
+    },
+    {
+     "start": 22173,
+     "end": 22183,
+     "quote": "Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p8",
+   "name": "National Audit Office",
+   "kind": "public_body",
+   "at": {
+    "start": 9783,
+    "end": 9804,
+    "quote": "National Audit Office"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 9783,
+     "end": 9804,
+     "quote": "National Audit Office"
+    },
+    {
+     "start": 10903,
+     "end": 10924,
+     "quote": "National Audit Office"
+    },
+    {
+     "start": 13845,
+     "end": 13866,
+     "quote": "National Audit Office"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 4912,
+    "end": 4916,
+    "quote": "EMFF"
+   },
+   "meaning": {
+    "start": 4874,
+    "end": 4910,
+    "quote": "European Maritime and Fisheries Fund"
+   },
+   "uses": [
+    {
+     "start": 4,
+     "end": 8,
+     "quote": "EMFF"
+    },
+    {
+     "start": 123,
+     "end": 127,
+     "quote": "EMFF"
+    },
+    {
+     "start": 287,
+     "end": 291,
+     "quote": "EMFF"
+    },
+    {
+     "start": 689,
+     "end": 693,
+     "quote": "EMFF"
+    },
+    {
+     "start": 4912,
+     "end": 4916,
+     "quote": "EMFF"
+    },
+    {
+     "start": 14081,
+     "end": 14085,
+     "quote": "EMFF"
+    },
+    {
+     "start": 22714,
+     "end": 22718,
+     "quote": "EMFF"
+    },
+    {
+     "start": 24998,
+     "end": 25002,
+     "quote": "EMFF"
+    },
+    {
+     "start": 25423,
+     "end": 25427,
+     "quote": "EMFF"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 5089,
+    "end": 5093,
+    "quote": "GDPR"
+   },
+   "meaning": {
+    "start": 5053,
+    "end": 5087,
+    "quote": "General Data Protection Regulation"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 8226,
+    "end": 8235,
+    "quote": "Documents"
+   },
+   "meaning": {
+    "start": 8244,
+    "end": 8274,
+    "quote": "records of outputs and results"
+   },
+   "uses": [
+    {
+     "start": 8226,
+     "end": 8235,
+     "quote": "Documents"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 12096,
+    "end": 12116,
+    "quote": "defrayed expenditure"
+   },
+   "meaning": {
+    "start": 12118,
+    "end": 12159,
+    "quote": "the money has gone from your bank account"
+   },
+   "uses": [
+    {
+     "start": 12096,
+     "end": 12116,
+     "quote": "defrayed expenditure"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 14502,
+    "end": 14520,
+    "quote": "substantial change"
+   },
+   "meaning": {
+    "start": 14532,
+    "end": 14629,
+    "quote": "being used for purposes other than those specified in the application or having a change of owner"
+   },
+   "uses": [
+    {
+     "start": 13374,
+     "end": 13392,
+     "quote": "substantial change"
+    },
+    {
+     "start": 14502,
+     "end": 14520,
+     "quote": "substantial change"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 14635,
+    "end": 14648,
+    "quote": "economic life"
+   },
+   "meaning": {
+    "start": 14652,
+    "end": 14803,
+    "quote": "the period up to the last payment of grant or achievement of the last of the targets or 5 years from the end date of the project whichever is the later"
+   },
+   "uses": [
+    {
+     "start": 14465,
+     "end": 14478,
+     "quote": "economic life"
+    },
+    {
+     "start": 14635,
+     "end": 14648,
+     "quote": "economic life"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 15239,
+    "end": 15249,
+    "quote": "subsidiary"
+   },
+   "meaning": {
+    "start": 15272,
+    "end": 15403,
+    "quote": "in accordance with the definition in Section 736 of the Companies Act 1985 as substituted by Section 1159 of the Companies Act 2006"
+   },
+   "uses": [
+    {
+     "start": 15031,
+     "end": 15041,
+     "quote": "subsidiary"
+    },
+    {
+     "start": 15074,
+     "end": 15084,
+     "quote": "subsidiary"
+    },
+    {
+     "start": 15141,
+     "end": 15151,
+     "quote": "subsidiary"
+    },
+    {
+     "start": 15188,
+     "end": 15198,
+     "quote": "subsidiary"
+    },
+    {
+     "start": 15239,
+     "end": 15249,
+     "quote": "subsidiary"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 17096,
+    "end": 17101,
+    "quote": "asset"
+   },
+   "meaning": {
+    "start": 17116,
+    "end": 17236,
+    "quote": "an item that will not be used up within 12 months and which is not intended to be sold before the end of its useful life"
+   },
+   "uses": [
+    {
+     "start": 17096,
+     "end": 17101,
+     "quote": "asset"
+    },
+    {
+     "start": 17341,
+     "end": 17346,
+     "quote": "asset"
+    },
+    {
+     "start": 17477,
+     "end": 17482,
+     "quote": "asset"
+    },
+    {
+     "start": 17549,
+     "end": 17554,
+     "quote": "asset"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 21531,
+    "end": 21535,
+    "quote": "TFEU"
+   },
+   "meaning": {
+    "start": 21482,
+    "end": 21529,
+    "quote": "Treaty of the Functioning of the European Union"
+   },
+   "uses": [
+    {
+     "start": 21531,
+     "end": 21535,
+     "quote": "TFEU"
+    },
+    {
+     "start": 22295,
+     "end": 22299,
+     "quote": "TFEU"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 23472,
+    "end": 23481,
+    "quote": "Publicity"
+   },
+   "meaning": {
+    "start": 23518,
+    "end": 23769,
+    "quote": "formal and informal announcements; brochures, pamphlets, leaflets and all other printed material; job recruitment advertisements; press and journal articles and press releases, media interviews (television and radio) and official launches and openings"
+   },
+   "uses": [
+    {
+     "start": 23105,
+     "end": 23114,
+     "quote": "Publicity"
+    },
+    {
+     "start": 23472,
+     "end": 23481,
+     "quote": "Publicity"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 25202,
+    "end": 25205,
+    "quote": "CFR"
+   },
+   "meaning": {
+    "start": 25176,
+    "end": 25200,
+    "quote": "Community fleet register"
+   },
+   "uses": [
+    {
+     "start": 25202,
+     "end": 25205,
+     "quote": "CFR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 25926,
+    "end": 25930,
+    "quote": "Code"
+   },
+   "meaning": {
+    "start": 25855,
+    "end": 25919,
+    "quote": "the Welsh Government’s Code of Practice on Access to Information"
+   },
+   "uses": [
+    {
+     "start": 4408,
+     "end": 4412,
+     "quote": "Code"
+    },
+    {
+     "start": 25438,
+     "end": 25442,
+     "quote": "Code"
+    },
+    {
+     "start": 25878,
+     "end": 25882,
+     "quote": "Code"
+    },
+    {
+     "start": 25926,
+     "end": 25930,
+     "quote": "Code"
+    },
+    {
+     "start": 26137,
+     "end": 26141,
+     "quote": "Code"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 26025,
+    "end": 26029,
+    "quote": "FOIA"
+   },
+   "meaning": {
+    "start": 25992,
+    "end": 26023,
+    "quote": "Freedom of Information Act 2000"
+   },
+   "uses": [
+    {
+     "start": 26025,
+     "end": 26029,
+     "quote": "FOIA"
+    },
+    {
+     "start": 26348,
+     "end": 26352,
+     "quote": "FOIA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 26076,
+    "end": 26079,
+    "quote": "EIR"
+   },
+   "meaning": {
+    "start": 26032,
+    "end": 26074,
+    "quote": "Environmental Information Regulations 2004"
+   },
+   "uses": [
+    {
+     "start": 26076,
+     "end": 26079,
+     "quote": "EIR"
+    },
+    {
+     "start": 26354,
+     "end": 26357,
+     "quote": "EIR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 26126,
+    "end": 26130,
+    "quote": "GDPR"
+   },
+   "meaning": {
+    "start": 26085,
+    "end": 26124,
+    "quote": "General Data Protection Regulation 2018"
+   },
+   "uses": [
+    {
+     "start": 5089,
+     "end": 5093,
+     "quote": "GDPR"
+    },
+    {
+     "start": 26126,
+     "end": 26130,
+     "quote": "GDPR"
+    },
+    {
+     "start": 26361,
+     "end": 26365,
+     "quote": "GDPR"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 341,
+    "end": 389,
+    "quote": "subject at all times to the following conditions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 1765,
+    "end": 1813,
+    "quote": "without the written approval of Welsh Government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 1894,
+    "end": 1947,
+    "quote": "without the prior written consent of Welsh Government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2442,
+    "end": 2535,
+    "quote": "If the new owner of the item or items does not accept the terms and conditions of the funding"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2995,
+    "end": 3038,
+    "quote": "If the claim is not made within this period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 3430,
+    "end": 3477,
+    "quote": "without written agreement from Welsh Government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4151,
+    "end": 4161,
+    "quote": "On request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 4572,
+    "end": 4585,
+    "quote": "if successful"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 5538,
+    "end": 5595,
+    "quote": "If you notify us that your Project has changed in any way"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x50",
+   "kind": "condition",
+   "at": {
+    "start": 5864,
+    "end": 5917,
+    "quote": "until those changes have been approved by the grantor"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 5996,
+    "end": 6333,
+    "quote": "if the project undergoes a substantial modification within 5 years of the Contract End Date that:\n\naffects its nature or implementation conditions or gives undue advantage to a firm or public body results either from a change in the nature of ownership of an item of infrastructure or the cessation or relocation of a productive activity"
+   },
+   "note": "Two bullets run together in unit 42.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 6594,
+    "end": 6673,
+    "quote": "when the Welsh Government is satisfied the relevant expenditure has taken place"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 6936,
+    "end": 7017,
+    "quote": "if it considers that you have not complied with:\n\nany of the terms and conditions"
+   },
+   "note": "Any of these three. The bullets in unit 48 are run together.",
+   "found_by": "b"
+  },
+  {
+   "id": "x48",
+   "kind": "condition",
+   "at": {
+    "start": 7018,
+    "end": 7087,
+    "quote": "any European Community obligation which applies to you or the Project"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x49",
+   "kind": "condition",
+   "at": {
+    "start": 7088,
+    "end": 7184,
+    "quote": "you have failed to take sufficient measures to investigate and resolve any reported irregularity"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 7247,
+    "end": 7262,
+    "quote": "on demand by us"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 7267,
+    "end": 7320,
+    "quote": "if you become aware that the grant has been over-paid"
+   },
+   "note": "Whichever of the two first occurs.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 8709,
+    "end": 8739,
+    "quote": "If so requested by the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 10705,
+    "end": 10737,
+    "quote": "insofar as payment has been made"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 10771,
+    "end": 10780,
+    "quote": "on demand"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 10817,
+    "end": 11093,
+    "quote": "a domestic check by the grantor, Welsh Government, the Auditor General for Wales, the National Audit Office, Audit Commission appointed auditors, the European Commission or the Court of Auditors, identifies circumstances whereby a full or partial de-commitment of grant is due"
+   },
+   "note": "Any of the items in units 70 and 71. The bullets are run together.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x52",
+   "kind": "condition",
+   "at": {
+    "start": 11098,
+    "end": 11192,
+    "quote": "if the Commission otherwise requires the grant to be withheld, reduced, cancelled or recovered"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 11193,
+    "end": 11309,
+    "quote": "the grantor and/or Welsh Government considers that the assistance is in breach of European Community State Aid rules"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x53",
+   "kind": "condition",
+   "at": {
+    "start": 11313,
+    "end": 11405,
+    "quote": "if the European Community Authorities consider that any grant paid should not have been paid"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 11410,
+    "end": 11521,
+    "quote": "if a decision of the European Court of Justice requires payment to be withheld, reduced, cancelled or recovered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 11522,
+    "end": 11560,
+    "quote": "there has been an overpayment of grant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 11561,
+    "end": 11610,
+    "quote": "grant is not used for the purposes of the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 11612,
+    "end": 11675,
+    "quote": "a factor on which the original grant was calculated has changed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 11676,
+    "end": 11767,
+    "quote": "the grantor has reasonable grounds to believe that the future of the Project is in jeopardy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 11768,
+    "end": 11914,
+    "quote": "information provided in the application for grant or in subsequent or supporting correspondence is found to be incorrect, misleading or incomplete"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 11915,
+    "end": 11978,
+    "quote": "there is unsatisfactory progress towards completing the Project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 12485,
+    "end": 12540,
+    "quote": "Where any payment of financial assistance has been made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 12616,
+    "end": 12625,
+    "quote": "on demand"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 12635,
+    "end": 12761,
+    "quote": "access to the project site or any records has been denied to personnel authorised by the grantor or persons referred to at 8.2"
+   },
+   "note": "Any of the items in units 76 to 83. The bullets are run together.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 12763,
+    "end": 12887,
+    "quote": "any information provided by the applicant and/or his representative is found to be false or misleading in a material respect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 12888,
+    "end": 13210,
+    "quote": "the applicant and/or his representative has intentionally or by negligence committed a substantial irregularity in performing the agreement and by fraud, corruption or any other illegal activity or omission on the part of the applicant, has resulted in the Welsh Government and/or European Union suffering a financial loss"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": {
+    "start": 13211,
+    "end": 13356,
+    "quote": "the applicant and/or his representative has failed, within the period specified by the grantor to supply any information requested by the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": {
+    "start": 13357,
+    "end": 13445,
+    "quote": "there has been a substantial change in the nature, scale, costs or timing of the project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": {
+    "start": 13446,
+    "end": 13638,
+    "quote": "the grantor has reasonable grounds to believe that project has not been or is not being properly carried out with a view to fulfilling the aims of the project as stated in the application form"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": {
+    "start": 13639,
+    "end": 13775,
+    "quote": "the project has been or is being unreasonably delayed or is unlikely to be completed by the date of completion specified in the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": {
+    "start": 13777,
+    "end": 14035,
+    "quote": "a domestic check by the grantor, the Auditor General for Wales, the National Audit Office, Audit Commission appointed auditors, the European Commission or the Court of Auditors, identifies circumstances whereby a full or partial de-commitment of grant is due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x54",
+   "kind": "condition",
+   "at": {
+    "start": 14040,
+    "end": 14144,
+    "quote": "if the Commission otherwise requires the EMFF assistance to be withheld, reduced, cancelled or recovered"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": {
+    "start": 14147,
+    "end": 14239,
+    "quote": "the grantor considers that the assistance is in breach of European Community State Aid rules"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x55",
+   "kind": "condition",
+   "at": {
+    "start": 14243,
+    "end": 14335,
+    "quote": "if the European Community Authorities consider that any grant paid should not have been paid"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": {
+    "start": 14340,
+    "end": 14451,
+    "quote": "if a decision of the European Court of Justice requires payment to be withheld, reduced, cancelled or recovered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": {
+    "start": 14454,
+    "end": 14520,
+    "quote": "during its economic life, the Project undergoes substantial change"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 14804,
+    "end": 14942,
+    "quote": "within the period beginning on the date of this contract and during the economic lifetime of the Project any of the following events occur"
+   },
+   "note": "Runs on from the definition of economic life; bullets lost. The events are the next records and unit 83.",
+   "found_by": "b"
+  },
+  {
+   "id": "x56",
+   "kind": "condition",
+   "at": {
+    "start": 15002,
+    "end": 15113,
+    "quote": "the applicant ceases to be a subsidiary of any company of which it is a subsidiary at the date of this contract"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x57",
+   "kind": "condition",
+   "at": {
+    "start": 15117,
+    "end": 15227,
+    "quote": "the applicant becomes a subsidiary of any company of which it is not a subsidiary at the date of this contract"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x41",
+   "kind": "condition",
+   "at": {
+    "start": 15405,
+    "end": 15831,
+    "quote": "the applicant is the subject of a proposal for voluntary arrangement or has a petition for an Administration Order or a petition for a Winding-up Order brought against it or passes a resolution to wind-up or makes any composition, arrangement, conveyance or assignment for the benefit of its creditors or purports to do so, or if a receiver or any other person is appointed in respect of its undertaking or any of its property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": {
+    "start": 15833,
+    "end": 15864,
+    "quote": "On termination of the agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": {
+    "start": 16124,
+    "end": 16173,
+    "quote": "Where it is decided that a recovery is to be made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": {
+    "start": 16577,
+    "end": 16589,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x45",
+   "kind": "exception",
+   "at": {
+    "start": 17666,
+    "end": 17714,
+    "quote": "without the prior written consent of the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x51",
+   "kind": "condition",
+   "at": {
+    "start": 22130,
+    "end": 22374,
+    "quote": "until the grantor has been informed of the Commission’s approval of the project under the notification of the state aids procedure pursuant to Article 108(3) of the TFEU, or the grantor has formed the view that such notification is not required"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x46",
+   "kind": "condition",
+   "at": {
+    "start": 23278,
+    "end": 23334,
+    "quote": "when entering into publicity in relation to this project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x47",
+   "kind": "condition",
+   "at": {
+    "start": 23943,
+    "end": 24050,
+    "quote": "If you decide to enter into publicity before a member of the communication team has a chance to contact you"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 488,
+    "end": 495,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "120",
+   "unit": "day",
+   "role": "term",
+   "at": {
+    "start": 972,
+    "end": 980,
+    "quote": "120 days"
+   },
+   "note": "Maximum usual length of the project; not a norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 1959,
+    "end": 1969,
+    "quote": "five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 2375,
+    "end": 2382,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 3891,
+    "end": 3900,
+    "quote": "six years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 6055,
+    "end": 6062,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "120",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6515,
+    "end": 6532,
+    "quote": "120 calendar days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 8551,
+    "end": 8560,
+    "quote": "six years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 8805,
+    "end": 8813,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 10354,
+    "end": 10363,
+    "quote": "six years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 10598,
+    "end": 10607,
+    "quote": "five year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "14",
+   "unit": "business_day",
+   "role": "notice",
+   "at": {
+    "start": 12335,
+    "end": 12361,
+    "quote": "fourteen (14) working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 14740,
+    "end": 14747,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "28",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 15901,
+    "end": 15916,
+    "quote": "28 working days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 17156,
+    "end": 17165,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 17633,
+    "end": 17640,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 21686,
+    "end": 21696,
+    "quote": "March 2001"
+   },
+   "note": "Publication date of the guidance.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 24944,
+    "end": 24954,
+    "quote": "six months"
+   },
+   "found_by": "a"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 499,
+    "end": 536,
+    "quote": "the date of the Contract offer letter"
+   },
+   "at": {
+    "start": 481,
+    "end": 536,
+    "quote": "within 30 days of the date of the Contract offer letter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 1259,
+    "end": 1288,
+    "quote": "your contract has been issued"
+   },
+   "at": {
+    "start": 1252,
+    "end": 1288,
+    "quote": "before your contract has been issued"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "anchor": {
+    "start": 1347,
+    "end": 1376,
+    "quote": "your contract has been issued"
+   },
+   "at": {
+    "start": 1341,
+    "end": 1376,
+    "quote": "after your contract has been issued"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 1980,
+    "end": 2002,
+    "quote": "the investment is made"
+   },
+   "at": {
+    "start": 1948,
+    "end": 2002,
+    "quote": "during for five years from when the investment is made"
+   },
+   "note": "'during for' as printed.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 2388,
+    "end": 2439,
+    "quote": "the date the original offer of funding was accepted"
+   },
+   "at": {
+    "start": 2346,
+    "end": 2439,
+    "quote": "for the time remaining up to 5 years from the date the original offer of funding was accepted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "anchor": {
+    "start": 2960,
+    "end": 2993,
+    "quote": "the date provided in the Contract"
+   },
+   "at": {
+    "start": 2946,
+    "end": 2993,
+    "quote": "no later than the date provided in the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 3356,
+    "end": 3405,
+    "quote": "within the timetable agreed with Welsh Government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "until",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 3907,
+    "end": 3989,
+    "quote": "the last payment of financial assistance made to you in relation to the investment"
+   },
+   "at": {
+    "start": 3874,
+    "end": 3989,
+    "quote": "until the end of six years after the last payment of financial assistance made to you in relation to the investment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 5968,
+    "end": 5995,
+    "quote": "at the earliest opportunity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 6066,
+    "end": 6087,
+    "quote": "the Contract End Date"
+   },
+   "at": {
+    "start": 6048,
+    "end": 6087,
+    "quote": "within 5 years of the Contract End Date"
+   },
+   "note": "Limits when the modification happens, inside the condition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 6536,
+    "end": 6566,
+    "quote": "the date of the contract offer"
+   },
+   "at": {
+    "start": 6515,
+    "end": 6566,
+    "quote": "120 calendar days of the date of the contract offer"
+   },
+   "note": "'within' is missing in the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 7396,
+    "end": 7404,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "until",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 8567,
+    "end": 8696,
+    "quote": "the last payment of financial assistance made to the beneficiary pursuant to the 2016 Regulations relating to an approved project"
+   },
+   "at": {
+    "start": 8534,
+    "end": 8696,
+    "quote": "until the end of six years after the last payment of financial assistance made to the beneficiary pursuant to the 2016 Regulations relating to an approved project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 8817,
+    "end": 8848,
+    "quote": "the end of their financial year"
+   },
+   "at": {
+    "start": 8798,
+    "end": 8848,
+    "quote": "within 6 months of the end of their financial year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 10370,
+    "end": 10427,
+    "quote": "the final payment date to you in relation to this project"
+   },
+   "at": {
+    "start": 10341,
+    "end": 10427,
+    "quote": "for at least six years after the final payment date to you in relation to this project"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 10586,
+    "end": 10614,
+    "quote": "within this five year period"
+   },
+   "note": "No five-year period is set in this section.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "at_least_before",
+   "times": [
+    "t12"
+   ],
+   "at": {
+    "start": 12323,
+    "end": 12393,
+    "quote": "upon giving fourteen (14) working days written notice to the applicant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l200",
+   "relation": "within",
+   "at": {
+    "start": 13263,
+    "end": 13305,
+    "quote": "within the period specified by the grantor"
+   },
+   "note": "Inside a condition.",
+   "found_by": "settling"
+  },
+  {
+   "relation": "by",
+   "at": {
+    "start": 13724,
+    "end": 13775,
+    "quote": "by the date of completion specified in the Contract"
+   },
+   "note": "time limit inside condition x36",
+   "id": "lnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": {
+    "start": 14982,
+    "end": 15001,
+    "quote": "as soon as possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "at": {
+    "start": 15894,
+    "end": 15916,
+    "quote": "within 28 working days"
+   },
+   "anchor": {
+    "start": 15836,
+    "end": 15864,
+    "quote": "termination of the agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 17644,
+    "end": 17665,
+    "quote": "the Contract End Date"
+   },
+   "at": {
+    "start": 17626,
+    "end": 17665,
+    "quote": "within 5 years of the Contract End Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": {
+    "start": 24929,
+    "end": 24954,
+    "quote": "at least every six months"
+   },
+   "found_by": "a"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "repayment",
+   "at": {
+    "start": 12542,
+    "end": 12598,
+    "quote": "an amount equal to the whole or any part of such payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "10000",
+   "currency": "GBP",
+   "role": "asset threshold",
+   "at": {
+    "start": 17251,
+    "end": 17258,
+    "quote": "£10,000"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 274,
+    "end": 279,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 280,
+    "end": 340,
+    "quote": "make a EMFF Standard Costs Scheme Added Value contract offer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 437,
+    "end": 441,
+    "quote": "must"
+   },
+   "action": {
+    "start": 442,
+    "end": 480,
+    "quote": "be made via the RPW Online blue button"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 823,
+    "end": 827,
+    "quote": "must"
+   },
+   "action": {
+    "start": 828,
+    "end": 867,
+    "quote": "act in accordance with that legislation"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "Also placed on 'the end recipient of support', which is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1212,
+    "end": 1220,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 1221,
+    "end": 1251,
+    "quote": "purchase any items applied for"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1295,
+    "end": 1301,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 1302,
+    "end": 1340,
+    "quote": "amend the items that you have selected"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1383,
+    "end": 1387,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1388,
+    "end": 1436,
+    "quote": "purchase all the items included in your contract"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 1443,
+    "end": 1447,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1448,
+    "end": 1497,
+    "quote": "make one claim for all the items at the same time"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 1507,
+    "end": 1511,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1512,
+    "end": 1622,
+    "quote": "be submitted via the RPW online claim form and supported by all documentary evidence as required by the scheme"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 1629,
+    "end": 1633,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1634,
+    "end": 1719,
+    "quote": "meet any legal obligations imposed under EU and UK law, including hygiene legislation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1737,
+    "end": 1740,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1741,
+    "end": 1763,
+    "quote": "be made to the project"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "'No alterations may be made'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1853,
+    "end": 1857,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1858,
+    "end": 1893,
+    "quote": "be disposed of, transferred or sold"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "'No equipment ... must be'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 2140,
+    "end": 2162,
+    "quote": "is your responsibility"
+   },
+   "action": {
+    "start": 2192,
+    "end": 2261,
+    "quote": "inform the new owners of the funding obligations attached to the item"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "To be told to the new owners, who are not parties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 2278,
+    "end": 2297,
+    "quote": "will be required to"
+   },
+   "action": {
+    "start": 2298,
+    "end": 2345,
+    "quote": "take on the terms and conditions of the funding"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "The bearer is the new owner of an item, who is not a party and has no defined label.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 2651,
+    "end": 2654,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2655,
+    "end": 2722,
+    "quote": "be started and funding recovered from you as the original applicant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 2729,
+    "end": 2733,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2734,
+    "end": 2791,
+    "quote": "adhere to the requirements set out in the scheme Contract"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 2841,
+    "end": 2845,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2846,
+    "end": 2915,
+    "quote": "be submitted in support of your claim and via your RPW Online account"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 2928,
+    "end": 2932,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2933,
+    "end": 2945,
+    "quote": "be submitted"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 3055,
+    "end": 3058,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3059,
+    "end": 3086,
+    "quote": "be automatically terminated"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 3093,
+    "end": 3097,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3098,
+    "end": 3180,
+    "quote": "comply with the rules on eligible activity as detailed in the Scheme Guidance Note"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 3336,
+    "end": 3342,
+    "quote": "should"
+   },
+   "action": {
+    "start": 3343,
+    "end": 3355,
+    "quote": "be completed"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3411,
+    "end": 3417,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 3418,
+    "end": 3429,
+    "quote": "change this"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 3484,
+    "end": 3488,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3489,
+    "end": 3588,
+    "quote": "confirm that none of the items covered by the application are replacements under an insurance claim"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 3626,
+    "end": 3630,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3631,
+    "end": 3726,
+    "quote": "make reference to the part played by both the European Union and Welsh Government in funding it"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 3857,
+    "end": 3861,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3862,
+    "end": 3873,
+    "quote": "be retained"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 3996,
+    "end": 4000,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4001,
+    "end": 4149,
+    "quote": "allow representatives of Welsh Government, the Auditor General for Wales, Audit Commission and the European Court of Auditors to inspect the project"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 4167,
+    "end": 4171,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4172,
+    "end": 4271,
+    "quote": "provide them with information and/or access to original documentation in relation to the investment"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 4615,
+    "end": 4635,
+    "quote": "reserve the right to"
+   },
+   "action": {
+    "start": 4636,
+    "end": 4748,
+    "quote": "publish the name of your business or company, the amount of grant you were awarded and a summary of your project"
+   },
+   "bearers": [
+    "p2",
+    "p7"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 5307,
+    "end": 5328,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 5329,
+    "end": 5440,
+    "quote": "amend the terms and conditions of the offer of grant as set out in the contract by giving written notice to you"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 5496,
+    "end": 5500,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5501,
+    "end": 5536,
+    "quote": "be agreed by the grantor in writing"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 5600,
+    "end": 5604,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5605,
+    "end": 5659,
+    "quote": "write to you to tell you how we will treat the changes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 5692,
+    "end": 5705,
+    "quote": "may result in"
+   },
+   "action": {
+    "start": 5710,
+    "end": 5730,
+    "quote": "termination of grant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 5739,
+    "end": 5742,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5743,
+    "end": 5799,
+    "quote": "be required to repay part or the whole of any grant paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Written as what the applicant may be required to do.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": {
+    "start": 5810,
+    "end": 5814,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5815,
+    "end": 5863,
+    "quote": "be paid in respect of any changes to the project"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "'No grant will be paid'.",
+   "conditions": [
+    "x50"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 5934,
+    "end": 5948,
+    "quote": "is required to"
+   },
+   "action": {
+    "start": 5949,
+    "end": 5967,
+    "quote": "notify the grantor"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 6366,
+    "end": 6370,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6371,
+    "end": 6422,
+    "quote": "be paid in accordance with the terms and conditions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 6428,
+    "end": 6432,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6433,
+    "end": 6486,
+    "quote": "purchase and claim for all the items on your contract"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Only the purchase; the claim is the next record.",
+   "found_by": "a"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 6428,
+    "end": 6432,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6446,
+    "end": 6514,
+    "quote": "claim for all the items on your contract via your RPW online account"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 6576,
+    "end": 6580,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6581,
+    "end": 6593,
+    "quote": "only be paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 6683,
+    "end": 6687,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6688,
+    "end": 6739,
+    "quote": "be made by electronic transfer to your bank account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": {
+    "start": 6837,
+    "end": 6840,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6841,
+    "end": 6882,
+    "quote": "withhold any or all of the grant payments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x12",
+    "x48",
+    "x49"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 6837,
+    "end": 6840,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6890,
+    "end": 6935,
+    "quote": "require all or part of the grant to be repaid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x12",
+    "x48",
+    "x49"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 7217,
+    "end": 7221,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7222,
+    "end": 7246,
+    "quote": "be repaid to the grantor"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 7359,
+    "end": 7363,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7364,
+    "end": 7395,
+    "quote": "make every effort to pay claims"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "exemption",
+   "trigger": {
+    "start": 7409,
+    "end": 7429,
+    "quote": "accepts no liability"
+   },
+   "action": {
+    "start": 7430,
+    "end": 7556,
+    "quote": "in respect of loss attributable to delay in the payment of claims or to any suspension, reduction or cancellation of the grant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 7613,
+    "end": 7627,
+    "quote": "is required to"
+   },
+   "action": {
+    "start": 7628,
+    "end": 7841,
+    "quote": "comply with Article 125 (4) (b) of EC Regulation 1303/2013 which requires the applicant to maintain either a separate accounting system or an adequate accounting code for all transactions relating to the operation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 7860,
+    "end": 7864,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7865,
+    "end": 8047,
+    "quote": "ensure that all supporting documentation relating to activities and expenditure supported by the grant, is available to us, the European Commission and the European Court of Auditors"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p7",
+    "p6"
+   ],
+   "note": "'The application' is a slip for 'the applicant'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 8063,
+    "end": 8067,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8068,
+    "end": 8224,
+    "quote": "ensure that all supporting documentation is maintained in an acceptable format, including with regard to electronic documents within the meaning of EU rules"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 8290,
+    "end": 8294,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8300,
+    "end": 8349,
+    "quote": "comply with regulation 10 of the 2016 Regulations"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 8496,
+    "end": 8502,
+    "quote": "should"
+   },
+   "action": {
+    "start": 8503,
+    "end": 8533,
+    "quote": "be retained for audit purposes"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 8752,
+    "end": 8756,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8757,
+    "end": 8797,
+    "quote": "submit copies of annual audited accounts"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 8876,
+    "end": 8881,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8882,
+    "end": 8917,
+    "quote": "specifically itemise grant receipts"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": {
+    "start": 8960,
+    "end": 8974,
+    "quote": "will result in"
+   },
+   "action": {
+    "start": 8975,
+    "end": 8995,
+    "quote": "non-payment of grant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 9104,
+    "end": 9123,
+    "quote": "will be required to"
+   },
+   "action": {
+    "start": 9124,
+    "end": 9161,
+    "quote": "report progress against these targets"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 9175,
+    "end": 9179,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9180,
+    "end": 9306,
+    "quote": "comply with the deadlines that we set for any requests for information in whatever form concerning the progress of the Project"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": {
+    "start": 9890,
+    "end": 9915,
+    "quote": "have the following rights"
+   },
+   "action": {
+    "start": 9921,
+    "end": 9940,
+    "quote": "inspect the project"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p4",
+    "p5",
+    "p8",
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 9890,
+    "end": 9915,
+    "quote": "have the following rights"
+   },
+   "action": {
+    "start": 9948,
+    "end": 10135,
+    "quote": "require such further information in relation to the project as they think fit to be provided with original documentation relating to the project to include if requested, original accounts"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p4",
+    "p5",
+    "p8",
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Bullets run together.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 10141,
+    "end": 10145,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10146,
+    "end": 10238,
+    "quote": "keep full records in a form agreed with the grantor so as to provide an adequate audit trail"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 10324,
+    "end": 10328,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10329,
+    "end": 10340,
+    "quote": "be retained"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 10434,
+    "end": 10438,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10439,
+    "end": 10585,
+    "quote": "allow officials from Welsh Government and the European Commission, or their representatives, to inspect the purchased items at any reasonable time"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p7"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 10664,
+    "end": 10669,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10670,
+    "end": 10696,
+    "quote": "be withheld by the grantor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16",
+    "x52",
+    "x17",
+    "x53",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 10753,
+    "end": 10758,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10759,
+    "end": 10807,
+    "quote": "repay grant on demand either in whole or in part"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26",
+    "x16",
+    "x52",
+    "x17",
+    "x53",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 12030,
+    "end": 12048,
+    "quote": "is responsible for"
+   },
+   "action": {
+    "start": 12049,
+    "end": 12233,
+    "quote": "submitting correct claims; that it is only for defrayed expenditure (the money has gone from your bank account); that all the items and costs are eligible and that the claim is on time"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": {
+    "start": 12264,
+    "end": 12285,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 12286,
+    "end": 12310,
+    "quote": "terminate this agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 12599,
+    "end": 12602,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12603,
+    "end": 12615,
+    "quote": "be recovered"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x28",
+    "x29",
+    "x30",
+    "x31",
+    "x32",
+    "x33",
+    "x34",
+    "x35",
+    "x36",
+    "x37",
+    "x54",
+    "x38",
+    "x55",
+    "x39",
+    "x40",
+    "x27",
+    "x56",
+    "x57",
+    "x41"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "deadlines": [
+    "l200",
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 14965,
+    "end": 14969,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14970,
+    "end": 14981,
+    "quote": "be informed"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x56",
+    "x57",
+    "x41"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 15880,
+    "end": 15885,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15888,
+    "end": 16027,
+    "quote": "repay within 28 working days the whole or part of any grant paid which has not, at the date of termination been spent for approved purposes"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x42"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 15880,
+    "end": 15885,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16032,
+    "end": 16108,
+    "quote": "comply with the provisions of any demand for repayment served by the grantor"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x42"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 16184,
+    "end": 16188,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16189,
+    "end": 16194,
+    "quote": "apply"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x43"
+   ],
+   "note": "Interest. No rate is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "right",
+   "trigger": {
+    "start": 16423,
+    "end": 16426,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16427,
+    "end": 16488,
+    "quote": "ask you to co-operate with them in carrying out such research"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 16494,
+    "end": 16509,
+    "quote": "are expected to"
+   },
+   "action": {
+    "start": 16510,
+    "end": 16550,
+    "quote": "comply with all such reasonable requests"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 16571,
+    "end": 16575,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16591,
+    "end": 16707,
+    "quote": "supply the grantor, Welsh Government, (or the contractor conducting the study), with basic details about the project"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x44"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 16735,
+    "end": 16739,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16740,
+    "end": 16778,
+    "quote": "be treated in the strictest confidence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Bearer read from the research being run by or for Welsh Government.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16828,
+    "end": 16836,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 16837,
+    "end": 16882,
+    "quote": "identify individual projects or beneficiaries"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16907,
+    "end": 16915,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 16916,
+    "end": 16927,
+    "quote": "be compared"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 16969,
+    "end": 16973,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16974,
+    "end": 17091,
+    "quote": "establish and maintain an inventory of all fixed assets acquired, built, or improved wholly or partly using the grant"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "trigger": {
+    "start": 17259,
+    "end": 17262,
+    "quote": "can"
+   },
+   "action": {
+    "start": 17263,
+    "end": 17274,
+    "quote": "be excluded"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 17291,
+    "end": 17297,
+    "quote": "should"
+   },
+   "action": {
+    "start": 17298,
+    "end": 17527,
+    "quote": "show the:\n\ndate of purchase description of asset price paid net recoverable VAT\n\namount of grant paid location of the title deeds serial or identification numbers location of the asset date of disposal sale of proceeds net of VAT"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "One list of contents, bullets run together.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17579,
+    "end": 17583,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17584,
+    "end": 17625,
+    "quote": "be disposed of, transferred or dissipated"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x45"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "note": "'No equipment and/or asset ... must be'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 17751,
+    "end": 17765,
+    "quote": "is required to"
+   },
+   "action": {
+    "start": 17766,
+    "end": 17823,
+    "quote": "comply with any special conditions listed in the contract"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": {
+    "start": 18035,
+    "end": 18041,
+    "quote": "should"
+   },
+   "action": {
+    "start": 18042,
+    "end": 18095,
+    "quote": "take his/her own legal advice in connection with them"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": {
+    "start": 22014,
+    "end": 22029,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 22030,
+    "end": 22080,
+    "quote": "abide by any State Aid limits which are applicable"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "exemption",
+   "trigger": {
+    "start": 22091,
+    "end": 22095,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22096,
+    "end": 22129,
+    "quote": "be paid in respect of the project"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "'No grant will be paid'.",
+   "conditions": [
+    "x51"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": {
+    "start": 23273,
+    "end": 23277,
+    "quote": "must"
+   },
+   "action": {
+    "start": 23336,
+    "end": 23416,
+    "quote": "acknowledge the support being made by the European Union through Welsh Ministers"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x46"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": {
+    "start": 23433,
+    "end": 23439,
+    "quote": "should"
+   },
+   "action": {
+    "start": 23440,
+    "end": 23469,
+    "quote": "refer to the Welsh Government"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x46"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": {
+    "start": 24052,
+    "end": 24058,
+    "quote": "please"
+   },
+   "action": {
+    "start": 24059,
+    "end": 24138,
+    "quote": "contact XXXXXXXXXXXXXXXXXXXXXX in the first instance, to discuss your proposals"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x47"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": {
+    "start": 24159,
+    "end": 24163,
+    "quote": "must"
+   },
+   "action": {
+    "start": 24164,
+    "end": 24261,
+    "quote": "publicise the fact that the European Union, through Welsh Ministers, is part-funding your project"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": {
+    "start": 24278,
+    "end": 24284,
+    "quote": "should"
+   },
+   "action": {
+    "start": 24285,
+    "end": 24536,
+    "quote": "ensure that beneficiaries are fully aware that the project in which they are participating has been partly financed by the European Union and that you raise awareness of the European Union funding amongst potential beneficiaries and the general public"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": {
+    "start": 24557,
+    "end": 24561,
+    "quote": "must"
+   },
+   "action": {
+    "start": 24562,
+    "end": 24735,
+    "quote": "include the Welsh Government logo; the European Union logo and the following wording:\n\nCronfeydd Strwythurol a Buddsoddi Ewropeaidd\n\nEuropean Structural and Investment Funds"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": {
+    "start": 24906,
+    "end": 24919,
+    "quote": "is obliged to"
+   },
+   "action": {
+    "start": 24920,
+    "end": 25011,
+    "quote": "publish, at least every six months, details about the beneficiaries receiving EMFF payments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "note": "Stated as a duty under the EU regulations, but set out here as what Welsh Government will do.",
+   "found_by": "a",
+   "disputed": "\"In accordance with Council Regulation ... the Welsh Government is obliged to publish\" reads as a plain restatement of law. Should be: not a norm"
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "trigger": {
+    "start": 25605,
+    "end": 25609,
+    "quote": "will"
+   },
+   "action": {
+    "start": 25610,
+    "end": 25683,
+    "quote": "be published on European Maritime and Fisheries Fund: transparency report"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": {
+    "start": 25817,
+    "end": 25821,
+    "quote": "will"
+   },
+   "action": {
+    "start": 25822,
+    "end": 26131,
+    "quote": "be considered in accordance with the Welsh Government’s Code of Practice on Access to Information (‘the Code’) and the Welsh Government’s statutory obligations under the Freedom of Information Act 2000 (FOIA), Environmental Information Regulations 2004 (EIR) and General Data Protection Regulation 2018 (GDPR)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: Welsh Government's promise covers this grant's information; other contracting side is the applicant / Requests come from members of the public; no plain counterparty Should be: applicant"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 12758,
+    "end": 12761,
+    "quote": "8.2"
+   },
+   "note": "Section 8 has no printed 8.2.",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n14",
+   "at": {
+    "start": 2442,
+    "end": 2535,
+    "quote": "If the new owner of the item or items does not accept the terms and conditions of the funding"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n18",
+   "at": {
+    "start": 2995,
+    "end": 3038,
+    "quote": "If the claim is not made within this period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n31",
+   "at": {
+    "start": 5662,
+    "end": 5691,
+    "quote": "Failure to notify the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n32",
+   "at": {
+    "start": 5662,
+    "end": 5691,
+    "quote": "Failure to notify the grantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n40",
+   "at": {
+    "start": 6957,
+    "end": 7017,
+    "quote": "you have not complied with:\n\nany of the terms and conditions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n41",
+   "at": {
+    "start": 6957,
+    "end": 7017,
+    "quote": "you have not complied with:\n\nany of the terms and conditions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n52",
+   "at": {
+    "start": 8920,
+    "end": 8959,
+    "quote": "Failure to submit a claim form, on time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n26",
+   "norm": "n64",
+   "at": {
+    "start": 12635,
+    "end": 12692,
+    "quote": "access to the project site or any records has been denied"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on duty: \"access to the project site ... denied\" is failure to allow inspection / Access to the project site denied breaches the duty to allow inspection / \"access to the project site or any records\" covers both duties, one each Should be: n25"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n25",
+   "norm": "n64",
+   "at": {
+    "start": 12635,
+    "end": 12692,
+    "quote": "access to the project site or any records has been denied"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n54",
+   "norm": "n64",
+   "at": {
+    "start": 13251,
+    "end": 13356,
+    "quote": "has failed, within the period specified by the grantor to supply any information requested by the grantor"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

@@ -1,0 +1,1100 @@
+{
+ "end": "59|Signed",
+ "notes": "Government template. The labels Party and Parties cover the first Party and all subsequent parties, so their duties are linked to p1 and p2. The Ministry may or may not be a Party.",
+ "clauses": [
+  {
+   "id": "cP",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "at": "2|Purpose"
+  },
+  {
+   "id": "cT",
+   "label": "Terms of the Dispute Resolution Procedure Agreement",
+   "heading": "Terms of the Dispute Resolution Procedure Agreement",
+   "at": "16|Terms of the Dispute"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cT",
+   "at": "17|1. The Parties agree"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cT",
+   "at": "18|2. Parties agree they"
+  },
+  {
+   "id": "c2a",
+   "label": "2.a",
+   "parent": "c2",
+   "at": "19|a. has no"
+  },
+  {
+   "id": "c2b",
+   "label": "2.b",
+   "parent": "c2",
+   "at": "20|b. agree to"
+  },
+  {
+   "id": "c2c",
+   "label": "2.c",
+   "parent": "c2",
+   "at": "21|c. have experience"
+  },
+  {
+   "id": "c2d",
+   "label": "2.d",
+   "parent": "c2",
+   "at": "22|d. agrees to"
+  },
+  {
+   "id": "c2e",
+   "label": "2.e",
+   "parent": "c2",
+   "at": "23|e. has read"
+  },
+  {
+   "id": "c2f",
+   "label": "2.f",
+   "parent": "c2",
+   "at": "24|f. as far"
+  },
+  {
+   "id": "c2g",
+   "label": "2.g",
+   "parent": "c2",
+   "at": "25|g. will provide"
+  },
+  {
+   "id": "c2gi",
+   "label": "2.g.i",
+   "parent": "c2g",
+   "at": "26|i. a brief"
+  },
+  {
+   "id": "c2gii",
+   "label": "2.g.ii",
+   "parent": "c2g",
+   "at": "27|ii. confirmation of"
+  },
+  {
+   "id": "c2giii",
+   "label": "2.g.iii",
+   "parent": "c2g",
+   "at": "28|iii. whether agreement"
+  },
+  {
+   "id": "c2giv",
+   "label": "2.g.iv",
+   "parent": "c2g",
+   "at": "29|iv. if agreement"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cT",
+   "at": "31|3. Once a mediator"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cT",
+   "at": "34|4. The Mediator will"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cT",
+   "at": "35|5. The extent to"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cT",
+   "at": "36|6. Parties agree that"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cT",
+   "at": "38|7. The inclusion of"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cT",
+   "at": "39|8. The inclusion of"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cT",
+   "at": "40|9. Each Party will"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cT",
+   "at": "42|10. Any agreement reached"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cT",
+   "at": "45|11. The Mediation is"
+  },
+  {
+   "id": "c11a",
+   "label": "11.a",
+   "parent": "c11",
+   "at": "46|a. to make"
+  },
+  {
+   "id": "c11b",
+   "label": "11.b",
+   "parent": "c11",
+   "at": "47|b. to disclose"
+  },
+  {
+   "id": "c11c",
+   "label": "11.c",
+   "parent": "c11",
+   "at": "48|c. to make"
+  },
+  {
+   "id": "c11d",
+   "label": "11.d",
+   "parent": "c11",
+   "at": "49|d. to make"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cT",
+   "at": "50|12. Where a Party"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cT",
+   "at": "51|13. Except for information"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cT",
+   "at": "52|14. No formal record"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cT",
+   "at": "53|15. An agreement can"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cT",
+   "at": "55|16. If the Mediation"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cT",
+   "at": "56|17. In order to"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cT",
+   "at": "57|18. The referral of"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cT",
+   "at": "58|19. This Dispute Resolution"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "First Party",
+   "kind": "other",
+   "aliases": [
+    "first Party"
+   ],
+   "at": "5|first Party",
+   "note": "Blank in the template. Kind can't be told."
+  },
+  {
+   "id": "p2",
+   "name": "Subsequent parties",
+   "kind": "other",
+   "aliases": [
+    "subsequent parties"
+   ],
+   "at": "6|subsequent parties",
+   "note": "Blank in the template; one or more parties."
+  },
+  {
+   "id": "p3",
+   "name": "Mediator",
+   "kind": "person",
+   "role": "Mediator",
+   "aliases": [
+    "mediator"
+   ],
+   "at": "7|name of mediator"
+  },
+  {
+   "id": "p4",
+   "name": "Ministry of Housing, Communities and Local Government",
+   "kind": "public_body",
+   "role": "Ministry",
+   "aliases": [
+    "Ministry",
+    "MHCLG"
+   ],
+   "at": "8|Ministry of Housing, Communities and Local Government",
+   "note": "May attend; is a formal Party only at its own discretion."
+  },
+  {
+   "id": "p5",
+   "name": "Participant Developer",
+   "kind": "company",
+   "aliases": [
+    "developer"
+   ],
+   "at": "43|Participant Developer",
+   "note": "One of the Parties, but the text does not say which."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|Parties",
+   "meaning": "5|[name and address >> subsequent parties]"
+  },
+  {
+   "id": "d2",
+   "term": "6|Party",
+   "meaning": "5|[name and address >> subsequent parties]"
+  },
+  {
+   "id": "d3",
+   "term": "7|Mediator",
+   "meaning": "7|[name of mediator]",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "8#2|Ministry",
+   "meaning": "8|The Ministry of Housing, Communities and Local Government",
+   "party": "p4"
+  },
+  {
+   "id": "d5",
+   "term": "25|Post Mediation Form",
+   "meaning": "25|a short form-style report for the Ministry"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "8|if appropriate"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "21|if required"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "22|if not known already"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "31|Once a mediator has been agreed and appointed"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "39|If a leaseholder representative does attend Mediation"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "40|If this presents any difficulty for a Party"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "41|If a Party needs to consult with persons who will not be at the Mediation"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "50|Where a Party privately discloses >> after the Mediation"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "50|without the consent of the Party disclosing it"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "52|other than that contained >> conclusion of the Mediation"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "54|where there are more than two parties"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "55|If the Mediation has not been concluded >> by one Party"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "56|in the event that a settlement is not reached"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "58|In the event of any dispute >> reached during the Mediation"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "58|failing which"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "12|date",
+   "note": "Blank date of the Mediation."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "55|60 business days"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": "63|…………………………………………………………………………………………"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "40|at the earliest opportunity"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": "41|the duration of the Mediation",
+   "at": "41|throughout the duration of the Mediation"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "55|the point dispute resolution has been instigated by one Party",
+   "at": "55|within 60 business days >> by one Party",
+   "note": "Sits inside the condition."
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "3|agrees to",
+   "action": "3|be bound by its terms",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Also said of those attending on a Party's behalf."
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "8|reserves the right to",
+   "action": "8|attend",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17#1|agree to",
+   "action": "17|attempt in good faith to settle their dispute at the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "17|agrees to",
+   "action": "17|conduct the Mediation",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17#2|agree to",
+   "action": "17|participate in the Mediation >> proportionality and effectiveness",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "20|agree to",
+   "action": "20|remain impartial and neutral",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "21|will",
+   "action": "21|provide evidence",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "22|agrees to",
+   "action": "22|undertake basic research/reading to understand the Developer Remediation Contract and duties within it",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|should",
+   "action": "22|share the Contract with the chosen mediator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "24|encourages the parties >> Developer Remediation Contract",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Present tense, but part of what the Mediator confirms by signing."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|provide a short form-style report for the Ministry called The Post Mediation Form",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "31|agree to",
+   "action": "31|adhere to the Mediator’s terms of business",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "31|is responsible for",
+   "action": "31|the cost of the mediator’s fees",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": "32|should",
+   "action": "32|costs of mediator’s fees be borne by leaseholders",
+   "note": "'Under no circumstances' is printed apart from 'should'. It protects leaseholders, who are not a party."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "33|agrees to",
+   "action": "33|bear its own costs and expenses of preparing for and attending the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "34|will",
+   "action": "34|determine procedure ahead of and at the Mediation, in consultation with the Parties",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "34|facilitates to encourage the Parties to come to an agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Present tense, setting out the Mediator's part."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "35|agrees to",
+   "action": "35|bear its own costs and expenses of appointing such legal representation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "35|should",
+   "action": "35|focus on ensuring fairness and equality for all within the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "36|cannot",
+   "action": "36|give legal advice to any Party",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "37|cannot",
+   "action": "37|be called as a witness >> subject of the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Passive; the Parties are the ones agreeing."
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "37|will not",
+   "action": "37|at any time act for any of the Parties individually in connection with any dispute",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "38|is at the discretion of",
+   "action": "38|The inclusion of the Ministry as a Party",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "38|will not",
+   "action": "38|compel nor seek to exclude the Ministry as a Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "39|should",
+   "action": "39|make any appropriate amendments to the Dispute Resolution Agreement to account for this",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "40#1|will",
+   "action": "40|have present at the Mediation >> anyone not present",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "40#2|will",
+   "action": "40|inform the Mediator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "41#2|will",
+   "action": "41|ensure that they are able to communicate with those persons",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": "42|will not",
+   "action": "42|seek to contradict what is in the Developer Remediation Contract and/or Self-Remediation Terms",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Said of the agreement; the Parties would make it."
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "45|will",
+   "action": "45|keep confidential all information >> connection with the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Also said of those attending. Items a to d are carved out as exemptions."
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "45|shall not be a breach",
+   "action": "46|make any disclosure required by law >> recovery claims)",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": "45|shall not be a breach",
+   "action": "47|disclose any information >> associated processes",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": "45|shall not be a breach",
+   "action": "48|make any necessary disclosure to accountants or auditors or legal advisors",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": "45|shall not be a breach",
+   "action": "49|make such disclosure as is necessary >> part of the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "50|will not",
+   "action": "50|disclose that information to any other Party or person",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "52#1|will",
+   "action": "52|No formal record or transcript of the Mediation will be made",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Passive; read as binding everyone in the Mediation."
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "52#2|will",
+   "action": "52|be adduced in evidence >> in connection with the Dispute",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "'No' is printed apart from 'will'."
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|agree that the Mediation will continue as between them until terminated",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "55|should",
+   "action": "55|write to MHCLG with an update and reasonable timetable for resolution",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "56|will",
+   "action": "56|complete the Post Mediation Form for the Ministry",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "56|must",
+   "action": "56|be shared with the Ministry",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "58|will",
+   "action": "58|attempt to settle that dispute by Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "58|shall have",
+   "action": "58|exclusive jurisdiction to settle >> with, the Mediation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "1|Clause 16.3"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "3|clauses 16.2 and 16.3"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "33|clause 6.1"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "51|paragraph 12"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2g"
+   ],
+   "at": "56|paragraph 2g"
+  }
+ ],
+ "consequences": []
+}

@@ -1,0 +1,4176 @@
+{
+ "format": "1.0",
+ "id": "uk-cladding-duty-of-care",
+ "language": "en",
+ "title": "Cladding Safety Scheme: duty of care agreement from cost consultant",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "collateral warranty",
+ "split": "dev",
+ "group": "cladding-duty-of-care",
+ "publisher": "Homes England",
+ "page": "https://www.gov.uk/government/publications/cladding-safety-scheme-grant-funding-agreement-and-associated-legal-documents",
+ "url": "https://assets.publishing.service.gov.uk/media/69ba6c6ef6acd3f43e9612fc/Duty_of_Care_Agreement.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "b5daba82f0075275fbdaa25af7ec0b55d16814873db81367fd2005bfb033799e",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "heading": "BACKGROUND",
+   "at": {
+    "start": 2946,
+    "end": 4067,
+    "quote": "BACKGROUND\n\n(A) By the Appointment, the Employer has engaged the Consultant to act in the capacity of cost consultant in relation to the completion of the Remedial Works on the terms and subject to the conditions set out in the Appointment.\n\n(B) Homes England has established the Cladding Safety Scheme (CSS). The CSS provides funding to address life critical fire safety risks associated with eligible private and social sector residential buildings over 11m.\n\n(C) Insert RE Name is an applicant of the Cladding Safety Scheme and has engaged the Consultant.\n\n(D) Pursuant to a funding agreement dated Insert date GFA Countersigned between Homes England and the Employer, Homes England has agreed to fund the Remedial Works at the Site (Funding Agreement).\n\n(E) The Consultant has agreed to enter into this Agreement for the benefit of Homes England and its successors in title and assignees.\n\nAGREED TERMS\n\nIn consideration of the payment of £1 by Homes England to the Consultant (receipt of which is hereby acknowledged) and which the parties hereby agree to be full and valuable consideration it is hereby agreed that:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cRA",
+   "label": "(A)",
+   "parent": "cB",
+   "at": {
+    "start": 2958,
+    "end": 3186,
+    "quote": "(A) By the Appointment, the Employer has engaged the Consultant to act in the capacity of cost consultant in relation to the completion of the Remedial Works on the terms and subject to the conditions set out in the Appointment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cRB",
+   "label": "(B)",
+   "parent": "cB",
+   "at": {
+    "start": 3188,
+    "end": 3406,
+    "quote": "(B) Homes England has established the Cladding Safety Scheme (CSS). The CSS provides funding to address life critical fire safety risks associated with eligible private and social sector residential buildings over 11m."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cRC",
+   "label": "(C)",
+   "parent": "cB",
+   "at": {
+    "start": 3408,
+    "end": 3504,
+    "quote": "(C) Insert RE Name is an applicant of the Cladding Safety Scheme and has engaged the Consultant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cRD",
+   "label": "(D)",
+   "parent": "cB",
+   "at": {
+    "start": 3506,
+    "end": 3702,
+    "quote": "(D) Pursuant to a funding agreement dated Insert date GFA Countersigned between Homes England and the Employer, Homes England has agreed to fund the Remedial Works at the Site (Funding Agreement)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cRE",
+   "label": "(E)",
+   "parent": "cB",
+   "at": {
+    "start": 3704,
+    "end": 4067,
+    "quote": "(E) The Consultant has agreed to enter into this Agreement for the benefit of Homes England and its successors in title and assignees.\n\nAGREED TERMS\n\nIn consideration of the payment of £1 by Homes England to the Consultant (receipt of which is hereby acknowledged) and which the parties hereby agree to be full and valuable consideration it is hereby agreed that:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS AND INTERPRETATION",
+   "at": {
+    "start": 4069,
+    "end": 11213,
+    "quote": "1. DEFINITIONS AND INTERPRETATION\n\n1.1 In this Agreement the words below have the meanings next to them unless the context requires otherwise:\n\nAppointment the appointment between the Employer and the Consultant dated Insert Date of Appointment for the carrying out of cost consultant services, duties and obligations in relation to the Remedial Works including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise.\n\nBuilding Control Sign- means the issue of completion certificate by the relevant building Off control body confirming that the Remedial Works have been approved and that, in so far as it is reasonable to determine, the Remedial Works have been carried out in accordance with the Building Regulations 2010 Business Day a day which is not a Saturday or Sunday or a bank or national holiday in England.\n\nCladding means the components that are attached to the primary structure of a building to form a non-structural surface and includes the weather-exposed outer layer or screen, fillers, insulation, membranes, brackets, cavity barriers, flashing, fixings, gaskets sealants and (where applicable) sheathing boards.\n\nConstruction Products the Construction Products Regulations 2013 (SI 2013/1387), the Regulations Construction Products Regulation (305/2011/EU), the Construction Products Regulations 1991 (SI 1991/1620) and the Construction Products Directive (89/109/EC).\n\nContract the building contract in respect of the Remedial Works entered into or to be entered into including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise Date of Practical Completion means the latest of:\n\n(a) the date of Practical Completion; and\n\n(b) (in all cases) the date on which Building Control Sign-Off for all Remedial Works has been obtained, and if more than one Building Control Sign-Off is required the date on which the last required Building Control Sign-Off is obtained; and\n\n(c) (in all cases) the date on which the Exit FRA is obtained.\n\nExit FRA means a suitable and sufficient fire risk assessment for the Building undertaken following Practical Completion by a fire risk assessor in accordance with the requirements of the Regulatory Reform (Fire Safety) Order 2005 (as amended by the Fire Safety Act 2021, the Fire Safety (England) Regulations 2022 and the Building Safety Act 2022) (and as further amended from time to time)) FRAEW\n\nmeans a fire risk appraisal of external walls carried out by a suitably experienced, qualified, independent and competent professional in accordance with and to the standards required (i) by the guidance note published by the British Standards Institute under reference PAS9980:2022 or (ii) where the application was approved in the Building Safety Fund (prior to the relevant Site being transferred to the Programme) and supported by the Consolidated Advice Note (which provides recommendations and guidance to competent Fire Risk Assessors and other competent building safety professionals when carrying out a fire risk appraisal of external walls of existing multi storey residential buildings) that recommends that actions be taken to address life safety critical issues connected with the external wall system for the Building as, in the case if (i) and (ii) supplemented by the Guidance.\n\nFunding Agreement has the meaning ascribed in recital (D).\n\nMaterial all designs, drawings, calculations, charts, diagrams, sketches, models, plans, specifications, design details, photographs, brochures, reports, notes of meetings, CAD materials, data, databases, schedules, programmes, bills of quantities, budgets, surveys, levels, setting out dimensions and/or other documents or materials produced or prepared by or on behalf of the Consultant in relation to and/or connection with the Remedial Works and/or Site (whether in existence or to be made) and all updates, amendments, additions and revisions to them and any works, designs or inventions contained incorporated or referred to in them for any purpose relating to the Remedial Works and/or Site.\n\nPractical Completion the date of practical completion of the Remedial Works in accordance with the definition of \"practical completion\" (or equivalent) in the Contract and if there is no such definition (or equivalent) it means the date on which the Homes England is satisfied that the Remedial Works have been completed in accordance with the Funding Agreement.\n\nProgramme means the Cladding Safety Scheme which is a grant funded programme designed to provide funding to address and remedy life safety fire risks associated with defective and/or unsafe Cladding (which may include render based external wall systems) on eligible residential buildings which are 11 metres or higher Remedial Works means the works undertaken as a result of the recommendations concerning the Site made following a FRAEW where these relate to life critical fire safety risks Site the building(s) known as Insert Building Address upon which the Remedial Works are to be performed.\n\n1.2 In this Agreement unless the context requires otherwise:\n\n1.2.1 references to a Clause or Schedule are to a clause of, or schedule to this Agreement, references to this Agreement include its schedules, and references in a Schedule to a paragraph are to a paragraph of that Schedule;\n\n1.2.2 references to this Agreement or any other document are to this Agreement or that document as amended from time to time;\n\n1.2.3 words denoting the singular include the plural and vice versa;\n\n1.2.4 references to a person include any corporate or unincorporated body;\n\n1.2.5 the table of contents and headings in this Agreement do not affect its interpretation;\n\n1.2.6 the terms including, include, in particular or any similar expression shall be construed as illustrative and shall not limit the sense of the words preceding those terms;\n\n1.2.7 references to the parties include their respective successors in title, permitted assignees, estates and legal personal representatives;\n\n1.2.8 unless otherwise specified, a reference to a statutory provision is a reference to that provision as amended, consolidated, extended or re-enacted from time to time (whether before or after the date of this Agreement) and to any subordinate legislation made under it, except to the extent that it would increase the liability of any party under this Agreement; and\n\n1.2.9 if the Consultant is a partnership each partner shall be jointly and severally liable under this Agreement. Where the context so requires and where the Consultant is a partnership, the term Consultant shall be deemed to include any additional partner(s) who may be admitted into the partnership of the Consultant during the currency of this Agreement. This Agreement shall not automatically terminate upon the death, retirement or resignation of one or more members of such partnership.\n\n1.2.10 unless the context otherwise requires, any reference to European Union law that is directly applicable or directly effective in the UK at any time is a reference to it as it applies in England and Wales from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 4104,
+    "end": 9140,
+    "quote": "1.1 In this Agreement the words below have the meanings next to them unless the context requires otherwise:\n\nAppointment the appointment between the Employer and the Consultant dated Insert Date of Appointment for the carrying out of cost consultant services, duties and obligations in relation to the Remedial Works including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise.\n\nBuilding Control Sign- means the issue of completion certificate by the relevant building Off control body confirming that the Remedial Works have been approved and that, in so far as it is reasonable to determine, the Remedial Works have been carried out in accordance with the Building Regulations 2010 Business Day a day which is not a Saturday or Sunday or a bank or national holiday in England.\n\nCladding means the components that are attached to the primary structure of a building to form a non-structural surface and includes the weather-exposed outer layer or screen, fillers, insulation, membranes, brackets, cavity barriers, flashing, fixings, gaskets sealants and (where applicable) sheathing boards.\n\nConstruction Products the Construction Products Regulations 2013 (SI 2013/1387), the Regulations Construction Products Regulation (305/2011/EU), the Construction Products Regulations 1991 (SI 1991/1620) and the Construction Products Directive (89/109/EC).\n\nContract the building contract in respect of the Remedial Works entered into or to be entered into including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise Date of Practical Completion means the latest of:\n\n(a) the date of Practical Completion; and\n\n(b) (in all cases) the date on which Building Control Sign-Off for all Remedial Works has been obtained, and if more than one Building Control Sign-Off is required the date on which the last required Building Control Sign-Off is obtained; and\n\n(c) (in all cases) the date on which the Exit FRA is obtained.\n\nExit FRA means a suitable and sufficient fire risk assessment for the Building undertaken following Practical Completion by a fire risk assessor in accordance with the requirements of the Regulatory Reform (Fire Safety) Order 2005 (as amended by the Fire Safety Act 2021, the Fire Safety (England) Regulations 2022 and the Building Safety Act 2022) (and as further amended from time to time)) FRAEW\n\nmeans a fire risk appraisal of external walls carried out by a suitably experienced, qualified, independent and competent professional in accordance with and to the standards required (i) by the guidance note published by the British Standards Institute under reference PAS9980:2022 or (ii) where the application was approved in the Building Safety Fund (prior to the relevant Site being transferred to the Programme) and supported by the Consolidated Advice Note (which provides recommendations and guidance to competent Fire Risk Assessors and other competent building safety professionals when carrying out a fire risk appraisal of external walls of existing multi storey residential buildings) that recommends that actions be taken to address life safety critical issues connected with the external wall system for the Building as, in the case if (i) and (ii) supplemented by the Guidance.\n\nFunding Agreement has the meaning ascribed in recital (D).\n\nMaterial all designs, drawings, calculations, charts, diagrams, sketches, models, plans, specifications, design details, photographs, brochures, reports, notes of meetings, CAD materials, data, databases, schedules, programmes, bills of quantities, budgets, surveys, levels, setting out dimensions and/or other documents or materials produced or prepared by or on behalf of the Consultant in relation to and/or connection with the Remedial Works and/or Site (whether in existence or to be made) and all updates, amendments, additions and revisions to them and any works, designs or inventions contained incorporated or referred to in them for any purpose relating to the Remedial Works and/or Site.\n\nPractical Completion the date of practical completion of the Remedial Works in accordance with the definition of \"practical completion\" (or equivalent) in the Contract and if there is no such definition (or equivalent) it means the date on which the Homes England is satisfied that the Remedial Works have been completed in accordance with the Funding Agreement.\n\nProgramme means the Cladding Safety Scheme which is a grant funded programme designed to provide funding to address and remedy life safety fire risks associated with defective and/or unsafe Cladding (which may include render based external wall systems) on eligible residential buildings which are 11 metres or higher Remedial Works means the works undertaken as a result of the recommendations concerning the Site made following a FRAEW where these relate to life critical fire safety risks Site the building(s) known as Insert Building Address upon which the Remedial Works are to be performed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1a",
+   "label": "1.1(a)",
+   "parent": "c1.1",
+   "at": {
+    "start": 5774,
+    "end": 5815,
+    "quote": "(a) the date of Practical Completion; and"
+   },
+   "note": "In the definition of Date of Practical Completion.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1b",
+   "label": "1.1(b)",
+   "parent": "c1.1",
+   "at": {
+    "start": 5817,
+    "end": 6059,
+    "quote": "(b) (in all cases) the date on which Building Control Sign-Off for all Remedial Works has been obtained, and if more than one Building Control Sign-Off is required the date on which the last required Building Control Sign-Off is obtained; and"
+   },
+   "note": "In the definition of Date of Practical Completion.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1c",
+   "label": "1.1(c)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6061,
+    "end": 6708,
+    "quote": "(c) (in all cases) the date on which the Exit FRA is obtained.\n\nExit FRA means a suitable and sufficient fire risk assessment for the Building undertaken following Practical Completion by a fire risk assessor in accordance with the requirements of the Regulatory Reform (Fire Safety) Order 2005 (as amended by the Fire Safety Act 2021, the Fire Safety (England) Regulations 2022 and the Building Safety Act 2022) (and as further amended from time to time)) FRAEW\n\nmeans a fire risk appraisal of external walls carried out by a suitably experienced, qualified, independent and competent professional in accordance with and to the standards required"
+   },
+   "note": "In the definition of Date of Practical Completion.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1i",
+   "label": "1.1(i)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6709,
+    "end": 6810,
+    "quote": "(i) by the guidance note published by the British Standards Institute under reference PAS9980:2022 or"
+   },
+   "note": "In the definition of FRAEW.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1ii",
+   "label": "1.1(ii)",
+   "parent": "c1.1",
+   "at": {
+    "start": 6811,
+    "end": 9140,
+    "quote": "(ii) where the application was approved in the Building Safety Fund (prior to the relevant Site being transferred to the Programme) and supported by the Consolidated Advice Note (which provides recommendations and guidance to competent Fire Risk Assessors and other competent building safety professionals when carrying out a fire risk appraisal of external walls of existing multi storey residential buildings) that recommends that actions be taken to address life safety critical issues connected with the external wall system for the Building as, in the case if (i) and (ii) supplemented by the Guidance.\n\nFunding Agreement has the meaning ascribed in recital (D).\n\nMaterial all designs, drawings, calculations, charts, diagrams, sketches, models, plans, specifications, design details, photographs, brochures, reports, notes of meetings, CAD materials, data, databases, schedules, programmes, bills of quantities, budgets, surveys, levels, setting out dimensions and/or other documents or materials produced or prepared by or on behalf of the Consultant in relation to and/or connection with the Remedial Works and/or Site (whether in existence or to be made) and all updates, amendments, additions and revisions to them and any works, designs or inventions contained incorporated or referred to in them for any purpose relating to the Remedial Works and/or Site.\n\nPractical Completion the date of practical completion of the Remedial Works in accordance with the definition of \"practical completion\" (or equivalent) in the Contract and if there is no such definition (or equivalent) it means the date on which the Homes England is satisfied that the Remedial Works have been completed in accordance with the Funding Agreement.\n\nProgramme means the Cladding Safety Scheme which is a grant funded programme designed to provide funding to address and remedy life safety fire risks associated with defective and/or unsafe Cladding (which may include render based external wall systems) on eligible residential buildings which are 11 metres or higher Remedial Works means the works undertaken as a result of the recommendations concerning the Site made following a FRAEW where these relate to life critical fire safety risks Site the building(s) known as Insert Building Address upon which the Remedial Works are to be performed."
+   },
+   "note": "In the definition of FRAEW.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 9142,
+    "end": 11213,
+    "quote": "1.2 In this Agreement unless the context requires otherwise:\n\n1.2.1 references to a Clause or Schedule are to a clause of, or schedule to this Agreement, references to this Agreement include its schedules, and references in a Schedule to a paragraph are to a paragraph of that Schedule;\n\n1.2.2 references to this Agreement or any other document are to this Agreement or that document as amended from time to time;\n\n1.2.3 words denoting the singular include the plural and vice versa;\n\n1.2.4 references to a person include any corporate or unincorporated body;\n\n1.2.5 the table of contents and headings in this Agreement do not affect its interpretation;\n\n1.2.6 the terms including, include, in particular or any similar expression shall be construed as illustrative and shall not limit the sense of the words preceding those terms;\n\n1.2.7 references to the parties include their respective successors in title, permitted assignees, estates and legal personal representatives;\n\n1.2.8 unless otherwise specified, a reference to a statutory provision is a reference to that provision as amended, consolidated, extended or re-enacted from time to time (whether before or after the date of this Agreement) and to any subordinate legislation made under it, except to the extent that it would increase the liability of any party under this Agreement; and\n\n1.2.9 if the Consultant is a partnership each partner shall be jointly and severally liable under this Agreement. Where the context so requires and where the Consultant is a partnership, the term Consultant shall be deemed to include any additional partner(s) who may be admitted into the partnership of the Consultant during the currency of this Agreement. This Agreement shall not automatically terminate upon the death, retirement or resignation of one or more members of such partnership.\n\n1.2.10 unless the context otherwise requires, any reference to European Union law that is directly applicable or directly effective in the UK at any time is a reference to it as it applies in England and Wales from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "parent": "c1.2",
+   "at": {
+    "start": 9204,
+    "end": 9428,
+    "quote": "1.2.1 references to a Clause or Schedule are to a clause of, or schedule to this Agreement, references to this Agreement include its schedules, and references in a Schedule to a paragraph are to a paragraph of that Schedule;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "parent": "c1.2",
+   "at": {
+    "start": 9430,
+    "end": 9555,
+    "quote": "1.2.2 references to this Agreement or any other document are to this Agreement or that document as amended from time to time;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "parent": "c1.2",
+   "at": {
+    "start": 9557,
+    "end": 9625,
+    "quote": "1.2.3 words denoting the singular include the plural and vice versa;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "parent": "c1.2",
+   "at": {
+    "start": 9627,
+    "end": 9701,
+    "quote": "1.2.4 references to a person include any corporate or unincorporated body;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "parent": "c1.2",
+   "at": {
+    "start": 9703,
+    "end": 9795,
+    "quote": "1.2.5 the table of contents and headings in this Agreement do not affect its interpretation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.6",
+   "label": "1.2.6",
+   "parent": "c1.2",
+   "at": {
+    "start": 9797,
+    "end": 9973,
+    "quote": "1.2.6 the terms including, include, in particular or any similar expression shall be construed as illustrative and shall not limit the sense of the words preceding those terms;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.7",
+   "label": "1.2.7",
+   "parent": "c1.2",
+   "at": {
+    "start": 9975,
+    "end": 10117,
+    "quote": "1.2.7 references to the parties include their respective successors in title, permitted assignees, estates and legal personal representatives;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.8",
+   "label": "1.2.8",
+   "parent": "c1.2",
+   "at": {
+    "start": 10119,
+    "end": 10489,
+    "quote": "1.2.8 unless otherwise specified, a reference to a statutory provision is a reference to that provision as amended, consolidated, extended or re-enacted from time to time (whether before or after the date of this Agreement) and to any subordinate legislation made under it, except to the extent that it would increase the liability of any party under this Agreement; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.9",
+   "label": "1.2.9",
+   "parent": "c1.2",
+   "at": {
+    "start": 10491,
+    "end": 10983,
+    "quote": "1.2.9 if the Consultant is a partnership each partner shall be jointly and severally liable under this Agreement. Where the context so requires and where the Consultant is a partnership, the term Consultant shall be deemed to include any additional partner(s) who may be admitted into the partnership of the Consultant during the currency of this Agreement. This Agreement shall not automatically terminate upon the death, retirement or resignation of one or more members of such partnership."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.10",
+   "label": "1.2.10",
+   "parent": "c1.2",
+   "at": {
+    "start": 10985,
+    "end": 11213,
+    "quote": "1.2.10 unless the context otherwise requires, any reference to European Union law that is directly applicable or directly effective in the UK at any time is a reference to it as it applies in England and Wales from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "EXERCISE OF SKILL AND CARE",
+   "at": {
+    "start": 11215,
+    "end": 13591,
+    "quote": "2. EXERCISE OF SKILL AND CARE\n\n2.1 The Consultant warrants and undertakes to Homes England that it has observed and performed and shall continue to observe and perform each and all of its services, duties and obligations contained in or implied by the Appointment. Save as expressly provided for in this Agreement 1 the liability of the Consultant is to be treated as being no greater or longer than it would have been if Homes England had been a party to the Appointment instead of this Agreement and 2the Consultant shall be entitled in defence of any action or proceedings by Homes England under this Agreement to raise equivalent rights of defence of liability as it would have against the Employer under the Appointment but neither this provision nor any other provision in this Agreement shall entitle the Consultant to raise any defence based on set-off or counterclaim and/or prevent Homes England from recovering loss and/or damage from the Consultant as a result of the Consultant's breach of any provisions of this Agreement on the basis that the Employer has not suffered any loss and/or damage and/or the same loss and/or damage and the Consultant hereby irrevocably agrees and undertakes not to raise any such arguments by way of defence and/or set-off and/or counterclaim to any claim made by Homes England.\n\n2.2 Without prejudice to the generality of Clause 2.1 the Consultant warrants and undertakes to Homes England that it has exercised and shall continue to exercise in the performance of the services, duties and obligations contained in or implied by the Appointment all reasonable skill, care and diligence to be expected of a properly qualified and competent consultant experienced in performing similar services, duties and obligations in relation to the Remedial Works of a similar nature, value, scope, character, complexity and timescale to the Remedial Works.\n\n2.3 The Consultant acknowledges that Homes England has relied and shall rely on the warranties under this Clause 2 and the other terms of this Agreement and may and/or shall suffer loss and/or damage in the event of a breach of these warranties and/or the other terms of this Agreement.\n\n2.4 The obligations of the Consultant under this Agreement shall not be released or diminished by the appointment of any person by Homes England to carry out any independent enquiry into any matter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 11246,
+    "end": 12537,
+    "quote": "2.1 The Consultant warrants and undertakes to Homes England that it has observed and performed and shall continue to observe and perform each and all of its services, duties and obligations contained in or implied by the Appointment. Save as expressly provided for in this Agreement 1 the liability of the Consultant is to be treated as being no greater or longer than it would have been if Homes England had been a party to the Appointment instead of this Agreement and 2the Consultant shall be entitled in defence of any action or proceedings by Homes England under this Agreement to raise equivalent rights of defence of liability as it would have against the Employer under the Appointment but neither this provision nor any other provision in this Agreement shall entitle the Consultant to raise any defence based on set-off or counterclaim and/or prevent Homes England from recovering loss and/or damage from the Consultant as a result of the Consultant's breach of any provisions of this Agreement on the basis that the Employer has not suffered any loss and/or damage and/or the same loss and/or damage and the Consultant hereby irrevocably agrees and undertakes not to raise any such arguments by way of defence and/or set-off and/or counterclaim to any claim made by Homes England."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 12539,
+    "end": 13103,
+    "quote": "2.2 Without prejudice to the generality of Clause 2.1 the Consultant warrants and undertakes to Homes England that it has exercised and shall continue to exercise in the performance of the services, duties and obligations contained in or implied by the Appointment all reasonable skill, care and diligence to be expected of a properly qualified and competent consultant experienced in performing similar services, duties and obligations in relation to the Remedial Works of a similar nature, value, scope, character, complexity and timescale to the Remedial Works."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 13105,
+    "end": 13391,
+    "quote": "2.3 The Consultant acknowledges that Homes England has relied and shall rely on the warranties under this Clause 2 and the other terms of this Agreement and may and/or shall suffer loss and/or damage in the event of a breach of these warranties and/or the other terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 13393,
+    "end": 13591,
+    "quote": "2.4 The obligations of the Consultant under this Agreement shall not be released or diminished by the appointment of any person by Homes England to carry out any independent enquiry into any matter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OBLIGATIONS PRIOR TO TERMINATION OF THE APPOINTMENT",
+   "at": {
+    "start": 13593,
+    "end": 15136,
+    "quote": "3. OBLIGATIONS PRIOR TO TERMINATION OF THE APPOINTMENT\n\n3.1 The Consultant warrants and undertakes to Homes England that it shall not exercise or seek to exercise any right of termination of the Appointment and/or to discontinue the performance of any of its services, duties and/or obligations thereunder for any reason whatsoever (including any services, duties and/or obligations in relation to the Remedial Works by reason of breach on the part of the Employer) without giving to Homes England not less than 28 days' notice of its intention to do so and specifying the grounds for the proposed termination and/or discontinuance.\n\n3.2 Any period stipulated in the Appointment for the exercise by the Consultant of a right of termination of the Appointment and/or to discontinue the performance of any of its services, No greater liability clause included to satisfy insurers.\n\nEquivalent rights of defence provision to satisfy insurers.\n\nduties and/or obligations in relation to the Remedial Works shall be extended as may be necessary to take account of the period of notice required under Clause 3.1.\n\n3.3 Compliance by the Consultant with the provisions of Clause 3.1 shall not be treated as a waiver of any breach on the part of the Employer giving rise to the right of termination of the Appointment and/or to discontinue the performance of any of the Consultant’s services, duties and/or obligations in relation to the Remedial Works, nor otherwise prevent the Consultant from exercising its rights after the expiration of the notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 13649,
+    "end": 14225,
+    "quote": "3.1 The Consultant warrants and undertakes to Homes England that it shall not exercise or seek to exercise any right of termination of the Appointment and/or to discontinue the performance of any of its services, duties and/or obligations thereunder for any reason whatsoever (including any services, duties and/or obligations in relation to the Remedial Works by reason of breach on the part of the Employer) without giving to Homes England not less than 28 days' notice of its intention to do so and specifying the grounds for the proposed termination and/or discontinuance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 14227,
+    "end": 14698,
+    "quote": "3.2 Any period stipulated in the Appointment for the exercise by the Consultant of a right of termination of the Appointment and/or to discontinue the performance of any of its services, No greater liability clause included to satisfy insurers.\n\nEquivalent rights of defence provision to satisfy insurers.\n\nduties and/or obligations in relation to the Remedial Works shall be extended as may be necessary to take account of the period of notice required under Clause 3.1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 14700,
+    "end": 15136,
+    "quote": "3.3 Compliance by the Consultant with the provisions of Clause 3.1 shall not be treated as a waiver of any breach on the part of the Employer giving rise to the right of termination of the Appointment and/or to discontinue the performance of any of the Consultant’s services, duties and/or obligations in relation to the Remedial Works, nor otherwise prevent the Consultant from exercising its rights after the expiration of the notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": {
+    "start": 15138,
+    "end": 16203,
+    "quote": "4. INTELLECTUAL PROPERTY RIGHTS\n\nAll rights including copyright in all the Materials, if any, shall remain vested in the Consultant but, subject to the Consultant having been paid all sums due and payable under the Appointment, Homes England and its appointee shall have an irrevocable, royalty-free, non-exclusive licence to copy and use the Materials and to reproduce the designs and content of them for any purpose relating to the Remedial Works including, without limitation, the construction, completion, maintenance, letting, sale, promotion, advertisement, reinstatement, refurbishment and repair of the Remedial Works. Such licence shall enable Homes England and its appointee to copy and use the Consultant's Materials for an extension of the Remedial Works but shall not include any right or licence to reproduce the designs contained in them for any extension of the Remedial Works. The Consultant shall not be liable for any such use by Homes England or its appointee of any of the Materials for any purpose other than that for which they were prepared."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "INSURANCE",
+   "at": {
+    "start": 16205,
+    "end": 18558,
+    "quote": "5. INSURANCE\n\n5.1 The Consultant warrants to Homes England that it maintains, has at all relevant times maintained, and shall continue to maintain throughout the duration of the Remedial Works and for a period of 6 years following Date of Practical Completion (irrespective of any termination of the Appointment or the Consultant’s employment under the Appointment for any reason) professional indemnity insurance with reputable insurers lawfully carrying on such insurance business in the United Kingdom at commercially reasonable rates and terms with a limit of indemnity and basis of cover of not less than that set out in the Appointment for any one claim or series of claims arising out of the same originating or underlying cause to cover its potential liability under this Agreement.\n\n5.2 As and when reasonably required by Homes England the Consultant shall provide satisfactory documentary evidence of the terms of insurance referred to in Clause 5.1 and that it has at all times maintained and shall continue to maintain at all times the insurance referred to in Clause 5.1, and shall confirm that payment has been made in respect of the last preceding premium due under such insurance.\n\n5.3 The Consultant warrants that it has at all relevant times observed and shall continue to observe all of the conditions of the insurance policy referred to in Clause 5.1 and all of the insurance provisions contained or referred to in the Appointment.\n\n5.4 The Consultant shall as soon as reasonably practicable inform Homes England if the insurance referred to in Clause 5.1 ceases to be available at commercially reasonable rates and terms and shall obtain such reduced cover (if any) as is available and as would be fair and reasonable in the circumstances for the Consultant to obtain. For the purposes of this Clause 5, commercially reasonable rates shall mean such level of premium rates at which other consultants of a similar size and financial standing as the Consultant at each renewal date generally continue to take out such insurance. For the avoidance of doubt, any increased or additional premium required by insurers by reason of the Consultant's own claims record or other acts, errors, omissions, negligence, breaches, defaults, matters or things particular to the Consultant shall be deemed to be within commercially reasonable rates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 16219,
+    "end": 16995,
+    "quote": "5.1 The Consultant warrants to Homes England that it maintains, has at all relevant times maintained, and shall continue to maintain throughout the duration of the Remedial Works and for a period of 6 years following Date of Practical Completion (irrespective of any termination of the Appointment or the Consultant’s employment under the Appointment for any reason) professional indemnity insurance with reputable insurers lawfully carrying on such insurance business in the United Kingdom at commercially reasonable rates and terms with a limit of indemnity and basis of cover of not less than that set out in the Appointment for any one claim or series of claims arising out of the same originating or underlying cause to cover its potential liability under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 16997,
+    "end": 17401,
+    "quote": "5.2 As and when reasonably required by Homes England the Consultant shall provide satisfactory documentary evidence of the terms of insurance referred to in Clause 5.1 and that it has at all times maintained and shall continue to maintain at all times the insurance referred to in Clause 5.1, and shall confirm that payment has been made in respect of the last preceding premium due under such insurance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 17403,
+    "end": 17656,
+    "quote": "5.3 The Consultant warrants that it has at all relevant times observed and shall continue to observe all of the conditions of the insurance policy referred to in Clause 5.1 and all of the insurance provisions contained or referred to in the Appointment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": {
+    "start": 17658,
+    "end": 18558,
+    "quote": "5.4 The Consultant shall as soon as reasonably practicable inform Homes England if the insurance referred to in Clause 5.1 ceases to be available at commercially reasonable rates and terms and shall obtain such reduced cover (if any) as is available and as would be fair and reasonable in the circumstances for the Consultant to obtain. For the purposes of this Clause 5, commercially reasonable rates shall mean such level of premium rates at which other consultants of a similar size and financial standing as the Consultant at each renewal date generally continue to take out such insurance. For the avoidance of doubt, any increased or additional premium required by insurers by reason of the Consultant's own claims record or other acts, errors, omissions, negligence, breaches, defaults, matters or things particular to the Consultant shall be deemed to be within commercially reasonable rates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "HEALTH AND SAFETY",
+   "at": {
+    "start": 18560,
+    "end": 18778,
+    "quote": "6. HEALTH AND SAFETY\n\nThe Consultant warrants that it has complied and shall comply with all of its obligations in relation to the Remedial Works as set out in the Construction (Design and Management) Regulations 2015."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "EXCLUDED MATERIALS",
+   "at": {
+    "start": 18780,
+    "end": 20284,
+    "quote": "7. EXCLUDED MATERIALS\n\n7.1 The Consultant warrants that it has exercised and will continue to exercise the standard of reasonable skill and care to ensure that it has not and shall not use and/or permit the use of and/or specify for use in or in connection with the Remedial Works any substances materials equipment products kit practices or techniques which by their nature or application do not conform with relevant British Standards or Codes of Practice or regulations or good building practice or any European Union equivalent current at the time of use or permission or specification, nor any substances materials equipment products kit practices or techniques which are generally known or generally suspected within the Consultant’s trade and/or the construction industry:\n\n7.1.1 to be deleterious in the particular circumstances in which they are used or specified for use to the health or safety of any person;\n\n7.1.2 to be deleterious in the particular circumstances in which they are used or specified for use to the health, safety, stability, performance, physical integrity and/or durability of the Remedial Works or any part thereof and/or to other structures, finishes, plant and/or machinery;\n\n7.1.3 not to comply with or have due regard to the report entitled \"Good Practice in the Selection of Construction Materials\" (current edition) published by the British Council for Offices; and/or\n\n7.1.4 to be supplied or placed on the market in breach of the Construction Products Regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 18803,
+    "end": 20284,
+    "quote": "7.1 The Consultant warrants that it has exercised and will continue to exercise the standard of reasonable skill and care to ensure that it has not and shall not use and/or permit the use of and/or specify for use in or in connection with the Remedial Works any substances materials equipment products kit practices or techniques which by their nature or application do not conform with relevant British Standards or Codes of Practice or regulations or good building practice or any European Union equivalent current at the time of use or permission or specification, nor any substances materials equipment products kit practices or techniques which are generally known or generally suspected within the Consultant’s trade and/or the construction industry:\n\n7.1.1 to be deleterious in the particular circumstances in which they are used or specified for use to the health or safety of any person;\n\n7.1.2 to be deleterious in the particular circumstances in which they are used or specified for use to the health, safety, stability, performance, physical integrity and/or durability of the Remedial Works or any part thereof and/or to other structures, finishes, plant and/or machinery;\n\n7.1.3 not to comply with or have due regard to the report entitled \"Good Practice in the Selection of Construction Materials\" (current edition) published by the British Council for Offices; and/or\n\n7.1.4 to be supplied or placed on the market in breach of the Construction Products Regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "parent": "c7.1",
+   "at": {
+    "start": 19561,
+    "end": 19699,
+    "quote": "7.1.1 to be deleterious in the particular circumstances in which they are used or specified for use to the health or safety of any person;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "parent": "c7.1",
+   "at": {
+    "start": 19701,
+    "end": 19988,
+    "quote": "7.1.2 to be deleterious in the particular circumstances in which they are used or specified for use to the health, safety, stability, performance, physical integrity and/or durability of the Remedial Works or any part thereof and/or to other structures, finishes, plant and/or machinery;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.3",
+   "label": "7.1.3",
+   "parent": "c7.1",
+   "at": {
+    "start": 19990,
+    "end": 20186,
+    "quote": "7.1.3 not to comply with or have due regard to the report entitled \"Good Practice in the Selection of Construction Materials\" (current edition) published by the British Council for Offices; and/or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.4",
+   "label": "7.1.4",
+   "parent": "c7.1",
+   "at": {
+    "start": 20188,
+    "end": 20284,
+    "quote": "7.1.4 to be supplied or placed on the market in breach of the Construction Products Regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "COMMUNICATIONS",
+   "at": {
+    "start": 20286,
+    "end": 22683,
+    "quote": "8. COMMUNICATIONS\n\n8.1 Except as otherwise provided for in this Agreement, all notices or other communications under or in respect of this Agreement to either party shall be in writing and, unless otherwise stated, may be made by letter or by electronic mail.\n\n8.2 Where communications are sent by letter, by personal delivery or by sending it recorded postal delivery, in the case of:\n\n8.2.1 Homes England, this shall be to the address specified at the head of this Agreement and marked for the attention of the Director of the Cladding Safety Scheme or to such other address as notified in writing by Homes England to the other parties;\n\n8.2.2 the Consultant, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Consultant's or such other address as notified in writing by the Consultant to the other parties;\n\n8.2.3 the Employer, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Employer or such other addresses as notified in writing by the Employer to the other parties.\n\n8.3 Any notice or other communication to be made between the parties by electronic mail shall be made to the email address specified in the signature block for the relevant party or such alternative as may be supplied by them to the other parties from time to time by not less than five Business Days' notice.\n\n8.4 Any written notice or other communication sent by post will be deemed served and received on the second Business Day following the day of posting and where delivered personally will be deemed to have been served when delivered.\n\n8.5 Any such electronic notice as specified in clause 8.3 above made between the parties will be effective only when actually received in readable form.\n\n8.6 Any electronic notice or other communication which becomes effective, in accordance with clause 8.3 above, after 5:00pm in the place in which the party to whom the relevant communication is sent or made available has its address for the purpose of this Agreement shall be deemed only to become effective on the following Business Day.\n\n8.7 With respect to service by email, only a response or communication issued by a member of the issuing party's legal team or senior management shall constitute a formal response to legal proceedings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 20305,
+    "end": 20545,
+    "quote": "8.1 Except as otherwise provided for in this Agreement, all notices or other communications under or in respect of this Agreement to either party shall be in writing and, unless otherwise stated, may be made by letter or by electronic mail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 20547,
+    "end": 21442,
+    "quote": "8.2 Where communications are sent by letter, by personal delivery or by sending it recorded postal delivery, in the case of:\n\n8.2.1 Homes England, this shall be to the address specified at the head of this Agreement and marked for the attention of the Director of the Cladding Safety Scheme or to such other address as notified in writing by Homes England to the other parties;\n\n8.2.2 the Consultant, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Consultant's or such other address as notified in writing by the Consultant to the other parties;\n\n8.2.3 the Employer, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Employer or such other addresses as notified in writing by the Employer to the other parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.1",
+   "label": "8.2.1",
+   "parent": "c8.2",
+   "at": {
+    "start": 20673,
+    "end": 20924,
+    "quote": "8.2.1 Homes England, this shall be to the address specified at the head of this Agreement and marked for the attention of the Director of the Cladding Safety Scheme or to such other address as notified in writing by Homes England to the other parties;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.2",
+   "label": "8.2.2",
+   "parent": "c8.2",
+   "at": {
+    "start": 20926,
+    "end": 21186,
+    "quote": "8.2.2 the Consultant, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Consultant's or such other address as notified in writing by the Consultant to the other parties;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2.3",
+   "label": "8.2.3",
+   "parent": "c8.2",
+   "at": {
+    "start": 21188,
+    "end": 21442,
+    "quote": "8.2.3 the Employer, this shall be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Employer or such other addresses as notified in writing by the Employer to the other parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 21444,
+    "end": 21753,
+    "quote": "8.3 Any notice or other communication to be made between the parties by electronic mail shall be made to the email address specified in the signature block for the relevant party or such alternative as may be supplied by them to the other parties from time to time by not less than five Business Days' notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": {
+    "start": 21755,
+    "end": 21986,
+    "quote": "8.4 Any written notice or other communication sent by post will be deemed served and received on the second Business Day following the day of posting and where delivered personally will be deemed to have been served when delivered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "parent": "c8",
+   "at": {
+    "start": 21988,
+    "end": 22140,
+    "quote": "8.5 Any such electronic notice as specified in clause 8.3 above made between the parties will be effective only when actually received in readable form."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6",
+   "label": "8.6",
+   "parent": "c8",
+   "at": {
+    "start": 22142,
+    "end": 22480,
+    "quote": "8.6 Any electronic notice or other communication which becomes effective, in accordance with clause 8.3 above, after 5:00pm in the place in which the party to whom the relevant communication is sent or made available has its address for the purpose of this Agreement shall be deemed only to become effective on the following Business Day."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.7",
+   "label": "8.7",
+   "parent": "c8",
+   "at": {
+    "start": 22482,
+    "end": 22683,
+    "quote": "8.7 With respect to service by email, only a response or communication issued by a member of the issuing party's legal team or senior management shall constitute a formal response to legal proceedings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "CONCURRENT LIABILITIES",
+   "at": {
+    "start": 22685,
+    "end": 22959,
+    "quote": "9. CONCURRENT LIABILITIES\n\nThe rights and benefits conferred upon Homes England by this Agreement are in addition to any other rights and remedies it may have against the Consultant including, without prejudice to the generality of the foregoing, any remedies in negligence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "ASSIGNMENT",
+   "at": {
+    "start": 22961,
+    "end": 24225,
+    "quote": "10. ASSIGNMENT\n\n10.1 Homes England may without the consent of the Consultant assign transfer and/or charge the benefit of all or any of the Consultant's obligations under this Agreement and/or any benefit arising under or out of this Agreement:\n\n10.1.1 by absolute assignment to any relevant government department, body/or organisation; that has responsibility, or becomes responsible for the CSS;\n\n10.1.2 by absolute assignment to a financier or funding party a maximum of two times; and\n\n10.1.3 by absolute assignment on one other occasion only.\n\n10.2 In this Agreement references to Homes England include where the context admits its permitted assignees.\n\n10.3 The Consultant shall not be entitled to contend that any person to whom this Agreement is assigned in accordance with Clause 10.1 is precluded from recovering under this Agreement any loss incurred by such assignee resulting from any breach of this Agreement (whenever happening), by reason that such person is an assignee and not a named party under this Agreement.\n\n10.4 The Consultant shall not be entitled to assign, transfer and/or charge the benefit of any (if any) of Homes England's obligations under this Agreement and/or any benefit (if any) arising to the Consultant out of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 22977,
+    "end": 23508,
+    "quote": "10.1 Homes England may without the consent of the Consultant assign transfer and/or charge the benefit of all or any of the Consultant's obligations under this Agreement and/or any benefit arising under or out of this Agreement:\n\n10.1.1 by absolute assignment to any relevant government department, body/or organisation; that has responsibility, or becomes responsible for the CSS;\n\n10.1.2 by absolute assignment to a financier or funding party a maximum of two times; and\n\n10.1.3 by absolute assignment on one other occasion only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1.1",
+   "label": "10.1.1",
+   "parent": "c10.1",
+   "at": {
+    "start": 23207,
+    "end": 23358,
+    "quote": "10.1.1 by absolute assignment to any relevant government department, body/or organisation; that has responsibility, or becomes responsible for the CSS;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1.2",
+   "label": "10.1.2",
+   "parent": "c10.1",
+   "at": {
+    "start": 23360,
+    "end": 23449,
+    "quote": "10.1.2 by absolute assignment to a financier or funding party a maximum of two times; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1.3",
+   "label": "10.1.3",
+   "parent": "c10.1",
+   "at": {
+    "start": 23451,
+    "end": 23508,
+    "quote": "10.1.3 by absolute assignment on one other occasion only."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 23510,
+    "end": 23618,
+    "quote": "10.2 In this Agreement references to Homes England include where the context admits its permitted assignees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 23620,
+    "end": 23991,
+    "quote": "10.3 The Consultant shall not be entitled to contend that any person to whom this Agreement is assigned in accordance with Clause 10.1 is precluded from recovering under this Agreement any loss incurred by such assignee resulting from any breach of this Agreement (whenever happening), by reason that such person is an assignee and not a named party under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": {
+    "start": 23993,
+    "end": 24225,
+    "quote": "10.4 The Consultant shall not be entitled to assign, transfer and/or charge the benefit of any (if any) of Homes England's obligations under this Agreement and/or any benefit (if any) arising to the Consultant out of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "LIMITATION PERIOD",
+   "at": {
+    "start": 24227,
+    "end": 24514,
+    "quote": "11. LIMITATION PERIOD\n\nThe liability of the Consultant under this Agreement shall cease 6 years following Date of Practical Completion save in relation to any claims made by Homes England against the Consultant and/or notified by Homes England to the Consultant in writing prior thereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "EMPLOYER",
+   "at": {
+    "start": 24516,
+    "end": 24814,
+    "quote": "12. EMPLOYER\n\nThe Employer agrees that it shall not take any steps which would prevent or hinder Homes England from exercising its rights under this Agreement and confirms that the rights of Homes England in Clause 3 override any obligations of the Consultant to the Employer under the Appointment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "GOVERNING LAW AND JURISDICTION",
+   "at": {
+    "start": 24816,
+    "end": 25466,
+    "quote": "13. GOVERNING LAW AND JURISDICTION\n\n13.1 This Agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales.\n\n13.2 The parties irrevocably submit to the exclusive jurisdiction of the courts of England and Wales which shall have jurisdiction to hear and decide any suit, action or proceedings and/or to settle any dispute or claim which may arise out of or in connection with this Agreement or its subject matter or formation (including non-contractual disputes or claims)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": {
+    "start": 24852,
+    "end": 25102,
+    "quote": "13.1 This Agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "parent": "c13",
+   "at": {
+    "start": 25104,
+    "end": 25466,
+    "quote": "13.2 The parties irrevocably submit to the exclusive jurisdiction of the courts of England and Wales which shall have jurisdiction to hear and decide any suit, action or proceedings and/or to settle any dispute or claim which may arise out of or in connection with this Agreement or its subject matter or formation (including non-contractual disputes or claims)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "RIGHTS OF THIRD PARTIES",
+   "at": {
+    "start": 25468,
+    "end": 25924,
+    "quote": "14. RIGHTS OF THIRD PARTIES\n\nUnless the right of enforcement is expressly provided for it is not intended that a third party should have the right to enforce a provision of this Agreement pursuant to the Contracts (Rights of Third Parties) Act 1999. This Clause 14 shall not affect or prevent any assignees who take the benefit of this Agreement pursuant to Clause 10 or successors in title to Homes England from enforcing the provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "ELECTRONIC SIGNATURE",
+   "at": {
+    "start": 25926,
+    "end": 26245,
+    "quote": "15. ELECTRONIC SIGNATURE\n\nThe parties acknowledge and agree that this Agreement may be executed by electronic signature (whatever form the electronic signature takes) and that this method of signature is conclusive of the parties intention to be bound by this Agreement as if signed by the parties manuscript signature."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "COUNTERPARTS",
+   "at": {
+    "start": 26247,
+    "end": 26523,
+    "quote": "16. COUNTERPARTS\n\nThis Agreement may be executed in any number of counterparts, but will not take effect until each Party has executed at least one counterpart. Each counterpart will constitute an original, but all the counterparts together will constitute a single agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Consultant",
+   "kind": "company",
+   "role": "Consultant",
+   "aliases": [
+    "INSERT GCO COMPANY NAME",
+    "Insert GCO Company Name"
+   ],
+   "at": {
+    "start": 2533,
+    "end": 2556,
+    "quote": "INSERT GCO COMPANY NAME"
+   },
+   "note": "Name is blank in the template.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 185,
+     "end": 208,
+     "quote": "Insert GCO Company Name"
+    },
+    {
+     "start": 2533,
+     "end": 2556,
+     "quote": "INSERT GCO COMPANY NAME"
+    },
+    {
+     "start": 2684,
+     "end": 2694,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3011,
+     "end": 3021,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3493,
+     "end": 3503,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3712,
+     "end": 3722,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3916,
+     "end": 3926,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4270,
+     "end": 4280,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7858,
+     "end": 7868,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10504,
+     "end": 10514,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10649,
+     "end": 10659,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10687,
+     "end": 10697,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10799,
+     "end": 10809,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11254,
+     "end": 11264,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11552,
+     "end": 11562,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11722,
+     "end": 11732,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12027,
+     "end": 12037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12165,
+     "end": 12175,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12195,
+     "end": 12205,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12365,
+     "end": 12375,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12597,
+     "end": 12607,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13113,
+     "end": 13123,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13420,
+     "end": 13430,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13657,
+     "end": 13667,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14296,
+     "end": 14306,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14722,
+     "end": 14732,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14953,
+     "end": 14963,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15063,
+     "end": 15073,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15259,
+     "end": 15269,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15290,
+     "end": 15300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15843,
+     "end": 15853,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16036,
+     "end": 16046,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16227,
+     "end": 16237,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16524,
+     "end": 16534,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17054,
+     "end": 17064,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17411,
+     "end": 17421,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17666,
+     "end": 17676,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17973,
+     "end": 17983,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18174,
+     "end": 18184,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18355,
+     "end": 18365,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18488,
+     "end": 18498,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18586,
+     "end": 18596,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18811,
+     "end": 18821,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19507,
+     "end": 19517,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20936,
+     "end": 20946,
+     "quote": "Consultant"
+    },
+    {
+     "start": 21089,
+     "end": 21099,
+     "quote": "Consultant"
+    },
+    {
+     "start": 21154,
+     "end": 21164,
+     "quote": "Consultant"
+    },
+    {
+     "start": 22856,
+     "end": 22866,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23027,
+     "end": 23037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23101,
+     "end": 23111,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23629,
+     "end": 23639,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24002,
+     "end": 24012,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24192,
+     "end": 24202,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24271,
+     "end": 24281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24427,
+     "end": 24437,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24478,
+     "end": 24488,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24765,
+     "end": 24775,
+     "quote": "Consultant"
+    },
+    {
+     "start": 26553,
+     "end": 26576,
+     "quote": "INSERT GCO COMPANY NAME"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Employer",
+   "kind": "company",
+   "role": "Employer",
+   "aliases": [
+    "INSERT RE NAME",
+    "Insert RE Name"
+   ],
+   "at": {
+    "start": 2702,
+    "end": 2716,
+    "quote": "INSERT RE NAME"
+   },
+   "note": "Name is blank in the template.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 213,
+     "end": 227,
+     "quote": "Insert RE Name"
+    },
+    {
+     "start": 2702,
+     "end": 2716,
+     "quote": "INSERT RE NAME"
+    },
+    {
+     "start": 2743,
+     "end": 2751,
+     "quote": "Employer"
+    },
+    {
+     "start": 2986,
+     "end": 2994,
+     "quote": "Employer"
+    },
+    {
+     "start": 3412,
+     "end": 3426,
+     "quote": "Insert RE Name"
+    },
+    {
+     "start": 3608,
+     "end": 3616,
+     "quote": "Employer"
+    },
+    {
+     "start": 4253,
+     "end": 4261,
+     "quote": "Employer"
+    },
+    {
+     "start": 11909,
+     "end": 11917,
+     "quote": "Employer"
+    },
+    {
+     "start": 12273,
+     "end": 12281,
+     "quote": "Employer"
+    },
+    {
+     "start": 14049,
+     "end": 14057,
+     "quote": "Employer"
+    },
+    {
+     "start": 14833,
+     "end": 14841,
+     "quote": "Employer"
+    },
+    {
+     "start": 21198,
+     "end": 21206,
+     "quote": "Employer"
+    },
+    {
+     "start": 21349,
+     "end": 21357,
+     "quote": "Employer"
+    },
+    {
+     "start": 21412,
+     "end": 21420,
+     "quote": "Employer"
+    },
+    {
+     "start": 24534,
+     "end": 24542,
+     "quote": "Employer"
+    },
+    {
+     "start": 24783,
+     "end": 24791,
+     "quote": "Employer"
+    },
+    {
+     "start": 26746,
+     "end": 26760,
+     "quote": "INSERT RE NAME"
+    },
+    {
+     "start": 26789,
+     "end": 26803,
+     "quote": "INSERT RE NAME"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Homes and Communities Agency",
+   "kind": "public_body",
+   "role": "Homes England",
+   "aliases": [
+    "Homes England",
+    "HOMES ENGLAND",
+    "HOMES AND COMMUNITIES AGENCY"
+   ],
+   "at": {
+    "start": 2763,
+    "end": 2791,
+    "quote": "HOMES AND COMMUNITIES AGENCY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 74,
+     "end": 87,
+     "quote": "Homes England"
+    },
+    {
+     "start": 240,
+     "end": 268,
+     "quote": "Homes and Communities Agency"
+    },
+    {
+     "start": 281,
+     "end": 294,
+     "quote": "Homes England"
+    },
+    {
+     "start": 2763,
+     "end": 2791,
+     "quote": "HOMES AND COMMUNITIES AGENCY"
+    },
+    {
+     "start": 2804,
+     "end": 2817,
+     "quote": "HOMES ENGLAND"
+    },
+    {
+     "start": 2929,
+     "end": 2942,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3192,
+     "end": 3205,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3586,
+     "end": 3599,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3618,
+     "end": 3631,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3782,
+     "end": 3795,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3895,
+     "end": 3908,
+     "quote": "Homes England"
+    },
+    {
+     "start": 8430,
+     "end": 8443,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11292,
+     "end": 11305,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11637,
+     "end": 11650,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11794,
+     "end": 11807,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12107,
+     "end": 12120,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12523,
+     "end": 12536,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12635,
+     "end": 12648,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13142,
+     "end": 13155,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13524,
+     "end": 13537,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13695,
+     "end": 13708,
+     "quote": "Homes England"
+    },
+    {
+     "start": 14077,
+     "end": 14090,
+     "quote": "Homes England"
+    },
+    {
+     "start": 15366,
+     "end": 15379,
+     "quote": "Homes England"
+    },
+    {
+     "start": 15791,
+     "end": 15804,
+     "quote": "Homes England"
+    },
+    {
+     "start": 16087,
+     "end": 16100,
+     "quote": "Homes England"
+    },
+    {
+     "start": 16250,
+     "end": 16263,
+     "quote": "Homes England"
+    },
+    {
+     "start": 17036,
+     "end": 17049,
+     "quote": "Homes England"
+    },
+    {
+     "start": 17724,
+     "end": 17737,
+     "quote": "Homes England"
+    },
+    {
+     "start": 20679,
+     "end": 20692,
+     "quote": "Homes England"
+    },
+    {
+     "start": 20889,
+     "end": 20902,
+     "quote": "Homes England"
+    },
+    {
+     "start": 22751,
+     "end": 22764,
+     "quote": "Homes England"
+    },
+    {
+     "start": 22982,
+     "end": 22995,
+     "quote": "Homes England"
+    },
+    {
+     "start": 23547,
+     "end": 23560,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24100,
+     "end": 24113,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24401,
+     "end": 24414,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24457,
+     "end": 24470,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24613,
+     "end": 24626,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24707,
+     "end": 24720,
+     "quote": "Homes England"
+    },
+    {
+     "start": 25862,
+     "end": 25875,
+     "quote": "Homes England"
+    },
+    {
+     "start": 26899,
+     "end": 26927,
+     "quote": "HOMES AND COMMUNITIES AGENCY"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 2684,
+    "end": 2694,
+    "quote": "Consultant"
+   },
+   "meaning": {
+    "start": 2533,
+    "end": 2556,
+    "quote": "INSERT GCO COMPANY NAME"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 2684,
+     "end": 2694,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3011,
+     "end": 3021,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3493,
+     "end": 3503,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3712,
+     "end": 3722,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3916,
+     "end": 3926,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4270,
+     "end": 4280,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7858,
+     "end": 7868,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10504,
+     "end": 10514,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10649,
+     "end": 10659,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10687,
+     "end": 10697,
+     "quote": "Consultant"
+    },
+    {
+     "start": 10799,
+     "end": 10809,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11254,
+     "end": 11264,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11552,
+     "end": 11562,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11722,
+     "end": 11732,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12027,
+     "end": 12037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12165,
+     "end": 12175,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12195,
+     "end": 12205,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12365,
+     "end": 12375,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12597,
+     "end": 12607,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13113,
+     "end": 13123,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13420,
+     "end": 13430,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13657,
+     "end": 13667,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14296,
+     "end": 14306,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14722,
+     "end": 14732,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14953,
+     "end": 14963,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15063,
+     "end": 15073,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15259,
+     "end": 15269,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15290,
+     "end": 15300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15843,
+     "end": 15853,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16036,
+     "end": 16046,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16227,
+     "end": 16237,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16524,
+     "end": 16534,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17054,
+     "end": 17064,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17411,
+     "end": 17421,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17666,
+     "end": 17676,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17973,
+     "end": 17983,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18174,
+     "end": 18184,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18355,
+     "end": 18365,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18488,
+     "end": 18498,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18586,
+     "end": 18596,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18811,
+     "end": 18821,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19507,
+     "end": 19517,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20936,
+     "end": 20946,
+     "quote": "Consultant"
+    },
+    {
+     "start": 21089,
+     "end": 21099,
+     "quote": "Consultant"
+    },
+    {
+     "start": 21154,
+     "end": 21164,
+     "quote": "Consultant"
+    },
+    {
+     "start": 22856,
+     "end": 22866,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23027,
+     "end": 23037,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23101,
+     "end": 23111,
+     "quote": "Consultant"
+    },
+    {
+     "start": 23629,
+     "end": 23639,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24002,
+     "end": 24012,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24192,
+     "end": 24202,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24271,
+     "end": 24281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24427,
+     "end": 24437,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24478,
+     "end": 24488,
+     "quote": "Consultant"
+    },
+    {
+     "start": 24765,
+     "end": 24775,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 2743,
+    "end": 2751,
+    "quote": "Employer"
+   },
+   "meaning": {
+    "start": 2702,
+    "end": 2716,
+    "quote": "INSERT RE NAME"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 2743,
+     "end": 2751,
+     "quote": "Employer"
+    },
+    {
+     "start": 2986,
+     "end": 2994,
+     "quote": "Employer"
+    },
+    {
+     "start": 3608,
+     "end": 3616,
+     "quote": "Employer"
+    },
+    {
+     "start": 4253,
+     "end": 4261,
+     "quote": "Employer"
+    },
+    {
+     "start": 11909,
+     "end": 11917,
+     "quote": "Employer"
+    },
+    {
+     "start": 12273,
+     "end": 12281,
+     "quote": "Employer"
+    },
+    {
+     "start": 14049,
+     "end": 14057,
+     "quote": "Employer"
+    },
+    {
+     "start": 14833,
+     "end": 14841,
+     "quote": "Employer"
+    },
+    {
+     "start": 21198,
+     "end": 21206,
+     "quote": "Employer"
+    },
+    {
+     "start": 21349,
+     "end": 21357,
+     "quote": "Employer"
+    },
+    {
+     "start": 21412,
+     "end": 21420,
+     "quote": "Employer"
+    },
+    {
+     "start": 24534,
+     "end": 24542,
+     "quote": "Employer"
+    },
+    {
+     "start": 24783,
+     "end": 24791,
+     "quote": "Employer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 2929,
+    "end": 2942,
+    "quote": "Homes England"
+   },
+   "meaning": {
+    "start": 2759,
+    "end": 2791,
+    "quote": "THE HOMES AND COMMUNITIES AGENCY"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 74,
+     "end": 87,
+     "quote": "Homes England"
+    },
+    {
+     "start": 281,
+     "end": 294,
+     "quote": "Homes England"
+    },
+    {
+     "start": 2929,
+     "end": 2942,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3192,
+     "end": 3205,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3586,
+     "end": 3599,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3618,
+     "end": 3631,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3782,
+     "end": 3795,
+     "quote": "Homes England"
+    },
+    {
+     "start": 3895,
+     "end": 3908,
+     "quote": "Homes England"
+    },
+    {
+     "start": 8430,
+     "end": 8443,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11292,
+     "end": 11305,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11637,
+     "end": 11650,
+     "quote": "Homes England"
+    },
+    {
+     "start": 11794,
+     "end": 11807,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12107,
+     "end": 12120,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12523,
+     "end": 12536,
+     "quote": "Homes England"
+    },
+    {
+     "start": 12635,
+     "end": 12648,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13142,
+     "end": 13155,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13524,
+     "end": 13537,
+     "quote": "Homes England"
+    },
+    {
+     "start": 13695,
+     "end": 13708,
+     "quote": "Homes England"
+    },
+    {
+     "start": 14077,
+     "end": 14090,
+     "quote": "Homes England"
+    },
+    {
+     "start": 15366,
+     "end": 15379,
+     "quote": "Homes England"
+    },
+    {
+     "start": 15791,
+     "end": 15804,
+     "quote": "Homes England"
+    },
+    {
+     "start": 16087,
+     "end": 16100,
+     "quote": "Homes England"
+    },
+    {
+     "start": 16250,
+     "end": 16263,
+     "quote": "Homes England"
+    },
+    {
+     "start": 17036,
+     "end": 17049,
+     "quote": "Homes England"
+    },
+    {
+     "start": 17724,
+     "end": 17737,
+     "quote": "Homes England"
+    },
+    {
+     "start": 20679,
+     "end": 20692,
+     "quote": "Homes England"
+    },
+    {
+     "start": 20889,
+     "end": 20902,
+     "quote": "Homes England"
+    },
+    {
+     "start": 22751,
+     "end": 22764,
+     "quote": "Homes England"
+    },
+    {
+     "start": 22982,
+     "end": 22995,
+     "quote": "Homes England"
+    },
+    {
+     "start": 23547,
+     "end": 23560,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24100,
+     "end": 24113,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24401,
+     "end": 24414,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24457,
+     "end": 24470,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24613,
+     "end": 24626,
+     "quote": "Homes England"
+    },
+    {
+     "start": 24707,
+     "end": 24720,
+     "quote": "Homes England"
+    },
+    {
+     "start": 25862,
+     "end": 25875,
+     "quote": "Homes England"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 3250,
+    "end": 3253,
+    "quote": "CSS"
+   },
+   "meaning": {
+    "start": 3226,
+    "end": 3248,
+    "quote": "Cladding Safety Scheme"
+   },
+   "uses": [
+    {
+     "start": 3250,
+     "end": 3253,
+     "quote": "CSS"
+    },
+    {
+     "start": 3260,
+     "end": 3263,
+     "quote": "CSS"
+    },
+    {
+     "start": 23354,
+     "end": 23357,
+     "quote": "CSS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 3683,
+    "end": 3700,
+    "quote": "Funding Agreement"
+   },
+   "meaning": {
+    "start": 3522,
+    "end": 3616,
+    "quote": "a funding agreement dated Insert date GFA Countersigned between Homes England and the Employer"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 4213,
+    "end": 4224,
+    "quote": "Appointment"
+   },
+   "meaning": {
+    "start": 4225,
+    "end": 4535,
+    "quote": "the appointment between the Employer and the Consultant dated Insert Date of Appointment for the carrying out of cost consultant services, duties and obligations in relation to the Remedial Works including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise"
+   },
+   "uses": [
+    {
+     "start": 2969,
+     "end": 2980,
+     "quote": "Appointment"
+    },
+    {
+     "start": 3174,
+     "end": 3185,
+     "quote": "Appointment"
+    },
+    {
+     "start": 4213,
+     "end": 4224,
+     "quote": "Appointment"
+    },
+    {
+     "start": 4302,
+     "end": 4313,
+     "quote": "Appointment"
+    },
+    {
+     "start": 11467,
+     "end": 11478,
+     "quote": "Appointment"
+    },
+    {
+     "start": 11675,
+     "end": 11686,
+     "quote": "Appointment"
+    },
+    {
+     "start": 11928,
+     "end": 11939,
+     "quote": "Appointment"
+    },
+    {
+     "start": 12792,
+     "end": 12803,
+     "quote": "Appointment"
+    },
+    {
+     "start": 13788,
+     "end": 13799,
+     "quote": "Appointment"
+    },
+    {
+     "start": 14260,
+     "end": 14271,
+     "quote": "Appointment"
+    },
+    {
+     "start": 14340,
+     "end": 14351,
+     "quote": "Appointment"
+    },
+    {
+     "start": 14889,
+     "end": 14900,
+     "quote": "Appointment"
+    },
+    {
+     "start": 15353,
+     "end": 15364,
+     "quote": "Appointment"
+    },
+    {
+     "start": 16505,
+     "end": 16516,
+     "quote": "Appointment"
+    },
+    {
+     "start": 16558,
+     "end": 16569,
+     "quote": "Appointment"
+    },
+    {
+     "start": 16835,
+     "end": 16846,
+     "quote": "Appointment"
+    },
+    {
+     "start": 17644,
+     "end": 17655,
+     "quote": "Appointment"
+    },
+    {
+     "start": 24802,
+     "end": 24813,
+     "quote": "Appointment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 4538,
+    "end": 4560,
+    "quote": "Building Control Sign-"
+   },
+   "meaning": {
+    "start": 4567,
+    "end": 4842,
+    "quote": "the issue of completion certificate by the relevant building Off control body confirming that the Remedial Works have been approved and that, in so far as it is reasonable to determine, the Remedial Works have been carried out in accordance with the Building Regulations 2010"
+   },
+   "note": "Two columns run together: the term is 'Building Control Sign-Off' and 'Off' falls inside the meaning.",
+   "uses": [
+    {
+     "start": 4538,
+     "end": 4560,
+     "quote": "Building Control Sign-"
+    },
+    {
+     "start": 5854,
+     "end": 5876,
+     "quote": "Building Control Sign-"
+    },
+    {
+     "start": 5943,
+     "end": 5965,
+     "quote": "Building Control Sign-"
+    },
+    {
+     "start": 6017,
+     "end": 6039,
+     "quote": "Building Control Sign-"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4843,
+    "end": 4855,
+    "quote": "Business Day"
+   },
+   "meaning": {
+    "start": 4856,
+    "end": 4936,
+    "quote": "a day which is not a Saturday or Sunday or a bank or national holiday in England"
+   },
+   "uses": [
+    {
+     "start": 4843,
+     "end": 4855,
+     "quote": "Business Day"
+    },
+    {
+     "start": 21863,
+     "end": 21875,
+     "quote": "Business Day"
+    },
+    {
+     "start": 22467,
+     "end": 22479,
+     "quote": "Business Day"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4939,
+    "end": 4947,
+    "quote": "Cladding"
+   },
+   "meaning": {
+    "start": 4954,
+    "end": 5249,
+    "quote": "the components that are attached to the primary structure of a building to form a non-structural surface and includes the weather-exposed outer layer or screen, fillers, insulation, membranes, brackets, cavity barriers, flashing, fixings, gaskets sealants and (where applicable) sheathing boards"
+   },
+   "uses": [
+    {
+     "start": 3226,
+     "end": 3234,
+     "quote": "Cladding"
+    },
+    {
+     "start": 3450,
+     "end": 3458,
+     "quote": "Cladding"
+    },
+    {
+     "start": 4939,
+     "end": 4947,
+     "quote": "Cladding"
+    },
+    {
+     "start": 8564,
+     "end": 8572,
+     "quote": "Cladding"
+    },
+    {
+     "start": 8734,
+     "end": 8742,
+     "quote": "Cladding"
+    },
+    {
+     "start": 20815,
+     "end": 20823,
+     "quote": "Cladding"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5252,
+    "end": 5273,
+    "quote": "Construction Products"
+   },
+   "meaning": {
+    "start": 5274,
+    "end": 5506,
+    "quote": "the Construction Products Regulations 2013 (SI 2013/1387), the Regulations Construction Products Regulation (305/2011/EU), the Construction Products Regulations 1991 (SI 1991/1620) and the Construction Products Directive (89/109/EC)"
+   },
+   "note": "Two columns run together: the term is 'Construction Products Regulations' and 'Regulations' falls inside the meaning.",
+   "uses": [
+    {
+     "start": 5252,
+     "end": 5273,
+     "quote": "Construction Products"
+    },
+    {
+     "start": 5278,
+     "end": 5299,
+     "quote": "Construction Products"
+    },
+    {
+     "start": 5349,
+     "end": 5370,
+     "quote": "Construction Products"
+    },
+    {
+     "start": 5401,
+     "end": 5422,
+     "quote": "Construction Products"
+    },
+    {
+     "start": 5463,
+     "end": 5484,
+     "quote": "Construction Products"
+    },
+    {
+     "start": 20250,
+     "end": 20271,
+     "quote": "Construction Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 5509,
+    "end": 5517,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 5518,
+    "end": 5722,
+    "quote": "the building contract in respect of the Remedial Works entered into or to be entered into including any documents or arrangements which are supplemental or ancillary to it by way of variation or otherwise"
+   },
+   "uses": [
+    {
+     "start": 5509,
+     "end": 5517,
+     "quote": "Contract"
+    },
+    {
+     "start": 8339,
+     "end": 8347,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 5723,
+    "end": 5751,
+    "quote": "Date of Practical Completion"
+   },
+   "meaning": {
+    "start": 5758,
+    "end": 6122,
+    "quote": "the latest of:\n\n(a) the date of Practical Completion; and\n\n(b) (in all cases) the date on which Building Control Sign-Off for all Remedial Works has been obtained, and if more than one Building Control Sign-Off is required the date on which the last required Building Control Sign-Off is obtained; and\n\n(c) (in all cases) the date on which the Exit FRA is obtained"
+   },
+   "uses": [
+    {
+     "start": 5723,
+     "end": 5751,
+     "quote": "Date of Practical Completion"
+    },
+    {
+     "start": 16436,
+     "end": 16464,
+     "quote": "Date of Practical Completion"
+    },
+    {
+     "start": 24333,
+     "end": 24361,
+     "quote": "Date of Practical Completion"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 6125,
+    "end": 6133,
+    "quote": "Exit FRA"
+   },
+   "meaning": {
+    "start": 6140,
+    "end": 6517,
+    "quote": "a suitable and sufficient fire risk assessment for the Building undertaken following Practical Completion by a fire risk assessor in accordance with the requirements of the Regulatory Reform (Fire Safety) Order 2005 (as amended by the Fire Safety Act 2021, the Fire Safety (England) Regulations 2022 and the Building Safety Act 2022) (and as further amended from time to time))"
+   },
+   "uses": [
+    {
+     "start": 6102,
+     "end": 6110,
+     "quote": "Exit FRA"
+    },
+    {
+     "start": 6125,
+     "end": 6133,
+     "quote": "Exit FRA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 6518,
+    "end": 6523,
+    "quote": "FRAEW"
+   },
+   "meaning": {
+    "start": 6531,
+    "end": 7417,
+    "quote": "a fire risk appraisal of external walls carried out by a suitably experienced, qualified, independent and competent professional in accordance with and to the standards required (i) by the guidance note published by the British Standards Institute under reference PAS9980:2022 or (ii) where the application was approved in the Building Safety Fund (prior to the relevant Site being transferred to the Programme) and supported by the Consolidated Advice Note (which provides recommendations and guidance to competent Fire Risk Assessors and other competent building safety professionals when carrying out a fire risk appraisal of external walls of existing multi storey residential buildings) that recommends that actions be taken to address life safety critical issues connected with the external wall system for the Building as, in the case if (i) and (ii) supplemented by the Guidance"
+   },
+   "uses": [
+    {
+     "start": 6518,
+     "end": 6523,
+     "quote": "FRAEW"
+    },
+    {
+     "start": 8976,
+     "end": 8981,
+     "quote": "FRAEW"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 7420,
+    "end": 7437,
+    "quote": "Funding Agreement"
+   },
+   "meaning": {
+    "start": 7442,
+    "end": 7477,
+    "quote": "the meaning ascribed in recital (D)"
+   },
+   "uses": [
+    {
+     "start": 3683,
+     "end": 3700,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 7420,
+     "end": 7437,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 8524,
+     "end": 8541,
+     "quote": "Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 7480,
+    "end": 7488,
+    "quote": "Material"
+   },
+   "meaning": {
+    "start": 7489,
+    "end": 8177,
+    "quote": "all designs, drawings, calculations, charts, diagrams, sketches, models, plans, specifications, design details, photographs, brochures, reports, notes of meetings, CAD materials, data, databases, schedules, programmes, bills of quantities, budgets, surveys, levels, setting out dimensions and/or other documents or materials produced or prepared by or on behalf of the Consultant in relation to and/or connection with the Remedial Works and/or Site (whether in existence or to be made) and all updates, amendments, additions and revisions to them and any works, designs or inventions contained incorporated or referred to in them for any purpose relating to the Remedial Works and/or Site"
+   },
+   "note": "The body uses 'Materials'.",
+   "uses": [
+    {
+     "start": 7480,
+     "end": 7488,
+     "quote": "Material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 8180,
+    "end": 8200,
+    "quote": "Practical Completion"
+   },
+   "meaning": {
+    "start": 8201,
+    "end": 8541,
+    "quote": "the date of practical completion of the Remedial Works in accordance with the definition of \"practical completion\" (or equivalent) in the Contract and if there is no such definition (or equivalent) it means the date on which the Homes England is satisfied that the Remedial Works have been completed in accordance with the Funding Agreement"
+   },
+   "uses": [
+    {
+     "start": 5790,
+     "end": 5810,
+     "quote": "Practical Completion"
+    },
+    {
+     "start": 6225,
+     "end": 6245,
+     "quote": "Practical Completion"
+    },
+    {
+     "start": 8180,
+     "end": 8200,
+     "quote": "Practical Completion"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 8544,
+    "end": 8553,
+    "quote": "Programme"
+   },
+   "meaning": {
+    "start": 8560,
+    "end": 8861,
+    "quote": "the Cladding Safety Scheme which is a grant funded programme designed to provide funding to address and remedy life safety fire risks associated with defective and/or unsafe Cladding (which may include render based external wall systems) on eligible residential buildings which are 11 metres or higher"
+   },
+   "uses": [
+    {
+     "start": 6932,
+     "end": 6941,
+     "quote": "Programme"
+    },
+    {
+     "start": 8544,
+     "end": 8553,
+     "quote": "Programme"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 8862,
+    "end": 8876,
+    "quote": "Remedial Works"
+   },
+   "meaning": {
+    "start": 8883,
+    "end": 9035,
+    "quote": "the works undertaken as a result of the recommendations concerning the Site made following a FRAEW where these relate to life critical fire safety risks"
+   },
+   "uses": [
+    {
+     "start": 3101,
+     "end": 3115,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 3655,
+     "end": 3669,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 4406,
+     "end": 4420,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 4665,
+     "end": 4679,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 4757,
+     "end": 4771,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 5558,
+     "end": 5572,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 5888,
+     "end": 5902,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 7911,
+     "end": 7925,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 8151,
+     "end": 8165,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 8241,
+     "end": 8255,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 8466,
+     "end": 8480,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 8862,
+     "end": 8876,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 9105,
+     "end": 9119,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 12995,
+     "end": 13009,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 13088,
+     "end": 13102,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 13995,
+     "end": 14009,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 14579,
+     "end": 14593,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 15021,
+     "end": 15035,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 15572,
+     "end": 15586,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 15749,
+     "end": 15763,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 15890,
+     "end": 15904,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 16016,
+     "end": 16030,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 16383,
+     "end": 16397,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 18691,
+     "end": 18705,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 19046,
+     "end": 19060,
+     "quote": "Remedial Works"
+    },
+    {
+     "start": 19892,
+     "end": 19906,
+     "quote": "Remedial Works"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 9036,
+    "end": 9040,
+    "quote": "Site"
+   },
+   "meaning": {
+    "start": 9041,
+    "end": 9139,
+    "quote": "the building(s) known as Insert Building Address upon which the Remedial Works are to be performed"
+   },
+   "uses": [
+    {
+     "start": 3677,
+     "end": 3681,
+     "quote": "Site"
+    },
+    {
+     "start": 6902,
+     "end": 6906,
+     "quote": "Site"
+    },
+    {
+     "start": 7933,
+     "end": 7937,
+     "quote": "Site"
+    },
+    {
+     "start": 8173,
+     "end": 8177,
+     "quote": "Site"
+    },
+    {
+     "start": 8954,
+     "end": 8958,
+     "quote": "Site"
+    },
+    {
+     "start": 9036,
+     "end": 9040,
+     "quote": "Site"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 18030,
+    "end": 18059,
+    "quote": "commercially reasonable rates"
+   },
+   "meaning": {
+    "start": 18071,
+    "end": 18251,
+    "quote": "such level of premium rates at which other consultants of a similar size and financial standing as the Consultant at each renewal date generally continue to take out such insurance"
+   },
+   "uses": [
+    {
+     "start": 16713,
+     "end": 16742,
+     "quote": "commercially reasonable rates"
+    },
+    {
+     "start": 17807,
+     "end": 17836,
+     "quote": "commercially reasonable rates"
+    },
+    {
+     "start": 18030,
+     "end": 18059,
+     "quote": "commercially reasonable rates"
+    },
+    {
+     "start": 18528,
+     "end": 18557,
+     "quote": "commercially reasonable rates"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 10497,
+    "end": 10531,
+    "quote": "if the Consultant is a partnership"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 11480,
+    "end": 11528,
+    "quote": "Save as expressly provided for in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 14059,
+    "end": 14224,
+    "quote": "without giving to Homes England not less than 28 days' notice of its intention to do so and specifying the grounds for the proposed termination and/or discontinuance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 15275,
+    "end": 15364,
+    "quote": "subject to the Consultant having been paid all sums due and payable under the Appointment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 17001,
+    "end": 17049,
+    "quote": "As and when reasonably required by Homes England"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 17738,
+    "end": 17846,
+    "quote": "if the insurance referred to in Clause 5.1 ceases to be available at commercially reasonable rates and terms"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 20309,
+    "end": 20359,
+    "quote": "Except as otherwise provided for in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 20476,
+    "end": 20499,
+    "quote": "unless otherwise stated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 20551,
+    "end": 20654,
+    "quote": "Where communications are sent by letter, by personal delivery or by sending it recorded postal delivery"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 24362,
+    "end": 24513,
+    "quote": "save in relation to any claims made by Homes England against the Consultant and/or notified by Homes England to the Consultant in writing prior thereto"
+   },
+   "found_by": "b"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": {
+    "start": 5,
+    "end": 25,
+    "quote": "____________________"
+   },
+   "role": "agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": {
+    "start": 300,
+    "end": 308,
+    "quote": "16_04_25"
+   },
+   "value": "2025-04-16",
+   "role": "other",
+   "note": "Version date of the template.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": {
+    "start": 2503,
+    "end": 2518,
+    "quote": "………………………………….."
+   },
+   "role": "agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": {
+    "start": 3548,
+    "end": 3577,
+    "quote": "Insert date GFA Countersigned"
+   },
+   "role": "other",
+   "note": "Blank date of the Funding Agreement.",
+   "found_by": "a"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": {
+    "start": 4287,
+    "end": 4313,
+    "quote": "Insert Date of Appointment"
+   },
+   "role": "other",
+   "note": "Blank date of the Appointment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": {
+    "start": 14105,
+    "end": 14112,
+    "quote": "28 days"
+   },
+   "value": "28",
+   "unit": "day",
+   "role": "notice",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": {
+    "start": 16418,
+    "end": 16425,
+    "quote": "6 years"
+   },
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": {
+    "start": 21726,
+    "end": 21744,
+    "quote": "five Business Days"
+   },
+   "value": "5",
+   "unit": "business_day",
+   "role": "notice",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "at": {
+    "start": 21856,
+    "end": 21875,
+    "quote": "second Business Day"
+   },
+   "value": "2",
+   "unit": "business_day",
+   "role": "other",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "at": {
+    "start": 24315,
+    "end": 24322,
+    "quote": "6 years"
+   },
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 14091,
+    "end": 14146,
+    "quote": "not less than 28 days' notice of its intention to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": {
+    "start": 16363,
+    "end": 16397,
+    "quote": "the duration of the Remedial Works"
+   },
+   "at": {
+    "start": 16352,
+    "end": 16397,
+    "quote": "throughout the duration of the Remedial Works"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 16436,
+    "end": 16464,
+    "quote": "Date of Practical Completion"
+   },
+   "at": {
+    "start": 16402,
+    "end": 16464,
+    "quote": "for a period of 6 years following Date of Practical Completion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 17683,
+    "end": 17716,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 21709,
+    "end": 21752,
+    "quote": "by not less than five Business Days' notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 24333,
+    "end": 24361,
+    "quote": "Date of Practical Completion"
+   },
+   "at": {
+    "start": 24315,
+    "end": 24361,
+    "quote": "6 years following Date of Practical Completion"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": {
+    "start": 3889,
+    "end": 3891,
+    "quote": "£1"
+   },
+   "note": "Consideration, already received.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": {
+    "start": 16801,
+    "end": 16846,
+    "quote": "not less than that set out in the Appointment"
+   },
+   "note": "The sum is in the Appointment.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 10545,
+    "end": 10550,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10551,
+    "end": 10603,
+    "quote": "be jointly and severally liable under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "Falls on each partner of the Consultant. Printed among the rules of interpretation.",
+   "found_by": "b"
+  },
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 11345,
+    "end": 11350,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11351,
+    "end": 11478,
+    "quote": "continue to observe and perform each and all of its services, duties and obligations contained in or implied by the Appointment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "exemption",
+   "trigger": {
+    "start": 11563,
+    "end": 11582,
+    "quote": "is to be treated as"
+   },
+   "action": {
+    "start": 11583,
+    "end": 11712,
+    "quote": "being no greater or longer than it would have been if Homes England had been a party to the Appointment instead of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Caps the Consultant's liability at what it would be under the Appointment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 11733,
+    "end": 11750,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 11832,
+    "end": 11939,
+    "quote": "raise equivalent rights of defence of liability as it would have against the Employer under the Appointment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12009,
+    "end": 12022,
+    "quote": "shall entitle"
+   },
+   "action": {
+    "start": 12041,
+    "end": 12091,
+    "quote": "raise any defence based on set-off or counterclaim"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "'Neither this provision nor any other' is printed apart from 'shall'.",
+   "found_by": "a"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12395,
+    "end": 12423,
+    "quote": "agrees and undertakes not to"
+   },
+   "action": {
+    "start": 12424,
+    "end": 12536,
+    "quote": "raise any such arguments by way of defence and/or set-off and/or counterclaim to any claim made by Homes England"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Restates the bar in the words just before it, which is labelled as well.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 12675,
+    "end": 12680,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12681,
+    "end": 13102,
+    "quote": "continue to exercise in the performance of the services, duties and obligations contained in or implied by the Appointment all reasonable skill, care and diligence to be expected of a properly qualified and competent consultant experienced in performing similar services, duties and obligations in relation to the Remedial Works of a similar nature, value, scope, character, complexity and timescale to the Remedial Works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13717,
+    "end": 13726,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13727,
+    "end": 14058,
+    "quote": "exercise or seek to exercise any right of termination of the Appointment and/or to discontinue the performance of any of its services, duties and/or obligations thereunder for any reason whatsoever (including any services, duties and/or obligations in relation to the Remedial Works by reason of breach on the part of the Employer)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 15398,
+    "end": 15403,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15404,
+    "end": 15763,
+    "quote": "have an irrevocable, royalty-free, non-exclusive licence to copy and use the Materials and to reproduce the designs and content of them for any purpose relating to the Remedial Works including, without limitation, the construction, completion, maintenance, letting, sale, promotion, advertisement, reinstatement, refurbishment and repair of the Remedial Works"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Also given to Homes England's appointee.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 15778,
+    "end": 15790,
+    "quote": "shall enable"
+   },
+   "action": {
+    "start": 15826,
+    "end": 15904,
+    "quote": "copy and use the Consultant's Materials for an extension of the Remedial Works"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Also given to Homes England's appointee.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15909,
+    "end": 15918,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15919,
+    "end": 16030,
+    "quote": "include any right or licence to reproduce the designs contained in them for any extension of the Remedial Works"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Written as what the licence leaves out; read as a limit on what Homes England may do.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": {
+    "start": 16047,
+    "end": 16070,
+    "quote": "shall not be liable for"
+   },
+   "action": {
+    "start": 16071,
+    "end": 16202,
+    "quote": "any such use by Homes England or its appointee of any of the Materials for any purpose other than that for which they were prepared"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 16325,
+    "end": 16330,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16331,
+    "end": 16994,
+    "quote": "continue to maintain throughout the duration of the Remedial Works and for a period of 6 years following Date of Practical Completion (irrespective of any termination of the Appointment or the Consultant’s employment under the Appointment for any reason) professional indemnity insurance with reputable insurers lawfully carrying on such insurance business in the United Kingdom at commercially reasonable rates and terms with a limit of indemnity and basis of cover of not less than that set out in the Appointment for any one claim or series of claims arising out of the same originating or underlying cause to cover its potential liability under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 17065,
+    "end": 17070,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17071,
+    "end": 17288,
+    "quote": "provide satisfactory documentary evidence of the terms of insurance referred to in Clause 5.1 and that it has at all times maintained and shall continue to maintain at all times the insurance referred to in Clause 5.1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 17294,
+    "end": 17299,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17300,
+    "end": 17400,
+    "quote": "confirm that payment has been made in respect of the last preceding premium due under such insurance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 17478,
+    "end": 17483,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17484,
+    "end": 17655,
+    "quote": "continue to observe all of the conditions of the insurance policy referred to in Clause 5.1 and all of the insurance provisions contained or referred to in the Appointment"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 17677,
+    "end": 17682,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17717,
+    "end": 17737,
+    "quote": "inform Homes England"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 17851,
+    "end": 17856,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17857,
+    "end": 17993,
+    "quote": "obtain such reduced cover (if any) as is available and as would be fair and reasonable in the circumstances for the Consultant to obtain"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 18631,
+    "end": 18636,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18637,
+    "end": 18777,
+    "quote": "comply with all of its obligations in relation to the Remedial Works as set out in the Construction (Design and Management) Regulations 2015"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 18857,
+    "end": 18861,
+    "quote": "will"
+   },
+   "action": {
+    "start": 18862,
+    "end": 20283,
+    "quote": "continue to exercise the standard of reasonable skill and care to ensure that it has not and shall not use and/or permit the use of and/or specify for use in or in connection with the Remedial Works any substances materials equipment products kit practices or techniques which by their nature or application do not conform with relevant British Standards or Codes of Practice or regulations or good building practice or any European Union equivalent current at the time of use or permission or specification, nor any substances materials equipment products kit practices or techniques which are generally known or generally suspected within the Consultant’s trade and/or the construction industry:\n\n7.1.1 to be deleterious in the particular circumstances in which they are used or specified for use to the health or safety of any person;\n\n7.1.2 to be deleterious in the particular circumstances in which they are used or specified for use to the health, safety, stability, performance, physical integrity and/or durability of the Remedial Works or any part thereof and/or to other structures, finishes, plant and/or machinery;\n\n7.1.3 not to comply with or have due regard to the report entitled \"Good Practice in the Selection of Construction Materials\" (current edition) published by the British Council for Offices; and/or\n\n7.1.4 to be supplied or placed on the market in breach of the Construction Products Regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Items 7.1.1 to 7.1.4 describe the banned materials, so this is one norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 20451,
+    "end": 20456,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20457,
+    "end": 20470,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 20501,
+    "end": 20504,
+    "quote": "may"
+   },
+   "action": {
+    "start": 20505,
+    "end": 20544,
+    "quote": "be made by letter or by electronic mail"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 20699,
+    "end": 20704,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20705,
+    "end": 20923,
+    "quote": "be to the address specified at the head of this Agreement and marked for the attention of the Director of the Cladding Safety Scheme or to such other address as notified in writing by Homes England to the other parties"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 20953,
+    "end": 20958,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20959,
+    "end": 21185,
+    "quote": "be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Consultant's or such other address as notified in writing by the Consultant to the other parties"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 21213,
+    "end": 21218,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21219,
+    "end": 21441,
+    "quote": "be to the address specified at the head of this Agreement and marked for the attention of a board level director or member of the Employer or such other addresses as notified in writing by the Employer to the other parties"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 21532,
+    "end": 21537,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21538,
+    "end": 21622,
+    "quote": "be made to the email address specified in the signature block for the relevant party"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 21646,
+    "end": 21649,
+    "quote": "may"
+   },
+   "action": {
+    "start": 21650,
+    "end": 21690,
+    "quote": "be supplied by them to the other parties"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Right to give an alternative email address.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 22996,
+    "end": 22999,
+    "quote": "may"
+   },
+   "action": {
+    "start": 23038,
+    "end": 23507,
+    "quote": "assign transfer and/or charge the benefit of all or any of the Consultant's obligations under this Agreement and/or any benefit arising under or out of this Agreement:\n\n10.1.1 by absolute assignment to any relevant government department, body/or organisation; that has responsibility, or becomes responsible for the CSS;\n\n10.1.2 by absolute assignment to a financier or funding party a maximum of two times; and\n\n10.1.3 by absolute assignment on one other occasion only"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items 10.1.1 to 10.1.3 limit who may take it and how many times, so this is one right.",
+   "found_by": "b"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 23640,
+    "end": 23664,
+    "quote": "shall not be entitled to"
+   },
+   "action": {
+    "start": 23665,
+    "end": 23990,
+    "quote": "contend that any person to whom this Agreement is assigned in accordance with Clause 10.1 is precluded from recovering under this Agreement any loss incurred by such assignee resulting from any breach of this Agreement (whenever happening), by reason that such person is an assignee and not a named party under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 24013,
+    "end": 24037,
+    "quote": "shall not be entitled to"
+   },
+   "action": {
+    "start": 24038,
+    "end": 24224,
+    "quote": "assign, transfer and/or charge the benefit of any (if any) of Homes England's obligations under this Agreement and/or any benefit (if any) arising to the Consultant out of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": {
+    "start": 24303,
+    "end": 24308,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 24309,
+    "end": 24314,
+    "quote": "cease"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Judgement call: liability ends by itself, but it reads like 'shall have no further liability'.",
+   "found_by": "b"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 24558,
+    "end": 24567,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 24568,
+    "end": 24674,
+    "quote": "take any steps which would prevent or hinder Homes England from exercising its rights under this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 25133,
+    "end": 25142,
+    "quote": "submit to"
+   },
+   "action": {
+    "start": 25147,
+    "end": 25204,
+    "quote": "exclusive jurisdiction of the courts of England and Wales"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cRD"
+   ],
+   "at": {
+    "start": 7466,
+    "end": 7477,
+    "quote": "recital (D)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2.1"
+   ],
+   "at": {
+    "start": 12582,
+    "end": 12592,
+    "quote": "Clause 2.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 13206,
+    "end": 13219,
+    "quote": "this Clause 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 14687,
+    "end": 14697,
+    "quote": "Clause 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 14756,
+    "end": 14766,
+    "quote": "Clause 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": {
+    "start": 17154,
+    "end": 17164,
+    "quote": "Clause 5.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": {
+    "start": 17278,
+    "end": 17288,
+    "quote": "Clause 5.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": {
+    "start": 17565,
+    "end": 17575,
+    "quote": "Clause 5.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": {
+    "start": 17770,
+    "end": 17780,
+    "quote": "Clause 5.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 18015,
+    "end": 18028,
+    "quote": "this Clause 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c8.3"
+   ],
+   "at": {
+    "start": 22035,
+    "end": 22045,
+    "quote": "clause 8.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c8.3"
+   ],
+   "at": {
+    "start": 22235,
+    "end": 22245,
+    "quote": "clause 8.3"
+   },
+   "note": "The rule on when a notice takes effect is in 8.5.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c10.1"
+   ],
+   "at": {
+    "start": 23743,
+    "end": 23754,
+    "quote": "Clause 10.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 24724,
+    "end": 24732,
+    "quote": "Clause 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ],
+   "at": {
+    "start": 25718,
+    "end": 25732,
+    "quote": "This Clause 14"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 25826,
+    "end": 25835,
+    "quote": "Clause 10"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

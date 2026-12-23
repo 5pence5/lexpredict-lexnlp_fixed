@@ -1,0 +1,1355 @@
+{
+ "clauses": [
+  {
+   "id": "cDefinitions",
+   "label": "Definitions",
+   "at": "8|Definitions:",
+   "heading": "Definitions"
+  },
+  {
+   "id": "cTerms of agreement",
+   "label": "Terms of agreement",
+   "at": "13|Terms of agreement",
+   "heading": "Terms of agreement"
+  },
+  {
+   "id": "c(a)",
+   "label": "(a)",
+   "at": "14|(a) This",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(b)",
+   "label": "(b)",
+   "at": "15|(b) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(c)",
+   "label": "(c)",
+   "at": "17|(c) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(d)",
+   "label": "(d)",
+   "at": "19|(d) If",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(e)",
+   "label": "(e)",
+   "at": "21|(e) Grant",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(f)",
+   "label": "(f)",
+   "at": "44|(f) An",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(g)",
+   "label": "(g)",
+   "at": "45|(g) Grant",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(h)",
+   "label": "(h)",
+   "at": "46|(h) As",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(i)",
+   "label": "(i)",
+   "at": "49|(i) Acquisition",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(j)",
+   "label": "(j)",
+   "at": "50|(j) Results",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(k)",
+   "label": "(k)",
+   "at": "52|(k) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(l)",
+   "label": "(l)",
+   "at": "53|(l) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(m)",
+   "label": "(m)",
+   "at": "54|(m) In all",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(n)",
+   "label": "(n)",
+   "at": "57|(n) It is",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(o)",
+   "label": "(o)",
+   "at": "59|(o) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(p)",
+   "label": "(p)",
+   "at": "61|(p) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(q)",
+   "label": "(q)",
+   "at": "62|(q) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(r)",
+   "label": "(r)",
+   "at": "63|(r) Grantee",
+   "parent": "cTerms of agreement"
+  },
+  {
+   "id": "c(e)(1)",
+   "label": "(e)(1)",
+   "at": "22|(1) Promptly",
+   "parent": "c(e)"
+  },
+  {
+   "id": "c(e)(2)",
+   "label": "(e)(2)",
+   "at": "27|(2) When",
+   "parent": "c(e)"
+  },
+  {
+   "id": "c(e)(3)",
+   "label": "(e)(3)",
+   "at": "28|(3) Grant",
+   "parent": "c(e)"
+  },
+  {
+   "id": "c(e)(4)",
+   "label": "(e)(4)",
+   "at": "43|(4) To",
+   "parent": "c(e)"
+  },
+  {
+   "id": "c(e)(1)(i)",
+   "label": "(e)(1)(i)",
+   "at": "23|(i) Grantee",
+   "parent": "c(e)(1)"
+  },
+  {
+   "id": "c(e)(1)(ii)",
+   "label": "(e)(1)(ii)",
+   "at": "24|(ii) Grantee",
+   "parent": "c(e)(1)"
+  },
+  {
+   "id": "c(e)(1)(iii)",
+   "label": "(e)(1)(iii)",
+   "at": "25|(iii) Grantee",
+   "parent": "c(e)(1)"
+  },
+  {
+   "id": "c(e)(1)(iv)",
+   "label": "(e)(1)(iv)",
+   "at": "26|(iv) After",
+   "parent": "c(e)(1)"
+  },
+  {
+   "id": "c(e)(3)(i)",
+   "label": "(e)(3)(i)",
+   "at": "29|(i) Termination",
+   "parent": "c(e)(3)",
+   "heading": "Termination for cause"
+  },
+  {
+   "id": "c(e)(3)(ii)",
+   "label": "(e)(3)(ii)",
+   "at": "41|(ii) Termination",
+   "parent": "c(e)(3)",
+   "heading": "Termination for convenience"
+  },
+  {
+   "id": "c(e)(3)(i)(A)",
+   "label": "(e)(3)(i)(A)",
+   "at": "30|(A)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(B)",
+   "label": "(e)(3)(i)(B)",
+   "at": "31|(B)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(C)",
+   "label": "(e)(3)(i)(C)",
+   "at": "32|(C)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(D)",
+   "label": "(e)(3)(i)(D)",
+   "at": "33|(D)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(E)",
+   "label": "(e)(3)(i)(E)",
+   "at": "34|(E)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(F)",
+   "label": "(e)(3)(i)(F)",
+   "at": "35|(F)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(G)",
+   "label": "(e)(3)(i)(G)",
+   "at": "36|(G)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(H)",
+   "label": "(e)(3)(i)(H)",
+   "at": "37|(H)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(I)",
+   "label": "(e)(3)(i)(I)",
+   "at": "38|(I)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(J)",
+   "label": "(e)(3)(i)(J)",
+   "at": "39|(J)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(e)(3)(i)(K)",
+   "label": "(e)(3)(i)(K)",
+   "at": "40|(K)",
+   "parent": "c(e)(3)(i)"
+  },
+  {
+   "id": "c(m)(1)",
+   "label": "(m)(1)",
+   "at": "54|(1) Will",
+   "parent": "c(m)"
+  },
+  {
+   "id": "c(m)(2)",
+   "label": "(m)(2)",
+   "at": "54|(2) will take",
+   "parent": "c(m)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Grantee",
+   "kind": "company",
+   "at": "3|Grantee",
+   "role": "Grantee",
+   "aliases": [
+    "GRANTEE"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Farmers Home Administration",
+   "kind": "public_body",
+   "at": "5|Farmers Home Administration",
+   "role": "FmHA",
+   "aliases": [
+    "FmHA",
+    "FARMERS HOME ADMINISTRATION",
+    "United States of America",
+    "Government"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "State Director",
+   "kind": "person",
+   "at": "27|State Director",
+   "role": "State Director"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Grantee",
+   "meaning": "2#2|____________",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "5|FmHA",
+   "meaning": "5|the United States of America acting through the Farmers Home Administration, Department of Agriculture",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "6|Grant Funds",
+   "meaning": "6|financial assistance in the amount of $________"
+  },
+  {
+   "id": "d4",
+   "term": "9|Date of Completion",
+   "meaning": "9|the date when all work >> Federal assistance ends"
+  },
+  {
+   "id": "d5",
+   "term": "10|Disallowed costs",
+   "meaning": "10|those charges to a grant >> cannot be authorized"
+  },
+  {
+   "id": "d6",
+   "term": "11|Grant Closeout",
+   "meaning": "11|the process by which >> decision to terminate the grant"
+  },
+  {
+   "id": "d7",
+   "term": "12|Termination of a grant",
+   "meaning": "12|the cancellation of Federal assistance >> prior to the date of completion"
+  },
+  {
+   "id": "d8",
+   "term": "61#2|household",
+   "meaning": "61|all persons sharing the same dwelling, whether related or not"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "19|If Grantee is a private nonprofit corporation"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "20|If Grantee is a public body"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "20|if none are customary"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "27|When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "29|if the State Director determines that Grantee has failed to correct previous deficiencies and is unlikely to correct such items if additional time is allowed"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "41|when both parties agree that the continuation of the project would not produce beneficial results commensurate with the further expenditure of funds"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "43|To terminate a grant for cause"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "44|provided, in its opinion, the extension is justified >> during the period of the extension"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "46|As requested"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "47|if it deems necessary"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "47|if applicable"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "50|provided that such publications acknowledge >> under Public Law 103-354."
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "56|In the event Grantee signs a contract which would be covered by any Executive Order, law, or regulation prohibiting discrimination"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "60|To the extent permissible by State or local law, rules, or regulations"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "61|if that person or a member of that person's immediate household is employed in an administrative capacity by the organization"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "61|unless waived by the State Director"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "2|____________________, 19____"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "unit": "year",
+   "role": "term",
+   "at": "14|________ years"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "24|90 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "29|90 days"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "deadline",
+   "at": "46|1/15"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": "46|4/15"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "deadline",
+   "at": "46|7/15"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "deadline",
+   "at": "46|10/15"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "48|three years"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "63|3 years"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "18|in advance"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "at": "22|Promptly after the date of completion or a decision to terminate a grant",
+   "anchor": "22|date of completion or a decision to terminate a grant"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "23|immediately"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "24|within 90 days after the date of completion of the grant",
+   "times": [
+    "t3"
+   ],
+   "anchor": "24|date of completion of the grant"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "at": "26|After the grant closeout",
+   "anchor": "26|grant closeout"
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "at": "29|90 days after a Grantee has been classified as “high risk”",
+   "times": [
+    "t4"
+   ],
+   "anchor": "29|Grantee has been classified as “high risk”"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "43|promptly"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": "45|after the grant termination or completion date",
+   "anchor": "45|grant termination or completion date"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "at": "46|on 1/15 , 4/15 , 7/15 and 10/15 of each year",
+   "times": [
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "at": "46|at the end of the grant period",
+   "anchor": "46|end of the grant period"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "48|for three years after the termination or completion of this grant",
+   "times": [
+    "t9"
+   ],
+   "anchor": "48|termination or completion of this grant"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": "63|for 3 years",
+   "times": [
+    "t10"
+   ]
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "6|$________",
+   "role": "grant",
+   "currency": "USD"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "at": "19|the rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses",
+   "role": "travel rate cap"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "at": "20|those that are allowable under the customary practice in the government of which Grantee is a part",
+   "role": "travel rate cap"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "at": "20|the FmHA or its successor agency under Public Law 103-354 rates",
+   "role": "travel rate cap"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "at": "23|any uncommitted balance of grant funds",
+   "role": "refund"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "at": "26|any disallowed costs",
+   "role": "recovery"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7|will",
+   "action": "7|provide such a program in accordance with the terms of this Agreement and FmHA or its successor agency under Public Law 103-354 regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|carry out the self-help housing activity described in the application docket which is attached to and made a part of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|be bound by the conditions set forth in the docket >> set forth in this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|use grant funds only for the purposes and activities specified >> including the approved budget",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "18|be approved in writing by FmHA or its successor agency under Public Law 103-354",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "about uses not in the approved budget"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "19|will not",
+   "action": "19|exceed the rates paid FmHA or its successor agency under Public Law 103-354 employees for similar expenses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "20#1|will",
+   "action": "20|be those that are allowable under the customary practice in the government of which Grantee is a part",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "20#2|will",
+   "action": "20|be the maximum allowed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|are to be",
+   "action": "22|taken to allow the orderly discontinuation of Grantee activity",
+   "deadlines": [
+    "l2"
+   ],
+   "note": "the text does not say who takes the closeout actions"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|refund to FmHA or its successor agency under Public Law 103-354 any uncommitted balance of grant funds",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "24#1|will",
+   "action": "24|furnish to FmHA or its successor agency under Public Law 103-354 >> Form SF-269A",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "24#2|will",
+   "action": "24|also be completed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "all other reports required as a condition of the grant"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|account for any property acquired >> under Public Law 103-354",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "26|retains the right",
+   "action": "26|to recover any disallowed costs which may be discovered as a result of any audit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "27|may",
+   "action": "27|determine Grantee as “high risk”",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|be supervised to the extent necessary >> overcome the deficiencies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "29#1|may",
+   "action": "29|be terminated in whole, or in part",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "41|may",
+   "action": "41|terminate the grant in whole, or in part",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|agree upon the termination conditions >> the portion to be terminated",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|notify Grantee in writing >> whole or partial termination",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|be advised of its appeal rights under 7 CFR part 1900, subpart B",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|be approved",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "45|may not",
+   "action": "45|be used to pay obligations incurred before the date of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "45|will not",
+   "action": "45|obligate grant funds",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|make quarterly reports, exhibit C of this subpart",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|a financial status report",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|permit on-site inspections of program progress by FmHA or its successor agency under Public Law 103-354 representatives",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|require progress reports more frequently",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "47|must",
+   "action": "47|comply with the audit requirements found in § 1944.422 of subpart I of 7 CFR part 1944",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "48#1|will",
+   "action": "48|maintain records and accounts >> proper accounting of all grant funds",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "48#2|will",
+   "action": "48|be made available to FmHA or its successor agency under Public Law 103-354 for auditing purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "48#2|will",
+   "action": "48|be retained by Grantee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "49|should",
+   "action": "49|comply with Subpart R of 2 CFR part 200 as adopted by USDA through 2 CFR part 400",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "50|may",
+   "action": "50|be published by Grantee without prior review by FmHA or its successor agency under Public Law 103-354",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "53|comply with all civil rights laws >> implementing these laws",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "54|Will not",
+   "action": "54|discriminate against any employee >> physical handicap",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "54|will",
+   "action": "54|take affirmative action >> mental or physical handicap",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "56|shall",
+   "action": "56|include in the contract the “Equal Employment Clause” as specified by FmHA or its successor agency under Public Law 103-354",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "58|may",
+   "action": "58|be exercised by it in its sole discretion >> financial interest",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "59#1|will",
+   "action": "59|maintain a code or standards of conduct >> officers, employees, or agents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": "59|will neither",
+   "action": "59|solicit nor accept gratuities >> doing business with the grantee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "duty of the Grantee's officers, employees and agents"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "60|will",
+   "action": "60|provide for penalties >> violations of such standards",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": "61|shall not",
+   "action": "61|hire or permit to be hired any person in a staff position or as a participant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": "62|shall not",
+   "action": "62|directly pr indirectly participate, for financial gain, in any transactions involving the organization or the participating families",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "duty of the Grantee's board members and employees"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "63|will",
+   "action": "63|retain all financial records >> pertinent to this agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c(e)",
+    "c(f)"
+   ],
+   "at": "14|paragraphs (e) and (f)"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "15|application docket"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "16#1|docket"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "17|application docket"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "44|application docket"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "46|exhibit C of this subpart",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c(p)"
+   ],
+   "at": "61|this section"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": "27|Grantee has failed to comply with the terms of this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n17",
+   "at": "29|Grantee has failed to correct previous deficiencies"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n17",
+   "duty": "n4",
+   "at": "33|Failure of Grantee to only use grant funds for authorized purposes"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "norm": "n17",
+   "duty": "n25",
+   "at": "34|Failure of Grantee to submit adequate and timely reports of its operation"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "norm": "n17",
+   "duty": "n36",
+   "at": "37|Violation of any nondiscrimination or equal opportunity requirement"
+  }
+ ],
+ "end": "64|By"
+}

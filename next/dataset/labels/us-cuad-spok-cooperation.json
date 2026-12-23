@@ -1,0 +1,3605 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-spok-cooperation",
+ "language": "en",
+ "title": "SPOKHOLDINGS,INC 06 19 2020-EX-10.1-COOPERATION AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "shareholder cooperation",
+ "split": "dev",
+ "group": "cuad-spokholdingsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "b282d30e92efe971ee29b2310a5f4a3f398faaf54b91ab5dd53981c94521d2ab",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Board Nominations; Certain Information",
+   "at": {
+    "start": 1377,
+    "end": 3613,
+    "quote": "1. Board Nominations; Certain Information.\n\n(a) Brett Shockley (the \"New Director\") has provided the Company with responses to a Director and Officer Questionnaire customarily used for NASDAQ-listed companies and certain biographical information in compliance with Item 401 of Regulation S-K as promulgated by the Securities and Exchange Commission (the \"SEC\") (collectively, the \"Information\"), has executed all documents required to be executed by directors of the Company, and has cooperated with a background check. (b) Based on the Information, the Nominating and Governance Committee (the \"Nominating Committee\") of the Board of Directors (the \"Board\") of the Company and the Board have determined that the New Director may serve as an \"independent\" director of the Company in accordance with the rules and listing standards of the NASDAQ National Market and applicable rules and regulations of the Securities Exchange Commission (the \"SEC\"). (c) Concurrently with the execution of this Agreement, the Board shall increase the size of the Board by one and appoint the New Director to the Board to fill the resulting vacancy. Concurrently with the execution of this Agreement, the Board shall also appoint the New Director to the Nominating Committee. (d) Concurrently with the execution of this Agreement, the White Hat Parties shall send a letter to the Corporate Secretary and Treasurer of the Company irrevocably withdrawing (i) the nomination letter they previously sent to the Company on May 26, 2020, and, accordingly, (ii) their nomination (the \"Nominations\") of three directors for election to the Board at the Company's 2020 Annual Meeting of Stockholders (including any adjournments or postponements thereof, the \"2020 Annual Meeting\"). (e) The Nominating Committee and the Board shall take all necessary action to nominate Brett Shockley for election to the Board at the 2020 Annual Meeting, and to recommend his election and to support and solicit proxies in the same manner as the other candidates nominated by the Board in the Company's proxy statements for the 2020 Annual Meeting. (f) Nothing in this Agreement shall be deemed to abridge or limit the fiduciary duties of any member of the Board under Delaware law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1a",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": {
+    "start": 1421,
+    "end": 1896,
+    "quote": "(a) Brett Shockley (the \"New Director\") has provided the Company with responses to a Director and Officer Questionnaire customarily used for NASDAQ-listed companies and certain biographical information in compliance with Item 401 of Regulation S-K as promulgated by the Securities and Exchange Commission (the \"SEC\") (collectively, the \"Information\"), has executed all documents required to be executed by directors of the Company, and has cooperated with a background check."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1b",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": {
+    "start": 1897,
+    "end": 2325,
+    "quote": "(b) Based on the Information, the Nominating and Governance Committee (the \"Nominating Committee\") of the Board of Directors (the \"Board\") of the Company and the Board have determined that the New Director may serve as an \"independent\" director of the Company in accordance with the rules and listing standards of the NASDAQ National Market and applicable rules and regulations of the Securities Exchange Commission (the \"SEC\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1c",
+   "label": "1(c)",
+   "parent": "c1",
+   "at": {
+    "start": 2326,
+    "end": 2633,
+    "quote": "(c) Concurrently with the execution of this Agreement, the Board shall increase the size of the Board by one and appoint the New Director to the Board to fill the resulting vacancy. Concurrently with the execution of this Agreement, the Board shall also appoint the New Director to the Nominating Committee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1d",
+   "label": "1(d)",
+   "parent": "c1",
+   "at": {
+    "start": 2634,
+    "end": 3129,
+    "quote": "(d) Concurrently with the execution of this Agreement, the White Hat Parties shall send a letter to the Corporate Secretary and Treasurer of the Company irrevocably withdrawing (i) the nomination letter they previously sent to the Company on May 26, 2020, and, accordingly, (ii) their nomination (the \"Nominations\") of three directors for election to the Board at the Company's 2020 Annual Meeting of Stockholders (including any adjournments or postponements thereof, the \"2020 Annual Meeting\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1di",
+   "label": "1(d)(i)",
+   "parent": "c1d",
+   "at": {
+    "start": 2811,
+    "end": 2907,
+    "quote": "(i) the nomination letter they previously sent to the Company on May 26, 2020, and, accordingly,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1dii",
+   "label": "1(d)(ii)",
+   "parent": "c1d",
+   "at": {
+    "start": 2908,
+    "end": 3129,
+    "quote": "(ii) their nomination (the \"Nominations\") of three directors for election to the Board at the Company's 2020 Annual Meeting of Stockholders (including any adjournments or postponements thereof, the \"2020 Annual Meeting\")."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1e",
+   "label": "1(e)",
+   "parent": "c1",
+   "at": {
+    "start": 3130,
+    "end": 3479,
+    "quote": "(e) The Nominating Committee and the Board shall take all necessary action to nominate Brett Shockley for election to the Board at the 2020 Annual Meeting, and to recommend his election and to support and solicit proxies in the same manner as the other candidates nominated by the Board in the Company's proxy statements for the 2020 Annual Meeting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1f",
+   "label": "1(f)",
+   "parent": "c1",
+   "at": {
+    "start": 3480,
+    "end": 3613,
+    "quote": "(f) Nothing in this Agreement shall be deemed to abridge or limit the fiduciary duties of any member of the Board under Delaware law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Representations of the White Hat Parties",
+   "at": {
+    "start": 3614,
+    "end": 5126,
+    "quote": "2. Representations of the White Hat Parties. The White Hat Parties represent and warrant to the Company as of the date hereof as follows: (a) The White Hat Parties are the beneficial owners of 319,708 shares of Common Stock, such shares of Common Stock constitute all of the Common Stock beneficially owned by the White Hat Parties and the White Hat Parties have no agreements, understandings or undertakings with any third party to share or delegate disposition or voting control over such shares of Common Stock, or to transfer, hypothecate or lend such shares Common Stock. (b) Each of the White Hat Parties has the power and authority to execute and deliver this Agreement. This Agreement (i) has been duly and validly authorized by each of the White Hat Parties, and constitutes a legal, valid and binding obligation of each of the White Hat Parties, enforceable against each of the White Hat Parties in accordance with its terms except as may be limited by bankruptcy, insolvency or similar laws affecting creditors' rights and general equitable principles, (ii) does not require the approval of any investor in or member of the White Hat Parties and (iii) does not violate any law, order of any court or any governmental agency or regulation or the charter or any organizational document\n\n\n\n\n\nExhibit 10.1\n\nof the White Hat Parties, or conflict with, result in a breach of or constitute a default under any agreement or instrument by which the White Hat Parties or any of their respective assets is bound."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 3752,
+    "end": 4190,
+    "quote": "(a) The White Hat Parties are the beneficial owners of 319,708 shares of Common Stock, such shares of Common Stock constitute all of the Common Stock beneficially owned by the White Hat Parties and the White Hat Parties have no agreements, understandings or undertakings with any third party to share or delegate disposition or voting control over such shares of Common Stock, or to transfer, hypothecate or lend such shares Common Stock."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 4191,
+    "end": 5126,
+    "quote": "(b) Each of the White Hat Parties has the power and authority to execute and deliver this Agreement. This Agreement (i) has been duly and validly authorized by each of the White Hat Parties, and constitutes a legal, valid and binding obligation of each of the White Hat Parties, enforceable against each of the White Hat Parties in accordance with its terms except as may be limited by bankruptcy, insolvency or similar laws affecting creditors' rights and general equitable principles, (ii) does not require the approval of any investor in or member of the White Hat Parties and (iii) does not violate any law, order of any court or any governmental agency or regulation or the charter or any organizational document\n\n\n\n\n\nExhibit 10.1\n\nof the White Hat Parties, or conflict with, result in a breach of or constitute a default under any agreement or instrument by which the White Hat Parties or any of their respective assets is bound."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2bi",
+   "label": "2(b)(i)",
+   "parent": "c2b",
+   "at": {
+    "start": 4307,
+    "end": 4677,
+    "quote": "(i) has been duly and validly authorized by each of the White Hat Parties, and constitutes a legal, valid and binding obligation of each of the White Hat Parties, enforceable against each of the White Hat Parties in accordance with its terms except as may be limited by bankruptcy, insolvency or similar laws affecting creditors' rights and general equitable principles,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2bii",
+   "label": "2(b)(ii)",
+   "parent": "c2b",
+   "at": {
+    "start": 4678,
+    "end": 4770,
+    "quote": "(ii) does not require the approval of any investor in or member of the White Hat Parties and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2biii",
+   "label": "2(b)(iii)",
+   "parent": "c2b",
+   "at": {
+    "start": 4771,
+    "end": 5126,
+    "quote": "(iii) does not violate any law, order of any court or any governmental agency or regulation or the charter or any organizational document\n\n\n\n\n\nExhibit 10.1\n\nof the White Hat Parties, or conflict with, result in a breach of or constitute a default under any agreement or instrument by which the White Hat Parties or any of their respective assets is bound."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Representations of the Company",
+   "at": {
+    "start": 5127,
+    "end": 5988,
+    "quote": "3. Representations of the Company. The Company represents and warrants to the White Hat Parties as of the date hereof that it has the corporate power and authority to execute and deliver this Agreement. This Agreement (i) has been duly and validly authorized by the Company and constitutes a legal, valid and binding obligations of the Company, enforceable against the Company in accordance with its terms except as may be limited by bankruptcy, insolvency or similar laws affecting creditors' rights and general equitable principles and (ii) does not violate any law, order of any court or any agency or regulation or the Company's Certificate of Incorporation or the Bylaws, or conflict with, result in a breach of or constitute a default under any agreement or instrument by which the Company or any of its assets or the assets of its subsidiaries are bound."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": {
+    "start": 5345,
+    "end": 5664,
+    "quote": "(i) has been duly and validly authorized by the Company and constitutes a legal, valid and binding obligations of the Company, enforceable against the Company in accordance with its terms except as may be limited by bankruptcy, insolvency or similar laws affecting creditors' rights and general equitable principles and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3ii",
+   "label": "3(ii)",
+   "parent": "c3",
+   "at": {
+    "start": 5665,
+    "end": 5988,
+    "quote": "(ii) does not violate any law, order of any court or any agency or regulation or the Company's Certificate of Incorporation or the Bylaws, or conflict with, result in a breach of or constitute a default under any agreement or instrument by which the Company or any of its assets or the assets of its subsidiaries are bound."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Voting Commitments",
+   "at": {
+    "start": 5989,
+    "end": 7974,
+    "quote": "4. Voting Commitments. The White Hat Parties shall appear in person or by proxy for quorum purposes at the 2020 Annual Meeting, including any adjournment or postponement thereof, to vote all of the shares of Common Stock beneficially owned by the White Hat Parties on the record date (if the 2020 Annual Meeting is within thirty (30) days of the anniversary of the Company's 2019 Annual Meeting of Stockholders, such number of shares shall be no less than 90% of the Current Position) for such meeting (i) in favor of all persons nominated by the Board to serve as directors of the Company and against any stockholder nominated candidate not endorsed by the Board, (ii) against the stockholder proposal made pursuant to Rule 14a-8 under the Exchange Act as disclosed to the White Hat Parties prior to the execution of this Agreement, (iii) to ratify the appointment of the Company's independent registered public accounting firm, and (iv) in accordance with the Board's recommendation with respect to the Company's \"say-on-pay\" proposal and new equity compensation plan (collectively, the \"2020 Proposals\"), provided, that with respect to the proposals described in clauses (ii) through (iv) of this Section 4, the White Hat Parties may vote in accordance with the recommendation of Institutional Shareholders Services to the extent such recommendation differs from the voting commitments set forth herein and provided that the White Hat Parties do not publicly disclose their vote on such proposals if it differs from the Board's recommendation; and provided, further, that White Hat Parties shall have the right to vote the shares of Common Stock beneficially owned by the White Hat Parties in their sole discretion with respect to all other proposals brought before the 2020 Annual Meeting. The White Hat Parties shall provide written evidence of the votes made in accordance with the foregoing sentence to the Company no later than ten business days before the 2020 Annual Meeting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4i",
+   "label": "4(i)",
+   "parent": "c4",
+   "at": {
+    "start": 6491,
+    "end": 6653,
+    "quote": "(i) in favor of all persons nominated by the Board to serve as directors of the Company and against any stockholder nominated candidate not endorsed by the Board,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4ii",
+   "label": "4(ii)",
+   "parent": "c4",
+   "at": {
+    "start": 6654,
+    "end": 6822,
+    "quote": "(ii) against the stockholder proposal made pursuant to Rule 14a-8 under the Exchange Act as disclosed to the White Hat Parties prior to the execution of this Agreement,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4iii",
+   "label": "4(iii)",
+   "parent": "c4",
+   "at": {
+    "start": 6823,
+    "end": 6922,
+    "quote": "(iii) to ratify the appointment of the Company's independent registered public accounting firm, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4iv",
+   "label": "4(iv)",
+   "parent": "c4",
+   "at": {
+    "start": 6923,
+    "end": 7974,
+    "quote": "(iv) in accordance with the Board's recommendation with respect to the Company's \"say-on-pay\" proposal and new equity compensation plan (collectively, the \"2020 Proposals\"), provided, that with respect to the proposals described in clauses (ii) through (iv) of this Section 4, the White Hat Parties may vote in accordance with the recommendation of Institutional Shareholders Services to the extent such recommendation differs from the voting commitments set forth herein and provided that the White Hat Parties do not publicly disclose their vote on such proposals if it differs from the Board's recommendation; and provided, further, that White Hat Parties shall have the right to vote the shares of Common Stock beneficially owned by the White Hat Parties in their sole discretion with respect to all other proposals brought before the 2020 Annual Meeting. The White Hat Parties shall provide written evidence of the votes made in accordance with the foregoing sentence to the Company no later than ten business days before the 2020 Annual Meeting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Support Period Covenants",
+   "at": {
+    "start": 7975,
+    "end": 8743,
+    "quote": "5. Support Period Covenants. Except as otherwise contemplated in this Agreement, at all times during the period commencing on the date hereof and ending on the date that is thirty (30) days prior to expiration of the advance notice period for the submission by stockholders of director nominations for consideration at the 2021 Annual Meeting as set forth in the Bylaws, the White Hat Parties shall not, and shall cause the White Hat Representatives not to, directly or indirectly, in any manner, alone or in concert with others: (a) attempt to call a special meeting of stockholders of the Company; or (b) make a request for any stockholder list or other Company books and records, whether pursuant to Section 220 of the Delaware General Corporation Law or otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 8505,
+    "end": 8577,
+    "quote": "(a) attempt to call a special meeting of stockholders of the Company; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 8578,
+    "end": 8743,
+    "quote": "(b) make a request for any stockholder list or other Company books and records, whether pursuant to Section 220 of the Delaware General Corporation Law or otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Press Release",
+   "at": {
+    "start": 8744,
+    "end": 9397,
+    "quote": "6. Press Release. The Parties agree that the Company shall issue a press release and file a Current Report on Form 8-K in substantially the forms agreed to between the Parties promptly following the execution and delivery of this Agreement by the Parties and shall not make any other public disclosure relating to this Agreement or the transactions contemplated herein without the prior review and good faith consideration of any comments made by the White Hat Parties. The White Hat Parties agree that they shall not issue a press release regarding the subject matter of this Agreement for a period of three (3) months after the date of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 9398,
+    "end": 16974,
+    "quote": "7. Miscellaneous. (a) Specific Enforcement; Special Remedy. Each of the Parties agrees that the other Party would be irreparably injured in the event that any provision of the Agreement is breached or not performed. Accordingly, it is agreed that each Party shall be entitled to temporary and permanent injunctive relief with respect to each and any breach or purported repudiation of this Agreement by the other and to specifically enforce strict adherence to this Agreement and the terms and provisions hereof against the other in any action instituted in a court of competent jurisdiction, in addition to any other remedy which such aggrieved Party may be entitled to obtain. Moreover, in the event of the breach of any of the provisions of this Agreement, timeliness in obtaining relief is of the essence. (b) Amendments; Waiver. Neither this Agreement nor any term hereof may be changed, waived, discharged or terminated orally or in writing without a writing signed by the Parties. No delay on the part of either Party in exercising any right, power or privilege hereunder shall operate as a waiver thereof, nor shall any waiver on the part of either Party of any right, power or privilege hereunder operate as a waiver of any other right, power or privilege hereunder, nor shall any single or partial exercise of any right, power or privilege hereunder, preclude any other or further exercise thereof or the exercise of any other right, power or privilege hereunder. (c) Successors and Assigns. This Agreement shall inure to the benefit of and be binding upon the successors and assigns of each of the parties. This Agreement may not be assigned without the prior written consent of the other Party hereto. (d) No Third Party Beneficiaries. Nothing expressed or mentioned in this Agreement is intended or shall be construed to give any person or entity, other than the Parties and their respective successors and assigns, any legal or equitable right, remedy or claim under or in respect of this Agreement and any conditions and provisions hereof being intended to be and being for the\n\n\n\n\n\nExhibit 10.1\n\nsole and exclusive benefit of the parties hereto and their respective successors and assigns, and for the benefit of no other person or entity. (e) Counterparts. This Agreement may be executed in any number of counterparts and by the Parties in separate counterparts, each of which when so executed shall be deemed to be an original and all of which taken together shall constitute one and the same agreement. (f) Headings. The headings in this Agreement are for convenience of reference only and shall not limit or otherwise affect the meaning hereof. (g) Governing Law; Choice of Venue. (i) This Agreement shall be governed by and construed in accordance with the internal laws of the State of Delaware applicable to agreements made and to be performed within that state. (ii) Each Party (A) consents to submit itself to the personal jurisdiction of the Court of Chancery or other federal or state courts of the State of Delaware in the event any dispute arises out of this Agreement or the transactions contemplated by this Agreement, (B) agrees that it shall not attempt to deny or defeat such personal jurisdiction by motion or other request for leave from any such court, (C) agrees that it shall not bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court other than the Court of Chancery or other federal or state courts of the State of Delaware, and each Party irrevocably waives the right to trial by jury and (D) each Party irrevocably consents to service of process by a reputable overnight mail delivery service, signature requested, to the address of such Party's principal place of business or as otherwise provided by applicable law. (h) Reimbursement. The Company shall reimburse the White Hat Parties for their out-of-pocket expenses, including the fees and expenses of counsel, incurred in connection with their engagement with the Company, the Nominations and the negotiation of, and all matters arising under this Agreement; provided, however, that such reimbursement shall not exceed $55,000. (i) Severability. If at any time subsequent to the date hereof, any provision of this Agreement shall be held by any court of competent jurisdiction to be illegal, void or unenforceable, such provision shall be of no force and effect, but the illegality or unenforceability of such provision shall have no effect upon the legality or enforceability of any other provision in this Agreement. (j) Interpretation and Construction. Each of the Parties acknowledges that it has been represented by counsel of its choice throughout all negotiations that have preceded the execution of this Agreement, and that it has executed the same with the advice of said independent counsel. Each Party and its counsel cooperated and participated in the drafting and preparation of this Agreement and the documents referred to herein, and any and all drafts relating thereto exchanged among the parties shall be deemed the work product of all of the parties and may not be construed against any Party by reason of its drafting or preparation. Accordingly, any rule of law or any legal decision that would require interpretation of any ambiguities in this Agreement against any Party that drafted or prepared it is of no application and is hereby expressly waived by each Party, and any controversy over interpretations of this Agreement shall be decided without regards to events of drafting or preparation. (k) Entire Agreement. This Agreement contains the entire understanding of the Parties with respect to the subject matter hereof. (l) Notices. Any notices, consents, determinations, waivers or other communications required or permitted to be given under the terms of this Agreement must be in writing and will be deemed to have been delivered: (i) upon receipt, when delivered personally; (ii) upon receipt, when sent by e-mail to the e-mail address for a Party set forth below; and (iii) one (1) business day after deposit with a nationally recognized overnight delivery service, in each case properly addressed to the Party to receive the same. The addresses for such communications shall be:\n\n\n\n\n\nExhibit 10.1\n\nIf to the Company or the Board:\n\nSpôk Holdings, Inc. 6850 Versar Center, Suite 420 Springfield, Virginia 22151-4148 Attention: Vince Kelly Email: XXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nLatham & Watkins LLP 555 Eleventh Street, NW Suite 1000 Washington, D.C. 20004 Attention: William O'Neill and Christopher Drewry E-mail: William.O'XXXXXXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXXXX\n\nIf to the White Hat Parties:\n\nWhite Hat Capital Partners LP 150 East 52nd Street 21st Floor New York, NY 10022 Attention: David Chanley and Mark Quinlan Email: XXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nOlshan Frome Wolosky LLP 1325 Avenue of the Americas New York, NY 10019 Attention: Elizabeth Gonzalez-Sussman E-mail: XXXXXXXXXXXXXXXXXXXXXXX\n\n(m) Termination. Unless earlier terminated as provided in this Agreement, upon the expiration of the Support Period in accordance with Section 4, this Agreement shall immediately and automatically terminate in its entirety and no Party shall have any further rights or obligations under this Agreement; provided, however, no Party shall be released from any breach of this Agreement that occurred prior to the termination of this Agreement.\n\n\n\n\n\nExhibit 10.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "heading": "Specific Enforcement; Special Remedy",
+   "parent": "c7",
+   "at": {
+    "start": 9416,
+    "end": 10207,
+    "quote": "(a) Specific Enforcement; Special Remedy. Each of the Parties agrees that the other Party would be irreparably injured in the event that any provision of the Agreement is breached or not performed. Accordingly, it is agreed that each Party shall be entitled to temporary and permanent injunctive relief with respect to each and any breach or purported repudiation of this Agreement by the other and to specifically enforce strict adherence to this Agreement and the terms and provisions hereof against the other in any action instituted in a court of competent jurisdiction, in addition to any other remedy which such aggrieved Party may be entitled to obtain. Moreover, in the event of the breach of any of the provisions of this Agreement, timeliness in obtaining relief is of the essence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "heading": "Amendments; Waiver",
+   "parent": "c7",
+   "at": {
+    "start": 10208,
+    "end": 10871,
+    "quote": "(b) Amendments; Waiver. Neither this Agreement nor any term hereof may be changed, waived, discharged or terminated orally or in writing without a writing signed by the Parties. No delay on the part of either Party in exercising any right, power or privilege hereunder shall operate as a waiver thereof, nor shall any waiver on the part of either Party of any right, power or privilege hereunder operate as a waiver of any other right, power or privilege hereunder, nor shall any single or partial exercise of any right, power or privilege hereunder, preclude any other or further exercise thereof or the exercise of any other right, power or privilege hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "heading": "Successors and Assigns",
+   "parent": "c7",
+   "at": {
+    "start": 10872,
+    "end": 11111,
+    "quote": "(c) Successors and Assigns. This Agreement shall inure to the benefit of and be binding upon the successors and assigns of each of the parties. This Agreement may not be assigned without the prior written consent of the other Party hereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "heading": "No Third Party Beneficiaries",
+   "parent": "c7",
+   "at": {
+    "start": 11112,
+    "end": 11653,
+    "quote": "(d) No Third Party Beneficiaries. Nothing expressed or mentioned in this Agreement is intended or shall be construed to give any person or entity, other than the Parties and their respective successors and assigns, any legal or equitable right, remedy or claim under or in respect of this Agreement and any conditions and provisions hereof being intended to be and being for the\n\n\n\n\n\nExhibit 10.1\n\nsole and exclusive benefit of the parties hereto and their respective successors and assigns, and for the benefit of no other person or entity."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e",
+   "label": "7(e)",
+   "heading": "Counterparts",
+   "parent": "c7",
+   "at": {
+    "start": 11654,
+    "end": 11919,
+    "quote": "(e) Counterparts. This Agreement may be executed in any number of counterparts and by the Parties in separate counterparts, each of which when so executed shall be deemed to be an original and all of which taken together shall constitute one and the same agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7f",
+   "label": "7(f)",
+   "heading": "Headings",
+   "parent": "c7",
+   "at": {
+    "start": 11920,
+    "end": 12062,
+    "quote": "(f) Headings. The headings in this Agreement are for convenience of reference only and shall not limit or otherwise affect the meaning hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7g",
+   "label": "7(g)",
+   "heading": "Governing Law; Choice of Venue",
+   "parent": "c7",
+   "at": {
+    "start": 12063,
+    "end": 13211,
+    "quote": "(g) Governing Law; Choice of Venue. (i) This Agreement shall be governed by and construed in accordance with the internal laws of the State of Delaware applicable to agreements made and to be performed within that state. (ii) Each Party (A) consents to submit itself to the personal jurisdiction of the Court of Chancery or other federal or state courts of the State of Delaware in the event any dispute arises out of this Agreement or the transactions contemplated by this Agreement, (B) agrees that it shall not attempt to deny or defeat such personal jurisdiction by motion or other request for leave from any such court, (C) agrees that it shall not bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court other than the Court of Chancery or other federal or state courts of the State of Delaware, and each Party irrevocably waives the right to trial by jury and (D) each Party irrevocably consents to service of process by a reputable overnight mail delivery service, signature requested, to the address of such Party's principal place of business or as otherwise provided by applicable law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7gi",
+   "label": "7(g)(i)",
+   "parent": "c7g",
+   "at": {
+    "start": 12099,
+    "end": 12283,
+    "quote": "(i) This Agreement shall be governed by and construed in accordance with the internal laws of the State of Delaware applicable to agreements made and to be performed within that state."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7gii",
+   "label": "7(g)(ii)",
+   "parent": "c7g",
+   "at": {
+    "start": 12284,
+    "end": 13211,
+    "quote": "(ii) Each Party (A) consents to submit itself to the personal jurisdiction of the Court of Chancery or other federal or state courts of the State of Delaware in the event any dispute arises out of this Agreement or the transactions contemplated by this Agreement, (B) agrees that it shall not attempt to deny or defeat such personal jurisdiction by motion or other request for leave from any such court, (C) agrees that it shall not bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court other than the Court of Chancery or other federal or state courts of the State of Delaware, and each Party irrevocably waives the right to trial by jury and (D) each Party irrevocably consents to service of process by a reputable overnight mail delivery service, signature requested, to the address of such Party's principal place of business or as otherwise provided by applicable law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7giiA",
+   "label": "7(g)(ii)(A)",
+   "parent": "c7gii",
+   "at": {
+    "start": 12300,
+    "end": 12547,
+    "quote": "(A) consents to submit itself to the personal jurisdiction of the Court of Chancery or other federal or state courts of the State of Delaware in the event any dispute arises out of this Agreement or the transactions contemplated by this Agreement,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7giiB",
+   "label": "7(g)(ii)(B)",
+   "parent": "c7gii",
+   "at": {
+    "start": 12548,
+    "end": 12687,
+    "quote": "(B) agrees that it shall not attempt to deny or defeat such personal jurisdiction by motion or other request for leave from any such court,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7giiC",
+   "label": "7(g)(ii)(C)",
+   "parent": "c7gii",
+   "at": {
+    "start": 12688,
+    "end": 12981,
+    "quote": "(C) agrees that it shall not bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court other than the Court of Chancery or other federal or state courts of the State of Delaware, and each Party irrevocably waives the right to trial by jury and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7giiD",
+   "label": "7(g)(ii)(D)",
+   "parent": "c7gii",
+   "at": {
+    "start": 12982,
+    "end": 13211,
+    "quote": "(D) each Party irrevocably consents to service of process by a reputable overnight mail delivery service, signature requested, to the address of such Party's principal place of business or as otherwise provided by applicable law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7h",
+   "label": "7(h)",
+   "heading": "Reimbursement",
+   "parent": "c7",
+   "at": {
+    "start": 13212,
+    "end": 13576,
+    "quote": "(h) Reimbursement. The Company shall reimburse the White Hat Parties for their out-of-pocket expenses, including the fees and expenses of counsel, incurred in connection with their engagement with the Company, the Nominations and the negotiation of, and all matters arising under this Agreement; provided, however, that such reimbursement shall not exceed $55,000."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7i",
+   "label": "7(i)",
+   "heading": "Severability",
+   "parent": "c7",
+   "at": {
+    "start": 13577,
+    "end": 13967,
+    "quote": "(i) Severability. If at any time subsequent to the date hereof, any provision of this Agreement shall be held by any court of competent jurisdiction to be illegal, void or unenforceable, such provision shall be of no force and effect, but the illegality or unenforceability of such provision shall have no effect upon the legality or enforceability of any other provision in this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7j",
+   "label": "7(j)",
+   "heading": "Interpretation and Construction",
+   "parent": "c7",
+   "at": {
+    "start": 13968,
+    "end": 14966,
+    "quote": "(j) Interpretation and Construction. Each of the Parties acknowledges that it has been represented by counsel of its choice throughout all negotiations that have preceded the execution of this Agreement, and that it has executed the same with the advice of said independent counsel. Each Party and its counsel cooperated and participated in the drafting and preparation of this Agreement and the documents referred to herein, and any and all drafts relating thereto exchanged among the parties shall be deemed the work product of all of the parties and may not be construed against any Party by reason of its drafting or preparation. Accordingly, any rule of law or any legal decision that would require interpretation of any ambiguities in this Agreement against any Party that drafted or prepared it is of no application and is hereby expressly waived by each Party, and any controversy over interpretations of this Agreement shall be decided without regards to events of drafting or preparation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7k",
+   "label": "7(k)",
+   "heading": "Entire Agreement",
+   "parent": "c7",
+   "at": {
+    "start": 14967,
+    "end": 15095,
+    "quote": "(k) Entire Agreement. This Agreement contains the entire understanding of the Parties with respect to the subject matter hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7l",
+   "label": "7(l)",
+   "heading": "Notices",
+   "parent": "c7",
+   "at": {
+    "start": 15096,
+    "end": 16514,
+    "quote": "(l) Notices. Any notices, consents, determinations, waivers or other communications required or permitted to be given under the terms of this Agreement must be in writing and will be deemed to have been delivered: (i) upon receipt, when delivered personally; (ii) upon receipt, when sent by e-mail to the e-mail address for a Party set forth below; and (iii) one (1) business day after deposit with a nationally recognized overnight delivery service, in each case properly addressed to the Party to receive the same. The addresses for such communications shall be:\n\n\n\n\n\nExhibit 10.1\n\nIf to the Company or the Board:\n\nSpôk Holdings, Inc. 6850 Versar Center, Suite 420 Springfield, Virginia 22151-4148 Attention: Vince Kelly Email: XXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nLatham & Watkins LLP 555 Eleventh Street, NW Suite 1000 Washington, D.C. 20004 Attention: William O'Neill and Christopher Drewry E-mail: William.O'XXXXXXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXXXX\n\nIf to the White Hat Parties:\n\nWhite Hat Capital Partners LP 150 East 52nd Street 21st Floor New York, NY 10022 Attention: David Chanley and Mark Quinlan Email: XXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nOlshan Frome Wolosky LLP 1325 Avenue of the Americas New York, NY 10019 Attention: Elizabeth Gonzalez-Sussman E-mail: XXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7li",
+   "label": "7(l)(i)",
+   "parent": "c7l",
+   "at": {
+    "start": 15310,
+    "end": 15354,
+    "quote": "(i) upon receipt, when delivered personally;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7lii",
+   "label": "7(l)(ii)",
+   "parent": "c7l",
+   "at": {
+    "start": 15355,
+    "end": 15448,
+    "quote": "(ii) upon receipt, when sent by e-mail to the e-mail address for a Party set forth below; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7liii",
+   "label": "7(l)(iii)",
+   "parent": "c7l",
+   "at": {
+    "start": 15449,
+    "end": 16514,
+    "quote": "(iii) one (1) business day after deposit with a nationally recognized overnight delivery service, in each case properly addressed to the Party to receive the same. The addresses for such communications shall be:\n\n\n\n\n\nExhibit 10.1\n\nIf to the Company or the Board:\n\nSpôk Holdings, Inc. 6850 Versar Center, Suite 420 Springfield, Virginia 22151-4148 Attention: Vince Kelly Email: XXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nLatham & Watkins LLP 555 Eleventh Street, NW Suite 1000 Washington, D.C. 20004 Attention: William O'Neill and Christopher Drewry E-mail: William.O'XXXXXXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXXXX\n\nIf to the White Hat Parties:\n\nWhite Hat Capital Partners LP 150 East 52nd Street 21st Floor New York, NY 10022 Attention: David Chanley and Mark Quinlan Email: XXXXXXXXXXXXXXXXXXXXXXX and XXXXXXXXXXXXXXXXXXXXXXX\n\nwith a copy (which shall not constitute notice) to:\n\nOlshan Frome Wolosky LLP 1325 Avenue of the Americas New York, NY 10019 Attention: Elizabeth Gonzalez-Sussman E-mail: XXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7m",
+   "label": "7(m)",
+   "heading": "Termination",
+   "parent": "c7",
+   "at": {
+    "start": 16516,
+    "end": 16974,
+    "quote": "(m) Termination. Unless earlier terminated as provided in this Agreement, upon the expiration of the Support Period in accordance with Section 4, this Agreement shall immediately and automatically terminate in its entirety and no Party shall have any further rights or obligations under this Agreement; provided, however, no Party shall be released from any breach of this Agreement that occurred prior to the termination of this Agreement.\n\n\n\n\n\nExhibit 10.1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Spôk Holdings, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Spōk Holdings, Inc."
+   ],
+   "at": {
+    "start": 130,
+    "end": 149,
+    "quote": "Spôk Holdings, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 130,
+     "end": 149,
+     "quote": "Spôk Holdings, Inc."
+    },
+    {
+     "start": 180,
+     "end": 187,
+     "quote": "Company"
+    },
+    {
+     "start": 511,
+     "end": 518,
+     "quote": "Company"
+    },
+    {
+     "start": 834,
+     "end": 841,
+     "quote": "Company"
+    },
+    {
+     "start": 949,
+     "end": 956,
+     "quote": "Company"
+    },
+    {
+     "start": 1478,
+     "end": 1485,
+     "quote": "Company"
+    },
+    {
+     "start": 1844,
+     "end": 1851,
+     "quote": "Company"
+    },
+    {
+     "start": 2043,
+     "end": 2050,
+     "quote": "Company"
+    },
+    {
+     "start": 2149,
+     "end": 2156,
+     "quote": "Company"
+    },
+    {
+     "start": 2779,
+     "end": 2786,
+     "quote": "Company"
+    },
+    {
+     "start": 2865,
+     "end": 2872,
+     "quote": "Company"
+    },
+    {
+     "start": 3002,
+     "end": 3009,
+     "quote": "Company"
+    },
+    {
+     "start": 3424,
+     "end": 3431,
+     "quote": "Company"
+    },
+    {
+     "start": 3710,
+     "end": 3717,
+     "quote": "Company"
+    },
+    {
+     "start": 5153,
+     "end": 5160,
+     "quote": "Company"
+    },
+    {
+     "start": 5166,
+     "end": 5173,
+     "quote": "Company"
+    },
+    {
+     "start": 5393,
+     "end": 5400,
+     "quote": "Company"
+    },
+    {
+     "start": 5463,
+     "end": 5470,
+     "quote": "Company"
+    },
+    {
+     "start": 5496,
+     "end": 5503,
+     "quote": "Company"
+    },
+    {
+     "start": 5750,
+     "end": 5757,
+     "quote": "Company"
+    },
+    {
+     "start": 5915,
+     "end": 5922,
+     "quote": "Company"
+    },
+    {
+     "start": 6354,
+     "end": 6361,
+     "quote": "Company"
+    },
+    {
+     "start": 6571,
+     "end": 6578,
+     "quote": "Company"
+    },
+    {
+     "start": 6862,
+     "end": 6869,
+     "quote": "Company"
+    },
+    {
+     "start": 6994,
+     "end": 7001,
+     "quote": "Company"
+    },
+    {
+     "start": 7903,
+     "end": 7910,
+     "quote": "Company"
+    },
+    {
+     "start": 8566,
+     "end": 8573,
+     "quote": "Company"
+    },
+    {
+     "start": 8631,
+     "end": 8638,
+     "quote": "Company"
+    },
+    {
+     "start": 8789,
+     "end": 8796,
+     "quote": "Company"
+    },
+    {
+     "start": 13235,
+     "end": 13242,
+     "quote": "Company"
+    },
+    {
+     "start": 13413,
+     "end": 13420,
+     "quote": "Company"
+    },
+    {
+     "start": 15690,
+     "end": 15697,
+     "quote": "Company"
+    },
+    {
+     "start": 15713,
+     "end": 15732,
+     "quote": "Spôk Holdings, Inc."
+    },
+    {
+     "start": 17161,
+     "end": 17180,
+     "quote": "Spōk Holdings, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "White Hat Strategic Partners LP",
+   "kind": "company",
+   "at": {
+    "start": 195,
+    "end": 226,
+    "quote": "White Hat Strategic Partners LP"
+   },
+   "note": "One of the \"White Hat Parties\", a label shared by four parties, so it is a definition and not an alias.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 195,
+     "end": 226,
+     "quote": "White Hat Strategic Partners LP"
+    },
+    {
+     "start": 17293,
+     "end": 17324,
+     "quote": "White Hat Strategic Partners LP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "White Hat SP GP LLC",
+   "kind": "company",
+   "at": {
+    "start": 260,
+    "end": 279,
+    "quote": "White Hat SP GP LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 260,
+     "end": 279,
+     "quote": "White Hat SP GP LLC"
+    },
+    {
+     "start": 17330,
+     "end": 17349,
+     "quote": "White Hat SP GP LLC"
+    },
+    {
+     "start": 17436,
+     "end": 17455,
+     "quote": "White Hat SP GP LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "White Hat Capital Partners LP",
+   "kind": "company",
+   "at": {
+    "start": 319,
+    "end": 348,
+    "quote": "White Hat Capital Partners LP"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 319,
+     "end": 348,
+     "quote": "White Hat Capital Partners LP"
+    },
+    {
+     "start": 16137,
+     "end": 16166,
+     "quote": "White Hat Capital Partners LP"
+    },
+    {
+     "start": 17521,
+     "end": 17550,
+     "quote": "White Hat Capital Partners LP"
+    },
+    {
+     "start": 17617,
+     "end": 17646,
+     "quote": "White Hat Capital Partners LP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "White Hat Capital Partners GP LLC",
+   "kind": "company",
+   "at": {
+    "start": 386,
+    "end": 419,
+    "quote": "White Hat Capital Partners GP LLC"
+   },
+   "note": "The signature block prints White Hat Capital Partners LP twice; the second is probably this party.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 386,
+     "end": 419,
+     "quote": "White Hat Capital Partners GP LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "Nominating and Governance Committee",
+   "kind": "other",
+   "role": "Nominating Committee",
+   "aliases": [
+    "Nominating Committee"
+   ],
+   "at": {
+    "start": 1931,
+    "end": 1966,
+    "quote": "Nominating and Governance Committee"
+   },
+   "note": "A unit of the Company given duties by name.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1931,
+     "end": 1966,
+     "quote": "Nominating and Governance Committee"
+    },
+    {
+     "start": 1973,
+     "end": 1993,
+     "quote": "Nominating Committee"
+    },
+    {
+     "start": 2612,
+     "end": 2632,
+     "quote": "Nominating Committee"
+    },
+    {
+     "start": 3138,
+     "end": 3158,
+     "quote": "Nominating Committee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "Board of Directors",
+   "kind": "other",
+   "role": "Board",
+   "aliases": [
+    "Board"
+   ],
+   "at": {
+    "start": 2003,
+    "end": 2021,
+    "quote": "Board of Directors"
+   },
+   "note": "A unit of the Company given duties by name.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1380,
+     "end": 1385,
+     "quote": "Board"
+    },
+    {
+     "start": 2003,
+     "end": 2021,
+     "quote": "Board of Directors"
+    },
+    {
+     "start": 2028,
+     "end": 2033,
+     "quote": "Board"
+    },
+    {
+     "start": 2059,
+     "end": 2064,
+     "quote": "Board"
+    },
+    {
+     "start": 2385,
+     "end": 2390,
+     "quote": "Board"
+    },
+    {
+     "start": 2422,
+     "end": 2427,
+     "quote": "Board"
+    },
+    {
+     "start": 2471,
+     "end": 2476,
+     "quote": "Board"
+    },
+    {
+     "start": 2563,
+     "end": 2568,
+     "quote": "Board"
+    },
+    {
+     "start": 2989,
+     "end": 2994,
+     "quote": "Board"
+    },
+    {
+     "start": 3167,
+     "end": 3172,
+     "quote": "Board"
+    },
+    {
+     "start": 3252,
+     "end": 3257,
+     "quote": "Board"
+    },
+    {
+     "start": 3411,
+     "end": 3416,
+     "quote": "Board"
+    },
+    {
+     "start": 3588,
+     "end": 3593,
+     "quote": "Board"
+    },
+    {
+     "start": 6536,
+     "end": 6541,
+     "quote": "Board"
+    },
+    {
+     "start": 6647,
+     "end": 6652,
+     "quote": "Board"
+    },
+    {
+     "start": 6951,
+     "end": 6956,
+     "quote": "Board"
+    },
+    {
+     "start": 7512,
+     "end": 7517,
+     "quote": "Board"
+    },
+    {
+     "start": 15705,
+     "end": 15710,
+     "quote": "Board"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 66,
+    "end": 75,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 37,
+    "end": 63,
+    "quote": "This Cooperation Agreement"
+   },
+   "uses": [
+    {
+     "start": 54,
+     "end": 63,
+     "quote": "Agreement"
+    },
+    {
+     "start": 66,
+     "end": 75,
+     "quote": "Agreement"
+    },
+    {
+     "start": 564,
+     "end": 573,
+     "quote": "Agreement"
+    },
+    {
+     "start": 886,
+     "end": 895,
+     "quote": "Agreement"
+    },
+    {
+     "start": 934,
+     "end": 943,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1316,
+     "end": 1325,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2370,
+     "end": 2379,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2548,
+     "end": 2557,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2678,
+     "end": 2687,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3500,
+     "end": 3509,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4281,
+     "end": 4290,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4297,
+     "end": 4306,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5319,
+     "end": 5328,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5335,
+     "end": 5344,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6812,
+     "end": 6821,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8045,
+     "end": 8054,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8974,
+     "end": 8983,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9063,
+     "end": 9072,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9321,
+     "end": 9330,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9387,
+     "end": 9396,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9574,
+     "end": 9583,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9788,
+     "end": 9797,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9864,
+     "end": 9873,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10147,
+     "end": 10156,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10245,
+     "end": 10254,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10905,
+     "end": 10914,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11021,
+     "end": 11030,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11185,
+     "end": 11194,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11401,
+     "end": 11410,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11677,
+     "end": 11686,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11955,
+     "end": 11964,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12108,
+     "end": 12117,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12486,
+     "end": 12495,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12537,
+     "end": 12546,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12751,
+     "end": 12760,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12802,
+     "end": 12811,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13497,
+     "end": 13506,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13663,
+     "end": 13672,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13957,
+     "end": 13966,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14161,
+     "end": 14170,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14346,
+     "end": 14355,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14714,
+     "end": 14723,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14886,
+     "end": 14895,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14978,
+     "end": 14987,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14994,
+     "end": 15003,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15238,
+     "end": 15247,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16579,
+     "end": 16588,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16667,
+     "end": 16676,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16808,
+     "end": 16817,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16889,
+     "end": 16898,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16946,
+     "end": 16955,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17041,
+     "end": 17050,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 180,
+    "end": 187,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 130,
+    "end": 149,
+    "quote": "Spôk Holdings, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 180,
+     "end": 187,
+     "quote": "Company"
+    },
+    {
+     "start": 511,
+     "end": 518,
+     "quote": "Company"
+    },
+    {
+     "start": 834,
+     "end": 841,
+     "quote": "Company"
+    },
+    {
+     "start": 949,
+     "end": 956,
+     "quote": "Company"
+    },
+    {
+     "start": 1478,
+     "end": 1485,
+     "quote": "Company"
+    },
+    {
+     "start": 1844,
+     "end": 1851,
+     "quote": "Company"
+    },
+    {
+     "start": 2043,
+     "end": 2050,
+     "quote": "Company"
+    },
+    {
+     "start": 2149,
+     "end": 2156,
+     "quote": "Company"
+    },
+    {
+     "start": 2779,
+     "end": 2786,
+     "quote": "Company"
+    },
+    {
+     "start": 2865,
+     "end": 2872,
+     "quote": "Company"
+    },
+    {
+     "start": 3002,
+     "end": 3009,
+     "quote": "Company"
+    },
+    {
+     "start": 3424,
+     "end": 3431,
+     "quote": "Company"
+    },
+    {
+     "start": 3710,
+     "end": 3717,
+     "quote": "Company"
+    },
+    {
+     "start": 5153,
+     "end": 5160,
+     "quote": "Company"
+    },
+    {
+     "start": 5166,
+     "end": 5173,
+     "quote": "Company"
+    },
+    {
+     "start": 5393,
+     "end": 5400,
+     "quote": "Company"
+    },
+    {
+     "start": 5463,
+     "end": 5470,
+     "quote": "Company"
+    },
+    {
+     "start": 5496,
+     "end": 5503,
+     "quote": "Company"
+    },
+    {
+     "start": 5750,
+     "end": 5757,
+     "quote": "Company"
+    },
+    {
+     "start": 5915,
+     "end": 5922,
+     "quote": "Company"
+    },
+    {
+     "start": 6354,
+     "end": 6361,
+     "quote": "Company"
+    },
+    {
+     "start": 6571,
+     "end": 6578,
+     "quote": "Company"
+    },
+    {
+     "start": 6862,
+     "end": 6869,
+     "quote": "Company"
+    },
+    {
+     "start": 6994,
+     "end": 7001,
+     "quote": "Company"
+    },
+    {
+     "start": 7903,
+     "end": 7910,
+     "quote": "Company"
+    },
+    {
+     "start": 8566,
+     "end": 8573,
+     "quote": "Company"
+    },
+    {
+     "start": 8631,
+     "end": 8638,
+     "quote": "Company"
+    },
+    {
+     "start": 8789,
+     "end": 8796,
+     "quote": "Company"
+    },
+    {
+     "start": 13235,
+     "end": 13242,
+     "quote": "Company"
+    },
+    {
+     "start": 13413,
+     "end": 13420,
+     "quote": "Company"
+    },
+    {
+     "start": 15690,
+     "end": 15697,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 478,
+    "end": 495,
+    "quote": "White Hat Parties"
+   },
+   "meaning": {
+    "start": 195,
+    "end": 457,
+    "quote": "White Hat Strategic Partners LP, a Delaware limited partnership, White Hat SP GP LLC, a Delaware limited liability company, White Hat Capital Partners LP, a Delaware limited partnership, and White Hat Capital Partners GP LLC, a Delaware limited liability company"
+   },
+   "uses": [
+    {
+     "start": 478,
+     "end": 495,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 527,
+     "end": 544,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 633,
+     "end": 650,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 965,
+     "end": 982,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 2693,
+     "end": 2710,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 3640,
+     "end": 3657,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 3663,
+     "end": 3680,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 3760,
+     "end": 3777,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 3928,
+     "end": 3945,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 3954,
+     "end": 3971,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4207,
+     "end": 4224,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4363,
+     "end": 4380,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4451,
+     "end": 4468,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4502,
+     "end": 4519,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4749,
+     "end": 4766,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 4935,
+     "end": 4952,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 5065,
+     "end": 5082,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 5205,
+     "end": 5222,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 6016,
+     "end": 6033,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 6236,
+     "end": 6253,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 6763,
+     "end": 6780,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 7204,
+     "end": 7221,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 7417,
+     "end": 7434,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 7564,
+     "end": 7581,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 7664,
+     "end": 7681,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 7787,
+     "end": 7804,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 8350,
+     "end": 8367,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 9195,
+     "end": 9212,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 9218,
+     "end": 9235,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 13263,
+     "end": 13280,
+     "quote": "White Hat Parties"
+    },
+    {
+     "start": 16117,
+     "end": 16134,
+     "quote": "White Hat Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 549,
+    "end": 554,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 499,
+    "end": 544,
+    "quote": "each of the Company and the White Hat Parties"
+   },
+   "uses": [
+    {
+     "start": 549,
+     "end": 554,
+     "quote": "Party"
+    },
+    {
+     "start": 9500,
+     "end": 9505,
+     "quote": "Party"
+    },
+    {
+     "start": 9650,
+     "end": 9655,
+     "quote": "Party"
+    },
+    {
+     "start": 10044,
+     "end": 10049,
+     "quote": "Party"
+    },
+    {
+     "start": 10417,
+     "end": 10422,
+     "quote": "Party"
+    },
+    {
+     "start": 10555,
+     "end": 10560,
+     "quote": "Party"
+    },
+    {
+     "start": 11098,
+     "end": 11103,
+     "quote": "Party"
+    },
+    {
+     "start": 11125,
+     "end": 11130,
+     "quote": "Party"
+    },
+    {
+     "start": 12294,
+     "end": 12299,
+     "quote": "Party"
+    },
+    {
+     "start": 12926,
+     "end": 12931,
+     "quote": "Party"
+    },
+    {
+     "start": 12991,
+     "end": 12996,
+     "quote": "Party"
+    },
+    {
+     "start": 13132,
+     "end": 13137,
+     "quote": "Party"
+    },
+    {
+     "start": 14256,
+     "end": 14261,
+     "quote": "Party"
+    },
+    {
+     "start": 14554,
+     "end": 14559,
+     "quote": "Party"
+    },
+    {
+     "start": 14736,
+     "end": 14741,
+     "quote": "Party"
+    },
+    {
+     "start": 14830,
+     "end": 14835,
+     "quote": "Party"
+    },
+    {
+     "start": 15422,
+     "end": 15427,
+     "quote": "Party"
+    },
+    {
+     "start": 15586,
+     "end": 15591,
+     "quote": "Party"
+    },
+    {
+     "start": 16746,
+     "end": 16751,
+     "quote": "Party"
+    },
+    {
+     "start": 16841,
+     "end": 16846,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 598,
+    "end": 605,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 499,
+    "end": 544,
+    "quote": "each of the Company and the White Hat Parties"
+   },
+   "uses": [
+    {
+     "start": 598,
+     "end": 605,
+     "quote": "Parties"
+    },
+    {
+     "start": 1300,
+     "end": 1307,
+     "quote": "Parties"
+    },
+    {
+     "start": 8766,
+     "end": 8773,
+     "quote": "Parties"
+    },
+    {
+     "start": 8912,
+     "end": 8919,
+     "quote": "Parties"
+    },
+    {
+     "start": 8991,
+     "end": 8998,
+     "quote": "Parties"
+    },
+    {
+     "start": 9470,
+     "end": 9477,
+     "quote": "Parties"
+    },
+    {
+     "start": 10377,
+     "end": 10384,
+     "quote": "Parties"
+    },
+    {
+     "start": 11274,
+     "end": 11281,
+     "quote": "Parties"
+    },
+    {
+     "start": 11744,
+     "end": 11751,
+     "quote": "Parties"
+    },
+    {
+     "start": 14017,
+     "end": 14024,
+     "quote": "Parties"
+    },
+    {
+     "start": 15045,
+     "end": 15052,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 758,
+    "end": 774,
+    "quote": "Current Position"
+   },
+   "meaning": {
+    "start": 737,
+    "end": 751,
+    "quote": "319,708 shares"
+   },
+   "uses": [
+    {
+     "start": 758,
+     "end": 774,
+     "quote": "Current Position"
+    },
+    {
+     "start": 6456,
+     "end": 6472,
+     "quote": "Current Position"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 848,
+    "end": 860,
+    "quote": "Common Stock"
+   },
+   "meaning": {
+    "start": 780,
+    "end": 841,
+    "quote": "the common stock, par value $0.0001 per share, of the Company"
+   },
+   "uses": [
+    {
+     "start": 848,
+     "end": 860,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 3825,
+     "end": 3837,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 3854,
+     "end": 3866,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 3889,
+     "end": 3901,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 4115,
+     "end": 4127,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 4177,
+     "end": 4189,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 6197,
+     "end": 6209,
+     "quote": "Common Stock"
+    },
+    {
+     "start": 7625,
+     "end": 7637,
+     "quote": "Common Stock"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1446,
+    "end": 1458,
+    "quote": "New Director"
+   },
+   "meaning": {
+    "start": 1425,
+    "end": 1439,
+    "quote": "Brett Shockley"
+   },
+   "uses": [
+    {
+     "start": 1446,
+     "end": 1458,
+     "quote": "New Director"
+    },
+    {
+     "start": 2090,
+     "end": 2102,
+     "quote": "New Director"
+    },
+    {
+     "start": 2451,
+     "end": 2463,
+     "quote": "New Director"
+    },
+    {
+     "start": 2592,
+     "end": 2604,
+     "quote": "New Director"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1732,
+    "end": 1735,
+    "quote": "SEC"
+   },
+   "meaning": {
+    "start": 1687,
+    "end": 1725,
+    "quote": "the Securities and Exchange Commission"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1758,
+    "end": 1769,
+    "quote": "Information"
+   },
+   "meaning": {
+    "start": 1491,
+    "end": 1725,
+    "quote": "responses to a Director and Officer Questionnaire customarily used for NASDAQ-listed companies and certain biographical information in compliance with Item 401 of Regulation S-K as promulgated by the Securities and Exchange Commission"
+   },
+   "uses": [
+    {
+     "start": 1407,
+     "end": 1418,
+     "quote": "Information"
+    },
+    {
+     "start": 1758,
+     "end": 1769,
+     "quote": "Information"
+    },
+    {
+     "start": 1914,
+     "end": 1925,
+     "quote": "Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1973,
+    "end": 1993,
+    "quote": "Nominating Committee"
+   },
+   "meaning": {
+    "start": 1927,
+    "end": 1966,
+    "quote": "the Nominating and Governance Committee"
+   },
+   "party": "p7",
+   "uses": [
+    {
+     "start": 1973,
+     "end": 1993,
+     "quote": "Nominating Committee"
+    },
+    {
+     "start": 2612,
+     "end": 2632,
+     "quote": "Nominating Committee"
+    },
+    {
+     "start": 3138,
+     "end": 3158,
+     "quote": "Nominating Committee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2028,
+    "end": 2033,
+    "quote": "Board"
+   },
+   "meaning": {
+    "start": 1999,
+    "end": 2021,
+    "quote": "the Board of Directors"
+   },
+   "party": "p6",
+   "uses": [
+    {
+     "start": 1380,
+     "end": 1385,
+     "quote": "Board"
+    },
+    {
+     "start": 2003,
+     "end": 2008,
+     "quote": "Board"
+    },
+    {
+     "start": 2028,
+     "end": 2033,
+     "quote": "Board"
+    },
+    {
+     "start": 2059,
+     "end": 2064,
+     "quote": "Board"
+    },
+    {
+     "start": 2385,
+     "end": 2390,
+     "quote": "Board"
+    },
+    {
+     "start": 2422,
+     "end": 2427,
+     "quote": "Board"
+    },
+    {
+     "start": 2471,
+     "end": 2476,
+     "quote": "Board"
+    },
+    {
+     "start": 2563,
+     "end": 2568,
+     "quote": "Board"
+    },
+    {
+     "start": 2989,
+     "end": 2994,
+     "quote": "Board"
+    },
+    {
+     "start": 3167,
+     "end": 3172,
+     "quote": "Board"
+    },
+    {
+     "start": 3252,
+     "end": 3257,
+     "quote": "Board"
+    },
+    {
+     "start": 3411,
+     "end": 3416,
+     "quote": "Board"
+    },
+    {
+     "start": 3588,
+     "end": 3593,
+     "quote": "Board"
+    },
+    {
+     "start": 6536,
+     "end": 6541,
+     "quote": "Board"
+    },
+    {
+     "start": 6647,
+     "end": 6652,
+     "quote": "Board"
+    },
+    {
+     "start": 6951,
+     "end": 6956,
+     "quote": "Board"
+    },
+    {
+     "start": 7512,
+     "end": 7517,
+     "quote": "Board"
+    },
+    {
+     "start": 15705,
+     "end": 15710,
+     "quote": "Board"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 2319,
+    "end": 2322,
+    "quote": "SEC"
+   },
+   "meaning": {
+    "start": 2278,
+    "end": 2312,
+    "quote": "the Securities Exchange Commission"
+   },
+   "note": "Defined a second time.",
+   "uses": [
+    {
+     "start": 1732,
+     "end": 1735,
+     "quote": "SEC"
+    },
+    {
+     "start": 2319,
+     "end": 2322,
+     "quote": "SEC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2936,
+    "end": 2947,
+    "quote": "Nominations"
+   },
+   "meaning": {
+    "start": 2913,
+    "end": 2929,
+    "quote": "their nomination"
+   },
+   "uses": [
+    {
+     "start": 1386,
+     "end": 1397,
+     "quote": "Nominations"
+    },
+    {
+     "start": 2936,
+     "end": 2947,
+     "quote": "Nominations"
+    },
+    {
+     "start": 13426,
+     "end": 13437,
+     "quote": "Nominations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 3107,
+    "end": 3126,
+    "quote": "2020 Annual Meeting"
+   },
+   "meaning": {
+    "start": 2998,
+    "end": 3047,
+    "quote": "the Company's 2020 Annual Meeting of Stockholders"
+   },
+   "uses": [
+    {
+     "start": 3012,
+     "end": 3031,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 3107,
+     "end": 3126,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 3265,
+     "end": 3284,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 3459,
+     "end": 3478,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 6096,
+     "end": 6115,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 6281,
+     "end": 6300,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 7762,
+     "end": 7781,
+     "quote": "2020 Annual Meeting"
+    },
+    {
+     "start": 7954,
+     "end": 7973,
+     "quote": "2020 Annual Meeting"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 7079,
+    "end": 7093,
+    "quote": "2020 Proposals"
+   },
+   "meaning": {
+    "start": 6495,
+    "end": 7058,
+    "quote": "in favor of all persons nominated by the Board to serve as directors of the Company and against any stockholder nominated candidate not endorsed by the Board, (ii) against the stockholder proposal made pursuant to Rule 14a-8 under the Exchange Act as disclosed to the White Hat Parties prior to the execution of this Agreement, (iii) to ratify the appointment of the Company's independent registered public accounting firm, and (iv) in accordance with the Board's recommendation with respect to the Company's \"say-on-pay\" proposal and new equity compensation plan"
+   },
+   "uses": [
+    {
+     "start": 7079,
+     "end": 7093,
+     "quote": "2020 Proposals"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 6274,
+    "end": 6399,
+    "quote": "if the 2020 Annual Meeting is within thirty (30) days of the anniversary of the Company's 2019 Annual Meeting of Stockholders"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 7308,
+    "end": 7394,
+    "quote": "to the extent such recommendation differs from the voting commitments set forth herein"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 7399,
+    "end": 7534,
+    "quote": "provided that the White Hat Parties do not publicly disclose their vote on such proposals if it differs from the Board's recommendation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 8004,
+    "end": 8054,
+    "quote": "Except as otherwise contemplated in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 9113,
+    "end": 9212,
+    "quote": "without the prior review and good faith consideration of any comments made by the White Hat Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 9719,
+    "end": 9810,
+    "quote": "with respect to each and any breach or purported repudiation of this Agreement by the other"
+   },
+   "note": "Not opened by \"if\", but it limits the relief to a breach.",
+   "found_by": "a"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 10345,
+    "end": 10384,
+    "quote": "without a writing signed by the Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 11051,
+    "end": 11110,
+    "quote": "without the prior written consent of the other Party hereto"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 12825,
+    "end": 12915,
+    "quote": "other than the Court of Chancery or other federal or state courts of the State of Delaware"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 16533,
+    "end": 16588,
+    "quote": "Unless earlier terminated as provided in this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 16590,
+    "end": 16660,
+    "quote": "upon the expiration of the Support Period in accordance with Section 4"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 16819,
+    "end": 16955,
+    "quote": "provided, however, no Party shall be released from any breach of this Agreement that occurred prior to the termination of this Agreement"
+   },
+   "note": "A proviso that keeps liability for earlier breaches; read as an exception to the exemption.",
+   "found_by": "settling"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-06-18",
+   "role": "agreement",
+   "at": {
+    "start": 100,
+    "end": 113,
+    "quote": "June 18, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2020-05-26",
+   "role": "other",
+   "at": {
+    "start": 2876,
+    "end": 2888,
+    "quote": "May 26, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 6311,
+    "end": 6327,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 7925,
+    "end": 7942,
+    "quote": "ten business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8148,
+    "end": 8164,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 9347,
+    "end": 9363,
+    "quote": "three (3) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 15455,
+    "end": 15475,
+    "quote": "one (1) business day"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": {
+    "start": 2348,
+    "end": 2379,
+    "quote": "the execution of this Agreement"
+   },
+   "at": {
+    "start": 2330,
+    "end": 2379,
+    "quote": "Concurrently with the execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 2526,
+    "end": 2557,
+    "quote": "the execution of this Agreement"
+   },
+   "at": {
+    "start": 2508,
+    "end": 2557,
+    "quote": "Concurrently with the execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 2656,
+    "end": 2687,
+    "quote": "the execution of this Agreement"
+   },
+   "at": {
+    "start": 2638,
+    "end": 2687,
+    "quote": "Concurrently with the execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 7950,
+    "end": 7973,
+    "quote": "the 2020 Annual Meeting"
+   },
+   "at": {
+    "start": 7911,
+    "end": 7973,
+    "quote": "no later than ten business days before the 2020 Annual Meeting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 8174,
+    "end": 8344,
+    "quote": "expiration of the advance notice period for the submission by stockholders of director nominations for consideration at the 2021 Annual Meeting as set forth in the Bylaws"
+   },
+   "at": {
+    "start": 8069,
+    "end": 8344,
+    "quote": "during the period commencing on the date hereof and ending on the date that is thirty (30) days prior to expiration of the advance notice period for the submission by stockholders of director nominations for consideration at the 2021 Annual Meeting as set forth in the Bylaws"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "anchor": {
+    "start": 8939,
+    "end": 8998,
+    "quote": "the execution and delivery of this Agreement by the Parties"
+   },
+   "at": {
+    "start": 8920,
+    "end": 8998,
+    "quote": "promptly following the execution and delivery of this Agreement by the Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 9370,
+    "end": 9396,
+    "quote": "the date of this Agreement"
+   },
+   "at": {
+    "start": 9331,
+    "end": 9396,
+    "quote": "for a period of three (3) months after the date of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.0001",
+   "currency": "USD",
+   "role": "par value",
+   "at": {
+    "start": 808,
+    "end": 825,
+    "quote": "$0.0001 per share"
+   },
+   "per": "share",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "90",
+   "role": "minimum shares voted",
+   "at": {
+    "start": 6445,
+    "end": 6448,
+    "quote": "90%"
+   },
+   "base": {
+    "start": 6452,
+    "end": 6472,
+    "quote": "the Current Position"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "value": "55000",
+   "currency": "USD",
+   "role": "reimbursement cap",
+   "at": {
+    "start": 13568,
+    "end": 13575,
+    "quote": "$55,000"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2391,
+    "end": 2396,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2397,
+    "end": 2434,
+    "quote": "increase the size of the Board by one"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2391,
+    "end": 2396,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2439,
+    "end": 2506,
+    "quote": "appoint the New Director to the Board to fill the resulting vacancy"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2569,
+    "end": 2574,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2580,
+    "end": 2632,
+    "quote": "appoint the New Director to the Nominating Committee"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2711,
+    "end": 2716,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2717,
+    "end": 3047,
+    "quote": "send a letter to the Corporate Secretary and Treasurer of the Company irrevocably withdrawing (i) the nomination letter they previously sent to the Company on May 26, 2020, and, accordingly, (ii) their nomination (the \"Nominations\") of three directors for election to the Board at the Company's 2020 Annual Meeting of Stockholders"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3173,
+    "end": 3178,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3179,
+    "end": 3284,
+    "quote": "take all necessary action to nominate Brett Shockley for election to the Board at the 2020 Annual Meeting"
+   },
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3173,
+    "end": 3178,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3293,
+    "end": 3315,
+    "quote": "recommend his election"
+   },
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3173,
+    "end": 3178,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3323,
+    "end": 3478,
+    "quote": "support and solicit proxies in the same manner as the other candidates nominated by the Board in the Company's proxy statements for the 2020 Annual Meeting"
+   },
+   "bearers": [
+    "p7",
+    "p6"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6034,
+    "end": 6039,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6040,
+    "end": 6166,
+    "quote": "appear in person or by proxy for quorum purposes at the 2020 Annual Meeting, including any adjournment or postponement thereof"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6423,
+    "end": 6428,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6429,
+    "end": 6472,
+    "quote": "be no less than 90% of the Current Position"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6034,
+    "end": 6039,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6495,
+    "end": 6652,
+    "quote": "in favor of all persons nominated by the Board to serve as directors of the Company and against any stockholder nominated candidate not endorsed by the Board"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Item of the duty \"to vote all of the shares\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 6034,
+    "end": 6039,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6659,
+    "end": 6821,
+    "quote": "against the stockholder proposal made pursuant to Rule 14a-8 under the Exchange Act as disclosed to the White Hat Parties prior to the execution of this Agreement"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 6034,
+    "end": 6039,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6829,
+    "end": 6917,
+    "quote": "to ratify the appointment of the Company's independent registered public accounting firm"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 6034,
+    "end": 6039,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6928,
+    "end": 7058,
+    "quote": "in accordance with the Board's recommendation with respect to the Company's \"say-on-pay\" proposal and new equity compensation plan"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 7222,
+    "end": 7225,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7226,
+    "end": 7307,
+    "quote": "vote in accordance with the recommendation of Institutional Shareholders Services"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 7582,
+    "end": 7605,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 7606,
+    "end": 7781,
+    "quote": "vote the shares of Common Stock beneficially owned by the White Hat Parties in their sole discretion with respect to all other proposals brought before the 2020 Annual Meeting"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7805,
+    "end": 7810,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7811,
+    "end": 7910,
+    "quote": "provide written evidence of the votes made in accordance with the foregoing sentence to the Company"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8368,
+    "end": 8377,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8509,
+    "end": 8573,
+    "quote": "attempt to call a special meeting of stockholders of the Company"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Also a duty to cause the White Hat Representatives not to.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8368,
+    "end": 8377,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8582,
+    "end": 8742,
+    "quote": "make a request for any stockholder list or other Company books and records, whether pursuant to Section 220 of the Delaware General Corporation Law or otherwise"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Also a duty to cause the White Hat Representatives not to.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 8797,
+    "end": 8802,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8803,
+    "end": 8824,
+    "quote": "issue a press release"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 8797,
+    "end": 8802,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8829,
+    "end": 8919,
+    "quote": "file a Current Report on Form 8-K in substantially the forms agreed to between the Parties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9003,
+    "end": 9012,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9013,
+    "end": 9112,
+    "quote": "make any other public disclosure relating to this Agreement or the transactions contemplated herein"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9252,
+    "end": 9261,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9262,
+    "end": 9330,
+    "quote": "issue a press release regarding the subject matter of this Agreement"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 9656,
+    "end": 9676,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 9677,
+    "end": 9718,
+    "quote": "temporary and permanent injunctive relief"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 9656,
+    "end": 9676,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 9818,
+    "end": 9989,
+    "quote": "specifically enforce strict adherence to this Agreement and the terms and provisions hereof against the other in any action instituted in a court of competent jurisdiction"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10275,
+    "end": 10278,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10279,
+    "end": 10344,
+    "quote": "be changed, waived, discharged or terminated orally or in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "\"Neither\" is printed away from \"may\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11031,
+    "end": 11038,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 11039,
+    "end": 11050,
+    "quote": "be assigned"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12567,
+    "end": 12576,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12577,
+    "end": 12686,
+    "quote": "attempt to deny or defeat such personal jurisdiction by motion or other request for leave from any such court"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12707,
+    "end": 12716,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12717,
+    "end": 12824,
+    "quote": "bring any action relating to this Agreement or the transactions contemplated by this Agreement in any court"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 13243,
+    "end": 13248,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13249,
+    "end": 13506,
+    "quote": "reimburse the White Hat Parties for their out-of-pocket expenses, including the fees and expenses of counsel, incurred in connection with their engagement with the Company, the Nominations and the negotiation of, and all matters arising under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": {
+    "start": 13551,
+    "end": 13560,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13561,
+    "end": 13575,
+    "quote": "exceed $55,000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 15248,
+    "end": 15252,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15253,
+    "end": 15266,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": {
+    "start": 16743,
+    "end": 16757,
+    "quote": "no Party shall"
+   },
+   "action": {
+    "start": 16758,
+    "end": 16817,
+    "quote": "have any further rights or obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "conditions": [
+    "x10",
+    "x11",
+    "x12"
+   ],
+   "found_by": "b"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c4ii",
+    "c4iii",
+    "c4iv"
+   ],
+   "at": {
+    "start": 7155,
+    "end": 7198,
+    "quote": "clauses (ii) through (iv) of this Section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 16651,
+    "end": 16660,
+    "quote": "Section 4"
+   },
+   "note": "Probably meant Section 5, which sets the Support Period.",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n23",
+   "at": {
+    "start": 9735,
+    "end": 9810,
+    "quote": "each and any breach or purported repudiation of this Agreement by the other"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n24",
+   "at": {
+    "start": 9735,
+    "end": 9810,
+    "quote": "each and any breach or purported repudiation of this Agreement by the other"
+   },
+   "found_by": "a"
+  }
+ ]
+}

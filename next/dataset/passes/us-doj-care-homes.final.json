@@ -1,0 +1,1751 @@
+{
+ "clauses": [
+  {
+   "id": "cTerms-and-Conditions",
+   "label": "Terms and Conditions",
+   "heading": "TERMS AND CONDITIONS",
+   "at": "28|TERMS AND CONDITIONS"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cTerms-and-Conditions",
+   "at": "29|1. Defendants shall pay"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cTerms-and-Conditions",
+   "at": "31|2. Defendants agree"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cTerms-and-Conditions",
+   "at": "32|3. Conditioned upon"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cTerms-and-Conditions",
+   "at": "33|4. Defendants agree"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cTerms-and-Conditions",
+   "at": "34|5. Subject to"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cTerms-and-Conditions",
+   "at": "35|6. Subject to"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cTerms-and-Conditions",
+   "at": "36|7. Subject to"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cTerms-and-Conditions",
+   "at": "38|8. Notwithstanding"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cTerms-and-Conditions",
+   "at": "47|9. Relator and"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cTerms-and-Conditions",
+   "at": "49|10. Defendants waive"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cTerms-and-Conditions",
+   "at": "50|11. Defendants fully"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cTerms-and-Conditions",
+   "at": "51|12."
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cTerms-and-Conditions",
+   "at": "61|13. In the event"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cTerms-and-Conditions",
+   "at": "62|14. This Agreement"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cTerms-and-Conditions",
+   "at": "63|15. Upon receipt"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cTerms-and-Conditions",
+   "at": "65|16. Subject to"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cTerms-and-Conditions",
+   "at": "66|17. Each Party"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cTerms-and-Conditions",
+   "at": "67|18. This Agreement"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cTerms-and-Conditions",
+   "at": "69|19. This Agreement"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cTerms-and-Conditions",
+   "at": "71|20. The undersigned"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cTerms-and-Conditions",
+   "at": "72|21. This Agreement"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cTerms-and-Conditions",
+   "at": "73|22. This Agreement"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cTerms-and-Conditions",
+   "at": "74|23. This Agreement"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cTerms-and-Conditions",
+   "at": "75|24. All parties"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cTerms-and-Conditions",
+   "at": "76|25. This Agreement"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "parent": "c8",
+   "at": "39|a. Any liability"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "parent": "c8",
+   "at": "40|b. Any criminal"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "parent": "c8",
+   "at": "41|c. Except as"
+  },
+  {
+   "id": "c8.d",
+   "label": "8.d",
+   "parent": "c8",
+   "at": "43|d. Any liability"
+  },
+  {
+   "id": "c8.e",
+   "label": "8.e",
+   "parent": "c8",
+   "at": "44|e. Any liability"
+  },
+  {
+   "id": "c8.f",
+   "label": "8.f",
+   "parent": "c8",
+   "at": "46|f. Any liability"
+  },
+  {
+   "id": "c12.a",
+   "label": "12.a",
+   "heading": "Unallowable Costs Defined",
+   "parent": "c12",
+   "at": "51|a. Unallowable Costs"
+  },
+  {
+   "id": "c12.a.1",
+   "label": "12.a(1)",
+   "parent": "c12.a",
+   "at": "52|(1) the"
+  },
+  {
+   "id": "c12.a.2",
+   "label": "12.a(2)",
+   "parent": "c12.a",
+   "at": "53|(2) the"
+  },
+  {
+   "id": "c12.a.3",
+   "label": "12.a(3)",
+   "parent": "c12.a",
+   "at": "54|(3) Defendants"
+  },
+  {
+   "id": "c12.a.4",
+   "label": "12.a(4)",
+   "parent": "c12.a",
+   "at": "55|(4) the"
+  },
+  {
+   "id": "c12.a.5",
+   "label": "12.a(5)",
+   "parent": "c12.a",
+   "at": "56|(5) the"
+  },
+  {
+   "id": "c12.b",
+   "label": "12.b",
+   "heading": "Future Treatment of Unallowable Costs",
+   "parent": "c12",
+   "at": "57|b. Future Treatment"
+  },
+  {
+   "id": "c12.c",
+   "label": "12.c",
+   "heading": "Treatment of Unallowable Costs Previously Submitted for Payment",
+   "parent": "c12",
+   "at": "58|c. Treatment of"
+  },
+  {
+   "id": "c15.a",
+   "label": "15(a)",
+   "parent": "c15",
+   "at": "64|(a) with"
+  },
+  {
+   "id": "c15.b",
+   "label": "15(b)",
+   "parent": "c15",
+   "at": "64|(b) with"
+  },
+  {
+   "id": "c15.c",
+   "label": "15(c)",
+   "parent": "c15",
+   "at": "64|(c) without"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "United States",
+   "aliases": [
+    "United States",
+    "UNITED STATES OF AMERICA"
+   ],
+   "not_in": [
+    "United States Department of Justice",
+    "United States District Court",
+    "United States Attorney",
+    "laws of the United States"
+   ],
+   "at": "2|United States of America",
+   "note": "Acts through the Department of Justice and on behalf of the SBA. Neither is given its own duties, so neither is a party",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Emmanuel David",
+   "kind": "person",
+   "aliases": [
+    "Emanuel David"
+   ],
+   "at": "2|Emmanuel David",
+   "note": "Unit 46 spells it Emanuel David",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Unified Care Services, LLC",
+   "kind": "company",
+   "at": "2|Unified Care Services, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "Casa Montana, LLC",
+   "kind": "company",
+   "at": "2|Casa Montana, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p5",
+   "name": "Geri-Care, Inc.",
+   "kind": "company",
+   "at": "2|Geri-Care, Inc.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p6",
+   "name": "Geri Care V, LLC",
+   "kind": "company",
+   "at": "2|Geri Care V, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p7",
+   "name": "Pacific Palms Healthcare, LLC",
+   "kind": "company",
+   "aliases": [
+    "Pacific Palms Healthcare"
+   ],
+   "at": "2|Pacific Palms Healthcare, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p8",
+   "name": "Foothill Care Center, Inc.",
+   "kind": "company",
+   "at": "2|Foothill Care Center, Inc.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p9",
+   "name": "Mount Megiddo, LLC",
+   "kind": "company",
+   "at": "2|Mount Megiddo, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p10",
+   "name": "Canyon Properties III, LLC",
+   "kind": "company",
+   "at": "3|Canyon Properties III, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p11",
+   "name": "Cloverleaf Enterprises, Inc.",
+   "kind": "company",
+   "at": "3|Cloverleaf Enterprises, Inc.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p12",
+   "name": "Foothill Care Center, LLC",
+   "kind": "company",
+   "at": "3|Foothill Care Center, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p13",
+   "name": "Foothill Care Center II, LLC",
+   "kind": "company",
+   "at": "4|Foothill Care Center II, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p14",
+   "name": "David Kleis III, LLC",
+   "kind": "company",
+   "at": "4|David Kleis III, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p15",
+   "name": "David Kleis II, LLC",
+   "kind": "company",
+   "at": "4|David Kleis II, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p16",
+   "name": "Miramonte Enterprises, LLC",
+   "kind": "company",
+   "at": "4|Miramonte Enterprises, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p17",
+   "name": "Washington Enterprises III, LLC",
+   "kind": "company",
+   "aliases": [
+    "Washington Enterprises III"
+   ],
+   "at": "4|Washington Enterprises III, LLC",
+   "standing": "contracting"
+  },
+  {
+   "id": "p18",
+   "name": "Ashwani Chawla",
+   "kind": "person",
+   "role": "Relator",
+   "aliases": [
+    "Relator",
+    "RELATOR"
+   ],
+   "at": "5|Ashwani Chawla",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Agreement",
+   "meaning": "2|This Settlement Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2#3|United States",
+   "meaning": "2|United States of America",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|Defendants",
+   "meaning": "2|Emmanuel David >> Washington Enterprises III, LLC"
+  },
+  {
+   "id": "d4",
+   "term": "5|Relator",
+   "meaning": "5|Ashwani Chawla",
+   "party": "p18"
+  },
+  {
+   "id": "d5",
+   "term": "5|Parties",
+   "meaning": "2|the United States of America >> (the “Relator”)"
+  },
+  {
+   "id": "d6",
+   "term": "8|PPP",
+   "meaning": "8|The Paycheck Protection Program"
+  },
+  {
+   "id": "d7",
+   "term": "8#1|CARES",
+   "meaning": "8|Coronavirus Aid, Relief, and Economic Security"
+  },
+  {
+   "id": "d8",
+   "term": "11#1|SBA",
+   "meaning": "11|Small Business Administration"
+  },
+  {
+   "id": "d9",
+   "term": "13|Civil Action",
+   "meaning": "12|a qui tam action in the United States District Court >> 31 U.S.C. § 3730(b)"
+  },
+  {
+   "id": "d10",
+   "term": "18|Forgiven PPP Loans",
+   "meaning": "18|these loans",
+   "note": "The thirteen loans in the table in units 16 and 17"
+  },
+  {
+   "id": "d11",
+   "term": "21|Unforgiven PPP Loans",
+   "meaning": "21|these loans",
+   "note": "The three loans in the table in unit 20"
+  },
+  {
+   "id": "d12",
+   "term": "24|Covered Conduct",
+   "meaning": "24|This conduct",
+   "note": "The conduct described in units 22 to 24"
+  },
+  {
+   "id": "d13",
+   "term": "29|Settlement Amount",
+   "meaning": "29|$18,000,000, of which >> Effective Date of this Agreement"
+  },
+  {
+   "id": "d14",
+   "term": "32|Relator’s Share",
+   "meaning": "32|11.5 percent of the Settlement Amount"
+  },
+  {
+   "id": "d15",
+   "term": "56|Unallowable Costs",
+   "meaning": "51|All costs (as defined >> and attorneys fees"
+  },
+  {
+   "id": "d16",
+   "term": "76|Effective Date of this Agreement",
+   "meaning": "76|the date of signature of the last signatory to the Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "32|Conditioned upon the United States receiving the Settlement Amount"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "61|In the event that Defendants fail to repay the Unforgiven PPP Loans according to their terms"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "63|Upon receipt of the payment described in Paragraphs 1 and 4, above"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "70|except by written consent of the Parties"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "8|March 2020"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-07-22",
+   "role": "other",
+   "at": "12|July 22, 2021"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2024-08-01",
+   "role": "other",
+   "at": "29|August 1, 2024",
+   "note": "Interest runs from this date"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30|thirty (30) days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "33|thirty (30) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "58|90 days"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": "79#1|DATED"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2025-01-14",
+   "role": "signature",
+   "at": "79|January 14, 2025"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": "81#1|DATED"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2025-01-13",
+   "role": "signature",
+   "at": "81|January 13, 2025"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "30|the Effective Date of this Agreement",
+   "at": "30|no later than thirty (30) days after the Effective Date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "anchor": "32|receipt of the payment",
+   "at": "32|as soon as feasible after receipt of the payment",
+   "note": "No length is given; read as promptly after receipt"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "33|the Effective Date",
+   "at": "33|no later than thirty (30) days after the Effective Date"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "58|the Effective Date of this Agreement",
+   "at": "58|Within 90 days of the Effective Date of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "63|promptly"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "100",
+   "base": "11|the loan",
+   "role": "loan guarantee",
+   "at": "11|100%"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "688190",
+   "currency": "USD",
+   "role": "loan",
+   "at": "16|$688,190.00"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "20645.70",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "16|$20,645.70"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "1411991",
+   "currency": "USD",
+   "role": "loan",
+   "at": "16|$1,411,991.00"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "42359.73",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "16|$42,359.73"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "656477",
+   "currency": "USD",
+   "role": "loan",
+   "at": "16|$656,477.00"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "19694.31",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "16|$19,694.31"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "693634",
+   "currency": "USD",
+   "role": "loan",
+   "at": "16|$693,634.00"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "20809.02",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "16|20,809.02"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "1097172",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$1,097,172.00"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "32915.16",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$32,915.16"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "1099458",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$1,099,458.00"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "32983.74",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$32,983.74"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "value": "1172418",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$1,172,418.00"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "35172.54",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$35,172.54"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "598325",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$598,325.00"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "17949.75",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$17,949.75"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "value": "214470",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$214,470.00"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "10723.50",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$10,723.50"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "456262",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$456,262.00"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "13687.86",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$13,687.86"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "2435342",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$2,435,342.00"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "value": "24353.42",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$24,353.42"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "value": "1076659",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$1,076,659.00"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "32299.77",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$32,299.77"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "value": "48491",
+   "currency": "USD",
+   "role": "loan",
+   "at": "17|$48,491.00"
+  },
+  {
+   "id": "a27",
+   "kind": "fixed",
+   "value": "2424.55",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "17|$2,424.55"
+  },
+  {
+   "id": "a28",
+   "kind": "fixed",
+   "value": "946715",
+   "currency": "USD",
+   "role": "loan",
+   "at": "20|$946,715.00"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "value": "28401.45",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "20|$28,401.45"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "value": "1108720",
+   "currency": "USD",
+   "role": "loan",
+   "at": "20|$1,108,720.00"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "value": "33261.60",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "20|$33,261.60"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "value": "1141177",
+   "currency": "USD",
+   "role": "loan",
+   "at": "20|$1,141,177.00"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "value": "34235.31",
+   "currency": "USD",
+   "role": "processing fee",
+   "at": "20|$34,235.31"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "value": "11648889",
+   "currency": "USD",
+   "role": "loan total",
+   "at": "17|$11,648,889"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "value": "131062",
+   "currency": "USD",
+   "role": "interest",
+   "at": "17|$131,062"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "value": "401917",
+   "currency": "USD",
+   "role": "processing fee total",
+   "at": "17|$401,917"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "value": "3196612",
+   "currency": "USD",
+   "role": "loan total",
+   "at": "20|$3,196,612"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "value": "18000000",
+   "currency": "USD",
+   "role": "settlement",
+   "at": "29|$18,000,000"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "value": "12181868",
+   "currency": "USD",
+   "role": "restitution",
+   "at": "29|$12,181,868"
+  },
+  {
+   "id": "a40",
+   "kind": "rate",
+   "value": "4",
+   "base": "29|$18,000,000",
+   "role": "interest",
+   "at": "29|4 percent",
+   "note": "No period is stated, only simple interest, compounded monthly"
+  },
+  {
+   "id": "a41",
+   "kind": "percent",
+   "value": "11.5",
+   "base": "32#2|the Settlement Amount",
+   "role": "relator share",
+   "at": "32|11.5 percent"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "value": "90000",
+   "currency": "USD",
+   "role": "attorney fees",
+   "at": "33|$90,000.00"
+  },
+  {
+   "id": "a43",
+   "kind": "formula",
+   "currency": "USD",
+   "role": "damages",
+   "at": "61|three times the total amount paid by SBA as a result of that failure"
+  },
+  {
+   "id": "a44",
+   "kind": "rate",
+   "value": "4",
+   "per": "year",
+   "role": "interest",
+   "at": "61|4% per annum"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|pay to the United States $18,000,000 >> through the Effective Date of this Agreement",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a38",
+    "a39",
+    "a40"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be paid by electronic funds transfer, pursuant to written instructions to be provided by the Civil Division of the Department of Justice",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a38",
+    "a39",
+    "a40"
+   ],
+   "note": "A second sentence on how to pay, so a second norm beside the duty to pay the sum"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "31|agree to not",
+   "action": "31|seek loan forgiveness for the Unforgiven PPP Loans",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|extinguish the SBA guarantee on those loans by repaying them according to their terms",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|pay to Relator by electronic funds transfer 11.5 percent of the Settlement Amount",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a41"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "33|agree to",
+   "action": "33|pay a total of $90,000.00 to Relator >> in connection with the Civil Action",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a42"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|be made by electronic funds transfer pursuant to written instructions provided by Relator’s counsel",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p18"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a42"
+   ],
+   "note": "A second sentence on how to pay, so a second norm beside the duty to pay the sum"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "47|shall not",
+   "action": "47|object to this Agreement",
+   "bearers": [
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "Also binds the Relator's heirs, successors, attorneys, agents and assigns"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "49|shall not",
+   "action": "49|assert any defenses Defendants may have >> in such criminal prosecution or administrative action",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "57|will",
+   "action": "57|be separately determined and accounted for by Defendants",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "57|shall not",
+   "action": "57|charge such Unallowable Costs directly or indirectly to any contract with the United States",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "58|shall",
+   "action": "58|identify and repay by adjustment to future claims >> from the United States",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Identifying and repaying are read as one act with one object"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "59|shall be entitled to",
+   "action": "59|recoup from Defendants any overpayment plus applicable interest and penalties as a result of the inclusion >> requests for payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "60|reserves its rights to",
+   "action": "60|audit, examine, or re-examine Defendants’ books and records",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "60|reserves its rights to",
+   "action": "60|disagree with any calculations submitted by Defendants >> on the amount of such payments",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "The United States acts here, including through the Department of Justice, so the right is its own"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "61|agree to",
+   "action": "61|pay to the United States three times >> in connection with the Unforgiven PPP Loans",
+   "bearers": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a43",
+    "a44"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "63|shall",
+   "action": "63|sign and file in the Civil Action a Joint Stipulation of Dismissal of the Civil Action pursuant to Rule 41(a)(1)",
+   "bearers": [
+    "p1",
+    "p18"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|be (a) with prejudice to Relator >> allegations in the Civil Action",
+   "bearers": [
+    "p1",
+    "p18"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17"
+   ],
+   "note": "Describes the dismissal the United States and Relator must file; one act, so one norm"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "65|shall",
+   "action": "65|bear its own legal and other costs incurred in connection with this matter, including the preparation and performance of this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "67|exclusive jurisdiction and venue for any dispute relating to this Agreement is the United States District Court for the Central District of California",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "70|may not",
+   "action": "70|be amended",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "34|Paragraph 8"
+  },
+  {
+   "id": "r2",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "35|Paragraph 8"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "36|Paragraph 8"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "33|this Paragraph"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "36|Paragraph 4"
+  },
+  {
+   "id": "r6",
+   "relation": "notwithstanding",
+   "targets": [
+    "c5"
+   ],
+   "at": "38|Paragraph 5"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1",
+    "c4"
+   ],
+   "at": "63|Paragraphs 1 and 4"
+  },
+  {
+   "id": "r8",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "65|Paragraph 4"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n16",
+   "at": "61|Defendants fail to repay the Unforgiven PPP Loans according to their terms"
+  }
+ ],
+ "end": "77|[SIGNATURE PAGES FOLLOW]",
+ "notes": "“Defendants” covers the sixteen named defendants together, so their duties are linked to all sixteen. No party has “Defendants” as an alias. Releases, waivers and the consent to disclosure are not norms."
+}

@@ -1,0 +1,3113 @@
+{
+ "format": "1.0",
+ "id": "uk-ccs-performance-levels",
+ "language": "en",
+ "title": "Public Sector Contract: Call-Off Schedule 14, Performance Levels (v1.0 PA, 2025)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "service levels",
+ "split": "dev",
+ "group": "ccs-performance-levels",
+ "publisher": "Crown Commercial Service",
+ "page": "https://www.gov.uk/government/publications/the-public-sector-contract-call-off-schedules",
+ "url": "https://assets.publishing.service.gov.uk/media/68357aeab33f68eaba953ab0/Call-Off_Schedule_14_-_Performance_Levels_v1.0_PA.odt",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "39c149f9722a5e26ce031974c3a139ab7fdb249da272271d760f37e20d9c8eab",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cS",
+   "label": "Call-Off Schedule 14",
+   "heading": "Performance Levels",
+   "at": {
+    "start": 0,
+    "end": 17188,
+    "quote": "Call-Off Schedule 14 (Performance Levels)\n\n1. Definitions\n\n1.1 In this Schedule, the following words shall have the following meanings and they shall supplement Joint Schedule 1 (Definitions):\n\n“Critical KPI Failure”\n\nhas the meaning given to it in the Order Form;\n\n\"KPI Failure\"\n\na failure to meet the KPI Performance Measure in respect of a Key Performance Indicator;\n\n\"KPI Performance Measure\"\n\nshall be as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"KPI Threshold\"\n\nshall be as set out against the relevant Key Performance Indicators in the Annex to Part A of this Schedule;\n\n\"Measurement Period\"\n\nin relation to a Key Performance Indicator, the period over which the Supplier’s performance is measured as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"Performance Monitoring Reports\"\n\nhas the meaning given in Paragraph 1.2 of Part B of this Schedule; and\n\n\"Performance Review Meetings\"\n\nhas the meaning given in Paragraph 1.3 of Part B of this Schedule;\n\n\"Service Credits\"\n\nany service credits specified in the Annex to Part A of this Schedule being payable by the Supplier to the Buyer in respect of any failure by the Supplier to meet one or more Key Performance Indicators; and\n\n\"Service Credit Cap\"\n\nhas the meaning given to it in the Order Form;\n\n2. What happens if you don’t meet the Key Performance Indicators\n\n2.1 The Supplier shall at all times provide the Deliverables to meet or exceed the KPI Performance Measure for each Key Performance Indicator.\n\n2.2 The Supplier acknowledges that any KPI Failure shall entitle the Buyer to the rights set out in Part A of this Schedule including the right to any Service Credits and that any Service Credit is a price adjustment and not an estimate of the Loss that may be suffered by the Buyer as a result of the Supplier’s failure to meet any KPI Performance Measure.\n\n2.3 The Supplier shall send Performance Monitoring Reports to the Buyer detailing the level of service which was achieved in accordance with the provisions of Part B (Performance Monitoring) of this Schedule.\n\n2.4 A Service Credit shall be the Buyer’s exclusive financial remedy for a KPI Failure except where:\n\n2.4.1 the Supplier has over the previous twelve (12) Month period exceeded the Service Credit Cap; and/or\n\n2.4.2 the KPI Failure:\n\n(a) exceeds the relevant KPI Threshold;\n\n(b) has arisen due to a Prohibited Act or wilful Default by the Supplier;\n\n(c) results in the corruption or loss of any Government Data (in which case the indemnity in Clause 17.6.4 of the General Terms and any or all of the other provisions of Clause 17.4 and 17.5 and/or 17.6 of the General Terms may apply); and/or\n\n(d) results in the Buyer being required to make a compensation payment to one or more third parties; and/or\n\n2.4.3 the Buyer is also entitled to or does terminate the Contract pursuant to Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms.\n\n3. Critical KPI Failure\n\nOn the occurrence of a Critical KPI Failure:\n\n3.1 any Service Credits that would otherwise have accrued during the relevant Service Period shall not accrue; and\n\n3.2 the Buyer shall (subject to the Service Credit Cap) be entitled to withhold and retain as compensation a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period (\"Compensation for Critical KPI Failure\"), provided that the operation of this Paragraph 3 shall be without prejudice to the right of the Buyer to terminate the Contract and/or to claim damages from the Supplier for Material Default.\n\nPart A: Key Performance Indicators and Service Credits\n\n1. Key Performance Indicators\n\nIf the level of performance of the Supplier:\n\n1.1 is likely to or fails to meet any KPI Performance Measure; or\n\n1.2 is likely to cause or causes a Critical KPI Failure to occur, the Supplier shall immediately notify the Buyer in writing and the Buyer, in its absolute discretion and without limiting any other of its rights, may:\n\n1.a.1 require the Supplier to immediately take all remedial action that is reasonable to mitigate the impact on the Buyer and to rectify or prevent a KPI Failure or Critical KPI Failure from taking place or recurring;\n\n1.a.2 instruct the Supplier to comply with the Rectification Plan Process;\n\n1.a.3 if a KPI Failure has occurred, deduct the applicable Service Credits payable by the Supplier to the Buyer; and/or\n\n1.a.4 if a Critical KPI Failure has occurred, exercise its right to Compensation for Critical KPI Failure (including the right to terminate for Material Default and the consequences of termination in Clause 13.4.1 of the General Terms shall apply).\n\n2. Service Credits\n\n2.1 The Buyer shall use the Performance Monitoring Reports supplied by the Supplier to verify the calculation and accuracy of the Service Credits, if any, applicable to each Service Period.\n\n2.2 Service Credits are a reduction of the amounts payable in respect of the Deliverables and do not include VAT. The Supplier shall set-off the value of any Service Credits against the appropriate invoice in accordance with calculation formula in the Annex to Part A of this Schedule.\n\nAnnex A to Part A: Key Performance Indicators and Service Credits Table\n\n[Buyer Guidance: The following table and calculation are included by way of example only. Procurement-specific Key Performance Indicators (or KPIs) and formulae, including Key Performance Indicators relating to Social Value, should be incorporated. In line with the Sourcing Playbook, it is HMG’s intention to publish the top Key Performance Indicators for the Government’s most important contracts. Where this publication requirement applies to this Contract, the Buyer must select at least three Key Performance Indicators which shall be publishable and must also select the single most important Social Value KPI, which shall also be publishable (four Key Performance Indicators in total). Buyers can indicate which are publishable in the table below.\n\n[Guidance: The table and calculation below are included by way of example only.\n\nKey Performance Indicators (“KPIs”) and the Procurement Act 2023\n\nThe Procurement Act 2023 and the Procurement Regulations 2024 set out important provisions for contracts with an estimated value of more than £5 million as follows:\n\n• Section 52(1) of the Procurement Act 2023 requires a Buyer to set at least 3 KPIs unless it considers that KPIs will not appropriately assess a supplier’s performance.\n\n• Section 52(3) of the Procurement Act 2023 requires Buyers to publish all of the KPIs set under section 52(1). In most cases, Buyers will satisfy this by complying with the obligation in section 53(3) of the of the Procurement Act 2023 which says they must publish a copy of any contract with an estimated value of more than £5 million.\n\n• In respect of contract details notices under the Procurement Regulations 2024:\n\n◦ Regulation 32(2)(r) and regulation 35(2)(a) provides that a Buyer must include a description of the 3 KPIs the Buyer regards, at the time the contract details notice is published, as most material to performance of the contract obligations.\n\n◦ Regulation 32(2)(s) and regulation 35(2)(a) instructs Buyers who have deemed KPIs not appropriate for assessing the performance of their contract, to explain why. Section 71(2) of the Procurement Act 2023 requires a Buyer to assess and publish performance against the KPIs at least once in every period of twelve months throughout the life of the contract, and on termination of the contract.\n\n• In respect of contract performance notices under the Procurement Regulations 2024:\n\n◦ Regulation 39(4)(d) and (e) provide that a Buyer must include a description of the 3 KPIs that it regards as most material to performance of the contract obligations at the time the contract performance notice is published and a statement that the notice is being used to set out the Buyer’s assessment of performance against those 3 KPIs.\n\n• It is worth noting that a Social Value KPI may be one included as one of these 3 KPIs reported in the contract detail notice, and contract performance notices, should a Buyer regard it as most material to performance of the contract at the time.\n\nIt is possible that the KPIs selected as the top 3 may change throughout the life of the contract, meaning that those appearing in future contract performance notices may be different to those published at the time of contract award and within the contract details notice.\n\nBuyers should note the exemptions in sections 94 and 99 of the Procurement Act 2023. If a Buyer withholds information under section 94 of the Procurement Act 2023, it must publish the fact that the information is being withheld and which sub-section of section 94 it is being withheld under.\n\nThese obligations (and applicable exemptions) on publishing KPIs have been incorporated into the defined term of “Transparency Information” within this contract, and it is expected that performance against any KPIs set under the contract can be published. Buyers should refer to the KPI guidance published on Gov.uk (https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-key-performance-indicators-html) for further information.\n\nCommercial Playbooks and KPIs\n\nThe Procurement Act 2023 expands the current KPI reporting requirement policy for Central Government Buyers and associated Arm's Length Bodies (\"ALBs\"). The requirements in the Procurement Act are in addition to (and so do not replace) those set out in the Commercial Playbooks. Please refer to the extra notes below the example table.\n\nFor example, where a Buyer is a Central Government Department or ALB, they must:\n\n• in line with the Sourcing Playbook, publish the top 3 operational KPIs for the Government’s most important contracts on a quarterly basis; and\n\n• where the Digital, Data and Technology Playbook (DDAT) (https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook) applies to the Contract, comply with the DDAT policy requirements to publish 4 mandatory DDAT KPIs on a regular basis.\n\nKey Performance Indicators (KPIs)\n\nKPI details\n\nKey Performance Indicator Performance Criterion\n\nKey Indicator\n\nKPI Performance Measure\n\nKPI Threshold\n\nService Credit for each Service Period\n\nMeasurement Period\n\n[Accurate and timely billing of Buyer\n\nAccuracy /Timelines at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[Insert assessment frequency. See guidance above on frequencies of assessment (and therefore publication) under the Procurement Act 2024, the Sourcing Playbook, and DDaT Playbook. See also para 1.7 of Part B below on publication]\n\nAccess to Buyer support\n\nAvailability at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[See above]\n\n[Social Value KPI 1]\n\n[Note: Where appropriate (see guidance above), this can be set at 0%]\n\n[See above]\n\n[Social Value KPI 2]\n\n[See above]\n\n[Social Value KPI 3]\n\n[See above]\n\nThe Service Credits shall be calculated on the basis of the following formula:\n\n[Example:\n\nFormula: x% (KPI Performance Measure) - y% (actual KPI performance)\n\nz% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer\n\nWorked example: 98% (e.g. KPI Performance Measure requirement for accurate and timely billing Key Performance Indicator) - 75% (e.g. actual performance achieved against this Key Performance Indicator in a Service Period)\n\n23% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer]\n\nMapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024\n\n[Guidance: The following table provides space to set out how the performance ratings set out in Regulation 39(5) of the Procurement Regulations 2024 are to be mapped against the performance ratings used for the purposes of this Contract. For example:\n\nGood = KPI Performance Measure\n\nApproaching Target = [0.01]% - [1.00]% below the KPI Performance Measure\n\nRequires Improvement = [1.01]% - [2.00]% below the KPI Performance Measure\n\nInadequate = [2.01]% - [3.00]% below the KPI Performance Measure, or below the KPI Threshold ([●]%)\n\nOther = where performance of the Supplier cannot be described as ‘Good’, ‘Approaching Target’, ‘Requires Improvement’ or ‘Inadequate’ due to any other factor(s).\n\nThese are indicative only and will vary depending on the nature of the procurement and contract to be entered into. Buyers should therefore carefully consider the appropriate performance metrics to be used on a case-by-case basis]\n\nRegulation 39(5) Rating\n\nLevel of performance against the KPI Performance Measure\n\nGood\n\nApproaching Target\n\nRequires Improvement\n\nInadequate\n\nOther\n\nPart B: Performance Monitoring\n\n1. Performance Monitoring and Performance Review\n\n1.1 Within twenty (20) Working Days of the Effective Date the Supplier shall provide the Buyer with details of how the process in respect of the monitoring and reporting of Key Performance Indicators will operate between the Parties and the Parties will endeavour to agree such process as soon as reasonably possible.\n\n1.2 The Supplier shall provide the Buyer with performance monitoring reports (\"Performance Monitoring Reports\") in accordance with the process agreed pursuant to Paragraph 1.1 of Part B of this Schedule and with such frequency as shall be agreed between the Parties pursuant to Paragraph 1.1 to enable the Buyer to assess the Supplier’s performance against each Key Performance Indicator in each Measurement Period. The Performance Monitoring Reports shall contain, as a minimum, the following information in respect of the relevant Service Period just ended:\n\n1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;\n\n1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;\n\n1.2.3 details of any Critical KPI Failures;\n\n1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;\n\n1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and\n\n1.2.6 such other details as the Buyer may reasonably require from time to time.\n\n1.3 The Parties shall attend meetings to discuss Performance Monitoring Reports (\"Performance Review Meetings\") on a Monthly basis. The Performance Review Meetings will be the forum for the review by the Supplier and the Buyer of the Performance Monitoring Reports. The Performance Review Meetings shall:\n\n1.3.1 take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require;\n\n1.3.2 be attended by the Supplier's Representative and the Buyer’s Representative; and\n\n1.3.3 be fully minuted by the Supplier and the minutes will be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting.\n\n1.4 The minutes of the preceding Month's Performance Review Meeting will be agreed and signed by both the Supplier's Representative and the Buyer’s Representative at each meeting.\n\n1.5 The Supplier shall provide to the Buyer such documentation as the Buyer may reasonably require in order to verify the level of the performance by the Supplier and the calculations of the amount of Service Credits for any specified Service Period.\n\n1.6 The relevant table in the Annex to Part A of this Schedule describes how the levels of performance under the KPI Performance Measures will be mapped to the performance ratings prescribed under Regulation 39(5) of the Procurement Regulations 2024. The mapping set out in that table will be applied by the Buyer when publishing relevant Transparency Information relating to the Key Performance Indicators and/or the Supplier's performance against the relevant KPIs pursuant to Section 52(3) and/or Section 71(2) of the Procurement Act 2023 and the associated Regulations.\n\n1.7 The Supplier acknowledges and agrees that, each time the Buyer conducts an assessment of the Supplier’s performance against a Key Performance Indicator, the Buyer may publish information as required by Law in relation to that assessment.\n\n2. Satisfaction Surveys\n\nThe Buyer may undertake satisfaction surveys in respect of the Supplier's provision of the Deliverables. The Buyer shall be entitled to notify the Supplier of any aspects of their performance of the provision of the Deliverables which the responses to the Satisfaction Surveys reasonably suggest are not in accordance with the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": {
+    "start": 43,
+    "end": 1361,
+    "quote": "1. Definitions\n\n1.1 In this Schedule, the following words shall have the following meanings and they shall supplement Joint Schedule 1 (Definitions):\n\n“Critical KPI Failure”\n\nhas the meaning given to it in the Order Form;\n\n\"KPI Failure\"\n\na failure to meet the KPI Performance Measure in respect of a Key Performance Indicator;\n\n\"KPI Performance Measure\"\n\nshall be as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"KPI Threshold\"\n\nshall be as set out against the relevant Key Performance Indicators in the Annex to Part A of this Schedule;\n\n\"Measurement Period\"\n\nin relation to a Key Performance Indicator, the period over which the Supplier’s performance is measured as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"Performance Monitoring Reports\"\n\nhas the meaning given in Paragraph 1.2 of Part B of this Schedule; and\n\n\"Performance Review Meetings\"\n\nhas the meaning given in Paragraph 1.3 of Part B of this Schedule;\n\n\"Service Credits\"\n\nany service credits specified in the Annex to Part A of this Schedule being payable by the Supplier to the Buyer in respect of any failure by the Supplier to meet one or more Key Performance Indicators; and\n\n\"Service Credit Cap\"\n\nhas the meaning given to it in the Order Form;"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": {
+    "start": 59,
+    "end": 1361,
+    "quote": "1.1 In this Schedule, the following words shall have the following meanings and they shall supplement Joint Schedule 1 (Definitions):\n\n“Critical KPI Failure”\n\nhas the meaning given to it in the Order Form;\n\n\"KPI Failure\"\n\na failure to meet the KPI Performance Measure in respect of a Key Performance Indicator;\n\n\"KPI Performance Measure\"\n\nshall be as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"KPI Threshold\"\n\nshall be as set out against the relevant Key Performance Indicators in the Annex to Part A of this Schedule;\n\n\"Measurement Period\"\n\nin relation to a Key Performance Indicator, the period over which the Supplier’s performance is measured as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule;\n\n\"Performance Monitoring Reports\"\n\nhas the meaning given in Paragraph 1.2 of Part B of this Schedule; and\n\n\"Performance Review Meetings\"\n\nhas the meaning given in Paragraph 1.3 of Part B of this Schedule;\n\n\"Service Credits\"\n\nany service credits specified in the Annex to Part A of this Schedule being payable by the Supplier to the Buyer in respect of any failure by the Supplier to meet one or more Key Performance Indicators; and\n\n\"Service Credit Cap\"\n\nhas the meaning given to it in the Order Form;"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "What happens if you don’t meet the Key Performance Indicators",
+   "at": {
+    "start": 1363,
+    "end": 3000,
+    "quote": "2. What happens if you don’t meet the Key Performance Indicators\n\n2.1 The Supplier shall at all times provide the Deliverables to meet or exceed the KPI Performance Measure for each Key Performance Indicator.\n\n2.2 The Supplier acknowledges that any KPI Failure shall entitle the Buyer to the rights set out in Part A of this Schedule including the right to any Service Credits and that any Service Credit is a price adjustment and not an estimate of the Loss that may be suffered by the Buyer as a result of the Supplier’s failure to meet any KPI Performance Measure.\n\n2.3 The Supplier shall send Performance Monitoring Reports to the Buyer detailing the level of service which was achieved in accordance with the provisions of Part B (Performance Monitoring) of this Schedule.\n\n2.4 A Service Credit shall be the Buyer’s exclusive financial remedy for a KPI Failure except where:\n\n2.4.1 the Supplier has over the previous twelve (12) Month period exceeded the Service Credit Cap; and/or\n\n2.4.2 the KPI Failure:\n\n(a) exceeds the relevant KPI Threshold;\n\n(b) has arisen due to a Prohibited Act or wilful Default by the Supplier;\n\n(c) results in the corruption or loss of any Government Data (in which case the indemnity in Clause 17.6.4 of the General Terms and any or all of the other provisions of Clause 17.4 and 17.5 and/or 17.6 of the General Terms may apply); and/or\n\n(d) results in the Buyer being required to make a compensation payment to one or more third parties; and/or\n\n2.4.3 the Buyer is also entitled to or does terminate the Contract pursuant to Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms."
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": {
+    "start": 1429,
+    "end": 1571,
+    "quote": "2.1 The Supplier shall at all times provide the Deliverables to meet or exceed the KPI Performance Measure for each Key Performance Indicator."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": {
+    "start": 1573,
+    "end": 1930,
+    "quote": "2.2 The Supplier acknowledges that any KPI Failure shall entitle the Buyer to the rights set out in Part A of this Schedule including the right to any Service Credits and that any Service Credit is a price adjustment and not an estimate of the Loss that may be suffered by the Buyer as a result of the Supplier’s failure to meet any KPI Performance Measure."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": {
+    "start": 1932,
+    "end": 2140,
+    "quote": "2.3 The Supplier shall send Performance Monitoring Reports to the Buyer detailing the level of service which was achieved in accordance with the provisions of Part B (Performance Monitoring) of this Schedule."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": {
+    "start": 2142,
+    "end": 3000,
+    "quote": "2.4 A Service Credit shall be the Buyer’s exclusive financial remedy for a KPI Failure except where:\n\n2.4.1 the Supplier has over the previous twelve (12) Month period exceeded the Service Credit Cap; and/or\n\n2.4.2 the KPI Failure:\n\n(a) exceeds the relevant KPI Threshold;\n\n(b) has arisen due to a Prohibited Act or wilful Default by the Supplier;\n\n(c) results in the corruption or loss of any Government Data (in which case the indemnity in Clause 17.6.4 of the General Terms and any or all of the other provisions of Clause 17.4 and 17.5 and/or 17.6 of the General Terms may apply); and/or\n\n(d) results in the Buyer being required to make a compensation payment to one or more third parties; and/or\n\n2.4.3 the Buyer is also entitled to or does terminate the Contract pursuant to Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.1",
+   "label": "2.4.1",
+   "at": {
+    "start": 2244,
+    "end": 2349,
+    "quote": "2.4.1 the Supplier has over the previous twelve (12) Month period exceeded the Service Credit Cap; and/or"
+   },
+   "parent": "c2.4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2",
+   "label": "2.4.2",
+   "at": {
+    "start": 2351,
+    "end": 2842,
+    "quote": "2.4.2 the KPI Failure:\n\n(a) exceeds the relevant KPI Threshold;\n\n(b) has arisen due to a Prohibited Act or wilful Default by the Supplier;\n\n(c) results in the corruption or loss of any Government Data (in which case the indemnity in Clause 17.6.4 of the General Terms and any or all of the other provisions of Clause 17.4 and 17.5 and/or 17.6 of the General Terms may apply); and/or\n\n(d) results in the Buyer being required to make a compensation payment to one or more third parties; and/or"
+   },
+   "parent": "c2.4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2(a)",
+   "label": "2.4.2(a)",
+   "at": {
+    "start": 2375,
+    "end": 2414,
+    "quote": "(a) exceeds the relevant KPI Threshold;"
+   },
+   "parent": "c2.4.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2(b)",
+   "label": "2.4.2(b)",
+   "at": {
+    "start": 2416,
+    "end": 2489,
+    "quote": "(b) has arisen due to a Prohibited Act or wilful Default by the Supplier;"
+   },
+   "parent": "c2.4.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2(c)",
+   "label": "2.4.2(c)",
+   "at": {
+    "start": 2491,
+    "end": 2733,
+    "quote": "(c) results in the corruption or loss of any Government Data (in which case the indemnity in Clause 17.6.4 of the General Terms and any or all of the other provisions of Clause 17.4 and 17.5 and/or 17.6 of the General Terms may apply); and/or"
+   },
+   "parent": "c2.4.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.2(d)",
+   "label": "2.4.2(d)",
+   "at": {
+    "start": 2735,
+    "end": 2842,
+    "quote": "(d) results in the Buyer being required to make a compensation payment to one or more third parties; and/or"
+   },
+   "parent": "c2.4.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4.3",
+   "label": "2.4.3",
+   "at": {
+    "start": 2844,
+    "end": 3000,
+    "quote": "2.4.3 the Buyer is also entitled to or does terminate the Contract pursuant to Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms."
+   },
+   "parent": "c2.4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Critical KPI Failure",
+   "at": {
+    "start": 3002,
+    "end": 3642,
+    "quote": "3. Critical KPI Failure\n\nOn the occurrence of a Critical KPI Failure:\n\n3.1 any Service Credits that would otherwise have accrued during the relevant Service Period shall not accrue; and\n\n3.2 the Buyer shall (subject to the Service Credit Cap) be entitled to withhold and retain as compensation a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period (\"Compensation for Critical KPI Failure\"), provided that the operation of this Paragraph 3 shall be without prejudice to the right of the Buyer to terminate the Contract and/or to claim damages from the Supplier for Material Default."
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": {
+    "start": 3073,
+    "end": 3187,
+    "quote": "3.1 any Service Credits that would otherwise have accrued during the relevant Service Period shall not accrue; and"
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": {
+    "start": 3189,
+    "end": 3642,
+    "quote": "3.2 the Buyer shall (subject to the Service Credit Cap) be entitled to withhold and retain as compensation a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period (\"Compensation for Critical KPI Failure\"), provided that the operation of this Paragraph 3 shall be without prejudice to the right of the Buyer to terminate the Contract and/or to claim damages from the Supplier for Material Default."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Part A",
+   "heading": "Key Performance Indicators and Service Credits",
+   "at": {
+    "start": 3644,
+    "end": 12988,
+    "quote": "Part A: Key Performance Indicators and Service Credits\n\n1. Key Performance Indicators\n\nIf the level of performance of the Supplier:\n\n1.1 is likely to or fails to meet any KPI Performance Measure; or\n\n1.2 is likely to cause or causes a Critical KPI Failure to occur, the Supplier shall immediately notify the Buyer in writing and the Buyer, in its absolute discretion and without limiting any other of its rights, may:\n\n1.a.1 require the Supplier to immediately take all remedial action that is reasonable to mitigate the impact on the Buyer and to rectify or prevent a KPI Failure or Critical KPI Failure from taking place or recurring;\n\n1.a.2 instruct the Supplier to comply with the Rectification Plan Process;\n\n1.a.3 if a KPI Failure has occurred, deduct the applicable Service Credits payable by the Supplier to the Buyer; and/or\n\n1.a.4 if a Critical KPI Failure has occurred, exercise its right to Compensation for Critical KPI Failure (including the right to terminate for Material Default and the consequences of termination in Clause 13.4.1 of the General Terms shall apply).\n\n2. Service Credits\n\n2.1 The Buyer shall use the Performance Monitoring Reports supplied by the Supplier to verify the calculation and accuracy of the Service Credits, if any, applicable to each Service Period.\n\n2.2 Service Credits are a reduction of the amounts payable in respect of the Deliverables and do not include VAT. The Supplier shall set-off the value of any Service Credits against the appropriate invoice in accordance with calculation formula in the Annex to Part A of this Schedule.\n\nAnnex A to Part A: Key Performance Indicators and Service Credits Table\n\n[Buyer Guidance: The following table and calculation are included by way of example only. Procurement-specific Key Performance Indicators (or KPIs) and formulae, including Key Performance Indicators relating to Social Value, should be incorporated. In line with the Sourcing Playbook, it is HMG’s intention to publish the top Key Performance Indicators for the Government’s most important contracts. Where this publication requirement applies to this Contract, the Buyer must select at least three Key Performance Indicators which shall be publishable and must also select the single most important Social Value KPI, which shall also be publishable (four Key Performance Indicators in total). Buyers can indicate which are publishable in the table below.\n\n[Guidance: The table and calculation below are included by way of example only.\n\nKey Performance Indicators (“KPIs”) and the Procurement Act 2023\n\nThe Procurement Act 2023 and the Procurement Regulations 2024 set out important provisions for contracts with an estimated value of more than £5 million as follows:\n\n• Section 52(1) of the Procurement Act 2023 requires a Buyer to set at least 3 KPIs unless it considers that KPIs will not appropriately assess a supplier’s performance.\n\n• Section 52(3) of the Procurement Act 2023 requires Buyers to publish all of the KPIs set under section 52(1). In most cases, Buyers will satisfy this by complying with the obligation in section 53(3) of the of the Procurement Act 2023 which says they must publish a copy of any contract with an estimated value of more than £5 million.\n\n• In respect of contract details notices under the Procurement Regulations 2024:\n\n◦ Regulation 32(2)(r) and regulation 35(2)(a) provides that a Buyer must include a description of the 3 KPIs the Buyer regards, at the time the contract details notice is published, as most material to performance of the contract obligations.\n\n◦ Regulation 32(2)(s) and regulation 35(2)(a) instructs Buyers who have deemed KPIs not appropriate for assessing the performance of their contract, to explain why. Section 71(2) of the Procurement Act 2023 requires a Buyer to assess and publish performance against the KPIs at least once in every period of twelve months throughout the life of the contract, and on termination of the contract.\n\n• In respect of contract performance notices under the Procurement Regulations 2024:\n\n◦ Regulation 39(4)(d) and (e) provide that a Buyer must include a description of the 3 KPIs that it regards as most material to performance of the contract obligations at the time the contract performance notice is published and a statement that the notice is being used to set out the Buyer’s assessment of performance against those 3 KPIs.\n\n• It is worth noting that a Social Value KPI may be one included as one of these 3 KPIs reported in the contract detail notice, and contract performance notices, should a Buyer regard it as most material to performance of the contract at the time.\n\nIt is possible that the KPIs selected as the top 3 may change throughout the life of the contract, meaning that those appearing in future contract performance notices may be different to those published at the time of contract award and within the contract details notice.\n\nBuyers should note the exemptions in sections 94 and 99 of the Procurement Act 2023. If a Buyer withholds information under section 94 of the Procurement Act 2023, it must publish the fact that the information is being withheld and which sub-section of section 94 it is being withheld under.\n\nThese obligations (and applicable exemptions) on publishing KPIs have been incorporated into the defined term of “Transparency Information” within this contract, and it is expected that performance against any KPIs set under the contract can be published. Buyers should refer to the KPI guidance published on Gov.uk (https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-key-performance-indicators-html) for further information.\n\nCommercial Playbooks and KPIs\n\nThe Procurement Act 2023 expands the current KPI reporting requirement policy for Central Government Buyers and associated Arm's Length Bodies (\"ALBs\"). The requirements in the Procurement Act are in addition to (and so do not replace) those set out in the Commercial Playbooks. Please refer to the extra notes below the example table.\n\nFor example, where a Buyer is a Central Government Department or ALB, they must:\n\n• in line with the Sourcing Playbook, publish the top 3 operational KPIs for the Government’s most important contracts on a quarterly basis; and\n\n• where the Digital, Data and Technology Playbook (DDAT) (https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook) applies to the Contract, comply with the DDAT policy requirements to publish 4 mandatory DDAT KPIs on a regular basis.\n\nKey Performance Indicators (KPIs)\n\nKPI details\n\nKey Performance Indicator Performance Criterion\n\nKey Indicator\n\nKPI Performance Measure\n\nKPI Threshold\n\nService Credit for each Service Period\n\nMeasurement Period\n\n[Accurate and timely billing of Buyer\n\nAccuracy /Timelines at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[Insert assessment frequency. See guidance above on frequencies of assessment (and therefore publication) under the Procurement Act 2024, the Sourcing Playbook, and DDaT Playbook. See also para 1.7 of Part B below on publication]\n\nAccess to Buyer support\n\nAvailability at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[See above]\n\n[Social Value KPI 1]\n\n[Note: Where appropriate (see guidance above), this can be set at 0%]\n\n[See above]\n\n[Social Value KPI 2]\n\n[See above]\n\n[Social Value KPI 3]\n\n[See above]\n\nThe Service Credits shall be calculated on the basis of the following formula:\n\n[Example:\n\nFormula: x% (KPI Performance Measure) - y% (actual KPI performance)\n\nz% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer\n\nWorked example: 98% (e.g. KPI Performance Measure requirement for accurate and timely billing Key Performance Indicator) - 75% (e.g. actual performance achieved against this Key Performance Indicator in a Service Period)\n\n23% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer]\n\nMapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024\n\n[Guidance: The following table provides space to set out how the performance ratings set out in Regulation 39(5) of the Procurement Regulations 2024 are to be mapped against the performance ratings used for the purposes of this Contract. For example:\n\nGood = KPI Performance Measure\n\nApproaching Target = [0.01]% - [1.00]% below the KPI Performance Measure\n\nRequires Improvement = [1.01]% - [2.00]% below the KPI Performance Measure\n\nInadequate = [2.01]% - [3.00]% below the KPI Performance Measure, or below the KPI Threshold ([●]%)\n\nOther = where performance of the Supplier cannot be described as ‘Good’, ‘Approaching Target’, ‘Requires Improvement’ or ‘Inadequate’ due to any other factor(s).\n\nThese are indicative only and will vary depending on the nature of the procurement and contract to be entered into. Buyers should therefore carefully consider the appropriate performance metrics to be used on a case-by-case basis]\n\nRegulation 39(5) Rating\n\nLevel of performance against the KPI Performance Measure\n\nGood\n\nApproaching Target\n\nRequires Improvement\n\nInadequate\n\nOther"
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Part A.1",
+   "heading": "Key Performance Indicators",
+   "at": {
+    "start": 3700,
+    "end": 4727,
+    "quote": "1. Key Performance Indicators\n\nIf the level of performance of the Supplier:\n\n1.1 is likely to or fails to meet any KPI Performance Measure; or\n\n1.2 is likely to cause or causes a Critical KPI Failure to occur, the Supplier shall immediately notify the Buyer in writing and the Buyer, in its absolute discretion and without limiting any other of its rights, may:\n\n1.a.1 require the Supplier to immediately take all remedial action that is reasonable to mitigate the impact on the Buyer and to rectify or prevent a KPI Failure or Critical KPI Failure from taking place or recurring;\n\n1.a.2 instruct the Supplier to comply with the Rectification Plan Process;\n\n1.a.3 if a KPI Failure has occurred, deduct the applicable Service Credits payable by the Supplier to the Buyer; and/or\n\n1.a.4 if a Critical KPI Failure has occurred, exercise its right to Compensation for Critical KPI Failure (including the right to terminate for Material Default and the consequences of termination in Clause 13.4.1 of the General Terms shall apply)."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.1",
+   "label": "Part A.1.1",
+   "at": {
+    "start": 3777,
+    "end": 3842,
+    "quote": "1.1 is likely to or fails to meet any KPI Performance Measure; or"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.2",
+   "label": "Part A.1.2",
+   "at": {
+    "start": 3844,
+    "end": 4061,
+    "quote": "1.2 is likely to cause or causes a Critical KPI Failure to occur, the Supplier shall immediately notify the Buyer in writing and the Buyer, in its absolute discretion and without limiting any other of its rights, may:"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a.1",
+   "label": "1.a.1",
+   "at": {
+    "start": 4063,
+    "end": 4280,
+    "quote": "1.a.1 require the Supplier to immediately take all remedial action that is reasonable to mitigate the impact on the Buyer and to rectify or prevent a KPI Failure or Critical KPI Failure from taking place or recurring;"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a.2",
+   "label": "1.a.2",
+   "at": {
+    "start": 4282,
+    "end": 4356,
+    "quote": "1.a.2 instruct the Supplier to comply with the Rectification Plan Process;"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a.3",
+   "label": "1.a.3",
+   "at": {
+    "start": 4358,
+    "end": 4477,
+    "quote": "1.a.3 if a KPI Failure has occurred, deduct the applicable Service Credits payable by the Supplier to the Buyer; and/or"
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a.4",
+   "label": "1.a.4",
+   "at": {
+    "start": 4479,
+    "end": 4727,
+    "quote": "1.a.4 if a Critical KPI Failure has occurred, exercise its right to Compensation for Critical KPI Failure (including the right to terminate for Material Default and the consequences of termination in Clause 13.4.1 of the General Terms shall apply)."
+   },
+   "parent": "cA1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "Part A.2",
+   "heading": "Service Credits",
+   "at": {
+    "start": 4729,
+    "end": 5225,
+    "quote": "2. Service Credits\n\n2.1 The Buyer shall use the Performance Monitoring Reports supplied by the Supplier to verify the calculation and accuracy of the Service Credits, if any, applicable to each Service Period.\n\n2.2 Service Credits are a reduction of the amounts payable in respect of the Deliverables and do not include VAT. The Supplier shall set-off the value of any Service Credits against the appropriate invoice in accordance with calculation formula in the Annex to Part A of this Schedule."
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.1",
+   "label": "Part A.2.1",
+   "at": {
+    "start": 4749,
+    "end": 4938,
+    "quote": "2.1 The Buyer shall use the Performance Monitoring Reports supplied by the Supplier to verify the calculation and accuracy of the Service Credits, if any, applicable to each Service Period."
+   },
+   "parent": "cA2",
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.2",
+   "label": "Part A.2.2",
+   "at": {
+    "start": 4940,
+    "end": 5225,
+    "quote": "2.2 Service Credits are a reduction of the amounts payable in respect of the Deliverables and do not include VAT. The Supplier shall set-off the value of any Service Credits against the appropriate invoice in accordance with calculation formula in the Annex to Part A of this Schedule."
+   },
+   "parent": "cA2",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAX",
+   "label": "Annex A to Part A",
+   "heading": "Key Performance Indicators and Service Credits Table",
+   "at": {
+    "start": 5227,
+    "end": 12988,
+    "quote": "Annex A to Part A: Key Performance Indicators and Service Credits Table\n\n[Buyer Guidance: The following table and calculation are included by way of example only. Procurement-specific Key Performance Indicators (or KPIs) and formulae, including Key Performance Indicators relating to Social Value, should be incorporated. In line with the Sourcing Playbook, it is HMG’s intention to publish the top Key Performance Indicators for the Government’s most important contracts. Where this publication requirement applies to this Contract, the Buyer must select at least three Key Performance Indicators which shall be publishable and must also select the single most important Social Value KPI, which shall also be publishable (four Key Performance Indicators in total). Buyers can indicate which are publishable in the table below.\n\n[Guidance: The table and calculation below are included by way of example only.\n\nKey Performance Indicators (“KPIs”) and the Procurement Act 2023\n\nThe Procurement Act 2023 and the Procurement Regulations 2024 set out important provisions for contracts with an estimated value of more than £5 million as follows:\n\n• Section 52(1) of the Procurement Act 2023 requires a Buyer to set at least 3 KPIs unless it considers that KPIs will not appropriately assess a supplier’s performance.\n\n• Section 52(3) of the Procurement Act 2023 requires Buyers to publish all of the KPIs set under section 52(1). In most cases, Buyers will satisfy this by complying with the obligation in section 53(3) of the of the Procurement Act 2023 which says they must publish a copy of any contract with an estimated value of more than £5 million.\n\n• In respect of contract details notices under the Procurement Regulations 2024:\n\n◦ Regulation 32(2)(r) and regulation 35(2)(a) provides that a Buyer must include a description of the 3 KPIs the Buyer regards, at the time the contract details notice is published, as most material to performance of the contract obligations.\n\n◦ Regulation 32(2)(s) and regulation 35(2)(a) instructs Buyers who have deemed KPIs not appropriate for assessing the performance of their contract, to explain why. Section 71(2) of the Procurement Act 2023 requires a Buyer to assess and publish performance against the KPIs at least once in every period of twelve months throughout the life of the contract, and on termination of the contract.\n\n• In respect of contract performance notices under the Procurement Regulations 2024:\n\n◦ Regulation 39(4)(d) and (e) provide that a Buyer must include a description of the 3 KPIs that it regards as most material to performance of the contract obligations at the time the contract performance notice is published and a statement that the notice is being used to set out the Buyer’s assessment of performance against those 3 KPIs.\n\n• It is worth noting that a Social Value KPI may be one included as one of these 3 KPIs reported in the contract detail notice, and contract performance notices, should a Buyer regard it as most material to performance of the contract at the time.\n\nIt is possible that the KPIs selected as the top 3 may change throughout the life of the contract, meaning that those appearing in future contract performance notices may be different to those published at the time of contract award and within the contract details notice.\n\nBuyers should note the exemptions in sections 94 and 99 of the Procurement Act 2023. If a Buyer withholds information under section 94 of the Procurement Act 2023, it must publish the fact that the information is being withheld and which sub-section of section 94 it is being withheld under.\n\nThese obligations (and applicable exemptions) on publishing KPIs have been incorporated into the defined term of “Transparency Information” within this contract, and it is expected that performance against any KPIs set under the contract can be published. Buyers should refer to the KPI guidance published on Gov.uk (https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-key-performance-indicators-html) for further information.\n\nCommercial Playbooks and KPIs\n\nThe Procurement Act 2023 expands the current KPI reporting requirement policy for Central Government Buyers and associated Arm's Length Bodies (\"ALBs\"). The requirements in the Procurement Act are in addition to (and so do not replace) those set out in the Commercial Playbooks. Please refer to the extra notes below the example table.\n\nFor example, where a Buyer is a Central Government Department or ALB, they must:\n\n• in line with the Sourcing Playbook, publish the top 3 operational KPIs for the Government’s most important contracts on a quarterly basis; and\n\n• where the Digital, Data and Technology Playbook (DDAT) (https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook) applies to the Contract, comply with the DDAT policy requirements to publish 4 mandatory DDAT KPIs on a regular basis.\n\nKey Performance Indicators (KPIs)\n\nKPI details\n\nKey Performance Indicator Performance Criterion\n\nKey Indicator\n\nKPI Performance Measure\n\nKPI Threshold\n\nService Credit for each Service Period\n\nMeasurement Period\n\n[Accurate and timely billing of Buyer\n\nAccuracy /Timelines at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[Insert assessment frequency. See guidance above on frequencies of assessment (and therefore publication) under the Procurement Act 2024, the Sourcing Playbook, and DDaT Playbook. See also para 1.7 of Part B below on publication]\n\nAccess to Buyer support\n\nAvailability at least 98% at all times\n\n0.5% Service Credit gained for each percentage under the specified KPI Performance Measure\n\n[See above]\n\n[Social Value KPI 1]\n\n[Note: Where appropriate (see guidance above), this can be set at 0%]\n\n[See above]\n\n[Social Value KPI 2]\n\n[See above]\n\n[Social Value KPI 3]\n\n[See above]\n\nThe Service Credits shall be calculated on the basis of the following formula:\n\n[Example:\n\nFormula: x% (KPI Performance Measure) - y% (actual KPI performance)\n\nz% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer\n\nWorked example: 98% (e.g. KPI Performance Measure requirement for accurate and timely billing Key Performance Indicator) - 75% (e.g. actual performance achieved against this Key Performance Indicator in a Service Period)\n\n23% of the Charges payable to the Buyer as Service Credits to be deducted from the next Invoice payable by the Buyer]\n\nMapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024\n\n[Guidance: The following table provides space to set out how the performance ratings set out in Regulation 39(5) of the Procurement Regulations 2024 are to be mapped against the performance ratings used for the purposes of this Contract. For example:\n\nGood = KPI Performance Measure\n\nApproaching Target = [0.01]% - [1.00]% below the KPI Performance Measure\n\nRequires Improvement = [1.01]% - [2.00]% below the KPI Performance Measure\n\nInadequate = [2.01]% - [3.00]% below the KPI Performance Measure, or below the KPI Threshold ([●]%)\n\nOther = where performance of the Supplier cannot be described as ‘Good’, ‘Approaching Target’, ‘Requires Improvement’ or ‘Inadequate’ due to any other factor(s).\n\nThese are indicative only and will vary depending on the nature of the procurement and contract to be entered into. Buyers should therefore carefully consider the appropriate performance metrics to be used on a case-by-case basis]\n\nRegulation 39(5) Rating\n\nLevel of performance against the KPI Performance Measure\n\nGood\n\nApproaching Target\n\nRequires Improvement\n\nInadequate\n\nOther"
+   },
+   "parent": "cA",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAXm",
+   "label": "Mapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024",
+   "at": {
+    "start": 11771,
+    "end": 12988,
+    "quote": "Mapping of levels of performance under the KPI Performance Measures to ratings under Regulation 39(5) of the Procurement Regulations 2024\n\n[Guidance: The following table provides space to set out how the performance ratings set out in Regulation 39(5) of the Procurement Regulations 2024 are to be mapped against the performance ratings used for the purposes of this Contract. For example:\n\nGood = KPI Performance Measure\n\nApproaching Target = [0.01]% - [1.00]% below the KPI Performance Measure\n\nRequires Improvement = [1.01]% - [2.00]% below the KPI Performance Measure\n\nInadequate = [2.01]% - [3.00]% below the KPI Performance Measure, or below the KPI Threshold ([●]%)\n\nOther = where performance of the Supplier cannot be described as ‘Good’, ‘Approaching Target’, ‘Requires Improvement’ or ‘Inadequate’ due to any other factor(s).\n\nThese are indicative only and will vary depending on the nature of the procurement and contract to be entered into. Buyers should therefore carefully consider the appropriate performance metrics to be used on a case-by-case basis]\n\nRegulation 39(5) Rating\n\nLevel of performance against the KPI Performance Measure\n\nGood\n\nApproaching Target\n\nRequires Improvement\n\nInadequate\n\nOther"
+   },
+   "parent": "cAX",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Part B",
+   "heading": "Performance Monitoring",
+   "at": {
+    "start": 12990,
+    "end": 17188,
+    "quote": "Part B: Performance Monitoring\n\n1. Performance Monitoring and Performance Review\n\n1.1 Within twenty (20) Working Days of the Effective Date the Supplier shall provide the Buyer with details of how the process in respect of the monitoring and reporting of Key Performance Indicators will operate between the Parties and the Parties will endeavour to agree such process as soon as reasonably possible.\n\n1.2 The Supplier shall provide the Buyer with performance monitoring reports (\"Performance Monitoring Reports\") in accordance with the process agreed pursuant to Paragraph 1.1 of Part B of this Schedule and with such frequency as shall be agreed between the Parties pursuant to Paragraph 1.1 to enable the Buyer to assess the Supplier’s performance against each Key Performance Indicator in each Measurement Period. The Performance Monitoring Reports shall contain, as a minimum, the following information in respect of the relevant Service Period just ended:\n\n1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;\n\n1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;\n\n1.2.3 details of any Critical KPI Failures;\n\n1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;\n\n1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and\n\n1.2.6 such other details as the Buyer may reasonably require from time to time.\n\n1.3 The Parties shall attend meetings to discuss Performance Monitoring Reports (\"Performance Review Meetings\") on a Monthly basis. The Performance Review Meetings will be the forum for the review by the Supplier and the Buyer of the Performance Monitoring Reports. The Performance Review Meetings shall:\n\n1.3.1 take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require;\n\n1.3.2 be attended by the Supplier's Representative and the Buyer’s Representative; and\n\n1.3.3 be fully minuted by the Supplier and the minutes will be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting.\n\n1.4 The minutes of the preceding Month's Performance Review Meeting will be agreed and signed by both the Supplier's Representative and the Buyer’s Representative at each meeting.\n\n1.5 The Supplier shall provide to the Buyer such documentation as the Buyer may reasonably require in order to verify the level of the performance by the Supplier and the calculations of the amount of Service Credits for any specified Service Period.\n\n1.6 The relevant table in the Annex to Part A of this Schedule describes how the levels of performance under the KPI Performance Measures will be mapped to the performance ratings prescribed under Regulation 39(5) of the Procurement Regulations 2024. The mapping set out in that table will be applied by the Buyer when publishing relevant Transparency Information relating to the Key Performance Indicators and/or the Supplier's performance against the relevant KPIs pursuant to Section 52(3) and/or Section 71(2) of the Procurement Act 2023 and the associated Regulations.\n\n1.7 The Supplier acknowledges and agrees that, each time the Buyer conducts an assessment of the Supplier’s performance against a Key Performance Indicator, the Buyer may publish information as required by Law in relation to that assessment.\n\n2. Satisfaction Surveys\n\nThe Buyer may undertake satisfaction surveys in respect of the Supplier's provision of the Deliverables. The Buyer shall be entitled to notify the Supplier of any aspects of their performance of the provision of the Deliverables which the responses to the Satisfaction Surveys reasonably suggest are not in accordance with the Contract."
+   },
+   "parent": "cS",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1",
+   "label": "Part B.1",
+   "heading": "Performance Monitoring and Performance Review",
+   "at": {
+    "start": 13022,
+    "end": 16825,
+    "quote": "1. Performance Monitoring and Performance Review\n\n1.1 Within twenty (20) Working Days of the Effective Date the Supplier shall provide the Buyer with details of how the process in respect of the monitoring and reporting of Key Performance Indicators will operate between the Parties and the Parties will endeavour to agree such process as soon as reasonably possible.\n\n1.2 The Supplier shall provide the Buyer with performance monitoring reports (\"Performance Monitoring Reports\") in accordance with the process agreed pursuant to Paragraph 1.1 of Part B of this Schedule and with such frequency as shall be agreed between the Parties pursuant to Paragraph 1.1 to enable the Buyer to assess the Supplier’s performance against each Key Performance Indicator in each Measurement Period. The Performance Monitoring Reports shall contain, as a minimum, the following information in respect of the relevant Service Period just ended:\n\n1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;\n\n1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;\n\n1.2.3 details of any Critical KPI Failures;\n\n1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;\n\n1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and\n\n1.2.6 such other details as the Buyer may reasonably require from time to time.\n\n1.3 The Parties shall attend meetings to discuss Performance Monitoring Reports (\"Performance Review Meetings\") on a Monthly basis. The Performance Review Meetings will be the forum for the review by the Supplier and the Buyer of the Performance Monitoring Reports. The Performance Review Meetings shall:\n\n1.3.1 take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require;\n\n1.3.2 be attended by the Supplier's Representative and the Buyer’s Representative; and\n\n1.3.3 be fully minuted by the Supplier and the minutes will be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting.\n\n1.4 The minutes of the preceding Month's Performance Review Meeting will be agreed and signed by both the Supplier's Representative and the Buyer’s Representative at each meeting.\n\n1.5 The Supplier shall provide to the Buyer such documentation as the Buyer may reasonably require in order to verify the level of the performance by the Supplier and the calculations of the amount of Service Credits for any specified Service Period.\n\n1.6 The relevant table in the Annex to Part A of this Schedule describes how the levels of performance under the KPI Performance Measures will be mapped to the performance ratings prescribed under Regulation 39(5) of the Procurement Regulations 2024. The mapping set out in that table will be applied by the Buyer when publishing relevant Transparency Information relating to the Key Performance Indicators and/or the Supplier's performance against the relevant KPIs pursuant to Section 52(3) and/or Section 71(2) of the Procurement Act 2023 and the associated Regulations.\n\n1.7 The Supplier acknowledges and agrees that, each time the Buyer conducts an assessment of the Supplier’s performance against a Key Performance Indicator, the Buyer may publish information as required by Law in relation to that assessment."
+   },
+   "parent": "cB",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.1",
+   "label": "Part B.1.1",
+   "at": {
+    "start": 13072,
+    "end": 13389,
+    "quote": "1.1 Within twenty (20) Working Days of the Effective Date the Supplier shall provide the Buyer with details of how the process in respect of the monitoring and reporting of Key Performance Indicators will operate between the Parties and the Parties will endeavour to agree such process as soon as reasonably possible."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.2",
+   "label": "Part B.1.2",
+   "at": {
+    "start": 13391,
+    "end": 14751,
+    "quote": "1.2 The Supplier shall provide the Buyer with performance monitoring reports (\"Performance Monitoring Reports\") in accordance with the process agreed pursuant to Paragraph 1.1 of Part B of this Schedule and with such frequency as shall be agreed between the Parties pursuant to Paragraph 1.1 to enable the Buyer to assess the Supplier’s performance against each Key Performance Indicator in each Measurement Period. The Performance Monitoring Reports shall contain, as a minimum, the following information in respect of the relevant Service Period just ended:\n\n1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;\n\n1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;\n\n1.2.3 details of any Critical KPI Failures;\n\n1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;\n\n1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and\n\n1.2.6 such other details as the Buyer may reasonably require from time to time."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "at": {
+    "start": 13952,
+    "end": 14239,
+    "quote": "1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;"
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "at": {
+    "start": 14241,
+    "end": 14352,
+    "quote": "1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;"
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "at": {
+    "start": 14354,
+    "end": 14397,
+    "quote": "1.2.3 details of any Critical KPI Failures;"
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "at": {
+    "start": 14399,
+    "end": 14499,
+    "quote": "1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;"
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "at": {
+    "start": 14501,
+    "end": 14670,
+    "quote": "1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and"
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.6",
+   "label": "1.2.6",
+   "at": {
+    "start": 14672,
+    "end": 14751,
+    "quote": "1.2.6 such other details as the Buyer may reasonably require from time to time."
+   },
+   "parent": "cB1.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.3",
+   "label": "1.3",
+   "at": {
+    "start": 14753,
+    "end": 15574,
+    "quote": "1.3 The Parties shall attend meetings to discuss Performance Monitoring Reports (\"Performance Review Meetings\") on a Monthly basis. The Performance Review Meetings will be the forum for the review by the Supplier and the Buyer of the Performance Monitoring Reports. The Performance Review Meetings shall:\n\n1.3.1 take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require;\n\n1.3.2 be attended by the Supplier's Representative and the Buyer’s Representative; and\n\n1.3.3 be fully minuted by the Supplier and the minutes will be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3.1",
+   "label": "1.3.1",
+   "at": {
+    "start": 15059,
+    "end": 15258,
+    "quote": "1.3.1 take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require;"
+   },
+   "parent": "cB1.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3.2",
+   "label": "1.3.2",
+   "at": {
+    "start": 15260,
+    "end": 15346,
+    "quote": "1.3.2 be attended by the Supplier's Representative and the Buyer’s Representative; and"
+   },
+   "parent": "cB1.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3.3",
+   "label": "1.3.3",
+   "at": {
+    "start": 15348,
+    "end": 15574,
+    "quote": "1.3.3 be fully minuted by the Supplier and the minutes will be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting."
+   },
+   "parent": "cB1.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.4",
+   "label": "1.4",
+   "at": {
+    "start": 15576,
+    "end": 15755,
+    "quote": "1.4 The minutes of the preceding Month's Performance Review Meeting will be agreed and signed by both the Supplier's Representative and the Buyer’s Representative at each meeting."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.5",
+   "label": "1.5",
+   "at": {
+    "start": 15757,
+    "end": 16007,
+    "quote": "1.5 The Supplier shall provide to the Buyer such documentation as the Buyer may reasonably require in order to verify the level of the performance by the Supplier and the calculations of the amount of Service Credits for any specified Service Period."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.6",
+   "label": "1.6",
+   "at": {
+    "start": 16009,
+    "end": 16582,
+    "quote": "1.6 The relevant table in the Annex to Part A of this Schedule describes how the levels of performance under the KPI Performance Measures will be mapped to the performance ratings prescribed under Regulation 39(5) of the Procurement Regulations 2024. The mapping set out in that table will be applied by the Buyer when publishing relevant Transparency Information relating to the Key Performance Indicators and/or the Supplier's performance against the relevant KPIs pursuant to Section 52(3) and/or Section 71(2) of the Procurement Act 2023 and the associated Regulations."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB1.7",
+   "label": "1.7",
+   "at": {
+    "start": 16584,
+    "end": 16825,
+    "quote": "1.7 The Supplier acknowledges and agrees that, each time the Buyer conducts an assessment of the Supplier’s performance against a Key Performance Indicator, the Buyer may publish information as required by Law in relation to that assessment."
+   },
+   "parent": "cB1",
+   "found_by": "ab"
+  },
+  {
+   "id": "cB2",
+   "label": "Part B.2",
+   "heading": "Satisfaction Surveys",
+   "at": {
+    "start": 16827,
+    "end": 17188,
+    "quote": "2. Satisfaction Surveys\n\nThe Buyer may undertake satisfaction surveys in respect of the Supplier's provision of the Deliverables. The Buyer shall be entitled to notify the Supplier of any aspects of their performance of the provision of the Deliverables which the responses to the Satisfaction Surveys reasonably suggest are not in accordance with the Contract."
+   },
+   "parent": "cB",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "sup",
+   "name": "Supplier",
+   "kind": "company",
+   "at": {
+    "start": 726,
+    "end": 734,
+    "quote": "Supplier"
+   },
+   "role": "Supplier",
+   "note": "Template: the name is not given.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 726,
+     "end": 734,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1176,
+     "end": 1184,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1231,
+     "end": 1239,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1437,
+     "end": 1445,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1581,
+     "end": 1589,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1875,
+     "end": 1883,
+     "quote": "Supplier"
+    },
+    {
+     "start": 1940,
+     "end": 1948,
+     "quote": "Supplier"
+    },
+    {
+     "start": 2254,
+     "end": 2262,
+     "quote": "Supplier"
+    },
+    {
+     "start": 2480,
+     "end": 2488,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3366,
+     "end": 3374,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3612,
+     "end": 3620,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3766,
+     "end": 3774,
+     "quote": "Supplier"
+    },
+    {
+     "start": 3914,
+     "end": 3922,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4081,
+     "end": 4089,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4301,
+     "end": 4309,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4448,
+     "end": 4456,
+     "quote": "Supplier"
+    },
+    {
+     "start": 4824,
+     "end": 4832,
+     "quote": "Supplier"
+    },
+    {
+     "start": 5058,
+     "end": 5066,
+     "quote": "Supplier"
+    },
+    {
+     "start": 12478,
+     "end": 12486,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13134,
+     "end": 13142,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13399,
+     "end": 13407,
+     "quote": "Supplier"
+    },
+    {
+     "start": 13717,
+     "end": 13725,
+     "quote": "Supplier"
+    },
+    {
+     "start": 14957,
+     "end": 14965,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15154,
+     "end": 15162,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15285,
+     "end": 15293,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15378,
+     "end": 15386,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15429,
+     "end": 15437,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15682,
+     "end": 15690,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15765,
+     "end": 15773,
+     "quote": "Supplier"
+    },
+    {
+     "start": 15911,
+     "end": 15919,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16427,
+     "end": 16435,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16592,
+     "end": 16600,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16681,
+     "end": 16689,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16915,
+     "end": 16923,
+     "quote": "Supplier"
+    },
+    {
+     "start": 16999,
+     "end": 17007,
+     "quote": "Supplier"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "buy",
+   "name": "Buyer",
+   "kind": "public_body",
+   "at": {
+    "start": 1192,
+    "end": 1197,
+    "quote": "Buyer"
+   },
+   "role": "Buyer",
+   "not_in": [
+    "Buyer Guidance"
+   ],
+   "note": "Template: the name is not given. The guidance treats every Buyer as a public contracting authority.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1192,
+     "end": 1197,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1642,
+     "end": 1647,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1850,
+     "end": 1855,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1998,
+     "end": 2003,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2176,
+     "end": 2181,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2754,
+     "end": 2759,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2854,
+     "end": 2859,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2953,
+     "end": 2958,
+     "quote": "Buyer"
+    },
+    {
+     "start": 3197,
+     "end": 3202,
+     "quote": "Buyer"
+    },
+    {
+     "start": 3547,
+     "end": 3552,
+     "quote": "Buyer"
+    },
+    {
+     "start": 3952,
+     "end": 3957,
+     "quote": "Buyer"
+    },
+    {
+     "start": 3977,
+     "end": 3982,
+     "quote": "Buyer"
+    },
+    {
+     "start": 4179,
+     "end": 4184,
+     "quote": "Buyer"
+    },
+    {
+     "start": 4464,
+     "end": 4469,
+     "quote": "Buyer"
+    },
+    {
+     "start": 4757,
+     "end": 4762,
+     "quote": "Buyer"
+    },
+    {
+     "start": 5765,
+     "end": 5770,
+     "quote": "Buyer"
+    },
+    {
+     "start": 6424,
+     "end": 6429,
+     "quote": "Buyer"
+    },
+    {
+     "start": 7023,
+     "end": 7028,
+     "quote": "Buyer"
+    },
+    {
+     "start": 7074,
+     "end": 7079,
+     "quote": "Buyer"
+    },
+    {
+     "start": 7423,
+     "end": 7428,
+     "quote": "Buyer"
+    },
+    {
+     "start": 7732,
+     "end": 7737,
+     "quote": "Buyer"
+    },
+    {
+     "start": 7973,
+     "end": 7978,
+     "quote": "Buyer"
+    },
+    {
+     "start": 8201,
+     "end": 8206,
+     "quote": "Buyer"
+    },
+    {
+     "start": 8643,
+     "end": 8648,
+     "quote": "Buyer"
+    },
+    {
+     "start": 9716,
+     "end": 9721,
+     "quote": "Buyer"
+    },
+    {
+     "start": 10430,
+     "end": 10435,
+     "quote": "Buyer"
+    },
+    {
+     "start": 10817,
+     "end": 10822,
+     "quote": "Buyer"
+    },
+    {
+     "start": 11346,
+     "end": 11351,
+     "quote": "Buyer"
+    },
+    {
+     "start": 11423,
+     "end": 11428,
+     "quote": "Buyer"
+    },
+    {
+     "start": 11686,
+     "end": 11691,
+     "quote": "Buyer"
+    },
+    {
+     "start": 11763,
+     "end": 11768,
+     "quote": "Buyer"
+    },
+    {
+     "start": 13161,
+     "end": 13166,
+     "quote": "Buyer"
+    },
+    {
+     "start": 13426,
+     "end": 13431,
+     "quote": "Buyer"
+    },
+    {
+     "start": 13697,
+     "end": 13702,
+     "quote": "Buyer"
+    },
+    {
+     "start": 14704,
+     "end": 14709,
+     "quote": "Buyer"
+    },
+    {
+     "start": 14974,
+     "end": 14979,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15227,
+     "end": 15232,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15319,
+     "end": 15324,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15495,
+     "end": 15500,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15716,
+     "end": 15721,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15795,
+     "end": 15800,
+     "quote": "Buyer"
+    },
+    {
+     "start": 15827,
+     "end": 15832,
+     "quote": "Buyer"
+    },
+    {
+     "start": 16317,
+     "end": 16322,
+     "quote": "Buyer"
+    },
+    {
+     "start": 16645,
+     "end": 16650,
+     "quote": "Buyer"
+    },
+    {
+     "start": 16745,
+     "end": 16750,
+     "quote": "Buyer"
+    },
+    {
+     "start": 16856,
+     "end": 16861,
+     "quote": "Buyer"
+    },
+    {
+     "start": 16961,
+     "end": 16966,
+     "quote": "Buyer"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 195,
+    "end": 215,
+    "quote": "Critical KPI Failure"
+   },
+   "meaning": {
+    "start": 218,
+    "end": 263,
+    "quote": "has the meaning given to it in the Order Form"
+   },
+   "uses": [
+    {
+     "start": 195,
+     "end": 215,
+     "quote": "Critical KPI Failure"
+    },
+    {
+     "start": 3005,
+     "end": 3025,
+     "quote": "Critical KPI Failure"
+    },
+    {
+     "start": 3050,
+     "end": 3070,
+     "quote": "Critical KPI Failure"
+    },
+    {
+     "start": 3879,
+     "end": 3899,
+     "quote": "Critical KPI Failure"
+    },
+    {
+     "start": 4228,
+     "end": 4248,
+     "quote": "Critical KPI Failure"
+    },
+    {
+     "start": 4490,
+     "end": 4510,
+     "quote": "Critical KPI Failure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 267,
+    "end": 278,
+    "quote": "KPI Failure"
+   },
+   "meaning": {
+    "start": 281,
+    "end": 368,
+    "quote": "a failure to meet the KPI Performance Measure in respect of a Key Performance Indicator"
+   },
+   "uses": [
+    {
+     "start": 267,
+     "end": 278,
+     "quote": "KPI Failure"
+    },
+    {
+     "start": 1612,
+     "end": 1623,
+     "quote": "KPI Failure"
+    },
+    {
+     "start": 2217,
+     "end": 2228,
+     "quote": "KPI Failure"
+    },
+    {
+     "start": 2361,
+     "end": 2372,
+     "quote": "KPI Failure"
+    },
+    {
+     "start": 4213,
+     "end": 4224,
+     "quote": "KPI Failure"
+    },
+    {
+     "start": 4369,
+     "end": 4380,
+     "quote": "KPI Failure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 372,
+    "end": 395,
+    "quote": "KPI Performance Measure"
+   },
+   "meaning": {
+    "start": 407,
+    "end": 504,
+    "quote": "as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule"
+   },
+   "uses": [
+    {
+     "start": 303,
+     "end": 326,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 372,
+     "end": 395,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 1512,
+     "end": 1535,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 1906,
+     "end": 1929,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 3815,
+     "end": 3838,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 10298,
+     "end": 10321,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 10551,
+     "end": 10574,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 10939,
+     "end": 10962,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 11257,
+     "end": 11280,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 11456,
+     "end": 11479,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 12169,
+     "end": 12192,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 12243,
+     "end": 12266,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 12319,
+     "end": 12342,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 12385,
+     "end": 12408,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 12898,
+     "end": 12921,
+     "quote": "KPI Performance Measure"
+    },
+    {
+     "start": 14038,
+     "end": 14061,
+     "quote": "KPI Performance Measure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 508,
+    "end": 521,
+    "quote": "KPI Threshold"
+   },
+   "meaning": {
+    "start": 533,
+    "end": 631,
+    "quote": "as set out against the relevant Key Performance Indicators in the Annex to Part A of this Schedule"
+   },
+   "uses": [
+    {
+     "start": 508,
+     "end": 521,
+     "quote": "KPI Threshold"
+    },
+    {
+     "start": 2400,
+     "end": 2413,
+     "quote": "KPI Threshold"
+    },
+    {
+     "start": 10323,
+     "end": 10336,
+     "quote": "KPI Threshold"
+    },
+    {
+     "start": 12423,
+     "end": 12436,
+     "quote": "KPI Threshold"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 635,
+    "end": 653,
+    "quote": "Measurement Period"
+   },
+   "meaning": {
+    "start": 700,
+    "end": 858,
+    "quote": "the period over which the Supplier’s performance is measured as set out against the relevant Key Performance Indicator in the Annex to Part A of this Schedule"
+   },
+   "uses": [
+    {
+     "start": 635,
+     "end": 653,
+     "quote": "Measurement Period"
+    },
+    {
+     "start": 10378,
+     "end": 10396,
+     "quote": "Measurement Period"
+    },
+    {
+     "start": 13787,
+     "end": 13805,
+     "quote": "Measurement Period"
+    },
+    {
+     "start": 14107,
+     "end": 14125,
+     "quote": "Measurement Period"
+    },
+    {
+     "start": 14220,
+     "end": 14238,
+     "quote": "Measurement Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 862,
+    "end": 892,
+    "quote": "Performance Monitoring Reports"
+   },
+   "meaning": {
+    "start": 895,
+    "end": 960,
+    "quote": "has the meaning given in Paragraph 1.2 of Part B of this Schedule"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 968,
+    "end": 995,
+    "quote": "Performance Review Meetings"
+   },
+   "meaning": {
+    "start": 998,
+    "end": 1063,
+    "quote": "has the meaning given in Paragraph 1.3 of Part B of this Schedule"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1067,
+    "end": 1082,
+    "quote": "Service Credits"
+   },
+   "meaning": {
+    "start": 1085,
+    "end": 1286,
+    "quote": "any service credits specified in the Annex to Part A of this Schedule being payable by the Supplier to the Buyer in respect of any failure by the Supplier to meet one or more Key Performance Indicators"
+   },
+   "uses": [
+    {
+     "start": 1067,
+     "end": 1082,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 1724,
+     "end": 1739,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 3081,
+     "end": 3096,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 3683,
+     "end": 3698,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 4417,
+     "end": 4432,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 4732,
+     "end": 4747,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 4879,
+     "end": 4894,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 4944,
+     "end": 4959,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 5098,
+     "end": 5113,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 5277,
+     "end": 5292,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 11157,
+     "end": 11172,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 11355,
+     "end": 11370,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 11695,
+     "end": 11710,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 14511,
+     "end": 14526,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 14643,
+     "end": 14658,
+     "quote": "Service Credits"
+    },
+    {
+     "start": 15958,
+     "end": 15973,
+     "quote": "Service Credits"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1294,
+    "end": 1312,
+    "quote": "Service Credit Cap"
+   },
+   "meaning": {
+    "start": 1315,
+    "end": 1360,
+    "quote": "has the meaning given to it in the Order Form"
+   },
+   "uses": [
+    {
+     "start": 1294,
+     "end": 1312,
+     "quote": "Service Credit Cap"
+    },
+    {
+     "start": 2323,
+     "end": 2341,
+     "quote": "Service Credit Cap"
+    },
+    {
+     "start": 3225,
+     "end": 3243,
+     "quote": "Service Credit Cap"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3411,
+    "end": 3448,
+    "quote": "Compensation for Critical KPI Failure"
+   },
+   "meaning": {
+    "start": 3296,
+    "end": 3408,
+    "quote": "a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period"
+   },
+   "uses": [
+    {
+     "start": 3411,
+     "end": 3448,
+     "quote": "Compensation for Critical KPI Failure"
+    },
+    {
+     "start": 4547,
+     "end": 4584,
+     "quote": "Compensation for Critical KPI Failure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 13470,
+    "end": 13500,
+    "quote": "Performance Monitoring Reports"
+   },
+   "meaning": {
+    "start": 13437,
+    "end": 13467,
+    "quote": "performance monitoring reports"
+   },
+   "uses": [
+    {
+     "start": 862,
+     "end": 892,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 1960,
+     "end": 1990,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 4777,
+     "end": 4807,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 13470,
+     "end": 13500,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 13811,
+     "end": 13841,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 14802,
+     "end": 14832,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 14987,
+     "end": 15017,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 15103,
+     "end": 15133,
+     "quote": "Performance Monitoring Reports"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 14835,
+    "end": 14862,
+    "quote": "Performance Review Meetings"
+   },
+   "meaning": {
+    "start": 14782,
+    "end": 14832,
+    "quote": "meetings to discuss Performance Monitoring Reports"
+   },
+   "uses": [
+    {
+     "start": 968,
+     "end": 995,
+     "quote": "Performance Review Meetings"
+    },
+    {
+     "start": 14835,
+     "end": 14862,
+     "quote": "Performance Review Meetings"
+    },
+    {
+     "start": 14889,
+     "end": 14916,
+     "quote": "Performance Review Meetings"
+    },
+    {
+     "start": 15023,
+     "end": 15050,
+     "quote": "Performance Review Meetings"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 2229,
+    "end": 2341,
+    "quote": "except where:\n\n2.4.1 the Supplier has over the previous twelve (12) Month period exceeded the Service Credit Cap"
+   },
+   "note": "Any of the grounds in 2.4.1 to 2.4.3 is enough.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2379,
+    "end": 2413,
+    "quote": "exceeds the relevant KPI Threshold"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 2420,
+    "end": 2488,
+    "quote": "has arisen due to a Prohibited Act or wilful Default by the Supplier"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 2495,
+    "end": 2551,
+    "quote": "results in the corruption or loss of any Government Data"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 2739,
+    "end": 2834,
+    "quote": "results in the Buyer being required to make a compensation payment to one or more third parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 2850,
+    "end": 2999,
+    "quote": "the Buyer is also entitled to or does terminate the Contract pursuant to Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 3027,
+    "end": 3070,
+    "quote": "On the occurrence of a Critical KPI Failure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 3210,
+    "end": 3243,
+    "quote": "subject to the Service Credit Cap"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 3731,
+    "end": 3838,
+    "quote": "If the level of performance of the Supplier:\n\n1.1 is likely to or fails to meet any KPI Performance Measure"
+   },
+   "note": "Either 1.1 or 1.2 is enough.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 3848,
+    "end": 3908,
+    "quote": "is likely to cause or causes a Critical KPI Failure to occur"
+   },
+   "note": "Second alternative; the \"If\" is in the lead-in.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 4364,
+    "end": 4393,
+    "quote": "if a KPI Failure has occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 4485,
+    "end": 4523,
+    "quote": "if a Critical KPI Failure has occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 16323,
+    "end": 16581,
+    "quote": "when publishing relevant Transparency Information relating to the Key Performance Indicators and/or the Supplier's performance against the relevant KPIs pursuant to Section 52(3) and/or Section 71(2) of the Procurement Act 2023 and the associated Regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 16631,
+    "end": 16739,
+    "quote": "each time the Buyer conducts an assessment of the Supplier’s performance against a Key Performance Indicator"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 2285,
+    "end": 2302,
+    "quote": "twelve (12) Month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 7513,
+    "end": 7526,
+    "quote": "twelve months"
+   },
+   "note": "In guidance.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 13083,
+    "end": 13107,
+    "quote": "twenty (20) Working Days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "deadline",
+   "at": {
+    "start": 15083,
+    "end": 15095,
+    "quote": "one (1) week"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 3929,
+    "end": 3940,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 4093,
+    "end": 4104,
+    "quote": "immediately"
+   },
+   "note": "Times the remedial action the Buyer may require.",
+   "found_by": "b"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 13076,
+    "end": 13129,
+    "quote": "Within twenty (20) Working Days of the Effective Date"
+   },
+   "anchor": {
+    "start": 13115,
+    "end": 13129,
+    "quote": "Effective Date"
+   },
+   "times": [
+    "t2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 13358,
+    "end": 13388,
+    "quote": "as soon as reasonably possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "at": {
+    "start": 14865,
+    "end": 14883,
+    "quote": "on a Monthly basis"
+   },
+   "found_by": "b",
+   "disputed": "Later readers split on relation: Monthly frequency: once within each month, no fixed day given / \"on a Monthly basis\" is a frequency; guide fixes no relation Should be: within"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 15076,
+    "end": 15162,
+    "quote": "within one (1) week of the Performance Monitoring Reports being issued by the Supplier"
+   },
+   "anchor": {
+    "start": 15103,
+    "end": 15162,
+    "quote": "Performance Monitoring Reports being issued by the Supplier"
+   },
+   "times": [
+    "t3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 15190,
+    "end": 15218,
+    "quote": "within normal business hours"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": {
+    "start": 15739,
+    "end": 15754,
+    "quote": "at each meeting"
+   },
+   "anchor": {
+    "start": 15742,
+    "end": 15754,
+    "quote": "each meeting"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 3296,
+    "end": 3408,
+    "quote": "a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period"
+   },
+   "role": "damages",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "at": {
+    "start": 6345,
+    "end": 6355,
+    "quote": "£5 million"
+   },
+   "value": "5000000",
+   "role": "threshold",
+   "currency": "GBP",
+   "note": "In guidance.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "at": {
+    "start": 6866,
+    "end": 6876,
+    "quote": "£5 million"
+   },
+   "value": "5000000",
+   "role": "threshold",
+   "currency": "GBP",
+   "note": "In guidance.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": {
+    "start": 10466,
+    "end": 10469,
+    "quote": "98%"
+   },
+   "value": "98",
+   "role": "example",
+   "note": "A minimum.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "at": {
+    "start": 10484,
+    "end": 10488,
+    "quote": "0.5%"
+   },
+   "value": "0.5",
+   "role": "example",
+   "per": "percentage under the specified KPI Performance Measure",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": {
+    "start": 10854,
+    "end": 10857,
+    "quote": "98%"
+   },
+   "value": "98",
+   "role": "example",
+   "note": "A minimum.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "at": {
+    "start": 10872,
+    "end": 10876,
+    "quote": "0.5%"
+   },
+   "value": "0.5",
+   "role": "example",
+   "per": "percentage under the specified KPI Performance Measure",
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "at": {
+    "start": 11065,
+    "end": 11067,
+    "quote": "0%"
+   },
+   "value": "0",
+   "role": "example",
+   "note": "In guidance.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "at": {
+    "start": 11253,
+    "end": 11255,
+    "quote": "x%"
+   },
+   "role": "example",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "at": {
+    "start": 11253,
+    "end": 11311,
+    "quote": "x% (KPI Performance Measure) - y% (actual KPI performance)"
+   },
+   "role": "example",
+   "note": "The result, z% of the Charges, is in the next unit.",
+   "found_by": "a"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "at": {
+    "start": 11284,
+    "end": 11286,
+    "quote": "y%"
+   },
+   "role": "example",
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "at": {
+    "start": 11313,
+    "end": 11315,
+    "quote": "z%"
+   },
+   "role": "example",
+   "base": {
+    "start": 11319,
+    "end": 11330,
+    "quote": "the Charges"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "at": {
+    "start": 11446,
+    "end": 11449,
+    "quote": "98%"
+   },
+   "value": "98",
+   "role": "example",
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "at": {
+    "start": 11553,
+    "end": 11556,
+    "quote": "75%"
+   },
+   "value": "75",
+   "role": "example",
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "at": {
+    "start": 11652,
+    "end": 11655,
+    "quote": "23%"
+   },
+   "value": "23",
+   "role": "example",
+   "base": {
+    "start": 11659,
+    "end": 11670,
+    "quote": "the Charges"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "at": {
+    "start": 12215,
+    "end": 12222,
+    "quote": "[0.01]%"
+   },
+   "value": "0.01",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "at": {
+    "start": 12225,
+    "end": 12232,
+    "quote": "[1.00]%"
+   },
+   "value": "1.00",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "at": {
+    "start": 12291,
+    "end": 12298,
+    "quote": "[1.01]%"
+   },
+   "value": "1.01",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "at": {
+    "start": 12301,
+    "end": 12308,
+    "quote": "[2.00]%"
+   },
+   "value": "2.00",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "percent",
+   "at": {
+    "start": 12357,
+    "end": 12364,
+    "quote": "[2.01]%"
+   },
+   "value": "2.01",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "percent",
+   "at": {
+    "start": 12367,
+    "end": 12374,
+    "quote": "[3.00]%"
+   },
+   "value": "3.00",
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "percent",
+   "at": {
+    "start": 12438,
+    "end": 12442,
+    "quote": "[●]%"
+   },
+   "role": "example",
+   "note": "In guidance: an edge of a sample rating band.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1446,
+    "end": 1451,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1465,
+    "end": 1570,
+    "quote": "provide the Deliverables to meet or exceed the KPI Performance Measure for each Key Performance Indicator"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1949,
+    "end": 1954,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1955,
+    "end": 2139,
+    "quote": "send Performance Monitoring Reports to the Buyer detailing the level of service which was achieved in accordance with the provisions of Part B (Performance Monitoring) of this Schedule"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": {
+    "start": 2163,
+    "end": 2168,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2169,
+    "end": 2228,
+    "quote": "be the Buyer’s exclusive financial remedy for a KPI Failure"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ],
+   "note": "An exclusive remedy clause: it frees the Supplier from other money claims for a KPI Failure.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 3245,
+    "end": 3259,
+    "quote": "be entitled to"
+   },
+   "action": {
+    "start": 3260,
+    "end": 3408,
+    "quote": "withhold and retain as compensation a sum equal to any Charges which would otherwise have been due to the Supplier in respect of that Service Period"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3923,
+    "end": 3928,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3941,
+    "end": 3968,
+    "quote": "notify the Buyer in writing"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 4057,
+    "end": 4060,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4069,
+    "end": 4279,
+    "quote": "require the Supplier to immediately take all remedial action that is reasonable to mitigate the impact on the Buyer and to rectify or prevent a KPI Failure or Critical KPI Failure from taking place or recurring"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 4057,
+    "end": 4060,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4288,
+    "end": 4355,
+    "quote": "instruct the Supplier to comply with the Rectification Plan Process"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 4057,
+    "end": 4060,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4395,
+    "end": 4469,
+    "quote": "deduct the applicable Service Credits payable by the Supplier to the Buyer"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x9",
+    "x10",
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 4057,
+    "end": 4060,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4525,
+    "end": 4726,
+    "quote": "exercise its right to Compensation for Critical KPI Failure (including the right to terminate for Material Default and the consequences of termination in Clause 13.4.1 of the General Terms shall apply)"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x9",
+    "x10",
+    "x12"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4763,
+    "end": 4768,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4769,
+    "end": 4937,
+    "quote": "use the Performance Monitoring Reports supplied by the Supplier to verify the calculation and accuracy of the Service Credits, if any, applicable to each Service Period"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5067,
+    "end": 5072,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5073,
+    "end": 5224,
+    "quote": "set-off the value of any Service Credits against the appropriate invoice in accordance with calculation formula in the Annex to Part A of this Schedule"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 13143,
+    "end": 13148,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13149,
+    "end": 13304,
+    "quote": "provide the Buyer with details of how the process in respect of the monitoring and reporting of Key Performance Indicators will operate between the Parties"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 13321,
+    "end": 13325,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13326,
+    "end": 13357,
+    "quote": "endeavour to agree such process"
+   },
+   "bearers": [
+    "sup",
+    "buy"
+   ],
+   "counterparties": [
+    "sup",
+    "buy"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 13408,
+    "end": 13413,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13414,
+    "end": 13805,
+    "quote": "provide the Buyer with performance monitoring reports (\"Performance Monitoring Reports\") in accordance with the process agreed pursuant to Paragraph 1.1 of Part B of this Schedule and with such frequency as shall be agreed between the Parties pursuant to Paragraph 1.1 to enable the Buyer to assess the Supplier’s performance against each Key Performance Indicator in each Measurement Period"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 13842,
+    "end": 13847,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13848,
+    "end": 14750,
+    "quote": "contain, as a minimum, the following information in respect of the relevant Service Period just ended:\n\n1.2.1 for each Key Performance Indicator, the actual performance achieved against the KPI Performance Measure for the relevant Service Period and, where a Measurement Period has ended in the period covered by the Performance Monitoring Report, the most recently ended Measurement Period;\n\n1.2.2 a summary of all failures to achieve Key Performance Indicators that occurred during that Service Period;\n\n1.2.3 details of any Critical KPI Failures;\n\n1.2.4 for any repeat failures, actions taken to resolve the underlying cause and prevent recurrence;\n\n1.2.5 the Service Credits to be applied in respect of the relevant period indicating the failures and Key Performance Indicators to which the Service Credits relate; and\n\n1.2.6 such other details as the Buyer may reasonably require from time to time"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "note": "A list of what the reports must hold, taken as one norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 14769,
+    "end": 14774,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14775,
+    "end": 14832,
+    "quote": "attend meetings to discuss Performance Monitoring Reports"
+   },
+   "bearers": [
+    "sup",
+    "buy"
+   ],
+   "counterparties": [
+    "sup",
+    "buy"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 15051,
+    "end": 15056,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15065,
+    "end": 15257,
+    "quote": "take place within one (1) week of the Performance Monitoring Reports being issued by the Supplier at such location and time (within normal business hours) as the Buyer shall reasonably require"
+   },
+   "bearers": [
+    "sup",
+    "buy"
+   ],
+   "counterparties": [
+    "sup",
+    "buy"
+   ],
+   "deadlines": [
+    "l5",
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 15051,
+    "end": 15056,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15266,
+    "end": 15341,
+    "quote": "be attended by the Supplier's Representative and the Buyer’s Representative"
+   },
+   "bearers": [
+    "sup",
+    "buy"
+   ],
+   "counterparties": [
+    "sup",
+    "buy"
+   ],
+   "note": "Each party acts through its Representative.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 15051,
+    "end": 15056,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15354,
+    "end": 15386,
+    "quote": "be fully minuted by the Supplier"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 15403,
+    "end": 15407,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15408,
+    "end": 15573,
+    "quote": "be circulated by the Supplier to all attendees at the relevant meeting and also to the Buyer’s Representative and any other recipients agreed at the relevant meeting"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 15644,
+    "end": 15648,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15649,
+    "end": 15738,
+    "quote": "be agreed and signed by both the Supplier's Representative and the Buyer’s Representative"
+   },
+   "bearers": [
+    "sup",
+    "buy"
+   ],
+   "counterparties": [
+    "sup",
+    "buy"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Each party acts through its Representative.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 15774,
+    "end": 15779,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15780,
+    "end": 16006,
+    "quote": "provide to the Buyer such documentation as the Buyer may reasonably require in order to verify the level of the performance by the Supplier and the calculations of the amount of Service Credits for any specified Service Period"
+   },
+   "bearers": [
+    "sup"
+   ],
+   "counterparties": [
+    "buy"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 16294,
+    "end": 16298,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16299,
+    "end": 16322,
+    "quote": "be applied by the Buyer"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 16751,
+    "end": 16754,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16755,
+    "end": 16824,
+    "quote": "publish information as required by Law in relation to that assessment"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 16862,
+    "end": 16865,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16866,
+    "end": 16955,
+    "quote": "undertake satisfaction surveys in respect of the Supplier's provision of the Deliverables"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 16967,
+    "end": 16987,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 16988,
+    "end": 17187,
+    "quote": "notify the Supplier of any aspects of their performance of the provision of the Deliverables which the responses to the Satisfaction Surveys reasonably suggest are not in accordance with the Contract"
+   },
+   "bearers": [
+    "buy"
+   ],
+   "counterparties": [
+    "sup"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 161,
+    "end": 191,
+    "quote": "Joint Schedule 1 (Definitions)"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 468,
+    "end": 504,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 595,
+    "end": 631,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 822,
+    "end": 858,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cB1.2"
+   ],
+   "at": {
+    "start": 920,
+    "end": 960,
+    "quote": "Paragraph 1.2 of Part B of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cB1.3"
+   ],
+   "at": {
+    "start": 1023,
+    "end": 1063,
+    "quote": "Paragraph 1.3 of Part B of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 1118,
+    "end": 1154,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1673,
+    "end": 1696,
+    "quote": "Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 2091,
+    "end": 2139,
+    "quote": "Part B (Performance Monitoring) of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 2584,
+    "end": 2618,
+    "quote": "Clause 17.6.4 of the General Terms"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 2661,
+    "end": 2714,
+    "quote": "Clause 17.4 and 17.5 and/or 17.6 of the General Terms"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 2923,
+    "end": 2999,
+    "quote": "Clause 13.3 (When CCS and the Buyer can end a contract) of the General Terms"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 3483,
+    "end": 3499,
+    "quote": "this Paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 4679,
+    "end": 4713,
+    "quote": "Clause 13.4.1 of the General Terms"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 5188,
+    "end": 5224,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "cB1.7"
+   ],
+   "at": {
+    "start": 10765,
+    "end": 10783,
+    "quote": "para 1.7 of Part B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cB1.1"
+   ],
+   "at": {
+    "start": 13553,
+    "end": 13593,
+    "quote": "Paragraph 1.1 of Part B of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "cB1.1"
+   ],
+   "at": {
+    "start": 13669,
+    "end": 13682,
+    "quote": "Paragraph 1.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cAX"
+   ],
+   "at": {
+    "start": 16035,
+    "end": 16071,
+    "quote": "the Annex to Part A of this Schedule"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n4",
+   "at": {
+    "start": 3027,
+    "end": 3070,
+    "quote": "On the occurrence of a Critical KPI Failure"
+   },
+   "note": "A Critical KPI Failure is defined in the Order Form; the duty it breaks is taken to be 2.1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": {
+    "start": 3797,
+    "end": 3838,
+    "quote": "fails to meet any KPI Performance Measure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n7",
+   "at": {
+    "start": 3797,
+    "end": 3838,
+    "quote": "fails to meet any KPI Performance Measure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n5",
+   "at": {
+    "start": 3797,
+    "end": 3838,
+    "quote": "fails to meet any KPI Performance Measure"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n8",
+   "at": {
+    "start": 4364,
+    "end": 4393,
+    "quote": "if a KPI Failure has occurred"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n9",
+   "at": {
+    "start": 4485,
+    "end": 4523,
+    "quote": "if a Critical KPI Failure has occurred"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

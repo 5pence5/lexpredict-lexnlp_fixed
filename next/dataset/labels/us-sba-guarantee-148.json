@@ -1,0 +1,2733 @@
+{
+ "format": "1.0",
+ "id": "us-sba-guarantee-148",
+ "language": "en",
+ "title": "SBA Form 148, Unconditional Guarantee",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "guarantee",
+ "split": "dev",
+ "group": "sba-guarantee-148",
+ "publisher": "US Small Business Administration",
+ "page": "https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/",
+ "url": "https://cdn.www.sba.gov/app/uploads/2020/09/23211002/sba_elending_clc_forms148-508.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "a9337f3cd89490e2f3ac3e77b4fce59f95eb0f45094ccfc8f58b6a525395e1b9",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "GUARANTEE",
+   "at": {
+    "start": 136,
+    "end": 508,
+    "quote": "1. GUARANTEE:\n\nGuarantor unconditionally guarantees payment to Lender of all amounts owing under the Note. This Guarantee remains in effect until the Note is paid in full. Guarantor must pay all amounts due under the Note when Lender makes written demand upon Guarantor. Lender is not required to seek payment from any other source before demanding payment from Guarantor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "NOTE",
+   "at": {
+    "start": 510,
+    "end": 874,
+    "quote": "2. NOTE:\n\nThe “Note” is the promissory note dated _________________________________________ in the principal amount of _________________________________________________________________________________________ Dollars, from Borrower to Lender. It includes any assumption, renewal, substitution, or replacement of the Note, and multiple notes under a line of credit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 876,
+    "end": 1279,
+    "quote": "3. DEFINITIONS:\n\n“Collateral” means any property taken as security for payment of the Note or any guarantee of the Note.\n\n“Loan” means the loan evidenced by the Note.\n\n“Loan Documents” means the documents related to the Loan signed by Borrower, Guarantor or any other guarantor, or anyone who pledges Collateral.\n\n“SBA” means the Small Business Administration, an Agency of the United States of America."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "LENDER’S GENERAL POWERS",
+   "at": {
+    "start": 1281,
+    "end": 2315,
+    "quote": "4. LENDER’S GENERAL POWERS: Lender may take any of the following actions at any time, without notice, without Guarantor’s consent, and without making demand upon Guarantor:\n\nA. Modify the terms of the Note or any other Loan Document except to increase the amounts due under the Note;\n\nB. Refrain from taking any action on the Note, the Collateral, or any guarantee;\n\nC. Release any Borrower or any guarantor of the Note;\n\nD. Compromise or settle with the Borrower or any guarantor of the Note;\n\nE. Substitute or release any of the Collateral, whether or not Lender receives anything in return;\n\nF. Foreclose upon or otherwise obtain, and dispose of, any Collateral at public or private sale, with or without advertisement;\n\nG. Bid or buy at any sale of Collateral by Lender or any other lienholder, at any price Lender chooses; and\n\nH. Exercise any rights it has, including those in the Note and other Loan Documents. These actions will not release or reduce the obligations of Guarantor or create any rights or claims against Lender."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": {
+    "start": 1455,
+    "end": 1564,
+    "quote": "A. Modify the terms of the Note or any other Loan Document except to increase the amounts due under the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": {
+    "start": 1566,
+    "end": 1646,
+    "quote": "B. Refrain from taking any action on the Note, the Collateral, or any guarantee;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.C",
+   "label": "4.C",
+   "parent": "c4",
+   "at": {
+    "start": 1648,
+    "end": 1701,
+    "quote": "C. Release any Borrower or any guarantor of the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.D",
+   "label": "4.D",
+   "parent": "c4",
+   "at": {
+    "start": 1703,
+    "end": 1774,
+    "quote": "D. Compromise or settle with the Borrower or any guarantor of the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.E",
+   "label": "4.E",
+   "parent": "c4",
+   "at": {
+    "start": 1776,
+    "end": 1874,
+    "quote": "E. Substitute or release any of the Collateral, whether or not Lender receives anything in return;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.F",
+   "label": "4.F",
+   "parent": "c4",
+   "at": {
+    "start": 1876,
+    "end": 2003,
+    "quote": "F. Foreclose upon or otherwise obtain, and dispose of, any Collateral at public or private sale, with or without advertisement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.G",
+   "label": "4.G",
+   "parent": "c4",
+   "at": {
+    "start": 2005,
+    "end": 2112,
+    "quote": "G. Bid or buy at any sale of Collateral by Lender or any other lienholder, at any price Lender chooses; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.H",
+   "label": "4.H",
+   "parent": "c4",
+   "at": {
+    "start": 2114,
+    "end": 2315,
+    "quote": "H. Exercise any rights it has, including those in the Note and other Loan Documents. These actions will not release or reduce the obligations of Guarantor or create any rights or claims against Lender."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "FEDERAL LAW",
+   "at": {
+    "start": 2317,
+    "end": 2890,
+    "quote": "5. FEDERAL LAW: When SBA is the holder, the Note and this Guarantee will be construed and enforced under federal law, including SBA regulations. Lender or SBA may use state or local procedures for filing papers, recording documents, giving notice, foreclosing liens, and other purposes. By using such procedures, SBA does not waive any federal immunity from state or local control, penalty, tax, or liability. As to this Guarantee, Guarantor may not claim or assert any local or state law against SBA to deny any obligation, defeat any claim of SBA, or preempt federal law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "RIGHTS, NOTICES, AND DEFENSES THAT GUARANTOR WAIVES",
+   "at": {
+    "start": 2892,
+    "end": 5446,
+    "quote": "6. RIGHTS, NOTICES, AND DEFENSES THAT GUARANTOR WAIVES: To the extent permitted by law,\n\nA. Guarantor waives all rights to:\n\n1) Require presentment, protest, or demand upon Borrower;\n\n2) Redeem any Collateral before or after Lender disposes of it;\n\n3) Have any disposition of Collateral advertised; and\n\n4) Require a valuation of Collateral before or after Lender disposes of it.\n\nB. Guarantor waives any notice of:\n\n1) Any default under the Note;\n\n2) Presentment, dishonor, protest, or demand;\n\n3) Execution of the Note;\n\n4) Any action or inaction on the Note or Collateral, such as disbursements, payment, nonpayment, acceleration, intent to accelerate, assignment, collection activity, and incurring enforcement expenses;\n\n5) Any change in the financial condition or business operations of Borrower or any guarantor;\n\n6) Any changes in the terms of the Note or other Loan Documents, except increases in the amounts due under the Note; and\n\n7) The time or place of any sale or other disposition of Collateral.\n\nC. Guarantor waives defenses based upon any claim that:\n\n1) Lender failed to obtain any guarantee;\n\n2) Lender failed to obtain, perfect, or maintain a security interest in any property offered or taken as Collateral;\n\n3) Lender or others improperly valued or inspected the Collateral;\n\n4) The Collateral changed in value, or was neglected, lost, destroyed, or underinsured;\n\n5) Lender impaired the Collateral;\n\n6) Lender did not dispose of any of the Collateral;\n\n7) Lender did not conduct a commercially reasonable sale;\n\n8) Lender did not obtain the fair market value of the Collateral;\n\n9) Lender did not make or perfect a claim upon the death or disability of Borrower or any guarantor of the Note;\n\n10) The financial condition of Borrower or any guarantor was overstated or has adversely changed;\n\n11) Lender made errors or omissions in Loan Documents or administration of the Loan;\n\n12) Lender did not seek payment from the Borrower, any other guarantors, or any Collateral before demanding payment from Guarantor:\n\n13) Lender impaired Guarantor’s suretyship rights;\n\n14) Lender modified the Note terms, other than to increase amounts due under the Note. If Lender modifies the Note to increase the amounts due under the Note without Guarantor’s consent, Guarantor will not be liable for the increased amounts and related interest and expenses, but remains liable for all other amounts;\n\n15) Borrower has avoided liability on the Note; or\n\n16) Lender has taken an action allowed under the Note, this Guarantee, or other Loan Documents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.A",
+   "label": "6.A",
+   "parent": "c6",
+   "at": {
+    "start": 2981,
+    "end": 3271,
+    "quote": "A. Guarantor waives all rights to:\n\n1) Require presentment, protest, or demand upon Borrower;\n\n2) Redeem any Collateral before or after Lender disposes of it;\n\n3) Have any disposition of Collateral advertised; and\n\n4) Require a valuation of Collateral before or after Lender disposes of it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.A.1",
+   "label": "6.A.1",
+   "parent": "c6.A",
+   "at": {
+    "start": 3017,
+    "end": 3074,
+    "quote": "1) Require presentment, protest, or demand upon Borrower;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.A.2",
+   "label": "6.A.2",
+   "parent": "c6.A",
+   "at": {
+    "start": 3076,
+    "end": 3139,
+    "quote": "2) Redeem any Collateral before or after Lender disposes of it;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.A.3",
+   "label": "6.A.3",
+   "parent": "c6.A",
+   "at": {
+    "start": 3141,
+    "end": 3194,
+    "quote": "3) Have any disposition of Collateral advertised; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.A.4",
+   "label": "6.A.4",
+   "parent": "c6.A",
+   "at": {
+    "start": 3196,
+    "end": 3271,
+    "quote": "4) Require a valuation of Collateral before or after Lender disposes of it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B",
+   "label": "6.B",
+   "parent": "c6",
+   "at": {
+    "start": 3273,
+    "end": 3903,
+    "quote": "B. Guarantor waives any notice of:\n\n1) Any default under the Note;\n\n2) Presentment, dishonor, protest, or demand;\n\n3) Execution of the Note;\n\n4) Any action or inaction on the Note or Collateral, such as disbursements, payment, nonpayment, acceleration, intent to accelerate, assignment, collection activity, and incurring enforcement expenses;\n\n5) Any change in the financial condition or business operations of Borrower or any guarantor;\n\n6) Any changes in the terms of the Note or other Loan Documents, except increases in the amounts due under the Note; and\n\n7) The time or place of any sale or other disposition of Collateral."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.1",
+   "label": "6.B.1",
+   "parent": "c6.B",
+   "at": {
+    "start": 3309,
+    "end": 3339,
+    "quote": "1) Any default under the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.2",
+   "label": "6.B.2",
+   "parent": "c6.B",
+   "at": {
+    "start": 3341,
+    "end": 3386,
+    "quote": "2) Presentment, dishonor, protest, or demand;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.3",
+   "label": "6.B.3",
+   "parent": "c6.B",
+   "at": {
+    "start": 3388,
+    "end": 3413,
+    "quote": "3) Execution of the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.4",
+   "label": "6.B.4",
+   "parent": "c6.B",
+   "at": {
+    "start": 3415,
+    "end": 3616,
+    "quote": "4) Any action or inaction on the Note or Collateral, such as disbursements, payment, nonpayment, acceleration, intent to accelerate, assignment, collection activity, and incurring enforcement expenses;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.5",
+   "label": "6.B.5",
+   "parent": "c6.B",
+   "at": {
+    "start": 3618,
+    "end": 3711,
+    "quote": "5) Any change in the financial condition or business operations of Borrower or any guarantor;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.6",
+   "label": "6.B.6",
+   "parent": "c6.B",
+   "at": {
+    "start": 3713,
+    "end": 3833,
+    "quote": "6) Any changes in the terms of the Note or other Loan Documents, except increases in the amounts due under the Note; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.B.7",
+   "label": "6.B.7",
+   "parent": "c6.B",
+   "at": {
+    "start": 3835,
+    "end": 3903,
+    "quote": "7) The time or place of any sale or other disposition of Collateral."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C",
+   "label": "6.C",
+   "parent": "c6",
+   "at": {
+    "start": 3905,
+    "end": 5446,
+    "quote": "C. Guarantor waives defenses based upon any claim that:\n\n1) Lender failed to obtain any guarantee;\n\n2) Lender failed to obtain, perfect, or maintain a security interest in any property offered or taken as Collateral;\n\n3) Lender or others improperly valued or inspected the Collateral;\n\n4) The Collateral changed in value, or was neglected, lost, destroyed, or underinsured;\n\n5) Lender impaired the Collateral;\n\n6) Lender did not dispose of any of the Collateral;\n\n7) Lender did not conduct a commercially reasonable sale;\n\n8) Lender did not obtain the fair market value of the Collateral;\n\n9) Lender did not make or perfect a claim upon the death or disability of Borrower or any guarantor of the Note;\n\n10) The financial condition of Borrower or any guarantor was overstated or has adversely changed;\n\n11) Lender made errors or omissions in Loan Documents or administration of the Loan;\n\n12) Lender did not seek payment from the Borrower, any other guarantors, or any Collateral before demanding payment from Guarantor:\n\n13) Lender impaired Guarantor’s suretyship rights;\n\n14) Lender modified the Note terms, other than to increase amounts due under the Note. If Lender modifies the Note to increase the amounts due under the Note without Guarantor’s consent, Guarantor will not be liable for the increased amounts and related interest and expenses, but remains liable for all other amounts;\n\n15) Borrower has avoided liability on the Note; or\n\n16) Lender has taken an action allowed under the Note, this Guarantee, or other Loan Documents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.1",
+   "label": "6.C.1",
+   "parent": "c6.C",
+   "at": {
+    "start": 3962,
+    "end": 4003,
+    "quote": "1) Lender failed to obtain any guarantee;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.2",
+   "label": "6.C.2",
+   "parent": "c6.C",
+   "at": {
+    "start": 4005,
+    "end": 4121,
+    "quote": "2) Lender failed to obtain, perfect, or maintain a security interest in any property offered or taken as Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.3",
+   "label": "6.C.3",
+   "parent": "c6.C",
+   "at": {
+    "start": 4123,
+    "end": 4189,
+    "quote": "3) Lender or others improperly valued or inspected the Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.4",
+   "label": "6.C.4",
+   "parent": "c6.C",
+   "at": {
+    "start": 4191,
+    "end": 4278,
+    "quote": "4) The Collateral changed in value, or was neglected, lost, destroyed, or underinsured;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.5",
+   "label": "6.C.5",
+   "parent": "c6.C",
+   "at": {
+    "start": 4280,
+    "end": 4314,
+    "quote": "5) Lender impaired the Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.6",
+   "label": "6.C.6",
+   "parent": "c6.C",
+   "at": {
+    "start": 4316,
+    "end": 4367,
+    "quote": "6) Lender did not dispose of any of the Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.7",
+   "label": "6.C.7",
+   "parent": "c6.C",
+   "at": {
+    "start": 4369,
+    "end": 4426,
+    "quote": "7) Lender did not conduct a commercially reasonable sale;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.8",
+   "label": "6.C.8",
+   "parent": "c6.C",
+   "at": {
+    "start": 4428,
+    "end": 4493,
+    "quote": "8) Lender did not obtain the fair market value of the Collateral;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.9",
+   "label": "6.C.9",
+   "parent": "c6.C",
+   "at": {
+    "start": 4495,
+    "end": 4607,
+    "quote": "9) Lender did not make or perfect a claim upon the death or disability of Borrower or any guarantor of the Note;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.10",
+   "label": "6.C.10",
+   "parent": "c6.C",
+   "at": {
+    "start": 4609,
+    "end": 4706,
+    "quote": "10) The financial condition of Borrower or any guarantor was overstated or has adversely changed;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.11",
+   "label": "6.C.11",
+   "parent": "c6.C",
+   "at": {
+    "start": 4708,
+    "end": 4792,
+    "quote": "11) Lender made errors or omissions in Loan Documents or administration of the Loan;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.12",
+   "label": "6.C.12",
+   "parent": "c6.C",
+   "at": {
+    "start": 4794,
+    "end": 4925,
+    "quote": "12) Lender did not seek payment from the Borrower, any other guarantors, or any Collateral before demanding payment from Guarantor:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.13",
+   "label": "6.C.13",
+   "parent": "c6.C",
+   "at": {
+    "start": 4927,
+    "end": 4977,
+    "quote": "13) Lender impaired Guarantor’s suretyship rights;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.14",
+   "label": "6.C.14",
+   "parent": "c6.C",
+   "at": {
+    "start": 4979,
+    "end": 5297,
+    "quote": "14) Lender modified the Note terms, other than to increase amounts due under the Note. If Lender modifies the Note to increase the amounts due under the Note without Guarantor’s consent, Guarantor will not be liable for the increased amounts and related interest and expenses, but remains liable for all other amounts;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.15",
+   "label": "6.C.15",
+   "parent": "c6.C",
+   "at": {
+    "start": 5299,
+    "end": 5349,
+    "quote": "15) Borrower has avoided liability on the Note; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.C.16",
+   "label": "6.C.16",
+   "parent": "c6.C",
+   "at": {
+    "start": 5351,
+    "end": 5446,
+    "quote": "16) Lender has taken an action allowed under the Note, this Guarantee, or other Loan Documents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "DUTIES AS TO COLLATERAL",
+   "at": {
+    "start": 5448,
+    "end": 5622,
+    "quote": "7. DUTIES AS TO COLLATERAL: Guarantor will preserve the Collateral pledged by Guarantor to secure this Guarantee. Lender has no duty to preserve or dispose of any Collateral."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": {
+    "start": 5624,
+    "end": 5761,
+    "quote": "8. SUCCESSORS AND ASSIGNS: Under this Guarantee, Guarantor includes heirs and successors, and Lender includes its successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "GENERAL PROVISIONS",
+   "at": {
+    "start": 5763,
+    "end": 7310,
+    "quote": "9. GENERAL PROVISIONS:\n\nA. ENFORCEMENT EXPENSES. Guarantor promises to pay all expenses Lender incurs to enforce this Guarantee, including, but not limited to, attorney’s fees and costs.\n\nB. SBA NOT A CO-GUARANTOR. Guarantor’s liability will continue even if SBA pays Lender. SBA is not a co­ guarantor with Guarantor. Guarantor has no right of contribution from SBA.\n\nC. SUBROGATION RIGHTS. Guarantor has no subrogation rights as to the Note or the Collateral until the Note is paid in full.\n\nD. JOINT AND SEVERAL LIABILITY. All individuals and entities signing as Guarantor are jointly and severally liable.\n\nE. DOCUMENT SIGNING. Guarantor must sign all documents necessary at any time to comply with the Loan Documents and to enable Lender to acquire, perfect, or maintain Lender’s liens on Collateral.\n\nF. FINANCIAL STATEMENTS. Guarantor must give Lender financial statements as Lender requires.\n\nG. LENDER’S RIGHTS CUMULATIVE, NOT WAIVED. Lender may exercise any of its rights separately or together, as many times as it chooses. Lender may delay or forgo enforcing any of its rights without losing or impairing any of them.\n\nH. ORAL STATEMENTS NOT BINDING. Guarantor may not use an oral statement to contradict or alter the written terms of the Note or this Guarantee, or to raise a defense to this Guarantee.\n\nI. SEVERABILITY. If any part of this Guarantee is found to be unenforceable, all other parts will remain in effect.\n\nJ. CONSIDERATION. The consideration for this Guarantee is the Loan or any accommodation by Lender as to the Loan."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.A",
+   "label": "9.A",
+   "heading": "ENFORCEMENT EXPENSES",
+   "parent": "c9",
+   "at": {
+    "start": 5787,
+    "end": 5949,
+    "quote": "A. ENFORCEMENT EXPENSES. Guarantor promises to pay all expenses Lender incurs to enforce this Guarantee, including, but not limited to, attorney’s fees and costs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.B",
+   "label": "9.B",
+   "heading": "SBA NOT A CO-GUARANTOR",
+   "parent": "c9",
+   "at": {
+    "start": 5951,
+    "end": 6130,
+    "quote": "B. SBA NOT A CO-GUARANTOR. Guarantor’s liability will continue even if SBA pays Lender. SBA is not a co­ guarantor with Guarantor. Guarantor has no right of contribution from SBA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.C",
+   "label": "9.C",
+   "heading": "SUBROGATION RIGHTS",
+   "parent": "c9",
+   "at": {
+    "start": 6132,
+    "end": 6255,
+    "quote": "C. SUBROGATION RIGHTS. Guarantor has no subrogation rights as to the Note or the Collateral until the Note is paid in full."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.D",
+   "label": "9.D",
+   "heading": "JOINT AND SEVERAL LIABILITY",
+   "parent": "c9",
+   "at": {
+    "start": 6257,
+    "end": 6372,
+    "quote": "D. JOINT AND SEVERAL LIABILITY. All individuals and entities signing as Guarantor are jointly and severally liable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.E",
+   "label": "9.E",
+   "heading": "DOCUMENT SIGNING",
+   "parent": "c9",
+   "at": {
+    "start": 6374,
+    "end": 6568,
+    "quote": "E. DOCUMENT SIGNING. Guarantor must sign all documents necessary at any time to comply with the Loan Documents and to enable Lender to acquire, perfect, or maintain Lender’s liens on Collateral."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.F",
+   "label": "9.F",
+   "heading": "FINANCIAL STATEMENTS",
+   "parent": "c9",
+   "at": {
+    "start": 6570,
+    "end": 6662,
+    "quote": "F. FINANCIAL STATEMENTS. Guarantor must give Lender financial statements as Lender requires."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.G",
+   "label": "9.G",
+   "heading": "LENDER’S RIGHTS CUMULATIVE, NOT WAIVED",
+   "parent": "c9",
+   "at": {
+    "start": 6664,
+    "end": 6892,
+    "quote": "G. LENDER’S RIGHTS CUMULATIVE, NOT WAIVED. Lender may exercise any of its rights separately or together, as many times as it chooses. Lender may delay or forgo enforcing any of its rights without losing or impairing any of them."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.H",
+   "label": "9.H",
+   "heading": "ORAL STATEMENTS NOT BINDING",
+   "parent": "c9",
+   "at": {
+    "start": 6894,
+    "end": 7078,
+    "quote": "H. ORAL STATEMENTS NOT BINDING. Guarantor may not use an oral statement to contradict or alter the written terms of the Note or this Guarantee, or to raise a defense to this Guarantee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.I",
+   "label": "9.I",
+   "heading": "SEVERABILITY",
+   "parent": "c9",
+   "at": {
+    "start": 7080,
+    "end": 7195,
+    "quote": "I. SEVERABILITY. If any part of this Guarantee is found to be unenforceable, all other parts will remain in effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.J",
+   "label": "9.J",
+   "heading": "CONSIDERATION",
+   "parent": "c9",
+   "at": {
+    "start": 7197,
+    "end": 7310,
+    "quote": "J. CONSIDERATION. The consideration for this Guarantee is the Loan or any accommodation by Lender as to the Loan."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "STATE-SPECIFIC PROVISIONS",
+   "at": {
+    "start": 7312,
+    "end": 7342,
+    "quote": "10. STATE-SPECIFIC PROVISIONS:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "GUARANTOR ACKNOWLEDGMENT OF TERMS",
+   "at": {
+    "start": 7344,
+    "end": 7530,
+    "quote": "11. GUARANTOR ACKNOWLEDGMENT OF TERMS. Guarantor acknowledges that Guarantor has read and understands the significance of all terms of the Note and this Guarantee, including all waivers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "GUARANTOR NAME(S) AND SIGNATURE(S)",
+   "at": {
+    "start": 7532,
+    "end": 7668,
+    "quote": "12. GUARANTOR NAME(S) AND SIGNATURE(S): By signing below, each individual or entity becomes obligated as Guarantor under this Guarantee."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Guarantor",
+   "kind": "other",
+   "role": "Guarantor",
+   "at": {
+    "start": 88,
+    "end": 97,
+    "quote": "Guarantor"
+   },
+   "note": "Template. May be an individual or an entity.",
+   "aliases": [
+    "GUARANTOR"
+   ],
+   "not_in": [
+    "CO-GUARANTOR"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 88,
+     "end": 97,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 151,
+     "end": 160,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 308,
+     "end": 317,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 396,
+     "end": 405,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 498,
+     "end": 507,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1121,
+     "end": 1130,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1391,
+     "end": 1400,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1443,
+     "end": 1452,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2259,
+     "end": 2268,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2749,
+     "end": 2758,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2930,
+     "end": 2939,
+     "quote": "GUARANTOR"
+    },
+    {
+     "start": 2984,
+     "end": 2993,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 3276,
+     "end": 3285,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 3908,
+     "end": 3917,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4915,
+     "end": 4924,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4947,
+     "end": 4956,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5145,
+     "end": 5154,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5166,
+     "end": 5175,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5476,
+     "end": 5485,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5526,
+     "end": 5535,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5673,
+     "end": 5682,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5812,
+     "end": 5821,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5978,
+     "end": 5987,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6071,
+     "end": 6080,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6082,
+     "end": 6091,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6155,
+     "end": 6164,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6329,
+     "end": 6338,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6395,
+     "end": 6404,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6595,
+     "end": 6604,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6926,
+     "end": 6935,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7348,
+     "end": 7357,
+     "quote": "GUARANTOR"
+    },
+    {
+     "start": 7383,
+     "end": 7392,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7411,
+     "end": 7420,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7536,
+     "end": 7545,
+     "quote": "GUARANTOR"
+    },
+    {
+     "start": 7637,
+     "end": 7646,
+     "quote": "Guarantor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Lender",
+   "kind": "company",
+   "role": "Lender",
+   "at": {
+    "start": 109,
+    "end": 115,
+    "quote": "Lender"
+   },
+   "aliases": [
+    "LENDER"
+   ],
+   "note": "Name left blank. Read as a lending business.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 109,
+     "end": 115,
+     "quote": "Lender"
+    },
+    {
+     "start": 199,
+     "end": 205,
+     "quote": "Lender"
+    },
+    {
+     "start": 363,
+     "end": 369,
+     "quote": "Lender"
+    },
+    {
+     "start": 407,
+     "end": 413,
+     "quote": "Lender"
+    },
+    {
+     "start": 745,
+     "end": 751,
+     "quote": "Lender"
+    },
+    {
+     "start": 1284,
+     "end": 1290,
+     "quote": "LENDER"
+    },
+    {
+     "start": 1309,
+     "end": 1315,
+     "quote": "Lender"
+    },
+    {
+     "start": 1839,
+     "end": 1845,
+     "quote": "Lender"
+    },
+    {
+     "start": 2048,
+     "end": 2054,
+     "quote": "Lender"
+    },
+    {
+     "start": 2093,
+     "end": 2099,
+     "quote": "Lender"
+    },
+    {
+     "start": 2308,
+     "end": 2314,
+     "quote": "Lender"
+    },
+    {
+     "start": 2462,
+     "end": 2468,
+     "quote": "Lender"
+    },
+    {
+     "start": 3117,
+     "end": 3123,
+     "quote": "Lender"
+    },
+    {
+     "start": 3249,
+     "end": 3255,
+     "quote": "Lender"
+    },
+    {
+     "start": 3965,
+     "end": 3971,
+     "quote": "Lender"
+    },
+    {
+     "start": 4008,
+     "end": 4014,
+     "quote": "Lender"
+    },
+    {
+     "start": 4126,
+     "end": 4132,
+     "quote": "Lender"
+    },
+    {
+     "start": 4283,
+     "end": 4289,
+     "quote": "Lender"
+    },
+    {
+     "start": 4319,
+     "end": 4325,
+     "quote": "Lender"
+    },
+    {
+     "start": 4372,
+     "end": 4378,
+     "quote": "Lender"
+    },
+    {
+     "start": 4431,
+     "end": 4437,
+     "quote": "Lender"
+    },
+    {
+     "start": 4498,
+     "end": 4504,
+     "quote": "Lender"
+    },
+    {
+     "start": 4712,
+     "end": 4718,
+     "quote": "Lender"
+    },
+    {
+     "start": 4798,
+     "end": 4804,
+     "quote": "Lender"
+    },
+    {
+     "start": 4931,
+     "end": 4937,
+     "quote": "Lender"
+    },
+    {
+     "start": 4983,
+     "end": 4989,
+     "quote": "Lender"
+    },
+    {
+     "start": 5069,
+     "end": 5075,
+     "quote": "Lender"
+    },
+    {
+     "start": 5355,
+     "end": 5361,
+     "quote": "Lender"
+    },
+    {
+     "start": 5562,
+     "end": 5568,
+     "quote": "Lender"
+    },
+    {
+     "start": 5718,
+     "end": 5724,
+     "quote": "Lender"
+    },
+    {
+     "start": 5851,
+     "end": 5857,
+     "quote": "Lender"
+    },
+    {
+     "start": 6031,
+     "end": 6037,
+     "quote": "Lender"
+    },
+    {
+     "start": 6499,
+     "end": 6505,
+     "quote": "Lender"
+    },
+    {
+     "start": 6539,
+     "end": 6545,
+     "quote": "Lender"
+    },
+    {
+     "start": 6615,
+     "end": 6621,
+     "quote": "Lender"
+    },
+    {
+     "start": 6646,
+     "end": 6652,
+     "quote": "Lender"
+    },
+    {
+     "start": 6667,
+     "end": 6673,
+     "quote": "LENDER"
+    },
+    {
+     "start": 6707,
+     "end": 6713,
+     "quote": "Lender"
+    },
+    {
+     "start": 6798,
+     "end": 6804,
+     "quote": "Lender"
+    },
+    {
+     "start": 7288,
+     "end": 7294,
+     "quote": "Lender"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Small Business Administration",
+   "kind": "public_body",
+   "role": "SBA",
+   "aliases": [
+    "SBA",
+    "U.S. Small Business Administration"
+   ],
+   "at": {
+    "start": 1206,
+    "end": 1235,
+    "quote": "Small Business Administration"
+   },
+   "not_in": [
+    "SBA Loan"
+   ],
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 0,
+     "end": 34,
+     "quote": "U.S. Small Business Administration"
+    },
+    {
+     "start": 1191,
+     "end": 1194,
+     "quote": "SBA"
+    },
+    {
+     "start": 1206,
+     "end": 1235,
+     "quote": "Small Business Administration"
+    },
+    {
+     "start": 2338,
+     "end": 2341,
+     "quote": "SBA"
+    },
+    {
+     "start": 2445,
+     "end": 2448,
+     "quote": "SBA"
+    },
+    {
+     "start": 2472,
+     "end": 2475,
+     "quote": "SBA"
+    },
+    {
+     "start": 2630,
+     "end": 2633,
+     "quote": "SBA"
+    },
+    {
+     "start": 2814,
+     "end": 2817,
+     "quote": "SBA"
+    },
+    {
+     "start": 2862,
+     "end": 2865,
+     "quote": "SBA"
+    },
+    {
+     "start": 5954,
+     "end": 5957,
+     "quote": "SBA"
+    },
+    {
+     "start": 6022,
+     "end": 6025,
+     "quote": "SBA"
+    },
+    {
+     "start": 6039,
+     "end": 6042,
+     "quote": "SBA"
+    },
+    {
+     "start": 6126,
+     "end": 6129,
+     "quote": "SBA"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 525,
+    "end": 529,
+    "quote": "Note"
+   },
+   "meaning": {
+    "start": 534,
+    "end": 751,
+    "quote": "the promissory note dated _________________________________________ in the principal amount of _________________________________________________________________________________________ Dollars, from Borrower to Lender"
+   },
+   "uses": [
+    {
+     "start": 123,
+     "end": 127,
+     "quote": "Note"
+    },
+    {
+     "start": 237,
+     "end": 241,
+     "quote": "Note"
+    },
+    {
+     "start": 286,
+     "end": 290,
+     "quote": "Note"
+    },
+    {
+     "start": 353,
+     "end": 357,
+     "quote": "Note"
+    },
+    {
+     "start": 525,
+     "end": 529,
+     "quote": "Note"
+    },
+    {
+     "start": 826,
+     "end": 830,
+     "quote": "Note"
+    },
+    {
+     "start": 962,
+     "end": 966,
+     "quote": "Note"
+    },
+    {
+     "start": 991,
+     "end": 995,
+     "quote": "Note"
+    },
+    {
+     "start": 1037,
+     "end": 1041,
+     "quote": "Note"
+    },
+    {
+     "start": 1482,
+     "end": 1486,
+     "quote": "Note"
+    },
+    {
+     "start": 1559,
+     "end": 1563,
+     "quote": "Note"
+    },
+    {
+     "start": 1607,
+     "end": 1611,
+     "quote": "Note"
+    },
+    {
+     "start": 1696,
+     "end": 1700,
+     "quote": "Note"
+    },
+    {
+     "start": 1769,
+     "end": 1773,
+     "quote": "Note"
+    },
+    {
+     "start": 2168,
+     "end": 2172,
+     "quote": "Note"
+    },
+    {
+     "start": 2361,
+     "end": 2365,
+     "quote": "Note"
+    },
+    {
+     "start": 3334,
+     "end": 3338,
+     "quote": "Note"
+    },
+    {
+     "start": 3408,
+     "end": 3412,
+     "quote": "Note"
+    },
+    {
+     "start": 3448,
+     "end": 3452,
+     "quote": "Note"
+    },
+    {
+     "start": 3748,
+     "end": 3752,
+     "quote": "Note"
+    },
+    {
+     "start": 3824,
+     "end": 3828,
+     "quote": "Note"
+    },
+    {
+     "start": 4602,
+     "end": 4606,
+     "quote": "Note"
+    },
+    {
+     "start": 5003,
+     "end": 5007,
+     "quote": "Note"
+    },
+    {
+     "start": 5060,
+     "end": 5064,
+     "quote": "Note"
+    },
+    {
+     "start": 5089,
+     "end": 5093,
+     "quote": "Note"
+    },
+    {
+     "start": 5132,
+     "end": 5136,
+     "quote": "Note"
+    },
+    {
+     "start": 5341,
+     "end": 5345,
+     "quote": "Note"
+    },
+    {
+     "start": 5400,
+     "end": 5404,
+     "quote": "Note"
+    },
+    {
+     "start": 6201,
+     "end": 6205,
+     "quote": "Note"
+    },
+    {
+     "start": 6234,
+     "end": 6238,
+     "quote": "Note"
+    },
+    {
+     "start": 7014,
+     "end": 7018,
+     "quote": "Note"
+    },
+    {
+     "start": 7483,
+     "end": 7487,
+     "quote": "Note"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 894,
+    "end": 904,
+    "quote": "Collateral"
+   },
+   "meaning": {
+    "start": 912,
+    "end": 995,
+    "quote": "any property taken as security for payment of the Note or any guarantee of the Note"
+   },
+   "uses": [
+    {
+     "start": 894,
+     "end": 904,
+     "quote": "Collateral"
+    },
+    {
+     "start": 1177,
+     "end": 1187,
+     "quote": "Collateral"
+    },
+    {
+     "start": 1617,
+     "end": 1627,
+     "quote": "Collateral"
+    },
+    {
+     "start": 1812,
+     "end": 1822,
+     "quote": "Collateral"
+    },
+    {
+     "start": 1935,
+     "end": 1945,
+     "quote": "Collateral"
+    },
+    {
+     "start": 2034,
+     "end": 2044,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3090,
+     "end": 3100,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3168,
+     "end": 3178,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3222,
+     "end": 3232,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3456,
+     "end": 3466,
+     "quote": "Collateral"
+    },
+    {
+     "start": 3892,
+     "end": 3902,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4110,
+     "end": 4120,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4178,
+     "end": 4188,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4198,
+     "end": 4208,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4303,
+     "end": 4313,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4356,
+     "end": 4366,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4482,
+     "end": 4492,
+     "quote": "Collateral"
+    },
+    {
+     "start": 4874,
+     "end": 4884,
+     "quote": "Collateral"
+    },
+    {
+     "start": 5504,
+     "end": 5514,
+     "quote": "Collateral"
+    },
+    {
+     "start": 5611,
+     "end": 5621,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6213,
+     "end": 6223,
+     "quote": "Collateral"
+    },
+    {
+     "start": 6557,
+     "end": 6567,
+     "quote": "Collateral"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 999,
+    "end": 1003,
+    "quote": "Loan"
+   },
+   "meaning": {
+    "start": 1011,
+    "end": 1041,
+    "quote": "the loan evidenced by the Note"
+   },
+   "uses": [
+    {
+     "start": 65,
+     "end": 69,
+     "quote": "Loan"
+    },
+    {
+     "start": 77,
+     "end": 81,
+     "quote": "Loan"
+    },
+    {
+     "start": 999,
+     "end": 1003,
+     "quote": "Loan"
+    },
+    {
+     "start": 1096,
+     "end": 1100,
+     "quote": "Loan"
+    },
+    {
+     "start": 1500,
+     "end": 1504,
+     "quote": "Loan"
+    },
+    {
+     "start": 4787,
+     "end": 4791,
+     "quote": "Loan"
+    },
+    {
+     "start": 7259,
+     "end": 7263,
+     "quote": "Loan"
+    },
+    {
+     "start": 7305,
+     "end": 7309,
+     "quote": "Loan"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1045,
+    "end": 1059,
+    "quote": "Loan Documents"
+   },
+   "meaning": {
+    "start": 1067,
+    "end": 1187,
+    "quote": "the documents related to the Loan signed by Borrower, Guarantor or any other guarantor, or anyone who pledges Collateral"
+   },
+   "uses": [
+    {
+     "start": 1045,
+     "end": 1059,
+     "quote": "Loan Documents"
+    },
+    {
+     "start": 2183,
+     "end": 2197,
+     "quote": "Loan Documents"
+    },
+    {
+     "start": 3762,
+     "end": 3776,
+     "quote": "Loan Documents"
+    },
+    {
+     "start": 4747,
+     "end": 4761,
+     "quote": "Loan Documents"
+    },
+    {
+     "start": 5431,
+     "end": 5445,
+     "quote": "Loan Documents"
+    },
+    {
+     "start": 6470,
+     "end": 6484,
+     "quote": "Loan Documents"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1191,
+    "end": 1194,
+    "quote": "SBA"
+   },
+   "meaning": {
+    "start": 1202,
+    "end": 1278,
+    "quote": "the Small Business Administration, an Agency of the United States of America"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 61,
+     "end": 64,
+     "quote": "SBA"
+    },
+    {
+     "start": 73,
+     "end": 76,
+     "quote": "SBA"
+    },
+    {
+     "start": 1191,
+     "end": 1194,
+     "quote": "SBA"
+    },
+    {
+     "start": 2338,
+     "end": 2341,
+     "quote": "SBA"
+    },
+    {
+     "start": 2445,
+     "end": 2448,
+     "quote": "SBA"
+    },
+    {
+     "start": 2472,
+     "end": 2475,
+     "quote": "SBA"
+    },
+    {
+     "start": 2630,
+     "end": 2633,
+     "quote": "SBA"
+    },
+    {
+     "start": 2814,
+     "end": 2817,
+     "quote": "SBA"
+    },
+    {
+     "start": 2862,
+     "end": 2865,
+     "quote": "SBA"
+    },
+    {
+     "start": 5954,
+     "end": 5957,
+     "quote": "SBA"
+    },
+    {
+     "start": 6022,
+     "end": 6025,
+     "quote": "SBA"
+    },
+    {
+     "start": 6039,
+     "end": 6042,
+     "quote": "SBA"
+    },
+    {
+     "start": 6126,
+     "end": 6129,
+     "quote": "SBA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 5673,
+    "end": 5682,
+    "quote": "Guarantor"
+   },
+   "meaning": {
+    "start": 5692,
+    "end": 5712,
+    "quote": "heirs and successors"
+   },
+   "party": "p1",
+   "note": "\"Includes\" wording; nothing else defines the term",
+   "uses": [
+    {
+     "start": 88,
+     "end": 97,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 151,
+     "end": 160,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 308,
+     "end": 317,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 396,
+     "end": 405,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 498,
+     "end": 507,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1121,
+     "end": 1130,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1391,
+     "end": 1400,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 1443,
+     "end": 1452,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2259,
+     "end": 2268,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2749,
+     "end": 2758,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2984,
+     "end": 2993,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 3276,
+     "end": 3285,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 3908,
+     "end": 3917,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4915,
+     "end": 4924,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 4947,
+     "end": 4956,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5145,
+     "end": 5154,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5166,
+     "end": 5175,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5476,
+     "end": 5485,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5526,
+     "end": 5535,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5673,
+     "end": 5682,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5812,
+     "end": 5821,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 5978,
+     "end": 5987,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6071,
+     "end": 6080,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6082,
+     "end": 6091,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6155,
+     "end": 6164,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6329,
+     "end": 6338,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6395,
+     "end": 6404,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6595,
+     "end": 6604,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 6926,
+     "end": 6935,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7383,
+     "end": 7392,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7411,
+     "end": 7420,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 7637,
+     "end": 7646,
+     "quote": "Guarantor"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 5718,
+    "end": 5724,
+    "quote": "Lender"
+   },
+   "meaning": {
+    "start": 5734,
+    "end": 5760,
+    "quote": "its successors and assigns"
+   },
+   "party": "p2",
+   "note": "\"Includes\" wording; nothing else defines the term",
+   "uses": [
+    {
+     "start": 109,
+     "end": 115,
+     "quote": "Lender"
+    },
+    {
+     "start": 199,
+     "end": 205,
+     "quote": "Lender"
+    },
+    {
+     "start": 363,
+     "end": 369,
+     "quote": "Lender"
+    },
+    {
+     "start": 407,
+     "end": 413,
+     "quote": "Lender"
+    },
+    {
+     "start": 745,
+     "end": 751,
+     "quote": "Lender"
+    },
+    {
+     "start": 1309,
+     "end": 1315,
+     "quote": "Lender"
+    },
+    {
+     "start": 1839,
+     "end": 1845,
+     "quote": "Lender"
+    },
+    {
+     "start": 2048,
+     "end": 2054,
+     "quote": "Lender"
+    },
+    {
+     "start": 2093,
+     "end": 2099,
+     "quote": "Lender"
+    },
+    {
+     "start": 2308,
+     "end": 2314,
+     "quote": "Lender"
+    },
+    {
+     "start": 2462,
+     "end": 2468,
+     "quote": "Lender"
+    },
+    {
+     "start": 3117,
+     "end": 3123,
+     "quote": "Lender"
+    },
+    {
+     "start": 3249,
+     "end": 3255,
+     "quote": "Lender"
+    },
+    {
+     "start": 3965,
+     "end": 3971,
+     "quote": "Lender"
+    },
+    {
+     "start": 4008,
+     "end": 4014,
+     "quote": "Lender"
+    },
+    {
+     "start": 4126,
+     "end": 4132,
+     "quote": "Lender"
+    },
+    {
+     "start": 4283,
+     "end": 4289,
+     "quote": "Lender"
+    },
+    {
+     "start": 4319,
+     "end": 4325,
+     "quote": "Lender"
+    },
+    {
+     "start": 4372,
+     "end": 4378,
+     "quote": "Lender"
+    },
+    {
+     "start": 4431,
+     "end": 4437,
+     "quote": "Lender"
+    },
+    {
+     "start": 4498,
+     "end": 4504,
+     "quote": "Lender"
+    },
+    {
+     "start": 4712,
+     "end": 4718,
+     "quote": "Lender"
+    },
+    {
+     "start": 4798,
+     "end": 4804,
+     "quote": "Lender"
+    },
+    {
+     "start": 4931,
+     "end": 4937,
+     "quote": "Lender"
+    },
+    {
+     "start": 4983,
+     "end": 4989,
+     "quote": "Lender"
+    },
+    {
+     "start": 5069,
+     "end": 5075,
+     "quote": "Lender"
+    },
+    {
+     "start": 5355,
+     "end": 5361,
+     "quote": "Lender"
+    },
+    {
+     "start": 5562,
+     "end": 5568,
+     "quote": "Lender"
+    },
+    {
+     "start": 5718,
+     "end": 5724,
+     "quote": "Lender"
+    },
+    {
+     "start": 5851,
+     "end": 5857,
+     "quote": "Lender"
+    },
+    {
+     "start": 6031,
+     "end": 6037,
+     "quote": "Lender"
+    },
+    {
+     "start": 6499,
+     "end": 6505,
+     "quote": "Lender"
+    },
+    {
+     "start": 6539,
+     "end": 6545,
+     "quote": "Lender"
+    },
+    {
+     "start": 6615,
+     "end": 6621,
+     "quote": "Lender"
+    },
+    {
+     "start": 6646,
+     "end": 6652,
+     "quote": "Lender"
+    },
+    {
+     "start": 6707,
+     "end": 6713,
+     "quote": "Lender"
+    },
+    {
+     "start": 6798,
+     "end": 6804,
+     "quote": "Lender"
+    },
+    {
+     "start": 7288,
+     "end": 7294,
+     "quote": "Lender"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 358,
+    "end": 405,
+    "quote": "when Lender makes written demand upon Guarantor"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 1514,
+    "end": 1563,
+    "quote": "except to increase the amounts due under the Note"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5066,
+    "end": 5164,
+    "quote": "If Lender modifies the Note to increase the amounts due under the Note without Guarantor’s consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6643,
+    "end": 6661,
+    "quote": "as Lender requires"
+   },
+   "found_by": "b"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 117,
+    "end": 121,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 560,
+    "end": 601,
+    "quote": "_________________________________________"
+   },
+   "note": "Blank date of the promissory note",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": {
+    "start": 475,
+    "end": 507,
+    "quote": "demanding payment from Guarantor"
+   },
+   "at": {
+    "start": 468,
+    "end": 507,
+    "quote": "before demanding payment from Guarantor"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": {
+    "start": 6234,
+    "end": 6254,
+    "quote": "Note is paid in full"
+   },
+   "at": {
+    "start": 6224,
+    "end": 6254,
+    "quote": "until the Note is paid in full"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": {
+    "start": 123,
+    "end": 134,
+    "quote": "Note Amount"
+   },
+   "note": "Blank cover field",
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": {
+    "start": 629,
+    "end": 726,
+    "quote": "_________________________________________________________________________________________ Dollars"
+   },
+   "note": "Blank",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 177,
+    "end": 187,
+    "quote": "guarantees"
+   },
+   "action": {
+    "start": 188,
+    "end": 241,
+    "quote": "payment to Lender of all amounts owing under the Note"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 318,
+    "end": 322,
+    "quote": "must"
+   },
+   "action": {
+    "start": 323,
+    "end": 357,
+    "quote": "pay all amounts due under the Note"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": {
+    "start": 414,
+    "end": 432,
+    "quote": "is not required to"
+   },
+   "action": {
+    "start": 433,
+    "end": 467,
+    "quote": "seek payment from any other source"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1458,
+    "end": 1513,
+    "quote": "Modify the terms of the Note or any other Loan Document"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1569,
+    "end": 1645,
+    "quote": "Refrain from taking any action on the Note, the Collateral, or any guarantee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1651,
+    "end": 1700,
+    "quote": "Release any Borrower or any guarantor of the Note"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1706,
+    "end": 1773,
+    "quote": "Compromise or settle with the Borrower or any guarantor of the Note"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1779,
+    "end": 1873,
+    "quote": "Substitute or release any of the Collateral, whether or not Lender receives anything in return"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1879,
+    "end": 2002,
+    "quote": "Foreclose upon or otherwise obtain, and dispose of, any Collateral at public or private sale, with or without advertisement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2008,
+    "end": 2107,
+    "quote": "Bid or buy at any sale of Collateral by Lender or any other lienholder, at any price Lender chooses"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 1316,
+    "end": 1319,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2117,
+    "end": 2197,
+    "quote": "Exercise any rights it has, including those in the Note and other Loan Documents"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 2476,
+    "end": 2479,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2480,
+    "end": 2602,
+    "quote": "use state or local procedures for filing papers, recording documents, giving notice, foreclosing liens, and other purposes"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2759,
+    "end": 2766,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 2767,
+    "end": 2889,
+    "quote": "claim or assert any local or state law against SBA to deny any obligation, defeat any claim of SBA, or preempt federal law"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": {
+    "start": 5176,
+    "end": 5198,
+    "quote": "will not be liable for"
+   },
+   "action": {
+    "start": 5199,
+    "end": 5254,
+    "quote": "the increased amounts and related interest and expenses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5486,
+    "end": 5490,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5491,
+    "end": 5560,
+    "quote": "preserve the Collateral pledged by Guarantor to secure this Guarantee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": {
+    "start": 5569,
+    "end": 5583,
+    "quote": "has no duty to"
+   },
+   "action": {
+    "start": 5584,
+    "end": 5621,
+    "quote": "preserve or dispose of any Collateral"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5822,
+    "end": 5833,
+    "quote": "promises to"
+   },
+   "action": {
+    "start": 5834,
+    "end": 5948,
+    "quote": "pay all expenses Lender incurs to enforce this Guarantee, including, but not limited to, attorney’s fees and costs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "exemption",
+   "trigger": {
+    "start": 6092,
+    "end": 6098,
+    "quote": "has no"
+   },
+   "action": {
+    "start": 6099,
+    "end": 6129,
+    "quote": "right of contribution from SBA"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Denial of a right, read like \"not entitled to claim\"",
+   "found_by": "b"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6165,
+    "end": 6171,
+    "quote": "has no"
+   },
+   "action": {
+    "start": 6172,
+    "end": 6223,
+    "quote": "subrogation rights as to the Note or the Collateral"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Denial of a right, read like \"not entitled to claim\"",
+   "found_by": "b"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6405,
+    "end": 6409,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6410,
+    "end": 6567,
+    "quote": "sign all documents necessary at any time to comply with the Loan Documents and to enable Lender to acquire, perfect, or maintain Lender’s liens on Collateral"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6605,
+    "end": 6609,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6610,
+    "end": 6642,
+    "quote": "give Lender financial statements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6714,
+    "end": 6717,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6718,
+    "end": 6796,
+    "quote": "exercise any of its rights separately or together, as many times as it chooses"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 6805,
+    "end": 6808,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6809,
+    "end": 6891,
+    "quote": "delay or forgo enforcing any of its rights without losing or impairing any of them"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6936,
+    "end": 6943,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6944,
+    "end": 7077,
+    "quote": "use an oral statement to contradict or alter the written terms of the Note or this Guarantee, or to raise a defense to this Guarantee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [],
+ "consequences": []
+}

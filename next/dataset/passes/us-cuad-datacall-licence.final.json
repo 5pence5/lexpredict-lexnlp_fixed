@@ -405,7 +405,8 @@
     "LICENSOR",
     "DATA CALL TECHNOLOGIES"
    ],
-   "at": "4|Data Call Technologies, Inc."
+   "at": "4|Data Call Technologies, Inc.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -418,7 +419,8 @@
     "Licensee"
    ],
    "at": "7|PLAN_B MEDIA AG",
-   "note": "'Licensee' in clause 5.3 can only mean plan_b."
+   "note": "'Licensee' in clause 5.3 can only mean plan_b.",
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -828,14 +830,6 @@
    "value": "45",
    "role": "revenue share",
    "base": "24|its revenues"
-  },
-  {
-   "id": "a4",
-   "kind": "formula",
-   "at": "25|respective applying value added tax",
-   "role": "tax",
-   "base": "25|All shares",
-   "note": "VAT on top of the share, rate not stated."
   }
  ],
  "norms": [
@@ -1024,8 +1018,7 @@
     "l7"
    ],
    "amounts": [
-    "a3",
-    "a4"
+    "a3"
    ]
   },
   {
@@ -1245,21 +1238,6 @@
    "conditions": [
     "x11"
    ]
-  },
-  {
-   "id": "n26",
-   "type": "obligation",
-   "trigger": "51#1|shall",
-   "action": "51|be in writing",
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ],
-   "note": "'No effect before signed' is a rule of effect and is left out."
   },
   {
    "id": "n27",

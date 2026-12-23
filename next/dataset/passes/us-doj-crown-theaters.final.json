@@ -381,7 +381,8 @@
     "UNITED STATES"
    ],
    "at": "3|UNITED STATES OF AMERICA",
-   "note": "'United States' is left out of the aliases because paragraph 2 uses it for the country."
+   "note": "'United States' is left out of the aliases because paragraph 2 uses it for the country.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -393,7 +394,8 @@
     "Crown theaters"
    ],
    "at": "5|CROWN THEATERS",
-   "note": "Paragraph 17 once uses 'any Crown Theater' for a cinema."
+   "note": "Paragraph 17 once uses 'any Crown Theater' for a cinema.",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -406,7 +408,8 @@
     "U.S. Department of Justice",
     "Department"
    ],
-   "at": "24|United States Department of Justice"
+   "at": "24|United States Department of Justice",
+   "standing": "contracting"
   },
   {
    "id": "p4",
@@ -416,7 +419,9 @@
    "not_in": [
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
-   ]
+   ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed."
   }
  ],
  "definitions": [
@@ -518,14 +523,6 @@
    "unit": "month",
    "role": "deadline",
    "at": "48|six months"
-  },
-  {
-   "id": "t6",
-   "kind": "duration",
-   "value": "1",
-   "unit": "business_day",
-   "role": "deadline",
-   "at": "51|next business day"
   },
   {
    "id": "t7",
@@ -667,9 +664,6 @@
   {
    "id": "l9",
    "relation": "within",
-   "times": [
-    "t6"
-   ],
    "anchor": "51|need for repair >> is discovered",
    "at": "51|by the next business day >> is discovered"
   },
@@ -996,6 +990,10 @@
    ],
    "conditions": [
     "x4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
    ]
   }
  ],

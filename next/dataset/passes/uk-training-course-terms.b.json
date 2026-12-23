@@ -1,0 +1,1893 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5|1. Registration & confirmation",
+   "heading": "Registration & confirmation"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. Fees, Payment & Discounts",
+   "heading": "Fees, Payment & Discounts"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "18|3. Cancellation & Delegate Substitution",
+   "heading": "Cancellation & Delegate Substitution"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "26|4. Event Changes",
+   "heading": "Event Changes"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "36|5. Intellectual Property",
+   "heading": "Intellectual Property"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "38|6. Conduct of delegates",
+   "heading": "Conduct of delegates"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "44|7. Photography, filming and sound recording",
+   "heading": "Photography, filming and sound recording"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "47|8. Personal information",
+   "heading": "Personal information"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "53|9. Liability",
+   "heading": "Liability"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "57|10. Force Majeure",
+   "heading": "Force Majeure"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "61|11. Variation",
+   "heading": "Variation"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "63|12. Third Party Rights",
+   "heading": "Third Party Rights"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "65|13. Governing Law & Jurisdiction",
+   "heading": "Governing Law & Jurisdiction"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "6|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "7|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "8|1.3",
+   "parent": "c1"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "10|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "11|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "12|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "14|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": "15|2.5",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "at": "16|2.6",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "at": "17|2.7",
+   "parent": "c2"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "19|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "22|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "23|3.3",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "24|3.4",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "25|3.5",
+   "parent": "c3"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "27|4.1",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "28|4.2",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "29|4.3",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "31|4.4",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "34|4.5",
+   "parent": "c4"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "37|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "39|6.1",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "41|6.2",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "42|6.3",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "43|6.4",
+   "parent": "c6"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "45|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": "46|7.2",
+   "parent": "c7"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "48|8.1",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "50|8.2",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "at": "51|8.3",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "at": "52|8.4",
+   "parent": "c8"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "54|9.1",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "56|9.2",
+   "parent": "c9"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "58|10.1",
+   "parent": "c10"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "62|11.1",
+   "parent": "c11"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "64|12.1",
+   "parent": "c12"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "66|13.1",
+   "parent": "c13"
+  },
+  {
+   "id": "c3.1.1",
+   "label": "3.1.1",
+   "at": "20|3.1.1",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.1.2",
+   "label": "3.1.2",
+   "at": "21|3.1.2",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c4.4(i)",
+   "label": "4.4(i)",
+   "at": "31|(i) our ability",
+   "parent": "c4.4"
+  },
+  {
+   "id": "c4.4(ii)",
+   "label": "4.4(ii)",
+   "at": "31|(ii) the Event generally",
+   "parent": "c4.4"
+  },
+  {
+   "id": "c4.4(i) (alternative)",
+   "label": "4.4(i) (alternative)",
+   "at": "32|(i) provide",
+   "parent": "c4.4"
+  },
+  {
+   "id": "c4.4(ii) (alternative)",
+   "label": "4.4(ii) (alternative)",
+   "at": "32|(ii) reschedule",
+   "parent": "c4.4"
+  },
+  {
+   "id": "c9.1(a)",
+   "label": "9.1(a)",
+   "at": "54|(a) all liability",
+   "parent": "c9.1"
+  },
+  {
+   "id": "c9.1(b)",
+   "label": "9.1(b)",
+   "at": "54|(b) all indemnities",
+   "parent": "c9.1"
+  },
+  {
+   "id": "c9.1(c)",
+   "label": "9.1(c)",
+   "at": "54|(c) any actual",
+   "parent": "c9.1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "person, firm, company or other entity specified on your booking form",
+   "kind": "other",
+   "at": "1|person, firm, company or other entity specified on your booking form",
+   "role": "you"
+  },
+  {
+   "id": "p2",
+   "name": "UK Health Security Agency",
+   "kind": "public_body",
+   "at": "1#2|UK Health Security Agency",
+   "not_in": [
+    "www.UKHSA-protectionservices.org.uk"
+   ],
+   "role": "UKHSA",
+   "aliases": [
+    "UKHSA"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|you",
+   "meaning": "1|person, firm, company or other entity specified on your booking form",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "1#2|your",
+   "meaning": "1|person, firm, company or other entity specified on your booking form",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1|UKHSA",
+   "meaning": "1#2|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "1|we",
+   "meaning": "1#2|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "1|us",
+   "meaning": "1#2|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d6",
+   "term": "1|our",
+   "meaning": "1#2|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d7",
+   "term": "1|Event",
+   "meaning": "1|the event specified on the booking form"
+  },
+  {
+   "id": "d8",
+   "term": "2#2|your registration",
+   "meaning": "2#1|your registration to attend the Event"
+  },
+  {
+   "id": "d9",
+   "term": "10|Fee",
+   "meaning": "10|a fee for the Event in accordance with >> our website [https://www.UKHSA-protectionservices.org.uk/rpt/courses/]"
+  },
+  {
+   "id": "d10",
+   "term": "28|Force Majeure Event",
+   "meaning": "28|any event arising >> terrorism or war"
+  },
+  {
+   "id": "d11",
+   "term": "64#2|Act",
+   "meaning": "64|the Contracts (Rights of Third Parties) Act 1999"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "xmulti",
+   "kind": "condition",
+   "at": "4|If you are submitting >> multiple delegates"
+  },
+  {
+   "id": "xupreg",
+   "kind": "condition",
+   "at": "6|Upon registering to attend an Event"
+  },
+  {
+   "id": "xnoconf",
+   "kind": "condition",
+   "at": "7|if you have not received >> your registration"
+  },
+  {
+   "id": "xdl",
+   "kind": "condition",
+   "at": "11|If you are using the downloaded version of the booking form"
+  },
+  {
+   "id": "xunpaid",
+   "kind": "condition",
+   "at": "13|If payment of the Fee >> before the Event"
+  },
+  {
+   "id": "xrefused",
+   "kind": "condition",
+   "at": "13|where entry to an Event is refused under this Condition 2"
+  },
+  {
+   "id": "xappl",
+   "kind": "condition",
+   "at": "15|if applicable"
+  },
+  {
+   "id": "xelig",
+   "kind": "condition",
+   "at": "16|If you are eligible for a discount"
+  },
+  {
+   "id": "xdisc",
+   "kind": "condition",
+   "at": "16|If you register for an Event under a discount arrangement"
+  },
+  {
+   "id": "xreq",
+   "kind": "condition",
+   "at": "16|when requested"
+  },
+  {
+   "id": "xc28",
+   "kind": "condition",
+   "at": "20|if you cancel your registration >> before the Event"
+  },
+  {
+   "id": "xc14",
+   "kind": "condition",
+   "at": "21|if you cancel your registration >> attend the Event"
+  },
+  {
+   "id": "xunable",
+   "kind": "condition",
+   "at": "24|If you are unable to attend the Event for any reason"
+  },
+  {
+   "id": "xrec",
+   "kind": "condition",
+   "at": "24|On receipt of your email"
+  },
+  {
+   "id": "xnoperm",
+   "kind": "exception",
+   "at": "25|without our prior permission"
+  },
+  {
+   "id": "xwhere",
+   "kind": "condition",
+   "at": "29|Where we change the date or cancel the Event for any reason"
+  },
+  {
+   "id": "xfm",
+   "kind": "exception",
+   "at": "29|except due to a Force Majeure Event"
+  },
+  {
+   "id": "xnotify",
+   "kind": "condition",
+   "at": "30|If you promptly notify >> not to rearrange the Event"
+  },
+  {
+   "id": "ximpact",
+   "kind": "condition",
+   "at": "31|Where a Force Majeure Event >> Event generally"
+  },
+  {
+   "id": "xnoresched",
+   "kind": "condition",
+   "at": "33|If we are unable, >> this Condition 4.4"
+  },
+  {
+   "id": "xfails",
+   "kind": "condition",
+   "at": "40|who fails to comply >> running of the Event"
+  },
+  {
+   "id": "xhappens",
+   "kind": "condition",
+   "at": "40|If this happens"
+  },
+  {
+   "id": "xdamage",
+   "kind": "condition",
+   "at": "41|for any damage so caused"
+  },
+  {
+   "id": "xfails2",
+   "kind": "condition",
+   "at": "43|who fails to comply >> running of the Event"
+  },
+  {
+   "id": "xfilm",
+   "kind": "condition",
+   "at": "46|If we are filming or taking photographs"
+  },
+  {
+   "id": "xnoconsent",
+   "kind": "condition",
+   "at": "46|if you do not consent to being filmed or photographed"
+  },
+  {
+   "id": "xliable",
+   "kind": "condition",
+   "at": "55|If we are liable to you for any reason"
+  },
+  {
+   "id": "xdelay",
+   "kind": "condition",
+   "at": "58|If, by reason of any Force Majeure Event, >> terms and conditions"
+  }
+ ],
+ "times": [
+  {
+   "id": "tconf",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "7|5 days",
+   "unit": "day",
+   "value": "5"
+  },
+  {
+   "id": "tpay",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "12|14 days",
+   "unit": "day",
+   "value": "14"
+  },
+  {
+   "id": "tun",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "13|14 days",
+   "unit": "day",
+   "value": "14"
+  },
+  {
+   "id": "td28",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "20|28 days",
+   "unit": "day",
+   "value": "28"
+  },
+  {
+   "id": "td10",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "20|10 days",
+   "unit": "day",
+   "value": "10"
+  },
+  {
+   "id": "td14",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "21|14 days",
+   "unit": "day",
+   "value": "14"
+  },
+  {
+   "id": "tref",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "22|30 days",
+   "unit": "day",
+   "value": "30"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "lconf",
+   "relation": "within",
+   "at": "7|within 5 days of your registration",
+   "times": [
+    "tconf"
+   ],
+   "anchor": "7#2|your registration"
+  },
+  {
+   "id": "lonsub",
+   "relation": "on",
+   "at": "11|Upon submitting the booking form",
+   "anchor": "11|submitting the booking form"
+  },
+  {
+   "id": "ladv",
+   "relation": "before",
+   "at": "11|in advance of the Event",
+   "anchor": "11#1|Event"
+  },
+  {
+   "id": "lpay",
+   "relation": "at_least_before",
+   "at": "12|not later than 14 days before the Event",
+   "times": [
+    "tpay"
+   ],
+   "anchor": "12#2|the Event"
+  },
+  {
+   "id": "lun",
+   "relation": "before",
+   "at": "13|14 days before the Event",
+   "times": [
+    "tun"
+   ],
+   "anchor": "13#1|the Event"
+  },
+  {
+   "id": "lc28",
+   "relation": "within",
+   "at": "20|less than 28 days, but more than 10 days before the Event",
+   "times": [
+    "td28",
+    "td10"
+   ],
+   "anchor": "20|the Event"
+  },
+  {
+   "id": "lc14",
+   "relation": "within",
+   "at": "21|less than 14 days before the Event",
+   "times": [
+    "td14"
+   ],
+   "anchor": "21#1|the Event"
+  },
+  {
+   "id": "lref",
+   "relation": "within",
+   "at": "22|within 30 days of receipt of your cancellation",
+   "times": [
+    "tref"
+   ],
+   "anchor": "22|receipt of your cancellation"
+  },
+  {
+   "id": "lsub",
+   "relation": "before",
+   "at": "24|prior to the date of the Event",
+   "anchor": "24|date of the Event"
+  },
+  {
+   "id": "lduring",
+   "relation": "during",
+   "at": "25|during the Event",
+   "anchor": "25|Event"
+  },
+  {
+   "id": "lprompt",
+   "relation": "before",
+   "at": "30|promptly"
+  },
+  {
+   "id": "lbefdate",
+   "relation": "before",
+   "at": "30|before the date of the Event",
+   "anchor": "30|date of the Event"
+  },
+  {
+   "id": "lday",
+   "relation": "on",
+   "at": "46|on the day of the Event",
+   "anchor": "46|day of the Event"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "afee",
+   "kind": "formula",
+   "role": "price",
+   "at": "10|fee for the Event in accordance with the prices specified on our website"
+  },
+  {
+   "id": "afull",
+   "kind": "formula",
+   "role": "price",
+   "at": "16|full fee"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "role": "cancellation fee",
+   "at": "20|20% of the Fee",
+   "value": "20",
+   "base": "20|Fee"
+  },
+  {
+   "id": "aref",
+   "kind": "formula",
+   "role": "refund",
+   "at": "22|any portion of the Fee you have paid which is due to you"
+  },
+  {
+   "id": "acap",
+   "kind": "cap",
+   "role": "liability cap",
+   "at": "55|the amount of the Fees received by us"
+  }
+ ],
+ "norms": [
+  {
+   "id": "nbound",
+   "type": "obligation",
+   "action": "2|be bound by these terms and conditions >> other terms and conditions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "2|agree to"
+  },
+  {
+   "id": "naware",
+   "type": "obligation",
+   "action": "4|ensure that each person attending >> accepts them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "4|should",
+   "conditions": [
+    "xmulti"
+   ]
+  },
+  {
+   "id": "nack",
+   "type": "obligation",
+   "action": "6|receive an automated acknowledgment of your registration from us",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "6|will",
+   "conditions": [
+    "xupreg"
+   ]
+  },
+  {
+   "id": "ncontact",
+   "type": "obligation",
+   "action": "7|use the contact details you provided at the time of registration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "7#3|will"
+  },
+  {
+   "id": "nchase",
+   "type": "obligation",
+   "action": "7|contact us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "7|Please",
+   "conditions": [
+    "xnoconf"
+   ],
+   "deadlines": [
+    "lconf"
+   ]
+  },
+  {
+   "id": "nrefuse",
+   "type": "right",
+   "action": "8|to refuse to accept your registration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "8|reserve the right"
+  },
+  {
+   "id": "ninform",
+   "type": "obligation",
+   "action": "8|be informed in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "8|will"
+  },
+  {
+   "id": "npayfee",
+   "type": "obligation",
+   "action": "10|pay us a fee for the Event >> (the \"Fee\")",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "10|will",
+   "deadlines": [
+    "lonsub"
+   ],
+   "amounts": [
+    "afee"
+   ]
+  },
+  {
+   "id": "nbacs",
+   "type": "obligation",
+   "action": "11|pay the Fee in advance of the Event by BACS or by contacting the Event administrator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "11|will be asked to",
+   "conditions": [
+    "xdl"
+   ],
+   "deadlines": [
+    "ladv"
+   ],
+   "amounts": [
+    "afee"
+   ]
+  },
+  {
+   "id": "ncleared",
+   "type": "obligation",
+   "action": "12|be received in full and in cleared funds by us from you in accordance with our payment terms from time to time in force",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "12|must",
+   "deadlines": [
+    "lpay"
+   ],
+   "amounts": [
+    "afee"
+   ]
+  },
+  {
+   "id": "nreqpay",
+   "type": "right",
+   "action": "13|either require such payment as a condition of your entry to the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "13|may",
+   "conditions": [
+    "xunpaid"
+   ],
+   "deadlines": [
+    "lun"
+   ]
+  },
+  {
+   "id": "nnoentry",
+   "type": "right",
+   "action": "13|refuse you entry to the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "13|may",
+   "conditions": [
+    "xunpaid"
+   ],
+   "deadlines": [
+    "lun"
+   ]
+  },
+  {
+   "id": "nnorefund",
+   "type": "exemption",
+   "action": "13|refunds of any proportion of the Fee already paid (if any) will be made",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "13|No",
+   "conditions": [
+    "xrefused"
+   ]
+  },
+  {
+   "id": "nbalance",
+   "type": "obligation",
+   "action": "13|due and payable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "13|will remain",
+   "conditions": [
+    "xrefused"
+   ],
+   "amounts": [
+    "afee"
+   ]
+  },
+  {
+   "id": "nprices",
+   "type": "right",
+   "action": "14|to change the prices at any time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "14|reserve the right"
+  },
+  {
+   "id": "nvat",
+   "type": "right",
+   "action": "15|to charge VAT and any other taxes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "15|reserve the right",
+   "conditions": [
+    "xappl"
+   ]
+  },
+  {
+   "id": "nstate",
+   "type": "obligation",
+   "action": "16|state your discount arrangement on your booking form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "16#1|must",
+   "conditions": [
+    "xelig"
+   ]
+  },
+  {
+   "id": "nevid",
+   "type": "obligation",
+   "action": "16|provide evidence of eligibility for the discount",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "16#2|must",
+   "conditions": [
+    "xdisc",
+    "xreq"
+   ]
+  },
+  {
+   "id": "nfullfee",
+   "type": "obligation",
+   "action": "16|pay the full fee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "16|be liable to",
+   "amounts": [
+    "afull"
+   ]
+  },
+  {
+   "id": "ncancel",
+   "type": "right",
+   "action": "19|cancel your registration",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "19#1|may"
+  },
+  {
+   "id": "nf20",
+   "type": "obligation",
+   "action": "20|20% of the Fee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "20|is payable",
+   "conditions": [
+    "xc28"
+   ],
+   "deadlines": [
+    "lc28"
+   ],
+   "amounts": [
+    "a20"
+   ]
+  },
+  {
+   "id": "nf100",
+   "type": "obligation",
+   "action": "21|the Fee remains payable in full",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "21|remains payable",
+   "conditions": [
+    "xc14"
+   ],
+   "deadlines": [
+    "lc14"
+   ],
+   "amounts": [
+    "afee"
+   ]
+  },
+  {
+   "id": "nrefund",
+   "type": "obligation",
+   "action": "22|refund any portion of the Fee you have paid which is due to you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "22|will",
+   "deadlines": [
+    "lref"
+   ],
+   "amounts": [
+    "aref"
+   ]
+  },
+  {
+   "id": "nsole",
+   "type": "exemption",
+   "action": "22|all other liability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "22|expressly exclude"
+  },
+  {
+   "id": "nsendc",
+   "type": "obligation",
+   "action": "23|be sent by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX and must be received by us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "23#1|must"
+  },
+  {
+   "id": "nsubst",
+   "type": "right",
+   "action": "24|email us at XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX >> on your behalf",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "24|may",
+   "conditions": [
+    "xunable"
+   ],
+   "deadlines": [
+    "lsub"
+   ]
+  },
+  {
+   "id": "nmakesub",
+   "type": "obligation",
+   "action": "24|make the substitution",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "24#2|will",
+   "conditions": [
+    "xrec"
+   ]
+  },
+  {
+   "id": "nshare",
+   "type": "prohibition",
+   "action": "25|be shared with any person",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "25|cannot",
+   "deadlines": [
+    "lduring"
+   ]
+  },
+  {
+   "id": "nagent",
+   "type": "prohibition",
+   "action": "25|purchase registrations as agent for any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "25|may not",
+   "conditions": [
+    "xnoperm"
+   ]
+  },
+  {
+   "id": "nsell",
+   "type": "prohibition",
+   "action": "25|sell or otherwise transfer your registration to others",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "25|may not",
+   "conditions": [
+    "xnoperm"
+   ]
+  },
+  {
+   "id": "nexploit",
+   "type": "prohibition",
+   "action": "25|exploit the registration commercially or non-commercially in any way",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "25|may not",
+   "conditions": [
+    "xnoperm"
+   ]
+  },
+  {
+   "id": "nchange",
+   "type": "right",
+   "action": "27|change the format, speakers, >> at any time and for any reason",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "27|may"
+  },
+  {
+   "id": "nchliab",
+   "type": "exemption",
+   "action": "27|liability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "27|without"
+  },
+  {
+   "id": "nredate",
+   "type": "right",
+   "action": "29|change the date or cancel an Event at any time for any reason",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "29|may"
+  },
+  {
+   "id": "noffer",
+   "type": "obligation",
+   "action": "29|offer you the option of attending any rearranged Event >> sole discretion)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "29#2|shall",
+   "conditions": [
+    "xwhere",
+    "xfm"
+   ]
+  },
+  {
+   "id": "ncredit",
+   "type": "right",
+   "action": "30|to receive either a credit note or a refund in respect of the Fee received by us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "30|be entitled",
+   "conditions": [
+    "xnotify"
+   ],
+   "deadlines": [
+    "lprompt",
+    "lbefdate"
+   ]
+  },
+  {
+   "id": "naltven",
+   "type": "right",
+   "action": "32|provide alternative facilities or venue for the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "31|shall be entitled",
+   "conditions": [
+    "ximpact"
+   ]
+  },
+  {
+   "id": "nresched",
+   "type": "right",
+   "action": "32|reschedule the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "31|shall be entitled",
+   "conditions": [
+    "ximpact"
+   ]
+  },
+  {
+   "id": "napply",
+   "type": "obligation",
+   "action": "32|be applied to any rearranged or rescheduled Event held pursuant to this Condition 4.4",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "32#1|shall"
+  },
+  {
+   "id": "nnoobj",
+   "type": "exemption",
+   "action": "32|to object to such rearranged >> in respect thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "32|shall not be entitled"
+  },
+  {
+   "id": "ncredit2",
+   "type": "right",
+   "action": "33|to receive either a refund or credit note in respect of the Fee received by us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "33|be entitled",
+   "conditions": [
+    "xnoresched"
+   ]
+  },
+  {
+   "id": "nnoliab",
+   "type": "exemption",
+   "action": "34|to you for any loss, delay, >> any venue change",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "34|shall not be liable"
+  },
+  {
+   "id": "nnoliab2",
+   "type": "exemption",
+   "action": "35|all our other liability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "35|is expressly excluded"
+  },
+  {
+   "id": "ncomply",
+   "type": "obligation",
+   "action": "39|comply with all reasonable instructions issued by us or the venue owners at the Event",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "39|agree to"
+  },
+  {
+   "id": "neject",
+   "type": "right",
+   "action": "40|refuse admission to, or eject from the Event, any person",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "40|may",
+   "conditions": [
+    "xfails"
+   ]
+  },
+  {
+   "id": "nnoref2",
+   "type": "exemption",
+   "action": "40|to refund your Fee or any part of it",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "40|will not be liable",
+   "conditions": [
+    "xhappens"
+   ]
+  },
+  {
+   "id": "nnodmg",
+   "type": "prohibition",
+   "action": "41|cause any damage to any part of the Event venue (including the interior, exterior, fixtures and fittings)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "41|will not"
+  },
+  {
+   "id": "nreimb",
+   "type": "obligation",
+   "action": "41|reimburse us fully",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "41#2|will",
+   "conditions": [
+    "xdamage"
+   ]
+  },
+  {
+   "id": "nbelong",
+   "type": "obligation",
+   "action": "42|keep your personal belongings with you at all times during the Event",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "42|Please"
+  },
+  {
+   "id": "nbelliab",
+   "type": "exemption",
+   "action": "42|for any damage to, >> brought to the Event by you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "42|accept no liability"
+  },
+  {
+   "id": "neject2",
+   "type": "right",
+   "action": "43|refuse admission to, or eject from the Event, any person",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "43|may",
+   "conditions": [
+    "xfails2"
+   ]
+  },
+  {
+   "id": "ncomply2",
+   "type": "obligation",
+   "action": "43|comply with all reasonable instructions issued by us or the venue owners at the Event",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "43|agree to"
+  },
+  {
+   "id": "nphoto",
+   "type": "prohibition",
+   "action": "45|Unauthorised photography of the Event >> from the Event",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "45|is expressly prohibited"
+  },
+  {
+   "id": "nfilmr",
+   "type": "right",
+   "action": "46|to do so for our own internal use and future promotional use",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "46|reserve the right"
+  },
+  {
+   "id": "nfilmn",
+   "type": "obligation",
+   "action": "46|notify you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "46|will",
+   "conditions": [
+    "xfilm"
+   ],
+   "deadlines": [
+    "lday"
+   ]
+  },
+  {
+   "id": "ntell",
+   "type": "obligation",
+   "action": "46|tell us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "46|should",
+   "conditions": [
+    "xnoconsent"
+   ]
+  },
+  {
+   "id": "nusedata",
+   "type": "right",
+   "action": "48|use your personal information for the purpose of communicating with you >> the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "48|will"
+  },
+  {
+   "id": "npass",
+   "type": "right",
+   "action": "49|also pass your personal information to our third- party partners >> delivering the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "49|may"
+  },
+  {
+   "id": "npolicy",
+   "type": "obligation",
+   "action": "50|use your personal information in accordance with our Privacy Policy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "50|will"
+  },
+  {
+   "id": "namend",
+   "type": "right",
+   "action": "51|amend, update or delete your personal information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "51|may"
+  },
+  {
+   "id": "nexcla",
+   "type": "exemption",
+   "action": "54|all liability for loss, injury or damage to persons or property at the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "54|we exclude"
+  },
+  {
+   "id": "nexclc",
+   "type": "exemption",
+   "action": "54|any actual or alleged indirect loss >> direct or indirect)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "54|we exclude"
+  },
+  {
+   "id": "ncap",
+   "type": "exemption",
+   "action": "55|our total liability to you in relation to the Event",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "55|is limited to",
+   "conditions": [
+    "xliable"
+   ],
+   "amounts": [
+    "acap"
+   ]
+  },
+  {
+   "id": "ninsure",
+   "type": "obligation",
+   "action": "56|insurance covering any delegate property or delegate liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'these remain the responsibility of delegates' read as the delegate's duty",
+   "trigger": "56|remain the responsibility of"
+  },
+  {
+   "id": "nfmliab",
+   "type": "exemption",
+   "action": "58|to be a breach of these terms and conditions and no loss or damage shall be claimed by you",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "58|shall not be deemed",
+   "conditions": [
+    "xdelay"
+   ]
+  },
+  {
+   "id": "nmitig",
+   "type": "obligation",
+   "action": "59|use reasonable endeavours to mitigate the effect of the Force Majeure Event",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "59#2|shall"
+  },
+  {
+   "id": "nvary",
+   "type": "right",
+   "action": "62|to amend these terms and conditions from time to time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "62|reserve the right"
+  },
+  {
+   "id": "njuris",
+   "type": "obligation",
+   "action": "66|the exclusive jurisdiction of the English courts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "66|submit to"
+  },
+  {
+   "id": "npursue",
+   "type": "right",
+   "action": "66|pursuing any action against you in any court of competent jurisdiction",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "66|Nothing in this Condition 19 shall prevent or restrict"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "13|this Condition 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "22|this Condition 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "at": "25|Condition 3.4",
+   "targets": [
+    "c3.4"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "29|Condition 10",
+   "targets": [
+    "c10"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "32|this Condition 4.4",
+   "targets": [
+    "c4.4"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "33|this Condition 4.4",
+   "targets": [
+    "c4.4"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "34|Conditions 4.3 and >> 4.4",
+   "targets": [
+    "c4.3",
+    "c4.4"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "60|Condition 10.1",
+   "targets": [
+    "c10.1"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "subject_to",
+   "at": "60|Condition 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "66|this Condition 19"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "nreqpay",
+   "at": "13|If payment of the Fee in full is not received 14 days before the Event",
+   "duty": "ncleared"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "nnoentry",
+   "at": "13|If payment of the Fee in full is not received 14 days before the Event",
+   "duty": "ncleared"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "nfullfee",
+   "at": "16|or be liable",
+   "duty": "nevid"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "neject",
+   "at": "40|fails to comply with these terms and conditions"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "neject2",
+   "at": "43|fails to comply with these terms and conditions"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "norm": "nreimb",
+   "at": "41|any damage so caused",
+   "duty": "nnodmg"
+  }
+ ],
+ "notes": "Terms are written as 'you' (delegate/booker, p1) and 'we' (UKHSA, p2). 'Condition 19' in 13.1 has no target."
+}

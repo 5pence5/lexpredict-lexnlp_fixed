@@ -263,6 +263,7 @@
    "not_in": [
     "Consultant Services"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 146,
@@ -541,6 +542,7 @@
     "Company"
    ],
    "note": "Lower-case 'company' is also used for it, but unit 35 has 'a company' in general, so it is not an alias",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 293,
@@ -731,6 +733,7 @@
    },
    "role": "Indemnitees",
    "note": "Includes the Company and an undefined Parent",
+   "standing": "other",
    "mentions": [
     {
      "start": 8415,
@@ -750,6 +753,7 @@
     "quote": "Parent"
    },
    "note": "Never defined; named only as someone to be indemnified",
+   "standing": "other",
    "mentions": [
     {
      "start": 8246,

@@ -1,0 +1,4929 @@
+{
+ "format": "1.0",
+ "id": "uk-insolvency-gateway",
+ "language": "en",
+ "title": "Memorandum of understanding: insolvency practitioner complaints gateway",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "cost sharing",
+ "split": "dev",
+ "group": "insolvency-gateway",
+ "publisher": "Insolvency Service",
+ "page": "https://www.gov.uk/government/publications/insolvency-practitioners-the-provision-of-a-complaints-gateway",
+ "url": "https://assets.publishing.service.gov.uk/media/616eed12d3bf7f5606fccfba/Gateway_MoU_2020.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "f6e7f36a38ac94e4beb4b587dae60dbd566b47a7ec87e95b33747a6c09331d30",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Participants",
+   "at": {
+    "start": 513,
+    "end": 966,
+    "quote": "1. Participants The Participants to this Memorandum of Understanding are:\n\na. THE SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY; THE DEPARTMENT FOR THE ECONOMY\n\nb. THE INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES; THE INSOLVENCY PRACTITIONERS ASSOCIATION; THE INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND; and THE INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND (each a “Recognised Professional Body” and together the “RPBs”)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1a",
+   "label": "1.a",
+   "at": {
+    "start": 588,
+    "end": 689,
+    "quote": "a. THE SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY; THE DEPARTMENT FOR THE ECONOMY"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1b",
+   "label": "1.b",
+   "at": {
+    "start": 691,
+    "end": 966,
+    "quote": "b. THE INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES; THE INSOLVENCY PRACTITIONERS ASSOCIATION; THE INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND; and THE INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND (each a “Recognised Professional Body” and together the “RPBs”)"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Purpose of this Memorandum of Understanding",
+   "at": {
+    "start": 968,
+    "end": 1852,
+    "quote": "2. Purpose of this Memorandum of Understanding\n\na. This Memorandum establishes a framework for co-operation between the Insolvency Service (acting on behalf of the Secretary of State), the Department for the Economy and the RPBs in relation to the assessment of Complaints against persons authorised as insolvency practitioners.\n\nb. The Insolvency Service will operate a Complaints Gateway (“the Gateway”) in accordance with the functions outlined in Annex A to this Memorandum. The Gateway will assess all new complaints which it receives. Any Complaint which, in the opinion of the Insolvency Service, present grounds for further consideration by a Recognised Professional Body will be referred to that body.\n\nc. Each Recognised Professional Body will pay a proportion of the Fixed Cost for the provision of the Gateway, calculated in accordance with paragraph 7 of this Memorandum."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2.a",
+   "at": {
+    "start": 1016,
+    "end": 1296,
+    "quote": "a. This Memorandum establishes a framework for co-operation between the Insolvency Service (acting on behalf of the Secretary of State), the Department for the Economy and the RPBs in relation to the assessment of Complaints against persons authorised as insolvency practitioners."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2.b",
+   "at": {
+    "start": 1298,
+    "end": 1678,
+    "quote": "b. The Insolvency Service will operate a Complaints Gateway (“the Gateway”) in accordance with the functions outlined in Annex A to this Memorandum. The Gateway will assess all new complaints which it receives. Any Complaint which, in the opinion of the Insolvency Service, present grounds for further consideration by a Recognised Professional Body will be referred to that body."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2c",
+   "label": "2.c",
+   "at": {
+    "start": 1680,
+    "end": 1852,
+    "quote": "c. Each Recognised Professional Body will pay a proportion of the Fixed Cost for the provision of the Gateway, calculated in accordance with paragraph 7 of this Memorandum."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Definitions and Interpretation",
+   "at": {
+    "start": 1854,
+    "end": 4363,
+    "quote": "3. Definitions and Interpretation\n\na. In this Memorandum, unless the context otherwise requires:\n\n“Commencement Date” means 1 January 2021;\n\n“Complaint” means a communication about a person authorised as an insolvency practitioner, expressing dissatisfaction with that person's conduct where they are undertaking insolvency work in Great Britain and/or Northern Ireland, or with the conduct of others carrying out such work on that person's behalf. For the purposes of this memorandum, a “Complaint” includes communications about an insolvency practitioner’s work on insolvency matters which may lead to an insolvency appointment or office holder role.\n\n“Complaints Form” means the form designed by the Insolvency Service and the RPBs for the recording of communications to the Gateway;\n\n“Due Date” means the date by which a Recognised Professional Body must pay the invoice submitted by the Insolvency Service in accordance with paragraph 7.f.; “Fixed Cost” is the annual cost of operating the Gateway;\n\n“Fee” means the sum of £69 (sixty-nine pounds sterling) exclusive of VAT per annum;\n\n“Gateway” means the complaints gateway and related services to be provided to the RPBs by the Insolvency Service as described in Annex A;\n\n“Annex A” means the description of the Gateway provided in writing by the Insolvency Service to the RPBs and scheduled hereto;\n\n“Intellectual Property Rights” has the meaning given in paragraph 8;\n\n“Memorandum” means this memorandum of understanding (including Annex A);\n\n“Review Point” means biennially beginning 1 January 2021;\n\n“VAT” means value added tax; and\n\n“Working Day” means any day which is not a Saturday, a Sunday, a bank holiday or a public holiday in any part of the United Kingdom.\n\nb. This Memorandum should be interpreted and construed as follows:\n\nReference to a “person authorised as an insolvency practitioner” is a reference to a person who is permitted to act as an insolvency practitioner by or under the rules of a Recognised Professional Body; reference to any statute, enactment, order, regulation or similar instrument is a reference to it as in force from time to time taking account of any amendment or re-enactment; reference to a statute or statutory provision includes any subordinate legislation made under that statute or statutory provision; references to a “person” include an individual; words in the singular include the plural and vice versa and references to paragraphs and to annexes are to paragraphs in, and annexes to, this Memorandum."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "3.a",
+   "at": {
+    "start": 1889,
+    "end": 3580,
+    "quote": "a. In this Memorandum, unless the context otherwise requires:\n\n“Commencement Date” means 1 January 2021;\n\n“Complaint” means a communication about a person authorised as an insolvency practitioner, expressing dissatisfaction with that person's conduct where they are undertaking insolvency work in Great Britain and/or Northern Ireland, or with the conduct of others carrying out such work on that person's behalf. For the purposes of this memorandum, a “Complaint” includes communications about an insolvency practitioner’s work on insolvency matters which may lead to an insolvency appointment or office holder role.\n\n“Complaints Form” means the form designed by the Insolvency Service and the RPBs for the recording of communications to the Gateway;\n\n“Due Date” means the date by which a Recognised Professional Body must pay the invoice submitted by the Insolvency Service in accordance with paragraph 7.f.; “Fixed Cost” is the annual cost of operating the Gateway;\n\n“Fee” means the sum of £69 (sixty-nine pounds sterling) exclusive of VAT per annum;\n\n“Gateway” means the complaints gateway and related services to be provided to the RPBs by the Insolvency Service as described in Annex A;\n\n“Annex A” means the description of the Gateway provided in writing by the Insolvency Service to the RPBs and scheduled hereto;\n\n“Intellectual Property Rights” has the meaning given in paragraph 8;\n\n“Memorandum” means this memorandum of understanding (including Annex A);\n\n“Review Point” means biennially beginning 1 January 2021;\n\n“VAT” means value added tax; and\n\n“Working Day” means any day which is not a Saturday, a Sunday, a bank holiday or a public holiday in any part of the United Kingdom."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3b",
+   "label": "3.b",
+   "at": {
+    "start": 3582,
+    "end": 4363,
+    "quote": "b. This Memorandum should be interpreted and construed as follows:\n\nReference to a “person authorised as an insolvency practitioner” is a reference to a person who is permitted to act as an insolvency practitioner by or under the rules of a Recognised Professional Body; reference to any statute, enactment, order, regulation or similar instrument is a reference to it as in force from time to time taking account of any amendment or re-enactment; reference to a statute or statutory provision includes any subordinate legislation made under that statute or statutory provision; references to a “person” include an individual; words in the singular include the plural and vice versa and references to paragraphs and to annexes are to paragraphs in, and annexes to, this Memorandum."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Commencement",
+   "at": {
+    "start": 4365,
+    "end": 4501,
+    "quote": "4. Commencement This Memorandum will come into operation on the Commencement Date and replaces the previous Memorandum dated 1 May 2018."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Provision of Gateway",
+   "at": {
+    "start": 4503,
+    "end": 6379,
+    "quote": "5. Provision of Gateway\n\na. The Insolvency Service will provide the Gateway to the RPBs in accordance with Annex A in all material respects.\n\nb. The Insolvency Service will ensure that the Gateway is always operational, other than when the website is unavailable due to maintenance.\n\nc. The Insolvency Service is permitted to make any changes to the Gateway which are necessary to comply with any applicable law, or which do not affect the nature or quality of the Gateway. Before making any such changes, the Insolvency Service will consult with the RPBs, and where appropriate seek their approval. The RPBs will not unreasonably withhold such approval.\n\nd. The Insolvency Service commits to provide the Gateway using reasonable care and skill and cooperate with the RPBs on all matters relating to the Gateway.\n\ne. The Insolvency Service will assess all Complaints which relate to the acts, omissions, or appointment of any person acting as an insolvency practitioner and authorised to act as such within Great Britain and Northern Ireland, by one of the RPBs.\n\nf. The Insolvency Service will provide a Recognised Professional Body with such information relating to the Gateway as it may reasonably require and will ensure that such information is accurate in all material respects. Any security incident relating to shared data will be notified to the relevant Recognised Professional Body.\n\ng. The Insolvency Service will, six months prior to the Review Point, provide the RPBs with information regarding the number of Complaints the Insolvency Service has received and the time spent by the Insolvency Service’s staff on the processing of Complaints, for the purposes of calculating the Fixed Cost. The Insolvency Service will ensure that such information is accurate in all material respects.\n\nh. The Insolvency Service will maintain a record of all complaints received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5a",
+   "label": "5.a",
+   "at": {
+    "start": 4528,
+    "end": 4643,
+    "quote": "a. The Insolvency Service will provide the Gateway to the RPBs in accordance with Annex A in all material respects."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5b",
+   "label": "5.b",
+   "at": {
+    "start": 4645,
+    "end": 4785,
+    "quote": "b. The Insolvency Service will ensure that the Gateway is always operational, other than when the website is unavailable due to maintenance."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5c",
+   "label": "5.c",
+   "at": {
+    "start": 4787,
+    "end": 5157,
+    "quote": "c. The Insolvency Service is permitted to make any changes to the Gateway which are necessary to comply with any applicable law, or which do not affect the nature or quality of the Gateway. Before making any such changes, the Insolvency Service will consult with the RPBs, and where appropriate seek their approval. The RPBs will not unreasonably withhold such approval."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5d",
+   "label": "5.d",
+   "at": {
+    "start": 5159,
+    "end": 5315,
+    "quote": "d. The Insolvency Service commits to provide the Gateway using reasonable care and skill and cooperate with the RPBs on all matters relating to the Gateway."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5e",
+   "label": "5.e",
+   "at": {
+    "start": 5317,
+    "end": 5565,
+    "quote": "e. The Insolvency Service will assess all Complaints which relate to the acts, omissions, or appointment of any person acting as an insolvency practitioner and authorised to act as such within Great Britain and Northern Ireland, by one of the RPBs."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5f",
+   "label": "5.f",
+   "at": {
+    "start": 5567,
+    "end": 5896,
+    "quote": "f. The Insolvency Service will provide a Recognised Professional Body with such information relating to the Gateway as it may reasonably require and will ensure that such information is accurate in all material respects. Any security incident relating to shared data will be notified to the relevant Recognised Professional Body."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5g",
+   "label": "5.g",
+   "at": {
+    "start": 5898,
+    "end": 6301,
+    "quote": "g. The Insolvency Service will, six months prior to the Review Point, provide the RPBs with information regarding the number of Complaints the Insolvency Service has received and the time spent by the Insolvency Service’s staff on the processing of Complaints, for the purposes of calculating the Fixed Cost. The Insolvency Service will ensure that such information is accurate in all material respects."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5h",
+   "label": "5.h",
+   "at": {
+    "start": 6303,
+    "end": 6379,
+    "quote": "h. The Insolvency Service will maintain a record of all complaints received."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Commitments of the RPBs",
+   "at": {
+    "start": 6381,
+    "end": 7666,
+    "quote": "6. Commitments of the RPBs\n\na. The RPBs will co-operate with the Insolvency Service in all matters relating to the Gateway.\n\nb. The RPBs will supply the Insolvency Service with such information as the Insolvency Service may reasonably require in order to provide the Gateway and will ensure that such information is accurate in all material respects. Any security incident relating to shared data will be notified to the Insolvency Service.\n\nc. Each Recognised Professional Body will advertise the Gateway on its website and in the advertisement include this hyperlink https://www.gov.uk/complain-about-insolvency-practitioner. In crossreferring to and maintaining any such hyperlink each Recognised Professional Body must not imply endorsement of its site by the Insolvency Service or by any department or office of Her Majesty’s Government. The Insolvency Service does not permit its pages to be loaded into frames on a Recognised Professional Body’s site – the Insolvency Service’s pages must load into the website visitor’s entire window.\n\nd. Each Recognised Professional Body will forward to the Insolvency Service any Complaint received by it within five Working Days of receipt. Time will not run on Working Days on which the Recognised Professional Body is closed for business."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6a",
+   "label": "6.a",
+   "at": {
+    "start": 6409,
+    "end": 6504,
+    "quote": "a. The RPBs will co-operate with the Insolvency Service in all matters relating to the Gateway."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6b",
+   "label": "6.b",
+   "at": {
+    "start": 6506,
+    "end": 6821,
+    "quote": "b. The RPBs will supply the Insolvency Service with such information as the Insolvency Service may reasonably require in order to provide the Gateway and will ensure that such information is accurate in all material respects. Any security incident relating to shared data will be notified to the Insolvency Service."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6c",
+   "label": "6.c",
+   "at": {
+    "start": 6823,
+    "end": 7423,
+    "quote": "c. Each Recognised Professional Body will advertise the Gateway on its website and in the advertisement include this hyperlink https://www.gov.uk/complain-about-insolvency-practitioner. In crossreferring to and maintaining any such hyperlink each Recognised Professional Body must not imply endorsement of its site by the Insolvency Service or by any department or office of Her Majesty’s Government. The Insolvency Service does not permit its pages to be loaded into frames on a Recognised Professional Body’s site – the Insolvency Service’s pages must load into the website visitor’s entire window."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6d",
+   "label": "6.d",
+   "at": {
+    "start": 7425,
+    "end": 7666,
+    "quote": "d. Each Recognised Professional Body will forward to the Insolvency Service any Complaint received by it within five Working Days of receipt. Time will not run on Working Days on which the Recognised Professional Body is closed for business."
+   },
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Fee and Payment",
+   "at": {
+    "start": 7668,
+    "end": 9854,
+    "quote": "7. Fee and Payment\n\na. The Fixed Cost of operating the Gateway will be provided by the Insolvency Service to the RPBs for discussion, and where appropriate agreement, six months prior to the Review Point. The Fixed Cost is based on the resource required to fulfil the functions of the Gateway set out in Annex A.\n\nb. Where the increase in the Fixed Cost is calculated according to the Retail Prices Index reported in September of the preceding calendar year, no separate approval will be required from the RPBs. Where the increase in the Fixed Cost exceeds the Retail Prices Index reported in September of the preceding calendar year, the Insolvency Service is required under this Memorandum to seek approval from each Recognised Professional Body having provided information set out in 7.a.\n\nc. The Fee is based on the Fixed Cost at Commencement Date.\n\nd. Each Recognised Professional Body will pay a proportion of the Fixed Cost calculated by multiplying the Fee (represented by ‘x’) by the number of persons who, pursuant to its rules, were authorised as insolvency practitioners as at 1 January of the same calendar year (represented by ‘y’).\n\ni. RPB Fixed Cost = (y X x)\n\ne. The Insolvency Service will invoice each Recognised Professional Body for their proportion of the Fixed Cost per annum by 1 March 2021 and then annually thereafter.\n\nf. Each Recognised Professional Body will pay the invoices submitted by the Insolvency Service, in full and cleared funds, to a bank account nominated in writing by the Insolvency Service within 30 days of the date of receiving the invoice.\n\ng. If a Recognised Professional Body fails to make a payment due to the Insolvency Service under the Memorandum by the Due Date, the Insolvency Service is permitted to charge the body for the reasonable costs which it incurs in procuring the body’s payment of the overdue amount.\n\nh. A Recognised Professional Body will pay all amounts due under the Memorandum in full without any deduction or withholding except as required by law and will not assert any credit, set-off or counterclaim against the Insolvency Service in order to justify withholding payment of any such amount in whole or in part."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7.a",
+   "at": {
+    "start": 7688,
+    "end": 7980,
+    "quote": "a. The Fixed Cost of operating the Gateway will be provided by the Insolvency Service to the RPBs for discussion, and where appropriate agreement, six months prior to the Review Point. The Fixed Cost is based on the resource required to fulfil the functions of the Gateway set out in Annex A."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7.b",
+   "at": {
+    "start": 7982,
+    "end": 8459,
+    "quote": "b. Where the increase in the Fixed Cost is calculated according to the Retail Prices Index reported in September of the preceding calendar year, no separate approval will be required from the RPBs. Where the increase in the Fixed Cost exceeds the Retail Prices Index reported in September of the preceding calendar year, the Insolvency Service is required under this Memorandum to seek approval from each Recognised Professional Body having provided information set out in 7.a."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7.c",
+   "at": {
+    "start": 8461,
+    "end": 8520,
+    "quote": "c. The Fee is based on the Fixed Cost at Commencement Date."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7d",
+   "label": "7.d",
+   "at": {
+    "start": 8522,
+    "end": 8843,
+    "quote": "d. Each Recognised Professional Body will pay a proportion of the Fixed Cost calculated by multiplying the Fee (represented by ‘x’) by the number of persons who, pursuant to its rules, were authorised as insolvency practitioners as at 1 January of the same calendar year (represented by ‘y’).\n\ni. RPB Fixed Cost = (y X x)"
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7di",
+   "label": "7.d.i",
+   "at": {
+    "start": 8816,
+    "end": 8843,
+    "quote": "i. RPB Fixed Cost = (y X x)"
+   },
+   "parent": "c7d",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7e",
+   "label": "7.e",
+   "at": {
+    "start": 8845,
+    "end": 9012,
+    "quote": "e. The Insolvency Service will invoice each Recognised Professional Body for their proportion of the Fixed Cost per annum by 1 March 2021 and then annually thereafter."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7f",
+   "label": "7.f",
+   "at": {
+    "start": 9014,
+    "end": 9254,
+    "quote": "f. Each Recognised Professional Body will pay the invoices submitted by the Insolvency Service, in full and cleared funds, to a bank account nominated in writing by the Insolvency Service within 30 days of the date of receiving the invoice."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7g",
+   "label": "7.g",
+   "at": {
+    "start": 9256,
+    "end": 9535,
+    "quote": "g. If a Recognised Professional Body fails to make a payment due to the Insolvency Service under the Memorandum by the Due Date, the Insolvency Service is permitted to charge the body for the reasonable costs which it incurs in procuring the body’s payment of the overdue amount."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7h",
+   "label": "7.h",
+   "at": {
+    "start": 9537,
+    "end": 9854,
+    "quote": "h. A Recognised Professional Body will pay all amounts due under the Memorandum in full without any deduction or withholding except as required by law and will not assert any credit, set-off or counterclaim against the Insolvency Service in order to justify withholding payment of any such amount in whole or in part."
+   },
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Intellectual Property Rights",
+   "at": {
+    "start": 9856,
+    "end": 10721,
+    "quote": "8. Intellectual Property Rights\n\na. In this paragraph “Intellectual Property Rights” means patents, inventions, trademarks, service marks, logos, design rights (whether registrable or not), applications for any of those rights, copyright (including Crown copyright), database rights, domain names, trade or business names, moral rights and other similar rights or obligations, whether registrable or not, in any country (including but not limited to, the United Kingdom) and the right to sue for passing off.\n\nb. Subject to any pre-existing Intellectual Property Rights of the RPBs or any third party, the Intellectual Property Rights comprised in all reports, data, databases, plans, drawings, patents, patterns, models or other material prepared in the provision of or in connection with the Gateway will remain with and be the property of the Insolvency Service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8.a",
+   "at": {
+    "start": 9889,
+    "end": 10364,
+    "quote": "a. In this paragraph “Intellectual Property Rights” means patents, inventions, trademarks, service marks, logos, design rights (whether registrable or not), applications for any of those rights, copyright (including Crown copyright), database rights, domain names, trade or business names, moral rights and other similar rights or obligations, whether registrable or not, in any country (including but not limited to, the United Kingdom) and the right to sue for passing off."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8.b",
+   "at": {
+    "start": 10366,
+    "end": 10721,
+    "quote": "b. Subject to any pre-existing Intellectual Property Rights of the RPBs or any third party, the Intellectual Property Rights comprised in all reports, data, databases, plans, drawings, patents, patterns, models or other material prepared in the provision of or in connection with the Gateway will remain with and be the property of the Insolvency Service."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Freedom of Information",
+   "at": {
+    "start": 10723,
+    "end": 11569,
+    "quote": "9. Freedom of Information\n\na. The RPBs acknowledge that the Insolvency Service is subject to the requirements of the Freedom of Information Act 2000 and the Environmental Information Regulations 2004 (SI 2004/3391) and will assist and cooperate with the Insolvency Service to enable the Insolvency Service to comply with this legislation.\n\nb. Whilst the Insolvency Service may consult a Recognised Professional Body and take its views into account, the RPBs acknowledge that the Insolvency Service will be responsible for determining at its absolute discretion whether any information is exempt from disclosure under the Freedom of Information Act 2000 or falls to be disclosed in response to a request for information or direction from the Information Commissioner, the First-Tier Tribunal (Information Rights), the Upper Tribunal or the Courts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9a",
+   "label": "9.a",
+   "at": {
+    "start": 10750,
+    "end": 11061,
+    "quote": "a. The RPBs acknowledge that the Insolvency Service is subject to the requirements of the Freedom of Information Act 2000 and the Environmental Information Regulations 2004 (SI 2004/3391) and will assist and cooperate with the Insolvency Service to enable the Insolvency Service to comply with this legislation."
+   },
+   "parent": "c9",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9b",
+   "label": "9.b",
+   "at": {
+    "start": 11063,
+    "end": 11569,
+    "quote": "b. Whilst the Insolvency Service may consult a Recognised Professional Body and take its views into account, the RPBs acknowledge that the Insolvency Service will be responsible for determining at its absolute discretion whether any information is exempt from disclosure under the Freedom of Information Act 2000 or falls to be disclosed in response to a request for information or direction from the Information Commissioner, the First-Tier Tribunal (Information Rights), the Upper Tribunal or the Courts."
+   },
+   "parent": "c9",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Data Protection",
+   "at": {
+    "start": 11571,
+    "end": 11941,
+    "quote": "10. Data Protection The Participants will take all necessary steps to comply with the Data Protection Act 2018 (DPA 2018) and the General Data Protection Regulation (GDPR) in their handling of any personal data exchanged through the Gateway and will do nothing which causes, or may cause, any other Participant to be in breach of its obligations under DPA 2018 and GDPR."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Transparency",
+   "at": {
+    "start": 11943,
+    "end": 12093,
+    "quote": "11. Transparency In order to comply with the Government’s policy on transparency the Memorandum will be published by the Insolvency Service on GOV.UK."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Amendment",
+   "at": {
+    "start": 12095,
+    "end": 12206,
+    "quote": "12. Amendment This Memorandum may be added to or amended at any time by the mutual consent of the Participants."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Settlement of disputes",
+   "at": {
+    "start": 12208,
+    "end": 12411,
+    "quote": "13. Settlement of disputes Any dispute or differences arising out of the interpretation or implementation of the Memorandum will be settled amicably through negotiation between the relevant Participants."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Termination",
+   "at": {
+    "start": 12413,
+    "end": 13413,
+    "quote": "14. Termination\n\na. The Insolvency Service may terminate the arrangements in this Memorandum at any time by giving to the RPBs at least six months notice of termination in writing. The RPBs acting collectively may do the same by giving to the Insolvency Service at least six months notice of termination in writing.\n\nb. A Recognised Professional Body may withdraw from the arrangement in this Memorandum at any time by giving to the Insolvency Service and all other RPBs at least six months notice in writing.\n\nc. In the event of early termination, the Recognised Professional Body or RPBs, as applicable, will receive a refund of the portion of the fees they have paid for the period from the date of termination to the end of the applicable calendar year.\n\nd. In the event of a Recognised Professional Body withdrawing from the arrangement, the Insolvency Service will review the proportion of the Fixed Cost calculation for the participating RPBs for the remainder of the applicable calendar year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14a",
+   "label": "14.a",
+   "at": {
+    "start": 12430,
+    "end": 12728,
+    "quote": "a. The Insolvency Service may terminate the arrangements in this Memorandum at any time by giving to the RPBs at least six months notice of termination in writing. The RPBs acting collectively may do the same by giving to the Insolvency Service at least six months notice of termination in writing."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14b",
+   "label": "14.b",
+   "at": {
+    "start": 12730,
+    "end": 12922,
+    "quote": "b. A Recognised Professional Body may withdraw from the arrangement in this Memorandum at any time by giving to the Insolvency Service and all other RPBs at least six months notice in writing."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14c",
+   "label": "14.c",
+   "at": {
+    "start": 12924,
+    "end": 13170,
+    "quote": "c. In the event of early termination, the Recognised Professional Body or RPBs, as applicable, will receive a refund of the portion of the fees they have paid for the period from the date of termination to the end of the applicable calendar year."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14d",
+   "label": "14.d",
+   "at": {
+    "start": 13172,
+    "end": 13413,
+    "quote": "d. In the event of a Recognised Professional Body withdrawing from the arrangement, the Insolvency Service will review the proportion of the Fixed Cost calculation for the participating RPBs for the remainder of the applicable calendar year."
+   },
+   "parent": "c14",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Status of this Memorandum",
+   "at": {
+    "start": 13415,
+    "end": 13722,
+    "quote": "15. Status of this Memorandum This Memorandum does not constitute, nor is it intended to be a legally binding arrangement or agreement. It does not create any legally binding or enforceable obligations, express or implied. It serves only as a record of the intentions of the Insolvency Service and the RPBs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Counterparts",
+   "at": {
+    "start": 13724,
+    "end": 13941,
+    "quote": "16. Counterparts This Memorandum may be executed in any number of counterparts, each of which when executed shall constitute a duplicate original, but all the counterparts shall together constitute the one Memorandum."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an",
+   "label": "Annex A",
+   "at": {
+    "start": 13943,
+    "end": 16178,
+    "quote": "Annex A\n\nThe functions of the Gateway: -\n\na. The Insolvency Service will assess all new Complaints which it receives.\n\nb. The Insolvency Service in assessing a new Complaint will review any supporting documentation provided and where appropriate, seek from the complainant further supporting documentation or clarification of the complaint that has been made.\n\nc. A Complaint is not a new Complaint if it is substantially similar to a Complaint already received from the same complainant and assessed by the Insolvency Service and/or the RPB.\n\nd. A Complaint of the type described in paragraph c. is not excluded from assessment by the Insolvency Service, if the complainant has provided relevant new information.\n\ne. Where the Insolvency Service considers a Complaint to present grounds for further assessment, it will refer the Complaint to the relevant Recognised Professional Body.\n\nf. Where the Insolvency Service does not consider a Complaint to present grounds for further assessment it will not refer the Complaint to the relevant Recognised Professional Body or bodies.\n\ng. In both the instances outlined in paragraphs e. and f., the Insolvency Service will send a response to the complainant informing them of the decision. If the Insolvency Service does not consider a Complaint to present grounds for further assessment, the Insolvency Service will set out the reasons for this and the complainant’s rights to an appeal.\n\nh. It will be for the Insolvency Service alone to determine whether a Complaint presents grounds for further assessment by the Recognised Professional Body.\n\ni. Should the Recognised Professional Body not agree with the Insolvency Service’s determination that a Complaint presents grounds for further assessment, this will be resolved as set out in paragraph 13 of the Memorandum.\n\nj. The Insolvency Service will use reasonable endeavours to assess 85% of Complaints received and complete the appropriate actions under paragraphs e.- g. within 15 Working Days of receipt.\n\nk. For the purposes of the time limit referred to in paragraph j., a Complaint is only deemed to have been received when all relevant questions on the Complaints Form have been completed to the Insolvency Service’s satisfaction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ana",
+   "label": "Annex A.a",
+   "at": {
+    "start": 13985,
+    "end": 14060,
+    "quote": "a. The Insolvency Service will assess all new Complaints which it receives."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "anb",
+   "label": "Annex A.b",
+   "at": {
+    "start": 14062,
+    "end": 14302,
+    "quote": "b. The Insolvency Service in assessing a new Complaint will review any supporting documentation provided and where appropriate, seek from the complainant further supporting documentation or clarification of the complaint that has been made."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "anc",
+   "label": "Annex A.c",
+   "at": {
+    "start": 14304,
+    "end": 14485,
+    "quote": "c. A Complaint is not a new Complaint if it is substantially similar to a Complaint already received from the same complainant and assessed by the Insolvency Service and/or the RPB."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "and",
+   "label": "Annex A.d",
+   "at": {
+    "start": 14487,
+    "end": 14656,
+    "quote": "d. A Complaint of the type described in paragraph c. is not excluded from assessment by the Insolvency Service, if the complainant has provided relevant new information."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "ane",
+   "label": "Annex A.e",
+   "at": {
+    "start": 14658,
+    "end": 14828,
+    "quote": "e. Where the Insolvency Service considers a Complaint to present grounds for further assessment, it will refer the Complaint to the relevant Recognised Professional Body."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "anf",
+   "label": "Annex A.f",
+   "at": {
+    "start": 14830,
+    "end": 15021,
+    "quote": "f. Where the Insolvency Service does not consider a Complaint to present grounds for further assessment it will not refer the Complaint to the relevant Recognised Professional Body or bodies."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "ang",
+   "label": "Annex A.g",
+   "at": {
+    "start": 15023,
+    "end": 15375,
+    "quote": "g. In both the instances outlined in paragraphs e. and f., the Insolvency Service will send a response to the complainant informing them of the decision. If the Insolvency Service does not consider a Complaint to present grounds for further assessment, the Insolvency Service will set out the reasons for this and the complainant’s rights to an appeal."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "anh",
+   "label": "Annex A.h",
+   "at": {
+    "start": 15377,
+    "end": 15533,
+    "quote": "h. It will be for the Insolvency Service alone to determine whether a Complaint presents grounds for further assessment by the Recognised Professional Body."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "ani",
+   "label": "Annex A.i",
+   "at": {
+    "start": 15535,
+    "end": 15757,
+    "quote": "i. Should the Recognised Professional Body not agree with the Insolvency Service’s determination that a Complaint presents grounds for further assessment, this will be resolved as set out in paragraph 13 of the Memorandum."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "anj",
+   "label": "Annex A.j",
+   "at": {
+    "start": 15759,
+    "end": 15948,
+    "quote": "j. The Insolvency Service will use reasonable endeavours to assess 85% of Complaints received and complete the appropriate actions under paragraphs e.- g. within 15 Working Days of receipt."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  },
+  {
+   "id": "ank",
+   "label": "Annex A.k",
+   "at": {
+    "start": 15950,
+    "end": 16178,
+    "quote": "k. For the purposes of the time limit referred to in paragraph j., a Complaint is only deemed to have been received when all relevant questions on the Complaints Form have been completed to the Insolvency Service’s satisfaction."
+   },
+   "parent": "an",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "SECRETARY OF STATE FOR BUSINESS, ENERGY AND INDUSTRIAL STRATEGY",
+   "kind": "public_body",
+   "aliases": [
+    "SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY",
+    "Secretary of State"
+   ],
+   "at": {
+    "start": 42,
+    "end": 105,
+    "quote": "SECRETARY OF STATE FOR BUSINESS, ENERGY AND INDUSTRIAL STRATEGY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 42,
+     "end": 105,
+     "quote": "SECRETARY OF STATE FOR BUSINESS, ENERGY AND INDUSTRIAL STRATEGY"
+    },
+    {
+     "start": 595,
+     "end": 657,
+     "quote": "SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY"
+    },
+    {
+     "start": 1132,
+     "end": 1150,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "DEPARTMENT FOR THE ECONOMY",
+   "kind": "public_body",
+   "aliases": [
+    "Department for the Economy"
+   ],
+   "at": {
+    "start": 111,
+    "end": 137,
+    "quote": "DEPARTMENT FOR THE ECONOMY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 111,
+     "end": 137,
+     "quote": "DEPARTMENT FOR THE ECONOMY"
+    },
+    {
+     "start": 663,
+     "end": 689,
+     "quote": "DEPARTMENT FOR THE ECONOMY"
+    },
+    {
+     "start": 1157,
+     "end": 1183,
+     "quote": "Department for the Economy"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES",
+   "kind": "company",
+   "role": "Recognised Professional Body",
+   "at": {
+    "start": 147,
+    "end": 202,
+    "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 147,
+     "end": 202,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES"
+    },
+    {
+     "start": 698,
+     "end": 753,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "INSOLVENCY PRACTITIONERS ASSOCIATION",
+   "kind": "company",
+   "role": "Recognised Professional Body",
+   "at": {
+    "start": 208,
+    "end": 244,
+    "quote": "INSOLVENCY PRACTITIONERS ASSOCIATION"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 208,
+     "end": 244,
+     "quote": "INSOLVENCY PRACTITIONERS ASSOCIATION"
+    },
+    {
+     "start": 759,
+     "end": 795,
+     "quote": "INSOLVENCY PRACTITIONERS ASSOCIATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND",
+   "kind": "company",
+   "role": "Recognised Professional Body",
+   "at": {
+    "start": 250,
+    "end": 296,
+    "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 250,
+     "end": 296,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND"
+    },
+    {
+     "start": 801,
+     "end": 847,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND",
+   "kind": "company",
+   "role": "Recognised Professional Body",
+   "at": {
+    "start": 307,
+    "end": 352,
+    "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 307,
+     "end": 352,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+    },
+    {
+     "start": 857,
+     "end": 902,
+     "quote": "INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Insolvency Service",
+   "kind": "public_body",
+   "at": {
+    "start": 1088,
+    "end": 1106,
+    "quote": "Insolvency Service"
+   },
+   "note": "Acts on behalf of the Secretary of State, but the text gives it duties and rights by name.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1088,
+     "end": 1106,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 1305,
+     "end": 1323,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 1552,
+     "end": 1570,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 2557,
+     "end": 2575,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 2746,
+     "end": 2764,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 3038,
+     "end": 3056,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 3157,
+     "end": 3175,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 4535,
+     "end": 4553,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 4652,
+     "end": 4670,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 4794,
+     "end": 4812,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 5013,
+     "end": 5031,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 5166,
+     "end": 5184,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 5324,
+     "end": 5342,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 5574,
+     "end": 5592,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 5905,
+     "end": 5923,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6041,
+     "end": 6059,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6099,
+     "end": 6117,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6211,
+     "end": 6229,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6310,
+     "end": 6328,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6446,
+     "end": 6464,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6534,
+     "end": 6552,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6582,
+     "end": 6600,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 6802,
+     "end": 6820,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 7145,
+     "end": 7163,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 7228,
+     "end": 7246,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 7345,
+     "end": 7363,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 7482,
+     "end": 7500,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 7755,
+     "end": 7773,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 8307,
+     "end": 8325,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 8852,
+     "end": 8870,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 9090,
+     "end": 9108,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 9183,
+     "end": 9201,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 9328,
+     "end": 9346,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 9389,
+     "end": 9407,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 9756,
+     "end": 9774,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 10702,
+     "end": 10720,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 10783,
+     "end": 10801,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 10977,
+     "end": 10995,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 11010,
+     "end": 11028,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 11077,
+     "end": 11095,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 11202,
+     "end": 11220,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 12064,
+     "end": 12082,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 12437,
+     "end": 12455,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 12656,
+     "end": 12674,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 12846,
+     "end": 12864,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 13260,
+     "end": 13278,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 13690,
+     "end": 13708,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 13992,
+     "end": 14010,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 14069,
+     "end": 14087,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 14451,
+     "end": 14469,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 14579,
+     "end": 14597,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 14671,
+     "end": 14689,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 14843,
+     "end": 14861,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15086,
+     "end": 15104,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15184,
+     "end": 15202,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15280,
+     "end": 15298,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15399,
+     "end": 15417,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15597,
+     "end": 15615,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 15766,
+     "end": 15784,
+     "quote": "Insolvency Service"
+    },
+    {
+     "start": 16144,
+     "end": 16162,
+     "quote": "Insolvency Service"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 533,
+    "end": 545,
+    "quote": "Participants"
+   },
+   "meaning": {
+    "start": 591,
+    "end": 902,
+    "quote": "THE SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY; THE DEPARTMENT FOR THE ECONOMY\n\nb. THE INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES; THE INSOLVENCY PRACTITIONERS ASSOCIATION; THE INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND; and THE INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+   },
+   "uses": [
+    {
+     "start": 516,
+     "end": 528,
+     "quote": "Participants"
+    },
+    {
+     "start": 533,
+     "end": 545,
+     "quote": "Participants"
+    },
+    {
+     "start": 11595,
+     "end": 11607,
+     "quote": "Participants"
+    },
+    {
+     "start": 12193,
+     "end": 12205,
+     "quote": "Participants"
+    },
+    {
+     "start": 12398,
+     "end": 12410,
+     "quote": "Participants"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 912,
+    "end": 940,
+    "quote": "Recognised Professional Body"
+   },
+   "meaning": {
+    "start": 694,
+    "end": 902,
+    "quote": "THE INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES; THE INSOLVENCY PRACTITIONERS ASSOCIATION; THE INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND; and THE INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+   },
+   "uses": [
+    {
+     "start": 912,
+     "end": 940,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 1619,
+     "end": 1647,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 1688,
+     "end": 1716,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 2679,
+     "end": 2707,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 3823,
+     "end": 3851,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 5608,
+     "end": 5636,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 5867,
+     "end": 5895,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 6831,
+     "end": 6859,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 7070,
+     "end": 7098,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 7303,
+     "end": 7331,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 7433,
+     "end": 7461,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 7614,
+     "end": 7642,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 8387,
+     "end": 8415,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 8530,
+     "end": 8558,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 8889,
+     "end": 8917,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 9022,
+     "end": 9050,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 9264,
+     "end": 9292,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 9542,
+     "end": 9570,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 11110,
+     "end": 11138,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 12735,
+     "end": 12763,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 12966,
+     "end": 12994,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 13193,
+     "end": 13221,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 14799,
+     "end": 14827,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 14982,
+     "end": 15010,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 15504,
+     "end": 15532,
+     "quote": "Recognised Professional Body"
+    },
+    {
+     "start": 15549,
+     "end": 15577,
+     "quote": "Recognised Professional Body"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 960,
+    "end": 964,
+    "quote": "RPBs"
+   },
+   "meaning": {
+    "start": 694,
+    "end": 902,
+    "quote": "THE INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES; THE INSOLVENCY PRACTITIONERS ASSOCIATION; THE INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND; and THE INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+   },
+   "uses": [
+    {
+     "start": 960,
+     "end": 964,
+     "quote": "RPBs"
+    },
+    {
+     "start": 1192,
+     "end": 1196,
+     "quote": "RPBs"
+    },
+    {
+     "start": 2584,
+     "end": 2588,
+     "quote": "RPBs"
+    },
+    {
+     "start": 3026,
+     "end": 3030,
+     "quote": "RPBs"
+    },
+    {
+     "start": 3183,
+     "end": 3187,
+     "quote": "RPBs"
+    },
+    {
+     "start": 4586,
+     "end": 4590,
+     "quote": "RPBs"
+    },
+    {
+     "start": 5054,
+     "end": 5058,
+     "quote": "RPBs"
+    },
+    {
+     "start": 5107,
+     "end": 5111,
+     "quote": "RPBs"
+    },
+    {
+     "start": 5271,
+     "end": 5275,
+     "quote": "RPBs"
+    },
+    {
+     "start": 5560,
+     "end": 5564,
+     "quote": "RPBs"
+    },
+    {
+     "start": 5980,
+     "end": 5984,
+     "quote": "RPBs"
+    },
+    {
+     "start": 6403,
+     "end": 6407,
+     "quote": "RPBs"
+    },
+    {
+     "start": 6416,
+     "end": 6420,
+     "quote": "RPBs"
+    },
+    {
+     "start": 6513,
+     "end": 6517,
+     "quote": "RPBs"
+    },
+    {
+     "start": 7781,
+     "end": 7785,
+     "quote": "RPBs"
+    },
+    {
+     "start": 8174,
+     "end": 8178,
+     "quote": "RPBs"
+    },
+    {
+     "start": 10433,
+     "end": 10437,
+     "quote": "RPBs"
+    },
+    {
+     "start": 10757,
+     "end": 10761,
+     "quote": "RPBs"
+    },
+    {
+     "start": 11176,
+     "end": 11180,
+     "quote": "RPBs"
+    },
+    {
+     "start": 12535,
+     "end": 12539,
+     "quote": "RPBs"
+    },
+    {
+     "start": 12598,
+     "end": 12602,
+     "quote": "RPBs"
+    },
+    {
+     "start": 12879,
+     "end": 12883,
+     "quote": "RPBs"
+    },
+    {
+     "start": 12998,
+     "end": 13002,
+     "quote": "RPBs"
+    },
+    {
+     "start": 13358,
+     "end": 13362,
+     "quote": "RPBs"
+    },
+    {
+     "start": 13717,
+     "end": 13721,
+     "quote": "RPBs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1364,
+    "end": 1371,
+    "quote": "Gateway"
+   },
+   "meaning": {
+    "start": 1337,
+    "end": 1357,
+    "quote": "a Complaints Gateway"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1953,
+    "end": 1970,
+    "quote": "Commencement Date"
+   },
+   "meaning": {
+    "start": 1978,
+    "end": 1992,
+    "quote": "1 January 2021"
+   },
+   "uses": [
+    {
+     "start": 1953,
+     "end": 1970,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 4429,
+     "end": 4446,
+     "quote": "Commencement Date"
+    },
+    {
+     "start": 8502,
+     "end": 8519,
+     "quote": "Commencement Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1996,
+    "end": 2005,
+    "quote": "Complaint"
+   },
+   "meaning": {
+    "start": 2013,
+    "end": 2301,
+    "quote": "a communication about a person authorised as an insolvency practitioner, expressing dissatisfaction with that person's conduct where they are undertaking insolvency work in Great Britain and/or Northern Ireland, or with the conduct of others carrying out such work on that person's behalf"
+   },
+   "uses": [
+    {
+     "start": 1513,
+     "end": 1522,
+     "quote": "Complaint"
+    },
+    {
+     "start": 1996,
+     "end": 2005,
+     "quote": "Complaint"
+    },
+    {
+     "start": 2343,
+     "end": 2352,
+     "quote": "Complaint"
+    },
+    {
+     "start": 7505,
+     "end": 7514,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14107,
+     "end": 14116,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14309,
+     "end": 14318,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14332,
+     "end": 14341,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14378,
+     "end": 14387,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14492,
+     "end": 14501,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14702,
+     "end": 14711,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14773,
+     "end": 14782,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14882,
+     "end": 14891,
+     "quote": "Complaint"
+    },
+    {
+     "start": 14956,
+     "end": 14965,
+     "quote": "Complaint"
+    },
+    {
+     "start": 15223,
+     "end": 15232,
+     "quote": "Complaint"
+    },
+    {
+     "start": 15447,
+     "end": 15456,
+     "quote": "Complaint"
+    },
+    {
+     "start": 15639,
+     "end": 15648,
+     "quote": "Complaint"
+    },
+    {
+     "start": 16019,
+     "end": 16028,
+     "quote": "Complaint"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2509,
+    "end": 2524,
+    "quote": "Complaints Form"
+   },
+   "meaning": {
+    "start": 2532,
+    "end": 2639,
+    "quote": "the form designed by the Insolvency Service and the RPBs for the recording of communications to the Gateway"
+   },
+   "uses": [
+    {
+     "start": 2509,
+     "end": 2524,
+     "quote": "Complaints Form"
+    },
+    {
+     "start": 16101,
+     "end": 16116,
+     "quote": "Complaints Form"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 2643,
+    "end": 2651,
+    "quote": "Due Date"
+   },
+   "meaning": {
+    "start": 2659,
+    "end": 2798,
+    "quote": "the date by which a Recognised Professional Body must pay the invoice submitted by the Insolvency Service in accordance with paragraph 7.f."
+   },
+   "uses": [
+    {
+     "start": 2643,
+     "end": 2651,
+     "quote": "Due Date"
+    },
+    {
+     "start": 9375,
+     "end": 9383,
+     "quote": "Due Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2801,
+    "end": 2811,
+    "quote": "Fixed Cost"
+   },
+   "meaning": {
+    "start": 2816,
+    "end": 2856,
+    "quote": "the annual cost of operating the Gateway"
+   },
+   "uses": [
+    {
+     "start": 1746,
+     "end": 1756,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 2801,
+     "end": 2811,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 6195,
+     "end": 6205,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 7695,
+     "end": 7705,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 7877,
+     "end": 7887,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8011,
+     "end": 8021,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8206,
+     "end": 8216,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8488,
+     "end": 8498,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8588,
+     "end": 8598,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8823,
+     "end": 8833,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 8946,
+     "end": 8956,
+     "quote": "Fixed Cost"
+    },
+    {
+     "start": 13313,
+     "end": 13323,
+     "quote": "Fixed Cost"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2860,
+    "end": 2863,
+    "quote": "Fee"
+   },
+   "meaning": {
+    "start": 2871,
+    "end": 2941,
+    "quote": "the sum of £69 (sixty-nine pounds sterling) exclusive of VAT per annum"
+   },
+   "uses": [
+    {
+     "start": 2860,
+     "end": 2863,
+     "quote": "Fee"
+    },
+    {
+     "start": 7671,
+     "end": 7674,
+     "quote": "Fee"
+    },
+    {
+     "start": 8468,
+     "end": 8471,
+     "quote": "Fee"
+    },
+    {
+     "start": 8629,
+     "end": 8632,
+     "quote": "Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2945,
+    "end": 2952,
+    "quote": "Gateway"
+   },
+   "meaning": {
+    "start": 2960,
+    "end": 3080,
+    "quote": "the complaints gateway and related services to be provided to the RPBs by the Insolvency Service as described in Annex A"
+   },
+   "uses": [
+    {
+     "start": 1350,
+     "end": 1357,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1364,
+     "end": 1371,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1451,
+     "end": 1458,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1782,
+     "end": 1789,
+     "quote": "Gateway"
+    },
+    {
+     "start": 2632,
+     "end": 2639,
+     "quote": "Gateway"
+    },
+    {
+     "start": 2849,
+     "end": 2856,
+     "quote": "Gateway"
+    },
+    {
+     "start": 2945,
+     "end": 2952,
+     "quote": "Gateway"
+    },
+    {
+     "start": 3122,
+     "end": 3129,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4519,
+     "end": 4526,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4571,
+     "end": 4578,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4692,
+     "end": 4699,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4853,
+     "end": 4860,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4968,
+     "end": 4975,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5208,
+     "end": 5215,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5307,
+     "end": 5314,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5675,
+     "end": 5682,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6496,
+     "end": 6503,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6648,
+     "end": 6655,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6879,
+     "end": 6886,
+     "quote": "Gateway"
+    },
+    {
+     "start": 7723,
+     "end": 7730,
+     "quote": "Gateway"
+    },
+    {
+     "start": 7953,
+     "end": 7960,
+     "quote": "Gateway"
+    },
+    {
+     "start": 10650,
+     "end": 10657,
+     "quote": "Gateway"
+    },
+    {
+     "start": 11804,
+     "end": 11811,
+     "quote": "Gateway"
+    },
+    {
+     "start": 13973,
+     "end": 13980,
+     "quote": "Gateway"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 3084,
+    "end": 3091,
+    "quote": "Annex A"
+   },
+   "meaning": {
+    "start": 3099,
+    "end": 3208,
+    "quote": "the description of the Gateway provided in writing by the Insolvency Service to the RPBs and scheduled hereto"
+   },
+   "uses": [
+    {
+     "start": 1419,
+     "end": 1426,
+     "quote": "Annex A"
+    },
+    {
+     "start": 3073,
+     "end": 3080,
+     "quote": "Annex A"
+    },
+    {
+     "start": 3084,
+     "end": 3091,
+     "quote": "Annex A"
+    },
+    {
+     "start": 3344,
+     "end": 3351,
+     "quote": "Annex A"
+    },
+    {
+     "start": 4610,
+     "end": 4617,
+     "quote": "Annex A"
+    },
+    {
+     "start": 7972,
+     "end": 7979,
+     "quote": "Annex A"
+    },
+    {
+     "start": 13943,
+     "end": 13950,
+     "quote": "Annex A"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3212,
+    "end": 3240,
+    "quote": "Intellectual Property Rights"
+   },
+   "meaning": {
+    "start": 3242,
+    "end": 3278,
+    "quote": "has the meaning given in paragraph 8"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 3282,
+    "end": 3292,
+    "quote": "Memorandum"
+   },
+   "meaning": {
+    "start": 3300,
+    "end": 3352,
+    "quote": "this memorandum of understanding (including Annex A)"
+   },
+   "uses": [
+    {
+     "start": 408,
+     "end": 418,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 554,
+     "end": 564,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 987,
+     "end": 997,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 1024,
+     "end": 1034,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 1435,
+     "end": 1445,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 1841,
+     "end": 1851,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 1900,
+     "end": 1910,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 3282,
+     "end": 3292,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 3590,
+     "end": 3600,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 4352,
+     "end": 4362,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 4386,
+     "end": 4396,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 4473,
+     "end": 4483,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 8349,
+     "end": 8359,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 9357,
+     "end": 9367,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 9606,
+     "end": 9616,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 12028,
+     "end": 12038,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 12114,
+     "end": 12124,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 12321,
+     "end": 12331,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 12495,
+     "end": 12505,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 12806,
+     "end": 12816,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 13434,
+     "end": 13444,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 13450,
+     "end": 13460,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 13746,
+     "end": 13756,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 13930,
+     "end": 13940,
+     "quote": "Memorandum"
+    },
+    {
+     "start": 15746,
+     "end": 15756,
+     "quote": "Memorandum"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 3356,
+    "end": 3368,
+    "quote": "Review Point"
+   },
+   "meaning": {
+    "start": 3376,
+    "end": 3411,
+    "quote": "biennially beginning 1 January 2021"
+   },
+   "uses": [
+    {
+     "start": 3356,
+     "end": 3368,
+     "quote": "Review Point"
+    },
+    {
+     "start": 5954,
+     "end": 5966,
+     "quote": "Review Point"
+    },
+    {
+     "start": 7859,
+     "end": 7871,
+     "quote": "Review Point"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 3415,
+    "end": 3418,
+    "quote": "VAT"
+   },
+   "meaning": {
+    "start": 3426,
+    "end": 3441,
+    "quote": "value added tax"
+   },
+   "uses": [
+    {
+     "start": 2928,
+     "end": 2931,
+     "quote": "VAT"
+    },
+    {
+     "start": 3415,
+     "end": 3418,
+     "quote": "VAT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 3449,
+    "end": 3460,
+    "quote": "Working Day"
+   },
+   "meaning": {
+    "start": 3468,
+    "end": 3579,
+    "quote": "any day which is not a Saturday, a Sunday, a bank holiday or a public holiday in any part of the United Kingdom"
+   },
+   "uses": [
+    {
+     "start": 3449,
+     "end": 3460,
+     "quote": "Working Day"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 3666,
+    "end": 3713,
+    "quote": "person authorised as an insolvency practitioner"
+   },
+   "meaning": {
+    "start": 3733,
+    "end": 3851,
+    "quote": "a person who is permitted to act as an insolvency practitioner by or under the rules of a Recognised Professional Body"
+   },
+   "uses": [
+    {
+     "start": 2037,
+     "end": 2084,
+     "quote": "person authorised as an insolvency practitioner"
+    },
+    {
+     "start": 3666,
+     "end": 3713,
+     "quote": "person authorised as an insolvency practitioner"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d24",
+   "term": {
+    "start": 4178,
+    "end": 4184,
+    "quote": "person"
+   },
+   "meaning": {
+    "start": 4194,
+    "end": 4207,
+    "quote": "an individual"
+   },
+   "note": "'Include', but nothing else defines it.",
+   "uses": [
+    {
+     "start": 2123,
+     "end": 2129,
+     "quote": "person"
+    },
+    {
+     "start": 2286,
+     "end": 2292,
+     "quote": "person"
+    },
+    {
+     "start": 3735,
+     "end": 3741,
+     "quote": "person"
+    },
+    {
+     "start": 4178,
+     "end": 4184,
+     "quote": "person"
+    },
+    {
+     "start": 5429,
+     "end": 5435,
+     "quote": "person"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 8650,
+    "end": 8651,
+    "quote": "x"
+   },
+   "meaning": {
+    "start": 8625,
+    "end": 8632,
+    "quote": "the Fee"
+   },
+   "uses": [
+    {
+     "start": 8650,
+     "end": 8651,
+     "quote": "x"
+    },
+    {
+     "start": 8841,
+     "end": 8842,
+     "quote": "x"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 8810,
+    "end": 8811,
+    "quote": "y"
+   },
+   "meaning": {
+    "start": 8657,
+    "end": 8792,
+    "quote": "the number of persons who, pursuant to its rules, were authorised as insolvency practitioners as at 1 January of the same calendar year"
+   },
+   "uses": [
+    {
+     "start": 8810,
+     "end": 8811,
+     "quote": "y"
+    },
+    {
+     "start": 8837,
+     "end": 8838,
+     "quote": "y"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 9911,
+    "end": 9939,
+    "quote": "Intellectual Property Rights"
+   },
+   "meaning": {
+    "start": 9947,
+    "end": 10363,
+    "quote": "patents, inventions, trademarks, service marks, logos, design rights (whether registrable or not), applications for any of those rights, copyright (including Crown copyright), database rights, domain names, trade or business names, moral rights and other similar rights or obligations, whether registrable or not, in any country (including but not limited to, the United Kingdom) and the right to sue for passing off"
+   },
+   "uses": [
+    {
+     "start": 3212,
+     "end": 3240,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 9859,
+     "end": 9887,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 9911,
+     "end": 9939,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 10397,
+     "end": 10425,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 10462,
+     "end": 10490,
+     "quote": "Intellectual Property Rights"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 11683,
+    "end": 11691,
+    "quote": "DPA 2018"
+   },
+   "meaning": {
+    "start": 11653,
+    "end": 11681,
+    "quote": "the Data Protection Act 2018"
+   },
+   "uses": [
+    {
+     "start": 11683,
+     "end": 11691,
+     "quote": "DPA 2018"
+    },
+    {
+     "start": 11923,
+     "end": 11931,
+     "quote": "DPA 2018"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d23",
+   "term": {
+    "start": 11737,
+    "end": 11741,
+    "quote": "GDPR"
+   },
+   "meaning": {
+    "start": 11697,
+    "end": 11735,
+    "quote": "the General Data Protection Regulation"
+   },
+   "uses": [
+    {
+     "start": 11737,
+     "end": 11741,
+     "quote": "GDPR"
+    },
+    {
+     "start": 11936,
+     "end": 11940,
+     "quote": "GDPR"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1523,
+    "end": 1647,
+    "quote": "which, in the opinion of the Insolvency Service, present grounds for further consideration by a Recognised Professional Body"
+   },
+   "note": "Worded as a description of the Complaint, but it decides whether there is a referral.",
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 4723,
+    "end": 4784,
+    "quote": "other than when the website is unavailable due to maintenance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5064,
+    "end": 5081,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7985,
+    "end": 8125,
+    "quote": "Where the increase in the Fixed Cost is calculated according to the Retail Prices Index reported in September of the preceding calendar year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 8180,
+    "end": 8301,
+    "quote": "Where the increase in the Fixed Cost exceeds the Retail Prices Index reported in September of the preceding calendar year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9259,
+    "end": 9383,
+    "quote": "If a Recognised Professional Body fails to make a payment due to the Insolvency Service under the Memorandum by the Due Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 9662,
+    "end": 9687,
+    "quote": "except as required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 12927,
+    "end": 12960,
+    "quote": "In the event of early termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 13175,
+    "end": 13254,
+    "quote": "In the event of a Recognised Professional Body withdrawing from the arrangement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 14171,
+    "end": 14188,
+    "quote": "where appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 14661,
+    "end": 14753,
+    "quote": "Where the Insolvency Service considers a Complaint to present grounds for further assessment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 14833,
+    "end": 14933,
+    "quote": "Where the Insolvency Service does not consider a Complaint to present grounds for further assessment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 15026,
+    "end": 15079,
+    "quote": "In both the instances outlined in paragraphs e. and f"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 15177,
+    "end": 15274,
+    "quote": "If the Insolvency Service does not consider a Complaint to present grounds for further assessment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 15538,
+    "end": 15688,
+    "quote": "Should the Recognised Professional Body not agree with the Insolvency Service’s determination that a Complaint presents grounds for further assessment"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "effective",
+   "at": {
+    "start": 460,
+    "end": 483,
+    "quote": "1st day of January 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "effective",
+   "at": {
+    "start": 1978,
+    "end": 1992,
+    "quote": "1 January 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "other",
+   "at": {
+    "start": 3397,
+    "end": 3411,
+    "quote": "1 January 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2018-05-01",
+   "role": "other",
+   "at": {
+    "start": 4490,
+    "end": 4500,
+    "quote": "1 May 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 5930,
+    "end": 5940,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 7537,
+    "end": 7554,
+    "quote": "five Working Days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 7835,
+    "end": 7845,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 8085,
+    "end": 8094,
+    "quote": "September"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 8261,
+    "end": 8270,
+    "quote": "September"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 8757,
+    "end": 8766,
+    "quote": "1 January"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2021-03-01",
+   "role": "deadline",
+   "at": {
+    "start": 8970,
+    "end": 8982,
+    "quote": "1 March 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9209,
+    "end": 9216,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 12549,
+    "end": 12559,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 12684,
+    "end": 12694,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 12893,
+    "end": 12903,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 15921,
+    "end": 15936,
+    "quote": "15 Working Days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": {
+    "start": 4984,
+    "end": 5007,
+    "quote": "making any such changes"
+   },
+   "at": {
+    "start": 4977,
+    "end": 5007,
+    "quote": "Before making any such changes"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 5954,
+    "end": 5966,
+    "quote": "Review Point"
+   },
+   "at": {
+    "start": 5930,
+    "end": 5966,
+    "quote": "six months prior to the Review Point"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 7558,
+    "end": 7565,
+    "quote": "receipt"
+   },
+   "at": {
+    "start": 7530,
+    "end": 7565,
+    "quote": "within five Working Days of receipt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 7859,
+    "end": 7871,
+    "quote": "Review Point"
+   },
+   "at": {
+    "start": 7835,
+    "end": 7871,
+    "quote": "six months prior to the Review Point"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "anchor": {
+    "start": 8423,
+    "end": 8458,
+    "quote": "provided information set out in 7.a"
+   },
+   "at": {
+    "start": 8416,
+    "end": 8458,
+    "quote": "having provided information set out in 7.a"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 8967,
+    "end": 9011,
+    "quote": "by 1 March 2021 and then annually thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 9224,
+    "end": 9253,
+    "quote": "date of receiving the invoice"
+   },
+   "at": {
+    "start": 9202,
+    "end": 9253,
+    "quote": "within 30 days of the date of receiving the invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "anchor": {
+    "start": 9375,
+    "end": 9383,
+    "quote": "Due Date"
+   },
+   "at": {
+    "start": 9368,
+    "end": 9383,
+    "quote": "by the Due Date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "times": [
+    "t13"
+   ],
+   "at": {
+    "start": 12540,
+    "end": 12592,
+    "quote": "at least six months notice of termination in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t14"
+   ],
+   "at": {
+    "start": 12675,
+    "end": 12727,
+    "quote": "at least six months notice of termination in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 12884,
+    "end": 12921,
+    "quote": "at least six months notice in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 15940,
+    "end": 15947,
+    "quote": "receipt"
+   },
+   "at": {
+    "start": 15914,
+    "end": 15947,
+    "quote": "within 15 Working Days of receipt"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": {
+    "start": 2882,
+    "end": 2914,
+    "quote": "£69 (sixty-nine pounds sterling)"
+   },
+   "value": "69",
+   "currency": "GBP",
+   "per": "year",
+   "role": "fee",
+   "note": "Exclusive of VAT. Charged for each authorised insolvency practitioner.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "indexation",
+   "at": {
+    "start": 8025,
+    "end": 8125,
+    "quote": "calculated according to the Retail Prices Index reported in September of the preceding calendar year"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "fixed cost share",
+   "at": {
+    "start": 8613,
+    "end": 8813,
+    "quote": "multiplying the Fee (represented by ‘x’) by the number of persons who, pursuant to its rules, were authorised as insolvency practitioners as at 1 January of the same calendar year (represented by ‘y’)"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": {
+    "start": 8836,
+    "end": 8843,
+    "quote": "(y X x)"
+   },
+   "role": "fixed cost share",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": {
+    "start": 13048,
+    "end": 13169,
+    "quote": "portion of the fees they have paid for the period from the date of termination to the end of the applicable calendar year"
+   },
+   "role": "refund",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": {
+    "start": 15826,
+    "end": 15829,
+    "quote": "85%"
+   },
+   "value": "85",
+   "base": {
+    "start": 15833,
+    "end": 15852,
+    "quote": "Complaints received"
+   },
+   "role": "service level",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1324,
+    "end": 1328,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1329,
+    "end": 1445,
+    "quote": "operate a Complaints Gateway (“the Gateway”) in accordance with the functions outlined in Annex A to this Memorandum"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1459,
+    "end": 1463,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1464,
+    "end": 1507,
+    "quote": "assess all new complaints which it receives"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "note": "The Gateway is run by the Insolvency Service.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1648,
+    "end": 1652,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1653,
+    "end": 1677,
+    "quote": "be referred to that body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1717,
+    "end": 1721,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1722,
+    "end": 1851,
+    "quote": "pay a proportion of the Fixed Cost for the provision of the Gateway, calculated in accordance with paragraph 7 of this Memorandum"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a6",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 4554,
+    "end": 4558,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4559,
+    "end": 4642,
+    "quote": "provide the Gateway to the RPBs in accordance with Annex A in all material respects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 4671,
+    "end": 4675,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4676,
+    "end": 4721,
+    "quote": "ensure that the Gateway is always operational"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 4813,
+    "end": 4828,
+    "quote": "is permitted to"
+   },
+   "action": {
+    "start": 4829,
+    "end": 4975,
+    "quote": "make any changes to the Gateway which are necessary to comply with any applicable law, or which do not affect the nature or quality of the Gateway"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 5032,
+    "end": 5036,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5037,
+    "end": 5058,
+    "quote": "consult with the RPBs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 5032,
+    "end": 5036,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5082,
+    "end": 5101,
+    "quote": "seek their approval"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5112,
+    "end": 5120,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5121,
+    "end": 5156,
+    "quote": "unreasonably withhold such approval"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5185,
+    "end": 5195,
+    "quote": "commits to"
+   },
+   "action": {
+    "start": 5196,
+    "end": 5247,
+    "quote": "provide the Gateway using reasonable care and skill"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 5185,
+    "end": 5195,
+    "quote": "commits to"
+   },
+   "action": {
+    "start": 5252,
+    "end": 5314,
+    "quote": "cooperate with the RPBs on all matters relating to the Gateway"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5343,
+    "end": 5347,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5348,
+    "end": 5564,
+    "quote": "assess all Complaints which relate to the acts, omissions, or appointment of any person acting as an insolvency practitioner and authorised to act as such within Great Britain and Northern Ireland, by one of the RPBs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5593,
+    "end": 5597,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5598,
+    "end": 5711,
+    "quote": "provide a Recognised Professional Body with such information relating to the Gateway as it may reasonably require"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 5716,
+    "end": 5720,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5721,
+    "end": 5786,
+    "quote": "ensure that such information is accurate in all material respects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5834,
+    "end": 5838,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5839,
+    "end": 5895,
+    "quote": "be notified to the relevant Recognised Professional Body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 5924,
+    "end": 5928,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5968,
+    "end": 6205,
+    "quote": "provide the RPBs with information regarding the number of Complaints the Insolvency Service has received and the time spent by the Insolvency Service’s staff on the processing of Complaints, for the purposes of calculating the Fixed Cost"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6230,
+    "end": 6234,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6235,
+    "end": 6300,
+    "quote": "ensure that such information is accurate in all material respects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6329,
+    "end": 6333,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6334,
+    "end": 6378,
+    "quote": "maintain a record of all complaints received"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6421,
+    "end": 6425,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6426,
+    "end": 6503,
+    "quote": "co-operate with the Insolvency Service in all matters relating to the Gateway"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6518,
+    "end": 6522,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6523,
+    "end": 6655,
+    "quote": "supply the Insolvency Service with such information as the Insolvency Service may reasonably require in order to provide the Gateway"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6660,
+    "end": 6664,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6665,
+    "end": 6730,
+    "quote": "ensure that such information is accurate in all material respects"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6778,
+    "end": 6782,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6783,
+    "end": 6820,
+    "quote": "be notified to the Insolvency Service"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6860,
+    "end": 6864,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6865,
+    "end": 6901,
+    "quote": "advertise the Gateway on its website"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6860,
+    "end": 6864,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6906,
+    "end": 7007,
+    "quote": "in the advertisement include this hyperlink https://www.gov.uk/complain-about-insolvency-practitioner"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7099,
+    "end": 7107,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 7108,
+    "end": 7222,
+    "quote": "imply endorsement of its site by the Insolvency Service or by any department or office of Her Majesty’s Government"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7247,
+    "end": 7262,
+    "quote": "does not permit"
+   },
+   "action": {
+    "start": 7263,
+    "end": 7338,
+    "quote": "its pages to be loaded into frames on a Recognised Professional Body’s site"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 7372,
+    "end": 7376,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7377,
+    "end": 7422,
+    "quote": "load into the website visitor’s entire window"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7462,
+    "end": 7466,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7467,
+    "end": 7529,
+    "quote": "forward to the Insolvency Service any Complaint received by it"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7731,
+    "end": 7735,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7736,
+    "end": 7833,
+    "quote": "be provided by the Insolvency Service to the RPBs for discussion, and where appropriate agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 8148,
+    "end": 8164,
+    "quote": "will be required"
+   },
+   "action": {
+    "start": 8127,
+    "end": 8178,
+    "quote": "no separate approval will be required from the RPBs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8326,
+    "end": 8337,
+    "quote": "is required"
+   },
+   "action": {
+    "start": 8363,
+    "end": 8415,
+    "quote": "seek approval from each Recognised Professional Body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8559,
+    "end": 8563,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8564,
+    "end": 8813,
+    "quote": "pay a proportion of the Fixed Cost calculated by multiplying the Fee (represented by ‘x’) by the number of persons who, pursuant to its rules, were authorised as insolvency practitioners as at 1 January of the same calendar year (represented by ‘y’)"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1",
+    "a6",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 8871,
+    "end": 8875,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8876,
+    "end": 8966,
+    "quote": "invoice each Recognised Professional Body for their proportion of the Fixed Cost per annum"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a6",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 9051,
+    "end": 9055,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9056,
+    "end": 9201,
+    "quote": "pay the invoices submitted by the Insolvency Service, in full and cleared funds, to a bank account nominated in writing by the Insolvency Service"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a6",
+    "a2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 9408,
+    "end": 9423,
+    "quote": "is permitted to"
+   },
+   "action": {
+    "start": 9424,
+    "end": 9534,
+    "quote": "charge the body for the reasonable costs which it incurs in procuring the body’s payment of the overdue amount"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9571,
+    "end": 9575,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9576,
+    "end": 9661,
+    "quote": "pay all amounts due under the Memorandum in full without any deduction or withholding"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9692,
+    "end": 9700,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 9701,
+    "end": 9853,
+    "quote": "assert any credit, set-off or counterclaim against the Insolvency Service in order to justify withholding payment of any such amount in whole or in part"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10942,
+    "end": 10946,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10947,
+    "end": 11060,
+    "quote": "assist and cooperate with the Insolvency Service to enable the Insolvency Service to comply with this legislation"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": {
+    "start": 11096,
+    "end": 11099,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11100,
+    "end": 11170,
+    "quote": "consult a Recognised Professional Body and take its views into account"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 11221,
+    "end": 11244,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 11245,
+    "end": 11568,
+    "quote": "determining at its absolute discretion whether any information is exempt from disclosure under the Freedom of Information Act 2000 or falls to be disclosed in response to a request for information or direction from the Information Commissioner, the First-Tier Tribunal (Information Rights), the Upper Tribunal or the Courts"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "note": "Worded as a responsibility, but also works as a right to decide.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 11608,
+    "end": 11612,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11613,
+    "end": 11811,
+    "quote": "take all necessary steps to comply with the Data Protection Act 2018 (DPA 2018) and the General Data Protection Regulation (GDPR) in their handling of any personal data exchanged through the Gateway"
+   },
+   "bearers": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11816,
+    "end": 11831,
+    "quote": "will do nothing"
+   },
+   "action": {
+    "start": 11832,
+    "end": 11940,
+    "quote": "which causes, or may cause, any other Participant to be in breach of its obligations under DPA 2018 and GDPR"
+   },
+   "bearers": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 12039,
+    "end": 12043,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12044,
+    "end": 12092,
+    "quote": "be published by the Insolvency Service on GOV.UK"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: Insolvency Service's promise in the memorandum; the RPBs are the other side / Publication serves government transparency policy; no particular party is owed it Should be: INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES + INSOLVENCY PRACTITIONERS ASSOCIATION + INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND + INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 12332,
+    "end": 12336,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12337,
+    "end": 12410,
+    "quote": "be settled amicably through negotiation between the relevant Participants"
+   },
+   "bearers": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": {
+    "start": 12456,
+    "end": 12459,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12460,
+    "end": 12505,
+    "quote": "terminate the arrangements in this Memorandum"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 12623,
+    "end": 12626,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12627,
+    "end": 12638,
+    "quote": "do the same"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "The RPBs hold this right only when acting collectively.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 12764,
+    "end": 12767,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12768,
+    "end": 12816,
+    "quote": "withdraw from the arrangement in this Memorandum"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 13019,
+    "end": 13023,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13024,
+    "end": 13169,
+    "quote": "receive a refund of the portion of the fees they have paid for the period from the date of termination to the end of the applicable calendar year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 13279,
+    "end": 13283,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13284,
+    "end": 13412,
+    "quote": "review the proportion of the Fixed Cost calculation for the participating RPBs for the remainder of the applicable calendar year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 14011,
+    "end": 14015,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14016,
+    "end": 14059,
+    "quote": "assess all new Complaints which it receives"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 14117,
+    "end": 14121,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14122,
+    "end": 14166,
+    "quote": "review any supporting documentation provided"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 14117,
+    "end": 14121,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14190,
+    "end": 14301,
+    "quote": "seek from the complainant further supporting documentation or clarification of the complaint that has been made"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 14758,
+    "end": 14762,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14763,
+    "end": 14827,
+    "quote": "refer the Complaint to the relevant Recognised Professional Body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14937,
+    "end": 14945,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 14946,
+    "end": 15020,
+    "quote": "refer the Complaint to the relevant Recognised Professional Body or bodies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 15105,
+    "end": 15109,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15110,
+    "end": 15175,
+    "quote": "send a response to the complainant informing them of the decision"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 15299,
+    "end": 15303,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15304,
+    "end": 15374,
+    "quote": "set out the reasons for this and the complainant’s rights to an appeal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": {
+    "start": 15380,
+    "end": 15426,
+    "quote": "It will be for the Insolvency Service alone to"
+   },
+   "action": {
+    "start": 15427,
+    "end": 15532,
+    "quote": "determine whether a Complaint presents grounds for further assessment by the Recognised Professional Body"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "note": "Gives the Insolvency Service the sole say, so read as a right. Paragraph 9.b's 'will be responsible for' is an obligation.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 15695,
+    "end": 15699,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15700,
+    "end": 15756,
+    "quote": "be resolved as set out in paragraph 13 of the Memorandum"
+   },
+   "bearers": [
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 15785,
+    "end": 15789,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15790,
+    "end": 15852,
+    "quote": "use reasonable endeavours to assess 85% of Complaints received"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 15785,
+    "end": 15789,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15857,
+    "end": 15912,
+    "quote": "complete the appropriate actions under paragraphs e.- g"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "a",
+   "disputed": "Later readers split on amounts: \"85% of Complaints received\" governs both assessing and completing the actions / 85% is a response service level, not an amount LATER Should be: \"85%\" [86]"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 1419,
+    "end": 1426,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": {
+    "start": 1821,
+    "end": 1832,
+    "quote": "paragraph 7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c7f"
+   ],
+   "at": {
+    "start": 2784,
+    "end": 2797,
+    "quote": "paragraph 7.f"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 3073,
+    "end": 3080,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 3267,
+    "end": 3278,
+    "quote": "paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 3344,
+    "end": 3351,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 4610,
+    "end": 4617,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 7972,
+    "end": 7979,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c7a"
+   ],
+   "at": {
+    "start": 8455,
+    "end": 8458,
+    "quote": "7.a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c8a"
+   ],
+   "at": {
+    "start": 9895,
+    "end": 9909,
+    "quote": "this paragraph"
+   },
+   "note": "May mean all of paragraph 8.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "anc"
+   ],
+   "at": {
+    "start": 14527,
+    "end": 14538,
+    "quote": "paragraph c"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "ane",
+    "anf"
+   ],
+   "at": {
+    "start": 15060,
+    "end": 15079,
+    "quote": "paragraphs e. and f"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": {
+    "start": 15726,
+    "end": 15738,
+    "quote": "paragraph 13"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "ane",
+    "anf",
+    "ang"
+   ],
+   "at": {
+    "start": 15896,
+    "end": 15912,
+    "quote": "paragraphs e.- g"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "anj"
+   ],
+   "at": {
+    "start": 16003,
+    "end": 16014,
+    "quote": "paragraph j"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n36",
+   "at": {
+    "start": 9259,
+    "end": 9383,
+    "quote": "If a Recognised Professional Body fails to make a payment due to the Insolvency Service under the Memorandum by the Due Date"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

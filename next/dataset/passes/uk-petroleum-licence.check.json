@@ -1,0 +1,29 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 226,
+ "not_shown": [
+  "d1",
+  "l12",
+  "l15",
+  "n19",
+  "n21",
+  "n26",
+  "n70",
+  "n75",
+  "n9",
+  "r3",
+  "r7",
+  "r9",
+  "t15",
+  "x15",
+  "x4",
+  "x5"
+ ],
+ "disputed": {
+  "n35": {
+   "why": "x14 ('if there is no time limit specified') only switches the four-week deadline, not the duty to deliver.",
+   "should": "['x13']"
+  }
+ }
+}

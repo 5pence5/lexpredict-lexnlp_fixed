@@ -1,0 +1,591 @@
+{
+ "clauses": [
+  {
+   "id": "cda",
+   "label": "(a)",
+   "at": "15|(a) [any and all",
+   "note": "Item of the definition of Assigned IPRs, which has no number."
+  },
+  {
+   "id": "cdb",
+   "label": "(b)",
+   "at": "16|(b) [the Patents",
+   "note": "Item of the definition of Assigned IPRs, which has no number."
+  },
+  {
+   "id": "cdc",
+   "label": "(c)",
+   "at": "17|(c) [the Designs",
+   "note": "Item of the definition of Assigned IPRs, which has no number."
+  },
+  {
+   "id": "cdd",
+   "label": "(d)",
+   "at": "18|(d) [the Trade Marks",
+   "note": "Item of the definition of Assigned IPRs, which has no number."
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Assignment",
+   "at": "36|1. Assignment"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "41|1.1 the Assigned IPRs"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": "42|1.2"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": "47|1.3 [the absolute"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": "48|1.4 [the absolute"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": "49|1.5 [in respect"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": "52|1.6 all rights"
+  },
+  {
+   "id": "c1.5.1",
+   "label": "1.5.1",
+   "parent": "c1.5",
+   "at": "50|1.5.1 all rights"
+  },
+  {
+   "id": "c1.5.2",
+   "label": "1.5.2",
+   "parent": "c1.5",
+   "at": "51|1.5.2 the absolute"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Further Assurance",
+   "at": "53|2. Further Assurance"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Moral Rights",
+   "at": "54|3. Moral Rights"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Warranties [and Indemnity]",
+   "at": "56|4. Warranties"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "57|4.1 you have"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "58|4.2 you are"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": "59|4.3"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": "60|4.4 you have"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": "61|4.5 you are"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "parent": "c4",
+   "at": "65|4.6 [You hereby"
+  },
+  {
+   "id": "c4.4i",
+   "label": "4.4(i)",
+   "parent": "c4.4",
+   "at": "60|(i) granted"
+  },
+  {
+   "id": "c4.4ii",
+   "label": "4.4(ii)",
+   "parent": "c4.4",
+   "at": "60|(ii) assigned"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Rewards and Incentives",
+   "at": "67|5. [Rewards"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Entire Agreement",
+   "at": "69|6. Entire Agreement"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Governing Law and Jurisdiction",
+   "at": "70|7. Governing Law"
+  },
+  {
+   "id": "cA1",
+   "label": "Appendix 1",
+   "heading": "Works",
+   "at": "79|Appendix 1"
+  },
+  {
+   "id": "cAx",
+   "label": "Appendix [x]",
+   "at": "83|Appendix [x]"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "[Name]",
+   "kind": "other",
+   "at": "6|[Name]",
+   "aliases": [
+    "assigning party"
+   ],
+   "note": "Blank name. Labelled only 'you' and 'your'. May be an individual or an organisation.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Public Sector Body",
+   "kind": "public_body",
+   "at": "6#1|Public Sector Body",
+   "aliases": [
+    "PSB"
+   ],
+   "note": "Labelled 'us' and 'we'.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|you",
+   "meaning": "6|[Name]",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "6|your",
+   "meaning": "6|[Name]",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "6|us",
+   "meaning": "6#1|[Public Sector Body]",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "6|we",
+   "meaning": "6#1|[Public Sector Body]",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "13|Assigned IPRs",
+   "meaning": "13|any and all Intellectual Property Rights created >> (d) [the Trade Marks]"
+  },
+  {
+   "id": "d6",
+   "term": "20|Designs",
+   "meaning": "20|the registered designs [and >> Appendix [x]"
+  },
+  {
+   "id": "d7",
+   "term": "22|Employment Agreement",
+   "meaning": "22|your contract of employment with us, dated [Insert Date]"
+  },
+  {
+   "id": "d8",
+   "term": "23|Intellectual Property Rights",
+   "meaning": "23|rights in patents, rights to inventions >> any part of the world"
+  },
+  {
+   "id": "d9",
+   "term": "25|Patents",
+   "meaning": "25|the patents [and patent applications] >> Appendix [x]"
+  },
+  {
+   "id": "d10",
+   "term": "27|Secondment Agreement",
+   "meaning": "27|the secondment agreement between >> [Insert Date]"
+  },
+  {
+   "id": "d11",
+   "term": "29|Services Agreement",
+   "meaning": "29|the [Insert Name of Agreement] agreement >> [Insert Date]"
+  },
+  {
+   "id": "d12",
+   "term": "31|Trade Marks",
+   "meaning": "31|the trade marks [and trade mark applications] >> Appendix [x]"
+  },
+  {
+   "id": "d13",
+   "term": "35|Works",
+   "meaning": "35|any materials, records, designs >> described in more detail in Appendix 1]"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "53|at our request"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "67|if applicable under our organisational policy on rewards and incentives"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "68|Save as set out in any such policy >> where applicable]"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "2|[Date] 20[●]"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "22|[Insert Date]",
+   "note": "Date of another agreement."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "27|[Insert Date]",
+   "note": "Date of another agreement."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": "29|[Insert Date]",
+   "note": "Date of another agreement."
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": "78|………………………………………."
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "38|one pound (£1)",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": "37|£1",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": "38#1|£1",
+   "note": "In a drafting note."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "53|agree and undertake to",
+   "action": "53|do all such further things and execute all such other documents, as we may reasonably require >> Assigned IPRs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "53|agree and undertake to",
+   "action": "53|provide to us (at our request) all reasonable assistance >> Assigned IPRs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "59|will not",
+   "action": "59|infringe the rights (including Intellectual Property Rights) of any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Warranty about the future. The present part ('does not') is a statement of fact."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "65|indemnify, and keep indemnified, us and hold us harmless >> constitutes passing off",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'Hereby indemnify' has no separate trigger word. The text says 'for which you may become liable'; 'we' was probably meant."
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "67|may be entitled to",
+   "action": "67|further remuneration or compensation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": "68|no",
+   "action": "68|further remuneration or compensation will become due to you >> Assigned IPRs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Framed as your acknowledgement. It frees the Public Sector Body from paying more."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "70|irrevocably agree",
+   "action": "70|exclusive jurisdiction to settle any dispute or claim >> letter of agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": "20|Appendix [x]"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": "25|Appendix [x]"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": "31|Appendix [x]"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": "35|Appendix 1"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cda"
+   ],
+   "at": "14|(a)",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cdb",
+    "cdc",
+    "cdd"
+   ],
+   "at": "14|(b), (c) and (d)",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1.3",
+    "c1.4",
+    "c1.5"
+   ],
+   "at": "43|Clause 1.3 – 1.5",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c1.3"
+   ],
+   "at": "44|Clause 1.3",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c1.4"
+   ],
+   "at": "45|Clause 1.4",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c1.5"
+   ],
+   "at": "46|Clause 1.5",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "55|this clause",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c4.6"
+   ],
+   "at": "62|Clause 4.6",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "66|Clause 5",
+   "note": "In a drafting note."
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "66|this clause",
+   "note": "In a drafting note."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n4",
+   "at": "65|the use and/or exploitation of the Assigned IPRs infringes the rights >> constitutes passing off"
+  }
+ ],
+ "notes": "Template letter written as 'you' (the assigning party) and 'we'/'us' (the Public Sector Body). Explanatory Notes are drafting advice and are not labelled. The assignment in clause 1 and the waiver in clause 3 take effect by themselves, so they are not norms.",
+ "end": "71|Please sign and return"
+}

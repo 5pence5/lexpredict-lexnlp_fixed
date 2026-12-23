@@ -166,7 +166,8 @@
     "UNITED STATES OF AMERICA",
     "United States"
    ],
-   "at": "2|UNITED STATES OF AMERICA"
+   "at": "2|UNITED STATES OF AMERICA",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -181,7 +182,8 @@
    "at": "4|CITY OF WISCONSIN DELLS, WISCONSIN",
    "not_in": [
     "City Hall"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -194,7 +196,8 @@
     "U.S. Department of Justice",
     "Department"
    ],
-   "at": "7|United States Department of Justice"
+   "at": "7|United States Department of Justice",
+   "standing": "contracting"
   },
   {
    "id": "p4",
@@ -205,7 +208,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "An office of the United States that is given a duty by name."
+   "note": "An office of the United States that is given a duty by name. Standing was a judgement call: two readers differed.",
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -851,6 +855,18 @@
    "scope": "agreement",
    "at": "35|this Agreement or any portion of it has been violated",
    "norm": "n19"
+  },
+  {
+   "id": "qnew1",
+   "norm": "n18",
+   "at": "35|If the Department believes that this Agreement or any portion of it has been violated",
+   "scope": "agreement"
+  },
+  {
+   "id": "qnew2",
+   "norm": "n17",
+   "at": "35|If the Department believes that this Agreement or any portion of it has been violated",
+   "scope": "agreement"
   }
  ],
  "end": "44|For the United States",

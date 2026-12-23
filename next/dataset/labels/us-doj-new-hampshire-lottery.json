@@ -305,6 +305,7 @@
     "end": 59,
     "quote": "UNITED STATES OF AMERICA"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 35,
@@ -333,6 +334,7 @@
     "end": 106,
     "quote": "NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 70,
@@ -552,6 +554,7 @@
     "end": 346,
     "quote": "United States Department of Justice"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 108,

@@ -128,7 +128,8 @@
     "Lucent",
     "Lucent Technologies"
    ],
-   "note": "'Lucent' and 'Lucent Technologies' also occur inside the names of its marks and logo, so some matched mentions are of the marks"
+   "note": "'Lucent' and 'Lucent Technologies' also occur inside the names of its marks and logo, so some matched mentions are of the marks",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -140,7 +141,8 @@
     "mPhase",
     "mPhase, Inc.",
     "MPHASE TECHNOLOGIES INC"
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -256,7 +258,7 @@
  "norms": [
   {
    "id": "n1",
-   "type": "right",
+   "type": "prohibition",
    "trigger": "6|may",
    "action": "6|apply only the exact logo >> for mPhase's Goods",
    "bearers": [

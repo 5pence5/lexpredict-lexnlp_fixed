@@ -158,6 +158,7 @@
     "quote": "[NAME OF INDIVIDUAL]"
    },
    "note": "Blank template, no label. May be an individual or, in unit 7, a company. Either party can be the Recipient.",
+   "standing": "contracting",
    "mentions": [],
    "found_by": "ab"
   },
@@ -171,6 +172,7 @@
     "quote": "[NAME OF INDIVIDUAL]"
    },
    "note": "Blank template, no label. May be an individual or, in unit 11, a company. Either party can be the Recipient.",
+   "standing": "contracting",
    "mentions": [],
    "found_by": "ab"
   }

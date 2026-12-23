@@ -17,6 +17,7 @@ progress { width: 100%; height: 6px; margin-top: 8px; appearance: none; border: 
 progress::-webkit-progress-bar { background: #ffffff40; } progress::-webkit-progress-value { background: #e6f5c8; } progress::-moz-progress-bar { background: #e6f5c8; }
 main { flex: 1; padding: 16px 16px 24px; }
 h1 { font-size: 21px; line-height: 1.35; margin: 0 0 12px; overflow-wrap: anywhere; }
+#ask-first { margin: 0 0 12px; padding: 10px 12px; background: var(--mark); border-radius: 8px; }
 dl { margin: 0 0 16px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; font-size: 16px; } dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
 #text { position: relative; white-space: pre-wrap; overflow-wrap: anywhere; font: 16px/1.6 Georgia, serif; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin: 0; max-height: 42vh; overflow: auto; }
 mark { background: var(--mark); color: inherit; }
@@ -39,6 +40,7 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 </div></header>
 <main>
   <section id="card">
+    <p id="ask-first" hidden></p>
     <h1 id="claim" tabindex="-1"></h1>
     <dl id="details"></dl>
     <p id="text" tabindex="0" aria-label="Contract text"></p>
@@ -78,6 +80,7 @@ function draw() {
   if (over) { $("next").hidden = true; $("count").textContent = done + " checked"; finish(); return; }
   const c = cards[state.at], a = state.answers[idOf(c)];
   $("count").textContent = (state.at + 1) + " of " + cards.length;
+  $("ask-first").textContent = c.ask ? "The question: " + c.ask : ""; $("ask-first").hidden = !c.ask;
   $("claim").textContent = c.claim;
   $("details").replaceChildren(...c.details.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
   const mark = el("mark", c.text[1]);

@@ -1,0 +1,6092 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-physicians-agency",
+ "language": "en",
+ "title": "AMERICANPHYSICIANSCAPITALINC 03 31 2003-EX-10.26-AGENCY AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "agency",
+ "split": "test",
+ "group": "cuad-americanphysicianscapitalinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "ed3202c56ebdb4ab0c8d408adcab35f678a063ca30b100329f47aacc2ba94020",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c_A",
+   "label": "A",
+   "heading": "AUTHORITY OF AGENCY",
+   "at": {
+    "start": 346,
+    "end": 4514,
+    "quote": "A.       AUTHORITY OF AGENCY\n\n         Subject to requirements imposed by law, the underwriting rules,          procedures and regulations of MICOA and this agreement, the Agency is          authorized to:\n\n         1.       Solicit within the State of Nevada, receive and transmit                   immediately and directly to MICOA, proposals for health care                   liability insurance contracts for which a commission is                   specified in the schedule of commissions provided by Exhibit                   A, attached and as amended or supplemented by such attachments                   from time to time.\n\n         2.       Produce and deliver certificates of insurance and written                   binders in accordance with MICOA underwriting requirements.                   The Agency is not authorized to accept or bind any risk or to                   otherwise obligate MICOA without specific authority from                   MICOA.\n\n         3.       Provide all usual and customary services of an Agency on all                   policies placed with MICOA subject to the following:\n\n                  a.       MICOA will not be responsible for Agency expenses                            including but not limited to rent, transportation,                            employee hire or solicitor's fees, postage,                            telegrams, telephone, advertising, licensing fees or                            any other Agency expenses whatsoever.\n\n                  b.       The Agency will not undertake or initiate advertising                            of any nature in connection with business or policies                            related to MICOA without the approval of MICOA.\n\n         4.       To promptly report all claims and losses of which the Agency                   has knowledge and properly notify MICOA when the Agency                   receives notice of the commencement of any related legal                   action. Agency shall refrain from admitting or denying                   liability on the part of the company in connection with any                   claim or lawsuit.\n\n         5.       In return for the exclusive appointment of Agency by MICOA to                   sell its professional liability products listed on the                  &sbsp;attached Commission Schedule\n\n                  in Nevada, Agency agrees not to sell any competing                   professional liability products in Nevada, without the written                   consent of MICOA. Provided that, if a particular risk has been                   submitted to MICOA and MICOA has declined that risk, then                   Agency may search appropriate markets for placement of that                   risk, and may place that risk with another insurance company.\n\n         6.       Designated Agent representatives upon request from MICOA will                   be expected to participate in MICOA's Nevada Market Managers                   Group activities and to attend all scheduled meetings.\n\n         7.       MICOA will share on a project basis development costs of all                   promotional materials and some advertising costs related to                   Nevada sales, provided that all such expenditures or budgets                   for them are approved by MICOA in writing in advance.\n\n         8.       Agency may solicit subagencies for appointment, subject to                   MICOA's prior written approval of each subagency following                   disclosure to and review by MICOA of information requested by                   MICOA for each proposed subagency. All such appointments by                   Agent shall stipulate that MICOA may terminate the subagency                   at any time without cause upon at least 90 days notice and                   that the subagency shall comply with all MICOA requirements                   and duties owed MICOA by Agency concerning solicitation,                   communications, and service to insureds. Subagencies shall                   also be required to submit all proposals immediately and                   directly to MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_1",
+   "label": "A.1",
+   "parent": "c_A",
+   "at": {
+    "start": 562,
+    "end": 977,
+    "quote": "1.       Solicit within the State of Nevada, receive and transmit                   immediately and directly to MICOA, proposals for health care                   liability insurance contracts for which a commission is                   specified in the schedule of commissions provided by Exhibit                   A, attached and as amended or supplemented by such attachments                   from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_2",
+   "label": "A.2",
+   "parent": "c_A",
+   "at": {
+    "start": 988,
+    "end": 1312,
+    "quote": "2.       Produce and deliver certificates of insurance and written                   binders in accordance with MICOA underwriting requirements.                   The Agency is not authorized to accept or bind any risk or to                   otherwise obligate MICOA without specific authority from                   MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_3",
+   "label": "A.3",
+   "parent": "c_A",
+   "at": {
+    "start": 1323,
+    "end": 2073,
+    "quote": "3.       Provide all usual and customary services of an Agency on all                   policies placed with MICOA subject to the following:\n\n                  a.       MICOA will not be responsible for Agency expenses                            including but not limited to rent, transportation,                            employee hire or solicitor's fees, postage,                            telegrams, telephone, advertising, licensing fees or                            any other Agency expenses whatsoever.\n\n                  b.       The Agency will not undertake or initiate advertising                            of any nature in connection with business or policies                            related to MICOA without the approval of MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_3_a",
+   "label": "A.3.a",
+   "parent": "c_A_3",
+   "at": {
+    "start": 1483,
+    "end": 1835,
+    "quote": "a.       MICOA will not be responsible for Agency expenses                            including but not limited to rent, transportation,                            employee hire or solicitor's fees, postage,                            telegrams, telephone, advertising, licensing fees or                            any other Agency expenses whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_3_b",
+   "label": "A.3.b",
+   "parent": "c_A_3",
+   "at": {
+    "start": 1855,
+    "end": 2073,
+    "quote": "b.       The Agency will not undertake or initiate advertising                            of any nature in connection with business or policies                            related to MICOA without the approval of MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_4",
+   "label": "A.4",
+   "parent": "c_A",
+   "at": {
+    "start": 2084,
+    "end": 2489,
+    "quote": "4.       To promptly report all claims and losses of which the Agency                   has knowledge and properly notify MICOA when the Agency                   receives notice of the commencement of any related legal                   action. Agency shall refrain from admitting or denying                   liability on the part of the company in connection with any                   claim or lawsuit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_5",
+   "label": "A.5",
+   "parent": "c_A",
+   "at": {
+    "start": 2500,
+    "end": 3161,
+    "quote": "5.       In return for the exclusive appointment of Agency by MICOA to                   sell its professional liability products listed on the                  &sbsp;attached Commission Schedule\n\n                  in Nevada, Agency agrees not to sell any competing                   professional liability products in Nevada, without the written                   consent of MICOA. Provided that, if a particular risk has been                   submitted to MICOA and MICOA has declined that risk, then                   Agency may search appropriate markets for placement of that                   risk, and may place that risk with another insurance company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_6",
+   "label": "A.6",
+   "parent": "c_A",
+   "at": {
+    "start": 3172,
+    "end": 3394,
+    "quote": "6.       Designated Agent representatives upon request from MICOA will                   be expected to participate in MICOA's Nevada Market Managers                   Group activities and to attend all scheduled meetings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_7",
+   "label": "A.7",
+   "parent": "c_A",
+   "at": {
+    "start": 3405,
+    "end": 3703,
+    "quote": "7.       MICOA will share on a project basis development costs of all                   promotional materials and some advertising costs related to                   Nevada sales, provided that all such expenditures or budgets                   for them are approved by MICOA in writing in advance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_A_8",
+   "label": "A.8",
+   "parent": "c_A",
+   "at": {
+    "start": 3714,
+    "end": 4514,
+    "quote": "8.       Agency may solicit subagencies for appointment, subject to                   MICOA's prior written approval of each subagency following                   disclosure to and review by MICOA of information requested by                   MICOA for each proposed subagency. All such appointments by                   Agent shall stipulate that MICOA may terminate the subagency                   at any time without cause upon at least 90 days notice and                   that the subagency shall comply with all MICOA requirements                   and duties owed MICOA by Agency concerning solicitation,                   communications, and service to insureds. Subagencies shall                   also be required to submit all proposals immediately and                   directly to MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B",
+   "label": "B",
+   "heading": "MICOA BILLED POLICIES",
+   "at": {
+    "start": 4516,
+    "end": 6475,
+    "quote": "B.       MICOA BILLED POLICIES\n\n         For business subject to Exhibit A, placed with and billed by MICOA          directly to the policyholder, the following shall apply in addition to          all the other provisions of this agreement:\n\n         1.       The processing and submittal of all such business shall be                   subject to provisions outlined in MICOA's written requirements                   and forms as they may be implemented by MICOA from time to\n\n\n\n\n\n                  time;\n\n         2.       Commissions on premiums shall be paid to the Agency within 30                   business days of the month in which such premiums are received                   and recorded by MICOA, subject to deduction by MICOA of any                   return commissions due from the Agency.\n\n         3.       Except as provided in Section D or unless authorized by the                   Agency, MICOA or its affiliates shall not use its records of                   business placed by the Agency with MICOA to solicit individual                   policyholders for the sale of other lines of\n\n                                      -2-\n\n                  insurance or other products or services. When the Agency                   grants such authorization, Agency shall be paid the applicable                   commission on such sales, provided an appropriate agreement is                   in place with MICOA.\n\n         4.       If this agreement is terminated, MICOA shall, at the Agency's                   request, provide the Agency with a list of existing                   MICOA-billed policies placed by the Agency including their                   expiration dates.\n\n         5.       The Agency's name shall appear on all policies, premium                   notices, and cancellation notices to policyholders. Copies of                   all such items sent to policyholders shall be provided by                   MICOA to the Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B_1",
+   "label": "B.1",
+   "parent": "c_B",
+   "at": {
+    "start": 4767,
+    "end": 5021,
+    "quote": "1.       The processing and submittal of all such business shall be                   subject to provisions outlined in MICOA's written requirements                   and forms as they may be implemented by MICOA from time to\n\n\n\n\n\n                  time;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B_2",
+   "label": "B.2",
+   "parent": "c_B",
+   "at": {
+    "start": 5032,
+    "end": 5319,
+    "quote": "2.       Commissions on premiums shall be paid to the Agency within 30                   business days of the month in which such premiums are received                   and recorded by MICOA, subject to deduction by MICOA of any                   return commissions due from the Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B_3",
+   "label": "B.3",
+   "parent": "c_B",
+   "at": {
+    "start": 5330,
+    "end": 5941,
+    "quote": "3.       Except as provided in Section D or unless authorized by the                   Agency, MICOA or its affiliates shall not use its records of                   business placed by the Agency with MICOA to solicit individual                   policyholders for the sale of other lines of\n\n                                      -2-\n\n                  insurance or other products or services. When the Agency                   grants such authorization, Agency shall be paid the applicable                   commission on such sales, provided an appropriate agreement is                   in place with MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B_4",
+   "label": "B.4",
+   "parent": "c_B",
+   "at": {
+    "start": 5952,
+    "end": 6205,
+    "quote": "4.       If this agreement is terminated, MICOA shall, at the Agency's                   request, provide the Agency with a list of existing                   MICOA-billed policies placed by the Agency including their                   expiration dates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_B_5",
+   "label": "B.5",
+   "parent": "c_B",
+   "at": {
+    "start": 6216,
+    "end": 6475,
+    "quote": "5.       The Agency's name shall appear on all policies, premium                   notices, and cancellation notices to policyholders. Copies of                   all such items sent to policyholders shall be provided by                   MICOA to the Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_C",
+   "label": "C",
+   "heading": "POLICY CANCELLATION",
+   "at": {
+    "start": 6477,
+    "end": 6699,
+    "quote": "C.       POLICY CANCELLATION\n\n         Cancellation of any policy in force, when requested in writing by the          insured, will be honored by MICOA, except for those MICOA is not          otherwise permitted to cancel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_D",
+   "label": "D",
+   "heading": "EXPIRATIONS",
+   "at": {
+    "start": 6701,
+    "end": 8284,
+    "quote": "D.       EXPIRATIONS\n\n         1.       In the event this Agreement is terminated for any reason,                   MICOA agrees to purchase from Agency, and Agency agrees to                   sell to MICOA Agency's ownership interest in the expirations                   for the MICOA insurance issued pursuant to this Agreement. The                   purchase price shall be two times Agency's commissions on                   business produced directly by Agency during the last 12 full                   months preceding the termination date. The purchase shall be                   completed within 60 calendar days after the termination date.                   In return for this payment, for a two-year period following                   the termination date, Agency will not directly or indirectly                   sell any professional liability insurance to any individuals                   or entities who were MICOA insureds in Nevada at the time of                   termination of this Agreement.\n\n         2.       If Agency enters into a subagency agreement under which the                   subagency has the right to retain ownership of expirations on                   business produced by the subagency, then the purchase of                   expirations under subparagraph 1 above will not include the                   purchase of those subagency expirations, and the purchase                   price paid to Agency will not include the commissions paid for                   such business produced by the subagency.\n\n                                      -3-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_D_1",
+   "label": "D.1",
+   "parent": "c_D",
+   "at": {
+    "start": 6732,
+    "end": 7713,
+    "quote": "1.       In the event this Agreement is terminated for any reason,                   MICOA agrees to purchase from Agency, and Agency agrees to                   sell to MICOA Agency's ownership interest in the expirations                   for the MICOA insurance issued pursuant to this Agreement. The                   purchase price shall be two times Agency's commissions on                   business produced directly by Agency during the last 12 full                   months preceding the termination date. The purchase shall be                   completed within 60 calendar days after the termination date.                   In return for this payment, for a two-year period following                   the termination date, Agency will not directly or indirectly                   sell any professional liability insurance to any individuals                   or entities who were MICOA insureds in Nevada at the time of                   termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_D_2",
+   "label": "D.2",
+   "parent": "c_D",
+   "at": {
+    "start": 7724,
+    "end": 8284,
+    "quote": "2.       If Agency enters into a subagency agreement under which the                   subagency has the right to retain ownership of expirations on                   business produced by the subagency, then the purchase of                   expirations under subparagraph 1 above will not include the                   purchase of those subagency expirations, and the purchase                   price paid to Agency will not include the commissions paid for                   such business produced by the subagency.\n\n                                      -3-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_E",
+   "label": "E",
+   "heading": "AGENCY'S ERRORS AND OMISSION, AND FIDELITY & ELECTRONIC CRIME INSURANCE",
+   "at": {
+    "start": 8286,
+    "end": 8984,
+    "quote": "E.       AGENCY'S ERRORS AND OMISSION, AND FIDELITY & ELECTRONIC CRIME INSURANCE\n\n         The Agency will maintain valid errors and omissions insurance, with          minimum limits of $1,000,000 per incident, and a fidelity and          electronic crime policy through an insurer, both of which shall contain          terms and limits of coverage acceptable to MICOA covering the Agency's          solicitors and each of its employees. The Agency shall provide MICOA a          copy of each policy; doing so on a regular and current basis shall be a          precondition to all of Agency's rights under this Agreement, including          but not limited to the payment of all earned commissions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F",
+   "label": "F",
+   "heading": "TERMINATION OF AGREEMENT",
+   "at": {
+    "start": 8986,
+    "end": 10576,
+    "quote": "F.       TERMINATION OF AGREEMENT\n\n         1.       This agreement shall terminate:\n\n                  a.       Automatically if any public authority cancels or                            declines to renew the Agency's license or Certificate                            of Authority.\n\n                  b.       Immediately if either party gives detailed written                            notice to the other of alleged gross and willful                            misconduct, fraud or material misrepresentation.\n\n         2.       This Agreement shall terminate, subject to any automatic                   renewal or extension for one year as required by law, upon                   either party giving at least one hundred twenty (120) days                   advance written notice to the other, if not otherwise contrary                   to applicable law or this Agreement.\n\n         3.       If the Agency is delinquent in either accounting or payment of\n\n\n\n\n\n                  monies due MICOA, MICOA may by written notice to the Agency                   immediately terminate, suspend or modify any of the provisions                   of this agreement. Such action shall not be taken by MICOA                   over minor differences between the records of the Agency and                   MICOA.\n\n         4.       All supplies, including forms and policies furnished by MICOA                   and any copies or other reproductions of them, shall remain                   the property of MICOA and shall be returned to MICOA or its                   representative upon demand."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_1",
+   "label": "F.1",
+   "parent": "c_F",
+   "at": {
+    "start": 9030,
+    "end": 9500,
+    "quote": "1.       This agreement shall terminate:\n\n                  a.       Automatically if any public authority cancels or                            declines to renew the Agency's license or Certificate                            of Authority.\n\n                  b.       Immediately if either party gives detailed written                            notice to the other of alleged gross and willful                            misconduct, fraud or material misrepresentation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_1_a",
+   "label": "F.1.a",
+   "parent": "c_F_1",
+   "at": {
+    "start": 9090,
+    "end": 9269,
+    "quote": "a.       Automatically if any public authority cancels or                            declines to renew the Agency's license or Certificate                            of Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_1_b",
+   "label": "F.1.b",
+   "parent": "c_F_1",
+   "at": {
+    "start": 9289,
+    "end": 9500,
+    "quote": "b.       Immediately if either party gives detailed written                            notice to the other of alleged gross and willful                            misconduct, fraud or material misrepresentation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_2",
+   "label": "F.2",
+   "parent": "c_F",
+   "at": {
+    "start": 9511,
+    "end": 9866,
+    "quote": "2.       This Agreement shall terminate, subject to any automatic                   renewal or extension for one year as required by law, upon                   either party giving at least one hundred twenty (120) days                   advance written notice to the other, if not otherwise contrary                   to applicable law or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_3",
+   "label": "F.3",
+   "parent": "c_F",
+   "at": {
+    "start": 9877,
+    "end": 10293,
+    "quote": "3.       If the Agency is delinquent in either accounting or payment of\n\n\n\n\n\n                  monies due MICOA, MICOA may by written notice to the Agency                   immediately terminate, suspend or modify any of the provisions                   of this agreement. Such action shall not be taken by MICOA                   over minor differences between the records of the Agency and                   MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_F_4",
+   "label": "F.4",
+   "parent": "c_F",
+   "at": {
+    "start": 10304,
+    "end": 10576,
+    "quote": "4.       All supplies, including forms and policies furnished by MICOA                   and any copies or other reproductions of them, shall remain                   the property of MICOA and shall be returned to MICOA or its                   representative upon demand."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_G",
+   "label": "G",
+   "heading": "INDEMNIFICATION",
+   "at": {
+    "start": 10578,
+    "end": 12090,
+    "quote": "G.       INDEMNIFICATION\n\n         The respective parties shall indemnify and hold one another harmless as          follows:\n\n                                      -4-\n\n         1.       MICOA shall indemnify and hold Agency harmless against any                   MICOA act or omission, except to the extent the Agency has                   caused, compounded, or contributed to such error.\n\n         2.       Agency shall indemnify and hold Agency harmless against any                   act or omission of the Agency, except to the extent MICOA has                   caused, compounded, or contributed to such error.\n\n         3.       The Agency and MICOA shall properly notify one another upon                   receiving notice of the commencement of any action related to                   such liabilities. MICOA shall be entitled to participate in                   any such action or in consultation with Agency and its carrier                   to assume the defense of any such action. If MICOA assumes the                   defense of any such action, it shall not be liable to the                   Agency for any legal or other expenses subsequently incurred                   on the Agency's behalf absent MICOA's advance approval of such                   expenses.\n\n         4.       Neither party shall, except at its own risk and expense,                   voluntarily assume any liability, make any payment or incur                   any expense without the prior written consent of the other."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_G_1",
+   "label": "G.1",
+   "parent": "c_G",
+   "at": {
+    "start": 10756,
+    "end": 10968,
+    "quote": "1.       MICOA shall indemnify and hold Agency harmless against any                   MICOA act or omission, except to the extent the Agency has                   caused, compounded, or contributed to such error."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_G_2",
+   "label": "G.2",
+   "parent": "c_G",
+   "at": {
+    "start": 10979,
+    "end": 11195,
+    "quote": "2.       Agency shall indemnify and hold Agency harmless against any                   act or omission of the Agency, except to the extent MICOA has                   caused, compounded, or contributed to such error."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_G_3",
+   "label": "G.3",
+   "parent": "c_G",
+   "at": {
+    "start": 11206,
+    "end": 11858,
+    "quote": "3.       The Agency and MICOA shall properly notify one another upon                   receiving notice of the commencement of any action related to                   such liabilities. MICOA shall be entitled to participate in                   any such action or in consultation with Agency and its carrier                   to assume the defense of any such action. If MICOA assumes the                   defense of any such action, it shall not be liable to the                   Agency for any legal or other expenses subsequently incurred                   on the Agency's behalf absent MICOA's advance approval of such                   expenses."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_G_4",
+   "label": "G.4",
+   "parent": "c_G",
+   "at": {
+    "start": 11869,
+    "end": 12090,
+    "quote": "4.       Neither party shall, except at its own risk and expense,                   voluntarily assume any liability, make any payment or incur                   any expense without the prior written consent of the other."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_H",
+   "label": "H",
+   "heading": "POTENTIAL OPPORTUNITIES",
+   "at": {
+    "start": 12092,
+    "end": 13088,
+    "quote": "H.       POTENTIAL OPPORTUNITIES\n\n         1.       Other Programs. Agency and MICOA agree that Agency may be                   offered the opportunity to support MICOA's workers'                   compensation, and its other nonphysician professional                   liability or product programs in Nevada when MICOA proceeds                   with related marketing plans. Such plans may also include                   Agency's involvement in sales of MICOA commercial and personal                   products. Appropriate agreements must be negotiated separately                   from this agreement for each such product, and for each such                   territory, including but not limited to Nevada.\n\n         2.       Territory. Agency and MICOA further agree to consider, subject                   to successful negotiation of appropriate agreements separate                   from this agreement, expansion of Agencies' sales territories                   for MICOA beyond Nevada."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_H_1",
+   "label": "H.1",
+   "heading": "Other Programs",
+   "parent": "c_H",
+   "at": {
+    "start": 12135,
+    "end": 12804,
+    "quote": "1.       Other Programs. Agency and MICOA agree that Agency may be                   offered the opportunity to support MICOA's workers'                   compensation, and its other nonphysician professional                   liability or product programs in Nevada when MICOA proceeds                   with related marketing plans. Such plans may also include                   Agency's involvement in sales of MICOA commercial and personal                   products. Appropriate agreements must be negotiated separately                   from this agreement for each such product, and for each such                   territory, including but not limited to Nevada."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_H_2",
+   "label": "H.2",
+   "heading": "Territory",
+   "parent": "c_H",
+   "at": {
+    "start": 12815,
+    "end": 13088,
+    "quote": "2.       Territory. Agency and MICOA further agree to consider, subject                   to successful negotiation of appropriate agreements separate                   from this agreement, expansion of Agencies' sales territories                   for MICOA beyond Nevada."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I",
+   "label": "I",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 13090,
+    "end": 18224,
+    "quote": "I.       MISCELLANEOUS\n\n         1.       Amendment. This agreement may be amended only in writing by                   mutual agreement of the Agency and MICOA, except that MICOA's                   name herein shall be deemed changed automatically for purposes                   of this agreement without written amendment upon approval of                   any such change by MICOA's domiciliary regulator.\n\n         2.       Non Waiver. Any failure by MICOA to insist upon compliance                   with any provisions of this Agreement or of the rules and                   regulations of MICOA shall not be construed as or constitute a                   waiver of them by MICOA.\n\n                                      -5-\n\n         3.       Integrated Agreement. This Agreement and its attachments as                   modified from time to time supersedes and replaces as of its                   effective date, all previous agreements, if any, between MICOA                   and the Agency. There are other agreements between MICOA and                   the Agency's parent corporation, SC&W, which are not                   superceded.\n\n         4. &bbsp;     Independent Contractor. The Agency is an independent insurance                   Agency and independent contractor, and not an employee,                   manager, officer or owner of MICOA.\n\n         5.       Applicable Law. This Agreement shall be interpreted under the                   laws of the State of Nevada. Any provisions of this Agreement                   or any amendments to the Agreement that are or become in                   conflict with any applicable statutes or regulations shall be                   deemed to be amended to conform to those statutes or                   regulations.\n\n         6.       Counterparts. This Agreement and any Exhibits which require                   signatures may be executed in counterparts which shall\n\n\n\n\n\n                  together be regarded as binding upon the Parties.\n\n         7.       Authority. The persons signing below represent and warrant                   that they are duly authorized representatives of the                   respective Parties, fully willing and able to execute this                   Agreement.\n\n         8.       Assignment. MICOA may assign this Agreement to its parent,                   affiliate, or subsidiary corporations who are licensed                   insurers upon written notice to Agency. Agency may not assign                   this Agreement without the written permission of MICOA or its                   successors or assigns.\n\n         9.       Resolution of Disputes. In the event of any dispute arising                   out of this Agreement, MICOA and Agency agree to submit such                   dispute to arbitration as follows:\n\n                  a.       There shall be three arbitrators; one shall be                            selected by the Agency, one shall be selected by                            MICOA, and a third shall be selected by those two                            arbitrators. If the two arbitrators cannot agree on                            the selection of a third, American Arbitration                            Association's regional office closest to Agency's                            main office shall be requested to appoint the third                            arbitrator.\n\n                  b.       The determination of the arbitrators shall be final                            and binding upon the Agency and MICOA.\n\n                  c.       Neither MICOA nor the Agency shall be entitled to                            punitive and/or exemplary damages.\n\n                                      -6-\n\n                  d.       The arbitration shall be conducted in accordance with                            the procedures of the above referenced regional                            office of the American Arbitration Association. The                            Agency and MICOA shall pay the cost of their                            arbitrator and share equally in the expense of the                            third arbitrator.\n\n                  e.       Either Party, may where permitted by the law of                            Nevada, enter judgment upon the arbitrators' award.\n\n         10.      Year 2000 Compliance. Agency must at times assure that any of                   its computers, data processing systems, software components,                   and network arrangements use for MICOA business completely and                   accurately, present, produce, store and calculate all dates                   after December 31, 1999; and that they will not produce                   abnormally ending or incorrect results involving such dates as                   used in any forward or regression data based functions. All                   such items must yield date-related functionalities and date                   fields which accurately indicate the century and millennium                   and correctly perform all calculations involving a four digit                   year field."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_1",
+   "label": "I.1",
+   "heading": "Amendment",
+   "parent": "c_I",
+   "at": {
+    "start": 13123,
+    "end": 13499,
+    "quote": "1.       Amendment. This agreement may be amended only in writing by                   mutual agreement of the Agency and MICOA, except that MICOA's                   name herein shall be deemed changed automatically for purposes                   of this agreement without written amendment upon approval of                   any such change by MICOA's domiciliary regulator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_2",
+   "label": "I.2",
+   "heading": "Non Waiver",
+   "parent": "c_I",
+   "at": {
+    "start": 13510,
+    "end": 13820,
+    "quote": "2.       Non Waiver. Any failure by MICOA to insist upon compliance                   with any provisions of this Agreement or of the rules and                   regulations of MICOA shall not be construed as or constitute a                   waiver of them by MICOA.\n\n                                      -5-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_3",
+   "label": "I.3",
+   "heading": "Integrated Agreement",
+   "parent": "c_I",
+   "at": {
+    "start": 13831,
+    "end": 14239,
+    "quote": "3.       Integrated Agreement. This Agreement and its attachments as                   modified from time to time supersedes and replaces as of its                   effective date, all previous agreements, if any, between MICOA                   and the Agency. There are other agreements between MICOA and                   the Agency's parent corporation, SC&W, which are not                   superceded."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_4",
+   "label": "I.4",
+   "heading": "Independent Contractor",
+   "parent": "c_I",
+   "at": {
+    "start": 14250,
+    "end": 14454,
+    "quote": "4. &bbsp;     Independent Contractor. The Agency is an independent insurance                   Agency and independent contractor, and not an employee,                   manager, officer or owner of MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_5",
+   "label": "I.5",
+   "heading": "Applicable Law",
+   "parent": "c_I",
+   "at": {
+    "start": 14465,
+    "end": 14872,
+    "quote": "5.       Applicable Law. This Agreement shall be interpreted under the                   laws of the State of Nevada. Any provisions of this Agreement                   or any amendments to the Agreement that are or become in                   conflict with any applicable statutes or regulations shall be                   deemed to be amended to conform to those statutes or                   regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_6",
+   "label": "I.6",
+   "heading": "Counterparts",
+   "parent": "c_I",
+   "at": {
+    "start": 14883,
+    "end": 15097,
+    "quote": "6.       Counterparts. This Agreement and any Exhibits which require                   signatures may be executed in counterparts which shall\n\n\n\n\n\n                  together be regarded as binding upon the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_7",
+   "label": "I.7",
+   "heading": "Authority",
+   "parent": "c_I",
+   "at": {
+    "start": 15108,
+    "end": 15352,
+    "quote": "7.       Authority. The persons signing below represent and warrant                   that they are duly authorized representatives of the                   respective Parties, fully willing and able to execute this                   Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_8",
+   "label": "I.8",
+   "heading": "Assignment",
+   "parent": "c_I",
+   "at": {
+    "start": 15363,
+    "end": 15704,
+    "quote": "8.       Assignment. MICOA may assign this Agreement to its parent,                   affiliate, or subsidiary corporations who are licensed                   insurers upon written notice to Agency. Agency may not assign                   this Agreement without the written permission of MICOA or its                   successors or assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9",
+   "label": "I.9",
+   "heading": "Resolution of Disputes",
+   "parent": "c_I",
+   "at": {
+    "start": 15715,
+    "end": 17406,
+    "quote": "9.       Resolution of Disputes. In the event of any dispute arising                   out of this Agreement, MICOA and Agency agree to submit such                   dispute to arbitration as follows:\n\n                  a.       There shall be three arbitrators; one shall be                            selected by the Agency, one shall be selected by                            MICOA, and a third shall be selected by those two                            arbitrators. If the two arbitrators cannot agree on                            the selection of a third, American Arbitration                            Association's regional office closest to Agency's                            main office shall be requested to appoint the third                            arbitrator.\n\n                  b.       The determination of the arbitrators shall be final                            and binding upon the Agency and MICOA.\n\n                  c.       Neither MICOA nor the Agency shall be entitled to                            punitive and/or exemplary damages.\n\n                                      -6-\n\n                  d.       The arbitration shall be conducted in accordance with                            the procedures of the above referenced regional                            office of the American Arbitration Association. The                            Agency and MICOA shall pay the cost of their                            arbitrator and share equally in the expense of the                            third arbitrator.\n\n                  e.       Either Party, may where permitted by the law of                            Nevada, enter judgment upon the arbitrators' award."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9_a",
+   "label": "I.9.a",
+   "parent": "c_I_9",
+   "at": {
+    "start": 15935,
+    "end": 16491,
+    "quote": "a.       There shall be three arbitrators; one shall be                            selected by the Agency, one shall be selected by                            MICOA, and a third shall be selected by those two                            arbitrators. If the two arbitrators cannot agree on                            the selection of a third, American Arbitration                            Association's regional office closest to Agency's                            main office shall be requested to appoint the third                            arbitrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9_b",
+   "label": "I.9.b",
+   "parent": "c_I_9",
+   "at": {
+    "start": 16511,
+    "end": 16637,
+    "quote": "b.       The determination of the arbitrators shall be final                            and binding upon the Agency and MICOA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9_c",
+   "label": "I.9.c",
+   "parent": "c_I_9",
+   "at": {
+    "start": 16657,
+    "end": 16820,
+    "quote": "c.       Neither MICOA nor the Agency shall be entitled to                            punitive and/or exemplary damages.\n\n                                      -6-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9_d",
+   "label": "I.9.d",
+   "parent": "c_I_9",
+   "at": {
+    "start": 16840,
+    "end": 17251,
+    "quote": "d.       The arbitration shall be conducted in accordance with                            the procedures of the above referenced regional                            office of the American Arbitration Association. The                            Agency and MICOA shall pay the cost of their                            arbitrator and share equally in the expense of the                            third arbitrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_9_e",
+   "label": "I.9.e",
+   "parent": "c_I_9",
+   "at": {
+    "start": 17271,
+    "end": 17406,
+    "quote": "e.       Either Party, may where permitted by the law of                            Nevada, enter judgment upon the arbitrators' award."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_I_10",
+   "label": "I.10",
+   "heading": "Year 2000 Compliance",
+   "parent": "c_I",
+   "at": {
+    "start": 17417,
+    "end": 18224,
+    "quote": "10.      Year 2000 Compliance. Agency must at times assure that any of                   its computers, data processing systems, software components,                   and network arrangements use for MICOA business completely and                   accurately, present, produce, store and calculate all dates                   after December 31, 1999; and that they will not produce                   abnormally ending or incorrect results involving such dates as                   used in any forward or regression data based functions. All                   such items must yield date-related functionalities and date                   fields which accurately indicate the century and millennium                   and correctly perform all calculations involving a four digit                   year field."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Exhibit_A",
+   "label": "Exhibit A",
+   "heading": "AGENCY AGREEMENT SCHEDULE OF COMMISSIONS AND WRITTEN PREMIUM",
+   "at": {
+    "start": 18945,
+    "end": 19791,
+    "quote": "EXHIBIT A\n\n                                AGENCY AGREEMENT                    SCHEDULE OF COMMISSIONS AND WRITTEN PREMIUM\n\nNew Business Policies:             12% of the annual premium Renewal Policies:                  12% of the annual premium\n\nAppointed agents who are not a party to a current MICOA agency contract and/or\n\n\n\n\n\nare not affiliated with an agency which has an agency contract will receive a 1% commission rate for all lines of business stated above.\n\nCommission will decrease by .5% effective 10/1/99 as part of a repayment program under a project memorandum dated 4/7/99. This decrease will stay in effect until SC&W reaches $10MM in premium or at a maximum of 10 years.\n\n                                      -8-\n\nApril 7, 1999\n\nMr. Terrence Walsh Stratton, Cheeseman & Walsh, Inc. 1301 N. Hagadorn East Lansing, MI 48823\n\nRE:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_Nevada_Department_Project_Memorandum",
+   "label": "Nevada Department Project Memorandum",
+   "heading": "NEVADA DEPARTMENT PROJECT MEMORANDUM",
+   "at": {
+    "start": 19797,
+    "end": 23999,
+    "quote": "NEVADA DEPARTMENT          PROJECT MEMORANDUM\n\nDear Terry:\n\nIn response to MICOA's request to develop a complete insurance distribution system for Nevada, including physicians professional liability and personal and commercial insurance by July 1999, Stratton, Cheeseman & Walsh, Inc. (SC&W) has spent and will continue to spend a substantial amount of time and money. In recognition that these expenditures will directly benefit MICOA, SC&W and MICOA agree to the following:\n\n-    During the first two years of developing the Nevada distribution system, a      portion of the start up costs will be shared. Subject to compliance with a      detailed budget developed by SC&W and MICOA, these reimbursable costs shall      include:\n\n     -    Salaries and benefits for SCW-Nevada, Inc. employees and agents.\n\n     -    20% of your total personal benefits and salary, and 100% of your           personal travel expenses incurred with respect to the Nevada office,           which respective percentages are intended to recognize your personal           support of MICOA's Nevada initiative.\n\n     -    Legal expenses directly attributable to the Nevada initiative.\n\n     -    Nevada office set up.\n\n     -    Consultant's expenses paid by SC&W in direct support of the           initiative.\n\n     -    The above costs are to be designated and itemized in the preapproved           budget and reimbursed by MICOA at 100% for the first full year of           development and 50% for the second year. It is agreed that the first           year began effective October 1, 1997.\n\n-    All other costs attributable to the normal operation of the Nevada      insurance agency site are the sole responsibility of SC&W.\n\n-    After the first two years (i.e. after October 1, 1999) all expenses will      be borne by SC&W and those amounts paid to SC&W during the first two years      shall be repaid. Repayment shall be through reduction of commissions due      SC&W by 0.5% or if\n\n                                      -7-\n\n     SC&W exceeds $10.0 million in premium revenues by offset in the event any      money is owed the Agency by MICOA. Such reduction or offset shall occur for      so long as necessary to repay amounts reimbursed by MICOA during the      two-year period of development; but in no event will repayment be collected      for a period of greater than ten years. Any unpaid amounts at the end of      ten years shall be forgiven by MICOA.\n\n-    Nevada rent expenses will be shared on a 50/50 basis between MICOA and      SC&W.\n\n-    In order to allow SC&W to expand the distribution system in Nevada with      select and controlled subagents, an exclusive agency agreement will be      negotiated which will spell out the terms and conditions of the      relationship. A commission rate of 12% will be paid for both new and      renewal physicians liability business. Other commission rates will be      determined as products become available. This Agency Agreement should be      finalized by April 30, 1999.\n\n-    MICOA may pay future payments advanced pursuant to this letter on a monthly      basis, unless doing so would be impractical, in which case another periodic      form of&bbsp;payment will be arranged. Amounts owed for past time periods will      be paid as follows: one-third by March 25, 1999; one-third by May 1, 1999;      and one-third by June 1, 1999. All other amounts owed under this Project      Memorandum to be paid by October 1, 1999.\n\nSC&W's responsibilities, under this Project Memorandum, will include assisting MICOA with market assessment, distribution, and sales integration into Nevada. SC&W agrees not to serve in a strategic marketing capacity for another insurer\n\n\n\n\n\nin Nevada while it is providing such services for MICOA or for a period of one year thereafter.\n\nTerry, please countersign and return this letter to indicate your acceptance.\n\nSincerely,\n\nMUTUAL INSURANCE CORPORATION OF AMERICA\n\n/s/ Thomas C. Payne, M.D. ----------------------------------------- Thomas C. Payne, M.D. Secretary/Treasurer\n\nACCEPTED AND AGREED TO: STRATTON, CHEESEMAN & WALSH, INC.\n\n/s/ Terrence L. Walsh ----------------------------------------- Terrence L. Walsh CEO"
+   },
+   "found_by": "a"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Mutual Insurance Corporation of America",
+   "kind": "company",
+   "role": "MICOA",
+   "aliases": [
+    "MICOA",
+    "MUTUAL INSURANCE CORPORATION OF AMERICA"
+   ],
+   "not_in": [
+    "MICOA AGENCY AGREEMENT"
+   ],
+   "at": {
+    "start": 117,
+    "end": 156,
+    "quote": "Mutual Insurance Corporation of America"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 117,
+     "end": 156,
+     "quote": "Mutual Insurance Corporation of America"
+    },
+    {
+     "start": 192,
+     "end": 197,
+     "quote": "MICOA"
+    },
+    {
+     "start": 488,
+     "end": 493,
+     "quote": "MICOA"
+    },
+    {
+     "start": 674,
+     "end": 679,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1100,
+     "end": 1105,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1250,
+     "end": 1255,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1306,
+     "end": 1311,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1432,
+     "end": 1437,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1492,
+     "end": 1497,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2037,
+     "end": 2042,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2067,
+     "end": 2072,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2206,
+     "end": 2211,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2562,
+     "end": 2567,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2876,
+     "end": 2881,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2959,
+     "end": 2964,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2969,
+     "end": 2974,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3232,
+     "end": 3237,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3291,
+     "end": 3296,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3414,
+     "end": 3419,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3675,
+     "end": 3680,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3800,
+     "end": 3805,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3905,
+     "end": 3910,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3957,
+     "end": 3962,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4062,
+     "end": 4067,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4232,
+     "end": 4237,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4285,
+     "end": 4290,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4508,
+     "end": 4513,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4525,
+     "end": 4530,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4618,
+     "end": 4623,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4887,
+     "end": 4892,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4974,
+     "end": 4979,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5218,
+     "end": 5223,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5249,
+     "end": 5254,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5425,
+     "end": 5430,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5531,
+     "end": 5536,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5935,
+     "end": 5940,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5994,
+     "end": 5999,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6111,
+     "end": 6116,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6455,
+     "end": 6460,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6623,
+     "end": 6628,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6647,
+     "end": 6652,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6817,
+     "end": 6822,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6902,
+     "end": 6907,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6981,
+     "end": 6986,
+     "quote": "MICOA"
+    },
+    {
+     "start": 7625,
+     "end": 7630,
+     "quote": "MICOA"
+    },
+    {
+     "start": 8649,
+     "end": 8654,
+     "quote": "MICOA"
+    },
+    {
+     "start": 8749,
+     "end": 8754,
+     "quote": "MICOA"
+    },
+    {
+     "start": 9983,
+     "end": 9988,
+     "quote": "MICOA"
+    },
+    {
+     "start": 9990,
+     "end": 9995,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10184,
+     "end": 10189,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10287,
+     "end": 10292,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10369,
+     "end": 10374,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10487,
+     "end": 10492,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10518,
+     "end": 10523,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10765,
+     "end": 10770,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10842,
+     "end": 10847,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11118,
+     "end": 11123,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11230,
+     "end": 11235,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11391,
+     "end": 11396,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11577,
+     "end": 11582,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11798,
+     "end": 11803,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12171,
+     "end": 12176,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12255,
+     "end": 12260,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12407,
+     "end": 12412,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12549,
+     "end": 12554,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12846,
+     "end": 12851,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13068,
+     "end": 13073,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13245,
+     "end": 13250,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13264,
+     "end": 13269,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13469,
+     "end": 13474,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13546,
+     "end": 13551,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13687,
+     "end": 13692,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13771,
+     "end": 13776,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14054,
+     "end": 14059,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14129,
+     "end": 14134,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14448,
+     "end": 14453,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15384,
+     "end": 15389,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15651,
+     "end": 15656,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15825,
+     "end": 15830,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16094,
+     "end": 16099,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16631,
+     "end": 16636,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16674,
+     "end": 16679,
+     "quote": "MICOA"
+    },
+    {
+     "start": 17095,
+     "end": 17100,
+     "quote": "MICOA"
+    },
+    {
+     "start": 17618,
+     "end": 17623,
+     "quote": "MICOA"
+    },
+    {
+     "start": 18575,
+     "end": 18580,
+     "quote": "MICOA"
+    },
+    {
+     "start": 19242,
+     "end": 19247,
+     "quote": "MICOA"
+    },
+    {
+     "start": 19872,
+     "end": 19877,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20227,
+     "end": 20232,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20243,
+     "end": 20248,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20477,
+     "end": 20482,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20860,
+     "end": 20865,
+     "quote": "MICOA"
+    },
+    {
+     "start": 21202,
+     "end": 21207,
+     "quote": "MICOA"
+    },
+    {
+     "start": 21924,
+     "end": 21929,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22029,
+     "end": 22034,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22241,
+     "end": 22246,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22315,
+     "end": 22320,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22826,
+     "end": 22831,
+     "quote": "MICOA"
+    },
+    {
+     "start": 23352,
+     "end": 23357,
+     "quote": "MICOA"
+    },
+    {
+     "start": 23565,
+     "end": 23570,
+     "quote": "MICOA"
+    },
+    {
+     "start": 23703,
+     "end": 23742,
+     "quote": "MUTUAL INSURANCE CORPORATION OF AMERICA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Stratton, Cheeseman & Walsh-Nevada, Inc.",
+   "kind": "company",
+   "role": "Agency",
+   "aliases": [
+    "Agency",
+    "AGENCY",
+    "Agent",
+    "SCW-Nevada, Inc."
+   ],
+   "not_in": [
+    "MICOA AGENCY AGREEMENT",
+    "AGENCY AGREEMENT",
+    "Agency Agreement",
+    "services of an Agency",
+    "independent insurance Agency"
+   ],
+   "at": {
+    "start": 203,
+    "end": 243,
+    "quote": "Stratton, Cheeseman & Walsh-Nevada, Inc."
+   },
+   "note": "'Agent' in A.6 and A.8 is a slip for 'Agency'",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 203,
+     "end": 243,
+     "quote": "Stratton, Cheeseman & Walsh-Nevada, Inc."
+    },
+    {
+     "start": 269,
+     "end": 275,
+     "quote": "Agency"
+    },
+    {
+     "start": 368,
+     "end": 374,
+     "quote": "AGENCY"
+    },
+    {
+     "start": 518,
+     "end": 524,
+     "quote": "Agency"
+    },
+    {
+     "start": 1155,
+     "end": 1161,
+     "quote": "Agency"
+    },
+    {
+     "start": 1526,
+     "end": 1532,
+     "quote": "Agency"
+    },
+    {
+     "start": 1808,
+     "end": 1814,
+     "quote": "Agency"
+    },
+    {
+     "start": 1868,
+     "end": 1874,
+     "quote": "Agency"
+    },
+    {
+     "start": 2147,
+     "end": 2153,
+     "quote": "Agency"
+    },
+    {
+     "start": 2221,
+     "end": 2227,
+     "quote": "Agency"
+    },
+    {
+     "start": 2329,
+     "end": 2335,
+     "quote": "Agency"
+    },
+    {
+     "start": 2552,
+     "end": 2558,
+     "quote": "Agency"
+    },
+    {
+     "start": 2726,
+     "end": 2732,
+     "quote": "Agency"
+    },
+    {
+     "start": 3022,
+     "end": 3028,
+     "quote": "Agency"
+    },
+    {
+     "start": 3192,
+     "end": 3197,
+     "quote": "Agent"
+    },
+    {
+     "start": 3723,
+     "end": 3729,
+     "quote": "Agency"
+    },
+    {
+     "start": 4035,
+     "end": 4040,
+     "quote": "Agent"
+    },
+    {
+     "start": 4294,
+     "end": 4300,
+     "quote": "Agency"
+    },
+    {
+     "start": 5086,
+     "end": 5092,
+     "quote": "Agency"
+    },
+    {
+     "start": 5312,
+     "end": 5318,
+     "quote": "Agency"
+    },
+    {
+     "start": 5417,
+     "end": 5423,
+     "quote": "Agency"
+    },
+    {
+     "start": 5519,
+     "end": 5525,
+     "quote": "Agency"
+    },
+    {
+     "start": 5734,
+     "end": 5740,
+     "quote": "Agency"
+    },
+    {
+     "start": 5786,
+     "end": 5792,
+     "quote": "Agency"
+    },
+    {
+     "start": 6014,
+     "end": 6020,
+     "quote": "Agency"
+    },
+    {
+     "start": 6062,
+     "end": 6068,
+     "quote": "Agency"
+    },
+    {
+     "start": 6147,
+     "end": 6153,
+     "quote": "Agency"
+    },
+    {
+     "start": 6229,
+     "end": 6235,
+     "quote": "Agency"
+    },
+    {
+     "start": 6468,
+     "end": 6474,
+     "quote": "Agency"
+    },
+    {
+     "start": 6847,
+     "end": 6853,
+     "quote": "Agency"
+    },
+    {
+     "start": 6859,
+     "end": 6865,
+     "quote": "Agency"
+    },
+    {
+     "start": 6908,
+     "end": 6914,
+     "quote": "Agency"
+    },
+    {
+     "start": 7088,
+     "end": 7094,
+     "quote": "Agency"
+    },
+    {
+     "start": 7160,
+     "end": 7166,
+     "quote": "Agency"
+    },
+    {
+     "start": 7468,
+     "end": 7474,
+     "quote": "Agency"
+    },
+    {
+     "start": 7736,
+     "end": 7742,
+     "quote": "Agency"
+    },
+    {
+     "start": 8134,
+     "end": 8140,
+     "quote": "Agency"
+    },
+    {
+     "start": 8295,
+     "end": 8301,
+     "quote": "AGENCY"
+    },
+    {
+     "start": 8381,
+     "end": 8387,
+     "quote": "Agency"
+    },
+    {
+     "start": 8668,
+     "end": 8674,
+     "quote": "Agency"
+    },
+    {
+     "start": 8728,
+     "end": 8734,
+     "quote": "Agency"
+    },
+    {
+     "start": 8870,
+     "end": 8876,
+     "quote": "Agency"
+    },
+    {
+     "start": 9197,
+     "end": 9203,
+     "quote": "Agency"
+    },
+    {
+     "start": 9893,
+     "end": 9899,
+     "quote": "Agency"
+    },
+    {
+     "start": 10025,
+     "end": 10031,
+     "quote": "Agency"
+    },
+    {
+     "start": 10258,
+     "end": 10264,
+     "quote": "Agency"
+    },
+    {
+     "start": 10796,
+     "end": 10802,
+     "quote": "Agency"
+    },
+    {
+     "start": 10890,
+     "end": 10896,
+     "quote": "Agency"
+    },
+    {
+     "start": 10988,
+     "end": 10994,
+     "quote": "Agency"
+    },
+    {
+     "start": 11020,
+     "end": 11026,
+     "quote": "Agency"
+    },
+    {
+     "start": 11089,
+     "end": 11095,
+     "quote": "Agency"
+    },
+    {
+     "start": 11219,
+     "end": 11225,
+     "quote": "Agency"
+    },
+    {
+     "start": 11491,
+     "end": 11497,
+     "quote": "Agency"
+    },
+    {
+     "start": 11689,
+     "end": 11695,
+     "quote": "Agency"
+    },
+    {
+     "start": 11775,
+     "end": 11781,
+     "quote": "Agency"
+    },
+    {
+     "start": 12160,
+     "end": 12166,
+     "quote": "Agency"
+    },
+    {
+     "start": 12188,
+     "end": 12194,
+     "quote": "Agency"
+    },
+    {
+     "start": 12516,
+     "end": 12522,
+     "quote": "Agency"
+    },
+    {
+     "start": 12835,
+     "end": 12841,
+     "quote": "Agency"
+    },
+    {
+     "start": 13234,
+     "end": 13240,
+     "quote": "Agency"
+    },
+    {
+     "start": 14086,
+     "end": 14092,
+     "quote": "Agency"
+    },
+    {
+     "start": 14161,
+     "end": 14167,
+     "quote": "Agency"
+    },
+    {
+     "start": 14292,
+     "end": 14298,
+     "quote": "Agency"
+    },
+    {
+     "start": 15554,
+     "end": 15560,
+     "quote": "Agency"
+    },
+    {
+     "start": 15562,
+     "end": 15568,
+     "quote": "Agency"
+    },
+    {
+     "start": 15835,
+     "end": 15841,
+     "quote": "Agency"
+    },
+    {
+     "start": 16034,
+     "end": 16040,
+     "quote": "Agency"
+    },
+    {
+     "start": 16365,
+     "end": 16371,
+     "quote": "Agency"
+    },
+    {
+     "start": 16620,
+     "end": 16626,
+     "quote": "Agency"
+    },
+    {
+     "start": 16688,
+     "end": 16694,
+     "quote": "Agency"
+    },
+    {
+     "start": 17084,
+     "end": 17090,
+     "quote": "Agency"
+    },
+    {
+     "start": 17448,
+     "end": 17454,
+     "quote": "Agency"
+    },
+    {
+     "start": 18317,
+     "end": 18323,
+     "quote": "AGENCY"
+    },
+    {
+     "start": 20566,
+     "end": 20582,
+     "quote": "SCW-Nevada, Inc."
+    },
+    {
+     "start": 21914,
+     "end": 21920,
+     "quote": "Agency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Stratton, Cheeseman & Walsh, Inc.",
+   "kind": "company",
+   "role": "SC&W",
+   "aliases": [
+    "SC&W",
+    "STRATTON, CHEESEMAN & WALSH, INC."
+   ],
+   "at": {
+    "start": 19713,
+    "end": 19746,
+    "quote": "Stratton, Cheeseman & Walsh, Inc."
+   },
+   "note": "Parent of the Agency, party to the Project Memorandum",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 14190,
+     "end": 14194,
+     "quote": "SC&W"
+    },
+    {
+     "start": 19576,
+     "end": 19580,
+     "quote": "SC&W"
+    },
+    {
+     "start": 19713,
+     "end": 19746,
+     "quote": "Stratton, Cheeseman & Walsh, Inc."
+    },
+    {
+     "start": 20048,
+     "end": 20081,
+     "quote": "Stratton, Cheeseman & Walsh, Inc."
+    },
+    {
+     "start": 20083,
+     "end": 20087,
+     "quote": "SC&W"
+    },
+    {
+     "start": 20234,
+     "end": 20238,
+     "quote": "SC&W"
+    },
+    {
+     "start": 20468,
+     "end": 20472,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21035,
+     "end": 21039,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21501,
+     "end": 21505,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21603,
+     "end": 21607,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21634,
+     "end": 21638,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21749,
+     "end": 21753,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21817,
+     "end": 21821,
+     "quote": "SC&W"
+    },
+    {
+     "start": 22330,
+     "end": 22334,
+     "quote": "SC&W"
+    },
+    {
+     "start": 22360,
+     "end": 22364,
+     "quote": "SC&W"
+    },
+    {
+     "start": 23273,
+     "end": 23277,
+     "quote": "SC&W"
+    },
+    {
+     "start": 23431,
+     "end": 23435,
+     "quote": "SC&W"
+    },
+    {
+     "start": 23879,
+     "end": 23912,
+     "quote": "STRATTON, CHEESEMAN & WALSH, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 192,
+    "end": 197,
+    "quote": "MICOA"
+   },
+   "meaning": {
+    "start": 117,
+    "end": 156,
+    "quote": "Mutual Insurance Corporation of America"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 52,
+     "end": 57,
+     "quote": "MICOA"
+    },
+    {
+     "start": 192,
+     "end": 197,
+     "quote": "MICOA"
+    },
+    {
+     "start": 488,
+     "end": 493,
+     "quote": "MICOA"
+    },
+    {
+     "start": 674,
+     "end": 679,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1100,
+     "end": 1105,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1250,
+     "end": 1255,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1306,
+     "end": 1311,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1432,
+     "end": 1437,
+     "quote": "MICOA"
+    },
+    {
+     "start": 1492,
+     "end": 1497,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2037,
+     "end": 2042,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2067,
+     "end": 2072,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2206,
+     "end": 2211,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2562,
+     "end": 2567,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2876,
+     "end": 2881,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2959,
+     "end": 2964,
+     "quote": "MICOA"
+    },
+    {
+     "start": 2969,
+     "end": 2974,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3232,
+     "end": 3237,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3291,
+     "end": 3296,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3414,
+     "end": 3419,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3675,
+     "end": 3680,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3800,
+     "end": 3805,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3905,
+     "end": 3910,
+     "quote": "MICOA"
+    },
+    {
+     "start": 3957,
+     "end": 3962,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4062,
+     "end": 4067,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4232,
+     "end": 4237,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4285,
+     "end": 4290,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4508,
+     "end": 4513,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4525,
+     "end": 4530,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4618,
+     "end": 4623,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4887,
+     "end": 4892,
+     "quote": "MICOA"
+    },
+    {
+     "start": 4974,
+     "end": 4979,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5218,
+     "end": 5223,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5249,
+     "end": 5254,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5425,
+     "end": 5430,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5531,
+     "end": 5536,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5935,
+     "end": 5940,
+     "quote": "MICOA"
+    },
+    {
+     "start": 5994,
+     "end": 5999,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6111,
+     "end": 6116,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6455,
+     "end": 6460,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6623,
+     "end": 6628,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6647,
+     "end": 6652,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6817,
+     "end": 6822,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6902,
+     "end": 6907,
+     "quote": "MICOA"
+    },
+    {
+     "start": 6981,
+     "end": 6986,
+     "quote": "MICOA"
+    },
+    {
+     "start": 7625,
+     "end": 7630,
+     "quote": "MICOA"
+    },
+    {
+     "start": 8649,
+     "end": 8654,
+     "quote": "MICOA"
+    },
+    {
+     "start": 8749,
+     "end": 8754,
+     "quote": "MICOA"
+    },
+    {
+     "start": 9983,
+     "end": 9988,
+     "quote": "MICOA"
+    },
+    {
+     "start": 9990,
+     "end": 9995,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10184,
+     "end": 10189,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10287,
+     "end": 10292,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10369,
+     "end": 10374,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10487,
+     "end": 10492,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10518,
+     "end": 10523,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10765,
+     "end": 10770,
+     "quote": "MICOA"
+    },
+    {
+     "start": 10842,
+     "end": 10847,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11118,
+     "end": 11123,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11230,
+     "end": 11235,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11391,
+     "end": 11396,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11577,
+     "end": 11582,
+     "quote": "MICOA"
+    },
+    {
+     "start": 11798,
+     "end": 11803,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12171,
+     "end": 12176,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12255,
+     "end": 12260,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12407,
+     "end": 12412,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12549,
+     "end": 12554,
+     "quote": "MICOA"
+    },
+    {
+     "start": 12846,
+     "end": 12851,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13068,
+     "end": 13073,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13245,
+     "end": 13250,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13264,
+     "end": 13269,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13469,
+     "end": 13474,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13546,
+     "end": 13551,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13687,
+     "end": 13692,
+     "quote": "MICOA"
+    },
+    {
+     "start": 13771,
+     "end": 13776,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14054,
+     "end": 14059,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14129,
+     "end": 14134,
+     "quote": "MICOA"
+    },
+    {
+     "start": 14448,
+     "end": 14453,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15384,
+     "end": 15389,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15651,
+     "end": 15656,
+     "quote": "MICOA"
+    },
+    {
+     "start": 15825,
+     "end": 15830,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16094,
+     "end": 16099,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16631,
+     "end": 16636,
+     "quote": "MICOA"
+    },
+    {
+     "start": 16674,
+     "end": 16679,
+     "quote": "MICOA"
+    },
+    {
+     "start": 17095,
+     "end": 17100,
+     "quote": "MICOA"
+    },
+    {
+     "start": 17618,
+     "end": 17623,
+     "quote": "MICOA"
+    },
+    {
+     "start": 18575,
+     "end": 18580,
+     "quote": "MICOA"
+    },
+    {
+     "start": 19242,
+     "end": 19247,
+     "quote": "MICOA"
+    },
+    {
+     "start": 19872,
+     "end": 19877,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20227,
+     "end": 20232,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20243,
+     "end": 20248,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20477,
+     "end": 20482,
+     "quote": "MICOA"
+    },
+    {
+     "start": 20860,
+     "end": 20865,
+     "quote": "MICOA"
+    },
+    {
+     "start": 21202,
+     "end": 21207,
+     "quote": "MICOA"
+    },
+    {
+     "start": 21924,
+     "end": 21929,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22029,
+     "end": 22034,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22241,
+     "end": 22246,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22315,
+     "end": 22320,
+     "quote": "MICOA"
+    },
+    {
+     "start": 22826,
+     "end": 22831,
+     "quote": "MICOA"
+    },
+    {
+     "start": 23352,
+     "end": 23357,
+     "quote": "MICOA"
+    },
+    {
+     "start": 23565,
+     "end": 23570,
+     "quote": "MICOA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 269,
+    "end": 275,
+    "quote": "Agency"
+   },
+   "meaning": {
+    "start": 203,
+    "end": 243,
+    "quote": "Stratton, Cheeseman & Walsh-Nevada, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 269,
+     "end": 275,
+     "quote": "Agency"
+    },
+    {
+     "start": 518,
+     "end": 524,
+     "quote": "Agency"
+    },
+    {
+     "start": 1155,
+     "end": 1161,
+     "quote": "Agency"
+    },
+    {
+     "start": 1379,
+     "end": 1385,
+     "quote": "Agency"
+    },
+    {
+     "start": 1526,
+     "end": 1532,
+     "quote": "Agency"
+    },
+    {
+     "start": 1808,
+     "end": 1814,
+     "quote": "Agency"
+    },
+    {
+     "start": 1868,
+     "end": 1874,
+     "quote": "Agency"
+    },
+    {
+     "start": 2147,
+     "end": 2153,
+     "quote": "Agency"
+    },
+    {
+     "start": 2221,
+     "end": 2227,
+     "quote": "Agency"
+    },
+    {
+     "start": 2329,
+     "end": 2335,
+     "quote": "Agency"
+    },
+    {
+     "start": 2552,
+     "end": 2558,
+     "quote": "Agency"
+    },
+    {
+     "start": 2726,
+     "end": 2732,
+     "quote": "Agency"
+    },
+    {
+     "start": 3022,
+     "end": 3028,
+     "quote": "Agency"
+    },
+    {
+     "start": 3723,
+     "end": 3729,
+     "quote": "Agency"
+    },
+    {
+     "start": 4294,
+     "end": 4300,
+     "quote": "Agency"
+    },
+    {
+     "start": 5086,
+     "end": 5092,
+     "quote": "Agency"
+    },
+    {
+     "start": 5312,
+     "end": 5318,
+     "quote": "Agency"
+    },
+    {
+     "start": 5417,
+     "end": 5423,
+     "quote": "Agency"
+    },
+    {
+     "start": 5519,
+     "end": 5525,
+     "quote": "Agency"
+    },
+    {
+     "start": 5734,
+     "end": 5740,
+     "quote": "Agency"
+    },
+    {
+     "start": 5786,
+     "end": 5792,
+     "quote": "Agency"
+    },
+    {
+     "start": 6014,
+     "end": 6020,
+     "quote": "Agency"
+    },
+    {
+     "start": 6062,
+     "end": 6068,
+     "quote": "Agency"
+    },
+    {
+     "start": 6147,
+     "end": 6153,
+     "quote": "Agency"
+    },
+    {
+     "start": 6229,
+     "end": 6235,
+     "quote": "Agency"
+    },
+    {
+     "start": 6468,
+     "end": 6474,
+     "quote": "Agency"
+    },
+    {
+     "start": 6847,
+     "end": 6853,
+     "quote": "Agency"
+    },
+    {
+     "start": 6859,
+     "end": 6865,
+     "quote": "Agency"
+    },
+    {
+     "start": 6908,
+     "end": 6914,
+     "quote": "Agency"
+    },
+    {
+     "start": 7088,
+     "end": 7094,
+     "quote": "Agency"
+    },
+    {
+     "start": 7160,
+     "end": 7166,
+     "quote": "Agency"
+    },
+    {
+     "start": 7468,
+     "end": 7474,
+     "quote": "Agency"
+    },
+    {
+     "start": 7736,
+     "end": 7742,
+     "quote": "Agency"
+    },
+    {
+     "start": 8134,
+     "end": 8140,
+     "quote": "Agency"
+    },
+    {
+     "start": 8381,
+     "end": 8387,
+     "quote": "Agency"
+    },
+    {
+     "start": 8668,
+     "end": 8674,
+     "quote": "Agency"
+    },
+    {
+     "start": 8728,
+     "end": 8734,
+     "quote": "Agency"
+    },
+    {
+     "start": 8870,
+     "end": 8876,
+     "quote": "Agency"
+    },
+    {
+     "start": 9197,
+     "end": 9203,
+     "quote": "Agency"
+    },
+    {
+     "start": 9893,
+     "end": 9899,
+     "quote": "Agency"
+    },
+    {
+     "start": 10025,
+     "end": 10031,
+     "quote": "Agency"
+    },
+    {
+     "start": 10258,
+     "end": 10264,
+     "quote": "Agency"
+    },
+    {
+     "start": 10796,
+     "end": 10802,
+     "quote": "Agency"
+    },
+    {
+     "start": 10890,
+     "end": 10896,
+     "quote": "Agency"
+    },
+    {
+     "start": 10988,
+     "end": 10994,
+     "quote": "Agency"
+    },
+    {
+     "start": 11020,
+     "end": 11026,
+     "quote": "Agency"
+    },
+    {
+     "start": 11089,
+     "end": 11095,
+     "quote": "Agency"
+    },
+    {
+     "start": 11219,
+     "end": 11225,
+     "quote": "Agency"
+    },
+    {
+     "start": 11491,
+     "end": 11497,
+     "quote": "Agency"
+    },
+    {
+     "start": 11689,
+     "end": 11695,
+     "quote": "Agency"
+    },
+    {
+     "start": 11775,
+     "end": 11781,
+     "quote": "Agency"
+    },
+    {
+     "start": 12160,
+     "end": 12166,
+     "quote": "Agency"
+    },
+    {
+     "start": 12188,
+     "end": 12194,
+     "quote": "Agency"
+    },
+    {
+     "start": 12516,
+     "end": 12522,
+     "quote": "Agency"
+    },
+    {
+     "start": 12835,
+     "end": 12841,
+     "quote": "Agency"
+    },
+    {
+     "start": 13234,
+     "end": 13240,
+     "quote": "Agency"
+    },
+    {
+     "start": 14086,
+     "end": 14092,
+     "quote": "Agency"
+    },
+    {
+     "start": 14161,
+     "end": 14167,
+     "quote": "Agency"
+    },
+    {
+     "start": 14292,
+     "end": 14298,
+     "quote": "Agency"
+    },
+    {
+     "start": 14345,
+     "end": 14351,
+     "quote": "Agency"
+    },
+    {
+     "start": 15554,
+     "end": 15560,
+     "quote": "Agency"
+    },
+    {
+     "start": 15562,
+     "end": 15568,
+     "quote": "Agency"
+    },
+    {
+     "start": 15835,
+     "end": 15841,
+     "quote": "Agency"
+    },
+    {
+     "start": 16034,
+     "end": 16040,
+     "quote": "Agency"
+    },
+    {
+     "start": 16365,
+     "end": 16371,
+     "quote": "Agency"
+    },
+    {
+     "start": 16620,
+     "end": 16626,
+     "quote": "Agency"
+    },
+    {
+     "start": 16688,
+     "end": 16694,
+     "quote": "Agency"
+    },
+    {
+     "start": 17084,
+     "end": 17090,
+     "quote": "Agency"
+    },
+    {
+     "start": 17448,
+     "end": 17454,
+     "quote": "Agency"
+    },
+    {
+     "start": 21914,
+     "end": 21920,
+     "quote": "Agency"
+    },
+    {
+     "start": 22759,
+     "end": 22765,
+     "quote": "Agency"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 318,
+    "end": 325,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 117,
+    "end": 277,
+    "quote": "Mutual Insurance Corporation of America, a Michigan insurance corporation (MICOA) and Stratton, Cheeseman & Walsh-Nevada, Inc., a Nevada corporation, (\"Agency\")"
+   },
+   "uses": [
+    {
+     "start": 318,
+     "end": 325,
+     "quote": "Parties"
+    },
+    {
+     "start": 15089,
+     "end": 15096,
+     "quote": "Parties"
+    },
+    {
+     "start": 15276,
+     "end": 15283,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 20083,
+    "end": 20087,
+    "quote": "SC&W"
+   },
+   "meaning": {
+    "start": 20048,
+    "end": 20081,
+    "quote": "Stratton, Cheeseman & Walsh, Inc."
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 14190,
+     "end": 14194,
+     "quote": "SC&W"
+    },
+    {
+     "start": 19576,
+     "end": 19580,
+     "quote": "SC&W"
+    },
+    {
+     "start": 20083,
+     "end": 20087,
+     "quote": "SC&W"
+    },
+    {
+     "start": 20234,
+     "end": 20238,
+     "quote": "SC&W"
+    },
+    {
+     "start": 20468,
+     "end": 20472,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21035,
+     "end": 21039,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21501,
+     "end": 21505,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21603,
+     "end": 21607,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21634,
+     "end": 21638,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21749,
+     "end": 21753,
+     "quote": "SC&W"
+    },
+    {
+     "start": 21817,
+     "end": 21821,
+     "quote": "SC&W"
+    },
+    {
+     "start": 22330,
+     "end": 22334,
+     "quote": "SC&W"
+    },
+    {
+     "start": 22360,
+     "end": 22364,
+     "quote": "SC&W"
+    },
+    {
+     "start": 23273,
+     "end": 23277,
+     "quote": "SC&W"
+    },
+    {
+     "start": 23431,
+     "end": 23435,
+     "quote": "SC&W"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 1256,
+    "end": 1311,
+    "quote": "without specific authority from                   MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2043,
+    "end": 2072,
+    "quote": "without the approval of MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2212,
+    "end": 2327,
+    "quote": "when the Agency                   receives notice of the commencement of any related legal                   action"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 2827,
+    "end": 2881,
+    "quote": "without the written                   consent of MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2898,
+    "end": 2997,
+    "quote": "if a particular risk has been                   submitted to MICOA and MICOA has declined that risk"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 3214,
+    "end": 3237,
+    "quote": "upon request from MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 3585,
+    "end": 3702,
+    "quote": "provided that all such expenditures or budgets                   for them are approved by MICOA in writing in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 3771,
+    "end": 3990,
+    "quote": "subject to                   MICOA's prior written approval of each subagency following                   disclosure to and review by MICOA of information requested by                   MICOA for each proposed subagency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 5339,
+    "end": 5370,
+    "quote": "Except as provided in Section D"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x35",
+   "kind": "exception",
+   "at": {
+    "start": 5374,
+    "end": 5423,
+    "quote": "unless authorized by the                   Agency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 5725,
+    "end": 5784,
+    "quote": "When the Agency                   grants such authorization"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 5866,
+    "end": 5940,
+    "quote": "provided an appropriate agreement is                   in place with MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 5961,
+    "end": 5992,
+    "quote": "If this agreement is terminated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 6007,
+    "end": 6048,
+    "quote": "at the Agency's                   request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 6553,
+    "end": 6602,
+    "quote": "when requested in writing by the          insured"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 6630,
+    "end": 6698,
+    "quote": "except for those MICOA is not          otherwise permitted to cancel"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 6741,
+    "end": 6797,
+    "quote": "In the event this Agreement is terminated for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": {
+    "start": 7733,
+    "end": 7925,
+    "quote": "If Agency enters into a subagency agreement under which the                   subagency has the right to retain ownership of expirations on                   business produced by the subagency"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": {
+    "start": 8787,
+    "end": 8906,
+    "quote": "doing so on a regular and current basis shall be a          precondition to all of Agency's rights under this Agreement"
+   },
+   "note": "Applies to all of the Agency's rights; linked to the commission it names",
+   "found_by": "b"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": {
+    "start": 9552,
+    "end": 9647,
+    "quote": "subject to any automatic                   renewal or extension for one year as required by law"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 9786,
+    "end": 9865,
+    "quote": "if not otherwise contrary                   to applicable law or this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 9886,
+    "end": 9988,
+    "quote": "If the Agency is delinquent in either accounting or payment of\n\n\n\n\n\n                  monies due MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 10564,
+    "end": 10575,
+    "quote": "upon demand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 10865,
+    "end": 10967,
+    "quote": "except to the extent the Agency has                   caused, compounded, or contributed to such error"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 11097,
+    "end": 11194,
+    "quote": "except to the extent MICOA has                   caused, compounded, or contributed to such error"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 11270,
+    "end": 11389,
+    "quote": "upon                   receiving notice of the commencement of any action related to                   such liabilities"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 11574,
+    "end": 11639,
+    "quote": "If MICOA assumes the                   defense of any such action"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 11791,
+    "end": 11857,
+    "quote": "absent MICOA's advance approval of such                   expenses"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 11899,
+    "end": 11933,
+    "quote": "except at its own risk and expense"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": {
+    "start": 12043,
+    "end": 12089,
+    "quote": "without the prior written consent of the other"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": {
+    "start": 12879,
+    "end": 13003,
+    "quote": "subject                   to successful negotiation of appropriate agreements separate                   from this agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 15531,
+    "end": 15560,
+    "quote": "upon written notice to Agency"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "exception",
+   "at": {
+    "start": 15617,
+    "end": 15703,
+    "quote": "without the written permission of MICOA or its                   successors or assigns"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 15748,
+    "end": 15823,
+    "quote": "In the event of any dispute arising                   out of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 16184,
+    "end": 16274,
+    "quote": "If the two arbitrators cannot agree on                            the selection of a third"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 17298,
+    "end": 17361,
+    "quote": "where permitted by the law of                            Nevada"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 20405,
+    "end": 20482,
+    "quote": "Subject to compliance with a      detailed budget developed by SC&W and MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": {
+    "start": 22914,
+    "end": 22950,
+    "quote": "unless doing so would be impractical"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": {
+    "start": 22952,
+    "end": 22965,
+    "quote": "in which case"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": 90,
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 4154,
+    "end": 4161,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": 30,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 5100,
+    "end": 5134,
+    "quote": "30                   business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": 12,
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 7183,
+    "end": 7215,
+    "quote": "12 full                   months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7305,
+    "end": 7321,
+    "quote": "60 calendar days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 7402,
+    "end": 7410,
+    "quote": "two-year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 9620,
+    "end": 9628,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": 120,
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 9701,
+    "end": 9730,
+    "quote": "one hundred twenty (120) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1999-12-31",
+   "role": "other",
+   "at": {
+    "start": 17750,
+    "end": 17767,
+    "quote": "December 31, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1999-05-25",
+   "role": "effective",
+   "at": {
+    "start": 18252,
+    "end": 18273,
+    "quote": "25th day of May, 1999"
+   },
+   "note": "Also the signature date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "effective",
+   "at": {
+    "start": 19456,
+    "end": 19463,
+    "quote": "10/1/99"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1999-04-07",
+   "role": "other",
+   "at": {
+    "start": 19528,
+    "end": 19534,
+    "quote": "4/7/99"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 19625,
+    "end": 19633,
+    "quote": "10 years"
+   },
+   "note": "Longest the decrease lasts",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "1999-04-07",
+   "role": "agreement",
+   "at": {
+    "start": 19679,
+    "end": 19692,
+    "quote": "April 7, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 20037,
+    "end": 20046,
+    "quote": "July 1999"
+   },
+   "note": "No day given",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 20296,
+    "end": 20305,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 21224,
+    "end": 21239,
+    "quote": "first full year"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 21281,
+    "end": 21292,
+    "quote": "second year"
+   },
+   "note": "The second year of development, one year long",
+   "found_by": "a"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "1997-10-01",
+   "role": "effective",
+   "at": {
+    "start": 21353,
+    "end": 21368,
+    "quote": "October 1, 1997"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 21529,
+    "end": 21538,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "effective",
+   "at": {
+    "start": 21551,
+    "end": 21566,
+    "quote": "October 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 21656,
+    "end": 21665,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": 2,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 22051,
+    "end": 22059,
+    "quote": "two-year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 22161,
+    "end": 22170,
+    "quote": "ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 22210,
+    "end": 22219,
+    "quote": "ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "value": "1999-04-30",
+   "role": "deadline",
+   "at": {
+    "start": 22804,
+    "end": 22818,
+    "quote": "April 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "value": "1999-03-25",
+   "role": "deadline",
+   "at": {
+    "start": 23105,
+    "end": 23119,
+    "quote": "March 25, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "value": "1999-05-01",
+   "role": "deadline",
+   "at": {
+    "start": 23134,
+    "end": 23145,
+    "quote": "May 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "value": "1999-06-01",
+   "role": "deadline",
+   "at": {
+    "start": 23169,
+    "end": 23181,
+    "quote": "June 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t29",
+   "kind": "date",
+   "value": "1999-10-01",
+   "role": "deadline",
+   "at": {
+    "start": 23255,
+    "end": 23270,
+    "quote": "October 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": 1,
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 23590,
+    "end": 23598,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 646,
+    "end": 657,
+    "quote": "immediately"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 2096,
+    "end": 2104,
+    "quote": "promptly"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": {
+    "start": 4140,
+    "end": 4168,
+    "quote": "upon at least 90 days notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 4462,
+    "end": 4473,
+    "quote": "immediately"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 5138,
+    "end": 5223,
+    "quote": "the month in which such premiums are received                   and recorded by MICOA"
+   },
+   "at": {
+    "start": 5093,
+    "end": 5223,
+    "quote": "within 30                   business days of the month in which such premiums are received                   and recorded by MICOA"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 7328,
+    "end": 7348,
+    "quote": "the termination date"
+   },
+   "at": {
+    "start": 7298,
+    "end": 7348,
+    "quote": "within 60 calendar days after the termination date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 7446,
+    "end": 7466,
+    "quote": "the termination date"
+   },
+   "at": {
+    "start": 7396,
+    "end": 7466,
+    "quote": "for a two-year period following                   the termination date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "at": {
+    "start": 9298,
+    "end": 9309,
+    "quote": "Immediately"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 9692,
+    "end": 9771,
+    "quote": "at least one hundred twenty (120) days                   advance written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 10050,
+    "end": 10061,
+    "quote": "immediately"
+   },
+   "note": "No set time",
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "times": [
+    "t15"
+   ],
+   "at": {
+    "start": 20279,
+    "end": 20350,
+    "quote": "During the first two years of developing the Nevada distribution system"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "times": [
+    "t16"
+   ],
+   "at": {
+    "start": 21216,
+    "end": 21264,
+    "quote": "for the first full year of           development"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t17"
+   ],
+   "at": {
+    "start": 21273,
+    "end": 21292,
+    "quote": "for the second year"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "times": [
+    "t19",
+    "t20"
+   ],
+   "at": {
+    "start": 21513,
+    "end": 21567,
+    "quote": "After the first two years (i.e. after October 1, 1999)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": {
+    "start": 21968,
+    "end": 22081,
+    "quote": "for      so long as necessary to repay amounts reimbursed by MICOA during the      two-year period of development"
+   },
+   "times": [
+    "t22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "times": [
+    "t23"
+   ],
+   "at": {
+    "start": 22132,
+    "end": 22170,
+    "quote": "for a period of greater than ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "times": [
+    "t24"
+   ],
+   "at": {
+    "start": 22191,
+    "end": 22219,
+    "quote": "at the end of      ten years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "by",
+   "times": [
+    "t25"
+   ],
+   "at": {
+    "start": 22801,
+    "end": 22818,
+    "quote": "by April 30, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "by",
+   "times": [
+    "t26"
+   ],
+   "at": {
+    "start": 23102,
+    "end": 23119,
+    "quote": "by March 25, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "by",
+   "times": [
+    "t27"
+   ],
+   "at": {
+    "start": 23131,
+    "end": 23145,
+    "quote": "by May 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "by",
+   "times": [
+    "t28"
+   ],
+   "at": {
+    "start": 23166,
+    "end": 23181,
+    "quote": "by June 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "by",
+   "times": [
+    "t29"
+   ],
+   "at": {
+    "start": 23252,
+    "end": 23270,
+    "quote": "by October 1, 1999"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "during",
+   "times": [
+    "t30"
+   ],
+   "anchor": {
+    "start": 23531,
+    "end": 23570,
+    "quote": "it is providing such services for MICOA"
+   },
+   "at": {
+    "start": 23525,
+    "end": 23609,
+    "quote": "while it is providing such services for MICOA or for a period of one year thereafter"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 7078,
+    "end": 7246,
+    "quote": "two times Agency's commissions on                   business produced directly by Agency during the last 12 full                   months preceding the termination date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "value": "1000000",
+   "currency": "USD",
+   "per": "incident",
+   "role": "insurance",
+   "at": {
+    "start": 8472,
+    "end": 8482,
+    "quote": "$1,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "12",
+   "base": {
+    "start": 19111,
+    "end": 19129,
+    "quote": "the annual premium"
+   },
+   "role": "commission",
+   "at": {
+    "start": 19104,
+    "end": 19107,
+    "quote": "12%"
+   },
+   "note": "New Business Policies",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "12",
+   "base": {
+    "start": 19172,
+    "end": 19190,
+    "quote": "the annual premium"
+   },
+   "role": "commission",
+   "at": {
+    "start": 19165,
+    "end": 19168,
+    "quote": "12%"
+   },
+   "note": "Renewal Policies",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "1",
+   "role": "commission",
+   "at": {
+    "start": 19354,
+    "end": 19356,
+    "quote": "1%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "0.5",
+   "role": "discount",
+   "at": {
+    "start": 19442,
+    "end": 19445,
+    "quote": ".5%"
+   },
+   "note": "A decrease in the commission",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "10000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 19589,
+    "end": 19594,
+    "quote": "$10MM"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "20",
+   "base": {
+    "start": 20623,
+    "end": 20662,
+    "quote": "your total personal benefits and salary"
+   },
+   "role": "expenses",
+   "at": {
+    "start": 20616,
+    "end": 20619,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "100",
+   "base": {
+    "start": 20676,
+    "end": 20758,
+    "quote": "your           personal travel expenses incurred with respect to the Nevada office"
+   },
+   "role": "expenses",
+   "at": {
+    "start": 20668,
+    "end": 20672,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "100",
+   "base": {
+    "start": 21098,
+    "end": 21113,
+    "quote": "The above costs"
+   },
+   "role": "expenses",
+   "at": {
+    "start": 21211,
+    "end": 21215,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "50",
+   "base": {
+    "start": 21098,
+    "end": 21113,
+    "quote": "The above costs"
+   },
+   "role": "expenses",
+   "at": {
+    "start": 21269,
+    "end": 21272,
+    "quote": "50%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "0.5",
+   "base": {
+    "start": 21728,
+    "end": 21753,
+    "quote": "commissions due      SC&W"
+   },
+   "role": "discount",
+   "at": {
+    "start": 21757,
+    "end": 21761,
+    "quote": "0.5%"
+   },
+   "note": "A reduction in the commission",
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "10000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 21830,
+    "end": 21843,
+    "quote": "$10.0 million"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "value": "50",
+   "base": {
+    "start": 22254,
+    "end": 22274,
+    "quote": "Nevada rent expenses"
+   },
+   "role": "share",
+   "at": {
+    "start": 22295,
+    "end": 22300,
+    "quote": "50/50"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "value": "12",
+   "role": "commission",
+   "at": {
+    "start": 22599,
+    "end": 22602,
+    "quote": "12%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "role": "share",
+   "at": {
+    "start": 23092,
+    "end": 23101,
+    "quote": "one-third"
+   },
+   "note": "A fraction, so no value",
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "role": "share",
+   "at": {
+    "start": 23121,
+    "end": 23130,
+    "quote": "one-third"
+   },
+   "note": "A fraction, so no value",
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "role": "share",
+   "at": {
+    "start": 23156,
+    "end": 23165,
+    "quote": "one-third"
+   },
+   "note": "A fraction, so no value",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 525,
+    "end": 550,
+    "quote": "is          authorized to"
+   },
+   "action": {
+    "start": 571,
+    "end": 976,
+    "quote": "Solicit within the State of Nevada, receive and transmit                   immediately and directly to MICOA, proposals for health care                   liability insurance contracts for which a commission is                   specified in the schedule of commissions provided by Exhibit                   A, attached and as amended or supplemented by such attachments                   from time to time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 525,
+    "end": 550,
+    "quote": "is          authorized to"
+   },
+   "action": {
+    "start": 997,
+    "end": 1131,
+    "quote": "Produce and deliver certificates of insurance and written                   binders in accordance with MICOA underwriting requirements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1162,
+    "end": 1182,
+    "quote": "is not authorized to"
+   },
+   "action": {
+    "start": 1183,
+    "end": 1255,
+    "quote": "accept or bind any risk or to                   otherwise obligate MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 525,
+    "end": 550,
+    "quote": "is          authorized to"
+   },
+   "action": {
+    "start": 1332,
+    "end": 1437,
+    "quote": "Provide all usual and customary services of an Agency on all                   policies placed with MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": {
+    "start": 1498,
+    "end": 1525,
+    "quote": "will not be responsible for"
+   },
+   "action": {
+    "start": 1526,
+    "end": 1834,
+    "quote": "Agency expenses                            including but not limited to rent, transportation,                            employee hire or solicitor's fees, postage,                            telegrams, telephone, advertising, licensing fees or                            any other Agency expenses whatsoever"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1875,
+    "end": 1883,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 1884,
+    "end": 2042,
+    "quote": "undertake or initiate advertising                            of any nature in connection with business or policies                            related to MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": {
+    "start": 2105,
+    "end": 2185,
+    "quote": "report all claims and losses of which the Agency                   has knowledge"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Printed under 'is authorized to', but worded as a duty",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": {
+    "start": 2190,
+    "end": 2211,
+    "quote": "properly notify MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Printed under 'is authorized to', but worded as a duty",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2336,
+    "end": 2354,
+    "quote": "shall refrain from"
+   },
+   "action": {
+    "start": 2355,
+    "end": 2488,
+    "quote": "admitting or denying                   liability on the part of the company in connection with any                   claim or lawsuit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2733,
+    "end": 2746,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 2747,
+    "end": 2825,
+    "quote": "sell any competing                   professional liability products in Nevada"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 3029,
+    "end": 3032,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3033,
+    "end": 3104,
+    "quote": "search appropriate markets for placement of that                   risk"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3110,
+    "end": 3113,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3114,
+    "end": 3160,
+    "quote": "place that risk with another insurance company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3238,
+    "end": 3275,
+    "quote": "will                   be expected to"
+   },
+   "action": {
+    "start": 3276,
+    "end": 3356,
+    "quote": "participate in MICOA's Nevada Market Managers                   Group activities"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Done by the Agency's representatives",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3238,
+    "end": 3275,
+    "quote": "will                   be expected to"
+   },
+   "action": {
+    "start": 3364,
+    "end": 3393,
+    "quote": "attend all scheduled meetings"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Done by the Agency's representatives",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3420,
+    "end": 3424,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3425,
+    "end": 3583,
+    "quote": "share on a project basis development costs of all                   promotional materials and some advertising costs related to                   Nevada sales"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 3730,
+    "end": 3733,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3734,
+    "end": 3769,
+    "quote": "solicit subagencies for appointment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4041,
+    "end": 4046,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4047,
+    "end": 4383,
+    "quote": "stipulate that MICOA may terminate the subagency                   at any time without cause upon at least 90 days notice and                   that the subagency shall comply with all MICOA requirements                   and duties owed MICOA by Agency concerning solicitation,                   communications, and service to insureds"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 4068,
+    "end": 4071,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4072,
+    "end": 4139,
+    "quote": "terminate the subagency                   at any time without cause"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A term each subagency appointment must contain; the subagency is not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 4397,
+    "end": 4440,
+    "quote": "shall                   also be required to"
+   },
+   "action": {
+    "start": 4441,
+    "end": 4513,
+    "quote": "submit all proposals immediately and                   directly to MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Subagencies are not parties; taken as something the Agency must require of them",
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": {
+    "start": 4826,
+    "end": 4831,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4832,
+    "end": 4979,
+    "quote": "be                   subject to provisions outlined in MICOA's written requirements                   and forms as they may be implemented by MICOA"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Who processes is not named; taken as the Agency",
+   "found_by": "b"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5065,
+    "end": 5070,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5071,
+    "end": 5092,
+    "quote": "be paid to the Agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a4",
+    "a5"
+   ],
+   "note": "Subject to MICOA's deduction of return commissions. Commission rates from Exhibit A",
+   "conditions": [
+    "x37"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5449,
+    "end": 5458,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5459,
+    "end": 5723,
+    "quote": "use its records of                   business placed by the Agency with MICOA to solicit individual                   policyholders for the sale of other lines of\n\n                                      -2-\n\n                  insurance or other products or services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x35"
+   ],
+   "note": "Also covers MICOA's affiliates",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 5793,
+    "end": 5798,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5799,
+    "end": 5864,
+    "quote": "be paid the applicable                   commission on such sales"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 6000,
+    "end": 6005,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6050,
+    "end": 6204,
+    "quote": "provide the Agency with a list of existing                   MICOA-billed policies placed by the Agency including their                   expiration dates"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6243,
+    "end": 6248,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6249,
+    "end": 6349,
+    "quote": "appear on all policies, premium                   notices, and cancellation notices to policyholders"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6416,
+    "end": 6421,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6422,
+    "end": 6474,
+    "quote": "be provided by                   MICOA to the Agency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 6604,
+    "end": 6608,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6609,
+    "end": 6628,
+    "quote": "be honored by MICOA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6823,
+    "end": 6832,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6833,
+    "end": 7030,
+    "quote": "purchase from Agency, and Agency agrees to                   sell to MICOA Agency's ownership interest in the expirations                   for the MICOA insurance issued pursuant to this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 6866,
+    "end": 6875,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6894,
+    "end": 7030,
+    "quote": "sell to MICOA Agency's ownership interest in the expirations                   for the MICOA insurance issued pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7475,
+    "end": 7483,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7484,
+    "end": 7712,
+    "quote": "directly or indirectly                   sell any professional liability insurance to any individuals                   or entities who were MICOA insureds in Nevada at the time of                   termination of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n84",
+   "type": "exemption",
+   "trigger": {
+    "start": 8005,
+    "end": 8013,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8014,
+    "end": 8083,
+    "quote": "include the                   purchase of those subagency expirations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n85",
+   "type": "exemption",
+   "trigger": {
+    "start": 8141,
+    "end": 8149,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8150,
+    "end": 8240,
+    "quote": "include the commissions paid for                   such business produced by the subagency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 8388,
+    "end": 8392,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8393,
+    "end": 8567,
+    "quote": "maintain valid errors and omissions insurance, with          minimum limits of $1,000,000 per incident, and a fidelity and          electronic crime policy through an insurer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 8583,
+    "end": 8588,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8589,
+    "end": 8722,
+    "quote": "contain          terms and limits of coverage acceptable to MICOA covering the Agency's          solicitors and each of its employees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8735,
+    "end": 8740,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8741,
+    "end": 8785,
+    "quote": "provide MICOA a          copy of each policy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Made a precondition to the Agency's rights, including commissions",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": {
+    "start": 9326,
+    "end": 9499,
+    "quote": "gives detailed written                            notice to the other of alleged gross and willful                            misconduct, fraud or material misrepresentation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The agreement ends immediately on the notice",
+   "deadlines": [
+    "l23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": {
+    "start": 9685,
+    "end": 9784,
+    "quote": "giving at least one hundred twenty (120) days                   advance written notice to the other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x38",
+    "x17"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 9996,
+    "end": 9999,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10000,
+    "end": 10148,
+    "quote": "by written notice to the Agency                   immediately terminate, suspend or modify any of the provisions                   of this agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The failed duty to account and pay is not set out as a duty anywhere, so no consequence is recorded",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10162,
+    "end": 10171,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 10172,
+    "end": 10292,
+    "quote": "be taken by MICOA                   over minor differences between the records of the Agency and                   MICOA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 10497,
+    "end": 10502,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10503,
+    "end": 10563,
+    "quote": "be returned to MICOA or its                   representative"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10771,
+    "end": 10776,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10777,
+    "end": 10863,
+    "quote": "indemnify and hold Agency harmless against any                   MICOA act or omission"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10995,
+    "end": 11000,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11001,
+    "end": 11095,
+    "quote": "indemnify and hold Agency harmless against any                   act or omission of the Agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "Printed 'hold Agency harmless'; plainly meant to be MICOA",
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 11236,
+    "end": 11241,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11242,
+    "end": 11269,
+    "quote": "properly notify one another"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 11397,
+    "end": 11417,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11418,
+    "end": 11466,
+    "quote": "participate in                   any such action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 11397,
+    "end": 11417,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 11470,
+    "end": 11572,
+    "quote": "in consultation with Agency and its carrier                   to assume the defense of any such action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "exemption",
+   "trigger": {
+    "start": 11644,
+    "end": 11666,
+    "quote": "shall not be liable to"
+   },
+   "action": {
+    "start": 11667,
+    "end": 11790,
+    "quote": "the                   Agency for any legal or other expenses subsequently incurred                   on the Agency's behalf"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11892,
+    "end": 11897,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11953,
+    "end": 11985,
+    "quote": "voluntarily assume any liability"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11892,
+    "end": 11897,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11987,
+    "end": 12003,
+    "quote": "make any payment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11892,
+    "end": 11897,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12007,
+    "end": 12042,
+    "quote": "incur                   any expense"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ],
+   "note": "'Neither' is printed away from 'shall'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12860,
+    "end": 12868,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 12869,
+    "end": 13087,
+    "quote": "consider, subject                   to successful negotiation of appropriate agreements separate                   from this agreement, expansion of Agencies' sales territories                   for MICOA beyond Nevada"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x39"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": {
+    "start": 15390,
+    "end": 15393,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15394,
+    "end": 15530,
+    "quote": "assign this Agreement to its parent,                   affiliate, or subsidiary corporations who are licensed                   insurers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15569,
+    "end": 15576,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 15577,
+    "end": 15616,
+    "quote": "assign                   this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 15842,
+    "end": 15850,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 15851,
+    "end": 15903,
+    "quote": "submit such                   dispute to arbitration"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 15950,
+    "end": 15955,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15956,
+    "end": 15976,
+    "quote": "be three arbitrators"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The size of the panel",
+   "found_by": "a"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 15982,
+    "end": 15987,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15988,
+    "end": 16040,
+    "quote": "be                            selected by the Agency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 16046,
+    "end": 16051,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16052,
+    "end": 16099,
+    "quote": "be selected by                            MICOA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 16113,
+    "end": 16118,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16119,
+    "end": 16182,
+    "quote": "be selected by those two                            arbitrators"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the two arbitrators, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 16413,
+    "end": 16418,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16419,
+    "end": 16490,
+    "quote": "be requested to appoint the third                            arbitrator"
+   },
+   "conditions": [
+    "x30"
+   ],
+   "note": "Who makes the request is not said",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 16695,
+    "end": 16715,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 16743,
+    "end": 16776,
+    "quote": "punitive and/or exemplary damages"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Protects whichever party would have to pay; 'neither' is printed away",
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 16865,
+    "end": 16870,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16871,
+    "end": 17051,
+    "quote": "be conducted in accordance with                            the procedures of the above referenced regional                            office of the American Arbitration Association"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 17101,
+    "end": 17106,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17107,
+    "end": 17166,
+    "quote": "pay the cost of their                            arbitrator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 17101,
+    "end": 17106,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17171,
+    "end": 17250,
+    "quote": "share equally in the expense of the                            third arbitrator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 17294,
+    "end": 17297,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17363,
+    "end": 17405,
+    "quote": "enter judgment upon the arbitrators' award"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 17455,
+    "end": 17459,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17460,
+    "end": 17953,
+    "quote": "at times assure that any of                   its computers, data processing systems, software components,                   and network arrangements use for MICOA business completely and                   accurately, present, produce, store and calculate all dates                   after December 31, 1999; and that they will not produce                   abnormally ending or incorrect results involving such dates as                   used in any forward or regression data based functions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'at times' is probably 'at all times'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 17988,
+    "end": 17992,
+    "quote": "must"
+   },
+   "action": {
+    "start": 17993,
+    "end": 18223,
+    "quote": "yield date-related functionalities and date                   fields which accurately indicate the century and millennium                   and correctly perform all calculations involving a four digit                   year field"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 19339,
+    "end": 19343,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19344,
+    "end": 19411,
+    "quote": "receive a 1% commission rate for all lines of business stated above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Owed to appointed agents who are not parties",
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 21114,
+    "end": 21120,
+    "quote": "are to"
+   },
+   "action": {
+    "start": 21121,
+    "end": 21183,
+    "quote": "be designated and itemized in the preapproved           budget"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "note": "Budget is developed by both; SC&W claims the costs",
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 21114,
+    "end": 21120,
+    "quote": "are to"
+   },
+   "action": {
+    "start": 21188,
+    "end": 21207,
+    "quote": "reimbursed by MICOA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "amounts": [
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ],
+   "conditions": [
+    "x32"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 21470,
+    "end": 21500,
+    "quote": "are the sole responsibility of"
+   },
+   "action": {
+    "start": 21376,
+    "end": 21469,
+    "quote": "All other costs attributable to the normal operation of the Nevada      insurance agency site"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 21581,
+    "end": 21585,
+    "quote": "will"
+   },
+   "action": {
+    "start": 21591,
+    "end": 21607,
+    "quote": "be borne by SC&W"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 21671,
+    "end": 21676,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21677,
+    "end": 21686,
+    "quote": "be repaid"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ],
+   "note": "Repaid through lower commissions or by offset",
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": {
+    "start": 22087,
+    "end": 22103,
+    "quote": "in no event will"
+   },
+   "action": {
+    "start": 22104,
+    "end": 22170,
+    "quote": "repayment be collected      for a period of greater than ten years"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 22220,
+    "end": 22225,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22226,
+    "end": 22246,
+    "quote": "be forgiven by MICOA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 22275,
+    "end": 22279,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22280,
+    "end": 22334,
+    "quote": "be shared on a 50/50 basis between MICOA and      SC&W"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 22603,
+    "end": 22607,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22608,
+    "end": 22675,
+    "quote": "be paid for both new and      renewal physicians liability business"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 22776,
+    "end": 22782,
+    "quote": "should"
+   },
+   "action": {
+    "start": 22783,
+    "end": 22800,
+    "quote": "be      finalized"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": {
+    "start": 22832,
+    "end": 22835,
+    "quote": "may"
+   },
+   "action": {
+    "start": 22836,
+    "end": 22912,
+    "quote": "pay future payments advanced pursuant to this letter on a monthly      basis"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 23009,
+    "end": 23013,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23014,
+    "end": 23025,
+    "quote": "be arranged"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "note": "'In which case' means where monthly payment is impractical. Who arranges is not named; taken as the payer",
+   "found_by": "a"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 23062,
+    "end": 23066,
+    "quote": "will"
+   },
+   "action": {
+    "start": 23072,
+    "end": 23090,
+    "quote": "be paid as follows"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l18",
+    "l19",
+    "l20"
+   ],
+   "amounts": [
+    "a16",
+    "a17",
+    "a18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": {
+    "start": 23241,
+    "end": 23246,
+    "quote": "to be"
+   },
+   "action": {
+    "start": 23247,
+    "end": 23251,
+    "quote": "paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "note": "All other amounts owed under the memorandum",
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": {
+    "start": 23329,
+    "end": 23341,
+    "quote": "will include"
+   },
+   "action": {
+    "start": 23342,
+    "end": 23429,
+    "quote": "assisting MICOA with market assessment, distribution, and sales integration into Nevada"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "trigger": {
+    "start": 23436,
+    "end": 23449,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 23450,
+    "end": 23524,
+    "quote": "serve in a strategic marketing capacity for another insurer\n\n\n\n\n\nin Nevada"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": {
+    "start": 852,
+    "end": 879,
+    "quote": "Exhibit                   A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": {
+    "start": 2676,
+    "end": 2695,
+    "quote": "Commission Schedule"
+   },
+   "note": "Taken to be the schedule in Exhibit A",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_Exhibit_A"
+   ],
+   "at": {
+    "start": 4581,
+    "end": 4590,
+    "quote": "Exhibit A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c_D"
+   ],
+   "at": {
+    "start": 5361,
+    "end": 5370,
+    "quote": "Section D"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_D_1"
+   ],
+   "at": {
+    "start": 7984,
+    "end": 7998,
+    "quote": "subparagraph 1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

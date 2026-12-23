@@ -1,0 +1,2374 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "2|1 This"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "7|1.1",
+   "parent": "c1",
+   "heading": "Start Date of Tenancy"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "8|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "cMETHOD OF PAYMENT",
+   "label": "METHOD OF PAYMENT",
+   "at": "16|METHOD OF PAYMENT",
+   "parent": "c1"
+  },
+  {
+   "id": "cRATES",
+   "label": "RATES",
+   "at": "23|RATES",
+   "parent": "c1"
+  },
+  {
+   "id": "cDEPOSIT",
+   "label": "DEPOSIT",
+   "at": "27|DEPOSIT",
+   "parent": "c1"
+  },
+  {
+   "id": "cDETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY",
+   "label": "DETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY",
+   "at": "29|DETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY",
+   "parent": "c1"
+  },
+  {
+   "id": "cINVENTORY",
+   "label": "INVENTORY",
+   "at": "33|INVENTORY",
+   "parent": "c1"
+  },
+  {
+   "id": "cADDITIONAL INFORMATION",
+   "label": "ADDITIONAL INFORMATION",
+   "at": "36|ADDITIONAL INFORMATION",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "38|2 Tenancy",
+   "heading": "Tenancy Agreement"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "40|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "48|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "55|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "62|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "65|3 This"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "66|3.1 ",
+   "parent": "c3",
+   "heading": "Period of tenancy"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "69|3.2 ",
+   "parent": "c3",
+   "heading": "Length of tenancy"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "71|3.3 ",
+   "parent": "c3",
+   "heading": "Landlords Notice Relating to the Granting of a Private Tenancy"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "74|3.4 ",
+   "parent": "c3",
+   "heading": "Receipts for cash payments"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "82|3.5 ",
+   "parent": "c3",
+   "heading": "Rent increases"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "89|3.6 ",
+   "parent": "c3",
+   "heading": "Bills"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": "93|3.7 ",
+   "parent": "c3",
+   "heading": "Tenancy Deposit"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": "100|3.8 ",
+   "parent": "c3",
+   "heading": "Joint and several liability"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": "102|3.9 ",
+   "parent": "c3",
+   "heading": "Declarations by tenant(s)"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": "106|3.10 ",
+   "parent": "c3",
+   "heading": "Service of notices"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "at": "108|3.11 ",
+   "parent": "c3",
+   "heading": "Permissions"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "at": "110|3.12 ",
+   "parent": "c3",
+   "heading": "Landlord Registration"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "112|4 USE",
+   "heading": "USE OF THE ACCOMMODATION"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "113|4.1",
+   "parent": "c4",
+   "heading": "Private Residence"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "115|4.2",
+   "parent": "c4",
+   "heading": "Assignment"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "117|4.3",
+   "parent": "c4",
+   "heading": "Take reasonable care"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "119|4.4",
+   "parent": "c4",
+   "heading": "Security"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "121|4.5",
+   "parent": "c4",
+   "heading": "No illegal or immoral use"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "123|4.6",
+   "parent": "c4",
+   "heading": "Pets"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "125|4.7",
+   "parent": "c4",
+   "heading": "Common parts tidy"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "127|4.8",
+   "parent": "c4",
+   "heading": "Refuse"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "129|5 RESPECT",
+   "heading": "RESPECT FOR OTHERS"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "130|5.1",
+   "parent": "c5",
+   "heading": "Anti-social behaviour"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "133|5.2",
+   "parent": "c5",
+   "heading": "Quiet enjoyment of the property"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "135|6 REPAIRS",
+   "heading": "REPAIRS AND MAINTENANCE"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "136|6.1",
+   "parent": "c6",
+   "heading": "Landlord’s Responsibilities and Rights"
+  },
+  {
+   "id": "c6.1.1",
+   "label": "6.1.1",
+   "at": "137|6.1.1",
+   "parent": "c6.1",
+   "heading": "At the start of the tenancy"
+  },
+  {
+   "id": "c6.1.2",
+   "label": "6.1.2",
+   "at": "139|6.1.2",
+   "parent": "c6.1",
+   "heading": "Fire Safety"
+  },
+  {
+   "id": "c6.1.3",
+   "label": "6.1.3",
+   "at": "141|6.1.3",
+   "parent": "c6.1",
+   "heading": "Safety checks"
+  },
+  {
+   "id": "c6.1.4",
+   "label": "6.1.4",
+   "at": "143|6.1.4",
+   "parent": "c6.1",
+   "heading": "Fitness for human habitation"
+  },
+  {
+   "id": "c6.1.5",
+   "label": "6.1.5",
+   "at": "145|6.1.5",
+   "parent": "c6.1",
+   "heading": "Repairs"
+  },
+  {
+   "id": "c6.1.6",
+   "label": "6.1.6",
+   "at": "147|6.1.6",
+   "parent": "c6.1",
+   "heading": "Specific repair obligations"
+  },
+  {
+   "id": "c6.1.7",
+   "label": "6.1.7",
+   "at": "158|6.1.7",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1.8",
+   "label": "6.1.8",
+   "at": "167|6.1.8",
+   "parent": "c6.1",
+   "heading": "Right of entry"
+  },
+  {
+   "id": "c6.1.9",
+   "label": "6.1.9",
+   "at": "170|6.1.9",
+   "parent": "c6.1",
+   "heading": "Common parts"
+  },
+  {
+   "id": "c6.1.7i",
+   "label": "6.1.7(i)",
+   "at": "161|(i) which",
+   "parent": "c6.1.7"
+  },
+  {
+   "id": "c6.1.7ii",
+   "label": "6.1.7(ii)",
+   "at": "162|(ii) which",
+   "parent": "c6.1.7"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "173|6.2",
+   "parent": "c6",
+   "heading": "Tenant’s Responsibilities and Rights"
+  },
+  {
+   "id": "c6.2.1",
+   "label": "6.2.1",
+   "at": "174|6.2.1",
+   "parent": "c6.2",
+   "heading": "Duty to report"
+  },
+  {
+   "id": "c6.2.2",
+   "label": "6.2.2",
+   "at": "176|6.2.2",
+   "parent": "c6.2",
+   "heading": "Reasonable care and maintenance"
+  },
+  {
+   "id": "c6.2.3",
+   "label": "6.2.3",
+   "at": "178|6.2.3",
+   "parent": "c6.2",
+   "heading": "Repairs through tenant fault"
+  },
+  {
+   "id": "c6.2.4",
+   "label": "6.2.4",
+   "at": "181|6.2.4",
+   "parent": "c6.2",
+   "heading": "Alterations"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "190|6.3",
+   "parent": "c6",
+   "heading": "Security of tenure"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "192|6.4",
+   "parent": "c6",
+   "heading": "Illegal eviction and harassment"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "at": "195|6.5",
+   "parent": "c6",
+   "heading": "Legal process for evictions"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "197|7 ENDING",
+   "heading": "ENDING THE TENANCY"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "214|8 Further",
+   "heading": "Further Advice"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Landlord",
+   "kind": "other",
+   "role": "Landlord",
+   "aliases": [
+    "landlord",
+    "landlords",
+    "Landlords",
+    "LANDLORD"
+   ],
+   "not_in": [
+    "Landlord Registration Number",
+    "Landlord Registration Scheme",
+    "Landlord Registration",
+    "Landlords Notice Relating",
+    "landlord’s solicitor’s address"
+   ],
+   "at": "3|Landlord"
+  },
+  {
+   "id": "p2",
+   "name": "Tenant",
+   "kind": "class",
+   "role": "Tenant",
+   "aliases": [
+    "tenant",
+    "tenants",
+    "Tenants",
+    "tenant(s)",
+    "TENANT(S)"
+   ],
+   "at": "4|Tenant",
+   "note": "one or more tenants"
+  },
+  {
+   "id": "p3",
+   "name": "Agent",
+   "kind": "company",
+   "role": "Agent",
+   "aliases": [
+    "agent",
+    "Letting agent"
+   ],
+   "at": "5|Agent"
+  },
+  {
+   "id": "p4",
+   "name": "Guarantor",
+   "kind": "person",
+   "role": "Guarantor",
+   "aliases": [
+    "GUARANTOR"
+   ],
+   "at": "6|Guarantor"
+  },
+  {
+   "id": "p5",
+   "name": "Tenancy Deposit Scheme Administrator",
+   "kind": "company",
+   "aliases": [
+    "scheme administrator"
+   ],
+   "at": "97|Tenancy Deposit Scheme Administrator"
+  },
+  {
+   "id": "p6",
+   "name": "Rent Officer",
+   "kind": "public_body",
+   "aliases": [
+    "Rent Officer for Northern Ireland"
+   ],
+   "at": "83|Rent Officer"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|House in Multiple Occupation (HMO)",
+   "meaning": "12|a privately rented house >> 2 different families"
+  },
+  {
+   "id": "d2",
+   "term": "12|HMO",
+   "meaning": "12|House in Multiple Occupation"
+  },
+  {
+   "id": "d3",
+   "term": "39|tenancy",
+   "meaning": "39|This Tenancy Agreement"
+  },
+  {
+   "id": "d4",
+   "term": "68|fixed term tenancy",
+   "meaning": "68|your tenancy has an end date",
+   "note": "meaning given by an 'if' sentence"
+  },
+  {
+   "id": "d5",
+   "term": "72|notice of variation",
+   "meaning": "72|Landlords Notice Relating to the Variation of a Private >> Tenancy"
+  },
+  {
+   "id": "d6",
+   "term": "132|Anti-social",
+   "meaning": "132|causing, or likely to cause >> damage to anyone’s property"
+  },
+  {
+   "id": "d7",
+   "term": "132|Harassment",
+   "meaning": "132|causing the person alarm or distress",
+   "note": "'includes'; nothing else defines it"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "62|if the tenant misses any payments"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "68|unless there is a breach of any of the tenancy terms"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "73|if there are any changes to the information contained in the original information notice"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "87|unless the tenant agrees"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "91|without the prior written permission of the landlord"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "98|subject to any non-payment of rent or costs for damage caused to the property"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "99|If there is no dispute over the amount of the deposit to be repaid to the tenant(s)"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "99|If the tenant(s) or landlord has a dispute over the amount of the deposit being returned"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "101|If more than one tenant signs the agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "116#1|without the prior written permission of the landlord"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "116#2|without the prior written permission of the landlord"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "120|if the accommodation is to be left unoccupied for more than 30 days"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "124|without the prior written consent of the landlord"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "126|to the extent that it is within their control to do so"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "146|when carrying out such repairs"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "163|in the case of destruction or damage by fire, flood or other inevitable accident"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "169|if he has reason to believe that there is an urgent repair or emergency",
+   "note": "any of these"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "169|if the landlord has reason to believe the property has been abandoned",
+   "note": "any of these"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "180|where the obstruction has been caused by misuse"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "182|without the prior written permission of the landlord"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "191|without the correct notice to quit >> if the notice to quit has expired"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "200|after the term of the tenancy has expired and the tenancy has continued on a month to month basis"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "201|in the case of material breach to the agreement by either party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": "22|one month’s"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2023-04-01",
+   "role": "effective",
+   "at": "28|1 April 2023"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": "28|1 month’s"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "effective",
+   "at": "67|…. day of ………… 20…..."
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "unit": "month",
+   "role": "term",
+   "at": "67|…………………… months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "term",
+   "at": "70|six months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": "72|28 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": "73|28 days"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2023-04-01",
+   "role": "effective",
+   "at": "94|1 April 2023"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": "94|one month’s"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2013-04-01",
+   "role": "effective",
+   "at": "95|1 April 2013"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": "95|28 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "35",
+   "unit": "day",
+   "role": "deadline",
+   "at": "96|35 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "99|5 days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "120|30 days"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2007-04-01",
+   "role": "other",
+   "at": "144|1 April 2007"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "1945-01-01",
+   "role": "other",
+   "at": "144|1 January 1945"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "206|12 months"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "notice",
+   "at": "207|4 weeks"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "208|12 months"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": "208|10 years"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "8",
+   "unit": "week",
+   "role": "notice",
+   "at": "209|8 weeks"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": "210|10 years"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "12",
+   "unit": "week",
+   "role": "notice",
+   "at": "211|12 weeks"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "role": "signature",
+   "at": "223|Date"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "role": "signature",
+   "at": "226|Date"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "role": "signature",
+   "at": "231|Date"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "role": "signature",
+   "at": "234|Date"
+  },
+  {
+   "id": "t29",
+   "kind": "date",
+   "role": "signature",
+   "at": "237|Date"
+  },
+  {
+   "id": "t30",
+   "kind": "date",
+   "role": "signature",
+   "at": "241|Date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": "13|on the >> of the _____________"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": "22|one month’s prior written notice"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "62|demand",
+   "at": "62|immediately on demand of the same"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "72|a private tenancy starting",
+   "at": "72|within 28 days of a private tenancy starting"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "73|any changes made",
+   "at": "73|within 28 days of any changes made"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": "81|the payment is made",
+   "at": "81|when the payment is made or as soon as reasonably possible afterwards"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "90|during the period of the tenancy"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "95|the start of the tenancy",
+   "at": "95|within 28 days of the start of the tenancy"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "96|the start of the tenancy",
+   "at": "96|within 35 days from the start of the tenancy"
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "anchor": "98|end of the tenancy",
+   "at": "98|At the end of the tenancy"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "99|the date repayment of the deposit is requested",
+   "at": "99|within 5 days from the date repayment of the deposit is requested"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "anchor": "111|letting of a new tenancy",
+   "at": "111|prior to the letting of a new tenancy"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "at": "120|in advance"
+  },
+  {
+   "id": "l14",
+   "relation": "on",
+   "anchor": "138|beginning of the tenancy",
+   "at": "138|at the beginning of the tenancy"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": "146|During the course of the tenancy"
+  },
+  {
+   "id": "l16",
+   "relation": "until",
+   "anchor": "165|the landlord has been given written and specific notice",
+   "at": "165|until a reasonable period has elapsed >> the need for such work"
+  },
+  {
+   "id": "l17",
+   "relation": "after",
+   "anchor": "168|providing reasonable prior written notice",
+   "at": "168|after providing reasonable prior written notice to the tenant(s)"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "175|as soon as reasonably practicable"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": "175|immediately"
+  },
+  {
+   "id": "l20",
+   "relation": "until",
+   "at": "196|until the landlord has followed the correct legal process >> from the court"
+  },
+  {
+   "id": "l21",
+   "relation": "at_least_before",
+   "times": [
+    "t19"
+   ],
+   "at": "207|No less than 4 weeks written notice"
+  },
+  {
+   "id": "l22",
+   "relation": "at_least_before",
+   "times": [
+    "t22"
+   ],
+   "at": "209|No less than 8 weeks written notice"
+  },
+  {
+   "id": "l23",
+   "relation": "at_least_before",
+   "times": [
+    "t24"
+   ],
+   "at": "211|No less than 12 weeks written notice"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "GBP",
+   "role": "rent",
+   "at": "13|£_______________"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "GBP",
+   "role": "rates",
+   "at": "25|£_________"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "GBP",
+   "role": "deposit",
+   "at": "26|£_____________________________"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "role": "deposit cap",
+   "at": "28|1 month’s rent"
+  },
+  {
+   "id": "a5",
+   "kind": "cap",
+   "role": "rent increase cap",
+   "at": "87|the amount agreed in the tenancy agreement"
+  },
+  {
+   "id": "a6",
+   "kind": "cap",
+   "role": "deposit cap",
+   "at": "94|one month’s rent"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "rent refund",
+   "at": "172|any rent payable in respect of any period during which the property may have been rendered uninhabitable"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "13|payable",
+   "action": "13|in advance on the >> of the _____________",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "rent payment; nobody named"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "15|should",
+   "action": "15|offer tenants a choice of payment method and not insist only on cash payments",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "22|can",
+   "action": "22|change the method of payment by giving the other party one month’s prior written notice",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "28|can no longer",
+   "action": "28|ask for a tenancy deposit of more than 1 month’s rent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "62|agrees to",
+   "action": "62|pay, immediately on demand of the same, the rent",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "action": "67|brought the tenancy to an end at, or before, the end of the period",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "68|cannot",
+   "action": "68|end before the end date",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "72#1|must",
+   "action": "72|provide a tenant(s) with a free tenancy information notice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "72#2|must",
+   "action": "72|provide the tenant(s) with a notice of variation >> Tenancy)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "75|should",
+   "action": "75|detail >> no amount of arrears remains outstanding",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "81|should",
+   "action": "81|provide the receipt",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "83|can only",
+   "action": "83|be increased by the Rent Officer",
+   "bearers": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "87|cannot",
+   "action": "87|increase the rent by more than the amount agreed in the tenancy agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "90|is/are responsible for",
+   "action": "90|the payment of all charges >> in respect of the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "91|will",
+   "action": "91|take all reasonable steps to transfer such utilities into his/her own name",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "91|must not",
+   "action": "91|seek, or allow, disconnection of any utility",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "91|must not",
+   "action": "91|alter the identity of the supplier",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "92|will be liable for",
+   "action": "92|the cost of reconnection of any of these services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "94|cannot",
+   "action": "94|ask for a tenancy deposit of more than one month’s rent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "95|must",
+   "action": "95|be protected within 28 days >> Tenancy Deposit Scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "96|must",
+   "action": "96|provide the tenant(s) with information relating to the protection of the deposit",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "98|will",
+   "action": "98|be returned to the tenant(s) either by the scheme administrator or the landlord",
+   "bearers": [
+    "p1",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "which of them returns it depends on the scheme type"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "99|must",
+   "action": "99|be paid to the tenant(s)",
+   "bearers": [
+    "p1",
+    "p5"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "payer is whoever holds the deposit"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "99|can",
+   "action": "99|use the dispute resolution mechanism >> by the scheme administrator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "101|will be liable",
+   "action": "101|together and individually for all obligations of the tenancy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "107|may",
+   "action": "107|be served on or sent to the landlord at the address in part 2 above",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "107|shall be entitled to",
+   "action": "107|send, serve or deliver any notice or document >> address of the accommodation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "109|will not",
+   "action": "109|be unreasonably withheld or delayed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "111|must",
+   "action": "111|register with the Landlord Registration Scheme",
+   "bearers": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "111|should",
+   "action": "111|provide their registration number to the tenant(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "114|must",
+   "action": "114|occupy the accommodation only as his/her private residence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "116|is/are not entitled to",
+   "action": "116|assign the tenancy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "116|is/are not entitled to",
+   "action": "116|sub-let any part of the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "116|is/are not entitled to",
+   "action": "116|take in lodgers or other paying guests",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "116|is/are not entitled to",
+   "action": "116|otherwise part with possession of any part of the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "116|must not",
+   "action": "116|operate any kind of business from the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "118|will",
+   "action": "118|take reasonable care not to cause >> property of neighbours",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "120#1|will",
+   "action": "120|take all reasonable steps to safeguard the accommodation against burglary",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "120#2|will",
+   "action": "120|inform the landlord",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "122|must not",
+   "action": "122|be used for illegal or immoral purposes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": "124|must not",
+   "action": "124|keep any pets",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "126|must",
+   "action": "126|keep the common parts clean and tidy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "128#1|must",
+   "action": "128|ensure that all household refuse >> in the bins provided",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "128#2|must",
+   "action": "128|The local council’s arrangements for refuse collection must be complied with",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": "128|must not",
+   "action": "128|be placed anywhere in the common parts",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "128|should",
+   "action": "128|be put out for collection only on the day designated for collection",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": "131|must not",
+   "action": "131|harass, or act in an anti-social manner >> or other status",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "134|must not",
+   "action": "134|interrupt or interfere with the tenant’s right to quiet enjoyment of the property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": "134|cannot",
+   "action": "134|make unannounced visits",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "134#2|must",
+   "action": "134|comply with the terms of this agreement >> with the tenant(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "138|ensures",
+   "action": "138|that at the beginning of the tenancy, the property is fit to be lived in",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "140|will be responsible for",
+   "action": "140|ensuring that all furniture and furnishings >> current safety standards/regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "140|will be responsible for",
+   "action": "140|provide the tenant(s) with a copy >> gas appliances and flues",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "142|will",
+   "action": "142|provide copies of required safety checks made in relation to gas appliances of flues",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "144|will require",
+   "action": "144|a certificate of fitness issued by a district council",
+   "bearers": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "146#1|will",
+   "action": "146|carry out repairs or other work necessary to make the accommodation fit to be lived in",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "146#2|will",
+   "action": "146|take care of the tenant’s property",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "148|will",
+   "action": "148|keep in repair and reasonable order >> adequately lit and safe to use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": "157|is not responsible for",
+   "action": "157|maintenance or repair of any gas appliances >> at the end of the tenancy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "exemption",
+   "trigger": "159|is not under any duty to",
+   "action": "159|repair or maintain anything which is a tenant responsibility >> or otherwise",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "exemption",
+   "trigger": "160|is not under any duty to",
+   "action": "160|repair or maintain anything: >> entitled to remove from the dwelling",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "exemption",
+   "trigger": "163|is not required to",
+   "action": "163|rebuild or re-instate the dwelling house",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "exemption",
+   "trigger": "165|is not under any duty to",
+   "action": "165|carry out any work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "168|has the right to",
+   "action": "168|enter the accommodation >> utilities serving it",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "169|may",
+   "action": "169|enter the property unannounced",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "171|will",
+   "action": "171|take reasonable steps to keep the common parts in repair and fit for use by the tenant(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "171|should",
+   "action": "171|be adequately lit and safe to use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "172|shall",
+   "action": "172|return to the tenant(s) any rent payable >> rendered uninhabitable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "175#1|must",
+   "action": "175|report any damage >> repairs or maintenance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "175#2|must",
+   "action": "175|report to the landlord any emergencies >> gas and electricity",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "177|is/are responsible for",
+   "action": "177|taking reasonable care of the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "177|must",
+   "action": "177|keep the accommodation in a reasonable state of cleanliness and decoration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "179|is/are responsible for",
+   "action": "179|repair (including replacement) of damage >> visitors of the tenant(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "180|must",
+   "action": "180|bear the cost of clearing blocked drains >> inside individual dwellings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "183|alter, improve or enlarge the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "184|add new fixtures or fittings to the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "185|install external satellite aerials or dishes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "186|erect any type of sign, flag or advertisement visible from outside the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "187|erect a shed, garage or other structure at the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "188|decorate the outside of the accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "prohibition",
+   "trigger": "182|is/are not entitled",
+   "action": "189|change any of the locks in the accommodation or add new locks",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "trigger": "191|cannot",
+   "action": "191|be evicted from the property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "prohibition",
+   "trigger": "196|cannot",
+   "action": "196|be evicted from the property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "right",
+   "trigger": "200|can",
+   "action": "200|give notice to terminate the tenancy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "right",
+   "trigger": "198|may",
+   "action": "201|written notice must be given to the other party to terminate the tenancy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": "203|must",
+   "action": "203|give their tenant(s) a minimum notice to quit period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l21",
+    "l22",
+    "l23"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": "212|must",
+   "action": "212|give their landlord a minimum notice to quit period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "the tenant's table of periods is missing"
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": "213#1|must",
+   "action": "213|follow the due process of law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": "213#2|must",
+   "action": "213|obtain a court order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6"
+   ],
+   "at": "29|para 3.6"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "37|page 14",
+   "note": "notes page not attached"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "67|Section 5",
+   "note": "printed number; ending the tenancy is in section 7"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "107|part 2"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n85",
+   "at": "201|in the case of material breach to the agreement by either party"
+  }
+ ],
+ "end": "220|SIGNED BY THE LANDLORD",
+ "notes": "Model tenancy form. Plain statements of law (3.2, receipt right, benefits, 6.4) and drafting advice about what the agreement should say (3.5, inventory, additional information) are not labelled as norms; nor is 'may be liable for legal costs'."
+}

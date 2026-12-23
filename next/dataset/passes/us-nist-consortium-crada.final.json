@@ -1,0 +1,1585 @@
+{
+ "notes": "A template with blanks and placeholders such as END DATE.",
+ "end": "53|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "heading": "Introduction",
+   "at": "1|Article 1. Introduction"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "heading": "Purpose and Authority",
+   "at": "3|Article 2. Purpose and Authority"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "heading": "Research Plan",
+   "at": "7|Article 3. Research Plan"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "heading": "Proprietary Information and Publication",
+   "at": "15|Article 4. Proprietary Information and Publication"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "heading": "Intellectual Property",
+   "at": "24|Article 5. Intellectual Property"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "heading": "Termination and Amendments",
+   "at": "33|Article 6. Termination and Amendments"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "heading": "Miscellaneous",
+   "at": "39|Article 7. Miscellaneous"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "2|1.1 This"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "4|2.1 The"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "6|2.2 The"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "8|3.1 The"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "9|3.2 Collaborator"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": "10|3.3 Each"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "NIST Contractors",
+   "parent": "c3",
+   "at": "12|3.4 NIST Contractors"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "16|4.1 “Proprietary"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "23|4.2 The"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "25|5.1 The"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": "30|5.2 Collaborator"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "heading": "Termination Notices",
+   "parent": "c6",
+   "at": "34|6.1 Termination"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "heading": "Amendments",
+   "parent": "c6",
+   "at": "36|6.2 Amendments"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": "40|7.1 This"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": "42|7.2 Collaborator"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "heading": "NO WARRANTY",
+   "parent": "c7",
+   "at": "43|7.3 NO"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "heading": "Advertising and Use of Name",
+   "parent": "c7",
+   "at": "44|7.4 Advertising"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "parent": "c7",
+   "at": "49|7.5 Collaborator"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "parent": "c7",
+   "at": "51|7.6 Neither"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "parent": "c7",
+   "at": "52|7.7 IN"
+  },
+  {
+   "id": "c4.1i",
+   "label": "4.1.i",
+   "parent": "c4.1",
+   "at": "17|i. was"
+  },
+  {
+   "id": "c4.1ii",
+   "label": "4.1.ii",
+   "parent": "c4.1",
+   "at": "18|ii. is or"
+  },
+  {
+   "id": "c4.1iii",
+   "label": "4.1.iii",
+   "parent": "c4.1",
+   "at": "19|iii. is received"
+  },
+  {
+   "id": "c4.1iv",
+   "label": "4.1.iv",
+   "parent": "c4.1",
+   "at": "20|iv. is disclosed"
+  },
+  {
+   "id": "c4.1v",
+   "label": "4.1.v",
+   "parent": "c4.1",
+   "at": "21|v. is independently"
+  },
+  {
+   "id": "c4.1vi",
+   "label": "4.1.vi",
+   "parent": "c4.1",
+   "at": "22|vi. is independently"
+  },
+  {
+   "id": "c7.4.1",
+   "label": "7.4.1",
+   "parent": "c7.4",
+   "at": "45|7.4.1 Collaborator"
+  },
+  {
+   "id": "c7.4.2",
+   "label": "7.4.2",
+   "parent": "c7.4",
+   "at": "47|7.4.2 Collaborator"
+  },
+  {
+   "id": "cA",
+   "label": "Appendix A",
+   "at": "60|Appendix A"
+  },
+  {
+   "id": "cP1",
+   "label": "Part I",
+   "heading": "Project Details",
+   "parent": "cA",
+   "at": "61|PART I"
+  },
+  {
+   "id": "cP2",
+   "label": "Part II",
+   "heading": "Collaborator Information",
+   "parent": "cA",
+   "at": "72|Part II"
+  },
+  {
+   "id": "cP3",
+   "label": "Part III",
+   "heading": "Statement of Work",
+   "parent": "cA",
+   "at": "86|Part III"
+  },
+  {
+   "id": "cP1.1",
+   "label": "Part I.1",
+   "heading": "Title",
+   "parent": "cP1",
+   "at": "62|1. Title"
+  },
+  {
+   "id": "cP1.2",
+   "label": "Part I.2",
+   "heading": "NIST’s Principal Investigator(s) (PI) and Consortium Manager(s)",
+   "parent": "cP1",
+   "at": "63|2. NIST’s"
+  },
+  {
+   "id": "cP1.3",
+   "label": "Part I.3",
+   "heading": "Duration of the Agreement",
+   "parent": "cP1",
+   "at": "64|3. Duration"
+  },
+  {
+   "id": "cP1.4",
+   "label": "Part I.4",
+   "heading": "NIST Personnel, Services, Facilities, Intellectual Property, and/or Equipment Contributions",
+   "parent": "cP1",
+   "at": "65|4. NIST"
+  },
+  {
+   "id": "cP1.5",
+   "label": "Part I.5",
+   "heading": "Other Participants",
+   "parent": "cP1",
+   "at": "70|5. Other"
+  },
+  {
+   "id": "cP2.1",
+   "label": "Part II.1",
+   "heading": "Collaborator Eligibility",
+   "parent": "cP2",
+   "at": "74|1. Collaborator"
+  },
+  {
+   "id": "cP2.2",
+   "label": "Part II.2",
+   "heading": "Participation in other Federally Funded Projects",
+   "parent": "cP2",
+   "at": "79|2. Participation"
+  },
+  {
+   "id": "cP2.3",
+   "label": "Part II.3",
+   "heading": "Collaborator’s DUNs",
+   "parent": "cP2",
+   "at": "82|3. Collaborator’s"
+  },
+  {
+   "id": "cP2.4",
+   "label": "Part II.4",
+   "heading": "Collaborator’s Principal Investigator(s)",
+   "parent": "cP2",
+   "at": "83|4. Collaborator’s"
+  },
+  {
+   "id": "cP2.5",
+   "label": "Part II.5",
+   "heading": "Collaborator Project Team, Services, Facilities, Intellectual Property, and Equipment",
+   "parent": "cP2",
+   "at": "84|5. Collaborator"
+  },
+  {
+   "id": "cP3a",
+   "label": "Consortium Objective",
+   "heading": "Consortium Objective",
+   "parent": "cP3",
+   "at": "87|Consortium Objective"
+  },
+  {
+   "id": "cP3b",
+   "label": "Project Plan",
+   "heading": "Project Plan",
+   "parent": "cP3",
+   "at": "88|Project Plan"
+  },
+  {
+   "id": "cP3c",
+   "label": "Outcome",
+   "heading": "Outcome",
+   "parent": "cP3",
+   "at": "95|Outcome"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Collaborator",
+   "kind": "company",
+   "role": "Collaborator",
+   "at": "2|Collaborator",
+   "note": "Name is blank. \"Collaborators\" in Part III means all the participants, so it is not an alias; duties placed on \"Collaborators\" are given to this party",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "National Institute of Standards and Technology",
+   "kind": "public_body",
+   "role": "NIST",
+   "aliases": [
+    "NIST"
+   ],
+   "not_in": [
+    "NIST Cybersecurity Practice Guide"
+   ],
+   "at": "2|National Institute of Standards and Technology",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Consortium Members",
+   "kind": "class",
+   "role": "Consortium Members",
+   "aliases": [
+    "Consortium Member"
+   ],
+   "at": "5|Consortium Members",
+   "standing": "other"
+  },
+  {
+   "id": "p4",
+   "name": "NIST Contractors",
+   "kind": "class",
+   "role": "NIST Contractors",
+   "aliases": [
+    "NIST Contractor",
+    "NIST Contractor(s)"
+   ],
+   "at": "12#2|NIST Contractors",
+   "standing": "other"
+  },
+  {
+   "id": "p5",
+   "name": "Consortium Manager",
+   "kind": "person",
+   "role": "Consortium Manager",
+   "aliases": [
+    "NIST’s Principal Investigator",
+    "NIST consortium manager",
+    "NIST PI"
+   ],
+   "at": "8|Consortium Manager",
+   "standing": "other"
+  },
+  {
+   "id": "p6",
+   "name": "National Cybersecurity Center of Excellence",
+   "kind": "public_body",
+   "role": "NCCoE",
+   "aliases": [
+    "NCCoE"
+   ],
+   "at": "4|National Cybersecurity Center of Excellence",
+   "note": "Part of NIST, but given duties by name in Part III",
+   "not_in": [
+    "NATIONAL CYBERSECURITY CENTER OF EXCELLENCE CONSORTIUM",
+    "NCCOE Title of Consortium"
+   ],
+   "standing": "other"
+  },
+  {
+   "id": "p7",
+   "name": "U.S. Government",
+   "kind": "public_body",
+   "at": "27#1|U.S. Government",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Agreement",
+   "meaning": "2|This Cooperative Research and Development Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2|Collaborator",
+   "meaning": "2|__________________________________________________________",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "2|NIST",
+   "meaning": "2|National Institute of Standards and Technology",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2|Party",
+   "meaning": "2|__________________________________________________________ >> (“NIST”)"
+  },
+  {
+   "id": "d5",
+   "term": "2#1|Parties",
+   "meaning": "2|__________________________________________________________ >> (“NIST”)"
+  },
+  {
+   "id": "d6",
+   "term": "2|Effective Date",
+   "meaning": "2|when signed by all Parties"
+  },
+  {
+   "id": "d7",
+   "term": "4|NCCoE",
+   "meaning": "4|National Cybersecurity Center of Excellence",
+   "party": "p6"
+  },
+  {
+   "id": "d8",
+   "term": "4#2|Consortium",
+   "meaning": "4|the National Cybersecurity >> Title of Consortium"
+  },
+  {
+   "id": "d9",
+   "term": "5#1|Purpose",
+   "meaning": "4|description of the consortium’s objective"
+  },
+  {
+   "id": "d10",
+   "term": "5#1|Consortium Members",
+   "meaning": "5|all participants",
+   "party": "p3"
+  },
+  {
+   "id": "d11",
+   "term": "8|SoW",
+   "meaning": "8|Statement of Work"
+  },
+  {
+   "id": "d12",
+   "term": "8|Consortium Manager",
+   "meaning": "8|NIST’s Principal Investigator",
+   "party": "p5"
+  },
+  {
+   "id": "d13",
+   "term": "10|Project Team",
+   "meaning": "10|personnel"
+  },
+  {
+   "id": "d14",
+   "term": "12#2|NIST Contractors",
+   "meaning": "12|non-federal researchers",
+   "party": "p4"
+  },
+  {
+   "id": "d15",
+   "term": "16#1|Proprietary Information",
+   "meaning": "16|scientific, business, or financial >> disclosed hereunder"
+  },
+  {
+   "id": "d16",
+   "term": "25|CRADA Inventions",
+   "meaning": "25|all intellectual property conceived >> attached SoW"
+  },
+  {
+   "id": "d17",
+   "term": "28|Bayh-Dole Act",
+   "meaning": "28|Chapter 18 of Title 35, United States Code"
+  },
+  {
+   "id": "d18",
+   "term": "30|Collaborator Contribution",
+   "meaning": "30|the Collaborator’s materials, equipment, software, or cloud services, as listed in Appendix A"
+  },
+  {
+   "id": "d19",
+   "term": "41|EULA",
+   "meaning": "41|end-user license agreement"
+  },
+  {
+   "id": "d20",
+   "term": "48|NCCoE",
+   "meaning": "48|National Cybersecurity Center of Excellence",
+   "party": "p6"
+  },
+  {
+   "id": "d21",
+   "term": "63#1|PI",
+   "meaning": "63#1|Principal Investigator(s)"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "13|upon request"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "31|if necessary to achieve the Consortium’s Purpose"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "32|upon expiration or termination >> as described in Appendix A",
+   "note": "Any of these events"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "35|if direct or indirect control >> another foreign company or government"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "36|Should a need arise >> contact information"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "38|if an amendment >> time prescribed by NIST"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "45|without prior written approval by NIST"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "46|provided Collaborator does not imply an endorsement of any product or service"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "50|without Collaborator first obtaining the appropriate licenses or approvals, if necessary"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "51|without the prior written consent of the other Party"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "14|to the extent permitted by the Federal Torts Claims Act"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "34|thirty >> (30) days"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "signature",
+   "at": "55#15|__________________"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": "57#15|__________________"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": "64|END DATE",
+   "note": "Placeholder"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "74|thirty (30) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "32|as soon as practical"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": "34|upon thirty >> to the other Party"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "35|immediately"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "38|immediately"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "38|within the time prescribed by NIST"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": "50|performance of work under this Agreement",
+   "at": "50|during the performance of work under this Agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "74|any change in the following",
+   "at": "74|within thirty (30) days of any change in the following"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "anchor": "88|outset of the project",
+   "at": "88|at the outset of the project"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": "89|consultation with the Consortium Members",
+   "at": "89|after consultation with the Consortium Members"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "anchor": "89|course of the build",
+   "at": "89|over the course of the build"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "5|will not",
+   "action": "5|endorse any product or service used pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "8#2|will",
+   "action": "8|be managed by NIST’s Principal Investigator",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "9|agrees to",
+   "action": "9|dedicate resources, as necessary >> to support the Purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|be performed on a reasonable efforts basis",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": "10|cannot",
+   "action": "10|contribute funds under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "11#1|will",
+   "action": "11|abide by all applicable regulations >> while on NIST premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The act is that of its Project Team"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "11#2|will",
+   "action": "11|adhere to applicable building and restricted area access controls",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "12|may",
+   "action": "12|work with NIST to perform research activities described in the SoW",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "13#1|will",
+   "action": "13|periodically request an updated list of the contractor’s team members",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "13#2|will",
+   "action": "13|make that information available to Consortium Members",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": "14|shall only be responsible for",
+   "action": "14|NIST employees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "\"Only\" makes this a limit on what NIST answers for, not a duty"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": "14|is not responsible for",
+   "action": "14|the conduct of NIST Contractors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "23|will",
+   "action": "23|be disclosed by either Party to the other Party under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"no Proprietary Information\""
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|be dedicated to the public domain to be freely used by all",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "26|shall",
+   "action": "26|seek patent protection for CRADA Inventions",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"Neither Party\""
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": "26|shall",
+   "action": "26|copyright protection for any works authored in the performance of the SoW",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"Neither Party\"; the verb \"seek\" is shared with n15"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "27|grants",
+   "action": "27|a nonexclusive, nontransferable >> on behalf of the U.S. Government",
+   "bearers": [
+    "p2",
+    "p7"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Granted to NIST on behalf of the U.S. Government"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "28|may",
+   "action": "28|elect to retain title >> funding agreement",
+   "bearers": [
+    "p4"
+   ],
+   "note": "The text does not say who the right is held against"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "30|the right to",
+   "action": "30|use the Collaborator’s materials >> Purpose of this Consortium",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "31|agrees to",
+   "action": "31|work with the other Consortium Members",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "32#2|shall",
+   "action": "32|return or Collaborator >> expense and risk",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Alternative to n21. The object comes after the words for Collaborator, so the span takes those in"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "32#3|shall",
+   "action": "32|retrieve Collaborator Contribution at Collaborator’s expense and risk",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Alternative to n20"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "34|have the right to",
+   "action": "34|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "35|may",
+   "action": "35|terminate this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|notify the Consortium Manager of the need for such modifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "37|may",
+   "action": "37|propose to each Consortium Member >> to the SoW",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|require all Consortium Members to adopt the same modifications to the Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "38|may",
+   "action": "38|terminate this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "42|agree not to",
+   "action": "42|sell, distribute, sublicense >> other Consortium Members",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3",
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "trigger": "42|shall not be responsible for",
+   "action": "42|damage to Collaborator Equipment >> pursuant to this Agreement",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "45|shall not",
+   "action": "45|use the names of NIST >> related to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "46|Nothing in this section prohibits",
+   "action": "46|referencing or referring to any publicly available NIST or NCCoE reports and materials",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "The only place that gives this right"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|use the following text >> further approval by NIST",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "49|agrees to",
+   "action": "49|comply with United States export laws >> Part 730 et seq.)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "50|shall",
+   "action": "50|be disclosed to any foreign national >> employed by Collaborator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The negative is in \"no technical data\""
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "51|shall",
+   "action": "51|be assigned or otherwise transferred by either Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "The negative is in \"Neither\""
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "trigger": "52|WILL",
+   "action": "52|BE LIABLE FOR >> PUNITIVE DAMAGES",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in \"IN NO EVENT\""
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "62|may",
+   "action": "62|use this title for public disclosure and management reporting",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "63|change at NIST management’s sole discretion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "65|reserves the right to",
+   "action": "65|replace its personnel at NIST’s sole discretion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "67|Access to ITL facilities >> 20850",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "68|Hardware: devices >> accomplish goals",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "69|Software: virtualization >> software applications",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb \"contribute\" is in the lead-in"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "74|agrees to",
+   "action": "74|notify NIST",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "88#1|will",
+   "action": "88|provide a project schedule to all Consortium Members",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "89|is subject to",
+   "action": "89|modification—at the NCCoE’s discretion",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "90|is required",
+   "action": "90|flexibility on the part of Collaborators",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "91#1|will",
+   "action": "91|train NCCoE personnel >> capability demonstrations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "note": "The text says \"Collaborators\""
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "92#1|will",
+   "action": "92|dedicate necessary resources >> their contributions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "92#2|will",
+   "action": "92|provide the necessary licenses >> platform user instructions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "93#1|will commit to",
+   "action": "93|assisting, as necessary the integration >> other Collaborators’ contributions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "93#2|will",
+   "action": "93|provide demonstration plans >> desired capabilities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|support development of interfaces >> demonstration activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": "8|Statement of Work"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "8#1|Appendix A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "8#2|Appendix A"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "10|Appendix A"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "13|Appendix A"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "30|Appendix A"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "32#1|Appendix A"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "32#2|Appendix A"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": "12|SoW"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": "25|SoW"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": "26|SoW"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cP3"
+   ],
+   "at": "37|SoW"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c5.2"
+   ],
+   "at": "41|Article 5.2",
+   "note": "The text says \"Collaborator Equipment\", but Article 5.2 defines \"Collaborator Contribution\""
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c7.4"
+   ],
+   "at": "46|this section",
+   "note": "Read as 7.4, since the top level is called Article"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": "52|this Article"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cP2.5"
+   ],
+   "at": "84|This section"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c6.2"
+   ],
+   "at": "84|Article 6.2"
+  }
+ ],
+ "consequences": []
+}

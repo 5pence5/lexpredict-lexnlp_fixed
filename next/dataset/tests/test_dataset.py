@@ -315,9 +315,11 @@ def test_no_direct_contact_details(name):
     """Contracts name officers and officials, but nobody's own email or a source we may not reuse."""
     assert not re.search(r"[\w.+-]+@[\w-]+\.\w+", store.text(name))
     source = texts.sources()[name]
-    assert source["licence"] in {"OGL-UK-3.0", "CC-BY-4.0", "US-PD"}
+    assert source["licence"] in {*("OGL-UK-3.0", "OGL-CA-2.0", "CC-BY-4.0", "CC0-1.0", "EU-2011-833", "US-PD", "PD")}
     for start, end in source.get("mask", []):
         assert set(store.text(name)[start:end]) <= {"X", " "}
+    if saved := source.get("saved"):  # the copy we keep must be masked as well, not only the text made from it
+        assert not re.search(r"\w@", (texts.HERE / "saved" / saved).read_text("utf-8"))
 
 
 def test_quick_check_puts_disputed_labels_first_then_random_ones(labels: dict) -> None:
@@ -330,6 +332,14 @@ def test_quick_check_puts_disputed_labels_first_then_random_ones(labels: dict) -
     assert "clauses" not in {p[1] for p in picked}
     norm["checked"] = {"by": "A Person", "on": "2026-12-23"}
     assert norm["id"] not in {p[2]["id"] for p in quick.choose([labels], 1, 100)}
+
+
+def test_quick_check_can_start_with_named_labels(labels: dict) -> None:
+    norm, party = labels["norms"][0], labels["parties"][0]
+    norm["disputed"] = "The bearer looks wrong."
+    picked = quick.choose([labels], doubtful=20, at_random=2, first=[("demo", party["id"])])
+    assert [(p[2]["id"], p[3]) for p in picked][0] == (party["id"], "doubtful")
+    assert [p[3] for p in picked] == ["doubtful", "random", "random"]
 
 
 def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
@@ -366,3 +376,29 @@ def test_every_label_can_be_said_in_plain_words() -> None:
         for layer in records.LAYERS:
             if layer != "clauses":
                 assert all(plain.claim(layer, record)[0] for record in data[layer])
+
+
+def test_a_longer_party_name_keeps_its_mentions_when_a_shorter_one_excludes_it():
+    text = "Eastern Board and South Eastern Board agree. Eastern Board Ltd is not a party.\n"
+    draft = {
+        "parties": [
+            {
+                "id": "p1",
+                "name": "Eastern Board",
+                "kind": "company",
+                "at": "1#1|Eastern Board",
+                "not_in": ["South Eastern Board", "Eastern Board Ltd"],
+            },
+            {"id": "p2", "name": "South Eastern Board", "kind": "company", "at": "1|South Eastern Board"},
+        ]
+    }
+    out, problems = records.build(draft, text)
+    assert not problems
+    assert [len(p["mentions"]) for p in out["parties"]] == [1, 1]
+
+
+@pytest.mark.parametrize("name", store.names())
+def test_every_party_says_whether_it_makes_the_contract(name: str) -> None:
+    standings = [party.get("standing") for party in store.labels(name)["parties"]]
+    assert set(standings) <= {"contracting", "other"}
+    assert "contracting" in standings

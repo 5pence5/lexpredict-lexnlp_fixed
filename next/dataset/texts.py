@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import tomllib
 import urllib.request
+import xml.etree.ElementTree as ElementTree
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -58,13 +59,17 @@ def cuad_answers(title: str, cache_dir: Path) -> dict[str, list[dict[str, Any]]]
 
 def _raw(source: dict[str, Any], cache_dir: Path) -> str:
     url = source["url"]
+    if saved := source.get("saved"):  # typed or cut out by hand from a scan or a longer page
+        return (HERE / "saved" / saved).read_text("utf-8")
     if source.get("govuk_page"):
         page = json.loads(download("https://www.gov.uk/api/content" + source["govuk_page"], cache_dir).read_text())
         html = cache_dir / (source["govuk_page"].rsplit("/", 1)[-1][:80] + ".body.html")
         html.write_text(page["details"]["body"])
         return _run("pandoc", "-f", "html", "-t", "plain", "--wrap=none", str(html))
     path = download(url, cache_dir)
-    kind = url.lower().rsplit(".", 1)[-1]
+    if start := source.get("cfr"):
+        return cfr(path.read_text("utf-8"), start)
+    kind = source.get("format") or url.lower().rsplit(".", 1)[-1]
     if kind in {"htm", "html"}:
         return _run("pandoc", "-f", "html", "-t", "plain", "--wrap=none", str(path))
     if kind == "pdf":
@@ -81,6 +86,16 @@ def _raw(source: dict[str, Any], cache_dir: Path) -> str:
             str(path),
         )
         return next(Path(out).glob("*.txt")).read_text("utf-8-sig")
+
+
+def cfr(xml: str, start: str) -> str:
+    """The part of a Code of Federal Regulations file that opens with one heading."""
+    root = ElementTree.fromstring(xml)
+    parts = [e for e in root.iter() if e.tag in {"APPENDIX", "EXTRACT", "SECTION"} and start in " ".join(e.itertext())]
+    smallest = min(parts, key=lambda e: len("".join(e.itertext())))
+    return "\n".join(
+        " ".join("".join(e.itertext()).split()) for e in smallest.iter() if e.tag in {"SUBJECT", "HD", "P", "FP"}
+    )
 
 
 def drop(text: str, source: dict[str, Any]) -> str:

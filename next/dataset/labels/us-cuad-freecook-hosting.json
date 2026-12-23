@@ -291,6 +291,7 @@
     "Client Website",
     "Client Submitted Content"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 3,
@@ -483,6 +484,7 @@
    "not_in": [
     "Company License"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 319,

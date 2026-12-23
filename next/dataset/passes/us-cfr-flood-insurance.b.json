@@ -1,0 +1,3546 @@
+{
+ "clauses": [
+  {
+   "id": "cArticle I",
+   "label": "Article I",
+   "at": "6|Article I",
+   "heading": "Findings, Purpose, and Authority"
+  },
+  {
+   "id": "cArticle II",
+   "label": "Article II",
+   "at": "20|Article II",
+   "heading": "Undertaking of the Company"
+  },
+  {
+   "id": "cII.A",
+   "label": "II.A",
+   "at": "21|A. Eligibility",
+   "heading": "Eligibility Requirements for Participation in the NFIP",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.A.1",
+   "label": "II.A.1",
+   "at": "22|1. Policy",
+   "heading": "Policy Administration",
+   "parent": "cII.A"
+  },
+  {
+   "id": "cII.A.1.a",
+   "label": "II.A.1.a",
+   "at": "23|a. Compliance",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.b",
+   "label": "II.A.1.b",
+   "at": "24|b. Making",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.c",
+   "label": "II.A.1.c",
+   "at": "25|c. Policy",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.d",
+   "label": "II.A.1.d",
+   "at": "26|d. Policy",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.e",
+   "label": "II.A.1.e",
+   "at": "27|e. Policy",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.f",
+   "label": "II.A.1.f",
+   "at": "28|f. Policy",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.1.g",
+   "label": "II.A.1.g",
+   "at": "29|g. Payment",
+   "parent": "cII.A.1"
+  },
+  {
+   "id": "cII.A.2",
+   "label": "II.A.2",
+   "at": "30|2. Claims",
+   "heading": "Claims Processing",
+   "parent": "cII.A"
+  },
+  {
+   "id": "cII.A.3",
+   "label": "II.A.3",
+   "at": "31|3. Reports",
+   "heading": "Reports",
+   "parent": "cII.A"
+  },
+  {
+   "id": "cII.A.3.a",
+   "label": "II.A.3.a",
+   "at": "32|a. Monthly",
+   "parent": "cII.A.3"
+  },
+  {
+   "id": "cII.A.3.b",
+   "label": "II.A.3.b",
+   "at": "34|b. Monthly",
+   "parent": "cII.A.3"
+  },
+  {
+   "id": "cII.B",
+   "label": "II.B",
+   "at": "35|B. Time",
+   "heading": "Time Standards",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.B.1",
+   "label": "II.B.1",
+   "at": "37|1. Application",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.B.2",
+   "label": "II.B.2",
+   "at": "38|2. Renewal",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.B.3",
+   "label": "II.B.3",
+   "at": "39|3. Endorsement",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.B.4",
+   "label": "II.B.4",
+   "at": "40|4. Cancellation",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.B.5",
+   "label": "II.B.5",
+   "at": "41|5. Claims",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.B.6",
+   "label": "II.B.6",
+   "at": "42|6. Claims",
+   "parent": "cII.B"
+  },
+  {
+   "id": "cII.C",
+   "label": "II.C",
+   "at": "43|C. Single",
+   "heading": "Single Adjuster Program",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.C.1",
+   "label": "II.C.1",
+   "at": "45|1. Where",
+   "parent": "cII.C"
+  },
+  {
+   "id": "cII.C.2",
+   "label": "II.C.2",
+   "at": "46|2. Where",
+   "parent": "cII.C"
+  },
+  {
+   "id": "cII.C.3",
+   "label": "II.C.3",
+   "at": "47|3. Where",
+   "parent": "cII.C"
+  },
+  {
+   "id": "cII.D",
+   "label": "II.D",
+   "at": "48|D. Policy",
+   "heading": "Policy Issuance",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.D.1",
+   "label": "II.D.1",
+   "at": "49|1. The",
+   "parent": "cII.D"
+  },
+  {
+   "id": "cII.D.2",
+   "label": "II.D.2",
+   "at": "50|2. The",
+   "parent": "cII.D"
+  },
+  {
+   "id": "cII.D.3",
+   "label": "II.D.3",
+   "at": "51|3. All",
+   "parent": "cII.D"
+  },
+  {
+   "id": "cII.D.4",
+   "label": "II.D.4",
+   "at": "52|4. All",
+   "parent": "cII.D"
+  },
+  {
+   "id": "cII.D.5",
+   "label": "II.D.5",
+   "at": "53|5. The",
+   "parent": "cII.D"
+  },
+  {
+   "id": "cII.E",
+   "label": "II.E",
+   "at": "54|E. The",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.F",
+   "label": "II.F",
+   "at": "56|F. The",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.G",
+   "label": "II.G",
+   "at": "57|G. Compliance",
+   "heading": "Compliance with Agency Standard and Guidelines",
+   "parent": "cArticle II"
+  },
+  {
+   "id": "cII.G.1",
+   "label": "II.G.1",
+   "at": "58|1. The",
+   "parent": "cII.G"
+  },
+  {
+   "id": "cII.G.2",
+   "label": "II.G.2",
+   "at": "59|2. The",
+   "parent": "cII.G"
+  },
+  {
+   "id": "cII.G.3",
+   "label": "II.G.3",
+   "at": "60|3. The",
+   "parent": "cII.G"
+  },
+  {
+   "id": "cArticle III",
+   "label": "Article III",
+   "at": "61|Article III",
+   "heading": "Loss Costs, Expenses, Expense Reimbursement, and Premium Refunds"
+  },
+  {
+   "id": "cIII.A",
+   "label": "III.A",
+   "at": "62|A. The",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.B",
+   "label": "III.B",
+   "at": "63|B. The",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.C",
+   "label": "III.C",
+   "at": "72|C. Loss",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.C.1",
+   "label": "III.C.1",
+   "at": "73|1. Unallocated",
+   "parent": "cIII.C"
+  },
+  {
+   "id": "cIII.C.2",
+   "label": "III.C.2",
+   "at": "74|2. Allocated",
+   "parent": "cIII.C"
+  },
+  {
+   "id": "cIII.C.3",
+   "label": "III.C.3",
+   "at": "75|3. Special",
+   "parent": "cIII.C"
+  },
+  {
+   "id": "cIII.D",
+   "label": "III.D",
+   "at": "76|D. Loss",
+   "heading": "Loss Payments",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cIII.D.1",
+   "label": "III.D.1",
+   "at": "77|1. Loss",
+   "parent": "cIII.D"
+  },
+  {
+   "id": "cIII.D.2",
+   "label": "III.D.2",
+   "at": "78|2. Loss",
+   "parent": "cIII.D"
+  },
+  {
+   "id": "cIII.D.3",
+   "label": "III.D.3",
+   "at": "80|3. Limitation",
+   "heading": "Limitation on Litigation Costs",
+   "parent": "cIII.D"
+  },
+  {
+   "id": "cIII.D.3.a",
+   "label": "III.D.3.a",
+   "at": "81|a. Following",
+   "parent": "cIII.D.3"
+  },
+  {
+   "id": "cIII.D.3.b",
+   "label": "III.D.3.b",
+   "at": "82|b. In",
+   "parent": "cIII.D.3"
+  },
+  {
+   "id": "cIII.D.3.c",
+   "label": "III.D.3.c",
+   "at": "83|c. In",
+   "parent": "cIII.D.3"
+  },
+  {
+   "id": "cIII.D.3.d",
+   "label": "III.D.3.d",
+   "at": "84|d. In",
+   "parent": "cIII.D.3"
+  },
+  {
+   "id": "cIII.E",
+   "label": "III.E",
+   "at": "87|E. Premium",
+   "parent": "cArticle III"
+  },
+  {
+   "id": "cArticle IV",
+   "label": "Article IV",
+   "at": "89|Article IV",
+   "heading": "Undertakings of the Government"
+  },
+  {
+   "id": "cIV.A",
+   "label": "IV.A",
+   "at": "90|A. Letter(s)",
+   "parent": "cArticle IV"
+  },
+  {
+   "id": "cIV.A.1",
+   "label": "IV.A.1",
+   "at": "94|1. Payment",
+   "parent": "cIV.A"
+  },
+  {
+   "id": "cIV.A.2",
+   "label": "IV.A.2",
+   "at": "95|2. Refunds",
+   "parent": "cIV.A"
+  },
+  {
+   "id": "cIV.A.3",
+   "label": "IV.A.3",
+   "at": "96|3. Allocated",
+   "parent": "cIV.A"
+  },
+  {
+   "id": "cIV.B",
+   "label": "IV.B",
+   "at": "97|B. The",
+   "parent": "cArticle IV"
+  },
+  {
+   "id": "cIV.B.1",
+   "label": "IV.B.1",
+   "at": "98|1. The",
+   "parent": "cIV.B"
+  },
+  {
+   "id": "cIV.B.2",
+   "label": "IV.B.2",
+   "at": "99|2. A",
+   "parent": "cIV.B"
+  },
+  {
+   "id": "cIV.B.3",
+   "label": "IV.B.3",
+   "at": "100|3. Other",
+   "parent": "cIV.B"
+  },
+  {
+   "id": "cArticle V",
+   "label": "Article V",
+   "at": "101|Article V",
+   "heading": "Commencement and Termination"
+  },
+  {
+   "id": "cV.A",
+   "label": "V.A",
+   "at": "102|A. The",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cV.B",
+   "label": "V.B",
+   "at": "103|B. Each",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cV.C",
+   "label": "V.C",
+   "at": "104|C. In",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cV.C.1",
+   "label": "V.C.1",
+   "at": "106|1. The",
+   "parent": "cV.C"
+  },
+  {
+   "id": "cV.C.1.a",
+   "label": "V.C.1.a",
+   "at": "107|a. A",
+   "parent": "cV.C.1"
+  },
+  {
+   "id": "cV.C.1.b",
+   "label": "V.C.1.b",
+   "at": "108|b. All",
+   "parent": "cV.C.1"
+  },
+  {
+   "id": "cV.C.1.c",
+   "label": "V.C.1.c",
+   "at": "109|c. All",
+   "parent": "cV.C.1"
+  },
+  {
+   "id": "cV.C.1.d",
+   "label": "V.C.1.d",
+   "at": "110|d. All",
+   "parent": "cV.C.1"
+  },
+  {
+   "id": "cV.C.2",
+   "label": "V.C.2",
+   "at": "111|2. Submission",
+   "parent": "cV.C"
+  },
+  {
+   "id": "cV.D",
+   "label": "V.D",
+   "at": "112|D. Financial",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cV.D(i)",
+   "label": "V.D(i)",
+   "at": "113|(i) Fraud",
+   "parent": "cV.D"
+  },
+  {
+   "id": "cV.D(ii)",
+   "label": "V.D(ii)",
+   "at": "113|(ii) Nonpayment",
+   "parent": "cV.D"
+  },
+  {
+   "id": "cV.D(iii)",
+   "label": "V.D(iii)",
+   "at": "113|(iii) Material",
+   "parent": "cV.D"
+  },
+  {
+   "id": "cV.E",
+   "label": "V.E",
+   "at": "117|E. In",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cV.F",
+   "label": "V.F",
+   "at": "120|F. In",
+   "parent": "cArticle V"
+  },
+  {
+   "id": "cArticle VI",
+   "label": "Article VI",
+   "at": "121|Article VI",
+   "heading": "Information and Annual Statements"
+  },
+  {
+   "id": "cArticle VII",
+   "label": "Article VII",
+   "at": "124|Article VII",
+   "heading": "Cash Management and Accounting"
+  },
+  {
+   "id": "cVII.A",
+   "label": "VII.A",
+   "at": "125|A. FEMA",
+   "parent": "cArticle VII"
+  },
+  {
+   "id": "cVII.B",
+   "label": "VII.B",
+   "at": "128|B. The",
+   "parent": "cArticle VII"
+  },
+  {
+   "id": "cVII.C",
+   "label": "VII.C",
+   "at": "129|C. In",
+   "parent": "cArticle VII"
+  },
+  {
+   "id": "cArticle VIII",
+   "label": "Article VIII",
+   "at": "132|Article VIII",
+   "heading": "Arbitration"
+  },
+  {
+   "id": "cArticle IX",
+   "label": "Article IX",
+   "at": "138|Article IX",
+   "heading": "Errors and Omissions"
+  },
+  {
+   "id": "cIX(i)",
+   "label": "IX(i)",
+   "at": "140|(i) if",
+   "parent": "cArticle IX"
+  },
+  {
+   "id": "cIX(ii)",
+   "label": "IX(ii)",
+   "at": "140|(ii) if",
+   "parent": "cArticle IX"
+  },
+  {
+   "id": "cArticle X",
+   "label": "Article X",
+   "at": "144|Article X",
+   "heading": "Officials Not to Benefit"
+  },
+  {
+   "id": "cArticle XI",
+   "label": "Article XI",
+   "at": "146|Article XI",
+   "heading": "Offset"
+  },
+  {
+   "id": "cArticle XII",
+   "label": "Article XII",
+   "at": "152|Article XII",
+   "heading": "Equal Opportunity"
+  },
+  {
+   "id": "cArticle XIII",
+   "label": "Article XIII",
+   "at": "154|Article XIII",
+   "heading": "Restriction on Other Flood Insurance"
+  },
+  {
+   "id": "cArticle XIV",
+   "label": "Article XIV",
+   "at": "157|Article XIV",
+   "heading": "Access to Books and Records"
+  },
+  {
+   "id": "cArticle XV",
+   "label": "Article XV",
+   "at": "162|Article XV",
+   "heading": "Compliance With Act and Regulations"
+  },
+  {
+   "id": "cArticle XVI",
+   "label": "Article XVI",
+   "at": "164|Article XVI",
+   "heading": "Relationship Between the Parties (Federal Government and Company) and the Insured"
+  },
+  {
+   "id": "cAddendum",
+   "label": "Addendum",
+   "at": "167|Addendum"
+  },
+  {
+   "id": "cAddendum(1)",
+   "label": "Addendum(1)",
+   "at": "170|(1)",
+   "parent": "cAddendum"
+  },
+  {
+   "id": "cAddendum(2)",
+   "label": "Addendum(2)",
+   "at": "171|(2)",
+   "parent": "cAddendum"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Company",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "company",
+    "Companies",
+    "WYO Companies"
+   ],
+   "at": "10|Company",
+   "not_in": [
+    "another WYO Company",
+    "Best Company's",
+    "private insurance companies",
+    "participating companies"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Federal Government",
+   "kind": "public_body",
+   "aliases": [
+    "Government"
+   ],
+   "at": "18|Federal Government"
+  },
+  {
+   "id": "p3",
+   "name": "Federal Insurance Administration",
+   "kind": "public_body",
+   "role": "FIA",
+   "aliases": [
+    "FIA",
+    "Federal Insurance Administrator"
+   ],
+   "at": "1|Federal Insurance Administration",
+   "note": "the Administrator heads the Administration and is treated as the same party"
+  },
+  {
+   "id": "p4",
+   "name": "Federal Emergency Management Agency",
+   "kind": "public_body",
+   "role": "FEMA",
+   "aliases": [
+    "FEMA"
+   ],
+   "at": "1|Federal Emergency Management Agency",
+   "note": "the Office of the Chief Counsel (OCC, once OGC) is staff of FEMA"
+  },
+  {
+   "id": "p5",
+   "name": "WYO Standards Committee",
+   "kind": "other",
+   "at": "84|WYO Standards Committee"
+  },
+  {
+   "id": "p6",
+   "name": "Comptroller General of The United States",
+   "kind": "public_body",
+   "at": "158|Comptroller General of The United States"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "7#2|Act",
+   "meaning": "7|the National Flood Insurance Act of 1968, as amended"
+  },
+  {
+   "id": "d2",
+   "term": "7#2|Program",
+   "meaning": "7|the National Flood Insurance Program"
+  },
+  {
+   "id": "d3",
+   "term": "7|NFIP",
+   "meaning": "7|the National Flood Insurance Program"
+  },
+  {
+   "id": "d4",
+   "term": "8|FIA",
+   "meaning": "8|the Federal Insurance Administration",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "10|Company",
+   "meaning": "10|the insurer",
+   "party": "p1"
+  },
+  {
+   "id": "d6",
+   "term": "30|FEMA",
+   "meaning": "30|the Federal Emergency Management Agency",
+   "party": "p4"
+  },
+  {
+   "id": "d7",
+   "term": "32#1|WYO",
+   "meaning": "32|Write Your Own"
+  },
+  {
+   "id": "d8",
+   "term": "81#1|OCC",
+   "meaning": "81|FEMA Office of the Chief Counsel"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "37|if the policy cannot be mailed >> insufficient funds"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "45|Where the flood and wind coverage is provided by the Company"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "46|Where the flood coverage >> insurance mechanism"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "47|Where the flood coverage >> of the Company"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "52|only where the Company is licensed >> insurance business"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "53|in the event Congressional authorization >> is withdrawn"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "62|excluding other taxes >> fund assessments"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "63|other than agents' or brokers' commissions"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "63|except for allocated and unallocated >> this article"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "70|with the consent of the Federal Insurance Administrator >> and costs"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "81|If the FEMA OGC finds >> agent negligence"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "82|In the event the Federal Insurance Administrator agrees >> D.3.a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "83|In the event a question arises >> is reimbursable"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "83|if possible"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "84|In the event that the Company wishes >> D.3.a-c"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "90|if needed"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "91|when net premium income has been depleted"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "93|unless so stated on the Letter of Credit"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "94|Payment of claim as described in Article III, Section D"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "95|Refunds to applicants >> Section E"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "96|Allocated and unallocated >> Section C"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "104|in the event the Company elects not to participate >> Arrangement year"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "105|If so notified"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "105|if the FIA chooses not to renew the Company's participation"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "109|In the event of a transfer of the services provided"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "113|Fraud or misrepresentation >> of the Arrangement"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "113|Nonpayment to the FIA of any amount due the FIA"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "113|Material failure to comply >> to the Company"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "114|Under these specific conditions"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "115|If transfer is required"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "115|In such event"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "116|if it is made by the Company"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": "117|In the event that the Company is unable >> is subject"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "118|In such event"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "119|if it is made by the Company"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "120|In the event the Act is amended >> continue the Program"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": "123|Upon request"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": "126|In the event that adequate Letter of Credit funding >> payments issued"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": "127|in the event of such suspension"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": "129|In the event the Company elects not to participate >> to participate"
+  },
+  {
+   "id": "x41",
+   "kind": "exception",
+   "at": "130|except for contingent liabilities that shall be listed by the Company"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": "133|If any misunderstanding or dispute arises >> participation"
+  },
+  {
+   "id": "x43",
+   "kind": "exception",
+   "at": "133|other than as to legal liability >> insurance policy"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": "134|If the Company and the FIA cannot agree on the appointment of an arbitrator"
+  },
+  {
+   "id": "x45",
+   "kind": "condition",
+   "at": "135|if they are unable to reach an agreement"
+  },
+  {
+   "id": "x46",
+   "kind": "condition",
+   "at": "139|In the event of negligence by the Company >> against the Company"
+  },
+  {
+   "id": "x47",
+   "kind": "exception",
+   "at": "139|unless the Company takes all reasonable actions >> of the negligence"
+  },
+  {
+   "id": "x48",
+   "kind": "condition",
+   "at": "140|if the claim against the Company is grounded >> this Arrangement"
+  },
+  {
+   "id": "x49",
+   "kind": "condition",
+   "at": "140|if there is negligence by the agent"
+  },
+  {
+   "id": "x50",
+   "kind": "condition",
+   "at": "142|in the event that the Company has made a claim payment >> said claim payment"
+  },
+  {
+   "id": "x51",
+   "kind": "condition",
+   "at": "150|where a conservator, receiver, or liquidator has been appointed >> as an offset"
+  },
+  {
+   "id": "x52",
+   "kind": "condition",
+   "at": "155|in any area in which the Federal Insurance Administrator authorizes >> to the Program"
+  },
+  {
+   "id": "x53",
+   "kind": "exception",
+   "at": "156|does not apply to policies provided by the Company >> perils covered"
+  },
+  {
+   "id": "x54",
+   "kind": "exception",
+   "at": "156|where the flood insurance coverage amount >> under the Program"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2004-10-01",
+   "role": "effective",
+   "at": "4|October 1, 2004"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "37|15 days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "37|10 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "7",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "38|7 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "39|15 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "40|15 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "7",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "41|7 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "45",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "42|45 days"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "other",
+   "at": "65|March 15"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "82|thirty (30) days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "84|thirty (30) days"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2004-10-01",
+   "role": "effective",
+   "at": "102|October 1, 2004"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2005-09-30",
+   "role": "expiry",
+   "at": "102|September 30, 2005"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "term",
+   "at": "102#2|October 1"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "term",
+   "at": "102#2|September 30"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "103|thirty days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "18",
+   "unit": "month",
+   "role": "period",
+   "at": "105|18 months"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "112|thirty (30) days"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "129|three months"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "18",
+   "unit": "month",
+   "role": "deadline",
+   "at": "130|18 months"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "141|thirty (30) days"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "160#1|three (3) years"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "160#2|three (3) years"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "at": "37|15 days"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "at": "37|within 10 days"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "at": "38|7 days"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "at": "39|15 days"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "at": "40|15 days"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "41|completion of file examination",
+   "at": "41|7 days from completion of file examination"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "42|the receipt of Notice of Loss",
+   "at": "42|45 days average >> completion of examination"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "53|immediately"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": "69|the end of the Arrangement year",
+   "at": "69|after the end of the Arrangement year"
+  },
+  {
+   "id": "l10",
+   "relation": "after",
+   "anchor": "81|receipt of notice of such litigation",
+   "at": "81|Following receipt of notice of such litigation"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "82|the Federal Insurance Administrator's decision",
+   "at": "82|within thirty (30) days of the Federal Insurance Administrator's decision"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "84|the notice that reimbursement will not be made",
+   "at": "84|within thirty (30) days of the notice that reimbursement will not be made"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "at": "85|at its next regularly scheduled meeting >> by the Chairman"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "86|within a reasonable time"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": "103|publication",
+   "at": "103|within thirty days of publication"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "104|promptly"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "times": [
+    "t17"
+   ],
+   "at": "105|not to exceed 18 months"
+  },
+  {
+   "id": "l18",
+   "relation": "at_least_before",
+   "times": [
+    "t18"
+   ],
+   "at": "112|upon thirty (30) days written notice to the Company"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": "118|immediately"
+  },
+  {
+   "id": "l20",
+   "relation": "during",
+   "at": "125|during the entire term of this Arrangement >> Section C."
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": "126|immediately"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "times": [
+    "t19"
+   ],
+   "anchor": "129|the expiration or termination of this Arrangement",
+   "at": "129|within three months of the expiration or termination of this Arrangement"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": "130|its expiration or termination",
+   "at": "130|within 18 months of its expiration or termination"
+  },
+  {
+   "id": "l24",
+   "relation": "on",
+   "anchor": "131|final settlement",
+   "at": "131|At the time of final settlement"
+  },
+  {
+   "id": "l25",
+   "relation": "within",
+   "at": "131|immediately"
+  },
+  {
+   "id": "l26",
+   "relation": "within",
+   "anchor": "139|discovery of the negligence",
+   "at": "139|as soon as possible after discovery of the negligence"
+  },
+  {
+   "id": "l27",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "anchor": "141|a decision not to reimburse",
+   "at": "141|within thirty (30) days of a decision not to reimburse"
+  },
+  {
+   "id": "l28",
+   "relation": "on",
+   "anchor": "147|the settlement of accounts",
+   "at": "147|At the settlement of accounts"
+  },
+  {
+   "id": "l29",
+   "relation": "during",
+   "times": [
+    "t22"
+   ],
+   "anchor": "160|final settlement of accounts",
+   "at": "160|for three (3) years after final settlement of accounts"
+  },
+  {
+   "id": "l30",
+   "relation": "during",
+   "times": [
+    "t23"
+   ],
+   "anchor": "160|final adjustment of such claims",
+   "at": "160|three (3) years after final adjustment of such claims"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "expenses",
+   "at": "64|sum of the average >> weighted average expense ratios"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "role": "increase",
+   "at": "67|one percentage point",
+   "value": "1"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "role": "commission",
+   "at": "68|fifteen percent (15%)",
+   "value": "15",
+   "base": "68|the Company's written premium"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "role": "maximum increase",
+   "at": "69|two percentage points",
+   "value": "2"
+  },
+  {
+   "id": "a5",
+   "kind": "floor",
+   "role": "floor",
+   "at": "93#1|$5,000",
+   "value": "5000",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "cap",
+   "role": "cap",
+   "at": "93|$5,000,000",
+   "value": "5000000",
+   "currency": "USD"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "3|shall",
+   "action": "3|be issued for payment >> Insurance Fund",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "bearer taken from Article IV"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "22|must",
+   "action": "22|meet all requirements of the Financial Control Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "23|Compliance with the Community Eligibility/Rating Criteria",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "24|Making Policyholder Eligibility Determinations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "25|Policy Issuance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "26|Policy Endorsements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "27|Policy Cancellations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "28|Policy Correspondence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|shall be responsible for",
+   "action": "29|Payment of Agents' Commissions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "30|must",
+   "action": "30|be processed in accordance >> Financial Control Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "30|will also be required to",
+   "action": "30|comply with FIA Policy Issuances >> (“FEMA”)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|be in accordance with >> Own) Program",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "33#1|shall",
+   "action": "33|be validated/edited/audited in detail",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|be compared and balanced against Company reports",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|be in accordance with the WYO Accounting Procedures",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|be in accordance with the highest >> processing field",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "36|may result in",
+   "action": "36|limitations on the company's >> from the program",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "37|Application Processing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37#2|be mailed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "'request for correction or added moneys' is the thing mailed"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "38|Renewal Processing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "39|Endorsement Processing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "40|Cancellation Processing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "41|Claims Draft Processing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "42|Claims Adjustment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|agree to the adjustment >> Insurance Administrator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "44|shall",
+   "action": "44|be followed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "note": "any of these cases"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|be only that insurance >> to the Act",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "50|shall",
+   "action": "50|issue policies under >> with the Act",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|conform to the regulations >> to the Act",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|be issued on a form approved >> Administrator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "52|shall",
+   "action": "52|be issued in consideration >> Insurance Administrator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "53|may",
+   "action": "53|require the Company to discontinue >> this Arrangement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|separate Federal flood insurance funds >> to Article IV",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|be remitted to the United States Treasury >> Procedures Manual",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "56#1|shall",
+   "action": "56|investigate, adjust, settle and defend >> this Arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "58|shall",
+   "action": "58|comply with written standards >> to the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|market flood insurance policies >> by FIA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|notify its agents of the requirement >> agent education",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|notify agents of flood insurance training opportunities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "60|shall",
+   "action": "60|assist FEMA in periodic assessment of agent training needs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "62|shall be liable for",
+   "action": "62|operating, administrative and production >> this Arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "63|withhold as operating >> administrative expenses,",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|use data for the property/casualty >> (non-liability portion)",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "68|may",
+   "action": "68|retain fifteen percent >> related expenses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "69|will",
+   "action": "69|pay the company the amount of any increase",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": "70|may",
+   "action": "70|use the services of a national rating >> as amended",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71|reimburse the Company for >> Procedures Manual",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "73|shall",
+   "action": "73|be reimbursed to the Company >> Insurance Administrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "74|shall",
+   "action": "74|be reimbursed to the Company >> Insurance Administrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "75|shall",
+   "action": "75|be reimbursed to the Company >> Insurance Administrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|be made by the Company >> to Article IV",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "78#1|must",
+   "action": "78|meet the documentation requirements >> of this Arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "78#2|must",
+   "action": "78|comply with the litigation documentation >> by FEMA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "79|may result in",
+   "action": "79|the Federal Insurance Administrator's >> provide reimbursement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "81#1|shall",
+   "action": "81|review the information submitted",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "81#2|shall",
+   "action": "81|make a recommendation >> the Arrangement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "82#1|will",
+   "action": "82|be notified in writing",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "exemption",
+   "trigger": "82|will not",
+   "action": "82|be recognized under Article III >> expense reimbursement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "83|shall",
+   "action": "83|make a recommendation >> of responsibility",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "84#1|may",
+   "action": "84|do so by mailing >> Insurance Administrator",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "84#2|may",
+   "action": "84|request advice >> Control Plan",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "85|will",
+   "action": "85|consider the request",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "85|will",
+   "action": "85|issue a written recommendation >> Insurance Administrator",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "86|will",
+   "action": "86|be made in writing",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "87|shall",
+   "action": "87|be made by the Company >> to Article IV",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "prohibition",
+   "trigger": "88|shall not",
+   "action": "88|refund any premium >> Insurance Manual”",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "90|shall",
+   "action": "90|be established by the Federal Emergency Management Agency",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": "90|may",
+   "action": "90|withdraw funds daily, if needed, >> by FEMA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "91|will",
+   "action": "91|be increased as necessary >> D, and E",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "91|shall",
+   "action": "91|be made only when net premium income has been depleted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "92|shall",
+   "action": "92|be as close as is administratively feasible >> expenses",
+   "note": "no one is named as the actor",
+   "bearers": []
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "93|shall not",
+   "action": "93|ordinarily be drawn more frequently >> $5,000,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "amounts": [
+    "a5",
+    "a6"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": "93|may",
+   "action": "93|be drawn by the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20",
+    "x21"
+   ],
+   "note": "any of these reasons"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "97|shall",
+   "action": "98|The FIA's policy and history >> claims handling",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "97|shall",
+   "action": "99|A mechanism to assist >> claims questions",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "97|shall",
+   "action": "100|Other assistance as needed",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "102|shall",
+   "action": "102|provide financial assistance only >> eligibility rules",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "103#1|shall",
+   "action": "103|publish in the Federal Register",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "103#1|shall",
+   "action": "103|make available to the Company >> Arrangement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "103#2|shall",
+   "action": "103|notify the FIA of its intent >> re-subscribe",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "104|shall",
+   "action": "104|promptly notify the FIA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "right",
+   "trigger": "105#1|may",
+   "action": "105|require the continued performance >> of accounts",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "note": "either condition"
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "trigger": "105#2|may",
+   "action": "105|either require Article V.C.1 or allow Article V.C.2",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "109|shall",
+   "action": "109|provide the FIA with a report >> transition date",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x25"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": "111#1|shall",
+   "action": "111|assure uninterrupted service to policyholders",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": "111#2|shall",
+   "action": "111|be accompanied by a formal request >> such transfers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "right",
+   "trigger": "112|may",
+   "action": "112|be canceled by the FIA in its entirety",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26",
+    "x27",
+    "x28"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "note": "any one of these reasons"
+  },
+  {
+   "id": "n88",
+   "type": "right",
+   "trigger": "114|may",
+   "action": "114|require the transfer of administrative >> through d",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": "115|shall",
+   "action": "115|be remitted to the FIA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "trigger": "115|will",
+   "action": "115|assume all obligations >> date of transfer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": "116|will",
+   "action": "116|consider a proposal >> Section C.2",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n92",
+   "type": "obligation",
+   "trigger": "117|agrees to",
+   "action": "117|transfer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n93",
+   "type": "obligation",
+   "trigger": "117|will",
+   "action": "117|accept, any and all WYO policies >> to perform",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n94",
+   "type": "obligation",
+   "trigger": "118#1|will",
+   "action": "118|assume all obligations >> date of transfer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x34"
+   ]
+  },
+  {
+   "id": "n95",
+   "type": "obligation",
+   "trigger": "118#2|will",
+   "action": "118|immediately transfer to the Government >> by the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n96",
+   "type": "obligation",
+   "trigger": "119|will",
+   "action": "119|consider a proposal >> Section C.2",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x35"
+   ]
+  },
+  {
+   "id": "n97",
+   "type": "right",
+   "trigger": "120|may",
+   "action": "120|be canceled for any new or renewal business",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x36"
+   ]
+  },
+  {
+   "id": "n98",
+   "type": "obligation",
+   "trigger": "122#1|shall",
+   "action": "122|furnish to FEMA such summaries >> shall prescribe",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n99",
+   "type": "obligation",
+   "trigger": "123#1|shall",
+   "action": "123|be a property/casualty insurer >> United States",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n100",
+   "type": "obligation",
+   "trigger": "123#2|shall",
+   "action": "123|file with the FIA >> domiciliary State",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x37"
+   ]
+  },
+  {
+   "id": "n101",
+   "type": "obligation",
+   "trigger": "125|shall",
+   "action": "125|make available to the Company >> Reserve System",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n102",
+   "type": "right",
+   "trigger": "125|may",
+   "action": "125|draw for reimbursement >> of the draw",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n103",
+   "type": "obligation",
+   "trigger": "126|shall",
+   "action": "126|direct the Company to immediately suspend >> are available",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x38"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n104",
+   "type": "exemption",
+   "trigger": "127|are not required to",
+   "action": "127|pay claims from their own funds",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x39"
+   ]
+  },
+  {
+   "id": "n105",
+   "type": "obligation",
+   "trigger": "128|shall",
+   "action": "128|remit all funds >> by the FIA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n106",
+   "type": "obligation",
+   "trigger": "129|shall",
+   "action": "129|make a provisional settlement of all amounts due or owing",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x40"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n107",
+   "type": "obligation",
+   "trigger": "130#1|shall",
+   "action": "130|include net premiums collected >> outstanding claims",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x40"
+   ]
+  },
+  {
+   "id": "n108",
+   "type": "obligation",
+   "trigger": "130|agree to",
+   "action": "130|make a final settlement >> this Arrangement",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x41"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n109",
+   "type": "obligation",
+   "trigger": "130#2|shall",
+   "action": "130|be listed by the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n110",
+   "type": "obligation",
+   "trigger": "131#1|shall",
+   "action": "131|be remitted by the other",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l24",
+    "l25"
+   ]
+  },
+  {
+   "id": "n111",
+   "type": "right",
+   "trigger": "133|may",
+   "action": "133|be submitted to arbitration",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x42",
+    "x43"
+   ]
+  },
+  {
+   "id": "n112",
+   "type": "right",
+   "trigger": "134|may",
+   "action": "134|agree on and appoint an arbitrator",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n113",
+   "type": "obligation",
+   "trigger": "134#1|shall",
+   "action": "134|investigate the subject >> a determination",
+   "note": "duty of the arbitrator, who is not a party",
+   "bearers": []
+  },
+  {
+   "id": "n114",
+   "type": "obligation",
+   "trigger": "134#2|shall",
+   "action": "134|be appointed, one to be chosen >> by the FIA",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x44"
+   ]
+  },
+  {
+   "id": "n115",
+   "type": "obligation",
+   "trigger": "135#1|shall",
+   "action": "135|select a third arbitrator >> as umpire",
+   "conditions": [
+    "x45"
+   ],
+   "note": "duty of the two arbitrators, who are not parties",
+   "bearers": []
+  },
+  {
+   "id": "n116",
+   "type": "obligation",
+   "trigger": "136#1|shall",
+   "action": "136|bear in equal shares all expenses of the arbitration",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n117",
+   "type": "exemption",
+   "trigger": "139|will not",
+   "action": "139|consider reimbursement >> that negligence",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x46",
+    "x47"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n118",
+   "type": "exemption",
+   "trigger": "140|will not",
+   "action": "140|reimburse any costs incurred due to that negligence",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x48",
+    "x49"
+   ],
+   "note": "either case"
+  },
+  {
+   "id": "n119",
+   "type": "obligation",
+   "trigger": "141|will",
+   "action": "141|be notified in writing",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n120",
+   "type": "prohibition",
+   "trigger": "142|shall not",
+   "action": "142|be paid by the Company >> section E",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x50"
+   ]
+  },
+  {
+   "id": "n121",
+   "type": "obligation",
+   "trigger": "143|agrees to",
+   "action": "143|hold the Federal Government harmless >> described above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n122",
+   "type": "prohibition",
+   "trigger": "145#1|shall",
+   "action": "145|be admitted to any share >> therefrom",
+   "note": "binds Members of Congress and Resident Commissioners, who are not parties; the negative is in 'No Member'",
+   "bearers": []
+  },
+  {
+   "id": "n123",
+   "type": "right",
+   "trigger": "147|may",
+   "action": "147|exercise, the right to offset >> and the FIA",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l28"
+   ]
+  },
+  {
+   "id": "n124",
+   "type": "prohibition",
+   "trigger": "150|shall",
+   "action": "150|be allowed",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x51"
+   ],
+   "note": "'No offset shall be allowed'"
+  },
+  {
+   "id": "n125",
+   "type": "right",
+   "trigger": "151#2|may",
+   "action": "151|be offset against it",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n126",
+   "type": "prohibition",
+   "trigger": "153|shall not",
+   "action": "153|discriminate against >> national origin",
+   "bearers": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n127",
+   "type": "obligation",
+   "trigger": "155|shall",
+   "action": "155|be written pursuant to this Arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x52",
+    "x53",
+    "x54"
+   ]
+  },
+  {
+   "id": "n128",
+   "type": "right",
+   "trigger": "158|shall have access to",
+   "action": "158|any books, documents >> this Arrangement",
+   "bearers": [
+    "p3",
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n129",
+   "type": "obligation",
+   "trigger": "159|shall",
+   "action": "159|keep records >> to this Arrangement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n130",
+   "type": "obligation",
+   "trigger": "160|shall",
+   "action": "160|be retained and available",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l29",
+    "l30"
+   ],
+   "note": "words appear lost before 'and to financial assistance'"
+  },
+  {
+   "id": "n131",
+   "type": "right",
+   "trigger": "161|shall have access to",
+   "action": "161|policyholder and claim records",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n132",
+   "type": "obligation",
+   "trigger": "166|is solely responsible for",
+   "action": "166|its obligations to its insured >> pursuant hereto",
+   "bearers": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle III"
+   ],
+   "at": "54|Article III"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle IV"
+   ],
+   "at": "54|Article IV"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.C"
+   ],
+   "at": "63|C. of this article"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cII.G"
+   ],
+   "at": "69|Article II.G"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cII.E"
+   ],
+   "at": "77|Article II, Section E"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle IV"
+   ],
+   "at": "77|Article IV"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.D.3.a"
+   ],
+   "at": "82|Article III, Section D.3.a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle III"
+   ],
+   "at": "82#2|Article III"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.D.3.a",
+    "cIII.D.3.b",
+    "cIII.D.3.c"
+   ],
+   "at": "84|Article III, Section D.3.a-c"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cII.E"
+   ],
+   "at": "87|Article II, Section E"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle IV"
+   ],
+   "at": "87|Article IV"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.C",
+    "cIII.D",
+    "cIII.E"
+   ],
+   "at": "91|Article III, Sections C, D, and E"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.D"
+   ],
+   "at": "94|Article III, Section D"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.E"
+   ],
+   "at": "95|Article III, Section E"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.C"
+   ],
+   "at": "96|Article III, Section C"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C.1"
+   ],
+   "at": "105|Article V.C.1"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C.2"
+   ],
+   "at": "105|Article V.C.2"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C.1.a",
+    "cV.C.1.b",
+    "cV.C.1.c",
+    "cV.C.1.d"
+   ],
+   "at": "114|Article V, Section C.1.a through d"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C.2"
+   ],
+   "at": "116|Article V, Section C.2"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C.2"
+   ],
+   "at": "119|Article V, Section C.2"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "cV.C"
+   ],
+   "at": "125|Article V, Section C."
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle IV"
+   ],
+   "at": "125#1|Article IV"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle IV"
+   ],
+   "at": "125#2|Article IV"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle VIII"
+   ],
+   "at": "136|this section"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle VIII"
+   ],
+   "at": "137|This Article"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "cIII.D.3.d"
+   ],
+   "at": "141|Article III, Section D.3.d"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "cII.E"
+   ],
+   "at": "142|Article II, section E"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle II"
+   ],
+   "at": "171|Article II"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "cArticle III"
+   ],
+   "at": "171|Article III"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "norm": "n17",
+   "at": "36|Continual failure to meet these requirements",
+   "clause": "cII.B"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n54",
+   "at": "79|Failure to meet these requirements",
+   "duty": "n52"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n54",
+   "at": "79|Failure to meet these requirements",
+   "duty": "n53"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n87",
+   "at": "113|Material failure to comply >> to the Company"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n88",
+   "at": "113|Material failure to comply >> to the Company"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n92",
+   "at": "117|unable or otherwise fails to carry out its obligations under this Arrangement"
+  }
+ ],
+ "notes": "The 'Addendum' redefines 'Company' with 'includes'; not recorded as a second definition. Calculation statements are recorded as amounts, not norms."
+}

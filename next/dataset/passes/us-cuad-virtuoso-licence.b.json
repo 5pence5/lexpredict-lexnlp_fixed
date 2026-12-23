@@ -1,0 +1,3176 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "7|1. BACKGROUND",
+   "heading": "BACKGROUND"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "7|1.1 In the course",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "8|1.2 JHU has",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "9|1.3 Company",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": "10|1.4 All references",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. DEFINITIONS",
+   "heading": "DEFINITIONS"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "10|2.1 \"EFFECTIVE",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "11|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "11|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "12|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": "15|2.5",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "at": "17|2.6",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "at": "19|2.7",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "20|3. GRANT",
+   "heading": "GRANT"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "20|3.1 License Granted",
+   "heading": "License Granted",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "21|3.2 No Sublicensing",
+   "heading": "No Sublicensing",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "21|4. PAYMENTS",
+   "heading": "PAYMENTS, ROYALTY AND REPORTING"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "21|4.1 License Fee",
+   "heading": "License Fee",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "23|4.2 Minimum",
+   "heading": "Minimum Annual Royalties",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "27|4.3 Running",
+   "heading": "Running Royalties",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "30|4.4 Reporting",
+   "heading": "Reporting and Payments",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "33|4.5 Late",
+   "heading": "Late Payments",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "35|4.6 Records",
+   "heading": "Records",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "40|4.7 Non-Arms",
+   "heading": "Non-Arms Length Transactions",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "42|4.8 Method",
+   "heading": "Method of Payment",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "at": "42|4.9 Payment",
+   "heading": "Payment Information",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "at": "50|4.10 Invoices",
+   "heading": "Invoices",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7(1)",
+   "label": "4.7(1)",
+   "at": "41|1) the net",
+   "parent": "c4.7"
+  },
+  {
+   "id": "c4.7(2)",
+   "label": "4.7(2)",
+   "at": "41|2) the NET",
+   "parent": "c4.7"
+  },
+  {
+   "id": "c4.7(3)",
+   "label": "4.7(3)",
+   "at": "41|3) the fair",
+   "parent": "c4.7"
+  },
+  {
+   "id": "c4.7(4)",
+   "label": "4.7(4)",
+   "at": "41|4) the net",
+   "parent": "c4.7"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "51|5. PATENT MATTERS",
+   "heading": "PATENT MATTERS"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "51|5.1 Prosecution",
+   "heading": "Prosecution & Maintenance",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "53|5.2 Right",
+   "heading": "Right to Enforce",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "54|6. TERM",
+   "heading": "TERM AND TERMINATION"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "54|6.1",
+   "heading": "Expiration",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "55|6.2",
+   "heading": "Termination by Company",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "56|6.3",
+   "heading": "Termination by JHU",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "57|6.4",
+   "heading": "Unpaid Royalty/Reversion of Rights",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "at": "58|6.5",
+   "heading": "Survival",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "61|7. DEFAULT",
+   "heading": "DEFAULT"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "61|7.1",
+   "heading": "Default & Termination",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "63|8. NOTICES",
+   "heading": "NOTICES"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "63|8.1 Notice",
+   "heading": "Notice Information",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "65|9. MISCELLANEOUS",
+   "heading": "MISCELLANEOUS"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "65|9.1",
+   "heading": "Audit",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "66|9.2",
+   "heading": "Assignment",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "at": "69|9.3",
+   "heading": "Severability",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "at": "70|9.4",
+   "heading": "Use of Name",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.5",
+   "label": "9.5",
+   "at": "71|9.5",
+   "heading": "Duties of the Parties",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.6",
+   "label": "9.6",
+   "at": "74|9.6",
+   "heading": "Disclaimer of Warranties",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.7",
+   "label": "9.7",
+   "at": "81|9.7",
+   "heading": "Indemnification",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.8",
+   "label": "9.8",
+   "at": "87|9.8",
+   "heading": "Product Liability",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.9",
+   "label": "9.9",
+   "at": "90|9.9",
+   "heading": "Entire Agreement",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.10",
+   "label": "9.10",
+   "at": "93|9.10",
+   "heading": "Amendment & Waiver",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.11",
+   "label": "9.11",
+   "at": "96|9.11",
+   "heading": "Binding Effect",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.12",
+   "label": "9.12",
+   "at": "97|9.12",
+   "heading": "Governing Law",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.13",
+   "label": "9.13",
+   "at": "99|9.13",
+   "heading": "Headings",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.14",
+   "label": "9.14",
+   "at": "99|9.14",
+   "heading": "Use of Name",
+   "parent": "c9"
+  },
+  {
+   "id": "cExhibit_A",
+   "label": "Exhibit A",
+   "at": "110|EXHIBIT A",
+   "heading": "LICENSE FEES and ROYALTY"
+  },
+  {
+   "id": "cExhibit_A.1",
+   "label": "Exhibit A.1",
+   "at": "110|1. LICENSE FEE",
+   "heading": "LICENSE FEE",
+   "parent": "cExhibit_A"
+  },
+  {
+   "id": "cExhibit_A.1.1",
+   "label": "Exhibit A.1.1",
+   "at": "110|1.1 The license",
+   "parent": "cExhibit_A.1"
+  },
+  {
+   "id": "cExhibit_A.1.2",
+   "label": "Exhibit A.1.2",
+   "at": "110|1.2 In addition",
+   "parent": "cExhibit_A.1"
+  },
+  {
+   "id": "cExhibit_A.1.2(i)",
+   "label": "Exhibit A.1.2(i)",
+   "at": "113|(i) up to",
+   "parent": "cExhibit_A.1.2"
+  },
+  {
+   "id": "cExhibit_A.1.2(ii)",
+   "label": "Exhibit A.1.2(ii)",
+   "at": "113|(ii) if the",
+   "parent": "cExhibit_A.1.2"
+  },
+  {
+   "id": "cExhibit_A.1.2(a)",
+   "label": "Exhibit A.1.2(a)",
+   "at": "115|(a) any entity",
+   "parent": "cExhibit_A.1.2"
+  },
+  {
+   "id": "cExhibit_A.1.2(b)",
+   "label": "Exhibit A.1.2(b)",
+   "at": "115|(b) any entity",
+   "parent": "cExhibit_A.1.2"
+  },
+  {
+   "id": "cExhibit_A.2",
+   "label": "Exhibit A.2",
+   "at": "115|2. EARNED",
+   "heading": "EARNED ROYALTY",
+   "parent": "cExhibit_A"
+  },
+  {
+   "id": "cExhibit_A.2.1",
+   "label": "Exhibit A.2.1",
+   "at": "115|2.1 Annual",
+   "heading": "Annual Earned Royalty",
+   "parent": "cExhibit_A.2"
+  },
+  {
+   "id": "cExhibit_A.2.1.1",
+   "label": "Exhibit A.2.1.1",
+   "at": "116|2.1.1",
+   "parent": "cExhibit_A.2.1"
+  },
+  {
+   "id": "cExhibit_A.2.2",
+   "label": "Exhibit A.2.2",
+   "at": "116|2.2 Royalty",
+   "heading": "Royalty Stacking",
+   "parent": "cExhibit_A.2"
+  },
+  {
+   "id": "cExhibit_A.2.3",
+   "label": "Exhibit A.2.3",
+   "at": "119|2.3 Least",
+   "heading": "Least Developed Countries",
+   "parent": "cExhibit_A.2"
+  },
+  {
+   "id": "cExhibit_A.2.3(i)",
+   "label": "Exhibit A.2.3(i)",
+   "at": "119|(i) LICENSED",
+   "parent": "cExhibit_A.2.3"
+  },
+  {
+   "id": "cExhibit_A.2.3(ii)",
+   "label": "Exhibit A.2.3(ii)",
+   "at": "119|(ii) LICENSED",
+   "parent": "cExhibit_A.2.3"
+  },
+  {
+   "id": "cExhibit_A.3",
+   "label": "Exhibit A.3",
+   "at": "120|3. MINIMUM",
+   "heading": "MINIMUM ANNUAL ROYALTIES",
+   "parent": "cExhibit_A"
+  },
+  {
+   "id": "cExhibit_A.3.1",
+   "label": "Exhibit A.3.1",
+   "at": "120|3.1",
+   "parent": "cExhibit_A.3"
+  },
+  {
+   "id": "cExhibit_A.3.2",
+   "label": "Exhibit A.3.2",
+   "at": "121|3.2",
+   "parent": "cExhibit_A.3"
+  },
+  {
+   "id": "cExhibit_A.4",
+   "label": "Exhibit A.4",
+   "at": "122|4. LIQUIDITY",
+   "heading": "LIQUIDITY EVENT",
+   "parent": "cExhibit_A"
+  },
+  {
+   "id": "cExhibit_A.4.1",
+   "label": "Exhibit A.4.1",
+   "at": "122|4.1 COMPANY",
+   "parent": "cExhibit_A.4"
+  },
+  {
+   "id": "cExhibit_A.4.2",
+   "label": "Exhibit A.4.2",
+   "at": "124|4.2",
+   "parent": "cExhibit_A.4"
+  },
+  {
+   "id": "cExhibit_A.4.3",
+   "label": "Exhibit A.4.3",
+   "at": "126|4.3",
+   "parent": "cExhibit_A.4"
+  },
+  {
+   "id": "cExhibit_A.4.4",
+   "label": "Exhibit A.4.4",
+   "at": "129|4.4 \"Aggregate",
+   "parent": "cExhibit_A.4"
+  },
+  {
+   "id": "cExhibit_A.4.4.1",
+   "label": "Exhibit A.4.4.1",
+   "at": "129|4.4.1",
+   "parent": "cExhibit_A.4.4"
+  },
+  {
+   "id": "cExhibit_A.4.4.1(a)",
+   "label": "Exhibit A.4.4.1(a)",
+   "at": "129|(a) all cash",
+   "parent": "cExhibit_A.4.4.1"
+  },
+  {
+   "id": "cExhibit_A.4.4.1(b)",
+   "label": "Exhibit A.4.4.1(b)",
+   "at": "129|(b) all cash",
+   "parent": "cExhibit_A.4.4.1"
+  },
+  {
+   "id": "cExhibit_A.4.4.2",
+   "label": "Exhibit A.4.4.2",
+   "at": "129|4.4.2",
+   "parent": "cExhibit_A.4.4"
+  },
+  {
+   "id": "cExhibit_A.4.4.2(a)",
+   "label": "Exhibit A.4.4.2(a)",
+   "at": "130|(a) all cash",
+   "parent": "cExhibit_A.4.4.2"
+  },
+  {
+   "id": "cExhibit_A.4.4.2(b)",
+   "label": "Exhibit A.4.4.2(b)",
+   "at": "130|(b) all cash",
+   "parent": "cExhibit_A.4.4.2"
+  },
+  {
+   "id": "cExhibit_A.4.4.3",
+   "label": "Exhibit A.4.4.3",
+   "at": "131|4.4.3",
+   "parent": "cExhibit_A.4.4"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(a)",
+   "label": "Exhibit A.4.4.3(a)",
+   "at": "132|(a) If traded",
+   "parent": "cExhibit_A.4.4.3"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(b)",
+   "label": "Exhibit A.4.4.3(b)",
+   "at": "132|(b) If actively",
+   "parent": "cExhibit_A.4.4.3"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(c)",
+   "label": "Exhibit A.4.4.3(c)",
+   "at": "133|(c) The method",
+   "parent": "cExhibit_A.4.4.3"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(d)",
+   "label": "Exhibit A.4.4.3(d)",
+   "at": "134|(d) For securities",
+   "parent": "cExhibit_A.4.4.3"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(d)(i)",
+   "label": "Exhibit A.4.4.3(d)(i)",
+   "at": "134|(i) determined",
+   "parent": "cExhibit_A.4.4.3(d)"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(d)(ii)",
+   "label": "Exhibit A.4.4.3(d)(ii)",
+   "at": "135|(ii) approved",
+   "parent": "cExhibit_A.4.4.3(d)"
+  },
+  {
+   "id": "cExhibit_A.4.4.3(d)(iii)",
+   "label": "Exhibit A.4.4.3(d)(iii)",
+   "at": "135|(iii) determined",
+   "parent": "cExhibit_A.4.4.3(d)"
+  },
+  {
+   "id": "cExhibit_A.4.5",
+   "label": "Exhibit A.4.5",
+   "at": "138|4.5 \"Pre-Money",
+   "parent": "cExhibit_A.4"
+  },
+  {
+   "id": "cExhibit_A.4.5(i)",
+   "label": "Exhibit A.4.5(i)",
+   "at": "138|(i) the price",
+   "parent": "cExhibit_A.4.5"
+  },
+  {
+   "id": "cExhibit_A.4.5(ii)",
+   "label": "Exhibit A.4.5(ii)",
+   "at": "138|(ii) the total",
+   "parent": "cExhibit_A.4.5"
+  },
+  {
+   "id": "cExhibit_B",
+   "label": "Exhibit B",
+   "at": "141|EXHIBIT B",
+   "heading": "QUARTERLY SALES & ROYALTY REPORT"
+  },
+  {
+   "id": "cExhibit_C",
+   "label": "Exhibit C",
+   "at": "148|EXHIBIT C"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "The Johns Hopkins University",
+   "kind": "company",
+   "at": "5|The Johns Hopkins University",
+   "role": "JHU",
+   "aliases": [
+    "JHU",
+    "Johns Hopkins University"
+   ],
+   "not_in": [
+    "JHU Agreement",
+    "JHU Ref",
+    "JHU REF",
+    "JHU Tech Transfer",
+    "Johns Hopkins University Central Lockbox",
+    "Johns Hopkins Technology Ventures",
+    "Johns Hopkins Health System",
+    "Johns Hopkins Hospital"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Virtuoso Surgical, Inc.",
+   "kind": "company",
+   "at": "6|Virtuoso Surgical, Inc.",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "COMPANY",
+    "LICENSEE",
+    "VIRTUOSO SURGICAL, INC."
+   ],
+   "not_in": [
+    "VIRTUOSO SURGICAL, INC., 1-A"
+   ],
+   "note": "LICENSEE in 9.14 is a slip for Company"
+  },
+  {
+   "id": "p3",
+   "name": "Robert Webster, III",
+   "kind": "person",
+   "at": "8|Robert Webster, III",
+   "aliases": [
+    "Robert James Webster, III"
+   ],
+   "note": "one of the Inventors"
+  },
+  {
+   "id": "p4",
+   "name": "Noah Cowan",
+   "kind": "person",
+   "at": "8|Noah Cowan",
+   "aliases": [
+    "Noah J. Cowan"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Allison Okamura",
+   "kind": "person",
+   "at": "8|Allison Okamura",
+   "aliases": [
+    "Allison M. Okamura"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Russell Taylor",
+   "kind": "person",
+   "at": "8|Russell Taylor",
+   "aliases": [
+    "Russell H. Taylor"
+   ]
+  },
+  {
+   "id": "p7",
+   "name": "The Johns Hopkins Health Systems",
+   "kind": "company",
+   "at": "84|The Johns Hopkins Health Systems",
+   "aliases": [
+    "Johns Hopkins Health System",
+    "The Johns Hopkins Health System Corporation"
+   ]
+  },
+  {
+   "id": "p8",
+   "name": "Assignee",
+   "kind": "other",
+   "at": "112|Assignee",
+   "note": "assignee of JHU's preemptive rights, defined in Exhibit A"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5#2|Agreement",
+   "meaning": "5|This Non-Exclusive License Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "5|JHU",
+   "meaning": "5|The Johns Hopkins University",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "6|Company",
+   "meaning": "6|Virtuoso Surgical, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "8|Inventors",
+   "meaning": "8|Drs. Robert Webster >> Russell Taylor"
+  },
+  {
+   "id": "d5",
+   "term": "10|EFFECTIVE DATE",
+   "meaning": "10|the date the last party hereto has executed this Agreement"
+  },
+  {
+   "id": "d6",
+   "term": "11|LICENSED FIELD",
+   "meaning": "11|Cannulated Surgical Intervention"
+  },
+  {
+   "id": "d7",
+   "term": "11|LICENSED PRODUCT(S)",
+   "meaning": "11|any material, compositions, or other product >> contributory, or inducement to infringe)"
+  },
+  {
+   "id": "d8",
+   "term": "12|LICENSED SERVICE(S)",
+   "meaning": "12|the performance on behalf of a third party >> contributory or inducement to infringe)"
+  },
+  {
+   "id": "d9",
+   "term": "15|NET SALES",
+   "meaning": "15|gross sales revenues and fees >> and sales taxes"
+  },
+  {
+   "id": "d10",
+   "term": "17|NET SERVICE REVENUES",
+   "meaning": "17|gross service revenues and fees >> reference to the LICENSED SERVICE(S)"
+  },
+  {
+   "id": "d11",
+   "term": "19#1|PATENT RIGHT(S)",
+   "meaning": "19|collectively, JHU's interest >> granted or registered thereon"
+  },
+  {
+   "id": "d12",
+   "term": "112|Equity Securities",
+   "meaning": "112|any equity securities or securities that are convertible into equity securities of COMPANY"
+  },
+  {
+   "id": "d13",
+   "term": "114|Assignee",
+   "meaning": "115|(a) any entity >> controlled by JHU",
+   "party": "p8"
+  },
+  {
+   "id": "d14",
+   "term": "116#1|Other Royalties",
+   "meaning": "116|running royalties on any patent rights not licensed hereunder"
+  },
+  {
+   "id": "d15",
+   "term": "119|LEAST DEVELOPED COUNTRIES",
+   "meaning": "119|Least Developed Countries as defined by >> \"Statistical Annex\""
+  },
+  {
+   "id": "d16",
+   "term": "123#1|Trailing Consideration",
+   "meaning": "123|additional contingent amounts"
+  },
+  {
+   "id": "d17",
+   "term": "129|Aggregate Consideration",
+   "meaning": "129|the amount equal to >> holders of COMPANY's securities, when and if actually paid"
+  },
+  {
+   "id": "d18",
+   "term": "138|Pre-Money Valuation",
+   "meaning": "138|the amount equal to the product >> consummation of the Initial Public Offering"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "30|Upon achieving first commercial sale of LICENSED PRODUCTS and LICENSED SERVICES"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "33|In the event that any payment due hereunder is not made when due"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "37|provided that if any such inspection shall reveal >> more of such payment"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "37|if any such inspection shall reveal >> more of such payment"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "40|in the event any LICENSED PRODUCT(S) shall be sold to an affiliated company >> special rebates or allowances)"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "56|if Company has not made any sales >> LICENSED SERVICE(S)."
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "61|Upon breach or default of any term or condition of this Agreement by either party"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "62|If the default or breach is not corrected within said sixty (60) day period"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "66|except that the Company shall have the right >> to that party"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "66|in the case of the sale or transfer by the Company >> PATENT RIGHT(S)"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "70|without prior written consent from an authorized representative of JHU"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "88|Upon JHU's request"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "89|If such Product Liability insurance is underwritten on a 'claims made' basis"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "93|only by a written instrument >> waiving compliance"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "101|Unless otherwise required by law"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "101|without JHU's prior written approval of such use"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "102|upon their request"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "102|except where JHU is required by law to do so"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "112|If COMPANY proposes to sell any equity securities >> in any new round of financing"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "116|If COMPANY is required to pay running royalties >> particular LICENSED PRODUCT or LICENSED SERVICE"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "119|but only if COMPANY sells such LICENSED PRODUCTS at COMPANY's cost of production thereof",
+   "note": "applies to item (ii) only"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "122|upon the occurrence of a Liquidity Event"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "123|if there are additional contingent amounts >> subsequent events"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "125|in the event the form of consideration paid or payable includes securities for which there is not an active public market"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "126|For an Initial Public Offering"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "5|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "15|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "27|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "40|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "49|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "61|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "69|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "81|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "93|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "107|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "110|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "119|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "129|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "138|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "141|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2016-05-03",
+   "role": "other",
+   "at": "148|May 3, 2016",
+   "note": "page header"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "3|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "13|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "25|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "38|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "47|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "59|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "67|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "79|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "91|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "105|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t27",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "108|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "117|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t29",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "127|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t30",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "136|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t31",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "139|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t32",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "146|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t33",
+   "kind": "date",
+   "value": "2019-12-27",
+   "role": "other",
+   "at": "167|12/27/2019",
+   "note": "source footer"
+  },
+  {
+   "id": "t34",
+   "kind": "date",
+   "value": "2016-05-11",
+   "role": "signature",
+   "at": "107|5/11/2016"
+  },
+  {
+   "id": "t35",
+   "kind": "date",
+   "value": "2016-05-04",
+   "role": "signature",
+   "at": "107|5/4/2016"
+  },
+  {
+   "id": "t36",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "22|thirty (30) days"
+  },
+  {
+   "id": "t37",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "24|thirty (30) days"
+  },
+  {
+   "id": "t38",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "other",
+   "at": "24|first anniversary"
+  },
+  {
+   "id": "t39",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": "24|one year"
+  },
+  {
+   "id": "t40",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|thirty (30) days"
+  },
+  {
+   "id": "t41",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "33|tenth day"
+  },
+  {
+   "id": "t42",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "35|three (3) years"
+  },
+  {
+   "id": "t43",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "notice",
+   "at": "36|ten (10) business days"
+  },
+  {
+   "id": "t44",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": "55|sixty (60) days"
+  },
+  {
+   "id": "t45",
+   "kind": "duration",
+   "value": "4",
+   "unit": "quarter",
+   "role": "period",
+   "at": "56|four consecutive quarters"
+  },
+  {
+   "id": "t46",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "62|sixty (60) days"
+  },
+  {
+   "id": "t47",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "62|sixty (60) day"
+  },
+  {
+   "id": "t48",
+   "kind": "duration",
+   "value": "7",
+   "unit": "business_day",
+   "role": "notice",
+   "at": "71|seven (7) business days"
+  },
+  {
+   "id": "t49",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "other",
+   "at": "120|1st anniversary"
+  },
+  {
+   "id": "t50",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "123|thirty (30) days"
+  },
+  {
+   "id": "t51",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "132#1|thirty day (30)"
+  },
+  {
+   "id": "t52",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "period",
+   "at": "132#1|three (3) days"
+  },
+  {
+   "id": "t53",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "132#2|thirty day (30)"
+  },
+  {
+   "id": "t54",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "period",
+   "at": "132#2|three (3) days"
+  },
+  {
+   "id": "t55",
+   "kind": "date",
+   "role": "effective",
+   "at": "141#1|_________________"
+  },
+  {
+   "id": "t56",
+   "kind": "date",
+   "role": "period",
+   "at": "141|_________ TO",
+   "note": "blank start of reporting period"
+  },
+  {
+   "id": "t57",
+   "kind": "date",
+   "role": "period",
+   "at": "141|TO _________",
+   "note": "blank end of reporting period"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t36"
+   ],
+   "anchor": "22|EFFECTIVE DATE",
+   "at": "22|within thirty (30) days of the EFFECTIVE DATE"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t37",
+    "t38"
+   ],
+   "anchor": "24|each anniversary of the EFFECTIVE DATE",
+   "at": "24|within thirty (30) days of each anniversary >> beginning with the first anniversary"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t40"
+   ],
+   "anchor": "28|end of each calendar quarter",
+   "at": "28|within thirty (30) days of the end of each calendar quarter following first commercial sale of LICENSED PRODUCT or providing LICENSED SERVICES"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "times": [
+    "t41"
+   ],
+   "anchor": "33|due date",
+   "at": "33|beginning on the tenth day following the due date thereof"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t43"
+   ],
+   "at": "36|upon ten (10) business days' written notice to the Company"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": "49|completion of such payment",
+   "at": "49|upon completion of such payment"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t44"
+   ],
+   "at": "55|upon giving JHU sixty (60) days written notice"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t46"
+   ],
+   "anchor": "62|receipt of such notice",
+   "at": "62|a period of sixty (60) days after receipt of such notice"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "times": [
+    "t48"
+   ],
+   "anchor": "71|proposed public disclosure",
+   "at": "71|at least seven (7) business days notice of any proposed public disclosure"
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "anchor": "87|first commercial sale",
+   "at": "87|Prior to first commercial sale of any LICENSED PRODUCT(S) or LICENSED SERVICE(S) as the case may be in any particular country"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "anchor": "123|the first to occur of either a Liquidation Event or an Initial Public Offering",
+   "at": "123|after only the first to occur of either a Liquidation Event or an Initial Public Offering"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "anchor": "123|closing",
+   "at": "123|upon closing"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t50"
+   ],
+   "anchor": "123|receipt thereof by COMPANY",
+   "at": "123|within thirty (30) days after receipt thereof by COMPANY"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "2000",
+   "currency": "USD",
+   "role": "fee",
+   "at": "110|two-thousand dollars ($2000)"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "5",
+   "role": "fee",
+   "at": "110|five percent (5%)",
+   "base": "110|outstanding common and preferred shares on a fully diluted basis of COMPANY"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "3000",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": "121|Three-thousand dollars ($3000)"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "value": "6",
+   "role": "interest",
+   "at": "33|six percent (6%)",
+   "per": "year"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": "37|five percent (5%)",
+   "base": "37|such payment",
+   "note": "a stated minimum: or more"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "royalty",
+   "at": "15|gross sales revenues and fees >> and sales taxes",
+   "note": "base of the running royalty"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "royalty",
+   "at": "17|gross service revenues and fees >> reference to the LICENSED SERVICE(S)",
+   "note": "base of the running royalty"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "royalty",
+   "at": "40|the greater of >> paid by the purchaser"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "2000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": "111|two million dollars ($2,000,000)"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "5",
+   "role": "share",
+   "at": "113|five percent (5%)",
+   "base": "113|Equity Securities offered for sale",
+   "note": "maximum: up to"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "4",
+   "role": "royalty",
+   "at": "116|Four percent (4%)",
+   "base": "116|sum of NET REVENUES"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "50",
+   "role": "discount",
+   "at": "116|half (50%)",
+   "base": "116|such Other Royalties"
+  },
+  {
+   "id": "a13",
+   "kind": "percent",
+   "value": "50",
+   "role": "minimum royalty",
+   "at": "116|fifty percent (50%)",
+   "base": "116|those that would otherwise be due JHU"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "value": "1",
+   "role": "fee",
+   "at": "122|one percent (1%)",
+   "base": "122|Aggregate Consideration received by the COMPANY, or the total amount received by stockholders of COMPANY"
+  },
+  {
+   "id": "a15",
+   "kind": "formula",
+   "role": "fee",
+   "at": "129#1|the sum of: (a) >> if actually paid",
+   "note": "Aggregate Consideration, Asset Sale"
+  },
+  {
+   "id": "a16",
+   "kind": "formula",
+   "role": "fee",
+   "at": "129#2|the sum of >> holders of COMPANY's securities, when and if actually paid",
+   "note": "Aggregate Consideration, Merger or Stock Sale"
+  },
+  {
+   "id": "a17",
+   "kind": "formula",
+   "role": "fee",
+   "at": "138|the product of >> consummation of the Initial Public Offering",
+   "note": "Pre-Money Valuation"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "royalty",
+   "at": "141|$_________"
+  },
+  {
+   "id": "a19",
+   "kind": "formula",
+   "role": "price",
+   "at": "132|the average of the closing prices >> closing of such transaction",
+   "note": "value of exchange-traded securities"
+  },
+  {
+   "id": "a20",
+   "kind": "formula",
+   "role": "price",
+   "at": "132|the average of the closing bid prices >> closing of such transaction",
+   "note": "value of over-the-counter securities"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "9|agrees to",
+   "action": "9|comply with the terms and conditions in this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "20|grants",
+   "action": "20|to make, have made, import >> in the LICENSED FIELD",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "21|shall not",
+   "action": "21|sublicense to others under this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "21|nor",
+   "action": "21|extend the rights granted hereunder to any affiliated company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|pay to JHU a license fee, cash and equity, as set forth in Exhibit A",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "23|shall not",
+   "action": "23|be credited against royalties or other fees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "passive; the Company is the one who would credit the fee"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|pay to JHU minimum annual royalties as set forth in Exhibit A",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "24|shall be credited",
+   "action": "24|against the minimum annual royalties due on that anniversary date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "credit of running royalties paid in the preceding year"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|pay to JHU, a running royalty >> for the term of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a11",
+    "a6",
+    "a7"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|be paid by Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "non-US taxes"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "29|shall not",
+   "action": "29|be deducted from royalty or other payments due to JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|provide a quarterly royalty report >> required in Paragraph 4.3",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|disclose the amount of LICENSED PRODUCT(S) >> by Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|provide all required reports in electronic format to the email address specified by JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|accrue interest",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "note": "the late payer is the Company"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "34#1|shall",
+   "action": "34|be accompanied by all interest so accrued",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|make and retain, for a period of three (3) years >> required in Paragraph 4.4",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "36#1|shall",
+   "action": "36|be in accordance with generally accepted accounting principles consistently applied",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "36#2|shall",
+   "action": "36|permit the inspection and copying >> during regular business hours",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "37|shall not",
+   "action": "37|be made more than once each calendar year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "37#2|shall",
+   "action": "37|be paid by JHU",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "costs of inspection and copying"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "37#3|shall",
+   "action": "37|be borne by the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "40|shall be based upon",
+   "action": "40|the greater of >> paid by the purchaser",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "amounts": [
+    "a8",
+    "a11"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "42#1|shall",
+   "action": "42|be made in U.S. Dollars by either check or wire transfer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "42#2|shall",
+   "action": "42|be sent to: >> Reference: JHU Agreement A29889",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|designate in writing from time to time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "other addresses for payment"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "44|are to be",
+   "action": "44|made payable to \"The Johns Hopkins University\"",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|be made through: >> Type of account: depository",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "49#1|shall",
+   "action": "49|be responsible for any and all costs associated with wire transfers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "49#2|shall",
+   "action": "49|provide JHU with the date of wire transfer payment and ACH confirmation number",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "50|may",
+   "action": "50|be electronically provided by e-mail service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "50|will",
+   "action": "50|send invoices to an e-mail address provided by Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|provide JHU with any updates to this e-mail address",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "51|shall",
+   "action": "51|file, prosecute and maintain all patents and patent applications specified under PATENT RIGHT(S)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'at its sole option and discretion' makes this a right"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "52|shall have",
+   "action": "52|full and complete control over all patent matters",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "53|shall have the first right to",
+   "action": "53|enforce the PATENT RIGHTS >> LICENSED FIELD OF USE",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "55|may",
+   "action": "55|terminate this Agreement and the license granted herein, for any reason",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "56|may",
+   "action": "56|terminate this Agreement and the license granted herein",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|be given written notice of such default in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "borne by the party not in default"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": "62#1|shall have",
+   "action": "62|a period of sixty (60) days after receipt of such notice to correct the default or breach",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "62|shall have the right to",
+   "action": "62|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "63#1|shall",
+   "action": "63|be in writing and sent by registered mail >> in accordance with this Paragraph 8.1",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "65|shall have the right to",
+   "action": "65|audit any and all Company records related to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": "66|shall not",
+   "action": "66|be assignable to another party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "printed passively; the exception shows it binds the Company"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "66|shall have the right to",
+   "action": "66|assign this Agreement to another party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": "70|shall not",
+   "action": "70|use the name of The Johns Hopkins University >> fundraising documents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p7",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|allow at least seven (7) business days notice >> provide written consent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "73|incumbent upon",
+   "action": "73|evaluate the rights and products in question",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "73|incumbent upon",
+   "action": "73|examine the materials and information provided by JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "73|incumbent upon",
+   "action": "73|determine for itself the validity >> other rights granted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "exemption",
+   "trigger": "77|DISCLAIMS",
+   "action": "77|ALL OBLIGATIONS AND LIABILITIES >> UNDER THIS AGREEMENT",
+   "bearers": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "78|ASSUMES",
+   "action": "78|ALL RESPONSIBILITY AND LIABILITY >> AS DEFINED IN THIS AGREEMENT",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "82|requires",
+   "action": "82|protect JHU and Inventors from such exposure >> protect JHU and Inventors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "84|shall",
+   "action": "84|indemnify, defend with counsel >> party defendant in any such lawsuit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p7",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "87#1|shall",
+   "action": "87|establish and maintain, in each country >> LICENSED SERVICE(S)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "87|will",
+   "action": "87|annually present evidence to JHU that such coverage is being maintained",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "88|will",
+   "action": "88|furnish JHU with a Certificate of Insurance of each product liability insurance policy obtained",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "88|shall",
+   "action": "88|be listed as an additional insured in Company's said insurance policies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "89|agrees",
+   "action": "89|that any change in underwriters >> throughout the term of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": "93#1|may",
+   "action": "93|be amended and any of its terms or conditions may be waived",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "'may ... only by' read as a ban unless in writing"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "98|shall",
+   "action": "98|be brought in the state or federal courts of Maryland",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "98|agree to",
+   "action": "98|waive their right to a jury trial",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "prohibition",
+   "trigger": "101|is prohibited from",
+   "action": "101|using the name \"The Johns Hopkins University\" >> other promotional activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p7",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "102#1|may",
+   "action": "102|disclose to all INVENTORS the terms and conditions of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "102#2|may",
+   "action": "102|acknowledge to third parties >> under Section 3 hereof",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "prohibition",
+   "trigger": "102|shall not",
+   "action": "102|disclose the financial terms of this Agreement to third parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "trigger": "103|grants JHU permission",
+   "action": "103|to include LICENSEE's name >> technology transfer-related stories",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": "104|shall have the right to",
+   "action": "104|list LICENSEE and display >> based upon JHU technology",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "110|shall",
+   "action": "110|issue to JHU that number of shares >> between COMPANY and JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "111|shall",
+   "action": "111|contain provisions protecting JHU against dilution >> less than two million dollars ($2,000,000)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "111|will",
+   "action": "111|also contain a provision for the piggy-back registration >> initial public offering",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "112|shall",
+   "action": "112|offer JHU and/or its Assignee >> Equity Securities offered for sale",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p8"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "114|shall",
+   "action": "114|be on the same terms and conditions >> sold in such financing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p8"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "116#1|shall",
+   "action": "116|pay an annual EARNED ROYALTY",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "note": "rate printed in 2.1.1"
+  },
+  {
+   "id": "n75",
+   "type": "right",
+   "trigger": "116|shall be entitled to",
+   "action": "116|credit half (50%) of such Other Royalties >> LICENSED PRODUCT or LICENSED SERVICE",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "exemption",
+   "trigger": "119|shall not",
+   "action": "119|be due and payable to JHU on NET REVENUES >> cost of production thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "the condition at the end qualifies item (ii) only, so it sits inside the action"
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "121|are creditable",
+   "action": "121|on a non-cumulative basis against MINIMUM ANNUAL ROYALTIES for that year only",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "122|will",
+   "action": "122|pay JHU a fee equal one percent (1%) >> stockholders of COMPANY",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l11",
+    "l12"
+   ],
+   "amounts": [
+    "a14",
+    "a15",
+    "a16"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "123#2|shall",
+   "action": "123|be due and payable to JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "note": "Trailing Consideration"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "124|shall",
+   "action": "124|be payable to JHU by COMPANY >> paid or payable to COMPANY or its security holders",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "125|will",
+   "action": "125|make a cash payment to JHU equal to the fair market value of such securities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": "126#1|shall",
+   "action": "126|be payable in the form of cash, and shall be based upon the Pre Money Valuation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "amounts": [
+    "a14",
+    "a17"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "prohibition",
+   "trigger": "135|not to",
+   "action": "135|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "approval of the value of securities"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "145|Please",
+   "action": "145|provide the JHU Ref. C04873",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": "145|is to be",
+   "action": "145|used to report quarterly royalty statements to JHU",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": "145|should",
+   "action": "145|be placed on Company letterhead",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": "145|should",
+   "action": "145|accompany any royalty payments due for the reporting period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": "145|shall",
+   "action": "145|be submitted even if no sales are reported",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": "22|Exhibit A"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": "23|Exhibit A"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4.3"
+   ],
+   "at": "24|Paragraph 4.3"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A"
+   ],
+   "at": "27|Exhibit A"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_B"
+   ],
+   "at": "30|Exhibit B"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4.3"
+   ],
+   "at": "30|Paragraph 4.3"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": "35#1|Paragraph 4.4"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": "35#2|Paragraph 4.4"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_C"
+   ],
+   "at": "19|EXHIBIT C"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c8.1"
+   ],
+   "at": "55|Paragraph 8.1"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1",
+    "c9.3",
+    "c9.4",
+    "c9.6",
+    "c9.7",
+    "c9.8",
+    "c9.13",
+    "c9.14"
+   ],
+   "at": "58|Paragraphs 4.1 >> 9.14 (Governing Law)",
+   "note": "9.13 and 9.14 are misprinted: Binding Effect is printed as 9.11 and Governing Law as 9.12"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c8.1"
+   ],
+   "at": "63|this Paragraph 8.1"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c9.6"
+   ],
+   "at": "75|THIS PARAGRAPH 9.6"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c9.7"
+   ],
+   "at": "85|this Paragraph 9.7"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c9.7"
+   ],
+   "at": "86|this Paragraph 9.7"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "102|Section 3"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A",
+    "cExhibit_B",
+    "cExhibit_C"
+   ],
+   "at": "99|All Exhibits"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": "110|Paragraph 4.1"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "114|section 7 of Exhibit A",
+   "note": "Exhibit A has no section 7"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A.4.1"
+   ],
+   "at": "124|Section 4.1 of this Exhibit A"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "cExhibit_A.4.4.3(a)",
+    "cExhibit_A.4.4.3(b)"
+   ],
+   "at": "133|clause (a) or (b)"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": "33|any payment due hereunder is not made when due"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n22",
+   "at": "37|any such inspection shall reveal that an error has been made"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n41",
+   "at": "61|Upon breach or default of any term or condition of this Agreement"
+  }
+ ],
+ "end": "107|IN WITNESS"
+}

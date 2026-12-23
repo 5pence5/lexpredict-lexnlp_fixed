@@ -1,0 +1,40 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 116,
+ "not_shown": [
+  "d1",
+  "l11",
+  "n17",
+  "q4",
+  "r1",
+  "r8",
+  "x14"
+ ],
+ "disputed": {
+  "n16": {
+   "why": "Later readers split on conditions: high-risk status, and so supervision, arises only through this \"When\" / \"When there is reasonable evidence\" governs the determination, not the supervision sentence.",
+   "should": "\"When there is reasonable evidence that Grantee has failed to comply with the terms of this Agreement\" [27]"
+  },
+  "q6": {
+   "why": "Later readers split on duty: \"timely reports of its operation\" are the quarterly reports, not the final financial one / High risk rests on failing Agreement terms; listed reasons \"are not limited to\".",
+   "should": "n25"
+  },
+  "q7": {
+   "why": "Later readers split on duty: \"nondiscrimination or equal opportunity requirement\" matches the civil rights duty in [53] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\".",
+   "should": "n35"
+  },
+  "q8": {
+   "why": "Later readers split on duty: \"Violation of any nondiscrimination\" requirement matches \"Will not discriminate\" in [54] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\".",
+   "should": "n36"
+  },
+  "q9": {
+   "why": "Later readers split on duty: \"equal opportunity requirement\" matches the affirmative action duty in [54] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\".",
+   "should": "n37"
+  },
+  "q10": {
+   "why": "Later readers split on duty: \"accounting system\" matches keeping records and accounts for proper accounting in [48] / Termination for uncorrected deficiencies under any terms; reasons \"not limited to\".",
+   "should": "n30"
+  }
+ }
+}

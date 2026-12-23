@@ -336,6 +336,7 @@
     "end": 59,
     "quote": "UNITED STATES OF AMERICA"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 35,
@@ -369,6 +370,7 @@
     "end": 103,
     "quote": "BOROUGH OF OLYPHANT, PENNSYLVANIA"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 70,
@@ -510,6 +512,7 @@
     "quote": "United States Department of Justice, Civil Rights Division, Coordination and Review Section"
    },
    "note": "The text uses \"Department\" and \"Department of Justice\" for the same body.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 105,
@@ -597,7 +600,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "An office acting for the United States.",
+   "note": "An office acting for the United States. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 983,

@@ -1,0 +1,4396 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-playa-amendment",
+ "language": "en",
+ "title": "PLAYAHOTELS RESORTSNV 03 14 2017-EX-10.22-STRATEGIC ALLIANCE AGREEMENT (Hyatt Ziva Cancun)",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "strategic alliance",
+ "split": "dev",
+ "group": "cuad-playahotels",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "8621625f68b9dd6dfad65f47fbc13779a8b65995dcd6eac85927d2cfcbc2b3f3",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c_1",
+   "label": "1",
+   "heading": "First Offer for Development Opportunities",
+   "at": {
+    "start": 3481,
+    "end": 6631,
+    "quote": "1. First Offer for Development Opportunities. During the period beginning on the Effective Date and ending on December 31, 2018 (the \"Development Term\"), each Party (the \"Offering Party\") agrees to provide to the other Party (the \"Receiving Party\") a right of first offer with respect to any proposed offer or arrangement, which the Offering Party (or its affiliate) desires to accept, under which the Offering Party or one of its affiliates would acquire the ownership of real property in the Market Area (the \"Development Property\") on which a Hyatt All-Inclusive Resort would operate (a \"Development Opportunity\").\n\nIf the Offering Party is required to offer the Receiving Party a Development Opportunity pursuant to this Section 1, the Offering Party must deliver written notice to the Receiving Party, together with reasonable due diligence information in the Offering Party's possession to enable the Receiving Party to evaluate the Development Opportunity (collectively, the \"Offer Notice\"). The Receiving Party will have ten (10) business days after receiving the Offer Notice to notify the Offering Party whether the Receiving Party exercises its right of first offer for that Development Opportunity. If the Receiving Party and exercises its right of first offer hereunder, and:\n\n(a) if the Receiving Party is Playa, then Playa (or its affiliate) and Hyatt's affiliate shall negotiate in good faith the terms of a management agreement and related documents under which Playa (or its affiliate) would manage a Hyatt All-Inclusive Resort on the Development Property (subject to a franchise agreement between Hyatt and the affiliate of Hyatt that would own the Development Property), provided that Hyatt's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice, and\n\n(b) if the Receiving Party is Hyatt, then Playa or its affiliate shall negotiate in good faith the terms of a franchise agreement and related documents for the operation (and, if applicable, development) of the Hyatt All-Inclusive Resort on the Development Property, provided that Playa's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice.   2\n\n\n\n\n\nIf the Receiving Party declines its right of first offer with respect to any Development Opportunity, or fails to notify the Offering Party of its decision within the ten (10) business-day period described above, or if Hyatt's affiliate or Playa's affiliate (as applicable) fails to acquire the Development Property within the sixty (60)-day period described above, then the right of first offer with respect to that Development Opportunity shall expire, and the Offering Party thereafter may acquire, develop and/or operate (and/or grant any other person or entity the right to acquire, develop and/or operate) an all-inclusive resort or other business on the Development Property without any restriction under this Agreement, subject to any restrictions under any Existing Franchise Agreement or other agreement between Hyatt (or its affiliate) and Playa (or its affiliate)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_1_a",
+   "label": "1(a)",
+   "parent": "c_1",
+   "at": {
+    "start": 4771,
+    "end": 5326,
+    "quote": "(a) if the Receiving Party is Playa, then Playa (or its affiliate) and Hyatt's affiliate shall negotiate in good faith the terms of a management agreement and related documents under which Playa (or its affiliate) would manage a Hyatt All-Inclusive Resort on the Development Property (subject to a franchise agreement between Hyatt and the affiliate of Hyatt that would own the Development Property), provided that Hyatt's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_1_b",
+   "label": "1(b)",
+   "parent": "c_1",
+   "at": {
+    "start": 5328,
+    "end": 6631,
+    "quote": "(b) if the Receiving Party is Hyatt, then Playa or its affiliate shall negotiate in good faith the terms of a franchise agreement and related documents for the operation (and, if applicable, development) of the Hyatt All-Inclusive Resort on the Development Property, provided that Playa's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice.   2\n\n\n\n\n\nIf the Receiving Party declines its right of first offer with respect to any Development Opportunity, or fails to notify the Offering Party of its decision within the ten (10) business-day period described above, or if Hyatt's affiliate or Playa's affiliate (as applicable) fails to acquire the Development Property within the sixty (60)-day period described above, then the right of first offer with respect to that Development Opportunity shall expire, and the Offering Party thereafter may acquire, develop and/or operate (and/or grant any other person or entity the right to acquire, develop and/or operate) an all-inclusive resort or other business on the Development Property without any restriction under this Agreement, subject to any restrictions under any Existing Franchise Agreement or other agreement between Hyatt (or its affiliate) and Playa (or its affiliate)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_2",
+   "label": "2",
+   "heading": "Introduction to Other Opportunities",
+   "at": {
+    "start": 6633,
+    "end": 7951,
+    "quote": "2. Introduction to Other Opportunities. If a third party (who is not an affiliate of Hyatt) approaches Hyatt during the Development Term with a proposed offer or arrangement, which Hyatt desires to accept, under which the third party would operate a Hyatt All-Inclusive Resort in the Market Area, and if that third party has not then already designated a management company to operate that Hyatt All-Inclusive Resort, then Hyatt agrees to provide notice to Playa and introduce Playa to that third party for purposes of enabling Playa (at its option) to negotiate for the opportunity to manage that Hyatt All-Inclusive Resort for that third party. Similarly, if a third party (who is not an affiliate of Playa) approaches Playa during the Development Term with a proposed offer or arrangement, which Playa desires to accept, under which Playa or its affiliate would manage an all- inclusive resort in the Market Area for that third party, and if that third party has not then already designated a brand under which that all-inclusive resort would operate, then Playa agrees to provide notice to Hyatt and introduce Hyatt to that third party for purposes of enabling Hyatt (at its option) to negotiate for the opportunity to provide that third party franchise rights to brand that resort as a Hyatt All-Inclusive Resort."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_3",
+   "label": "3",
+   "heading": "Notices",
+   "at": {
+    "start": 7953,
+    "end": 9211,
+    "quote": "3. Notices. Any notice required under this Agreement to be given by either Party to the other Party shall be in writing in the English language. Any required notice shall be effective two business days after it is sent by a recognized international courier service to the address of the other Party stated in this Agreement, or such other address as shall be notified to the other Party in writing, and any receipt issued by the courier service shall be conclusive evidence of the fact and date of sending of any such notice.\n\nContact details of the Parties are as follows:\n\nFor Hyatt: Hyatt Franchising Latin America Hyatt Hotels Corporation Hyatt Center - 12th Floor 71 South Wacker Drive Chicago, Illinois 60606 U.S.A. Attention: SVP Latin America Development   3\n\n\n\n\n\nwith a copy to:\n\nHyatt Hotels Corporation Hyatt Center - 12th Floor 71 South Wacker Drive Chicago, Illinois 60606 U.S.A. Attention: Executive Vice President, General Counsel\n\nFor Playa:\n\nPlaya Hotels & Resorts, B.V. c/o Playa Management USA LLC Playa Hotels & Resorts 1560 Sawgrass Corporate Parkway, Suite 310 Fort Lauderdale, Florida 33323 Attention: General Counsel\n\nor to such other address and to the attention of such persons as the Parties may designate by like notice hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_4",
+   "label": "4",
+   "heading": "Choice of Law",
+   "at": {
+    "start": 9213,
+    "end": 10051,
+    "quote": "4. Choice of Law. All matters relating to arbitration will be governed by the Federal Arbitration Act (9 U.S.C. Sections 1 et seq.). Except to the extent governed by the Federal Arbitration Act or other federal law, this Agreement and all claims arising from the relationship between Hyatt (and/or any of its Affiliates) and Playa (and/or any of its Affiliates) under this Agreement will be governed by the laws of the State of Illinois (U.S.A.), without regard to its conflict of laws rules, except that any Illinois law or any other law regulating the offer or sale of franchises, business opportunities, or similar interests, or governing the relationship between a franchisor and a franchisee or any similar relationship, will not apply unless its jurisdictional requirements are met independently without reference to this Section 4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5",
+   "label": "5",
+   "heading": "Dispute Resolution",
+   "at": {
+    "start": 10053,
+    "end": 15775,
+    "quote": "5. Dispute Resolution.\n\n(a) All disputes arising out of or in connection with this Agreement shall to the extent possible be settled amicably by negotiation between the Parties within fifteen (15) days from the date of written notice by either Party of the existence of such dispute, and, failing such amicable settlement, shall be finally settled by arbitration under the Rules of Arbitration of the International Chamber of Commerce (\"Rules\"). To the extent there is any conflict between the Rules and the Federal Arbitration Act as it pertains to such arbitration, the Rules shall prevail.\n\n(b) The arbitration panel shall consist of:\n\n(i) one arbitrator in the event the aggregate damages sought by the claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000), and the aggregate damages sought by the counter-claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000); or   4\n\n\n\n\n\n(ii) three arbitrators in the event the aggregate damages sought by the claimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000), or the aggregate damages sought by the counterclaimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000).\n\nEach arbitrator (1) shall have no fewer than ten (10) years' experience in the international hotel business, (2) shall be licensed to practice law in the United States, and (3) shall not be a person, or an affiliate of a person, who has any past, present or currently contemplated future business or personal relationship with either Playa, Hyatt or any of their respective affiliates.\n\n(c) The place of arbitration shall be New York, New York (USA).\n\n(d) The language to be used in the arbitration shall be English.\n\n(e) The arbitrator(s) shall have the power to grant any remedy or relief that they deem just and equitable, including injunctive relief, whether interim and/or final, and any provisional measures ordered by the arbitrator(s) may be specifically enforced by any court of competent jurisdiction. Each Party hereto retains the right to seek interim measures from a judicial or other governmental authority, and any such request shall not be deemed incompatible with the agreement to arbitrate or a waiver of the right to arbitrate.\n\n(f) An arbitral tribunal constituted under this Agreement may, unless consolidation would prejudice the rights of any Party, consolidate an arbitration hereunder with an arbitration under any Franchise Agreement between Hyatt (or its affiliate) and Playa (or its affiliate), if the arbitration proceedings raise common questions of law or fact. If two or more arbitral tribunals under these agreements issue consolidation orders, the order issued first shall prevail.\n\n(g) The Parties agree that the award(s) shall be binding upon Hyatt and Playa and each Party's parent company or companies (and all other Affiliates), principals, successors, and assigns, and that judgment on the award(s) may be entered in any court of competent jurisdiction, and the Parties waive any personal jurisdiction objections for the purpose of any enforcement proceedings under the 1958 United Nations Convention on the Recognition of Enforcement of Foreign Arbitral Awards. The arbitrator(s) may not award damages in excess of compensatory damages or otherwise in violation of the waiver in this Agreement.\n\n(h) Any award(s) shall be payable in U.S. Dollars. In the event that monetary damages are awarded, the award(s) shall include interest from the date of default to the date of payment of the award in full. The arbitrator(s) shall fix an appropriate rate of interest, compounded annually, which in no event shall be lower than the prime commercial lending rate charged by Hyatt's primary bank (as Hyatt may designate from time to time), to its most creditworthy commercial borrowers, averaged over the period from the date of the default to the date of the award.   5\n\n\n\n\n\n(i) Any award(s) rendered by the arbitrator(s) shall be final and binding on the parties, and each party hereby waives to the fullest extent permitted by law any right it may otherwise have under the laws of any jurisdiction to any form of appeal or collateral attack or to seek determination of a preliminary point of law by any courts (including any court within the Market Area or elsewhere).\n\n(j) The prevailing Party in any arbitration arising out of or related to this Agreement shall be entitled to recover from the losing Party all reasonable fees, costs and expenses incurred by the prevailing Party in connection with such arbitration (including any actions to enforce any award(s) or any of the provisions of this Section 5). If a Party prevails on some, but not all, of its claims, such Party shall be entitled to recover an equitable amount of such fees, costs and expenses as determined by the arbitrator(s). All amounts recovered by the prevailing Party under this Subsection shall be separate from, and in addition to, any other amount included in any award(s) rendered in favor of such Party pursuant to this Section 5.\n\n(k) Except as may be required by law, neither a Party nor its representatives nor a witness nor an arbitrator may disclose the existence, content, or results of any arbitration or amicable settlement under this Section 5 (collectively, \"Dispute Information\") without the prior written consent of both Parties. Each Party shall ensure that the Dispute Information is not disclosed to the press or to any other third person or entity without the prior consent of the other Party. The Parties shall coordinate with one another on all public statements, whether written or oral and no matter how disseminated, regarding the Dispute Information."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_a",
+   "label": "5(a)",
+   "parent": "c_5",
+   "at": {
+    "start": 10077,
+    "end": 10645,
+    "quote": "(a) All disputes arising out of or in connection with this Agreement shall to the extent possible be settled amicably by negotiation between the Parties within fifteen (15) days from the date of written notice by either Party of the existence of such dispute, and, failing such amicable settlement, shall be finally settled by arbitration under the Rules of Arbitration of the International Chamber of Commerce (\"Rules\"). To the extent there is any conflict between the Rules and the Federal Arbitration Act as it pertains to such arbitration, the Rules shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b",
+   "label": "5(b)",
+   "parent": "c_5",
+   "at": {
+    "start": 10647,
+    "end": 11674,
+    "quote": "(b) The arbitration panel shall consist of:\n\n(i) one arbitrator in the event the aggregate damages sought by the claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000), and the aggregate damages sought by the counter-claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000); or   4\n\n\n\n\n\n(ii) three arbitrators in the event the aggregate damages sought by the claimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000), or the aggregate damages sought by the counterclaimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000).\n\nEach arbitrator (1) shall have no fewer than ten (10) years' experience in the international hotel business, (2) shall be licensed to practice law in the United States, and (3) shall not be a person, or an affiliate of a person, who has any past, present or currently contemplated future business or personal relationship with either Playa, Hyatt or any of their respective affiliates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b_i",
+   "label": "5(b)(i)",
+   "parent": "c_5_b",
+   "at": {
+    "start": 10692,
+    "end": 10980,
+    "quote": "(i) one arbitrator in the event the aggregate damages sought by the claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000), and the aggregate damages sought by the counter-claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000); or   4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b_ii",
+   "label": "5(b)(ii)",
+   "parent": "c_5_b",
+   "at": {
+    "start": 10986,
+    "end": 11304,
+    "quote": "(ii) three arbitrators in the event the aggregate damages sought by the claimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000), or the aggregate damages sought by the counterclaimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000).\n\nEach arbitrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b_1",
+   "label": "5(b)(1)",
+   "parent": "c_5_b",
+   "at": {
+    "start": 11305,
+    "end": 11397,
+    "quote": "(1) shall have no fewer than ten (10) years' experience in the international hotel business,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b_2",
+   "label": "5(b)(2)",
+   "parent": "c_5_b",
+   "at": {
+    "start": 11398,
+    "end": 11461,
+    "quote": "(2) shall be licensed to practice law in the United States, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_b_3",
+   "label": "5(b)(3)",
+   "parent": "c_5_b",
+   "at": {
+    "start": 11462,
+    "end": 11674,
+    "quote": "(3) shall not be a person, or an affiliate of a person, who has any past, present or currently contemplated future business or personal relationship with either Playa, Hyatt or any of their respective affiliates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_c",
+   "label": "5(c)",
+   "parent": "c_5",
+   "at": {
+    "start": 11676,
+    "end": 11739,
+    "quote": "(c) The place of arbitration shall be New York, New York (USA)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_d",
+   "label": "5(d)",
+   "parent": "c_5",
+   "at": {
+    "start": 11741,
+    "end": 11805,
+    "quote": "(d) The language to be used in the arbitration shall be English."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_e",
+   "label": "5(e)",
+   "parent": "c_5",
+   "at": {
+    "start": 11807,
+    "end": 12335,
+    "quote": "(e) The arbitrator(s) shall have the power to grant any remedy or relief that they deem just and equitable, including injunctive relief, whether interim and/or final, and any provisional measures ordered by the arbitrator(s) may be specifically enforced by any court of competent jurisdiction. Each Party hereto retains the right to seek interim measures from a judicial or other governmental authority, and any such request shall not be deemed incompatible with the agreement to arbitrate or a waiver of the right to arbitrate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_f",
+   "label": "5(f)",
+   "parent": "c_5",
+   "at": {
+    "start": 12337,
+    "end": 12804,
+    "quote": "(f) An arbitral tribunal constituted under this Agreement may, unless consolidation would prejudice the rights of any Party, consolidate an arbitration hereunder with an arbitration under any Franchise Agreement between Hyatt (or its affiliate) and Playa (or its affiliate), if the arbitration proceedings raise common questions of law or fact. If two or more arbitral tribunals under these agreements issue consolidation orders, the order issued first shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_g",
+   "label": "5(g)",
+   "parent": "c_5",
+   "at": {
+    "start": 12806,
+    "end": 13424,
+    "quote": "(g) The Parties agree that the award(s) shall be binding upon Hyatt and Playa and each Party's parent company or companies (and all other Affiliates), principals, successors, and assigns, and that judgment on the award(s) may be entered in any court of competent jurisdiction, and the Parties waive any personal jurisdiction objections for the purpose of any enforcement proceedings under the 1958 United Nations Convention on the Recognition of Enforcement of Foreign Arbitral Awards. The arbitrator(s) may not award damages in excess of compensatory damages or otherwise in violation of the waiver in this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_h",
+   "label": "5(h)",
+   "parent": "c_5",
+   "at": {
+    "start": 13426,
+    "end": 13991,
+    "quote": "(h) Any award(s) shall be payable in U.S. Dollars. In the event that monetary damages are awarded, the award(s) shall include interest from the date of default to the date of payment of the award in full. The arbitrator(s) shall fix an appropriate rate of interest, compounded annually, which in no event shall be lower than the prime commercial lending rate charged by Hyatt's primary bank (as Hyatt may designate from time to time), to its most creditworthy commercial borrowers, averaged over the period from the date of the default to the date of the award.   5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_i",
+   "label": "5(i)",
+   "parent": "c_5",
+   "at": {
+    "start": 13997,
+    "end": 14392,
+    "quote": "(i) Any award(s) rendered by the arbitrator(s) shall be final and binding on the parties, and each party hereby waives to the fullest extent permitted by law any right it may otherwise have under the laws of any jurisdiction to any form of appeal or collateral attack or to seek determination of a preliminary point of law by any courts (including any court within the Market Area or elsewhere)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_j",
+   "label": "5(j)",
+   "parent": "c_5",
+   "at": {
+    "start": 14394,
+    "end": 15133,
+    "quote": "(j) The prevailing Party in any arbitration arising out of or related to this Agreement shall be entitled to recover from the losing Party all reasonable fees, costs and expenses incurred by the prevailing Party in connection with such arbitration (including any actions to enforce any award(s) or any of the provisions of this Section 5). If a Party prevails on some, but not all, of its claims, such Party shall be entitled to recover an equitable amount of such fees, costs and expenses as determined by the arbitrator(s). All amounts recovered by the prevailing Party under this Subsection shall be separate from, and in addition to, any other amount included in any award(s) rendered in favor of such Party pursuant to this Section 5."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_5_k",
+   "label": "5(k)",
+   "parent": "c_5",
+   "at": {
+    "start": 15135,
+    "end": 15775,
+    "quote": "(k) Except as may be required by law, neither a Party nor its representatives nor a witness nor an arbitrator may disclose the existence, content, or results of any arbitration or amicable settlement under this Section 5 (collectively, \"Dispute Information\") without the prior written consent of both Parties. Each Party shall ensure that the Dispute Information is not disclosed to the press or to any other third person or entity without the prior consent of the other Party. The Parties shall coordinate with one another on all public statements, whether written or oral and no matter how disseminated, regarding the Dispute Information."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_6",
+   "label": "6",
+   "heading": "Entire Agreement",
+   "at": {
+    "start": 15777,
+    "end": 16317,
+    "quote": "6. Entire Agreement. This Agreement constitutes the entire agreement between the Parties with respect to the subject matter of this Agreement and supersedes all prior understandings and writings between the Parties. No Party may rely on any alleged oral or written understandings, agreements, or representations not contained in this Agreement. Any policies that either Party adopts and implements from time to time to guide them in their decision-making are subject to change, are not a part of this Agreement, and are not binding on them."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7",
+   "label": "7",
+   "heading": "Representations and Warranties",
+   "at": {
+    "start": 16319,
+    "end": 17325,
+    "quote": "7. Representations and Warranties. Each Party represents and warrants that neither the execution of this Agreement nor the completion of the transactions contemplated hereby and thereby will (a) violate any provision of applicable law or any judgment, writ, injunction, order or decree of any court or governmental authority having jurisdiction over it; (b) cause a breach or default under any indenture, contract, other commitment or restriction to which it is a party or by which it is bound; or (c) require any filing, consent, vote or approval which has not been taken, or at the time when the transaction involved shall not have been given or taken. Each Party represents and warrants that as of the date hereof it has the full company power and authority to enter into this Agreement and to perform its respective obligations under this Agreement, and that such Party's execution, delivery and performance of this Agreement have been duly authorized by all necessary action on the part of such Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_a",
+   "label": "7(a)",
+   "parent": "c_7",
+   "at": {
+    "start": 16510,
+    "end": 16672,
+    "quote": "(a) violate any provision of applicable law or any judgment, writ, injunction, order or decree of any court or governmental authority having jurisdiction over it;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_b",
+   "label": "7(b)",
+   "parent": "c_7",
+   "at": {
+    "start": 16673,
+    "end": 16816,
+    "quote": "(b) cause a breach or default under any indenture, contract, other commitment or restriction to which it is a party or by which it is bound; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_7_c",
+   "label": "7(c)",
+   "parent": "c_7",
+   "at": {
+    "start": 16817,
+    "end": 17325,
+    "quote": "(c) require any filing, consent, vote or approval which has not been taken, or at the time when the transaction involved shall not have been given or taken. Each Party represents and warrants that as of the date hereof it has the full company power and authority to enter into this Agreement and to perform its respective obligations under this Agreement, and that such Party's execution, delivery and performance of this Agreement have been duly authorized by all necessary action on the part of such Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_8",
+   "label": "8",
+   "heading": "Amendment",
+   "at": {
+    "start": 17327,
+    "end": 17489,
+    "quote": "8. Amendment. The provisions of this Agreement shall not be supplemented or amended except by an instrument in writing executed and delivered by both Parties.   6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_9",
+   "label": "9",
+   "heading": "Waiver",
+   "at": {
+    "start": 17495,
+    "end": 18439,
+    "quote": "9. Waiver. Failure of either Party at any time to require the performance by the other Party of any provision hereof shall in no way affect the full right to require such performance at any time thereafter. Hyatt and Playa will not waive or impair any right, power, or option this Agreement reserves because of any custom or practice that varies from this Agreement's terms; Hyatt's or Playa's failure, refusal, or neglect to exercise any right under this Agreement or to insist upon the other's compliance with this Agreement; Hyatt's or Playa's waiver of or failure to exercise any right, power, or option, whether of the same, similar, or different nature, with other Hyatt All-Inclusive Resorts or any other agreements between the parties and/or their affiliates; or Hyatt's or Playa's acceptance of any payments due from the other Party after any breach of this Agreement (unless such payments are made within any applicable cure periods)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_10",
+   "label": "10",
+   "heading": "Binding Effect",
+   "at": {
+    "start": 18441,
+    "end": 18827,
+    "quote": "10. Binding Effect. This Agreement shall inure to the benefit of and bind the permitted assignees, successors and representatives of the Parties, except that no assignment, transfer, pledge, mortgage or lease by or through either Party in violation of the provisions of this Agreement shall vest any rights in the assignee, transferee, mortgagee, pledgee, or lessee, as the case may be."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_11",
+   "label": "11",
+   "heading": "Severability",
+   "at": {
+    "start": 18829,
+    "end": 19291,
+    "quote": "11. Severability. If any provision of this Agreement shall be determined to be void, illegal, or unenforceable under the law, all other provisions of this Agreement shall continue in full force and effect. The Parties are, in this event, obligated to replace the void, illegal or unenforceable provision with a valid, legal and enforceable provision which corresponds as far as possible to the spirit and purpose of the void, illegal, or unenforceable provision."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_12",
+   "label": "12",
+   "heading": "Language and Counterparts",
+   "at": {
+    "start": 19293,
+    "end": 19623,
+    "quote": "12. Language and Counterparts. This Agreement may be executed in any number of counterparts, all of which, taken together, shall constitute one and the same agreement and a Party may enter into this Agreement by executing a counterpart. This Agreement is executed in the English language, which shall prevail over any translation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_13",
+   "label": "13",
+   "heading": "No Representation Regarding Forecasts",
+   "at": {
+    "start": 19625,
+    "end": 20173,
+    "quote": "13. No Representation Regarding Forecasts. In entering into this Agreement, Hyatt and Playa acknowledge that neither Playa nor Hyatt has made any representation to the other regarding forecasted earnings, the probability of future success or any other similar matter respecting the business contemplated under this Agreement and that Hyatt and Playa understand that no guarantee is made to the other as to any amount of income to be received by Hyatt or Playa or as to the future financial success of the business contemplated under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_14",
+   "label": "14",
+   "heading": "Waiver of Non-compensatory Damages",
+   "at": {
+    "start": 20175,
+    "end": 21041,
+    "quote": "14. Waiver of Non-compensatory Damages. In any action or proceeding between the Parties (including any arbitration proceeding) arising under or with respect to this Agreement or in any manner pertaining to the Hyatt All-Inclusive Resorts or to the relationship of the Parties under this Agreement, each Party hereby unconditionally and irrevocably waives and releases any right, power or privilege either may have to claim or receive from the other Party any punitive or exemplary damages, each Party acknowledging and agreeing that the remedies herein provided and other remedies at law or in equity will in all circumstances be adequate. Both Parties acknowledge that they are experienced in negotiating agreements of this sort, and have had the advice of counsel in connection with, and fully understand the nature of, the waiver contained in this Section 14.   7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c_15",
+   "label": "15",
+   "heading": "Corrupt Practices",
+   "at": {
+    "start": 21047,
+    "end": 21890,
+    "quote": "15. Corrupt Practices. Neither Party, nor any person acting for or on behalf of such Party, shall make, and each Party acknowledges that the other Party will not make, any expenditure for any unlawful purposes (i.e. unlawful under the laws or regulations of the United States, the European Union or the Market Area) in the performance of its obligations under this Agreement or in connection with its activities in relation thereto. Neither Party, nor any person acting for or on behalf of such Party, shall, and each Party acknowledges that the other Party will not, bribe or offer to bribe any government official, any political party or official thereof, or any candidate for political office, for the purpose of influencing any action or decision of such person in their official capacity or any governmental authority of any jurisdiction."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Hyatt Franchising Latin America, L.L.C.",
+   "kind": "company",
+   "role": "Hyatt",
+   "aliases": [
+    "Hyatt",
+    "HYATT FRANCHISING LATIN AMERICA, L.L.C.",
+    "Hyatt Franchising Latin America"
+   ],
+   "not_in": [
+    "Hyatt Ziva",
+    "Hyatt Zilara",
+    "Hyatt All-Inclusive Resort",
+    "Hyatt All-Inclusive Resorts",
+    "Hyatt Hotels Corporation",
+    "Hyatt Center"
+   ],
+   "at": {
+    "start": 206,
+    "end": 245,
+    "quote": "Hyatt Franchising Latin America, L.L.C."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 206,
+     "end": 245,
+     "quote": "Hyatt Franchising Latin America, L.L.C."
+    },
+    {
+     "start": 452,
+     "end": 457,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 690,
+     "end": 695,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 803,
+     "end": 808,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 964,
+     "end": 969,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1233,
+     "end": 1238,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1503,
+     "end": 1508,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1855,
+     "end": 1860,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2111,
+     "end": 2116,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2365,
+     "end": 2370,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2657,
+     "end": 2662,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2948,
+     "end": 2953,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 3132,
+     "end": 3137,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 4842,
+     "end": 4847,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5097,
+     "end": 5102,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5124,
+     "end": 5129,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5186,
+     "end": 5191,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5358,
+     "end": 5363,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5974,
+     "end": 5979,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6577,
+     "end": 6582,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6718,
+     "end": 6723,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6736,
+     "end": 6741,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6814,
+     "end": 6819,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7056,
+     "end": 7061,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7727,
+     "end": 7732,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7747,
+     "end": 7752,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7798,
+     "end": 7803,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8532,
+     "end": 8537,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8539,
+     "end": 8570,
+     "quote": "Hyatt Franchising Latin America"
+    },
+    {
+     "start": 9497,
+     "end": 9502,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 11630,
+     "end": 11635,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 12557,
+     "end": 12562,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 12868,
+     "end": 12873,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 13796,
+     "end": 13801,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 13821,
+     "end": 13826,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 17702,
+     "end": 17707,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 17870,
+     "end": 17875,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 18023,
+     "end": 18028,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 18266,
+     "end": 18271,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19701,
+     "end": 19706,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19752,
+     "end": 19757,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19959,
+     "end": 19964,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 20070,
+     "end": 20075,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 22022,
+     "end": 22061,
+     "quote": "HYATT FRANCHISING LATIN AMERICA, L.L.C."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Playa Hotels & Resorts, B.V.",
+   "kind": "company",
+   "role": "Playa",
+   "aliases": [
+    "Playa",
+    "PLAYA HOTELS & RESORTS B.V.",
+    "Playa Hotels & Resorts"
+   ],
+   "not_in": [
+    "Playa Management USA LLC",
+    "Playa Hall JamaicanResort Limited",
+    "Playa Cabos Baja"
+   ],
+   "at": {
+    "start": 465,
+    "end": 493,
+    "quote": "Playa Hotels & Resorts, B.V."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 465,
+     "end": 493,
+     "quote": "Playa Hotels & Resorts, B.V."
+    },
+    {
+     "start": 681,
+     "end": 686,
+     "quote": "Playa"
+    },
+    {
+     "start": 700,
+     "end": 705,
+     "quote": "Playa"
+    },
+    {
+     "start": 813,
+     "end": 818,
+     "quote": "Playa"
+    },
+    {
+     "start": 978,
+     "end": 983,
+     "quote": "Playa"
+    },
+    {
+     "start": 1053,
+     "end": 1058,
+     "quote": "Playa"
+    },
+    {
+     "start": 1513,
+     "end": 1518,
+     "quote": "Playa"
+    },
+    {
+     "start": 3142,
+     "end": 3147,
+     "quote": "Playa"
+    },
+    {
+     "start": 4801,
+     "end": 4806,
+     "quote": "Playa"
+    },
+    {
+     "start": 4813,
+     "end": 4818,
+     "quote": "Playa"
+    },
+    {
+     "start": 4960,
+     "end": 4965,
+     "quote": "Playa"
+    },
+    {
+     "start": 5370,
+     "end": 5375,
+     "quote": "Playa"
+    },
+    {
+     "start": 5609,
+     "end": 5614,
+     "quote": "Playa"
+    },
+    {
+     "start": 5995,
+     "end": 6000,
+     "quote": "Playa"
+    },
+    {
+     "start": 6606,
+     "end": 6611,
+     "quote": "Playa"
+    },
+    {
+     "start": 7090,
+     "end": 7095,
+     "quote": "Playa"
+    },
+    {
+     "start": 7110,
+     "end": 7115,
+     "quote": "Playa"
+    },
+    {
+     "start": 7161,
+     "end": 7166,
+     "quote": "Playa"
+    },
+    {
+     "start": 7336,
+     "end": 7341,
+     "quote": "Playa"
+    },
+    {
+     "start": 7354,
+     "end": 7359,
+     "quote": "Playa"
+    },
+    {
+     "start": 7432,
+     "end": 7437,
+     "quote": "Playa"
+    },
+    {
+     "start": 7469,
+     "end": 7474,
+     "quote": "Playa"
+    },
+    {
+     "start": 7693,
+     "end": 7698,
+     "quote": "Playa"
+    },
+    {
+     "start": 8904,
+     "end": 8909,
+     "quote": "Playa"
+    },
+    {
+     "start": 8912,
+     "end": 8940,
+     "quote": "Playa Hotels & Resorts, B.V."
+    },
+    {
+     "start": 8970,
+     "end": 8992,
+     "quote": "Playa Hotels & Resorts"
+    },
+    {
+     "start": 9538,
+     "end": 9543,
+     "quote": "Playa"
+    },
+    {
+     "start": 11623,
+     "end": 11628,
+     "quote": "Playa"
+    },
+    {
+     "start": 12586,
+     "end": 12591,
+     "quote": "Playa"
+    },
+    {
+     "start": 12878,
+     "end": 12883,
+     "quote": "Playa"
+    },
+    {
+     "start": 17712,
+     "end": 17717,
+     "quote": "Playa"
+    },
+    {
+     "start": 17881,
+     "end": 17886,
+     "quote": "Playa"
+    },
+    {
+     "start": 18034,
+     "end": 18039,
+     "quote": "Playa"
+    },
+    {
+     "start": 18277,
+     "end": 18282,
+     "quote": "Playa"
+    },
+    {
+     "start": 19711,
+     "end": 19716,
+     "quote": "Playa"
+    },
+    {
+     "start": 19742,
+     "end": 19747,
+     "quote": "Playa"
+    },
+    {
+     "start": 19969,
+     "end": 19974,
+     "quote": "Playa"
+    },
+    {
+     "start": 20079,
+     "end": 20084,
+     "quote": "Playa"
+    },
+    {
+     "start": 22066,
+     "end": 22093,
+     "quote": "PLAYA HOTELS & RESORTS B.V."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 106,
+    "end": 115,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 66,
+    "end": 99,
+    "quote": "THIS STRATEGIC ALLIANCE AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 106,
+     "end": 115,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1492,
+     "end": 1501,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1768,
+     "end": 1777,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2024,
+     "end": 2033,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2278,
+     "end": 2287,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2570,
+     "end": 2579,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2861,
+     "end": 2870,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3229,
+     "end": 3238,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6472,
+     "end": 6481,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6540,
+     "end": 6549,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7996,
+     "end": 8005,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8267,
+     "end": 8276,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9434,
+     "end": 9443,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9586,
+     "end": 9595,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10136,
+     "end": 10145,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12385,
+     "end": 12394,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12539,
+     "end": 12548,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13414,
+     "end": 13423,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14472,
+     "end": 14481,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15787,
+     "end": 15796,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15803,
+     "end": 15812,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15909,
+     "end": 15918,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16111,
+     "end": 16120,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16278,
+     "end": 16287,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16424,
+     "end": 16433,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17099,
+     "end": 17108,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17162,
+     "end": 17171,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17239,
+     "end": 17248,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17364,
+     "end": 17373,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17776,
+     "end": 17785,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17851,
+     "end": 17860,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17951,
+     "end": 17960,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18012,
+     "end": 18021,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18362,
+     "end": 18371,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18466,
+     "end": 18475,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18716,
+     "end": 18725,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18872,
+     "end": 18881,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18984,
+     "end": 18993,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19329,
+     "end": 19338,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19492,
+     "end": 19501,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19535,
+     "end": 19544,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19690,
+     "end": 19699,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19940,
+     "end": 19949,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20163,
+     "end": 20172,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20340,
+     "end": 20349,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20462,
+     "end": 20471,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21412,
+     "end": 21421,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 173,
+    "end": 187,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 149,
+    "end": 166,
+    "quote": "December 14, 2016"
+   },
+   "uses": [
+    {
+     "start": 173,
+     "end": 187,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 1409,
+     "end": 1423,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 3562,
+     "end": 3576,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 452,
+    "end": 457,
+    "quote": "Hyatt"
+   },
+   "meaning": {
+    "start": 206,
+    "end": 245,
+    "quote": "Hyatt Franchising Latin America, L.L.C."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 46,
+     "end": 51,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 206,
+     "end": 211,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 452,
+     "end": 457,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 690,
+     "end": 695,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 803,
+     "end": 808,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 964,
+     "end": 969,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1144,
+     "end": 1149,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1159,
+     "end": 1164,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1233,
+     "end": 1238,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1503,
+     "end": 1508,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1855,
+     "end": 1860,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 1924,
+     "end": 1929,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2111,
+     "end": 2116,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2182,
+     "end": 2187,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2365,
+     "end": 2370,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2440,
+     "end": 2445,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2657,
+     "end": 2662,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2730,
+     "end": 2735,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 2948,
+     "end": 2953,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 3019,
+     "end": 3024,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 3132,
+     "end": 3137,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 4027,
+     "end": 4032,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 4842,
+     "end": 4847,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5000,
+     "end": 5005,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5097,
+     "end": 5102,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5124,
+     "end": 5129,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5186,
+     "end": 5191,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5358,
+     "end": 5363,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5539,
+     "end": 5544,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 5974,
+     "end": 5979,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6577,
+     "end": 6582,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6718,
+     "end": 6723,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6736,
+     "end": 6741,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6814,
+     "end": 6819,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 6883,
+     "end": 6888,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7023,
+     "end": 7028,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7056,
+     "end": 7061,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7231,
+     "end": 7236,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7727,
+     "end": 7732,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7747,
+     "end": 7752,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7798,
+     "end": 7803,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 7924,
+     "end": 7929,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8532,
+     "end": 8537,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8539,
+     "end": 8544,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8571,
+     "end": 8576,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8596,
+     "end": 8601,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8742,
+     "end": 8747,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 8767,
+     "end": 8772,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 9497,
+     "end": 9502,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 11630,
+     "end": 11635,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 12557,
+     "end": 12562,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 12868,
+     "end": 12873,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 13796,
+     "end": 13801,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 13821,
+     "end": 13826,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 17702,
+     "end": 17707,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 17870,
+     "end": 17875,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 18023,
+     "end": 18028,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 18266,
+     "end": 18271,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19701,
+     "end": 19706,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19752,
+     "end": 19757,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 19959,
+     "end": 19964,
+     "quote": "Hyatt"
+    },
+    {
+     "start": 20070,
+     "end": 20075,
+     "quote": "Hyatt"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 681,
+    "end": 686,
+    "quote": "Playa"
+   },
+   "meaning": {
+    "start": 465,
+    "end": 493,
+    "quote": "Playa Hotels & Resorts, B.V."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 465,
+     "end": 470,
+     "quote": "Playa"
+    },
+    {
+     "start": 681,
+     "end": 686,
+     "quote": "Playa"
+    },
+    {
+     "start": 700,
+     "end": 705,
+     "quote": "Playa"
+    },
+    {
+     "start": 813,
+     "end": 818,
+     "quote": "Playa"
+    },
+    {
+     "start": 978,
+     "end": 983,
+     "quote": "Playa"
+    },
+    {
+     "start": 1053,
+     "end": 1058,
+     "quote": "Playa"
+    },
+    {
+     "start": 1513,
+     "end": 1518,
+     "quote": "Playa"
+    },
+    {
+     "start": 1865,
+     "end": 1870,
+     "quote": "Playa"
+    },
+    {
+     "start": 2121,
+     "end": 2126,
+     "quote": "Playa"
+    },
+    {
+     "start": 3142,
+     "end": 3147,
+     "quote": "Playa"
+    },
+    {
+     "start": 4801,
+     "end": 4806,
+     "quote": "Playa"
+    },
+    {
+     "start": 4813,
+     "end": 4818,
+     "quote": "Playa"
+    },
+    {
+     "start": 4960,
+     "end": 4965,
+     "quote": "Playa"
+    },
+    {
+     "start": 5370,
+     "end": 5375,
+     "quote": "Playa"
+    },
+    {
+     "start": 5609,
+     "end": 5614,
+     "quote": "Playa"
+    },
+    {
+     "start": 5995,
+     "end": 6000,
+     "quote": "Playa"
+    },
+    {
+     "start": 6606,
+     "end": 6611,
+     "quote": "Playa"
+    },
+    {
+     "start": 7090,
+     "end": 7095,
+     "quote": "Playa"
+    },
+    {
+     "start": 7110,
+     "end": 7115,
+     "quote": "Playa"
+    },
+    {
+     "start": 7161,
+     "end": 7166,
+     "quote": "Playa"
+    },
+    {
+     "start": 7336,
+     "end": 7341,
+     "quote": "Playa"
+    },
+    {
+     "start": 7354,
+     "end": 7359,
+     "quote": "Playa"
+    },
+    {
+     "start": 7432,
+     "end": 7437,
+     "quote": "Playa"
+    },
+    {
+     "start": 7469,
+     "end": 7474,
+     "quote": "Playa"
+    },
+    {
+     "start": 7693,
+     "end": 7698,
+     "quote": "Playa"
+    },
+    {
+     "start": 8904,
+     "end": 8909,
+     "quote": "Playa"
+    },
+    {
+     "start": 8912,
+     "end": 8917,
+     "quote": "Playa"
+    },
+    {
+     "start": 8945,
+     "end": 8950,
+     "quote": "Playa"
+    },
+    {
+     "start": 8970,
+     "end": 8975,
+     "quote": "Playa"
+    },
+    {
+     "start": 9538,
+     "end": 9543,
+     "quote": "Playa"
+    },
+    {
+     "start": 11623,
+     "end": 11628,
+     "quote": "Playa"
+    },
+    {
+     "start": 12586,
+     "end": 12591,
+     "quote": "Playa"
+    },
+    {
+     "start": 12878,
+     "end": 12883,
+     "quote": "Playa"
+    },
+    {
+     "start": 17712,
+     "end": 17717,
+     "quote": "Playa"
+    },
+    {
+     "start": 17881,
+     "end": 17886,
+     "quote": "Playa"
+    },
+    {
+     "start": 18034,
+     "end": 18039,
+     "quote": "Playa"
+    },
+    {
+     "start": 18277,
+     "end": 18282,
+     "quote": "Playa"
+    },
+    {
+     "start": 19711,
+     "end": 19716,
+     "quote": "Playa"
+    },
+    {
+     "start": 19742,
+     "end": 19747,
+     "quote": "Playa"
+    },
+    {
+     "start": 19969,
+     "end": 19974,
+     "quote": "Playa"
+    },
+    {
+     "start": 20079,
+     "end": 20084,
+     "quote": "Playa"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 733,
+    "end": 738,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 690,
+    "end": 705,
+    "quote": "Hyatt and Playa"
+   },
+   "uses": [
+    {
+     "start": 733,
+     "end": 738,
+     "quote": "Party"
+    },
+    {
+     "start": 3640,
+     "end": 3645,
+     "quote": "Party"
+    },
+    {
+     "start": 3700,
+     "end": 3705,
+     "quote": "Party"
+    },
+    {
+     "start": 8028,
+     "end": 8033,
+     "quote": "Party"
+    },
+    {
+     "start": 8047,
+     "end": 8052,
+     "quote": "Party"
+    },
+    {
+     "start": 8246,
+     "end": 8251,
+     "quote": "Party"
+    },
+    {
+     "start": 8334,
+     "end": 8339,
+     "quote": "Party"
+    },
+    {
+     "start": 10297,
+     "end": 10302,
+     "quote": "Party"
+    },
+    {
+     "start": 12106,
+     "end": 12111,
+     "quote": "Party"
+    },
+    {
+     "start": 12455,
+     "end": 12460,
+     "quote": "Party"
+    },
+    {
+     "start": 12893,
+     "end": 12898,
+     "quote": "Party"
+    },
+    {
+     "start": 14413,
+     "end": 14418,
+     "quote": "Party"
+    },
+    {
+     "start": 14527,
+     "end": 14532,
+     "quote": "Party"
+    },
+    {
+     "start": 14600,
+     "end": 14605,
+     "quote": "Party"
+    },
+    {
+     "start": 14739,
+     "end": 14744,
+     "quote": "Party"
+    },
+    {
+     "start": 14796,
+     "end": 14801,
+     "quote": "Party"
+    },
+    {
+     "start": 14960,
+     "end": 14965,
+     "quote": "Party"
+    },
+    {
+     "start": 15100,
+     "end": 15105,
+     "quote": "Party"
+    },
+    {
+     "start": 15183,
+     "end": 15188,
+     "quote": "Party"
+    },
+    {
+     "start": 15450,
+     "end": 15455,
+     "quote": "Party"
+    },
+    {
+     "start": 15606,
+     "end": 15611,
+     "quote": "Party"
+    },
+    {
+     "start": 15996,
+     "end": 16001,
+     "quote": "Party"
+    },
+    {
+     "start": 16147,
+     "end": 16152,
+     "quote": "Party"
+    },
+    {
+     "start": 16359,
+     "end": 16364,
+     "quote": "Party"
+    },
+    {
+     "start": 16979,
+     "end": 16984,
+     "quote": "Party"
+    },
+    {
+     "start": 17187,
+     "end": 17192,
+     "quote": "Party"
+    },
+    {
+     "start": 17319,
+     "end": 17324,
+     "quote": "Party"
+    },
+    {
+     "start": 17524,
+     "end": 17529,
+     "quote": "Party"
+    },
+    {
+     "start": 17582,
+     "end": 17587,
+     "quote": "Party"
+    },
+    {
+     "start": 18331,
+     "end": 18336,
+     "quote": "Party"
+    },
+    {
+     "start": 18671,
+     "end": 18676,
+     "quote": "Party"
+    },
+    {
+     "start": 19466,
+     "end": 19471,
+     "quote": "Party"
+    },
+    {
+     "start": 20478,
+     "end": 20483,
+     "quote": "Party"
+    },
+    {
+     "start": 20624,
+     "end": 20629,
+     "quote": "Party"
+    },
+    {
+     "start": 20670,
+     "end": 20675,
+     "quote": "Party"
+    },
+    {
+     "start": 21078,
+     "end": 21083,
+     "quote": "Party"
+    },
+    {
+     "start": 21132,
+     "end": 21137,
+     "quote": "Party"
+    },
+    {
+     "start": 21160,
+     "end": 21165,
+     "quote": "Party"
+    },
+    {
+     "start": 21194,
+     "end": 21199,
+     "quote": "Party"
+    },
+    {
+     "start": 21488,
+     "end": 21493,
+     "quote": "Party"
+    },
+    {
+     "start": 21542,
+     "end": 21547,
+     "quote": "Party"
+    },
+    {
+     "start": 21565,
+     "end": 21570,
+     "quote": "Party"
+    },
+    {
+     "start": 21599,
+     "end": 21604,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 765,
+    "end": 772,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 690,
+    "end": 705,
+    "quote": "Hyatt and Playa"
+   },
+   "uses": [
+    {
+     "start": 765,
+     "end": 772,
+     "quote": "Parties"
+    },
+    {
+     "start": 8503,
+     "end": 8510,
+     "quote": "Parties"
+    },
+    {
+     "start": 9164,
+     "end": 9171,
+     "quote": "Parties"
+    },
+    {
+     "start": 10222,
+     "end": 10229,
+     "quote": "Parties"
+    },
+    {
+     "start": 12814,
+     "end": 12821,
+     "quote": "Parties"
+    },
+    {
+     "start": 13091,
+     "end": 13098,
+     "quote": "Parties"
+    },
+    {
+     "start": 15436,
+     "end": 15443,
+     "quote": "Parties"
+    },
+    {
+     "start": 15617,
+     "end": 15624,
+     "quote": "Parties"
+    },
+    {
+     "start": 15858,
+     "end": 15865,
+     "quote": "Parties"
+    },
+    {
+     "start": 15984,
+     "end": 15991,
+     "quote": "Parties"
+    },
+    {
+     "start": 17477,
+     "end": 17484,
+     "quote": "Parties"
+    },
+    {
+     "start": 18578,
+     "end": 18585,
+     "quote": "Parties"
+    },
+    {
+     "start": 19039,
+     "end": 19046,
+     "quote": "Parties"
+    },
+    {
+     "start": 20255,
+     "end": 20262,
+     "quote": "Parties"
+    },
+    {
+     "start": 20443,
+     "end": 20450,
+     "quote": "Parties"
+    },
+    {
+     "start": 20820,
+     "end": 20827,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 921,
+    "end": 949,
+    "quote": "Master Development Agreement"
+   },
+   "meaning": {
+    "start": 834,
+    "end": 902,
+    "quote": "that certain Master Development Agreement dated as of August 9, 2013"
+   },
+   "uses": [
+    {
+     "start": 847,
+     "end": 875,
+     "quote": "Master Development Agreement"
+    },
+    {
+     "start": 921,
+     "end": 949,
+     "quote": "Master Development Agreement"
+    },
+    {
+     "start": 1557,
+     "end": 1585,
+     "quote": "Master Development Agreement"
+    },
+    {
+     "start": 3177,
+     "end": 3205,
+     "quote": "Master Development Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1259,
+    "end": 1286,
+    "quote": "Hyatt All-Inclusive Resorts"
+   },
+   "meaning": {
+    "start": 1094,
+    "end": 1256,
+    "quote": "all-inclusive resorts under either or both of the Hyatt Ziva® or Hyatt Zilara® brands and other aspects of the proprietary system owned by Hyatt or its affiliates"
+   },
+   "uses": [
+    {
+     "start": 1259,
+     "end": 1286,
+     "quote": "Hyatt All-Inclusive Resorts"
+    },
+    {
+     "start": 1722,
+     "end": 1749,
+     "quote": "Hyatt All-Inclusive Resorts"
+    },
+    {
+     "start": 18166,
+     "end": 18193,
+     "quote": "Hyatt All-Inclusive Resorts"
+    },
+    {
+     "start": 20385,
+     "end": 20412,
+     "quote": "Hyatt All-Inclusive Resorts"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1430,
+    "end": 1441,
+    "quote": "Market Area"
+   },
+   "meaning": {
+    "start": 1292,
+    "end": 1423,
+    "quote": "the countries of Mexico, Costa Rica, the Dominican Republic, Jamaica and Panama, as their boundaries exist as of the Effective Date"
+   },
+   "uses": [
+    {
+     "start": 1430,
+     "end": 1441,
+     "quote": "Market Area"
+    },
+    {
+     "start": 3975,
+     "end": 3986,
+     "quote": "Market Area"
+    },
+    {
+     "start": 6917,
+     "end": 6928,
+     "quote": "Market Area"
+    },
+    {
+     "start": 7537,
+     "end": 7548,
+     "quote": "Market Area"
+    },
+    {
+     "start": 14366,
+     "end": 14377,
+     "quote": "Market Area"
+    },
+    {
+     "start": 21350,
+     "end": 21361,
+     "quote": "Market Area"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1667,
+    "end": 1696,
+    "quote": "Existing Franchise Agreements"
+   },
+   "meaning": {
+    "start": 1612,
+    "end": 1646,
+    "quote": "the following franchise agreements"
+   },
+   "uses": [
+    {
+     "start": 1667,
+     "end": 1696,
+     "quote": "Existing Franchise Agreements"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 3615,
+    "end": 3631,
+    "quote": "Development Term"
+   },
+   "meaning": {
+    "start": 3534,
+    "end": 3608,
+    "quote": "the period beginning on the Effective Date and ending on December 31, 2018"
+   },
+   "uses": [
+    {
+     "start": 3615,
+     "end": 3631,
+     "quote": "Development Term"
+    },
+    {
+     "start": 6753,
+     "end": 6769,
+     "quote": "Development Term"
+    },
+    {
+     "start": 7371,
+     "end": 7387,
+     "quote": "Development Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 3652,
+    "end": 3666,
+    "quote": "Offering Party"
+   },
+   "meaning": {
+    "start": 3635,
+    "end": 3645,
+    "quote": "each Party"
+   },
+   "note": "Either party, depending on who has the opportunity",
+   "uses": [
+    {
+     "start": 3652,
+     "end": 3666,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 3814,
+     "end": 3828,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 3883,
+     "end": 3897,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 4107,
+     "end": 4121,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 4221,
+     "end": 4235,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 4346,
+     "end": 4360,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 4580,
+     "end": 4594,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 5880,
+     "end": 5894,
+     "quote": "Offering Party"
+    },
+    {
+     "start": 6218,
+     "end": 6232,
+     "quote": "Offering Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3712,
+    "end": 3727,
+    "quote": "Receiving Party"
+   },
+   "meaning": {
+    "start": 3690,
+    "end": 3705,
+    "quote": "the other Party"
+   },
+   "uses": [
+    {
+     "start": 3712,
+     "end": 3727,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4147,
+     "end": 4162,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4271,
+     "end": 4286,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4388,
+     "end": 4403,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4484,
+     "end": 4499,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4607,
+     "end": 4622,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4699,
+     "end": 4714,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 4782,
+     "end": 4797,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 5339,
+     "end": 5354,
+     "quote": "Receiving Party"
+    },
+    {
+     "start": 5762,
+     "end": 5777,
+     "quote": "Receiving Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 3993,
+    "end": 4013,
+    "quote": "Development Property"
+   },
+   "meaning": {
+    "start": 3954,
+    "end": 3986,
+    "quote": "real property in the Market Area"
+   },
+   "uses": [
+    {
+     "start": 3993,
+     "end": 4013,
+     "quote": "Development Property"
+    },
+    {
+     "start": 5034,
+     "end": 5054,
+     "quote": "Development Property"
+    },
+    {
+     "start": 5149,
+     "end": 5169,
+     "quote": "Development Property"
+    },
+    {
+     "start": 5217,
+     "end": 5237,
+     "quote": "Development Property"
+    },
+    {
+     "start": 5573,
+     "end": 5593,
+     "quote": "Development Property"
+    },
+    {
+     "start": 5640,
+     "end": 5660,
+     "quote": "Development Property"
+    },
+    {
+     "start": 6050,
+     "end": 6070,
+     "quote": "Development Property"
+    },
+    {
+     "start": 6416,
+     "end": 6436,
+     "quote": "Development Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 4072,
+    "end": 4095,
+    "quote": "Development Opportunity"
+   },
+   "meaning": {
+    "start": 3769,
+    "end": 4067,
+    "quote": "any proposed offer or arrangement, which the Offering Party (or its affiliate) desires to accept, under which the Offering Party or one of its affiliates would acquire the ownership of real property in the Market Area (the \"Development Property\") on which a Hyatt All-Inclusive Resort would operate"
+   },
+   "uses": [
+    {
+     "start": 4072,
+     "end": 4095,
+     "quote": "Development Opportunity"
+    },
+    {
+     "start": 4165,
+     "end": 4188,
+     "quote": "Development Opportunity"
+    },
+    {
+     "start": 4420,
+     "end": 4443,
+     "quote": "Development Opportunity"
+    },
+    {
+     "start": 4667,
+     "end": 4690,
+     "quote": "Development Opportunity"
+    },
+    {
+     "start": 5832,
+     "end": 5855,
+     "quote": "Development Opportunity"
+    },
+    {
+     "start": 6172,
+     "end": 6195,
+     "quote": "Development Opportunity"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 4464,
+    "end": 4476,
+    "quote": "Offer Notice"
+   },
+   "meaning": {
+    "start": 4249,
+    "end": 4443,
+    "quote": "written notice to the Receiving Party, together with reasonable due diligence information in the Offering Party's possession to enable the Receiving Party to evaluate the Development Opportunity"
+   },
+   "uses": [
+    {
+     "start": 4464,
+     "end": 4476,
+     "quote": "Offer Notice"
+    },
+    {
+     "start": 4553,
+     "end": 4565,
+     "quote": "Offer Notice"
+    },
+    {
+     "start": 5309,
+     "end": 5321,
+     "quote": "Offer Notice"
+    },
+    {
+     "start": 5732,
+     "end": 5744,
+     "quote": "Offer Notice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 10490,
+    "end": 10495,
+    "quote": "Rules"
+   },
+   "meaning": {
+    "start": 10422,
+    "end": 10487,
+    "quote": "the Rules of Arbitration of the International Chamber of Commerce"
+   },
+   "uses": [
+    {
+     "start": 10426,
+     "end": 10431,
+     "quote": "Rules"
+    },
+    {
+     "start": 10490,
+     "end": 10495,
+     "quote": "Rules"
+    },
+    {
+     "start": 10547,
+     "end": 10552,
+     "quote": "Rules"
+    },
+    {
+     "start": 10625,
+     "end": 10630,
+     "quote": "Rules"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 15372,
+    "end": 15391,
+    "quote": "Dispute Information"
+   },
+   "meaning": {
+    "start": 15258,
+    "end": 15355,
+    "quote": "the existence, content, or results of any arbitration or amicable settlement under this Section 5"
+   },
+   "uses": [
+    {
+     "start": 15372,
+     "end": 15391,
+     "quote": "Dispute Information"
+    },
+    {
+     "start": 15478,
+     "end": 15497,
+     "quote": "Dispute Information"
+    },
+    {
+     "start": 15755,
+     "end": 15774,
+     "quote": "Dispute Information"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4100,
+    "end": 4215,
+    "quote": "If the Offering Party is required to offer the Receiving Party a Development Opportunity pursuant to this Section 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4692,
+    "end": 4763,
+    "quote": "If the Receiving Party and exercises its right of first offer hereunder"
+   },
+   "note": "A word seems to be lost after 'Receiving Party'",
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4775,
+    "end": 4806,
+    "quote": "if the Receiving Party is Playa"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5172,
+    "end": 5321,
+    "quote": "provided that Hyatt's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5332,
+    "end": 5363,
+    "quote": "if the Receiving Party is Hyatt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5595,
+    "end": 5744,
+    "quote": "provided that Playa's affiliate acquires the Development Property on terms acceptable to it within sixty (60) days after delivery of the Offer Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5755,
+    "end": 5855,
+    "quote": "If the Receiving Party declines its right of first offer with respect to any Development Opportunity"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 5860,
+    "end": 5966,
+    "quote": "fails to notify the Offering Party of its decision within the ten (10) business-day period described above"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 5971,
+    "end": 6119,
+    "quote": "if Hyatt's affiliate or Playa's affiliate (as applicable) fails to acquire the Development Property within the sixty (60)-day period described above"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 6673,
+    "end": 6928,
+    "quote": "If a third party (who is not an affiliate of Hyatt) approaches Hyatt during the Development Term with a proposed offer or arrangement, which Hyatt desires to accept, under which the third party would operate a Hyatt All-Inclusive Resort in the Market Area"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 6934,
+    "end": 7049,
+    "quote": "if that third party has not then already designated a management company to operate that Hyatt All-Inclusive Resort"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 7291,
+    "end": 7569,
+    "quote": "if a third party (who is not an affiliate of Playa) approaches Playa during the Development Term with a proposed offer or arrangement, which Playa desires to accept, under which Playa or its affiliate would manage an all- inclusive resort in the Market Area for that third party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 7575,
+    "end": 7686,
+    "quote": "if that third party has not then already designated a brand under which that all-inclusive resort would operate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10342,
+    "end": 10374,
+    "quote": "failing such amicable settlement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10711,
+    "end": 10972,
+    "quote": "in the event the aggregate damages sought by the claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000), and the aggregate damages sought by the counter-claimant are stated to be less than Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 11009,
+    "end": 11286,
+    "quote": "in the event the aggregate damages sought by the claimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000), or the aggregate damages sought by the counterclaimant are stated to be equal to or exceed Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 12400,
+    "end": 12460,
+    "quote": "unless consolidation would prejudice the rights of any Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 12612,
+    "end": 12680,
+    "quote": "if the arbitration proceedings raise common questions of law or fact"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 13477,
+    "end": 13523,
+    "quote": "In the event that monetary damages are awarded"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 14734,
+    "end": 14789,
+    "quote": "If a Party prevails on some, but not all, of its claims"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 15139,
+    "end": 15171,
+    "quote": "Except as may be required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 15394,
+    "end": 15443,
+    "quote": "without the prior written consent of both Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 15567,
+    "end": 15611,
+    "quote": "without the prior consent of the other Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 17411,
+    "end": 17484,
+    "quote": "except by an instrument in writing executed and delivered by both Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 18847,
+    "end": 18953,
+    "quote": "If any provision of this Agreement shall be determined to be void, illegal, or unenforceable under the law"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-12-14",
+   "role": "agreement",
+   "at": {
+    "start": 149,
+    "end": 166,
+    "quote": "December 14, 2016"
+   },
+   "note": "Also the Effective Date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 888,
+    "end": 902,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 1790,
+    "end": 1804,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": {
+    "start": 1830,
+    "end": 1846,
+    "quote": "January 31, 2014"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 2046,
+    "end": 2060,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": {
+    "start": 2086,
+    "end": 2102,
+    "quote": "January 31, 2014"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 2300,
+    "end": 2314,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": {
+    "start": 2340,
+    "end": 2356,
+    "quote": "January 31, 2014"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 2592,
+    "end": 2606,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": {
+    "start": 2632,
+    "end": 2648,
+    "quote": "January 31, 2014"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2013-08-09",
+   "role": "other",
+   "at": {
+    "start": 2883,
+    "end": 2897,
+    "quote": "August 9, 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2014-01-31",
+   "role": "other",
+   "at": {
+    "start": 2923,
+    "end": 2939,
+    "quote": "January 31, 2014"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2018-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 3591,
+    "end": 3608,
+    "quote": "December 31, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": 10,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4510,
+    "end": 4532,
+    "quote": "ten (10) business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5271,
+    "end": 5286,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5694,
+    "end": 5709,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": 10,
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 5922,
+    "end": 5943,
+    "quote": "ten (10) business-day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": 60,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6082,
+    "end": 6096,
+    "quote": "sixty (60)-day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": 2,
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 8137,
+    "end": 8154,
+    "quote": "two business days"
+   },
+   "note": "When a notice takes effect",
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": 15,
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10237,
+    "end": 10254,
+    "quote": "fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": 10,
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 11334,
+    "end": 11348,
+    "quote": "ten (10) years"
+   },
+   "note": "Experience required",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 3562,
+    "end": 3576,
+    "quote": "Effective Date"
+   },
+   "at": {
+    "start": 3527,
+    "end": 3608,
+    "quote": "During the period beginning on the Effective Date and ending on December 31, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 4539,
+    "end": 4565,
+    "quote": "receiving the Offer Notice"
+   },
+   "at": {
+    "start": 4510,
+    "end": 4565,
+    "quote": "ten (10) business days after receiving the Offer Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": {
+    "start": 5293,
+    "end": 5321,
+    "quote": "delivery of the Offer Notice"
+   },
+   "at": {
+    "start": 5264,
+    "end": 5321,
+    "quote": "within sixty (60) days after delivery of the Offer Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 5716,
+    "end": 5744,
+    "quote": "delivery of the Offer Notice"
+   },
+   "at": {
+    "start": 5687,
+    "end": 5744,
+    "quote": "within sixty (60) days after delivery of the Offer Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": {
+    "start": 5911,
+    "end": 5966,
+    "quote": "within the ten (10) business-day period described above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": {
+    "start": 6071,
+    "end": 6119,
+    "quote": "within the sixty (60)-day period described above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": {
+    "start": 6742,
+    "end": 6769,
+    "quote": "during the Development Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 7360,
+    "end": 7387,
+    "quote": "during the Development Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "anchor": {
+    "start": 10260,
+    "end": 10335,
+    "quote": "the date of written notice by either Party of the existence of such dispute"
+   },
+   "at": {
+    "start": 10230,
+    "end": 10335,
+    "quote": "within fifteen (15) days from the date of written notice by either Party of the existence of such dispute"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 10796,
+    "end": 10841,
+    "quote": "Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 10927,
+    "end": 10972,
+    "quote": "Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 11103,
+    "end": 11148,
+    "quote": "Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "500000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 11241,
+    "end": 11286,
+    "quote": "Five Hundred Thousand US Dollars (US$500,000)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "per": "year",
+   "role": "interest",
+   "at": {
+    "start": 13662,
+    "end": 13711,
+    "quote": "appropriate rate of interest, compounded annually"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "interest",
+   "at": {
+    "start": 13751,
+    "end": 13986,
+    "quote": "the prime commercial lending rate charged by Hyatt's primary bank (as Hyatt may designate from time to time), to its most creditworthy commercial borrowers, averaged over the period from the date of the default to the date of the award"
+   },
+   "note": "The least the rate may be",
+   "found_by": "ab",
+   "disputed": "Later readers split on kind: Interest is a rate; floor is kept for limits on money, not minimum percentages / Averaged bank prime rate, no single number: worked out from other things Should be: rate"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3669,
+    "end": 3678,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3679,
+    "end": 4067,
+    "quote": "provide to the other Party (the \"Receiving Party\") a right of first offer with respect to any proposed offer or arrangement, which the Offering Party (or its affiliate) desires to accept, under which the Offering Party or one of its affiliates would acquire the ownership of real property in the Market Area (the \"Development Property\") on which a Hyatt All-Inclusive Resort would operate"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 4236,
+    "end": 4240,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4241,
+    "end": 4443,
+    "quote": "deliver written notice to the Receiving Party, together with reasonable due diligence information in the Offering Party's possession to enable the Receiving Party to evaluate the Development Opportunity"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 4500,
+    "end": 4509,
+    "quote": "will have"
+   },
+   "action": {
+    "start": 4569,
+    "end": 4690,
+    "quote": "notify the Offering Party whether the Receiving Party exercises its right of first offer for that Development Opportunity"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 4860,
+    "end": 4865,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4866,
+    "end": 5170,
+    "quote": "negotiate in good faith the terms of a management agreement and related documents under which Playa (or its affiliate) would manage a Hyatt All-Inclusive Resort on the Development Property (subject to a franchise agreement between Hyatt and the affiliate of Hyatt that would own the Development Property)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "note": "Hyatt's side is its affiliate",
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 5393,
+    "end": 5398,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5399,
+    "end": 5593,
+    "quote": "negotiate in good faith the terms of a franchise agreement and related documents for the operation (and, if applicable, development) of the Hyatt All-Inclusive Resort on the Development Property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 6244,
+    "end": 6247,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6248,
+    "end": 6481,
+    "quote": "acquire, develop and/or operate (and/or grant any other person or entity the right to acquire, develop and/or operate) an all-inclusive resort or other business on the Development Property without any restriction under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "note": "Falls on whichever party is the Offering or Receiving Party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 7062,
+    "end": 7071,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7072,
+    "end": 7095,
+    "quote": "provide notice to Playa"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 7062,
+    "end": 7071,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7100,
+    "end": 7278,
+    "quote": "introduce Playa to that third party for purposes of enabling Playa (at its option) to negotiate for the opportunity to manage that Hyatt All-Inclusive Resort for that third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 7699,
+    "end": 7708,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7709,
+    "end": 7732,
+    "quote": "provide notice to Hyatt"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 7699,
+    "end": 7708,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7737,
+    "end": 7950,
+    "quote": "introduce Hyatt to that third party for purposes of enabling Hyatt (at its option) to negotiate for the opportunity to provide that third party franchise rights to brand that resort as a Hyatt All-Inclusive Resort"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 8053,
+    "end": 8058,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8059,
+    "end": 8096,
+    "quote": "be in writing in the English language"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n200",
+   "type": "right",
+   "trigger": {
+    "start": 9172,
+    "end": 9175,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9176,
+    "end": 9185,
+    "quote": "designate"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 10146,
+    "end": 10151,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10152,
+    "end": 10229,
+    "quote": "to the extent possible be settled amicably by negotiation between the Parties"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 10376,
+    "end": 10381,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10382,
+    "end": 10487,
+    "quote": "be finally settled by arbitration under the Rules of Arbitration of the International Chamber of Commerce"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 10673,
+    "end": 10678,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10696,
+    "end": 10710,
+    "quote": "one arbitrator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "Shared words 'consist of' are in the unit above",
+   "found_by": "a"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 10673,
+    "end": 10678,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10991,
+    "end": 11008,
+    "quote": "three arbitrators"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "note": "Shared words 'consist of' are in the unit above",
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 11309,
+    "end": 11314,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11315,
+    "end": 11396,
+    "quote": "have no fewer than ten (10) years' experience in the international hotel business"
+   },
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 11402,
+    "end": 11407,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11408,
+    "end": 11456,
+    "quote": "be licensed to practice law in the United States"
+   },
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11466,
+    "end": 11475,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 11476,
+    "end": 11673,
+    "quote": "be a person, or an affiliate of a person, who has any past, present or currently contemplated future business or personal relationship with either Playa, Hyatt or any of their respective affiliates"
+   },
+   "note": "Falls on the arbitrators, who are not a party",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 11705,
+    "end": 11710,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11711,
+    "end": 11738,
+    "quote": "be New York, New York (USA)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed place of arbitration",
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 11788,
+    "end": 11793,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11794,
+    "end": 11804,
+    "quote": "be English"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed language of arbitration",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 11829,
+    "end": 11852,
+    "quote": "shall have the power to"
+   },
+   "action": {
+    "start": 11853,
+    "end": 11972,
+    "quote": "grant any remedy or relief that they deem just and equitable, including injunctive relief, whether interim and/or final"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the arbitrators, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 12119,
+    "end": 12139,
+    "quote": "retains the right to"
+   },
+   "action": {
+    "start": 12140,
+    "end": 12209,
+    "quote": "seek interim measures from a judicial or other governmental authority"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 12395,
+    "end": 12398,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12462,
+    "end": 12610,
+    "quote": "consolidate an arbitration hereunder with an arbitration under any Franchise Agreement between Hyatt (or its affiliate) and Playa (or its affiliate)"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "note": "Falls on the arbitrators, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 13028,
+    "end": 13031,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13032,
+    "end": 13081,
+    "quote": "be entered in any court of competent jurisdiction"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13310,
+    "end": 13317,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 13318,
+    "end": 13423,
+    "quote": "award damages in excess of compensatory damages or otherwise in violation of the waiver in this Agreement"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on the arbitrators, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 13443,
+    "end": 13448,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13449,
+    "end": 13475,
+    "quote": "be payable in U.S. Dollars"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party loses",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 13538,
+    "end": 13543,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13544,
+    "end": 13629,
+    "quote": "include interest from the date of default to the date of payment of the award in full"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "amounts": [
+    "a5",
+    "a6"
+   ],
+   "note": "Falls on the arbitrators in making the award",
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 13649,
+    "end": 13654,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13655,
+    "end": 13986,
+    "quote": "fix an appropriate rate of interest, compounded annually, which in no event shall be lower than the prime commercial lending rate charged by Hyatt's primary bank (as Hyatt may designate from time to time), to its most creditworthy commercial borrowers, averaged over the period from the date of the default to the date of the award"
+   },
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a5",
+    "a6"
+   ],
+   "note": "Falls on the arbitrators, who are not a party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 14482,
+    "end": 14502,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 14503,
+    "end": 14732,
+    "quote": "recover from the losing Party all reasonable fees, costs and expenses incurred by the prevailing Party in connection with such arbitration (including any actions to enforce any award(s) or any of the provisions of this Section 5)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Held by whichever party prevails",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 14802,
+    "end": 14822,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 14823,
+    "end": 14918,
+    "quote": "recover an equitable amount of such fees, costs and expenses as determined by the arbitrator(s)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15245,
+    "end": 15248,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15249,
+    "end": 15355,
+    "quote": "disclose the existence, content, or results of any arbitration or amicable settlement under this Section 5"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22"
+   ],
+   "note": "Also covers representatives, witnesses and arbitrators; 'neither' is printed away from 'may'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 15456,
+    "end": 15461,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15462,
+    "end": 15566,
+    "quote": "ensure that the Dispute Information is not disclosed to the press or to any other third person or entity"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 15625,
+    "end": 15630,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15631,
+    "end": 15774,
+    "quote": "coordinate with one another on all public statements, whether written or oral and no matter how disseminated, regarding the Dispute Information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16002,
+    "end": 16005,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16006,
+    "end": 16120,
+    "quote": "rely on any alleged oral or written understandings, agreements, or representations not contained in this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'No' is printed away from 'may'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17374,
+    "end": 17383,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 17384,
+    "end": 17410,
+    "quote": "be supplemented or amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 19067,
+    "end": 19079,
+    "quote": "obligated to"
+   },
+   "action": {
+    "start": 19080,
+    "end": 19290,
+    "quote": "replace the void, illegal or unenforceable provision with a valid, legal and enforceable provision which corresponds as far as possible to the spirit and purpose of the void, illegal, or unenforceable provision"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 21139,
+    "end": 21144,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21145,
+    "end": 21478,
+    "quote": "make, and each Party acknowledges that the other Party will not make, any expenditure for any unlawful purposes (i.e. unlawful under the laws or regulations of the United States, the European Union or the Market Area) in the performance of its obligations under this Agreement or in connection with its activities in relation thereto"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'Neither' is printed away from 'shall'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 21549,
+    "end": 21554,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21615,
+    "end": 21889,
+    "quote": "bribe or offer to bribe any government official, any political party or official thereof, or any candidate for political office, for the purpose of influencing any action or decision of such person in their official capacity or any governmental authority of any jurisdiction"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'Neither' is printed away from 'shall'",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c_1"
+   ],
+   "at": {
+    "start": 4201,
+    "end": 4215,
+    "quote": "this Section 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c_4"
+   ],
+   "at": {
+    "start": 10036,
+    "end": 10050,
+    "quote": "this Section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": {
+    "start": 14717,
+    "end": 14731,
+    "quote": "this Section 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c_5_j"
+   ],
+   "at": {
+    "start": 14972,
+    "end": 14987,
+    "quote": "this Subsection"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": {
+    "start": 15118,
+    "end": 15132,
+    "quote": "this Section 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c_5"
+   ],
+   "at": {
+    "start": 15341,
+    "end": 15355,
+    "quote": "this Section 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c_14"
+   ],
+   "at": {
+    "start": 21021,
+    "end": 21036,
+    "quote": "this Section 14"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n13",
+   "at": {
+    "start": 10342,
+    "end": 10374,
+    "quote": "failing such amicable settlement"
+   },
+   "found_by": "ab",
+   "disputed": "'failing such amicable settlement' is a condition on arbitration; not settling 'to the extent possible' is hardly a breach of duty. Should be: remove"
+  }
+ ]
+}

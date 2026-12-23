@@ -23,6 +23,7 @@ NORMS = {"obligation", "prohibition", "right", "exemption"}
 UNITS = {"hour", "day", "business_day", "week", "month", "quarter", "year"}
 CHOICES: dict[tuple[str, str], set[str]] = {
     ("parties", "kind"): {"company", "public_body", "person", "class", "other"},
+    ("parties", "standing"): {"contracting", "other"},
     ("norms", "type"): NORMS,
     ("conditions", "kind"): {"condition", "exception"},
     ("times", "kind"): {"date", "duration"},
@@ -61,14 +62,14 @@ CHOICES: dict[tuple[str, str], set[str]] = {
 # layer -> (required spans, optional spans, required values, optional values, links to layers)
 LAYERS: dict[str, tuple[set[str], set[str], set[str], set[str], dict[str, str]]] = {
     "clauses": ({"at"}, set(), {"label"}, {"heading"}, {"parent": "clauses"}),
-    "parties": ({"at"}, set(), {"name", "kind"}, {"role", "aliases", "not_in"}, {}),
+    "parties": ({"at"}, set(), {"name", "kind"}, {"role", "standing", "aliases", "not_in"}, {}),
     "definitions": ({"term", "meaning"}, set(), set(), set(), {"party": "parties"}),
     "conditions": ({"at"}, set(), {"kind"}, set(), {}),
     "times": ({"at"}, set(), {"kind"}, {"value", "unit", "role"}, {}),
     "deadlines": ({"at"}, {"anchor"}, {"relation"}, set(), {"times": "times"}),
     "amounts": (
         {"at"},
-        {"base"},
+        {"base", "measure"},
         {"kind"},
         {"value", "currency", "per", "role"},
         {"cap": "amounts"},
@@ -280,7 +281,8 @@ def _mentions(out: dict[str, Any], quotes: Quotes) -> None:
     for party in out["parties"]:
         party["mentions"] = []
     # Longer phrases that only contain a name ("Group Company") are found first, then dropped.
-    masks = {phrase for p in out["parties"] for phrase in p.get("not_in", [])}
+    # A phrase that is another party's own name stays a mention of that party.
+    masks = {phrase for p in out["parties"] for phrase in p.get("not_in", [])} - owner.keys()
     for start, end, word in quotes.every([*owner, *masks]):
         if word in masks:
             continue

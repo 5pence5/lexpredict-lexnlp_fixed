@@ -96,6 +96,7 @@
     "quote": "NETGEAR, Inc."
    },
    "note": "Called Vendor in the second amendment",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 90,
@@ -186,6 +187,7 @@
    "not_in": [
     "Distributor Agreement"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 170,
@@ -834,22 +836,6 @@
     "l1"
    ],
    "note": "Exclusivity: the duty not to appoint others falls on NETGEAR",
-   "found_by": "ab"
-  },
-  {
-   "id": "n2",
-   "type": "obligation",
-   "trigger": {
-    "start": 958,
-    "end": 963,
-    "quote": "shall"
-   },
-   "action": {
-    "start": 964,
-    "end": 1035,
-    "quote": "be attached to          and made a part of this Agreement as Exhibit 4a"
-   },
-   "note": "Passive; the text does not say who attaches the plan",
    "found_by": "ab"
   },
   {

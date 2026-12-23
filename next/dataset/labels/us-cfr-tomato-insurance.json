@@ -1,0 +1,4349 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-tomato-insurance",
+ "language": "en",
+ "title": "Fresh market tomato (dollar plan) crop insurance provisions, 7 CFR 457.139",
+ "jurisdiction": "US",
+ "kind": "terms",
+ "type": "insurance policy",
+ "split": "test",
+ "group": "cfr-tomato-insurance",
+ "publisher": "US Federal Crop Insurance Corporation (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/xml/CFR-2025-title7-vol6-part457.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "e101a57151914805041c703eae161b4ff3253448a23e6f5d7712c691eddebb09",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": {
+    "start": 420,
+    "end": 4067,
+    "quote": "1. Definitions\n\nAcre. 43,560 square feet of planted acreage when row widths do not exceed six feet. If row widths exceed six feet, the land area on which at least 7,260 linear feet of rows are planted.\n\nAllowable cost. The dollar amount per carton for harvesting, packing, and handling as stated in the actuarial documents.\n\nAmount of insurance per acre. The dollar amount of insurance per acre obtained by multiplying the reference maximum dollar amount shown in the actuarial documents by the coverage level percentage you elect.\n\nCarton. Twenty-five (25) pounds of the insured crop.\n\nCrop year. In lieu of the definition contained in the Basic Provisions (§ 457.8), crop year is a period of time that begins on the first day of the earliest planting period for fall planted tomatoes and continues through the last day of the insurance period for spring planted tomatoes. The crop year is designated by the calendar year in which spring planted tomatoes are harvested.\n\nDirect marketing. In addition to the definition contained in section 1 of the Basic Provisions, the sale of the insured crop directly to consumers without the intervention of an intermediary including a registered handler.\n\nExcess rain. An amount of precipitation sufficient to directly damage the crop.\n\nFreeze. The formation of ice in the cells of the plant or its fruit, caused by low air temperatures.\n\nFresh market tomatoes. Field grown mature green or ripe fresh market tomatoes that meet the Agricultural Marketing Service United States Standards for Grades of Fresh Tomatoes; and the applicable Federal Marketing Order and Florida Tomato Committee Regulations, or their successors.\n\nHarvest. The picking of fresh market tomatoes from the plants, excluding tomatoes salvaged by penhookers.\n\nMature green tomato. A tomato that:\n\n(1) Has a glossy waxy skin that cannot be torn by scraping;\n\n(2) Has well-formed, jelly-like substance in the locules;\n\n(3) Has seeds that are sufficiently hard so as to be pushed aside and not cut by a sharp knife in slicing; and\n\n(4) Shows no red color.\n\nMinimum value. The dollar amount per carton shown in the actuarial documents we will use to value appraised and unsold harvested production to count.\n\nPenhookers. Individuals who purchase the right to salvage tomatoes remaining in the field after commercial harvests are completed.\n\nPlant stand. The number of live plants per acre prior to the occurrence of an insured cause of loss.\n\nPlanting period. The period of time designated in the actuarial documents in which the tomatoes must be planted to be considered fall, winter or spring-planted tomatoes.\n\nPotential production. The number of cartons of field grown mature green or ripe fresh market tomatoes that the tomato plants will or would have produced per acre assuming normal growing conditions and practices by the end of the insurance period.\n\nPrice received. The gross dollar amount per carton received by the producer before deductions of allowable costs.\n\nRegistered handler. A person or entity officially certified by the Florida Tomato Committee, or successor entity, to inspect and enforce all the handling regulations for fresh market tomatoes, and report the required packout data to the Florida Tomato Committee.\n\nRipe tomato. A tomato that has a definite break in color from green to tannish-yellow, pink or red.\n\nRow width. The widest distance from the center of one row of plants to the center of an adjacent row of plants.\n\nTropical depression. A system identified by the U.S. Weather Service as a tropical depression, and for the period of time so designated, including tropical storms, gales, and hurricanes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "parent": "c1",
+   "at": {
+    "start": 2227,
+    "end": 2286,
+    "quote": "(1) Has a glossy waxy skin that cannot be torn by scraping;"
+   },
+   "note": "Item in the definition of 'Mature green tomato'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "parent": "c1",
+   "at": {
+    "start": 2288,
+    "end": 2345,
+    "quote": "(2) Has well-formed, jelly-like substance in the locules;"
+   },
+   "note": "Item in the definition of 'Mature green tomato'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "parent": "c1",
+   "at": {
+    "start": 2347,
+    "end": 2457,
+    "quote": "(3) Has seeds that are sufficiently hard so as to be pushed aside and not cut by a sharp knife in slicing; and"
+   },
+   "note": "Item in the definition of 'Mature green tomato'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1(4)",
+   "parent": "c1",
+   "at": {
+    "start": 2459,
+    "end": 4067,
+    "quote": "(4) Shows no red color.\n\nMinimum value. The dollar amount per carton shown in the actuarial documents we will use to value appraised and unsold harvested production to count.\n\nPenhookers. Individuals who purchase the right to salvage tomatoes remaining in the field after commercial harvests are completed.\n\nPlant stand. The number of live plants per acre prior to the occurrence of an insured cause of loss.\n\nPlanting period. The period of time designated in the actuarial documents in which the tomatoes must be planted to be considered fall, winter or spring-planted tomatoes.\n\nPotential production. The number of cartons of field grown mature green or ripe fresh market tomatoes that the tomato plants will or would have produced per acre assuming normal growing conditions and practices by the end of the insurance period.\n\nPrice received. The gross dollar amount per carton received by the producer before deductions of allowable costs.\n\nRegistered handler. A person or entity officially certified by the Florida Tomato Committee, or successor entity, to inspect and enforce all the handling regulations for fresh market tomatoes, and report the required packout data to the Florida Tomato Committee.\n\nRipe tomato. A tomato that has a definite break in color from green to tannish-yellow, pink or red.\n\nRow width. The widest distance from the center of one row of plants to the center of an adjacent row of plants.\n\nTropical depression. A system identified by the U.S. Weather Service as a tropical depression, and for the period of time so designated, including tropical storms, gales, and hurricanes."
+   },
+   "note": "Item in the definition of 'Mature green tomato'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Unit Division",
+   "at": {
+    "start": 4069,
+    "end": 4349,
+    "quote": "2. Unit Division\n\n(a) A basic unit, as defined in section 1 of the Basic Provisions, will also be divided into additional basic units by planting period.\n\n(b) Provisions in the Basic Provisions that allow optional units by irrigated and non-irrigated practices are not applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 4087,
+    "end": 4222,
+    "quote": "(a) A basic unit, as defined in section 1 of the Basic Provisions, will also be divided into additional basic units by planting period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 4224,
+    "end": 4349,
+    "quote": "(b) Provisions in the Basic Provisions that allow optional units by irrigated and non-irrigated practices are not applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Amounts of Insurance and Production Stages",
+   "at": {
+    "start": 4351,
+    "end": 6129,
+    "quote": "3. Amounts of Insurance and Production Stages\n\n(a) In addition to the requirements of section 3 of the Basic Provisions you may select only one coverage level (and the corresponding amount of insurance designated in the actuarial documents for the applicable planting period and practice) for all the tomatoes in the county insured under this policy.\n\n(b) The amount of insurance you choose for each planting period and practice must have the same percentage relationship to the maximum price offered by us for each planting period and practice. For example, if you choose 100 percent of the maximum amount of insurance for a specific planting period and practice, you must also choose 100 percent of the maximum amount of insurance for all other planting periods and practices.\n\n(c) The production reporting requirements contained in section 3 of the Basic Provisions do not apply to fresh market dollar plan tomatoes.\n\n(d) The amounts of insurance per acre are progressive by stages as follows:\n\nStage\n\nPercent of the amount of insurance per acre that you selected\n\nLength of time if transplanted\n\n1\n\n50\n\nFrom planting through the 29th day after planting.\n\n2\n\n75\n\nFrom the 30th day after planting until the beginning of stage 3.\n\n3\n\n90\n\nFrom the 60th day after planting until the beginning of the final stage.\n\nFinal\n\n100\n\nBegins the earlier of 75 days after planting, or the beginning of harvest.\n\n(e) Any acreage of fresh market tomatoes damaged in the first, second, or third stage to the extent that the majority of producers in the area would not normally further care for the crop, the indemnity payable for such acreage will be based on the stage the plants had achieved when the insured damage occurred, even if the producer continues to care for the damaged tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 4398,
+    "end": 4701,
+    "quote": "(a) In addition to the requirements of section 3 of the Basic Provisions you may select only one coverage level (and the corresponding amount of insurance designated in the actuarial documents for the applicable planting period and practice) for all the tomatoes in the county insured under this policy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 4703,
+    "end": 5129,
+    "quote": "(b) The amount of insurance you choose for each planting period and practice must have the same percentage relationship to the maximum price offered by us for each planting period and practice. For example, if you choose 100 percent of the maximum amount of insurance for a specific planting period and practice, you must also choose 100 percent of the maximum amount of insurance for all other planting periods and practices."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": {
+    "start": 5131,
+    "end": 5270,
+    "quote": "(c) The production reporting requirements contained in section 3 of the Basic Provisions do not apply to fresh market dollar plan tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": {
+    "start": 5272,
+    "end": 5750,
+    "quote": "(d) The amounts of insurance per acre are progressive by stages as follows:\n\nStage\n\nPercent of the amount of insurance per acre that you selected\n\nLength of time if transplanted\n\n1\n\n50\n\nFrom planting through the 29th day after planting.\n\n2\n\n75\n\nFrom the 30th day after planting until the beginning of stage 3.\n\n3\n\n90\n\nFrom the 60th day after planting until the beginning of the final stage.\n\nFinal\n\n100\n\nBegins the earlier of 75 days after planting, or the beginning of harvest."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.e",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": {
+    "start": 5752,
+    "end": 6129,
+    "quote": "(e) Any acreage of fresh market tomatoes damaged in the first, second, or third stage to the extent that the majority of producers in the area would not normally further care for the crop, the indemnity payable for such acreage will be based on the stage the plants had achieved when the insured damage occurred, even if the producer continues to care for the damaged tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Contract Changes",
+   "at": {
+    "start": 6131,
+    "end": 6275,
+    "quote": "4. Contract Changes\n\nIn accordance with section 4 of the Basic Provisions, the contract change date is April 30 preceding the cancellation date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Cancellation and Termination Dates",
+   "at": {
+    "start": 6277,
+    "end": 6421,
+    "quote": "5. Cancellation and Termination Dates\n\nIn accordance with section 2 of the Basic Provisions, the cancellation and termination dates are July 31."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Report of Acreage",
+   "at": {
+    "start": 6423,
+    "end": 6824,
+    "quote": "6. Report of Acreage\n\nIn addition to the requirements of section 6 of the Basic Provisions, you must report on or before the acreage reporting date contained in the Special Provisions for each planting period:\n\n(a) All the acreage of tomatoes in the county insured under this policy in which you have a share;\n\n(b) The dates the acreage was planted within each planting period; and\n\n(c) The row width."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.a",
+   "label": "6(a)",
+   "parent": "c6",
+   "at": {
+    "start": 6634,
+    "end": 6732,
+    "quote": "(a) All the acreage of tomatoes in the county insured under this policy in which you have a share;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.b",
+   "label": "6(b)",
+   "parent": "c6",
+   "at": {
+    "start": 6734,
+    "end": 6804,
+    "quote": "(b) The dates the acreage was planted within each planting period; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.c",
+   "label": "6(c)",
+   "parent": "c6",
+   "at": {
+    "start": 6806,
+    "end": 6824,
+    "quote": "(c) The row width."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Annual Premium",
+   "at": {
+    "start": 6826,
+    "end": 7343,
+    "quote": "7. Annual Premium\n\nIn lieu of the premium amount determinations contained in section 7 of the Basic Provisions, the annual premium amount for each cultural practice (e.g., fall transplanted irrigated) is determined by multiplying the final stage amount of insurance per acre by the premium rate for the cultural practice as established in the actuarial documents, by the insured acreage, by your share at the time coverage begins, and by any applicable premium adjustment factors contained in the actuarial documents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Insured Crop",
+   "at": {
+    "start": 7345,
+    "end": 8370,
+    "quote": "8. Insured Crop\n\nIn accordance with section 8 of the Basic Provisions, the crop insured will be all the field grown mature green or ripe fresh market tomato types in the county as specified in the Special Provisions for which a premium rate is provided in the actuarial documents:\n\n(a) In which you have a share;\n\n(b) That are:\n\n(1) Planted to be harvested and sold as fresh market tomatoes;\n\n(2) Planted within the planting periods designated in the actuarial documents;\n\n(3) Grown under an irrigated practice;\n\n(4) Grown on acreage covered by plastic mulch except where the Special Provisions allows otherwise;\n\n(5) Grown by a person who in at least one of the three previous crop years:\n\n(i) Grew tomatoes for commercial sale; or\n\n(ii) Participated in managing a fresh market tomato farming operation;\n\n(c) That are not:\n\n(1) Interplanted with another crop;\n\n(2) Planted into an established grass or legume;\n\n(3) Grown for direct marketing; or\n\n(4) Direct seeded fresh market tomatoes, unless insured by written agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 7627,
+    "end": 7657,
+    "quote": "(a) In which you have a share;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 7659,
+    "end": 8149,
+    "quote": "(b) That are:\n\n(1) Planted to be harvested and sold as fresh market tomatoes;\n\n(2) Planted within the planting periods designated in the actuarial documents;\n\n(3) Grown under an irrigated practice;\n\n(4) Grown on acreage covered by plastic mulch except where the Special Provisions allows otherwise;\n\n(5) Grown by a person who in at least one of the three previous crop years:\n\n(i) Grew tomatoes for commercial sale; or\n\n(ii) Participated in managing a fresh market tomato farming operation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.1",
+   "label": "8(b)(1)",
+   "parent": "c8.b",
+   "at": {
+    "start": 7674,
+    "end": 7736,
+    "quote": "(1) Planted to be harvested and sold as fresh market tomatoes;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.2",
+   "label": "8(b)(2)",
+   "parent": "c8.b",
+   "at": {
+    "start": 7738,
+    "end": 7816,
+    "quote": "(2) Planted within the planting periods designated in the actuarial documents;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.3",
+   "label": "8(b)(3)",
+   "parent": "c8.b",
+   "at": {
+    "start": 7818,
+    "end": 7856,
+    "quote": "(3) Grown under an irrigated practice;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.4",
+   "label": "8(b)(4)",
+   "parent": "c8.b",
+   "at": {
+    "start": 7858,
+    "end": 7957,
+    "quote": "(4) Grown on acreage covered by plastic mulch except where the Special Provisions allows otherwise;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.5",
+   "label": "8(b)(5)",
+   "parent": "c8.b",
+   "at": {
+    "start": 7959,
+    "end": 8149,
+    "quote": "(5) Grown by a person who in at least one of the three previous crop years:\n\n(i) Grew tomatoes for commercial sale; or\n\n(ii) Participated in managing a fresh market tomato farming operation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.5.i",
+   "label": "8(b)(5)(i)",
+   "parent": "c8.b.5",
+   "at": {
+    "start": 8036,
+    "end": 8077,
+    "quote": "(i) Grew tomatoes for commercial sale; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b.5.ii",
+   "label": "8(b)(5)(ii)",
+   "parent": "c8.b.5",
+   "at": {
+    "start": 8079,
+    "end": 8149,
+    "quote": "(ii) Participated in managing a fresh market tomato farming operation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 8151,
+    "end": 8370,
+    "quote": "(c) That are not:\n\n(1) Interplanted with another crop;\n\n(2) Planted into an established grass or legume;\n\n(3) Grown for direct marketing; or\n\n(4) Direct seeded fresh market tomatoes, unless insured by written agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c.1",
+   "label": "8(c)(1)",
+   "parent": "c8.c",
+   "at": {
+    "start": 8170,
+    "end": 8205,
+    "quote": "(1) Interplanted with another crop;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c.2",
+   "label": "8(c)(2)",
+   "parent": "c8.c",
+   "at": {
+    "start": 8207,
+    "end": 8255,
+    "quote": "(2) Planted into an established grass or legume;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c.3",
+   "label": "8(c)(3)",
+   "parent": "c8.c",
+   "at": {
+    "start": 8257,
+    "end": 8291,
+    "quote": "(3) Grown for direct marketing; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c.4",
+   "label": "8(c)(4)",
+   "parent": "c8.c",
+   "at": {
+    "start": 8293,
+    "end": 8370,
+    "quote": "(4) Direct seeded fresh market tomatoes, unless insured by written agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Insurable Acreage",
+   "at": {
+    "start": 8372,
+    "end": 9959,
+    "quote": "9. Insurable Acreage\n\n(a) In lieu of section 9 of the Basic Provisions, that prohibit insurance attaching if a crop has not been planted in at least one of the three previous crop years, we will insure newly cleared land and former pasture land planted to fresh market tomatoes.\n\n(b) In addition to section 9 of the Basic Provisions:\n\n(1) You must replant any acreage of tomatoes damaged during the planting period in which initial planting took place whenever less than 50 percent of the plant stand remains and\n\n(i) It is practical to replant;\n\n(ii) If, at the time the crop was damaged, the final day of the planting period has not passed; and\n\n(iii) The damage occurs within 30 days of transplanting.\n\n(2) Whenever tomatoes initially are planted during the fall or winter planting periods and the conditions specified in sections 9(b)(1) (ii) and (iii) are not met, you may elect:\n\n(i) To replant such acreage and collect any replant payment due as specified in section 12. The initial planting period coverage will continue for such replanted acreage.\n\n(ii) Not to replant such acreage and receive an indemnity based on the stage of growth the plants had attained at the time of damage. However, such an election will result in the acreage being uninsurable in the subsequent planting period.\n\n(3) We will not insure any acreage on which tomatoes (except for replanted tomatoes in accordance with sections 9(b)(1) and (2)), peppers, eggplants, strawberries or tobacco have been grown and the soil was not fumigated or otherwise properly treated before planting the insured tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": {
+    "start": 8394,
+    "end": 8650,
+    "quote": "(a) In lieu of section 9 of the Basic Provisions, that prohibit insurance attaching if a crop has not been planted in at least one of the three previous crop years, we will insure newly cleared land and former pasture land planted to fresh market tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": {
+    "start": 8652,
+    "end": 9959,
+    "quote": "(b) In addition to section 9 of the Basic Provisions:\n\n(1) You must replant any acreage of tomatoes damaged during the planting period in which initial planting took place whenever less than 50 percent of the plant stand remains and\n\n(i) It is practical to replant;\n\n(ii) If, at the time the crop was damaged, the final day of the planting period has not passed; and\n\n(iii) The damage occurs within 30 days of transplanting.\n\n(2) Whenever tomatoes initially are planted during the fall or winter planting periods and the conditions specified in sections 9(b)(1) (ii) and (iii) are not met, you may elect:\n\n(i) To replant such acreage and collect any replant payment due as specified in section 12. The initial planting period coverage will continue for such replanted acreage.\n\n(ii) Not to replant such acreage and receive an indemnity based on the stage of growth the plants had attained at the time of damage. However, such an election will result in the acreage being uninsurable in the subsequent planting period.\n\n(3) We will not insure any acreage on which tomatoes (except for replanted tomatoes in accordance with sections 9(b)(1) and (2)), peppers, eggplants, strawberries or tobacco have been grown and the soil was not fumigated or otherwise properly treated before planting the insured tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.1",
+   "label": "9(b)(1)",
+   "parent": "c9.b",
+   "at": {
+    "start": 8707,
+    "end": 9076,
+    "quote": "(1) You must replant any acreage of tomatoes damaged during the planting period in which initial planting took place whenever less than 50 percent of the plant stand remains and\n\n(i) It is practical to replant;\n\n(ii) If, at the time the crop was damaged, the final day of the planting period has not passed; and\n\n(iii) The damage occurs within 30 days of transplanting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.1.i",
+   "label": "9(b)(1)(i)",
+   "parent": "c9.b.1",
+   "at": {
+    "start": 8886,
+    "end": 8917,
+    "quote": "(i) It is practical to replant;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.1.ii",
+   "label": "9(b)(1)(ii)",
+   "parent": "c9.b.1",
+   "at": {
+    "start": 8919,
+    "end": 9018,
+    "quote": "(ii) If, at the time the crop was damaged, the final day of the planting period has not passed; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.1.iii",
+   "label": "9(b)(1)(iii)",
+   "parent": "c9.b.1",
+   "at": {
+    "start": 9020,
+    "end": 9076,
+    "quote": "(iii) The damage occurs within 30 days of transplanting."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.2",
+   "label": "9(b)(2)",
+   "parent": "c9.b",
+   "at": {
+    "start": 9078,
+    "end": 9669,
+    "quote": "(2) Whenever tomatoes initially are planted during the fall or winter planting periods and the conditions specified in sections 9(b)(1) (ii) and (iii) are not met, you may elect:\n\n(i) To replant such acreage and collect any replant payment due as specified in section 12. The initial planting period coverage will continue for such replanted acreage.\n\n(ii) Not to replant such acreage and receive an indemnity based on the stage of growth the plants had attained at the time of damage. However, such an election will result in the acreage being uninsurable in the subsequent planting period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.2.i",
+   "label": "9(b)(2)(i)",
+   "parent": "c9.b.2",
+   "at": {
+    "start": 9258,
+    "end": 9428,
+    "quote": "(i) To replant such acreage and collect any replant payment due as specified in section 12. The initial planting period coverage will continue for such replanted acreage."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.2.ii",
+   "label": "9(b)(2)(ii)",
+   "parent": "c9.b.2",
+   "at": {
+    "start": 9430,
+    "end": 9669,
+    "quote": "(ii) Not to replant such acreage and receive an indemnity based on the stage of growth the plants had attained at the time of damage. However, such an election will result in the acreage being uninsurable in the subsequent planting period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.b.3",
+   "label": "9(b)(3)",
+   "parent": "c9.b",
+   "at": {
+    "start": 9671,
+    "end": 9959,
+    "quote": "(3) We will not insure any acreage on which tomatoes (except for replanted tomatoes in accordance with sections 9(b)(1) and (2)), peppers, eggplants, strawberries or tobacco have been grown and the soil was not fumigated or otherwise properly treated before planting the insured tomatoes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Insurance Period",
+   "at": {
+    "start": 9961,
+    "end": 10647,
+    "quote": "10. Insurance Period\n\nIn lieu of section 11 of the Basic Provisions, coverage begins on each unit or part of a unit the later of the date we accept your application, or when the tomatoes are planted in each planting period. Coverage ends on each unit at the earliest of:\n\n(a) Total destruction of the tomatoes on the unit;\n\n(b) Abandonment of the tomatoes on the unit;\n\n(c) The date harvest should have started on the unit on any acreage which will not be harvested;\n\n(d) Final adjustment of a loss on the unit;\n\n(e) Final harvest on the unit; or\n\n(f) The calendar date for the end of the insurance period that is 125 days after the date of transplanting or replanting with transplants."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": {
+    "start": 10233,
+    "end": 10283,
+    "quote": "(a) Total destruction of the tomatoes on the unit;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": {
+    "start": 10285,
+    "end": 10329,
+    "quote": "(b) Abandonment of the tomatoes on the unit;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.c",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": {
+    "start": 10331,
+    "end": 10427,
+    "quote": "(c) The date harvest should have started on the unit on any acreage which will not be harvested;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.d",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": {
+    "start": 10429,
+    "end": 10472,
+    "quote": "(d) Final adjustment of a loss on the unit;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.e",
+   "label": "10(e)",
+   "parent": "c10",
+   "at": {
+    "start": 10474,
+    "end": 10507,
+    "quote": "(e) Final harvest on the unit; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.f",
+   "label": "10(f)",
+   "parent": "c10",
+   "at": {
+    "start": 10509,
+    "end": 10647,
+    "quote": "(f) The calendar date for the end of the insurance period that is 125 days after the date of transplanting or replanting with transplants."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Causes of Loss",
+   "at": {
+    "start": 10649,
+    "end": 11693,
+    "quote": "11. Causes of Loss\n\n(a) In accordance with section 12 of the Basic Provisions, insurance is provided only against the following causes of loss that occur during the insurance period:\n\n(1) Excess rain;\n\n(2) Fire;\n\n(3) Freeze;\n\n(4) Hail;\n\n(5) Tornado;\n\n(6) Tropical depression; or\n\n(7) Failure of the irrigation water supply, if caused by an insured cause of loss that occurs during the insurance period.\n\n(b) In addition to the causes of loss excluded in section 12 of the Basic Provisions, we will not insure against any damage or loss of production due to:\n\n(1) Disease or insect infestation, unless no effective control measure exists for such disease or insect infestation; or\n\n(2) Failure to harvest in a timely manner or failure to sell the tomatoes, unless such failure is due to actual physical damage caused by an insured cause of loss that occurs during the insurance period. For example, we will not pay an indemnity if you are unable to sell the insured crop due to quarantine, boycott, or refusal of any person to accept production."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a",
+   "label": "11(a)",
+   "parent": "c11",
+   "at": {
+    "start": 10669,
+    "end": 11051,
+    "quote": "(a) In accordance with section 12 of the Basic Provisions, insurance is provided only against the following causes of loss that occur during the insurance period:\n\n(1) Excess rain;\n\n(2) Fire;\n\n(3) Freeze;\n\n(4) Hail;\n\n(5) Tornado;\n\n(6) Tropical depression; or\n\n(7) Failure of the irrigation water supply, if caused by an insured cause of loss that occurs during the insurance period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.1",
+   "label": "11(a)(1)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10833,
+    "end": 10849,
+    "quote": "(1) Excess rain;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.2",
+   "label": "11(a)(2)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10851,
+    "end": 10860,
+    "quote": "(2) Fire;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.3",
+   "label": "11(a)(3)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10862,
+    "end": 10873,
+    "quote": "(3) Freeze;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.4",
+   "label": "11(a)(4)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10875,
+    "end": 10884,
+    "quote": "(4) Hail;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.5",
+   "label": "11(a)(5)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10886,
+    "end": 10898,
+    "quote": "(5) Tornado;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.6",
+   "label": "11(a)(6)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10900,
+    "end": 10927,
+    "quote": "(6) Tropical depression; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.a.7",
+   "label": "11(a)(7)",
+   "parent": "c11.a",
+   "at": {
+    "start": 10929,
+    "end": 11051,
+    "quote": "(7) Failure of the irrigation water supply, if caused by an insured cause of loss that occurs during the insurance period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.b",
+   "label": "11(b)",
+   "parent": "c11",
+   "at": {
+    "start": 11053,
+    "end": 11693,
+    "quote": "(b) In addition to the causes of loss excluded in section 12 of the Basic Provisions, we will not insure against any damage or loss of production due to:\n\n(1) Disease or insect infestation, unless no effective control measure exists for such disease or insect infestation; or\n\n(2) Failure to harvest in a timely manner or failure to sell the tomatoes, unless such failure is due to actual physical damage caused by an insured cause of loss that occurs during the insurance period. For example, we will not pay an indemnity if you are unable to sell the insured crop due to quarantine, boycott, or refusal of any person to accept production."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.b.1",
+   "label": "11(b)(1)",
+   "parent": "c11.b",
+   "at": {
+    "start": 11208,
+    "end": 11328,
+    "quote": "(1) Disease or insect infestation, unless no effective control measure exists for such disease or insect infestation; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.b.2",
+   "label": "11(b)(2)",
+   "parent": "c11.b",
+   "at": {
+    "start": 11330,
+    "end": 11693,
+    "quote": "(2) Failure to harvest in a timely manner or failure to sell the tomatoes, unless such failure is due to actual physical damage caused by an insured cause of loss that occurs during the insurance period. For example, we will not pay an indemnity if you are unable to sell the insured crop due to quarantine, boycott, or refusal of any person to accept production."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Replanting Payments",
+   "at": {
+    "start": 11695,
+    "end": 12439,
+    "quote": "12. Replanting Payments\n\n(a) In accordance with section 13 of the Basic Provisions, a replanting payment is allowed if, due to an insured cause of loss, more than 50 percent of the plant stand will not produce tomatoes and it is practical to replant.\n\n(b) The maximum amount of the replanting payment per acre will be the lesser of your actual cost of replanting or the result obtained by multiplying the per acre replanting payment amount contained in the Special Provisions by your insured share.\n\n(c) In lieu of the provisions contained in section 13 of the Basic Provisions, that limit a replanting payment to one each crop year, only one replanting payment will be made for acreage planted during each planting period within the crop year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a",
+   "label": "12(a)",
+   "parent": "c12",
+   "at": {
+    "start": 11720,
+    "end": 11945,
+    "quote": "(a) In accordance with section 13 of the Basic Provisions, a replanting payment is allowed if, due to an insured cause of loss, more than 50 percent of the plant stand will not produce tomatoes and it is practical to replant."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b",
+   "label": "12(b)",
+   "parent": "c12",
+   "at": {
+    "start": 11947,
+    "end": 12193,
+    "quote": "(b) The maximum amount of the replanting payment per acre will be the lesser of your actual cost of replanting or the result obtained by multiplying the per acre replanting payment amount contained in the Special Provisions by your insured share."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.c",
+   "label": "12(c)",
+   "parent": "c12",
+   "at": {
+    "start": 12195,
+    "end": 12439,
+    "quote": "(c) In lieu of the provisions contained in section 13 of the Basic Provisions, that limit a replanting payment to one each crop year, only one replanting payment will be made for acreage planted during each planting period within the crop year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Duties in the Event of Damage or Loss",
+   "at": {
+    "start": 12441,
+    "end": 12910,
+    "quote": "13. Duties in the Event of Damage or Loss\n\nIn addition to the requirements contained in section 14 of the Basic Provisions, if you intend to claim an indemnity on any unit you must also give us notice not later than 72 hours after the earliest of:\n\n(a) The time you discontinue harvest of any acreage on the unit;\n\n(b) The date harvest normally would start if any acreage on the unit will not be harvested; or\n\n(c) The calendar date for the end of the insurance period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.a",
+   "label": "13(a)",
+   "parent": "c13",
+   "at": {
+    "start": 12690,
+    "end": 12754,
+    "quote": "(a) The time you discontinue harvest of any acreage on the unit;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.b",
+   "label": "13(b)",
+   "parent": "c13",
+   "at": {
+    "start": 12756,
+    "end": 12850,
+    "quote": "(b) The date harvest normally would start if any acreage on the unit will not be harvested; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.c",
+   "label": "13(c)",
+   "parent": "c13",
+   "at": {
+    "start": 12852,
+    "end": 12910,
+    "quote": "(c) The calendar date for the end of the insurance period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Settlement of Claim",
+   "at": {
+    "start": 12912,
+    "end": 18006,
+    "quote": "14. Settlement of Claim\n\n(a) We will determine your loss on a unit basis. In the event you are unable to provide separate acceptable production records:\n\n(1) For any optional unit, we will combine all optional units for which such production records were not provided; or\n\n(2) For any basic unit, we will allocate any commingled production to such units in proportion to our liability on the harvested acreage for each unit.\n\n(b) In the event of loss or damage covered by this policy, we will settle your claim by:\n\n(1) Multiplying the insured acreage in each stage by the amount of insurance per acre for the final stage;\n\n(2) Multiplying each result in section 14(b)(1) by the percentage for the applicable stage (see section 3(d));\n\n(3) Total the results of section 14(b)(2);\n\n(4) Subtracting either of the following values from the result of section 14(b)(3):\n\n(i) For other than catastrophic risk protection coverage, the total value of production to be counted (see section 14(c)); or\n\n(ii) For catastrophic risk protection coverage, the result of multiplying the total value of production to count determined in accordance with section 14(c) by the percentage contained in the Special Provisions.\n\n(5) Multiplying the result of section 14(b)(4) by your share.\n\nFor Example: You have a 100 percent share in 10.0 acres of fresh market tomatoes. You select a 70% coverage level of the reference maximum dollar amount of $7,500 per acre. The average price received is $10.00 per carton of tomatoes. Allowable costs are $4.25 per carton. Minimum value is $5.00 per carton. Your total sold production is 5,000 cartons (5,000 ÷ 10.0 = 500 cartons per acre) and you have an additional 1,000 cartons of unsold harvested production (1,000 ÷ 10.0 = 100 cartons per acre). Your loss occurred in the final stage of production. Your total indemnity is calculated as follows:\n\n$7,500 × 70% = dollar amount of insurance per acre\n\n$5,250\n\n14(c)(3)\n\n500 cartons × $5.75 = value of sold production ($10 selling price minus $4.25 allowable cost)\n\n2,875\n\n14(c)(4)\n\n100 cartons of unsold harvested production × $5 minimum value per carton\n\n+ 500\n\nTotal value of production to count\n\n3,375\n\n14(b)(5)\n\nIndemnity per acre = ($5,250 − $3,375) × 100% share\n\n1,875\n\n$1,875 × 10.0 acres = $18,750 total indemnity payment\n\n18,750\n\n(c) The total value of production to count from all insurable acreage on the unit will include:\n\n(1) Not less than the amount of insurance per acre for the stage for any acreage:\n\n(i) That is abandoned;\n\n(ii) Put to another use without our consent;\n\n(iii) That is damaged solely by uninsured causes; or\n\n(iv) For which you fail to provide acceptable production records;\n\n(2) The value of the following appraised production will not be less than the dollar amount obtained by multiplying the number of cartons of appraised tomatoes by the minimum value per carton shown in the Special Provisions for the planting period:\n\n(i) Potential production on any fresh market tomato acreage that has not been harvested the required number of times as specified in the Special Provisions;\n\n(ii) Unharvested mature green tomatoes (unharvested production that is damaged or defective due to insurable causes and is not marketable will not be counted as production to count);\n\n(iii) Production lost due to uninsured causes; and\n\n(iv) Potential production on insured acreage that you intend to put to another use or abandon, if you and we agree on the appraised amount of production. Upon such agreement, the insurance period for that acreage will end when you put the acreage to another use or abandon the crop. If agreement on the appraised amount of production is not reached:\n\n(A) We may require you to continue to care for the crop so that a subsequent appraisal may be made or the crop harvested to determine actual production. (If we require you to continue to care for the crop and you do not do so, the original appraisal will be used); or\n\n(B) You may elect to continue to care for the crop, in which case the amount of production to count for the acreage will be the harvested production, or our reappraisal if the crop is not harvested.\n\n(3) The total value of all sold harvested production from the insurable acreage will be the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value shown in the actuarial documents for any carton of tomatoes), and multiplying this result by the number of cartons of fresh market tomatoes harvested.\n\n(4) The total value of all unsold harvested production will be the dollar amount obtained by multiplying the number of cartons of such tomatoes on the unit by the minimum value shown in the actuarial documentsfor the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count.\n\n(5) Any penhooker salvage value paid to you will be added to the total dollar value of production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.a",
+   "label": "14(a)",
+   "parent": "c14",
+   "at": {
+    "start": 12937,
+    "end": 13336,
+    "quote": "(a) We will determine your loss on a unit basis. In the event you are unable to provide separate acceptable production records:\n\n(1) For any optional unit, we will combine all optional units for which such production records were not provided; or\n\n(2) For any basic unit, we will allocate any commingled production to such units in proportion to our liability on the harvested acreage for each unit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.a.1",
+   "label": "14(a)(1)",
+   "parent": "c14.a",
+   "at": {
+    "start": 13066,
+    "end": 13183,
+    "quote": "(1) For any optional unit, we will combine all optional units for which such production records were not provided; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.a.2",
+   "label": "14(a)(2)",
+   "parent": "c14.a",
+   "at": {
+    "start": 13185,
+    "end": 13336,
+    "quote": "(2) For any basic unit, we will allocate any commingled production to such units in proportion to our liability on the harvested acreage for each unit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b",
+   "label": "14(b)",
+   "parent": "c14",
+   "at": {
+    "start": 13338,
+    "end": 15218,
+    "quote": "(b) In the event of loss or damage covered by this policy, we will settle your claim by:\n\n(1) Multiplying the insured acreage in each stage by the amount of insurance per acre for the final stage;\n\n(2) Multiplying each result in section 14(b)(1) by the percentage for the applicable stage (see section 3(d));\n\n(3) Total the results of section 14(b)(2);\n\n(4) Subtracting either of the following values from the result of section 14(b)(3):\n\n(i) For other than catastrophic risk protection coverage, the total value of production to be counted (see section 14(c)); or\n\n(ii) For catastrophic risk protection coverage, the result of multiplying the total value of production to count determined in accordance with section 14(c) by the percentage contained in the Special Provisions.\n\n(5) Multiplying the result of section 14(b)(4) by your share.\n\nFor Example: You have a 100 percent share in 10.0 acres of fresh market tomatoes. You select a 70% coverage level of the reference maximum dollar amount of $7,500 per acre. The average price received is $10.00 per carton of tomatoes. Allowable costs are $4.25 per carton. Minimum value is $5.00 per carton. Your total sold production is 5,000 cartons (5,000 ÷ 10.0 = 500 cartons per acre) and you have an additional 1,000 cartons of unsold harvested production (1,000 ÷ 10.0 = 100 cartons per acre). Your loss occurred in the final stage of production. Your total indemnity is calculated as follows:\n\n$7,500 × 70% = dollar amount of insurance per acre\n\n$5,250\n\n14(c)(3)\n\n500 cartons × $5.75 = value of sold production ($10 selling price minus $4.25 allowable cost)\n\n2,875\n\n14(c)(4)\n\n100 cartons of unsold harvested production × $5 minimum value per carton\n\n+ 500\n\nTotal value of production to count\n\n3,375\n\n14(b)(5)\n\nIndemnity per acre = ($5,250 − $3,375) × 100% share\n\n1,875\n\n$1,875 × 10.0 acres = $18,750 total indemnity payment\n\n18,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.1",
+   "label": "14(b)(1)",
+   "parent": "c14.b",
+   "at": {
+    "start": 13428,
+    "end": 13534,
+    "quote": "(1) Multiplying the insured acreage in each stage by the amount of insurance per acre for the final stage;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.2",
+   "label": "14(b)(2)",
+   "parent": "c14.b",
+   "at": {
+    "start": 13536,
+    "end": 13646,
+    "quote": "(2) Multiplying each result in section 14(b)(1) by the percentage for the applicable stage (see section 3(d));"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.3",
+   "label": "14(b)(3)",
+   "parent": "c14.b",
+   "at": {
+    "start": 13648,
+    "end": 13690,
+    "quote": "(3) Total the results of section 14(b)(2);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.4",
+   "label": "14(b)(4)",
+   "parent": "c14.b",
+   "at": {
+    "start": 13692,
+    "end": 14115,
+    "quote": "(4) Subtracting either of the following values from the result of section 14(b)(3):\n\n(i) For other than catastrophic risk protection coverage, the total value of production to be counted (see section 14(c)); or\n\n(ii) For catastrophic risk protection coverage, the result of multiplying the total value of production to count determined in accordance with section 14(c) by the percentage contained in the Special Provisions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.4.i",
+   "label": "14(b)(4)(i)",
+   "parent": "c14.b.4",
+   "at": {
+    "start": 13777,
+    "end": 13902,
+    "quote": "(i) For other than catastrophic risk protection coverage, the total value of production to be counted (see section 14(c)); or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.4.ii",
+   "label": "14(b)(4)(ii)",
+   "parent": "c14.b.4",
+   "at": {
+    "start": 13904,
+    "end": 14115,
+    "quote": "(ii) For catastrophic risk protection coverage, the result of multiplying the total value of production to count determined in accordance with section 14(c) by the percentage contained in the Special Provisions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.b.5",
+   "label": "14(b)(5)",
+   "parent": "c14.b",
+   "at": {
+    "start": 14117,
+    "end": 15218,
+    "quote": "(5) Multiplying the result of section 14(b)(4) by your share.\n\nFor Example: You have a 100 percent share in 10.0 acres of fresh market tomatoes. You select a 70% coverage level of the reference maximum dollar amount of $7,500 per acre. The average price received is $10.00 per carton of tomatoes. Allowable costs are $4.25 per carton. Minimum value is $5.00 per carton. Your total sold production is 5,000 cartons (5,000 ÷ 10.0 = 500 cartons per acre) and you have an additional 1,000 cartons of unsold harvested production (1,000 ÷ 10.0 = 100 cartons per acre). Your loss occurred in the final stage of production. Your total indemnity is calculated as follows:\n\n$7,500 × 70% = dollar amount of insurance per acre\n\n$5,250\n\n14(c)(3)\n\n500 cartons × $5.75 = value of sold production ($10 selling price minus $4.25 allowable cost)\n\n2,875\n\n14(c)(4)\n\n100 cartons of unsold harvested production × $5 minimum value per carton\n\n+ 500\n\nTotal value of production to count\n\n3,375\n\n14(b)(5)\n\nIndemnity per acre = ($5,250 − $3,375) × 100% share\n\n1,875\n\n$1,875 × 10.0 acres = $18,750 total indemnity payment\n\n18,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c",
+   "label": "14(c)",
+   "parent": "c14",
+   "at": {
+    "start": 15220,
+    "end": 18006,
+    "quote": "(c) The total value of production to count from all insurable acreage on the unit will include:\n\n(1) Not less than the amount of insurance per acre for the stage for any acreage:\n\n(i) That is abandoned;\n\n(ii) Put to another use without our consent;\n\n(iii) That is damaged solely by uninsured causes; or\n\n(iv) For which you fail to provide acceptable production records;\n\n(2) The value of the following appraised production will not be less than the dollar amount obtained by multiplying the number of cartons of appraised tomatoes by the minimum value per carton shown in the Special Provisions for the planting period:\n\n(i) Potential production on any fresh market tomato acreage that has not been harvested the required number of times as specified in the Special Provisions;\n\n(ii) Unharvested mature green tomatoes (unharvested production that is damaged or defective due to insurable causes and is not marketable will not be counted as production to count);\n\n(iii) Production lost due to uninsured causes; and\n\n(iv) Potential production on insured acreage that you intend to put to another use or abandon, if you and we agree on the appraised amount of production. Upon such agreement, the insurance period for that acreage will end when you put the acreage to another use or abandon the crop. If agreement on the appraised amount of production is not reached:\n\n(A) We may require you to continue to care for the crop so that a subsequent appraisal may be made or the crop harvested to determine actual production. (If we require you to continue to care for the crop and you do not do so, the original appraisal will be used); or\n\n(B) You may elect to continue to care for the crop, in which case the amount of production to count for the acreage will be the harvested production, or our reappraisal if the crop is not harvested.\n\n(3) The total value of all sold harvested production from the insurable acreage will be the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value shown in the actuarial documents for any carton of tomatoes), and multiplying this result by the number of cartons of fresh market tomatoes harvested.\n\n(4) The total value of all unsold harvested production will be the dollar amount obtained by multiplying the number of cartons of such tomatoes on the unit by the minimum value shown in the actuarial documentsfor the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count.\n\n(5) Any penhooker salvage value paid to you will be added to the total dollar value of production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.1",
+   "label": "14(c)(1)",
+   "parent": "c14.c",
+   "at": {
+    "start": 15317,
+    "end": 15589,
+    "quote": "(1) Not less than the amount of insurance per acre for the stage for any acreage:\n\n(i) That is abandoned;\n\n(ii) Put to another use without our consent;\n\n(iii) That is damaged solely by uninsured causes; or\n\n(iv) For which you fail to provide acceptable production records;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.1.i",
+   "label": "14(c)(1)(i)",
+   "parent": "c14.c.1",
+   "at": {
+    "start": 15400,
+    "end": 15422,
+    "quote": "(i) That is abandoned;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.1.ii",
+   "label": "14(c)(1)(ii)",
+   "parent": "c14.c.1",
+   "at": {
+    "start": 15424,
+    "end": 15468,
+    "quote": "(ii) Put to another use without our consent;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.1.iii",
+   "label": "14(c)(1)(iii)",
+   "parent": "c14.c.1",
+   "at": {
+    "start": 15470,
+    "end": 15522,
+    "quote": "(iii) That is damaged solely by uninsured causes; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.1.iv",
+   "label": "14(c)(1)(iv)",
+   "parent": "c14.c.1",
+   "at": {
+    "start": 15524,
+    "end": 15589,
+    "quote": "(iv) For which you fail to provide acceptable production records;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2",
+   "label": "14(c)(2)",
+   "parent": "c14.c",
+   "at": {
+    "start": 15591,
+    "end": 17053,
+    "quote": "(2) The value of the following appraised production will not be less than the dollar amount obtained by multiplying the number of cartons of appraised tomatoes by the minimum value per carton shown in the Special Provisions for the planting period:\n\n(i) Potential production on any fresh market tomato acreage that has not been harvested the required number of times as specified in the Special Provisions;\n\n(ii) Unharvested mature green tomatoes (unharvested production that is damaged or defective due to insurable causes and is not marketable will not be counted as production to count);\n\n(iii) Production lost due to uninsured causes; and\n\n(iv) Potential production on insured acreage that you intend to put to another use or abandon, if you and we agree on the appraised amount of production. Upon such agreement, the insurance period for that acreage will end when you put the acreage to another use or abandon the crop. If agreement on the appraised amount of production is not reached:\n\n(A) We may require you to continue to care for the crop so that a subsequent appraisal may be made or the crop harvested to determine actual production. (If we require you to continue to care for the crop and you do not do so, the original appraisal will be used); or\n\n(B) You may elect to continue to care for the crop, in which case the amount of production to count for the acreage will be the harvested production, or our reappraisal if the crop is not harvested."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.i",
+   "label": "14(c)(2)(i)",
+   "parent": "c14.c.2",
+   "at": {
+    "start": 15841,
+    "end": 15997,
+    "quote": "(i) Potential production on any fresh market tomato acreage that has not been harvested the required number of times as specified in the Special Provisions;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.ii",
+   "label": "14(c)(2)(ii)",
+   "parent": "c14.c.2",
+   "at": {
+    "start": 15999,
+    "end": 16181,
+    "quote": "(ii) Unharvested mature green tomatoes (unharvested production that is damaged or defective due to insurable causes and is not marketable will not be counted as production to count);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.iii",
+   "label": "14(c)(2)(iii)",
+   "parent": "c14.c.2",
+   "at": {
+    "start": 16183,
+    "end": 16233,
+    "quote": "(iii) Production lost due to uninsured causes; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.iv",
+   "label": "14(c)(2)(iv)",
+   "parent": "c14.c.2",
+   "at": {
+    "start": 16235,
+    "end": 17053,
+    "quote": "(iv) Potential production on insured acreage that you intend to put to another use or abandon, if you and we agree on the appraised amount of production. Upon such agreement, the insurance period for that acreage will end when you put the acreage to another use or abandon the crop. If agreement on the appraised amount of production is not reached:\n\n(A) We may require you to continue to care for the crop so that a subsequent appraisal may be made or the crop harvested to determine actual production. (If we require you to continue to care for the crop and you do not do so, the original appraisal will be used); or\n\n(B) You may elect to continue to care for the crop, in which case the amount of production to count for the acreage will be the harvested production, or our reappraisal if the crop is not harvested."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.iv.A",
+   "label": "14(c)(2)(iv)(A)",
+   "parent": "c14.c.2.iv",
+   "at": {
+    "start": 16586,
+    "end": 16853,
+    "quote": "(A) We may require you to continue to care for the crop so that a subsequent appraisal may be made or the crop harvested to determine actual production. (If we require you to continue to care for the crop and you do not do so, the original appraisal will be used); or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.2.iv.B",
+   "label": "14(c)(2)(iv)(B)",
+   "parent": "c14.c.2.iv",
+   "at": {
+    "start": 16855,
+    "end": 17053,
+    "quote": "(B) You may elect to continue to care for the crop, in which case the amount of production to count for the acreage will be the harvested production, or our reappraisal if the crop is not harvested."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.3",
+   "label": "14(c)(3)",
+   "parent": "c14.c",
+   "at": {
+    "start": 17055,
+    "end": 17520,
+    "quote": "(3) The total value of all sold harvested production from the insurable acreage will be the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value shown in the actuarial documents for any carton of tomatoes), and multiplying this result by the number of cartons of fresh market tomatoes harvested."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.4",
+   "label": "14(c)(4)",
+   "parent": "c14.c",
+   "at": {
+    "start": 17522,
+    "end": 17897,
+    "quote": "(4) The total value of all unsold harvested production will be the dollar amount obtained by multiplying the number of cartons of such tomatoes on the unit by the minimum value shown in the actuarial documentsfor the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.c.5",
+   "label": "14(c)(5)",
+   "parent": "c14.c",
+   "at": {
+    "start": 17899,
+    "end": 18006,
+    "quote": "(5) Any penhooker salvage value paid to you will be added to the total dollar value of production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Late and Prevented Planting",
+   "at": {
+    "start": 18008,
+    "end": 18127,
+    "quote": "15. Late and Prevented Planting\n\nThe late and prevented planting provisions of the Basic Provisions are not applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Minimum Value Option",
+   "at": {
+    "start": 18129,
+    "end": 21076,
+    "quote": "16. Minimum Value Option\n\n(a) The provisions of this option are continuous and will be attached to and made a part of your insurance policy, if:\n\n(1) You elect the Minimum Value Option on your application, or on a form approved by us, on or before the sales closing date for the initial crop year in which you wish to insure fresh market tomatoes (dollar plan) under this option, and pay the additional premium indicated in the actuarial documents for this optional coverage; and\n\n(2) You have not elected coverage under the Catastrophic Risk Protection Endorsement.\n\n(b) In lieu of the provisions contained in sections 14(c)(3) and 14(c)(4) of these Crop Provisions, the total value of harvested production will be determined as follows:\n\n(1) For sold harvested production, the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value option price contained in the actuarial documents for any carton of tomatoes sold), and multiplying this result by the number of cartons of fresh market tomatoes sold; and\n\n(2) For unsold harvested production, the dollar amount obtained by multiplying the number of cartons of such fresh market tomatoes on the unit by the minimum value shown in the actuarial documents for the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count.\n\n(c) This option may be canceled by either you or us for any succeeding crop year by giving written notice on or before the cancellation date preceding the crop year for which the cancellation of this option is to be effective.\n\nExample with Minimum Value Option: You have a 100 percent share in 10.0 acres of fresh market tomatoes. You select a 70% coverage level of the reference maximum dollar amount of $7,500 per acre. The average price received is $6.00 per carton of tomatoes. Allowable costs are $4.25 per carton. Minimum value is $5.00 per carton. The Minimum Value Option price is $2.00 per carton. Your total sold production is 5,000 cartons (5,000 ÷ 10.0 = 500 cartons per acre) and you have an additional 1,000 cartons of unsold harvested production (1,000 ÷ 10.0 = 100 cartons per acre). Your loss occurred in the final stage of production. Your total indemnity is calculated as follows:\n\n$7,500 × 70% = dollar amount of insurance per acre\n\n$5,250\n\n16(b)(1)\n\n500 cartons × $2 = value of sold production ($6 price received minus $4.25 allowable costs = $1.75. The $2.00 minimum value option price is greater than $1.75)\n\n1,000\n\n16(b)(2)\n\n100 cartons of unsold harvested production × $5 minimum value per carton\n\n500\n\nTotal value of production to count\n\n1,500\n\n16(b)\n\nIndemnity per acre = $5,250 − $1,500 = $3,750 × 100% share\n\n3,750\n\n$3,750 × 10.0 acres = $37,500 total indemnity payment\n\n37,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.a",
+   "label": "16(a)",
+   "parent": "c16",
+   "at": {
+    "start": 18155,
+    "end": 18695,
+    "quote": "(a) The provisions of this option are continuous and will be attached to and made a part of your insurance policy, if:\n\n(1) You elect the Minimum Value Option on your application, or on a form approved by us, on or before the sales closing date for the initial crop year in which you wish to insure fresh market tomatoes (dollar plan) under this option, and pay the additional premium indicated in the actuarial documents for this optional coverage; and\n\n(2) You have not elected coverage under the Catastrophic Risk Protection Endorsement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.a.1",
+   "label": "16(a)(1)",
+   "parent": "c16.a",
+   "at": {
+    "start": 18275,
+    "end": 18608,
+    "quote": "(1) You elect the Minimum Value Option on your application, or on a form approved by us, on or before the sales closing date for the initial crop year in which you wish to insure fresh market tomatoes (dollar plan) under this option, and pay the additional premium indicated in the actuarial documents for this optional coverage; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.a.2",
+   "label": "16(a)(2)",
+   "parent": "c16.a",
+   "at": {
+    "start": 18610,
+    "end": 18695,
+    "quote": "(2) You have not elected coverage under the Catastrophic Risk Protection Endorsement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.b",
+   "label": "16(b)",
+   "parent": "c16",
+   "at": {
+    "start": 18697,
+    "end": 19667,
+    "quote": "(b) In lieu of the provisions contained in sections 14(c)(3) and 14(c)(4) of these Crop Provisions, the total value of harvested production will be determined as follows:\n\n(1) For sold harvested production, the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value option price contained in the actuarial documents for any carton of tomatoes sold), and multiplying this result by the number of cartons of fresh market tomatoes sold; and\n\n(2) For unsold harvested production, the dollar amount obtained by multiplying the number of cartons of such fresh market tomatoes on the unit by the minimum value shown in the actuarial documents for the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.b.1",
+   "label": "16(b)(1)",
+   "parent": "c16.b",
+   "at": {
+    "start": 18869,
+    "end": 19302,
+    "quote": "(1) For sold harvested production, the dollar amount obtained by subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value option price contained in the actuarial documents for any carton of tomatoes sold), and multiplying this result by the number of cartons of fresh market tomatoes sold; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.b.2",
+   "label": "16(b)(2)",
+   "parent": "c16.b",
+   "at": {
+    "start": 19304,
+    "end": 19667,
+    "quote": "(2) For unsold harvested production, the dollar amount obtained by multiplying the number of cartons of such fresh market tomatoes on the unit by the minimum value shown in the actuarial documents for the planting period. Harvested production that is damaged or defective due to an insured cause of loss and is not sold will not be counted as production to count."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.c",
+   "label": "16(c)",
+   "parent": "c16",
+   "at": {
+    "start": 19669,
+    "end": 21076,
+    "quote": "(c) This option may be canceled by either you or us for any succeeding crop year by giving written notice on or before the cancellation date preceding the crop year for which the cancellation of this option is to be effective.\n\nExample with Minimum Value Option: You have a 100 percent share in 10.0 acres of fresh market tomatoes. You select a 70% coverage level of the reference maximum dollar amount of $7,500 per acre. The average price received is $6.00 per carton of tomatoes. Allowable costs are $4.25 per carton. Minimum value is $5.00 per carton. The Minimum Value Option price is $2.00 per carton. Your total sold production is 5,000 cartons (5,000 ÷ 10.0 = 500 cartons per acre) and you have an additional 1,000 cartons of unsold harvested production (1,000 ÷ 10.0 = 100 cartons per acre). Your loss occurred in the final stage of production. Your total indemnity is calculated as follows:\n\n$7,500 × 70% = dollar amount of insurance per acre\n\n$5,250\n\n16(b)(1)\n\n500 cartons × $2 = value of sold production ($6 price received minus $4.25 allowable costs = $1.75. The $2.00 minimum value option price is greater than $1.75)\n\n1,000\n\n16(b)(2)\n\n100 cartons of unsold harvested production × $5 minimum value per carton\n\n500\n\nTotal value of production to count\n\n1,500\n\n16(b)\n\nIndemnity per acre = $5,250 − $1,500 = $3,750 × 100% share\n\n3,750\n\n$3,750 × 10.0 acres = $37,500 total indemnity payment\n\n37,500"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "you",
+   "kind": "person",
+   "at": {
+    "start": 941,
+    "end": 944,
+    "quote": "you"
+   },
+   "note": "The insured grower. Never named.",
+   "standing": "contracting",
+   "aliases": [
+    "You"
+   ],
+   "mentions": [
+    {
+     "start": 941,
+     "end": 944,
+     "quote": "you"
+    },
+    {
+     "start": 4471,
+     "end": 4474,
+     "quote": "you"
+    },
+    {
+     "start": 4731,
+     "end": 4734,
+     "quote": "you"
+    },
+    {
+     "start": 4913,
+     "end": 4916,
+     "quote": "you"
+    },
+    {
+     "start": 5016,
+     "end": 5019,
+     "quote": "you"
+    },
+    {
+     "start": 5405,
+     "end": 5408,
+     "quote": "you"
+    },
+    {
+     "start": 6515,
+     "end": 6518,
+     "quote": "you"
+    },
+    {
+     "start": 6715,
+     "end": 6718,
+     "quote": "you"
+    },
+    {
+     "start": 7640,
+     "end": 7643,
+     "quote": "you"
+    },
+    {
+     "start": 8711,
+     "end": 8714,
+     "quote": "You"
+    },
+    {
+     "start": 9242,
+     "end": 9245,
+     "quote": "you"
+    },
+    {
+     "start": 11579,
+     "end": 11582,
+     "quote": "you"
+    },
+    {
+     "start": 12568,
+     "end": 12571,
+     "quote": "you"
+    },
+    {
+     "start": 12613,
+     "end": 12616,
+     "quote": "you"
+    },
+    {
+     "start": 12703,
+     "end": 12706,
+     "quote": "you"
+    },
+    {
+     "start": 12999,
+     "end": 13002,
+     "quote": "you"
+    },
+    {
+     "start": 14193,
+     "end": 14196,
+     "quote": "You"
+    },
+    {
+     "start": 14262,
+     "end": 14265,
+     "quote": "You"
+    },
+    {
+     "start": 14573,
+     "end": 14576,
+     "quote": "you"
+    },
+    {
+     "start": 15539,
+     "end": 15542,
+     "quote": "you"
+    },
+    {
+     "start": 16285,
+     "end": 16288,
+     "quote": "you"
+    },
+    {
+     "start": 16333,
+     "end": 16336,
+     "quote": "you"
+    },
+    {
+     "start": 16462,
+     "end": 16465,
+     "quote": "you"
+    },
+    {
+     "start": 16605,
+     "end": 16608,
+     "quote": "you"
+    },
+    {
+     "start": 16754,
+     "end": 16757,
+     "quote": "you"
+    },
+    {
+     "start": 16795,
+     "end": 16798,
+     "quote": "you"
+    },
+    {
+     "start": 16859,
+     "end": 16862,
+     "quote": "You"
+    },
+    {
+     "start": 17939,
+     "end": 17942,
+     "quote": "you"
+    },
+    {
+     "start": 18279,
+     "end": 18282,
+     "quote": "You"
+    },
+    {
+     "start": 18435,
+     "end": 18438,
+     "quote": "you"
+    },
+    {
+     "start": 18614,
+     "end": 18617,
+     "quote": "You"
+    },
+    {
+     "start": 19711,
+     "end": 19714,
+     "quote": "you"
+    },
+    {
+     "start": 19932,
+     "end": 19935,
+     "quote": "You"
+    },
+    {
+     "start": 20001,
+     "end": 20004,
+     "quote": "You"
+    },
+    {
+     "start": 20363,
+     "end": 20366,
+     "quote": "you"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "we",
+   "kind": "other",
+   "at": {
+    "start": 2561,
+    "end": 2563,
+    "quote": "we"
+   },
+   "note": "The insurer, either FCIC or a reinsured company. Never named. Also written 'us' and 'our'.",
+   "standing": "contracting",
+   "aliases": [
+    "We"
+   ],
+   "mentions": [
+    {
+     "start": 2561,
+     "end": 2563,
+     "quote": "we"
+    },
+    {
+     "start": 8559,
+     "end": 8561,
+     "quote": "we"
+    },
+    {
+     "start": 9675,
+     "end": 9677,
+     "quote": "We"
+    },
+    {
+     "start": 10099,
+     "end": 10101,
+     "quote": "we"
+    },
+    {
+     "start": 11139,
+     "end": 11141,
+     "quote": "we"
+    },
+    {
+     "start": 11547,
+     "end": 11549,
+     "quote": "we"
+    },
+    {
+     "start": 12941,
+     "end": 12943,
+     "quote": "We"
+    },
+    {
+     "start": 13093,
+     "end": 13095,
+     "quote": "we"
+    },
+    {
+     "start": 13209,
+     "end": 13211,
+     "quote": "we"
+    },
+    {
+     "start": 13397,
+     "end": 13399,
+     "quote": "we"
+    },
+    {
+     "start": 16341,
+     "end": 16343,
+     "quote": "we"
+    },
+    {
+     "start": 16590,
+     "end": 16592,
+     "quote": "We"
+    },
+    {
+     "start": 16743,
+     "end": 16745,
+     "quote": "we"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 436,
+    "end": 440,
+    "quote": "Acre"
+   },
+   "meaning": {
+    "start": 442,
+    "end": 518,
+    "quote": "43,560 square feet of planted acreage when row widths do not exceed six feet"
+   },
+   "uses": [
+    {
+     "start": 436,
+     "end": 440,
+     "quote": "Acre"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 623,
+    "end": 637,
+    "quote": "Allowable cost"
+   },
+   "meaning": {
+    "start": 639,
+    "end": 742,
+    "quote": "The dollar amount per carton for harvesting, packing, and handling as stated in the actuarial documents"
+   },
+   "uses": [
+    {
+     "start": 623,
+     "end": 637,
+     "quote": "Allowable cost"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 745,
+    "end": 773,
+    "quote": "Amount of insurance per acre"
+   },
+   "meaning": {
+    "start": 775,
+    "end": 950,
+    "quote": "The dollar amount of insurance per acre obtained by multiplying the reference maximum dollar amount shown in the actuarial documents by the coverage level percentage you elect"
+   },
+   "uses": [
+    {
+     "start": 745,
+     "end": 773,
+     "quote": "Amount of insurance per acre"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 953,
+    "end": 959,
+    "quote": "Carton"
+   },
+   "meaning": {
+    "start": 961,
+    "end": 1004,
+    "quote": "Twenty-five (25) pounds of the insured crop"
+   },
+   "uses": [
+    {
+     "start": 953,
+     "end": 959,
+     "quote": "Carton"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1007,
+    "end": 1016,
+    "quote": "Crop year"
+   },
+   "meaning": {
+    "start": 1102,
+    "end": 1292,
+    "quote": "a period of time that begins on the first day of the earliest planting period for fall planted tomatoes and continues through the last day of the insurance period for spring planted tomatoes"
+   },
+   "note": "Replaces the meaning in the Basic Provisions.",
+   "uses": [
+    {
+     "start": 1007,
+     "end": 1016,
+     "quote": "Crop year"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1392,
+    "end": 1408,
+    "quote": "Direct marketing"
+   },
+   "meaning": {
+    "start": 1488,
+    "end": 1613,
+    "quote": "the sale of the insured crop directly to consumers without the intervention of an intermediary including a registered handler"
+   },
+   "note": "Adds to the meaning in the Basic Provisions.",
+   "uses": [
+    {
+     "start": 1392,
+     "end": 1408,
+     "quote": "Direct marketing"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1616,
+    "end": 1627,
+    "quote": "Excess rain"
+   },
+   "meaning": {
+    "start": 1629,
+    "end": 1694,
+    "quote": "An amount of precipitation sufficient to directly damage the crop"
+   },
+   "uses": [
+    {
+     "start": 1616,
+     "end": 1627,
+     "quote": "Excess rain"
+    },
+    {
+     "start": 10837,
+     "end": 10848,
+     "quote": "Excess rain"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1697,
+    "end": 1703,
+    "quote": "Freeze"
+   },
+   "meaning": {
+    "start": 1705,
+    "end": 1796,
+    "quote": "The formation of ice in the cells of the plant or its fruit, caused by low air temperatures"
+   },
+   "uses": [
+    {
+     "start": 1697,
+     "end": 1703,
+     "quote": "Freeze"
+    },
+    {
+     "start": 10866,
+     "end": 10872,
+     "quote": "Freeze"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1799,
+    "end": 1820,
+    "quote": "Fresh market tomatoes"
+   },
+   "meaning": {
+    "start": 1822,
+    "end": 2080,
+    "quote": "Field grown mature green or ripe fresh market tomatoes that meet the Agricultural Marketing Service United States Standards for Grades of Fresh Tomatoes; and the applicable Federal Marketing Order and Florida Tomato Committee Regulations, or their successors"
+   },
+   "uses": [
+    {
+     "start": 1799,
+     "end": 1820,
+     "quote": "Fresh market tomatoes"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2083,
+    "end": 2090,
+    "quote": "Harvest"
+   },
+   "meaning": {
+    "start": 2092,
+    "end": 2187,
+    "quote": "The picking of fresh market tomatoes from the plants, excluding tomatoes salvaged by penhookers"
+   },
+   "uses": [
+    {
+     "start": 2083,
+     "end": 2090,
+     "quote": "Harvest"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2190,
+    "end": 2209,
+    "quote": "Mature green tomato"
+   },
+   "meaning": {
+    "start": 2211,
+    "end": 2481,
+    "quote": "A tomato that:\n\n(1) Has a glossy waxy skin that cannot be torn by scraping;\n\n(2) Has well-formed, jelly-like substance in the locules;\n\n(3) Has seeds that are sufficiently hard so as to be pushed aside and not cut by a sharp knife in slicing; and\n\n(4) Shows no red color"
+   },
+   "uses": [
+    {
+     "start": 2190,
+     "end": 2209,
+     "quote": "Mature green tomato"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2484,
+    "end": 2497,
+    "quote": "Minimum value"
+   },
+   "meaning": {
+    "start": 2499,
+    "end": 2632,
+    "quote": "The dollar amount per carton shown in the actuarial documents we will use to value appraised and unsold harvested production to count"
+   },
+   "uses": [
+    {
+     "start": 2484,
+     "end": 2497,
+     "quote": "Minimum value"
+    },
+    {
+     "start": 14452,
+     "end": 14465,
+     "quote": "Minimum value"
+    },
+    {
+     "start": 20190,
+     "end": 20203,
+     "quote": "Minimum value"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 2635,
+    "end": 2645,
+    "quote": "Penhookers"
+   },
+   "meaning": {
+    "start": 2647,
+    "end": 2764,
+    "quote": "Individuals who purchase the right to salvage tomatoes remaining in the field after commercial harvests are completed"
+   },
+   "uses": [
+    {
+     "start": 2635,
+     "end": 2645,
+     "quote": "Penhookers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2767,
+    "end": 2778,
+    "quote": "Plant stand"
+   },
+   "meaning": {
+    "start": 2780,
+    "end": 2866,
+    "quote": "The number of live plants per acre prior to the occurrence of an insured cause of loss"
+   },
+   "uses": [
+    {
+     "start": 2767,
+     "end": 2778,
+     "quote": "Plant stand"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 2869,
+    "end": 2884,
+    "quote": "Planting period"
+   },
+   "meaning": {
+    "start": 2886,
+    "end": 3037,
+    "quote": "The period of time designated in the actuarial documents in which the tomatoes must be planted to be considered fall, winter or spring-planted tomatoes"
+   },
+   "uses": [
+    {
+     "start": 2869,
+     "end": 2884,
+     "quote": "Planting period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 3040,
+    "end": 3060,
+    "quote": "Potential production"
+   },
+   "meaning": {
+    "start": 3062,
+    "end": 3285,
+    "quote": "The number of cartons of field grown mature green or ripe fresh market tomatoes that the tomato plants will or would have produced per acre assuming normal growing conditions and practices by the end of the insurance period"
+   },
+   "uses": [
+    {
+     "start": 3040,
+     "end": 3060,
+     "quote": "Potential production"
+    },
+    {
+     "start": 15845,
+     "end": 15865,
+     "quote": "Potential production"
+    },
+    {
+     "start": 16240,
+     "end": 16260,
+     "quote": "Potential production"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 3288,
+    "end": 3302,
+    "quote": "Price received"
+   },
+   "meaning": {
+    "start": 3304,
+    "end": 3400,
+    "quote": "The gross dollar amount per carton received by the producer before deductions of allowable costs"
+   },
+   "uses": [
+    {
+     "start": 3288,
+     "end": 3302,
+     "quote": "Price received"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 3403,
+    "end": 3421,
+    "quote": "Registered handler"
+   },
+   "meaning": {
+    "start": 3423,
+    "end": 3664,
+    "quote": "A person or entity officially certified by the Florida Tomato Committee, or successor entity, to inspect and enforce all the handling regulations for fresh market tomatoes, and report the required packout data to the Florida Tomato Committee"
+   },
+   "uses": [
+    {
+     "start": 3403,
+     "end": 3421,
+     "quote": "Registered handler"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 3667,
+    "end": 3678,
+    "quote": "Ripe tomato"
+   },
+   "meaning": {
+    "start": 3680,
+    "end": 3765,
+    "quote": "A tomato that has a definite break in color from green to tannish-yellow, pink or red"
+   },
+   "uses": [
+    {
+     "start": 3667,
+     "end": 3678,
+     "quote": "Ripe tomato"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 3768,
+    "end": 3777,
+    "quote": "Row width"
+   },
+   "meaning": {
+    "start": 3779,
+    "end": 3878,
+    "quote": "The widest distance from the center of one row of plants to the center of an adjacent row of plants"
+   },
+   "uses": [
+    {
+     "start": 3768,
+     "end": 3777,
+     "quote": "Row width"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 3881,
+    "end": 3900,
+    "quote": "Tropical depression"
+   },
+   "meaning": {
+    "start": 3902,
+    "end": 4066,
+    "quote": "A system identified by the U.S. Weather Service as a tropical depression, and for the period of time so designated, including tropical storms, gales, and hurricanes"
+   },
+   "uses": [
+    {
+     "start": 3881,
+     "end": 3900,
+     "quote": "Tropical depression"
+    },
+    {
+     "start": 10904,
+     "end": 10923,
+     "quote": "Tropical depression"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 8824,
+    "end": 8880,
+    "quote": "whenever less than 50 percent of the plant stand remains"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 8890,
+    "end": 8916,
+    "quote": "It is practical to replant"
+   },
+   "note": "Joined to the opening 'whenever'; all must be met.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 8924,
+    "end": 9013,
+    "quote": "If, at the time the crop was damaged, the final day of the planting period has not passed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 9026,
+    "end": 9075,
+    "quote": "The damage occurs within 30 days of transplanting"
+   },
+   "note": "Joined to the opening 'whenever'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 9082,
+    "end": 9240,
+    "quote": "Whenever tomatoes initially are planted during the fall or winter planting periods and the conditions specified in sections 9(b)(1) (ii) and (iii) are not met"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 9725,
+    "end": 9798,
+    "quote": "except for replanted tomatoes in accordance with sections 9(b)(1) and (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10973,
+    "end": 11050,
+    "quote": "if caused by an insured cause of loss that occurs during the insurance period"
+   },
+   "note": "Applies to item (7) only.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 11243,
+    "end": 11324,
+    "quote": "unless no effective control measure exists for such disease or insect infestation"
+   },
+   "note": "Applies to item (1) only.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 11405,
+    "end": 11532,
+    "quote": "unless such failure is due to actual physical damage caused by an insured cause of loss that occurs during the insurance period"
+   },
+   "note": "Applies to item (2) only.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11811,
+    "end": 11944,
+    "quote": "if, due to an insured cause of loss, more than 50 percent of the plant stand will not produce tomatoes and it is practical to replant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 12565,
+    "end": 12612,
+    "quote": "if you intend to claim an indemnity on any unit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12986,
+    "end": 13063,
+    "quote": "In the event you are unable to provide separate acceptable production records"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 13342,
+    "end": 13395,
+    "quote": "In the event of loss or damage covered by this policy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 16518,
+    "end": 16583,
+    "quote": "If agreement on the appraised amount of production is not reached"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "29",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 5484,
+    "end": 5492,
+    "quote": "29th day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 5526,
+    "end": 5534,
+    "quote": "30th day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 5599,
+    "end": 5607,
+    "quote": "60th day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "75",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 5698,
+    "end": 5705,
+    "quote": "75 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6234,
+    "end": 6242,
+    "quote": "April 30"
+   },
+   "note": "No year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 6413,
+    "end": 6420,
+    "quote": "July 31"
+   },
+   "note": "No year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 8008,
+    "end": 8033,
+    "quote": "three previous crop years"
+   },
+   "note": "Crop years are not a listed unit, so no value.",
+   "found_by": "ab",
+   "disputed": "'three previous crop years' can be read as 3 years, but no value or unit is given. Should be: 3 year"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 8532,
+    "end": 8557,
+    "quote": "three previous crop years"
+   },
+   "note": "Crop years are not a listed unit, so no value.",
+   "found_by": "ab",
+   "disputed": "'three previous crop years' can be read as 3 years, but no value or unit is given. Should be: 3 year"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 9051,
+    "end": 9058,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "125",
+   "unit": "day",
+   "role": "term",
+   "at": {
+    "start": 10575,
+    "end": 10583,
+    "quote": "125 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "72",
+   "unit": "hour",
+   "role": "deadline",
+   "at": {
+    "start": 12657,
+    "end": 12665,
+    "quote": "72 hours"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "anchor": {
+    "start": 6544,
+    "end": 6631,
+    "quote": "the acreage reporting date contained in the Special Provisions for each planting period"
+   },
+   "at": {
+    "start": 6531,
+    "end": 6631,
+    "quote": "on or before the acreage reporting date contained in the Special Provisions for each planting period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 9062,
+    "end": 9075,
+    "quote": "transplanting"
+   },
+   "at": {
+    "start": 9044,
+    "end": 9075,
+    "quote": "within 30 days of transplanting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 12672,
+    "end": 12909,
+    "quote": "the earliest of:\n\n(a) The time you discontinue harvest of any acreage on the unit;\n\n(b) The date harvest normally would start if any acreage on the unit will not be harvested; or\n\n(c) The calendar date for the end of the insurance period"
+   },
+   "at": {
+    "start": 12642,
+    "end": 12909,
+    "quote": "not later than 72 hours after the earliest of:\n\n(a) The time you discontinue harvest of any acreage on the unit;\n\n(b) The date harvest normally would start if any acreage on the unit will not be harvested; or\n\n(c) The calendar date for the end of the insurance period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "anchor": {
+    "start": 19788,
+    "end": 19894,
+    "quote": "the cancellation date preceding the crop year for which the cancellation of this option is to be effective"
+   },
+   "at": {
+    "start": 19775,
+    "end": 19894,
+    "quote": "on or before the cancellation date preceding the crop year for which the cancellation of this option is to be effective"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "insurance",
+   "at": {
+    "start": 827,
+    "end": 950,
+    "quote": "multiplying the reference maximum dollar amount shown in the actuarial documents by the coverage level percentage you elect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a72",
+   "kind": "percent",
+   "role": "insurance",
+   "at": {
+    "start": 915,
+    "end": 940,
+    "quote": "coverage level percentage"
+   },
+   "base": {
+    "start": 839,
+    "end": 874,
+    "quote": "the reference maximum dollar amount"
+   },
+   "note": "Chosen by the insured; no figure here.",
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 4924,
+    "end": 4935,
+    "quote": "100 percent"
+   },
+   "base": {
+    "start": 4939,
+    "end": 4970,
+    "quote": "the maximum amount of insurance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 5037,
+    "end": 5048,
+    "quote": "100 percent"
+   },
+   "base": {
+    "start": 5052,
+    "end": 5083,
+    "quote": "the maximum amount of insurance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "50",
+   "role": "insurance",
+   "at": {
+    "start": 5454,
+    "end": 5456,
+    "quote": "50"
+   },
+   "base": {
+    "start": 5367,
+    "end": 5417,
+    "quote": "the amount of insurance per acre that you selected"
+   },
+   "note": "whole: Stage 1. The percentage applies to the full amount of insurance for acreage in that stage.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "75",
+   "role": "insurance",
+   "at": {
+    "start": 5513,
+    "end": 5515,
+    "quote": "75"
+   },
+   "base": {
+    "start": 5367,
+    "end": 5417,
+    "quote": "the amount of insurance per acre that you selected"
+   },
+   "note": "whole: Stage 2. The percentage applies to the full amount of insurance for acreage in that stage.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "90",
+   "role": "insurance",
+   "at": {
+    "start": 5586,
+    "end": 5588,
+    "quote": "90"
+   },
+   "base": {
+    "start": 5367,
+    "end": 5417,
+    "quote": "the amount of insurance per acre that you selected"
+   },
+   "note": "whole: Stage 3. The percentage applies to the full amount of insurance for acreage in that stage.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "100",
+   "role": "insurance",
+   "at": {
+    "start": 5671,
+    "end": 5674,
+    "quote": "100"
+   },
+   "base": {
+    "start": 5367,
+    "end": 5417,
+    "quote": "the amount of insurance per acre that you selected"
+   },
+   "note": "whole: Final stage. The percentage applies to the full amount of insurance for acreage in that stage.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "fee",
+   "at": {
+    "start": 7044,
+    "end": 7342,
+    "quote": "multiplying the final stage amount of insurance per acre by the premium rate for the cultural practice as established in the actuarial documents, by the insured acreage, by your share at the time coverage begins, and by any applicable premium adjustment factors contained in the actuarial documents"
+   },
+   "note": "The annual premium. No clause here says who pays it, so it links to no norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a73",
+   "kind": "rate",
+   "role": "fee",
+   "at": {
+    "start": 7108,
+    "end": 7146,
+    "quote": "premium rate for the cultural practice"
+   },
+   "note": "Set in the actuarial documents; no figure here.",
+   "found_by": "b"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "50",
+   "role": "threshold",
+   "at": {
+    "start": 8843,
+    "end": 8853,
+    "quote": "50 percent"
+   },
+   "base": {
+    "start": 8857,
+    "end": 8872,
+    "quote": "the plant stand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "50",
+   "role": "threshold",
+   "at": {
+    "start": 11858,
+    "end": 11868,
+    "quote": "50 percent"
+   },
+   "base": {
+    "start": 11872,
+    "end": 11887,
+    "quote": "the plant stand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "role": "expenses",
+   "at": {
+    "start": 12017,
+    "end": 12192,
+    "quote": "lesser of your actual cost of replanting or the result obtained by multiplying the per acre replanting payment amount contained in the Special Provisions by your insured share"
+   },
+   "note": "The maximum replanting payment per acre.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a200",
+   "kind": "rate",
+   "role": "price",
+   "per": "acre",
+   "at": {
+    "start": 12100,
+    "end": 12170,
+    "quote": "per acre replanting payment amount contained in the Special Provisions"
+   },
+   "note": "Set out elsewhere, so no value.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a74",
+   "kind": "percent",
+   "role": "insurance",
+   "at": {
+    "start": 14068,
+    "end": 14114,
+    "quote": "percentage contained in the Special Provisions"
+   },
+   "base": {
+    "start": 13978,
+    "end": 14016,
+    "quote": "the total value of production to count"
+   },
+   "note": "For catastrophic risk protection coverage; no figure here.",
+   "found_by": "b"
+  },
+  {
+   "id": "a12",
+   "kind": "formula",
+   "role": "insurance",
+   "at": {
+    "start": 14121,
+    "end": 14177,
+    "quote": "Multiplying the result of section 14(b)(4) by your share"
+   },
+   "note": "Last step of a calculation that runs from 14(b)(1) to 14(b)(5), units 134 to 140.",
+   "found_by": "a"
+  },
+  {
+   "id": "a21",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 14204,
+    "end": 14215,
+    "quote": "100 percent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": {
+    "start": 14275,
+    "end": 14278,
+    "quote": "70%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "rate",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14336,
+    "end": 14351,
+    "quote": "$7,500 per acre"
+   },
+   "per": "acre",
+   "found_by": "a"
+  },
+  {
+   "id": "a27",
+   "kind": "rate",
+   "value": "10.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14383,
+    "end": 14400,
+    "quote": "$10.00 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a28",
+   "kind": "rate",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14434,
+    "end": 14450,
+    "quote": "$4.25 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a29",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14469,
+    "end": 14485,
+    "quote": "$5.00 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14781,
+    "end": 14787,
+    "quote": "$7,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a35",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": {
+    "start": 14790,
+    "end": 14793,
+    "quote": "70%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14833,
+    "end": 14839,
+    "quote": "$5,250"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a40",
+   "kind": "fixed",
+   "value": "5.75",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14865,
+    "end": 14870,
+    "quote": "$5.75"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a41",
+   "kind": "fixed",
+   "value": "10",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14899,
+    "end": 14902,
+    "quote": "$10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14923,
+    "end": 14928,
+    "quote": "$4.25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a43",
+   "kind": "fixed",
+   "value": "2875",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 14946,
+    "end": 14951,
+    "quote": "2,875"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a44",
+   "kind": "fixed",
+   "value": "5",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15008,
+    "end": 15010,
+    "quote": "$5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a45",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15039,
+    "end": 15042,
+    "quote": "500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a46",
+   "kind": "fixed",
+   "value": "3375",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15080,
+    "end": 15085,
+    "quote": "3,375"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a47",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15119,
+    "end": 15125,
+    "quote": "$5,250"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a48",
+   "kind": "fixed",
+   "value": "3375",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15128,
+    "end": 15134,
+    "quote": "$3,375"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a49",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 15138,
+    "end": 15142,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a50",
+   "kind": "fixed",
+   "value": "1875",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15150,
+    "end": 15155,
+    "quote": "1,875"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a51",
+   "kind": "fixed",
+   "value": "1875",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15157,
+    "end": 15163,
+    "quote": "$1,875"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a52",
+   "kind": "fixed",
+   "value": "18750",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15179,
+    "end": 15186,
+    "quote": "$18,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a53",
+   "kind": "fixed",
+   "value": "18750",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 15212,
+    "end": 15218,
+    "quote": "18,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "floor",
+   "role": "production to count",
+   "at": {
+    "start": 15321,
+    "end": 15381,
+    "quote": "Not less than the amount of insurance per acre for the stage"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "formula",
+   "role": "production to count",
+   "at": {
+    "start": 15695,
+    "end": 15838,
+    "quote": "multiplying the number of cartons of appraised tomatoes by the minimum value per carton shown in the Special Provisions for the planting period"
+   },
+   "note": "A minimum for the value of appraised production.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "formula",
+   "role": "production to count",
+   "at": {
+    "start": 17173,
+    "end": 17519,
+    "quote": "subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value shown in the actuarial documents for any carton of tomatoes), and multiplying this result by the number of cartons of fresh market tomatoes harvested"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "floor",
+   "role": "production to count",
+   "at": {
+    "start": 17335,
+    "end": 17402,
+    "quote": "not be less than the minimum value shown in the actuarial documents"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a17",
+   "kind": "formula",
+   "role": "production to count",
+   "at": {
+    "start": 17615,
+    "end": 17754,
+    "quote": "multiplying the number of cartons of such tomatoes on the unit by the minimum value shown in the actuarial documentsfor the planting period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a18",
+   "kind": "formula",
+   "role": "production to count",
+   "at": {
+    "start": 18934,
+    "end": 19297,
+    "quote": "subtracting the allowable cost contained in the actuarial documents from the price received for each carton of fresh market tomatoes in the load (this result may not be less than the minimum value option price contained in the actuarial documents for any carton of tomatoes sold), and multiplying this result by the number of cartons of fresh market tomatoes sold"
+   },
+   "note": "Under the Minimum Value Option.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "floor",
+   "role": "production to count",
+   "at": {
+    "start": 19096,
+    "end": 19180,
+    "quote": "not be less than the minimum value option price contained in the actuarial documents"
+   },
+   "note": "Under the Minimum Value Option.",
+   "found_by": "a"
+  },
+  {
+   "id": "a20",
+   "kind": "formula",
+   "role": "production to count",
+   "at": {
+    "start": 19371,
+    "end": 19524,
+    "quote": "multiplying the number of cartons of such fresh market tomatoes on the unit by the minimum value shown in the actuarial documents for the planting period"
+   },
+   "note": "Under the Minimum Value Option.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 19943,
+    "end": 19954,
+    "quote": "100 percent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": {
+    "start": 20014,
+    "end": 20017,
+    "quote": "70%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "rate",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20075,
+    "end": 20090,
+    "quote": "$7,500 per acre"
+   },
+   "per": "acre",
+   "found_by": "a"
+  },
+  {
+   "id": "a30",
+   "kind": "rate",
+   "value": "6.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20122,
+    "end": 20138,
+    "quote": "$6.00 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a31",
+   "kind": "rate",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20172,
+    "end": 20188,
+    "quote": "$4.25 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a32",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20207,
+    "end": 20223,
+    "quote": "$5.00 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a33",
+   "kind": "rate",
+   "value": "2.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20259,
+    "end": 20275,
+    "quote": "$2.00 per carton"
+   },
+   "per": "carton",
+   "found_by": "a"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20571,
+    "end": 20577,
+    "quote": "$7,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a38",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": {
+    "start": 20580,
+    "end": 20583,
+    "quote": "70%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20623,
+    "end": 20629,
+    "quote": "$5,250"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a54",
+   "kind": "fixed",
+   "value": "2",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20655,
+    "end": 20657,
+    "quote": "$2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a55",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20686,
+    "end": 20688,
+    "quote": "$6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a56",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20710,
+    "end": 20715,
+    "quote": "$4.25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a57",
+   "kind": "fixed",
+   "value": "1.75",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20734,
+    "end": 20739,
+    "quote": "$1.75"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a58",
+   "kind": "fixed",
+   "value": "2.00",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20745,
+    "end": 20750,
+    "quote": "$2.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a59",
+   "kind": "fixed",
+   "value": "1.75",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20794,
+    "end": 20799,
+    "quote": "$1.75"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a60",
+   "kind": "fixed",
+   "value": "1000",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20802,
+    "end": 20807,
+    "quote": "1,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a61",
+   "kind": "fixed",
+   "value": "5",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20864,
+    "end": 20866,
+    "quote": "$5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a62",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20893,
+    "end": 20896,
+    "quote": "500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a63",
+   "kind": "fixed",
+   "value": "1500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20934,
+    "end": 20939,
+    "quote": "1,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a64",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20969,
+    "end": 20975,
+    "quote": "$5,250"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a65",
+   "kind": "fixed",
+   "value": "1500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20978,
+    "end": 20984,
+    "quote": "$1,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a66",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 20987,
+    "end": 20993,
+    "quote": "$3,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a67",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": {
+    "start": 20996,
+    "end": 21000,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a68",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 21008,
+    "end": 21013,
+    "quote": "3,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a69",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 21015,
+    "end": 21021,
+    "quote": "$3,750"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a70",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 21037,
+    "end": 21044,
+    "quote": "$37,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a71",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "example",
+   "at": {
+    "start": 21070,
+    "end": 21076,
+    "quote": "37,500"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 4475,
+    "end": 4478,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4479,
+    "end": 4700,
+    "quote": "select only one coverage level (and the corresponding amount of insurance designated in the actuarial documents for the applicable planting period and practice) for all the tomatoes in the county insured under this policy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Limits the choice to one level.",
+   "found_by": "ab",
+   "disputed": "'you may select only one coverage level' works as a limit ('may only'), which the guide treats as a prohibition. Should be: prohibition"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 4780,
+    "end": 4784,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4785,
+    "end": 4895,
+    "quote": "have the same percentage relationship to the maximum price offered by us for each planting period and practice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A standard for the amounts of insurance you choose.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": {
+    "start": 5220,
+    "end": 5232,
+    "quote": "do not apply"
+   },
+   "action": {
+    "start": 5139,
+    "end": 5219,
+    "quote": "production reporting requirements contained in section 3 of the Basic Provisions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Frees the insured from a duty in the Basic Provisions. The thing exempted comes before the trigger.",
+   "found_by": "b"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 6519,
+    "end": 6523,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6524,
+    "end": 6823,
+    "quote": "report on or before the acreage reporting date contained in the Special Provisions for each planting period:\n\n(a) All the acreage of tomatoes in the county insured under this policy in which you have a share;\n\n(b) The dates the acreage was planted within each planting period; and\n\n(c) The row width"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "One report; the three items are what it covers. The deadline sits in the middle.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 8562,
+    "end": 8566,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8567,
+    "end": 8649,
+    "quote": "insure newly cleared land and former pasture land planted to fresh market tomatoes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 8715,
+    "end": 8719,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8720,
+    "end": 8823,
+    "quote": "replant any acreage of tomatoes damaged during the planting period in which initial planting took place"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 9246,
+    "end": 9255,
+    "quote": "may elect"
+   },
+   "action": {
+    "start": 9262,
+    "end": 9348,
+    "quote": "To replant such acreage and collect any replant payment due as specified in section 12"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 9246,
+    "end": 9255,
+    "quote": "may elect"
+   },
+   "action": {
+    "start": 9435,
+    "end": 9562,
+    "quote": "Not to replant such acreage and receive an indemnity based on the stage of growth the plants had attained at the time of damage"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": {
+    "start": 9678,
+    "end": 9686,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 9687,
+    "end": 9958,
+    "quote": "insure any acreage on which tomatoes (except for replanted tomatoes in accordance with sections 9(b)(1) and (2)), peppers, eggplants, strawberries or tobacco have been grown and the soil was not fumigated or otherwise properly treated before planting the insured tomatoes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 10738,
+    "end": 10749,
+    "quote": "is provided"
+   },
+   "action": {
+    "start": 10750,
+    "end": 10971,
+    "quote": "only against the following causes of loss that occur during the insurance period:\n\n(1) Excess rain;\n\n(2) Fire;\n\n(3) Freeze;\n\n(4) Hail;\n\n(5) Tornado;\n\n(6) Tropical depression; or\n\n(7) Failure of the irrigation water supply"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Present tense, but it is the insurer's main promise.",
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n10",
+   "type": "exemption",
+   "trigger": {
+    "start": 11142,
+    "end": 11150,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11212,
+    "end": 11241,
+    "quote": "Disease or insect infestation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "note": "Shares 'will not insure against any damage or loss of production due to'.",
+   "found_by": "b"
+  },
+  {
+   "id": "n22",
+   "type": "exemption",
+   "trigger": {
+    "start": 11142,
+    "end": 11150,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11334,
+    "end": 11403,
+    "quote": "Failure to harvest in a timely manner or failure to sell the tomatoes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Shares 'will not insure against any damage or loss of production due to'.",
+   "found_by": "b"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 11800,
+    "end": 11810,
+    "quote": "is allowed"
+   },
+   "action": {
+    "start": 11779,
+    "end": 11799,
+    "quote": "a replanting payment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a10",
+    "a11"
+   ],
+   "note": "A payment allowed to the insured, so a duty of the insurer to pay. The thing allowed comes before the trigger.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 12357,
+    "end": 12361,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12362,
+    "end": 12438,
+    "quote": "be made for acreage planted during each planting period within the crop year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Only one replanting payment: a limit on how many are paid.",
+   "found_by": "a"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 12617,
+    "end": 12621,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12627,
+    "end": 12641,
+    "quote": "give us notice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 12944,
+    "end": 12948,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12949,
+    "end": 12984,
+    "quote": "determine your loss on a unit basis"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 13096,
+    "end": 13100,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13101,
+    "end": 13179,
+    "quote": "combine all optional units for which such production records were not provided"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "For optional units.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 13212,
+    "end": 13216,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13217,
+    "end": 13335,
+    "quote": "allocate any commingled production to such units in proportion to our liability on the harvested acreage for each unit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "For basic units.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 13400,
+    "end": 13404,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13405,
+    "end": 13422,
+    "quote": "settle your claim"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a1",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a72",
+    "a74"
+   ],
+   "note": "The steps in (1) to (5) are one calculation, so one norm.",
+   "found_by": "a"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": {
+    "start": 16593,
+    "end": 16596,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16597,
+    "end": 16641,
+    "quote": "require you to continue to care for the crop"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "So that a later appraisal can be made or the crop harvested.",
+   "found_by": "a"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 16863,
+    "end": 16875,
+    "quote": "may elect to"
+   },
+   "action": {
+    "start": 16876,
+    "end": 16905,
+    "quote": "continue to care for the crop"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 19685,
+    "end": 19688,
+    "quote": "may"
+   },
+   "action": {
+    "start": 19689,
+    "end": 19774,
+    "quote": "be canceled by either you or us for any succeeding crop year by giving written notice"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1453,
+    "end": 1486,
+    "quote": "section 1 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4119,
+    "end": 4152,
+    "quote": "section 1 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4437,
+    "end": 4470,
+    "quote": "section 3 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5186,
+    "end": 5219,
+    "quote": "section 3 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6171,
+    "end": 6204,
+    "quote": "section 4 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6335,
+    "end": 6368,
+    "quote": "section 2 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6480,
+    "end": 6513,
+    "quote": "section 6 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6903,
+    "end": 6936,
+    "quote": "section 7 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 7381,
+    "end": 7414,
+    "quote": "section 8 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 8409,
+    "end": 8442,
+    "quote": "section 9 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 8671,
+    "end": 8704,
+    "quote": "section 9 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c9.b.1.ii",
+    "c9.b.1.iii"
+   ],
+   "at": {
+    "start": 9197,
+    "end": 9228,
+    "quote": "sections 9(b)(1) (ii) and (iii)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 9338,
+    "end": 9348,
+    "quote": "section 12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c9.b.1",
+    "c9.b.2"
+   ],
+   "at": {
+    "start": 9774,
+    "end": 9798,
+    "quote": "sections 9(b)(1) and (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 9994,
+    "end": 10028,
+    "quote": "section 11 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10692,
+    "end": 10726,
+    "quote": "section 12 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11103,
+    "end": 11137,
+    "quote": "section 12 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 11743,
+    "end": 11777,
+    "quote": "section 13 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12238,
+    "end": 12272,
+    "quote": "section 13 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12529,
+    "end": 12563,
+    "quote": "section 14 of the Basic Provisions"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c14.b.1"
+   ],
+   "at": {
+    "start": 13567,
+    "end": 13583,
+    "quote": "section 14(b)(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c3.d"
+   ],
+   "at": {
+    "start": 13632,
+    "end": 13644,
+    "quote": "section 3(d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c14.b.2"
+   ],
+   "at": {
+    "start": 13673,
+    "end": 13689,
+    "quote": "section 14(b)(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c14.b.3"
+   ],
+   "at": {
+    "start": 13758,
+    "end": 13774,
+    "quote": "section 14(b)(3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c14.c"
+   ],
+   "at": {
+    "start": 13884,
+    "end": 13897,
+    "quote": "section 14(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c14.c"
+   ],
+   "at": {
+    "start": 14047,
+    "end": 14060,
+    "quote": "section 14(c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c14.b.4"
+   ],
+   "at": {
+    "start": 14147,
+    "end": 14163,
+    "quote": "section 14(b)(4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c14.c.3"
+   ],
+   "at": {
+    "start": 14841,
+    "end": 14849,
+    "quote": "14(c)(3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "c14.c.4"
+   ],
+   "at": {
+    "start": 14953,
+    "end": 14961,
+    "quote": "14(c)(4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c14.b.5"
+   ],
+   "at": {
+    "start": 15087,
+    "end": 15095,
+    "quote": "14(b)(5)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "c14.c.3",
+    "c14.c.4"
+   ],
+   "at": {
+    "start": 18740,
+    "end": 18770,
+    "quote": "sections 14(c)(3) and 14(c)(4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "c16.b.1"
+   ],
+   "at": {
+    "start": 20631,
+    "end": 20639,
+    "quote": "16(b)(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c16.b.2"
+   ],
+   "at": {
+    "start": 20809,
+    "end": 20817,
+    "quote": "16(b)(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "c16.b"
+   ],
+   "at": {
+    "start": 20941,
+    "end": 20946,
+    "quote": "16(b)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

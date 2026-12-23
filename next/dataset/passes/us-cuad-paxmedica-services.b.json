@@ -1,0 +1,1966 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1.0",
+   "at": "3|1.0 Services",
+   "heading": "Services"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "3|1.1.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "4|1.2.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "6|1.3.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": "6|1.4.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "at": "7|1.5.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "at": "8|1.6",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "at": "9|1.7",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2.0",
+   "at": "10|2.0 Payment",
+   "heading": "Payment"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "10|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "11|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "12|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": "13|2.5.",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "at": "13|2.6.",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3.0",
+   "at": "14|3.0 Period",
+   "heading": "Period of the Agreement"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "14|3.1.",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4.0",
+   "at": "15|4.0 Termination",
+   "heading": "Termination"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "15|4.1.",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "16|4.2.",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "17|4.3.",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "19|4.4.",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5.0",
+   "at": "20|5.0",
+   "heading": "Warranties, Limitations of Liability and Indemnification"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "20|5.1.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "23|5.2.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "25|5.3.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "25|5.4.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "at": "26|5.5.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "at": "27|5.6.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "at": "28|5.7.",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6.0",
+   "at": "29|6.0",
+   "heading": "Inventions and Proprietary Information"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "29|6.1",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.1a",
+   "label": "6.1(a)",
+   "at": "29|(a)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1b",
+   "label": "6.1(b)",
+   "at": "31|(b) that",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1c",
+   "label": "6.1(c)",
+   "at": "32|(c)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1d",
+   "label": "6.1(d)",
+   "at": "33|(d)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1e",
+   "label": "6.1(e)",
+   "at": "34|(e)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1f",
+   "label": "6.1(f)",
+   "at": "35|(f)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1g",
+   "label": "6.1(g)",
+   "at": "36|(g)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1h",
+   "label": "6.1(h)",
+   "at": "36|h)",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1a1",
+   "label": "6.1(a)(1)",
+   "at": "29|(1)",
+   "parent": "c6.1a"
+  },
+  {
+   "id": "c6.1a2",
+   "label": "6.1(a)(2)",
+   "at": "29|(2)",
+   "parent": "c6.1a"
+  },
+  {
+   "id": "c6.1a3",
+   "label": "6.1(a)(3)",
+   "at": "29|(3)",
+   "parent": "c6.1a"
+  },
+  {
+   "id": "c8",
+   "label": "8.0",
+   "at": "37|8.0",
+   "heading": "Medical and Regulatory"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "37|8.1.",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "39|8.2.",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "at": "40|8.3.",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9.0",
+   "at": "41|9.0",
+   "heading": "Independent Contractor Status"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "41|9.1",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "42|9.2",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10.0",
+   "at": "43|10.0",
+   "heading": "Conflicts of Interest"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "43|10.1.",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11.0",
+   "at": "45|11.0",
+   "heading": "Notices"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "45|11.1.",
+   "parent": "c11"
+  },
+  {
+   "id": "c12",
+   "label": "12.0",
+   "at": "46|12.0",
+   "heading": "General Provisions"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "46|12.1",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": "47|12.2",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.3",
+   "label": "12.3",
+   "at": "48|12.3",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.4",
+   "label": "12.4",
+   "at": "48|12.4.",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.5",
+   "label": "12.5",
+   "at": "49|12.5",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.6",
+   "label": "12.6",
+   "at": "50|12.6",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.7",
+   "label": "12.7",
+   "at": "51|12.7",
+   "parent": "c12"
+  },
+  {
+   "id": "cB",
+   "label": "BANKING DETAILS",
+   "at": "53|BANKING DETAILS",
+   "heading": "BANKING DETAILS"
+  },
+  {
+   "id": "cA",
+   "label": "ADDENDA 1",
+   "at": "55|ADDENDA 1",
+   "heading": "ADDENDA 1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CRO Consulting (Pty) Limited",
+   "kind": "company",
+   "role": "CRO",
+   "aliases": [
+    "CRO"
+   ],
+   "at": "2|CRO Consulting (Pty) Limited",
+   "note": "'OnQ' (address, proposal, costs) may be a trading name of CRO; not stated."
+  },
+  {
+   "id": "p2",
+   "name": "Purinix Pharmaceuticals LLC",
+   "kind": "company",
+   "role": "Client",
+   "aliases": [
+    "Client"
+   ],
+   "at": "2|Purinix Pharmaceuticals LLC"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|\"Agreement\"",
+   "meaning": "2|This Master Service Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2|\"CRO\"",
+   "meaning": "2|CRO Consulting (Pty) Limited",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "2|\"Client\"",
+   "meaning": "2|Purinix Pharmaceuticals LLC",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "3|\"Services\"",
+   "meaning": "3|Clinical Research Services in South Africa"
+  },
+  {
+   "id": "d5",
+   "term": "6|ICH GCP Guidelines",
+   "meaning": "6|ICH Harmonised Tripartite Guideline for Good Clinical Practice, May 1996"
+  },
+  {
+   "id": "d6",
+   "term": "7|SOPs",
+   "meaning": "7|Standard Operating Procedures"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "6|as requested by CRO"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "7|on request"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "8|without the prior written approval of Client"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "12|other than as agreed in each Project-specific Addendum"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "13|upon the written consent of both parties"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "15|if the other materially breaches this Agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "16|In the event of termination by Client for reasons other than default by CRO"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "17|In the event of termination by Client"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "18|In the event of early termination under 4.1. above where CRO is in material breach"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "19|if that other is adjudged insolvent >> property or assets"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "19|other than for bona fide reconstruction"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "23|not without initially providing >> proposed staff"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "25|provided, however, that this limitation shall not apply >> willful misconduct"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "31|if by operation of law such deliverables or work products are not works made for hire"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "33|upon termination or expiration of this Agreement"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "34|except if properly authorized as a part of the work for Client"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "38|to the extent such responses relate to the project covered by the Addenda"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "39|upon reasonable notice to CRO"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "44|In the event that CRO believes >> during the term of this Agreement"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "46|without the prior written consent of Client"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "2|May 25th, 2018",
+   "value": "2018-05-25"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "12|30 days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "notice",
+   "at": "15#1|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "15#2|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "notice",
+   "at": "16|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "18|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "period",
+   "at": "29|three years",
+   "value": "3",
+   "unit": "year"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "49|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": "54#1|25/05/2008",
+   "value": "2008-05-25"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "54#2|25/05/2008",
+   "value": "2008-05-25"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "other",
+   "at": "55|13/04/2018",
+   "value": "2018-04-13"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "12|within 30 days of receipt of invoice by Client",
+   "times": [
+    "t2"
+   ],
+   "anchor": "12|receipt of invoice by Client"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "15|on thirty (30) days written notice",
+   "times": [
+    "t3"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "15|within thirty (30) days after receipt of written notice of the other party's intention to terminate",
+   "times": [
+    "t4"
+   ],
+   "anchor": "15|receipt of written notice of the other party's intention to terminate"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "at": "16|on thirty (30) days written notice",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "18|within thirty (30) days following such termination",
+   "times": [
+    "t6"
+   ],
+   "anchor": "18|such termination"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "19|with immediate effect",
+   "times": []
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "29|during the term of this Agreement and for a period of three years thereafter",
+   "times": [
+    "t7"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "at": "37|promptly",
+   "times": []
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "at": "40|immediately",
+   "times": []
+  },
+  {
+   "id": "l10",
+   "relation": "on",
+   "at": "44#1|immediately",
+   "times": []
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": "44#2|immediately",
+   "times": []
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "49|within five (5) years from the date the right, claim, demand, or cause of action shall first arise",
+   "times": [
+    "t8"
+   ],
+   "anchor": "49|date the right, claim, demand, or cause of action shall first arise"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "56#1|20%",
+   "role": "milestone payment",
+   "value": "20",
+   "base": "56|Professional Fees"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "56|15%",
+   "role": "milestone payment",
+   "value": "15"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "56|5%",
+   "role": "milestone payment",
+   "value": "5"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": "56#2|20%",
+   "role": "milestone payment",
+   "value": "20"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "56#3|20%",
+   "role": "milestone payment",
+   "value": "20"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "56#1|10%",
+   "role": "milestone payment",
+   "value": "10"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "at": "56#2|10%",
+   "role": "milestone payment",
+   "value": "10"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "at": "56|50%",
+   "role": "milestone threshold",
+   "value": "50"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "at": "56|100%",
+   "role": "milestone threshold",
+   "value": "100"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "at": "56|Monitoring >> Final Payment [***]",
+   "role": "price",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "cap",
+   "at": "25|the sum of all amounts received from Client in terms of this Agreement",
+   "role": "liability cap"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "3|carry out the tasks agreed and summarised in the Addenda to this Master Service Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "3|will"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "6|provide CRO with the documents >> conduct of the Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "6|will"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "6|perform the specific tasks >> rules, regulations and guidelines",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "6|agrees to"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "7|perform these Services according to >> as provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "7|agrees to"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "7|provided to Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "7|are"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "action": "8|subcontract any parts of the Services to a third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "8|may not"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "action": "8|unreasonably be withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "8|shall not"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": "9|remain fully liable for the acts >> performed by CRO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "9#1|will"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "9|provide Client with a weekly written report >> requested by Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "9#2|will"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "10|pay CRO for satisfactory performance >> to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a10",
+    "a11"
+   ],
+   "trigger": "10|will"
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "action": "12|payment obligations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "12|there shall be no"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "12|provide a detailed account >> time addenda",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "12#1|will"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "12|payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [],
+   "trigger": "12|will be"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "action": "13|be incorporated into this Agreement or the Project-specific Addenda",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "13|may"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "action": "15|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [],
+   "trigger": "15|may"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "action": "15|cure such breach",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [],
+   "trigger": "15|shall have the right to",
+   "note": "Held by whichever party is in breach."
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": "16|terminate this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [],
+   "trigger": "16|may"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "16|pay all sums owing >> committed to pay",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "16|shall"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "17|use all efforts to minimize >> to the extent possible",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "17|shall"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "18|be returned to Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [],
+   "trigger": "18|shall",
+   "note": "Action is the return of any credit held in favour of CRO."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "18|liable for all outstanding third party costs >> prior to the termination",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "18|will then be"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "action": "19|forthwith to terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [],
+   "trigger": "19|shall be entitled"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "20|performed in a professional and workmanlike manner >> performance of such Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "20#1|will be"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "20|correct in all material respects >> belief of CRO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "20#2|will be"
+  },
+  {
+   "id": "n25",
+   "type": "exemption",
+   "action": "21|held responsible for any acts or omissions of such authorities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "21|shall not be"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "action": "23|place staff on the project",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "23|reserves the right to"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "24|notify Client of any change in staff",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24|will"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": "24|Client's prior written approval",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24|shall be subject to",
+   "note": "Action is that new or replacement personnel need the Client's approval."
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "action": "24|be unreasonably withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "24|shall not"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": "25|utilize CRO business cards >> conduct of this trial",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "25|will"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "action": "25|total liability in respect of damages >> common law",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a9"
+   ],
+   "trigger": "25|shall be limited to",
+   "note": "Action span covers the capped liability, printed before the trigger."
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "action": "26|liable to the other Party >> howsoever arising",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "26|Neither Party shall be"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "27|defend, indemnify and hold harmless Client >> obligations hereunder",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "27|will"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": "28|defend, indemnify and hold harmless CRO >> intellectual property rights",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "28|will"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "29|disclose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": "29|assign to Client as its exclusive property >> materials of Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": "31|assign to Client all right >> copyrights therein",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "31|agrees to"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": "32|execute all necessary documents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "32|provide Client proper assistance >> 7.1(a) and (b)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": "32|make and maintain reasonably detailed accurate records of any such inventions or innovations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "33|deliver to Client >> employees, contractors or consultants",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "action": "34|use, publish, or otherwise disclose >> confidential information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "action": "35|disclose or utilize >> scope of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "action": "36|divulge to any person >> be revealed to anyone",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "action": "36|divulge or make known >> terms of CRO agreement with Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": "36|retain whatever knowledge >> successors and assigns",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [],
+   "trigger": "29|agrees"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": "37|notify the other party >> covered in the Addenda",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [],
+   "trigger": "37|shall"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "action": "38|be present at any such inspections",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|shall have the right"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": "38|preparing any responses, which may be required",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|shall have primary responsibility for"
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "action": "39|designate representatives >> covered by the Addenda",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "39|may"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "40|inform Client in writing immediately of any suspected fraud",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [],
+   "trigger": "40|will"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": "42|make any payments or withholding required by the South African Revenue Service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "42|agrees to"
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "action": "42|bind Client with respect to any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "42|is not authorized to"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "action": "44|immediately notify Client",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [],
+   "trigger": "44|will"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "action": "44|immediately terminate this Agreement without liability to CRO",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [],
+   "trigger": "44|may"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "action": "45|be in writing and will be given >> substituted by notice",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "45#1|will"
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "action": "46|assign any right or delegate any obligation under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "46|will not"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": "49|commenced",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [],
+   "trigger": "49|must be",
+   "note": "Action is commencing any action arising out of the Agreement."
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "action": "53|be addressed to >> Att: Chief Executive Officer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "53|shall"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "3|Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "4|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "5|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "6|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "10|Project-specific Addendum",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "12|Project-specific Addendum",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "13#1|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "13#2|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "13#3|Project-specific Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "37|Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "38|Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "39|Addenda",
+   "targets": [
+    "cA"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "subject_to",
+   "at": "14|clause 4.0",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "18|4.1.",
+   "targets": [
+    "c4.1"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "25|clause 6",
+   "targets": [
+    "c6"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "32|paragraph 7.1(a) and (b)",
+   "targets": [],
+   "note": "No 7.1 exists; probably 6.1(a) and (b)."
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": "15|if the other materially breaches this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n20",
+   "at": "18|CRO is in material breach"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n33",
+   "at": "27|breach of this Agreement on the part of CRO"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n34",
+   "at": "28|breach of this Agreement on the part of Client"
+  }
+ ],
+ "end": "54|CRO Client Signature"
+}

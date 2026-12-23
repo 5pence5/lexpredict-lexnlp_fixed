@@ -1,0 +1,85 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 201,
+ "not_shown": [
+  "d3",
+  "l13",
+  "l20",
+  "n14",
+  "n17",
+  "n21",
+  "n23",
+  "n47",
+  "n66",
+  "t23",
+  "t5",
+  "x1",
+  "x13",
+  "x26",
+  "x32",
+  "x41"
+ ],
+ "disputed": {
+  "n3": {
+   "why": "NPS (p2) has no part in the panel or design committee of clause I.B.",
+   "should": "p3"
+  },
+  "n10": {
+   "why": "Later readers split on conditions: only \"upon consideration\" attaches to GSA's right; the \"If\" governs NCPC's statement duty / Item 2's opening \"If ... NCPC staff informs\" [32] plus \"upon consideration\".",
+   "should": "\"upon consideration of NCPC's written statement\" [35]"
+  },
+  "n11": {
+   "why": "Later readers split on conditions: sentence has its own \"If, after good faith efforts\"; [32] governs NCPC's duty / Sits under item 2's condition [32] and its own \"If, after good faith efforts\".",
+   "should": "\"If, after good faith efforts, no resolution is reached\" [41]"
+  },
+  "n29": {
+   "why": "Later readers split on conditions: section I opening condition reaches D's norms, plus the sentence's own exception / General sentence \"In considering amendments\" carries only its stated exception.",
+   "should": "\"If GSA decides to develop any property subject to the Plan\" [20] + \"with the exception that proposed amendments to General and Square Guidelines need not be … Congressional committees named in paragraph I.C.3\" [70]"
+  },
+  "n32": {
+   "why": "Later readers split on deadlines: \"After a contract has been awarded\" times the previous sentence's duty only / \"After a contract has been awarded\" opens the previous sentence's duty, not this one. / Opening words may govern all of E, but the second sentence says \"All designs\" without them",
+   "should": "(none)"
+  },
+  "n36": {
+   "why": "Later readers split on conditions: \"If GSA believes\" governs the notice sentence; this sentence has no condition / B.1's \"If GSA believes\" governs the NCPC review that follows notification.",
+   "should": "(none)"
+  },
+  "n39": {
+   "why": "Later readers split on conditions: only \"upon consideration\" attaches to GSA's right; the \"If\" governs NCPC's duty / b's opening \"If ... NCPC staff informs\" [84] plus \"upon consideration\".",
+   "should": "\"upon consideration of NCPC's written statement\" [87]"
+  },
+  "n40": {
+   "why": "Later readers split on conditions: only \"upon consideration\" attaches to GSA's right; the \"If\" governs NCPC's duty / b's opening \"If ... NCPC staff informs\" [84] plus \"upon consideration\".",
+   "should": "\"upon consideration of NCPC's written statement\" [87]"
+  },
+  "n41": {
+   "why": "Later readers split on conditions: sentence has its own \"If, after good faith efforts\"; [84] governs NCPC's duty / b's opening condition [84] plus \"If, after good faith efforts\".",
+   "should": "\"If, after good faith efforts, no resolution is reached\" [93]"
+  },
+  "n42": {
+   "why": "Later readers split on conditions: separate sentence with no condition words; rejection is only described in the action / Memorandum follows rejection, which needs both [84] and [93].",
+   "should": "(none)"
+  },
+  "n58": {
+   "why": "Later readers split on conditions: \"If NCPC wishes\" governs NCPC's transmit duty; this sentence has none / \"If NCPC wishes\" grammatically governs only the transmit sentence; period sentence states none. / Section V's opening condition covers its first-level norms; only then is there a proposal",
+   "should": "(none)"
+  },
+  "n59": {
+   "why": "Later readers split on conditions: \"If NCPC wishes\" governs NCPC's transmit duty; this sentence has none / \"If NCPC wishes\" grammatically governs only the transmit sentence; period sentence states none. / Section V's opening condition covers its first-level norms; only then is there a proposal",
+   "should": "(none)"
+  },
+  "n64": {
+   "why": "Later readers split on conditions: sentence's own \"If, after good faith efforts\"; the earlier \"If\" governs working together / Deadlock arises only after non-acceptance [128], then failed good faith efforts.",
+   "should": "\"If, after good faith efforts, no mutually acceptable resolution is reached\" [128]"
+  },
+  "n70": {
+   "why": "Later readers split on conditions: \"If NPS wishes\" governs NPS's transmit duty; this sentence has none / \"If NPS wishes\" governs only the transmit sentence; period sentence states none. / Section VI's opening condition covers its first-level norms; only then is there a proposal",
+   "should": "(none)"
+  },
+  "n9": {
+   "why": "Later readers split on conditions: only \"upon consideration\" attaches to GSA's right; the \"If\" governs NCPC's statement duty / Item 2's opening \"If ... NCPC staff informs\" [32] plus \"upon consideration\".",
+   "should": "\"upon consideration of NCPC's written statement\" [35]"
+  }
+ }
+}

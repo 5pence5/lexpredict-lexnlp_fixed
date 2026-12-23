@@ -1,0 +1,569 @@
+{
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "Introduction",
+   "at": "3|Introduction",
+   "heading": "Introduction"
+  },
+  {
+   "id": "cT",
+   "label": "Terms of Agreement",
+   "at": "8|Terms of Agreement",
+   "heading": "Terms of Agreement"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cT",
+   "at": "9|1. The terms"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cT",
+   "at": "10|2. This letter"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cT",
+   "at": "11|3. Pursuant"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cT",
+   "at": "12|4. You must"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cT",
+   "at": "13|5. You must"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cT",
+   "at": "17|6. You must"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cT",
+   "at": "22|7. You must"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cT",
+   "at": "23|8. By countersigning"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cT",
+   "at": "27|9. Any breach"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cT",
+   "at": "28|10. The permissions"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cT",
+   "at": "29|11. Termination"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cT",
+   "at": "30|12. You acknowledge"
+  },
+  {
+   "id": "c5a",
+   "label": "5.a",
+   "parent": "c5",
+   "at": "14|a. constitute"
+  },
+  {
+   "id": "c5b",
+   "label": "5.b",
+   "parent": "c5",
+   "at": "15|b. are located"
+  },
+  {
+   "id": "c5c",
+   "label": "5.c",
+   "parent": "c5",
+   "at": "16|c. are subject"
+  },
+  {
+   "id": "c6a",
+   "label": "6.a",
+   "parent": "c6",
+   "at": "18|a. comply"
+  },
+  {
+   "id": "c6b",
+   "label": "6.b",
+   "parent": "c6",
+   "at": "19|b. comply"
+  },
+  {
+   "id": "c6c",
+   "label": "6.c",
+   "parent": "c6",
+   "at": "20|c. permit"
+  },
+  {
+   "id": "c6d",
+   "label": "6.d",
+   "parent": "c6",
+   "at": "21|d. notify"
+  },
+  {
+   "id": "c8a",
+   "label": "8.a",
+   "parent": "c8",
+   "at": "24|a. that such"
+  },
+  {
+   "id": "c8b",
+   "label": "8.b",
+   "parent": "c8",
+   "at": "25|b. that such"
+  },
+  {
+   "id": "c8c",
+   "label": "8.c",
+   "parent": "c8",
+   "at": "26|c. that a"
+  },
+  {
+   "id": "cP",
+   "label": "Permitted Homes",
+   "at": "31|Permitted Homes",
+   "heading": "Permitted Homes"
+  },
+  {
+   "id": "cP1",
+   "label": "Permitted Homes 1",
+   "parent": "cP",
+   "at": "33|1. those",
+   "note": "Numbering starts again under this title"
+  },
+  {
+   "id": "cP2",
+   "label": "Permitted Homes 2",
+   "parent": "cP",
+   "at": "34|2. those",
+   "note": "Numbering starts again under this title"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Homes and Communities Agency",
+   "kind": "public_body",
+   "role": "Homes England",
+   "aliases": [
+    "Homes England"
+   ],
+   "not_in": [
+    "Homes England Supply Delivery Agreement"
+   ],
+   "at": "4|Homes and Communities Agency",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Registered Provider",
+   "kind": "company",
+   "role": "Registered Provider",
+   "at": "35|Registered Provider",
+   "note": "Template: the name is blank. Written as 'you' in the letter",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#2|Homes England",
+   "meaning": "4|the Homes and Communities Agency (trading as Homes England)",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "4|HSDA",
+   "meaning": "4|a housing supply delivery agreement",
+   "note": "Also 'Housing Supply Delivery Agreement (HSDA)' in the title line; clause 1 says the terms of this letter constitute the HSDA"
+  },
+  {
+   "id": "d3",
+   "term": "5|AHP 2021/26",
+   "meaning": "5|Affordable Homes Programme 2021 to 2026"
+  },
+  {
+   "id": "d4",
+   "term": "11|Your Obligations",
+   "meaning": "11|the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive)"
+  },
+  {
+   "id": "d5",
+   "term": "13|Permitted Homes",
+   "meaning": "13|the homes which are permitted by this HSDA to be let at an Affordable Rent from time to time"
+  },
+  {
+   "id": "d6",
+   "term": "14|Social Rent",
+   "meaning": "14|a rent calculated in accordance with >> contrary legislation)"
+  },
+  {
+   "id": "d7",
+   "term": "17|RCGF",
+   "meaning": "17|your Recycled Capital Grant Fund"
+  },
+  {
+   "id": "d8",
+   "term": "19|Recovery Determination",
+   "meaning": "19|the Recovery of Capital Grants >> General Determination 2017"
+  },
+  {
+   "id": "d9",
+   "term": "20#1|RtSO",
+   "meaning": "20|the Right to Shared Ownership"
+  },
+  {
+   "term": "1|HSDA",
+   "meaning": "1|Housing Supply Delivery Agreement",
+   "id": "dnew1"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "11|provided that you comply with the obligations and acknowledgements set out in paragraphs 4 to 8 (inclusive)"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "12|unless that home has been permitted under this HSDA to be let at an Affordable Rent from time to time"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "17|where any of the Permitted Homes have benefitted from funds drawn from your Recycled Capital Grant Fund (RCGF)"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "20|unless it is specifically exempted from the RtSO"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": "4|[xxxx]",
+   "kind": "date",
+   "role": "other"
+  },
+  {
+   "id": "t2",
+   "at": "27|14 days",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t3",
+   "at": "41|5 days",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t4",
+   "at": "47|Date",
+   "kind": "date",
+   "role": "signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "27|immediately on the giving of not less than 14 days written notice",
+   "times": [
+    "t2"
+   ]
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "11|grants permission",
+   "action": "11|charge an Affordable Rent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "12|must not",
+   "action": "12|charge an Affordable Rent in respect of any home",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "13|must",
+   "action": "14|constitute genuine new housing supply >> contrary legislation))",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "13|must",
+   "action": "15|are located outside of the administrative area of the Greater London Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "13|must",
+   "action": "16|are subject to and compliant with the requirements of the Regulatory Standards >> from time to time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "17|must",
+   "action": "18|comply with all applicable terms of the Capital Funding Guide and with [the funding conditions >> 2021-to-2026)]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "17|must",
+   "action": "19|comply with the terms of the Recovery of Capital Grants >> change of use of a Permitted Home)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "17|must",
+   "action": "20|permit any eligible occupant to exercise the Right to Shared Ownership (RtSO) in respect of any such Permitted Home",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "17|must",
+   "action": "21|notify Homes England of any disposal of your interest in a Permitted Home",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "22|must",
+   "action": "22|retain a copy of this countersigned HDSA with the scheme records applicable to any Permitted Home",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'HDSA' is a slip for HSDA"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "27|will entitle",
+   "action": "27|terminate this HSDA in whole or in part",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "'Immediately' and 'not less than 14 days written notice' pull against each other. The breach that triggers it is in the consequences"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "32|permits",
+   "action": "32|the following homes to be let at an Affordable Rent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Permission given to the provider; items 1 and 2 say which homes"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "34|reserves the right to",
+   "action": "34|amend the form and content of the HSDA Schedule from time to time including requiring it to be in electronic form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "at": "11|paragraphs 4 to 8"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "34#1|HSDA Schedule",
+   "note": "Not attached"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "34#2|HSDA Schedule",
+   "note": "Said to be appended, but not attached"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "34#3|HSDA Schedule",
+   "note": "Not attached"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c4",
+   "norm": "n12",
+   "at": "27|Any breach of Your Obligations",
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c5",
+   "norm": "n12",
+   "at": "27|Any breach of Your Obligations",
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c6",
+   "norm": "n12",
+   "at": "27|Any breach of Your Obligations",
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n12",
+   "at": "27|Any breach of Your Obligations",
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c8",
+   "norm": "n12",
+   "at": "27|Any breach of Your Obligations",
+   "note": "Your Obligations are paragraphs 4 to 8, so one record for each paragraph"
+  }
+ ],
+ "end": "42|Your sincerely",
+ "notes": "Template letter written as 'you' (the Registered Provider) and 'Homes England'. The requests to countersign, return and confirm receipt are not norms. The introduction restates the Rent Standard, so it has no norms, and paragraph numbers of the Rent Standard and the Recovery Determination are treated as law, not references."
+}

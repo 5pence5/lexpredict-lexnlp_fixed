@@ -1,0 +1,577 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions and interpretation",
+   "at": "24|1 Definitions"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "Definitions",
+   "parent": "c1",
+   "at": "26|1.1 Definitions"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "Interpretation",
+   "parent": "c1",
+   "at": "30|1.2 Interpretation"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "parent": "c1.2",
+   "at": "31|1.2.1 The headings"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "parent": "c1.2",
+   "at": "32|1.2.2 Any reference"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "parent": "c1.2",
+   "at": "33|1.2.3 The Lease"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "parent": "c1.2",
+   "at": "34|1.2.4 The expression"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "parent": "c1.2",
+   "at": "35|1.2.5 The expression"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Variation",
+   "at": "36|2 Variation"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "The provisions varied",
+   "parent": "c2",
+   "at": "37|2.1 The provisions"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Future construction",
+   "parent": "c2",
+   "at": "39|2.2 Future"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "parent": "c2.2",
+   "at": "40|2.2.1 The Lease"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "parent": "c2.2",
+   "at": "41|2.2.2 The RP"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Restrictions on Disposition",
+   "at": "42|3 Restrictions"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "43|3.1 The Tenant"
+  },
+  {
+   "id": "c3.1.1",
+   "label": "3.1.1",
+   "parent": "c3.1",
+   "at": "44|3.1.1 register"
+  },
+  {
+   "id": "c3.1.2",
+   "label": "3.1.2",
+   "parent": "c3.1",
+   "at": "45|3.1.2 [cancel"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "46|3.2 The Landlord"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Contracts (Rights of Third Parties) Act 1999",
+   "at": "47|4 Contracts"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Charities",
+   "at": "49|5 [Charities"
+  },
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "heading": "Variations",
+   "at": "58|Schedule 1"
+  },
+  {
+   "id": "s1.1",
+   "label": "Schedule 1, paragraph 1",
+   "parent": "s1",
+   "at": "59|1."
+  },
+  {
+   "id": "s1.2",
+   "label": "Schedule 1, paragraph 2",
+   "parent": "s1",
+   "at": "62|2."
+  },
+  {
+   "id": "s1.4",
+   "label": "Schedule 1, paragraph 4",
+   "parent": "s1",
+   "at": "65|4.",
+   "note": "The Schedule prints no paragraph 3."
+  },
+  {
+   "id": "s1.5",
+   "label": "Schedule 1, paragraph 5",
+   "parent": "s1",
+   "at": "67|5."
+  },
+  {
+   "id": "s1.6",
+   "label": "Schedule 1, paragraph 6",
+   "parent": "s1",
+   "at": "82|6."
+  },
+  {
+   "id": "z2",
+   "label": "Schedule 6, paragraph 2",
+   "parent": "s1.5",
+   "at": "69|2 Upon payment"
+  },
+  {
+   "id": "z2a",
+   "label": "Schedule 6, paragraph 2(a)",
+   "parent": "z2",
+   "at": "70|(a) the"
+  },
+  {
+   "id": "z2b",
+   "label": "Schedule 6, paragraph 2(b)",
+   "parent": "z2",
+   "at": "71|(b) the"
+  },
+  {
+   "id": "z2c",
+   "label": "Schedule 6, paragraph 2(c)",
+   "parent": "z2",
+   "at": "72|(c) the"
+  },
+  {
+   "id": "z2c1",
+   "label": "Schedule 6, paragraph 2(c)(i)",
+   "parent": "z2c",
+   "at": "73|(i) Definition"
+  },
+  {
+   "id": "z2c2",
+   "label": "Schedule 6, paragraph 2(c)(ii)",
+   "parent": "z2c",
+   "at": "74|(ii) Clause"
+  },
+  {
+   "id": "z2c3",
+   "label": "Schedule 6, paragraph 2(c)(iii)",
+   "parent": "z2c",
+   "at": "75|(iii) Clause"
+  },
+  {
+   "id": "z2c4",
+   "label": "Schedule 6, paragraph 2(c)(iv)",
+   "parent": "z2c",
+   "at": "76|(iv) Clause"
+  },
+  {
+   "id": "z2c5",
+   "label": "Schedule 6, paragraph 2(c)(v)",
+   "parent": "z2c",
+   "at": "77|(v) Clause"
+  },
+  {
+   "id": "z2c5b",
+   "label": "Schedule 6, paragraph 2(c)(v) (alternative)",
+   "parent": "z2c",
+   "at": "78|(v) ‎Schedule"
+  },
+  {
+   "id": "z2c6",
+   "label": "Schedule 6, paragraph 2(c)(vi)",
+   "parent": "z2c",
+   "at": "79|(vi) this"
+  },
+  {
+   "id": "z2c7",
+   "label": "Schedule 6, paragraph 2(c)(vii)",
+   "parent": "z2c",
+   "at": "80|(vii) ‎Schedule"
+  },
+  {
+   "id": "z2c8",
+   "label": "Schedule 6, paragraph 2(c)(viii)",
+   "parent": "z2c",
+   "at": "81|(viii) ‎Schedule"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "RP",
+   "kind": "company",
+   "role": "RP",
+   "aliases": [
+    "Landlord"
+   ],
+   "at": "18#1|RP",
+   "note": "Clause 3 says Landlord, the Lease's word for the RP.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Leaseholder",
+   "kind": "person",
+   "role": "Leaseholder",
+   "aliases": [
+    "Tenant"
+   ],
+   "at": "19|Leaseholder",
+   "note": "Clause 3.1 says Tenant for the Leaseholder.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "18#2|RP",
+   "meaning": "18#1|RP",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "19|Leaseholder",
+   "meaning": "19#1|[ ]",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "27|Property",
+   "meaning": "27|[ ]"
+  },
+  {
+   "id": "d4",
+   "term": "28#1|Lease",
+   "meaning": "28|the Lease dated >> of the Property"
+  },
+  {
+   "id": "d5",
+   "term": "29|Varied lease",
+   "meaning": "29|the Lease amended pursuant to this Deed"
+  },
+  {
+   "id": "d6",
+   "term": "34|RP",
+   "meaning": "34|the person for >> howsoever it ends",
+   "party": "p1",
+   "note": "Second meaning given to RP, beside the party label in the parties block."
+  },
+  {
+   "id": "d7",
+   "term": "70|Acquired Percentage",
+   "meaning": "70|a 100% percentage interest in the Premises"
+  },
+  {
+   "id": "d8",
+   "term": "85|Pre-emption Period",
+   "meaning": "85|the period commencing >> Final Staircasing"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "61|otherwise than as permitted >> 3.19.3"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "1|20[ ]"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "agreement",
+   "at": "16|dated",
+   "note": "Blank follows."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "28|[ ]",
+   "note": "Date of the Lease, blank."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "61|the Pre-Emption Period",
+   "at": "61|during the Pre-Emption Period"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "100",
+   "role": "acquired percentage",
+   "at": "69|100%"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "100",
+   "role": "acquired percentage",
+   "at": "70|100%",
+   "base": "70|the Premises"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "43|agrees to",
+   "action": "44|register this Deed >> Term of the Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The act is an application to the Land Registry, at the Leaseholder's expense (unit 43)."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "43|agrees to",
+   "action": "45|cancel any restriction >> Varied Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Optional wording in square brackets. The act is an application to the Land Registry (unit 43)."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|provide the necessary evidence >> their completion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "61|shall not",
+   "action": "61|assign the whole of the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "New wording for clause 3.19.1 of the Lease."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "s1"
+   ],
+   "at": "38|Schedule 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "46|Clause 3.1"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "60|Clause 3.19.1"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "external": true,
+   "at": "61|Clause ‎3.19.5"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "61|Clause ‎3.19.2"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "61|Clause ‎3.19.3"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "63|Clause 3.19.2"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": "64|Clauses 3.19.1(a)"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "64|Clause 3.19.1(b)"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": "66|Clause 3.19.6"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "68|Schedule 6"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": "68|paragraph 2"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": "69|paragraph ‎1(d)"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": "74|Clause ‎3.18.2"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": "75|Clause ‎3.19"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": "76|Clause 5.8"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "external": true,
+   "at": "77|Clause ‎8"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "external": true,
+   "at": "78|Schedule 5"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": "79|this ‎Schedule 6"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": "80|Schedule 7"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "external": true,
+   "at": "81|Schedule 8"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": "83|Schedule 9"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "z2"
+   ],
+   "at": "79|this paragraph 2"
+  }
+ ],
+ "consequences": [],
+ "end": "51|Executed and delivered",
+ "notes": "The opening note to RPs is advice to the drafter and carries no norms. References inside the new and old Lease wording point at the Lease, so they are external."
+}
