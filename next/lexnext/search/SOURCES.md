@@ -10,6 +10,9 @@ Contracts used to tune, train and measure. None of their text is in this folder:
 |---|---|---|---|
 | CUAD v1, development half only | https://zenodo.org/records/4595826 | CC BY 4.0 | 2026-12-23 |
 | Public contracts of the UK, US, Australian, New Zealand, Irish and EU governments, and open agreements | Listed in `next/dataset` | Open Government Licence, public domain, CC BY 4.0, CC0, EU reuse decision | 2026-12-23 |
-| 56 UK and US contracts from this project's check of whole files | Not in the repository | Used for training and tuning only | 2026-12-23 |
+| 40 UK public contracts from this project's check of whole files | Not in the repository | Open Government Licence v3.0, by the default of each site | 2026-12-23 |
+| 16 US contracts from the same check, by way of Pile of Law | https://huggingface.co/datasets/pile-of-law/pile-of-law | CC BY-NC-SA 4.0. Used to tune and to train the first model, which is not published for that reason | 2026-12-23 |
 
 The model started from [cross-encoder/ettin-reranker-32m-v1](https://huggingface.co/cross-encoder/ettin-reranker-32m-v1), Apache 2.0, read 2026-12-23. The questions and labels it was trained on were written by AI (Claude).
+
+That starting model learned in part from MS MARCO, whose terms (https://microsoft.github.io/msmarco/) allow non-commercial research only.
