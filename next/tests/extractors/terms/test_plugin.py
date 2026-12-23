@@ -1,5 +1,7 @@
 """The terms extractor inside the engine."""
 
+import pytest
+
 from lexnext import extract
 from lexnext.extractors.terms.plugin import (
     ClauseReferenceValue,
@@ -56,3 +58,14 @@ def test_links_between_results() -> None:
 def test_findings_are_values() -> None:
     faults = [x.value for x in extract(SUPPLY, locale="en", kinds=["finding"])]
     assert any(isinstance(f, DraftingFault) and f.subject == "Rebate" for f in faults)
+
+
+@pytest.mark.parametrize("space", ["\r", "\u2028", "\u2029", "\x85", "\x0b", "\x1c"])
+def test_unusual_white_space_at_an_edge(space: str) -> None:
+    for text in (
+        f"1. In clause (i)L{space}. ",
+        f'1. "Fee{space}" means a fee. {space}2. The Fee is due.{space}',
+        f"Schedule 22. {space}Schedule 2 {space}.  this Section{space} (a) this Section\r",
+    ):
+        for found in extract(text, locale="en"):
+            assert found.text == found.text.strip()
