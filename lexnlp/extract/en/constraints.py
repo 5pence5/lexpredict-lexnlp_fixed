@@ -19,6 +19,7 @@ from collections.abc import Generator
 import regex as re
 
 from lexnlp.extract.common.annotations.constraint_annotation import ConstraintAnnotation
+from lexnlp.extract.en.constraint_limits import find_limit
 from lexnlp.extract.en.trigger_phrases import find_triggers, join_phrases
 
 CONSTRAINT_PHRASES = [
@@ -82,9 +83,76 @@ CONSTRAINT_PHRASES += [
     ),
 ]
 
+CONSTRAINT_PHRASES += [
+    "up to",
+    "up to a maximum of",
+    "up to and including",
+    "not more frequently than",
+    "no more frequently than",
+    "no longer than",
+    "not longer than",
+    "no fewer than",
+    "not fewer than",
+    "no greater than",
+    "not greater than",
+    "in excess of",
+    "not in excess of",
+    "exceeding",
+    "reaches",
+    "or more",
+    "or less",
+    "or fewer",
+    "or greater",
+    "or earlier",
+    "or later",
+    "on or before",
+    "on or after",
+    "on or prior to",
+    "by",
+    "by no later than",
+    "until no later than",
+    "following",
+    "for a period of",
+    "for a term of",
+    "for a minimum of",
+    "for a maximum of",
+    "at a minimum of",
+    "a minimum of",
+    "a maximum of",
+    "capped at",
+    "limited to",
+    "one and only",
+]
+
+# These words limit something only when an amount or a date is next to them
+_NEEDS_LIMIT = frozenset(
+    (
+        "up to",
+        "exceeding",
+        "in excess of",
+        "reaches",
+        "or more",
+        "or less",
+        "or fewer",
+        "or greater",
+        "or earlier",
+        "or later",
+    )
+    + ("by", "following", "for a period of", "for a term of", "limited to", "capped at", "one and only")
+)
+
 # The pattern holds nothing but the phrases and their boundaries. Wildcards around them, which the
 # first versions had, backtrack catastrophically on trigger-free text (see find_triggers).
 CONSTRAINT_PATTERN_TEMPLATE = r"""(?<![\w\-])(?P<constraint>{constraint_pattern})(?![\w\-])"""
+
+
+def _is_constraint(text: str, start: int, end: int) -> bool:
+    """Words which need a limit do not split the text around the other triggers when they have none, "by" above all."""
+    phrase = " ".join(text[start:end].lower().split())
+    return (
+        phrase not in _NEEDS_LIMIT
+        or find_limit(text, phrase, (start, end), (max(0, start - 200), end + 200)) is not None
+    )
 
 
 # ================================
@@ -137,13 +205,21 @@ def get_constraint_list(
 def get_constraint_annotations(text: str, strict: bool = False) -> Generator[ConstraintAnnotation]:
     """
     Find possible constraints in natural language.
-    :param text:
+
+    ``operator`` and ``value`` of an annotation say what the limit is. They are None when the phrase is there but limits
+    nothing ("within the Territory"). ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the bounds of
+    the sentence, and ``coords`` cover ``pre`` and the trigger phrase.
+
+    :param text: the text to search
     :param strict: skip a trigger phrase which stands alone in its sentence
-    :return: annotations; ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the
-        bounds of the sentence, ``coords`` cover ``pre`` and the trigger phrase
+    :return: the annotations in text order
     """
-    for trigger in find_triggers(text, RE_CONSTRAINT, "constraint"):
+    for trigger in find_triggers(text, RE_CONSTRAINT, "constraint", _is_constraint):
         if strict and not trigger.pre and not trigger.post:
+            continue
+
+        limit = find_limit(text, trigger.phrase, trigger.span, trigger.sentence)
+        if not limit and trigger.phrase in _NEEDS_LIMIT:
             continue
 
         # "shall not be less than" constrains in the same way as "not less than"
@@ -155,7 +231,17 @@ def get_constraint_annotations(text: str, strict: bool = False) -> Generator[Con
         if combined in CONSTRAINT_PHRASES:
             constraint = combined
 
-        yield ConstraintAnnotation(coords=trigger.coords, constraint=constraint, pre=pre, post=trigger.post.lower())
+        yield ConstraintAnnotation(
+            coords=trigger.coords,
+            constraint=constraint,
+            pre=pre,
+            post=trigger.post.lower(),
+            cue_coords=trigger.span,
+            operator=limit.operator if limit else None,
+            value=text[slice(*limit.span)] if limit else None,
+            value_coords=limit.span if limit else None,
+            value_type=limit.value_type if limit else None,
+        )
 
 
 def get_constraint_annotation_list(text: str, strict: bool = False) -> list[ConstraintAnnotation]:

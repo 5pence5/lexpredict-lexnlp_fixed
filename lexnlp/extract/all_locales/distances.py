@@ -9,7 +9,7 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Iterator
 
-from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, Locale
+from lexnlp.extract.all_locales.languages import Locale, select_routine
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
 from lexnlp.extract.de.distances import get_distance_annotations as get_distance_annotations_de
 from lexnlp.extract.en.distances import get_distance_annotations as get_distance_annotations_en
@@ -28,5 +28,5 @@ def get_distance_annotations(locale: str, text: str, float_digits: int = 4) -> I
     """
     :param locale: "es" or, better, "es-MX": the country settles what "$" and "1.500" mean
     """
-    routine = ROUTINE_BY_LOCALE.get(Locale(locale).language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
-    yield from routine(text, float_digits, region=locale[3:].upper() or None)
+    routine = select_routine(ROUTINE_BY_LOCALE, Locale(locale))
+    yield from routine(text, float_digits)

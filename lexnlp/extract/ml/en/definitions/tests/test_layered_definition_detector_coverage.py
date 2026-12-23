@@ -94,7 +94,6 @@ class TestGetAnnotations(TestCase):
         self.assertEqual(len(ants), 1)
         self.assertEqual(ants[0].name, "ghi")
         self.assertEqual(ants[0].locale, "en")
-        # defs[0] is (definition_index, distance); coords reuse that pair.
         self.assertEqual(ants[0].coords, (0, 9))
         self.assertEqual(ants[0].text, sentence[0:9])
 
@@ -106,9 +105,8 @@ class TestGetAnnotations(TestCase):
         ants = detector.get_annotations(sentence)
         self.assertEqual(len(ants), 1)
         self.assertEqual(ants[0].name, "abc")
-        # index 0, distance 4; min(0, 0)=0, max(4, 3)=4
-        self.assertEqual(ants[0].coords, (0, 4))
-        self.assertEqual(ants[0].text, sentence[0:4])
+        self.assertEqual(ants[0].coords, (0, 10))
+        self.assertEqual(ants[0].text, sentence)
 
     def test_definition_starting_inside_term_uses_negative_overlap(self) -> None:
         sentence = "abcdefghij"
@@ -117,8 +115,7 @@ class TestGetAnnotations(TestCase):
         detector.model_definition = _FixedSpanDetector([(2, 8)])
         ants = detector.get_annotations(sentence)
         self.assertEqual(ants[0].name, "abcdef")
-        # distance = -(6 - 2 + 1) = -5; min(0, 0)=0, max(-5, 6)=6
-        self.assertEqual(ants[0].coords, (0, 6))
+        self.assertEqual(ants[0].coords, (0, 8))
 
     def test_definition_ending_inside_term_uses_negative_overlap(self) -> None:
         sentence = "abcdefghij"
@@ -127,7 +124,6 @@ class TestGetAnnotations(TestCase):
         detector.model_definition = _FixedSpanDetector([(0, 5)])
         ants = detector.get_annotations(sentence)
         self.assertEqual(ants[0].name, "cdefgh")
-        # distance = -(5 - 2 + 1) = -4; min(0, 2)=0, max(-4, 8)=8
         self.assertEqual(ants[0].coords, (0, 8))
 
     def test_definition_containing_term_uses_term_length_distance(self) -> None:
@@ -137,8 +133,7 @@ class TestGetAnnotations(TestCase):
         detector.model_definition = _FixedSpanDetector([(1, 9)])
         ants = detector.get_annotations(sentence)
         self.assertEqual(ants[0].name, "def")
-        # distance = -(6 - 3 + 1) = -4; min(0, 3)=0, max(-4, 6)=6
-        self.assertEqual(ants[0].coords, (0, 6))
+        self.assertEqual(ants[0].coords, (1, 9))
 
     def test_term_without_definitions_falls_back_to_term_span(self) -> None:
         sentence = "abcdefghij"

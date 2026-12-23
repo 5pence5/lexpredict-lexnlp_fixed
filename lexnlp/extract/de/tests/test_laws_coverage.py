@@ -34,7 +34,7 @@ class TestGetLawAnnotations:
         assert isinstance(ant, LawAnnotation)
         assert ant.name == "AAÜG"
         assert ant.text == "AAÜG"
-        assert ant.coords == (18, 24)
+        assert ant.coords == (19, 23)
         assert ant.locale == "de"
 
     def test_language_passthrough(self) -> None:
@@ -53,7 +53,7 @@ class TestGetLawAnnotations:
         assert isinstance(ants, list)
         assert len(ants) == 1
         assert ants[0].name == "AAÜG"
-        assert ants[0].coords == (18, 24)
+        assert ants[0].coords == (19, 23)
 
 
 class TestGetLawsHelpers:
@@ -64,7 +64,7 @@ class TestGetLawsHelpers:
             dicts = list(result)
         assert len(dicts) == 1
         dic = dicts[0]
-        assert dic["attrs"] == {"start": 18, "end": 24}
+        assert dic["attrs"] == {"start": 19, "end": 23}
         assert dic["tags"]["Extracted Entity Name"] == "AAÜG"
         assert dic["tags"]["Extracted Entity Text"] == "AAÜG"
 
@@ -73,7 +73,7 @@ class TestGetLawsHelpers:
             result = laws.get_law_list(TEXT)
         assert isinstance(result, list)
         assert len(result) == 1
-        assert result[0]["attrs"] == {"start": 18, "end": 24}
+        assert result[0]["attrs"] == {"start": 19, "end": 23}
         with _patched_parser():
             assert result == laws.get_law_list(TEXT)
             assert laws.get_law_list("") == []

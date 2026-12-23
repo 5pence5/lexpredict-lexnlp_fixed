@@ -8,7 +8,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-from collections.abc import Generator, Iterable
+from collections.abc import Callable, Generator, Iterable
 from typing import NamedTuple
 
 import regex as re
@@ -21,6 +21,8 @@ class TriggerMatch(NamedTuple):
     pre: str  # text between the previous trigger (or the start of the sentence) and this one
     post: str  # text between this trigger and the next one (or the end of the sentence)
     coords: tuple[int, int]  # span of ``pre`` and the trigger in the document
+    span: tuple[int, int]  # span of the trigger alone
+    sentence: tuple[int, int]  # span of the sentence
 
 
 def join_phrases(phrases: Iterable[str]) -> str:
@@ -31,13 +33,19 @@ def join_phrases(phrases: Iterable[str]) -> str:
     return "|".join(r"\s+".join(re.escape(word) for word in phrase.split()) for phrase in ordered)
 
 
-def find_triggers(text: str, trigger_re: re.Pattern, group: str) -> Generator[TriggerMatch]:
+def find_triggers(
+    text: str, trigger_re: re.Pattern, group: str, accept: Callable[[str, int, int], bool] | None = None
+) -> Generator[TriggerMatch]:
     """
+    :param accept: called with the text and the span of a match, returns False when it is not a trigger there
+
     Triggers are matched one sentence at a time. The pattern contains nothing but the phrases and
     their boundaries, so the search time is linear in the length of the text.
     """
     for sentence_start, sentence_end, _ in get_sentence_span_list(text):
         spans = [m.span(group) for m in trigger_re.finditer(text, sentence_start, sentence_end)]
+        if accept:
+            spans = [span for span in spans if accept(text, *span)]
         next_starts = [*(start for start, _ in spans[1:]), sentence_end][: len(spans)]
         cursor = sentence_start
         for (start, end), next_start in zip(spans, next_starts, strict=True):
@@ -49,5 +57,7 @@ def find_triggers(text: str, trigger_re: re.Pattern, group: str) -> Generator[Tr
                 pre=pre,
                 post=text[end:next_start].strip(),
                 coords=(coords_start, end),
+                span=(start, end),
+                sentence=(sentence_start, sentence_end),
             )
             cursor = end

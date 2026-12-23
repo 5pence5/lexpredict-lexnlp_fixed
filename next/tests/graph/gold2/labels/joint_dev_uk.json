@@ -1,0 +1,1334 @@
+{
+ "contract": "joint_dev_uk",
+ "title": "Joint Development Agreement",
+ "date": "2026-04-20",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "Definitions",
+   "parent": null,
+   "starts": "1. Definitions",
+   "ends": "bank holidays in England."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "Carrying out the Project",
+   "parent": null,
+   "starts": "2. Carrying out the Project",
+   "ends": "before that trial begins."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 Each party",
+   "ends": "reasonable skill and care."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 The Lead Party",
+   "ends": "Work Package is completed."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.3 Should the",
+   "ends": "for the next Work Package."
+  },
+  {
+   "id": "c-2.4",
+   "label": "2.4",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.4 No party gives",
+   "ends": "achieve a particular result."
+  },
+  {
+   "id": "c-2.5",
+   "label": "2.5",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.5 Kelsale is",
+   "ends": "before that trial begins."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "Steering Committee",
+   "parent": null,
+   "starts": "3. Steering Committee",
+   "ends": "decisions by unanimous vote."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 Each party",
+   "ends": " a member on its behalf."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 The University",
+   "ends": "Days after each meeting."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.3 The Steering",
+   "ends": "decisions by unanimous vote."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Money",
+   "parent": null,
+   "starts": "4. Money\n4.1 Kelsale",
+   "ends": "days after the Funding Period."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 Kelsale shall",
+   "ends": "the University's invoice."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 The University",
+   "ends": "years after the Funding Period."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 Thornaby and",
+   "ends": "own costs of the Project."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.4 If an instalment",
+   "ends": "length of the suspension."
+  },
+  {
+   "id": "c-4.5",
+   "label": "4.5",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.5 If Kelsale",
+   "ends": "notice to the other parties."
+  },
+  {
+   "id": "c-4.6",
+   "label": "4.6",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.6 The University",
+   "ends": "after the Funding Period."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "The test rig",
+   "parent": null,
+   "starts": "5. The test rig",
+   "ends": "until the rig is returned."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 Thornaby is",
+   "ends": "laboratory by 1 June 2026."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 The University",
+   "ends": "staff to operate the rig."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 The University",
+   "ends": "until the rig is returned."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "Intellectual property",
+   "parent": null,
+   "starts": "6. Intellectual property",
+   "ends": "to license it to anyone."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 All patents",
+   "ends": "IP) remain its property."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 Each party",
+   "ends": "but for no other purpose."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 A party that",
+   "ends": "Working Days of its creation."
+  },
+  {
+   "id": "c-6.4",
+   "label": "6.4",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.4 Kelsale has",
+   "ends": "after the Funding Period."
+  },
+  {
+   "id": "c-6.5",
+   "label": "6.5",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.5 If Kelsale",
+   "ends": "to license it to anyone."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Secrecy and publication",
+   "parent": null,
+   "starts": "7. Secrecy and publication",
+   "ends": "others suffer as a result."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 Each party",
+   "ends": "person outside the Project."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 The University",
+   "ends": "days before publication."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.3 If another",
+   "ends": "publication for 90 days."
+  },
+  {
+   "id": "c-7.4",
+   "label": "7.4",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.4 Clause 7.1",
+   "ends": "ordered a party to disclose."
+  },
+  {
+   "id": "c-7.5",
+   "label": "7.5",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.5 A party in",
+   "ends": "others suffer as a result."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Liability",
+   "parent": null,
+   "starts": "8. Liability\n8",
+   "ends": "instalments in clause 4.1."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 Subject to",
+   "ends": "agreement shall exceed £500,000."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 Subject to",
+   "ends": "liable for loss of profit."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 Clauses 8.",
+   "ends": "instalments in clause 4.1."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Leaving the Project",
+   "parent": null,
+   "starts": "9. Leaving the Project",
+   "ends": " parties within 30 days."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 Any party ",
+   "ends": "months' notice in writing."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 Where a party",
+   "ends": "exclude it from the Project."
+  },
+  {
+   "id": "c-9.3",
+   "label": "9.3",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.3 A party that",
+   "ends": " parties within 30 days."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "General",
+   "parent": null,
+   "starts": "10. General\n10",
+   "ends": "law of England and Wales."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 Any sum not",
+   "ends": " of the Bank of England."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 The parties",
+   "ends": "starts court proceedings."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.3 No party ",
+   "ends": "written consent of the others."
+  },
+  {
+   "id": "c-10.4",
+   "label": "10.4",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.4 A notice ",
+   "ends": " by the party giving it."
+  },
+  {
+   "id": "c-10.5",
+   "label": "10.5",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.5 This agreement",
+   "ends": "law of England and Wales."
+  },
+  {
+   "id": "c-Schedule",
+   "label": "Schedule",
+   "heading": "The Project",
+   "parent": null,
+   "starts": "Schedule - The Project",
+   "ends": "analyse the treated water."
+  },
+  {
+   "id": "c-Schedule.1",
+   "label": "Schedule.1",
+   "heading": "Screening of candidate membranes",
+   "parent": "c-Schedule",
+   "starts": "Work Package 1",
+   "ends": "remove industrial chemicals."
+  },
+  {
+   "id": "c-Schedule.2",
+   "label": "Schedule.2",
+   "heading": "Pilot production",
+   "parent": "c-Schedule",
+   "starts": "Work Package 2",
+   "ends": "the three best materials."
+  },
+  {
+   "id": "c-Schedule.3",
+   "label": "Schedule.3",
+   "heading": "Field trials",
+   "parent": "c-Schedule",
+   "starts": "Work Package 3",
+   "ends": "analyse the treated water."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "The University of Wexcombe",
+   "aliases": ["University"],
+   "forms": ["The University of Wexcombe", "University"],
+   "count": 19,
+   "at": {
+    "clause": null,
+    "quote": "The University of Wexcombe, a body incorporated by Royal Charter (the University)"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Thornaby Membranes Limited",
+   "aliases": ["Thornaby"],
+   "forms": ["Thornaby Membranes Limited", "Thornaby"],
+   "count": 9,
+   "at": {
+    "clause": null,
+    "quote": "Thornaby Membranes Limited, a company registered in England (Thornaby)"
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Kelsale Water plc",
+   "aliases": ["Kelsale"],
+   "forms": ["Kelsale Water plc", "Kelsale"],
+   "count": 14,
+   "at": {"clause": null, "quote": "Kelsale Water plc, a company registered in England (Kelsale)"}
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "University",
+   "forms": ["University"],
+   "count": 17,
+   "at": {
+    "clause": null,
+    "quote": "The University of Wexcombe, a body incorporated by Royal Charter (the University)"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Thornaby",
+   "forms": ["Thornaby"],
+   "count": 7,
+   "at": {
+    "clause": null,
+    "quote": "Thornaby Membranes Limited, a company registered in England (Thornaby)"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Kelsale",
+   "forms": ["Kelsale"],
+   "count": 12,
+   "at": {"clause": null, "quote": "Kelsale Water plc, a company registered in England (Kelsale)"}
+  },
+  {
+   "id": "t4",
+   "term": "Arising IP",
+   "forms": ["Arising IP"],
+   "count": 3,
+   "at": {
+    "clause": "1",
+    "quote": "Arising IP means all inventions, data and know-how created by any party in carrying out the Project."
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Funding Period",
+   "forms": ["Funding Period"],
+   "count": 4,
+   "at": {
+    "clause": "1",
+    "quote": "Funding Period means the 36 months beginning on the date of this agreement."
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Lead Party",
+   "forms": ["Lead Party"],
+   "count": 2,
+   "at": {
+    "clause": "1",
+    "quote": "Lead Party means, for each Work Package, the party named as its lead in the Schedule."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Project",
+   "forms": ["Project"],
+   "count": 11,
+   "at": {"clause": "1", "quote": "Project means the research described in the Schedule."}
+  },
+  {
+   "id": "t8",
+   "term": "Steering Committee",
+   "forms": ["Steering Committee"],
+   "count": 3,
+   "at": {"clause": "1", "quote": "Steering Committee means the committee set up under clause 3.1."}
+  },
+  {
+   "id": "t9",
+   "term": "Work Package",
+   "forms": ["Work Package"],
+   "count": 7,
+   "at": {
+    "clause": "1",
+    "quote": "Work Package means one of the numbered parts of the Project in the Schedule."
+   }
+  },
+  {
+   "id": "t10",
+   "term": "Working Day",
+   "forms": ["Working Day", "Working Days"],
+   "count": 5,
+   "at": {
+    "clause": "1",
+    "quote": "Working Day means Monday to Friday, except bank holidays in England."
+   }
+  },
+  {
+   "id": "t11",
+   "term": "Background IP",
+   "forms": ["Background IP"],
+   "count": 3,
+   "at": {
+    "clause": "6.1",
+    "quote": "All patents, data and know-how that a party owned before the date of this agreement (its Background IP)"
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["6.1"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "clause 6.1"}
+  },
+  {
+   "id": "r2",
+   "targets": ["Schedule"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Schedule", "in": "lead in the Schedule"}
+  },
+  {
+   "id": "r3",
+   "targets": ["Schedule"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Schedule", "in": "described in the Schedule"}
+  },
+  {
+   "id": "r4",
+   "targets": ["3.1"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "clause 3.1"}
+  },
+  {
+   "id": "r5",
+   "targets": ["Schedule"],
+   "relation": "refers_to",
+   "at": {"clause": "1", "quote": "Schedule", "in": "Project in the Schedule"}
+  },
+  {
+   "id": "r6",
+   "targets": ["Schedule"],
+   "relation": "refers_to",
+   "at": {"clause": "2.1", "quote": "Schedule"}
+  },
+  {
+   "id": "r7",
+   "targets": ["7.1"],
+   "relation": "refers_to",
+   "at": {"clause": "7.4", "quote": "Clause 7.1"}
+  },
+  {
+   "id": "r8",
+   "targets": ["7"],
+   "relation": "breach_of",
+   "at": {"clause": "7.5", "quote": "this clause 7"}
+  },
+  {
+   "id": "r9",
+   "targets": ["8.3"],
+   "relation": "subject_to",
+   "at": {"clause": "8.1", "quote": "Subject to clause 8.3"}
+  },
+  {
+   "id": "r10",
+   "targets": ["8.3"],
+   "relation": "subject_to",
+   "at": {"clause": "8.2", "quote": "Subject to clause 8.3"}
+  },
+  {
+   "id": "r11",
+   "targets": ["8.1", "8.2"],
+   "relation": "refers_to",
+   "at": {"clause": "8.3", "quote": "Clauses 8.1 and 8.2"}
+  },
+  {
+   "id": "r12",
+   "targets": ["7.5"],
+   "relation": "refers_to",
+   "at": {"clause": "8.3", "quote": "clause 7.5"}
+  },
+  {
+   "id": "r13",
+   "targets": ["4.1"],
+   "relation": "refers_to",
+   "at": {"clause": "8.3", "quote": "clause 4.1"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.1",
+    "quote": "Each party undertakes to carry out the tasks allotted to it in the Schedule with reasonable skill and care."
+   },
+   "bearer": {"clause": "2.1", "quote": "Each party"},
+   "action": {
+    "clause": "2.1",
+    "quote": "carry out the tasks allotted to it in the Schedule with reasonable skill and care"
+   }
+  },
+  {
+   "id": "n-2.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.2",
+    "quote": "The Lead Party undertakes to deliver to the other parties a written report on its Work Package within 15 Working Days after that Work Package is completed."
+   },
+   "bearer": {"clause": "2.2", "quote": "Lead Party"},
+   "action": {"clause": "2.2", "quote": "deliver to the other parties a written report on its Work Package"},
+   "counterparties": [{"clause": "2.2", "quote": "the other parties"}],
+   "timing": [{"clause": "2.2", "quote": "within 15 Working Days after that Work Package is completed"}]
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2.3",
+    "quote": "Should the Lead Party fail to deliver a report within that time, the other parties may appoint a new lead for the next Work Package."
+   },
+   "bearer": {"clause": "2.3", "quote": "the other parties"},
+   "action": {"clause": "2.3", "quote": "appoint a new lead for the next Work Package"},
+   "conditions": [{"clause": "2.3", "quote": "Should the Lead Party fail to deliver a report within that time"}]
+  },
+  {
+   "id": "n-2.4-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "2.4",
+    "quote": "No party gives any promise that the Project will succeed or is obliged to achieve a particular result."
+   },
+   "bearer": {"clause": "2.4", "quote": "No party"},
+   "action": {
+    "clause": "2.4",
+    "quote": "gives any promise that the Project will succeed or is obliged to achieve a particular result"
+   }
+  },
+  {
+   "id": "n-2.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.5",
+    "quote": "Kelsale is to obtain every discharge consent needed for a field trial before that trial begins."
+   },
+   "bearer": {"clause": "2.5", "quote": "Kelsale"},
+   "action": {"clause": "2.5", "quote": "obtain every discharge consent needed for a field trial"},
+   "timing": [{"clause": "2.5", "quote": "before that trial begins"}]
+  },
+  {
+   "id": "n-3.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1",
+    "quote": "Each party shall appoint one member of the Steering Committee within ten Working Days of the date of this agreement"
+   },
+   "bearer": {"clause": "3.1", "quote": "Each party"},
+   "action": {"clause": "3.1", "quote": "appoint one member of the Steering Committee"},
+   "timing": [{"clause": "3.1", "quote": "within ten Working Days of the date of this agreement"}]
+  },
+  {
+   "id": "n-3.1-2",
+   "kind": "permission",
+   "at": {
+    "clause": "3.1",
+    "quote": "in default of which the University may appoint a member on its behalf"
+   },
+   "bearer": {"clause": "3.1", "quote": "University"},
+   "action": {"clause": "3.1", "quote": "appoint a member on its behalf"},
+   "conditions": [{"clause": "3.1", "quote": "in default of which"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "The University shall call a meeting of the Steering Committee at least once in every quarter"
+   },
+   "bearer": {"clause": "3.2", "quote": "University"},
+   "action": {"clause": "3.2", "quote": "call a meeting of the Steering Committee"},
+   "timing": [{"clause": "3.2", "quote": "at least once in every quarter"}]
+  },
+  {
+   "id": "n-3.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.2",
+    "quote": "shall circulate minutes within five Working Days after each meeting"
+   },
+   "bearer": {"clause": "3.2", "quote": "University"},
+   "action": {"clause": "3.2", "quote": "circulate minutes"},
+   "timing": [{"clause": "3.2", "quote": "within five Working Days after each meeting"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "Kelsale shall pay the University £240,000 by twelve equal quarterly instalments, each of them within 30 days of the University's invoice."
+   },
+   "bearer": {"clause": "4.1", "quote": "Kelsale"},
+   "action": {"clause": "4.1", "quote": "pay the University £240,000 by twelve equal quarterly instalments"},
+   "counterparties": [{"clause": "4.1", "quote": "University", "in": "University £"}],
+   "timing": [{"clause": "4.1", "quote": "within 30 days of the University's invoice"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {"clause": "4.2", "quote": "The University shall spend that money on the Project alone"},
+   "bearer": {"clause": "4.2", "quote": "University"},
+   "action": {"clause": "4.2", "quote": "spend that money on the Project alone"}
+  },
+  {
+   "id": "n-4.2-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "shall keep accounts of its spending for six years after the Funding Period"
+   },
+   "bearer": {"clause": "4.2", "quote": "University"},
+   "action": {"clause": "4.2", "quote": "keep accounts of its spending"},
+   "timing": [{"clause": "4.2", "quote": "for six years after the Funding Period"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.3",
+    "quote": "Thornaby and Kelsale shall each meet their own costs of the Project."
+   },
+   "bearer": {"clause": "4.3", "quote": "Thornaby and Kelsale"},
+   "action": {"clause": "4.3", "quote": "each meet their own costs of the Project"}
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.4",
+    "quote": "If an instalment is late, the University may suspend its part in the Project on giving Kelsale seven days' notice"
+   },
+   "bearer": {"clause": "4.4", "quote": "University"},
+   "action": {"clause": "4.4", "quote": "suspend its part in the Project"},
+   "counterparties": [{"clause": "4.4", "quote": "Kelsale"}],
+   "conditions": [{"clause": "4.4", "quote": "If an instalment is late"}],
+   "timing": [{"clause": "4.4", "quote": "seven days' notice"}]
+  },
+  {
+   "id": "n-4.4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.4",
+    "quote": "the time for its tasks is extended by the length of the suspension"
+   },
+   "action": {
+    "clause": "4.4",
+    "quote": "the time for its tasks is extended by the length of the suspension"
+   }
+  },
+  {
+   "id": "n-4.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.5",
+    "quote": "If Kelsale misses two instalments in succession, the University may end this agreement by one month's notice to the other parties."
+   },
+   "bearer": {"clause": "4.5", "quote": "University"},
+   "action": {"clause": "4.5", "quote": "end this agreement"},
+   "conditions": [{"clause": "4.5", "quote": "If Kelsale misses two instalments in succession"}],
+   "timing": [{"clause": "4.5", "quote": "one month's notice"}]
+  },
+  {
+   "id": "n-4.6-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.6",
+    "quote": "The University shall repay to Kelsale any money left unspent within 60 days after the Funding Period."
+   },
+   "bearer": {"clause": "4.6", "quote": "University"},
+   "action": {"clause": "4.6", "quote": "repay to Kelsale any money left unspent"},
+   "counterparties": [{"clause": "4.6", "quote": "Kelsale"}],
+   "timing": [{"clause": "4.6", "quote": "within 60 days after the Funding Period"}]
+  },
+  {
+   "id": "n-5.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.1",
+    "quote": "Thornaby is to deliver a membrane test rig to the University's laboratory by 1 June 2026."
+   },
+   "bearer": {"clause": "5.1", "quote": "Thornaby"},
+   "action": {"clause": "5.1", "quote": "deliver a membrane test rig to the University's laboratory"},
+   "timing": [{"clause": "5.1", "quote": "by 1 June 2026"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "5.2",
+    "quote": "The University shall not allow anyone other than its own staff to operate the rig."
+   },
+   "bearer": {"clause": "5.2", "quote": "University"},
+   "action": {"clause": "5.2", "quote": "allow anyone other than its own staff to operate the rig"}
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "The University is to return the rig to Thornaby in working order within 28 days after the Funding Period"
+   },
+   "bearer": {"clause": "5.3", "quote": "University"},
+   "action": {"clause": "5.3", "quote": "return the rig to Thornaby in working order"},
+   "counterparties": [{"clause": "5.3", "quote": "Thornaby", "in": "Thornaby in"}],
+   "timing": [{"clause": "5.3", "quote": "within 28 days after the Funding Period"}]
+  },
+  {
+   "id": "n-5.3-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "failing which it shall pay Thornaby £450 for each week until the rig is returned"
+   },
+   "bearer": {"clause": "5.3", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5.3", "quote": "pay Thornaby £450 for each week until the rig is returned"},
+   "counterparties": [{"clause": "5.3", "quote": "Thornaby", "in": "Thornaby £"}],
+   "conditions": [{"clause": "5.3", "quote": "failing which"}]
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.2",
+    "quote": "Each party may use the Background IP of the others for the Project, but for no other purpose."
+   },
+   "bearer": {"clause": "6.2", "quote": "Each party"},
+   "action": {
+    "clause": "6.2",
+    "quote": "use the Background IP of the others for the Project, but for no other purpose"
+   }
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "A party that creates any Arising IP shall describe it in writing to the other parties within 20 Working Days of its creation."
+   },
+   "bearer": {"clause": "6.3", "quote": "A party"},
+   "action": {"clause": "6.3", "quote": "describe it in writing to the other parties"},
+   "counterparties": [{"clause": "6.3", "quote": "the other parties"}],
+   "conditions": [{"clause": "6.3", "quote": "that creates any Arising IP"}],
+   "timing": [{"clause": "6.3", "quote": "within 20 Working Days of its creation"}]
+  },
+  {
+   "id": "n-6.4-1",
+   "kind": "right",
+   "at": {
+    "clause": "6.4",
+    "quote": "Kelsale has the right to a licence of the Arising IP for use in the treatment of drinking water, provided that it asks for one within six months after the Funding Period."
+   },
+   "bearer": {"clause": "6.4", "quote": "Kelsale"},
+   "action": {
+    "clause": "6.4",
+    "quote": "a licence of the Arising IP for use in the treatment of drinking water"
+   },
+   "conditions": [
+    {
+     "clause": "6.4",
+     "quote": "provided that it asks for one within six months after the Funding Period"
+    }
+   ],
+   "timing": [{"clause": "6.4", "quote": "within six months after the Funding Period"}]
+  },
+  {
+   "id": "n-6.5-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.5",
+    "quote": "If Kelsale does not ask for a licence in that time, the owner of the Arising IP is free to license it to anyone."
+   },
+   "bearer": {"clause": "6.5", "quote": "the owner of the Arising IP"},
+   "action": {"clause": "6.5", "quote": "license it to anyone"},
+   "conditions": [{"clause": "6.5", "quote": "If Kelsale does not ask for a licence in that time"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.1",
+    "quote": "Each party shall keep secret the Background IP and the business information of the others"
+   },
+   "bearer": {"clause": "7.1", "quote": "Each party"},
+   "action": {
+    "clause": "7.1",
+    "quote": "keep secret the Background IP and the business information of the others"
+   }
+  },
+  {
+   "id": "n-7.1-2",
+   "kind": "prohibition",
+   "at": {"clause": "7.1", "quote": "shall not disclose it to any person outside the Project"},
+   "bearer": {"clause": "7.1", "quote": "Each party"},
+   "action": {"clause": "7.1", "quote": "disclose it to any person outside the Project"}
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "7.2",
+    "quote": "The University may publish the results of the Project, on condition that it sends the other parties a draft at least 45 days before publication."
+   },
+   "bearer": {"clause": "7.2", "quote": "University"},
+   "action": {"clause": "7.2", "quote": "publish the results of the Project"},
+   "counterparties": [{"clause": "7.2", "quote": "the other parties"}],
+   "conditions": [
+    {
+     "clause": "7.2",
+     "quote": "on condition that it sends the other parties a draft at least 45 days before publication"
+    }
+   ],
+   "timing": [{"clause": "7.2", "quote": "at least 45 days before publication"}]
+  },
+  {
+   "id": "n-7.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.3",
+    "quote": "If another party objects to a draft on commercial grounds, the University shall hold back publication for 90 days."
+   },
+   "bearer": {"clause": "7.3", "quote": "University"},
+   "action": {"clause": "7.3", "quote": "hold back publication"},
+   "conditions": [{"clause": "7.3", "quote": "If another party objects to a draft on commercial grounds"}],
+   "timing": [{"clause": "7.3", "quote": "for 90 days"}]
+  },
+  {
+   "id": "n-7.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.5",
+    "quote": "A party in breach of this clause 7 shall make good the loss which the others suffer as a result."
+   },
+   "bearer": {"clause": "7.5", "quote": "A party"},
+   "action": {"clause": "7.5", "quote": "make good the loss which the others suffer as a result"},
+   "counterparties": [{"clause": "7.5", "quote": "the others"}],
+   "conditions": [{"clause": "7.5", "quote": "in breach of this clause 7"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8.1",
+    "quote": "no party's total liability to the others under this agreement shall exceed £500,000"
+   },
+   "bearer": {"clause": "8.1", "quote": "no party"},
+   "action": {"clause": "8.1", "quote": "exceed £500,000"}
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "exemption",
+   "at": {"clause": "8.2", "quote": "no party shall be liable for loss of profit"},
+   "bearer": {"clause": "8.2", "quote": "no party"},
+   "action": {"clause": "8.2", "quote": "liable for loss of profit"}
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.1",
+    "quote": "Any party may withdraw from the Project by giving the others six months' notice in writing."
+   },
+   "bearer": {"clause": "9.1", "quote": "Any party"},
+   "action": {
+    "clause": "9.1",
+    "quote": "withdraw from the Project by giving the others six months' notice in writing"
+   },
+   "timing": [{"clause": "9.1", "quote": "six months' notice in writing"}]
+  },
+  {
+   "id": "n-9.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9.2",
+    "quote": "Where a party commits a substantial breach of this agreement and does not remedy it within 40 Working Days of a notice from the others, those others, acting together, may exclude it from the Project."
+   },
+   "bearer": {"clause": "9.2", "quote": "those others"},
+   "action": {"clause": "9.2", "quote": "exclude it from the Project"},
+   "conditions": [
+    {
+     "clause": "9.2",
+     "quote": "Where a party commits a substantial breach of this agreement and does not remedy it within 40 Working Days of a notice from the others"
+    }
+   ]
+  },
+  {
+   "id": "n-9.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "9.3",
+    "quote": "A party that withdraws or is excluded shall hand over its results to the remaining parties within 30 days."
+   },
+   "bearer": {"clause": "9.3", "quote": "A party"},
+   "action": {"clause": "9.3", "quote": "hand over its results to the remaining parties"},
+   "counterparties": [{"clause": "9.3", "quote": "the remaining parties"}],
+   "conditions": [{"clause": "9.3", "quote": "that withdraws or is excluded"}],
+   "timing": [{"clause": "9.3", "quote": "within 30 days"}]
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.1",
+    "quote": "Any sum not paid on its due date bears interest at 3% a year above the base rate of the Bank of England."
+   },
+   "action": {
+    "clause": "10.1",
+    "quote": "bears interest at 3% a year above the base rate of the Bank of England"
+   },
+   "conditions": [{"clause": "10.1", "quote": "Any sum not paid on its due date"}]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.2",
+    "quote": "The parties shall refer every dispute to their chief executives before any of them starts court proceedings."
+   },
+   "bearer": {"clause": "10.2", "quote": "The parties"},
+   "action": {"clause": "10.2", "quote": "refer every dispute to their chief executives"},
+   "timing": [{"clause": "10.2", "quote": "before any of them starts court proceedings"}]
+  },
+  {
+   "id": "n-10.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "10.3",
+    "quote": "No party shall assign any of its rights or duties under this agreement without the written consent of the others."
+   },
+   "bearer": {"clause": "10.3", "quote": "No party"},
+   "action": {"clause": "10.3", "quote": "assign any of its rights or duties under this agreement"},
+   "exceptions": [{"clause": "10.3", "quote": "without the written consent of the others"}]
+  },
+  {
+   "id": "n-10.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.4",
+    "quote": "A notice under this agreement shall be signed by the party giving it."
+   },
+   "action": {"clause": "10.4", "quote": "signed by the party giving it"}
+  },
+  {
+   "id": "n-Schedule.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "Schedule.1",
+    "quote": "The University will test at least fifty materials for their capacity to remove industrial chemicals."
+   },
+   "bearer": {"clause": "Schedule.1", "quote": "University", "in": "University will"},
+   "action": {
+    "clause": "Schedule.1",
+    "quote": "test at least fifty materials for their capacity to remove industrial chemicals"
+   }
+  },
+  {
+   "id": "n-Schedule.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "Schedule.2",
+    "quote": "Thornaby will make sample membranes from the three best materials."
+   },
+   "bearer": {"clause": "Schedule.2", "quote": "Thornaby", "in": "Thornaby will"},
+   "action": {"clause": "Schedule.2", "quote": "make sample membranes from the three best materials"}
+  },
+  {
+   "id": "n-Schedule.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "Schedule.3",
+    "quote": "Kelsale will run the sample membranes for not less than four months at one of its treatment works"
+   },
+   "bearer": {"clause": "Schedule.3", "quote": "Kelsale", "in": "Kelsale will"},
+   "action": {
+    "clause": "Schedule.3",
+    "quote": "run the sample membranes for not less than four months at one of its treatment works"
+   },
+   "timing": [{"clause": "Schedule.3", "quote": "for not less than four months"}]
+  },
+  {
+   "id": "n-Schedule.3-2",
+   "kind": "obligation",
+   "at": {"clause": "Schedule.3", "quote": "the University will analyse the treated water"},
+   "bearer": {"clause": "Schedule.3", "quote": "University"},
+   "action": {"clause": "Schedule.3", "quote": "analyse the treated water"}
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1-1",
+   "relation": "during",
+   "value": 36.0,
+   "unit": "month",
+   "at": {"clause": "1", "quote": "the 36 months beginning on the date of this agreement"},
+   "trigger": {"clause": "1", "quote": "the date of this agreement"}
+  },
+  {
+   "id": "d-2.2-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "2.2", "quote": "within 15 Working Days after that Work Package is completed"},
+   "trigger": {"clause": "2.2", "quote": "that Work Package is completed"}
+  },
+  {
+   "id": "d-2.5-1",
+   "relation": "before",
+   "at": {"clause": "2.5", "quote": "before that trial begins"},
+   "trigger": {"clause": "2.5", "quote": "that trial begins"}
+  },
+  {
+   "id": "d-3.1-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "business_day",
+   "at": {"clause": "3.1", "quote": "within ten Working Days of the date of this agreement"},
+   "trigger": {"clause": "3.1", "quote": "the date of this agreement"}
+  },
+  {
+   "id": "d-3.2-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "3.2", "quote": "within five Working Days after each meeting"},
+   "trigger": {"clause": "3.2", "quote": "each meeting"}
+  },
+  {
+   "id": "d-4.1-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "4.1", "quote": "within 30 days of the University's invoice"},
+   "trigger": {"clause": "4.1", "quote": "the University's invoice"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "during",
+   "value": 6.0,
+   "unit": "year",
+   "at": {"clause": "4.2", "quote": "for six years after the Funding Period"},
+   "trigger": {"clause": "4.2", "quote": "the Funding Period"}
+  },
+  {
+   "id": "d-4.4-1",
+   "relation": "at_least_before",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "4.4", "quote": "seven days' notice"}
+  },
+  {
+   "id": "d-4.5-1",
+   "relation": "at_least_before",
+   "value": 1.0,
+   "unit": "month",
+   "at": {"clause": "4.5", "quote": "one month's notice"}
+  },
+  {
+   "id": "d-4.6-1",
+   "relation": "within",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "4.6", "quote": "within 60 days after the Funding Period"},
+   "trigger": {"clause": "4.6", "quote": "the Funding Period"}
+  },
+  {
+   "id": "d-5.1-1",
+   "relation": "by",
+   "date": "2026-06-01",
+   "at": {"clause": "5.1", "quote": "by 1 June 2026"}
+  },
+  {
+   "id": "d-5.3-1",
+   "relation": "within",
+   "value": 28.0,
+   "unit": "day",
+   "at": {"clause": "5.3", "quote": "within 28 days after the Funding Period"},
+   "trigger": {"clause": "5.3", "quote": "the Funding Period"}
+  },
+  {
+   "id": "d-6.3-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "business_day",
+   "at": {"clause": "6.3", "quote": "within 20 Working Days of its creation"},
+   "trigger": {"clause": "6.3", "quote": "its creation"}
+  },
+  {
+   "id": "d-6.4-1",
+   "relation": "within",
+   "value": 6.0,
+   "unit": "month",
+   "at": {"clause": "6.4", "quote": "within six months after the Funding Period"},
+   "trigger": {"clause": "6.4", "quote": "the Funding Period"}
+  },
+  {
+   "id": "d-7.2-1",
+   "relation": "at_least_before",
+   "value": 45.0,
+   "unit": "day",
+   "at": {"clause": "7.2", "quote": "at least 45 days before publication"},
+   "trigger": {"clause": "7.2", "quote": "publication"}
+  },
+  {
+   "id": "d-7.3-1",
+   "relation": "during",
+   "value": 90.0,
+   "unit": "day",
+   "at": {"clause": "7.3", "quote": "for 90 days"}
+  },
+  {
+   "id": "d-9.1-1",
+   "relation": "at_least_before",
+   "value": 6.0,
+   "unit": "month",
+   "at": {"clause": "9.1", "quote": "six months' notice in writing"}
+  },
+  {
+   "id": "d-9.2-1",
+   "relation": "within",
+   "value": 40.0,
+   "unit": "business_day",
+   "at": {"clause": "9.2", "quote": "within 40 Working Days of a notice from the others"},
+   "trigger": {"clause": "9.2", "quote": "a notice from the others"}
+  },
+  {
+   "id": "d-9.3-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "9.3", "quote": "within 30 days"}
+  },
+  {
+   "id": "d-10.2-1",
+   "relation": "before",
+   "at": {"clause": "10.2", "quote": "before any of them starts court proceedings"},
+   "trigger": {"clause": "10.2", "quote": "any of them starts court proceedings"}
+  },
+  {
+   "id": "d-Schedule.3-1",
+   "relation": "during",
+   "value": 4.0,
+   "unit": "month",
+   "at": {"clause": "Schedule.3", "quote": "for not less than four months"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-4.1-1",
+   "kind": "fixed",
+   "value": "240000",
+   "currency": "GBP",
+   "at": {"clause": "4.1", "quote": "£240,000"}
+  },
+  {
+   "id": "a-5.3-1",
+   "kind": "rate",
+   "value": "450",
+   "currency": "GBP",
+   "per": "week",
+   "at": {"clause": "5.3", "quote": "£450 for each week"}
+  },
+  {
+   "id": "a-8.1-1",
+   "kind": "cap",
+   "value": "500000",
+   "currency": "GBP",
+   "at": {"clause": "8.1", "quote": "£500,000"}
+  },
+  {
+   "id": "a-10.1-1",
+   "kind": "rate",
+   "value": "3",
+   "per": "year",
+   "at": {"clause": "10.1", "quote": "3% a year above the base rate of the Bank of England"}
+  }
+ ]
+}
