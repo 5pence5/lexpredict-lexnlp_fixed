@@ -244,7 +244,8 @@ def test_company_printed_under_the_signature():
     ids=["letter", "note", "award", "memo", "plan"],
 )
 def test_documents_that_never_say_between(text, expected):
-    found = {p.name: [a.text for a in p.aliases if a.stated] for p in extract_parties(text).parties}
+    parties = extract_parties(text).parties
+    found = {p.name: [a.text for a in p.aliases if a.stated] for p in parties}
     assert found == expected
 
 
@@ -654,3 +655,24 @@ def test_one_company_on_each_line():
         "Cedar Pipe, L.P.",
         "Tern Bank, N.A.",
     ]
+
+
+def test_label_belongs_to_the_name_before_it():
+    text = (
+        "AGREEMENT\n\nBETWEEN THE ALDER DEPARTMENT OF ROADS,\n\nTHE BIRCH AID SOCIETY, INC. "
+        "AND\n\nTERN HOLDINGS, INC.\n\n1. Under the Access Act of 1990 (“AA”), the Alder "
+        "Department of Roads (“AlDOT”), the Birch Aid Society, Inc. (“BAS”) and Tern "
+        "Holdings, Inc. (“Tern”) enter into this Agreement."
+    )
+    parties = extract_parties(text).parties
+    found = {p.name: [a.text for a in p.aliases if a.stated] for p in parties}
+    assert sorted(found.values()) == [["AlDOT"], ["BAS"], ["Tern"]]
+
+
+def test_two_blanks_with_alternatives_are_two_parties():
+    text = (
+        "Parties:\n\n[NAME OF INDIVIDUAL] of [address]\n\nOR\n\n[NAME OF COMPANY], a company\n\n"
+        "(the Recipient)\n\nand\n\n[NAME OF INDIVIDUAL] of [address]\n\nOR\n\n[NAME OF COMPANY], "
+        "a company\n\n(the Discloser)\n\n1. The Discloser will share data with the Recipient."
+    )
+    assert [p.role for p in extract_parties(text).parties] == ["Recipient", "Discloser"]

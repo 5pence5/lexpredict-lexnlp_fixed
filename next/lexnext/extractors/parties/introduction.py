@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left
 from dataclasses import dataclass, field
+from itertools import pairwise
 
 from .legal_forms import ENTITY_TYPE_RE, FORM_RE, GOVERNMENT_RE, strip_form
 from .names import BLANK_RE, PERSON_RE, has_form, looks_organisational, read_name
@@ -30,7 +31,7 @@ _LABEL = re.compile(
 )
 _NOT_LABEL = re.compile(
     r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|licen[cs]e|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
-    r"signing\s+date|.*\bdate|term|products?|services?|(?:common\s+|preferred\s+)?(?:stock|shares?|units?)|warrants?(?:\s+shares?)?|plans?|committee|performance\s+units?|grant\s+\w+|notes?|officers?|program|project|territory|purchase\s+price|name(?:\s+of\s+.*)?|website|site|.*\bact)$"
+    r"signing\s+date|.*\bdate|section\s+\d+|term|products?|services?|(?:common\s+|preferred\s+)?(?:stock|shares?|units?)|warrants?(?:\s+shares?)?|plans?|committee|performance\s+units?|grant\s+\w+|notes?|officers?|program|project|territory|purchase\s+price|name(?:\s+of\s+.*)?|website|site|.*\bact)$"
 )
 _COLLECTIVE = re.compile(r"(?i)^(?:the\s+)?(?:contracting\s+)?part(?:y|ies)$")
 _BARE_ALIAS = re.compile(
@@ -749,6 +750,30 @@ _NAMED_ELSEWHERE = re.compile(
 _NAMELESS = re.compile(r"(?i)\b(?:and|between|by)(?:\s+you)?[\s,_.…]*(?=\()")
 
 
+_LAW = re.compile(
+    r"(?:\bAct(?:\s+of\s+\d{4})?|\b(?:U\.?S\.?C|C\.?F\.?R)\.?[^()]{0,40})[\s,]*\(\s*(?:the\s+)?[\"“]?$"
+)
+
+
+def settle_labels(text: str, drafts: list[Draft]) -> None:
+    """Take away labels of laws, and leave a label to the party whose name it follows."""
+    names = [
+        (d, re.sub(r"(?i)^the\s+", "", clean(d.name)).lower().rstrip(".")) for d in drafts if d.name
+    ]
+    for draft in drafts:
+        for alias in list(draft.aliases):
+            before = clean(text[max(0, alias.start - 200) : alias.start])
+            opened = re.search(r"[\s,.]*\(\s*(?:the\s+)?[\"“]?$", before)
+            if opened is None:
+                continue
+            head = before[: opened.start()].lower()
+            owner = next((d for d, name in names if name and head.endswith(name)), None)
+            if (owner is not None and owner is not draft) or _LAW.search(before):
+                draft.aliases.remove(alias)
+                if owner and all(a.text != alias.text for a in owner.aliases):
+                    owner.aliases.append(alias)
+
+
 def _nameless(
     text: str, start: int, end: int, picks: list[tuple[int, int, float]]
 ) -> list[tuple[int, int, float]]:
@@ -824,6 +849,15 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
             drafts.append(
                 Draft(None, label.start, label.end, kind="other", aliases=[label], score=3.0)
             )
+    for draft in [d for d in drafts if d.name is None]:
+        # "[NAME] ... (the Recipient) and [NAME] ... (the Discloser)" are two parties.
+        roles = [a for a in draft.aliases if a.is_role]
+        for one, two in pairwise(roles):
+            if re.match(r"[\"”]?\s{0,3}\)\s*,?\s*(?i:and)\b", text[one.end : two.start]):
+                draft.aliases.remove(two)
+                drafts.append(
+                    Draft(None, two.start, two.end, kind="other", aliases=[two], score=draft.score)
+                )
     for draft in drafts:
         if draft.start == draft.end and draft.aliases:  # no name, so the label marks the place
             draft.start, draft.end = draft.aliases[0].start, draft.aliases[0].end

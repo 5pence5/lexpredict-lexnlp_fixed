@@ -15,6 +15,7 @@ from .introduction import (
     add_shared_labels,
     clean,
     read_introduction,
+    settle_labels,
     unnamed_label,
 )
 from .legal_forms import name_key, same_name, strip_form
@@ -190,6 +191,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
         return PartyResult(())
     drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
     _add_unnamed(text, drafts)
+    settle_labels(text, drafts)
     add_defined_names(text, drafts)
     add_common_names(text, drafts)
     ids = [f"party-{i + 1}" for i in range(len(drafts))]

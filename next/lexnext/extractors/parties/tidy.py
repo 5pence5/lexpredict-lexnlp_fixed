@@ -41,6 +41,7 @@ _JUNK = re.compile(
     r"will\s+be\s|to\s+be\s|shall\s|code\s+of\s|the\s+termination|general\s+release|fixture\s+filing|"
     r"deed\s+of\s+trust|table\s+of\s+contents|signature\s+page)"
     r"|(?:rights|shares|units|options|awards?)\s+(?:not|non)\b"
+    r"|under\s+the\b"
     r"|articles\s+of\s+association|.*\.—"
     r"|.*['\u2019]s\s+(?:social|series|common|preferred|board|obligations|successors)\b"
     r"|(?:[\w\-]+\s+){0,4}(?:agreement|amendment|indenture|supplement|certificate|address|proxy)$"

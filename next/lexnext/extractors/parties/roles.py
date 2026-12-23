@@ -127,6 +127,9 @@ for _word in [
     "registered provider",
     "bidder",
     "relator",
+    "discloser",
+    "disclosing party",
+    "receiving party",
     "tenderer",
     "permit holder",
 ]:
