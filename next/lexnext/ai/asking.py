@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
+from functools import partial
+from itertools import zip_longest
 from typing import Any, Final, Literal
 
 from lexnext.ai import prompts
@@ -43,11 +46,13 @@ _MESSAGES: Final[Mapping[str, str]] = {
     "too_short": "a quote was too short to prove anything",
     "no_quote": "something was said without a quote",
     "value_not_in_quote": "a value was not stated in its quote",
+    "part_of_a_name": "a value was only part of a longer name",
     "bad_value": "a value did not have the form asked for",
     "figure_not_in_quote": "a statement had a figure that is not in its quotes",
     "bad_reply": "the model's reply could not be read",
     "cut_off": "the model's reply was cut off",
     "not_supported": "the quotes do not say what the answer said",
+    "withheld_in_part": "something more was said that failed the checks, so this may be incomplete",
     "retracted": "a first answer failed the checks, and the model then found nothing",
     "said_absent": "the model said the document is silent, which no quote can prove",
     "part_not_read": "part of the document could not be read by the model",
@@ -69,8 +74,10 @@ class _Outcome[T]:
     window: Window
     good: tuple[Verified[T], ...] = ()
     problems: tuple[Problem, ...] = ()
+    """What was said and refused."""
     notes: tuple[str, ...] = ()
     failure: str | None = None
+    """Why there is no usable reply. The window then counts as not read."""
 
 
 type _Read = Callable[[str], Any]
@@ -132,7 +139,7 @@ class Asker:
         if correct < 0 or fields_at_once < 1 or workers < 1:
             raise ValueError("correct must be 0 or more, fields_at_once and workers 1 or more")
         self.model: Final = model
-        self.judge: Final = judge or model
+        self.judge: Final = model if judge is None else judge
         self.mask: Final = mask if isinstance(mask, Mask) else Mask(mask)
         self.read: Final = read
         self.second_look: Final = second_look
@@ -155,14 +162,12 @@ class Asker:
 
     def ask_many(self, document: str | Document, questions: Iterable[str]) -> tuple[Answer, ...]:
         """Answer several questions about one document."""
-        asked = tuple(questions)
-        for question in asked:
-            if not isinstance(question, str) or not question.strip():
-                raise ValueError("a question must be text and not blank")
+        asked = _questions(questions)
         document = _document(document)
         sessions = [self._open(document, question) for question in asked]
-        self._check_plan(sessions)
-        return self._each(self._answer, list(zip(sessions, asked, strict=True)))
+        self._check_plan(sessions, [prompts.answer_task(self.mask.hide(q)) for q in asked])
+        outcomes = self._read_all(sessions, asked, self._read_question)
+        return self._each(self._conclude, list(zip(sessions, asked, outcomes, strict=True)))
 
     def fill(self, document: str | Document, fields: Iterable[Field]) -> Filled:
         """Find the value of each field."""
@@ -170,8 +175,13 @@ class Asker:
         document = _document(document)
         groups = self._groups(wanted)
         sessions = [self._open(document, _query(group)) for group in groups]
-        self._check_plan(sessions)
-        parts = self._each(self._fill_group, list(zip(sessions, groups, strict=True)))
+        self._check_plan(
+            sessions,
+            [prompts.fields_task(group, self.mask.hide) for group in groups],
+            [prompts.fields_schema(group) for group in groups],
+        )
+        outcomes = self._read_all(sessions, groups, self._read_group)
+        parts = self._each(self._settle_group, list(zip(sessions, groups, outcomes, strict=True)))
         return Filled(
             results=tuple(result for part in parts for result in part),
             calls=tuple(call for session in sessions for call in session.calls),
@@ -189,7 +199,7 @@ class Asker:
         """
         document = _document(document)
         requests = []
-        for question in questions:
+        for question in _questions(questions):
             session = self._open(document, question)
             task = prompts.answer_task(self.mask.hide(question))
             requests += [
@@ -202,7 +212,7 @@ class Asker:
             schema = prompts.fields_schema(group)
             requests += [self._request(session, w, task, schema) for w in session.windows]
         for request in requests:
-            self.mask.check(request.system, request.document, request.task, repr(request.schema))
+            self._check_names(request)
         return tuple(requests)
 
     # Set-up
@@ -211,18 +221,47 @@ class Asker:
         size = self.fields_at_once
         return [fields[i : i + size] for i in range(0, len(fields), size)]
 
-    def _each[A, B, R](
-        self, work: Callable[[A, B], R], items: Sequence[tuple[A, B]]
-    ) -> tuple[R, ...]:
+    def _each[*T, R](self, work: Callable[[*T], R], items: Sequence[tuple[*T]]) -> tuple[R, ...]:
         if self.workers == 1 or len(items) < 2:
-            return tuple(work(a, b) for a, b in items)
+            return tuple(work(*item) for item in items)
         with ThreadPoolExecutor(self.workers) as pool:
-            futures = [pool.submit(work, a, b) for a, b in items]
+            futures = [pool.submit(work, *item) for item in items]
             try:
                 return tuple(future.result() for future in futures)
             except BaseException:
                 pool.shutdown(wait=False, cancel_futures=True)
                 raise
+
+    def _read_all[Q, R](
+        self,
+        sessions: Sequence[_Session],
+        wanted: Sequence[Q],
+        read: Callable[[_Session, Q, Window], R],
+    ) -> list[list[R]]:
+        """Read every window for every question, and only then go on to other requests.
+
+        Requests about the same text follow each other, so that a server which keeps
+        the last text it read has to read a long document only once.
+        """
+        results: list[list[R]] = [[] for _ in sessions]
+
+        def step(index: int, window: Window) -> tuple[int, R, list[Call]]:
+            # Its own list of calls keeps the record in order when threads are used.
+            own = replace(sessions[index], calls=[])
+            return index, read(own, wanted[index], window), own.calls
+
+        for number in range(max((len(s.windows) for s in sessions), default=0)):
+            steps = [
+                (i, s.windows[number]) for i, s in enumerate(sessions) if number < len(s.windows)
+            ]
+            # The first goes alone. The others can then use what the server has kept.
+            for index, result, calls in (
+                *self._each(step, steps[:1]),
+                *self._each(step, steps[1:]),
+            ):
+                results[index].append(result)
+                sessions[index].calls.extend(calls)
+        return results
 
     def _open(self, document: Document, query: str) -> _Session:
         view = self.mask.view(document)
@@ -232,7 +271,9 @@ class Asker:
         if self.read == "relevant":
             shown = most_relevant(text, passages, self.mask.hide(query), self._budget)
         windows = make_windows(text, shown, self._budget)
-        seal = document.sha256[:12]
+        # Taken from the text with names hidden. A hash of the original would let the
+        # other side test guesses of the names.
+        seal = hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:12]
         while seal in text:
             seal += "x"
         return _Session(
@@ -244,7 +285,18 @@ class Asker:
             seal=seal,
         )
 
-    def _check_plan(self, sessions: Sequence[_Session]) -> None:
+    def _check_plan(
+        self,
+        sessions: Sequence[_Session],
+        tasks: Iterable[str],
+        schemas: Iterable[Mapping[str, Any]] = (),
+    ) -> None:
+        """Raise now what would otherwise be raised after some text was already sent."""
+        models = [self.model] if self.second_look == "never" else [self.model, self.judge]
+        for model in models:
+            check_allowed(model.destination, model.allow_send_to)
+        self.mask.check(*(session.checker.view.text for session in sessions[:1]))
+        self.mask.check(*tasks, *_texts(list(schemas)))
         planned = sum(len(session.windows) for session in sessions)
         if self.max_requests is not None and planned > self.max_requests:
             raise ValueError(
@@ -252,6 +304,16 @@ class Asker:
             )
 
     # Talking to the model
+
+    def _check_names(self, request: Request) -> None:
+        self.mask.check(request.system, request.document, request.task, *_texts(request.schema))
+
+    def _note(self, outcome: _Outcome[Any]) -> str:
+        """Return what to tell the model about a reply that failed."""
+        problems = outcome.problems or (Problem(outcome.failure or "bad_reply"),)
+        told = dict.fromkeys(problem.tell() for problem in problems[:8])
+        # The model may have written a name that was hidden from it.
+        return self.mask.hide(prompts.correction(list(told)))
 
     def _request(
         self, session: _Session, window: Window, task: str, schema: Mapping[str, Any]
@@ -269,12 +331,14 @@ class Asker:
         """Send a request. This is the only place where text goes to a model."""
         destination = model.destination
         check_allowed(destination, model.allow_send_to)
-        self.mask.check(request.system, request.document, request.task, repr(request.schema))
+        self._check_names(request)
         started = time.monotonic()
         error: str | None = None
         reply: Reply | None = None
         try:
             reply = model.generate(request)
+            # Ollama may find out only now that the model runs elsewhere.
+            destination = model.destination
         except ModelError as problem:
             error = problem.code
             raise
@@ -306,7 +370,8 @@ class Asker:
     ) -> list[_Outcome[T]]:
         """Read one window. Splits it when it turns out too long for the model."""
         note = ""
-        first: _Outcome[T] | None = None
+        # A failed second try must not hide what was wrong with the first.
+        refused: _Outcome[T] | None = None
         outcome = _Outcome[T](window)
         for attempt in range(self.correct + 1):
             request = self._request(session, window, task + note, schema)
@@ -315,7 +380,7 @@ class Asker:
             except ContextOverflowError as error:
                 halves = window.halves()
                 if halves is None:
-                    return [_Outcome(window, failure=error.code)]
+                    return [refused or _Outcome(window, failure=error.code)]
                 return [
                     part
                     for half in halves
@@ -324,56 +389,73 @@ class Asker:
             except ModelError as error:
                 if error.fatal:
                     raise
-                # A failed second try must not hide what was wrong with the first.
-                return [first or _Outcome(window, failure=error.code)]
+                return [refused or _Outcome(window, failure=error.code)]
             if reply.finish == "refusal":
-                return [first or _Outcome(window, failure="refused")]
+                return [refused or _Outcome(window, failure="refused")]
             if reply.finish == "length":
-                outcome = _Outcome(window, problems=(Problem("cut_off"),))
+                outcome = _Outcome(window, failure="cut_off")
             else:
                 try:
                     outcome = examine(reply.text, window)
                 except ValueError:
-                    outcome = _Outcome(window, problems=(Problem("bad_reply"),))
-            if not outcome.problems:
-                if first is not None and not outcome.good:
+                    outcome = _Outcome(window, failure="bad_reply")
+            if not outcome.problems and not outcome.failure:
+                if refused is not None and not outcome.good:
                     return [replace(outcome, notes=(*outcome.notes, "retracted"))]
                 return [outcome]
-            first = first or outcome
-            told = dict.fromkeys(problem.tell() for problem in outcome.problems[:8])
-            note = prompts.correction(list(told))
-        return [outcome]
+            if outcome.problems:
+                refused = outcome
+            note = self._note(outcome)
+        return [refused or outcome]
 
     # Open questions
 
-    def _answer(self, session: _Session, question: str) -> Answer:
+    def _examine_answer(
+        self, session: _Session, hidden: str, text: str, window: Window
+    ) -> _Outcome[Statement]:
+        good, problems, notes = [], [], []
+        for item in prompts.read_answer(text):
+            # When the document itself speaks of something "not specified", so may the answer.
+            if says_absent(str(item.content)) and not any(map(says_absent, item.quotes)):
+                notes.append("said_absent")
+                continue
+            checked = session.checker.statement(item, window.spans, hidden)
+            if isinstance(checked, Verified):
+                good.append(checked)
+            else:
+                problems += checked
+        return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
+
+    def _read_question(
+        self, session: _Session, question: str, window: Window
+    ) -> list[_Outcome[Statement]]:
         hidden = self.mask.hide(question)
-        task = prompts.answer_task(hidden)
+        return self._read_window(
+            session,
+            window,
+            prompts.answer_task(hidden),
+            prompts.ANSWER_SCHEMA,
+            partial(self._examine_answer, session, hidden),
+        )
 
-        def examine(text: str, window: Window) -> _Outcome[Statement]:
-            good, problems, notes = [], [], []
-            for item in prompts.read_answer(text):
-                if says_absent(str(item.content)):
-                    notes.append("said_absent")
-                    continue
-                checked = session.checker.statement(item, window.spans, hidden)
-                if isinstance(checked, Verified):
-                    good.append(checked)
-                else:
-                    problems += checked
-            return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
-
-        outcomes = [
-            outcome
-            for window in session.windows
-            for outcome in self._read_window(session, window, task, prompts.ANSWER_SCHEMA, examine)
-        ]
+    def _conclude(
+        self, session: _Session, question: str, parts: Sequence[Sequence[_Outcome[Statement]]]
+    ) -> Answer:
+        """Bring together what the windows gave for one question."""
+        hidden = self.mask.hide(question)
+        outcomes = [outcome for part in parts for outcome in part]
         # A part with a failed check gives nothing at all, not the half that passed.
         answers = [o.good for o in outcomes if o.good and not o.problems]
         codes = _codes(outcomes)
         statements = _once(statement for good in answers for statement in good)
-        if len(answers) > 1:
-            combined = self._combine(session, statements, task, prompts.ANSWER_SCHEMA, examine)
+        if len(answers) > 1 and len(statements) > 1:
+            combined = self._combine(
+                session,
+                statements,
+                prompts.answer_task(hidden),
+                prompts.ANSWER_SCHEMA,
+                partial(self._examine_answer, session, hidden),
+            )
             if combined:
                 statements = combined
             else:
@@ -398,6 +480,8 @@ class Asker:
             codes.append("not_supported")
         read, read_all = _coverage(session, outcomes)
         status = _status(outcomes, bool(kept), bool(statements) and not kept, read_all)
+        if kept and any(o.problems for o in outcomes):
+            codes.append("withheld_in_part")
         if self.read == "relevant" and not session.complete:
             codes.append("read_in_part")
         return Answer(
@@ -440,7 +524,8 @@ class Asker:
         text = session.checker.view.text
         # The judge sees whole sentences, so that nothing left out can hide from it.
         spans = merge_spans(proof.sentence for proof in proofs)
-        return Claim(asked, said, tuple(text[s.start : s.end] for s in spans))
+        # The model may have written a name that was hidden from it, so hide it again.
+        return Claim(asked, self.mask.hide(said), tuple(text[s.start : s.end] for s in spans))
 
     def _judge(
         self, session: _Session, claims: Sequence[Claim | None], codes: list[str]
@@ -489,12 +574,20 @@ class Asker:
 
     # Fields
 
-    def _fill_group(self, session: _Session, group: tuple[Field, ...]) -> tuple[FieldResult, ...]:
-        by_field: dict[str, list[_Outcome[Found]]] = {f.name: [] for f in group}
-        for window in session.windows:
-            for name, outcomes in self._read_fields(session, window, group).items():
-                by_field[name] += outcomes
-        return tuple(self._settle(session, f, by_field[f.name]) for f in group)
+    def _read_group(
+        self, session: _Session, group: tuple[Field, ...], window: Window
+    ) -> dict[str, list[_Outcome[Found]]]:
+        return self._read_fields(session, window, group)
+
+    def _settle_group(
+        self,
+        session: _Session,
+        group: tuple[Field, ...],
+        parts: Sequence[Mapping[str, list[_Outcome[Found]]]],
+    ) -> tuple[FieldResult, ...]:
+        return tuple(
+            self._settle(session, f, [o for part in parts for o in part[f.name]]) for f in group
+        )
 
     def _read_fields(
         self, session: _Session, window: Window, group: tuple[Field, ...]
@@ -536,11 +629,11 @@ class Asker:
             }
         for wanted in group:
             outcome = (
-                _Outcome[Found](window, problems=(Problem(broken),))
+                _Outcome[Found](window, failure=broken)
                 if broken
                 else self._examine(session, wanted, items[wanted.name], window)
             )
-            if outcome.problems and self.correct:
+            if (outcome.problems or outcome.failure) and self.correct:
                 done[wanted.name] += self._correct_field(session, wanted, outcome)
             else:
                 done[wanted.name].append(outcome)
@@ -565,9 +658,9 @@ class Asker:
             items = prompts.read_fields(text, [wanted])[wanted.name]
             return self._examine(session, wanted, items, window)
 
-        told = dict.fromkeys(problem.tell() for problem in first.problems[:8])
-        task = prompts.fields_task([wanted], self.mask.hide) + prompts.correction(list(told))
-        request = self._request(session, first.window, task, prompts.fields_schema([wanted]))
+        task = prompts.fields_task([wanted], self.mask.hide)
+        schema = prompts.fields_schema([wanted])
+        request = self._request(session, first.window, task + self._note(first), schema)
         for _ in range(self.correct):
             try:
                 reply = self._send(session, self.model, request, "correct")
@@ -581,11 +674,10 @@ class Asker:
             except ValueError:
                 continue
             if not outcome.problems:
-                return [outcome if outcome.good else replace(outcome, notes=("retracted",))]
-            told = dict.fromkeys(problem.tell() for problem in outcome.problems[:8])
-            task = prompts.fields_task([wanted], self.mask.hide) + prompts.correction(list(told))
-            request = replace(request, task=task)
+                retracted = first.problems and not outcome.good
+                return [replace(outcome, notes=("retracted",)) if retracted else outcome]
             first = outcome
+            request = replace(request, task=task + self._note(first))
         return [first]
 
     def _settle(
@@ -598,8 +690,12 @@ class Asker:
         others: tuple[Verified[Found], ...] = ()
         if len(found) > 1 and not wanted.many:
             chosen = self._choose(session, wanted, found)
-            others = tuple(v for v in found if not chosen or v.result.value != chosen.result.value)
-            found = (chosen,) if chosen else ()
+            if chosen:
+                # Merging again gives the choice the quotes found earlier for the same value.
+                first, *rest = _same_values((chosen, *found))
+                found, others = (first,), tuple(rest)
+            else:
+                found, others = (), found
         judged: list[Verified[Found]] = []
         for item in found:
             look = self.second_look == "always" or (
@@ -620,6 +716,10 @@ class Asker:
         status = _status(outcomes, bool(judged), refused, read_all)
         if others and not found:
             status = "conflict"
+        if (judged or status == "conflict") and (
+            len(judged) < len(found) or any(o.problems for o in outcomes)
+        ):
+            codes.append("withheld_in_part")
         if self.read == "relevant" and not session.complete:
             codes.append("read_in_part")
         return FieldResult(
@@ -654,15 +754,41 @@ def _document(document: str | Document) -> Document:
     return document if isinstance(document, Document) else Document(document)
 
 
+def _questions(questions: Iterable[str]) -> tuple[str, ...]:
+    if isinstance(questions, str):
+        raise TypeError("give a list of questions, not one string")
+    asked = tuple(questions)
+    if not all(isinstance(question, str) and question.strip() for question in asked):
+        raise ValueError("a question must be text and not blank")
+    return asked
+
+
+def _texts(data: object) -> Iterable[str]:
+    """Yield every text inside a schema as it is, without the escapes ``repr`` would add."""
+    if isinstance(data, str):
+        yield data
+    elif isinstance(data, Mapping):
+        for key, value in data.items():
+            yield from _texts(key)
+            yield from _texts(value)
+    elif isinstance(data, (list, tuple)):
+        for value in data:
+            yield from _texts(value)
+
+
 def _query(fields: Iterable[Field]) -> str:
     return " ".join(f"{f.name.replace('_', ' ')} {f.description}" for f in fields)
 
 
 def _once[T](items: Iterable[Verified[T]]) -> tuple[Verified[T], ...]:
-    """Drop repeats that come from the passage two windows share."""
-    kept: dict[tuple[Span, ...], Verified[T]] = {}
+    """Drop repeats that come from the passage two windows share.
+
+    The same quote may prove two different statements, so those are both kept.
+    """
+    kept: dict[tuple[str, tuple[Span, ...]], Verified[T]] = {}
     for item in items:
-        kept.setdefault(tuple(sorted(p.quote.span for p in item.proofs)), item)
+        spans = tuple(sorted(p.quote.span for p in item.proofs))
+        kept.setdefault((item.said, spans), item)
     return tuple(kept.values())
 
 

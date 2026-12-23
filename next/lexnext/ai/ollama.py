@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import re
 import threading
 from typing import Any, Final
 
-from lexnext.ai.errors import ContextOverflowError, ModelError
+from lexnext.ai.errors import ContextOverflowError, ModelError, SendingNotAllowedError
 from lexnext.ai.http import check_url, post_json
 from lexnext.ai.models import (
     Destination,
@@ -15,6 +16,19 @@ from lexnext.ai.models import (
     destination_of,
     was_cut_short,
 )
+
+_CLOUD_NAME: Final = re.compile(r":\s*(?:[^/:]*-)?cloud\s*", re.IGNORECASE)
+
+
+def cloud_of(name: str) -> Destination | None:
+    """Return Ollama's own servers if the name alone makes Ollama forward the request.
+
+    For ``model:cloud`` and ``model:8b-cloud`` it forwards every request, even the
+    question what the model is, so the answer need not say that it is remote.
+    """
+    if _CLOUD_NAME.fullmatch(name, max(name.rfind(":"), 0)):
+        return Destination("ollama.com", on_this_machine=False)
+    return None
 
 
 class Ollama:
@@ -73,10 +87,13 @@ class Ollama:
             if self._final is None:
                 server = destination_of(self._base_url)
                 check_allowed(server, self._allow_send_to)
+                cloud = cloud_of(self._name)
+                if cloud is not None:
+                    check_allowed(cloud, self._allow_send_to)
                 about = self._post("/api/show", {"model": self._name})
                 capabilities = about.get("capabilities")
                 self._can_think = isinstance(capabilities, list) and "thinking" in capabilities
-                self._final = _remote(about) or server
+                self._final = cloud or _remote(about, server) or server
             return self._final
 
     def generate(self, request: Request) -> Reply:
@@ -104,9 +121,16 @@ class Ollama:
         if self._can_think:
             body["think"] = False
         data = self._post("/api/chat", body)
-        remote = _remote(data)
-        if remote is not None:
-            check_allowed(remote, self._allow_send_to)
+        remote = _remote(data, self.destination)
+        if remote is not None and remote != self.destination:
+            # Too late for this request, but no other one will follow it.
+            with self._lock:
+                self._final = remote
+            if remote.host != (self._allow_send_to or "").lower():
+                raise SendingNotAllowedError(
+                    f"Ollama passed this request on to {remote.host} without having said "
+                    "that it would. Nothing more will be sent"
+                )
         message = data.get("message")
         text = message.get("content") if isinstance(message, dict) else None
         if not isinstance(text, str):
@@ -132,12 +156,14 @@ def _count(data: dict[str, Any], key: str) -> int | None:
     return value if isinstance(value, int) else None
 
 
-def _remote(data: dict[str, Any]) -> Destination | None:
+def _remote(data: dict[str, Any], server: Destination) -> Destination | None:
     host = data.get("remote_host")
     if not host and not data.get("remote_model"):
         return None
     try:
-        return destination_of(str(host))
+        remote = destination_of(str(host))
     except ValueError:
         # It says the model is remote but not where. Never treat that as local.
-        return Destination(str(host or "an unnamed remote host"), on_this_machine=False)
+        return Destination("an unnamed remote host", on_this_machine=False)
+    # To a server elsewhere, "localhost" is that server.
+    return server if remote.on_this_machine else remote

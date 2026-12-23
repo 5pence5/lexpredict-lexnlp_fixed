@@ -6,7 +6,8 @@ word: spacing, and the shape of quotation marks, dashes and ligatures. Case,
 spelling, punctuation and numbers must match. There is no fuzzy matching.
 
 A quote must also not cut a word or figure: ``5,000`` is not a quote from
-``$15,000`` and ``exclusive`` is not a quote from ``non-exclusive``.
+``$15,000``, ``$5`` is not one from ``$5 million`` and ``exclusive`` is not one
+from ``non-exclusive``.
 
 Even an exact quote can mislead by what it omits. When the rest of the sentence
 holds a word such as "not", "except" or "unless", the quote is widened to the
@@ -29,7 +30,21 @@ from lexnext.core.model import Span
 MIN_LETTERS: Final = 2
 """A quote with fewer letters and digits than this proves nothing."""
 
-_INVISIBLE: Final = frozenset("\u00ad\u200b\u200c\u200d\u200e\u200f\u2060\ufeff")
+_INVISIBLE: Final = frozenset(
+    "\u00ad\u034f\u061c\u180e\ufeff"
+    + "".join(
+        chr(code)
+        for low, high in (
+            (0x200B, 0x200F),
+            (0x202A, 0x202E),
+            (0x2060, 0x206F),
+            (0xFE00, 0xFE0F),
+            (0xE0000, 0xE01EF),
+        )
+        for code in range(low, high + 1)
+    )
+)
+_DROP_INVISIBLE: Final = dict.fromkeys(map(ord, _INVISIBLE))
 _SAME: Final = {
     **dict.fromkeys("\u2018\u2019\u201a\u201b\u2032\u02bc`\u00b4", "'"),
     **dict.fromkeys("\u201c\u201d\u201e\u201f\u2033\u00ab\u00bb", '"'),
@@ -54,29 +69,41 @@ def _canonical(char: str) -> str:
 
 
 class Comparable:
-    """A text as it is compared, with the source position of every character."""
+    """A text as it is compared, with the source position of every character.
+
+    Apart from single spaces for white space, a run of dashes counts as one dash,
+    and there is no space after a hyphen that ends a word (a line may break
+    there), after a currency sign, or before "%" and ")" (as in tables).
+    """
 
     __slots__ = ("positions", "text")
 
     def __init__(self, source: str) -> None:
         pieces: list[str] = []
         positions = array("q")
-        after_space = False
+        last_dash = -2
         for index, char in enumerate(source):
             if char.isspace():
-                if not after_space:
-                    pieces.append(" ")
-                    positions.append(index)
-                after_space = True
+                if pieces and (pieces[-1] == " " or _binds_right(pieces)):
+                    continue
+                pieces.append(" ")
+                positions.append(index)
                 continue
             new = _canonical(char)
             if not new:
                 continue
-            after_space = False
             if new == "'" and pieces and pieces[-1] == "'" and positions[-1] == index - 1:
                 # Two single marks, as in ``this'', stand for one double mark.
                 pieces[-1] = '"'
                 continue
+            if new == "-":
+                again = last_dash == index - 1
+                last_dash = index
+                if again:
+                    continue
+            if new in ("%", ")") and pieces and pieces[-1] == " ":
+                pieces.pop()
+                positions.pop()
             for part in new:
                 pieces.append(part)
                 positions.append(index)
@@ -84,8 +111,27 @@ class Comparable:
         self.positions: Final = positions
 
 
+def _binds_right(pieces: list[str]) -> bool:
+    last = pieces[-1]
+    if last == "-":
+        return len(pieces) > 1 and pieces[-2].isalnum()
+    return _is_currency(last)
+
+
+def _is_currency(char: str) -> bool:
+    return char == "$" or (char > "\x7f" and unicodedata.category(char) == "Sc")
+
+
+def _is_mark(char: str) -> bool:
+    """Return whether a character changes the one before it, such as an accent."""
+    return char > "\x7f" and unicodedata.category(char).startswith("M")
+
+
 def _is_word(char: str) -> bool:
-    return char.isalnum() or char == "_" or unicodedata.category(char).startswith("M")
+    if char.isalnum() or char == "_" or _is_mark(char):
+        return True
+    # Something that could not be read. It may be a letter.
+    return char in "\x00\ufffd" or "\ud800" <= char <= "\udfff"
 
 
 def _skip(text: str, index: int, step: int) -> int:
@@ -95,35 +141,149 @@ def _skip(text: str, index: int, step: int) -> int:
     return index
 
 
+def _visible(text: str) -> str:
+    return text if text.isascii() else text.translate(_DROP_INVISIBLE)
+
+
 def _at(text: str, index: int) -> str:
     return text[index] if 0 <= index < len(text) else " "
 
 
+def _next_two(text: str, index: int, step: int) -> tuple[str, str]:
+    """Return the nearest two visible characters in one direction."""
+    near_one = _skip(text, index, step)
+    return _at(text, near_one), _at(text, _skip(text, near_one + step, step))
+
+
+def _joined(left: str, mark: str, right: str) -> bool:
+    """Return whether a mark holds two characters together in one word or figure."""
+    if left.isdigit() and right.isdigit():
+        return _canonical(mark) in (".", ",", "/", ":", "-", "'")
+    if _is_word(left) and _is_word(right):
+        return mark in _HYPHENS or mark == "&" or _canonical(mark) == "'"
+    return False
+
+
+_SCALE: Final = r"(?:hundred|thousand|million|billion|trillion)"
+_NUMBER_WORD: Final = (
+    r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+    r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    rf"{_SCALE})"
+)
+_FRACTION: Final = r"(?:[\u00bc-\u00be\u2150-\u215e]|\d{1,3}/\d{1,3}(?![\d/]))"
+_MULTIPLIER: Final = (
+    rf"(?:(?:{_SCALE}|mm|mn|bn|percent|per\s?cent|basis\s+points?|bps)\b|[%\u2030]|{_FRACTION})"
+)
+_SPACE_IN_FIGURE: Final = "[ \u00a0\u2009\u202f]"
+_NEARBY: Final = 48
+"""How far the checks for a cut figure look."""
+_ENDS_IN_NUMBER: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s*\)?$", re.IGNORECASE)
+_NUMBER_GOES_ON: Final = re.compile(
+    rf"[\s-]*(?:\(\s*\d[\d.,]*\s*\)\s*)?{_MULTIPLIER}"
+    # "$5 to $7 million" says nothing about five dollars.
+    rf"|\s*(?:to|or|and|[-\u2010-\u2015])\s*[^\w\s]?\s*\d[\d.,]*\s*{_MULTIPLIER}",
+    re.IGNORECASE,
+)
+_ENDS_IN_NUMBER_WORD: Final = re.compile(rf"\b{_NUMBER_WORD}$", re.IGNORECASE)
+_NUMBER_WORD_NEXT: Final = re.compile(rf"[\s-]+{_NUMBER_WORD}\b", re.IGNORECASE)
+_AND_NUMBER_NEXT: Final = re.compile(rf"\s+and\s+(?:{_NUMBER_WORD}\b|{_FRACTION})", re.IGNORECASE)
+_ENDS_IN_SCALE: Final = re.compile(rf"\b{_SCALE}$", re.IGNORECASE)
+_STARTS_WITH_MULTIPLIER: Final = re.compile(_MULTIPLIER, re.IGNORECASE)
+_NUMBER_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s*\)?[\s-]*$", re.IGNORECASE)
+_STARTS_WITH_NUMBER_WORD: Final = re.compile(rf"{_NUMBER_WORD}\b", re.IGNORECASE)
+_RANGE_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s+to\s+$", re.IGNORECASE)
+_RANGE_NEXT: Final = re.compile(rf"\s+to\s+(?:\d|{_NUMBER_WORD}\b)", re.IGNORECASE)
+_NUMBER_WORD_BEFORE: Final = re.compile(
+    rf"\b(?:{_NUMBER_WORD}[\s-]+|{_SCALE}\s+and\s+)$", re.IGNORECASE
+)
+_ENDS_IN_GROUP: Final = re.compile(
+    rf"(?<![\d.,])\d{{1,3}}(?:{_SPACE_IN_FIGURE}\d{{3}})*$",
+)
+_GROUP_NEXT: Final = re.compile(rf"{_SPACE_IN_FIGURE}\d{{3}}(?!\d)")
+_STARTS_WITH_GROUP: Final = re.compile(r"\d{3}(?!\d)")
+_GROUP_BEFORE: Final = re.compile(rf"(?<!\d)\d{{1,3}}{_SPACE_IN_FIGURE}$")
+_BROKEN_WORD_BEFORE: Final = re.compile(
+    r"[^\W_][-\u2010\u2011][^\S\n]*\n\s*$|\bnon(?:\s|[-\u2010-\u2015])+$", re.IGNORECASE
+)
+_BROKEN_WORD_NEXT: Final = re.compile(r"[-\u2010\u2011][^\S\n]*\n\s*([^\W\d_])")
+
+
 def cuts_a_word(text: str, start: int, end: int) -> bool:
-    """Return whether a span begins or ends inside a word or a figure."""
-    first, last = text[start], text[end - 1]
-    before = _skip(text, start - 1, -1)
-    after = _skip(text, end, 1)
-    left, right = _at(text, before), _at(text, after)
-    far_left, far_right = _at(text, before - 1), _at(text, after + 1)
-    if _is_word(first):
-        if _is_word(left):
-            return True
-        if left in _HYPHENS and (_is_word(far_left) or (first.isdigit() and far_left in " \n\t(")):
-            return True
-        if left in "'\u2019" and _is_word(far_left):
-            return True
-    if first.isdigit() and left in ".," and far_left.isdigit():
+    """Return whether a span begins or ends inside a word or a figure.
+
+    A figure includes what gives it its size: "million", "%" and the currency.
+    """
+    start, end = _skip(text, start, 1), _skip(text, end - 1, -1) + 1
+    if start >= end:
         return True
-    if _is_word(last):
-        if _is_word(right):
+    return _cuts_at_start(text, start, end) or _cuts_at_end(text, start, end)
+
+
+def _cuts_at_start(text: str, start: int, end: int) -> bool:
+    first, second = _next_two(text, start, 1)
+    left, far_left = _next_two(text, start - 1, -1)
+    if _is_mark(first) or _joined(far_left, left, first) or _joined(left, first, second):
+        return True
+    if left == "_":
+        # Blanks filled in on a form, "__John Smith__", are not part of the name.
+        if far_left.isalnum() and _is_word(first):
             return True
-        if right in _HYPHENS and _is_word(far_right):
+    elif _is_word(left) and (_is_word(first) or _is_currency(first)):
+        return True  # also "C$5"
+    if left in _HYPHENS and (first.isdigit() or (_is_currency(first) and not _is_word(far_left))):
+        return True  # a minus sign
+    if first.isdigit() and left == "." and (far_left in "(-" or far_left.isspace()):
+        return True  # ".5"
+    before = _visible(text[max(0, start - _NEARBY) : start])
+    if first.isdigit() and _is_currency(before.rstrip(" \t\u00a0")[-1:]):
+        return True
+    if not (first.isalnum() or first in "%\u2030"):
+        return False
+    head = _visible(text[start : min(end, start + _NEARBY)])
+    broken = _BROKEN_WORD_BEFORE.search(before)
+    if broken and (first.islower() or first.isdigit() or broken.group()[:3].lower() == "non"):
+        return True
+    return bool(
+        (_STARTS_WITH_MULTIPLIER.match(head) and _NUMBER_BEFORE.search(before))
+        or (_STARTS_WITH_NUMBER_WORD.match(head) and _NUMBER_WORD_BEFORE.search(before))
+        or (
+            (first.isdigit() or _STARTS_WITH_NUMBER_WORD.match(head))
+            and _RANGE_BEFORE.search(before)
+        )
+        or (_STARTS_WITH_GROUP.match(head) and _GROUP_BEFORE.search(before))
+    )
+
+
+def _cuts_at_end(text: str, start: int, end: int) -> bool:
+    last, second_last = _next_two(text, end - 1, -1)
+    right, far_right = _next_two(text, end, 1)
+    if _is_mark(right) or _joined(second_last, last, right):
+        return True
+    if _joined(last, right, far_right):
+        # The possessive of a name still names it. "can" out of "can't" does not count.
+        possessive = _canonical(right) == "'" and far_right in "sS"
+        return not (possessive and not _is_word(_at(text, _skip(text, end, 1) + 2)))
+    if right == "_":
+        if far_right.isalnum() and _is_word(last):
             return True
-        if right in "'\u2019" and _is_word(far_right):
-            # The possessive of a name still names it. "can" out of "can't" does not count.
-            return not (far_right in "sS" and not _is_word(_at(text, after + 2)))
-    return last.isdigit() and right in ".," and far_right.isdigit()
+    elif _is_word(right) and (_is_word(last) or _is_currency(last)):
+        return True
+    if last.isdigit() and _is_currency(right):
+        return True
+    after = _visible(text[end : end + _NEARBY])
+    broken = _BROKEN_WORD_NEXT.match(after)
+    if broken and _is_word(last) and broken.group(1).islower():
+        return True
+    tail = _visible(text[max(start, end - _NEARBY) : end])
+    if not (last.isalnum() or last == ")"):
+        return False
+    if _ENDS_IN_NUMBER.search(tail) and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
+        return True
+    if _ENDS_IN_NUMBER_WORD.search(tail) and _NUMBER_WORD_NEXT.match(after):
+        return True
+    if _ENDS_IN_SCALE.search(tail) and _AND_NUMBER_NEXT.match(after):
+        return True
+    return bool(_ENDS_IN_GROUP.search(tail) and _GROUP_NEXT.match(after))
 
 
 @dataclass(frozen=True, slots=True)
@@ -142,11 +302,21 @@ class Failure:
     code: str
 
 
+_OVERLAP_WORK: Final = 2_000_000
+"""How many characters may be compared for places that overlap each other."""
+
+
 def _occurrences(needle: str, haystack: str) -> Iterable[int]:
+    budget = _OVERLAP_WORK
     position = haystack.find(needle)
     while position != -1:
         yield position
-        position = haystack.find(needle, position + 1)
+        # Only text such as "a a a a" uses this up. Then overlapping places are passed over.
+        budget -= len(needle)
+        following = haystack.find(needle, position + (1 if budget > 0 else len(needle)))
+        if following - position >= len(needle):
+            budget += len(needle)
+        position = following
 
 
 class QuoteFinder:
@@ -208,10 +378,8 @@ class QuoteFinder:
             if end < len(source.positions) and source.positions[end] == high:
                 continue
             high += 1
-            if needle[-1] == '"' and self.text[high - 1 : high + 1] in ("''", "``", "\u2019\u2019"):
-                high += 1
-            while high < len(self.text) and unicodedata.combining(self.text[high]):
-                high += 1
+            if needle[-1] == '"' and _canonical(self.text[high - 1]) == "'":
+                high += 1  # the second mark of a pair
             yield Span(low, high)
 
 
@@ -242,51 +410,110 @@ def _inside(span: Span, allowed: tuple[Span, ...]) -> bool:
 
 # Sentences, only as far as needed to see what a quote leaves out
 
-MAX_SENTENCE: Final = 2000
+MAX_SENTENCE: Final = 5000
 _BLANK_LINE: Final = re.compile(r"\n[^\S\n]*\n")
+# A page number or page mark on a line of its own.
+_PAGE_BREAK: Final = (
+    r"(?:<PAGE>|(?:[-\u2013\u2014][^\S\n]?)?(?:page[^\S\n]+)?(?:[a-z]-)?(?:\d{1,4}|[ivxl]{1,6})"
+    r"(?:[^\S\n]+of[^\S\n]+\d{1,4})?(?:[^\S\n]?[-\u2013\u2014])?)[^\S\n]*\n\s*"
+)
 _BREAK: Final = re.compile(
-    r"\n[^\S\n]*\n|(?<=[.?!])[\"'\u201d\u2019)\]]*\s+(?=[\"'\u201c\u2018(\[]*[^\W_])"
+    rf"\n[^\S\n]*\n\s*(?:{_PAGE_BREAK}){{0,3}}"
+    r"|(?<=[.?!])[\"'\u201d\u2019)\]]*\s+(?=[\"'\u201c\u2018(\[]*[^\W_])",
+    re.IGNORECASE,
 )
 _ABBREVIATION: Final = re.compile(
     r"(?:^|[\s(\[\"'\u201c])(?:(?:[A-Za-z]\.)+|(?:no|nos|art|arts|sec|secs|sect|cl|para|paras|inc|ltd|"
-    r"co|corp|llc|plc|bros|dept|div|v|vs|mr|mrs|ms|dr|prof|st|jr|sr|approx|est|incl|"
-    r"e\.g|i\.e|etc|cf|viz|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|u\.s|u\.k)\.)$",
+    r"co|corp|llc|plc|bros|dept|div|v|vs|mr|mrs|ms|messrs|dr|prof|hon|gov|gen|rev|st|jr|sr|approx|"
+    r"est|incl|ex|exh|app|amend|supp|ch|fig|vol|pp|reg|regs|stat|fed|cal|del|ct|cir|dist|bldg|ave|"
+    r"ste|intl|natl|assn|mfg|pty|pte|"
+    r"e\.g|i\.e|etc|cf|viz|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|u\.s|u\.k|ph\.d)\.)$",
+    re.IGNORECASE,
+)
+_ITEM: Final = r"(?:\(?(?:[A-Za-z]{1,2}|[ivxl]{1,6}|\d{1,3})\)|(?:[A-Za-z]|[ivxl]{1,6}|\d{1,3})\.)"
+"""The start of a list item, such as "(b) " or "2. "."""
+_ITEM_NEXT: Final = re.compile(rf"{_ITEM}\s")
+_ITEM_NUMBER: Final = re.compile(rf"(?:[:;,.?!\n]|\b(?:and|or))\s*{_ITEM}$")
+_OPENERS: Final = "\"'\u201c\u2018([ "
+_UNFINISHED: Final = re.compile(
+    r"(?:[:;,]|\b(?:and|or|nor|not|the|an?|of|to|shall|will|may|by|with|for|in|on|if|unless|except))$"
+)
+_NEGATIVE_LIST: Final = re.compile(
+    r"\b(?:not|no|nor|neither|never|none|without|except|unless|exclud\w+|exclusions?|prohibit\w+|"
+    rf"cannot)\b[^:]{{0,300}}:\s*({_ITEM})\s",
     re.IGNORECASE,
 )
 _CUES: Final = re.compile(
-    r"\b(?:not|no|never|nor|neither|none|without|except|excepting|excluding|exclude[sd]?|unless|"
-    r"until|provided|however|notwithstanding|subject\s+to|other\s+than|save\s+(?:for|that|as)|"
-    r"if|only|cannot|but)\b|n['\u2019]t\b",
+    r"\b(?:not|no(?!\.\s*\d)|never|nor|neither|none|nothing|nobody|nowhere|without|except|excepting|"
+    r"exceptions?|excluding|exclusions?|exclude[sd]?|exempt(?:ed)?|unless|until|provided|however|"
+    r"although|though|notwithstanding|nevertheless|nonetheless|"
+    r"subject\s+to|other\s+than|rather\s+than|instead\s+of|save\s+(?:for|that|as)|"
+    r"apart\s+from|to\s+the\s+extent|(?:so|as)\s+long\s+as|in\s+the\s+event|in\s+case|"
+    r"condition(?:al|ed)|contingent|prohibit(?:s|ed)?|forbid(?:s|den)?|refrains?|fail(?:s|ed)?|"
+    r"if|only|cannot|but)\b|n['\u2019\u2018\u201b\u2032\u02bc`\u00b4]t\b",
     re.IGNORECASE,
 )
 _FOLLOW_ON: Final = re.compile(
-    r"[\s\"'\u201c(]*(?:notwithstanding|however|provided|except|unless|but|the\s+foregoing|"
-    r"this\s+(?:section|clause|paragraph|provision|limitation)\s+(?:shall|does|will)\s+not)\b",
+    r"[\s\"'\u201c(]*(?:notwithstanding|however|provided|except|unless|but|nevertheless|nonetheless|"
+    r"in\s+no\s+event|nothing\s+in\s+th(?:is|e)|the\s+foregoing|"
+    r"the\s+(?:preceding|previous|above|immediately\s+preceding)\s+(?:sentence|limitation|provision)|"
+    r"this\s+(?:section|clause|paragraph|provision|limitation|sentence)\s+(?:shall|does|will)\s+not)\b",
     re.IGNORECASE,
 )
+_WORD_OVER_LINES: Final = re.compile(r"(?<=[^\W\d_])[-\u2010\u2011][^\S\n]*\n\s*(?=[^\W\d_])")
 
 
 def _breaks(text: str, low: int, high: int) -> Iterable[tuple[int, int]]:
     for match in _BREAK.finditer(text, low, high):
-        if not _BLANK_LINE.search(match.group()):
-            head = text[max(low, match.start() - 12) : match.start()]
-            if _ABBREVIATION.search(head):
-                continue
-        yield match.start(), match.end()
+        if not _runs_on(text, low, match):
+            yield match.start(), match.end()
 
 
-def sentence_around(text: str, span: Span) -> Span:
-    """Return the sentences a span touches, at most ``MAX_SENTENCE`` either side.
+def _runs_on(text: str, low: int, match: re.Match[str]) -> bool:
+    """Return whether the sentence goes on after what looks like its end."""
+    after = match.end()
+    following = text[after : after + 12].lstrip(_OPENERS)
+    is_item = _ITEM_NEXT.match(text, after) is not None
+    if following[:1].islower() and not is_item:
+        return True
+    head = text[max(low, match.start() - 24) : match.start()].rstrip()
+    if _BLANK_LINE.search(match.group()):
+        # A list goes on after its first line, and a sentence goes on over a page break.
+        return bool(_UNFINISHED.search(head)) and not following.startswith("WHEREAS")
+    return bool(_ABBREVIATION.search(head) or _ITEM_NUMBER.search(head))
 
-    A following sentence that takes something back ("However, ...") is included.
-    """
-    low = max(0, span.start - MAX_SENTENCE)
-    start = low
-    for _, after in _breaks(text, low, min(len(text), span.start + 1)):
-        if after <= span.start:
-            start = after
-    high = min(len(text), span.end + MAX_SENTENCE)
-    end = high
+
+def _start_of_sentence(text: str, position: int) -> int:
+    low = start = max(0, position - MAX_SENTENCE)
+    # The first line of a list that says "not", and the look of the items under it.
+    stem: tuple[int, str] | None = None
+    for before, after in _breaks(text, low, min(len(text), position + 8)):
+        if after > position:
+            break
+        item = _ITEM_NEXT.match(text, after)
+        if item:
+            if stem is None:
+                first = _NEGATIVE_LIST.search(text, start, after)
+                stem = (start, _look(first.group(1))) if first else None
+            if stem and stem[1] != _look(item.group().strip()):
+                stem = None
+        elif _BLANK_LINE.search(text, before, after):
+            stem = None
+        start = stem[0] if stem and item else after
+    if start == low > 0 and not text[low - 1].isspace():
+        while start < position and not text[start].isspace():
+            start += 1
+    while start < position and text[start].isspace():
+        start += 1
+    return start
+
+
+def _look(item: str) -> str:
+    return "".join("0" if c.isdigit() else c for c in item if not c.isalpha())
+
+
+def _end_of_sentence(text: str, span: Span) -> int:
+    end = high = min(len(text), span.end + MAX_SENTENCE)
     # A break right after the last character of the span also counts.
     for before, after in _breaks(text, max(span.start, span.end - 1), high):
         if before < span.end - 1:
@@ -295,20 +522,35 @@ def sentence_around(text: str, span: Span) -> Span:
         if not _FOLLOW_ON.match(text, after):
             break
         end = high
-    while start < span.start and text[start].isspace():
-        start += 1
-    end = max(end, span.end)
+    if end == high < len(text) and not text[high].isspace():
+        while end > span.end and not text[end - 1].isspace():
+            end -= 1
     while end > span.end and text[end - 1].isspace():
         end -= 1
-    return Span(start, end)
+    return max(end, span.end)
+
+
+def sentence_around(text: str, span: Span) -> Span:
+    """Return the sentences a span touches, at most ``MAX_SENTENCE`` either side.
+
+    A following sentence that takes something back ("However, ...") is included.
+    So is the first line of a list, when the span is in an item and that line has
+    a word such as "not" ("The Seller shall not: (a) ...").
+    """
+    return Span(_start_of_sentence(text, span.start), _end_of_sentence(text, span))
 
 
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:
     """Return whether the rest of the sentence could change what the quote says."""
-    return bool(
-        _CUES.search(text, sentence.start, quote.start)
-        or _CUES.search(text, quote.end, sentence.end)
-    )
+    for cue in _CUES.finditer(text, sentence.start, sentence.end):
+        if cue.start() < quote.start or cue.end() > quote.end:
+            return True
+    # Once more without what may hide a word: invisible characters and line ends.
+    for start, end in ((sentence.start, quote.start), (quote.end, sentence.end)):
+        rest = unicodedata.normalize("NFKC", _visible(text[start:end]))
+        if _CUES.search(rest) or _CUES.search(_WORD_OVER_LINES.sub("", rest)):
+            return True
+    return False
 
 
 def near(text: str, span: Span, distance: int = 60) -> Span:

@@ -17,7 +17,8 @@ type Status = Literal[
     "answered", "not_found", "not_found_in_part_read", "conflict", "withheld", "failed"
 ]
 """``answered``
-    There is an answer, and all of its quotes are in the document.
+    There is an answer, and all of its quotes are in the document. Look at ``read_all``
+    and at the issue ``withheld_in_part`` to see whether it may be incomplete.
 ``not_found``
     The whole document was read and nothing was found.
 ``not_found_in_part_read``
@@ -27,7 +28,7 @@ type Status = Literal[
 ``withheld``
     The model gave an answer that failed the checks. It is not returned.
 ``failed``
-    The model could not be used. ``issues`` says why.
+    The model could not be used or its replies could not be read. ``issues`` says why.
 """
 
 type Support = Literal["stated", "judged", "unchecked"]

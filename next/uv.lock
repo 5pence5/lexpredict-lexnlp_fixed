@@ -412,12 +412,12 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "anthropic", marker = "extra == 'claude'", specifier = ">=1.0" }]
+requires-dist = [{ name = "anthropic", marker = "extra == 'claude'", specifier = ">=1.14" }]
 provides-extras = ["claude"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "anthropic", specifier = ">=1.0" },
+    { name = "anthropic", specifier = ">=1.14" },
     { name = "hypothesis", specifier = ">=6.120" },
     { name = "jsonschema", specifier = ">=4.23" },
     { name = "mypy", specifier = ">=1.14" },

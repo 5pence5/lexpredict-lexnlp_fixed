@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Final, Literal, Protocol, runtime_checkable
@@ -95,13 +96,19 @@ class Model(Protocol):
         ...
 
 
+# Letters of any script, for international names, but nothing that parsers disagree about.
+_HOST: Final = re.compile(r"[\w.:-]{1,253}")
+
+
 def destination_of(url: str) -> Destination:
     """Read the destination from a base URL. Nothing is looked up on the network."""
     parts = urlsplit(url)
     if parts.scheme not in ("http", "https") or not parts.hostname:
         raise ValueError("the address must start with http:// or https:// and name a host")
-    if parts.username or parts.password:
+    if "@" in parts.netloc:
         raise ValueError("the address must not contain a user name or password")
+    if not _HOST.fullmatch(parts.hostname):
+        raise ValueError("the host name in the address is not valid")
     return Destination(parts.hostname.lower(), _is_loopback(parts.hostname))
 
 

@@ -1,15 +1,17 @@
 """Build a small contract question set from CUAD v1. Standard library only.
 
-    python evals/cuad_build.py [--out DIR] [--split CSV]
+    python lexnext/ai/tools/cuad_build.py [--out DIR] [--split CSV]
 
 Source: Contract Understanding Atticus Dataset (CUAD) v1, The Atticus Project, CC BY 4.0,
 https://zenodo.org/records/4595826. The data is written outside the repository and never committed.
 
 What the output can and cannot support:
 
-* "Unanswerable" means only that CUAD has no label for the category. Its annotators missed clauses, and some
-  categories have narrow definitions, so a correct answer to an "unanswerable" question is possible.
-* Contracts are short and chosen to be rich in labels and varied in type. They are not a random sample.
+* "Unanswerable" means only that CUAD has no label for the category. Its annotators missed
+  clauses, and some categories have narrow definitions, so a correct answer to an "unanswerable"
+  question is possible.
+* Contracts are short and chosen to be rich in labels and varied in type. They are not a random
+  sample.
 * Only the "dev" side of the shared split is used. The "test" side stays unseen.
 
 Every question is ours; CUAD's own prompt text is not used. Offsets count Unicode code points.
@@ -47,11 +49,15 @@ QUESTIONS = {
     "Agreement Date": "What date is this agreement dated or signed?",
     "Effective Date": "On what date does this agreement take effect?",
     "Expiration Date": "When does the initial term of this agreement end?",
-    "Renewal Term": "After the initial term, does this agreement renew or extend, and for how long?",
+    "Renewal Term": (
+        "After the initial term, does this agreement renew or extend, and for how long?"
+    ),
     "Notice Period To Terminate Renewal": "How much notice must a party give to stop a renewal?",
     "Parties": "Who are the parties to this agreement?",
     "Cap On Liability": "Is there a limit on how much, or for what losses, a party can be liable?",
-    "Anti-Assignment": "Does a party need consent, or have to give notice, to assign this agreement?",
+    "Anti-Assignment": (
+        "Does a party need consent, or have to give notice, to assign this agreement?"
+    ),
     "Termination For Convenience": "Can a party end this agreement without giving a reason?",
     "Non-Compete": "Is a party restricted from competing with the other party?",
     "Exclusivity": "Does this agreement commit a party to deal exclusively with the other?",
@@ -59,19 +65,22 @@ QUESTIONS = {
     "Insurance": "Is a party required to carry insurance?",
 }
 
-# Every contract has parties, so a missing Parties label is a labelling gap and never a fair negative.
+# Every contract has parties, so a missing Parties label is a labelling gap and never a fair
+# negative.
 NEVER_UNANSWERABLE = {"Parties"}
 
 # Matched in order against the end of the CUAD title, where the filing's own document name sits.
 TYPES = (
-    "joint filing", "non-competition", "co-branding", "hosting", "franchise", "reseller", "distribut",
-    "outsourcing", "endorsement", "sponsorship", "license", "maintenance", "strategic alliance", "affiliate",
-    "agency", "promotion", "manufactur", "supply", "intellectual property", "consulting", "collaboration",
-    "joint venture", "transportation", "marketing", "development", "service",
+    "joint filing", "non-competition", "co-branding", "hosting", "franchise", "reseller",
+    "distribut", "outsourcing", "endorsement", "sponsorship", "license", "maintenance",
+    "strategic alliance", "affiliate", "agency", "promotion", "manufactur", "supply",
+    "intellectual property", "consulting", "collaboration", "joint venture",
+    "transportation", "marketing", "development", "service",
 )  # fmt: skip
 
 
 def fetch(folder: Path) -> list[dict[str, Any]]:
+    """Download CUAD into ``folder`` if needed, check its hashes and return its contracts."""
     folder.mkdir(parents=True, exist_ok=True)
     archive = folder / "CUAD_v1.zip"
     if not archive.exists():
@@ -93,11 +102,13 @@ def fetch(folder: Path) -> list[dict[str, Any]]:
 
 
 def contract_type(title: str) -> str:
+    """Guess the type of a contract from the end of its title."""
     tail = title.lower()[-70:]
     return next((name for name in TYPES if name in tail), "other")
 
 
 def gold_spans(answers: list[dict[str, Any]], text: str) -> list[dict[str, Any]]:
+    """Return the distinct labelled spans in order, after checking them against ``text``."""
     unique = sorted(
         {(a["answer_start"], a["answer_start"] + len(a["text"]), a["text"]) for a in answers}
     )
@@ -108,6 +119,7 @@ def gold_spans(answers: list[dict[str, Any]], text: str) -> list[dict[str, Any]]
 
 
 def load_candidates(data: list[dict[str, Any]], split_csv: Path) -> list[dict[str, Any]]:
+    """Return the development contracts of suitable length that have enough labels."""
     with split_csv.open(encoding="utf-8", newline="") as handle:
         split = {row["title"]: row for row in csv.DictReader(handle)}
     found = []
@@ -158,7 +170,10 @@ def choose_contracts(candidates: list[dict[str, Any]], rng: random.Random) -> li
 def choose_questions(
     chosen: list[dict[str, Any]], rng: random.Random
 ) -> dict[str, dict[str, bool]]:
-    """Pick categories per contract, keeping each category's share of both classes as even as labels allow."""
+    """Pick categories per contract, keeping both classes balanced.
+
+    Each category's share of both classes is as even as the labels allow.
+    """
     base, extra = divmod(ANSWERABLE_TOTAL, CONTRACTS)
     richest = sorted(chosen, key=lambda c: -len(c["labelled"]))
     supply = Counter(category for c in chosen for category in c["labelled"])
@@ -185,6 +200,7 @@ def choose_questions(
 
 
 def build(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Choose contracts and questions and return them as records ready to write."""
     rng = random.Random(SEED)
     chosen = choose_contracts(candidates, rng)
     picks = choose_questions(chosen, rng)
@@ -233,12 +249,14 @@ def check(path: Path) -> list[dict[str, Any]]:
 
 
 def report(records: list[dict[str, Any]]) -> None:
+    """Print the size and make-up of the question set."""
     sizes = sorted(len(r["text"]) for r in records)
     asked = [q for r in records for q in r["questions"]]
     yes = Counter(q["category"] for q in asked if q["answerable"])
     no = Counter(q["category"] for q in asked if not q["answerable"])
     print(
-        f"{len(records)} contracts, {len(asked)} questions, {yes.total()} answerable, {no.total()} not"
+        f"{len(records)} contracts, {len(asked)} questions, "
+        f"{yes.total()} answerable, {no.total()} not"
     )
     quartiles = [round(q) for q in statistics.quantiles(sizes, n=4)]
     print(f"characters: min {sizes[0]}, quartiles {quartiles}, max {sizes[-1]}, total {sum(sizes)}")
@@ -248,6 +266,7 @@ def report(records: list[dict[str, Any]]) -> None:
 
 
 def main() -> None:
+    """Build the question set from the command line."""
     parser = argparse.ArgumentParser(description="Build the small CUAD question set.")
     parser.add_argument("--out", type=Path, default=Path("/tmp/evaldata"))
     parser.add_argument(

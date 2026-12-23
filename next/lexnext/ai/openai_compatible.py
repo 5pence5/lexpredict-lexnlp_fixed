@@ -5,7 +5,8 @@ It is spoken by OpenAI and by local servers such as llama.cpp, vLLM and LM Studi
 
 from __future__ import annotations
 
-from typing import Any, Final, Literal
+import re
+from typing import Any, Final, Literal, TypeGuard
 
 from lexnext.ai.errors import ContextOverflowError, ModelError
 from lexnext.ai.http import check_url, post_json
@@ -17,13 +18,15 @@ from lexnext.ai.models import (
     destination_of,
     was_cut_short,
 )
+from lexnext.ai.ollama import cloud_of
 
 
 class OpenAICompatible:
     """A model at a ``/chat/completions`` address.
 
     A server on this machine counts as local. If it is a gateway that forwards
-    requests to someone else, this class cannot know that.
+    requests to someone else, this class cannot know that. It does know the names
+    that Ollama forwards to its own servers, such as ``model:cloud``.
     """
 
     def __init__(
@@ -42,7 +45,12 @@ class OpenAICompatible:
     ) -> None:
         check_url(base_url, allow_plain_http=allow_plain_http)
         self._base_url: Final = base_url.rstrip("/")
-        self._destination: Final = destination_of(base_url)
+        server = destination_of(base_url)
+        cloud = cloud_of(name) if server.on_this_machine else None
+        self._destination: Final = cloud or server
+        if api_key and not (api_key.isascii() and api_key.isprintable()):
+            # Python's own error for this would show the key.
+            raise ValueError("the key contains a line break or another character no key has")
         self._name: Final = name
         self._context_tokens: Final = context_tokens
         self._api_key: Final = api_key
@@ -123,8 +131,13 @@ class OpenAICompatible:
         answered_by = data.get("model")
         return Reply(
             text=content if isinstance(content, str) else "",
-            model=answered_by if isinstance(answered_by, str) else self._name,
+            model=answered_by if _is_name(answered_by) else self._name,
             finish=finish,
             input_tokens=read,
             output_tokens=written if isinstance(written, int) else None,
         )
+
+
+def _is_name(value: object) -> TypeGuard[str]:
+    """Tell a model's name from text, which must not end up in the audit trail."""
+    return isinstance(value, str) and re.fullmatch(r"[\w.:/@+-]{1,200}", value) is not None

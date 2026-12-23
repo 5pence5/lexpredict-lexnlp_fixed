@@ -24,8 +24,11 @@ class FieldExtractor:
     """Runs :func:`~lexnext.ai.fill` inside ``extract()``.
 
     Every candidate's span is a checked quote, or the value itself for ``text``
-    fields. The other quotes are its evidence. If the model fails, the extractor
-    fails too, instead of quietly finding nothing.
+    fields. The other quotes are its evidence. If the model fails on any part of
+    the document, the extractor fails too, instead of quietly finding less.
+
+    Values that failed the checks, and different values for a field that is not
+    ``many``, give no candidate. Use :func:`~lexnext.ai.fill` to see those.
 
     A model may answer differently on another day, so results are only as
     repeatable as the model. Use :class:`~lexnext.ai.Replay` to pin them.
@@ -50,14 +53,13 @@ class FieldExtractor:
             nested=True,
         )
 
-    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
+    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Return one candidate for each value."""
         filled = self._asker.fill(view.document, self._fields)
+        if any(issue.code == "part_not_read" for r in filled.results for issue in r.issues):
+            raise ModelError("not_read", "the model did not read the whole document")
         for field in self._fields:
-            result = filled[field.name]
-            if result.status == "failed" or (not result.read_all and not result.found):
-                raise ModelError("not_read", "the model did not read the whole document")
-            for found in result.found:
+            for found in filled[field.name].found:
                 yield self._candidate(field, found)
 
     def _candidate(self, field: Field, found: Found) -> Candidate:

@@ -1,39 +1,47 @@
 """Check that a typed value is really stated in a verbatim quote.
 
-This is a checker, not an extractor. Each ``readings_*`` function lists every value a careful English
-reader could take from the text, and :func:`stated` says whether a given value is one of them. When the
-text is malformed or a figure might be part of a larger one, there is no reading: accepting a value the
-quote does not state is worse than rejecting one it does.
+This is a checker, not an extractor. Each ``readings_*`` function lists every value a careful
+English reader could take from the text, and :func:`stated` says whether a given value is one of
+them. When the text is malformed or a figure might be part of a larger one, there is no reading:
+accepting a value the quote does not state is worse than rejecting one it does.
 
 How ambiguous text is read
 --------------------------
 Figures
-    * ``1,000`` is one thousand only. ``1.000`` is 1 or 1000. ``1,5`` and ``1,50`` are decimal commas.
-      ``1.000.000,00``, ``1'000'000``, ``1 000 000`` and ``10,00,000`` are grouped numbers.
+    * ``1,000`` is one thousand only. ``1.000`` is 1 or 1000. ``1,5`` and ``1,50`` are decimal
+      commas. ``1.000.000,00``, ``1'000'000``, ``1 000 000`` and ``10,00,000`` are grouped numbers.
     * In percentages a dot is always a decimal point: ``5.125%`` is never 5125%.
     * Groups of three digits split by one space are one number, so ``15 000`` does not state 15.
-    * ``(5,000)`` is 5000 or -5000, but negative only in ``$(5,000)`` or ``(5)%``, and positive only when
-      it restates a number (``five thousand (5,000)``). ``minus 5`` gives both signs; ``-5`` is negative.
+    * ``(5,000)`` is 5000 or -5000, but negative only in ``$(5,000)`` or ``(5)%``, and positive
+      only when it restates a number (``five thousand (5,000)``). ``minus 5`` gives both signs;
+      ``-5`` is negative.
     * A fraction without a finite decimal expansion (one third) has no reading.
-    * Ordinals (``1st``, ``twenty-first``) are not numbers. Chains such as ``2024-03-01`` or ``10:30`` are
-      not numbers either. ``5%`` states the number 5, and ``$5 million`` the number 5000000 but not 5.
+    * Ordinals (``1st``, ``twenty-first``) are not numbers. Chains such as ``2024-03-01`` or
+      ``10:30`` are not numbers either. ``5%`` states the number 5, and ``$5 million`` the number
+      5000000 but not 5.
+Lists
+    * In "5, 7 and 10 days" every member shares the unit. Such a list must rise, end in "and" or
+      "or", and either open the text or follow a word such as "within" or "of". In "Section 5 and
+      10 days" the 5 is no duration.
 Money
     * A bare ``$`` or "dollars" gives currency ``None`` and ``USD``, never another dollar.
       ``¥`` gives ``None``, ``JPY`` and ``CNY``; ``Rs`` and "rupees" give ``None`` and ``INR``.
+    * ``R5,000`` and ``R5 million`` are rand. ``R5`` alone may be a label and has no reading.
     * A quote that names its currency does not support currency ``None``.
     * ``$5 to $7 million`` states five million and seven million, not five dollars.
 Dates
     * All-figure dates give both day-first and month-first readings when both are possible.
     * Two-digit years 00-68 are 20xx and 69-99 are 19xx.
-    * A full date does not support a partial one: "1 March 2024" does not state "March 2024". A model
-      that drops the day has lost information, and callers should see that.
-    * An impossible date (30 February) has no reading, not even its month and year. The same holds when
-      the day is there but cannot be read ("the last day of March 2024", "the ___ day of March 2024").
+    * A full date does not support a partial one: "1 March 2024" does not state "March 2024". A
+      model that drops the day has lost information, and callers should see that.
+    * An impossible date (30 February) has no reading, not even its month and year. The same holds
+      when the day is there but cannot be read ("the last day of March 2024", "the ___ day of March
+      2024").
 Durations
-    * Units are never converted. "Working" and "banking" days are business days. "Trading" and "court"
-      days are neither business nor plain days, so they have no reading.
-    * "One year and six months" has no reading, since neither part alone is the duration. "One year or six
-      months" has two.
+    * Units are never converted. "Working" and "banking" days are business days. "Trading" and
+      "court" days are neither business nor plain days, so they have no reading.
+    * "One year and six months" has no reading, since neither part alone is the duration. "One year
+      or six months" has two.
     * "A year" is one year, but not in a rate ("$5 a year", "twice a year").
 
 Every scan is linear in the length of the text, and no ``str`` makes these functions raise.
@@ -91,8 +99,8 @@ _SMALL: Final = {
     word: number
     for number, word in enumerate(
         _words(
-            "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
-            "sixteen seventeen eighteen nineteen"
+            "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+            "fourteen fifteen sixteen seventeen eighteen nineteen"
         )
     )
 }
@@ -143,15 +151,17 @@ _ORDINALS: Final = {
     word: number
     for number, word in enumerate(
         _words(
-            "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
-            "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth"
+            "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
+            "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth "
+            "twentieth"
         ),
         start=1,
     )
 } | {"thirtieth": 30}
 _LATE_ORDINALS: Final = frozenset(
     _words(
-        "fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth millionth billionth"
+        "fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth millionth "
+        "billionth"
     )
 )
 _DENOMINATORS: Final = {
@@ -198,8 +208,8 @@ _UNITS: Final = {
 _BUSINESS: Final = frozenset({"business", "working", "banking"})
 _NEUTRAL: Final = frozenset(
     _words(
-        "calendar consecutive successive continuous full whole complete clear additional further more fiscal "
-        "financial contract"
+        "calendar consecutive successive continuous full whole complete clear additional further "
+        "more fiscal financial contract"
     )
 )
 
@@ -240,18 +250,19 @@ _DOLLAR_PREFIXES: Final = {
 }
 _DOLLAR_CODES: Final = frozenset(
     _words(
-        "USD AUD CAD HKD NZD SGD TWD BRL MXN JMD TTD BZD BBD BSD BMD KYD FJD GYD LRD NAD SBD SRD XCD"
+        "USD AUD CAD HKD NZD SGD TWD BRL MXN JMD TTD BZD BBD BSD BMD KYD FJD GYD LRD NAD SBD SRD "
+        "XCD"
     )
 )
 # ALL (lek) and TOP (pa'anga) are left out: in capitals they are nearly always English words.
 _CODES: Final = _DOLLAR_CODES | frozenset(
     _words(
-        "AED AFN AMD ANG AOA ARS AWG AZN BAM BDT BGN BHD BIF BND BOB BTN BWP BYN CDF CHF CLP CNY COP CRC CUP "
-        "CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FKP GBP GEL GHS GIP GMD GNF GTQ HNL HTG HUF IDR ILS INR IQD "
-        "IRR ISK JOD JPY KES KGS KHR KMF KPW KRW KWD KZT LAK LBP LKR LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU "
-        "MUR MVR MWK MYR MZN NGN NIO NOK NPR OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SCR SDG "
-        "SEK SHP SLE SOS SSP STN SYP SZL THB TJS TMT TND TRY TZS UAH UGX UYU UZS VES VND VUV WST XAF XOF XPF "
-        "YER ZAR ZMW"
+        "AED AFN AMD ANG AOA ARS AWG AZN BAM BDT BGN BHD BIF BND BOB BTN BWP BYN CDF CHF CLP CNY "
+        "COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FKP GBP GEL GHS GIP GMD GNF GTQ HNL "
+        "HTG HUF IDR ILS INR IQD IRR ISK JOD JPY KES KGS KHR KMF KPW KRW KWD KZT LAK LBP LKR LSL "
+        "LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MYR MZN NGN NIO NOK NPR OMR PAB PEN PGK "
+        "PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SCR SDG SEK SHP SLE SOS SSP STN SYP SZL THB TJS "
+        "TMT TND TRY TZS UAH UGX UYU UZS VES VND VUV WST XAF XOF XPF YER ZAR ZMW"
     )
 )
 _LOWER_CODES: Final = frozenset(_words("usd eur gbp chf jpy aud hkd sgd nzd inr cny"))
@@ -318,6 +329,7 @@ _DOLLAR_ADJECTIVES: Final = {
     "cdn": "CAD",
     "australian": "AUD",
 }
+_RAND_SCALES: Final = frozenset({"thousand", "million", "billion"})
 _CENTS: Final = frozenset({"cent", "cents", "¢", "pence", "penny"})
 
 _MONTHS: Final = {
@@ -345,6 +357,13 @@ _YEAR_CUES: Final = frozenset(
     _words("in of year during since by from until before after calendar fiscal fy")
 )
 
+# Words that lead into a list of amounts or days. After any other word the first number may be a
+# label, as in "Section 5 and 10 days".
+_LIST_CUES: Final = frozenset(
+    _words("within of for at by than least most either between every each the")
+)
+_DAY_LIST_CUES: Final = frozenset(_words("on of by before after from until either between the"))
+
 # --------------------------------------------------------------------------------------------------
 # Exact arithmetic
 # --------------------------------------------------------------------------------------------------
@@ -366,7 +385,7 @@ def _plus(left: Decimal, right: Decimal) -> Decimal:
 
 
 def _ratio(numerator: int, denominator: int) -> Decimal | None:
-    """The exact quotient, or ``None`` when its decimal expansion never ends."""
+    """Return the exact quotient, or ``None`` when its decimal expansion never ends."""
     context = Context(prec=500, traps=[])
     quotient = context.divide(Decimal(numerator), Decimal(denominator))
     return None if context.flags[Inexact] else quotient
@@ -378,7 +397,8 @@ def _ratio(numerator: int, denominator: int) -> Decimal | None:
 
 _FIGURE, _WORD, _FRACTION, _SYMBOL, _END = range(5)
 
-# Dash variants, minus signs and slash variants fold to ASCII. Long dashes stay apart: they are never signs.
+# Dash variants, minus signs and slash variants fold to ASCII. Long dashes stay apart: they are
+# never signs.
 _FOLD: Final = (
     {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
     | dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2212\ufe63\u2043"), "-")
@@ -417,7 +437,7 @@ _SHORT: Final = re.compile(r"[0-9]{1,4}")
 
 
 def _parse_figure(figure: str) -> tuple[list[Decimal], list[Decimal]]:
-    """The likely readings of one figure token, then readings that need a dot to group thousands."""
+    """Return the likely readings of a figure, then those that need a dot to group thousands."""
     if len(figure) > _MAX_DIGITS:
         return [], []
     if _PLAIN.fullmatch(figure) or _DECIMAL_POINT.fullmatch(figure):
@@ -435,14 +455,13 @@ def _parse_figure(figure: str) -> tuple[list[Decimal], list[Decimal]]:
 
 @dataclass(slots=True)
 class _Item:
-    """One number in the text. An item with no values marks a number that could not be read safely."""
+    """One number in the text. With no values, it marks a number that could not be read safely."""
 
     start: int
     end: int
     values: list[Decimal]
-    dotted: list[Decimal] = field(
-        default_factory=list
-    )  # readings with a dot as thousands separator
+    # Readings that take a dot as the thousands separator.
+    dotted: list[Decimal] = field(default_factory=list)
     words: bool = False
     fraction: bool = False  # a bare fraction, which may be followed by "of"
     quarters: Decimal | None = None  # "three quarters" is 0.75, or three of the unit
@@ -468,7 +487,7 @@ class _Item:
 
 @dataclass(slots=True)
 class _Group:
-    """A number, or a number restated in brackets: "thirty (30)". ``end`` is where its unit should be."""
+    """A number, perhaps restated in brackets: "thirty (30)". Its unit should be at ``end``."""
 
     items: list[_Item]
     start: int
@@ -510,6 +529,7 @@ class _Text:
         self._range_right = -1
         self.items = self._scan()
         self.groups = self._group()
+        self.listed = self._lists()
 
     # -- small helpers -----------------------------------------------------------------------------
 
@@ -523,7 +543,7 @@ class _Text:
         return self.gap[i] == 0
 
     def next_word(self, i: int) -> int:
-        """The word that carries on at ``i``, perhaps after a hyphen, or -1."""
+        """Return the word that carries on at ``i``, perhaps after a hyphen, or -1."""
         if self.kind[i] == _WORD:
             return i
         if self.low[i] == "-" and self.glued(i) and self.kind[i + 1] == _WORD:
@@ -536,7 +556,7 @@ class _Text:
     # -- currencies --------------------------------------------------------------------------------
 
     def currency_before(self, i: int) -> tuple[_Codes, int] | None:
-        """The currency written just before token ``i`` and where it starts.
+        """Return the currency written just before token ``i`` and where it starts.
 
         Codes are empty for a symbol with an unknown prefix ("X$").
         """
@@ -565,6 +585,8 @@ class _Text:
             return ((code,), p - 1) if code else None
         if code := self._code(p):
             return (code,), p
+        if self._is_rand(p):
+            return ("ZAR",), p
         named: dict[str, _Codes] = {
             "rs": (None, "INR"),
             "rm": ("MYR",),
@@ -573,8 +595,21 @@ class _Text:
         }
         return (named[low], p) if low in named else None
 
+    def _is_rand(self, p: int) -> bool:
+        """Whether the word at ``p`` is the R of "R5,000" and not of a label such as "R5"."""
+        if self.raw[p] != "R" or not self.glued(p + 1) or self.kind[p + 1] != _FIGURE:
+            return False
+        if self.glued(p) and self.low[p - 1] not in {"(", '"', "\u201c"}:
+            return False
+        figure = self.low[p + 1]
+        if "," in figure:
+            return _GROUPED.fullmatch(figure) is not None
+        return self.low[p + 2] in _RAND_SCALES or (
+            self.low[p + 2] == "000" and self.gap[p + 2] == 1
+        )
+
     def currency_after(self, i: int) -> tuple[_Codes, int] | None:
-        """The currency written at token ``i`` and where it ends."""
+        """Return the currency written at token ``i`` and where it ends."""
         if self.low[i] == "-" and self.glued(i) and self.kind[i + 1] == _WORD:
             i += 1
         low = self.low[i]
@@ -668,7 +703,10 @@ class _Text:
         )
 
     def _slash_fraction(self, i: int) -> tuple[Decimal | None, int] | None:
-        """A proper fraction such as 3/4 at ``i``. Its value is ``None`` when it has no exact decimal."""
+        """Read a proper fraction such as 3/4 at ``i``.
+
+        Its value is ``None`` when it has no exact decimal.
+        """
         if not self._slash_figures(i):
             return None
         top, bottom = self.low[i], self.low[i + 2]
@@ -687,7 +725,10 @@ class _Text:
         return _ratio(int(top), int(bottom)), end
 
     def _word_fraction(self, i: int) -> tuple[Decimal | None, int, Decimal | None] | None:
-        """ "one-half", "three quarters": the value, the end, and the count if it may count quarters."""
+        """Read a fraction in words, such as "one-half" or "three quarters".
+
+        Gives the value, the end, and the count if it may count quarters.
+        """
         if self.low[i] == self.low[i + 1] == "one":
             i += 1  # "one one-hundredth"
         low = self.low[i]
@@ -705,7 +746,7 @@ class _Text:
         return _ratio(numerator, bottom), n + 1, Decimal(numerator) if spaced_quarters else None
 
     def _and_fraction(self, i: int) -> tuple[Decimal | None, int] | None:
-        """ "and a half", "and 50/100", "and no/100" at ``i``."""
+        """Read "and a half", "and 50/100" or "and no/100" at ``i``."""
         if self.low[i] != "and":
             return None
         if (
@@ -771,7 +812,7 @@ class _Text:
         )
 
     def _chain(self, item: _Item) -> bool:
-        """Handle figures joined by symbols. False means ``item`` is part of something unreadable."""
+        """Handle figures joined by symbols. False means ``item`` cannot be read safely."""
         e = end = item.end
         while (
             self.kind[end] == _SYMBOL
@@ -873,7 +914,7 @@ class _Text:
             item.end = n + 1
 
     def _spoken_decimal(self, item: _Item) -> tuple[Decimal | None, int]:
-        """ "point two five" or "point twenty-five" after a number."""
+        """Read "point two five" or "point twenty-five" after a number."""
         e = item.end + 1
         digits = ""
         while self.kind[e] == _WORD and _SMALL.get(self.low[e], 10) < 10:
@@ -894,12 +935,12 @@ class _Text:
         if low in _CARDINALS:
             tail = self._below_hundred(n)
             return tail is not None and self.low[tail[1]] == "-" and self.low[tail[1] + 1] in _UNITS
-        # An ordinal after a round number belongs to it ("one hundred first"), and so does "fifth" in
-        # "twenty fifth". After a small number it starts something new ("two first refusals").
+        # An ordinal after a round number belongs to it ("one hundred first"), and so does "fifth"
+        # in "twenty fifth". After a small number it starts something new ("two first refusals").
         return self.low[item.end - 1] in _SMALL and low in _ORDINALS
 
     def _skip_words(self, i: int) -> int:
-        """The end of the run of number words at ``i``."""
+        """Return the end of the run of number words at ``i``."""
         while (n := self.next_word(i)) >= 0 and self.low[n] in _NUMBER_WORDS:
             i = n + 1
             # "hundred and five": the tail belongs to the unreadable number.
@@ -944,7 +985,7 @@ class _Text:
         return value, end
 
     def _cardinal(self, i: int, *, joined: bool) -> _Item | None:
-        """The cardinal number in words at ``i``. "and" stays outside it unless ``joined``."""
+        """Read the cardinal number in words at ``i``. "and" stays outside it unless ``joined``."""
         part = self._below_thousand(i, joined=joined)
         if part is None:
             return None
@@ -956,6 +997,10 @@ class _Text:
             scale = _SCALES.get(self.low[n], 1) if n >= 0 else 1
             if scale >= last:
                 break  # "one thousand and two thousand" is two numbers
+            if scale == 1000 and not groups:  # "one thousand million"
+                m = self.next_word(n + 1)
+                if m >= 0 and self.low[m] in {"million", "millions"}:
+                    scale, n = 10**9, m
             total, last, end, groups = (
                 total + value * scale,
                 scale,
@@ -1103,7 +1148,7 @@ class _Text:
         return True
 
     def _loose_joint(self, i: int) -> bool:
-        """Whether a detached "/" or "." at ``i`` splits a damaged figure, as in "1 / 2" or "5 . 5"."""
+        """Whether a loose "/" or "." at ``i`` splits a damaged figure, as in "1 / 2"."""
         if (
             self.low[i] not in {"/", ".", ","}
             or self.kind[i - 1] != _FIGURE
@@ -1124,7 +1169,10 @@ class _Text:
     # -- numbers that belong together --------------------------------------------------------------
 
     def restated(self, end: int, *, words: bool, index: int) -> tuple[_Item, int] | None:
-        """The item in "(30)" or "($30)" at ``end`` if it can restate a number in words, or the reverse."""
+        """Return the item in "(30)" or "($30)" at ``end`` if it can restate the number before it.
+
+        One of the two must be in words and the other in figures.
+        """
         if self.low[end] not in {"(", "["} or index >= len(self.items):
             return None
         item = self.items[index]
@@ -1172,14 +1220,61 @@ class _Text:
         mantissa, scale = right.items[0].mantissa, right.items[0].scale
         if mantissa is None or scale == _ONE or not self.linked(left, right):
             return
+        if scale == 10**9 and self.low[right.items[0].end - 1] in {"million", "millions"}:
+            # "one thousand to two thousand million"
+            for item in left.items:
+                if item.scale == 1000:
+                    item.scaled(Decimal(10**6))
         if all(
             item.scale == _ONE and item.values and item.values[0] < mantissa for item in left.items
         ):
             for item in left.items:
                 item.scaled(scale)
 
+    def _lists(self) -> set[int]:
+        """Find the groups that share the unit of the next one in a list: "5, 7 and 10 days"."""
+        listed: set[int] = set()
+        first = 0
+        while first < len(self.groups) - 1:
+            last = first
+            while self._listed_pair(last) == [","]:
+                last += 1
+            joiner = self._listed_pair(last)
+            # Two numbers with ", and" between them are more likely to be separate statements.
+            if joiner and joiner[-1] != "," and (len(joiner) == 1 or last > first):
+                start = self.groups[first].start
+                of_number = first > 0 and self.groups[first - 1].end == start - 1
+                if start == 0 or (self.low[start - 1] in _LIST_CUES and not of_number):
+                    listed.update(range(first, last + 1))
+            first = last + 1
+        return listed
+
+    def _listed_pair(self, index: int) -> list[str]:
+        """Return what joins group ``index`` to the next if both can be members of one list."""
+        if index + 1 >= len(self.groups):
+            return []
+        left, right = self.groups[index], self.groups[index + 1]
+        joiner = self.low[left.end : min(right.start, left.end + 3)]
+        if joiner not in ([","], ["and"], ["or"], [",", "and"], [",", "or"]):
+            return []
+        if len(left.items) != len(right.items):
+            return []
+        for group in (left, right):
+            if group.start != group.items[0].start or any(
+                not item.values or item.fraction or item.signs != (1,) for item in group.items
+            ):
+                return []
+        for one, two in zip(left.items, right.items, strict=True):
+            # In "five and seven hundred" the five may be hundreds too.
+            scales = [self.low[item.end - 1] in _FIGURE_SCALES for item in (one, two)]
+            if one.words != two.words or one.scale != two.scale or scales[0] != scales[1]:
+                return []
+            if one.values[0] >= two.values[0]:
+                return []
+        return joiner
+
     def linked(self, left: _Group, right: _Group) -> bool:
-        """Whether only a range or an alternative separates two numbers, so that they share a unit."""
+        """Whether only a range or an alternative separates two numbers, which then share a unit."""
         between = self.low[left.end : min(right.start, left.end + 5)]
         if right.start - left.end > 4:
             return False
@@ -1243,7 +1338,7 @@ def readings_number(text: str) -> frozenset[Decimal]:
 def _with_units[T](
     doc: _Text, unit_at: Callable[[_Group], tuple[T, int] | None]
 ) -> list[tuple[list[_Item], T, int] | None]:
-    """The items, unit and end of each group that has a unit, its own or one shared across a range."""
+    """Return the items, unit and end of each group with a unit, its own or a shared one."""
     out: list[tuple[list[_Item], T, int] | None] = [None] * len(doc.groups)
     for index in range(len(doc.groups) - 1, -1, -1):
         group = doc.groups[index]
@@ -1268,7 +1363,7 @@ def _with_units[T](
         elif (
             index + 1 < len(doc.groups)
             and (following := out[index + 1]) is not None
-            and doc.linked(group, doc.groups[index + 1])
+            and (index in doc.listed or doc.linked(group, doc.groups[index + 1]))
         ):
             out[index] = group.items, following[1], group.end
     return out
@@ -1319,7 +1414,7 @@ def readings_percent(text: str) -> frozenset[PercentValue]:
 
 
 def _money_unit(doc: _Text, index: int, taken: set[int]) -> tuple[_Codes, int] | None:
-    """The currency of group ``index`` and where the amount ends."""
+    """Return the currency of group ``index`` and where the amount ends."""
     group = doc.groups[index]
     before = doc.currency_before(group.items[0].start)
     if before is None and doc.low[group.items[0].start - 1] in {"(", "-"}:
@@ -1426,7 +1521,7 @@ def _cents_at(doc: _Text, index: int) -> _Codes | None:
 
 
 def _unit_phrase(doc: _Text, i: int) -> tuple[tuple[str, bool], int] | None:
-    """The unit of time at ``i``, after words such as "business" or "consecutive"."""
+    """Read the unit of time at ``i``, after words such as "business" or "consecutive"."""
     business = False
     for _ in range(4):
         if doc.low[i] == "-" and doc.kind[i + 1] == _WORD:
@@ -1450,6 +1545,7 @@ class _Span:
     counts: list[Decimal]
     unit: str
     business: bool
+    listed: bool = False  # the unit comes from a later member of a list
 
 
 def _duration_spans(doc: _Text) -> Iterable[_Span]:
@@ -1472,7 +1568,8 @@ def _duration_spans(doc: _Text) -> Iterable[_Span]:
         return None
 
     covered: set[int] = set()
-    for group, entry in zip(doc.groups, _with_units(doc, unit_at), strict=True):
+    for index, entry in enumerate(_with_units(doc, unit_at)):
+        group = doc.groups[index]
         first = group.items[0]
         if first.quarters is not None and not (first.article and doc.is_rate(first.start)):
             follows = doc.low[first.end] in {"of", "a", "an"} or (
@@ -1488,7 +1585,8 @@ def _duration_spans(doc: _Text) -> Iterable[_Span]:
                 if item.signs != (-1,)
                 for value in item.values + item.dotted
             ]
-            yield _Span(group.start, end, counts, unit, business)
+            listed = index in doc.listed and not doc.linked(group, doc.groups[index + 1])
+            yield _Span(group.start, end, counts, unit, business, listed)
             # In "half a year" the article does not mean one.
             covered.update(range(first.end, end))
     for i in range(doc.size):
@@ -1515,6 +1613,7 @@ def readings_duration(text: str) -> frozenset[DurationValue]:
                 [] if part[0] is None else [_plus(count, part[0]) for count in span.counts]
             )
     found: set[DurationValue] = set()
+    waiting: list[DurationValue] = []
     compound = False
     for index, span in enumerate(spans):
         following = spans[index + 1] if index + 1 < len(spans) else None
@@ -1525,8 +1624,14 @@ def readings_duration(text: str) -> frozenset[DurationValue]:
             and _UNIT_RANK[span.unit] > _UNIT_RANK[following.unit]
             and doc.lower_at(span.start - 1) != "between"
         )
-        if not (joins or compound):
-            found.update(DurationValue(count, span.unit, span.business) for count in span.counts)
+        if joins or compound:
+            # "1 and 2 years and 6 months" states neither one year nor two.
+            waiting = []
+        else:
+            waiting += [DurationValue(count, span.unit, span.business) for count in span.counts]
+            if not span.listed:
+                found.update(waiting)
+                waiting = []
         compound = joins
     return frozenset(found)
 
@@ -1612,7 +1717,7 @@ class _Dates:
         return end
 
     def _day(self, i: int) -> tuple[int, int] | None:
-        """A day of the month at ``i``: 1, 1st, first, twenty-first."""
+        """Read a day of the month at ``i``: 1, 1st, first, twenty-first."""
         doc = self.doc
         if doc.kind[i] == _FIGURE:
             if len(doc.low[i]) > 2 or not doc.low[i].isdigit() or not 1 <= int(doc.low[i]) <= 31:
@@ -1636,7 +1741,7 @@ class _Dates:
         return month, i + 2 if short else i + 1
 
     def _year(self, i: int) -> tuple[int, int] | None:
-        """The year at ``i``, after "," or "of" or "in the year"."""
+        """Read the year at ``i``, after "," or "of" or "in the year"."""
         doc = self.doc
         i += doc.low[i] == ","
         i += doc.low[i] in {"of", "in"}
@@ -1688,8 +1793,29 @@ class _Dates:
             return doc.low[i - 1] not in _SYMBOLS
         return doc.low[i - 1] in {"(", "[", '"', "'", "\u201c", "\u2014", "-", ":"}
 
+    def _day_list(self, i: int, head: tuple[int, int]) -> tuple[list[int], int] | None:
+        """Read the days of a list such as "1, 2 and 3 March" from ``head`` at ``i``."""
+        doc = self.doc
+        if i and (doc.low[i - 1] not in _DAY_LIST_CUES or doc.lower_at(i - 2) == "than"):
+            return None
+        days, end = [head[0]], head[1]
+        while True:
+            comma = doc.low[end] == ","
+            final = doc.low[end + comma] in {"and", "or"}
+            if not (comma or final) or (comma and final and len(days) < 2):
+                return None
+            start = end + comma + final
+            start += doc.low[start] == "the"
+            day = self._day(start)
+            if day is None or day[0] <= days[-1] or doc.kind[start] != doc.kind[i]:
+                return None
+            days.append(day[0])
+            end = day[1]
+            if final:
+                return days, end
+
     def _day_first(self, i: int) -> int:
-        """ "1 March 2024", "the 1st day of March, 2024", "1-5 March 2024"."""
+        """Read "1 March 2024", "the 1st day of March, 2024", "1-5 March 2024" or "1 or 2 March"."""
         doc = self.doc
         head = self._day(i)
         if head is None or not self._free(i):
@@ -1698,6 +1824,8 @@ class _Dates:
         if doc.low[end] == "(" and (again := self._day(end + 1)) and doc.low[again[1]] == ")":
             days.append(again[0])
             end = again[1] + 1
+        elif listed := self._day_list(i, head):
+            days, end = listed
         elif doc.low[end] in {"-", "\u2014", "to"} or (
             doc.low[end] == "and"
             and doc.lower_at(i - 1) in {"between", "the"}
@@ -1742,7 +1870,7 @@ class _Dates:
         return day is not None and self.doc.kind[i] == _FIGURE and self._year(day[1]) is not None
 
     def _month_first(self, i: int) -> int:
-        """ "March 1st, 2024", "March 2024", "March"."""
+        """Read "March 1st, 2024", "March 2024" or "March"."""
         doc = self.doc
         found = self._month(i)
         if found is None:
@@ -1807,7 +1935,7 @@ class _Dates:
         )
 
     def _year_only(self, i: int) -> int:
-        """A bare year, only after a word such as "in" or when it is the whole text."""
+        """Read a bare year, only after a word such as "in" or when it is the whole text."""
         doc = self.doc
         cued = doc.lower_at(i - 1) in _YEAR_CUES or doc.size == 1
         if doc.kind[i] != _FIGURE or not cued or doc.glued(i):
@@ -1832,8 +1960,8 @@ def readings_date(text: str) -> frozenset[DateValue]:
 def stated(value: Value, text: str) -> bool:
     """Whether ``value`` is one of the readings of ``text``.
 
-    Raises :class:`TypeError` for an unsupported value and :class:`ValueError` for a non-finite Decimal.
-    It never raises because of ``text``.
+    Raises :class:`TypeError` for an unsupported value and :class:`ValueError` for a non-finite
+    Decimal. It never raises because of ``text``.
     """
     match value:
         case MoneyValue():

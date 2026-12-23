@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Final
 
@@ -24,8 +25,11 @@ class Mask:
     """Swaps names for stand-ins before anything is sent, and back afterwards.
 
     Give a mapping such as ``{"Acme Ltd": "Buyer One"}``, or a list of names to
-    have stand-ins made up. Case and spacing do not matter when names are looked
-    up. Only the names given are hidden, so list every form that is used.
+    have stand-ins made up. A name is found whatever its case, spacing, shape of
+    dashes and apostrophes or way of storing accents, and also across a line break.
+
+    Only the names given are hidden, so list every form that is used, and also
+    words that contain a name, such as "AcmeSoft".
     """
 
     def __init__(self, names: Mapping[str, str] | Iterable[str]) -> None:
@@ -44,59 +48,131 @@ class Mask:
         stand_ins = [stand_in.casefold() for _, stand_in in by_key.values()]
         if len(set(stand_ins)) != len(stand_ins):
             raise ValueError("every name needs its own stand-in")
-        self._by_key: Final = by_key
-        self._originals: Final = {_key(s): name for name, s in by_key.values()}
-        self._names: Final = _any_of(name for name, _ in by_key.values())
-        self._stand_ins: Final = _any_of(s for _, s in by_key.values())
+        self._names: Final = _Swap(tuple(by_key.values()))
+        self._stand_ins: Final = _Swap([(new, name) for name, new in by_key.values()])
+        if any(self._names.found_in(new) for _, new in by_key.values()):
+            raise ValueError("a stand-in must not contain one of the names")
 
     def __bool__(self) -> bool:
-        return bool(self._by_key)
+        return bool(self._names.pairs)
 
     def __repr__(self) -> str:
-        return f"Mask(names={len(self._by_key)})"
+        return f"Mask(names={len(self._names.pairs)})"
 
     def view(self, document: Document) -> TextView:
         """Return the document as the model will see it, with a map back to the source."""
-        if not self._by_key:
+        if not self:
             return source_view(document)
-        if self._stand_ins.search(document.text):
+        if self._stand_ins.found_in(document.text):
             raise ValueError("a stand-in is already used in the document; choose another")
         builder = ViewBuilder(document)
-        for match in self._names.finditer(document.text):
-            builder.keep_until(match.start())
-            builder.replace(len(match.group()), self._by_key[_key(match.group())][1])
+        for start, end, stand_in, gap in self._names.swaps(document.text):
+            builder.keep_until(start)
+            builder.replace(end - start, stand_in)
+            builder.insert(gap)
         builder.keep_until(len(document.text))
         return builder.build("masked")
 
     def hide(self, text: str) -> str:
         """Swap names for stand-ins in a question or description."""
-        if not self._by_key:
-            return text
-        return self._names.sub(lambda m: self._by_key[_key(m.group())][1], text)
+        return self._names.apply(text)
 
     def reveal(self, text: str) -> str:
         """Swap stand-ins back for names in what the model wrote."""
-        if not self._by_key:
-            return text
-        return self._stand_ins.sub(lambda m: self._originals[_key(m.group())], text)
+        return self._stand_ins.apply(text)
 
     def check(self, *texts: str) -> None:
         """Raise if a name is still there. Runs on every request, right before it is sent."""
-        if self._by_key and any(self._names.search(text) for text in texts):
-            raise MaskLeakError("a masked name was still in the request, so it was not sent")
+        if any(self._names.found_in(text) for text in texts):
+            raise MaskLeakError(
+                "a masked name was still in the request, so it was not sent. It may be in a "
+                "choice or field name, or be a word that the instructions to the model use"
+            )
 
 
 def _key(name: str) -> str:
     return " ".join(name.split()).casefold()
 
 
-def _any_of(names: Iterable[str]) -> re.Pattern[str]:
-    ordered = sorted(names, key=len, reverse=True)
-    if not ordered:
-        return re.compile(r"(?!)")
-    options = "|".join(r"\s+".join(map(re.escape, name.split())) for name in ordered)
-    # Letters on either side would make it another word. Punctuation in the name is kept.
-    return re.compile(rf"(?<!\w)(?:{options})(?!\w)", re.IGNORECASE)
+# Letters of scripts that put spaces between words. A Chinese or Arabic letter, a digit or a
+# line to sign on can touch a name without making it another word: "Acme Ltd1", "__Acme__".
+_LETTER: Final = r"[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af\u0370-\u058f\u1e00-\u1fff]"
+_DASHES: Final = "-\u2010\u2011\u2012\u2013\u2014\u2212"
+_APOSTROPHES: Final = "'\u2018\u2019\u02bc\u00b4`"
+_UNSEEN: Final = "\u00ad\u200b-\u200f\u2060\ufeff"
+_BETWEEN: Final = rf"(?:[{_UNSEEN}]|[{_DASHES}][^\S\n]*\n\s*)*"
+# The model's own words come back to it with escapes, such as a line break written as "\\n".
+_GAP: Final = rf"(?:[\s_{_UNSEEN}]|\\(?:[nrtfv]|x[0-9a-f]{{2}}|u[0-9a-f]{{4}}))+"
+_JOINED: Final[Mapping[str, str]] = {
+    "ffi": "\ufb03|\ufb00i|f\ufb01",
+    "ffl": "\ufb04|\ufb00l|f\ufb02",
+    "ff": "\ufb00",
+    "fi": "\ufb01",
+    "fl": "\ufb02",
+    "ss": "\u00df",
+}
+"""Letters that a PDF or a typist may have merged into one character."""
+_PART: Final = re.compile("|".join((*_JOINED, ".")), re.IGNORECASE | re.DOTALL)
+
+
+class _Swap:
+    """Finds the first text of each pair and puts the second in its place."""
+
+    def __init__(self, pairs: Sequence[tuple[str, str]]) -> None:
+        # The longest first, so that "Acme Holdings" is not taken for "Acme".
+        self.pairs: Final = sorted(pairs, key=lambda pair: len(pair[0]), reverse=True)
+        options = "|".join(f"({_pattern(old)})" for old, _ in self.pairs)
+        # Looking at the first letter alone makes a long list of names much faster.
+        starts = "|".join({_any_form(_PART.findall(old.strip())[0]) for old, _ in self.pairs})
+        self._regex: Final = re.compile(
+            f"(?={starts})(?:{options})" if options else r"(?!)", re.IGNORECASE
+        )
+
+    def found_in(self, text: str) -> bool:
+        return self._regex.search(text) is not None
+
+    def swaps(self, text: str) -> Iterator[tuple[int, int, str, str]]:
+        """Yield start, end, new text, and a space if digits after it would run into it."""
+        for match in self._regex.finditer(text):
+            # Each pair has one group, and there are no others.
+            new = self.pairs[(match.lastindex or 1) - 1][1]
+            runs_on = new[-1].isdigit() and text[match.end() : match.end() + 1].isdigit()
+            yield match.start(), match.end(), new, " " if runs_on else ""
+
+    def apply(self, text: str) -> str:
+        parts, position = [], 0
+        for start, end, new, gap in self.swaps(text):
+            parts += [text[position:start], new, gap]
+            position = end
+        return "".join(parts) + text[position:]
+
+
+def _pattern(name: str) -> str:
+    words = unicodedata.normalize("NFC", name).split()
+    pattern = _GAP.join(_BETWEEN.join(map(_any_form, _PART.findall(word))) for word in words)
+    return _edge(words[0][0], "?<!") + pattern + _edge(words[-1][-1], "?!")
+
+
+def _any_form(part: str) -> str:
+    """Return a pattern for one letter, or for a few that can be written as one."""
+    if len(part) > 1:
+        return f"(?:{_JOINED[part.lower()]}|{_BETWEEN.join(part)})"
+    for alike in (_DASHES, _APOSTROPHES):
+        if part in alike:
+            return f"[{alike}]"
+    if part.isascii():
+        return re.escape(part)
+    # A capital can be longer ("\u00df" and "SS"), and an accent a character of its own.
+    cases = {part, part.lower(), part.upper(), part.casefold()}
+    forms = {unicodedata.normalize(form, case) for case in cases for form in ("NFC", "NFD")}
+    return f"(?:{'|'.join(map(re.escape, sorted(forms, key=lambda f: (-len(f), f))))})"
+
+
+def _edge(char: str, look: str) -> str:
+    """Return the condition that keeps a name from being found inside another word or number."""
+    if char.isdigit():
+        return rf"({look}\d)"
+    return f"({look}{_LETTER})" if re.match(_LETTER, char) else ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -251,7 +327,7 @@ def most_relevant(
     scores: list[tuple[float, int]] = []
     for index, (count, size) in enumerate(zip(counts, sizes, strict=True)):
         score = 0.0
-        for term in wanted & count.keys():
+        for term in sorted(wanted & count.keys()):  # a set would add up in another order each run
             rarity = math.log(1 + (len(counts) - present[term] + 0.5) / (present[term] + 0.5))
             often = count[term]
             score += rarity * often * 2.2 / (often + 1.2 * (0.25 + 0.75 * size / average))
@@ -260,7 +336,7 @@ def most_relevant(
     used = 0
     for _, index in sorted(scores):
         size = cost(text, passages[index])
-        if used + size <= budget:
+        if not chosen or used + size <= budget:
             chosen.add(index)
             used += size
     return tuple(passages[i] for i in sorted(chosen))

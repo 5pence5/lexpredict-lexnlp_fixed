@@ -127,6 +127,8 @@ PROBLEMS: Final[Mapping[str, str]] = {
     "too_short": "This quote is too short to prove anything: {quote}",
     "no_quote": "There was a statement without any quote.",
     "value_not_in_quote": "The value given for {name} is not stated in its quote.",
+    "part_of_a_name": "The value given for {name} is only part of a longer name. "
+    "Give the whole name as it stands.",
     "bad_value": "The value given for {name} was not in the form asked for.",
     "figure_not_in_quote": "The statement has a figure that is not in its quotes.",
     "bad_reply": "The reply was not valid JSON in the form asked for.",
@@ -142,12 +144,14 @@ class Item:
     content: object
 
 
-_THINKING: Final = re.compile(r"\A\s*<think>.*?</think>", re.DOTALL)
+_THINKING: Final = re.compile(r"\A(?:\s*<think>.*?</think>)+", re.DOTALL)
 MAX_ITEMS: Final = 200
 
 
 def _load(text: str) -> dict[str, Any]:
     text = _THINKING.sub("", text, count=1)
+    if text.lstrip().startswith("<think>"):
+        raise ValueError("the reply ended while thinking")  # A draft in there is not the answer.
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end < start:
         raise ValueError("no JSON object")
@@ -171,6 +175,9 @@ def _items(data: Mapping[str, Any], name: str, content: str) -> tuple[Item, ...]
         quotes = entry.get("quotes")
         if not isinstance(quotes, list) or not all(isinstance(q, str) for q in quotes):
             raise ValueError("quotes must be a list of texts")
+        said = entry[content]
+        if (said is None or said == "" or str(said).isspace()) and not any(map(str.strip, quotes)):
+            continue  # An empty form is how some models say that there is nothing.
         items.append(Item(tuple(quotes), entry[content]))
     return tuple(items)
 
@@ -178,9 +185,9 @@ def _items(data: Mapping[str, Any], name: str, content: str) -> tuple[Item, ...]
 def read_answer(text: str) -> tuple[Item, ...]:
     """Read a reply to :func:`answer_task`, or raise ``ValueError``."""
     items = _items(_load(text), "statements", "statement")
-    if not all(isinstance(item.content, str) for item in items):
-        raise ValueError("a statement must be text")
-    return tuple(item for item in items if str(item.content).strip())
+    if not all(isinstance(item.content, str) and item.content.strip() for item in items):
+        raise ValueError("a statement must be text and not blank")
+    return items
 
 
 def read_fields(text: str, fields: Sequence[Field]) -> dict[str, tuple[Item, ...]]:

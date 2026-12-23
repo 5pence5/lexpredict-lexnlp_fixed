@@ -27,23 +27,23 @@ def run(data: Path, out: Path, model: str, context: int) -> None:
     asker = Asker(Ollama(model, context_tokens=context))
     for line in data.read_text("utf-8").splitlines():
         contract = json.loads(line)
-        for question in contract["questions"]:
-            key = f"{contract['sha256'][:12]}/{question['category']}"
-            if key in done:
-                continue
-            started = time.monotonic()
-            answer = asker.ask(contract["text"], question["question"])
-            row = {
-                "key": key,
-                "category": question["category"],
-                "answerable": question["answerable"],
-                "gold": question["gold"],
-                "seconds": round(time.monotonic() - started, 1),
-                "answer": answer.to_dict(),
-            }
-            with out.open("a", encoding="utf-8") as file:
+        prefix = contract["sha256"][:12]
+        todo = [q for q in contract["questions"] if f"{prefix}/{q['category']}" not in done]
+        started = time.monotonic()
+        answers = asker.ask_many(contract["text"], [q["question"] for q in todo])
+        seconds = round((time.monotonic() - started) / max(len(todo), 1), 1)
+        with out.open("a", encoding="utf-8") as file:
+            for question, answer in zip(todo, answers, strict=True):
+                row = {
+                    "key": f"{prefix}/{question['category']}",
+                    "category": question["category"],
+                    "answerable": question["answerable"],
+                    "gold": question["gold"],
+                    "seconds": seconds,
+                    "answer": answer.to_dict(),
+                }
                 file.write(json.dumps(row, ensure_ascii=False) + "\n")
-            print(key, answer.status, row["seconds"], flush=True)
+                print(row["key"], answer.status, seconds, flush=True)
 
 
 def touches(row: dict[str, Any]) -> bool:

@@ -63,9 +63,10 @@ class Replay:
         self._context_tokens: Final = context_tokens
         self._replies: Final[dict[str, Reply]] = {}
         with Path(path).open(encoding="utf-8", errors="surrogatepass") as file:
-            for line in file:
+            for line in filter(str.strip, file):
                 data = json.loads(line)
-                self._replies[data.pop("request")] = Reply(**data)
+                fingerprint = data.pop("request")
+                self._replies[fingerprint] = Reply(**data)
 
     @property
     def name(self) -> str:

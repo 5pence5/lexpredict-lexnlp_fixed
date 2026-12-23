@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Sequence, Set
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Final
@@ -23,13 +23,19 @@ from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
     readings_date,
     readings_duration,
+    readings_money,
     readings_number,
+    readings_percent,
 )
 from lexnext.core.model import Span
-from lexnext.core.values import DurationValue
+from lexnext.core.values import DateValue
 from lexnext.core.views import TextView
 
 _LONGEST_ECHO: Final = 300
+_MOST_PLACES: Final = 100
+"""How many places of one quote are tried when a value is checked."""
+_AROUND: Final = (8, 20, 60)
+"""How much of the text around a quote is read with it, in turn."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,29 +155,40 @@ class Checker:
     def _text_value(
         self, field: Field, value: str, places: list[tuple[Match, ...]]
     ) -> Verified[Found] | list[Problem]:
+        code = "value_not_in_quote"
         for spelling in dict.fromkeys((value, value.rstrip(".,;:"))):
             for number, matches in enumerate(places):
                 inside = self.finder.find(spelling, within=[matches[0].span])
                 if isinstance(inside, Failure):
                     continue
+                whole = [m.span for m in inside if not cuts_a_name(self.view.text, m.span)]
+                if not whole:
+                    code = "part_of_a_name"
+                    continue
                 proofs = self._prove_all(places, number, matches[0])
-                position = self.view.to_source(inside[0].span.start, inside[0].span.end)
+                position = self.view.to_source(whole[0].start, whole[0].end)
                 text = self.view.document.text[position.start : position.end]
                 found = Found(text, tuple(p.quote for p in proofs), "stated", (), position)
                 return Verified(found, proofs, spelling)
-        return [Problem("value_not_in_quote", name=field.name)]
+        return [Problem(code, name=field.name)]
 
     def _exact_value(
         self, field: Field, value: FieldValue, places: list[tuple[Match, ...]]
     ) -> Verified[Found] | list[Problem]:
         text = self.view.text
         for number, matches in enumerate(places):
-            for match in matches:
+            for match in matches[:_MOST_PLACES]:
                 span = match.span
-                around = near(text, span)
-                checked = check_stated(
-                    value, text[span.start : span.end], text[around.start : around.end]
-                )
+                checked = None
+                # The value must also hold with more of the text around it. Short stretches
+                # are there because a long one may state the value a second time.
+                for distance in _AROUND:
+                    around = near(text, span, distance)
+                    checked = check_stated(
+                        value, text[span.start : span.end], text[around.start : around.end]
+                    )
+                    if checked is None:
+                        break
                 if checked is not None:
                     proofs = self._prove_all(places, number, match)
                     quotes = tuple(p.quote for p in proofs)
@@ -201,53 +218,208 @@ def _in_words(value: FieldValue) -> str:
     return ", ".join(parts)
 
 
-_FIGURE: Final = re.compile(r"\d{1,40}(?:[.,]\d{1,20})*")
+_NAME_WORD: Final = r"[^\W\d_a-z][\w&'\u2019-]{0,40}\.?"
+_COMPANY_FORM: Final = (
+    r"(?:Inc|Incorporated|Ltd|Limited|LLC|L\.L\.C|LLP|L\.L\.P|LP|L\.P|PLC|plc|Corp|Corporation|"
+    r"Company|Co|GmbH|AG|SE|S\.A|SA|N\.A|N\.V|NV|B\.V|BV|S\.p\.A|Pty|Bank|Trust|Fund|"
+    r"INC|INCORPORATED|LTD|LIMITED|CORP|CORPORATION|COMPANY|CO|BANK|TRUST|FUND)"
+)
+_NAME_GOES_ON: Final = re.compile(
+    rf"(?:[^\S\n]+(?:&[^\S\n]+)?{_NAME_WORD}){{0,4}}?"
+    rf"(?:[^\S\n]+|,[^\S\n]+(?!(?:Company|Co|Bank|Trust|Fund)\b)){_COMPANY_FORM}(?!\w)",
+)
+_NAME_BEFORE: Final = re.compile(r"([^\W\d_a-z][\w&'\u2019-]*)[^\S\n]+$")
+_GENERIC_START: Final = re.compile(
+    rf"(?:{_COMPANY_FORM}|Holdings?|Group|Partners|Capital|International|Services|Financial|"
+    r"Industries|Technologies|Systems)(?!\w)"
+)
+_NOT_A_NAME: Final = frozenset(
+    ("the", "this", "each", "any", "a", "an", "such", "by", "between", "and", "of")
+)
+
+
+def cuts_a_name(text: str, span: Span) -> bool:
+    """Return whether a span is part of a longer company name: "Acme" in "Acme Bank Ltd"."""
+    said = text[span.start : span.end]
+    last = said.rsplit(maxsplit=1)[-1]
+    before = _NAME_BEFORE.search(text[max(0, span.start - 40) : span.start])
+    if text[max(0, span.start - 4) : span.start].casefold().split()[-1:] in (["a"], ["an"]):
+        return False  # "a Delaware Corporation"
+    if last[:1].isupper() and last[-1:].isalnum() and _NAME_GOES_ON.match(text, span.end):
+        return True
+    return bool(
+        before and _GENERIC_START.match(said) and before.group(1).casefold() not in _NOT_A_NAME
+    )
+
+
+_FIGURE: Final = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d{1,20})?(?![\d,])|\d{1,40}(?:\.\d{1,20})*")
+_CLAUSE_NUMBER: Final = re.compile(
+    r"(?:\b(?:section|clause|article|paragraph|schedule|exhibit|annex|appendix|rule)s?|\u00a7)"
+    r"\s{0,3}(\d{1,9}(?:\.\d{1,9})*)",
+    re.IGNORECASE,
+)
+_DIGITS: Final = re.compile(r"\d[\d.,]*")
+_OTHER_DAYS: Final = re.compile(r"\b(?:business|working|banking|trading|court)\b", re.IGNORECASE)
+_LONGEST_COUNT: Final = 12
+"""A writer may count up to this in words ("two conditions apply") without quoting a figure."""
+
+
+def _figure_places(text: str) -> Iterable[tuple[str, Span]]:
+    """Yield each figure. Letters before it belong to it, as in the stand-in "Name1"."""
+    for match in _FIGURE.finditer(text):
+        start = match.start()
+        while start > 0 and match.start() - start < 40 and text[start - 1].isalpha():
+            start -= 1
+        letters = text[start : match.start()]
+        if len(letters) <= 3 and letters.isupper():
+            letters = ""  # "USD5"
+        yield letters.casefold() + match.group().replace(",", ""), Span(*match.span())
 
 
 def _figures(text: str) -> set[str]:
-    return {m.group().replace(",", "") for m in _FIGURE.finditer(text)}
+    return {figure for figure, _ in _figure_places(text)}
 
 
 def figures_agree(statement: str, evidence: str, question: str) -> bool:
     """Return whether every figure in a statement is in its quotes or in the question.
 
     "$5 million" agrees with "$5,000,000", and "1 March" with "the first day of
-    March". A sum, a difference or a converted unit does not agree.
+    March". A sum, a difference or a converted unit does not agree. Nor does the
+    same figure with another meaning: "$5" and "5 years", "$5" and "\u20ac5".
     """
-    missing = _figures(statement) - _figures(evidence) - _figures(question)
+    known = _figures(evidence) | _figures(question)
+    if any(m.group(1) not in known for m in _CLAUSE_NUMBER.finditer(statement)):
+        return False
+    missing = [(f, place) for f, place in _figure_places(statement) if f not in known]
     if missing:
         numbers = readings_number(evidence)
-        missing = {f for f in missing if not _is_among(f, numbers)}
-    if missing:
-        for date in readings_date(statement) & readings_date(evidence):
-            missing -= {str(part) for part in (date.year, date.month, date.day)}
-            missing -= {f"{part:02d}" for part in (date.month, date.day) if part}
-    if missing:
-        for number in readings_number(statement) & readings_number(evidence):
-            digits = format(number.normalize(), "f").replace(".", "").strip("0")
-            missing = {f for f in missing if f.replace(".", "").strip("0") != digits}
-    return not missing and not _business_days_differ(statement, evidence)
+        dates = readings_date(evidence)
+        for figure, place in missing:
+            if not _is_among(figure, numbers) and not _is_reworded(
+                statement, place, numbers, dates
+            ):
+                return False
+    return (
+        _amounts_agree(statement, evidence, question)
+        and _dates_agree(statement, evidence, question)
+        and _number_words_agree(statement, evidence, question)
+    )
 
 
 def _is_among(figure: str, numbers: Iterable[Decimal]) -> bool:
-    return figure.count(".") <= 1 and Decimal(figure) in numbers
+    return figure[0].isdigit() and figure.count(".") <= 1 and Decimal(figure) in numbers
 
 
-def _business_days_differ(statement: str, evidence: str) -> bool:
-    there = readings_duration(evidence)
-    for duration in readings_duration(statement) - there:
-        if DurationValue(duration.count, duration.unit, not duration.business) in there:
-            return True
-    return False
+def _is_reworded(statement: str, place: Span, numbers: Set[Decimal], dates: Set[DateValue]) -> bool:
+    """Return whether a figure is a needed part of a number or date that the evidence has."""
+    around = near(statement, place, 30)
+    whole = statement[around.start : around.end]
+    without = f"{statement[around.start : place.start]}x{statement[place.end : around.end]}"
+    return bool(
+        (readings_number(whole) & numbers) - readings_number(without)
+        or (readings_date(whole) & dates) - readings_date(without)
+    )
 
 
+def _amounts_agree(statement: str, evidence: str, question: str) -> bool:
+    """Compare money, percentages and durations as such, not only their figures."""
+    money, percents = readings_money(statement), readings_percent(statement)
+    durations = readings_duration(statement)
+    if not (money or percents or durations):
+        return True
+    there_money, there_percents = readings_money(evidence), readings_percent(evidence)
+    there_durations = readings_duration(evidence)
+    # Figures without a unit, as in a table.
+    bare = (
+        readings_number(evidence)
+        - {m.amount for m in there_money}
+        - {p.percent for p in there_percents}
+        - {d.count for d in there_durations}
+    )
+    asked_money = readings_money(question)
+    for amount in {m.amount for m in money}:
+        said = {m for m in money if m.amount == amount}
+        if any(m.amount == amount for m in there_money):
+            if not said & there_money:
+                return False  # another currency
+        elif amount not in bare and not (said & asked_money and _also(money, there_money)):
+            return False
+    asked_percents = readings_percent(question)
+    for percent in percents - there_percents:
+        asked = percent in asked_percents and _also(percents, there_percents)
+        if percent.percent not in bare and not asked:
+            return False
+    asked_durations = readings_duration(question)
+    for duration in durations - there_durations:
+        if duration in asked_durations and _also(durations, there_durations):
+            continue
+        if duration.count == 1 and not there_durations:
+            continue  # "a year" as a manner of speaking
+        # "18 full months", or a table with the unit in its heading.
+        loose = duration.count in bare and duration.unit in evidence.casefold()
+        if not loose or duration.business or _OTHER_DAYS.search(evidence):
+            return False
+    return True
+
+
+def _also(said: Set[object], there: Set[object]) -> bool:
+    """Return whether an amount from the question may be repeated.
+
+    Not when the quotes give another one that the statement keeps silent about.
+    """
+    return not there or bool(said & there)
+
+
+def _dates_agree(statement: str, evidence: str, question: str) -> bool:
+    there = readings_date(evidence)
+    if not there:
+        return True
+    there |= readings_date(question)
+    for date in readings_date(statement):
+        readings = [date]
+        if date.month and date.day and date.day <= 12:
+            readings.append(DateValue(date.year, date.day, date.month))  # 01/03/2024
+        if not any(_same_day(a, b) for a in readings for b in there):
+            return False
+    return True
+
+
+def _same_day(one: DateValue, other: DateValue) -> bool:
+    pairs = ((one.year, other.year), (one.month, other.month), (one.day, other.day))
+    return all(a is None or b is None or a == b for a, b in pairs)
+
+
+def _number_words_agree(statement: str, evidence: str, question: str) -> bool:
+    said = readings_number(_DIGITS.sub(" x ", statement))
+    large = {number for number in said if abs(number) > _LONGEST_COUNT}
+    return not large or large <= readings_number(evidence) | readings_number(question)
+
+
+_TEXT: Final = (
+    r"(?:agreement|contract|document|text|passage|provision|clause|section|excerpt|quote)s?"
+)
+_HOW: Final = r"(?:(?:explicitly|expressly|specifically|clearly|directly|otherwise)\s+)?"
+_NO: Final = r"(?:(?:does|do|did)\s+not|(?:does|do|did)n['\u2019]t|never|fails?\s+to)"
 _ABSENT: Final = re.compile(
-    r"\b(?:agreement|contract|document|text|passages?|provision|clause|section|excerpt)s?\b[^.]{0,60}?\b"
-    r"(?:(?:does|do|did)\s+not|doesn['\u2019]t|don['\u2019]t)\s+(?:explicitly\s+|expressly\s+|specifically\s+)?"
-    r"(?:mention|specify|state|contain|address|say|identify|indicate|define|include\s+(?:a|an|any)\b)"
-    r"|\b(?:is|are|was|were)\s+(?:not|nowhere)\s+(?:explicitly\s+|expressly\s+|specifically\s+)?"
-    r"(?:mentioned|specified|stated|addressed|indicated|found|provided)\b"
-    r"|\bno\s+(?:mention|information|reference|specific\s+(?:mention|provision|clause))\b",
+    # "The agreement does not say"
+    rf"\b{_TEXT}\b(?:(?!\b(?:that|which|who|may|shall|can|must|will|is|are|if|be)\b)[^.]){{0,60}}?"
+    rf"\b{_NO}\s+{_HOW}(?:mentions?|specify|specifies|states?|contains?|address(?:es)?|says?|"
+    r"identify|identifies|indicates?|defines?|(?:includes?|provides?|gives?)\s+(?:a|an|any)\b)"
+    rf"|\b{_TEXT}\s+(?:is|are)\s+silent\b|\b{_TEXT}\s+(?:contains?|makes?)\s+no\b"
+    # "It is not mentioned"
+    rf"|\b(?:(?:is|are|was|were)\s+(?:not|nowhere)|(?:is|are|was|were)n['\u2019]t)\s+{_HOW}"
+    rf"(?:(?:mentioned|specified|stated|addressed|indicated)\b"
+    rf"|(?:found|provided|given|defined)(?=\s*(?:[.;,]|$)|\s+(?:any)?(?:where|in|within|by)\s+"
+    rf"(?:the|this|these)\s+(?:\w+\s+)?{_TEXT}\b))"
+    # "There is no mention"
+    r"|\bno\s+(?:mention|reference|specific\s+(?:mention|provision|clause))\b"
+    r"|\bno\s+(?:\w+\s+)?information\s+(?:is|was|about|on|regarding|concerning|in|given|provided)\b"
+    rf"|\bthere\s+(?:is|are)\s+(?:no|nothing)\b[^.]{{0,60}}?\s(?:in|within)\s+(?:the|this|these)\s+"
+    rf"(?:\w+\s+)?{_TEXT}\b"
+    r"|\b(?:cannot|can\s?not|could\s+not|can['\u2019]t)\s+be\s+(?:determined|found|answered)\b"
+    r"|\b(?:could\s+not|cannot|unable\s+to)\s+(?:find|determine|answer)\b"
+    r"|\A\W*(?:not\s+(?:applicable|available|specified|stated|mentioned|provided|found)|n/a|none|"
+    r"unknown)\W*\Z",
     re.IGNORECASE,
 )
 
