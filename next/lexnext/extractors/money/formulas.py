@@ -94,6 +94,7 @@ _NUMERALS = tuple(_ROMAN.split())
 _DEPTH = 24
 _CHAIN = 24
 _TERMS = 1500
+_LOOSE_ENDS = ARTICLES | {"of", "than", "greater", "more", "any", "such", "on", "in", "for", "to"}
 ZERO = Quantity(Decimal(0))
 
 
@@ -1247,8 +1248,11 @@ class FormulaReader:
         if bare and self.low(i + 1) not in {",", "(", "as", "in", "for"}:
             name_end = None  # "a rate determined by the Agent" needs all of its words
         name_end = min(name_end or end, end, i + 14)
-        while name_end > i + 1 and self.low(name_end - 1) in {"of", "than", "greater", "more"}:
+        while name_end > i + 1 and self.low(name_end - 1) in _LOOSE_ENDS:
             name_end -= 1
+        if self.low(name_end - 1) in QUOTES and name_end > i + 1:
+            opened = any(self.low(k) in QUOTES for k in range(i, name_end - 1))
+            name_end -= not opened
         if name_end <= i:
             if begin == i or self.low(i - 1) not in POINTERS:
                 return None
@@ -1364,6 +1368,8 @@ class FormulaReader:
             return None
         text = self.reader.text
         name = " ".join(text[self.tokens[i].start : self.tokens[name_end - 1].end].split())
+        if sum(name.count(q) for q in '"“”') % 2:
+            name = name.translate(str.maketrans("", "", '"“”'))  # one half of a pair
         lows = {t.low for t in words}
         hint = None
         if any(self.low(k) in POINTERS for k in range(begin, i + 1)):

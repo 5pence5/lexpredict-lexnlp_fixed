@@ -24,6 +24,8 @@ BOUNDS = (
     "more_than",
     "less_than",
     "approximately",
+    "range_low",
+    "range_high",
     "not_a_limit",
 )
 

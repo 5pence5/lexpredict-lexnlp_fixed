@@ -35,7 +35,8 @@ class MoneyTerm:
     """What one amount in a contract means.
 
     ``formula`` is a single :class:`Const` for a plain figure. ``bound`` says how it limits:
-    ``at_most`` is a cap, ``at_least`` a floor, ``more_than`` and ``less_than`` are triggers.
+    ``at_most`` is a cap, ``at_least`` a floor, ``more_than`` and ``less_than`` are triggers, and
+    ``range_low`` and ``range_high`` are the two ends of a range such as "$5 to $10".
     ``purpose`` says what it is for, or ``other`` when the text around it does not tell.
     """
 
@@ -73,6 +74,7 @@ class MoneyTerm:
 
     def __str__(self) -> str:
         sign = {"at_most": "≤ ", "at_least": "≥ ", "more_than": "> ", "less_than": "< "}
+        sign |= {"range_low": "from ", "range_high": "up to "}
         sign["not_a_limit"] = "not limited to "
         return f"{self.purpose}: {sign.get(self.bound, '')}{to_text(self.formula)}"
 
@@ -186,7 +188,9 @@ def _term(
     if len(members) == 1 and lead and bound.last == 0 and lead.first - formula.first <= 1:
         bound = meaning.bound(lead.first, lead.last)
     if lead and lead.range_end and len(members) == 1:
-        bound = Cue("at_least" if lead.range_end == "low" else "at_most", bound.first, bound.last)
+        bound = Cue(
+            "range_low" if lead.range_end == "low" else "range_high", bound.first, bound.last
+        )
     form = lead.form if lead else "money"
     lead_last = lead.last if lead else formula.first + 1
     purpose = meaning.purpose(formula.first, lead_last, formula.last, form)

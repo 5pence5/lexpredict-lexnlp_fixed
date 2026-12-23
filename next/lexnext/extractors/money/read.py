@@ -243,6 +243,7 @@ _INDIAN = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?")
 _CONTINENTAL = re.compile(r"\d{1,3}(?:\.\d{3})+,\d{1,2}|\d{1,3}(?:\.\d{3}){2,}")
 _SWISS = re.compile(r"\d{1,3}(?:['’]\d{3})+(?:\.\d+)?")
 _POINT = re.compile(r"\d*\.\d+|\d+")
+_POINTS_ONLY = re.compile(r"\d{1,3}(?:\.\d{3})+\.\d{2}")
 _COMMA_DECIMAL = re.compile(r"\d+,\d{1,2}")
 
 
@@ -259,6 +260,7 @@ class _Number:
 
 _LONGEST_NUMBER = 40  # characters. Longer runs of digits are identifiers or damaged text.
 _LARGEST = Decimal(10) ** 30
+_LARGEST_X = 1000  # "1000x". Anything above is an identifier.
 
 
 def read_digits(
@@ -286,6 +288,9 @@ def read_digits(
         return Decimal(text.replace("'", "").replace("’", "")), (), ()
     if _COMMA_DECIMAL.fullmatch(text):
         return Decimal(text.replace(",", ".")), (), ()
+    if _POINTS_ONLY.fullmatch(text):  # "$80.000.00"
+        whole, _, cents = text.rpartition(".")
+        return Decimal(f"{whole.replace('.', '')}.{cents}"), (), ("irregular_digit_grouping",)
     plain = text.replace(",", "")
     if _POINT.fullmatch(plain):
         return Decimal(plain), (), ("irregular_digit_grouping",)
@@ -307,7 +312,11 @@ _HEADINGS = word_set(
     "section sections clause clauses article paragraph schedule exhibit item annex"
 )
 _NOT_MULTIPLES = word_set(
-    "per a an each every daily weekly monthly annually yearly during within in when"
+    "square per a an each every daily weekly monthly annually yearly during within in when"
+)
+_CHANGE_STEMS = (
+    *("increas", "decreas", "reduc", "chang", "rais", "lower", "amend", "adjust", "replac"),
+    *("deleting", "revis", "grow", "grew", "rose", "ris", "step"),
 )
 _BEFORE_HALF = word_set("first second last latter former other better next")
 
@@ -343,6 +352,9 @@ class Reader:
     def low(self, i: int) -> str:
         """Return token ``i`` in lower case, or nothing when there is no such token."""
         return self.tokens[i].low if 0 <= i < len(self.tokens) else ""
+
+    def _says(self, i: int, *words: str) -> bool:
+        return all(self.low(i + k) == w for k, w in enumerate(words))
 
     def _adjacent(self, i: int) -> bool:
         """Tell whether token ``i`` is written directly after the one before it."""
@@ -624,8 +636,10 @@ class Reader:
                     if self.tokens[i + 1 : i + 2] and self.low(i + 2) == "/"
                     else None
                 )
+                extra = extra or self._hundredths(i + 1)
                 if extra and extra.fraction and extra.value < 1:
                     current, end = current + extra.value, extra.end
+                    end += self.low(end) in {"th", "ths"} and self._adjacent(end)
                     if self.low(end) in _SCALES and not total:  # "two and a half million"
                         current, end = current * _SCALES[self.low(end)], end + 1
                         scaled = True
@@ -651,6 +665,18 @@ class Reader:
             return False
         words = [self.low(k) for k in range(i, i + 5)]
         return bool({"hundred", *_SCALES} & set(words)) and "(" not in words[:2]
+
+    def _hundredths(self, i: int) -> _Number | None:
+        """Read "seventy-three one-hundredths"."""
+        for size in (1, 3):  # "five", "seventy-three"
+            words = [self.low(k) for k in range(i, i + size)]
+            tens, units = _TENS.get(words[0], 0), _UNITS.get(words[-1], 0)
+            value = tens + units if size == 3 and words[1] in _HYPHENS and tens else tens or units
+            k = i + size
+            k += 2 * (self.low(k) == "one" and self.low(k + 1) in _HYPHENS)
+            if value and self.low(k) in {"hundredth", "hundredths"}:
+                return _Number(Decimal(value) / 100, k + 1, words=True, fraction=True)
+        return None
 
     def _word_fraction(self, i: int) -> _Number | None:
         if i >= len(self.tokens):
@@ -848,7 +874,15 @@ class Reader:
         if word == "times" and following not in _NOT_MULTIPLES:
             return "multiple", i + 1, None
         if word == "x" and self._adjacent(i) and not number.words:
-            return "multiple", i + 1, None
+            # not "16677X 105" (an identifier), "10-2x1x1.jpg" or "TMS320C54x"
+            inside = self._adjacent(first) and self.tokens[first - 1].text[-1].isalnum()
+            joined = self._adjacent(i + 1) and self.tokens[i + 1].kind != "punct"
+            return (
+                None if inside or joined or number.value > _LARGEST_X else ("multiple", i + 1, None)
+            )
+        split = self.number_at(i + 3) if self._says(i, "-", "for", "-") else None
+        if split and split.value and not split.words:  # "a 2-for-1 split"
+            return "ratio", split.end, None
         if word in {":", "to"} and number.value > 0:
             below = self.number_at(i + 1)
             if (
@@ -1037,6 +1071,13 @@ class Reader:
             return False
         return i == 1 or not self._adjacent(i - 1)
 
+    def _changes_before(self, i: int) -> bool:
+        """Tell "increased from $5 to $6", an old and a new amount, from a range."""
+        if self.low(i - 1) != "from":
+            return False
+        near = [self.low(k) for k in range(max(0, i - 12), i) if self._same_sentence(k, i)]
+        return any(w.startswith(_CHANGE_STEMS) for w in near)
+
     def _twice_at(self, i: int) -> Mention | None:
         factor = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}.get(self.low(i))
         nouns = {"the", "its", "his", "her", "their", "such", "that", "your", "our", "any"}
@@ -1062,6 +1103,8 @@ class Reader:
             or not self._same_sentence(i, j)
             or (low and low.form in {"multiple", "ratio"})
         ):
+            return None
+        if self._changes_before(i):
             return None
         high = self.quantity_at(j)
         if low and high:

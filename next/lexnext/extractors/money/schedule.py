@@ -80,6 +80,8 @@ _FREQUENCIES = {
     "weekly": "week",
     "semiannual": "half-year",
     "semi-annual": "half-year",
+    "semi-monthly": "half-month",
+    "semimonthly": "half-month",
     "biannual": "half-year",
     "annually": "year",
 }
@@ -155,6 +157,8 @@ class ScheduleReader:
         while k >= 0 and self.low(k) in _BETWEEN:
             frequency = frequency or self._frequency(k)
             k -= 1
+            if self.low(k) == "-" and self.low(k + 1) == "-":
+                return None  # a page number and a ruled line, not a count
         count, first = self._count_ending(k)
         is_instalment = "stal" in self.low(i)
         plain = all(
