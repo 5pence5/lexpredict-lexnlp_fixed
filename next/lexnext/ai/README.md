@@ -51,7 +51,7 @@ filled["cap"].value  # MoneyValue(amount=Decimal('5000000'), currency='USD')
 
 Types are `text`, `number`, `money`, `percent`, `date`, `duration`, `yes_no` and `choice`. Use `many=True` when several values can be right.
 
-To get fields as normal extractions, build a `FieldExtractor` and add it to a `Registry`.
+To get fields as normal extractions, build a `FieldExtractor` and add it to a `Registry`. Their kind is `answer.<field name>`, unless the field names another in `kind`.
 
 ## What is checked
 

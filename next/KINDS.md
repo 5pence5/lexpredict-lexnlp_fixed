@@ -19,7 +19,6 @@ Use a name from this table when one fits. Add a row when you add a kind.
 | `identifier.<what>`: `company`, `tax`, `bank`, `security`, `person`, `other` | Registered numbers. The exact scheme is in the value | `IdentifierValue` |
 | `obligation`, `permission`, `prohibition` | Who must, may or must not do what | own type, with parts |
 | `clause`, `clause.<type>` | Clauses by type | own type |
-| `answer.<name>` | A field filled by a language model, with checked quotes | any core value |
 | `finding` | A drafting problem | own type |
 
 Relation kinds have their own names: `term.refers_to`, `mention.refers_to`, `reference.points_to`, `citation.antecedent`.
