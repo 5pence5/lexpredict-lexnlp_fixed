@@ -30,6 +30,15 @@ Added
   model, annotations have the same shape as those of the rules, and texts over
   127 words no longer fail.  ``definition_model_layered.skops.zip`` is no longer
   bundled.  ``LayeredDefinitionDetector`` still reads models trained by users.
+* Conditions and constraints in German, Spanish and Portuguese, in
+  ``lexnlp.extract.{de,es,pt}.conditions`` and ``constraints``, with the same
+  fields as the English ones.
+* German, Spanish and Portuguese definitions are found by a new grammar, which
+  reads glossaries, operators such as "significa" and party labels such as
+  "nachfolgend", and gives the meaning, kind and aliases.  **Changed:** as in
+  English, ``coords`` now cover the term only and ``name`` has no quotation
+  marks.  Statements such as "the contract is void" are no longer definitions.
+  The ``make_*_definitions_parser`` functions still give the old results.
 * ``scripts/score_clauses.py`` and labelled contract passages in
   ``benchmarks/labels`` measure all of this.
 * An experimental lossless English legal-document hierarchy with exact source

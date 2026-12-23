@@ -23,3 +23,21 @@ Tune on `dev` only:
 python scripts/score_clauses.py --show          # dev, with every mistake
 python scripts/score_clauses.py --split test    # confirm a finished change, totals only
 ```
+
+## German, Spanish and Portuguese
+
+| File | Passages (dev, test) | Definitions | Conditions | Constraints |
+| --- | --- | --- | --- | --- |
+| `clauses/german.jsonl` | 40, 8 | 88 | 123 | 94 |
+| `clauses/spanish.jsonl` | 35, 7 | 114 | 117 | 70 |
+| `clauses/portuguese.jsonl` | 18, 3 | 82 | 39 | 25 |
+
+These are short extracts from public contracts, laws and a few court decisions of Germany, Austria, Switzerland,
+Spain, Portugal, Brazil, other countries of Latin America and the European Union. Every row names its `source` and
+its `licence`; reuse needs that credit. Contact details and names of people which were found are masked with text of
+the same length. No document is in both halves. All types are labelled in every passage. The same warning holds:
+AI made the labels, nobody has checked them, and the test halves are small.
+
+```bash
+python scripts/score_clauses.py --language de
+```

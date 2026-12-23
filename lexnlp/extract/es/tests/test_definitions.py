@@ -47,8 +47,8 @@ class TestParseSpanishDefinitions(TestCase):
 
         Asserts that:
         - Two definition annotations are returned for the input '(en adelante, "ESET" o "el Proveedor") y usted'.
-        - When a locale ('ru') is provided, the second annotation has locale 'ru' and the coordinates of the term, (24, 36).
-        - The second annotation's name equals the term without its quotation marks and its text equals the parenthesized phrase without surrounding parentheses.
+        - When a locale ('ru') is provided, the second annotation has locale 'ru' and the coordinates of its term.
+        - The second annotation's name equals the quoted term without its quotation marks, and the other term is its alias.
         - When no locale is provided, the second annotation's inferred locale is 'es'.
         """
         text = """(en adelante, "ESET" o "el Proveedor") y usted"""
@@ -58,7 +58,7 @@ class TestParseSpanishDefinitions(TestCase):
         self.assertEqual((24, 36), ret[1].coords)
 
         self.assertEqual("el Proveedor", ret[1].name)
-        self.assertEqual('en adelante, "ESET" o "el Proveedor"', ret[1].text.strip(" ()"))
+        self.assertEqual(("ESET",), ret[1].aliases)
 
         ret = get_definition_annotation_list(text)
         self.assertEqual("es", ret[1].locale)
