@@ -69,8 +69,9 @@ EXPECTED_ERRORS: dict[str, tuple[type[Exception], ...]] = {
     "lexnlp.extract.common.durations.durations_parser.": (NotImplementedError,),
     # Documented: the text has to be a number.
     "lexnlp.extract.en.amounts.text2num": (RuntimeError, ValueError),
-    # Needs the optional spaCy package.
+    # These need the optional spaCy and GLiNER packages.
     "lexnlp.extract.ml.classifier.spacy_token_sequence_model.": (ImportError,),
+    "lexnlp.extract.ner.gliner_backend.": (ImportError,),
 }
 
 CRASH_TIME_LIMIT = 10.0
@@ -398,17 +399,21 @@ def _seconds(target: Target, text: str, limit: float) -> float:
     return time.perf_counter() - started
 
 
-def _slowdown(target: Target, small: str, large: str, limit: float, noticeable: float) -> str:
-    """Compare the times for *small* and *large*, and describe the difference if it is too big."""
+def _slowdown(target: Target, parts: Sequence[str], large: str, limit: float, noticeable: float) -> str:
+    """
+    Compare the times for *large* and for its equally long *parts*, and describe the difference if it is too big.
+
+    An extractor returns at once from a text without its keyword, so the slowest part is the one to compare with.
+    """
     slow = _seconds(target, large, limit)
     if slow < noticeable:
         return ""
     # A busy machine can only make a run slower, so the fastest run is the fair one.
     slow = min(slow, _seconds(target, large, limit))
-    fast = min(_seconds(target, small, limit) for _ in range(3))
+    fast = max(min(_seconds(target, part, limit) for _ in range(3)) for part in parts)
     if slow < noticeable or (slow < limit and slow / fast <= MAX_GROWTH):
         return ""
-    return f"{len(small)} characters take {fast:.2f} s and {len(large)} take {slow:.2f} s"
+    return f"{len(parts[0])} characters take {fast:.2f} s and {len(large)} take {slow:.2f} s"
 
 
 def check_scaling(
@@ -420,7 +425,7 @@ def check_scaling(
     for seed in seeds:
         text = seed * (GROWTH * SCALING_SMALL // len(seed) + 1)
         small, large = text[: max(SCALING_SMALL, len(seed))] + "!", text[: GROWTH * SCALING_SMALL] + "!"
-        detail = _slowdown(target, small, large, limit, SCALING_NOTICEABLE)
+        detail = _slowdown(target, [small], large, limit, SCALING_NOTICEABLE)
         if detail:
             findings.append(Finding(target.name, "slowdown", detail, seed))
             if len(findings) == MAX_SLOWDOWNS:
@@ -441,8 +446,8 @@ def check_document(target: Target, limit: float = DOCUMENT_TIME_LIMIT) -> list[F
     contracts = _contracts()
     contracts *= GROWTH * DOCUMENT_SMALL // len(contracts) + 1
     _seconds(target, PASSAGES[0], limit)
-    small, large = contracts[:DOCUMENT_SMALL], contracts[: GROWTH * DOCUMENT_SMALL]
-    detail = _slowdown(target, small, large, limit, DOCUMENT_NOTICEABLE)
+    parts = [contracts[i * DOCUMENT_SMALL : (i + 1) * DOCUMENT_SMALL] for i in range(GROWTH)]
+    detail = _slowdown(target, parts, "".join(parts), limit, DOCUMENT_NOTICEABLE)
     return [Finding(target.name, "slowdown", detail, "test_data/1*")] if detail else []
 
 

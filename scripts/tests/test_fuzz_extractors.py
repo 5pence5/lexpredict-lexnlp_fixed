@@ -181,6 +181,15 @@ def test_document_check(monkeypatch: pytest.MonkeyPatch) -> None:
     assert fuzz.check_document(_target(_quadratic, takes_fragment=True)) == []
 
 
+@pytest.mark.usefixtures("_short_waits")
+def test_a_keyword_late_in_the_document_is_not_a_slowdown(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "DOCUMENT_SMALL", 2000)
+    monkeypatch.setattr(fuzz, "_contracts", lambda: "a" * 7000 + "©" + "a" * 999)
+    assert fuzz.check_document(_target(lambda text: _linear(text) if "©" in text else None)) == []
+    (finding,) = fuzz.check_document(_target(lambda text: _quadratic(text) if "©" in text else None))
+    assert finding.problem == "slowdown"
+
+
 def test_run_one_runs_each_check(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(fuzz, "check_scaling", lambda target: ["scaling"])
     monkeypatch.setattr(fuzz, "check_document", lambda target: ["document"])
