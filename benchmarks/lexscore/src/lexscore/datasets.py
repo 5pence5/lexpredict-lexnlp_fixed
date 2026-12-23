@@ -222,7 +222,7 @@ def agreement_dates() -> Iterator[Document]:
             yield Document(title, group, split, text, [Answer(spans, (date,))])
 
 
-_DAYS = {"day": (1,), "month": (30,), "year": (365, 360)}
+_DAYS = {"day": (1,), "week": (7,), "month": (30,), "quarter": (90, 91), "year": (365, 360)}
 
 
 def duration_values(amount: int, unit: str) -> tuple[str, ...]:
@@ -492,7 +492,7 @@ def accepted_values(kind: str, value: str | None) -> tuple[str, ...]:
     if value is None:
         return ()
     if kind == "duration":
-        match = re.fullmatch(r"(\d+) (day|month|year)", value)
+        match = re.fullmatch(r"(\d+) (day|week|month|quarter|year)", value)
         return duration_values(int(match[1]), match[2]) if match else (value,)
     return (canonical(value),)
 

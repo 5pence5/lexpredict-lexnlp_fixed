@@ -89,7 +89,7 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 | Type | Value |
 | --- | --- |
 | `date` | `2026-12-23` |
-| `duration` | `30 day`, `6 month`, `2 year`, `5 business_day` |
+| `duration` | `30 day`, `2 week`, `6 month`, `1 quarter`, `2 year`, `5 business_day` |
 | `money` | `USD 1500.50` |
 | `percent` | `2.5` |
 | `ratio` | `3:1` |

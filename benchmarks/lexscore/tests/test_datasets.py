@@ -76,6 +76,7 @@ def test_values_are_compared_as_numbers():
 def test_month_and_year_lengths():
     assert duration_values(30, "day") == ("30",)
     assert duration_values(12, "month") == ("360", "365")
+    assert accepted_values("duration", "6 week") == ("42",)
     assert accepted_values("duration", "2 year") == ("720", "730")
     assert accepted_values("duration", "5 business_day") == ("5 business_day",)
 
