@@ -195,7 +195,7 @@ def test_well_supported_findings_are_marked() -> None:
     )
     a = analyze(text)
     assert [(f.kind, f.subject) for f in a.likely_findings] == [
-        *[("unused_term", "Discount"), ("missing_attachment", "Schedule 9")],
+        ("missing_attachment", "Schedule 9"),
         ("wrong_self_reference", "2"),
     ]
 
@@ -238,12 +238,15 @@ def test_a_provision_that_an_amendment_changes_is_in_the_other_document() -> Non
 
 
 def test_a_form_does_not_give_likely_faults() -> None:
-    body = '1. Fee. The "Service Fee" means ten dollars.\n2. Law. English law applies.\n'
-    assert [f.subject for f in analyze(body).likely_findings] == ["Service Fee"]
+    body = (
+        '1. Fee. The "Fee" means ten dollars.\n2. Law. English law applies to the Fee.\n'
+        '3. More. The "Fee" means a price for the goods of the seller.\n'
+    )
+    assert [f.subject for f in analyze(body).likely_findings] == ["Fee"]
     text = "1. Form. The form is in Exhibit A.\n\nEXHIBIT A\n\nForm of Order\n\n" + body
     a = analyze(text)
-    assert [f.subject for f in a.findings if f.kind == "unused_term"] == ["Service Fee"]
-    assert not [f for f in a.likely_findings if f.kind == "unused_term"]
+    assert [f.subject for f in a.findings if f.kind == "duplicate_definition"] == ["Fee"]
+    assert not a.likely_findings
 
 
 def test_an_undefined_term_is_only_possible() -> None:
@@ -341,7 +344,8 @@ def test_the_definitions_clause_is_not_a_limit(words: str) -> None:
 
 def test_a_limit_to_one_paragraph() -> None:
     text = (
-        '1. Pay.\n(a) First. Text.\n(b) For the purposes of this paragraph (b), "Day" means a day.\n'
+        "1. Pay.\n(a) First. Text.\n"
+        '(b) For the purposes of this paragraph (b), "Day" means a day.\n'
         "2. Law. Text.\n"
     )
     a = analyze(text)
@@ -352,3 +356,102 @@ def test_a_limit_to_one_paragraph() -> None:
 def test_who_issued_a_document_is_not_the_document() -> None:
     text = '1. Terms. "Ratio" has the meaning given in notes issued by the Board.\n'
     assert [d.instrument for d in analyze(text).definitions] == [""]
+
+
+SHORT = """SERVICE AGREEMENT
+
+This Agreement is made between Alpha Ltd and Beta Ltd.
+
+1. Services. Alpha provides the services.
+
+2. Fees. Beta pays the fees.
+
+3. Term. The term is one year.
+
+4. Law. English law applies.
+
+"""
+SIGNED = "\nIN WITNESS WHEREOF the parties have signed.\n"
+
+
+@pytest.mark.parametrize(
+    ("clause", "likely"),
+    [
+        ("5. End. This survives with Section 9(d).", True),
+        (
+            "5. End. Under the Securities Exchange Act, a holder is one that Section 13(d) names.",
+            False,
+        ),
+        ("5. End. The credit under Section 162(m) is lost.", False),  # far past the last clause
+        ("5. End. This applies while you are a Section 16 Officer.", False),
+        ("5. End. Alpha may end this as Article 14 of AIA Document A201-1997 provides.", False),
+        ("5. End. This is final under this Section 7.", False),  # a scan may have lost "7."
+    ],
+)
+def test_a_number_that_is_not_here_may_belong_elsewhere(clause: str, likely: bool) -> None:
+    found = analyze(f"{SHORT}{clause}\n{SIGNED}").likely_findings
+    assert [f.kind for f in found] == ["broken_reference"] * likely
+
+
+def test_a_contract_that_is_cut_off_has_no_broken_references() -> None:
+    assert not analyze(f"{SHORT}5. End. This survives with Section 9.\n").likely_findings
+
+
+def test_your_agreement_is_another_document() -> None:
+    a = analyze("Employment Agreement\n\n1. Pay. See paragraph 7(b) of your Employment Agreement.")
+    assert [r.scope for r in a.references] == ["external"]
+
+
+@pytest.mark.parametrize(
+    ("words", "likely"),
+    [
+        ("“Heir” means a child of the seller.", True),
+        ("If no person is named, “Heir” means a child of the seller.", False),
+        ("In this Section 6, “Heir” means a child of the seller.", False),
+        ("“Heir”, with respect to a trust, means a child of the seller.", False),
+        ("The word “Heir” shall be deemed to include a child of the seller.", False),
+    ],
+)
+def test_a_second_meaning_for_a_case_of_its_own(words: str, likely: bool) -> None:
+    text = f"{SHORT}5. Names. “Heir” means whoever the owner chose in a will.\n\n6. More. {words}\n"
+    found = [f.kind for f in analyze(text).likely_findings]
+    assert found == ["duplicate_definition"] * likely
+
+
+def test_a_term_with_two_names_is_used_by_either() -> None:
+    text = f"{SHORT}5. Time. “Year or Fiscal Year” means a year. Fees are due each Fiscal Year.\n"
+    assert not analyze(text).findings
+
+
+@pytest.mark.parametrize("between", ["", "OR\n", "[Delete one]\n"])
+def test_two_clauses_to_choose_from(between: str) -> None:
+    text = f"{SHORT}5. Notice.\n5.1 Beta gives notice by post.\n"
+    text += f"{between}5.1 Beta gives notice by hand.\n"
+    found = [f.kind for f in analyze(text).likely_findings]
+    assert found == ([] if between else ["duplicate_number"])
+
+
+def test_an_inserted_clause_does_not_repeat_the_number() -> None:
+    text = f"{SHORT}5. Notice.\n5.1 Beta gives notice.\n5.1A Alpha replies.\n5.2 Both agree.\n"
+    assert not analyze(text).findings
+
+
+def test_a_schedule_in_two_parts() -> None:
+    price = "The price is ten dollars for each box that Beta takes from the store. " * 8
+    text = f"{SHORT}5. Price. It is in Schedule 3.\n\nSchedule 3a\n\n{price}\n\n"
+    text += f"Schedule 3b\n\n{price}\n"
+    a = analyze(text)
+    assert [c.full for c in a.clauses][-2:] == ["Schedule 3a", "Schedule 3b"]
+    assert not a.likely_findings
+
+
+def test_a_slip_that_is_repeated_is_shown_once() -> None:
+    text = f"{SHORT}5. End. Schedule 9 applies. The price is in Schedule 9. See Schedule 9.\n"
+    text += "\n6. More. Beta signs this Section 5, and this Section 5 is final.\n"
+    found = [f.kind for f in analyze(text).likely_findings]
+    assert found.count("wrong_self_reference") == 1
+
+
+def test_other_languages_get_no_likely_faults() -> None:
+    text = "".join(f"{i}. Titre. Le contrat est régi par la loi du pays.\n" for i in range(1, 30))
+    assert not analyze(f"{text}30. Fin. Voir Annexe 4 et article 31.\n{SIGNED}").likely_findings

@@ -72,8 +72,8 @@ _INSTRUMENT = re.compile(
     r"\b(?:Agreement|Contract|Lease|Licen[cs]e|Deed|Indenture|Plan|Policy|Note|Warrant"
     r"|Guarantee|Guaranty|Mortgage|Statement|Certificate|Charter|Articles|By-?laws|Bylaws"
     r"|Memorandum|Addendum|Amendment|Terms|Conditions|Declaration|Order|Protocol|Schedule"
-    r"|Definitions|Letter|Report|Form)s?(?:\s+(?:of|for|with|on|to|between|dated|No)\b.*"
-    r"|\s*[(\d].*)?$",
+    r"|Definitions|Letter|Report|Form|Document|Instrument|Procedure|Ruling)s?(?:\s+(?:of|for|with|on|to|between|dated|No)\b.*"
+    r"|\s*[(\d].*|\s+[A-Z]\w*\d\S*)?$",
     re.IGNORECASE | re.DOTALL,
 )
 _HOLDER = re.compile(rf"{_G}(?:holders?|years?|periods?|dates?|terms?|amounts?)\b", re.IGNORECASE)
@@ -664,6 +664,8 @@ def _scope(
             name = owner["rest"]
         low = " ".join(name.lower().split())
         behind = after[m.end() :]
+        if re.search(r"\byour\b", m["which"]) and name[0].isupper():
+            return "external", name  # a letter that cites "your Employment Agreement"
         if name.islower():
             if _ANOTHER.search(m["which"]) or _MADE_WITH.match(behind):
                 return "external", name
@@ -683,7 +685,11 @@ def _scope(
         titled = re.search(r"\b(?:the|that|such|said)\b", m["which"])
         short = re.fullmatch(r"[A-Z]{2,6}", name)
         far = titled and (" " in name or short or mention.keyword in ATTACHMENTS)
-        if _INSTRUMENT.search(name) or far or re.fullmatch(r"[A-Z]{2,5}[- ]?\d{3,6}", name):
+        if (
+            _INSTRUMENT.search(name)
+            or far
+            or re.fullmatch(r"[A-Z]{2,5}[- ]?\d{2,6}(?:-\d+)?", name)
+        ):
             return "external", name
         return "unknown", name if titled else ""
     return "unknown", ""

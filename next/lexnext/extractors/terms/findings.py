@@ -479,7 +479,14 @@ def find_faults(
     _numbers(report, outline)
     report.items.sort(key=lambda f: (f.start, f.end, f.kind))
     support = _Support(text, outline, definitions)
-    return [replace(f, likely=support.likely(f)) for f in report.items]
+    out: list[Finding] = []
+    shown: set[tuple[str, str]] = set()
+    for f in report.items:
+        likely = (f.kind, f.subject) not in shown and support.likely(f)
+        if likely and f.subject:
+            shown.add((f.kind, f.subject))  # one slip that is repeated is shown once
+        out.append(replace(f, likely=likely))
+    return out
 
 
 _REDACTED = re.compile(r"\[\s*\*[\s*]*\]|\*{3,}")
@@ -506,6 +513,48 @@ _PAPER = re.compile(
 )
 
 
+# A law, or an agreement other than this one, that a nearby number may belong to.
+_LAW = re.compile(
+    r"\b[A-Z][\w’'-]*\s+(?:(?:of|for|and|the)\s+)?(?:\([\w\s]{1,40}\)\s+)?"
+    r"(?:Acts?|Code|Regulations?|Order|Rules|Statutes?|Directive|By-?laws|Constitution)\b"
+    r"|\b(?i:regulations?|code)\s+\w+\s*$"
+)
+_OTHER_PAPER = re.compile(
+    r"\b(?:the|such|that|your|its|their|an?)\s+(?:[A-Z][\w’'-]+\s+){1,5}"
+    r"(?:Agreement|Lease|Plan|Deed|Contract|Indenture|Policy|Licen[cs]e)\b"
+)
+# The rest of a line in a table of contents, up to the page and the next entry
+_CONTENTS = re.compile(
+    r"[.:]?[ \t]*[A-Z][^;:]{2,110}?[\s.]+(?:\d{1,3}|[ivx]{1,5})\s+(?:section|article|clause|\d+\.)",
+    re.IGNORECASE,
+)
+_CONDITION = re.compile(
+    r"\b(?:if|where|when|unless|in\s+(?:the|any)\s+(?:case|event|absence)"
+    r"|for\s+(?:the\s+)?purposes?\s+of|with\s+respect\s+to|in\s+relation\s+to|then|(?:in|for)\s+this\s+\w+"
+    r"|for\s+(?:these|such)\s+purposes|not\s+include)\b[^;“\"]{0,120}[“\"\s]*$",
+    re.IGNORECASE,
+)
+# "shall mean those payments described in Section 6.2", "shall be deemed to include them"
+_NOT_ANEW = re.compile(
+    r"^[”\"\s]*(?:(?:(?:shall|will)\s+)?be\s+(?:deemed|construed|determined)\b"
+    r"|(?:shall\s+)?(?:means?|refers?)\b[^.]*?\b(?:(?:described|specified|listed)\s+in"
+    r"|set\s+(?:forth|out)\s+in|successors?)\b)",
+    re.IGNORECASE,
+)
+_QUALIFIED = re.compile(
+    r"[”\"\s]*,?\s*(?:(?:as|when)\s+used\s+with\s+respect|for\s+(?:the\s+)?purposes?|with\s+respect"
+    r"|in\s+relation|in\s+respect|where|if|when)\b",
+    re.IGNORECASE,
+)
+_CHOICE = re.compile(
+    r"(?:^|[\]\s])(?:OR|AND/OR|\[?(?:EITHER|ALTERNATIVE|OPTION)\b.{0,20})(?=[\s\[]*$)", re.M
+)
+_TO_FILL = re.compile(
+    r"_{4,}|\[\s*(?:[●•*]|insert\b|name\b|date\b|amount\b|address\b|\.{2,}|…|_+|delete\b)|\.{8,}|…{3,}",
+    re.IGNORECASE,
+)
+
+
 class _Support:
     """Decides which findings the text supports well enough to show without being asked.
 
@@ -526,10 +575,21 @@ class _Support:
         )
         signed = _SIGNED.search(text, len(text) // 3)
         self.end = signed.start() if signed else len(text)
+        self.whole = signed is not None  # not cut off somewhere
+        count = len(re.findall(r"\w+", self.low))
+        self.english = count < 200 or len(re.findall(r"\b(?:the|of|and)\b", self.low)) > count / 25
+        self.numbers = {c.number for c in outline.clauses if c.number}
+        self.last = max((c.number[0] for c in outline.clauses if c.number), default=0)
+        self.form = len(_TO_FILL.findall(text)) > 5
+        self.labels = {
+            c.full.lower() for c in outline.clauses if c.kind == "attachment" and c.parent is None
+        }
 
     def likely(self, f: Finding) -> bool:
         """Whether a person should see this finding by default."""
-        if f.severity == "info" or self.amends or f.start > self.end:
+        if f.severity == "info" or self.amends or f.start > self.end or not self.english:
+            return False
+        if any(_CONTENTS.match(self.text, at) for at in (f.end, *(end for _, end in f.related))):
             return False
         if self.outline.container(self.outline.at(f.start)) is not None:
             return False
@@ -551,8 +611,20 @@ class _Support:
             is not None
         )
 
+    def _of_another(self, f: Finding, *, papers: bool) -> bool:
+        """Whether a law or another agreement was named just before, which has such a number."""
+        before = self.text[max(0, f.start - 500) : f.start]
+        return _LAW.search(before) is not None or (
+            papers and _OTHER_PAPER.search(before, max(0, len(before) - 250)) is not None
+        )
+
     def _missing_attachment(self, f: Finding) -> bool:
-        return (
+        name = f.subject.lower()
+        if any(re.fullmatch(rf"{re.escape(name)}[-. ]?[a-z\d]", x) for x in self.labels):
+            return False  # Schedule 3 is here in parts, 3a and 3b
+        if re.fullmatch(r"\w+ \d{2,}", name) and name[:-1] in self.labels:
+            return False  # "Schedule 4" with the mark of a footnote behind it
+        return not self._of_another(f, papers=False) and (
             _LEADS_IN.search(self.text[max(0, f.start - 40) : f.start]) is not None
             and "list of attachments" not in f.message
             and not self._opens_line(f.subject)
@@ -566,13 +638,13 @@ class _Support:
         """Never: of some 40 that were read, most were names or were defined in an unusual way."""
         return False
 
-    def _unused_term(self, f: Finding) -> bool:
-        here = self.definitions.get(f.start)
-        if here is None or here.kind == "row" or "." in f.subject:
-            return False
-        if here.kind == "pointer" and _REDACTED.search(self.text):
-            return False
-        return self.low.count(" ".join(f.subject.lower().split())) == 1
+    def _blank_reference(self, f: Finding) -> bool:
+        """Blanks are what a form is for, and "Soc. Sec. #" is one of its lines."""
+        return not self.form and not re.search(r"\bSoc\.?\s*$", self.text[: f.start][-12:])
+
+    def _unused_term(self, _: Finding) -> bool:
+        """Never: it is often right, but readers found it useful in 2 cases of 14."""
+        return False
 
     def _duplicate_definition(self, f: Finding) -> bool:
         """At least one says "means", neither points back, and the wordings differ."""
@@ -580,8 +652,28 @@ class _Support:
         if any(d is None or d.kind not in {"means", "inline"} for d in both):
             return False
         a, b = (d for d in both if d is not None)
+        if "inline" in {a.kind, b.kind} and min(a.start, b.start) < 3000:
+            return False  # a party, or the subject, that the opening named in passing
+        if any(_NOT_ANEW.search(self.text[d.end : d.end + 260].split(";")[0]) for d in (a, b)):
+            return False
+        if self.text[a.start : a.end] != self.text[b.start : b.end] and (
+            self.text[a.start : a.end].islower() or self.text[b.start : b.end].islower()
+        ):
+            return False  # "gas" in general, and "Gas" that meets the specification
         if a.kind == b.kind == "inline" or _PAPER.search(f.subject):
             return False
+        if any(
+            not re.search(r"[“\"]", self.text[d.start - 2 : d.end + 2])
+            and re.search(r"\w[ \t]*$", self.text[: d.start][-24:])
+            for d in (a, b)
+        ):
+            return False  # "The existence of a Disability means that ..."
+        if any(
+            _CONDITION.search(self.text[max(0, d.start - 160) : d.start])
+            or _QUALIFIED.match(self.text, d.end)
+            for d in (a, b)
+        ):
+            return False  # each holds for a case of its own
         if any(_REFERS_BACK.search(self.text[max(0, d.start - 90) : d.end + 90]) for d in (a, b)):
             return False
         one, two = (set(re.findall(r"\w+", self.text[slice(*d.body)].lower())) for d in (a, b))
@@ -596,6 +688,7 @@ class _Support:
         return (
             here is not None
             and cited is not None
+            and not re.match(r"\.(?:[A-Z0-9]|\s+[A-Z]{4})", self.text[f.end : f.end + 9])
             and here.confidence >= 0.8
             and len(here.number) == len(cited.number) > 0
             and here.number[:-1] == cited.number[:-1]
@@ -604,12 +697,20 @@ class _Support:
         )
 
     def _misplaced_definition(self, f: Finding) -> bool:
+        target = self.outline.at(f.related[0][0])
+        if ". " in f.subject or target is None or target.marks or target.confidence < 0.8:
+            return False
         return "does not appear there" in f.message and not re.search(
-            r"\bdefined\s+as\b", self.text[max(0, f.start - 100) : f.start]
+            r"\bdefined\s+as\b|\bas\s+(?:such\s+term\s+is\s+)?defined\s+(?:in|under)\b"
+            r"|\bexcept\b|\bappears?\s+in\b",
+            self.text[max(0, f.start - 100) : f.start],
         )
 
     def _duplicate_number(self, f: Finding) -> bool:
         """Both must open with a title or a sentence, not with the rest of a broken line."""
+        between = self.text[f.related[0][1] : f.start]
+        if self.form or _CHOICE.search(between) or between.rstrip().endswith("]"):
+            return False  # a form offers both, and one is to be deleted
         ends = [f.end, *(end for _, end in f.related)]
         shapes = {re.sub(r"\w+", "9", self.text[a:b]) for a, b in [(f.start, f.end), *f.related]}
         if len(shapes) > 1:
@@ -622,19 +723,52 @@ class _Support:
             for e in ends
         )
 
+    def _not_ours(self, f: Finding) -> bool:
+        """Whether the number belongs to a law or a heading, or was lost from its own clause."""
+        after = self.text[f.end : f.end + 120]
+        head = number(split_label(f.subject)[0]) or (0,)
+        return (
+            re.search(
+                rf"\b(?:section|article|clause)\s+{re.escape(split_label(f.subject)[0] or '-')}"
+                r"[.:]\s+(?-i:[A-Z])",
+                self.text,
+                re.IGNORECASE,
+            )
+            is not None  # its heading is there, and was not read as one
+            or re.match(r"\.\s*[A-Z][\w ]+\.\s*[A-Z]|\s+[A-Z][a-z]+\b|\.\d", after) is not None
+            or re.search(r"\bthis\s+\w+\s*$", self.text[: f.start][-24:]) is not None
+            or head[0] > 2 * self.last
+            or re.search(
+                rf"\b{re.escape(f.subject)}(?:\([^)]{{1,4}}\))*,?\s+of\s+the\s+(?:[A-Z][\w.]*\s+){{0,5}}"
+                r"(?:Code|Act)\b",
+                self.text,
+            )
+            is not None
+        )
+
     def _broken_reference(self, f: Finding) -> bool:
         return (
             f.severity == "error"
             and "does not exist" in f.message
             and not self._opens_line(f.subject)
+            and not self._of_another(f, papers=True)
+            and not self._not_ours(f)
+            and (self.whole or number(split_label(f.subject)[0]) in self.numbers)
             and not re.match(
-                r"\s*(?:of|to|in)\s+(?:the|an?|its|their|such)\s+[A-Z]",
+                r"\s*(?i:of|to|in)\s+(?:(?i:the|an?|its|their|such|your)\s+)?[A-Z]",
                 self.text[f.end : f.end + 24],
             )
         )
 
     def _reference_title_mismatch(self, f: Finding) -> bool:
-        return f.severity == "error" or "cited for termination" in f.message
+        if f.severity == "error":
+            return True
+        before = self.text[max(0, f.start - 110) : f.start]
+        return "cited for termination" in f.message and not re.search(
+            r"\b(?:notice|date|time|day|effective|prior|before|after|upon|following)\b",
+            before,
+            re.I,
+        )
 
 
 def _where(outline: Outline, pos: int) -> str:
@@ -724,6 +858,9 @@ def _definitions(
         if short and _initials(short[1], d.term):
             continue  # IVK ("Installed Volume Kit") only spells the letters out
         if any(form in by_term and form != key(d.term) for form in variants(d.term)):
+            continue
+        choice = re.split(r"\s+or\s+|\s*/\s*", d.term)  # "Calendar Year or Year"
+        if len(choice) > 1 and any(counter.count(part) > 1 for part in choice if part):
             continue
         if any(form in written for form in _derived(d.term)) or any(
             counter.count(form) for form in _respelled(d.term)
@@ -1228,7 +1365,7 @@ def _references(
 
 
 _TERMINATES = re.compile(
-    r"\bterminat(?:es?|ed|ion|ing)\b[^.;:()]{0,40}\b(?:under|pursuant\s+to|in\s+accordance\s+with"
+    r"\bterminat(?:es?|ed|ion|ing)\b(?:(?!\b(?:are|is|was|were|be|been|shall|will|may|must)\b)[^.;:()]){0,40}\b(?:under|pursuant\s+to|in\s+accordance\s+with"
     r"|as\s+(?:provided|set\s+(?:out|forth))\s+in)\s+(?:the\s+(?:provisions"
     r"|terms)\s+of\s+)?\w*\s*$",
     re.IGNORECASE,
@@ -1453,6 +1590,7 @@ def _numbers(report: _Report, outline: Outline) -> None:
                 a.number
                 and a.number != (1,)  # a second "1." starts a new list
                 and a.number == b.number
+                and a.full == b.full  # "12.1A" follows "12.1"
                 and a.marks == b.marks
                 and a.kind == b.kind
                 and not a.marks

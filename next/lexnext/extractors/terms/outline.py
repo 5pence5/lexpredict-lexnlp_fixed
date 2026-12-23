@@ -26,7 +26,7 @@ _ATTACHMENT = re.compile(
     r"(?<![\w-])(?P<word>EXHIBIT|SCHEDULE|ANNEX(?:URE)?|APPENDIX|ATTACHMENT|ADDENDUM"
     r"|Exhibit|Schedule|Annex(?:ure)?|Appendix|Attachment|Addendum)"
     r"(?:[ \t\xa0]+(?:(?i:No\.?"
-    r"|Number)[ \t]*)?[\"“'‘]?(?P<id>\d{1,3}(?:[.-]\d{1,3})*[A-Z]?(?:\([a-z0-9]{1,3}\))*"
+    r"|Number)[ \t]*)?[\"“'‘]?(?P<id>\d{1,3}(?:[.-]\d{1,3})*[A-Za-z]?(?:\([a-z0-9]{1,3}\))*"
     r"|[IVX]{1,5}(?!\w)"
     r"|[A-Z]{1,2}(?:[.-]?\d{1,3})*(?:-[A-Z])?|(?i:one|two|three|four|five|six|seven|eight|nine"
     r"|ten))[\"”'’]?(?![\w]))?"
