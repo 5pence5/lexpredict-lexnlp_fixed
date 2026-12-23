@@ -197,3 +197,10 @@ def test_long_repetitive_text_is_fast(find, text):
     start = time.perf_counter()
     find(text)
     assert time.perf_counter() - start < 10
+
+
+@pytest.mark.parametrize("space", [" ", "\n", "\t", "\xa0", " \n"])
+def test_acts_long_runs_of_space_take_linear_time(space):
+    started = time.perf_counter()
+    assert get_act_list(space * 20_000) == []
+    assert time.perf_counter() - started < 2

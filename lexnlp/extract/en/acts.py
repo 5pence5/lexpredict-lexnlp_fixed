@@ -23,6 +23,8 @@ _COUNTRIES = (
     "Irish|Israeli|Italian|Japanese|Korean|Luxembourg|Mexican|Norwegian|Philippine|Polish|Portuguese|Russian|Spanish|"
     "Swedish|Swiss|Turkish"
 )
+# Also ordinary words, therefore they need a word in small letters in front of them
+_PLAIN_LAWS = "Labor|Executive|Tax|Companies|Competition|Arbitration|Mining|Petroleum"
 # Statutes which aren't called acts. "Governing Law" or "Applicable Law" are no statutes,
 # therefore only these names count, optionally with a state or a country in front of them.
 _CODE_NAMES = "|".join(
@@ -43,7 +45,8 @@ _CODE_NAMES = "|".join(
         "Real Property Law",
         "Freedom of Information Law",
         "Civil Practice Laws? and Rules",
-        "(?<=[a-z.]\\s+)(?:Labor|Executive|Tax|Companies|Competition|Arbitration|Mining|Petroleum) Law",
+        # looks back only once the name is found: looking back over spaces at every position is slow
+        rf"(?:{_PLAIN_LAWS}) Law(?<=[a-z.]\s+(?:{_PLAIN_LAWS}) Law)",
         "Health (?:and|&) Safety Code",
         "Business (?:and|&) Professions Code",
         "Business (?:and|&) Commerce Code",
@@ -70,7 +73,7 @@ _CODE_NAMES = "|".join(
         # capitals gone wrong: "the SECURITIES act"
         "(?:[Ss]ecurities|SECURITIES)(?: (?:[Ee]xchange|EXCHANGE))? act",
         # "the French Social Security Code"
-        rf"(?<=(?:{_COUNTRIES}) )(?:(?:[A-Z][a-z]+|and|of) ){{1,4}}(?:Code|Ordinance)",
+        rf"(?<=(?:{_COUNTRIES})\s)(?:(?:[A-Z][a-z]+|and|of) ){{1,4}}(?:Code|Ordinance)",
     )
 )
 # Statutes that go by their initials, but not the terms made of them ("ERISA Affiliate")
