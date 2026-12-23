@@ -10,8 +10,9 @@ and a signature line under it.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 
-from .introduction import _NOT_A_NAME, Draft, clean
+from .introduction import _NOT_A_NAME, AS_ROLE, Draft, clean
 from .legal_forms import same_name, strip_form
 from .names import has_form, looks_organisational, read_name
 from .records import Alias
@@ -25,14 +26,11 @@ _TWO = re.compile(
     re.S,
 )
 _REST = re.compile(
-    r"[\s,.]*(?:(?:an?|as|in\s+its|by\s+its|by|f/k/a|formerly|d/b/a|on\s+behalf|acting|the|successor|its)\b|\(|:|$)",
+    r"[\s,.]{0,20}(?:(?:an?|as|in\s+its|by\s+its|by|f/k/a|formerly|d/b/a|on\s+behalf|acting|the|successor|its)\b|\(|:|$)",
     re.I,
 )
 _ACTS_FOR = re.compile(
-    r"(?i)[\s,]*(?:as\s+)?(?:its|the|a|sole|their)?\s*(?:sole\s+|managing\s+)?(?:general\s+partner|managing\s+member|sole\s+member|manager|investment\s+(?:manager|adviser|advisor)|attorney)\b"
-)
-_AS_ROLE = re.compile(
-    r"[\s,]{0,6}(?:individually\s+and\s+)?(?:as|AS)\s+(?:an?\s+|the\s+)?(?P<role>[A-Z][A-Za-z\-]+(?:\s[A-Z][A-Za-z\-]+){0,2})\b"
+    r"(?i)[\s,]{0,9}(?:as\s+)?(?:(?:its|the|a|sole|their)\s+)?(?:sole\s+|managing\s+)?(?:general\s+partner|managing\s+member|sole\s+member|manager|investment\s+(?:manager|adviser|advisor)|attorney)\b"
 )
 _GROUP = re.compile(
     r"(?m)^[ \t]*(?:THE\s+|The\s+)?(?:OTHER\s+|Other\s+)?(?P<label>[A-Z][A-Za-z\- ]{3,40}?)\s*:[ \t]*$"
@@ -126,7 +124,8 @@ def signing_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         signs = [False] * len(names)
         for i in range(len(names) - 1, -1, -1):
             stop = names[i][2]
-            following = next((m for m in marks if m >= names[i][1]), None)
+            at = bisect_left(marks, names[i][1])
+            following = marks[at] if at < len(marks) else None
             nxt = names[i + 1][0] if i + 1 < len(names) else None
             if following is not None and (nxt is None or following < nxt):
                 signs[i] = following - names[i][1] < 330
@@ -190,7 +189,7 @@ def _is_same(known: str, name: str) -> bool:
 
 def _add_role(text: str, draft: Draft, floor: int, stop: int) -> None:
     """Take the role from ", as a Lender" or from a heading such as "GUARANTORS:"."""
-    match = _AS_ROLE.match(text, draft.end, min(len(text), stop + 80))
+    match = AS_ROLE.match(text, draft.end, min(len(text), stop + 80))
     if match and is_role(role := clean(match["role"])):
         draft.aliases.append(Alias(role, match.start("role"), match.end("role"), True))
         return

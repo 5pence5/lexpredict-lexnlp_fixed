@@ -107,6 +107,10 @@ _PRINT = {
 }
 
 
+# News, which names companies but binds nobody.
+_NO_CONTRACT = re.compile(
+    r"(?i)\bfor\s+immediate\s+release\b|(?:^|\n)\s*(?:press|news)\s+release\b"
+)
 # A blank line after every printed line, where a sentence goes on.
 _WRAP = re.compile(r"(?<=[^\n]{45})(?<![.:;])[ \t]*\n(?:[ \t]*\n)+(?=[ \t]*[A-Za-z(\"“])")
 
@@ -120,6 +124,8 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     text = _WRAP.sub(
         lambda m: m[0].replace("\n", " ", m[0].count("\n") - 1), text.translate(_PRINT)
     )
+    if _NO_CONTRACT.search(text, 0, 700):
+        return PartyResult(())
     drafts = _merge(read_introduction(text))
     if drafts and all(d.name and is_role(d.name) and not has_form(d.name) for d in drafts):
         drafts = []  # "by and between Bank and Borrower", named above

@@ -16,7 +16,7 @@ Incorporated|Inc|Corporation|Corp|Company|Co|Limited\s+Liability\s+Company|Limit
 |S\.?\s?A\.?\s?(?:P\.?I\.?\s?)?de\s+C\.?\s?V|S\.?\s?de\s+R\.?\s?L\.?\s+de\s+C\.?\s?V|S\.?p\.?A|S\.?r\.?l|S\.?L\.?U|S\.L|S\.A\.U|S\.A|SA
 |B\.?V\.?B\.?A|B\.?\s?V|N\.?\s?V|C\.?V\.?A|A/S|ApS|ASA|AS|AB|Oyj|Oy|HF|ehf
 |K\.?K|Kabushiki\s+Kaisha|G\.?K|Y\.?K|Sdn\.?\s*Bhd|Bhd|Pte|Pty|Pvt|Private|Proprietary|Tbk|JSC|PJSC|OJSC|CJSC|OOO|LDA|Lda|Sp\.?\s?z\s?o\.?\s?o|s\.r\.o|a\.s|d\.o\.o|Kft|Zrt|Nyrt
-|N\.\s?A|F\.S\.B|FSB|National\s+Association
+|N\.\s?A|F\.S\.B|FSB|FLCA|PCA|National\s+Association
 """
 _JOINED = re.sub(r"\n\|?", "|", _FORMS.strip())
 # Forms that are also ordinary words are only read as forms when capitalised.

@@ -412,6 +412,25 @@ def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
                 draft.aliases.append(Alias(label, s, e, is_role(label)))
 
 
+def _add_stated_role(text: str, draft: Draft, end: int) -> None:
+    """Take the role from "Harbor Bank, as Administrative Agent and Collateral Agent"."""
+    if any(a.is_role for a in draft.aliases):
+        return
+    match = AS_ROLE.match(text, draft.end, end)
+    while match and is_role(role := clean(match["role"])):
+        draft.aliases.append(Alias(role, match.start("role"), match.end("role"), True))
+        match = _AND_ROLE.match(text, match.end(), end)
+
+
+# "Harbor Bank, as a Lender"
+AS_ROLE = re.compile(
+    r"[\s,]{0,6}(?:individually\s+and\s+)?(?:as|AS)\s+(?:an?\s+|the\s+)?(?P<role>[A-Z][A-Za-z\-]+(?:\s[A-Z][A-Za-z\-]+){0,2})\b"
+)
+_AND_ROLE = re.compile(
+    r"\s+(?:and|AND)\s+(?:as\s+)?(?:an?\s+|the\s+)?(?P<role>[A-Z][A-Za-z\-]+(?:\s[A-Z][A-Za-z\-]+){0,2})\b(?!\s*,?\s+as\b)"
+)
+
+
 def _joint_targets(text: str, drafts: list[Draft], index: int, label: str) -> list[Draft]:
     """Find the parties that a joint label such as "collectively, the Sellers" covers."""
     first = index
@@ -524,7 +543,7 @@ def _find_label(text: str, draft: Draft, start: int) -> None:
     found = body.search(text, start)
     if found is None:
         return
-    for label in _labels(text, found.end() - 1, _paren_end(text, found.end() - 1, len(text)))[:1]:
+    for label in _labels(text, found.end() - 1, _paren_end(text, found.end() - 1, len(text)))[:2]:
         if not _COLLECTIVE.match(label[0]):
             draft.aliases.append(Alias(*label, is_role(label[0])))
 
@@ -672,6 +691,7 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
         stop = drafts[i + 1].start if i + 1 < len(drafts) else end
         _describe(text, draft, stop)
         _read_aliases(text, drafts, i, stop)
+        _add_stated_role(text, draft, stop)
         draft.kind = kind_of(draft.name, draft.entity_type is not None)
     return [d for d in drafts if d.name or d.aliases]
 
@@ -692,7 +712,7 @@ def _sentence_end_of_list(text: str, start: int, end: int) -> int:
 
 
 _NOT_A_NAME = re.compile(
-    r"(?i:(?:[\w/]+\s+)?(?:board|committee)\s+of\s+(?:the\s+)?(?:board|directors)|directors?\s+of|(?:executive\s+|senior\s+)?vice[\s\-]+president|chair\w*\s+of|(?:compensation|operating\s+company$|no/\d|president\s*(?:&|and)))"
+    r"(?i:(?:[\w/]+\s+)?(?:board|committee)\s+of\s+(?:the\s+)?(?:board|directors)|directors?\s+of|(?:executive\s+|senior\s+)?vice[\s\-]+president|chair\w*\s+(?:and|of)|(?:chief|senior|executive)\s[\w\s,&]{0,50}\bofficer|law\s+of|have\b|(?:compensation|operating\s+company$|no/\d|president\s*(?:&|and)))"
     r"|.*(?:['’]s$|(?i:\bsignator(?:y|ies)\s+hereto|\bparty\s+hereto|\bmay\s+make\b|\blegal\s+name\b))"
     r"|(?i:documents?|amendments?|business(?:es)?|assets|on|intellectual\s+property(?:\s+rights)?|restructuring\s+documents)$"
     r"|(?:[A-Z]{1,2}\d{1,2}[A-Z]?\s+)?\d[A-Z]{2}$"
@@ -758,6 +778,8 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         score += (2 if separated else 0.75) * any(
             not _COLLECTIVE.match(x[0]) for x in _labels(text, b, b + len(chunk) + 1)
         )
+    if (job := AS_ROLE.match(text, b, min(end, b + 90))) and is_role(clean(job["role"])):
+        score += 2.5
     if labels and not _COLLECTIVE.match(labels[0][0]):
         score += 2.5 + 0.5 * bool(PERSON_RE.fullmatch(name))
     elif paren and (bare := _BARE_ALIAS.match(text, b + paren.end() - 1, end)):

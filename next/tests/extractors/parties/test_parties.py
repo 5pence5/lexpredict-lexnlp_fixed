@@ -309,3 +309,56 @@ def test_name_broken_by_a_blank_line():
 def test_harder_names(name):
     text = f"{name}, with an office in Dayton"
     assert text[slice(*read_name(text, 0, len(text)))] == name
+
+
+def roles(text):
+    return [
+        (p.name, [a.text for a in p.aliases if a.stated]) for p in extract_parties(text).parties
+    ]
+
+
+def test_roles_given_with_as():
+    assert roles(
+        "This Agreement is among Alder Funding LLC, as Transferor, Alder US, Inc., as Performance "
+        "Guarantor, and Birch Bank, as Administrative Agent and Collateral Agent.\n\nWHEREAS"
+    ) == [
+        ("Alder Funding LLC", ["Transferor"]),
+        ("Alder US, Inc.", ["Performance Guarantor"]),
+        ("Birch Bank", ["Administrative Agent", "Collateral Agent"]),
+    ]
+
+
+def test_job_title_is_not_a_party():
+    assert roles(
+        'This Agreement is between Quill Foods Inc. (the "Company") and John Q. Sample, Chairman '
+        'and Chief Executive Officer of the Company (the "Executive").\n\nWHEREAS'
+    ) == [("Quill Foods Inc.", ["Company"]), ("John Q. Sample", ["Executive"])]
+
+
+def test_two_labels_in_a_letter():
+    assert roles(
+        "May 3, 2021\n\nAnn Reed\n4 Mill Road\n\nDear Ann:\n\nWe offer you the position of Vice "
+        'President of Alder Holdings, Inc. ("Alder" or the "Company").'
+    ) == [("Ann Reed", []), ("Alder Holdings, Inc.", ["Alder", "Company"])]
+
+
+def test_farm_credit_lenders_share_a_label():
+    assert roles(
+        'This Loan Agreement is made between Cedar Farms, Inc. ("Borrower") and Alder Bank, PCA '
+        'and Birch Bank, FLCA (collectively, "Lender").\n\nWHEREAS'
+    ) == [
+        ("Cedar Farms, Inc.", ["Borrower"]),
+        ("Alder Bank, PCA", ["Lender"]),
+        ("Birch Bank, FLCA", ["Lender"]),
+    ]
+
+
+def test_news_has_no_parties():
+    text = 'FOR IMMEDIATE RELEASE\n\nQuill Foods Inc. (the "Company") today said sales rose.'
+    assert not extract_parties(text).parties
+
+
+def test_initials_on_a_form_give_a_clean_span():
+    text = 'Employee:M G\nGrant Date: May 1\n\nQuill Foods Inc. (the "Company") grants shares.'
+    found = lexnext.extract(text, locale="en-US", kinds={"party"})
+    assert len(found.extractions) == 2
