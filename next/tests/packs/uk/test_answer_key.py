@@ -13,10 +13,10 @@ LABELS = Path(__file__).parent / "labels" / "uk_dev.jsonl"
 # kind: (labels found with the exact span and the right value, at least; other results, at most)
 INTERNATIONAL = {"gb.iban", "lei", "isin"}  # left to the European pack
 FLOORS = {
-    "citation.legislation": (104, 2),
-    "citation.rule": (1, 0),
+    "citation.legislation": (110, 0),
+    "citation.rule": (8, 0),
     "citation.case": (47, 0),
-    "citation.court": (13, 1),
+    "citation.court": (13, 0),
     "identifier": (35, 1),
 }
 

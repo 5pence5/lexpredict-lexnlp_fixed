@@ -72,14 +72,35 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
 
 ## Known gaps
 
+- Court rules are the weakest part: about a third of those in the held-back passages were missed.
 - Lower-case titles ("companies act 2006"), titles split by a hyphen at a line end, and "SI 1833 of 1998".
 - The FCA Handbook, the Takeover Code, Rules of the Supreme Court orders and institutional arbitration rules.
 - Foreign Acts that share title and year with a UK Act, when nothing nearby names the country.
+- Local Acts, and private Acts before 1801.
 - Sort codes and account numbers are checked for shape only. The industry's check needs a licensed table.
 
 ## Results
 
-SCORES
+Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so the first table is
+agreement with those labels, not accuracy. The held-back half was scored once, after all tuning was finished.
+
+| 30 held-back passages | Labels | Found with the exact span | Right law, case or number | Extra results |
+|---|---|---|---|---|
+| Legislation | 103 | 96 | 95 | 3 |
+| Court rules | 14 | 7 | 9 | 0 |
+| Cases | 46 | 46 | 46 | 0 |
+| Courts | 18 | 18 | 18 | 0 |
+| Identifiers | 38 | 31 | 31 | 0 |
+
+IBAN, LEI and ISIN are left out, because the European pack finds those.
+
+| Other checks | Result |
+|---|---|
+| Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,880 of 4,916 found (99%) |
+| The same, documents held back and scored once | 891 of 966 found (92%) |
+| 600 contracts, nearly all American (16.6 million characters) | 58 results, nearly all of them real UK references |
+
+A "right" result can have a span that is slightly off, which is why court rules have more right than exact.
 
 ## Updating the titles
 
