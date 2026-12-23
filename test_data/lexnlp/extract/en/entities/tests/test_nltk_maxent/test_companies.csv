@@ -39,12 +39,11 @@ TEXAS, N.A., as Administrative Agent, and the Banks.","AMERICAN GENERAL HOSPITAL
 "test party name without party type like Trial BANK presents","Trial BANK",,,,"BANK"
 "test company right after party name TRIAL LLC and Company presents","TRIAL","LLC","LLC","Company",
 "test word after description TRIAL Bank Services LLC and Company presents","TRIAL Bank Services","LLC","LLC","Company","Bank"
-"TEST IF ALL TEXT IS IN UPPERCASSE. NEXT PHRASE WITH ABC LLC INSIDE",,,,,
-"test if part of text is in uppercase. NEXT PHRASE WITN ABC LLC INSIDE",,,,,
+"TEST IF ALL TEXT IS IN UPPERCASSE. NEXT PHRASE WITH ABC LLC INSIDE","ABC","LLC","LLC","Company",
+"test if part of text is in uppercase. NEXT PHRASE WITH ABC LLC INSIDE","ABC","LLC","LLC","Company",
 "test a Trust Bank name",,,,,
 "test a Some Company without name",,,,,
-"among State Street Bank and Trust Company of Connecticut, N.A","State Street Bank",,,,"Bank"
-,"Trust Company of Connecticut","N.A","NA","National Association","Trust Company"
+"among State Street Bank and Trust Company of Connecticut, N.A","State Street Bank and Trust Company of Connecticut","N.A","NA","National Association","Bank"
 "test two words after 'of' for Trust Company of New York, N.A","Trust Company of New York","N.A","NA","National Association","Trust Company"
 "test 'of' cause for company without typr for Trust Company of New York","Trust Company of New York",,,,"Trust Company"
 "test. The Company and all Company employees, just without actual name",,,,,

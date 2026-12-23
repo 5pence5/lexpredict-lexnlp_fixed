@@ -1,0 +1,2006 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5|1. The Agreement",
+   "heading": "5|The Agreement"
+  },
+  {
+   "id": "c2",
+   "label": "1.1",
+   "at": "14|1.1.",
+   "parent": "c1"
+  },
+  {
+   "id": "c3",
+   "label": "1.2",
+   "at": "15|1.2.",
+   "parent": "c1"
+  },
+  {
+   "id": "c4",
+   "label": "1.3",
+   "at": "16|1.3.",
+   "parent": "c1"
+  },
+  {
+   "id": "c5",
+   "label": "1.4",
+   "at": "17|1.4.",
+   "parent": "c1"
+  },
+  {
+   "id": "c6",
+   "label": "2",
+   "at": "18|2. Purpose",
+   "heading": "18|Purpose"
+  },
+  {
+   "id": "c7",
+   "label": "2.1",
+   "at": "19|2.1.",
+   "parent": "c6"
+  },
+  {
+   "id": "c8",
+   "label": "3",
+   "at": "21|3. Duration",
+   "heading": "21|Duration"
+  },
+  {
+   "id": "c9",
+   "label": "3.1",
+   "at": "22|3.1.",
+   "parent": "c8"
+  },
+  {
+   "id": "c10",
+   "label": "3.2",
+   "at": "23|3.2.",
+   "parent": "c8"
+  },
+  {
+   "id": "c11",
+   "label": "3.3",
+   "at": "24|3.3.",
+   "parent": "c8"
+  },
+  {
+   "id": "c12",
+   "label": "4",
+   "at": "25|4. Derivation",
+   "heading": "25|Derivation"
+  },
+  {
+   "id": "c13",
+   "label": "4.1",
+   "at": "26|4.1.",
+   "parent": "c12"
+  },
+  {
+   "id": "c14",
+   "label": "5",
+   "at": "35|5. Delivery of compensation recovery",
+   "heading": "35|Delivery of compensation recovery"
+  },
+  {
+   "id": "c15",
+   "label": "5.1",
+   "at": "36|5.1.",
+   "parent": "c14"
+  },
+  {
+   "id": "c16",
+   "label": "5.2",
+   "at": "37|5.2.",
+   "parent": "c14"
+  },
+  {
+   "id": "c17",
+   "label": "5.3",
+   "at": "40|5.3.",
+   "parent": "c14"
+  },
+  {
+   "id": "c18",
+   "label": "5.4",
+   "at": "41|5.4.",
+   "parent": "c14"
+  },
+  {
+   "id": "c19",
+   "label": "5.5",
+   "at": "42|5.5.",
+   "parent": "c14"
+  },
+  {
+   "id": "c20",
+   "label": "5.6",
+   "at": "45|5.6.",
+   "parent": "c14"
+  },
+  {
+   "id": "c21",
+   "label": "6",
+   "at": "46|6. Revisions and changes to compensation recovery",
+   "heading": "46|Revisions and changes to compensation recovery"
+  },
+  {
+   "id": "c22",
+   "label": "6.1",
+   "at": "47|6.1.",
+   "parent": "c21"
+  },
+  {
+   "id": "c23",
+   "label": "6.2",
+   "at": "48|6.2.",
+   "parent": "c21"
+  },
+  {
+   "id": "c24",
+   "label": "7",
+   "at": "49|7. Disputes",
+   "heading": "49|Disputes"
+  },
+  {
+   "id": "c25",
+   "label": "7.1",
+   "at": "50|7.1.",
+   "parent": "c24"
+  },
+  {
+   "id": "c26",
+   "label": "7.2",
+   "at": "53|7.2.",
+   "parent": "c24"
+  },
+  {
+   "id": "c27",
+   "label": "8",
+   "at": "54|8. Litigation",
+   "heading": "54|Litigation"
+  },
+  {
+   "id": "c28",
+   "label": "8.1",
+   "at": "55|8.1.",
+   "parent": "c27"
+  },
+  {
+   "id": "c29",
+   "label": "8.2",
+   "at": "57|8.2.",
+   "parent": "c27"
+  },
+  {
+   "id": "c30",
+   "label": "8.3",
+   "at": "59|8.3.",
+   "parent": "c27"
+  },
+  {
+   "id": "c31",
+   "label": "8.4",
+   "at": "63|8.4.",
+   "parent": "c27"
+  },
+  {
+   "id": "c32",
+   "label": "8.5",
+   "at": "64|8.5.",
+   "parent": "c27"
+  },
+  {
+   "id": "c33",
+   "label": "8.6",
+   "at": "68|8.6.",
+   "parent": "c27"
+  },
+  {
+   "id": "c34",
+   "label": "8.7",
+   "at": "69|8.7.",
+   "parent": "c27"
+  },
+  {
+   "id": "c35",
+   "label": "8.8",
+   "at": "71|8.8.",
+   "parent": "c27"
+  },
+  {
+   "id": "c36",
+   "label": "9",
+   "at": "72|9. Business continuity",
+   "heading": "72|Business continuity"
+  },
+  {
+   "id": "c37",
+   "label": "9.1",
+   "at": "73|9.1.",
+   "parent": "c36"
+  },
+  {
+   "id": "c38",
+   "label": "10",
+   "at": "77|10. Management information",
+   "heading": "77|Management information"
+  },
+  {
+   "id": "c39",
+   "label": "10.1",
+   "at": "78|10.1.",
+   "parent": "c38"
+  },
+  {
+   "id": "c40",
+   "label": "11",
+   "at": "82|11. Financial arrangements",
+   "heading": "82|Financial arrangements"
+  },
+  {
+   "id": "c41",
+   "label": "11.1",
+   "at": "83|11.1.",
+   "parent": "c40"
+  },
+  {
+   "id": "c42",
+   "label": "12",
+   "at": "84|12. Audit",
+   "heading": "84|Audit"
+  },
+  {
+   "id": "c43",
+   "label": "12.1",
+   "at": "85|12.1.",
+   "parent": "c42"
+  },
+  {
+   "id": "c44",
+   "label": "12.2",
+   "at": "86|12.2.",
+   "parent": "c42"
+  },
+  {
+   "id": "c45",
+   "label": "12.3",
+   "at": "87|12.3.",
+   "parent": "c42"
+  },
+  {
+   "id": "c46",
+   "label": "12.4",
+   "at": "88|12.4.",
+   "parent": "c42"
+  },
+  {
+   "id": "c47",
+   "label": "13",
+   "at": "89|13. Operational engagement",
+   "heading": "89|Operational engagement"
+  },
+  {
+   "id": "c48",
+   "label": "13.1",
+   "at": "90|13.1.",
+   "parent": "c47"
+  },
+  {
+   "id": "c49",
+   "label": "14",
+   "at": "92|14. Communications",
+   "heading": "92|Communications"
+  },
+  {
+   "id": "c50",
+   "label": "14.1",
+   "at": "93|14.1.",
+   "parent": "c49"
+  },
+  {
+   "id": "c51",
+   "label": "14.2",
+   "at": "96|14.2.",
+   "parent": "c49"
+  },
+  {
+   "id": "c52",
+   "label": "15",
+   "at": "98|15. Freedom of information requests, parliamentary questions, ministerial correspondence and ‘treat official’ correspondence",
+   "heading": "98|Freedom of information requests, parliamentary questions, ministerial correspondence and ‘treat official’ correspondence"
+  },
+  {
+   "id": "c53",
+   "label": "15.1",
+   "at": "99|15.1.",
+   "parent": "c52"
+  },
+  {
+   "id": "c54",
+   "label": "15.2",
+   "at": "100|15.2.",
+   "parent": "c52"
+  },
+  {
+   "id": "c55",
+   "label": "15.3",
+   "at": "101|15.3.",
+   "parent": "c52"
+  },
+  {
+   "id": "c56",
+   "label": "16",
+   "at": "102|16. Data subject rights",
+   "heading": "102|Data subject rights"
+  },
+  {
+   "id": "c57",
+   "label": "16.1",
+   "at": "103|16.1.",
+   "parent": "c56"
+  },
+  {
+   "id": "c58",
+   "label": "16.2",
+   "at": "104|16.2.",
+   "parent": "c56"
+  },
+  {
+   "id": "c59",
+   "label": "16.3",
+   "at": "105|16.3.",
+   "parent": "c56"
+  },
+  {
+   "id": "c60",
+   "label": "16.3(a)",
+   "at": "106|(a)",
+   "parent": "c59"
+  },
+  {
+   "id": "c61",
+   "label": "16.3(b)",
+   "at": "107|(b)",
+   "parent": "c59"
+  },
+  {
+   "id": "c62",
+   "label": "16.3(c)",
+   "at": "108|(c)",
+   "parent": "c59"
+  },
+  {
+   "id": "c63",
+   "label": "16.3(d)",
+   "at": "109|(d)",
+   "parent": "c59"
+  },
+  {
+   "id": "c64",
+   "label": "16.3(e)",
+   "at": "110|(e)",
+   "parent": "c59"
+  },
+  {
+   "id": "c65",
+   "label": "16.3(f)",
+   "at": "111|(f)",
+   "parent": "c59"
+  },
+  {
+   "id": "c66",
+   "label": "16.4",
+   "at": "112|16.4.",
+   "parent": "c56"
+  },
+  {
+   "id": "c67",
+   "label": "16.5",
+   "at": "113|16.5.",
+   "parent": "c56"
+  },
+  {
+   "id": "c68",
+   "label": "16.6",
+   "at": "115|16.6.",
+   "parent": "c56"
+  },
+  {
+   "id": "c69",
+   "label": "17",
+   "at": "116|17. Data controller arrangements",
+   "heading": "116|Data controller arrangements"
+  },
+  {
+   "id": "c70",
+   "label": "17.1",
+   "at": "117|17.1.",
+   "parent": "c69"
+  },
+  {
+   "id": "c71",
+   "label": "17.2",
+   "at": "118|17.2.",
+   "parent": "c69"
+  },
+  {
+   "id": "c72",
+   "label": "17.3",
+   "at": "119|17.3.",
+   "parent": "c69"
+  },
+  {
+   "id": "c73",
+   "label": "17.4",
+   "at": "120|17.4.",
+   "parent": "c69"
+  },
+  {
+   "id": "c74",
+   "label": "17.5",
+   "at": "121|17.5.",
+   "parent": "c69"
+  },
+  {
+   "id": "c75",
+   "label": "17.6",
+   "at": "122|17.6.",
+   "parent": "c69"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Work and Pensions",
+   "kind": "public_body",
+   "aliases": [
+    "Department for Work and Pensions",
+    "DWP",
+    "SSWP",
+    "Compensation Recovery Unit",
+    "CRU"
+   ],
+   "at": "14|Secretary of State for Work and Pensions",
+   "note": "CRU is a unit of DWP, so its duties are DWP's"
+  },
+  {
+   "id": "p2",
+   "name": "Scottish Ministers",
+   "kind": "public_body",
+   "aliases": [
+    "Scottish Government",
+    "SG",
+    "SM",
+    "Social Security Scotland"
+   ],
+   "at": "14|Scottish Ministers",
+   "note": "clause 1.2 reads these names as including each other"
+  },
+  {
+   "id": "p3",
+   "name": "Office of the Advocate General",
+   "kind": "public_body",
+   "aliases": [
+    "OAG"
+   ],
+   "at": "55|Office of the Advocate General"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "14|this Agreement",
+   "meaning": "14|Agency Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "14|DWP",
+   "meaning": "14|Secretary of State for Work and Pensions",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "17|Party",
+   "meaning": "17|DWP and Scottish Ministers"
+  },
+  {
+   "id": "d4",
+   "term": "17|Parties",
+   "meaning": "17|DWP and Scottish Ministers"
+  },
+  {
+   "id": "d5",
+   "term": "22|Commencement Date",
+   "meaning": "22|1 April 2026"
+  },
+  {
+   "id": "d6",
+   "term": "22|Term",
+   "meaning": "22|from and including 1 April 2026 >> 31 March 2027"
+  },
+  {
+   "id": "d7",
+   "term": "8#1|MoU",
+   "meaning": "8|Memorandum of Understanding"
+  },
+  {
+   "id": "d8",
+   "term": "8|MoU on Devolution",
+   "meaning": "8|Memorandum of Understanding (MoU) and Supplementary Agreements >> Northern Ireland Executive Committee"
+  },
+  {
+   "id": "d9",
+   "term": "9#1|SM",
+   "meaning": "9|Scottish Ministers",
+   "party": "p2"
+  },
+  {
+   "id": "d10",
+   "term": "9#1|SSWP",
+   "meaning": "9|Secretary of State for Work and Pensions",
+   "party": "p1"
+  },
+  {
+   "id": "d11",
+   "term": "9|SM/SSWP Single MoU",
+   "meaning": "9|Memorandum of Understanding between Scottish Ministers >> Employment Support Services in Scotland"
+  },
+  {
+   "id": "d12",
+   "term": "19|SI",
+   "meaning": "19|Statutory Instrument"
+  },
+  {
+   "id": "d13",
+   "term": "36|CRU",
+   "meaning": "36|Compensation Recovery Unit",
+   "party": "p1"
+  },
+  {
+   "id": "d14",
+   "term": "36|Compensation Recovery Scheme",
+   "meaning": "36|recover amounts of social security benefits >> compensation payment has been made"
+  },
+  {
+   "id": "d15",
+   "term": "38#1|PIP",
+   "meaning": "38|Personal Independence Payment"
+  },
+  {
+   "id": "d16",
+   "term": "38#1|AA",
+   "meaning": "38#1|Attendance Allowance"
+  },
+  {
+   "id": "d17",
+   "term": "38#1|DLA",
+   "meaning": "38|Disability Living Allowance"
+  },
+  {
+   "id": "d18",
+   "term": "43|GDPR",
+   "meaning": "43|General Data Protection Regulation"
+  },
+  {
+   "id": "d19",
+   "term": "55|OAG",
+   "meaning": "55|Office of the Advocate General",
+   "party": "p3"
+  },
+  {
+   "id": "d20",
+   "term": "73|SPoC",
+   "meaning": "73#1|Single Point of Contact"
+  },
+  {
+   "id": "d21",
+   "term": "78|MI",
+   "meaning": "78|Management Information"
+  },
+  {
+   "id": "d22",
+   "term": "101|FoIA",
+   "meaning": "101|Freedom of Information Act 2000"
+  },
+  {
+   "id": "d23",
+   "term": "101|FoI(S)A",
+   "meaning": "101|Freedom of Information (Scotland) Act 2002"
+  },
+  {
+   "id": "d24",
+   "term": "103|Data Subject",
+   "meaning": "103|same meaning as in section 3 (5) >> (UK GDPR)"
+  },
+  {
+   "id": "d25",
+   "term": "103|DPA",
+   "meaning": "103|Data Protection Act 2018"
+  },
+  {
+   "id": "d26",
+   "term": "103|UK GDPR",
+   "meaning": "103|General Data Protection Regulation"
+  },
+  {
+   "id": "d27",
+   "term": "104|Personal Data",
+   "meaning": "104|same meaning as in Article 4 of the UK GDPR"
+  },
+  {
+   "id": "d28",
+   "term": "104|Controller",
+   "meaning": "104|same meaning as in Article 4 of the UK GDPR"
+  },
+  {
+   "id": "d29",
+   "term": "104|Processing",
+   "meaning": "104|same meaning as in Article 4 of the UK GDPR"
+  },
+  {
+   "id": "d30",
+   "term": "104|Process",
+   "meaning": "104|same meaning as in Article 4 of the UK GDPR"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "24|If an extension to this Agreement is required"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "48|as required"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "61|where necessary"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "62|Where appropriate"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "64|Where a judicial review claim >> Scotland Act 1998"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "66|in cases where a Scottish court >> consider that is appropriate"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "73|If the DWP business continuity plans are invoked which affect delivery of Compensation Recovery to people resident in Scotland"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "80|unless it is currently available and easy to access"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "94|if they are to issue any communication related to this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "95|if they are to issue any communication related to this Agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "96|other than for the purposes of data subject rights as noted in section 16 (Data Subject Rights) of this Agreement"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "100|where appropriate"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "113|When the Scottish Ministers receive a request >> concerning Compensation Recovery"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "7|March 2020",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "8|October 2013",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "9|January 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "10|August 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "11|March 2019",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "12|April 2025",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "13|December 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "28|March 2020",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "29|October 2013",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "30|January 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "31|August 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "at": "32|March 2019",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "at": "33|April 2025",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "at": "34|December 2023",
+   "role": "other",
+   "note": "document version date, no day given"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "at": "22#1|1 April 2026",
+   "role": "effective",
+   "value": "2026-04-01"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "at": "22#1|31 March 2027",
+   "role": "expiry",
+   "value": "2027-03-31"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "at": "24|6 months",
+   "role": "notice",
+   "value": "6",
+   "unit": "month"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "at": "38#1|31 March 2026",
+   "role": "expiry",
+   "value": "2026-03-31"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "at": "38#2|31 March 2026",
+   "role": "other",
+   "value": "2026-03-31"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "at": "55|three (3) working days",
+   "role": "deadline",
+   "value": "3",
+   "unit": "business_day"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "at": "68|three (3) working days",
+   "role": "deadline",
+   "value": "3",
+   "unit": "business_day"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "at": "69|three (3) working days",
+   "role": "deadline",
+   "value": "3",
+   "unit": "business_day"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "at": "113|three (3) working days",
+   "role": "deadline",
+   "value": "3",
+   "unit": "business_day"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "at": "125|10 March 2026",
+   "role": "signature",
+   "value": "2026-03-10"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "at": "129|10 March 2026",
+   "role": "signature",
+   "value": "2026-03-10"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "23|at any time during the Term",
+   "anchor": "23|Term"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "24|6 months prior to the Term end date",
+   "times": [
+    "t17"
+   ],
+   "anchor": "24|Term end date"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "40|During the term of this Agreement",
+   "anchor": "40|term of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "47|as soon as practically possible"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "55|within three (3) working days of the receipt >> Court of Session",
+   "times": [
+    "t20"
+   ],
+   "anchor": "55|receipt of any pre-action correspondence"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "57|as soon as practically possible"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "64|as soon as practically possible"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "68|within three (3) working days of any challenge which is brought in a tribunal",
+   "times": [
+    "t21"
+   ],
+   "anchor": "68|any challenge which is brought in a tribunal"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "69|within three (3) working days of initial receipt >> paragraph 8.1 above",
+   "times": [
+    "t22"
+   ],
+   "anchor": "69|initial receipt of any correspondence"
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": "71|beyond the end of the Term until the conclusion of that litigation",
+   "anchor": "71|conclusion of that litigation"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "73|as soon as reasonably practicable"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "at": "94|at the earliest possible opportunity prior to publication/issue",
+   "anchor": "94|publication/issue"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "at": "95|at the earliest possible opportunity prior to publication/issue",
+   "anchor": "95|publication/issue"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "113|within three (3) working days of initial receipt",
+   "times": [
+    "t23"
+   ],
+   "anchor": "113|initial receipt"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "83|agreed proportionate share of total Compensation Recovery Unit costs for Personal Independence Payment, Disability Living Allowance and Attendance Allowance",
+   "role": "recharge"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "20|agrees to",
+   "action": "20|perform those functions, in accordance with this Agreement, insofar as they relate >> relevant recovery period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "23|may be",
+   "action": "23|varied, to include affecting a termination of this Agreement, by mutual written Agreement of both Parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "24|must be",
+   "action": "24|requested",
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "who must request is not said"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "40#1|will",
+   "action": "40|continue to deliver Compensation Recovery services for people resident in Scotland during the relevant recovery period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "40|will be",
+   "action": "40|no difference in the delivery of Compensation Recovery services >> operated in England and Wales",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "41|will not",
+   "action": "41|request changes to the DWP business-as-usual procedures and processes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|pursue settlement details",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|chase recovery of outstanding debt",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|deal with any review requests and/or appeals in line with the Dispute Resolution Team process",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|archive compensation claims to ensure compliance with the General Data Protection Regulation (GDPR)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "44|will be",
+   "action": "44|investigated",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "passive; DWP runs the process"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "47#1|agrees to",
+   "action": "47|inform the Scottish Ministers >> on behalf of the Scottish Ministers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "47|would need to",
+   "action": "47|agree whether a revision to this Agreement is required",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|act transparently",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "48#1|will",
+   "action": "48|work in a practical way in resolving any issues that may arise, in the spirit of co-operation, trust, respect and confidentiality",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "48|will be",
+   "action": "48|reviewed",
+   "conditions": [
+    "x2"
+   ],
+   "note": "who reviews is not said"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "50#1|will",
+   "action": "50|notify each other of any issues, concerns or complaints regarding any matter covered by this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "50|will be",
+   "action": "50|made by the owners of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "55|will",
+   "action": "55|notify DWP and Office of the Advocate General (OAG), by email, >> made during the Term of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "56|will",
+   "action": "56|conduct any such litigation on the basis of business-as-usual arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "57|agrees to",
+   "action": "57|inform the Scottish Ministers, >> being administered by DWP",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "58|will",
+   "action": "58|conduct any such litigation on the basis of business-as-usual arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "60|will",
+   "action": "60|conduct any such litigation at the First tier and Upper Tribunal in accordance with their business-as-usual arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|liaise, where necessary, with OAG to conduct any litigation conducted in the Upper Tribunal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|instruct Standing Junior Counsel >> in accordance with DWP policy",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|notify the Scottish Ministers and OAG of the devolution issue",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|normally retain conduct of the litigation in accordance with the arrangements under paragraphs 8.1, 8.2 and 8.3 above",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|discuss litigation strategy in such cases with DWP and the Scottish Government Legal Directorate on a case-by-case basis",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|agree that the Scottish Government Legal Directorate leads on the conduct of the litigation",
+   "bearers": [
+    "p3",
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "68|agree to",
+   "action": "68|notify DWP, by email, >> during the Term of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "69|will",
+   "action": "69|issue an acknowledgement to the pursuer or claimant >> forwarded to DWP and OAG",
+   "bearers": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "70|will",
+   "action": "70|respond to any such pre-action correspondence, initial writ, petition or claim in accordance with business-as-usual arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71|continue to be administered by DWP, conducted in accordance with the above paragraphs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "73|will",
+   "action": "73|advise the Scottish Government Single Point of Contact (SPoC) of the issue, impact and resulting action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "78|will be",
+   "action": "78|supplied to Social Security Scotland to enable them to discharge accountabilities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "79|will not",
+   "action": "79|create new MI reports that detail performance, specifically for Scottish benefit claimants",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "80#1|will",
+   "action": "80|only be supplied showing performance, at a Great Britain level, of delivering the functions discharged on behalf of the Scottish Ministers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "80|will not",
+   "action": "80|supply data specific to Scotland",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "83|will",
+   "action": "83|recharge the Scottish Ministers agreed Delegated Expenditure Limit costs >> during the relevant recovery period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "85|will",
+   "action": "85|abide by the principles of audit and accountability >> ‘Scottish Devolution: A Framework for Audit and Accountability’",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "87#1|will",
+   "action": "87|abide by the principles in the Agreement between the Scottish Government and the United Kingdom Government on the Scottish Government’s fiscal framework",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "90#1|will",
+   "action": "90|work in a practical way to promote a positive shared claimant experience",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "90|will be",
+   "action": "90|established to provide an opportunity for ongoing communication >> delivery of Compensation Recovery",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "91|will",
+   "action": "91|act in the spirit of co-operation, trust, respect and confidentiality",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "93|will be",
+   "action": "93|as in the agreed document ‘DWP and Scottish Government Joint Communications Framework’",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|notify DWP if they are to issue any communication related to this Agreement, and of any related issues",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "95|will",
+   "action": "95|notify Social Security Scotland if they are to issue any communication related to this Agreement, and of any related issues",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "96|will not",
+   "action": "96|make any changes to Compensation Recovery communications to distinguish between Scottish benefit claimants and those in England and Wales",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "97|will be",
+   "action": "97|operating on the basis of business-as-usual arrangements with regard to communications for Compensation Recovery",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "99|is to",
+   "action": "99|follow existing processes and obligations for requests to that Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "100|will",
+   "action": "100|assist and cooperate with each other where appropriate to enable each to meet its obligations",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "112|will be",
+   "action": "112|dealt with by DWP as a Controller in accordance with DWP policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "113#1|will",
+   "action": "113|acknowledge the request",
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "113#2|will",
+   "action": "113|forward the said request to DWP",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "114#1|will",
+   "action": "114|inform the Data Subject that their request has been forwarded to DWP",
+   "bearers": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "114|will then",
+   "action": "114|respond on behalf of both DWP and the Scottish Government, in accordance with its business-as-usual arrangements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "115|will be",
+   "action": "115|exercised by DWP in accordance with its existing practices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "118|will",
+   "action": "118|administer Compensation Recovery on the basis of business-as-usual arrangements as set out under Section 5 of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "119|will be",
+   "action": "119|under DWP’s existing data policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "120|will be",
+   "action": "120|fulfilled by referring the matter to DWP",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "120#2|will",
+   "action": "120|respond to the Data Subject in accordance with its existing practices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "121#1|will",
+   "action": "121|take all reasonable steps to ensure that all personal data is up to date and accurate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "122|will be",
+   "action": "122|responsible for ensuring that their organisation >> all current data protection legislation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "53|Section A3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "at": "53|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r3",
+   "at": "63|paragraph 8.3",
+   "relation": "refers_to",
+   "targets": [
+    "c30"
+   ]
+  },
+  {
+   "id": "r4",
+   "at": "64|paragraphs 8.1, 8.2 or 8.3",
+   "relation": "refers_to",
+   "targets": [
+    "c28",
+    "c29",
+    "c30"
+   ]
+  },
+  {
+   "id": "r5",
+   "at": "65|paragraphs 8.1, 8.2 and 8.3",
+   "relation": "refers_to",
+   "targets": [
+    "c28",
+    "c29",
+    "c30"
+   ]
+  },
+  {
+   "id": "r6",
+   "at": "69|paragraph 8.1",
+   "relation": "refers_to",
+   "targets": [
+    "c28"
+   ]
+  },
+  {
+   "id": "r7",
+   "at": "71|above paragraphs",
+   "relation": "refers_to",
+   "targets": [
+    "c28",
+    "c29",
+    "c30",
+    "c31",
+    "c32",
+    "c33",
+    "c34"
+   ]
+  },
+  {
+   "id": "r8",
+   "at": "85|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r9",
+   "at": "87|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r10",
+   "at": "87|Paragraph 29",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r11",
+   "at": "88|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r12",
+   "at": "93|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r13",
+   "at": "96|section 16",
+   "relation": "refers_to",
+   "targets": [
+    "c56"
+   ]
+  },
+  {
+   "id": "r14",
+   "at": "99|Section 4",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r15",
+   "at": "118|Section 5",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ]
+  },
+  {
+   "id": "r16",
+   "at": "121|Section 5",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ]
+  }
+ ],
+ "consequences": [],
+ "end": "123|18. Signatories"
+}

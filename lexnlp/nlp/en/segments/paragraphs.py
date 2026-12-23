@@ -29,7 +29,7 @@ from typing import Final
 from pandas import DataFrame
 
 # LexNLP
-from lexnlp.ml.model_io import load_bundled_model
+from lexnlp.ml.model_io import lazy_bundled_model
 from lexnlp.nlp.en.segments.utils import build_document_line_distribution, normalize_line_endings
 
 # Setup module path
@@ -38,7 +38,7 @@ from lexnlp.nlp.en.segments.utils import build_document_line_distribution, norma
 MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 # Load segmenters
-PARAGRAPH_SEGMENTER_MODEL: Final = load_bundled_model(os.path.join(MODULE_PATH, "./paragraph_segmenter.pickle"))
+PARAGRAPH_SEGMENTER_MODEL: Final = lazy_bundled_model(os.path.join(MODULE_PATH, "./paragraph_segmenter.pickle"))
 
 # regular expression for newlines
 RE_NEW_LINE: Final[Pattern] = re_compile(r"(?P<line>[^\r\n]*)((\r\n)|(\n\r)|\n|\r)")

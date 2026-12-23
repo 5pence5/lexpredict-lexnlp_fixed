@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: MIT
+"""Commands for the contract set. Run ``python -m next.dataset`` for the list."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from . import compare, export, quick, records, review, spans, store, texts
+
+
+def show(args: argparse.Namespace) -> int:
+    print(spans.numbered(store.text(args.id)))
+    return 0
+
+
+def check_draft(args: argparse.Namespace) -> int:
+    failed = 0
+    for path in args.files:
+        name = path.name.split(".")[0]
+        try:
+            draft = json.loads(path.read_text())
+        except json.JSONDecodeError as error:
+            print(f"{path.name}: not valid JSON: {error}")
+            failed = 1
+            continue
+        out, problems = records.build(draft, store.text(name))
+        print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
+        print("\n".join(problems) if problems else "No problems.")
+        failed |= bool(problems)
+    return failed
+
+
+def check(_args: argparse.Namespace) -> int:
+    failed = 0
+    for name in store.names():
+        path = store.LABELS / f"{name}.json"
+        if not path.exists():
+            continue
+        for problem in records.check(json.loads(path.read_text()), store.text(name)):
+            print(f"{name}: {problem}")
+            failed = 1
+    print("Problems found." if failed else "Every label file is sound.")
+    return failed
+
+
+def agree(args: argparse.Namespace) -> int:
+    total: Counter[str] = Counter()
+    for name in args.ids or store.names():
+        both = [store.draft(name, side) for side in (args.a, args.b)]
+        if all(both):
+            total += compare.compare(*[records.build(d, store.text(name))[0] for d in both if d])
+    print(compare.report(total))
+    return 0
+
+
+def _built(name: str, side: str) -> dict:
+    draft = store.draft(name, side)
+    if draft is None:
+        raise SystemExit(f"There is no draft {name}.{side}.json")
+    out, problems = records.build(draft, store.text(name))
+    if problems:
+        raise SystemExit(f"{name}.{side}.json has problems. Run check-draft on it.")
+    return out
+
+
+def diff(args: argparse.Namespace) -> int:
+    print(compare.differences(_built(args.id, args.a), _built(args.id, args.b)))
+    return 0
+
+
+def finish(_args: argparse.Namespace) -> int:
+    """Turn every settled draft into a label file, noting which pass found each record."""
+    for name, source in texts.sources().items():
+        out, first, second = (_built(name, side) for side in ("final", "a", "b"))
+        asked = store.disputes(name)
+        found = [
+            set(ids)
+            for passed in (first, second)
+            for ids in [{i for layer in compare.pairs(out, passed).values() for i in layer}]
+        ]
+        for layer in records.LAYERS:
+            for record in out[layer]:
+                sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
+                record["found_by"] = "".join(sides) or "settling"
+                if question := asked["disputed"].get(record["id"]):
+                    record["disputed"] = " Should be: ".join(question.values())
+        store.write(name, source, out)
+        for left in review.apply(data := store.labels(name), store.reviews(name)):
+            if data["review"]:
+                print(f"{name}: {left}")
+        store.save(data)
+    if given := store.quick_reviews():
+        print(quick.tally(given))
+    return check(_args)
+
+
+def review_page(args: argparse.Namespace) -> int:
+    args.out.write_text(review.page(store.labels(args.id), store.text(args.id)))
+    print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
+    return 0
+
+
+def quick_page(args: argparse.Namespace) -> int:
+    files = {name: (store.labels(name), store.text(name)) for name in args.ids or store.names()}
+    args.out.write_text(quick.page(files, args.doubtful, args.random))
+    print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
+    return 0
+
+
+def scoreboard(args: argparse.Namespace) -> int:
+    with args.out.open("w") as file:
+        for name in store.names():
+            file.write(
+                json.dumps(
+                    export.flat(store.labels(name), store.text(name)),
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    return 0
+
+
+def cuad(args: argparse.Namespace) -> int:
+    """How much of what CUAD's lawyers marked is labelled here too."""
+    args.cache.mkdir(parents=True, exist_ok=True)
+    total: Counter[str] = Counter()
+    for name, source in texts.sources().items():
+        if "cuad" in source:
+            total += compare.against_cuad(store.labels(name), texts.cuad_answers(source["cuad"], args.cache))
+    for kind in sorted({key.rsplit(".", 1)[0] for key in total}):
+        print(f"{kind}: {total[f'{kind}.found']} of {total[f'{kind}.of']}")
+    return 0
+
+
+def fetch(args: argparse.Namespace) -> int:
+    """Rebuild every text from its source and say which no longer match."""
+    args.cache.mkdir(parents=True, exist_ok=True)
+    changed = 0
+    for name, source in texts.sources().items():
+        same = texts.make(source, args.cache) == store.text(name)
+        changed |= not same
+        print(f"{name}: {'same' if same else 'DIFFERENT'}")
+    return int(changed)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="next.dataset", description=__doc__)
+    commands = parser.add_subparsers(required=True)
+
+    def add(name: str, action: object, help_text: str) -> argparse.ArgumentParser:
+        command = commands.add_parser(name, help=help_text)
+        command.set_defaults(action=action)
+        return command
+
+    add("show", show, "print a contract with numbered units").add_argument("id")
+    add("check-draft", check_draft, "check drafts and list what to fix").add_argument("files", nargs="+", type=Path)
+    add("check", check, "check every finished label file")
+    command = add("diff", diff, "show where two drafts of one contract differ")
+    command.add_argument("id")
+    command.add_argument("-a", default="a")
+    command.add_argument("-b", default="b")
+    add("finish", finish, "turn the settled drafts into label files")
+    command = add("agree", agree, "measure how far two sets of drafts agree")
+    command.add_argument("ids", nargs="*")
+    command.add_argument("-a", default="a")
+    command.add_argument("-b", default="b")
+    command = add("review", review_page, "make the page a person checks labels on")
+    command.add_argument("id")
+    command.add_argument("out", type=Path)
+    command = add("quick", quick_page, "make a phone page for checking the most doubtful labels")
+    command.add_argument("out", type=Path)
+    command.add_argument("ids", nargs="*")
+    command.add_argument("--doubtful", type=int, default=20)
+    command.add_argument("--random", type=int, default=20)
+    add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
+    add("cuad", cuad, "compare with CUAD's own labels").add_argument(
+        "--cache", type=Path, default=Path("/tmp/contract-sources")
+    )
+    add("fetch", fetch, "rebuild the texts from their sources and compare").add_argument(
+        "--cache", type=Path, default=Path("/tmp/contract-sources")
+    )
+    args = parser.parse_args()
+    return args.action(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

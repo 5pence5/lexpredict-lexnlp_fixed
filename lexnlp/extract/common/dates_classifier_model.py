@@ -12,10 +12,6 @@ from collections.abc import Callable
 
 import joblib
 import regex as re
-import sklearn
-import sklearn.ensemble
-import sklearn.neural_network
-from sklearn.model_selection import cross_val_score
 
 REG_WORD_SEPARATOR = re.compile(r"[\s\-\.\[\]\{\}\(\),;:\+\\/]+")
 REG_NUMBER = re.compile(r"^\d+")
@@ -40,6 +36,14 @@ def build_date_model(
     :param count_words: if True the feature vector will include count of words and numerals
     :param verbose: log extra messages (lots of them)
     """
+
+    # Only training needs scikit-learn. Every date extractor imports this module.
+    import sklearn.ensemble
+    import sklearn.feature_selection
+    import sklearn.linear_model
+    import sklearn.metrics
+    import sklearn.pipeline
+    from sklearn.model_selection import cross_val_score
 
     # Build feature and target data
     target_data = []

@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from unittest import TestCase
 
-from lexnlp.extract.de.money import money_detector
+from lexnlp.extract.de import money as money_detector
 
 
 class TestMoneyDetectorCoverage(TestCase):

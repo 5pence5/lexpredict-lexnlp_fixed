@@ -10,6 +10,7 @@ __email__ = "support@contraxsuite.com"
 
 import re
 from collections.abc import Callable, Generator
+from functools import cached_property
 
 import pandas
 
@@ -105,29 +106,30 @@ class UniversalCourtsParser:
         self.courts: pandas.DataFrame = self.load_courts(ptrs.dataframe_paths)
         self.locale: str | None = None
 
-        # unique columns
-        self.finder_court_alias = (
-            None
-            if len(self.court_alias_column) == 0
-            else PhraseFinder(
-                UniversalCourtsParser.get_unique_col_values(self.courts[self.court_alias_column]),
-                ptrs.key_word_preproc_func,
-            )
-        )
-        self.finder_court_name = PhraseFinder(
-            phrase_set=UniversalCourtsParser.get_unique_col_values(self.courts[self.court_name_column]),
-            extra_format_function=ptrs.key_word_preproc_func,
+        self.key_word_preproc_func = ptrs.key_word_preproc_func
+
+    def _make_finder(self, column: str) -> PhraseFinder:
+        return PhraseFinder(
+            UniversalCourtsParser.get_unique_col_values(self.courts[column]),
+            self.key_word_preproc_func,
         )
 
-        # non-unique columns
-        self.finder_court_type = PhraseFinder(
-            UniversalCourtsParser.get_unique_col_values(self.courts[self.court_type_column]),
-            ptrs.key_word_preproc_func,
-        )
-        self.finder_jur = PhraseFinder(
-            UniversalCourtsParser.get_unique_col_values(self.courts[self.jurisdiction_column]),
-            ptrs.key_word_preproc_func,
-        )
+    # The finders are built when they are first used, because a parser with its own search doesn't need them.
+    @cached_property
+    def finder_court_alias(self) -> PhraseFinder | None:
+        return self._make_finder(self.court_alias_column) if self.court_alias_column else None
+
+    @cached_property
+    def finder_court_name(self) -> PhraseFinder:
+        return self._make_finder(self.court_name_column)
+
+    @cached_property
+    def finder_court_type(self) -> PhraseFinder:
+        return self._make_finder(self.court_type_column)
+
+    @cached_property
+    def finder_jur(self) -> PhraseFinder:
+        return self._make_finder(self.jurisdiction_column)
 
     def parse(self, text: str, locale: str | None = None) -> Generator[CourtAnnotation]:
         """
