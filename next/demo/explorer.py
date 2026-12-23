@@ -23,10 +23,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from reading import CORE, Library, ReadError
+
 HERE = Path(__file__).resolve().parent
-CORE = "lexnext"  # The core's placeholder import name.
 ORDER = ("terpene-supply", "storefront-hosting", "content-licence")
-MAX_BODY = 20_000_000
+MAX_BODY = 40_000_000
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]"}
 
 
@@ -126,6 +127,7 @@ def make_handler(
     opened: list[dict[str, Any]],
     engine: Callable[[str], Any] | None,
     comparer: Callable[[str, str], Any] | None = None,
+    library: Library | None = None,
 ) -> type[BaseHTTPRequestHandler]:
     """Return a request handler for one run."""
 
@@ -160,6 +162,7 @@ def make_handler(
                     {
                         "engine": engine is not None,
                         "compare": comparer is not None,
+                        "reads": sorted(library.readers) if library else [],
                         "opened": opened,
                     }
                 )
@@ -171,6 +174,7 @@ def make_handler(
             tasks: dict[str, tuple[Callable[..., Any] | None, tuple[str, ...]]] = {
                 "/api/extract": (engine, ("text",)),
                 "/api/compare": (comparer, ("old", "new")),
+                "/api/read": (library.read if library else None, ("name", "data")),
             }
             run, names = tasks.get(self.path, (None, ()))
             if run is None:
@@ -186,7 +190,7 @@ def make_handler(
                 self.work(run, names, int(length))
 
         def work(self, run: Callable[..., Any], names: tuple[str, ...], length: int) -> None:
-            """Run the extractor or the comparison on the texts that were sent."""
+            """Run the extractor, the comparison or a reader on what was sent."""
             try:
                 body = json.loads(self.rfile.read(length))
                 texts = [body[name] for name in names]
@@ -201,6 +205,8 @@ def make_handler(
             try:
                 result = run(*texts)
                 self.reply_json(result.to_dict() if hasattr(result, "to_dict") else result)
+            except ReadError as error:
+                self.reply_json({"error": str(error)}, HTTPStatus.UNPROCESSABLE_ENTITY)
             except Exception as error:
                 # The message may quote the contract, so only the type is passed on.
                 self.reply_json(
@@ -214,12 +220,37 @@ def make_handler(
     return Handler
 
 
+def open_file(
+    path: Path,
+    result: Path | None,
+    engine: Callable[[str], Any] | None,
+    library: Library | None,
+) -> dict[str, Any]:
+    """Return one contract from the command line as the page expects it."""
+    if library and path.suffix.lower() in library.readers:
+        try:
+            read = library.open(path.name, path.read_bytes())
+        except ReadError as error:
+            raise SystemExit(str(error)) from error
+    else:
+        read = {"text": read_text(path), "notes": [], "lines": False}
+    entry = {"key": "own-1", "title": path.stem, "found": result is None, **read}
+    if result:
+        entry["result"] = json.loads(read_text(result))
+    elif engine:
+        found = engine(read["text"])
+        entry["result"] = found.to_dict() if hasattr(found, "to_dict") else found
+    return entry
+
+
 def main() -> int:
     """Run the command line."""
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--text", type=Path, help="a contract as UTF-8 text")
+    parser.add_argument(
+        "--text", type=Path, help="a contract as UTF-8 text, or a Word file with --live"
+    )
     parser.add_argument("--result", type=Path, help="its extraction/1 result")
     parser.add_argument("--engine", help="extractor to connect, as package.module:function")
     parser.add_argument("--live", action="store_true", help="connect the 3.0 core")
@@ -236,23 +267,21 @@ def main() -> int:
         return 0
     engine = load_engine(args.engine) if args.engine else core_engine() if args.live else None
     comparer = core_comparer() if args.live else None
-    opened = []
+    library = Library() if args.live else None
+    if library and engine:
+        engine = library.whole(engine)
+        comparer = library.whole(comparer) if comparer else None
+    opened: list[dict[str, Any]] = []
     if args.text:
-        text = read_text(args.text)
-        if args.result:
-            result = json.loads(read_text(args.result))
-        elif engine:
-            result = engine(text)
-            result = result.to_dict() if hasattr(result, "to_dict") else result
-        else:
+        if not (args.result or engine):
             parser.error("--text needs --result, --live or --engine")
-        opened.append({"key": "own-1", "title": args.text.stem, "text": text, "result": result})
+        opened.append(open_file(args.text, args.result, engine, library))
     elif args.result:
         parser.error("--result needs --text")
     # Bound to this computer only: contracts are confidential.
     try:
         server = ThreadingHTTPServer(
-            ("127.0.0.1", args.port), make_handler(opened, engine, comparer)
+            ("127.0.0.1", args.port), make_handler(opened, engine, comparer, library)
         )
     except OSError as error:
         raise SystemExit(

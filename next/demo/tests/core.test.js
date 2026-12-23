@@ -238,3 +238,8 @@ test("changes are joined to both versions, and one that does not match is refuse
   assert.equal(changes[1].before, null);
   assert.equal(refused.length, 1);
 });
+
+test("a file reader's text has one paragraph per line", () => {
+  assert.equal(X.paragraphs("One\nTwo\n\nThree").length, 2);
+  assert.equal(X.paragraphs("One\nTwo\n\nThree", true).length, 3);
+});

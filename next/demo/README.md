@@ -21,11 +21,13 @@ real results open the same way:
 | To | Run |
 | --- | --- |
 | Open a result you already have | `python explorer.py --text contract.txt --result result.json` |
-| Run the 3.0 core on a contract | `python explorer.py --live --text contract.txt` |
+| Run the 3.0 core on a contract | `python explorer.py --live --text contract.docx` |
 | Use another extractor | `python explorer.py --engine package.module:function` |
 | Make one page to send or open on a phone | `python explorer.py --build explorer.html` |
 
-With `--live`, the Changes view also compares a contract with a newer version of it
+With `--live` you can open Word files (.docx) as well as text. The program on your
+computer reads them, works out the automatic clause numbers, and says when a file
+has tracked changes or comments. The Changes view also compares a contract with a newer version of it
 that you choose. Both stay on your computer.
 
 "Open yours" in the page does the first of these without the command line. Files
@@ -50,6 +52,7 @@ appear, under "Other facts" and by their own name.
 
 ## Files
 
+- `explorer.py`: builds the page and runs the local server. `reading.py` opens Word files.
 - `web/`: the page. `core.js` holds the logic and `app.js` the screen.
 - `samples/`: the contracts and their sample facts. See `samples/README.md`.
 - `build_samples.py`: turns the sample facts into results.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import http.client
 import importlib.util
 import json
@@ -11,7 +12,7 @@ import sys
 import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from typing import Any
 
 import pytest
@@ -24,10 +25,12 @@ def load(name: str) -> ModuleType:
     assert spec
     assert spec.loader
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
 
 
+reading = load("reading")
 explorer = load("explorer")
 build_samples = load("build_samples")
 
@@ -76,6 +79,21 @@ def test_the_page_is_self_contained() -> None:
     assert not re.search(r'(?:src|href)=["\']?https?:|@import|url\(', page)
 
 
+class BadFileError(ValueError):
+    code = "bad"
+    message = "it has a password"
+
+
+def fake_reader(data: bytes) -> Any:
+    if data == b"locked":
+        raise BadFileError
+    if data == b"broken":
+        raise RuntimeError("secret clause")
+    marks = [SimpleNamespace(kind="revision.insert"), SimpleNamespace(kind="comment")]
+    issues = [SimpleNamespace(message="a list is odd")]
+    return SimpleNamespace(text=data.decode(), annotations=marks, issues=issues)
+
+
 @pytest.fixture
 def server() -> Any:
     def engine(text: str) -> dict[str, Any]:
@@ -86,7 +104,11 @@ def server() -> Any:
     def comparer(old: str, new: str) -> dict[str, Any]:
         return {"changes": [old, new]}
 
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), explorer.make_handler([], engine, comparer))
+    library = reading.Library()
+    library.readers = {".docx": fake_reader}
+    httpd = ThreadingHTTPServer(
+        ("127.0.0.1", 0), explorer.make_handler([], engine, comparer, library)
+    )
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield httpd.server_port
     httpd.shutdown()
@@ -117,6 +139,37 @@ def test_the_server_compares_two_versions(server: int) -> None:
     assert (status, json.loads(reply)["changes"]) == (200, ["a", "b"])
     assert ask(server, "POST", "/api/compare", json.dumps({"old": "a"}), **headers)[0] == 400
     assert json.loads(ask(server, "GET", "/api/status")[1])["compare"] is True
+
+
+def test_the_server_reads_files_and_says_what_is_not_in_the_text(server: int) -> None:
+    def read(name: str, data: bytes) -> tuple[int, dict[str, Any]]:
+        body = json.dumps({"name": name, "data": base64.b64encode(data).decode()})
+        status, reply = ask(server, "POST", "/api/read", body, Content_Type="application/json")
+        return status, json.loads(reply)
+
+    status, found = read("Deal.DOCX", b"One\nTwo")
+    assert (status, found["text"], found["lines"]) == (200, "One\nTwo", True)
+    assert [n.split(":")[0] for n in found["notes"]] == [
+        "Tracked changes",
+        "Comments left out of the text",
+        "A list is odd.",
+    ]
+    assert read("a.docx", b"locked") == (
+        422,
+        {"error": "This file was not read: it has a password."},
+    )
+    status, found = read("a.docx", b"broken")
+    assert status == 422
+    assert "secret" not in found["error"]
+    assert read("a.pdf", b"x")[0] == 422
+
+
+def test_the_extractor_gets_the_whole_document() -> None:
+    library = reading.Library()
+    library.readers = {".docx": fake_reader}
+    library.open("a.docx", b"One")
+    kind = library.whole(lambda *given: [type(g).__name__ for g in given])
+    assert kind("One", "Two") == ["SimpleNamespace", "str"]
 
 
 def test_the_recorded_comparison_matches_both_versions() -> None:

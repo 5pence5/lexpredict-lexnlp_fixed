@@ -20,7 +20,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = JSON.parse($("samples").textContent);
   const opened = [];
-  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, level: "", trail: [] };
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, reads: [], level: "", trail: [] };
 
   const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
@@ -45,7 +45,7 @@
   function all() { return [...samples, ...opened]; }
 
   function show(entry, real = false) {
-    const doc = X.load(entry.text, real ? entry.live : entry.result);
+    const doc = X.load(entry.text, real ? entry.live : entry.result, entry.lines);
     doc.entry = entry;
     doc.run = real ? entry.live.run : null;
     $("mode").hidden = !entry.live;
@@ -68,11 +68,12 @@
     const verdict = doc.refused.length
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
-    fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
+    fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} ${entry.found ? "found by the extractor on this computer" : "from your extraction result"}`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
     fill($("origin"), doc.run ? `Covers ${doc.run.covers} so far. Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
     doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
     doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
+    (entry.notes || []).join(" ") + " ",
     entry.result.sample ? `Source: ${entry.result.sample.source}, from the Contract Understanding Atticus Dataset (CUAD) v1 by The Atticus Project, whose own licence is CC BY 4.0. Changed here: signatories’ names, email addresses and phone numbers are masked.` : "");
     $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
       ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(depthOf(c) - 1) + X.titleOf(c))));
@@ -145,6 +146,7 @@
       const parts = X.segments(live, p.from, p.to);
       return h("p", { class: p.page && "page", "data-d": String(Math.min(3, depthOf(p.clause))) }, parts.map((part) => markFor(part, ends)));
     });
+    $("paper").classList.toggle("lines", Boolean(doc.entry.lines));
     $("paper").replaceChildren(...pieces);
     paint();
   }
@@ -479,6 +481,7 @@
 
   /* ---- Changes between two versions ---- */
 
+  const kindsOfFile = () => [".txt", ...state.reads].join(" or ");
   const LEVELS = { change: "Changed", check: "Check this", same: "Same meaning" };
 
   function changeRow(c) {
@@ -498,8 +501,8 @@
     tab.hidden = !data && !state.comparer;
     if (tab.hidden && document.body.dataset.view === "changes") view("text");
     const choose = state.comparer && h("form", { onsubmit: (e) => e.preventDefault() },
-      h("label", { for: "newer" }, data ? "Compare with another version (.txt)" : "Choose a newer version of this contract (.txt)"),
-      h("input", { type: "file", id: "newer", accept: ".txt,text/plain", onchange: (e) => compareWith(entry, e.currentTarget.files[0]) }),
+      h("label", { for: "newer" }, data ? `Compare with another version (${kindsOfFile()})` : `Choose a newer version of this contract (${kindsOfFile()})`),
+      h("input", { type: "file", id: "newer", accept: [".txt", ...state.reads].join(), onchange: (e) => compareWith(entry, e.currentTarget.files[0]) }),
       h("p", { id: "newer-error", role: "alert" }));
     if (!data) { fill($("changes"), h("h2", {}, "Compare two versions"), h("p", { class: "soft" }, "Both versions stay on this computer."), choose); return; }
     const { changes, refused } = X.loadChanges(entry.text, data.text, data.result);
@@ -509,7 +512,7 @@
     const some = (level) => changes.filter((c) => c.level === level).length;
     fill($("changes"),
       h("h2", {}, changes.length ? `${count(changes.length, "difference")} in the newer version` : "No differences found"),
-      data.about ? h("p", {}, data.about) : data.name ? h("p", {}, `Compared with ${data.name}.`) : null,
+      data.about ? h("p", {}, data.about) : data.name ? h("p", {}, `Compared with ${data.name}. ${data.notes.join(" ")}`) : null,
       h("p", { class: "soft" }, run ? `This list is real output from the 3.0 comparison, run ${run.date} and not corrected. ` : "", "“Check this” means the words differ and no rule knows what that means. A change can be missed, so this does not replace reading both versions.", refused.length ? ` ${count(refused.length, "change")} left out because the words do not match the text.` : ""),
       changes.length ? h("div", { class: "pick", role: "group", "aria-label": "Which differences to show" }, [["", "All"], ...Object.entries(LEVELS).filter(([id]) => some(id)).map(([id, name]) => [id, `${name} ${some(id)}`])].map(([id, name]) => h("button", {
         type: "button", "aria-pressed": String(state.level === id),
@@ -517,6 +520,17 @@
       }, name))) : null,
       box, choose);
     list();
+  }
+
+  /* A Word file is read by the program on this computer, never by a website. */
+  async function readFile(file) {
+    const ending = (/\.[^.]+$/.exec(file.name.toLowerCase()) || [""])[0];
+    if (state.reads.includes(ending)) {
+      const url = await new Promise((done, fail) => { const r = new FileReader(); r.onload = () => done(r.result); r.onerror = () => fail(new Error("The file could not be opened.")); r.readAsDataURL(file); });
+      return send("api/read", { name: file.name, data: url.slice(url.indexOf(",") + 1) });
+    }
+    if ([".docx", ".doc", ".pdf"].includes(ending)) throw new Error(state.reads.length ? `This explorer cannot read ${ending} files yet. It reads .txt and ${state.reads.join(" and ")}.` : "Word and PDF files need the explorer running on your computer with --live.");
+    return { text: await readText(file), notes: [], lines: false };
   }
 
   /* Bytes, not file.text(): that would drop a byte order mark and move every position. */
@@ -536,10 +550,10 @@
     if (!file) return;
     $("newer-error").textContent = "Comparing…";
     try {
-      const text = await readText(file);
+      const { text, notes } = await readFile(file);
       const result = await send("api/compare", { old: entry.text, new: text });
       X.loadChanges(entry.text, text, result);
-      entry.compare = { text, result, name: file.name };
+      entry.compare = { text, result, notes, name: file.name };
       state.level = "";
       if (state.doc.entry === entry) drawChanges();
     } catch (error) { if ($("newer-error")) $("newer-error").textContent = error.message; }
@@ -574,14 +588,14 @@
     const fail = (message) => { $("own-error").textContent = message; };
     fail("");
     const textFile = $("own-text").files[0], resultFile = $("own-result").files[0];
-    if (!textFile) return fail("Choose the contract's text file.");
+    if (!textFile) return fail("Choose the contract.");
     if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
     try {
-      const text = await readText(textFile);
+      const { text, notes, lines } = await readFile(textFile);
       let result;
       if (resultFile) result = JSON.parse(await resultFile.text());
       else result = await send("api/extract", { text });
-      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.txt$/i, ""), text, result };
+      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.[^.]+$/, ""), text, result, notes, lines, found: !resultFile };
       const doc = X.load(text, result);
       if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
       add(entry);
@@ -649,6 +663,9 @@
     fetch("api/status").then((r) => r.json()).catch(() => ({ /* a plain file server */ })).then((s) => {
       state.engine = Boolean(s.engine);
       state.comparer = Boolean(s.compare);
+      state.reads = s.reads || [];
+      $("own-text").accept = [".txt", ...state.reads].join();
+      $("own-label").textContent = `Contract (${kindsOfFile()})`;
       drawChanges();
       $("own-engine").hidden = !state.engine;
       try {

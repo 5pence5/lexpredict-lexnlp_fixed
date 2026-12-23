@@ -55,11 +55,11 @@
   <form id="own-form">
     <h2 id="own-title">Open your own contract</h2>
     <p>Files you choose here are read in this browser and are not sent to any website.</p>
-    <label for="own-text">Contract text (.txt)</label>
+    <label for="own-text" id="own-label">Contract (.txt)</label>
     <input type="file" id="own-text" accept=".txt,text/plain">
     <label for="own-result">Extraction result (.json)</label>
     <input type="file" id="own-result" accept=".json,application/json">
-    <p id="own-engine" hidden>Leave out the result to send the text to the extractor connected on this computer.</p>
+    <p id="own-engine" hidden>Leave out the result to run the extractor connected on this computer.</p>
     <p id="own-error" role="alert"></p>
     <div class="row"><button type="submit" class="main">Open</button><button type="button" id="own-close">Cancel</button></div>
   </form>

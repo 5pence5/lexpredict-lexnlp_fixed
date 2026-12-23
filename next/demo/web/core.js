@@ -249,7 +249,7 @@
   }
 
   /* Join a result to its text. A fact whose quote does not match the text is refused, not repaired. */
-  function load(text, result) {
+  function load(text, result, lines = false) {
     if (typeof text !== "string") throw new Error("There is no contract text.");
     if (!result || !Array.isArray(result.extractions)) throw new Error("This file is not an extraction result: it has no list of extractions.");
     if (result.schema !== undefined && !String(result.schema).startsWith("extraction/1")) throw new Error(`This explorer reads extraction/1 results, not ${clip(String(result.schema), 40)}.`);
@@ -292,7 +292,7 @@
       open = open.filter((f) => f.to > position);
       return headings ? last : open.reduce((best, f) => (!best || f.to - f.from <= best.to - best.from ? f : best), null);
     };
-    const blocks = paragraphs(text);
+    const blocks = paragraphs(text, lines);
     let b = 0;
     /* Facts and paragraphs are walked together, in reading order. */
     for (const fact of facts) {
@@ -338,9 +338,10 @@
     return parts;
   }
 
-  function paragraphs(text) {
+  /* Plain text separates paragraphs with a blank line. A file reader ends each with one line break. */
+  function paragraphs(text, lines = false) {
     const list = [];
-    const pattern = /[^\r\n]+(?:\r?\n[^\r\n]+)*/g;
+    const pattern = lines ? /[^\r\n]+/g : /[^\r\n]+(?:\r?\n[^\r\n]+)*/g;
     for (let m; (m = pattern.exec(text));) if (m[0].trim()) list.push({ from: m.index, to: m.index + m[0].length, start: m.index + m[0].search(/\S/), clause: null, page: /^\s*(-?\s*\d{1,3}\s*-?|Source: .*\d{4})\s*$/.test(m[0]) });
     return list;
   }

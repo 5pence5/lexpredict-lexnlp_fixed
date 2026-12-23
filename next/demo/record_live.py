@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 from build_samples import SAMPLES, one_per_line
-from explorer import CORE, core_comparer, edited, read_text
+from explorer import core_comparer, edited, read_text
+from reading import CORE
 
 
 def main() -> int:

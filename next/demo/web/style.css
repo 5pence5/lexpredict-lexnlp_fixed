@@ -150,6 +150,7 @@ meter { width: 110px; height: 12px; vertical-align: -1px; margin-right: 8px }
 .map::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 26px; border-left: 2px solid var(--rule) }
 .map h3 { font: 600 14px/1.3 system-ui, sans-serif; color: var(--soft); margin: 12px 0 4px; position: relative }
 .map h3::before { content: ""; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--soft) }
+#paper.lines p { white-space: pre-wrap; tab-size: 6 }
 .change { border-top: 1px solid var(--rule); padding: 14px 0; line-height: 1.4; overflow-wrap: anywhere }
 .change em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--duty) }
 .change[data-level=check] em { color: var(--check) }
