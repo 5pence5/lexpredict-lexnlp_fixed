@@ -82,12 +82,13 @@ Fill `blocks` (with `Label` for clause numbers), `annotations` (comments, notes,
     uv run ruff check . && uv run ruff format --check .
     uv run mypy
 
-Every extractor needs these three in its tests:
+Every extractor needs these four in its tests:
 
 ```python
-from lexnext.testing import check_extractor, check_hostile, check_scaling
+from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 check_extractor(RefExtractor(), SAMPLES, "en")  # deterministic, thread-safe, survives JSON
 check_scaling(RefExtractor(), SAMPLES[0])  # cost grows with length, not its square
 check_hostile(RefExtractor())  # no endless regular expressions
+check_fragments(RefExtractor(), SAMPLES)        # works on text that is cut off
 ```
