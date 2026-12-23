@@ -53,6 +53,7 @@ _OUTSIDERS = frozenset(
         "beneficiary",
         "receiver",
         "undersigned",
+        "claimant",
         "association",
         "lead",
     ]

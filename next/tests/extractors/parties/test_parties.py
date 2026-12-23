@@ -773,3 +773,15 @@ def test_name_broken_over_a_line_is_read_once():
         "By: /s/ Ann Reed\nName: Ann Reed\nTitle: Director\n"
     )
     assert [p.name for p in extract_parties(text).parties] == ["ALDER BANK INC."]
+
+
+def test_end_of_a_name_on_the_next_line_is_not_a_party():
+    text = (
+        "This Severance Agreement is entered into by and between Ann Reed (“you” or “your”) and\n"
+        "TERNCO Pharmaceuticals, Inc. (the “Company”) pursuant to the TERNCO\n"
+        "Pharmaceuticals, Inc. Severance Plan (“Plan”).\n\nYou shall sign."
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "Ann Reed",
+        "TERNCO Pharmaceuticals, Inc.",
+    ]
