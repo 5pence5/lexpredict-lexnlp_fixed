@@ -65,6 +65,7 @@ uv pip install --python .venv/bin/python -e ".[dev,test]"
 | `[docs]` | `sphinx`, `sphinx-rtd-theme` | Building the documentation (the CI build treats warnings as fatal) |
 | `[hub]` | `huggingface_hub>=0.25` | `lexnlp.ml.catalog.hub` HF Hub mirror downloads |
 | `[ner]` | `spacy>=3.7` | Optional spaCy backend for `lexnlp.extract.ner` (default backend is NLTK; see below) |
+| `[gliner]` | `gliner2[local]>=2.2` | Optional GLiNER2.5 model for organisations and people, `lexnlp.extract.ner.gliner_backend` (see below) |
 | `[tika]` | `tika>=2.6.0` | Apache Tika document-parsing helpers |
 | `[stanford]` | _(empty)_ | Hooks for callers that ship their own Stanford CoreNLP jars |
 
@@ -204,6 +205,22 @@ The default NLTK backend needs four corpora downloaded once via
 `nltk.download(...)`: `punkt_tab`, `averaged_perceptron_tagger_eng`,
 `maxent_ne_chunker_tab`, `words`. See `MODERNIZATION_ROADMAP.md` §2.0.2
 for why NLTK is the default and how the spaCy substitution shipped.
+
+### Names of any party with GLiNER
+
+The company rules need a legal form ("Inc.", "GmbH"). With the `[gliner]`
+extra, a small Apache-2.0 model adds universities, public bodies and
+people, each with its position and score:
+
+```python
+from lexnlp.extract.ner.gliner_backend import extract_names
+
+for name in extract_names(text):
+    print(name.start, name.end, name.text, name.label, name.backend, name.score)
+```
+
+The extra installs PyTorch, and the first call downloads about 300 MB of
+weights. Set `LEXNLP_GLINER_MODEL` to use another model or a local folder.
 
 ## Migrated bundled artifacts: `.pickle` → `.skops`
 

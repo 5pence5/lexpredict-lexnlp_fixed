@@ -42,7 +42,7 @@ This document is a quick-start guide for coding agents working in this repositor
 Optional sub-packages (light up via the matching extras in `pyproject.toml`):
 
 - `lexnlp/extract/ner/` — hybrid NER fallback (NLTK by default; spaCy
-  via `[ner]`)
+  via `[ner]`); `gliner_backend.py` adds GLiNER2.5 via `[gliner]`
 - `lexnlp/ml/catalog/hub.py` — HF Hub mirror via `[hub]`
 - `lexnlp/utils/pandas_config.py` — PyArrow-backed `read_csv_arrow`
   via `[arrow]`
