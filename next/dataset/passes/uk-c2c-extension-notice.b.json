@@ -1,0 +1,250 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10#1|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "12|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "14|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "15|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "16|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "17|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "20|8."
+  },
+  {
+   "id": "c7a",
+   "label": "7.a",
+   "at": "18|a.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7b",
+   "label": "7.b",
+   "at": "19|b.",
+   "parent": "c7"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Transport",
+   "kind": "public_body",
+   "at": "2|Secretary of State for Transport",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "SECRETARY OF STATE",
+    "SECRETARY OF STATE FOR TRANSPORT"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Trenitalia c2c Limited",
+   "kind": "company",
+   "at": "3|Trenitalia c2c Limited",
+   "role": "Operator",
+   "aliases": [
+    "Operator",
+    "OPERATOR",
+    "TRENITALIA C2C LIMITED"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "8#2|NATIONAL RAIL CONTRACT",
+   "meaning": "8#1|NATIONAL RAIL CONTRACT"
+  },
+  {
+   "id": "d2",
+   "term": "8#2|SECRETARY OF STATE",
+   "meaning": "8|SECRETARY OF STATE FOR TRANSPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "8|OPERATOR",
+   "meaning": "8|TRENITALIA C2C LIMITED",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "11#3|Expiry Date",
+   "meaning": "11|01:59 on 23 July 2023"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "at": "19|unless the Operator proposes otherwise, and the Secretary of State agrees",
+   "kind": "exception"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": "1|9 February 2023",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "at": "6|9 February 2023",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "other"
+  },
+  {
+   "id": "t3",
+   "at": "8|19 JULY 2021",
+   "kind": "date",
+   "value": "2021-07-19",
+   "role": "other"
+  },
+  {
+   "id": "t4",
+   "at": "10|23 April 2023",
+   "kind": "date",
+   "value": "2023-04-23",
+   "role": "deadline"
+  },
+  {
+   "id": "t5",
+   "at": "11|23 July 2023",
+   "kind": "date",
+   "value": "2023-07-23",
+   "role": "expiry"
+  },
+  {
+   "id": "t6",
+   "at": "12|twenty-six >> (26) Reporting Periods",
+   "kind": "duration",
+   "role": "renewal",
+   "note": "Reporting Period is not one of the units, so no value or unit"
+  },
+  {
+   "id": "t7",
+   "at": "13|20 July 2025",
+   "kind": "date",
+   "value": "2025-07-20",
+   "role": "expiry"
+  },
+  {
+   "id": "t8",
+   "at": "23|9 February 2023",
+   "kind": "date",
+   "value": "2023-02-09",
+   "role": "signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "at": "10|by no later than 23 April 2023",
+   "relation": "by",
+   "times": [
+    "t4"
+   ]
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "10|is permitted to",
+   "action": "10|extend the duration of the National Rail Contract >> beyond the Expiry Date",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "recites the right under clause 2.2"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "18|be published alongside the National Rail Contract >> Publication Scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "publisher taken to be the Secretary of State"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "19|be included in the register >> Railways Act 1993",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "10|clause 2.2",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "at": "11|limb (a) of the Expiry Date definition",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "at": "13|limb (c) of the definition of Expiry Date",
+   "relation": "refers_to",
+   "external": true
+  }
+ ],
+ "consequences": [],
+ "end": "21|Yours sincerely"
+}

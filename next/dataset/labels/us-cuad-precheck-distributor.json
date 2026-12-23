@@ -1,0 +1,1924 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-precheck-distributor",
+ "language": "en",
+ "title": "PrecheckHealthServicesInc 20200320 8-K EX-99.2 12070169 EX-99.2 Distributor Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "distribution",
+ "split": "test",
+ "group": "cuad-precheckhealthservicesinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "beee329d09f6bd58196158ac36e7a86ad2f6a85be51594d77cf766e979c214fc",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cP",
+   "label": "DESCRIPTION OF PRINCIPAL",
+   "heading": "DESCRIPTION OF PRINCIPAL",
+   "at": {
+    "start": 412,
+    "end": 650,
+    "quote": "DESCRIPTION OF PRINCIPAL The Principal is a company located in Utah, United States and is in the business of research and development of reagents. The Principal markets and sells it products globally through direct sales and distributors."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cD",
+   "label": "DESCRIPTION OF DISTRIBUTOR",
+   "heading": "DESCRIPTION OF DISTRIBUTOR",
+   "at": {
+    "start": 651,
+    "end": 1037,
+    "quote": "DESCRIPTION OF DISTRIBUTOR The Distributor is a company operating or planning to operate in the United States of America, Latin America, Europe and Russia. The Distributor represents that the Distributor or a subsidiary of the Distributor is or will be fully licensed and registered in the Territory and will provide professional distribution services for the products of the Principal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "CONDITIONS",
+   "heading": "CONDITIONS",
+   "at": {
+    "start": 1038,
+    "end": 5741,
+    "quote": "CONDITIONS: 1. The Principal appoints the Distributor as a non-exclusive distributor, to sell Principal's qPCR infectious disease kits, Logix Smart COVID-19 PCR diagnostic test and Co-Dx Box™ instrument (the \"Products\"). The Products are described on Exhibit A to this Agreement. 2. The Principal grants Distributor non- exclusive rights to sell these products within the countries of Romania (the \"Territory\"), which may be amended by mutual written agreement.\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020\n\n\n\n\n\n3. The Distributor accepts the appointment and shall use its commercially reasonable efforts to promote, market and sell the Products within the Territory, devote such time and attention as may be reasonably necessary and abide by the Principal's policies. 4. The Principal shall maintain the right to contact and market its products to potential customers in the Territory; but agrees to pass on all sales leads and orders to the Distributor. 5. The parties agree that the list of Products and/or prices may be amended from time to time. The Principal may unilaterally remove Products from the catalog or change prices. Additions to the Products shall be by mutual agreement. However, in the event the Distributor rejects a new product addition to the product list, the Principal shall then retain the right to market and distribute the new product that is rejected by the Distributor. 6. Unless accepted by the Principal, the Distributor agrees that during the term of this Agreement, the Distributor, either directly or indirectly, shall handle no products that are competitive with the Products within the Territory. 7. The Distributor shall obtain at its own expense, all necessary licenses and permits to allow the Distributor to conduct business as contemplated herein. The Distributor represents and warrants that the Distributor shall conduct business in strict conformity with all local, state and federal laws, rules and regulations. 8. The Principal agrees that the Distributor may employ or engage representatives or sub-distributors in furtherance of this Agreement and the Distributor agrees that the Distributor shall be solely responsible for the payment of wages or commissions to those representatives and sub-distributors, and that under no circumstances shall Distributor's representatives be deemed employees of Principal for any purpose whatsoever. 9. Principal will grant Distributor a discount based on the Products and Prices. The proposed discount is expected to be ¨%. Discount may vary depending on product volume ordered or promotions. 10. This Agreement shall be in effect until March 18. 2021, unless sooner terminated by either party upon (30) days written notice, without cause. 11. In the event of termination, the Distributor shall be entitled to receive all orders accepted by the Principal prior to the date of termination and may sell the ordered Products in the Territory. Payment to be made upon shipment.\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020\n\n\n\n\n\n12. In the event of termination, neither party, their heirs nor successors shall issue any challenge whatsoever to contest the termination. 13. The Distributor is an independent contractor and nothing contained in this agreement shall be deemed or interpreted to constitute the Distributor as a partner or employee of the Principal, nor shall either party have any authority to bind the other in any respect, it being understood and agreed that all orders submitted by the Distributor are subject to acceptance by Principal in its sole discretion. 14. It is agreed between the parties that there are no other agreements or understandings between them relating to the subject matter of this Agreement. This Agreement supersedes all prior agreements, oral or written, between the parties and is intended as a complete and exclusive statement of the agreement between the parties. No change or modification of this Agreement shall be valid unless the same be in writing and signed by the parties. 15. This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal. 16. Official communication from Distributor or the Principal shall be in written form or by email, acknowledged by the recipient. 17. This Agreement shall be construed in accordance with and governed by the laws of the State of Texas without regard to principles of conflicts of laws. 18. Each of Principal and Distributor represents that it has the right to enter into this Agreement and that this Agreement does not violate any agreement to which it is a party. Principal represents that it owns or has rights to the intellectual property embodied in the Products."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cC",
+   "at": {
+    "start": 1050,
+    "end": 1317,
+    "quote": "1. The Principal appoints the Distributor as a non-exclusive distributor, to sell Principal's qPCR infectious disease kits, Logix Smart COVID-19 PCR diagnostic test and Co-Dx Box™ instrument (the \"Products\"). The Products are described on Exhibit A to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cC",
+   "at": {
+    "start": 1318,
+    "end": 1555,
+    "quote": "2. The Principal grants Distributor non- exclusive rights to sell these products within the countries of Romania (the \"Territory\"), which may be amended by mutual written agreement.\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cC",
+   "at": {
+    "start": 1561,
+    "end": 1817,
+    "quote": "3. The Distributor accepts the appointment and shall use its commercially reasonable efforts to promote, market and sell the Products within the Territory, devote such time and attention as may be reasonably necessary and abide by the Principal's policies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cC",
+   "at": {
+    "start": 1818,
+    "end": 2004,
+    "quote": "4. The Principal shall maintain the right to contact and market its products to potential customers in the Territory; but agrees to pass on all sales leads and orders to the Distributor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cC",
+   "at": {
+    "start": 2005,
+    "end": 2447,
+    "quote": "5. The parties agree that the list of Products and/or prices may be amended from time to time. The Principal may unilaterally remove Products from the catalog or change prices. Additions to the Products shall be by mutual agreement. However, in the event the Distributor rejects a new product addition to the product list, the Principal shall then retain the right to market and distribute the new product that is rejected by the Distributor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cC",
+   "at": {
+    "start": 2448,
+    "end": 2681,
+    "quote": "6. Unless accepted by the Principal, the Distributor agrees that during the term of this Agreement, the Distributor, either directly or indirectly, shall handle no products that are competitive with the Products within the Territory."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cC",
+   "at": {
+    "start": 2682,
+    "end": 3005,
+    "quote": "7. The Distributor shall obtain at its own expense, all necessary licenses and permits to allow the Distributor to conduct business as contemplated herein. The Distributor represents and warrants that the Distributor shall conduct business in strict conformity with all local, state and federal laws, rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cC",
+   "at": {
+    "start": 3006,
+    "end": 3432,
+    "quote": "8. The Principal agrees that the Distributor may employ or engage representatives or sub-distributors in furtherance of this Agreement and the Distributor agrees that the Distributor shall be solely responsible for the payment of wages or commissions to those representatives and sub-distributors, and that under no circumstances shall Distributor's representatives be deemed employees of Principal for any purpose whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cC",
+   "at": {
+    "start": 3433,
+    "end": 3626,
+    "quote": "9. Principal will grant Distributor a discount based on the Products and Prices. The proposed discount is expected to be ¨%. Discount may vary depending on product volume ordered or promotions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cC",
+   "at": {
+    "start": 3627,
+    "end": 3773,
+    "quote": "10. This Agreement shall be in effect until March 18. 2021, unless sooner terminated by either party upon (30) days written notice, without cause."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cC",
+   "at": {
+    "start": 3774,
+    "end": 4063,
+    "quote": "11. In the event of termination, the Distributor shall be entitled to receive all orders accepted by the Principal prior to the date of termination and may sell the ordered Products in the Territory. Payment to be made upon shipment.\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cC",
+   "at": {
+    "start": 4069,
+    "end": 4208,
+    "quote": "12. In the event of termination, neither party, their heirs nor successors shall issue any challenge whatsoever to contest the termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cC",
+   "at": {
+    "start": 4209,
+    "end": 4616,
+    "quote": "13. The Distributor is an independent contractor and nothing contained in this agreement shall be deemed or interpreted to constitute the Distributor as a partner or employee of the Principal, nor shall either party have any authority to bind the other in any respect, it being understood and agreed that all orders submitted by the Distributor are subject to acceptance by Principal in its sole discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cC",
+   "at": {
+    "start": 4617,
+    "end": 5062,
+    "quote": "14. It is agreed between the parties that there are no other agreements or understandings between them relating to the subject matter of this Agreement. This Agreement supersedes all prior agreements, oral or written, between the parties and is intended as a complete and exclusive statement of the agreement between the parties. No change or modification of this Agreement shall be valid unless the same be in writing and signed by the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cC",
+   "at": {
+    "start": 5063,
+    "end": 5174,
+    "quote": "15. This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cC",
+   "at": {
+    "start": 5175,
+    "end": 5304,
+    "quote": "16. Official communication from Distributor or the Principal shall be in written form or by email, acknowledged by the recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cC",
+   "at": {
+    "start": 5305,
+    "end": 5459,
+    "quote": "17. This Agreement shall be construed in accordance with and governed by the laws of the State of Texas without regard to principles of conflicts of laws."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cC",
+   "at": {
+    "start": 5460,
+    "end": 5741,
+    "quote": "18. Each of Principal and Distributor represents that it has the right to enter into this Agreement and that this Agreement does not violate any agreement to which it is a party. Principal represents that it owns or has rights to the intellectual property embodied in the Products."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "LIST OF PRODUCTS",
+   "at": {
+    "start": 6118,
+    "end": 6320,
+    "quote": "EXHIBIT A LIST OF PRODUCTS\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020\n\n\n\n\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020\n\n\n\n\n\nSource: PRECHECK HEALTH SERVICES, INC., 8-K, 3/20/2020"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Co-Diagnostics, Inc.",
+   "kind": "company",
+   "role": "Principal",
+   "aliases": [
+    "Principal",
+    "PRINCIPAL"
+   ],
+   "at": {
+    "start": 101,
+    "end": 121,
+    "quote": "Co-Diagnostics, Inc."
+   },
+   "mentions": [
+    {
+     "start": 101,
+     "end": 121,
+     "quote": "Co-Diagnostics, Inc."
+    },
+    {
+     "start": 146,
+     "end": 155,
+     "quote": "Principal"
+    },
+    {
+     "start": 318,
+     "end": 327,
+     "quote": "Principal"
+    },
+    {
+     "start": 427,
+     "end": 436,
+     "quote": "PRINCIPAL"
+    },
+    {
+     "start": 441,
+     "end": 450,
+     "quote": "Principal"
+    },
+    {
+     "start": 563,
+     "end": 572,
+     "quote": "Principal"
+    },
+    {
+     "start": 1027,
+     "end": 1036,
+     "quote": "Principal"
+    },
+    {
+     "start": 1057,
+     "end": 1066,
+     "quote": "Principal"
+    },
+    {
+     "start": 1132,
+     "end": 1141,
+     "quote": "Principal"
+    },
+    {
+     "start": 1325,
+     "end": 1334,
+     "quote": "Principal"
+    },
+    {
+     "start": 1796,
+     "end": 1805,
+     "quote": "Principal"
+    },
+    {
+     "start": 1825,
+     "end": 1834,
+     "quote": "Principal"
+    },
+    {
+     "start": 2104,
+     "end": 2113,
+     "quote": "Principal"
+    },
+    {
+     "start": 2332,
+     "end": 2341,
+     "quote": "Principal"
+    },
+    {
+     "start": 2474,
+     "end": 2483,
+     "quote": "Principal"
+    },
+    {
+     "start": 3013,
+     "end": 3022,
+     "quote": "Principal"
+    },
+    {
+     "start": 3395,
+     "end": 3404,
+     "quote": "Principal"
+    },
+    {
+     "start": 3436,
+     "end": 3445,
+     "quote": "Principal"
+    },
+    {
+     "start": 3879,
+     "end": 3888,
+     "quote": "Principal"
+    },
+    {
+     "start": 4391,
+     "end": 4400,
+     "quote": "Principal"
+    },
+    {
+     "start": 4583,
+     "end": 4592,
+     "quote": "Principal"
+    },
+    {
+     "start": 5164,
+     "end": 5173,
+     "quote": "Principal"
+    },
+    {
+     "start": 5226,
+     "end": 5235,
+     "quote": "Principal"
+    },
+    {
+     "start": 5472,
+     "end": 5481,
+     "quote": "Principal"
+    },
+    {
+     "start": 5639,
+     "end": 5648,
+     "quote": "Principal"
+    },
+    {
+     "start": 5978,
+     "end": 5998,
+     "quote": "Co-Diagnostics, Inc."
+    },
+    {
+     "start": 6031,
+     "end": 6040,
+     "quote": "Principal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "PreCheck Health Services, Inc.",
+   "kind": "company",
+   "role": "Distributor",
+   "aliases": [
+    "Distributor",
+    "PRECHECK HEALTH SERVICES, INC."
+   ],
+   "at": {
+    "start": 162,
+    "end": 192,
+    "quote": "PreCheck Health Services, Inc."
+   },
+   "note": "'DISTRIBUTOR' is left out because it also sits in the title 'DISTRIBUTOR AGREEMENT'.",
+   "mentions": [
+    {
+     "start": 162,
+     "end": 192,
+     "quote": "PreCheck Health Services, Inc."
+    },
+    {
+     "start": 217,
+     "end": 228,
+     "quote": "Distributor"
+    },
+    {
+     "start": 332,
+     "end": 343,
+     "quote": "Distributor"
+    },
+    {
+     "start": 682,
+     "end": 693,
+     "quote": "Distributor"
+    },
+    {
+     "start": 811,
+     "end": 822,
+     "quote": "Distributor"
+    },
+    {
+     "start": 843,
+     "end": 854,
+     "quote": "Distributor"
+    },
+    {
+     "start": 878,
+     "end": 889,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1080,
+     "end": 1091,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1342,
+     "end": 1353,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1509,
+     "end": 1539,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    },
+    {
+     "start": 1568,
+     "end": 1579,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1992,
+     "end": 2003,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2264,
+     "end": 2275,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2435,
+     "end": 2446,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2489,
+     "end": 2500,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2552,
+     "end": 2563,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2689,
+     "end": 2700,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2782,
+     "end": 2793,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2842,
+     "end": 2853,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2887,
+     "end": 2898,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3039,
+     "end": 3050,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3149,
+     "end": 3160,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3177,
+     "end": 3188,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3342,
+     "end": 3353,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3457,
+     "end": 3468,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3811,
+     "end": 3822,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4017,
+     "end": 4047,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    },
+    {
+     "start": 4217,
+     "end": 4228,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4347,
+     "end": 4358,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4542,
+     "end": 4553,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5111,
+     "end": 5122,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5207,
+     "end": 5218,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5486,
+     "end": 5497,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5999,
+     "end": 6029,
+     "quote": "PreCheck Health Services, Inc."
+    },
+    {
+     "start": 6043,
+     "end": 6054,
+     "quote": "Distributor"
+    },
+    {
+     "start": 6065,
+     "end": 6095,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    },
+    {
+     "start": 6154,
+     "end": 6184,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    },
+    {
+     "start": 6214,
+     "end": 6244,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    },
+    {
+     "start": 6274,
+     "end": 6304,
+     "quote": "PRECHECK HEALTH SERVICES, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 146,
+    "end": 155,
+    "quote": "Principal"
+   },
+   "meaning": {
+    "start": 101,
+    "end": 121,
+    "quote": "Co-Diagnostics, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 146,
+     "end": 155,
+     "quote": "Principal"
+    },
+    {
+     "start": 318,
+     "end": 327,
+     "quote": "Principal"
+    },
+    {
+     "start": 441,
+     "end": 450,
+     "quote": "Principal"
+    },
+    {
+     "start": 563,
+     "end": 572,
+     "quote": "Principal"
+    },
+    {
+     "start": 1027,
+     "end": 1036,
+     "quote": "Principal"
+    },
+    {
+     "start": 1057,
+     "end": 1066,
+     "quote": "Principal"
+    },
+    {
+     "start": 1132,
+     "end": 1141,
+     "quote": "Principal"
+    },
+    {
+     "start": 1325,
+     "end": 1334,
+     "quote": "Principal"
+    },
+    {
+     "start": 1796,
+     "end": 1805,
+     "quote": "Principal"
+    },
+    {
+     "start": 1825,
+     "end": 1834,
+     "quote": "Principal"
+    },
+    {
+     "start": 2104,
+     "end": 2113,
+     "quote": "Principal"
+    },
+    {
+     "start": 2332,
+     "end": 2341,
+     "quote": "Principal"
+    },
+    {
+     "start": 2474,
+     "end": 2483,
+     "quote": "Principal"
+    },
+    {
+     "start": 3013,
+     "end": 3022,
+     "quote": "Principal"
+    },
+    {
+     "start": 3395,
+     "end": 3404,
+     "quote": "Principal"
+    },
+    {
+     "start": 3436,
+     "end": 3445,
+     "quote": "Principal"
+    },
+    {
+     "start": 3879,
+     "end": 3888,
+     "quote": "Principal"
+    },
+    {
+     "start": 4391,
+     "end": 4400,
+     "quote": "Principal"
+    },
+    {
+     "start": 4583,
+     "end": 4592,
+     "quote": "Principal"
+    },
+    {
+     "start": 5164,
+     "end": 5173,
+     "quote": "Principal"
+    },
+    {
+     "start": 5226,
+     "end": 5235,
+     "quote": "Principal"
+    },
+    {
+     "start": 5472,
+     "end": 5481,
+     "quote": "Principal"
+    },
+    {
+     "start": 5639,
+     "end": 5648,
+     "quote": "Principal"
+    },
+    {
+     "start": 6031,
+     "end": 6040,
+     "quote": "Principal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 217,
+    "end": 228,
+    "quote": "Distributor"
+   },
+   "meaning": {
+    "start": 162,
+    "end": 192,
+    "quote": "PreCheck Health Services, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 217,
+     "end": 228,
+     "quote": "Distributor"
+    },
+    {
+     "start": 332,
+     "end": 343,
+     "quote": "Distributor"
+    },
+    {
+     "start": 682,
+     "end": 693,
+     "quote": "Distributor"
+    },
+    {
+     "start": 811,
+     "end": 822,
+     "quote": "Distributor"
+    },
+    {
+     "start": 843,
+     "end": 854,
+     "quote": "Distributor"
+    },
+    {
+     "start": 878,
+     "end": 889,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1080,
+     "end": 1091,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1342,
+     "end": 1353,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1568,
+     "end": 1579,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1992,
+     "end": 2003,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2264,
+     "end": 2275,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2435,
+     "end": 2446,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2489,
+     "end": 2500,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2552,
+     "end": 2563,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2689,
+     "end": 2700,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2782,
+     "end": 2793,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2842,
+     "end": 2853,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2887,
+     "end": 2898,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3039,
+     "end": 3050,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3149,
+     "end": 3160,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3177,
+     "end": 3188,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3342,
+     "end": 3353,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3457,
+     "end": 3468,
+     "quote": "Distributor"
+    },
+    {
+     "start": 3811,
+     "end": 3822,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4217,
+     "end": 4228,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4347,
+     "end": 4358,
+     "quote": "Distributor"
+    },
+    {
+     "start": 4542,
+     "end": 4553,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5111,
+     "end": 5122,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5207,
+     "end": 5218,
+     "quote": "Distributor"
+    },
+    {
+     "start": 5486,
+     "end": 5497,
+     "quote": "Distributor"
+    },
+    {
+     "start": 6043,
+     "end": 6054,
+     "quote": "Distributor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 1247,
+    "end": 1255,
+    "quote": "Products"
+   },
+   "meaning": {
+    "start": 1132,
+    "end": 1240,
+    "quote": "Principal's qPCR infectious disease kits, Logix Smart COVID-19 PCR diagnostic test and Co-Dx Box™ instrument"
+   },
+   "uses": [
+    {
+     "start": 1247,
+     "end": 1255,
+     "quote": "Products"
+    },
+    {
+     "start": 1263,
+     "end": 1271,
+     "quote": "Products"
+    },
+    {
+     "start": 1686,
+     "end": 1694,
+     "quote": "Products"
+    },
+    {
+     "start": 2043,
+     "end": 2051,
+     "quote": "Products"
+    },
+    {
+     "start": 2138,
+     "end": 2146,
+     "quote": "Products"
+    },
+    {
+     "start": 2199,
+     "end": 2207,
+     "quote": "Products"
+    },
+    {
+     "start": 2651,
+     "end": 2659,
+     "quote": "Products"
+    },
+    {
+     "start": 3493,
+     "end": 3501,
+     "quote": "Products"
+    },
+    {
+     "start": 3947,
+     "end": 3955,
+     "quote": "Products"
+    },
+    {
+     "start": 5732,
+     "end": 5740,
+     "quote": "Products"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1437,
+    "end": 1446,
+    "quote": "Territory"
+   },
+   "meaning": {
+    "start": 1406,
+    "end": 1430,
+    "quote": "the countries of Romania"
+   },
+   "uses": [
+    {
+     "start": 941,
+     "end": 950,
+     "quote": "Territory"
+    },
+    {
+     "start": 1437,
+     "end": 1446,
+     "quote": "Territory"
+    },
+    {
+     "start": 1706,
+     "end": 1715,
+     "quote": "Territory"
+    },
+    {
+     "start": 1925,
+     "end": 1934,
+     "quote": "Territory"
+    },
+    {
+     "start": 2671,
+     "end": 2680,
+     "quote": "Territory"
+    },
+    {
+     "start": 3963,
+     "end": 3972,
+     "quote": "Territory"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2247,
+    "end": 2326,
+    "quote": "in the event the Distributor rejects a new product addition to the product list"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 2451,
+    "end": 2483,
+    "quote": "Unless accepted by the Principal"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3778,
+    "end": 3805,
+    "quote": "In the event of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4073,
+    "end": 4100,
+    "quote": "In the event of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 5123,
+    "end": 5173,
+    "quote": "without the prior written consent of the Principal"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2020-03-19",
+   "role": "agreement",
+   "at": {
+    "start": 67,
+    "end": 91,
+    "quote": "19t h day of March, 2020"
+   },
+   "note": "Stray space printed in 19th.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 1546,
+    "end": 1555,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-03-18",
+   "role": "expiry",
+   "at": {
+    "start": 3671,
+    "end": 3685,
+    "quote": "March 18. 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 3733,
+    "end": 3742,
+    "quote": "(30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 4054,
+    "end": 4063,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 6102,
+    "end": 6111,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 6191,
+    "end": 6200,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 6251,
+    "end": 6260,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2020-03-20",
+   "role": "other",
+   "at": {
+    "start": 6311,
+    "end": 6320,
+    "quote": "3/20/2020"
+   },
+   "note": "Filing date in a page footer.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 2524,
+    "end": 2546,
+    "quote": "term of this Agreement"
+   },
+   "at": {
+    "start": 2513,
+    "end": 2546,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3743,
+    "end": 3757,
+    "quote": "written notice"
+   },
+   "at": {
+    "start": 3728,
+    "end": 3757,
+    "quote": "upon (30) days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 3998,
+    "end": 4006,
+    "quote": "shipment"
+   },
+   "at": {
+    "start": 3993,
+    "end": 4006,
+    "quote": "upon shipment"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "discount",
+   "at": {
+    "start": 3554,
+    "end": 3556,
+    "quote": "¨%"
+   },
+   "note": "The figure is missing from the text.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 955,
+    "end": 959,
+    "quote": "will"
+   },
+   "action": {
+    "start": 960,
+    "end": 1036,
+    "quote": "provide professional distribution services for the products of the Principal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Sits inside a representation, but promises future conduct.",
+   "found_by": "a"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 1067,
+    "end": 1075,
+    "quote": "appoints"
+   },
+   "action": {
+    "start": 1076,
+    "end": 1240,
+    "quote": "the Distributor as a non-exclusive distributor, to sell Principal's qPCR infectious disease kits, Logix Smart COVID-19 PCR diagnostic test and Co-Dx Box™ instrument"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Overlaps with the grant of rights in clause 2, but stands in its own clause.",
+   "found_by": "b"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 1335,
+    "end": 1378,
+    "quote": "grants Distributor non- exclusive rights to"
+   },
+   "action": {
+    "start": 1379,
+    "end": 1430,
+    "quote": "sell these products within the countries of Romania"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1608,
+    "end": 1613,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1614,
+    "end": 1715,
+    "quote": "use its commercially reasonable efforts to promote, market and sell the Products within the Territory"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1608,
+    "end": 1613,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1717,
+    "end": 1778,
+    "quote": "devote such time and attention as may be reasonably necessary"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1608,
+    "end": 1613,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1783,
+    "end": 1816,
+    "quote": "abide by the Principal's policies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 1835,
+    "end": 1862,
+    "quote": "shall maintain the right to"
+   },
+   "action": {
+    "start": 1863,
+    "end": 1934,
+    "quote": "contact and market its products to potential customers in the Territory"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 1940,
+    "end": 1949,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1950,
+    "end": 2003,
+    "quote": "pass on all sales leads and orders to the Distributor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 2066,
+    "end": 2069,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2070,
+    "end": 2098,
+    "quote": "be amended from time to time"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The text doesn't say who amends; read as the parties together.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 2114,
+    "end": 2117,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2118,
+    "end": 2163,
+    "quote": "unilaterally remove Products from the catalog"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2114,
+    "end": 2117,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2167,
+    "end": 2180,
+    "quote": "change prices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 2342,
+    "end": 2372,
+    "quote": "shall then retain the right to"
+   },
+   "action": {
+    "start": 2373,
+    "end": 2446,
+    "quote": "market and distribute the new product that is rejected by the Distributor"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2596,
+    "end": 2601,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2602,
+    "end": 2680,
+    "quote": "handle no products that are competitive with the Products within the Territory"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The negative is the 'no' after the verb.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 2701,
+    "end": 2706,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2707,
+    "end": 2836,
+    "quote": "obtain at its own expense, all necessary licenses and permits to allow the Distributor to conduct business as contemplated herein"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 2899,
+    "end": 2904,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2905,
+    "end": 3004,
+    "quote": "conduct business in strict conformity with all local, state and federal laws, rules and regulations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Worded as a warranty, but promises future conduct.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 3051,
+    "end": 3054,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3055,
+    "end": 3140,
+    "quote": "employ or engage representatives or sub-distributors in furtherance of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 3189,
+    "end": 3220,
+    "quote": "shall be solely responsible for"
+   },
+   "action": {
+    "start": 3221,
+    "end": 3302,
+    "quote": "the payment of wages or commissions to those representatives and sub-distributors"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 3446,
+    "end": 3450,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3451,
+    "end": 3512,
+    "quote": "grant Distributor a discount based on the Products and Prices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "action": {
+    "start": 3701,
+    "end": 3757,
+    "quote": "terminated by either party upon (30) days written notice"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "No separate trigger word: 'unless sooner terminated by either party'.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 3823,
+    "end": 3843,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 3844,
+    "end": 3921,
+    "quote": "receive all orders accepted by the Principal prior to the date of termination"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 3926,
+    "end": 3929,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3930,
+    "end": 3972,
+    "quote": "sell the ordered Products in the Territory"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 3982,
+    "end": 3987,
+    "quote": "to be"
+   },
+   "action": {
+    "start": 3974,
+    "end": 3992,
+    "quote": "Payment to be made"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Payer not named; read as the Distributor paying for the orders it receives.",
+   "found_by": "a",
+   "disputed": "\"Payment to be made upon shipment\" follows the post-termination sale of ordered products but lacks the termination condition. Should be: x3"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4144,
+    "end": 4149,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4150,
+    "end": 4207,
+    "quote": "issue any challenge whatsoever to contest the termination"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4402,
+    "end": 4411,
+    "quote": "nor shall"
+   },
+   "action": {
+    "start": 4425,
+    "end": 4476,
+    "quote": "have any authority to bind the other in any respect"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 4554,
+    "end": 4568,
+    "quote": "are subject to"
+   },
+   "action": {
+    "start": 4569,
+    "end": 4615,
+    "quote": "acceptance by Principal in its sole discretion"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5082,
+    "end": 5091,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5092,
+    "end": 5122,
+    "quote": "be assigned by the Distributor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 5236,
+    "end": 5241,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5242,
+    "end": 5303,
+    "quote": "be in written form or by email, acknowledged by the recipient"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1289,
+    "end": 1298,
+    "quote": "Exhibit A"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

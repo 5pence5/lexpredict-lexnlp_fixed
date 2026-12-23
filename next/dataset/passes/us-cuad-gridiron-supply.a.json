@@ -1,0 +1,710 @@
+{
+ "end": "22|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Products and Payments",
+   "at": "3|1. Products and Payments"
+  },
+  {
+   "id": "c1.A",
+   "label": "1.A",
+   "heading": "Product",
+   "at": "3|A. >> Product.",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.B",
+   "label": "1.B",
+   "heading": "Pricing",
+   "at": "6|B. Pricing",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.C",
+   "label": "1.C",
+   "heading": "Certificate of Analysis (COA)",
+   "at": "7|C. Certificate of Analysis",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.D",
+   "label": "1.D",
+   "heading": "Payment",
+   "at": "8|D. Payment",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.E",
+   "label": "1.E",
+   "heading": "Quarantine",
+   "at": "9|E. Quarantine",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.F",
+   "label": "1.F",
+   "heading": "Delivery",
+   "at": "10|F. Delivery",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.Fa",
+   "label": "Product Samples",
+   "heading": "Product Samples",
+   "at": "10#1|Product Samples",
+   "parent": "c1.F"
+  },
+  {
+   "id": "c1.Fb",
+   "label": "Biomass",
+   "heading": "Biomass",
+   "at": "11#1|Biomass",
+   "parent": "c1.F"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Term and Termination",
+   "at": "13|2. Term and Termination"
+  },
+  {
+   "id": "c2.A",
+   "label": "2.A",
+   "heading": "Termination",
+   "at": "13|A. Termination",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Indemnification",
+   "at": "13|3. Indemnification"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Notices",
+   "at": "14|4. Notices"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Entire Agreement",
+   "at": "15|5. Entire Agreement"
+  },
+  {
+   "id": "c5.A",
+   "label": "5.A",
+   "heading": "Amendment, Waiver, Assignment",
+   "at": "15|A. Amendment, Waiver",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.B",
+   "label": "5.B",
+   "heading": "Governing Law",
+   "at": "16|B. Governing Law",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.C",
+   "label": "5.C",
+   "heading": "Confidential Information",
+   "at": "17|C. Confidential Information",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.D",
+   "label": "5.D",
+   "heading": "Counterparts and Severability",
+   "at": "19|D. Counterparts and Severability",
+   "parent": "c5"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "EWSD 1, LLC",
+   "kind": "company",
+   "role": "Shi Farms",
+   "aliases": [
+    "Shi Farms",
+    "SHI FARMS",
+    "seller"
+   ],
+   "at": "1|EWSD 1, LLC"
+  },
+  {
+   "id": "p2",
+   "name": "Gridiron BioNutrients, Inc",
+   "kind": "company",
+   "role": "Gridiron",
+   "aliases": [
+    "Gridiron BioNutrients, Inc.",
+    "Gridiron",
+    "Buyer"
+   ],
+   "at": "1|Gridiron BioNutrients, Inc",
+   "note": "\"Buyer\" is used in 1.C and 1.D without being defined; it can only be Gridiron."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1#2|Agreement",
+   "meaning": "1|This Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "1|Shi Farms",
+   "meaning": "1|EWSD 1, LLC",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1#2|Gridiron",
+   "meaning": "1|Gridiron BioNutrients, Inc",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "1|Party",
+   "meaning": "1|each individually"
+  },
+  {
+   "id": "d5",
+   "term": "1|Parties",
+   "meaning": "1|collectively"
+  },
+  {
+   "id": "d6",
+   "term": "2#1|Product",
+   "meaning": "2|hemp biomass"
+  },
+  {
+   "id": "d7",
+   "term": "4#1|Biomass",
+   "meaning": "4|hemp biomass"
+  },
+  {
+   "id": "d8",
+   "term": "4|CBD",
+   "meaning": "4|Cannabidiol",
+   "note": "Bracket reads \"CBD/and or CBDA\"."
+  },
+  {
+   "id": "d9",
+   "term": "7|COA",
+   "meaning": "7|Certificate of Analysis"
+  },
+  {
+   "id": "d10",
+   "term": "8|Product Samples",
+   "meaning": "8|their own samples"
+  },
+  {
+   "id": "d11",
+   "term": "17#2|Confidential Information",
+   "meaning": "17|information of the other party which the Parties wish to protect",
+   "note": "The next sentence adds a list of what this includes."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "8|once the Parties have agreed to transaction which includes the purchase and sale of the Product"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "9|Once the payment has been received"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "10|if Gridiron determines that third party analysis of the Biomass is required for processing",
+   "note": "Printed in the sentence on the point of delivery, which is not a norm; it governs when samples are shipped."
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "14|If any claim or legal proceeding is filed by a third party"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "16|without an agreed written and signed document, signed by both Parties"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "18|When the Agreement ends"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "role": "other",
+   "at": "14|third business day",
+   "value": "3",
+   "unit": "business_day",
+   "note": "When a mailed notice takes effect."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "other",
+   "at": "14|next business day",
+   "value": "1",
+   "unit": "business_day",
+   "note": "When a couriered notice takes effect."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": "22|1/26/2020",
+   "value": "2020-01-26"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "signature",
+   "at": "22|1/27/2020",
+   "value": "2020-01-27"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": "8|upon execution of this agreement",
+   "anchor": "8|execution of this agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "9|until delivery date as agreed by the Parties",
+   "anchor": "9|delivery date as agreed by the Parties",
+   "note": "\"until\" has no relation of its own in the guide."
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "at": "13|at any time prior to delivery of the Product",
+   "anchor": "13|delivery of the Product"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "14|prompt",
+   "anchor": "14|any claim or legal proceeding is filed by a third party"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "6",
+   "role": "minimum cbd content",
+   "base": "4#2|Biomass",
+   "at": "4|six percent (6%)"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "3",
+   "role": "maximum thc content",
+   "base": "4#3|Biomass",
+   "at": "4|three percent (3%)",
+   "note": "Printed \"TCH\"."
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "price",
+   "at": "6|$5.00 per pound"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "150000",
+   "currency": "USD",
+   "role": "price",
+   "at": "6|one hundred fifty thousand dollars ($150,000)"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "4#1|agrees to",
+   "action": "4|sell Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "4#2|agrees to",
+   "action": "4|purchase 30,000 lbs. >> from Shi Farms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "4#1|must",
+   "action": "4|contain a minimum of six percent (6%) total Cannabidiol (CBD/and or CBDA)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Bearer taken from 1.F, where Shi Farms must deliver Biomass as described here."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "4#2|must",
+   "action": "4|have less than three percent (3%) total TCH content",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "5|must",
+   "action": "5|contain no contaminates >> Bacteria",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "8|may",
+   "action": "8|take their own samples (\"Product Samples\") for testing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "8|will",
+   "action": "8|remit payment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "9|will",
+   "action": "9|use its best efforts to quarantine product to ensure safe keeping of the Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "11#1|shall be responsible to",
+   "action": "11|ship the Product Samples to the designated laboratory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "11|shall be responsible for",
+   "action": "11|delivery of the Biomass >> A. Product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "13|may",
+   "action": "13|terminate this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": []
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|indemnify and hold Shi Farms harmless >> its affiliated parties",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "Also binds the undefined \"affiliated parties\" of Gridiron."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "14|is required",
+   "action": "14|notice",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [],
+   "note": "No verb: \"prompt notice is required by the one to the other\"."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "14|must",
+   "action": "14|be in writing and delivered by email >> next business day",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "16|may not",
+   "action": "16|be waived, amended or assigned",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "16#2|shall",
+   "action": "16|be litigated in a state court in Colorado",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|return all copies of any such information to the other",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|take every reasonable measure >> keeping such information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [],
+   "amounts": []
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "19|available to",
+   "action": "19|all rights and remedies",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "note": "The holder is the party whose information was disclosed."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.A"
+   ],
+   "at": "11|A. Product"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n12",
+   "at": "13|any inaccuracy or breach >> its affiliated parties"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n19",
+   "at": "19|Failure to do so"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n19",
+   "at": "19|Failure to do so"
+  }
+ ]
+}

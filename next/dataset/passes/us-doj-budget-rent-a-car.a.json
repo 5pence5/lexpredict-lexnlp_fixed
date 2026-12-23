@@ -1,0 +1,1213 @@
+{
+ "clauses": [
+  {
+   "id": "cA",
+   "label": "A",
+   "heading": "Background",
+   "at": "8|A. Background"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cA",
+   "at": "9|1. This"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cA",
+   "at": "13|2. The"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cA",
+   "at": "14|3. The"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "heading": "Title III Coverage",
+   "at": "15|B. Title III Coverage"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cB",
+   "at": "16|4. Budget"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cB",
+   "at": "17|5. The"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cB",
+   "at": "18|6. The"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cB",
+   "at": "20|7. As"
+  },
+  {
+   "id": "cC",
+   "label": "C",
+   "heading": "Actions to be taken by Budget",
+   "at": "21|C. Actions to be taken by Budget"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cC",
+   "at": "22|8. In"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cC",
+   "at": "23|9. For"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cC",
+   "at": "24|10. Budget"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cC",
+   "at": "28|11. Budget"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cC",
+   "at": "29|12. Budget"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cC",
+   "at": "32|13. Budget"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cC",
+   "at": "33|14. Budget"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cC",
+   "at": "34|15. All"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cC",
+   "at": "35|16. Budget"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cC",
+   "at": "38|17. Budget"
+  },
+  {
+   "id": "cD",
+   "label": "D",
+   "heading": "Implementation and Enforcement of the Settlement Agreement",
+   "at": "39|D. Implementation and Enforcement of the Settlement Agreement"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cD",
+   "at": "40|18. Under"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cD",
+   "at": "42|19. The"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cD",
+   "at": "45|20. This"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cD",
+   "at": "46|21. This"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cD",
+   "at": "47|22. This"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cD",
+   "at": "49|23. A"
+  },
+  {
+   "id": "cEx",
+   "label": "Exhibit A",
+   "heading": "Announcement",
+   "at": "71|Exhibit A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Budget Rent a Car Systems, Inc.",
+   "kind": "company",
+   "role": "Budget",
+   "aliases": [
+    "Budget",
+    "BUDGET RENT A CAR SYSTEMS, INC."
+   ],
+   "at": "9|Budget Rent a Car Systems, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "United States",
+    "UNITED STATES OF AMERICA"
+   ],
+   "at": "14|United States of America"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "Department",
+   "aliases": [
+    "Department",
+    "U.S. Department of Justice",
+    "Department of Justice"
+   ],
+   "at": "9|United States Department of Justice",
+   "note": "Acts for the United States, but is given rights and a duty under its own label."
+  },
+  {
+   "id": "p4",
+   "name": "Attorney General",
+   "kind": "public_body",
+   "at": "41|Attorney General",
+   "note": "Acts for the United States. Named as the one who agrees not to sue."
+  },
+  {
+   "id": "p5",
+   "name": "renter",
+   "kind": "class",
+   "role": "renter",
+   "at": "24|renter",
+   "note": "Defined as the customer with a disability. The plural is often used for all renters, so it is not an alias."
+  },
+  {
+   "id": "p6",
+   "name": "authorized driver",
+   "kind": "class",
+   "role": "driver",
+   "at": "24|authorized driver",
+   "note": "'driver' alone also appears in 'driver's license' and 'additional driver', so it is not an alias."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "9#2|Department",
+   "meaning": "9|United States Department of Justice",
+   "party": "p3"
+  },
+  {
+   "id": "d2",
+   "term": "9#2|Budget",
+   "meaning": "9|Budget Rent a Car Systems, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "10|ADA",
+   "meaning": "10|Americans with Disabilities Act of 1990"
+  },
+  {
+   "id": "d4",
+   "term": "14|Agreement",
+   "meaning": "14|settlement agreement"
+  },
+  {
+   "id": "d5",
+   "term": "24#2|driver",
+   "meaning": "24|authorized driver",
+   "party": "p6"
+  },
+  {
+   "id": "d6",
+   "term": "24|renter",
+   "meaning": "24|customer with a disability",
+   "party": "p5",
+   "note": "Exhibit A gives the same meaning again."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "27|where applicable"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "34|upon request"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "42|If the Department believes >> has been violated"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "43|If the United States demonstrates >> such violation has occurred"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "45|upon request"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "75|when accompanied by a licensed driver"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-10-07",
+   "role": "other",
+   "at": "18|October 7, 1992"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1993-11-12",
+   "role": "other",
+   "at": "19|November 12, 1993"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": "19|November 1995",
+   "note": "No day given."
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "22|30 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "period",
+   "at": "33|four years"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "36|thirty (30) days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "37|ten (10) days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "deadline",
+   "at": "42|four years"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": "53|Date"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "65|Date"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "agreement",
+   "at": "73|July ___, 1997",
+   "note": "Day left blank."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "22|date of this agreement",
+   "at": "22|within 30 days of the date of this agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": "27|vehicle is rented",
+   "at": "27|at the time the vehicle is rented"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t5"
+   ],
+   "anchor": "33|effective date of this Agreement",
+   "at": "33|for the four years following the effective date of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "36|effective date of this Agreement",
+   "at": "36|within thirty (30) days of the effective date of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "37|effective date of each such contract",
+   "at": "37|Within ten (10) days of the effective date of each such contract"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "42|date of this Agreement",
+   "at": "42|within four years of the date of this Agreement"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "38|$6,000",
+   "value": "6000",
+   "currency": "USD",
+   "role": "damages"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "at": "43|$5,000",
+   "value": "5000",
+   "currency": "USD",
+   "role": "minimum compensation",
+   "note": "For each aggrieved individual."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "22|agrees to",
+   "action": "22|nationwide implementation of the following rental policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "23|will not",
+   "action": "23|require that the method of payment >> same individual",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Applies to individuals unable to drive because of a disability."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "23|must",
+   "action": "23|have the capacity to enter into contracts",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Said of all persons who wish to be renters."
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|require the authorized driver >> minimum age requirements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|the customer with a disability >> on its renters generally",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "note": "Shares 'may require' with the norm on drivers."
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": "25|need not",
+   "action": "25|show valid driver's licenses",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "25|may",
+   "action": "25|require the renter to present some form of photo identification >> credit card)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "26#1|may not",
+   "action": "26|require the renter to document that he or she has a disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "26#2|may not",
+   "action": "26|inquire into the nature or severity of the disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "26#3|may",
+   "action": "26|require the renter to identify himself or herself >> this procedure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "27|must",
+   "action": "27|be required to sign the rental contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "note": "Budget is the one who must require it."
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "27#1|may",
+   "action": "27|be required to be present",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "27#2|may",
+   "action": "27|be required to present a valid driver's license",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "27#3|may",
+   "action": "27|be required to sign the rental agreement >> as applicable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "27#4|may",
+   "action": "27|be required to submit to a driver's license history check",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": "27#4|may",
+   "action": "27|otherwise meet driver qualification requirements >> drivers generally",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "28#1|shall",
+   "action": "28|waive any \"additional driver\" charges >> otherwise apply",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "28|shall not",
+   "action": "28|impose any other surcharge on the renter >> this policy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|allow persons with disabilities the use of service animals >> individual with a disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "30|shall not",
+   "action": "30|require people with disabilities >> as a service animal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "31|shall not",
+   "action": "31|require persons with disabilities to be separated from their service animals at any time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|make available to those individuals >> live reader)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "33#1|shall",
+   "action": "33|inform all employees >> as described above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|remind all such employees on an annual basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "33#3|shall",
+   "action": "33|incorporate the policies into all appropriate training manuals and programs for employees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|be advised of Budget's rental policies as described above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Owed to all prospective renters, who are not a party."
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "35#1|shall",
+   "action": "35|notify all current Licensees >> as described above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "35#2|shall",
+   "action": "35|urge current Licensees to adopt those policies",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|consist of distributing the Announcement >> all Licensees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "Says how the notice is given, so kept as its own norm."
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|distribute this Announcement >> contracts with Budget",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "38#1|shall",
+   "action": "38|pay $6,000 in total damages >> DJ 202-79-50",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Paid to the three complainants, who are not parties."
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "38|shall not",
+   "action": "38|pay damages to the complainants >> DJ 202-79-42",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Worded as a ban, though it works as a release from paying."
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "41|agrees to refrain from",
+   "action": "41|undertaking further investigation",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "41|agrees to refrain from",
+   "action": "41|filing civil suit under title III in these matters",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "42#1|may",
+   "action": "42|review compliance with this agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "42#2|may",
+   "action": "42|institute a civil action >> appropriate federal district court",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "43#2|shall",
+   "action": "43|be compensated by Budget in an amount of no less than $5,000",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Paid to each aggrieved individual, who is not a party."
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|seek civil penalties and other appropriate relief as authorized by the ADA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|be made available to any person",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "note": "Passive. Nobody is named, so read as both parties."
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|provide a copy of this Agreement to any person",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "46|have a duty to",
+   "action": "46|so notify all such successors in interest",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Falls on the owners and operators of Budget."
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "75|will",
+   "action": "75|be allowed to rent vehicles from Budget",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "76#2|will",
+   "action": "76|bear the primary financial responsibility for the rental",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "76|must",
+   "action": "76|present a qualified method of payment",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "76|must",
+   "action": "76|otherwise meet generally imposed credit qualification requirements",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "77|must",
+   "action": "77|have a valid driver's license",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "77|must",
+   "action": "77|otherwise meet generally imposed driver qualification requirements",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "77|will",
+   "action": "77|treat the driver as an \"additional driver\" on the Rental Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": "78#1|will not",
+   "action": "78|require the renter to document that he or she has a disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "78#2|will not",
+   "action": "78|inquire into the nature or severity of the disability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "79#1|will",
+   "action": "79|have the same access to Budget's goods and services as other customers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": "79|will not",
+   "action": "79|be denied access to rental cars or shuttle buses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": "80#1|will not",
+   "action": "80|be separated from their service animals at any time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": "80#2|will not",
+   "action": "80|require people with disabilities >> as a service animal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Said of Budget representatives."
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "82#1|shall",
+   "action": "82|waive any \"additional driver\" charges >> otherwise apply",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "prohibition",
+   "trigger": "82|shall not",
+   "action": "82|impose any other surcharge on the renter >> this policy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p5"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cEx"
+   ],
+   "at": "36|Exhibit A"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n36",
+   "at": "42|this Agreement or any requirement thereof has been violated"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": "43|such violation has occurred"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n38",
+   "at": "43|A violation of this Agreement"
+  }
+ ],
+ "end": "50|For the United States",
+ "notes": "Exhibit A repeats many of the duties in section C as a notice to licensees. They are labelled in both places because the wording is that of duties."
+}

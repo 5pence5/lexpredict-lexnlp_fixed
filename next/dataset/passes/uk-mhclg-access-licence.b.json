@@ -1,0 +1,976 @@
+{
+ "clauses": [
+  {
+   "id": "cLICENCE PARTICULARS",
+   "label": "LICENCE PARTICULARS",
+   "at": "12|LICENCE PARTICULARS"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "31|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "32|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "33|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "34|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "35|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "41|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "48|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "55|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "56|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "57|10."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "58|11."
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "59|12."
+  },
+  {
+   "id": "c5(a)",
+   "label": "5(a)",
+   "at": "36|a.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(b)",
+   "label": "5(b)",
+   "at": "37|b.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(c)",
+   "label": "5(c)",
+   "at": "40|c.",
+   "parent": "c5"
+  },
+  {
+   "id": "c6(a)",
+   "label": "6(a)",
+   "at": "42|a.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(b)",
+   "label": "6(b)",
+   "at": "43|b.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(c)",
+   "label": "6(c)",
+   "at": "44|c.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(d)",
+   "label": "6(d)",
+   "at": "45|d.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(e)",
+   "label": "6(e)",
+   "at": "46|e.",
+   "parent": "c6"
+  },
+  {
+   "id": "c7(a)",
+   "label": "7(a)",
+   "at": "49|a.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(b)",
+   "label": "7(b)",
+   "at": "50|b.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(c)",
+   "label": "7(c)",
+   "at": "51|c.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(d)",
+   "label": "7(d)",
+   "at": "52|d.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(e)",
+   "label": "7(e)",
+   "at": "53|e.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(f)",
+   "label": "7(f)",
+   "at": "54|f.",
+   "parent": "c7"
+  },
+  {
+   "id": "c12(a)",
+   "label": "12(a)",
+   "at": "60|a.",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(b)",
+   "label": "12(b)",
+   "at": "61|b.",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(c)",
+   "label": "12(c)",
+   "at": "62|c.",
+   "parent": "c12"
+  },
+  {
+   "id": "ca",
+   "label": "a",
+   "at": "64|a.",
+   "note": "Lettered ways the licence ends, printed without a number above them."
+  },
+  {
+   "id": "cb",
+   "label": "b",
+   "at": "65|b.",
+   "note": "Lettered ways the licence ends, printed without a number above them."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Developer",
+   "kind": "company",
+   "at": "13|Developer",
+   "role": "Developer",
+   "aliases": [
+    "Participant Developer"
+   ],
+   "note": "The letter is written as 'we' (Freeholder) and 'you' (Developer)."
+  },
+  {
+   "id": "p2",
+   "name": "Freeholder",
+   "kind": "company",
+   "at": "19|Freeholder",
+   "role": "Freeholder",
+   "aliases": [
+    "freeholder",
+    "Building Owner",
+    "building owner"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "13|Developer",
+   "meaning": "14|[developer]",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "17|Property",
+   "meaning": "18|[property address]"
+  },
+  {
+   "id": "d3",
+   "term": "19|Freeholder",
+   "meaning": "20|[building owner]",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "27|DRC",
+   "meaning": "28|Developer Remediation Contract >> (MHCLG)"
+  },
+  {
+   "id": "d5",
+   "term": "28|MHCLG",
+   "meaning": "28|Ministry of Housing, Communities, and Local government"
+  },
+  {
+   "id": "d6",
+   "term": "30#1|FRAEW",
+   "meaning": "30|Fire Risk Appraisal of External Walls"
+  },
+  {
+   "id": "d7",
+   "term": "30|Survey Works",
+   "meaning": "30|an intrusive survey and FRAEW"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "30|as far as we are able to >> neighbouring premises"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "39|where reasonable and appropriate"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "44|or such other times agreed with us"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "47|Where the Construction (Design and Management) Regulations 2015 apply"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "52|provided that such insurance is available >> reasonable commercial terms"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "62|except where this is due to any wilful act >> procedures at the Property",
+   "note": "Applies to the loss in 12(c) only."
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "3|October 2025",
+   "role": "other"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "36|ten (10) working days",
+   "role": "notice",
+   "value": "10",
+   "unit": "business_day"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "38|ten (10) working days",
+   "role": "deadline",
+   "value": "10",
+   "unit": "business_day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "57|five (5) working days",
+   "role": "deadline",
+   "value": "5",
+   "unit": "business_day"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "64|6 months",
+   "role": "expiry",
+   "value": "6",
+   "unit": "month"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "80|…………………………………...",
+   "role": "signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "35|before commencing the Survey Works",
+   "anchor": "35|commencing the Survey Works"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "at": "36|no less than ten (10) working days",
+   "times": [
+    "t2"
+   ],
+   "anchor": "36|commence the Survey Works"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "38|as soon as reasonably practicable"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "at": "38|not less than ten (10) working days before you intend to commence the Survey Works",
+   "times": [
+    "t3"
+   ],
+   "anchor": "38|you intend to commence the Survey Works"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": "40|prior to commencement of the Survey Works",
+   "anchor": "40|commencement of the Survey Works"
+  },
+  {
+   "id": "l6",
+   "relation": "until",
+   "at": "52|from the date of this licence until the expiry of any liability you may have under this licence",
+   "anchor": "52|expiry of any liability you may have under this licence"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "57|within five (5) working days following production of the FRAEW, or other report",
+   "times": [
+    "t4"
+   ],
+   "anchor": "57|production of the FRAEW, or other report"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "65|within a reasonable period after we have notified you of the breach or risk",
+   "anchor": "65|we have notified you of the breach or risk"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "49|in line with the contract value",
+   "role": "insurance"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "at": "50|£1 million per loss",
+   "role": "insurance",
+   "value": "1000000",
+   "currency": "GBP"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "at": "51|£1 million any one occurrence & in the aggregate",
+   "role": "insurance",
+   "value": "1000000",
+   "currency": "GBP"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "at": "52|£1 million per loss",
+   "role": "insurance",
+   "value": "1000000",
+   "currency": "GBP"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "at": "53|£10 million per loss",
+   "role": "insurance",
+   "value": "10000000",
+   "currency": "GBP"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "at": "54|£1 million per loss",
+   "role": "insurance",
+   "value": "1000000",
+   "currency": "GBP"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "at": "73|£1 (one pound)",
+   "role": "consideration",
+   "value": "1",
+   "currency": "GBP"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "30|provide Developer with a non-exclusive licence",
+   "action": "30|to carry out an intrusive survey >> on the terms of this letter",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "34|procure the Survey Works at your own cost",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "34|shall"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "36|Provide us with no less than ten (10) working days notice >> commence the Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|be sent by email to us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The information in 5(a)."
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "37|Provide us with written information >> for review",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|be sent by email to us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "The information in 5(b)."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|take into account any reasonable comments made by us or on our behalf",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|revise the details of the Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "40|Obtain, at your expense, all consents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "40|supply copies of all of them to us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "40|satisfy all conditions in such consents that must be satisfied prior to commencement of the Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l5"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "40|agree to",
+   "action": "40|provide you with such reasonable assistance >> complying with any consents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "41|shall ensure",
+   "action": "42|are carried out in accordance with applicable law >> licences and consents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "41|shall ensure",
+   "action": "43|are carried out and completed in such a way >> practically possible",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "41|shall ensure",
+   "action": "44|are only carried out between the hours >> notified to you by us",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "41|shall ensure",
+   "action": "45|are carried out in accordance with the details provided under paragraph 5(ii) above and any consents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "41|shall ensure",
+   "action": "46|are carried out and completed in accordance with all health and safety requirements >> Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "47#2|shall",
+   "action": "47|carry out and complete all “client” duties under those regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "49|Contractors All Risk",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "50|Public Liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "51|Products Liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "52|Professional Indemnity",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": "53|Employers’ liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "54|Third Party Motor Liability",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "note": "Introduced by 'hold or require ... to hold' in 7."
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "55|shall ensure",
+   "action": "55|we are provided with and kept regularly updated >> delivery of the Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|provide all key information in respect of the Survey Works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "56|shall",
+   "action": "56|repair and make good >> the Survey Work",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "57#1|shall",
+   "action": "57|provide us with a copy of any FRAEW, or any other report, produced",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "57#2|shall",
+   "action": "57|use all reasonable endeavours to procure a letter of reliance >> FRAEW or other report",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "58#1|shall",
+   "action": "58|procure a royalty-free, irrevocable, non-terminable, licence >> connection with the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "58#2|shall",
+   "action": "58|be assignable and permit the grant of sub-licences",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "A quality the licence to be procured must have."
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "59#1|shall",
+   "action": "59|be liable and shall indemnify us for: >> (subject always to paragraph 6.e)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "One indemnity with three heads of loss."
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "action": "65|a notice from us that a serious breach >> notified you of the breach or risk",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The right to end the licence by notice is implied by 'will terminate on'."
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "66|have no right to",
+   "action": "66|exclude us from the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "69|shall",
+   "action": "69|have exclusive jurisdiction to settle any dispute >> subject matter or formation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Agreed place for disputes."
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "73|grants",
+   "action": "73|access to the Property for the Survey Works on the terms set out in this letter",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "45|paragraph 5(ii)",
+   "relation": "refers_to",
+   "note": "There is no paragraph 5(ii); 5(b) is perhaps meant."
+  },
+  {
+   "id": "r2",
+   "at": "62|paragraph 6.e",
+   "targets": [
+    "c6(e)"
+   ],
+   "relation": "subject_to"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n33",
+   "at": "65|a serious breach of the terms of this letter or a serious risk >> within a reasonable period"
+  }
+ ],
+ "end": "74|Yours faithfully",
+ "notes": "Template letter written as 'we' (Freeholder) and 'you' (Developer)."
+}
