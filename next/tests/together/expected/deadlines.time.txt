@@ -1,4 +1,4 @@
-version 1.7.0
+version 1.8.0
 ## amendment-one-line
 1:88 date.agreement '1 September 2025' {"day": 1, "month": 9, "type": "date", "year": 2025}
 1:224 date '12 January 2022' {"day": 12, "month": 1, "type": "date", "year": 2022}
@@ -49,7 +49,7 @@ version 1.7.0
     offset='12 months'
     trigger='the claim arose'
 42:133 duration '12 months' {"business": false, "count": "12", "type": "duration", "unit": "month"}
-46:30 date '1 April 2026' {"day": 1, "month": 4, "type": "date", "year": 2026}
+46:30 date.effective '1 April 2026' {"day": 1, "month": 4, "type": "date", "year": 2026}
 46:61 duration 'three years' {"business": false, "count": "3", "type": "duration", "unit": "year"}
 48:66 deadline "90 days' written notice" {"event": "notice", "inclusive": false, "limit": "min", "offset": {"business": false, "count": "90", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "notice", "role": "notice", "type": "deadline.rule"}
     offset='90 days'
@@ -67,9 +67,11 @@ version 1.7.0
 63:42 recurrence 'the first Business Day of each month' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
     role=payment
 68:1 recurrence 'Monthly' {"interval": 1, "times": 1, "type": "deadline.recurrence", "unit": "month"}
+    role=name
 
 ## us-supply
-3:69 date.effective 'June 15, 2025' {"day": 15, "month": 6, "type": "date", "year": 2025}
+3:69 date.agreement 'June 15, 2025' {"day": 15, "month": 6, "type": "date", "year": 2025}
+    effective=True
 20:71 deadline 'forty- five (45) days before the requested delivery date' {"event": "delivery", "inclusive": false, "limit": "min", "offset": {"business": false, "count": "45", "type": "duration", "unit": "day"}, "offset_min": null, "relation": "before", "role": "performance", "type": "deadline.rule"}
     offset='forty- five (45) days'
     trigger='the requested delivery date'
@@ -93,4 +95,4 @@ version 1.7.0
     offset='sixty (60) days'
     trigger='prior written notice'
 68:1 duration 'sixty (60) days' {"business": false, "count": "60", "type": "duration", "unit": "day"}
-37:43 deadline --anchored_to--> 3:69 date.effective
+37:43 deadline --anchored_to--> 3:69 date.agreement
