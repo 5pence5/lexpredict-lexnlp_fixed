@@ -19,6 +19,8 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/en/te
 
 Extracting acts
 ---------------
+.. autofunction:: get_acts
+
 .. autofunction:: get_act_list
 
 Example ::
@@ -28,20 +30,19 @@ Example ::
     >>> print(lexnlp.extract.en.acts.get_act_list(text))
     [{'location_start': 5,
       'location_end': 49,
+      'act_name': 'VERY Important Act',
       'section': '12',
       'year': '1954',
       'ambiguous': False,
-      'act_name': 'VERY Important Act',
       'value': 'section 12 of the VERY Important Act of 1954'}]
 
     >>> import lexnlp.extract.en.acts
     >>> text = "accordance with sections 751(a)(1) and 777(i)(1) of the Act, and 19 CFR 351"
     >>> print(lexnlp.extract.en.acts.get_act_list(text))
     [{'location_start': 16,
-      'location_end': 61,
+      'location_end': 59,
       'act_name': 'Act',
       'section': '751(a)(1) and 777(i)(1)',
       'year': '',
       'ambiguous': True,
-      'value': 'sections 751(a)(1) and 777(i)(1) of the Act, '}]
-
+      'value': 'sections 751(a)(1) and 777(i)(1) of the Act'}]

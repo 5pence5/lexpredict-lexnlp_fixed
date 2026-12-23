@@ -24,13 +24,12 @@ import regex as re
 from num2words import CONVERTER_CLASSES, num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.numbers.fraction_symbols import fraction_smb_to_string, fraction_symbols
 from lexnlp.extract.common.numbers.reader import read_numbers
 from lexnlp.extract.common.pattern_limits import MAX_NUMBER_WORDS
 from lexnlp.extract.en.amounts import (
     find_unit,
     following_text,
-    fraction_smb_to_string,
-    fraction_symbols,
     last_token,
     preceding_text,
     quantize_by_float_digit,

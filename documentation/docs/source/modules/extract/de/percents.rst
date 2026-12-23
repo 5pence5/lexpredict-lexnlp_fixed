@@ -13,7 +13,7 @@ of percents from text for "DE" locale.  Sample percents that are covered by this
  * 20%
 
 The full list of current unit test cases can be found here:
-https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_percents
+https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_percents.py
 
 .. currentmodule:: lexnlp.extract.de.percents
 
@@ -30,8 +30,8 @@ Example ::
       'location_end': 15,
       'source_text': 'zwanzig Prozent',
       'unit_name': 'prozent',
-      'amount': 20,
-      'real_amount': 20}]
+      'amount': Decimal('20.0'),
+      'real_amount': Decimal('0.2')}]
 
 .. autofunction:: get_percents
 
@@ -43,5 +43,5 @@ Example ::
       'location_end': 2,
       'source_text': '1%',
       'unit_name': '%',
-      'amount': 1.0,
-      'real_amount': 1.0}]
+      'amount': Decimal('1.0'),
+      'real_amount': Decimal('0.01')}]

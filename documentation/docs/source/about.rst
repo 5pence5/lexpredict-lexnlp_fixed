@@ -16,7 +16,7 @@ Its maintained functionality includes:
 * sentence, paragraph, page, section, and title segmentation;
 * extraction of amounts, money, percentages, ratios, dates, durations,
   conditions, constraints, courts, regulations, citations, and other facts;
-* English, German, and Spanish locale components;
+* English, German, Spanish, and Portuguese locale components;
 * pre-trained segmentation and classification models; and
 * utilities for building legal-text clustering and classification workflows.
 

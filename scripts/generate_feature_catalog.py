@@ -14,6 +14,7 @@ fails loudly instead of publishing a stale promise.
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import io
 import re
@@ -34,6 +35,8 @@ from lexnlp.extract.en.ratios import get_ratios, get_ratio_list
 from lexnlp.extract.en.distances import get_distances, get_distance_list
 from lexnlp.extract.en.durations import get_durations, get_duration_list
 from lexnlp.extract.en.dates import get_dates, get_dates_list, get_raw_date_list, get_date_annotations
+from lexnlp.extract.en.times import get_time_list
+from lexnlp.extract.en.relative_dates import get_relative_date_annotation_list
 from lexnlp.extract.en.definitions import get_definitions, get_definitions_explicit
 from lexnlp.extract.en.conditions import get_conditions, get_condition_list
 from lexnlp.extract.en.constraints import get_constraints, get_constraint_list
@@ -55,11 +58,12 @@ from lexnlp.nlp.en.transforms.tokens import (get_token_distribution, get_stem_di
 from lexnlp.nlp.en.transforms.characters import get_character_distribution, get_character_ngram_distribution
 from lexnlp.nlp.en.segments.sentences import get_sentences, get_sentence_list, get_sentence_span_list, normalize_text
 from lexnlp.nlp.en.segments.paragraphs import get_paragraphs, get_paragraph_list, splitlines_with_spans
+from lexnlp.nlp.en.segments.outline import get_clauses
 from lexnlp.nlp.en.segments.pages import get_pages
 from lexnlp.nlp.en.segments.hierarchy import (segment_document, iter_document_segments,
                                               SegmentKind, StructureProfile)
 from lexnlp.extract.common.preprocessing.html_cleaner import html_to_text, clean_html, extract_clauses
-from lexnlp.extract.ner import extract_entities, spacy_is_available
+from lexnlp.extract.ner import extract_entities
 from lexnlp.ml.model_io import is_skops_path
 from lexnlp.extract.all_locales.dates import get_date_annotations as get_date_annotations_locale
 from lexnlp.extract.all_locales.amounts import get_amount_annotations as get_amount_annotations_locale
@@ -113,6 +117,12 @@ CASES: list[tuple[str, str]] = [
     ("Dates", 'get_dates_list("Effective as of January 1, 2020")'),
     ("Dates", 'get_dates_list("dated 03/15/2019 and 2021-06-30")'),
     ("Dates", 'get_dates_list("on the 15th day of March, 2022")'),
+    ("Dates", 'get_time_list("no later than 5:00 p.m., New York City time")'),
+    (
+        "Dates",
+        "[(a.offset, a.direction, a.anchor_text) for a in "
+        'get_relative_date_annotation_list("the third anniversary of the Effective Date")]',
+    ),
     ("Dates", 'get_raw_date_list("signed February 2, 2018")'),
     ("Dates", 'get_dates_list("Section 1.1 of Article 12.31 governs")  # section numbers are not dates'),
     ("Dates", '[a.date for a in get_date_annotations_locale("es", "1 de enero de 2020")]'),
@@ -147,8 +157,7 @@ CASES: list[tuple[str, str]] = [
     ("Entities", 'list(get_companies("Acme Corp. and Globex LLC entered into"))'),
     ("Entities", 'list(get_persons("executed by John Smith and Jane Doe"))'),
     ("Entities", 'list(get_geopolitical("incorporated in Delaware, United States"))'),
-    ("Entities", "spacy_is_available()"),
-    ("Entities", '[m.text for m in extract_entities("Acme Corp. and John Smith signed an NDA.")][:4]'),
+    ("Entities", '[(m.text, m.label) for m in extract_entities("The contract was signed by John Smith in Boston")]'),
     # ---------------- tokens ----------------
     ("Tokens, stems and parts of speech", 'get_token_list("The Buyer shall promptly pay all invoices")'),
     ("Tokens, stems and parts of speech", 'get_token_list("The Buyer shall pay", lowercase=True)'),
@@ -167,11 +176,11 @@ CASES: list[tuple[str, str]] = [
     ("Distributions and n-grams", 'sorted(get_character_ngram_distribution("abcabc", n=2).items())[:2]'),
     # ---------------- segmentation ----------------
     ("Segmentation", 'get_sentence_list("Buyer shall pay. Seller shall deliver.")'),
-    ("Segmentation", 'get_sentence_list("See LLC. Inc. rules in F.3d cases. Then stop.")'),
+    ("Segmentation", 'get_sentence_list("The case is reported at 347 F.3d 672 (9th Cir. 2003). Acme Corp. appealed.")'),
     ("Segmentation", 'get_sentence_span_list("Buyer pays. Seller ships.")'),
     ("Segmentation", 'get_paragraph_list("One para.\\n\\nTwo para.")'),
-    ("Segmentation", "len(get_paragraph_list(CONTRACT))"),
     ("Segmentation", 'splitlines_with_spans("a\\nbb")'),
+    ("Segmentation", "[(clause.path, clause.heading) for clause in get_clauses(CONTRACT)]"),
     ("Segmentation", 'len(list(get_pages("A\\n\\n<PAGE>\\n\\nB")))'),
     ("Segmentation", 'normalize_text("The   Buyer  shall  pay")'),
     # ---------------- lossless hierarchy ----------------
@@ -205,7 +214,11 @@ CASES: list[tuple[str, str]] = [
     ("German (de)", 'get_amount_list_de("zehntausend")'),
     ("German (de)", 'get_percent_list_de("15 Prozent des Umsatzes")'),
     ("German (de)", 'get_duration_list_de("30 Tage")'),
-    ("German (de)", "len(get_definition_list_de('\"Vertrag\" ist dieser Vertrag.'))"),
+    (
+        "German (de)",
+        "get_definition_list_de('sind Diensteanbieter jede natürliche oder juristische Person')[0]['tags']"
+        "['Extracted Entity Definition Name']",
+    ),
     ("German (de)", 'get_amount_list_de("1.000,50 Euro")'),
     ("German (de)", '[a.date for a in get_date_annotations_locale("de", "1. Januar 2020")]'),
     # ---------------- Spanish ----------------
@@ -262,28 +275,49 @@ def run() -> tuple[list[tuple[str, str, str]], list[tuple[str, str]]]:
     return results, failures
 
 
+def setup_lines(expressions: list[str]) -> list[str]:
+    """The lines of SETUP which define the names in ``expressions``, with imports cut down to those names."""
+    used = {node.id for text in expressions for node in ast.walk(ast.parse(text)) if isinstance(node, ast.Name)}
+    lines: list[str] = []
+    assignments: list[str] = []
+    for node in ast.parse(SETUP).body:
+        if isinstance(node, ast.Assign):
+            if node.targets[0].id in used:
+                assignments += ast.get_source_segment(SETUP, node).splitlines()
+                used |= {name.id for name in ast.walk(node.value) if isinstance(name, ast.Name)}
+    for node in ast.parse(SETUP).body:
+        if isinstance(node, ast.ImportFrom | ast.Import):
+            node.names = [alias for alias in node.names if (alias.asname or alias.name) in used]
+            if node.names:
+                lines += _wrap_import(node)
+    prompts = [("... " if line.startswith(" ") else ">>> ") + line for line in assignments]
+    return lines + prompts
+
+
+def _wrap_import(node: ast.stmt) -> list[str]:
+    line = ast.unparse(node)
+    if len(line) <= MAX_RESULT:
+        return [f">>> {line}"]
+    head, names = line.split(" import ")
+    return [f">>> {head} import (", *(f"...     {name}," for name in names.split(", ")), "... )"]
+
+
 def render(results: list[tuple[str, str, str]]) -> str:
     lines: list[str] = []
     sections: dict[str, list[tuple[str, str]]] = {}
     for section, expression, value in results:
         sections.setdefault(section, []).append((expression, value))
-    total = len(results)
-    lines.append("Capability catalogue")
-    lines.append("--------------------")
+    lines.append("More examples")
+    lines.append("-------------")
     lines.append("")
-    lines.append(f"{total} worked examples, two lines each: the call, and what it actually")
-    lines.append("returned. Every result below was produced by executing the call --")
-    lines.append("``scripts/generate_feature_catalog.py`` regenerates this section and")
-    lines.append("``--check`` fails if any example stops working, so it cannot go stale.")
-    lines.append("")
-    lines.append("Every name below is importable from ``lexnlp``; the exact import lines are")
-    lines.append("in that script's ``SETUP`` block.")
+    lines.append("Each call is followed by what it returns. A long result is cut and ends in ``…``.")
     lines.append("")
     for section, entries in sections.items():
-        lines.append(f"**{section}** ({len(entries)})")
+        lines.append(f"**{section}**")
         lines.append("")
         lines.append(".. code:: python")
         lines.append("")
+        lines.extend(f"   {line}" for line in setup_lines([expression for expression, _ in entries]))
         for expression, value in entries:
             lines.append(f"   >>> {expression}")
             lines.append(f"   {value}")
