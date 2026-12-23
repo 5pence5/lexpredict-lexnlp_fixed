@@ -1,0 +1,69 @@
+# The MIT package. It is independent of the AGPL package in the folder above
+# and never imports from outside this folder.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lexnext"  # Placeholder. scripts/rename.py changes it everywhere.
+version = "3.0.0.dev0"
+description = "Typed facts from legal text, each with an exact position and an honest confidence"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Private :: Do Not Upload",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.120",
+  "jsonschema>=4.23",
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-xdist>=3.6",
+  "ruff>=0.15",
+  "types-jsonschema",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["lexnext"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -q"
+pythonpath = ["."]
+filterwarnings = ["error"]
+
+[tool.mypy]
+strict = true
+packages = ["lexnext"]
+python_version = "3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["A", "ARG", "B", "C4", "D", "E", "F", "I", "N", "PIE", "PL", "PT", "RET", "RUF", "S", "SIM", "T20", "TC", "UP", "W"]
+ignore = [
+  "D105", "D107", "D203", "D205", "D213", "D413", # docstring layout
+  "PLR0911", "PLR0912", "PLR0913", "PLR0917", "PLR2004", # size limits
+  "TC001", "TC002", "TC003", # imports are cheap here, and get_type_hints needs them
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG", "D", "S", "PLC0415"]
+"scripts/**" = ["T20", "S"]
+"tools/**" = ["T20", "S"]
+"lexnext/**/tools/**" = ["T20", "S"]
+"lexnext/cli.py" = ["T20"]
+"lexnext/testing.py" = ["S101"]
+
+[tool.ruff.format]
+docstring-code-format = true

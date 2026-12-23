@@ -1,0 +1,54 @@
+# The MIT package in next/. Independent of the main CI, and quick.
+name: Next
+
+on:
+  pull_request:
+    paths: ["next/**", ".github/workflows/next.yml"]
+  push:
+    branches: ["experimental/revamp"]
+    paths: ["next/**", ".github/workflows/next.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: next-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: next
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -n auto
+      - name: Engine speed
+        run: uv run python tools/bench.py --check
+      - name: A plug-in in its own package is found
+        run: |
+          uv build --wheel -o dist .
+          uv build --wheel -o dist examples/sample_plugin
+          uv venv --python ${{ matrix.python }} /tmp/clean
+          uv pip install --python /tmp/clean dist/*.whl
+          cd /tmp && /tmp/clean/bin/python -c "
+          from lexnext import extract
+          r = extract('See REF-0042.', locale='en', kinds=['sample_ref'])
+          assert r[0].text == 'REF-0042' and r[0].start == 4"
