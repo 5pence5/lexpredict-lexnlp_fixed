@@ -66,8 +66,8 @@ class MoneyExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every quantity, then every term, then every schedule."""
-        dollar = dollar_for(context.locale, view.text)
-        found = analyse(view.text, dollar=dollar, purposes=self.purposes)
+        dollar, basis = dollar_for(context.locale, view.text)
+        found = analyse(view.text, dollar=dollar, dollar_basis=basis, purposes=self.purposes)
         for mention in found.mentions:
             yield _quantity(mention)
         yield from _terms(found)
@@ -94,9 +94,9 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["issues"] = " ".join(mention.issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
-    # A currency that was guessed, or read from a table, is right less often than one in the text.
+    # How often a currency is right depends on where it came from, so confidence is measured apart.
     basis = mention.currency_basis
-    rule = basis if basis in {"assumed", "table"} else mention.form
+    rule = basis if basis in {"assumed", "country", "law", "table"} else mention.form
     return Candidate(
         kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
         start=mention.start,

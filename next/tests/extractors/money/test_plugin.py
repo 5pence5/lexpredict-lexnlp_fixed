@@ -105,13 +105,18 @@ def test_a_cap_in_a_note_is_not_a_cap_of_the_contract() -> None:
     assert [i.kind for i in items if i.kind.startswith("payment")] == ["payment.term"]
 
 
-def test_an_assumed_currency_has_its_own_rule() -> None:
+@pytest.mark.parametrize(
+    ("locale", "text", "rule"),
+    [
+        ("en", "The fee is $500.", "assumed"),
+        ("en-GB", "The fee is $500.", "assumed"),
+        ("en-AU", "The fee is $500.", "country"),
+        ("en", "The fee is $500. The laws of New Zealand apply.", "law"),
+        ("en-AU", "The fee is US$500.", "money"),
+        ("en-AU", "The fee is $500. All sums are in Canadian dollars.", "money"),
+    ],
+)
+def test_the_rule_says_what_the_currency_rests_on(locale: str, text: str, rule: str) -> None:
     engine = engine_for(MoneyExtractor(), _values)
-
-    def rules(text: str) -> list[str | None]:
-        found = engine.extract(text, locale="en", kinds={"money"})
-        return [e.provenance.rule_id for e in found]
-
-    assert rules("The fee is $500.") == ["assumed"]
-    assert rules("The fee is US$500.") == ["money"]
-    assert rules("The fee is £500.") == ["money"]
+    [found] = engine.extract(text, locale=locale, kinds={"money"})
+    assert found.provenance.rule_id == rule

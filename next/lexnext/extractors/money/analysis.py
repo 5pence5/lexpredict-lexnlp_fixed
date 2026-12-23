@@ -156,22 +156,27 @@ _QUOTES = frozenset({'"', "“", "”", "‘", "’", "'"})
 
 
 def analyse(
-    text: str, *, dollar: str = "USD", purposes: PurposeReader | None = None
+    text: str,
+    *,
+    dollar: str = "USD",
+    dollar_basis: str = "assumed",
+    purposes: PurposeReader | None = None,
 ) -> MoneyAnalysis:
-    """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise.
+    """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise,
+    and ``dollar_basis`` is what the finds then give as ``currency_basis``.
 
     ``purposes`` says what amounts are for in place of the built-in model, for example a
     :class:`~lexnext.extractors.money.encoder.PurposeEncoder`.
     """
     with localcontext(CONTEXT):
-        return _analyse(text, dollar, purposes)
+        return _analyse(Reader(text, dollar=dollar, dollar_basis=dollar_basis), purposes)
 
 
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 
-def _analyse(text: str, dollar: str, purposes: PurposeReader | None) -> MoneyAnalysis:
-    reader = Reader(text, dollar=dollar)
+def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
+    text = reader.text
     mentions = tuple(reader.mentions())
     grammar = FormulaReader(reader, mentions)
     formulas = grammar.formulas()
