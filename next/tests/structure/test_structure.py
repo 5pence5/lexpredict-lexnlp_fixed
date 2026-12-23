@@ -173,6 +173,14 @@ def test_run_on_sections_and_letters_are_split():
     assert found == [("1", None), ("2", None), ("2(a)", "2"), ("2(b)", "2"), ("3", None)]
 
 
+def test_a_page_footer_does_not_hide_a_section():
+    text = (
+        f"Section 1.Terms. {DUTY} Section 2.Use. a) Use Rights. {DUTY} Page C1 b) Exercise Price. "
+        f"{DUTY} Page C2 Section 3.Transfer of Rights. {DUTY}"
+    )
+    assert [n for n, _ in numbers(text)] == ["1", "2", "2(a)", "2(b)", "3"]
+
+
 def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
     text = f"1. Terms\n\n1.1 {DUTY}\n\n14.5 {DUTY}\n\nThe rate is\n30.5 per cent of the price."
     assert numbers(text) == [("1", None), ("1.1", "1"), ("14.5", None)]

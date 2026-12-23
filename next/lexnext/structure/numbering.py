@@ -79,7 +79,10 @@ _INLINE_LETTER = re.compile(
     r"|(?<=; or ))(?P<id>[A-Z])\.(?=[ \xa0]{1,4}[A-Z\"“][\w’']*[ ,.])"
 )
 # "Transfer. a) The Holder may ... b) The Company shall": the same with one bracket.
-_INLINE_CLOSED = re.compile(r"(?<=[.:;,]\s)(?P<id>[a-z])\)(?=[ \xa0]{1,4}[\w\"“])")
+_INLINE_CLOSED = re.compile(
+    r"(?:(?<=[.:;,]\s)|(?<=\w\s)(?=[b-z]\) (?:[A-Z][\w’'-]*[ ,]*){1,6}\.))"  # or after a footer
+    r"(?P<id>[a-z])\)(?=[ \xa0]{1,4}[\w\"“])"
+)
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
@@ -301,6 +304,7 @@ class _Collector:
 
     def _named(self) -> None:
         text = self.text
+        last = 0
         for m in _NAMED.finditer(text):
             line = _line_start(text, m.start())
             word = m["word"]
@@ -320,10 +324,13 @@ class _Collector:
                 or prior == ""
                 or word.isupper()
                 or (line and (_blank_line(text, m.start()) or _under_title(text, m.start())))
+                # "Appendix C2 Section 3.Transfer. a)": a page footer stands before it.
+                or (value == (last + 1,) and m[0].endswith(".") and _is_run_in(text, m.end()))
             ):
                 continue
             if not line and _CITED.search(text[max(0, m.start() - 16) : m.start()]):
                 continue
+            last = value[0]
             kind = "article" if word.lower() == "article" and len(value) == 1 else "decimal"
             self.marks.append(
                 _Mark(
@@ -488,6 +495,16 @@ def _is_title_like(text: str, pos: int) -> bool:
     return (
         re.match(r"[ \t\xa0]+[A-Z][\w’'-]*(?:[ ,&]+[\w’'-]+){0,7}[.:\n]", text[pos : pos + 90])
         is not None
+    )
+
+
+def _is_run_in(text: str, pos: int) -> bool:
+    """Whether a short title in capitalised words follows, ended by a full stop."""
+    return bool(
+        re.match(
+            r"[ \xa0]?[A-Z][\w’'-]*(?:,? (?:of|and|or|the|to|for|in|[A-Z][\w’'-]*)){0,8}\.",
+            text[pos : pos + 100],
+        )
     )
 
 
