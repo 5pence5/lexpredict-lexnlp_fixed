@@ -6,6 +6,7 @@ from __future__ import annotations
 import pytest
 
 from lexnext.extractors.money import MoneyTerm, analyse, money, percent, to_text
+from lexnext.extractors.money.expr import Add, Max, Min, Sub
 
 
 def only(text: str) -> MoneyTerm:
@@ -72,6 +73,67 @@ def test_formulas(text: str) -> None:
     term = only(text)
     assert to_text(term.formula) == FORMULAS[text]
     assert not term.issues
+
+
+# One input stays one input, and what belongs to the whole list is added to the whole list.
+WIDER_FORMULAS = {
+    "The holder owns 50% of the assets or earning power of the Company.": (
+        "50% × [assets or earning power of the Company]"
+    ),
+    "They hold 5% of the issued and outstanding shares of the Company.": (
+        "5% × [issued and outstanding shares of the Company]"
+    ),
+    "The rate is 2% per annum in excess of the interest rate then in effect.": (
+        "[interest rate] + 2% per year"
+    ),
+    "Pay the greater of (a) $100 and (b) 5% of the Fees, plus accrued interest.": (
+        "max(USD 100, 5% × [Fees]) + [accrued interest]"
+    ),
+    "It is $40 million less than the total Storm Costs.": "[Storm Costs] − USD 40,000,000",
+    "The Tenant shall pay $96,000 (plus any applicable sales and other taxes).": (
+        "USD 96,000 + [applicable sales and other taxes]"
+    ),
+    "The Tenant shall pay $5,000 or such lesser amount as shall equal the unpaid balance.": (
+        "min(USD 5,000, [unpaid balance])"
+    ),
+    "The fee is the product of (a) 2%, (b) the Balance, and (c) a fraction, the numerator of "
+    "which is the number of days elapsed and the denominator of which is 360.": (
+        "2% × [Balance] × ([number of days elapsed] ÷ 360)"
+    ),
+    "The reserve equals LIBOR divided by (ii) one minus the Reserve Percentage.": (
+        "[LIBOR] ÷ (1 − [Reserve Percentage])"
+    ),
+    "The price is the quotient of (1) $275,000 divided by (2) 80% of the Closing Price.": (
+        "USD 275,000 ÷ (80% × [Closing Price])"
+    ),
+    "The Company shall pay 100% of the principal amount plus all interest, fees and costs.": (
+        "100% × [principal amount] + [interest] + [fees] + [costs]"
+    ),
+    "The mark is an 11% return on Invested Capital.": "11% × [Invested Capital]",
+}
+
+
+@pytest.mark.parametrize("text", WIDER_FORMULAS)
+def test_wider_formulas(text: str) -> None:
+    assert to_text(only(text).formula) == WIDER_FORMULAS[text]
+
+
+# A wrong formula is worse than none.
+NOT_SUPPORTED = [
+    "The royalty payable to Acme less $500 is due on the first of May.",
+    "All revenues including shipping and handling charges, minus refunds, are shared.",
+    "It is the lesser of (a) $28,000 and (b) 55%.",
+    "The rent is 2.9 times the Pay earned in the first year, or due to be earned in the second "
+    "year of the Term, whichever is greater.",
+    "The rate is the greater of (a) $500 and (b) solely for New Loans, 1.5% of the Loan.",
+    "The Tenant pays for the additional services plus 10%.",
+]
+
+
+@pytest.mark.parametrize("text", NOT_SUPPORTED)
+def test_no_formula_without_support(text: str) -> None:
+    kinds = (Add, Sub, Max, Min)
+    assert not [t for t in analyse(text).terms if isinstance(t.term.formula, kinds)]
 
 
 TIERS = {

@@ -615,6 +615,9 @@ class Reader:
                 current, last, scaled = Decimal(0), "scale", True
                 if total > _LARGEST:
                     return None
+            elif word == "," and last == "scale" and self._smaller_follows(i + 1, total, current):
+                i += 1  # "one hundred thousand, seven hundred"
+                continue
             elif word == "and" and last:
                 extra = self._word_fraction(i + 1) or (
                     self.number_at(i + 1)
@@ -641,6 +644,13 @@ class Reader:
         if not last:
             return None
         return _Number(total + current, end, words=True, scaled=scaled)
+
+    def _smaller_follows(self, i: int, total: Decimal, current: Decimal) -> bool:
+        """Tell whether the number goes on after a comma: "two thousand, five hundred"."""
+        if self.low(i) not in _UNITS.keys() | _TENS.keys() or not total or current:
+            return False
+        words = [self.low(k) for k in range(i, i + 5)]
+        return bool({"hundred", *_SCALES} & set(words)) and "(" not in words[:2]
 
     def _word_fraction(self, i: int) -> _Number | None:
         if i >= len(self.tokens):
@@ -757,7 +767,7 @@ class Reader:
         end = i + 1 if number is None else number.end
         first_end = end
         # "five hundred (500) dollars"
-        inner = self._bracketed_number(end)
+        inner = self.bracketed_number(end)
         issues: tuple[str, ...] = ()
         if inner is not None:
             second, end = inner
@@ -779,7 +789,8 @@ class Reader:
                 number, last = replace(number, value=number.value + cents), small.end + 1
         return self._make(i, last, form, number, currency, issues)
 
-    def _bracketed_number(self, i: int) -> tuple[_Number | None, int] | None:
+    def bracketed_number(self, i: int) -> tuple[_Number | None, int] | None:
+        """Return the number in brackets at ``i`` and the position after the bracket."""
         if self.low(i) != "(" or i + 1 >= len(self.tokens):
             return None
         if self.tokens[i + 1].kind == "blank" and self.low(i + 2) == ")":
@@ -865,7 +876,7 @@ class Reader:
         if number is None or not number.fraction or number.value >= 1:
             return None
         end = number.end
-        inner = self._bracketed_number(end)
+        inner = self.bracketed_number(end)
         if inner:
             end = inner[1]
         if self.low(end) != "of":
@@ -900,15 +911,19 @@ class Reader:
         same = inner.quantity.value == number.value
         if same or number.value >= 100:  # "Section Two ($500)" is not a repeat
             stated = replace(inner.quantity, value=number.value)
+            last = inner.last + 1
+            again = self.currency_at(last, before_number=False)  # "Fifty ($50) Dollars"
+            if again and again.code == inner.currency and self.tokens[last].kind == "word":
+                last = again.end
             return replace(
                 inner,
                 quantity=stated,
                 alternatives=inner.alternatives if same else (inner.quantity,),
                 issues=inner.issues if same else (*inner.issues, "words_and_figures_differ"),
                 start=self.tokens[i].start,
-                end=self.tokens[inner.last].end,
+                end=self.tokens[last - 1].end,
                 first=i,
-                last=inner.last + 1,
+                last=last,
             )
         return None
 

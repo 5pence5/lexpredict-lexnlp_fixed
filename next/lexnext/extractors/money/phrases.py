@@ -26,9 +26,11 @@ NAME_ENDS = word_set(
     "for during in that which who whom whose by from to as at on with under pursuant prior "
     "preceding immediately attributable over below above between upon after before within through "
     "accrued without based calculated determined generated actually indicated incurred published "
-    "available outstanding allowed permitted relating associated"
+    "available outstanding allowed permitted relating associated together"
 )
 NAME_KEEPS = word_set("allowed permitted outstanding available payable")
+# May begin a noun phrase although they end one elsewhere: "the outstanding principal amount".
+NAME_OPENERS = word_set("net accrued outstanding available allowed permitted after before")
 PARTICIPLES = word_set(
     "paid payable due received receivable owed owing collected charged billed invoiced accrued "
     "incurred earned allowed permitted"
@@ -94,6 +96,33 @@ MONEY_WORDS = word_set(
     "commissions deposit sum sums total budget premium principal discounts deductions minimum "
     "maximum capital debt earnings ebitda billings receipts purchases turnover"
 )
+
+# What a share is taken of. Joined by "and" or "or", these make one base: "assets or earnings".
+SHARED_WORDS = MONEY_WORDS | word_set(
+    "stock shares share securities interest interests equity ownership power business property "
+    "units participations membership rights obligations notes loans commitments bonus"
+)
+JOINED_ADJECTIVES = word_set("issued authorized authorised voting unpaid direct legal gross net")
+# A name made of one of these alone says nothing: "the amount", "a rate".
+BARE_WORDS = word_set(
+    "amount amounts rate price sum value payment payments number portion cost other"
+)
+# What "plus fees, costs and interest" adds one by one.
+EXTRAS = word_set("fees costs expenses charges interest penalties taxes premium premiums")
+THEN_AFTER = ("'s", "’s")  # "the Executive's then salary"
+# No noun phrase begins with these.
+NOT_NOUNS = word_set("solely only pay pays provided no not except otherwise respectively")
+# Before the left side of a sum, these show that the noun belongs to something longer.
+DANGLING = word_set(
+    "of in into under for on with from by preceding following after before during within"
+)
+PAID_TO = word_set("paid payable due owed owing granted issued made provided delivered")
+PAYING = word_set("payment payments receipt refund rate amount sum")
+VALUE_WORDS = SHARED_WORDS | word_set(
+    "tax taxes compensation wage wages bonus index margin threshold cap floor allowance credit "
+    "settlement award benefit benefits advance advances savings surplus shortfall deficit"
+)
+RELATIVE_VERBS = word_set("is are was were should would could has have had been be may shall")
 
 LIMIT_LEADS = word_set("but and provided that in any event case always however or")
 CAP_LEADS: tuple[tuple[str, ...], ...] = (

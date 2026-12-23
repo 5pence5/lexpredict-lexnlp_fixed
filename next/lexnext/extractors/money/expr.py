@@ -694,7 +694,8 @@ def to_text(expr: Expr) -> str:
         case Mul(items):
             return " × ".join(map(_wrapped, items))
         case Div(left, right):
-            return f"{_wrapped(left)} ÷ {_wrapped(right)}"
+            under = f"({to_text(right)})" if isinstance(right, Mul) else _wrapped(right)
+            return f"{_wrapped(left)} ÷ {under}"
         case Max(items) | Min(items) | Avg(items):
             return f"{type(expr).__name__.lower()}({', '.join(map(to_text, items))})"
         case Tiered(base, brackets, marginal):
