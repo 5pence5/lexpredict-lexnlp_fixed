@@ -4,43 +4,45 @@
 from __future__ import annotations
 
 
-def _w(s: str) -> frozenset[str]:
+def word_set(s: str) -> frozenset[str]:
+    """Read a list of words separated by white space."""
     return frozenset(s.split())
 
 
-MODALS = _w("shall must will may can cannot should")
-DETERMINERS = _w(
+MODALS = word_set("shall must will may can cannot should")
+DETERMINERS = word_set(
     "the a an any each every either neither no all both such this that these those its his "
     "her their our your my one another some certain"
 )
-PRONOUNS = _w("it they he she we you i")
-CONJ = _w("and or but nor yet")
-PREPOSITIONS = _w(
+PRONOUNS = word_set("it they he she we you i")
+CONJ = word_set("and or but nor yet")
+PREPOSITIONS = word_set(
     "of in on at by for from to with without within under upon during before after until "
     "through between among against into onto over per via about above below across along "
     "despite except following including regarding concerning respecting pursuant than as "
     "toward towards throughout notwithstanding"
 )
-SUBORDINATORS = _w(
+SUBORDINATORS = word_set(
     "if when whenever where wherever unless until while whether because since although though "
     "once as"
 )
-RELATIVES = _w("which who whom whose that")
-NEG_DETERMINERS = _w("no neither none nobody")
+RELATIVES = word_set("which who whom whose that")
+NEG_DETERMINERS = word_set("no neither none nobody")
 
-ADVERBS = _w(
+ADVERBS = word_set(
     "also then thereafter not now only otherwise further furthermore always never ever "
     "hereafter forthwith however therefore thereupon again either both solely thus likewise "
     "still already in-good-faith all each hereby herein nevertheless nonetheless immediately "
     "soon at-least fully together instead additionally sometimes itself themselves himself "
     "herself jointly severally well"
 )
-NOT_ADVERBS = _w(
+NOT_ADVERBS = word_set(
     "apply supply comply reply rely multiply imply ally rally tally assembly family only"
 )
 
 # People and bodies that can hold a duty or a right.
-PERSON_NOUNS = _w(
+PERSON_NOUNS = word_set(
+    "licensors surety sureties "
     "police governments states school schools college organisation organisations organization "
     "organizations trustee trustees regulator regulators custodian custodians declarant signatory "
     "signatories undersigned accommodation ministers minister inspectorate registrar "
@@ -66,14 +68,17 @@ PERSON_NOUNS = _w(
     "underwriters broker brokers carrier shipper consignee consignor developer developers "
     "builder architect engineer engineers customer's cooperator trust foundation association "
     "council department ministry everyone anyone nobody neither participant participants "
+    "grantor grantors grantee grantees tenants landlords lessors lessees borrowers licensees "
+    "licensors trustees organisation organisations organization organizations governments "
+    "union unions applicants contractors "
     "visitor visitors student students worker workers coordinator administrator controller "
     "processor talent endorser promoter promoters merchant merchants retailer retailers "
     "wholesaler wholesalers marketer transporter producer producers designer spouse"
 )
-PERSON_ELLIPSIS = _w("other others former latter neither each both either none")
+PERSON_ELLIPSIS = word_set("other others former latter neither each both either none")
 
 # Nouns that look like people by suffix or capital letter but are things.
-THING_NOUNS = _w(
+THING_NOUNS = word_set(
     "agreement agreements contract contracts lease license licence sublicense amendment "
     "amendments modification notice notices communication communications payment payments fee "
     "fees price prices royalty royalties invoice invoices amount amounts sum sums cost costs "
@@ -114,7 +119,7 @@ THING_NOUNS = _w(
 )
 
 # Verbs with which a thing states a legal effect. They tell nobody to act.
-EFFECT_VERBS = _w(
+EFFECT_VERBS = word_set(
     "mean means survive terminate expire remain continue commence begin start end constitute "
     "inure bind prevail apply govern control affect limit relieve belong vest extend run "
     "cease become supersede replace impair diminish operate accrue lapse renew result arise "
@@ -122,28 +127,29 @@ EFFECT_VERBS = _w(
     "prevent prohibit reduce increase have pass revert fall attach act last deem waive "
     "satisfy discharge evidence represent excuse alter supplement form imply amend make"
 )
-READING_NOUNS = _w(
+READING_NOUNS = word_set(
     "gender genders masculine feminine neuter singular plural reference references word words "
     "term terms expression expressions headings pronoun pronouns"
 )
 # Verbs a thing can only satisfy through somebody's effort.
-COMPLIANCE_VERBS = _w(
+COMPLIANCE_VERBS = word_set(
     "comply contain include specify describe conform meet state identify indicate bear appear "
     "set list reference detail reflect show provide carry display consist name name require "
     "feature match cite use follow cover permit exceed"
 )
-EFFECT_PARTICIPLES = _w(
+EFFECT_PARTICIPLES = word_set(
     "deemed governed construed interpreted defined considered bound superseded understood "
     "entitled affected impaired treated presumed limited regarded controlled intended "
     "relieved vested enforceable excused read implied enlarged diminished constructed binding "
     "enforced given incorporated prejudiced known referred"
 )
-STATIVE_VERBS = _w(
+STATIVE_VERBS = word_set(
     "mean suffer constitute become differ deem realize experience benefit exceed remain"
 )
 
-BE_FORMS = _w("be been is are was were being")
-IRREGULAR_PARTICIPLES = _w(
+BE_FORMS = word_set("be been is are was were being")
+IRREGULAR_PARTICIPLES = word_set(
+    "prepaid repaid overpaid "
     "made paid given sent held kept sold set shown borne done taken brought bought built "
     "begun chosen drawn driven found forgiven granted known laid left lent let lost met put "
     "read run seen sought spent split submitted taught told thrown understood undertaken "
@@ -151,36 +157,43 @@ IRREGULAR_PARTICIPLES = _w(
     "stolen worn overdrawn dealt binding forgotten hidden gotten got led heard bid cast fed "
     "leased bound caught grown hung mistaken rewritten shipped torn upheld"
 )
-NOT_PARTICIPLES = _w("need speed feed proceed exceed embed seed indeed hundred red bed agreed-upon")
+NOT_PARTICIPLES = word_set(
+    "need speed feed proceed exceed embed seed indeed hundred red bed agreed-upon"
+)
 
 # "shall be X": adjectives that make a rule about a thing or a payment.
-BE_RULE_WORDS = _w(
+BE_RULE_WORDS = word_set(
     "in due payable consistent compliant accompanied free made available substantially on "
     "accurate complete reasonable sufficient conducted equal"
 )
 
-ACK_VERBS = _w("acknowledge acknowledges acknowledged recognize recognizes understand understands")
-PROMISE_VERBS = _w(
+ACK_VERBS = word_set(
+    "acknowledge acknowledges acknowledged recognize recognizes understand understands"
+)
+PROMISE_VERBS = word_set(
     "agree agrees covenant covenants undertake undertakes promise promises commit commits "
     "pledge pledges consents"
 )
-WARRANT_VERBS = _w("represent represents warrant warrants guarantee guarantees certify certifies")
-GRANT_VERBS = _w("grants grant")
-GRANTED_THINGS = _w(
+WARRANT_VERBS = word_set(
+    "represent represents warrant warrants guarantee guarantees certify certifies"
+)
+GRANT_VERBS = word_set("grants grant")
+GRANTED_THINGS = word_set(
     "right rights license licence licenses sublicense option permission authority privilege access"
 )
 
-ABBREVIATIONS = _w(
+ABBREVIATIONS = word_set(
     "inc ltd co corp llc l.l.c no nos mr mrs ms dr st v vs e.g i.e etc al art sec approx cf "
     "dept div est ext fig jr sr u.s u.k p.m a.m n.a s.a plc bros attn tel para cl pty b.v n.v "
     "ave blvd rd"
 )
-SENTENCE_STARTERS = _w(
+SENTENCE_STARTERS = word_set(
     "the this these those that if in upon each either neither no any all such for except "
     "subject notwithstanding during when where unless it they he she we you both within after "
     "before at to as nothing should"
 )
-ACTION_VERBS = _w(
+ACTION_VERBS = word_set(
+    "alter encumber hypothecate sublet underlet publicise erect pledge "
     "pay deliver provide notify use maintain keep obtain perform comply cooperate return "
     "destroy disclose assign transfer sell purchase buy indemnify defend hold reimburse "
     "furnish submit prepare make take give supply ship terminate promote market develop "
@@ -201,43 +214,48 @@ ACTION_VERBS = _w(
     "update deploy integrate link recruit rent lease sublease occupy"
 )
 
-BE_RIGHT = _w("eligible entitled permitted allowed authorized authorised free licensed empowered")
-BE_DUTY = _w("required obligated obliged responsible liable bound accountable obligation")
-BE_BAN = _w("prohibited precluded restricted barred forbidden enjoined")
-BE_RELIEF = _w("relieved released discharged excused exempt")
-HAVE_RIGHT = _w(
-    "right rights option ability authority discretion opportunity power permission control "
-    "approval privilege access remedies recourse time days period"
+BE_RIGHT = word_set(
+    "eligible entitled permitted allowed authorized authorised free licensed empowered"
 )
-HAVE_DUTY = _w(
+BE_DUTY = word_set(
+    "required obligated obliged responsible liable bound accountable obligation committed"
+)
+BE_BAN = word_set("prohibited precluded restricted barred forbidden enjoined")
+BE_RELIEF = word_set("relieved released discharged excused exempt")
+HAVE_RIGHT = word_set(
+    "right rights option ability authority discretion opportunity power permission control "
+    "licence license approval privilege access remedies recourse time days period"
+)
+HAVE_DUTY = word_set(
     "obligation obligations responsibility responsibilities liability liabilities duty duties"
 )
-ONLY_PEOPLE = _w(
+ONLY_PEOPLE = word_set(
     "agree consent pay notify indemnify cooperate reimburse negotiate deliver purchase sell "
     "hire employ endeavor consult"
 )
-NOT_DIRECT = _w(
+NOT_DIRECT = word_set(
     "employ hire use appoint assign identify admit cause direct select retain distribute "
     "designate elect"
 )
-GERUNDS = _w("giving paying notifying providing sending informing reimbursing")
-FAILURES = _w(
+GERUNDS = word_set("giving paying notifying providing sending informing reimbursing")
+FAILURES = word_set(
     "fails fail failed failure breach breaches breached default defaults defaulted overdue "
     "late delay delays delayed unpaid outstanding nonpayment non-payment non-compliance past- "
     "due noncompliance violation violates"
 )
-EFFECTS = _w(
+EFFECTS = word_set(
     "bear bears accrue accrues terminate terminates constitute constitutes reduced increased "
     "forfeited suspended lapse lapses incur incurs result accelerate accelerated void become "
     "becomes subject cease ceases revert reverts"
 )
 
-MONTHS = _w("""
+MONTHS = word_set("""
     january february march april may june july august september october november december
 """)
 
 # With "of" and a name after them, these name a public body.
-PUBLIC_BODIES = _w("""
-    state city county town township borough village commonwealth province republic university
+PUBLIC_BODIES = word_set("""
+    state city county government
+    town township borough village commonwealth province republic university
     department ministry secretary bank board office
 """)
