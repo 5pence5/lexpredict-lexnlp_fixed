@@ -725,3 +725,43 @@ def test_security_form_with_roles_only():
         "inspect. Secured Party may sell. Secured Party shall give notice."
     )
     assert [p.role for p in extract_parties(text).parties] == ["Debtor", "Secured Party"]
+
+
+@pytest.mark.parametrize("group", ["the persons who have signed", "each Person identified below"])
+def test_anybody_is_not_a_party(group: str):
+    text = (
+        'This Agreement is made by and between Alder Oil, Inc., a corporation (the "Company"), '
+        f"and {group}.\n\nWHEREAS"
+    )
+    assert [p.name for p in extract_parties(text).parties] == ["Alder Oil, Inc."]
+
+
+def test_board_in_a_definition_is_not_a_party():
+    text = (
+        "Alder Oil, Inc. Severance Plan\n\n“Administrator” means the Board of Directors of Alder "
+        "Oil, Inc. The Administrator shall decide. The Administrator may delegate."
+    )
+    assert [p.name for p in extract_parties(text).parties] == ["Alder Oil, Inc."]
+
+
+def test_collectively_is_not_a_name():
+    text = (
+        "This Agreement is between ALDER OIL, INC. AND BIRCH OIL, INC., COLLECTIVELY, AS SELLER, "
+        "and TERN LIMITED, as Buyer.\n\nWHEREAS"
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "ALDER OIL, INC.",
+        "BIRCH OIL, INC.",
+        "TERN LIMITED",
+    ]
+
+
+def test_country_and_company_are_two_parties():
+    text = (
+        "This Agreement is made between the Commonwealth of Australia and Tern Bay Pty Limited "
+        '(the "Company").\n\nWHEREAS'
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "Commonwealth of Australia",
+        "Tern Bay Pty Limited",
+    ]

@@ -743,8 +743,9 @@ def add_shared_labels(text: str, drafts: list[Draft]) -> None:
 
 
 # "between the Harbor Association and the bidder named in Section 11"
+_ANYBODY = re.compile(r"(?i)(?:persons?|individuals?|undersigned|parties|holders?|members?)")
 _NAMED_ELSEWHERE = re.compile(
-    r"\b(?:and|between|among)\s+(?:the|each)\s+(?P<role>[A-Za-z]+(?:\s[a-z]+)?)\s+"
+    r"\b(?:and|between|among)\s+(?:the|each)\s+(?:several\s+|other\s+|various\s+)?(?P<role>[A-Za-z]+(?:\s[a-z]+)?)\s+"
     r"(?:named|whose|identified|specified|listed|signing|described|who)\b"
 )
 _NAMELESS = re.compile(r"(?i)\b(?:and|between|by)(?:\s+you)?[\s,_.…]*(?=\()")
@@ -844,7 +845,7 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
         _add_agency(text, draft, stop)
         draft.kind = kind_of(draft.name, draft.entity_type is not None)
     for match in _NAMED_ELSEWHERE.finditer(text, max(0, start - 12), end):
-        if is_role(match["role"]):
+        if is_role(match["role"]) and not _ANYBODY.fullmatch(match["role"]):
             label = Alias(match["role"], match.start("role"), match.end("role"), True)
             drafts.append(
                 Draft(None, label.start, label.end, kind="other", aliases=[label], score=3.0)

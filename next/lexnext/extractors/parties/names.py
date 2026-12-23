@@ -284,7 +284,9 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     ):
         return span[0], span[1] - 3  # "... IN IRELAND AS REGARDS THE GATEWAY"
     if span and not end and has_form(text[slice(*span)]):
-        office = re.compile(r"(?i)(?:\w+\s){0,3}?(?:department|ministry)\sof\s.*?(?=\sand\s)")
+        office = re.compile(
+            r"(?i)(?:\w+\s){0,3}?(?:department|ministry|commonwealth|state|republic|kingdom|government|city|county)\sof\s.*?(?=\sand\s)"
+        )
         if two := office.match(text, *span):
             return span[0], two.end()  # "Department of Energy and Trade Winds, Inc."
     if span and (end or GOVERNMENT_RE.match(text[slice(*span)].removeprefix("United States "))):

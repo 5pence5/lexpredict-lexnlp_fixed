@@ -171,6 +171,10 @@ def _add_body_label(text: str, draft: Draft) -> None:
             draft.aliases.append(Alias(match[group], *match.span(group), False))
 
 
+# A board or committee is part of a party, never a party of its own.
+_INSIDE = re.compile(r"(?i)\b(?:board\s+of\s+(?:directors|managers|trustees)|committee)\b")
+
+
 def add_defined_names(text: str, drafts: list[Draft]) -> None:
     """Name a role from the definitions: “Authority” means the Secretary of State for Health."""
     known = [d.name for d in drafts if d.name]
@@ -185,7 +189,7 @@ def add_defined_names(text: str, drafts: list[Draft]) -> None:
             )
             span = read_name(text, defined.end(), len(text)) if defined else None
             name = clean(text[slice(*span)]) if span else ""
-            if span and is_body(name) and not only_role(name):
+            if span and is_body(name) and not only_role(name) and not _INSIDE.search(name):
                 if any(same_name(name, k) for k in known):
                     continue
                 draft.name, draft.start, draft.end = name, *span
@@ -209,7 +213,12 @@ def defined_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         acts = re.findall(rf"\b{re.escape(role)}\s+(?:shall|will|must|may|agrees)\b", text)
         span = read_name(text, match.end(), len(text)) if len(acts) >= 2 else None
         name = clean(text[slice(*span)]) if span else ""
-        if not span or only_role(name) or not (has_form(name) or is_body(name)):
+        if (
+            not span
+            or only_role(name)
+            or _INSIDE.search(name)
+            or not (has_form(name) or is_body(name))
+        ):
             continue
         label = Alias(role, match.start("role"), match.end("role"), True)
         same = next((d for d in out if d.name and same_name(d.name, name)), None)
