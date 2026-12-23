@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from unicodedata import combining, normalize
 
 # Endings that finish a company name.
 _FORMS = r"""
@@ -21,7 +22,7 @@ Incorporated|Inc|Corporation|Corp|Company|Co|Limited\s+Liability\s+Company|Limit
 _JOINED = re.sub(r"\n\|?", "|", _FORMS.strip())
 # Forms that are also ordinary words are only read as forms when capitalised.
 FORM_RE = re.compile(
-    rf"(?:{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
+    rf"(?:LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
     r"|LIMITED\s+LIABILITY\s+COMPANY|LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|SDN\.?\s*BHD|NATIONAL\s+ASSOCIATION|(?<=[,\w]\s)(?:inc|llc|ltd|corp|gmbh))(?!\w|-[A-Za-z])\.?"
 )
 
@@ -53,6 +54,9 @@ ORG_WORDS = frozenset(
         "centre",
         "council",
         "ministry",
+        "ministers",
+        "theaters",
+        "theatres",
         "department",
         "commission",
         "cooperative",
@@ -97,7 +101,7 @@ OPEN_FORMS = frozenset(
 
 GOVERNMENT_RE = re.compile(
     r"(?i)^(?:the\s+)?(?:city|town|county|state|commonwealth|village|borough|province|republic|kingdom|government|ministry|"
-    r"department|united\s+states|secretary\s+of\s+state|port\s+authority)\b(?:\s+of\b)?"
+    r"department|united\s+states|(?:his|her)\s+majesty|(?:sovereign|crown|king|queen)\s+in\s+right|secretary\s+of\s+state|port\s+authority)\b(?:\s+of\b)?"
 )
 
 # Descriptions of the legal form, longest first.
@@ -173,7 +177,8 @@ def name_key(name: str) -> tuple[str, str]:
     core = strip_form(name)
     ending = name[len(core) :].lower()
     form = "".join(_FORM_WORDS.get(w, w) for w in re.findall(r"[a-z]+", ending.replace(".", "")))
-    return re.sub(r"\W", "", core).lower(), _FORM_WORDS.get(form, form)
+    plain = "".join(c for c in normalize("NFKD", core) if not combining(c))
+    return re.sub(r"\W", "", plain).lower(), _FORM_WORDS.get(form, form)
 
 
 def same_name(a: str, b: str) -> bool:

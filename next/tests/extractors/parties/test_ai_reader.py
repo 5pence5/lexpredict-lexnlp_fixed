@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+"""Parties listed by a model and checked against the text. All names are invented."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+
+import pytest
+
+from lexnext import Engine, Registry, extract
+from lexnext.ai import Destination, ModelError, Reply, Request, SendingNotAllowedError
+from lexnext.extractors.parties import read_parties
+from lexnext.extractors.parties.ai_reader import request_for, view_of
+from lexnext.extractors.parties.plugin import ModelPartyExtractor, PartyRecord
+
+
+@dataclass
+class _Fake:
+    """Says what it is told to say, and keeps what it was asked."""
+
+    says: object
+    host: str = "localhost"
+    finish: str = "done"
+    asked: list[Request] = field(default_factory=list)
+    name: str = "fake"
+    allow_send_to: str | None = None
+    context_tokens: int = 8192
+
+    @property
+    def destination(self) -> Destination:
+        return Destination(self.host, on_this_machine=self.host == "localhost")
+
+    def generate(self, request: Request) -> Reply:
+        self.asked.append(request)
+        text = self.says if isinstance(self.says, str) else json.dumps({"parties": self.says})
+        return Reply(text, self.name, self.finish)  # type: ignore[arg-type]
+
+
+def _said(name: str, *called: str) -> dict[str, object]:
+    return {"name": name, "called": list(called), "role": ""}
+
+
+_TERMS = (
+    "Hall hire\n\nThe Events Team of Alder Town Council looks after the hall. The hirer locks the "
+    "door. A visitor may look round. The hirer pays the Council before the day.\n"
+)
+
+
+def test_model_finds_parties_that_the_rules_miss():
+    found = read_parties(
+        _TERMS, model=_Fake([_said("Alder Town Council", "the Council"), _said("the hirer")])
+    )
+    council, hirer = found.parties
+    assert council.name == "Alder Town Council"
+    assert _TERMS[council.start : council.end] == "Alder Town Council"
+    assert hirer.name is None
+    assert "hirer" in {a.text.removeprefix("the ") for a in hirer.aliases}
+    assert len(found.mentions_of(hirer.id)) == 2
+
+
+def test_name_that_is_not_in_the_text_is_never_returned():
+    found = read_parties(_TERMS, model=_Fake([_said("Birch Borough Council", "Lessor")]))
+    assert found.parties == ()
+
+
+def test_rules_complete_what_the_model_lists_and_drop_the_rest():
+    text = (
+        "This agreement is made between Alder Oil, Inc., a Delaware corporation (the “Seller”), "
+        "and Birch Capital LLC, a Nevada limited liability company (the “Buyer”).\n"
+    )
+    seller = read_parties(text, model=_Fake([_said("Alder  Oil, Inc.")])).parties
+    assert [(p.name, p.role, p.jurisdiction_code) for p in seller] == [
+        ("Alder Oil, Inc.", "Seller", "US-DE")
+    ]
+
+
+def test_same_party_twice_is_one():
+    twice = [_said("Alder Town Council"), _said("ALDER TOWN COUNCIL", "Council")]
+    assert len(read_parties(_TERMS, model=_Fake(twice)).parties) == 1
+
+
+@pytest.mark.parametrize("says", ["not json", "[]", '{"parties": 3}'])
+def test_bad_reply_is_an_error(says: str):
+    with pytest.raises(ModelError):
+        read_parties(_TERMS, model=_Fake(says))
+
+
+def test_reply_cut_short_is_an_error():
+    with pytest.raises(ModelError):
+        read_parties(_TERMS, model=_Fake([], finish="length"))
+
+
+def test_odd_items_are_skipped():
+    says = json.dumps({"parties": [1, {"name": 2}, {"name": "", "called": [3]}, _said("(")]})
+    assert read_parties(_TERMS, model=_Fake(says)).parties == ()
+
+
+def test_nothing_is_sent_to_another_machine_unasked():
+    model = _Fake([], host="models.example.com")
+    with pytest.raises(SendingNotAllowedError):
+        read_parties(_TERMS, model=model)
+    assert model.asked == []
+
+
+def test_long_text_is_sent_as_its_two_ends():
+    text = "Start. " + "middle " * 9000 + "The end."
+    shown = view_of(text)
+    assert len(shown) < 19_000
+    assert shown.startswith("Start.")
+    assert shown.endswith("The end.")
+    assert shown in request_for(text).document
+
+
+def test_as_an_extractor():
+    registry = Registry()
+    registry.add_value("party.record", PartyRecord)
+    registry.add(ModelPartyExtractor(_Fake([_said("the hirer")])))
+    (party,) = extract(_TERMS, locale="en", kinds={"party"}, engine=Engine(registry))
+    assert party.provenance.extractor_id == "parties.model"

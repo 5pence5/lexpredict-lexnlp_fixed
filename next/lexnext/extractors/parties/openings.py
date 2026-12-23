@@ -11,8 +11,9 @@ from __future__ import annotations
 import re
 
 from .introduction import _NOT_A_NAME, Draft, _labels, _paren_end, clean, kind_of
-from .legal_forms import FORM_RE, same_name
+from .legal_forms import FORM_RE, GOVERNMENT_RE, same_name
 from .names import PERSON_RE, has_form, looks_organisational, read_name
+from .places import place_code
 from .records import Alias
 from .roles import is_role
 
@@ -34,7 +35,7 @@ _ELSEWHERE = re.compile(
     r"(?i)\b(?:(?:agreement|contract|merger|plan)\b[^.;]{0,80}\b(?:between|among)|subsidiar(?:y|ies)\s+of|affiliates?\s+of|behalf\s+of\s+itself|predecessor|acquired\s+by|laws\s+of)\b[^.;]{0,120}$"
 )
 _DEAR = re.compile(
-    r"\bDear\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?([A-Z][\w'’\-]+)(?:\s+[A-Z][\w'’\-]+)?\s{0,3}[:,]"
+    r"\bDear\.?\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?([A-Z][\w'’\-]+)(?:\s+[A-Z][\w'’\-]+)?\s{0,3}[:,]"
 )
 _PAYEE = re.compile(
     r"(?:\bto\s+the\s+order\s+of,?|\bin\s+favou?r\s+of|\bcertif(?:y|ies)\s+that,?(?:\s+for\s+value(?:\s+received)?,?)?|\bpromises?\s+to\s+pay\s+to|\bhereby\s+(?:grants?|issues?|awards?)\s+to|\bhas\s+(?:granted|awarded)\s+to)\s+(?:the\s+)?(?=[A-Z])"
@@ -62,8 +63,25 @@ def _name_before(text: str, start: int, end: int) -> tuple[int, int] | None:
         if span is None:
             continue
         name = clean(text[slice(*span)])
+        if re.search(r"(?i)\b(?:in|of|under)\s+(?:the\s+)?$", text[max(start, at - 12) : at]) and (
+            GOVERNMENT_RE.match(name) or place_code(name)
+        ):
+            continue  # "resident in the State of Florida"
         person = PERSON_RE.fullmatch(name) and not _NOT_PEOPLE.search(name)
-        if not (looks_organisational(name) or person) or _NOT_A_NAME.match(name):
+        # "of Alder (the "Company")": no ending, but the label says it is a company.
+        bare = (
+            re.match(r"\s*\((?:the\s+)?[\"“]?$", text[span[1] : end + 1])
+            and re.search(
+                r"(?i)\b(?:of|by|with|at|between|from)\s+$", text[max(start, at - 9) : at]
+            )
+            and re.match(
+                r"(?i)(?:Company|Corporation|Employer|Bank|Firm)\b",
+                text[end : end + 16].lstrip('("“ ').removeprefix("the ").lstrip('"“ '),
+            )
+            and not _NOT_PEOPLE.search(name)
+            and not GOVERNMENT_RE.match(name)
+        )
+        if not (looks_organisational(name) or person or bare) or _NOT_A_NAME.match(name):
             continue
         if has_form(name) or person or span[1] >= end - 3:
             floor = span[1]
@@ -156,7 +174,8 @@ def _addressee(text: str, dear: re.Match[str]) -> tuple[int, int] | None:
         # Start after a date, a heading or a title that runs into the name.
         while (stop := _NOT_PEOPLE.search(value)) and stop.end() < len(value):
             value = value[stop.end() :].lstrip(" ,.")
-        found = _person_at(text, match.end() - len(value), dear.start())
+        begin = match.end() - len(value)
+        found = _person_at(text, begin, dear.start()) or _person_at(text, begin, match.end())
         if found and dear[1] in text[slice(*found)]:
             if text[found[1] - 1 : found[1]] == "." or found[1] <= match.end():
                 return found
@@ -169,6 +188,11 @@ def _addressee(text: str, dear: re.Match[str]) -> tuple[int, int] | None:
         if found and text[found[0]] == dear[1][0]:
             return found
         if found and any(w.startswith(dear[1][:3]) for w in text[slice(*found)].split()):
+            return found
+    # "Mr. Robert P. Nault" above "Dear Bob".
+    titled = re.compile(r"(?m)^\W{0,9}(?:Mr|Mrs|Ms|Dr)\.?\s(?=[A-Z][^\n,]{3,40}\s*(?:,|\n))")
+    for match in titled.finditer(text, 0, dear.start()):
+        if found := _person_at(text, match.end(), dear.start()):
             return found
     return None
 
