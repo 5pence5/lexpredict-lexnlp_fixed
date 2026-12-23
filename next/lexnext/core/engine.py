@@ -28,7 +28,7 @@ from lexnext.core.model import (
     kind_matches,
 )
 from lexnext.core.overlap import longest
-from lexnext.core.planning import LinkStep, Plan, Planner, Step
+from lexnext.core.planning import LinkStep, Plan, Planner, Step, reads
 from lexnext.core.plugins import (
     Candidate,
     ExtractorSpec,
@@ -87,8 +87,11 @@ class Engine:
     def __init__(self, registry: Registry) -> None:
         self._extractors = dict(registry.extractors)
         self._linkers = dict(registry.linkers)
+        self._layers = dict(registry.layers)
         self._views = dict(registry.views)
-        self._calibrations = dict(registry.calibrations)
+        self._calibrations = {
+            key: dict(table.groups) for key, table in registry.calibrations.items()
+        }
         self.codec = ValueCodec(dict(registry.codec.by_class), dict(registry.codec.by_tag))
         self._planner = Planner(registry)
         self._priorities = {i: spec.priority for i, spec in self._planner.extractors.items()}
@@ -125,21 +128,37 @@ class Engine:
         """Check the plug-in choice of a call and return what would run."""
         if isinstance(kinds, str) or isinstance(extractors, str):
             raise TypeError("kinds and extractors must be collections of strings")
-        key = (
-            locale,
-            None if kinds is None else frozenset(kinds),
-            None if extractors is None else frozenset(extractors),
-        )
+        wanted = None if kinds is None else frozenset(kinds)
+        only = None if extractors is None else frozenset(extractors)
+        key = (locale, wanted, only)
         plan = self._plans.get(key)
         if plan is None:
-            plan = self._planner.plan(
-                locale,
-                None if kinds is None else sorted(set(kinds)),
-                extractors,
-            )
+            plan = self._planner.plan(locale, None if wanted is None else sorted(wanted), only)
             if len(self._plans) < 1000:
                 self._plans[key] = plan
         return plan
+
+    def load(self, plan: Plan | None = None) -> None:
+        """Load slow resources now, by calling ``load()`` on every plug-in that has it."""
+        plugins: list[object] = [*(self._layers if plan is None else plan.layers).values()]
+        if plan is None:
+            plugins += [*self._extractors.values(), *self._linkers.values()]
+        else:
+            plugins += [self._extractors[step.spec.id] for step in plan.steps]
+            plugins += [self._linkers[step.spec.id] for step in plan.linkers]
+        for plugin in plugins:
+            load = getattr(plugin, "load", None)
+            if callable(load):
+                load()
+
+    def unmet(self) -> tuple[tuple[str, str], ...]:
+        """Return plug-in ids with a kind they read that no plug-in makes. Finds typing errors."""
+        return tuple(
+            (spec.id, kind)
+            for spec in self._planner.all_specs
+            for kind in sorted(spec.depends_on | spec.uses)
+            if not self._planner.expand(kind)
+        )
 
     def extract(
         self,
@@ -171,30 +190,38 @@ class _PendingLink:
 class _Context:
     """The read-only context handed to one plug-in."""
 
-    __slots__ = ("_kinds", "_layers", "_run", "_view", "document", "locale")
+    __slots__ = ("_run", "_spec", "_view", "document", "locale")
 
-    def __init__(
-        self, run: _Run, view: TextView | None, layers: frozenset[str], kinds: frozenset[str]
-    ) -> None:
+    def __init__(self, run: _Run, view: TextView | None, spec: ExtractorSpec | LinkerSpec) -> None:
         self._run = run
         self._view = view
-        self._layers = layers
-        self._kinds = kinds
+        self._spec = spec
         self.document = run.document
         self.locale = run.locale
 
     def layer(self, name: str) -> tuple[Span, ...]:
-        if self._view is None or name not in self._layers:
+        spec = self._spec
+        if self._view is None or not isinstance(spec, ExtractorSpec):
+            raise LookupError("only extractors can read layers")
+        if name not in spec.layers | spec.optional_layers:
             raise LookupError(f"the layer {name!r} is not declared in the spec")
+        if name not in self._run.plan.layers:
+            return ()
         return self._run.layer(name, self._view)
 
     def results(self, kind: str) -> tuple[Extraction[object], ...]:
-        if not any(kind_matches(declared, kind) for declared in self._kinds):
+        spec = self._spec
+        emitted = spec.kinds if isinstance(spec, ExtractorSpec) else frozenset[str]()
+        if not any(reads(declared, kind, emitted) for declared in spec.depends_on | spec.uses):
             raise LookupError(f"the kind {kind!r} is not declared in the spec")
-        return self._run.results(kind)
+        return self._run.results(kind, emitted)
 
     def to_view(self, span: Span) -> Span | None:
         return span if self._view is None else self._view.to_view(span)
+
+    def part(self, role: str, extraction: Extraction[object]) -> Part | None:
+        span = self.to_view(extraction.span)
+        return None if span is None else Part(role, span.start, span.end, extraction.value)
 
 
 class _Run:
@@ -210,8 +237,12 @@ class _Run:
         self.options = options
         self.issues = list(plan.issues)
         self.failed: set[str] = set()
-        self.found: dict[str, dict[str, Extraction[object]]] = {}
-        self.resolved: dict[str, tuple[Extraction[object], ...]] = {}
+        # By kind and extractor, then by id.
+        self.found: dict[tuple[str, str], dict[str, Extraction[object]]] = {}
+        self.known: set[str] = set()
+        self.nested = {step.spec.id for step in plan.steps if step.spec.nested}
+        self.resolved: dict[tuple[str, frozenset[str]], tuple[Extraction[object], ...]] = {}
+        self.merged: dict[tuple[str, bool], tuple[Extraction[object], ...]] = {}
         self.links: list[tuple[ExtractorSpec, str, _PendingLink]] = []
         self.relations: dict[str, Relation] = {}
         self.views: dict[str, TextView] = {}
@@ -224,9 +255,14 @@ class _Run:
         view = self.views.get(name)
         if view is None:
             view = self.engine._views[name](self.document)
-            if not isinstance(view, TextView) or view.document is not self.document:
+            if (
+                not isinstance(view, TextView)
+                or view.document is not self.document
+                or view.name != name
+            ):
                 raise InvalidCandidateError(
-                    "the view builder did not return a view of the document"
+                    f"the builder of view {name!r} returned something else, "
+                    "or a view with another name"
                 )
             self.views[name] = view
         return view
@@ -244,21 +280,33 @@ class _Run:
             self.layers[key] = spans
         return spans
 
-    def results(self, requested: str) -> tuple[Extraction[object], ...]:
-        """Return the resolved extractions of a kind, sub-kinds included, in order."""
-        kinds = [kind for kind in self.plan.producers if kind_matches(requested, kind)]
-        if len(kinds) == 1:
-            return self._resolve(kinds[0])
-        return tuple(sorted((e for kind in kinds for e in self._resolve(kind)), key=_order))
+    def results(self, requested: str, emitted: frozenset[str]) -> tuple[Extraction[object], ...]:
+        """Return the resolved extractions of a kind, in order."""
+        exact = any(kind_matches(requested, own) for own in emitted)
+        merged = self.merged.get((requested, exact))
+        if merged is None:
+            groups = [
+                self._resolve(kind, ids)
+                for kind, ids in self.plan.readable.items()
+                if reads(requested, kind, emitted)
+            ]
+            merged = tuple(sorted((e for group in groups for e in group), key=_order))
+            self.merged[(requested, exact)] = merged
+        return merged
 
-    def _resolve(self, kind: str) -> tuple[Extraction[object], ...]:
-        done = self.resolved.get(kind)
+    def _resolve(self, kind: str, ids: frozenset[str]) -> tuple[Extraction[object], ...]:
+        """Settle overlaps between the results that these extractors gave for a kind."""
+        done = self.resolved.get((kind, ids))
         if done is None:
-            items = list(self.found.get(kind, {}).values())
-            if self.options.overlaps == "longest" and kind not in self.plan.nested:
-                items = longest(items, self.engine._priorities)
-            done = tuple(sorted(items, key=_order))
-            self.resolved[kind] = done
+            free: list[Extraction[object]] = []
+            competing: list[Extraction[object]] = []
+            for plugin_id in ids:
+                exempt = self.options.overlaps == "all" or plugin_id in self.nested
+                items = self.found.get((kind, plugin_id), {}).values()
+                (free if exempt else competing).extend(items)
+            free += longest(competing, self.engine._priorities)
+            done = tuple(sorted(free, key=_order))
+            self.resolved[(kind, ids)] = done
         return done
 
     # The steps of one call
@@ -266,7 +314,12 @@ class _Run:
     def result(self) -> ExtractionResult:
         for step in self.plan.steps:
             self._run_extractor(step)
-        everything = {e.id: e for kind in self.plan.producers for e in self._resolve(kind)}
+        everything = {
+            e.id: e
+            for group in (self.plan.readable, self.plan.returned)
+            for kind, ids in group.items()
+            for e in self._resolve(kind, ids)
+        }
         self._settle_links(everything)
         for link_step in self.plan.linkers:
             self._run_linker(link_step, everything)
@@ -321,7 +374,7 @@ class _Run:
             view = self.view(spec.view)
             if not self._triggered(view, spec.triggers):
                 return
-            context = _Context(self, view, spec.layers, spec.depends_on | spec.uses)
+            context = _Context(self, view, spec)
             candidates = self.engine._extractors[spec.id].extract(view, context)
             builder = _Builder(self, step, view)
             for candidate in candidates:
@@ -331,7 +384,8 @@ class _Run:
             self._fail(spec.id, error)
             return
         for kind, items in builder.found.items():
-            self.found.setdefault(kind, {}).update(items)
+            self.found[(kind, spec.id)] = items
+            self.known.update(items)
         self.links.extend(links)
 
     def calibrated(
@@ -343,11 +397,16 @@ class _Run:
         rule: str | None,
         raw: float | None,
     ) -> float | None:
-        table = self.engine._calibrations.get((plugin_id, version, kind, locale))
-        return None if table is None else table.apply(rule, raw)
+        groups = self.engine._calibrations.get((plugin_id, version, kind, locale.lower()))
+        if groups is None:
+            return None
+        group = groups.get(rule or "*") or groups.get("*")
+        return None if group is None else group.apply(raw)
 
     def _settle_links(self, everything: dict[str, Extraction[object]]) -> None:
         for spec, locale, pending in self.links:
+            if pending.source_id == pending.target_id:
+                continue  # Two candidates that turned out to be the same.
             if pending.source_id not in everything or (
                 pending.target_type == "extraction" and pending.target_id not in everything
             ):
@@ -406,7 +465,7 @@ class _Run:
             return
         made: dict[str, Relation] = {}
         try:
-            context = _Context(self, None, frozenset(), spec.depends_on | spec.uses)
+            context = _Context(self, None, spec)
             for c in self.engine._linkers[spec.id].link(self.document, context):
                 if c.kind not in spec.relations:
                     raise InvalidCandidateError(
@@ -414,6 +473,9 @@ class _Run:
                     )
                 if c.source_id not in everything:
                     raise InvalidCandidateError("a relation starts at an unknown extraction")
+                if c.target_type not in ("extraction", "block"):
+                    raise InvalidCandidateError("target_type must be 'extraction' or 'block'")
+                _check_rule(c.rule_id)
                 if c.target_type == "extraction" and c.target_id not in everything:
                     raise InvalidCandidateError("a relation points to an unknown extraction")
                 if c.target_type == "block" and not self.document.has_block(c.target_id):
@@ -447,33 +509,35 @@ class _Run:
                 kept.add(item.id)
         return kept
 
+    def _ends(self, relations: Iterable[Relation]) -> set[str]:
+        """Return what relations asked for by name connect. The caller gets that too."""
+        return {
+            end
+            for r in relations
+            if r.kind in self.plan.requested_relations
+            for end in (r.source_id, r.target_id)
+        }
+
     def _finish(self, everything: dict[str, Extraction[object]]) -> ExtractionResult:
         plan = self.plan
         relations = [
             r for r in self.relations.values() if plan.relations is None or r.kind in plan.relations
         ]
-        # Asking for a relation by name also returns what it connects.
-        ends = {
-            end
-            for r in relations
-            if r.kind in plan.requested_relations
-            for end in (r.source_id, r.target_id)
-        }
-        visible = [e for e in everything.values() if e.kind in plan.returned or e.id in ends]
-        kept = self._keep(visible)
-        relations = [
-            r
-            for r in relations
-            if r.source_id in kept and (r.target_type == "block" or r.target_id in kept)
-        ]
+        returned = {e.id for kind, ids in plan.returned.items() for e in self._resolve(kind, ids)}
+        candidates = returned | self._ends(relations)
+        relations = [r for r in relations if _connects(r, candidates)]
         kept_relations = self._keep(relations)
+        kept = self._keep(e for e in everything.values() if e.id in candidates)
+        relations = [r for r in relations if r.id in kept_relations and _connects(r, kept)]
+        shown = kept & (returned | self._ends(relations))
+        visible = [e for e in everything.values() if e.id in shown]
         position = {e.id: e.start for e in visible}
         return ExtractionResult(
             document=self.document,
-            extractions=tuple(sorted((e for e in visible if e.id in kept), key=_order)),
+            extractions=tuple(sorted(visible, key=_order)),
             relations=tuple(
                 sorted(
-                    (r for r in relations if r.id in kept_relations),
+                    relations,
                     key=lambda r: (position[r.source_id], r.kind, r.source_id, r.target_id, r.id),
                 )
             ),
@@ -488,12 +552,13 @@ class _Builder:
     def __init__(self, run: _Run, step: Step, view: TextView) -> None:
         self.run = run
         self.spec = step.spec
-        self.locales = step.locales
+        self.kinds = step.kinds
+        self.locale = step.locale
         self.view = view
         self.found: dict[str, dict[str, Extraction[object]]] = {}
         self.keys: dict[str, str] = {}
         self.pending: list[tuple[str, str, Link]] = []
-        self.provenances: dict[tuple[str | None, str], Provenance] = {}
+        self.provenances: dict[str | None, Provenance] = {}
         self.known_values = run.engine.codec.by_class
 
     def _source(self, start: int, end: int) -> tuple[int, int]:
@@ -539,7 +604,7 @@ class _Builder:
         evidence = tuple(Span(*self._source(s.start, s.end)) for s in c.evidence)
         raw = _score(c.raw_score)
         attributes = freeze_attributes(c.attributes) if c.attributes else ()
-        locale = self.locales.get(c.kind)
+        _check_rule(c.rule_id)
         encode = self.run.engine.codec.encode
         identity: dict[str, object] = {
             "kind": c.kind,
@@ -560,13 +625,15 @@ class _Builder:
         for link in c.links:
             if link.kind not in spec.relations:
                 raise InvalidCandidateError("made a link of a kind its spec does not declare")
+            _score(link.raw_score)
+            _check_rule(link.rule_id)
             self.pending.append((c.kind, extraction_id, link))
-        if locale is None:
+        if c.kind not in self.kinds:
             return  # Checked, but another extractor is responsible or nobody asked.
-        provenance = self.provenances.get((c.rule_id, locale))
+        provenance = self.provenances.get(c.rule_id)
         if provenance is None:
-            provenance = Provenance(spec.id, spec.version, c.rule_id, locale, spec.view)
-            self.provenances[(c.rule_id, locale)] = provenance
+            provenance = Provenance(spec.id, spec.version, c.rule_id, self.locale, spec.view)
+            self.provenances[c.rule_id] = provenance
         group = self.found.setdefault(c.kind, {})
         previous = group.get(extraction_id)
         if previous is not None and not _higher(raw, previous.raw_score):
@@ -580,7 +647,9 @@ class _Builder:
             value=c.value,
             alternatives=tuple(c.alternatives),
             locale=self.run.locale,
-            confidence=self.run.calibrated(spec.id, spec.version, c.kind, locale, c.rule_id, raw),
+            confidence=self.run.calibrated(
+                spec.id, spec.version, c.kind, self.locale, c.rule_id, raw
+            ),
             raw_score=raw,
             evidence=evidence,
             parts=parts,
@@ -603,18 +672,28 @@ class _Builder:
                     raise InvalidCandidateError("a link points to an unknown block")
             else:
                 target = link.extraction_id or ""
-                if not any(target in group for group in self.run.found.values()):
+                if target not in self.run.known:
                     raise InvalidCandidateError("a link points to an unknown extraction")
-            locale = self.locales.get(kind)
-            if locale is not None:
+            if kind in self.kinds:
                 pending = _PendingLink(source_id, target, target_type, link)
-                settled.append((self.spec, locale, pending))
+                settled.append((self.spec, self.locale, pending))
         return settled
 
 
 def _check_span(text: str, start: int, end: int) -> None:
     if not 0 <= start < end <= len(text) or text[start].isspace() or text[end - 1].isspace():
         raise InvalidCandidateError("a span is empty, outside the text or has blank edges")
+
+
+def _connects(relation: Relation, ids: set[str]) -> bool:
+    return relation.source_id in ids and (
+        relation.target_type == "block" or relation.target_id in ids
+    )
+
+
+def _check_rule(rule_id: str | None) -> None:
+    if rule_id is not None and not isinstance(rule_id, str):
+        raise InvalidCandidateError("rule_id must be str or None")
 
 
 def _score(value: float | None) -> float | None:

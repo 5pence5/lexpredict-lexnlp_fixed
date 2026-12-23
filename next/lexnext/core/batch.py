@@ -22,7 +22,12 @@ from typing import Any, Final
 from lexnext.core.api import default_engine
 from lexnext.core.document import Document
 from lexnext.core.engine import Engine, Options
-from lexnext.core.errors import DocumentTimeoutError, WorkerCrashError, WorkerStartError
+from lexnext.core.errors import (
+    ConfigurationError,
+    DocumentTimeoutError,
+    WorkerCrashError,
+    WorkerStartError,
+)
 from lexnext.core.model import Issue
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import ValueCodec
@@ -57,14 +62,20 @@ def extract_many(
             ``1`` runs in this process, unless ``timeout`` is set.
         max_pending: How many documents may be read but not yet yielded.
             ``None`` means twice the workers. Raise it for many small documents.
-        timeout: Seconds one document may take. A slower one is stopped.
+        timeout: Seconds one document may take. A slower one is stopped. Loading that
+            plug-ins do in their ``load()`` method does not count.
         engine_factory: Builds the engine inside each worker. Must be importable.
         options: As for ``extract()``, except ``engine``.
 
     With ``on_error="collect"``, a crash or timeout becomes an issue on that
     document. Otherwise it raises. Closing the iterator stops the workers.
 
+    Finished results are handed over before the next document is read, but the
+    source is read in this thread: while it waits, so does everything else.
+
     """
+    if isinstance(documents, (str, Document)):
+        raise TypeError("extract_many() needs several documents; use extract() for one")
     if "engine" in options:
         raise TypeError("pass engine_factory to extract_many(), not engine")
     count = usable_cpus() if workers is None else workers
@@ -101,7 +112,9 @@ def _worker(
 ) -> None:
     try:
         engine = engine_factory()
-        engine.plan(arguments["locale"], arguments.get("kinds"), arguments.get("extractors"))
+        engine.load(
+            engine.plan(arguments["locale"], arguments.get("kinds"), arguments.get("extractors"))
+        )
     except Exception as error:
         connection.send((_ERROR, -1, _portable(error)))
         return
@@ -117,7 +130,16 @@ def _worker(
                 except Exception as error:
                     message = (_ERROR, index, _portable(error))
                 started.value = 0.0
-                connection.send(message)
+                try:
+                    connection.send(message)
+                except (pickle.PicklingError, AttributeError, TypeError) as error:
+                    # Nothing was written: the message is pickled before it is sent.
+                    problem = ConfigurationError(
+                        "results cannot be sent between processes "
+                        f"({type(error).__name__}); value classes must be defined at the top "
+                        "level of an importable module"
+                    )
+                    connection.send((_ERROR, index, (problem, None)))
 
 
 def _is_portable(value: object) -> bool:
@@ -128,8 +150,13 @@ def _is_portable(value: object) -> bool:
     return True
 
 
-def _portable(error: Exception) -> Exception:
-    return error if _is_portable(error) else WorkerCrashError(f"failed with {type(error).__name__}")
+def _portable(error: Exception) -> tuple[Exception, BaseException | None]:
+    """Return an error and its cause in a form that survives pickling, which drops causes."""
+    cause = error.__cause__
+    return (
+        error if _is_portable(error) else WorkerCrashError(f"failed with {type(error).__name__}"),
+        cause if cause is not None and _is_portable(cause) else None,
+    )
 
 
 @dataclass(slots=True, eq=False)
@@ -163,6 +190,7 @@ class _Pool:
         self.queue: deque[tuple[int, Document]] = deque()
         self.done: dict[int, ExtractionResult | Exception] = {}
         self.codec: ValueCodec | None = None
+        self.idle_deaths = 0
 
     def _start(self) -> _Slot:
         parent, child = self.context.Pipe()
@@ -189,31 +217,41 @@ class _Pool:
         slot.process.close()
 
     def run(self, documents: Iterable[str | Document]) -> Iterator[ExtractionResult]:
-        source = enumerate(documents)
+        source = iter(documents)
+        source_error: Exception | None = None
         exhausted = False
         read = yielded = 0
         try:
             while True:
-                while not exhausted and read - yielded < self.max_pending:
-                    item = next(source, None)
-                    if item is None:
-                        exhausted = True
-                        break
-                    index, value = item
-                    document = value if isinstance(value, Document) else Document(value)
-                    self.queue.append((index, document))
-                    read += 1
-                if exhausted and read == yielded:
-                    return
-                self._dispatch()
-                if yielded not in self.done:
-                    self._receive()
                 while yielded in self.done:
                     outcome = self.done.pop(yielded)
                     if isinstance(outcome, Exception):
                         raise outcome
                     yielded += 1
                     yield outcome
+                if not exhausted and read - yielded < self.max_pending:
+                    # Whatever was read before a failing source is still finished.
+                    try:
+                        value = next(source)
+                        document = value if isinstance(value, Document) else Document(value)
+                    except StopIteration:
+                        exhausted = True
+                    except Exception as error:
+                        exhausted, source_error = True, error
+                    else:
+                        self.queue.append((read, document))
+                        read += 1
+                    waiting = exhausted or read - yielded >= self.max_pending
+                    if len(self.queue) >= self.chunk or waiting:
+                        self._dispatch()
+                    self._receive(block=False)
+                    continue
+                if read == yielded:
+                    if source_error is not None:
+                        raise source_error
+                    return
+                self._dispatch()
+                self._receive(block=True)
         finally:
             for slot in self.slots:
                 self._stop(slot)
@@ -236,11 +274,17 @@ class _Pool:
             try:
                 slot.connection.send(list(slot.work))
             except OSError:
+                # It died while it was idle, so no document is to blame.
+                self.queue.extendleft(reversed(slot.work))
+                slot.work.clear()
+                self.idle_deaths += 1
+                if self.idle_deaths > 10 * self.workers:
+                    raise WorkerCrashError("workers keep dying while they are idle") from None
                 self._lost(slot, None)
 
-    def _receive(self) -> None:
+    def _receive(self, *, block: bool) -> None:
         by_connection = {slot.connection: slot for slot in self.slots}
-        for connection in wait(list(by_connection), self._patience()):
+        for connection in wait(list(by_connection), self._patience() if block else 0):
             slot = by_connection[connection]  # type: ignore[index]
             try:
                 message = slot.connection.recv()
@@ -267,6 +311,8 @@ class _Pool:
 
     def _accept(self, slot: _Slot, message: tuple[str, int, Any]) -> None:
         status, index, payload = message
+        if status == _ERROR:
+            payload, payload.__cause__ = payload
         if status == _READY:
             slot.ready = True
             if self.codec is None:
