@@ -443,6 +443,7 @@ def get_date_annotations(
                     date=mention.date,
                     score=score,
                     implied_parts=mention.implied_parts,
+                    time_zone=mention.time_zone,
                 )
         return
 

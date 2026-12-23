@@ -31,6 +31,8 @@ _DURATION_DAYS = {
     "minute": Fraction(1, 60 * 24),
     "hour": Fraction(1, 24),
     "day": Fraction(1),
+    # five of them pass in a week; holidays differ by place and are not counted
+    "business day": Fraction(7, 5),
     "week": Fraction(7),
     "fortnight": Fraction(14),
     "month": Fraction(30),
@@ -80,7 +82,7 @@ DURATION_PTN_RE = re.compile(
     # empty prefix can't silently consume leading whitespace before the
     # number (which would push the ``text`` span back by one char).
     rf"(?P<text>(?:(?P<prefix>{_PREFIX_PTN})\s+)?"
-    rf"(?P<num>{QUANTITY_PTN})\s+(?P<unit>{_UNIT_PART}))(?!\w)",
+    rf"(?P<num>{QUANTITY_PTN})\s+(?P<unit>{_UNIT_PART})(?P<business>(?<=dias?)\s+[úu](?:teis|til))?)(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
 
@@ -102,6 +104,9 @@ def _make_simple_annotation(match: "re.Match[str]") -> DurationAnnotation | None
     """Build a single-part DurationAnnotation from one regex match."""
     raw_unit = match.group("unit").lower()
     duration_en = _PT_UNITS[raw_unit]
+    if match.group("business"):
+        raw_unit += " úteis" if raw_unit == "dias" else " útil"
+        duration_en = "business day"
     amount = parse_quantity(match.group("num"))
     if amount is None:
         return None
@@ -116,6 +121,7 @@ def _make_simple_annotation(match: "re.Match[str]") -> DurationAnnotation | None
         duration_days=duration_days,
         duration_type=raw_unit,
         duration_type_en=duration_en,
+        value_dict={duration_en: float(amount)},
     )
 
 
@@ -129,7 +135,8 @@ def _is_continuation(prev: DurationAnnotation, curr: DurationAnnotation, text: s
     """
     prev_days = _DURATION_DAYS.get(prev.duration_type_en, Fraction(1))
     curr_days = _DURATION_DAYS.get(curr.duration_type_en, Fraction(1))
-    if curr_days >= prev_days:
+    # neither kind of day is a part of the other
+    if curr_days >= prev_days or (prev.has_business_days and curr.duration_type_en == "day"):
         return False
     gap = text[prev.coords[1] : curr.coords[0]]
     # A sentence terminator in the gap means the second match starts a
@@ -159,7 +166,7 @@ def _sum_group(group: list[DurationAnnotation], text: str) -> DurationAnnotation
     merged.text = text[coords[0] : coords[1]]
     value_dict: dict[str, float] = {}
     for ant in group:
-        key = ant.duration_type or ""
+        key = "business day" if ant.has_business_days else ant.duration_type or ""
         value_dict[key] = value_dict.get(key, 0.0) + float(ant.amount or 0)
     merged.value_dict = value_dict
     return merged

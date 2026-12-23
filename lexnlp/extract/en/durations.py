@@ -15,6 +15,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 import regex as re
+from num2words import num2words
 
 from lexnlp.extract.common.annotations.duration_annotation import DurationAnnotation
 from lexnlp.extract.common.durations.durations_parser import DurationParser
@@ -59,17 +60,18 @@ class EnDurationParser(DurationParser):
     """
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
+    # Numbers which only stand in front of the one that counts: "the first four weeks" are four, not five, and
+    # "April 1, 2020. Six months" are six
+    _ORDINAL_WORDS = "|".join(num2words(number, ordinal=True) for number in range(1, 21))
+    _CARDINAL_WORDS = "|".join(num2words(number) for number in range(1, 21))
+    LEADING_NUMBER_RE = re.compile(
+        rf"(?:{_ORDINAL_WORDS})\s+(?=\w)|\d[\d,.]*\s+(?=(?:{_CARDINAL_WORDS})(?!\w|[\s\-]+(?:half|third|quarter)))",
+        re.IGNORECASE,
+    )
     BUSINESS_DAY_RE = re.compile(r"business|banking|working|trading", re.IGNORECASE)
 
     INNER_CONJUNCTIONS = ["and", "plus"]
     INNER_PUNCTUATION = re.compile(r"[\s\,]")
-
-    @classmethod
-    def check_ant_continues_group(cls, ant_group: list[DurationAnnotation], ant: DurationAnnotation, text: str) -> bool:
-        # "10 business days, 5 days" are two periods: neither kind of day is a part of the other
-        if ant_group[-1].duration_type == "business day" and ant.duration_type == "day":
-            return False
-        return super().check_ant_continues_group(ant_group, ant, text)
 
     @classmethod
     def get_all_annotations(cls, text: str, float_digits: int = 4) -> list[DurationAnnotation]:
@@ -80,6 +82,10 @@ class EnDurationParser(DurationParser):
                 duration_type = "business day"
             # In "thirty (30) days" the digits are the less ambiguous of the two spellings.
             number_text: str = match.group("number_in_digits") or match.group("number")
+            start, end = match.span("text")
+            if leading := cls.LEADING_NUMBER_RE.match(match.group("number")):
+                start += leading.end()
+                number_text = match.group("number_in_digits") or match.group("number")[leading.end() :]
             amount = list(get_amounts(number_text, extended_sources=False, float_digits=float_digits))
             if len(amount) != 1:
                 continue
@@ -91,11 +97,11 @@ class EnDurationParser(DurationParser):
             if duration_type == "anniversaries":
                 duration_type = "anniversary"
             ant: DurationAnnotation = DurationAnnotation(
-                coords=match.span("text"),
+                coords=(start, end),
                 amount=amount,
                 duration_type=duration_type,
                 duration_days=duration_days,
-                text=match.group("text").lower(),
+                text=text[start:end].lower(),
                 value_dict={duration_type: float(amount)},
             )
             all_annotations.append(ant)

@@ -33,6 +33,13 @@ Added
   held-out SOTA evidence; representative legal, layout and multilingual
   evaluation remains a promotion gate.
 
+* Dates given by their distance from another date
+  (``lexnlp.extract.en.relative_dates``): "the third anniversary of the Effective
+  Date", "within 10 business days after receipt of the invoice".  The date is
+  computed if the text says when the anchor is.
+* Times of day with their time zones (``lexnlp.extract.en.times``), and
+  ``DateAnnotation.time_zone`` for the zone of a dated time.
+
 Security
 ~~~~~~~~
 
@@ -59,17 +66,20 @@ Changed
 * English dates are read by a grammar (``lexnlp.extract.en.date_grammar``) instead
   of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
   day or year which the text does not state, scores are fixed for each kind of
-  mention, a bare "12/21" is no longer a date, and times carry no time zone.
+  mention, a bare "12/21" is no longer a date, and times carry no ``tzinfo``.
 * English business, working, banking and trading days have the duration type
   ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
   ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
   not counted, so this is an estimate: ``DurationAnnotation.has_business_days`` marks
   it, also in sums such as "2 weeks and 3 business days", and ``value_dict`` keeps
-  the stated number.
+  the stated number.  German and Portuguese do the same for "Arbeitstage" and
+  "dias úteis"; a German "Werktag" counts as 7/6, as Saturday is one.
 
 Fixed
 ~~~~~
 
+* "The first four weeks" are four weeks, not five, and
+  "April 1, 2020 Six months" is not 2026 months.
 * Spanish and Portuguese periods and clock times ("5 dias", "13d-3", "10:30") are no
   longer reported as dates counted from the current day.
 * German, Spanish and Portuguese dates start at the day, not at the preposition in front

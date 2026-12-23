@@ -23,6 +23,8 @@ from dataclasses import dataclass
 import regex as re
 from num2words import num2words
 
+from lexnlp.extract.en.times import find_time_zone
+
 MONTH_NUMBERS = {
     name: number
     for number, names in enumerate(
@@ -56,6 +58,8 @@ class DateMention:
     coords: tuple[int, int]
     # "day", "month", "year": the parts which the text does not state
     implied_parts: tuple[str, ...] = ()
+    # IANA name of the zone of a time of day, such as "America/New_York"
+    time_zone: str | None = None
 
 
 _MONTH_NAME = rf"(?P<month>{'|'.join(MONTH_NUMBERS)})"
@@ -148,7 +152,7 @@ _CLOCK_TIME = (
 COMPACT_DATE_RE = re.compile(r"\d{1,2}[A-Z]{3,4}\d{2,4}", re.IGNORECASE)
 COMPACT_TIME_RE = re.compile(r"\s+(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>)(?P<half>)(?![\w,.])")
 _TIME_ZONE = r"(?:\s*+(?:,\s*+)?(?:\(?[A-Z]{2,4}\)?|(?:\w+\s+){1,3}time)\b)?"
-TIME_BEFORE_RE = re.compile(rf"(?<![\w:.]){_CLOCK_TIME}{_TIME_ZONE}[\s,]*(?:on\s+)?$", re.IGNORECASE)
+TIME_BEFORE_RE = re.compile(rf"(?<![\w:.])(?P<time>{_CLOCK_TIME}){_TIME_ZONE}[\s,]*(?:on\s+)?$", re.IGNORECASE)
 TIME_AFTER_RE = re.compile(rf"(?:[\s,]*(?:at\s+)?|T){_CLOCK_TIME}Z?(?!\w)", re.IGNORECASE)
 MAX_TIME_LENGTH = 60
 
@@ -204,7 +208,7 @@ def _get_time(match: re.Match) -> datetime.time | None:
 
 def _add_time(text: str, mention: DateMention) -> DateMention:
     """
-    Time zones are not resolved: the time is the one which the text states.
+    The time is the one which the text states, and its zone is named beside it.
     """
     start, end = mention.coords
     offset = max(0, start - MAX_TIME_LENGTH)
@@ -213,16 +217,17 @@ def _add_time(text: str, mention: DateMention) -> DateMention:
         after = COMPACT_TIME_RE.match(text, end)
     before = None if after else TIME_BEFORE_RE.search(text[offset:start])
     if after:
-        time, coords = _get_time(after), (start, after.end())
+        time, coords, time_end = _get_time(after), (start, after.end()), after.end()
     elif before:
-        time, coords = _get_time(before), (offset + before.start(), end)
+        time, coords, time_end = _get_time(before), (offset + before.start(), end), offset + before.end("time")
     else:
         return mention
     if not time:
         return mention
     # Midnight is no different from a date without a time
     date = datetime.datetime.combine(mention.date, time) if time != datetime.time() else mention.date
-    return DateMention(date, coords, mention.implied_parts)
+    zone = find_time_zone(text, time_end)
+    return DateMention(date, coords, mention.implied_parts, zone[0] if zone else None)
 
 
 class _Mentions:

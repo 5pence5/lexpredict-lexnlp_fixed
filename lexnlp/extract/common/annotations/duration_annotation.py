@@ -63,7 +63,7 @@ class DurationAnnotation(TextAnnotation):
 
         ``duration_days`` is then an estimate which ignores public holidays. ``value_dict`` holds the stated number.
         """
-        return "business day" in (self.value_dict or {})
+        return "business day" in (self.duration_type, self.duration_type_en, *(self.value_dict or {}))
 
     def get_cite_value_parts(self) -> list[str]:
         parts = [str(self.amount or ""), self.duration_type or ""]

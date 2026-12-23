@@ -102,3 +102,9 @@ def test_callers_can_tell_business_days(text, stated):
     assert annotation.has_business_days == bool(stated)
     if stated:
         assert annotation.value_dict == stated
+
+
+def test_number_in_front_of_the_number_is_not_added():
+    assert list(get_durations("from April 1, 2020 Six months")) == [("month", 6, 180)]
+    assert list(get_durations("the first four weeks", return_sources=True)) == [("week", 4, 28, "four weeks")]
+    assert list(get_durations("the twenty first day")) == [("day", 21, 21)]
