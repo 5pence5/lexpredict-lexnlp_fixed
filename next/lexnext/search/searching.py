@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -19,11 +20,25 @@ from .words import WordIndex, legal_words, terms
 type Reason = Literal["words", "model", "definition", "reference", "nearby"]
 
 _LEGAL: Final = 0.3
-_SAME_CLAUSE: Final = 0.15
-_NEXT_TO: Final = 0.15
-_LEANS_ON: Final = 0.05
 _WIDE_CLAUSE: Final = 40
 """A top clause with more pieces than this says little about each of them."""
+
+
+@dataclass(frozen=True, slots=True)
+class _Weights:
+    """How much of a good clause's score goes to its neighbours."""
+
+    clause: float
+    beside: float
+    definition: float
+    reference: float
+
+
+_BY_WORDS: Final = _Weights(0.15, 0.15, 0.05, 0.05)
+_BY_MODEL: Final = _Weights(0.5, 0.5, 0.5, 0.5)
+_WORDS_BESIDE_MODEL: Final = 0.5
+_SPREAD: Final = 1.5
+"""A model's scores are divided by this, so that the best few all count as good."""
 
 
 class Ranker(Protocol):
@@ -158,20 +173,31 @@ class ClauseSearch:
         own = known.words.scores(terms(question))
         legal = known.words.scores(legal_words(question))
         base = _scaled([a + _LEGAL * b for a, b in zip(own, legal, strict=True)])
-        scores, reasons = _spread(known, base)
+        scores, reasons = _spread(known, base, _BY_WORDS)
         if self._ranker is None or not base:
             return scores, reasons
-        ranked = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[: self._most]
-        read = self._ranker.scores(question, [known.passages[i] for i in ranked])
-        if len(read) != len(ranked):
+        chosen = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[: self._most]
+        read = self._ranker.scores(question, [known.passages[i] for i in chosen])
+        if len(read) != len(chosen):
             raise ValueError("the ranker must return one score for each passage")
-        low, high = min(read), max(read)
-        width = (high - low) or 1.0
-        final = [0.0] * len(scores)
-        for index, value in zip(ranked, read, strict=True):
-            final[index] = max(1e-9, (value - low) / width)
-            reasons[index] = ("model", "")
+        best = max(read)
+        steps = [-_FAR] * len(base)
+        for index, value in zip(chosen, read, strict=True):
+            steps[index] = max(-_FAR, (float(value) - float(best)) / _SPREAD)
+        good = [_squash(step + 2) for step in steps]
+        lifted, reasons = _spread(known, good, _BY_MODEL, "model")
+        final = [
+            _squash(step + _WORDS_BESIDE_MODEL * word + total - own)
+            for step, word, total, own in zip(steps, base, lifted, good, strict=True)
+        ]
         return final, reasons
+
+
+_FAR: Final = 30.0
+
+
+def _squash(value: float) -> float:
+    return 1 / (1 + math.exp(-value))
 
 
 def _index(text: str, analysis: Analysis) -> _Indexed:
@@ -189,11 +215,13 @@ def _scaled(values: Sequence[float]) -> list[float]:
     return [value / top for value in values]
 
 
-def _spread(known: _Indexed, base: Sequence[float]) -> tuple[list[float], list[tuple[Reason, str]]]:
+def _spread(
+    known: _Indexed, base: Sequence[float], weights: _Weights, own: Reason = "words"
+) -> tuple[list[float], list[tuple[Reason, str]]]:
     """Let good clauses lift what stands beside them and what they lean on."""
     count = len(base)
     scores = list(base)
-    best: list[tuple[float, Reason, str]] = [(value, "words", "") for value in base]
+    best: list[tuple[float, Reason, str]] = [(value, own, "") for value in base]
 
     def lift(index: int, by: float, reason: Reason, detail: str = "") -> None:
         scores[index] += by
@@ -208,10 +236,10 @@ def _spread(known: _Indexed, base: Sequence[float]) -> tuple[list[float], list[t
         if len(members) < _WIDE_CLAUSE:
             top = max(base[i] for i in members)
             for index in members:
-                lift(index, _SAME_CLAUSE * top, "nearby")
+                lift(index, weights.clause * top, "nearby")
     for index in range(count):
         beside = max(base[index - 1] if index else 0.0, base[index + 1] if index + 1 < count else 0)
-        lift(index, _NEXT_TO * beside, "nearby")
+        lift(index, weights.beside * beside, "nearby")
 
     brought: dict[tuple[int, Reason], tuple[float, str]] = {}
     for source, target, term in known.links.definitions:
@@ -220,7 +248,8 @@ def _spread(known: _Indexed, base: Sequence[float]) -> tuple[list[float], list[t
         _keep_best(brought, (target, "reference"), base[source], label)
         _keep_best(brought, (source, "reference"), base[target], label)
     for (index, reason), (value, detail) in brought.items():
-        lift(index, _LEANS_ON * value, reason, detail)
+        weight = weights.definition if reason == "definition" else weights.reference
+        lift(index, weight * value, reason, detail)
     return scores, [(reason, detail) for _, reason, detail in best]
 
 

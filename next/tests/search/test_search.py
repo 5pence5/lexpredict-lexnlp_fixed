@@ -113,7 +113,7 @@ class Last:
 
     def scores(self, question, passages):
         self.read += len(passages)
-        return [float("secret" in p) for p in passages]
+        return [9.0 * ("secret" in p) for p in passages]
 
 
 def test_a_ranker_decides():
