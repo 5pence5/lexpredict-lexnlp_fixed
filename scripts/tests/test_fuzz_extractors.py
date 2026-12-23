@@ -25,6 +25,7 @@ def test_every_kind_of_target_is_discovered() -> None:
     names = {target.name for target in fuzz.discover_targets()}
     assert {
         "lexnlp.extract.en.amounts.get_amounts",
+        "lexnlp.extract.en.constraints.get_constraints",
         "lexnlp.extract.de.amounts.get_amount_annotation_list",
         "lexnlp.extract.all_locales.dates.get_date_annotations[pt]",
         "lexnlp.nlp.en.segments.sentences.get_sentence_list",

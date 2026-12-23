@@ -38,6 +38,7 @@ import multiprocessing
 import os
 import pkgutil
 import random
+import re
 import signal
 import sys
 import time
@@ -57,7 +58,8 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 import lexnlp
 
-#: Packages that need a trained model, a network connection or files instead of a text.
+#: Starts of words in module names. These need a trained model, a network connection or files
+#: instead of a text.
 SKIPPED_MODULE_PARTS = ("tests", "stanford", "train", "catalog", "batch")
 #: Names under which the library's functions take the text to search.
 TEXT_PARAMETERS = frozenset({"text", "sentence", "s", "phrase", "line", "html", "string", "source"})
@@ -242,7 +244,7 @@ def discover_targets(match: str = "") -> list[Target]:
     """Find every public text-taking function in ``lexnlp`` whose name contains *match*."""
     targets: list[Target] = []
     for info in pkgutil.walk_packages(lexnlp.__path__, "lexnlp."):
-        if any(part in info.name for part in SKIPPED_MODULE_PARTS):
+        if any(word.startswith(SKIPPED_MODULE_PARTS) for word in re.split(r"[._]", info.name)):
             continue
         module = importlib.import_module(info.name)
         for name, value in vars(module).items():
