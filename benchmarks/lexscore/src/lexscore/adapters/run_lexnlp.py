@@ -1,0 +1,66 @@
+"""Ask LexNLP (2.x interface) for its answers.
+
+LexNLP is AGPL. This script only calls its public functions from a separate
+process; it contains none of its code.
+"""
+
+import importlib
+import inspect
+
+from protocol import serve
+
+#: capability -> language -> (module, function)
+WHERE = {
+    "date": {lang: (f"lexnlp.extract.{lang}.dates", "get_date_annotations") for lang in ("en", "de", "es", "pt")},
+    "duration": {lang: (f"lexnlp.extract.{lang}.durations", "get_duration_annotations") for lang in ("en", "de", "pt")},
+    "money": {lang: (f"lexnlp.extract.{lang}.money", "get_money_annotations") for lang in ("en", "de", "pt")},
+    "percent": {lang: (f"lexnlp.extract.{lang}.percents", "get_percent_annotations") for lang in ("en", "de", "pt")},
+    "amount": {lang: (f"lexnlp.extract.{lang}.amounts", "get_amount_annotations") for lang in ("en", "de", "pt")},
+    "ratio": {"en": ("lexnlp.extract.en.ratios", "get_ratio_annotations")},
+    "distance": {"en": ("lexnlp.extract.en.distances", "get_distance_annotations")},
+    "party": {"en": ("lexnlp.extract.en.entities.nltk_maxent", "get_company_annotations")},
+    "citation": {"en": ("lexnlp.extract.en.citations", "get_citation_annotations")},
+    "definition": {"en": ("lexnlp.extract.en.definitions", "get_definition_annotations")},
+    "law": {
+        "en": ("lexnlp.extract.en.regulations", "get_regulation_annotations"),
+        "es": ("lexnlp.extract.es.regulations", "get_regulation_annotations"),
+        "pt": ("lexnlp.extract.pt.regulations", "get_regulation_annotations"),
+    },
+}
+WHERE["company"] = WHERE["party"]
+
+
+def number(value):
+    return None if value is None else format(value, "f")
+
+
+VALUE = {
+    "date": lambda a: str(a.date)[:10],
+    "duration": lambda a: number(a.duration_days),
+    "money": lambda a: f"{a.currency} {number(a.amount)}",
+    "percent": lambda a: number(a.fraction * 100) if a.fraction is not None else None,
+    "amount": lambda a: number(a.value),
+    "ratio": lambda a: f"{number(a.left)}:{number(a.right)}",
+    "distance": lambda a: f"{number(a.amount)} {a.distance_type}",
+}
+
+
+def build(capability, language):
+    if capability == "sentence":
+        # The 2.x line has one splitter, trained on English, for every language.
+        from lexnlp.nlp.en.segments.sentences import get_sentence_span
+
+        return lambda text: ((start, end, None) for start, end, _ in get_sentence_span(text))
+    try:
+        module, name = WHERE[capability][language]
+        extract = getattr(importlib.import_module(module), name)
+    except (KeyError, ModuleNotFoundError, AttributeError) as error:
+        raise NotImplementedError from error
+    value = VALUE.get(capability, lambda annotation: None)
+    # Amounts take much longer on long texts with this left on.
+    options = {"extended_sources": False} if "extended_sources" in inspect.signature(extract).parameters else {}
+    return lambda text: ((*a.coords, value(a)) for a in extract(text, **options))
+
+
+if __name__ == "__main__":
+    serve(build)

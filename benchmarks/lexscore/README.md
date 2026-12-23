@@ -1,0 +1,109 @@
+# lexscore
+
+An accuracy scoreboard for tools that extract facts from legal text. It runs LexNLP and other tools on
+public, human-labelled legal documents and reports how much each finds, how often it is wrong, and how sure
+we can be of the difference.
+
+The name is provisional. This folder is MIT-licensed and contains no LexNLP code. It runs LexNLP and every
+other tool as a separate program.
+
+## Use it
+
+It needs Python 3.10 or later and nothing else.
+
+```bash
+cd benchmarks/lexscore
+export PYTHONPATH=src
+
+# Score this checkout. --python is an environment with LexNLP's dependencies and NLTK data.
+python -m lexscore.cli run lexnlp --python ../../.venv/bin/python --source ../.. --label mine
+
+# Print the scoreboard.
+python -m lexscore.cli report
+
+# Did my change help? Score another checkout, then compare the two.
+python -m lexscore.cli run lexnlp --python ../../.venv/bin/python --source /path/to/before --label before
+python -m lexscore.cli compare before mine
+
+# What did it get wrong?
+python -m lexscore.cli misses contract-dates mine
+```
+
+Add `--tasks date` or `--tasks contract-parties` to run part of it. `python -m lexscore.cli tasks` lists the
+tasks. The first run downloads about 150 MB to `~/.cache/lexscore` (change it with `LEXSCORE_DATA`), and
+every file is checked against a recorded SHA-256.
+
+`compare` exits with an error when a score clearly drops, so it can guard a merge.
+
+## The two halves
+
+Every dataset is split into `dev` and `test`. Related documents, such as contracts from one company, stay on
+the same side.
+
+- **Tune on `dev`.** Read its mistakes as much as you like.
+- **Confirm on `test`** with `--split test`. The tool prints totals and won't list its mistakes. Run it when
+  a change is finished, not while you work on it.
+
+Several LexNLP work threads read all of CUAD before this split existed. Its `test` half is therefore not
+truly unseen, and results on it should say so.
+
+## What it measures
+
+| Task | Labels | Counts false alarms? |
+| --- | --- | --- |
+| `sentences-en`, `-de`, `-es`, `-pt` | MultiLegalSBD, CC BY 4.0 | Yes |
+| `contract-dates` | CUAD agreement dates, CC BY 4.0 | No |
+| `contract-durations` | CUAD notice periods and renewal terms | No |
+| `contract-parties` | CUAD company parties, first 5,000 characters | No |
+| `court-dates-en`, `-de`, `-es`, `-pt` | MAPA, EU court text, CC BY 4.0 | Yes |
+| `brazil-dates`, `brazil-laws` | LeNER-Br, MIT | Yes |
+
+CUAD labels *the* agreement date, not every date. A tool that finds other dates is not wrong, so those tasks
+measure finds only.
+
+Each report shows:
+
+- **Exact**: both edges are right, forgiving outer spaces, quotes, brackets and punctuation.
+- **Overlap**: the answer was touched. Each prediction can claim one answer only.
+- **Right value**: a prediction touching the answer has the right date or length.
+- **95% range**: from resampling groups of related documents. If a comparison's range includes zero, the
+  scoreboard says "no clear change".
+
+A document that crashes the tool or runs out of time counts as nothing found, and is listed under "Failed".
+
+## Add your own labels
+
+Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
+
+```json
+{"id": "a1", "language": "en", "split": "dev", "labelled_by": "human", "types": ["money", "date"],
+ "text": "Pay $5.00 now.", "spans": [{"start": 4, "end": 9, "type": "money", "value": "USD 5.00"}]}
+```
+
+- `types` lists what was labelled exhaustively. A type with no spans means "none here", so false alarms count.
+- `start` and `end` count Unicode characters, and `end` is exclusive.
+- Optional: `group` (related documents), `sha256` of the text, and `ignore: true` on a span that is neither
+  right nor wrong.
+- `labelled_by` is `human`, `ai` or `ai+human`. Scores on `ai` labels are shown as agreement, never accuracy.
+
+| Type | Value |
+| --- | --- |
+| `date` | `2026-12-23` |
+| `duration` | `30 day`, `6 month`, `2 year`, `5 business_day` |
+| `money` | `USD 1500.50` |
+| `percent` | `2.5` |
+| `ratio` | `3:1` |
+| `distance` | `10 mile` |
+| `party`, `company`, `court`, `law`, `citation`, `definition` | optional |
+
+## Add a tool
+
+Copy a file in `src/lexscore/adapters`, such as `run_nltk.py`, and pass its path to `run`. An adapter returns
+start, end and value for each find.
+
+## Rules for claims
+
+1. Quote `test` results with their range, the tool versions and the commit.
+2. Claim a win only when `compare` says "better".
+3. Say when the labels came from AI, or when the documents had been seen before.
+4. Publish the tasks a tool loses as well as the ones it wins.

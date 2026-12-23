@@ -190,6 +190,86 @@ jobs:
             artifacts/segmentation/benchmark-tokens.json
           if-no-files-found: error
 
+  scoreboard-tests:
+    name: Accuracy Scoreboard Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Test the scoreboard on its oldest and newest Python
+        working-directory: benchmarks/lexscore
+        run: |
+          uv run --no-project --python 3.10 --with pytest python -m pytest -q
+          uv run --no-project --python "${PYTHON_VERSION}" --with pytest python -m pytest -q
+
+  accuracy:
+    # Advisory: some changes trade one score for another on purpose. Read the
+    # table in the job summary before merging.
+    name: Accuracy Compared With Target Branch (advisory)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - name: Check out this change
+        uses: actions/checkout@v4
+
+      - name: Check out the target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Cache NLTK data
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/nltk_data
+          key: nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Cache public datasets
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lexscore
+          key: lexscore-${{ hashFiles('benchmarks/lexscore/src/lexscore/datasets.py') }}
+          restore-keys: |
+            lexscore-
+
+      - name: Install LexNLP's dependencies
+        run: |
+          uv venv .venv --python "${PYTHON_VERSION}"
+          uv sync --frozen --no-install-project --python .venv/bin/python --group dev
+          .venv/bin/python scripts/bootstrap_assets.py --nltk
+
+      - name: Score both versions on the tuning half
+        env:
+          PYTHONPATH: benchmarks/lexscore/src
+        run: |
+          for version in before after; do
+            source="."
+            if [ "$version" = before ]; then source="before"; fi
+            .venv/bin/python -m lexscore.cli run lexnlp --label "$version" --source "$source" --workers 4
+          done
+
+      - name: Compare
+        env:
+          PYTHONPATH: benchmarks/lexscore/src
+        run: |
+          status=0
+          .venv/bin/python -m lexscore.cli compare before after > comparison.txt || status=$?
+          { echo '```'; cat comparison.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
   documentation:
     name: Documentation (Warnings Fatal)
     runs-on: ubuntu-latest
