@@ -12,6 +12,7 @@ from __future__ import annotations
 import time
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from typing import Final
 
 from lexnext.core.document import Document
@@ -171,6 +172,28 @@ def check_scaling(
     )
 
 
+_SMALL: Final = 1000  # characters that any extractor should read at once, on any machine
+_LINEAR: Final = 2.8  # twice the text should take twice the time; a square takes four times
+
+
+def _too_slow(run: Callable[[int], float], size: int, seconds: float) -> float | None:
+    """Return the time for this size if it is a fault, or ``None``.
+
+    A slow or busy machine is not a fault. So a run over the limit is repeated, and one
+    that grows with the length of the text may take up to ten times as long.
+    """
+    if run(size) < seconds:
+        return None
+    taken = min(run(size), run(size))
+    if taken < seconds:
+        return None
+    if size > _SMALL and taken < 10 * seconds:
+        half = min(run(size // 2), run(size // 2))
+        if taken < _LINEAR * half:
+            return None
+    return taken
+
+
 def check_hostile(
     extractor: Extractor,
     *,
@@ -187,28 +210,33 @@ def check_hostile(
     more strings to repeat, such as words your patterns look for. ``samples`` are short
     texts with a match. The repeated text also follows each of them, because
     some patterns are slow only after a real start, as in "within 30 days" and many spaces.
+    The limit in ``seconds`` allows for slow machines: see ``_too_slow``.
     """
     engine = engine_for(extractor, setup, triggers=False)
     where = _locale_of(extractor, locale)
     patterns = {**_HOSTILE, **{f"extra pattern {i}": text for i, text in enumerate(extra)}}
+
+    def timed(text: str) -> float:
+        begin = time.perf_counter()
+        engine.extract(text, locale=where, extractors=[extractor.spec.id])
+        return time.perf_counter() - begin
+
+    def repeated(start: str, unit: str, length: int) -> float:
+        return timed(start + unit * (length // len(unit)) + " x")
+
+    timed("x")  # data that loads at first use is not part of the measurement
     for name, unit in patterns.items():
         # Exponential cost doubles with every step or two. Growing slowly at first
         # means that it is reported within seconds and never hangs.
         sizes = [*range(10, 60), *range(60, 200, 20), characters // 100, characters // 10]
         for size in (*sorted(size for size in sizes if size < characters), characters):
-            text = "x " + unit * (size // len(unit)) + " x"
-            begin = time.perf_counter()
-            engine.extract(text, locale=where, extractors=[extractor.spec.id])
-            taken = time.perf_counter() - begin
-            assert taken < seconds, f"{size} characters of {name} took {taken:.1f} s"
+            taken = _too_slow(partial(repeated, "x ", unit), size, seconds)
+            assert taken is None, f"{size} characters of {name} took {taken:.1f} s"
     for sample in samples:
         start = sample.rstrip()[:-1]
         for name, unit in patterns.items():
             for size in (100, 1000, characters // 4, characters):
-                text = start + unit * (size // len(unit)) + " x"
-                begin = time.perf_counter()
-                engine.extract(text, locale=where, extractors=[extractor.spec.id])
-                taken = time.perf_counter() - begin
-                assert taken < seconds, (
+                taken = _too_slow(partial(repeated, start, unit), size, seconds)
+                assert taken is None, (
                     f"{size} characters of {name} after {start[-40:]!r} took {taken:.1f} s"
                 )

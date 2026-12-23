@@ -235,6 +235,8 @@ def test_span_never_ends_in_a_space() -> None:
     "words", ["See Regulation S-K", "Section 1", "the Exchange Act", "Rule 56", "Doe v. Roe", "Id."]
 )
 def test_long_white_space_costs_little(words: str, space: str) -> None:
+    # The first use loads data and compiles patterns, which is not measured here.
+    find_references("")
     start = time.perf_counter()
     find_references(f"{words}{space * 100_000}and")
     assert time.perf_counter() - start < 1
