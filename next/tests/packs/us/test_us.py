@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from lexnext import ReferenceValue, extract
@@ -224,3 +226,27 @@ def test_british_acts_are_left_alone() -> None:
 def test_span_never_ends_in_a_space() -> None:
     text = "under FederalRuleof Evidence "
     assert all(not text[start:end].endswith(" ") for start, end, *_ in find_references(text))
+
+
+@pytest.mark.parametrize("space", [" ", "\t", "\n", "\xa0"])
+@pytest.mark.parametrize(
+    "words", ["See Regulation S-K", "Section 1", "the Exchange Act", "Rule 56", "Doe v. Roe", "Id."]
+)
+def test_long_white_space_costs_little(words: str, space: str) -> None:
+    start = time.perf_counter()
+    find_references(f"{words}{space * 100_000}and")
+    assert time.perf_counter() - start < 1
+
+
+def test_places_after_long_white_space() -> None:
+    text = (
+        " " * 500
+        + "42 U.S.C. § 1983"
+        + " " * 300
+        + "\n"
+        + "Rule 10b-5 and"
+        + "\t" * 90
+        + "347 U.S. 483"
+    )
+    quotes = [text[start:end] for start, end, *_ in find_references(text)]
+    assert quotes == ["42 U.S.C. § 1983", "Rule 10b-5", "347 U.S. 483"]

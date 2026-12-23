@@ -11,6 +11,9 @@ from ._courts import find_courts
 from ._laws import Laws
 from ._ref import Ref, read_sections, section_pinpoint
 
+#: No reference holds more white space than this in one place.
+_GAP = 64
+_LONG_GAP = re.compile(rf"\s{{{_GAP + 1},}}")
 _ID = re.compile(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
 _SUPRA = re.compile(r"\b[Ss]upra\b")
 _ID_PIN = re.compile(
@@ -26,6 +29,31 @@ _RECORD = re.compile(
 
 def find(text: str) -> list[Ref]:
     """Every US legal reference in ``text``, in order, without overlaps."""
+    gaps = [(m.start() + _GAP, m.end()) for m in _LONG_GAP.finditer(text)]
+    if not gaps:
+        return _find(text)
+    # Patterns that allow white space would try every length of a long run, so runs are shortened.
+    pieces, places, removed, last = [], [], [], 0
+    gone = 0
+    for start, end in gaps:
+        pieces.append(text[last:start])
+        places.append(start - gone)
+        gone += end - start
+        removed.append(gone)
+        last = end
+    refs = _find("".join(pieces) + text[last:])
+
+    def original(pos: int) -> int:
+        i = bisect_left(places, pos)
+        return pos + (removed[i - 1] if i else 0)
+
+    for ref in refs:
+        ref.start = original(ref.start + 1) - 1
+        ref.end, ref.reach = original(ref.end), original(ref.reach)
+    return refs
+
+
+def _find(text: str) -> list[Ref]:
     cases = Cases(text)
     strong = sum(1 for r in cases.refs if r.kind == "case")
     opinion = (
