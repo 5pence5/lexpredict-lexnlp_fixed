@@ -20,30 +20,28 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
-from lexnlp.extract.pt.amounts import round_amount
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity, round_amount
 
-# Brazilian numeric pattern: optional thousands "." groups, optional decimal ","
-# fraction (e.g. "1.234,56" / "12,5" / "100"). Plain integers are also matched.
-_PT_NUMBER_PTN = r"(?P<num>\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?)"
-
-# Surface forms: "12,5%", "12.5 %", "doze por cento" (left out — see notes),
+# Surface forms: "12,5%", "12.5 %", "doze por cento",
 # "12,5 por cento". We also accept the abbreviation "p.c." commonly used in
 # Brazilian financial reports.
 PERCENT_PTN_RE = re.compile(
-    rf"(?P<text>{_PT_NUMBER_PTN}\s*(?P<unit>%|por\s+cento|p\.c\.))(?:\W|$)",
+    rf"(?P<text>(?P<num>{QUANTITY_PTN})\s*(?P<unit>%|por\s+cento|p\.c\.))(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
 
 
-def _parse_pt_number(raw: str) -> Decimal:
-    """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
-    return Decimal(raw.replace(".", "").replace(",", "."))
-
-
 def get_percent_annotations(text: str, float_digits: int = 4) -> Iterator[PercentAnnotation]:
     """Yield :class:`PercentAnnotation` for every percent expression in *text*."""
+    previous: tuple[int, Decimal] | None = None
     for match in PERCENT_PTN_RE.finditer(text):
-        amount = _parse_pt_number(match.group("num"))
+        amount = parse_quantity(match.group("num"))
+        if amount is None:
+            continue
+        # "10% (dez por cento)" is one percentage, written twice
+        if previous is not None and previous[1] == amount and text[previous[0] : match.start()].strip() == "(":
+            continue
+        previous = (match.end("text"), amount)
         unit = match.group("unit")
         sign = "%" if unit == "%" else "por cento"
         fraction = amount * Decimal("0.01")

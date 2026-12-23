@@ -23,7 +23,7 @@ class TestGetDurations(AssertionMixin):
             [
                 {
                     "location_start": 77,
-                    "location_end": 92,
+                    "location_end": 91,
                     "source_text": "14. Lebensjahr",
                     "unit_name_local": "jahr",
                     "unit_name": "year",
@@ -33,7 +33,7 @@ class TestGetDurations(AssertionMixin):
                 },
                 {
                     "location_start": 159,
-                    "location_end": 176,
+                    "location_end": 175,
                     "source_text": "25. Lebensjahres",
                     "unit_name_local": "jahres",
                     "unit_name": "year",
@@ -43,7 +43,7 @@ class TestGetDurations(AssertionMixin):
                 },
                 {
                     "location_start": 525,
-                    "location_end": 538,
+                    "location_end": 537,
                     "source_text": "Kalenderjahr",
                     "unit_name_local": "jahr",
                     "unit_name": "year",
@@ -61,9 +61,9 @@ class TestGetDurations(AssertionMixin):
             res,
             [
                 {
-                    "location_start": 4,
+                    "location_start": 5,
                     "location_end": 26,
-                    "source_text": " fünfundzwanzig Jahren",
+                    "source_text": "fünfundzwanzig Jahren",
                     "unit_name_local": "jahren",
                     "unit_name": "year",
                     "unit_prefix": "",
@@ -74,7 +74,7 @@ class TestGetDurations(AssertionMixin):
         )
 
         ants = list(get_duration_annotations(text=text))
-        self.assertEqual((4, 26), ants[0].coords)
+        self.assertEqual((5, 26), ants[0].coords)
         self.assertEqual("fünfundzwanzig Jahren", ants[0].text.strip())
         self.assertEqual("jahren", ants[0].duration_type)
         self.assertEqual("year", ants[0].duration_type_en)
@@ -88,8 +88,8 @@ class TestGetDurations(AssertionMixin):
         self.assertEqual(1, len(ants))
         self.assertEqual(Decimal("31.0017"), ants[0].duration_days)
         self.assertTrue(ants[0].is_complex)
-        self.assertEqual("second", ants[0].duration_type_en)
-        self.assertEqual("sekunden", ants[0].duration_type)
+        self.assertEqual("day", ants[0].duration_type_en)
+        self.assertEqual("tag", ants[0].duration_type)
 
     def test_file_samples(self):
         tester = TypedAnnotationsTester()

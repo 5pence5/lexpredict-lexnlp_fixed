@@ -4,7 +4,7 @@ as the S/3 Software or Licensee's OASyS(R) product.
 total=1
 0)locale=en
 0)trademark=OASyS (R)
-0)coords=(113, 122)
+0)coords=(113, 121)
 0)get_cite()=/en/trademark/OASyS (R)
 
 
@@ -18,15 +18,15 @@ more  NetLOCK(TM)  Clients for use on multiple  computers  ...
 total=3
 ..)locale=en
 0)trademark=NetLOCK (TM)
-0)coords=(30, 42)
+0)coords=(30, 41)
 0)get_cite()=/en/trademark/NetLOCK (TM)
 
 1)trademark=NetLOCK (TM)
-1)coords=(165, 177)
+1)coords=(165, 176)
 1)get_cite()=/en/trademark/NetLOCK (TM)
 
 2)trademark=NetLOCK (TM)
-2)coords=(242, 254)
+2)coords=(242, 253)
 2)get_cite()=/en/trademark/NetLOCK (TM)
 
 
@@ -38,7 +38,7 @@ and owned by Licensor  ...
 -------------------------------------------------------------------------------
 total=1
 0)trademark=StrongBox (TM)
-0)coords=(59, 73)
+0)coords=(59, 72)
 
 
 
@@ -48,7 +48,7 @@ Required Solaris patches for Compaq DL 380:
 -------------------------------------------------------------------------------
 total=1
 0)trademark=Solaris (TM)
-0)coords=(0, 12)
+0)coords=(0, 11)
 
 
 
@@ -58,7 +58,7 @@ consisting of 5 key software components:
 -------------------------------------------------------------------------------
 total=1
 0)trademark=Geoworks AirBoss (TM)
-0)coords=(25, 46)
+0)coords=(25, 45)
 
 
 
@@ -69,9 +69,9 @@ improvements to that technology.
 -------------------------------------------------------------------------------
 total=2
 0)trademark=REALimage (TM)
-0)coords=(6, 20)
+0)coords=(6, 19)
 1)trademark=REALimage (TM)
-1)coords=(42, 56)
+1)coords=(42, 55)
 
 
 
@@ -82,7 +82,7 @@ distribute, perform and sublicense to end users...
 -------------------------------------------------------------------------------
 total=1
 0)trademark=E&S REALimage (TM)
-0)coords=(58, 76)
+0)coords=(58, 75)
 
 
 
