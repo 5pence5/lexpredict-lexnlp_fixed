@@ -101,6 +101,30 @@ def test_a_table_of_contents_is_one_block():
     assert [b.start > block.end for b in result.blocks if b.label] == [True, True]
 
 
+def test_contents_with_each_cell_on_its_own_line():
+    rows = "".join(f"1.{n}\n\nTitle of it\n\n\xa0 {n + 3} \xa0\n\n" for n in range(1, 6))
+    text = f"{rows}1.1 Duty. The Supplier shall deliver.\n\n1.2 Price. The Buyer shall pay."
+    result = outline(Document(text))
+    (block,) = result.blocks_of("contents")
+    assert text[block.start : block.end].rstrip().endswith("8")
+    assert [b.label.full for b in result.blocks_of("clause") if b.label] == ["1.1", "1.2"]
+
+
+def test_page_numbers_between_clauses_are_not_contents():
+    text = "\n\n".join(f"{n}. The Buyer shall pay sum {n} on time.\n\n{n}" for n in range(1, 7))
+    found = [b.label.full for b in outline(Document(text)).blocks_of("clause") if b.label]
+    assert found == ["1", "2", "3", "4", "5", "6"]
+
+
+def test_a_list_inside_a_sentence_does_not_take_the_next_letter():
+    text = (
+        "1. Term.\n\n2. Pay.\n\n(a) Bonus. The Company shall pay the higher of (a) two times "
+        "salary and (b) one million dollars.\n\n(b) Notice. The Company shall give notice."
+    )
+    found = [b.label.full for b in outline(Document(text)).blocks_of("clause") if b.label]
+    assert found == ["1", "2", "2(a)", "2(a)(a)", "2(a)(b)", "2(b)"]
+
+
 def test_a_price_list_is_not_a_table_of_contents():
     text = "1 Apples 1.00\n2 Pears 2.00\n3 Plums 3.00\n4 Figs 4.00\n5 Limes 5.00\n"
     assert not outline(Document(text)).blocks_of("contents")
