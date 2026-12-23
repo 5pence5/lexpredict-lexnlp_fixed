@@ -433,7 +433,7 @@ class _Reader:
     def plain(self, place: Range, found: Found) -> Deadline:
         """Return a limit for a bare date or length, going by the words before it."""
         common: dict[str, Any] = {**self.common(found), "start": place[0], "end": place[1]}
-        common["id"] = f"time-{found.id}"
+        common["id"] = f"time-{found.id}-{place[0]}-{place[1]}"  # two duties may share one date
         value, unit = _length(found.value)
         date = _iso(found.value)
         said = self.text[place[0] : place[1]]

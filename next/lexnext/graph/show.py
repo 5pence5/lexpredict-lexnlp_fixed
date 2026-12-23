@@ -26,15 +26,32 @@ def _cite(quote: Quote) -> str:
     return f'"{_flat(quote.text)}" ({where})'
 
 
+_LONGEST = 240
+_SHOWN = 3
+
+
+def _glimpse(quote: Quote) -> str:
+    """Return the start of a passage that is only pointed at."""
+    text = _flat(quote.text)
+    if len(text) > _LONGEST:
+        text = f"{text[:_LONGEST].rsplit(' ', 1)[0]} ..."
+    where = f"clause {quote.clause}" if quote.clause else f"{quote.span.start}:{quote.span.end}"
+    return f'"{text}" ({where})'
+
+
 def to_markdown(answer: Answer) -> str:
     """Return the answer as text, each statement followed by its words and clause."""
-    if not answer.matches and not answer.unnamed:
-        return answer.reason
     lines: list[str] = []
+    if not answer.matches and not answer.unnamed:
+        lines.append(answer.reason)
+        if answer.look_at:
+            lines.append("These passages use similar words. Check them:")
+            lines += [f"- {_glimpse(q)}" for q in answer.look_at]
+        return "\n".join(lines)
     for match in answer.matches:
         lines += _match(match, answer.query.consequences)
     if answer.unnamed:
-        lines.append("The contract does not say who must do these:")
+        lines.append("It is not clear who must do these. Check the text:")
         for match in answer.unnamed:
             lines += _match(match, answer.query.consequences)
     general: dict[str, tuple[Quote, set[str]]] = {}
@@ -56,7 +73,7 @@ def to_markdown(answer: Answer) -> str:
 
 
 def _match(match: Match, breach: bool) -> Iterable[str]:
-    who = " and ".join(match.who) or "Not stated"
+    who = " and ".join(match.who) or "Not clear who"
     verb = _VERB[match.kind]
     if match.kind == "exemption" and match.amounts:
         verb = "has limited liability"  # it is bound, up to a sum
@@ -72,7 +89,12 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
             yield f"  - {title}: {_cite(quote)}"
     specific = [c for c in match.consequences if c.scope != "agreement"]
     if breach and not specific:
-        yield "  - If not done: no consequence is stated for this duty itself."
+        yield (
+            "  - If not done: no consequence was found for this duty. That does not mean there is"
+            " none." + (" Check:" if match.look_at else "")
+        )
+        for quote in match.look_at[:_SHOWN]:
+            yield f"    - {_glimpse(quote)}"
     for item in specific:
         yield f"  - If not done: {_cite(item.quote)}"
         for quote in item.amounts:

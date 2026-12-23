@@ -410,3 +410,11 @@ Buyer 0.5% of the Price for each week of delay, up to 5% of the Price.
 def test_a_rate_is_never_given_the_wrong_unit(each, kind, per):
     amount = only(money(MoneyTerm(Const(Quantity(Decimal(50), "GBP", each)))).facts().amounts)
     assert (amount.kind, amount.value, amount.per) == (kind, "50", per)
+
+
+def test_two_duties_may_give_the_same_date_in_longer_and_shorter_words():
+    b = Builder("The Buyer shall pay by 1 May 2026 at noon.")
+    b.add("obligation", "The Buyer shall pay by 1 May 2026", timing="by 1 May 2026")
+    b.add("obligation", "shall pay by 1 May 2026 at noon", timing="by 1 May 2026 at noon")
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    assert {d.date for d in b.facts().deadlines} == {"2026-05-01"}
