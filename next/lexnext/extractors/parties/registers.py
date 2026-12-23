@@ -164,7 +164,108 @@ class CompaniesHouse:
         ]
 
 
+class Edgar:
+    """Companies that file with the United States SEC, from a file you download.
+
+    Get https://www.sec.gov/Archives/edgar/cik-lookup-data.txt (one ``NAME:0000123456:`` a
+    line, former names included) and pass its lines. Lookups then need no network, so
+    nothing about the contract leaves the machine.
+
+        with open("cik-lookup-data.txt", encoding="latin-1") as lines:
+            edgar = Edgar(lines)
+    """
+
+    name: Final = "edgar"
+
+    def __init__(self, lines: Iterable[str]) -> None:
+        self._by_core: dict[str, dict[str, list[str]]] = {}
+        for line in lines:
+            name, _, cik = line.strip().rstrip(":").rpartition(":")
+            if name and cik.isdigit():
+                core = _key(strip_form(_STATE_MARK.sub("", name)))
+                self._by_core.setdefault(core, {}).setdefault(cik.lstrip("0"), []).append(name)
+
+    def search(self, party: Party) -> list[RegisterRecord]:
+        """Return the filers with the party's name, whatever their company type."""
+        if not party.name:
+            return []
+        found = self._by_core.get(_key(strip_form(party.name)), {})
+        return [self._record(cik, names) for cik, names in found.items()]
+
+    def _record(self, cik: str, names: list[str]) -> RegisterRecord:
+        state = next((m[1] for n in names if (m := _STATE_MARK.search(n))), None)
+        return RegisterRecord(
+            register=self.name,
+            id=cik,
+            name=_STATE_MARK.sub("", names[-1]),
+            other_names=tuple(_STATE_MARK.sub("", n) for n in names[:-1]),
+            jurisdiction=f"US-{state}" if state in _STATES else None,
+            url=f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}",
+        )
+
+
+# "CITIZENS HOLDING CO /MS/": EDGAR tells companies of one name apart by state.
+_STATE_MARK: Final = re.compile(r"\s*[/\\]\s*([A-Z]{0,4})\s*/?\s*$")
+_STATES: Final = frozenset(
+    [
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+    ]
+)
+
 _FORM_FAMILY: Final = {
+    "co": "company",
+    "company": "company",
     "inc": "inc",
     "incorporated": "inc",
     "corp": "corporation",
@@ -194,6 +295,15 @@ def _family(name: str) -> str | None:
     return _FORM_FAMILY.get(last or "", last)
 
 
+def _agree(name: str, record: RegisterRecord) -> bool:
+    """Tell whether the whole name agrees, company type included."""
+    family = _family(name)
+    return any(
+        _key(n) == _key(name) or (family is not None and _family(n) == family)
+        for n in (record.name, *record.other_names)
+    )
+
+
 def _number(value: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", value.upper()).lstrip("0")
 
@@ -218,8 +328,10 @@ def judge(party: Party, record: RegisterRecord) -> RegisterMatch | None:
         points += 4
         reasons.append("same name")
     elif any(_key(strip_form(n)) == core for n in names):
-        ours, theirs = _family(party.name), _family(record.name)
-        if ours and theirs and ours != theirs:
+        ours = _family(party.name)
+        same_core = [n for n in names if _key(strip_form(n)) == core]
+        types = {_family(n) for n in same_core}
+        if ours and None not in types and ours not in types:
             points += 1
             reasons.append("same name, different company type")
         else:
@@ -272,6 +384,15 @@ def link_party(party: Party, registers: Iterable[Register], *, least: int = 6) -
     if not found:
         return RegisterLink("not_found")
     best = found[0]
+    if (
+        best.record.register == "edgar"
+        and best.reasons == ("same name",)
+        and len([m for m in found if m.record.register == "edgar"]) == 1
+        and len(_key(party.name)) >= 8
+        and _agree(party.name, best.record)
+    ):
+        # The list has every filer, so a full name that only one of them has is telling.
+        best = RegisterMatch(best.record, best.points + 2, (*best.reasons, "only filer so named"))
     rivals = [
         m
         for m in found[1:]

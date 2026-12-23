@@ -9,16 +9,19 @@ from decimal import Decimal
 from typing import Final
 
 from lexnext.ai.fields import Field, FieldValue, check_stated, parse_value
-from lexnext.ai.prompts import PROBLEMS, Item
+from lexnext.ai.prompts import PROBLEMS, Item, Pointed
 from lexnext.ai.quotes import (
     Failure,
     Match,
     QuoteFinder,
+    clause_number,
+    heading_before,
+    merge_spans,
     near,
     omits_a_condition,
     sentence_around,
 )
-from lexnext.ai.reading import Mask
+from lexnext.ai.reading import Mask, Passage
 from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
     readings_date,
@@ -96,7 +99,16 @@ class Checker:
             start += 1
         while original[end - 1].isspace():
             end -= 1
-        quote = Quote(start, end, original[start:end], match.exact, widened, places)
+        quote = Quote(
+            start,
+            end,
+            original[start:end],
+            match.exact,
+            widened,
+            places,
+            match.over_page_break,
+            clause_number(original, Span(start, end)),
+        )
         return Proof(quote, shown, sentence)
 
     def _look_up(
@@ -126,6 +138,27 @@ class Checker:
         proofs = tuple(self._prove(matches[0], len(matches)) for matches in places)
         said = " ".join(str(item.content).split())
         evidence = "\n\n".join(self.view.text[p.shown.start : p.shown.end] for p in proofs)
+        if not figures_agree(said, evidence, question):
+            return [Problem("figure_not_in_quote")]
+        statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
+        return Verified(statement, proofs, said)
+
+    def pointed(
+        self, item: Pointed, pieces: Sequence[Span], question: str
+    ) -> Verified[Statement] | list[Problem]:
+        """Check a statement that rests on numbered pieces. The quotes are cut from the text."""
+        if not item.pieces:
+            return [Problem("no_quote")]
+        if not all(1 <= number <= len(pieces) for number in item.pieces):
+            return [Problem("no_such_piece")]
+        spans = sorted({pieces[number - 1] for number in item.pieces}, key=lambda s: s.start)
+        proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
+        said = " ".join(item.said.split())
+        text = self.view.text
+        # The number of the clause may be in the answer, and stands above the quote.
+        headings = {heading_before(text, p.shown.start) or "" for p in proofs}
+        parts = [text[p.sentence.start : p.sentence.end] for p in proofs]
+        evidence = "\n\n".join((*sorted(headings), *parts))
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
         statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
@@ -203,6 +236,40 @@ class Checker:
         first = self._prove(chosen, len(places[number]))
         rest = (self._prove(m[0], len(m)) for i, m in enumerate(places) if i != number)
         return (first, *rest)
+
+
+_LONGEST_SHOWN: Final = 1200
+
+
+def _kept_short(proof: Proof) -> Proof:
+    """Leave out most of a list of definitions or items that runs on as one sentence."""
+    if len(proof.sentence) <= _LONGEST_SHOWN:
+        return proof
+    return replace(proof, sentence=proof.shown)
+
+
+_CLAUSE_ROOM: Final = 900
+
+
+def clauses_around(
+    text: str, passages: Iterable[Passage], quotes: Sequence[Span]
+) -> tuple[Span, ...]:
+    """Return the passages that hold the quotes, cut to a readable length around them.
+
+    What stands next to a quote often changes it: "for the first year, however, ...".
+    """
+    clauses = merge_spans(p.span for p in passages if any(p.span.overlaps(q) for q in quotes))
+    found = []
+    for clause in clauses:
+        inside = [q for q in quotes if q.overlaps(clause)]
+        start = max(clause.start, min(q.start for q in inside) - _CLAUSE_ROOM)
+        end = min(clause.end, max(q.end for q in inside) + _CLAUSE_ROOM)
+        while clause.start < start < inside[0].start and not text[start - 1].isspace():
+            start += 1
+        while inside[-1].end < end < clause.end and not text[end].isspace():
+            end -= 1
+        found.append(Span(start, end))
+    return tuple(found)
 
 
 def _in_words(value: FieldValue) -> str:
@@ -430,3 +497,15 @@ def says_absent(statement: str) -> bool:
     No quote can prove that, so it is not an answer. It counts as finding nothing.
     """
     return _ABSENT.search(statement) is not None
+
+
+_EMPTY_FIELD: Final = re.compile(
+    r"\[[^\[\]]{0,120}\]|\d{0,3}_{2,}|\.{4,}|\u2026{1,40}|[\u25cf\u2022]|\b[xX]{2,}\b"
+)
+_LETTERS_OR_DIGITS: Final = re.compile(r"[^\W_]{2,}|\d")
+
+
+def is_empty_field(statement: str) -> bool:
+    """Return whether a statement only repeats a space left open, such as "\u00a3[insert]"."""
+    rest, spaces = _EMPTY_FIELD.subn(" ", statement)
+    return spaces > 0 and _LETTERS_OR_DIGITS.search(rest) is None

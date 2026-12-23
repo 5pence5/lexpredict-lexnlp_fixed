@@ -61,5 +61,6 @@ Duties, rights, bans and exemptions in 91 training contracts that the model had 
 - **It does tell which finds to doubt.** Of the finds kept, 83% are not marked doubtful, and 85% of those agree. Of the doubtful ones, 48% do. With the rules alone it is 75% of finds, 86% and 55%.
 - On the 50 newest of these contracts, from more varied publishers, everything is lower: .695 combined, 78% for finds not marked doubtful.
 - **Compared with the settling step in `lexnext.calibration`,** which also joins overlapping finds: level on F1 (.767, with its cut-off chosen in its favour), but at 85% agreement this keeps 67% of the labelled facts and that one 59%.
+- **The doubt mark is weaker when someone else judges.** AI readers who saw each find beside its clause judged 912 finds of the rules in 90 of these contracts, weighted here to stand for all of them. They support 81% of the finds not marked doubtful, 70% of the doubtful ones and 49% of those left out. "Supported by the clause" is easier to meet than the labels, and the readers support about 60% of the finds that the labels call wrong. So part of what this learns is the habits of one set of labels, and leaving a find out can lose a right one.
 
 Not measured yet: contracts kept apart from all tuning, other kinds of fact, and more than two sources.

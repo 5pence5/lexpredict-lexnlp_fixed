@@ -41,6 +41,13 @@ Added
   The ``make_*_definitions_parser`` functions still give the old results.
 * ``scripts/score_clauses.py`` and labelled contract passages in
   ``benchmarks/labels`` measure all of this.
+* ``get_persons``, ``get_addresses`` and ``get_geopolitical`` use rules and
+  shipped name and place lists instead of the NLTK chunker and the address
+  classifier.  ``get_person_annotations`` and ``get_place_annotations`` are new,
+  and address annotations carry street, city, region, postcode and country.
+  Two people are no longer joined into one, a town is joined only with its own
+  state or country, and ``window`` no longer has an effect.  The earlier address
+  classifier is ``get_address_spans_by_classifier``.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
@@ -82,6 +89,11 @@ Added
   tenancies, grants, frameworks and data sharing agreements.
 * ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
   openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
+* ``lexnlp.nlp.en.segments.outline``: ``get_outline`` finds the clauses of a contract,
+  their headings and how they nest, and the title, table of contents, signature blocks and
+  attached schedules.  It reads the numbering as a sequence, so it also works where many
+  clauses share one line.  ``segment_document(..., structure_profile="contract")`` builds
+  the lossless hierarchy from it.
 
 Changed
 ~~~~~~~
@@ -97,6 +109,13 @@ Changed
   ``is_contract`` first.
 * The contract-type predictor no longer trains a model on first use when the
   released one cannot be loaded.
+* ``get_titles`` gives the name of the document first, as ``get_outline`` finds it, and
+  gives each title once.
+* ``get_paragraph_spans`` and ``get_pages`` read the layout instead of asking a classifier.
+  Paragraphs are also found where a text has no blank lines, and pages by page numbers,
+  ruled lines and form feeds.  ``get_page_spans`` gives the positions.  The earlier versions
+  remain as ``get_model_paragraph_spans`` and ``get_model_pages``, and are used if
+  ``window_pre``, ``window_post`` or ``score_threshold`` is given.
 * ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
   dependencies of its own) for full stops and LexNLP rules for layout.  Clause
   numbers such as ``8.`` stay with their heading, a sentence continues over a

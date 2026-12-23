@@ -5,7 +5,13 @@ from __future__ import annotations
 import pytest
 
 from lexnext.extractors.parties import extract_parties
-from lexnext.extractors.parties.registers import CompaniesHouse, Gleif, fetch_json, link_party
+from lexnext.extractors.parties.registers import (
+    CompaniesHouse,
+    Edgar,
+    Gleif,
+    fetch_json,
+    link_party,
+)
 
 TEXT = (
     "This Agreement is between Harbor Tooling, Inc., a Delaware corporation located at 410 Mill Road, "
@@ -85,3 +91,26 @@ def test_companies_house_matches_number():
 def test_only_https():
     with pytest.raises(ValueError, match="https"):
         fetch_json("file:///etc/passwd", {})
+
+
+EDGAR = [
+    "HARBOR TOOLING INC /DE/:0000123456:",
+    "HARBOR TOOLING INC /TX/:0000999999:",
+    "QUILL FOODS CORP:0000222222:",
+    "TERN BAKERY LTD:0000333333:",
+    "TERN BISCUITS LTD:0000333333:",
+]
+
+
+def test_edgar_file():
+    text = (
+        'This Agreement is between Harbor Tooling, Inc., a Texas corporation ("Harbor"), Quill '
+        'Foods Corporation ("Quill"), Tern Biscuits Ltd. ("Tern") and Quill Foods LLC ("Unit").'
+    )
+    links = [link_party(p, [Edgar(EDGAR)]) for p in extract_parties(text).parties]
+    assert [link.match.record.id if link.match else None for link in links] == [
+        "999999",
+        "222222",
+        "333333",
+        None,
+    ]

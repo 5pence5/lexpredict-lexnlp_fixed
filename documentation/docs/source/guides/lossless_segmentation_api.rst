@@ -75,6 +75,8 @@ and contextual nesting rules::
     )
 
 Select the statute profile only when the genre supports that assumption.
+The `contract` profile takes the clauses from `get_outline`: depth comes from the
+numbering, not from indentation, and unmarked text before the first clause has no parent.
 Neither profile covers every drafting style, and `level` is detected outline
 context rather than legal interpretation.
 

@@ -11,7 +11,7 @@ from hypothesis import strategies as st
 
 from lexnext.ai import Asker, Field, Mask, MaskLeakError, Request
 from lexnext.core.document import Document
-from tests.ai.fakes import NOTHING, Fake, gives, says
+from tests.ai.fakes import NOTHING, Fake, gives, points, says
 
 ACME = Mask({"Acme Ltd": "Buyer One"})
 
@@ -195,7 +195,7 @@ NAMES = {"Acme Ltd": "Buyer One", "Bolt Co": "Seller"}
 
 
 def test_a_question_and_its_answer() -> None:
-    model = Fake(says(("Buyer One pays Seller $500.", SEEN)))
+    model = Fake(points(("Buyer One pays Seller $500.", "Buyer One")))
     answer = Asker(model, mask=NAMES).ask(TEXT, "What does acme ltd pay to Bolt Co?")
     assert answer.text == "Acme Ltd pays Bolt Co $500."
     quote = answer.quotes[0]
@@ -209,7 +209,7 @@ def test_a_question_and_its_answer() -> None:
 def test_a_name_that_the_model_guesses_is_not_repeated_to_it() -> None:
     guess = says(("Acme Ltd pays $500.", TEXT[11:]), ("Bolt Co is paid.", "Bolt Co made this up."))
     model = Fake(guess)
-    Asker(model, mask=NAMES).ask(TEXT, "Who pays?")
+    Asker(model, mask=NAMES, read="all").ask(TEXT, "Who pays?")
     assert len(model.requests) > 1
     sent = everything_sent(model)
     assert "acme" not in sent

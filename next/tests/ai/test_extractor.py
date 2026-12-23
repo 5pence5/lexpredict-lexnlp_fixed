@@ -62,6 +62,14 @@ def test_values_become_extractions() -> None:
     assert PROMPT_VERSION in fee.provenance.extractor_version
 
 
+def test_doubtful_values_do_not_join_the_results() -> None:
+    def blind(request: Request) -> Said:
+        return "unclear" if "is it English law" in request.task else "yes"
+
+    result = extract(TEXT, locale="en", engine=engine(Fake(read, blind=blind)))
+    assert {e.kind for e in result} == {"answer.fee", "law.governing"}
+
+
 def test_the_rules_for_plug_ins_hold() -> None:
     samples = [TEXT, Document(LAW), "", "Nothing here.", long_document(FEE, LAW)]
     check_extractor(FieldExtractor(FIELDS, model=Fake(read)), samples, "en")

@@ -9,7 +9,7 @@ Nothing here runs unless you build a model and pass it in. A model on another ma
 ```python
 from lexnext.ai import Ollama, ask
 
-model = Ollama("qwen3:4b-instruct")  # runs on this machine
+model = Ollama("gemma4:e4b-it-qat")  # runs on this machine
 answer = ask(text, "Can the supplier end the agreement early?", model=model)
 
 if answer:
@@ -23,13 +23,29 @@ else:
 | Status | Meaning |
 |---|---|
 | `answered` | There is an answer, and every quote behind it is in the document |
+| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree. Read the quotes first |
+| `left_blank` | The contract has a place for it that is still empty, such as "[insert date]". The quotes show where |
 | `not_found` | The model read all of the document and found nothing |
 | `not_found_in_part_read` | Nothing was found, but some of the document was not read |
 | `conflict` | A field has several different values. They are in `alternatives` |
 | `withheld` | The model gave an answer that failed the checks. You never see its text |
 | `failed` | The model could not be used |
 
-For several questions about one document, use `ask_many`. It is faster, because the model reads the text only once if its server keeps what it read last.
+An answer you should check is false in `if answer:`, so it is never used by accident. Its text and quotes are there when you ask for them. For a field, `value` is then `None` and the value is in `found`.
+
+`quote.clause` is the number of the clause a quote stands in, such as "12.3". Code reads it from the layout, not the model. When a question asks which clause deals with something, the number is added to the answer. For the quotes behind 39 such questions it was exact 32 times, one level finer 4 times ("16.3" for "16") and missing 3 times. For 354 other quotes it was exact 266 times, so check it before you cite it.
+
+Use `ask_many` for several questions about one document.
+
+## How a question is answered
+
+1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
+2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
+3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
+4. **Check.** The answer is checked against its sentences, see below.
+5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+
+`search=` takes a better search: any object with `scores(text, spans, query)`. It must run on this machine.
 
 ## Fill in fields
 
@@ -53,14 +69,31 @@ Types are `text`, `number`, `money`, `percent`, `date`, `duration`, `yes_no` and
 
 To get fields as normal extractions, build a `FieldExtractor` and add it to a `Registry`. Their kind is `answer.<field name>`, unless the field names another in `kind`.
 
+## Use what the extractors found
+
+```python
+from lexnext import extract
+
+facts = extract(text, locale="en-US").extractions
+answer = ask(text, "When does the agreement end?", model=model, facts=facts)
+```
+
+Passages with a fact of the right kind are then read earlier, such as those with dates for "when".
+
+Fields are read from the whole contract. When nothing sound is found, the model takes one closer look at the likeliest passages, and is told which facts are in them. It still has to quote the contract. Such a value has the issue `found_on_second_reading`. `look_again=False` turns this off.
+
 ## What is checked
 
-1. **The quote is in the document.** Every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ. The text you get is cut from the document, never taken from the model.
+1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies it, so that the value stands in few words, and the copy is checked: every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
 5. **The figures in an answer are in its quotes.**
-6. **The quote supports the answer.** Code cannot check this, so a second request shows a model only the quotes and the answer. If it does not say yes, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` by a model, or `unchecked`.
+6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
+
+`check=` takes another way to decide this, such as a small model made for it: any object with `check(claims)` that returns a `Verdict` for each. It must run on this machine.
+
+The check is made for every answer and every single value. For a field with `many=True` it is made only with `second_look="always"`.
 
 A model that fails gets one more try.
 
@@ -100,48 +133,32 @@ Anything with `name`, `destination`, `allow_send_to`, `context_tokens` and `gene
 
 From the command line:
 
-    python -m lexnext.ai contract.txt "Which law governs?" --ollama qwen3:4b-instruct
+    python -m lexnext.ai contract.txt "Which law governs?" --ollama gemma4:e4b-it-qat
 
 ## Long documents
 
-By default all of a document is read, in several requests if needed. Answers from different parts are then put side by side and asked about again. `read="relevant"` reads only the passages that share most words with the question. It is much quicker, but then "not found" proves little, and the status says so. `max_requests` refuses a document that would take more first requests than you want.
+A question about 200 pages takes as long as one about 20, because only the closest passages are read. Fields are read from the whole document, in several requests if needed.
+
+`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` reads only one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
 
 ## How well it works
 
-One small local model, `qwen3:4b-instruct` in Ollama on four CPU cores, was asked
-132 questions about 22 public contracts from the development half of CUAD. The plan
-was 144 questions over 24 contracts; the model server reached a time limit before the
-last two, which were cut by file order and not by result.
+An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-| | Answered | Withheld | Not found |
-|---|---|---|---|
-| CUAD marks a passage that answers it (78) | 53 | 17 | 8 |
-| CUAD marks nothing (54) | 3 | 7 | 44 |
+The final test was 42 questions about ten whole contracts that were not used to improve the steps, three of each of 14 kinds. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took about 40 seconds a question:
 
-- All 58 quotes returned are in the contract word for word.
-- 51 of the 53 answers quote text that overlaps the passage CUAD marks. That shows
-  the right place was found, not that every answer is right.
-- A question took about 41 seconds.
+| | The contract answers it (32) | It is silent or blank (10) |
+|---|---|---|
+| Right | 21 | 10 |
+| Partly right | 10 | |
+| Wrong, or an answer where there is none | 1 | 0 |
 
-An exact quote does not make an answer right. All 56 answers were read against their
-quotes by an AI reviewer, not a lawyer, and these did not hold up:
+- 28 of the 42 were marked `answered`: 18 of those were right, 9 incomplete and 1 wrong. So an answer that stands is seldom wrong but often leaves something out. Read the clause before you rely on it.
+- On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
+- Three of the incomplete answers named no clause number when asked for one. Code adds it now; that came after this test.
+- The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
-- "Yes, a party can end this without giving a reason", over a quote that lists the
-  reasons needed. The second look let it through.
-- A notice period for ending the contract given as the notice period for stopping a
-  renewal.
-- An appointment that is exclusive at first described as not exclusive.
-- Arguable: two exclusions of consequential loss given as a limit on liability.
-
-The 17 withheld answers are the main cost. The commonest causes were a quote that is
-not in the text, often because a page number or a ruled line splits the sentence, and
-a second look that did not agree.
-
-Read these numbers with care. The set is small, favours short contracts and rare
-clauses, and is not a random sample. In a check of 15 questions, 6 of the "marks
-nothing" labels were wrong or arguable. Not measured: larger or hosted models, and
-`fill()` with typed fields on real contracts. `tools/cuad_build.py` and
-`tools/cuad_run.py` repeat the run.
+`fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
 
 ## What it does not do
 

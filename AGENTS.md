@@ -41,6 +41,10 @@ This document is a quick-start guide for coding agents working in this repositor
 
 Optional sub-packages (light up via the matching extras in `pyproject.toml`):
 
+- `lexnlp/extract/en/entities/person_names.py`, `lexnlp/extract/en/places.py` and
+  `lexnlp/extract/en/addresses/postal_addresses.py` — rule-based finders behind
+  `get_persons`, `get_geopolitical` and `get_addresses`; their lists are in
+  `lexnlp/extract/common/gazetteer/` (rebuild with `scripts/build_gazetteer.py`)
 - `lexnlp/extract/ner/` — hybrid NER fallback (NLTK by default; spaCy
   via `[ner]`); `gliner_backend.py` adds GLiNER2.5 via `[gliner]`
 - `lexnlp/ml/catalog/hub.py` — HF Hub mirror via `[hub]`

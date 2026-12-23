@@ -36,12 +36,11 @@ def test_models_are_loaded_once_across_threads() -> None:
     assert all(tree == trees[0] for tree in trees)
 
 
-def test_people_and_places_do_not_reload_the_chunker() -> None:
+def test_people_and_places_do_not_need_the_chunker() -> None:
     text = "John Smith lives in New York. " * 5
-    list(get_persons(text))
-    with patch.object(nltk.chunk, "ne_chunker", side_effect=AssertionError("reloaded")):
-        list(get_persons(text))
-        assert "New York" in list(get_geopolitical(text))
+    with patch.object(nltk.chunk, "ne_chunker", side_effect=AssertionError("loaded")):
+        assert list(get_persons(text)) == ["John Smith"] * 5
+        assert list(get_geopolitical(text)) == ["New York"] * 5
 
 
 def test_phrases_are_the_same_when_a_text_is_chunked_in_parts() -> None:
