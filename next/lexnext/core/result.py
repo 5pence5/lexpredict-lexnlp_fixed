@@ -34,6 +34,16 @@ def canonical_json(data: Any) -> bytes:
     return _encoder.encode(data).encode("utf-8", "surrogatepass")
 
 
+@dataclass(frozen=True, slots=True)
+class RunSettings:
+    """How a result was made, for code that must know what may be missing from it."""
+
+    extractors: tuple[str, ...]
+    """Ids of the extractors that were chosen to run, sorted. ``issues`` names any that failed."""
+    overlaps: str = "longest"
+    min_confidence: float | None = None
+
+
 @dataclass(frozen=True, slots=True, eq=False)
 class ExtractionResult(Sequence[Extraction[object]]):
     """Everything found in one document. Behaves as a sequence of its extractions."""
@@ -45,6 +55,8 @@ class ExtractionResult(Sequence[Extraction[object]]):
     locale: str | None = None
     """The locale that was asked for, or worked out from the text."""
     codec: ValueCodec = _DEFAULT_CODEC
+    settings: RunSettings | None = None
+    """How it was made. ``None`` when nothing ran, or when read from JSON that does not say."""
     _index: dict[str, Any] = field(default_factory=dict, init=False, repr=False)
 
     def __eq__(self, other: object) -> bool:
@@ -154,6 +166,13 @@ class ExtractionResult(Sequence[Extraction[object]]):
             "schema": SCHEMA,
             "offset_unit": "codepoint",
             "locale": self.locale,
+            "settings": None
+            if self.settings is None
+            else {
+                "extractors": list(self.settings.extractors),
+                "overlaps": self.settings.overlaps,
+                "min_confidence": self.settings.min_confidence,
+            },
             "document": {
                 "source_id": self.document.source_id,
                 "sha256": self.document.sha256,
@@ -226,7 +245,12 @@ class ExtractionResult(Sequence[Extraction[object]]):
             for item in data["relations"]
         )
         issues = tuple(_known(Issue, item) for item in data["issues"])
-        return cls(document, tuple(extractions), relations, issues, data.get("locale"), used)
+        settings = None
+        if saved := data.get("settings"):
+            settings = _known(RunSettings, {**saved, "extractors": tuple(saved["extractors"])})
+        return cls(
+            document, tuple(extractions), relations, issues, data.get("locale"), used, settings
+        )
 
 
 def _known[T](cls: type[T], data: Mapping[str, Any]) -> T:

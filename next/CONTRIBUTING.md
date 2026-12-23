@@ -84,6 +84,8 @@ Fill `blocks` with the kinds in [KINDS.md](KINDS.md#blocks) (and a `Label` for c
 
 `tests/together` runs every extractor over fixed contracts and compares the results with files in `tests/together/expected`, one for each extractor. If it fails, another extractor's results may have changed because of yours. Read the differences, and if they are right, run `uv run python -m tests.together` and commit the files.
 
+Raise an extractor's `version` whenever its results change. Confidence tables are looked up by version, so an old table would otherwise put wrong probabilities on the new results. The command above refuses changed results under an old version.
+
 Every extractor needs these four in its tests:
 
 ```python

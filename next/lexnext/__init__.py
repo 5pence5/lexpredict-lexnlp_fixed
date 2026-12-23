@@ -42,7 +42,7 @@ from lexnext.core.plugins import (
     RelationCandidate,
 )
 from lexnext.core.registry import Registry
-from lexnext.core.result import ExtractionResult
+from lexnext.core.result import ExtractionResult, RunSettings
 from lexnext.core.values import (
     DateValue,
     DurationValue,
@@ -118,6 +118,7 @@ __all__ = [
     "Registry",
     "Relation",
     "RelationCandidate",
+    "RunSettings",
     "Span",
     "TextValue",
     "TextView",

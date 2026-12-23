@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 """The clauses of a document, in the same shape whether it was text, Word or PDF."""
 
 from __future__ import annotations

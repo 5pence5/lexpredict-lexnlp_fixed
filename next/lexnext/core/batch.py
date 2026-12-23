@@ -132,7 +132,13 @@ def _worker(
                     message = (
                         _OK,
                         index,
-                        (result.extractions, result.relations, result.issues, result.locale),
+                        (
+                            result.extractions,
+                            result.relations,
+                            result.issues,
+                            result.locale,
+                            result.settings,
+                        ),
                     )
                 except Exception as error:
                     message = (_ERROR, index, _portable(error))
@@ -331,9 +337,11 @@ class _Pool:
         if status == _ERROR:
             self.done[index] = payload
             return
-        extractions, relations, issues, locale = payload
+        extractions, relations, issues, locale, settings = payload
         codec = self.codec or ValueCodec()
-        self.done[index] = ExtractionResult(document, extractions, relations, issues, locale, codec)
+        self.done[index] = ExtractionResult(
+            document, extractions, relations, issues, locale, codec, settings
+        )
 
     def _lost(self, slot: _Slot, reason: Exception | None) -> None:
         """Replace a dead or stuck worker. Only its current document is given up."""

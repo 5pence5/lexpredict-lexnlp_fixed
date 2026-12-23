@@ -37,13 +37,28 @@ def short(text: str) -> str:
 def snapshots(engine: Engine) -> dict[str, str]:
     """Return what each extractor and linker finds in the fixed contracts, by plug-in id."""
     lines: defaultdict[str, list[str]] = defaultdict(list)
+    versions: dict[str, str] = {}
     for path in sorted(CONTRACTS.glob("*.txt")):
         text = read(path)
         result = engine.extract(text, locale="en")
+        for item in (*result, *result.relations):
+            versions[item.provenance.extractor_id] = item.provenance.extractor_version
         for plugin, found in _describe(result, text).items():
             lines[plugin] += [f"## {path.stem}", *found, ""]
         lines["structure"] += [f"## {path.stem}", *_structure(Document(text)), ""]
+    for plugin, version in versions.items():
+        lines[plugin].insert(0, f"version {version}")
     return {plugin: "\n".join(found) for plugin, found in lines.items()}
+
+
+def kept_its_version(before: str, after: str) -> bool:
+    """Tell whether an extractor's results changed while its version stayed the same.
+
+    Confidence tables are looked up by version, so an old one would be used on new behaviour.
+    """
+    old, _, old_results = before.partition("\n")
+    new, _, new_results = after.partition("\n")
+    return old == new and old.startswith("version ") and old_results != new_results
 
 
 def _describe(result: ExtractionResult, text: str) -> dict[str, list[str]]:

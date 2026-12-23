@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 # SPDX-License-Identifier: MIT
 """Finding the words that cite a provision, before working out what they point at."""
 

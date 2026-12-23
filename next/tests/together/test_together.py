@@ -9,7 +9,7 @@ import warnings
 import pytest
 
 from lexnext import default_engine
-from tests.together.snapshot import DATASET, EXPECTED, dataset_summary, snapshots
+from tests.together.snapshot import DATASET, EXPECTED, dataset_summary, kept_its_version, snapshots
 
 ACCEPT = "If the change is right, run `uv run python -m tests.together` and commit the files."
 
@@ -28,6 +28,13 @@ def test_results_have_not_changed(current):
             diff = [*difflib.unified_diff(before.split("\n"), after.split("\n"), lineterm="", n=0)]
             changes.append(f"{path.stem}: {len(diff)} lines differ\n" + "\n".join(diff[2:42]))
     assert not changes, "\n\n".join([*changes, ACCEPT])
+
+
+def test_changed_results_need_a_new_version():
+    assert kept_its_version("version 1.0.0\na", "version 1.0.0\nb")
+    assert not kept_its_version("version 1.0.0\na", "version 1.1.0\nb")
+    assert not kept_its_version("version 1.0.0\na", "version 1.0.0\na")
+    assert not kept_its_version("## contract\na", "## contract\nb")  # the shared structure
 
 
 def test_every_extractor_has_expected_results(current):

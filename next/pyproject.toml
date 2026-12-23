@@ -68,7 +68,6 @@ extend-exclude = ["dataset", "demo", "graph"] # written to the style of the main
 
 [tool.ruff.lint]
 select = ["A", "ARG", "B", "C4", "D", "E", "F", "I", "N", "PIE", "PL", "PT", "RET", "RUF", "S", "SIM", "T20", "TC", "UP", "W"]
-allowed-confusables = ["’", "‘", "–"] # typographic quotes and dashes, which contracts are full of
 ignore = [
   "D105", "D107", "D203", "D205", "D213", "D413", # docstring layout
   "PLR0911", "PLR0912", "PLR0913", "PLR0917", "PLR2004", # size limits

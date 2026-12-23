@@ -31,6 +31,7 @@ What was decided where the specification was silent, or where this package diffe
 - **`min_confidence` also applies to relations.**
 - **`context.results()` follows the caller's `overlaps` option**, so a dependent extractor sees what the caller would see.
 - **Links whose target lost an overlap** disappear without an issue. A link to a key that never existed is an error.
+- **A result says how it was made.** `result.settings` holds the extractors, `overlaps` and `min_confidence`, because an accuracy promise only holds for results made the way it was measured.
 - **Durations** also allow `quarter`.
 - **Numbers** also accept `int`, which is exact.
 - **Argument errors in a batch** always raise, also with `on_error="collect"`.

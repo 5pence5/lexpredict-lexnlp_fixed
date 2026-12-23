@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 # SPDX-License-Identifier: MIT
 """The numbered structure of a contract, worked out from its text.
 
@@ -117,6 +118,7 @@ class _Mark:
     line: bool = False  # first thing on its line
     loud: bool = False  # followed by a title in capitals
     word: str = ""
+    own: bool = False  # starts a paragraph after a finished sentence
     weak: bool = False  # nothing before it ends a sentence, as in "2. GRANT OF RIGHTS 2.1 The"
 
 
@@ -394,7 +396,15 @@ class _Collector:
                 continue
             if options := readings(m["id"]):
                 self.marks.append(
-                    _Mark(m.start(), m.end(), "bracket", m["id"], readings=options, line=line)
+                    _Mark(
+                        m.start(),
+                        m.end(),
+                        "bracket",
+                        m["id"],
+                        readings=options,
+                        line=line,
+                        own=line and _own_paragraph(text, m.start()),
+                    )
                 )
 
     def _inserted(self) -> None:
@@ -478,6 +488,12 @@ def _blank_line(text: str, pos: int) -> bool:
         bool(re.search(r"\n[ \t\xa0\r]*\n[\s]*$", text[max(0, pos - 60) : pos]))
         or not text[max(0, pos - 60) : pos].strip()
     )
+
+
+def _own_paragraph(text: str, pos: int) -> bool:
+    """Whether a blank line and a finished sentence stand before this, not "; and" or "or"."""
+    before = text[max(0, pos - 160) : pos].rstrip()
+    return _blank_line(text, pos) and not re.search(r"(?:[;,:]|\b(?:and|or))$", before)
 
 
 class _Builder:
@@ -723,6 +739,15 @@ class _Builder:
         for reading, value in mark.readings:
             style = f"({reading}" if mark.kind == "bracket" else reading
             for back, node in enumerate(reversed(open_)):
+                if (
+                    mark.own
+                    and not node.mark.own
+                    and any(
+                        n.mark.own and n.style == style and n.value + 1 == value
+                        for n in open_[: len(open_) - 1 - back]
+                    )
+                ):
+                    continue  # "(b)" after "(a) ... either (a) this or (b) that."
                 if node.mark.kind == mark.kind and node.style == style:
                     if value == node.value + 1:
                         fits.append((back, node, style, value))
@@ -747,6 +772,8 @@ class _Builder:
         back, sibling, style, value = fits[0]
         if sibling is None:
             same = next((n for n in open_ if n.style == style and n.mark.kind == mark.kind), None)
+            if same is not None and same.mark.own and not mark.own and not mark.line:
+                same = None  # a list inside the sentence, lettered like the clauses around it
             parent: _Node | None = same.parent if same is not None else self.stack[-1]
         else:
             parent = sibling.parent

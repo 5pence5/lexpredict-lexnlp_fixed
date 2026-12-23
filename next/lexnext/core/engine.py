@@ -39,7 +39,7 @@ from lexnext.core.plugins import (
     RelationCandidate,
 )
 from lexnext.core.registry import Registry
-from lexnext.core.result import ExtractionResult, canonical_json
+from lexnext.core.result import ExtractionResult, RunSettings, canonical_json
 from lexnext.core.values import ValueCodec
 from lexnext.core.views import TextView
 
@@ -565,6 +565,11 @@ class _Run:
             issues=tuple(self.issues),
             locale=self.locale,
             codec=self.engine.codec,
+            settings=RunSettings(
+                extractors=tuple(sorted(step.spec.id for step in plan.steps)),
+                overlaps=self.options.overlaps,
+                min_confidence=self.options.min_confidence,
+            ),
         )
 
 

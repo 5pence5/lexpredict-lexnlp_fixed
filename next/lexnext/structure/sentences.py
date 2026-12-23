@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 """Sentences and segments of a contract.
 
 A *segment* is the smallest piece worth reading alone: a sentence, a heading, or
@@ -243,6 +244,8 @@ def _add(pieces: list[_Piece], text: str, piece: _Piece) -> None:
     if bullet := _BULLET.match(text, start, end):
         start = bullet.end()
         piece.bullet = True
+        while start < end and text[start].isspace():
+            start += 1
     if any(c.isalnum() for c in text[start:end]):
         piece.start, piece.end = start, end
         pieces.append(piece)
