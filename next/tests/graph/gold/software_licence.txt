@@ -1,0 +1,66 @@
+SOFTWARE LICENCE AGREEMENT
+
+Ostrava Systems Ltd ("Ostrava" or the "Licensor") has written a collections management program called Curio. Penhallow Museums Trust ("the Trust" or the "Licensee") wants to use it in its five museums. Keystone Escrow Services Ltd (the "Escrow Agent") has agreed to hold a copy of the source code. This agreement is dated 2 June 2025.
+
+1 Meaning of words
+"Authorised User" means a member of the Licensee's staff or a volunteer who has been given a login.
+"Annual Fee" means £24,000 a year.
+"Confidential Material" means the source code of the Software, the Licensee's donor records and anything else marked as confidential.
+"Fault" means a failure of the Software to do what the Manual says it does.
+"Manual" means the user guide supplied with the Software.
+"Response Time" means eight hours from the time a Fault is reported.
+"Software" means version 6 of Curio and every update supplied under this agreement.
+
+2 The licence
+2.1 The Licensee is entitled to install and use the Software at its five museums for five years from the date of this agreement.
+2.2 The Software must not be copied except to make one back-up copy for each museum.
+2.3 The Licensee must not:
+(a) decompile or reverse engineer the Software; or
+(b) let anyone who is not an Authorised User use it.
+2.4 Logins must be cancelled within three working days after an Authorised User leaves.
+
+3 Delivery and acceptance
+3.1 The Licensor will install the Software at all five museums by 29 August 2025. If installation is not finished by that date, 2% of the Annual Fee is credited to the Licensee for each full week of delay.
+3.2 Acceptance tests must be carried out within 14 days after installation. If no Fault is reported in that time, the Software is treated as accepted.
+
+4 Fees
+4.1 The Annual Fee is payable in advance, and the Licensor will invoice it on each anniversary of the date of this agreement.
+4.2 Invoices shall be paid within 30 days of receipt. Interest at 8% a year is payable on any invoice paid late.
+4.3 The Annual Fee may not be increased during the first two years. After that Ostrava may increase it by up to 5% a year on not less than 60 days' notice.
+
+5 Support
+5.1 Every Fault report must be acknowledged by the Licensor within the Response Time.
+5.2 The Licensor will correct each Fault within ten working days of the report and will send the Trust a list of open Faults every month.
+5.3 If a Fault is not corrected in the time allowed by section 5.2, the Licensor will refund £150 for each day until it is corrected.
+5.4 Updates will be supplied to the Licensee free of charge.
+5.5 The Licensor does not have to provide support for a Fault caused by a change that the Licensee has made to the Software. This applies despite section 5.2.
+
+6 Source code
+6.1 Ostrava must deposit the source code with the Escrow Agent within one month of the date of this agreement and must deposit each update within one week of its release.
+6.2 The Escrow Agent must keep the source code in a secure store and must not release it except under section 6.3.
+6.3 If Ostrava becomes insolvent or stops supporting the Software, the Escrow Agent must release the source code to the Licensee within five days of a written request.
+
+7 Confidential Material and data
+7.1 Confidential Material must be kept secret by whichever party receives it.
+7.2 If donor records are lost or disclosed, the Licensor must tell the Licensee within 24 hours of finding out.
+7.3 The Licensor will make good any loss the Licensee suffers because the Licensor has not complied with section 7.1 or 7.2.
+
+8 Responsibility for loss
+8.1 The Licensor's total liability under this agreement is limited to 125% of the Annual Fee in any year.
+8.2 Section 8.1 does not apply to sums due under section 7.3, or to liability that the law does not allow to be limited.
+8.3 The Escrow Agent's liability will not be more than £50,000 in total.
+
+9 Ending the agreement
+9.1 Ostrava may end this agreement by notice if an invoice is still unpaid 60 days after it was due.
+9.2 Ostrava may end the licence at once if section 2.3 is broken.
+9.3 The Trust may end this agreement by giving at least 30 days' notice if Ostrava commits a serious breach of it.
+9.4 When this agreement ends, the Software must be removed from every computer within ten days and the Licensee must confirm in writing that this has been done.
+9.5 If the Trust ends this agreement under section 9.3, the unused part of the Annual Fee will be refunded.
+
+10 General
+10.1 This agreement may not be transferred by either of the first two parties without the written consent of the other.
+10.2 Ostrava may check how many Authorised Users there are once a year on at least 14 days' notice.
+10.3 The law of Scotland applies to this agreement. It replaces everything the parties have said or written to each other about Curio before its date, and it can be changed only by a document that all three have signed.
+10.4 If a court decides that part of this agreement cannot be enforced, the rest of it continues to apply as if that part had never been included.
+
+Signed for Ostrava Systems Ltd, Penhallow Museums Trust and Keystone Escrow Services Ltd.

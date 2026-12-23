@@ -1,0 +1,14 @@
+{
+ "dev": [
+  "services_uk",
+  "supply_ld",
+  "software_licence",
+  "mutual_nda"
+ ],
+ "holdout": [
+  "saas_msa",
+  "lease_commercial",
+  "loan_facility",
+  "subcontract"
+ ]
+}

@@ -1,0 +1,944 @@
+{
+ "clauses": [
+  {
+   "id": "cD",
+   "label": "DUTIES",
+   "at": "5|DUTIES",
+   "heading": "DUTIES"
+  },
+  {
+   "id": "cS",
+   "label": "CONSULTING SERVICES & COMPENSATION",
+   "at": "14|CONSULTING SERVICES & COMPENSATION",
+   "heading": "CONSULTING SERVICES & COMPENSATION"
+  },
+  {
+   "id": "cT",
+   "label": "TERM & TERMINATION",
+   "at": "20|TERM & TERMINATION",
+   "heading": "TERM & TERMINATION"
+  },
+  {
+   "id": "cTa",
+   "label": "TERM & TERMINATION(a)",
+   "at": "21|(a) In the case",
+   "parent": "cT"
+  },
+  {
+   "id": "cC",
+   "label": "CONFIDENTIALITY",
+   "at": "23|CONFIDENTIALITY",
+   "heading": "CONFIDENTIALITY"
+  },
+  {
+   "id": "cR",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES",
+   "at": "24|CONSULTANT'S REPRESENTATIONS",
+   "heading": "CONSULTANT'S REPRESENTATIONS & WARRANTIES"
+  },
+  {
+   "id": "cR1",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(i)",
+   "at": "25|(i) has adequate",
+   "parent": "cR"
+  },
+  {
+   "id": "cR2",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(ii)",
+   "at": "25|(ii) is acquiring",
+   "parent": "cR"
+  },
+  {
+   "id": "cR3",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(iii)",
+   "at": "26|(iii) is able",
+   "parent": "cR"
+  },
+  {
+   "id": "cR4",
+   "label": "CONSULTANT'S REPRESENTATIONS & WARRANTIES(iv)",
+   "at": "26|(iv) is an",
+   "parent": "cR"
+  },
+  {
+   "id": "cV",
+   "label": "SEVERABILITY",
+   "at": "31|SEVERABILITY",
+   "heading": "SEVERABILITY"
+  },
+  {
+   "id": "cN",
+   "label": "NON-DISCLOSURE OF TERMS",
+   "at": "32|NON-DISCLOSURE OF TERMS",
+   "heading": "NON-DISCLOSURE OF TERMS"
+  },
+  {
+   "id": "cI",
+   "label": "INDEMNIFICATION",
+   "at": "33|INDEMNIFICATION",
+   "heading": "INDEMNIFICATION"
+  },
+  {
+   "id": "cL",
+   "label": "SEC & LEGAL COMPLIANCE",
+   "at": "34|SEC & LEGAL COMPLIANCE",
+   "heading": "SEC & LEGAL COMPLIANCE"
+  },
+  {
+   "id": "cM",
+   "label": "MISCELLANEOUS",
+   "at": "37|MISCELLANEOUS",
+   "heading": "MISCELLANEOUS"
+  },
+  {
+   "id": "cE",
+   "label": "EXHIBIT A",
+   "at": "50|EXHIBIT A",
+   "heading": "Consultant Services"
+  },
+  {
+   "id": "cEa",
+   "label": "EXHIBIT A.a",
+   "at": "53|a. Advise",
+   "parent": "cE"
+  },
+  {
+   "id": "cEb",
+   "label": "EXHIBIT A.b",
+   "at": "54|b. With",
+   "parent": "cE"
+  },
+  {
+   "id": "cEc",
+   "label": "EXHIBIT A.c",
+   "at": "55|c. Create",
+   "parent": "cE"
+  },
+  {
+   "id": "cEd",
+   "label": "EXHIBIT A.d",
+   "at": "56|d. Assist",
+   "parent": "cE"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pG",
+   "name": "GROUPE PARAMEUS CORP",
+   "kind": "company",
+   "at": "2|GROUPE PARAMEUS CORP",
+   "role": "Consultant",
+   "aliases": [
+    "Consultant"
+   ]
+  },
+  {
+   "id": "pS",
+   "name": "Sphere 3D Corp.",
+   "kind": "company",
+   "at": "2|Sphere 3D Corp.",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "note": "Lower-case 'company' is also used generically (unit 35), so it is not an alias."
+  },
+  {
+   "id": "pP",
+   "name": "Parent",
+   "kind": "company",
+   "at": "33|Parent",
+   "note": "Never defined; an indemnitee."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|Effective Date",
+   "meaning": "2|June 1st, 2020"
+  },
+  {
+   "id": "d2",
+   "term": "2#1|Consultant",
+   "meaning": "2|GROUPE PARAMEUS CORP",
+   "party": "pG"
+  },
+  {
+   "id": "d3",
+   "term": "2|Company",
+   "meaning": "2|Sphere 3D Corp.",
+   "party": "pS"
+  },
+  {
+   "id": "d4",
+   "term": "7|Services",
+   "meaning": "7|all duties and obligations as described on Exhibit A hereto"
+  },
+  {
+   "id": "d5",
+   "term": "10|Materials",
+   "meaning": "10|such materials as may be necessary for the Services to be performed"
+  },
+  {
+   "id": "d6",
+   "term": "16#1|Shares",
+   "meaning": "16|100,000 of the Company's restricted common stock >> Securities Act of 1933"
+  },
+  {
+   "id": "d7",
+   "term": "18|NCOP",
+   "meaning": "18|Nasdaq Official Closing Price"
+  },
+  {
+   "id": "d8",
+   "term": "19|RSA's",
+   "meaning": "19|Restricted Stock Awards"
+  },
+  {
+   "id": "d9",
+   "term": "20|Term",
+   "meaning": "20|12 months from the Effective Date >> May 31st 2021"
+  },
+  {
+   "id": "d10",
+   "term": "26|accredited investor",
+   "meaning": "26|defined in Rule 501 >> as amended"
+  },
+  {
+   "id": "d11",
+   "term": "33|Indemnitees",
+   "meaning": "33|the Company, the Parent >> successors and assigns"
+  },
+  {
+   "id": "d12",
+   "term": "33#1|Damages",
+   "meaning": "33|any and all claims, losses >> nature whatsoever"
+  },
+  {
+   "id": "d13",
+   "term": "34|forward-looking statements",
+   "meaning": "34|within the meaning of Section 27A >> Section 21E of the Exchange Act"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "at": "16|provided that the issuance >> Board of Directors",
+   "kind": "condition"
+  },
+  {
+   "id": "x2",
+   "at": "17|when and if such legend may be removed in accordance with applicable law",
+   "kind": "condition"
+  },
+  {
+   "id": "x3",
+   "at": "19|subject to prior approval of the Board of Directors",
+   "kind": "condition"
+  },
+  {
+   "id": "x4",
+   "at": "21|In the case that the company would not like >> additional month",
+   "kind": "condition"
+  },
+  {
+   "id": "x5",
+   "at": "22|Upon termination",
+   "kind": "condition"
+  },
+  {
+   "id": "x6",
+   "at": "31|In the event any provision >> to be unenforceable",
+   "kind": "condition"
+  },
+  {
+   "id": "x7",
+   "at": "32|except as required by law >> contractual commitments",
+   "kind": "exception"
+  },
+  {
+   "id": "x8",
+   "at": "33|unless said Damages arise out of >> successors and assigns",
+   "kind": "exception"
+  },
+  {
+   "id": "x9",
+   "at": "36|without appropriately disclosing payments received therefor",
+   "kind": "exception"
+  },
+  {
+   "id": "x10",
+   "at": "52|to the extent reasonably require in the conduct of its business with the Company",
+   "kind": "condition"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "2|June 1st, 2020",
+   "value": "2020-06-01",
+   "role": "effective"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "15|March 2020",
+   "role": "other",
+   "note": "Month only."
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "18|six months",
+   "value": "6",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "20|12 months",
+   "value": "12",
+   "unit": "month",
+   "role": "term"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "20|June 1s t 2020",
+   "value": "2020-06-01",
+   "role": "effective"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "20|May 31st 2021",
+   "value": "2021-05-31",
+   "role": "expiry"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": "21#1|additional month",
+   "value": "1",
+   "unit": "month",
+   "role": "renewal"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": "21|5 days",
+   "value": "5",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "at": "21|12 month",
+   "value": "12",
+   "unit": "month",
+   "role": "term"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "at": "21#2|additional month",
+   "value": "1",
+   "unit": "month",
+   "role": "renewal"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "8|promptly"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "13|During the Term"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "at": "13|prior to the commencement of such activities",
+   "anchor": "13|commencement of such activities"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "16|upon execution of this contract",
+   "anchor": "16|execution of this contract"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "21|within 5 days of the conclusion of the 12 month term",
+   "times": [
+    "t8",
+    "t9"
+   ],
+   "anchor": "21|conclusion of the 12 month term"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "23|for so long as such information remains proprietary and confidential"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "54|during the term of the agreement"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "15|US$150,000",
+   "value": "150000",
+   "currency": "USD",
+   "role": "price"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "18|Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors",
+   "role": "exercise price"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7|shall",
+   "action": "7|perform all duties and obligations as described on Exhibit A hereto",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "7|agrees to",
+   "action": "7|be available at such times as may be scheduled by the Company",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "8|agrees to",
+   "action": "8|promptly perform all services >> businesslike manner",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "10|agrees to",
+   "action": "10|provide Consultant and/or each subcontractor >> (the \"Materials\")",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "11|agrees",
+   "action": "11|that the Materials will be true and accurate >> all applicable laws",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "12|shall",
+   "action": "12|provide disclosures >> under each Statement of Work",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|advise Consultant of any and all >> provided in a Statement of Work",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "exemption",
+   "trigger": "15|no",
+   "action": "15|additional cash payment is due and payable under this Agreement",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The $150,000 pre-payment was already received from an investor."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "16#1|shall",
+   "action": "16|be issued",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|cause its counsel to provide an opinion letter for removal of any legend",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "14|shall receive",
+   "action": "18|one time issuance of 50,000 Common Stock options >> Board of Directors of the company",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "14|shall receive",
+   "action": "19|total of 100,000 RSA's >> vest immediately",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "21|must",
+   "action": "21|notify the consultant",
+   "bearers": [
+    "pS"
+   ],
+   "counterparties": [
+    "pG"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "22|agrees to",
+   "action": "22|perform the necessary information transfer required at the time",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|be for all purposes regarded and treated as strictly confidential",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "23#2|shall",
+   "action": "23|be held in trust by the Consultant solely for the Company's benefit and use",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "23|shall not",
+   "action": "23|be directly or indirectly disclosed in any manner whatsoever by the Consultant",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|perform the Services hereunder >> licensing requirements",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|negotiate in good faith >> fullest extent possible",
+   "bearers": [
+    "pG",
+    "pS"
+   ],
+   "counterparties": [
+    "pG",
+    "pS"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "32#1|shall",
+   "action": "32|be kept confidential",
+   "bearers": [
+    "pG",
+    "pS"
+   ],
+   "counterparties": [
+    "pG",
+    "pS"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "32#2|shall",
+   "action": "32|reveal its contents to any third party",
+   "bearers": [
+    "pG",
+    "pS"
+   ],
+   "counterparties": [
+    "pG",
+    "pS"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|indemnify, defend and hold harmless >> performance of services under this Consulting Agreement",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS",
+    "pP"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|comply with such laws, rules and regulations",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "36|will",
+   "action": "36|take no action to manipulate the market price >> law or regulation",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "36#1|nor",
+   "action": "36|pay or otherwise induce others to take any such actions",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "36#2|nor",
+   "action": "36|publish comments about the Company",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "38#2|shall",
+   "action": "38|be resolved by appropriate proceedings in the state of New York",
+   "bearers": [
+    "pG",
+    "pS"
+   ],
+   "counterparties": [
+    "pG",
+    "pS"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "39|may not",
+   "action": "39|be changed orally",
+   "bearers": [
+    "pG",
+    "pS"
+   ],
+   "counterparties": [
+    "pG",
+    "pS"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "52|to place at the disposal of the Company its judgment and experience",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "52|to provide business development services to the Company",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "53|Advise and assist the company >> to the financial community",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "54|maintain an awareness >> to the financial community",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "55|Create awareness of the company among investors and media",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "52|agrees",
+   "action": "56|Assist the Company in steps for financial and public relations",
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "7|Exhibit A",
+   "targets": [
+    "cE"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "9|Exhibit A",
+   "targets": [
+    "cE"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "14|Section 3",
+   "targets": [
+    "cT"
+   ],
+   "note": "Numbers are not printed; the Term is in TERM & TERMINATION."
+  }
+ ],
+ "consequences": [],
+ "end": "41|IN WITNESS",
+ "notes": "Headings carry no numbers. No consequence has a norm to point at: the automatic extension (a) is not a norm."
+}

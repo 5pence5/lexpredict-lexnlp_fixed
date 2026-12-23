@@ -2,7 +2,7 @@ Ratio of not greater than 3.0:1.0.
 -------------------------------------------------------------------------------
 total=1
 0)locale=en
-0)coords=(26, 35)
+0)coords=(26, 33)
 0)ratio=3.0
 0)left=3.0
 0)right=1.0
@@ -14,7 +14,7 @@ total=1
 Ratio of no more than four to one
 -------------------------------------------------------------------------------
 total=1
-0)coords=(21, 34)
+0)coords=(22, 33)
 0)ratio=4
 0)left=4
 0)right=1
@@ -49,17 +49,17 @@ Level II       1.0:1.0                2.0:1.0                 .21%
 Level III      2.0:1.0                -------                 .24%
 -------------------------------------------------------------------------------
 total=3
-0)coords=(15, 23)
+0)coords=(15, 22)
 0)ratio=1
 0)left=1
 0)right=1
 
-1)coords=(38, 46)
+1)coords=(38, 45)
 1)ratio=2
 1)left=2
 1)right=1
 
-2)coords=(82, 90)
+2)coords=(82, 89)
 2)ratio=2
 2)left=2
 2)right=1

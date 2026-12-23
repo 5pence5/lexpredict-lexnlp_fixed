@@ -1,0 +1,64 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement ("Agreement") is made effective as of February 10, 2025 among Meridian Biologics, Inc., a Massachusetts corporation ("Meridian"), Meridia Diagnostics Corp., a Delaware corporation ("Meridia"), and Lasker Institute for Medical Research, a New York not-for-profit corporation ("Lasker").
+
+The parties are considering a joint study of blood markers for early kidney disease. Each of them expects to share information that it does not make public, and each may be on either side of a disclosure at different times.
+
+1. Definitions
+"Confidential Information" means all non-public information about the Purpose that a Disclosing Party gives to a Receiving Party in any form, including assay designs, patient data, prices and business plans.
+"Disclosing Party" means the party that gives Confidential Information in a particular case.
+"Purpose" means deciding whether to carry out the joint study and planning it.
+"Receiving Party" means the party that gets Confidential Information in a particular case.
+"Representatives" means a party's directors, employees, professional advisers and, in the case of Lasker, its fellows.
+"Return Period" means twenty (20) business days after a written request from the Disclosing Party.
+
+2. Core Obligations
+(a) The Receiving Party shall hold the Disclosing Party's Confidential Information in strict confidence, using at least reasonable care.
+(b) The Receiving Party shall not use Confidential Information for anything other than the Purpose.
+(c) The Receiving Party may share Confidential Information with those of its Representatives who need it for the Purpose, provided each of them is bound by similar duties of confidence. It is responsible for any act of its Representatives that would breach this Agreement.
+(d) A Disclosing Party shall mark written Confidential Information as confidential, but a failure to mark it does not remove it from the protection of this Agreement.
+
+3. Exclusions
+Notwithstanding Section 2, the Receiving Party has no obligation of confidence for information that (i) is or becomes public through no fault of its own, (ii) it already held lawfully, (iii) it receives from a third party free to disclose it, or (iv) it develops without using Confidential Information.
+
+4. Disclosure Required by Law
+(a) If a court or regulator orders the Receiving Party to disclose Confidential Information, it may disclose only the part that is legally required.
+(b) Before making a disclosure of that kind, the Receiving Party shall notify the Disclosing Party within three (3) business days after receiving the order, unless the law forbids it, and shall cooperate in any effort to obtain a protective order.
+
+5. Patient Data
+(a) Lasker shall remove names, addresses and record numbers from patient data before sharing it with Meridian or Meridia.
+(b) Neither Meridian nor Meridia shall attempt to identify any patient.
+(c) If a party learns that patient data has been lost or seen by someone without authority, it shall notify Lasker within forty-eight (48) hours and shall deliver a written account of the cause within ten (10) days.
+(d) A party that breaches Section 5(b) shall pay Lasker $50,000 for each patient identified, as a reasonable estimate of the harm to Lasker's work.
+
+6. Return and Destruction
+(a) The Receiving Party shall return or destroy all Confidential Information of the Disclosing Party within the Return Period and, if asked, shall certify in writing that it has done so.
+(b) Notwithstanding Section 6(a), the Receiving Party may keep one archival copy in its legal department for as long as the law requires.
+(c) If Confidential Information is not returned or destroyed on time, the Disclosing Party may enter the Receiving Party's premises on two (2) days' notice to collect it, and the Receiving Party shall reimburse the reasonable cost of doing so within thirty (30) days of an invoice.
+
+7. Publicity and People
+(a) No party shall announce the discussions between the parties without the prior written approval of the other two.
+(b) For twelve (12) months after the date of this Agreement, Meridia shall not solicit for employment any scientist employed by Meridian. A general advertisement is not a breach of this restriction.
+
+8. Remedies
+(a) If a Receiving Party breaches or threatens to breach Section 2, the Disclosing Party is entitled to seek an injunction without posting a bond.
+(b) Each party shall indemnify the others against third-party claims arising from its breach of this Agreement.
+(c) Subject to Section 8(d), no party will be liable for more than $2,000,000 in total under this Agreement.
+(d) The limit in Section 8(c) does not apply to a willful breach or to payments due under Section 5(d).
+
+9. Term
+(a) This Agreement lasts for two (2) years from its effective date. Any party may withdraw earlier by giving the others thirty (30) days' written notice.
+(b) The duties in Section 2 survive for five (5) years after this Agreement ends, and the duties in Section 5 survive without limit of time.
+(c) If a party materially breaches this Agreement, the other two parties may remove it from the discussions by joint written notice.
+
+10. No License; No Commitment
+(a) All Confidential Information remains the property of the Disclosing Party. No party is obliged to enter into any further agreement.
+(b) Confidential Information is given "as is". A Disclosing Party has no liability for errors in it.
+
+11. General
+(a) The law of the State of New York governs this Agreement.
+(b) Notices must be sent by courier or by email with confirmation of receipt and take effect on the next business day.
+(c) No party may transfer this Agreement without the written consent of the other two.
+(d) This Agreement states everything the parties have agreed about the confidentiality of information shared for the Purpose. It may be signed in counterparts, and a scanned signature has the same effect as an original.
+
+Signed by an authorized representative of each of Meridian Biologics, Inc., Meridia Diagnostics Corp. and Lasker Institute for Medical Research.

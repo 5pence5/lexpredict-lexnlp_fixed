@@ -5,11 +5,8 @@ Text,Unit,Value (Units),Value (Decimal)
 ,%,12.0,0.12
 "Percentage Interest:  3.67%, voting  rights with respect to ten percent (10%) or more",%,3.67,0.0367
 ,percent,10,0.1
-,%,10.0,0.1
- eight and one third  percent  (8.33%)  and (iii) twenty-five percent (25%) of the,percent,8.3333,0.0833
-,%,8.33,0.0833
+ eight and one third  percent  (8.33%)  and (iii) twenty-five percent (25%) of the,percent,8.3333,0.083333
 ,percent,25,0.25
-,%,25.0,0.25
 Inc.  owning  less than one hundred percent,percent,100,1.0
 twenty five percent,percent,25,0.25
 twenty five basis points,basis points,25,0.0025
@@ -23,4 +20,4 @@ at least 50.1% of the membership interest,%,50.1,0.501
  he hot 5 points 
  comparable to the 2010 percentage salary increase 
  (2007) +/- [ * ]% 
-"get $1,049 million and one percent"
+"get $1,049 million and one percent",percent,1,0.01

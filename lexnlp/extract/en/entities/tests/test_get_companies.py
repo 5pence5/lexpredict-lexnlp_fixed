@@ -72,9 +72,7 @@ class TestGetCompanies(TestCase):
             + "Moody's Analytics, Inc. and/or their licensors and affiliates (collectively, \"MOODY's\")."
         )
         comps = list(get_company_annotations(text))
-        self.assertEqual(2, len(comps))
-        self.assertEqual("Moody's Corporation, Moody's Investors Service", comps[0].name)
-        self.assertEqual("Moody's Analytics", comps[1].name)
+        self.assertEqual(["Moody's", "Moody's Investors Service", "Moody's Analytics"], [c.name for c in comps])
 
     def test_with_wo_apostrophe(self):
         text = "McDonalds Inc.: Burgers, Fries & More. Quality Ingredients."
@@ -88,7 +86,7 @@ class TestGetCompanies(TestCase):
     def test_with_apostrophe(self):
         text = 'RTC is a wholly-owned subsidiary of The Repository Trust and Clearing Corporation ("RTCC").'
         comps = list(get_company_annotations(text))
-        self.assertEqual("The Repository Trust", comps[0].name)
+        self.assertEqual("The Repository Trust and Clearing", comps[0].name)
 
         text = 'DTC is a wholly-owned subsidiary of The Depository Trust & Clearing Corporation ("DTCC").'
         comps = list(get_company_annotations(text))
@@ -110,16 +108,16 @@ class TestGetCompanies(TestCase):
     def test_banlisted(self):
         text = 'Depository Bank is a wholly-owned subsidiary of The Repository Trust and Clearing Corporation ("RTCC").'
         comps = list(get_company_annotations(text))
-        self.assertEqual(len(comps), 2)
+        self.assertEqual(["The Repository Trust and Clearing"], [c.name for c in comps])
 
         comps = list(get_company_annotations(text, banlist_usage=BanListUsage(use_default_banlist=False)))
-        self.assertEqual(len(comps), 3)
+        self.assertEqual(["Depository Bank", "The Repository Trust and Clearing"], [c.name for c in comps])
 
     def test_mixed_banlisted(self):
         text = """Hereinafter, the Issuing Bank is a wholly-owned subsidiary of
 The Repository Trust and Clearing Corporation ("RTCC")."""
         comps = list(get_company_annotations(text))
-        self.assertEqual(len(comps), 2)
+        self.assertEqual(["The Repository Trust and Clearing"], [c.name for c in comps])
 
     def test_custom_banlisted(self):
         text = (
@@ -344,14 +342,9 @@ Sheeman Properties, LLC.."""
         self.assertEqual(4, len(comps))
         self.assertEqual("Rawdermet", comps[0].name)
         self.assertEqual("Resocoat", comps[1].name)
-        # NLTK 3.9's punkt_tab retokenisation trims the leading whitespace
-        # that older punkt leaked into the match span, so the coordinates
-        # shift down by one character. Verifying the extracted substring
-        # side-by-side keeps the assertion meaningful regardless of how
-        # punkt's treebank tokenizer labels the preceding whitespace.
-        self.assertEqual((93, 107), comps[0].coords)
+        self.assertEqual((93, 108), comps[0].coords)
         self.assertEqual((133, 146), comps[1].coords)
-        self.assertEqual("Rawdermet, inc", text[comps[0].coords[0] : comps[0].coords[1]])
+        self.assertEqual("Rawdermet, inc.", text[comps[0].coords[0] : comps[0].coords[1]])
         self.assertEqual("Resocoat, inc", text[comps[1].coords[0] : comps[1].coords[1]])
         self.assertEqual("Corporation", comps[0].company_type_label)
         self.assertEqual("Corporation", comps[1].company_type_label)

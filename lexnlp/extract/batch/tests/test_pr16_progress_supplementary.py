@@ -1,11 +1,11 @@
 """Supplementary tests for :mod:`lexnlp.extract.batch.progress`.
 
 Extends the existing test_progress.py with:
-- max_workers=0 and max_workers=None use adaptive_max_workers
+- max_workers=0 and max_workers=None use the default worker count
 - show_progress=True path (tqdm installed)
 - Single-item batches
 - Ordering guarantee with many workers
-- _wrap_extractor adapter behaviour
+- run_extractor behaviour
 - desc parameter doesn't crash
 
 progress.py uses PEP 695 type-parameter syntax (Python 3.12+). The module-
@@ -43,7 +43,7 @@ if sys.version_info >= (3, 12):
     _spec.loader.exec_module(_mod)  # type: ignore[union-attr]
 
     extract_batch_with_progress = _mod.extract_batch_with_progress
-    _wrap_extractor = _mod._wrap_extractor
+    run_extractor = _mod.run_extractor
 
     # Also import BatchExtractionResult directly.
     _ae_spec = importlib.util.spec_from_file_location(
@@ -56,7 +56,7 @@ if sys.version_info >= (3, 12):
 else:
     # Stubs so module-level class bodies can be parsed on Python < 3.12.
     extract_batch_with_progress = None  # type: ignore[assignment]
-    _wrap_extractor = None  # type: ignore[assignment]
+    run_extractor = None  # type: ignore[assignment]
     BatchExtractionResult = None  # type: ignore[assignment,misc]
 
 
@@ -182,48 +182,29 @@ class TestOrderingGuarantee:
 
 
 # ---------------------------------------------------------------------------
-# _wrap_extractor adapter
+# run_extractor
 # ---------------------------------------------------------------------------
 
 
-class TestWrapExtractor:
-    """Unit tests for the internal _wrap_extractor adapter."""
+class TestRunExtractor:
+    """Unit tests for the function that runs inside a worker."""
 
-    def test_success_returns_batch_result_with_annotations(self) -> None:
-        fn = _wrap_extractor(_words)
-        result = fn((7, "hello world"))
-        assert result.index == 7
-        assert result.annotations == ["hello", "world"]
-        assert result.ok
+    def test_success_returns_annotations(self) -> None:
+        assert run_extractor(_words, "hello world") == (["hello", "world"], None)
 
-    def test_failure_captured_in_result(self) -> None:
+    def test_failure_is_returned(self) -> None:
         def boom(text: str) -> list[str]:
             raise ValueError("bad")
 
-        fn = _wrap_extractor(boom)
-        result = fn((3, "anything"))
-        assert result.index == 3
-        assert result.ok is False
-        assert isinstance(result.error, ValueError)
-        assert result.annotations == []
-
-    def test_index_zero_handled(self) -> None:
-        fn = _wrap_extractor(_words)
-        result = fn((0, "x"))
-        assert result.index == 0
+        annotations, error = run_extractor(boom, "anything")
+        assert annotations == []
+        assert isinstance(error, ValueError)
 
     def test_extractor_returning_empty_list(self) -> None:
-        fn = _wrap_extractor(lambda text: [])
-        result = fn((5, "anything"))
-        assert result.ok
-        assert result.annotations == []
-        assert result.index == 5
+        assert run_extractor(lambda text: [], "anything") == ([], None)
 
     def test_extractor_receiving_empty_string(self) -> None:
-        fn = _wrap_extractor(_words)
-        result = fn((2, ""))
-        assert result.ok
-        assert result.annotations == []
+        assert run_extractor(_words, "") == ([], None)
 
 
 # ---------------------------------------------------------------------------

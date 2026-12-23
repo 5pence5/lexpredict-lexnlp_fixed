@@ -1,7 +1,7 @@
 no more than five-day period
 -------------------------------------------------------------------------------
 total=1
-0)coords=(12, 22)
+0)coords=(13, 21)
 0)amount=5.0
 0)prefix=
 0)duration_days=5.0
@@ -13,7 +13,7 @@ total=1
 no more than twenty-four-day duration
 -------------------------------------------------------------------------------
 total=1
-0)coords=(12, 29)
+0)coords=(13, 28)
 0)amount=24.0
 0)prefix=
 0)duration_days=24.0
@@ -25,7 +25,7 @@ total=1
 no more than five days thereafter
 -------------------------------------------------------------------------------
 total=1
-0)coords=(12, 23)
+0)coords=(13, 22)
 0)amount=5.0
 0)prefix=
 0)duration_days=5.0
@@ -37,7 +37,7 @@ total=1
 without at least thirty days of delay
 -------------------------------------------------------------------------------
 total=1
-0)coords=(16, 29)
+0)coords=(17, 28)
 0)amount=30.0
 0)prefix=
 0)duration_days=30.0
@@ -48,7 +48,7 @@ total=1
 at most 90 days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 16)
+0)coords=(8, 15)
 0)amount=90.0
 0)prefix=
 0)duration_days=90.0
@@ -59,18 +59,18 @@ total=1
 at most 90 business days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 25)
+0)coords=(8, 24)
 0)amount=90.0
 0)prefix=
-0)duration_days=90.0
-0)duration_type=day
+0)duration_days=126.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------
 at most 90 calendar days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 25)
+0)coords=(8, 24)
 0)amount=90.0
 0)prefix=
 0)duration_days=90.0
@@ -81,7 +81,7 @@ total=1
 at most ninety days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(7, 20)
+0)coords=(8, 19)
 0)amount=90.0
 0)prefix=
 0)duration_days=90.0
@@ -92,7 +92,7 @@ total=1
 at most ninety calendar days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(7, 29)
+0)coords=(8, 28)
 0)amount=90.0
 0)prefix=
 0)duration_days=90.0
@@ -103,7 +103,7 @@ total=1
 at most ninety actual days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(7, 27)
+0)coords=(8, 26)
 0)amount=90.0
 0)prefix=
 0)duration_days=90.0
@@ -114,29 +114,29 @@ total=1
 at most ninety business days shall
 -------------------------------------------------------------------------------
 total=1
-0)coords=(7, 29)
+0)coords=(8, 28)
 0)amount=90.0
 0)prefix=
-0)duration_days=90.0
-0)duration_type=day
+0)duration_days=126.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------
 at most forty-five business days shall,day,45.0,45.0
 -------------------------------------------------------------------------------
 total=1
-0)coords=(7, 33)
+0)coords=(8, 32)
 0)amount=45.0
 0)prefix=
-0)duration_days=45.0
-0)duration_type=day
+0)duration_days=63.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------
 within a period of one month after
 -------------------------------------------------------------------------------
 total=1
-0)coords=(18, 29)
+0)coords=(19, 28)
 0)amount=1.0
 0)prefix=
 0)duration_days=30.0
@@ -147,7 +147,7 @@ total=1
 before two months pass
 -------------------------------------------------------------------------------
 total=1
-0)coords=(6, 18)
+0)coords=(7, 17)
 0)amount=2.0
 0)prefix=
 0)duration_days=60.0
@@ -158,7 +158,7 @@ total=1
 no more than thirty (30) days
 -------------------------------------------------------------------------------
 total=1
-0)coords=(21, 30)
+0)coords=(13, 29)
 0)amount=30.0
 0)prefix=
 0)duration_days=30.0
@@ -169,7 +169,7 @@ total=1
 no more than twenty five days
 -------------------------------------------------------------------------------
 total=1
-0)coords=(12, 30)
+0)coords=(13, 29)
 0)amount=25.0
 0)prefix=
 0)duration_days=25.0
@@ -180,7 +180,7 @@ total=1
 no more than two (2) quarters
 -------------------------------------------------------------------------------
 total=1
-0)coords=(18, 30)
+0)coords=(13, 29)
 0)amount=2.0
 0)prefix=
 0)duration_days=182.5
@@ -191,7 +191,7 @@ total=1
 BEFORE TWO MONTHS PASS
 -------------------------------------------------------------------------------
 total=1
-0)coords=(6, 18)
+0)coords=(7, 17)
 0)amount=2.0
 0)prefix=
 0)duration_days=60.0
@@ -202,7 +202,7 @@ total=1
 Before Two Months Pass
 -------------------------------------------------------------------------------
 total=1
-0)coords=(6, 18)
+0)coords=(7, 17)
 0)amount=2.0
 0)prefix=
 0)duration_days=60.0
@@ -213,7 +213,7 @@ total=1
 two anniversaries after
 -------------------------------------------------------------------------------
 total=1
-0)coords=(0, 18)
+0)coords=(0, 17)
 0)amount=2.0
 0)prefix=
 0)duration_days=730.0
@@ -224,7 +224,7 @@ total=1
 one anniversary after
 -------------------------------------------------------------------------------
 total=1
-0)coords=(0, 16)
+0)coords=(0, 15)
 0)amount=1.0
 0)prefix=
 0)duration_days=365.0
@@ -236,13 +236,13 @@ total=1
 At Least One Month And No More Than Two Months
 -------------------------------------------------------------------------------
 total=2
-0)coords=(8, 19)
+0)coords=(9, 18)
 0)amount=1.0
 0)prefix=
 0)duration_days=30.0
 0)duration_type=month
 
-1)coords=(35, 47)
+1)coords=(36, 46)
 1)amount=2.0
 1)prefix=
 1)duration_days=60.0
@@ -254,7 +254,7 @@ total=2
 After The Passage Of At Least One Year There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(29, 39)
+0)coords=(30, 38)
 0)amount=1.0
 0)prefix=
 0)duration_days=365.0
@@ -266,13 +266,13 @@ total=1
 from a period of two years to five years
 -------------------------------------------------------------------------------
 total=2
-0)coords=(16, 27)
+0)coords=(17, 26)
 0)amount=2.0
 0)prefix=
 0)duration_days=730.0
 0)duration_type=year
 
-1)coords=(29, 41)
+1)coords=(30, 40)
 1)amount=5.0
 1)prefix=
 1)duration_days=1825.0
@@ -284,7 +284,7 @@ total=2
 After The Passage Of At Least 2.5 Years There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(30, 40)
+0)coords=(30, 39)
 0)amount=2.5
 0)prefix=
 0)duration_days=912.5
@@ -296,7 +296,7 @@ total=1
 During A Hundred Days There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 22)
+0)coords=(9, 21)
 0)amount=100
 0)prefix=
 0)duration_days=100
@@ -308,7 +308,7 @@ total=1
 During A Dozen Days There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 20)
+0)coords=(9, 19)
 0)amount=12
 0)prefix=
 0)duration_days=12
@@ -324,7 +324,7 @@ provided that the  Employee's  rights  hereunder  shall continuefollowing  the  
 employment  with the Bank under any of thecircumstances  described in Section 1(a)  hereof.
 -------------------------------------------------------------------------------
 total=1
-0)coords=(131, 150)
+0)coords=(132, 149)
 0)amount=36
 0)prefix=
 0)duration_days=1080
@@ -339,7 +339,7 @@ rise to a right of Constructive Termination, and PPD shall have ten (10) days fr
 receipt of said notice within which to remedy said circumstances.
 -------------------------------------------------------------------------------
 total=1
-0)coords=(236, 245)
+0)coords=(231, 244)
 0)amount=10
 0)prefix=
 0)duration_days=10
@@ -353,7 +353,7 @@ total=1
 by a reputable medical doctor.
 -------------------------------------------------------------------------------
 total=1
-0)coords=(121, 131)
+0)coords=(105, 130)
 0)amount=3
 0)prefix=
 0)duration_days=90
@@ -369,7 +369,7 @@ projected maximum payments, determined as of such Date of Termination, that coul
 be paid without Employee being subject to the Excise Tax.
 -------------------------------------------------------------------------------
 total=1
-0)coords=(46, 55)
+0)coords=(37, 54)
 0)amount=15
 0)prefix=
 0)duration_days=15
@@ -392,7 +392,7 @@ total=0
 After The Passage Of At Least One Year There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(29, 39)
+0)coords=(30, 38)
 0)amount=1
 0)prefix=
 0)duration_days=365.0
@@ -403,13 +403,13 @@ total=1
 from a period of two years to five years
 -------------------------------------------------------------------------------
 total=2
-0)coords=(16, 27)
+0)coords=(17, 26)
 0)amount=2
 0)prefix=
 0)duration_days=730
 0)duration_type=year
 
-1)coords=(29, 41)
+1)coords=(30, 40)
 1)amount=5
 1)prefix=
 1)duration_days=1825
@@ -420,7 +420,7 @@ total=2
 After The Passage Of At Least 2.5 Years There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(30, 40)
+0)coords=(30, 39)
 0)amount=2.5
 0)prefix=
 0)duration_days=912.5
@@ -431,7 +431,7 @@ total=1
 During A Hundred Days There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 22)
+0)coords=(9, 21)
 0)amount=100
 0)prefix=
 0)duration_days=100
@@ -442,7 +442,7 @@ total=1
 During A Dozen Days There Can Be
 -------------------------------------------------------------------------------
 total=1
-0)coords=(8, 20)
+0)coords=(9, 19)
 0)amount=12
 0)prefix=
 0)duration_days=12
@@ -461,19 +461,19 @@ to renew. Such notification must be received by US/INTELICOM not less than ninet
 (90) days preceding the automatic annual renewal.
 -------------------------------------------------------------------------------
 total=3
-0)coords=(72, 83)
+0)coords=(59, 82)
 0)amount=48
 0)prefix=
 0)duration_days=1440.0
 0)duration_type=month
 
-1)coords=(280, 291)
+1)coords=(272, 290)
 1)amount=12
 1)prefix=
 1)duration_days=360
 1)duration_type=month
 
-2)coords=(482, 491)
+2)coords=(474, 490)
 2)amount=90
 2)prefix=
 2)duration_days=90
@@ -485,12 +485,12 @@ Lasted 4 months, three weeks and 1 day, more the 24 hours
 -------------------------------------------------------------------------------
 total=2
 
-0)coords=(7, 39)
+0)coords=(7, 38)
 0)amount=142
 0)duration_days=142.0
 0)duration_type=day
 
-1)coords=(49, 58)
+1)coords=(49, 57)
 1)amount=24
 1)duration_days=1
 1)duration_type=hour

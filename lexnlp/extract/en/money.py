@@ -1,8 +1,7 @@
-"""
-Money extraction for English.
-This module implements basic money extraction functionality in English.
-Todo:
-  * Improved unit tests and case coverage
+"""Sums of money in English text: "USD 5 million", "five dollars and fifty cents".
+
+"One Million Dollars ($1,000,000)" is one sum, and its position covers both. A sum without a country, such as "$5", is
+read with the help of the region and of the text itself, for example "all amounts are in Canadian dollars".
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -12,120 +11,42 @@ __version__ = "2.3.0"
 __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
-
-from collections import OrderedDict
-from collections.abc import Generator
+from collections.abc import Iterator
+from decimal import Decimal
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
-from lexnlp.extract.common.money_detector import MoneyDetector
-from lexnlp.extract.en.amounts import (
-    CURRENCY_PREFIX_MAP,
-    CURRENCY_SYMBOL_MAP,
-    NUM_PTN,
-    NUM_PTN_BEFORE_UNIT,
-    get_amounts,
-)
+from lexnlp.extract.common.numbers.extractors import find_money
 
-CURRENCY_TOKEN_MAP = OrderedDict(
-    [
-        ("chinese yuans", "CNY"),
-        ("chinese yuan", "CNY"),
-        ("dollars", "USD"),
-        ("dollar", "USD"),
-        ("euros", "EUR"),
-        ("euro", "EUR"),
-        ("pounds", "GBP"),
-        ("pound", "GBP"),
-        ("renminbi", "CNY"),
-        ("yens", "JPY"),
-        ("yen", "JPY"),
-        ("yuans", "CNY"),
-        ("yuan", "CNY"),
-    ]
-)
 
-TRIGGER_WORDS = ["price", "cost"]
+def get_money_annotations(text: str, float_digits: int = 4, region: str | None = None) -> Iterator[MoneyAnnotation]:
+    """
+    :param float_digits: decimals kept of a number that does not end, such as 1/3
+    :param region: country of the text, such as "CA", if known
+    """
+    yield from find_money(text, "en", float_digits, region)
 
-money_detector = MoneyDetector(
-    "en",
-    "USD",
-    CURRENCY_TOKEN_MAP,
-    CURRENCY_SYMBOL_MAP,
-    CURRENCY_PREFIX_MAP,
-    NUM_PTN,
-    TRIGGER_WORDS,
-    get_amounts,
-    num_ptn_before_unit=NUM_PTN_BEFORE_UNIT,
-)
+
+def get_money_annotation_list(text: str, float_digits: int = 4, region: str | None = None) -> list[MoneyAnnotation]:
+    return list(get_money_annotations(text, float_digits, region))
 
 
 def get_money(
-    text: str,
-    return_sources: bool = False,
-    float_digits: int = 4,
-) -> Generator[tuple[str, str, str] | tuple[str, str]]:
-    """
-    Finds usages of money in input text.
-
-    Args:
-        text (str):
-        return_sources (bool=False):
-        float_digits (int=4):
-
-    Yields:
-        Union[Tuple[str, str, str], Tuple[str, str]]
-    """
-    yield from money_detector.get_money(text, return_sources, float_digits)
+    text: str, return_sources: bool = False, float_digits: int = 4
+) -> Iterator[tuple[Decimal, str] | tuple[Decimal, str, str]]:
+    """Yield (amount, currency), with ``return_sources`` also the text."""
+    for ant in get_money_annotations(text, float_digits):
+        yield (ant.amount, ant.currency, ant.text) if return_sources else (ant.amount, ant.currency)
 
 
 def get_money_list(
-    text: str,
-    return_sources: bool = False,
-    float_digits: int = 4,
-) -> list[tuple[str, str, str] | tuple[str, str]]:
-    """
-    Gets a list of usages of money found in input text.
-
-    Args:
-        text (str):
-        return_sources (bool=False):
-        float_digits (int=4):
-
-    Returns:
-       A list of Union[Tuple[str, str, str], Tuple[str, str]]
-    """
+    text: str, return_sources: bool = False, float_digits: int = 4
+) -> list[tuple[Decimal, str] | tuple[Decimal, str, str]]:
     return list(get_money(text, return_sources, float_digits))
 
 
-def get_money_annotations(
-    text: str,
-    float_digits: int = 4,
-) -> Generator[MoneyAnnotation]:
-    """
-    Gets MoneyAnnotations found in input text.
-
-    Args:
-        text (str):
-        float_digits (int=4):
-
-    Yields:
-        MoneyAnnotation
-    """
-    yield from money_detector.get_money_annotations(text, float_digits)
-
-
-def get_money_annotation_list(
-    text: str,
-    float_digits: int = 4,
-) -> list[MoneyAnnotation]:
-    """
-    Gets a list of MoneyAnnotations found in input text.
-
-    Args:
-        text (str):
-        float_digits (int=4):
-
-    Returns:
-        A list of MoneyAnnotations.
-    """
-    return list(get_money_annotations(text, float_digits))
+__all__ = [
+    "get_money",
+    "get_money_annotation_list",
+    "get_money_annotations",
+    "get_money_list",
+]

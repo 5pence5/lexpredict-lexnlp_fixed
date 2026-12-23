@@ -1,0 +1,45 @@
+"""Command line: ``python -m lexnext.compare old.txt new.txt --format html``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from lexnext.compare.api import compare
+from lexnext.compare.report import to_html, to_markdown
+
+
+def main(arguments: list[str] | None = None) -> int:
+    """Compare two text files. Return 1 when a change of substance was found, else 0."""
+    parser = argparse.ArgumentParser(
+        prog="python -m lexnext.compare", description="Compare two contract versions by meaning."
+    )
+    parser.add_argument("old", type=Path)
+    parser.add_argument("new", type=Path)
+    parser.add_argument("--format", choices=("markdown", "json", "html"), default="markdown")
+    parser.add_argument(
+        "--template", action="store_true", default=None, help="the first file has blanks to fill in"
+    )
+    options = parser.parse_args(arguments)
+    texts = []
+    for path in (options.old, options.new):
+        try:
+            texts.append(path.read_bytes().decode("utf-8"))
+        except (OSError, UnicodeDecodeError) as error:
+            sys.stderr.write(f"Cannot read {path}: {error}\n")
+            return 2
+    result = compare(*texts, template=options.template)
+    if options.format == "json":
+        output = json.dumps(result.to_dict(), ensure_ascii=False, indent=2) + "\n"
+    elif options.format == "html":
+        output = to_html(result, f"{options.old.name} and {options.new.name}")
+    else:
+        output = to_markdown(result)
+    sys.stdout.write(output)
+    return 1 if result.substantive else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
