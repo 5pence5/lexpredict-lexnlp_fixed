@@ -17,6 +17,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
 | `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
 | `period.lookback` | A period that is measured and not due, such as "the 12 months before the claim" | `DeadlineRule` |
+| `period.event` | A time tied to an event with no amount, such as "during the Term" or "until the Closing". Not a deadline | `EventPeriod` |
 | `recurrence` | A time that repeats: "each calendar quarter" | `RecurrenceValue` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
