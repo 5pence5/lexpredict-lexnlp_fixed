@@ -42,9 +42,7 @@ facts = Facts(
             conditions=(at("If the Supplier fails to deliver the goods in time"),),
         ),
     ),
-    deadlines=(
-        Deadline(id="d", start=start, end=end, relation="within", value=30, unit="day"),
-    ),
+    deadlines=(Deadline(id="d", start=start, end=end, relation="within", value=30, unit="day"),),
     amounts=(Amount(id="a", start=fee, end=fee_end, kind="fixed", value="500", currency="GBP"),),
 )
 graph = build_graph(facts)
@@ -63,10 +61,10 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 ```python
 family = build_family(base_facts, [first_amendment, second_amendment], as_of=date(2026, 1, 1))
-family.graph           # what is in force on that date
-family.effects()       # the duties before and after each change
-family.source(quote)   # which document really says it, and where
-family.problems        # instructions that were not applied: read these first
+family.graph  # what is in force on that date
+family.effects()  # the duties before and after each change
+family.source(quote)  # which document really says it, and where
+family.problems  # instructions that were not applied: read these first
 ```
 
 An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. `match_base` ranks the contracts that an amendment may belong to.
