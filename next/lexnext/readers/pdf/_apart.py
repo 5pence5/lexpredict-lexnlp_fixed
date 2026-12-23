@@ -143,7 +143,10 @@ def serve() -> None:
         answer = {"error": error.code, "message": str(error)}
     except (PdfMissingError, OcrMissingError, ValueError) as error:
         answer = {"error": type(error).__name__, "message": str(error)}
-    except MemoryError:
+    except ImportError as error:
+        message = f"install the extra 'ocr' to read scanned pages ({error})"
+        answer = {"error": "OcrMissingError", "message": message}
+    except Exception:
         answer = {"error": "pdf.crashed"}
     out.write(json.dumps(answer).encode() + b"\n")
     out.flush()
