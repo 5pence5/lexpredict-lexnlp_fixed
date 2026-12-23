@@ -172,6 +172,41 @@ def test_plugin_rules() -> None:
     check_hostile(ObligationExtractor(), setup=register)
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "3. Fees and payment\n\n3.1 The Customer shall pay the Fees.",
+        "2. Term\n2.1 The Customer shall pay the Fees.",
+        "2. Term and renewal\nThe Customer shall pay the Fees.",
+        "Section 4 Notices to parties\nThe Customer shall pay the Fees.",
+        'Clause 2 now reads: "The Customer shall pay the Fees."\n\n3. Other terms stay.',
+    ],
+)
+def test_title_or_quotation_beside_a_norm(text: str) -> None:
+    assert one(text).span.text == "The Customer shall pay the Fees"
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor"),
+    [
+        ("The CMA and HFEA will protect all information.", "obligation", "The CMA and HFEA"),
+        ("The United States will notify the City.", "obligation", "The United States"),
+        ("Users will have to upload a tax document.", "obligation", "Users"),
+        ("You need to get a permit.", "obligation", "You"),
+        ("The Buyer does not have to pay the Fee.", "exemption", "The Buyer"),
+    ],
+)
+def test_public_bodies_and_plain_english(text: str, kind: str, actor: str) -> None:
+    norm = one(text)
+    assert norm.bearer is not None
+    assert (norm.kind, norm.bearer.text) == (kind, actor)
+
+
+def test_numbered_list_is_not_a_title() -> None:
+    norm = one("The Supplier shall provide the following:\n1. Office space\n2. Cleaning.")
+    assert norm.verb.text == "provide"
+
+
 @pytest.mark.parametrize("text", [*SAMPLES, *FRAGMENTS])
 def test_text_cut_anywhere(text: str) -> None:
     for i in range(len(text) + 1):

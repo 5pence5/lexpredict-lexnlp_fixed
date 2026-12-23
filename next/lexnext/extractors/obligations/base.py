@@ -248,6 +248,12 @@ class TextReader:
             and not (toks[b - 1].text == "." and toks[b - 2].low in lx.ABBREVIATIONS)
         ):
             b -= 1
+        if (
+            b - 1 > a
+            and toks[b - 1].text in '"”'
+            and not any(t.text in '"“' for t in toks[a : b - 1])
+        ):
+            return self._span(a, b - 1)  # the quotation opened before this span
         while a < b - 1 and toks[a].text in ",;:.—–-":  # noqa: RUF001
             a += 1
         opened = sum((t.text == "(") - (t.text == ")") for t in toks[a:b])

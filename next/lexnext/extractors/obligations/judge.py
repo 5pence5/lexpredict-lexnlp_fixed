@@ -30,6 +30,8 @@ class JudgeReader(TextReader):
             and self.toks[s.b - 1].cap
         ):
             s.person = True
+        if not s.person and not s.relative and not t.passive and not t.soft and self._acts(s, verb):
+            s.person = True
         if s.person and not s.relative:
             self._trim(s)
         if neg and not t.negative:
@@ -236,6 +238,16 @@ class JudgeReader(TextReader):
         if s.promisor and verb not in lx.EFFECT_VERBS:
             return kind, s.promisor, 0.6
         return None
+
+    def _acts(self, s: Subject, verb: str) -> bool:
+        """Return whether an unknown name does what only somebody can do: "HFEA will protect"."""
+        if verb not in lx.ACTION_VERBS - lx.EFFECT_VERBS - lx.COMPLIANCE_VERBS - lx.STATIVE_VERBS:
+            return False
+        words = [t for t in self.toks[s.a : s.b] if t.word]
+        last = self.toks[s.b - 1]
+        if not last.cap or any(t.low in lx.THING_NOUNS | lx.PREPOSITIONS for t in words):
+            return False
+        return not all(t.text.isupper() for t in self.toks[s.b : s.b + 4] if t.word)
 
     def _trim(self, s: Subject) -> None:
         """Cut "each Party at its own expense" to "each Party"."""

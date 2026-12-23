@@ -41,6 +41,9 @@ NOT_ADVERBS = _w(
 
 # People and bodies that can hold a duty or a right.
 PERSON_NOUNS = _w(
+    "police governments states school schools college organisation organisations organization "
+    "organizations trustee trustees regulator regulators custodian custodians declarant signatory "
+    "signatories undersigned accommodation ministers minister inspectorate registrar "
     "official officials applicant applicants "
     "party parties company companies corporation bank banks client clients customer customers "
     "supplier vendor agent agents affiliate affiliates subsidiary subsidiaries person persons "

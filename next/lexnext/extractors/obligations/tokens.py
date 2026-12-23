@@ -146,9 +146,18 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
     """Split into sentences. A labelled list stays with the words that introduce it."""
     cuts = [0]
     open_list = False
+    line = 0  # where the current line starts
+    listed = bool(toks and toks[0].label)  # whether a list was open before this line
     for i in range(1, len(toks)):
         p, t = toks[i - 1], toks[i]
         cut = False
+        if "\n" in t.gap:
+            title = not listed and _is_title(toks, line, i)
+            line, listed = i, open_list and not title
+            if title:
+                cuts.append(i)
+                open_list = bool(t.label)
+                continue
         if ends_sentence(toks, i):
             cut = not (t.label and open_list)
         elif "\n" in t.gap and t.gap.count("\n") >= 2:
@@ -166,13 +175,38 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
 
 
+def _is_title(toks: list[Token], a: int, i: int) -> bool:
+    """Return whether the line ``[a, i)`` is a clause title: "3. Fees and payment"."""
+    k = a + (toks[a].low in ("section", "article", "clause", "schedule", "part"))
+    numbered = k < i and toks[k].text[0].isdigit()
+    if not numbered and not (a < k < i and toks[k].cap):
+        return False
+    k += 1
+    if k < i and toks[k].text in ".:)":
+        k += 1
+    words, nxt = toks[k:i], toks[i]
+    if not words or len(words) > 9 or not words[0].cap or nxt.low in lx.MODALS:
+        return False
+    if any(t.low in lx.MODALS or t.text in '.;:"“' for t in words) or words[-1].text == ",":
+        return False
+    if words[-1].low in lx.CONJ | lx.PREPOSITIONS | lx.DETERMINERS:
+        return False
+    if nxt.text[0].isdigit() or nxt.label:
+        return True
+    return nxt.cap and (nxt.gap.count("\n") > 1 or toks[i - 1].end - toks[a].start < 45)
+
+
 def ends_sentence(toks: list[Token], i: int) -> bool:
     """Return whether a sentence ends right before token ``i``, a closing quote allowed."""
     p = toks[i - 1]
     if p.text == ".":
         return _sentence_end(toks, i)
     return (
-        p.text in '"”)' and i >= 3 and toks[i - 2].text == "." and bool(toks[i].gap) and toks[i].cap
+        p.text in '"”)'
+        and i >= 3
+        and toks[i - 2].text == "."
+        and bool(toks[i].gap)
+        and (toks[i].cap or toks[i].text[0].isdigit() or toks[i].label is not None)
     )
 
 

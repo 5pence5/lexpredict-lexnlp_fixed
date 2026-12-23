@@ -57,8 +57,17 @@ class TriggerReader(TextReader):
             and self._low(i - 1) in ("and", "or", "but", ",")
         ):
             return self._done(Trigger(i, i + 2, "prohibition", i + 2, "promise-not"), b)
-        if low == "need" and self._low(i + 1) == "not" and self._low(i + 2) != "be":
+        if low == "need" and self._low(i + 1) == "not":
             return self._done(Trigger(i, i + 2, "exemption", i + 2, "need-not"), b)
+        if low in ("do", "does") and self._low(i + 1) == "not":
+            if self._low(i + 2) in ("have", "need") and self._low(i + 3) == "to":
+                return self._done(Trigger(i, i + 4, "exemption", i + 4, "need-not"), b)
+        elif (
+            low in ("have", "has", "need", "needs")
+            and self._low(i + 1) == "to"
+            and self._low(i - 1) not in lx.MODALS | {"not", "to", "and", "or"}
+        ):
+            return self._done(Trigger(i, i + 2, "obligation", i + 2, "have-to"), b)
         return None
 
     def _done(self, t: Trigger, b: int) -> Trigger | None:
@@ -186,7 +195,13 @@ class TriggerReader(TextReader):
         if k >= b:
             return None
         w = self._low(k)
-        if w == "be" or (w == "remain" and any(self._low(q) in lx.BE_DUTY for q in (k + 1, k + 2))):
+        if w in ("have", "need") and self._low(k + 1) == "to":  # "will have to", "may need to"
+            if kind == "right":
+                return None
+            t = self._done(Trigger(a, k + 2, "exemption" if neg else kind, k + 2, "have-to"), b)
+        elif w == "be" or (
+            w == "remain" and any(self._low(q) in lx.BE_DUTY for q in (k + 1, k + 2))
+        ):
             t = self._be(a, k + 1, b, modal, neg)
         elif w == "have":
             t = self._have(a, k + 1, b, modal, neg)
