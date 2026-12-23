@@ -10,9 +10,14 @@ from lexnext import Document, Engine, Extraction, ExtractionResult
 
 from .certify import Certificate, MissLimit, Per, Policy, Unit, certify
 from .fit import Claim, ConfidenceModel, fit
-from .observations import Observation, observe, split_units
+from .observations import Observation, Opinion, observe, split_units
+from .second import SecondOpinion, fit_second
 
 SCHEMA: Final = "review-policy/1"
+SCHEMA_SECOND: Final = "review-policy/2"
+"""With a second model. Its own name, so that older code refuses it and never ignores it."""
+
+NO_OPINION: Final = "no second opinion"
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +55,8 @@ class Reviewer:
     model: ConfidenceModel
     policy: Policy
     misses: MissLimit | None = None
+    second: SecondOpinion | None = None
+    """Set when a second model's opinions were part of what was measured."""
 
     def review_text(
         self,
@@ -83,6 +90,7 @@ class Reviewer:
         *,
         contract_type: str | None,
         accept_unseen_types: bool = False,
+        opinions: Mapping[str, Opinion] | None = None,
     ) -> Review:
         """Sort the extractions of one document.
 
@@ -98,6 +106,10 @@ class Reviewer:
                 does not cover other types, so by default nothing in them is
                 accepted. ``True`` accepts on confidence alone. See
                 :func:`leave_one_type_out` for how well that would have gone.
+            opinions: What the second model said, by the id of the extraction. Needed
+                when the reviewer was built with one. Claims without an opinion go to
+                a person, with the reason ``"no second opinion"``: ask the model about
+                those and call this again.
         """
         if self.policy.unit == "contract_type":
             contract_type = None  # proven for types the model does not know
@@ -106,7 +118,7 @@ class Reviewer:
         )
         typed = any(n.startswith("type:") for m in self.model.places.values() for n in m.names)
         covered = known or not typed or self.policy.unit == "contract_type" or accept_unseen_types
-        items = observe(result, unit="", contract_type=contract_type)
+        items = observe(result, unit="", contract_type=contract_type, opinions=opinions)
         by_item = dict(zip(map(id, items), result.extractions, strict=True))
         accepted: list[Decision] = []
         to_review: list[Decision] = []
@@ -118,7 +130,9 @@ class Reviewer:
                 to_review.append(Decision(by_item[id(item)], None, "never measured"))
         scored = self.model.claims(items)
         drop_below = None if self.misses is None else self.misses.threshold
-        for claim in scored:
+        for first in scored:
+            unread = self.second is not None and self.second.missing(first.item)
+            claim = first if self.second is None or unread else self.second.apply([first])[0]
             extraction = by_item[id(claim.item)]
             needed = self.policy.threshold(claim.item)
             if any(_same_place(claim.item, other) for other in strangers):
@@ -127,6 +141,8 @@ class Reviewer:
             elif not covered:
                 reason = "contract type not measured"
                 to_review.append(Decision(extraction, claim.confidence, reason))
+            elif unread:
+                to_review.append(Decision(extraction, claim.confidence, NO_OPINION))
             elif needed is not None and claim.confidence >= needed:
                 accepted.append(Decision(extraction, claim.confidence, "above the limit"))
             elif drop_below is not None and claim.confidence < drop_below:
@@ -152,7 +168,7 @@ class Reviewer:
     def to_dict(self) -> dict[str, Any]:
         """Return a form that survives JSON."""
         return {
-            "schema": SCHEMA,
+            "schema": SCHEMA if self.second is None else SCHEMA_SECOND,
             "model": self.model.to_dict(),
             "policy": {
                 "error": self.policy.error,
@@ -162,13 +178,14 @@ class Reviewer:
                 "certificates": [asdict(c) for c in self.policy.certificates],
             },
             "misses": None if self.misses is None else asdict(self.misses),
+            **({} if self.second is None else {"second": self.second.to_dict()}),
         }
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Reviewer:
         """Read what :meth:`to_dict` wrote."""
-        if data.get("schema") != SCHEMA:
-            raise ValueError(f"the reviewer is not in the {SCHEMA!r} format")
+        if data.get("schema") not in {SCHEMA, SCHEMA_SECOND}:
+            raise ValueError(f"the reviewer is not in the {SCHEMA!r} or {SCHEMA_SECOND!r} format")
         policy = data["policy"]
         misses = data["misses"]
         return cls(
@@ -181,6 +198,7 @@ class Reviewer:
                 tuple(Certificate(**c) for c in policy["certificates"]),
             ),
             None if misses is None else MissLimit(**misses),
+            SecondOpinion.from_dict(data["second"]) if data["schema"] == SCHEMA_SECOND else None,
         )
 
 
@@ -201,7 +219,11 @@ def build_reviewer(
     unit: Unit = "unit",
     use_support: bool = True,
 ) -> Reviewer:
-    """Measure confidence on half of the labelled units and certify on the other half."""
+    """Measure confidence on half of the labelled units and certify on the other half.
+
+    If the observations carry a second model's opinions, the limit is proven for the
+    two together. The model must then have read every claim of the kinds it covers.
+    """
     if unit == "contract_type":
         by_type = [_as_unit(o) for o in observations]
         first, _ = split_units(by_type)
@@ -214,10 +236,12 @@ def build_reviewer(
     else:
         fitting, checking = split_units(observations)
     model = fit(fitting, dataset=dataset, date=date, use_support=use_support)
-    policy = certify(
-        model.claims(fitting), model.claims(checking), error=error, risk=risk, per=per, unit=unit
-    )
-    return Reviewer(model, policy)
+    tuning, proving = model.claims(fitting), model.claims(checking)
+    second = fit_second(tuning)
+    if second is not None:
+        tuning, proving = second.apply(tuning), second.apply(proving)
+    policy = certify(tuning, proving, error=error, risk=risk, per=per, unit=unit)
+    return Reviewer(model, policy, second=second)
 
 
 def _as_unit(item: Observation) -> Observation:
@@ -260,5 +284,8 @@ def leave_one_type_out(
             rest, dataset="leave one type out", date="", error=error, risk=risk, per=per
         )
         held_out = [o for o in observations if o.contract_type == name]
-        out.append(TypeResult(name, tuple(reviewer.model.claims(held_out)), reviewer.policy))
+        claims = reviewer.model.claims(held_out)
+        if reviewer.second is not None:
+            claims = reviewer.second.apply(claims)
+        out.append(TypeResult(name, tuple(claims), reviewer.policy))
     return out
