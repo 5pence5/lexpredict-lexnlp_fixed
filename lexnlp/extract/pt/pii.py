@@ -1,16 +1,11 @@
-"""PII extraction for Portuguese (pt-BR).
+"""Personal data in Portuguese texts: phone numbers, e-mail addresses and personal identity numbers.
 
-Mirrors :mod:`lexnlp.extract.en.pii`, scoped to the PII surface that
-applies in Brazilian contracts:
+Phone numbers are Brazilian ("(11) 91234-5678", "+55 11 1234-5678", "0800 123 4567"), Portuguese ("+351 912 345
+678", or nine digits after "telefone", "tel.", "telemóvel", "fax") or carry the country code of another
+Portuguese-speaking country. A year range ("2019-2020") and the digits of a CPF or CNPJ are not phones.
 
-- Brazilian phone numbers — landline ``(11) 1234-5678`` and mobile
-  ``(11) 91234-5678`` formats, optional international prefix ``+55``,
-  optional area-code parentheses, optional dash separator.
-- Email addresses — same syntax everywhere; we re-export the canonical
-  RFC-5321 style regex from :mod:`lexnlp.extract.common`.
-
-CPF and CNPJ are already covered by :mod:`lexnlp.extract.pt.identifiers`,
-so this module deliberately omits them to avoid duplicate annotations.
+Personal numbers (CPF, PIS, RG, and the Portuguese NIF, NISS, citizen card and passport) come from
+:mod:`lexnlp.extract.pt.identifiers`. Company numbers are not personal data and are left out.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -22,10 +17,14 @@ __email__ = "support@contraxsuite.com"
 
 
 from collections.abc import Iterator
+from typing import Final
 
 import regex as re
 
 from lexnlp.extract.common.annotations.phone_annotation import PhoneAnnotation
+from lexnlp.extract.common.annotations.ssn_annotation import SsnAnnotation
+from lexnlp.extract.pt.identifiers import get_identifier_annotations
+from lexnlp.extract.pt.regions import normalize_region
 
 # Brazilian phone number formats:
 #   ``+55 11 91234-5678``   (international prefix + DDD + 9-digit mobile)
@@ -42,7 +41,7 @@ from lexnlp.extract.common.annotations.phone_annotation import PhoneAnnotation
 #                            also dash-anchored)
 #   ``0800 123 4567``        (toll-free)
 PHONE_PTN_RE = re.compile(
-    r"(?<![\d-])"
+    r"(?<![\d-])(?<!\d[./])"
     r"(?P<phone>"
     # Format 1: full DDD form. Allows the optional ``+55`` country code
     # OR a legacy ``0XX`` / ``0<digits>`` operator-selection prefix.
@@ -61,7 +60,7 @@ PHONE_PTN_RE = re.compile(
     # Format 4: legacy 7-digit local without DDD (mandatory dash).
     r"|\d{3}-\d{4}"
     r")"
-    r"(?![\d-])"
+    r"(?![\d-]|[./]\d)"
 )
 
 # Pragmatic email regex — matches the vast majority of legitimate
@@ -73,53 +72,122 @@ EMAIL_PTN_RE = re.compile(
 )
 
 
+#: Country codes of the Portuguese-speaking countries but Brazil: Portugal, Angola, Mozambique, Cape Verde,
+#: Guinea-Bissau, Sao Tome and Principe, Timor-Leste.
+_INTERNATIONAL_PHONE_RE: Final = re.compile(
+    r"(?<![\w+])(?P<phone>(?:\+|00)(?:351|244|258|238|245|239|670)[ .-]?(?:\d[ .-]?){6,8}\d)(?![\d-]|[./]\d)"
+)
+_PHONE_LABEL_PTN: Final = r"(?:tele(?:fone|móvel|fax)|tel(?:ef|em)?|tlm|tlf|fax|celular|fone|contacto?|whatsapp)"
+_LABEL_BEFORE_RE: Final = re.compile(
+    rf"(?<!\w){_PHONE_LABEL_PTN}(?:es|s)?\b[\s.:/ºn-]{{0,8}}(?:\(?\+?\d{{2,3}}\)?\s?)?\Z", re.IGNORECASE
+)
+# Nine digits starting with 2 (fixed), 9 (mobile), 3, 7 or 8 (service numbers), after a label.
+_PORTUGUESE_PHONE_RE: Final = re.compile(
+    rf"(?<!\w){_PHONE_LABEL_PTN}(?:es|s)?\b[\s.:/ºn-]{{0,8}}"
+    r"(?P<phone>(?:2\d{2}|9[1236]\d|3\d{2}|[78]0\d)[ .-]?\d{3}[ .-]?\d{3}|2\d[ .-]\d{3}[ .-]\d{2}[ .-]\d{2})(?![\d-]|[./]\d)",
+    re.IGNORECASE,
+)
+# Written in groups, no label needed when the text is known to be Portuguese.
+_GROUPED_PHONE_RE: Final = re.compile(
+    r"(?<![\w-])(?<!\d[ ./])(?P<phone>9[1236]\d \d{3} \d{3}|2\d \d{3} \d{2} \d{2}|2\d{2} \d{3} \d{3})(?![\d-]|[ ./]\d)"
+)
+_YEAR_RANGE_RE: Final = re.compile(r"(?<!\d)(?:1[89]|20)\d{2}-(?:1[89]|20)\d{2}\Z")
+_PERSONAL_KINDS: Final = frozenset({"cpf", "pis", "rg", "nif", "niss", "cc", "bi", "passport", "nuit"})
+_PHONE_LENGTHS: Final = (
+    7,  # NNN-NNNN
+    8,  # NNNN-NNNN
+    10,  # area code and eight digits
+    11,  # area code and nine digits, or 0800
+    12,  # 55 or operator prefix, area code, eight digits
+    13,  # 55 or operator prefix, area code, nine digits
+)
+
+
 def _digits_only(value: str) -> str:
     """Strip every non-digit character (including ``+``)."""
     return re.sub(r"\D", "", value)
 
 
-def get_phone_annotations(text: str) -> Iterator[PhoneAnnotation]:
-    """Yield :class:`PhoneAnnotation` for every Brazilian phone number.
-
-    The ``phone`` field is the canonical digits-only form (without the
-    ``+``); the ``text`` field preserves the original surface (with
-    whatever separators the source used). Numbers shorter than 10 digits
-    or longer than 13 are rejected as false positives.
-    """
+def _phone_spans(text: str, region: str | None) -> Iterator[tuple[int, int]]:
+    """Yield the spans of phone numbers, most certain patterns first; they may overlap."""
+    for match in _INTERNATIONAL_PHONE_RE.finditer(text):
+        yield match.span("phone")
+    for match in _PORTUGUESE_PHONE_RE.finditer(text):
+        yield match.span("phone")
+    if region and normalize_region(region) == "PT":
+        for match in _GROUPED_PHONE_RE.finditer(text):
+            yield match.span("phone")
     for match in PHONE_PTN_RE.finditer(text):
         surface = match.group("phone")
-        digits = _digits_only(surface)
-        # Accepted lengths cover (in order):
-        #   7  -> legacy 7-digit local (NNN-NNNN);
-        #   8  -> legacy 8-digit local (NNNN-NNNN) and post-2002 landline;
-        #   10 -> DDD + 8-digit landline;
-        #   11 -> DDD + 9-digit mobile;
-        #   12 -> 55 + DDD + 8 digits OR operator-prefix 0NN + DDD + 8;
-        #   13 -> 55 + DDD + 9 digits OR operator-prefix 0NN + DDD + 9.
-        if len(digits) not in (7, 8, 10, 11, 12, 13):
+        if len(_digits_only(surface)) not in _PHONE_LENGTHS:
             continue
-        yield PhoneAnnotation(
-            coords=match.span("phone"),
-            phone=digits,
-            text=surface,
-            locale="pt",
-        )
+        labelled = _LABEL_BEFORE_RE.search(text, max(0, match.start() - 30), match.start())
+        # A year range ("art. 11 2020-2021"), or a bare run of digits, is a phone only after a label.
+        if not labelled and (surface.isdigit() or ("(" not in surface and _YEAR_RANGE_RE.search(surface))):
+            continue
+        yield match.span("phone")
 
 
-def get_phones(text: str) -> Iterator[str]:
-    """Yield the canonical digits-only phone for every match in *text*."""
-    for ant in get_phone_annotations(text):
+def _find_pii(text: str, region: str | None) -> list[PhoneAnnotation | SsnAnnotation]:
+    """Return phones and personal numbers in text order. A number that is an identifier is no phone."""
+    found: list[tuple[int, int, int, PhoneAnnotation | SsnAnnotation | None]] = []
+    for item in get_identifier_annotations(text, region=region):
+        annotation = None
+        if item.kind in _PERSONAL_KINDS:
+            annotation = SsnAnnotation(coords=item.coords, locale="pt", text=item.surface, number=item.value)
+        found.append((item.coords[0], 0, item.coords[1], annotation))
+    for rank, (start, end) in enumerate(_phone_spans(text, region), start=1):
+        surface = text[start:end]
+        phone = PhoneAnnotation(coords=(start, end), phone=_digits_only(surface), text=surface, locale="pt")
+        found.append((start, rank, end, phone))
+    kept: list[PhoneAnnotation | SsnAnnotation] = []
+    end_of_previous = 0
+    for start, _, end, annotation in sorted(found, key=lambda entry: entry[:3]):
+        if start >= end_of_previous:
+            end_of_previous = end
+            if annotation is not None:
+                kept.append(annotation)
+    return kept
+
+
+def get_phone_annotations(text: str, *, region: str | None = None) -> Iterator[PhoneAnnotation]:
+    """
+    Yield the phone numbers. ``phone`` holds the digits only, ``text`` the number as written.
+
+    ``region="PT"`` also reads Portuguese numbers without a label when they are written in groups
+    ("912 345 678"). None means Brazil.
+    """
+    for annotation in _find_pii(text, region):
+        if isinstance(annotation, PhoneAnnotation):
+            yield annotation
+
+
+def get_phones(text: str, *, region: str | None = None) -> Iterator[str]:
+    """Yield the digits of every phone number; see :func:`get_phone_annotations`."""
+    for ant in get_phone_annotations(text, region=region):
         yield ant.phone
 
 
-def get_phone_list(text: str) -> list[str]:
-    """Return all canonical phone strings in *text* as a list."""
-    return list(get_phones(text))
+def get_phone_list(text: str, *, region: str | None = None) -> list[str]:
+    """Return the digits of every phone number as a list."""
+    return list(get_phones(text, region=region))
 
 
-def get_phone_annotation_list(text: str) -> list[PhoneAnnotation]:
-    """Return all phone annotations in *text* as a list."""
-    return list(get_phone_annotations(text))
+def get_phone_annotation_list(text: str, *, region: str | None = None) -> list[PhoneAnnotation]:
+    """Return the phone annotations as a list."""
+    return list(get_phone_annotations(text, region=region))
+
+
+def get_ssn_annotations(text: str, *, region: str | None = None) -> Iterator[SsnAnnotation]:
+    """Yield personal numbers (CPF, PIS, RG, NIF of a person, NISS, citizen card, passport)."""
+    for annotation in _find_pii(text, region):
+        if isinstance(annotation, SsnAnnotation):
+            yield annotation
+
+
+def get_ssn_annotation_list(text: str, *, region: str | None = None) -> list[SsnAnnotation]:
+    """Return what :func:`get_ssn_annotations` yields as a list."""
+    return list(get_ssn_annotations(text, region=region))
 
 
 def get_emails(text: str) -> Iterator[str]:
@@ -133,15 +201,18 @@ def get_email_list(text: str) -> list[str]:
     return list(get_emails(text))
 
 
-def get_pii_annotations(text: str) -> Iterator[PhoneAnnotation]:
-    """Yield phone PII annotations for *text*.
-
-    Email addresses are surfaced via :func:`get_emails` (no dedicated
-    annotation class exists in lexnlp/common). Callers that want both
-    streams can iterate ``get_phone_annotations`` and ``get_emails``
-    side-by-side.
+def get_pii_annotations(text: str, *, region: str | None = None) -> Iterator[PhoneAnnotation | SsnAnnotation]:
     """
-    yield from get_phone_annotations(text)
+    Yield phone numbers and personal numbers in text order.
+
+    E-mail addresses have no annotation class and come from :func:`get_emails`.
+    """
+    yield from _find_pii(text, region)
+
+
+def get_pii_annotation_list(text: str, *, region: str | None = None) -> list[PhoneAnnotation | SsnAnnotation]:
+    """Return what :func:`get_pii_annotations` yields as a list."""
+    return _find_pii(text, region)
 
 
 __all__ = [
@@ -153,5 +224,8 @@ __all__ = [
     "get_phone_annotations",
     "get_phone_list",
     "get_phones",
+    "get_pii_annotation_list",
     "get_pii_annotations",
+    "get_ssn_annotation_list",
+    "get_ssn_annotations",
 ]

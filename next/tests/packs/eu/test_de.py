@@ -257,6 +257,9 @@ def test_identifiers(text: str, expected: list[tuple[str, str, dict[str, str]]])
 )
 def test_awkward_text_stays_fast(fragment: str) -> None:
     text = fragment * (15_000 // len(fragment))
+    # The first use loads data and compiles patterns, which is not measured here.
+    references("de").find("")
+    list(companies("de").find(""))
     start = time.perf_counter()
     references("de").find(text)
     list(companies("de").find(text))

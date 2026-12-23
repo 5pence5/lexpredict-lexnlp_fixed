@@ -6,8 +6,6 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import os
-
 import pytest
 
 from lexnlp.extract.common.annotation_locator_type import AnnotationLocatorType
@@ -16,19 +14,16 @@ from lexnlp.extract.en.definitions import (
     get_definitions,
     parser_ml_classifier,
 )
-from lexnlp.extract.ml.environment import ENV_EN_DATA_DIRECTORY
 
 TEXT = (
     '"Consolidated EBITDA" means, for any period, for the Company and its Subsidiaries '
     "on a consolidated basis, an amount equal to Consolidated Net Income for such period"
 )
 
-TRAINED_MODEL_PATH = os.path.join(ENV_EN_DATA_DIRECTORY, "definition_model_layered.skops.zip")
-
 
 def _ensure_ml_loaded() -> None:
     if not parser_ml_classifier.initialized:
-        parser_ml_classifier.load_compressed(TRAINED_MODEL_PATH)
+        parser_ml_classifier.load_compressed()
 
 
 class TestGetDefinitionsReturnSources:
@@ -91,7 +86,9 @@ class TestGetDefinitionsMlLocator:
         assert len(ants) >= 1
         assert "Consolidated EBITDA" in ants[0].name
         start, end = ants[0].coords
-        assert TEXT[start:end] == ants[0].text
+        assert TEXT[start:end] == ants[0].name
+        assert ants[0].text == TEXT
+        assert ants[0].kind == "means"
 
 
 class TestGetDefinitionAnnotationsMlNotInitialized:

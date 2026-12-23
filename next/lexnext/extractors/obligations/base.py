@@ -1,0 +1,265 @@
+# SPDX-License-Identifier: MIT
+"""Small steps over tokens that every reading step uses."""
+
+from __future__ import annotations
+
+from . import lexicon as lx
+from .model import Span
+from .people import People, is_adverb
+from .phrases import CLOSED, cue_at, date_comma
+from .records import Draft
+from .tokens import Token, tokenize
+
+
+class TextReader:
+    """Holds one text and moves over its tokens."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.toks: list[Token] = tokenize(text)
+        self.people = People(self.toks)
+        self._loose = False
+        self._ghost: Draft | None = None
+
+    def _low(self, i: int) -> str:
+        return self.toks[i].low if 0 <= i < len(self.toks) else ""
+
+    def _comma_close(self, k: int, b: int) -> int | None:
+        depth = 0
+        for j in range(k, min(b, k + 70)):
+            t = self.toks[j]
+            if t.text == "(":
+                depth += 1
+            elif t.text == ")":
+                depth -= 1
+            elif depth <= 0 and t.text in ";.":
+                return None
+            elif depth <= 0 and self._comma(j):
+                n = self._low(j + 1)
+                if n == "to" and self._low(j + 2) not in lx.DETERMINERS | {"the"}:
+                    return j
+                if (
+                    n
+                    in lx.CONJ
+                    | lx.PREPOSITIONS
+                    | lx.DETERMINERS
+                    | lx.RELATIVES
+                    | lx.SUBORDINATORS
+                    | lx.PRONOUNS
+                ):
+                    continue
+                if self.toks[min(j + 1, b - 1)].word:
+                    return j
+        for j in range(k, min(b, k + 40)):
+            if self.toks[j].text == ",":
+                return j
+        return None
+
+    def _paren_close(self, k: int, b: int) -> int | None:
+        depth = 0
+        for j in range(k, min(b, k + 80)):
+            if self.toks[j].text == "(":
+                depth += 1
+            elif self.toks[j].text == ")":
+                depth -= 1
+                if depth == 0:
+                    return j
+        return None
+
+    def _phrase_before_verb(self, k: int, b: int) -> int | None:
+        """Find the end of "at its own expense" in "shall at its own expense deliver"."""
+        for j in range(k + 2, min(b, k + 16)):
+            t = self.toks[j]
+            if t.text in ".;:" or t.label:
+                return None
+            if t.text == "," or t.low == "nor":
+                return None
+            if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
+                return j
+            before_noun = lx.DETERMINERS | lx.PREPOSITIONS
+            before_noun |= {"and", "or", "written", "prior", "'s", "purchase"}
+            if t.low in lx.ACTION_VERBS | {"be", "have"} and self._low(j - 1) not in before_noun:
+                return j
+        return None
+
+    def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
+        """Pass over adverbs and inserted phrases between a modal and its verb."""
+        while k < b:
+            t = self.toks[k]
+            if t.low == "not" or t.label:
+                break
+            hit = cue_at(self.toks, k, b)
+            if hit and hit[2] == k + 1 and is_adverb(t):
+                mid.append((k, k + 1))
+                k += 1
+                if self._low(k) in ("after", "upon", "following") and hit[0] in (
+                    "promptly",
+                    "immediately",
+                    "forthwith",
+                ):
+                    e = self._phrase_before_verb(k, b) or next(
+                        (j for j in range(k, min(b, k + 40)) if self.toks[j].text == ","), None
+                    )
+                    if e is None:
+                        break
+                    mid[-1] = (k - 1, e)
+                    k = e + (self.toks[e].text == ",")
+            elif (
+                is_adverb(t)
+                or t.low == "and/or"
+                or (
+                    t.low in ("and", "or")
+                    and is_adverb(self.toks[k - 1])
+                    and self._low(k + 1) in ("without", "at", "in")
+                )
+            ):
+                k += 1
+            elif t.text == ",":
+                e = self._comma_close(k + 1, b)
+                if e is None:
+                    break
+                mid.append((k + 1, e))
+                k = e + 1
+            elif t.text == "(":
+                e = self._paren_close(k, b)
+                if e is None:
+                    break
+                k = e + 1
+            elif hit and hit[1] == "timing" and self._low(hit[2]) == "to" and hit[0] in CLOSED:
+                mid.append((k, hit[2]))  # "the right at any time to inspect"
+                k = hit[2]
+            elif (
+                not plain
+                and hit
+                and hit[1] == "timing"
+                and (e := next((q for q in range(k, min(b, k + 16)) if self._comma(q)), 0))
+                and self.toks[min(e + 1, b - 1)].low
+                not in lx.CONJ | lx.PREPOSITIONS | lx.DETERMINERS
+                and not self._phrase_before_verb(k, b)
+            ):
+                mid.append((k, e))
+                k = e + 1
+            elif (
+                not plain
+                and t.low
+                in (
+                    "without",
+                    "at",
+                    "in",
+                    "within",
+                    "during",
+                    "upon",
+                    "from",
+                    "for",
+                    "on",
+                    "after",
+                    "prior",
+                    "until",
+                    "as",
+                    "by",
+                    "under",
+                )
+                and (e := self._phrase_before_verb(k, b))
+            ):
+                mid.append((k, e))
+                k = e
+            elif (
+                not plain
+                and t.low in ("upon", "by", "on", "with", "without", "at", "in", "after", "subject")
+                and (c := self._comma_before_verb(k, b))
+            ):
+                mid.append((k, c))
+                k = c + 1
+            else:
+                break
+        return k
+
+    def _comma(self, k: int) -> bool:
+        """Return whether this is a comma outside a date, unlike the one in "May 1, 2026"."""
+        return self.toks[k].text == "," and not date_comma(self.toks, k)
+
+    def _comma_before_verb(self, k: int, b: int) -> int | None:
+        """Find the comma in "may upon written notice to Acme, terminate"."""
+        for j in range(k + 1, min(b - 1, k + 25)):
+            if self.toks[j].text in ".;:":
+                return None
+            if self._comma(j):
+                return j if self._low(j + 1) in lx.ACTION_VERBS else None
+        return None
+
+    def _participle(self, k: int) -> bool:
+        low = self._low(k)
+        return low in lx.IRREGULAR_PARTICIPLES or (
+            (low.endswith("ed") and low not in lx.NOT_PARTICIPLES) or low.endswith("-paid")
+        )
+
+    def _base_verb(self, k: int) -> bool:
+        return self._low(k) in lx.ACTION_VERBS and self._low(k - 1) not in lx.DETERMINERS
+
+    def _starts_np(self, k: int) -> bool:
+        t = self.toks[k]
+        return (
+            t.low in lx.DETERMINERS | lx.PRONOUNS
+            or t.cap
+            or self.people.noun(k)
+            or t.low in lx.THING_NOUNS
+        )
+
+    def _neg(self, k: int) -> bool:
+        return self._low(k) in lx.NEG_DETERMINERS
+
+    def _name_like(self, a: int, b: int) -> bool:
+        """Return whether this is an unknown name with no article, such as "Valeant"."""
+        toks = self.toks[a:b]
+        if (
+            len(toks) > 2
+            and toks[1].low == "of"
+            and toks[0].low in ("each", "either", "neither", "both")
+        ):
+            toks = toks[2:]
+        if (
+            len(toks) > 8
+            or not toks
+            or not all(t.word and (t.cap or t.low in ("and", "or", "&")) for t in toks)
+        ):
+            return False
+        if toks[0].low in lx.DETERMINERS or not toks[-1].cap or not toks[0].cap:
+            return False
+        if len(toks) > 1 and toks[-1].low in (
+            "communications",
+            "technologies",
+            "holdings",
+            "industries",
+            "media",
+            "time",
+            "networks",
+        ):
+            toks = toks[:-1]
+        if any(t.low in lx.THING_NOUNS | lx.PREPOSITIONS for t in toks):
+            return False
+        return toks[-1].low[-3:] not in ("ion", "ing", "ent", "nce", "ity", "ure")
+
+    def _span(self, a: int, b: int) -> Span:
+        """Return the source span of tokens ``[a, b)``, without loose punctuation at the ends."""
+        toks = self.toks
+        while (
+            b - 1 > a
+            and (toks[b - 1].text in ",;:.—–-" or toks[b - 1].low in ("and", "or", "but"))  # noqa: RUF001
+            and not (toks[b - 1].text == "." and toks[b - 2].low in lx.ABBREVIATIONS)
+        ):
+            b -= 1
+        if (
+            b - 1 > a
+            and toks[b - 1].text in '"”'
+            and not any(t.text in '"“' for t in toks[a : b - 1])
+        ):
+            return self._span(a, b - 1)  # the quotation opened before this span
+        while a < b - 1 and toks[a].text in ",;:.—–-":  # noqa: RUF001
+            a += 1
+        opened = sum((t.text == "(") - (t.text == ")") for t in toks[a:b])
+        if opened < 0 and toks[b - 1].text == ")":
+            b -= 1
+        if opened > 0 and b < len(toks) and toks[b].text == ")":
+            b += 1
+        s, e = toks[a].start, toks[b - 1].end
+        return Span(s, e, self.text[s:e])

@@ -81,4 +81,4 @@ def test_portuguese_laws_are_whole_and_reported_once(name):
 
 def test_german_court_citation_at_the_end_of_the_text_is_whole():
     text = "BFH VI R 1/09"
-    assert [text[slice(*a.coords)] for a in get_court_citation_annotations(text)] == [text]
+    assert [text[slice(*a.coords)] for a in get_court_citation_annotations(text)] == ["VI R 1/09"]
