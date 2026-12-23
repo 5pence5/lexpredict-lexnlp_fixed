@@ -1,0 +1,394 @@
+"""Numbers, money, percentages and dates as one language writes them.
+
+The formats, number words, currencies and months come from the language's data
+file. ``Decimal`` is used throughout, so no amount is ever rounded.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass
+from decimal import Decimal
+from functools import cache
+from typing import Final
+
+from ... import DateValue, MoneyValue, NumberValue, PercentValue
+from .rules import Rules, any_of, expand, fold, rules
+
+_BLANK: Final = " \u00a0\u202f\u2009"
+_WORD: Final = re.compile(r"[^\W\d_]+")
+_HUNDRED: Final = 100
+_THOUSAND: Final = 1000
+
+
+@dataclass(frozen=True, slots=True)
+class Found[V]:
+    """A value and its place in the text."""
+
+    start: int
+    end: int
+    value: V
+    rule: str
+
+
+@dataclass(frozen=True, slots=True)
+class _Words:
+    """A run of number words."""
+
+    start: int
+    end: int
+    amount: int
+    count: int
+
+
+class ValueReader:
+    """Reads the numbers, amounts and dates of one language."""
+
+    def __init__(self, language: Rules) -> None:
+        self._language = language
+        numbers = language.data["numbers"]
+        self._decimal: str = numbers["decimal"]
+        self._morphemes: dict[str, int] = {
+            fold(spelling): int(value)
+            for value, words in numbers.get("words", {}).items()
+            for word in words
+            for spelling in expand(word)
+        }
+        self._multipliers = {
+            fold(spelling): int(value)
+            for value, words in numbers.get("multipliers", {}).items()
+            for word in words
+            for spelling in expand(word)
+        }
+        self._links = {fold(w) for w in numbers.get("links", [])}
+        self._articles = {fold(w) for w in numbers.get("articles", [])}
+        self._longest = max(map(len, [*self._morphemes, *self._multipliers, *self._links, ""]))
+        self._compound: bool = numbers.get("compound", False)
+        groups = numbers["groups"]
+        spaces = _BLANK if " " in groups else ""
+        marks = "".join(re.escape(g) for g in groups if g != " ")
+        decimal = re.escape(self._decimal)
+        other = "." if self._decimal == "," else ","
+        self._other = other
+        self._digits = (
+            r"(?<![\w.,/])(?:"
+            rf"\d{{1,3}}(?:([{marks}{spaces}])\d{{3}})(?:\1\d{{3}})*(?:{decimal}(?:\d+|-{{1,2}}|–))?"
+            rf"|\d{{1,3}}(?:{re.escape(other)}\d{{3}})+{decimal}\d+"
+            rf"|\d{{1,3}}(?:{decimal}\d{{3}})+{re.escape(other)}\d+"
+            rf"|\d+(?:[{decimal}{re.escape(other)}](?:\d+|-{{1,2}}(?!\d)|–))?"
+            r")(?!\d)"
+        )
+        self._number = re.compile(self._digits)
+        self._money_setup()
+        percent = any_of(language.data["percent"]["words"])
+        self._percent = re.compile(rf"\s{{0,3}}(?:%|{percent})", re.IGNORECASE)
+        self._per_mille = re.compile(r"\s{0,3}‰")
+        self._date_setup()
+
+    # ------------------------------------------------------------ numbers
+
+    def parse_number(self, text: str) -> Decimal | None:
+        """Read digits with this language's separators: ``2.924,10`` gives 2924.10."""
+        text = re.sub(r"[,.](?:-{1,2}|–)$", "", text)
+        for blank in _BLANK + "'’":
+            text = text.replace(blank, "")
+        comma, dot = text.rfind(self._decimal), text.rfind(self._other)
+        if comma >= 0 and dot >= 0:
+            # The mark that comes last is the decimal one, whatever the language.
+            mark = self._decimal if comma > dot else self._other
+        elif dot >= 0:
+            grouped = re.fullmatch(rf"\d{{1,3}}(?:{re.escape(self._other)}\d{{3}})+", text)
+            mark = self._decimal if grouped else self._other
+        else:
+            mark = self._decimal if text.count(self._decimal) == 1 else "\0"
+        whole = "".join("." if c == mark else c for c in text if c.isdigit() or c == mark)
+        return Decimal(whole) if re.fullmatch(r"\d+(?:\.\d+)?", whole) else None
+
+    def _split(self, word: str) -> list[tuple[str, int]] | None:
+        """Take a number word apart: ``fünfundzwanzig`` is 5, a link and 20."""
+        parts: list[tuple[str, int]] = []
+        at = 0
+        while at < len(word):
+            for size in range(min(self._longest, len(word) - at), 0, -1):
+                piece = word[at : at + size]
+                if piece in self._multipliers:
+                    parts.append(("times", self._multipliers[piece]))
+                elif piece in self._morphemes:
+                    parts.append(("plus", self._morphemes[piece]))
+                elif not (piece in self._links and 0 < at < len(word) - size):
+                    continue
+                at += size
+                break
+            else:
+                return None
+            if not self._compound and at < len(word):
+                return None
+        return parts
+
+    def words(self, text: str) -> Iterator[_Words]:
+        """Yield numbers written in words. A lone article such as ``un`` counts as one."""
+        run: list[tuple[str, int]] = []
+        start = end = count = 0
+        waiting = False
+        for match in _WORD.finditer(text):
+            word = fold(match[0])
+            gap = text[end : match.start()]
+            near = bool(run) and (not gap.strip(" -‑\u00a0\u202f\n") and len(gap) <= 4)
+            parts = self._split(word)
+            if parts and near:
+                run += parts
+                end, count, waiting = match.end(), count + 1, False
+            elif near and word in self._links and not waiting:
+                waiting = True
+                link_end = match.end()
+                # Hold the end of the run back until a number follows the link.
+                kept, end = end, link_end
+                run.append(("link", kept))
+            else:
+                yield from self._finish(run, start, end, count)
+                run, waiting = (list(parts), False) if parts else ([], False)
+                start, end, count = match.start(), match.end(), 1
+        yield from self._finish(run, start, end, count)
+
+    @staticmethod
+    def _finish(
+        run: list[tuple[str, int]], start: int, end: int, count: int
+    ) -> Iterator[_Words]:
+        if run and run[-1][0] == "link":
+            end = run.pop()[1]
+        parts = [p for p in run if p[0] != "link"]
+        if parts:
+            yield _Words(start, end, _compose(parts), count)
+
+    # ------------------------------------------------------------ money
+
+    def _money_setup(self) -> None:
+        money = self._language.data["money"]
+        self._currencies = {
+            fold(spelling): code
+            for code, words in money["currencies"].items()
+            for word in words
+            for spelling in expand(word)
+        }
+        plain = [w for words in money["currencies"].values() for w in words]
+        self._scales = {
+            fold(spelling): int(power)
+            for power, words in money.get("scales", {}).items()
+            for word in words
+            for spelling in expand(word)
+        }
+        scale = any_of(list(self._scales))
+        of = any_of(money.get("of", []))
+        cents = any_of(money.get("cents", []))
+        link = any_of(money.get("cents_link", []))
+        self._scale = re.compile(rf"\s{{0,3}}({scale})", re.IGNORECASE)
+        exact = [w for w in plain if len(w) <= 3]  # codes and symbols keep their case
+        loose = [w for w in plain if len(w) > 3]
+        either = rf"(?:{any_of(exact)}|(?i:{any_of(loose)}))"
+        self._after = re.compile(rf"(?:\s{{1,4}}(?i:{of}))?\s{{0,4}}({either})")
+        self._before = re.compile(rf"(?<!\w)({any_of(exact)}|(?i:{any_of(loose)}))\s{{0,3}}\Z")
+        self._cents = re.compile(
+            rf"(?:\s{{1,4}}(?:{link}))?\s{{1,4}}(\d{{1,2}}|[^\W\d_]+)\s{{1,4}}(?:{cents})", re.I
+        )
+        self._bare_cents = re.compile(rf"\s{{1,4}}(?:{cents})", re.IGNORECASE)
+        self._infix = {fold(k): v for k, v in money.get("infix", {}).items()}
+        marks = "".join(re.escape(k) for k in self._infix)
+        self._infixed = (
+            re.compile(rf"(?<![\w.,])(\d{{1,3}}(?:[. ]\d{{3}})*|\d+)\s?([{marks}])\s?(\d\d)(?!\d)")
+            if marks
+            else None
+        )
+
+    def money(self, text: str) -> Iterator[Found[MoneyValue]]:
+        """Yield amounts of money, in digits or in words."""
+        found: list[Found[MoneyValue]] = []
+        if self._infixed is not None:
+            for match in self._infixed.finditer(text):
+                whole = self.parse_number(match[1])
+                if whole is not None:
+                    amount = whole + Decimal(match[3]).scaleb(-2)
+                    value = MoneyValue(amount, self._infix[fold(match[2])])
+                    found.append(Found(match.start(), match.end(), value, "money.infix"))
+        for number in self._number.finditer(text):
+            amount_ = self.parse_number(number[0])
+            if amount_ is not None:
+                found += self._amount(text, number.start(), number.end(), amount_, "money.digits")
+        for words in self.words(text):
+            found += self._amount(text, words.start, words.end, Decimal(words.amount), "money.words")
+        last = -1
+        for item in sorted(found, key=lambda f: (f.start, -f.end)):
+            if item.start >= last:
+                yield item
+                last = item.end
+
+    def _amount(
+        self, text: str, start: int, end: int, amount: Decimal, rule: str
+    ) -> Iterator[Found[MoneyValue]]:
+        if scale := self._scale.match(text, end):
+            amount = amount.scaleb(self._scales[fold(scale[1])])
+            end = scale.end()
+        if after := self._after.match(text, end):
+            code = self._currencies[fold(after[1])]
+            end = after.end()
+            if cents := self._cents.match(text, end):
+                part = self._small(cents[1])
+                if part is not None:
+                    amount, end = amount + Decimal(part).scaleb(-2), cents.end()
+            yield Found(start, end, MoneyValue(_plain(amount), code), rule)
+        elif (before := self._before.search(text[max(0, start - 24) : start])) is not None:
+            begin = max(0, start - 24) + before.start()
+            code = self._currencies[fold(before[1])]
+            yield Found(begin, end, MoneyValue(_plain(amount), code), rule)
+        elif (cents := self._bare_cents.match(text, end)) and amount < _HUNDRED:
+            code = self._language.data["money"].get("cents_of", "EUR")
+            yield Found(start, cents.end(), MoneyValue(amount.scaleb(-2), code), rule + ".cents")
+
+    def _small(self, word: str) -> int | None:
+        if word.isdigit():
+            return int(word)
+        parts = self._split(fold(word))
+        return _compose(parts) if parts else None
+
+    # ------------------------------------------------------------ percentages and plain numbers
+
+    def percents(self, text: str) -> Iterator[Found[PercentValue]]:
+        """Yield percentages, in digits or in words."""
+        numbers = [
+            (m.start(), m.end(), self.parse_number(m[0])) for m in self._number.finditer(text)
+        ]
+        numbers += [(w.start, w.end, Decimal(w.amount)) for w in self.words(text)]
+        for start, end, amount in sorted(numbers, key=lambda n: n[:2]):
+            if amount is None:
+                continue
+            if match := self._percent.match(text, end):
+                yield Found(start, match.end(), PercentValue(amount), "percent")
+            elif match := self._per_mille.match(text, end):
+                yield Found(start, match.end(), PercentValue(amount.scaleb(-1)), "per_mille")
+
+    def number_words(self, text: str) -> Iterator[Found[NumberValue]]:
+        """Yield plain numbers in words, except a lone article such as ``un``."""
+        for words in self.words(text):
+            if words.count > 1 or fold(text[words.start : words.end]) not in self._articles:
+                value = NumberValue(Decimal(words.amount))
+                yield Found(words.start, words.end, value, "number.words")
+
+    # ------------------------------------------------------------ dates
+
+    def _date_setup(self) -> None:
+        dates = self._language.data["dates"]
+        compile_ = self._language.compile
+        self._written = [
+            compile_(p, ignore_case=True) for p in dates["patterns"]
+        ]
+        self._numeric = re.compile(
+            r"(?<![\w.,/-])(?:(?P<iso>(\d{4})-(\d{2})-(\d{2}))"
+            r"|(?P<day>\d{1,2})(?P<mark>\.\s?|/|-)(?P<month>\d{1,2})(?P=mark)"
+            r"(?P<year>\d{4}|\d{2}))(?![\w/-]|[.,]\d)"
+        )
+
+    def dates(self, text: str) -> Iterator[Found[DateValue]]:
+        """Yield dates that give at least a month and a year."""
+        found: list[Found[DateValue]] = []
+        for match in self._numeric.finditer(text):
+            if match["iso"]:
+                value = _date(int(match[2]), int(match[3]), int(match[4]))
+            else:
+                value = _date(_year(match["year"]), int(match["month"]), int(match["day"]))
+            if value is not None:
+                found.append(Found(match.start(), match.end(), value, "date.digits"))
+        for pattern in self._written:
+            for match in pattern.finditer(text):
+                value, end = self._read_written(text, match)
+                if value is not None:
+                    rule = "date.written" if value.day else "date.month"
+                    found.append(Found(match.start(), end, value, rule))
+        last = -1
+        for item in sorted(found, key=lambda f: (f.start, -f.end)):
+            if item.start >= last:
+                yield item
+                last = item.end
+
+    def _read_written(self, text: str, match: re.Match[str]) -> tuple[DateValue | None, int]:
+        groups, end = match.groupdict(), match.end()
+        month = self._language.months.get(fold(groups["month"]))
+        day = self._whole(groups["day"]) if groups.get("day") else None
+        if groups.get("year"):
+            year: int | None = _year(groups["year"])
+        elif groups.get("year_words"):
+            begin = match.start("year_words")
+            words = next(self.words(text[begin : begin + 90]), None)
+            year = words.amount if words and words.start == 0 else None
+            end = begin + words.end if words else end
+        else:
+            year = None
+        if year is None or month is None or (groups.get("day") and day is None):
+            return None, end
+        return _date(year, month, day), end
+
+    def _whole(self, word: str) -> int | None:
+        digits = re.match(r"\d{1,2}", word)
+        if digits:
+            return int(digits[0])
+        folded = fold(word)
+        if folded in self._language.ordinals:
+            return self._language.ordinals[folded]
+        found = next(self.words(word), None)
+        return found.amount if found else None
+
+    def iso_date(self, text: str) -> str | None:
+        """Return the first date in a short piece of text, as ISO."""
+        found = next(self.dates(text), None)
+        return iso(found.value) if found else None
+
+
+def iso(value: DateValue) -> str:
+    """Write a date the ISO way, with the parts it has."""
+    parts = [f"{value.year:04}"]
+    if value.month:
+        parts.append(f"{value.month:02}")
+        if value.day:
+            parts.append(f"{value.day:02}")
+    return "-".join(parts)
+
+
+def _compose(parts: list[tuple[str, int]]) -> int:
+    total = current = 0
+    for kind, value in parts:
+        if kind == "plus":
+            current += value
+        elif value == _HUNDRED:
+            current = max(current, 1) * value
+        elif 0 < total < value:
+            total, current = (total + current) * value, 0
+        else:
+            total, current = total + max(current, 1) * value, 0
+    return total + current
+
+
+def _plain(amount: Decimal) -> Decimal:
+    """Write 1.5E+6 as 1500000, and keep cents as they are."""
+    _, _, exponent = amount.as_tuple()
+    return amount.quantize(Decimal(1)) if isinstance(exponent, int) and exponent > 0 else amount
+
+
+def _year(text: str) -> int:
+    number = int("".join(c for c in text if c.isdigit()))
+    if number >= _HUNDRED:
+        return number
+    return number + (1900 if number > 40 else 2000)
+
+
+def _date(year: int, month: int, day: int | None) -> DateValue | None:
+    if not 1000 <= year <= 2999:
+        return None
+    try:
+        return DateValue(year, month, day)
+    except ValueError:
+        return None
+
+
+@cache
+def values(code: str) -> ValueReader:
+    """Return the reader for a language. Built once."""
+    return ValueReader(rules(code))

@@ -1,0 +1,241 @@
+# German. README.md in the pack explains every field.
+
+[language]
+name = "German"
+country = "de"
+slug = { "ä" = "ae", "ö" = "oe", "ü" = "ue", "ß" = "ss", "Ä" = "ae", "Ö" = "oe", "Ü" = "ue" }
+
+[ordinals]
+1 = ["erste(r|n|s|)"]
+2 = ["zweite(r|n|s|)"]
+3 = ["dritte(r|n|s|)"]
+4 = ["vierte(r|n|s|)"]
+5 = ["fünfte(r|n|s|)"]
+6 = ["sechste(r|n|s|)"]
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " ", "'", "’"]
+compound = true
+links = ["und"]
+articles = ["ein", "eine", "einen", "einem", "einer", "eines", "eins"]
+
+[numbers.words]
+0 = ["null"]
+1 = ["ein", "eins", "eine(|n|m|r|s)"]
+2 = ["zwei", "zwo"]
+3 = ["drei"]
+4 = ["vier"]
+5 = ["fünf"]
+6 = ["sechs", "sech"]
+7 = ["sieben", "sieb"]
+8 = ["acht"]
+9 = ["neun"]
+10 = ["zehn"]
+11 = ["elf"]
+12 = ["zwölf"]
+20 = ["zwanzig"]
+30 = ["dreißig", "dreissig"]
+40 = ["vierzig"]
+50 = ["fünfzig"]
+60 = ["sechzig"]
+70 = ["siebzig"]
+80 = ["achtzig"]
+90 = ["neunzig"]
+
+[numbers.multipliers]
+100 = ["hundert"]
+1000 = ["tausend"]
+1000000 = ["million(|en)"]
+1000000000 = ["milliarde(|n)"]
+
+[money]
+cents = ["Cent(|s)", "Ct."]
+cents_link = ["und"]
+
+[money.currencies]
+EUR = ["Euro(|s)", "EUR", "€"]
+DEM = ["DM", "Deutsche(|r|n) Mark", "D-Mark", "Mark"]
+CHF = ["CHF", "Schweizer Franken", "Franken", "SFr.", "Fr."]
+ATS = ["ATS", "öS", "Schilling"]
+USD = ["USD", "US-$", "US$", "$", "US-Dollar", "Dollar"]
+GBP = ["GBP", "£", "Pfund Sterling", "Pfund"]
+SEK = ["SEK"]
+DKK = ["DKK"]
+PLN = ["PLN", "Zloty"]
+JPY = ["JPY"]
+
+[money.scales]
+3 = ["Tsd.", "TEUR", "T"]
+6 = ["Mio.", "Mio", "Million(|en)"]
+9 = ["Mrd.", "Mrd", "Milliarde(|n)"]
+
+[percent]
+words = ["Prozent", "Prozentpunkt(|e|en)", "v. H.", "v.H.", "vom Hundert"]
+
+[dates]
+months = [
+  ["Januar", "Jänner", "Jan."], ["Februar", "Feber", "Feb."], ["März", "Mrz."], ["April", "Apr."],
+  ["Mai"], ["Juni", "Jun."], ["Juli", "Jul."], ["August", "Aug."], ["September", "Sept.", "Sep."],
+  ["Oktober", "Okt."], ["November", "Nov."], ["Dezember", "Dez."],
+]
+written = ['\d{1,2}\. ?<month> \d{4}']
+patterns = [
+  '(?<!\w)(?:(?P<day>\d{1,2})\. ?)?(?P<month><month>)(?: des Jahres)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<day>[a-zäöüß]{4,20}ten) (?P<month><month>) (?P<year_words>zweitausend\w*|neunzehnhundert\w*)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+separator = '(?:,|;|/|und|oder|sowie|bzw\.|beziehungsweise|u\.)'
+range = '(?:bis|[-–—])'
+joiner = '(?:,? ?i\. ?V\. ?m\.|,? ?iVm\.?|,? ?in Verbindung mit)'
+following = '(?:f{1,2}\.?(?!\w)|fortfolgende)'
+link = '(?:(?: ?,)? ?(?:des|der|dem|im|vom|zum|zur))?(?: (?:geltenden|genannten))?'
+link_back = '[\s,:(]{1,5}'
+unknown_law = '[A-ZÄÖÜ][\w-]{0,20}(?:G|VO|O|V|GB|StG)(?:[- ]?[A-Z][\w]{0,8})?(?!\w)'
+
+[[provisions.unit]]
+name = "annex"
+words = ["Anhang", "Anhänge", "Anlage"]
+shapes = ["roman", "arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "section"
+words = ["§", "§§", "Paragraph(|en)", "Paragraf(|en)"]
+plural = ["§§", "Paragraphen", "Paragrafen"]
+shapes = ["arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "article"
+words = ["Artikel(|n|s)", "Art."]
+plural = ["Artikeln", "Artikel", "Art."]
+shapes = ["arabic", "roman"]
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["Erwägungsgrund", "Erwägungsgründe(|n)", "ErwGr.", "ErwG"]
+plural = ["Erwägungsgründe(|n)"]
+shapes = ["arabic"]
+opens = true
+
+[[provisions.unit]]
+name = "paragraph"
+words = ["Abs.", "Absatz", "Absätze(|n)"]
+plural = ["Absätze(|n)"]
+shapes = ["arabic", "roman"]
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["Unterabs.", "UAbs.", "Unterabsatz", "UA"]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "sentence"
+words = ["Satz", "Sätze(|n)", "S."]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "number"
+words = ["Nr.", "Nrn.", "Nummer(|n)", "Ziff.", "Ziffer(|n)", "Z"]
+plural = ["Nrn.", "Nummern", "Ziffern"]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "letter"
+words = ["Buchst.", "Buchstabe(|n)", "lit."]
+plural = ["Buchstaben"]
+shapes = ["letter"]
+
+[[provisions.unit]]
+name = "alternative"
+words = ["Alt.", "Alternative", "Var.", "Variante"]
+shapes = ["arabic"]
+
+[[provisions.unit]]
+name = "sentence_half"
+words = ["Halbs.", "HS", "Halbsatz", "Hs."]
+shapes = ["arabic"]
+
+[pointing]
+own = '(?:diese[rs]|der vorliegenden|des vorliegenden) (?:Verordnung|Richtlinie|Gesetzes|Beschlusses|Vertrag(?:e?s))(?!\w)'
+same = '(?:der|die|des|dem|den)selben (?P<what>Verordnung|Richtlinie|Gesetz(?:es)?)|(?:der|des) (?:genannten|erwähnten) (?P<what2>Verordnung|Richtlinie|Gesetzes)'
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["EG", "EWG", "EGKS", "Euratom", "EAG", "JI", "GASP"]
+number = '(?:Nr|Nrn)\.'
+and = '(?:und|sowie|oder|bzw\.)'
+issuer = '(?:des (?:Rates|Europäischen Parlaments und des Rates)|der Kommission)'
+
+[eu.words]
+R = ["(|Durchführungs|Delegierte |Delegierten |Grund|Rahmen)Verordnung(|en)", "(|D|Del)VO"]
+L = ["(|Durchführungs|Delegierte |Delegierten |Rahmen)Richtlinie(|n)", "RL"]
+D = ["(|Durchführungs|Delegierter |Delegierten |Rahmen)(B|b)eschl(uss|usses|üsse|üssen|uß)", "Entscheidung(|en)"]
+H = ["Empfehlung(|en)"]
+
+[eu_cases]
+prefix = '(?:in der |in den )?(?:verb(?:undenen?|\.) )?(?:Rechtssachen?|Rs\.?|Rechtss\.)'
+pinpoint = 'Rn\.|Rdnr?n?\.|Randnr\.|Randnummern?|Rz\.'
+
+# ---------------------------------------------------------------- courts and cases
+
+[[court]]
+id = "bgh"
+name = "Bundesgerichtshof"
+names = ["Bundesgerichtshof(|s|es)"]
+abbr = ["BGH"]
+
+[[court]]
+id = "olg"
+name = "Oberlandesgericht"
+names = ["Oberlandesgericht(|s|es)"]
+abbr = ["OLG"]
+place = true
+
+[[case]]
+name = "de.case"
+pattern = '(?P<court><court>)(?:,? ?\(?(?:Urteil|Beschluss|Urt\.|Beschl\.|Teilurteil|Versäumnisurteil))?(?: ?(?:vom|v\.))? (?P<date><date>)\)? ?[-–—,;:(]{0,2} ?(?:Az\.:? ?)?(?P<docket>(?:[IVX]+(?:a|b)?|\d{1,3}) ?[A-Za-zÄÖÜ]{1,5}(?: ?\([A-Za-zÄÖÜ]{1,8}\))? ?\d{1,5}/\d{2}(?: ?\([A-Z]{1,3}\))?)(?P<point_part>,? ?\(?(?:Rn\.|Rdnr\.|Rz\.|juris Rn\.) ?(?P<point>\d+))?'
+id = "decase:{court}/{docket}"
+
+# ---------------------------------------------------------------- laws
+
+[[law]]
+id = "deleg:bgb"
+title = "Bürgerliches Gesetzbuch"
+names = ["BGB", "Bürgerliche(s|n) Gesetzbuch(|s|es)"]
+url = "https://www.gesetze-im-internet.de/bgb/[__{section}.html]"
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+inside_name = ["und", "u.", "für", "der", "des", "am", "an", "im", "in", "von", "zu", "zur"]
+not_in_name = ["Die", "Der", "Das", "Den", "Dem", "Des", "Firma", "Fa.", "Beklagte", "Klägerin"]
+
+[[companies.form]]
+short = "GmbH & Co. KG"
+names = ["GmbH & Co KG", "GmbH und Co. KG", "GmbH & Co. Kommanditgesellschaft"]
+
+[[companies.form]]
+short = "GmbH"
+names = ["Gesellschaft mit beschränkter Haftung", "mbH", "gGmbH"]
+elf = "2HBR"
+
+[[companies.form]]
+short = "AG"
+names = ["Aktiengesellschaft"]
+elf = "6QQB"
+
+[[identifier]]
+scheme = "de.hrb"
+what = "company"
+jurisdiction = "de"
+pattern = 'HRB ?\d{1,6}(?: ?[A-Z]{1,2}(?!\w))?'
+squeeze = false
