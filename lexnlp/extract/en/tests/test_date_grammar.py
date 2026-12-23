@@ -27,6 +27,10 @@ def find(text: str, **kwargs) -> list[tuple]:
         ("due 7/1/49 or 7/1/50", [("2049-07-01", "7/1/49"), ("1950-07-01", "7/1/50")]),
         ("revised to 31\n       October 2016", [("2016-10-31", "31\n       October 2016")]),
         ("fiscal year ending 25/12/2021", [("2021-12-25", "25/12/2021")]),
+        ("Date: ____March 5, 2019____", [("2019-03-05", "March 5, 2019")]),
+        ("Date: ___9/21/23___", [("2023-09-21", "9/21/23")]),
+        ("Exhibit 10.1March 5, 2019", [("2019-03-05", "March 5, 2019")]),
+        ("amended on March 5, 2019.1 The", [("2019-03-05", "March 5, 2019")]),
     ],
 )
 def test_complete_dates(text, expected):

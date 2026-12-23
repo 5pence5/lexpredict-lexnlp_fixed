@@ -60,6 +60,10 @@ Changed
   of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
   day or year which the text does not state, scores are fixed for each kind of
   mention, a bare "12/21" is no longer a date, and times carry no time zone.
+* English business, working, banking and trading days have the duration type
+  ``business day`` instead of ``day``, and count as 7/5 of a calendar day in
+  ``duration_days``: "10 business days" is 14 days, not 10.  Public holidays are
+  not counted.
 
 Fixed
 ~~~~~

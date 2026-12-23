@@ -22,6 +22,8 @@ __email__ = "support@contraxsuite.com"
 # Imports
 from decimal import Decimal
 
+import pytest
+
 from lexnlp.extract.en.durations import get_durations
 from lexnlp.tests import lexnlp_tests
 
@@ -67,3 +69,20 @@ def test_get_durations_source():
             for unit, duration_units, duration_days, source in expected
         ],
     )
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("within 10 business days of", [("business day", 10, 14)]),
+        ("within ten (10) Banking Days of", [("business day", 10, 14)]),
+        ("within 3 full working days of", [("business day", 3, Decimal("4.2"))]),
+        ("within 10 calendar days of", [("day", 10, 10)]),
+        ("within 10 consecutive days of", [("day", 10, 10)]),
+        # a business day is a part of a week, but not a part or a multiple of a calendar day
+        ("within 2 weeks and 3 business days of", [("day", Decimal("18.2"), Decimal("18.2"))]),
+        ("10 business days, 5 days", [("business day", 10, 14), ("day", 5, 5)]),
+    ],
+)
+def test_business_days_are_not_calendar_days(text, expected):
+    assert list(get_durations(text)) == expected

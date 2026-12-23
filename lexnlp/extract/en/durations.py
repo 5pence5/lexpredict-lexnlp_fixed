@@ -27,6 +27,8 @@ class EnDurationParser(DurationParser):
         "minute": Fraction(1, (60 * 24)),
         "hour": Fraction(1, 24),
         "day": Fraction(1),
+        # five of them pass in a week; holidays differ by place and are not counted
+        "business day": Fraction(7, 5),
         "week": Fraction(7),
         "month": Fraction(30),  # 365.25/12.,
         "quarter": Fraction(365, 4),
@@ -40,7 +42,7 @@ class EnDurationParser(DurationParser):
     # precedence is based on token length, not on how many extra backslashes
     # ``re.escape`` adds. Then escape each key when joining so metacharacters
     # in future unit keys stay safe.
-    _DURATION_KEYS = sorted(DURATION_MAP, key=len, reverse=True)
+    _DURATION_KEYS = sorted(DURATION_MAP.keys() - {"business day"}, key=len, reverse=True)
     _DURATION_ALTS = "|".join(re.escape(k) for k in _DURATION_KEYS)
     # Words which may stand between the number and the unit without changing the number: "10 business days"
     _DAY_KINDS = (
@@ -51,20 +53,31 @@ class EnDurationParser(DurationParser):
     (?P<text>
         (?P<number>{NUM_CORE_PTN})
         (?:\s*\(\s*(?P<number_in_digits>{NUM_CORE_PTN})\s*\)|\s*\))?      # thirty (30) days
-        (?:[\s-]*(?:{_DAY_KINDS})(?!\w)){{0,2}}
+        (?P<kinds>(?:[\s-]*(?:{_DAY_KINDS})(?!\w)){{0,2}})
         [\s-]*(?P<unit>{_DURATION_ALTS})s?
     )(?!-?\w)
     """
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
+    BUSINESS_DAY_RE = re.compile(r"business|banking|working|trading", re.IGNORECASE)
+
     INNER_CONJUNCTIONS = ["and", "plus"]
     INNER_PUNCTUATION = re.compile(r"[\s\,]")
+
+    @classmethod
+    def check_ant_continues_group(cls, ant_group: list[DurationAnnotation], ant: DurationAnnotation, text: str) -> bool:
+        # "10 business days, 5 days" are two periods: neither kind of day is a part of the other
+        if ant_group[-1].duration_type == "business day" and ant.duration_type == "day":
+            return False
+        return super().check_ant_continues_group(ant_group, ant, text)
 
     @classmethod
     def get_all_annotations(cls, text: str, float_digits: int = 4) -> list[DurationAnnotation]:
         all_annotations: list[DurationAnnotation] = []
         for match in cls.DURATION_PTN_RE.finditer(text):
             duration_type: str = match.group("unit").lower()
+            if duration_type == "day" and cls.BUSINESS_DAY_RE.search(match.group("kinds")):
+                duration_type = "business day"
             # In "thirty (30) days" the digits are the less ambiguous of the two spellings.
             number_text: str = match.group("number_in_digits") or match.group("number")
             amount = list(get_amounts(number_text, extended_sources=False, float_digits=float_digits))
