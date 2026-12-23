@@ -17,6 +17,7 @@ import urllib.request
 import zipfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from decimal import Decimal
 from importlib import resources
 from pathlib import Path
 
@@ -512,6 +513,8 @@ def canonical(value: str, kind: str) -> str:
         return value
     if kind in NAMED:
         return re.sub(r"^(?:the|an?|each|any) ", "", " ".join(value.split()).casefold()).strip(" ,.")
+    # Two thirds is 66.6666666667 in one place and 66.66666667 in another.
+    value = re.sub(r"\d+\.\d{7,}", lambda m: f"{Decimal(m[0]):.6f}", value)
     return re.sub(r"(\d+)\.(\d*?)0*(?!\d)", lambda m: f"{m[1]}.{m[2]}" if m[2] else m[1], value)
 
 

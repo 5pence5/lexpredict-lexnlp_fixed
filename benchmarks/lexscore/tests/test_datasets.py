@@ -71,6 +71,7 @@ def test_values_are_compared_as_numbers():
     assert canonical("USD 1500.00", "money") == "USD 1500"
     assert canonical("2.50", "money") == "2.5"
     assert canonical("100", "money") == "100"
+    assert canonical("66.6666666667", "percent") == canonical("66.66666666666666", "percent")
     assert canonical("2020-01-10", "money") == "2020-01-10"
 
 

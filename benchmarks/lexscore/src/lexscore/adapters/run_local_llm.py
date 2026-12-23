@@ -101,7 +101,7 @@ def build(capability, language):
                 [{"role": "user", "content": PROMPT + text}],
                 response_format={"type": "json_object", "schema": SCHEMA},
                 temperature=0,
-                max_tokens=3000,
+                max_tokens=1500,
             )
             kept.write_text(reply["choices"][0]["message"]["content"], encoding="utf-8")
         return complete(kept.read_text(encoding="utf-8"))
