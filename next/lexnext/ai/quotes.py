@@ -243,6 +243,7 @@ def _inside(span: Span, allowed: tuple[Span, ...]) -> bool:
 # Sentences, only as far as needed to see what a quote leaves out
 
 MAX_SENTENCE: Final = 2000
+_BLANK_LINE: Final = re.compile(r"\n[^\S\n]*\n")
 _BREAK: Final = re.compile(
     r"\n[^\S\n]*\n|(?<=[.?!])[\"'\u201d\u2019)\]]*\s+(?=[\"'\u201c\u2018(\[]*[^\W_])"
 )
@@ -267,7 +268,7 @@ _FOLLOW_ON: Final = re.compile(
 
 def _breaks(text: str, low: int, high: int) -> Iterable[tuple[int, int]]:
     for match in _BREAK.finditer(text, low, high):
-        if ("\n\n" not in match.group() and "\n" not in match.group().strip(" \t")) or not re.search(r"\n[^\S\n]*\n", match.group()):
+        if not _BLANK_LINE.search(match.group()):
             head = text[max(low, match.start() - 12) : match.start()]
             if _ABBREVIATION.search(head):
                 continue
@@ -320,10 +321,9 @@ def near(text: str, span: Span, distance: int = 60) -> Span:
     if end < len(text):
         while end > span.end and not text[end - 1].isspace():
             end -= 1
-    gap = re.compile(r"\n[^\S\n]*\n")
-    for match in gap.finditer(text, start, span.start):
+    for match in _BLANK_LINE.finditer(text, start, span.start):
         start = match.end()
-    following = gap.search(text, span.end, end)
+    following = _BLANK_LINE.search(text, span.end, end)
     if following:
         end = following.start()
     return Span(start, end)

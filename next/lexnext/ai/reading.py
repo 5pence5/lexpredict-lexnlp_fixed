@@ -208,7 +208,10 @@ def make_windows(text: str, passages: Sequence[Passage], budget: int) -> tuple[W
 
 _WORD: Final = re.compile(r"[^\W_]+")
 _COMMON: Final = frozenset(
-    ["a", "an", "and", "any", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "has", "have", "how", "if", "in", "is", "it", "its", "may", "of", "on", "or", "shall", "that", "the", "there", "this", "to", "under", "what", "when", "where", "which", "who", "will", "with"]
+    (  # noqa: SIM905 - a sentence is easier to read than fifty strings
+        "a an and any are as at be by can do does for from has have how if in is it its may of "
+        "on or shall that the there this to under what when where which who will with"
+    ).split()
 )
 
 
