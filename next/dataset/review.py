@@ -21,7 +21,7 @@ from typing import Any
 from .records import LAYERS, main_span
 
 TEMPLATE = Path(__file__).with_name("review.html")
-OURS = {"found_by", "checked", "mentions", "uses"}
+OURS = {"found_by", "checked", "disputed", "mentions", "uses"}
 
 
 def fingerprint(layer: str, record: dict[str, Any], names: dict[str, str]) -> str:
@@ -45,6 +45,17 @@ def fingerprints(data: dict[str, Any]) -> dict[str, str]:
     return {r["id"]: fingerprint(layer, r, names) for layer in LAYERS for r in data[layer]}
 
 
+def embed(template: Path, content: Any) -> str:
+    """Put data in a page. "<" is escaped so contract text can never close the script element."""
+    safe = (
+        json.dumps(content, ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+    return template.read_text().replace("/*DATA*/null", safe)
+
+
 def page(data: dict[str, Any], text: str) -> str:
     content = {
         "labels": data,
@@ -52,14 +63,7 @@ def page(data: dict[str, Any], text: str) -> str:
         "layers": {k: sorted(v[4]) for k, v in LAYERS.items()},
         "prints": fingerprints(data),
     }
-    # "<" is escaped so contract text can never close the script element
-    safe = (
-        json.dumps(content, ensure_ascii=False)
-        .replace("<", "\\u003c")
-        .replace("\u2028", "\\u2028")
-        .replace("\u2029", "\\u2029")
-    )
-    return TEMPLATE.read_text().replace("/*DATA*/null", safe)
+    return embed(TEMPLATE, content)
 
 
 def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
@@ -80,7 +84,9 @@ def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
             record = known.get(answer["record"])
             if record is None or prints[answer["record"]] != answer["print"]:
                 continue
-            if answer["right"]:
+            if answer["right"] is None:
+                left.append(f"{answer['record']} not sure: {answer.get('note', '')}".strip())
+            elif answer["right"]:
                 record["checked"] = {"by": by, "on": on}
             else:
                 record.pop("checked", None)

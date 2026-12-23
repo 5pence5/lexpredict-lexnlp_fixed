@@ -1,0 +1,19 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 70,
+ "not_shown": [
+  "a7",
+  "d2",
+  "d4",
+  "l1",
+  "n30",
+  "n9"
+ ],
+ "disputed": {
+  "r1": {
+   "why": "\"paragraph 5(ii)\" can be read as the second item of paragraph 5, which is 5.b.",
+   "should": "c5b"
+  }
+ }
+}

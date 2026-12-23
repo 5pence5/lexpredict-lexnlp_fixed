@@ -431,22 +431,6 @@
    ]
   },
   {
-   "id": "n8",
-   "type": "obligation",
-   "trigger": "14|shall receive",
-   "action": "15|A cash pre-payment of US$150,000",
-   "bearers": [
-    "p2"
-   ],
-   "counterparties": [
-    "p1"
-   ],
-   "amounts": [
-    "a1"
-   ],
-   "note": "Acknowledged as already received, from an investor"
-  },
-  {
    "id": "n9",
    "type": "obligation",
    "trigger": "16#1|shall",

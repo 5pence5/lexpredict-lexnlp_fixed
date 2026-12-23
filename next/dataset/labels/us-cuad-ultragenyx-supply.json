@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1482,7 +1483,8 @@
      "quote": "Party"
     }
    ],
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "\"Party\" is \"each party\", not the whole phrase naming both. Should be: each party"
   },
   {
    "id": "d4",

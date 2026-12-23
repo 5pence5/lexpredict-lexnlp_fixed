@@ -244,12 +244,6 @@
    "id": "x1",
    "kind": "condition",
    "at": "24|provided Heritage has the capacity and the ability to produce such additional quantities of Products"
-  },
-  {
-   "id": "x2",
-   "kind": "exception",
-   "at": "19|except that, notwithstanding anything herein to the contrary, [***]",
-   "note": "What is excepted is redacted."
   }
  ],
  "times": [
@@ -264,7 +258,7 @@
    "id": "t2",
    "kind": "date",
    "value": "2017-07-01",
-   "role": "agreement",
+   "role": "other",
    "at": "2|July 1, 2017",
    "note": "Date of the agreement being amended."
   },
@@ -343,9 +337,6 @@
    ],
    "counterparties": [
     "p2"
-   ],
-   "conditions": [
-    "x2"
    ]
   },
   {

@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1783,7 +1784,8 @@
     "l3"
    ],
    "note": "Payer not named; read as the Distributor paying for the orders it receives.",
-   "found_by": "a"
+   "found_by": "a",
+   "disputed": "\"Payment to be made upon shipment\" follows the post-termination sale of ordered products but lacks the termination condition. Should be: x3"
   },
   {
    "id": "n24",

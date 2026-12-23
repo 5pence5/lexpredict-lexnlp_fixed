@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -5396,7 +5397,8 @@
     "l8"
    ],
    "note": "Worded as a duty, but in effect a limit on the Authority's liability; could be read as an exemption.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "'shall only accept liability ... if the Supplier informs' limits the Authority's liability. Should be: exemption"
   },
   {
    "id": "n27",
@@ -6672,7 +6674,8 @@
     "quote": "this Condition"
    },
    "note": "The contract calls its second-level paragraphs \"Condition 12.1\", so read as 14.2, not 14.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "By the ruling that 'this clause' means the top-level clause, 'this Condition' in 14.2 is Condition 14. Should be: c14"
   },
   {
    "id": "r5",
@@ -6686,7 +6689,8 @@
     "quote": "this Condition"
    },
    "note": "As r4.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "By the same ruling, the second 'this Condition' is Condition 14. Should be: c14"
   },
   {
    "id": "r6",

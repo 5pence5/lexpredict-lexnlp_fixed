@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -2209,7 +2210,8 @@
     "quote": "Client's failure to meet scheduled times for delivery and/or review and approval of information, content and materials"
    },
    "note": "The scheduled times are those behind the due dates in 1(b); no single labelled duty states them.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Clause 1(b) sets no Client duty \"to meet scheduled times for delivery and/or review and approval\", so it is unclear what failed. Should be: no clear duty or clause to point at"
   }
  ]
 }

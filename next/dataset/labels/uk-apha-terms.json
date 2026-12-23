@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -3888,7 +3889,8 @@
     "p2"
    ],
    "note": "Read as no duty to work only for the Customer; could be seen as a bare disclaimer",
-   "found_by": "b"
+   "found_by": "b",
+   "disputed": "'APHA cannot undertake to provide services of this type for the Customer alone' reads as a statement that no exclusivity is promised, not clearly a norm."
   },
   {
    "id": "n8",
@@ -4448,7 +4450,8 @@
     "x12"
    ],
    "note": "To be done jointly with APHA, but the Customer is the only subject of the verb",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "'the Customer who shall ... jointly with APHA, do such things' puts the duty on both. Should be: p1, p2"
   },
   {
    "id": "n31",

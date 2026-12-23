@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1920,7 +1921,8 @@
     "quote": "_____________________________"
    },
    "note": "Blank date line in the unused second column.",
-   "found_by": "a"
+   "found_by": "a",
+   "disputed": "The underscores in unit 65 are form lines beside the filled date '3/23/06', and the same lines in unit 60 are not labelled as blank dates. Should be: delete"
   },
   {
    "id": "t6",

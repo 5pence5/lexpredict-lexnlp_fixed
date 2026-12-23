@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from . import records, texts
+from . import quick, records, texts
 
 HERE = Path(__file__).parent
 TEXTS, LABELS, DRAFTS, REVIEWS = (
@@ -41,6 +41,7 @@ LABELLERS = {
     "a": "Claude Opus 5.6",
     "b": "Claude Sonnet 5.6",
     "settling": "Claude Opus 5.6",
+    "third check": "Claude Sonnet 5.6",
 }
 KEPT = (
     "title",
@@ -79,7 +80,18 @@ def save(data: dict[str, Any]) -> None:
     (LABELS / f"{data['id']}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 
 
+def disputes(name: str) -> dict[str, Any]:
+    """What the third AI check questioned in one contract, and what it never saw."""
+    path = DRAFTS / f"{name}.check.json"
+    return json.loads(path.read_text()) if path.exists() else {"not_shown": [], "disputed": {}}
+
+
+def quick_reviews() -> list[dict[str, Any]]:
+    return [json.loads(path.read_text()) for path in sorted(REVIEWS.glob("quick.*.json"))]
+
+
 def reviews(name: str) -> list[dict[str, Any]]:
     """People's answers for one contract, oldest first."""
     found = [json.loads(path.read_text()) for path in sorted(REVIEWS.glob(f"{name}.*.json"))]
+    found += [one for given in quick_reviews() for one in quick.split(given) if one["id"] == name]
     return sorted(found, key=lambda r: r.get("on", ""))

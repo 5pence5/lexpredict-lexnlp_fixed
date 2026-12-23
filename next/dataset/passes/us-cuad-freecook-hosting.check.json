@@ -1,0 +1,17 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 68,
+ "not_shown": [
+  "a3",
+  "a4",
+  "n15",
+  "q1"
+ ],
+ "disputed": {
+  "q2": {
+   "why": "Clause 1(b) sets no Client duty \"to meet scheduled times for delivery and/or review and approval\", so it is unclear what failed.",
+   "should": "no clear duty or clause to point at"
+  }
+ }
+}

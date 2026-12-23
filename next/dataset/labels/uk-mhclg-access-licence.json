@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -2136,7 +2137,8 @@
     "quote": "paragraph 5(ii)"
    },
    "note": "No paragraph is printed as 5(ii). Probably 5.b.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "\"paragraph 5(ii)\" can be read as the second item of paragraph 5, which is 5.b. Should be: c5b"
   },
   {
    "id": "r2",

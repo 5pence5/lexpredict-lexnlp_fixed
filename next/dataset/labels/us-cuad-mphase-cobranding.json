@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1082,9 +1083,9 @@
     "quote": "Approved Uses"
    },
    "meaning": {
-    "start": 572,
+    "start": 478,
     "end": 648,
-    "quote": "printed circuit boards, product packaging and in printed marketing materials"
+    "quote": "use the Lucent Technologies name and Logo and the slogan TECHNOLOGY BY LUCENT TECHNOLOGIES on printed circuit boards, product packaging and in printed marketing materials"
    },
    "uses": [
     {
@@ -1900,7 +1901,8 @@
     "l3"
    ],
    "note": "'Must' is printed, so an obligation. No clause gives a separate right to terminate at will; this one seems to assume it",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "'Either party wishing to terminate ... must give written notice' is in substance a right to terminate on notice. Should be: right"
   },
   {
    "id": "n17",

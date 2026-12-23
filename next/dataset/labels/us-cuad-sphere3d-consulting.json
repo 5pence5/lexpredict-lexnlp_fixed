@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1393,7 +1394,8 @@
      "quote": "Restricted Stock Awards"
     }
    ],
-   "found_by": "a"
+   "found_by": "a",
+   "disputed": "In 'RSA's (\"Restricted Stock Awards\")' the bracket spells out the abbreviation, so RSA is really the term being explained. Should be: term 'RSA', meaning 'Restricted Stock Awards'"
   },
   {
    "id": "d10",
@@ -2043,31 +2045,6 @@
     "l3"
    ],
    "found_by": "ab"
-  },
-  {
-   "id": "n8",
-   "type": "obligation",
-   "trigger": {
-    "start": 3210,
-    "end": 3223,
-    "quote": "shall receive"
-   },
-   "action": {
-    "start": 3226,
-    "end": 3258,
-    "quote": "A cash pre-payment of US$150,000"
-   },
-   "bearers": [
-    "p2"
-   ],
-   "counterparties": [
-    "p1"
-   ],
-   "amounts": [
-    "a1"
-   ],
-   "note": "Acknowledged as already received, from an investor",
-   "found_by": "a"
   },
   {
    "id": "n35",

@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -256,8 +257,8 @@
    },
    "meaning": {
     "start": 556,
-    "end": 578,
-    "quote": "NATIONAL RAIL CONTRACT"
+    "end": 757,
+    "quote": "NATIONAL RAIL CONTRACT (THE “NATIONAL RAIL CONTRACT”) DATED 19 JULY 2021 ENTERED INTO BETWEEN THE SECRETARY OF STATE FOR TRANSPORT (THE “SECRETARY OF STATE”) AND TRENITALIA C2C LIMITED (THE “OPERATOR”)"
    },
    "uses": [
     {

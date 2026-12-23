@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -2409,7 +2410,8 @@
    "deadlines": [
     "l5"
    ],
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "The 15-day limit times the return or destruction; \"retain no copies or back-up tapes\" is a continuing ban."
   },
   {
    "id": "n12",
@@ -2916,7 +2918,8 @@
     "p1"
    ],
    "note": "Passive; UDC is the one who would treat him as an employee",
-   "found_by": "a"
+   "found_by": "a",
+   "disputed": "\"will not be treated as an employee of UDC for Federal tax purposes\" states tax status rather than banning an act by UDC. Should be: not a norm"
   },
   {
    "id": "n33",

@@ -19,7 +19,8 @@
  "labellers": {
   "a": "Claude Opus 5.6",
   "b": "Claude Sonnet 5.6",
-  "settling": "Claude Opus 5.6"
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
  },
  "review": null,
  "clauses": [
@@ -1480,6 +1481,27 @@
     }
    ],
    "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5800,
+    "end": 5816,
+    "quote": "Additional Terms"
+   },
+   "meaning": {
+    "start": 5818,
+    "end": 5846,
+    "quote": "attached hereto as Exhibit A"
+   },
+   "uses": [
+    {
+     "start": 5800,
+     "end": 5816,
+     "quote": "Additional Terms"
+    }
+   ],
+   "found_by": "settling"
   }
  ],
  "conditions": [
@@ -1702,7 +1724,8 @@
     "end": 778,
     "quote": "3rd anniversary"
    },
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "\"3rd anniversary\" is a point in time that ends the initial term, not a length of time. Should be: not a separate duration"
   },
   {
    "id": "t4",
@@ -2442,7 +2465,8 @@
     "p2"
    ],
    "note": "Worded as \"shall ... only\", so kept as an obligation; it works as a ban on unwritten changes.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "\"shall be modified or amended only by written agreement\" is a bar on varying except in writing, which the rulings treat as a prohibition with an exception. Should be: prohibition"
   },
   {
    "id": "n20",

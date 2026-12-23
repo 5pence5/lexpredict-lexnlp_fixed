@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import compare, export, records, review, spans, store, texts
+from . import compare, export, quick, records, review, spans, store, texts
 
 
 def show(args: argparse.Namespace) -> int:
@@ -76,6 +76,7 @@ def finish(_args: argparse.Namespace) -> int:
     """Turn every settled draft into a label file, noting which pass found each record."""
     for name, source in texts.sources().items():
         out, first, second = (_built(name, side) for side in ("final", "a", "b"))
+        asked = store.disputes(name)
         found = [
             set(ids)
             for passed in (first, second)
@@ -85,17 +86,28 @@ def finish(_args: argparse.Namespace) -> int:
             for record in out[layer]:
                 sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
                 record["found_by"] = "".join(sides) or "settling"
+                if question := asked["disputed"].get(record["id"]):
+                    record["disputed"] = " Should be: ".join(question.values())
         store.write(name, source, out)
         for left in review.apply(data := store.labels(name), store.reviews(name)):
             if data["review"]:
                 print(f"{name}: {left}")
         store.save(data)
+    if given := store.quick_reviews():
+        print(quick.tally(given))
     return check(_args)
 
 
 def review_page(args: argparse.Namespace) -> int:
     args.out.write_text(review.page(store.labels(args.id), store.text(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
+    return 0
+
+
+def quick_page(args: argparse.Namespace) -> int:
+    files = {name: (store.labels(name), store.text(name)) for name in args.ids or store.names()}
+    args.out.write_text(quick.page(files, args.doubtful, args.random))
+    print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
     return 0
 
 
@@ -159,6 +171,11 @@ def main() -> int:
     command = add("review", review_page, "make the page a person checks labels on")
     command.add_argument("id")
     command.add_argument("out", type=Path)
+    command = add("quick", quick_page, "make a phone page for checking the most doubtful labels")
+    command.add_argument("out", type=Path)
+    command.add_argument("ids", nargs="*")
+    command.add_argument("--doubtful", type=int, default=20)
+    command.add_argument("--random", type=int, default=20)
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")

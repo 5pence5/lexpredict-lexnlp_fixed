@@ -91,7 +91,7 @@ function paint(id) {
 function details(id) {
   const r = byId[id], layer = where[id], list = make("dl");
   for (const [k, v] of Object.entries(r)) {
-    if (["id", "note", "found_by", "checked", main[layer] || "at"].includes(k)) continue;
+    if (["id", "note", "found_by", "checked", "disputed", main[layer] || "at"].includes(k)) continue;
     let shown;
     if (k === "mentions" || k === "uses") shown = v.length + " found";
     else if (layers[layer].includes(k)) shown = [].concat(v).map(t => where[t] === "clauses" ? byId[t].label : byId[t].name || "“" + short(spot(where[t], byId[t]).quote) + "”").join("; ");
@@ -108,16 +108,18 @@ function answer(id, right) {
   keep(); draw(); choose(id, false);
 }
 
+const doubt = r => (r.disputed ? 2 : 0) + (r.found_by === "ab" ? 0 : 1);  // most doubtful first
 function draw() {
   const picked = $("layer").value, list = $("list");
   list.replaceChildren();
-  for (const r of labels[picked]) {
+  for (const r of [...labels[picked]].sort((a, b) => doubt(b) - doubt(a))) {
     const a = state.answers[r.id];
     if ($("todo").checked && a && r.id !== current) continue;
     const card = make("article", { className: "card" + (r.id === current ? " on" : ""), tabIndex: 0 });
     card.dataset.id = r.id;
-    card.append(make("h2", {}, r.name || r.label || r.type || r.kind || r.relation || r.scope || "definition", make("span", { className: "tag", textContent: r.id + (r.found_by === "ab" ? "" : " · labellers differed") })));
+    card.append(make("h2", {}, r.name || r.label || r.type || r.kind || r.relation || r.scope || "definition", make("span", { className: "tag", textContent: r.id + (r.disputed ? " · questioned" : r.found_by === "ab" ? "" : " · labellers differed") })));
     card.append(make("p", { textContent: "“" + short(spot(picked, r).quote) + "”" }), details(r.id));
+    if (r.disputed) card.append(make("p", { className: "note", textContent: "A checker questioned it: " + r.disputed }));
     if (r.note) card.append(make("p", { className: "note", textContent: "Note: " + r.note }));
     const yes = make("button", { className: "yes", textContent: "Right" }), no = make("button", { className: "no", textContent: "Wrong" });
     yes.setAttribute("aria-pressed", !!a && a.right); no.setAttribute("aria-pressed", !!a && !a.right);

@@ -153,7 +153,12 @@ def _shape(layer: str, record: Any) -> list[str]:
     needed, optional, values, extra, targets = LAYERS[layer]
     problems = [f"needs {field!r}" for field in sorted((needed | values) - record.keys())]
     known = (
-        needed | optional | values | extra | targets.keys() | {"id", "note", "found_by", "checked", "mentions", "uses"}
+        needed
+        | optional
+        | values
+        | extra
+        | targets.keys()
+        | {"id", "note", "found_by", "checked", "disputed", "mentions", "uses"}
     )
     problems += [f"has an unknown field {field!r}" for field in sorted(record.keys() - known)]
     for (where, field), allowed in CHOICES.items():

@@ -9,7 +9,7 @@ import re
 
 import pytest
 
-from .. import compare, export, records, review, spans, store, texts
+from .. import compare, export, quick, records, review, spans, store, texts
 
 TEXT = (
     "This Agreement is between Acme Ltd (“Supplier”) and Bolt plc (“Buyer”).\n\n"
@@ -284,7 +284,7 @@ def test_label_files_match_their_settled_drafts() -> None:
         assert problems == [], name
         data = store.labels(name)
         for layer in records.LAYERS:
-            kept = [{k: v for k, v in r.items() if k not in {"found_by", "checked"}} for r in data[layer]]
+            kept = [{k: v for k, v in r.items() if k not in {"found_by", "checked", "disputed"}} for r in data[layer]]
             assert kept == out[layer], f"{name} {layer}"
 
 
@@ -318,3 +318,51 @@ def test_no_direct_contact_details(name):
     assert source["licence"] in {"OGL-UK-3.0", "CC-BY-4.0", "US-PD"}
     for start, end in source.get("mask", []):
         assert set(store.text(name)[start:end]) <= {"X", " "}
+
+
+def test_quick_check_puts_disputed_labels_first_then_random_ones(labels: dict) -> None:
+    norm = labels["norms"][0]
+    norm["disputed"] = "The bearer looks wrong."
+    picked = quick.choose([labels], doubtful=1, at_random=3)
+    assert [p[3] for p in picked] == ["doubtful", "random", "random", "random"]
+    assert picked[0][2] is norm
+    assert len({p[2]["id"] for p in picked}) == 4
+    assert "clauses" not in {p[1] for p in picked}
+    norm["checked"] = {"by": "A Person", "on": "2026-12-23"}
+    assert norm["id"] not in {p[2]["id"] for p in quick.choose([labels], 1, 100)}
+
+
+def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
+    prints = review.fingerprints(labels)
+    n1, n2, x1 = labels["norms"][0]["id"], labels["norms"][1]["id"], labels["conditions"][0]["id"]
+    given = {
+        "by": "A Person",
+        "on": "2026-12-23",
+        "quick": [
+            {
+                "file": "demo",
+                "sha256": labels["sha256"],
+                "record": i,
+                "print": prints[i],
+                "picked": p,
+                "right": r,
+                "note": "",
+            }
+            for i, p, r in ((n1, "random", True), (n2, "doubtful", False), (x1, "random", None))
+        ],
+    }
+    left = review.apply(labels, quick.split(given))
+    assert [n.get("checked") for n in labels["norms"][:2]] == [{"by": "A Person", "on": "2026-12-23"}, None]
+    assert f"{n2} marked wrong:" in left and f"{x1} not sure:" in left
+    assert labels["labelled_by"] == "ai"
+    assert quick.tally([given]) == (
+        "Picked at random: 1 right, 0 wrong, 1 not sure\nMost doubtful: 0 right, 1 wrong, 0 not sure"
+    )
+
+
+def test_every_label_can_be_said_in_plain_words() -> None:
+    for name in store.names():
+        plain = quick.Plain(data := store.labels(name))
+        for layer in records.LAYERS:
+            if layer != "clauses":
+                assert all(plain.claim(layer, record)[0] for record in data[layer])
