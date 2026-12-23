@@ -881,7 +881,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
     ):
         score -= 3
     if not formed and re.search(
-        r"(?i)\b(?:street|road|avenue|drive|suite|floor|boulevard|lane|highway|building|parkway|plaza)\b",
+        r"(?i)\b(?:street|road|avenue|drive|suite|floor|boulevard|lane|highway|building|parkway|plaza)\b(?!\s+(?:properties|partners|capital|bank|associates|investors|holdings|trust|fund|realty|corp|inc))",
         name,
     ):
         score -= 4

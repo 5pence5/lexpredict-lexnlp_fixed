@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: MIT
+"""Checking the names that were read, once the whole contract has been seen.
+
+Most wrong lists hold one name too many: a job title, a heading or an address. This
+takes headings off the front of names and drops what cannot be a party.
+"""
+
+from __future__ import annotations
+
+import re
+
+from .introduction import Draft, clean
+from .legal_forms import FORM_RE, GOVERNMENT_RE, strip_form
+from .names import has_form, looks_organisational
+from .places import PLACE
+
+# Words before a name that belong to the sentence or the heading.
+_LEAD = re.compile(
+    r"(?:(?:and|to|for|by|from|with|of|that)\s+(?=[A-Z])"
+    r"|RECITALS?:?\s+(?:[A-Z1]\.\s+)?"
+    r"|(?:EXHIBIT|Exhibit)\s+\d[\w.()\-]*\s+"
+    r"|(?:(?:FIRST|SECOND|JUNIOR|SENIOR)\s+LIEN\s+)?"
+    r"(?:COLLATERAL|ADMINISTRATIVE|ESCROW|PAYING)\s+AGENT:?\s+(?=[A-Z])"
+    r"|(?:INC\.?|LLC|L\.?P\.?|CORP\.?|LTD\.?)\s+(?=[A-Z]))+"
+)
+_TITLES = (
+    r"(?:chairman|chairwoman|chair|chmn|president|vice|senior|executive|chief|officer|ceo|cfo|coo|"
+    r"director|managing|manager|secretary|treasurer|general|counsel|partner|member|board|authori[sz]ed|"
+    r"signatory|assistant|associate|financial|operating|legal|compliance|corporate|founder|sole|co)"
+)
+_JUNK = re.compile(
+    rf"(?i)(?:{_TITLES}(?:[\s,&/\-]+(?:and\s+|of\s+the\s+)?|$))+$"
+    r"|(?:on\s+)?behalf\s+of\b"
+    r"|(?:please|pursuant|total|clawback|guarantees|registrant|whereas|sincerely|regards|"
+    r"notwithstanding)\b(?!\s+(?:inc|llc|corp|ltd|limited|holdings|group|energy))"
+    r"|(?:initial\s+purchasers|financial\s+institutions?\s+(?:listed|party)|the\s+company|the\s+bank|"
+    r"will\s+be\s|to\s+be\s|shall\s|code\s+of\s|the\s+termination|general\s+release|fixture\s+filing|"
+    r"deed\s+of\s+trust|table\s+of\s+contents|signature\s+page)"
+    r"|(?:[\w\-]+\s+){0,4}(?:agreement|amendment|indenture|supplement|certificate|address|proxy)$"
+    rf"|{PLACE}\s+(?:limited\s+liability\s+company|(?:limited\s+|general\s+)?partnership|"
+    r"corporation|limited\s+partnership|banking\s+corporation)$"
+    r"|(?:(?:one|two|three|four|five|\d+)\s+[\w\s]{2,25}\s(?:center|centre|plaza|square|place|park|"
+    r"tower|towers|street|avenue)$)"
+    r"|[\w\s]{2,30}\s+[A-Z]{2}\d[\w\-]*$"
+)
+_LAW_FIRM = re.compile(
+    r"(?i)(?:\bcop(?:y|ies)\b[^.;]{0,60}\bto\b|\breturn\s+to\b|\bprepared\s+by\b)[\s\S]{0,60}$"
+)
+# A place that only completes a description: "resident in the State of Florida".
+_WITHIN = re.compile(
+    r"(?i)(?:\b(?:in|of|under)\s+(?:the\s+)?|\bstate\s+of\s+[\w\s]{3,20},\s*|\blaws\b[^.;()]{0,60})$"
+)
+
+
+def _is_junk(text: str, draft: Draft) -> bool:
+    name = draft.name or ""
+    before = text[max(0, draft.start - 120) : draft.start]
+    if GOVERNMENT_RE.match(name) or re.match(r"(?i)united\s+states\s+of\s+america$", name):
+        return bool(_WITHIN.search(before)) and not has_form(name)
+    if _JUNK.match(name) and not re.match(rf"(?i){_TITLES}\b.*\b(?:inc|llc|ltd)\b", name):
+        return True
+    if FORM_RE.fullmatch(name):
+        return True
+    return looks_organisational(name) and bool(_LAW_FIRM.search(before)) and not draft.aliases
+
+
+def _incorporated(name: str) -> bool:
+    return bool(re.search(r"(?i)\b(?:inc(?:orporated)?|corp(?:oration)?|co(?:mpany)?)\.?$", name))
+
+
+def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
+    """Return ``drafts`` with clean names, without those that cannot be parties."""
+    out: list[Draft] = []
+    for draft in drafts:
+        if draft.name:
+            lead = _LEAD.match(draft.name)
+            rest = draft.name[lead.end() :] if lead else ""
+            if lead and len(rest) > 3 and looks_organisational(rest):
+                at = text.find(rest.split()[0], draft.start, draft.end)
+                if at >= 0:
+                    draft.name, draft.start = clean(text[at : draft.end]), at
+            if _is_junk(text, draft):
+                continue
+            # The signature block may print "Corp." for the "Inc." of the opening.
+            if draft.source == "signature" and any(
+                d.name
+                and d.source == "introduction"
+                and _incorporated(d.name)
+                and _incorporated(draft.name)
+                and strip_form(d.name).lower() == strip_form(draft.name).lower()
+                for d in out
+            ):
+                continue
+        out.append(draft)
+    return out

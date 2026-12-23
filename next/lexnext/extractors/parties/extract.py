@@ -26,6 +26,7 @@ from .records import Party, PartyResult
 from .roles import infer_capacities, is_role, role_capacity
 from .signatures import parties_from_signatures, read_signatures
 from .signing import signing_parties
+from .tidy import tidy
 
 
 def contract_title(text: str) -> str:
@@ -127,7 +128,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     )
     if _NO_CONTRACT.search(text, 0, 700):
         return PartyResult(())
-    drafts = _merge(read_introduction(text))
+    drafts = tidy(text, _merge(read_introduction(text)))
     if drafts and all(d.name and is_role(d.name) and not has_form(d.name) for d in drafts):
         drafts = []  # "by and between Bank and Borrower", named above
     if len(drafts) < 2:
@@ -139,6 +140,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
             for other in others:
                 if other.name and not any(d.name and _alike(d.name, other.name) for d in drafts):
                     drafts.append(other)
+    drafts = tidy(text, drafts)
     add_shared_labels(text, drafts)
     if len(drafts) < 2:
         signed = parties_from_signatures(text)
@@ -153,9 +155,10 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
         ]
     if len(drafts) < 2:
         drafts += role_parties(text, drafts)
+    drafts = tidy(text, drafts)
     if not drafts:
         return PartyResult(())
-    drafts += signing_parties(text, drafts)
+    drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
     _add_unnamed(text, drafts)
     ids = [f"party-{i + 1}" for i in range(len(drafts))]
     taken = {a.text.lower() for d in drafts for a in d.aliases}

@@ -34,7 +34,7 @@ _ELSEWHERE = re.compile(
     r"(?i)\b(?:(?:agreement|contract|merger|plan)\b[^.;]{0,80}\b(?:between|among)|subsidiar(?:y|ies)\s+of|affiliates?\s+of|behalf\s+of\s+itself|predecessor|acquired\s+by|laws\s+of)\b[^.;]{0,120}$"
 )
 _DEAR = re.compile(
-    r"\bDear\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?([A-Z][\w'’\-]+)(?:\s+[A-Z][\w'’\-]+)?\s{0,3}[:,]"
+    r"\bDear\.?\s+(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?([A-Z][\w'’\-]+)(?:\s+[A-Z][\w'’\-]+)?\s{0,3}[:,]"
 )
 _PAYEE = re.compile(
     r"(?:\bto\s+the\s+order\s+of,?|\bin\s+favou?r\s+of|\bcertif(?:y|ies)\s+that,?(?:\s+for\s+value(?:\s+received)?,?)?|\bpromises?\s+to\s+pay\s+to|\bhereby\s+(?:grants?|issues?|awards?)\s+to|\bhas\s+(?:granted|awarded)\s+to)\s+(?:the\s+)?(?=[A-Z])"
@@ -156,7 +156,8 @@ def _addressee(text: str, dear: re.Match[str]) -> tuple[int, int] | None:
         # Start after a date, a heading or a title that runs into the name.
         while (stop := _NOT_PEOPLE.search(value)) and stop.end() < len(value):
             value = value[stop.end() :].lstrip(" ,.")
-        found = _person_at(text, match.end() - len(value), dear.start())
+        begin = match.end() - len(value)
+        found = _person_at(text, begin, dear.start()) or _person_at(text, begin, match.end())
         if found and dear[1] in text[slice(*found)]:
             if text[found[1] - 1 : found[1]] == "." or found[1] <= match.end():
                 return found
@@ -169,6 +170,11 @@ def _addressee(text: str, dear: re.Match[str]) -> tuple[int, int] | None:
         if found and text[found[0]] == dear[1][0]:
             return found
         if found and any(w.startswith(dear[1][:3]) for w in text[slice(*found)].split()):
+            return found
+    # "Mr. Robert P. Nault" above "Dear Bob".
+    titled = re.compile(r"(?m)^\W{0,9}(?:Mr|Mrs|Ms|Dr)\.?\s(?=[A-Z][^\n,]{3,40}\s*(?:,|\n))")
+    for match in titled.finditer(text, 0, dear.start()):
+        if found := _person_at(text, match.end(), dear.start()):
             return found
     return None
 

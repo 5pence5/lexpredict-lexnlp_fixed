@@ -349,9 +349,9 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                     end = place.end()
             break
         if char == "(":
-            inner = re.compile(r"\(\s*[A-Z][\w.&\- ]{1,30}\)(?!\s+[Aa]n?\s)").match(
-                text, pos, limit
-            )
+            inner = re.compile(
+                r"\(\s*(?:[A-Z]|(?:19|20)\d\d\b)[\w.&\- ]{0,30}\)(?!\s+[Aa]n?\s)"
+            ).match(text, pos, limit)
             if inner and not formed:
                 after = _skip_space(text, inner.end(), limit)
                 word = _WORD.match(text, after, limit)
@@ -391,8 +391,11 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         bare = token.rstrip(".,'’")
         low = bare.lower()
         if formed:
+            if low == "americas" and re.search(r"(?i)trust\s+company\s*$", text[start:pos]):
+                pos = end = word.end()  # "Deutsche Bank Trust Company Americas"
+                break
             # "Trust Company of America", "Savings Company FSB": go on only when it clearly is one name.
-            if low == "of" and re.match(r"of\s+(?:the\s+)?[A-Z]", text[pos : pos + 12]):
+            if low == "of" and re.match(r"(?i:of)\s+(?:(?i:the)\s+)?[A-Z]", text[pos : pos + 12]):
                 pos = word.end()
                 continue
             if not (
@@ -422,7 +425,7 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 right = text[after : form_end or after]
                 many_left = len(left.split()) >= 2 and not GOVERNMENT_RE.match(left)
                 generic = re.fullmatch(
-                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|resorts|systems|exploration|minerals|light|power|electric|engineering)\b.*",
+                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|resorts|outlet|stores|retail|systems|exploration|minerals|light|power|electric|engineering)\b.*",
                     right,
                 )
                 if (

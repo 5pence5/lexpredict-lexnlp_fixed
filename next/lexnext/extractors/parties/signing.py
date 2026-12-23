@@ -104,6 +104,13 @@ def _flat(text: str, start: int, end: int) -> list[tuple[int, int, int]]:
     return out
 
 
+def _printed(text: str, start: int, end: int) -> int:
+    """Count the characters between two places, with each run of white space as one."""
+    if end - start > 3000:
+        return end - start
+    return len(re.sub(r"\s+", " ", text[start:end]))
+
+
 def signing_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     """Return the companies that sign ``text`` and are not in ``drafts``."""
     zones = find_zones(text, drafts)
@@ -128,8 +135,8 @@ def signing_parties(text: str, drafts: list[Draft]) -> list[Draft]:
             following = marks[at] if at < len(marks) else None
             nxt = names[i + 1][0] if i + 1 < len(names) else None
             if following is not None and (nxt is None or following < nxt):
-                signs[i] = following - names[i][1] < 330
-            elif nxt is not None and nxt - stop < 160:
+                signs[i] = _printed(text, names[i][1], following) < 330
+            elif nxt is not None and _printed(text, stop, nxt) < 160:
                 signs[i] = signs[i + 1]  # several companies above one signature
         for (begin, b, stop), signed in zip(names, signs, strict=True):
             a = begin
@@ -181,7 +188,7 @@ def _is_same(known: str, name: str) -> bool:
         return True  # the second line of a long name
     if len(a) > 5 and re.search(rf"\w\s+(?:for\s+)?{re.escape(a)}\b", b):
         return True  # a heading or title runs into the name
-    if same_name(known, name) or _same_person(known, name):
+    if same_name(known, name) or (not looks_organisational(known) and _same_person(known, name)):
         return True
     # A heading may shorten or lengthen a name: "Harbor Bank" for "Harbor Bank, N.A.".
     return not (has_form(known) and has_form(name)) and (a.startswith(b) or b.startswith(a))
