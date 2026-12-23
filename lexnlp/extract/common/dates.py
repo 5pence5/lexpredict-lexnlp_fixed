@@ -300,7 +300,7 @@ class DateParser:
                 )
                 yield ant
 
-    def get_date_list(self, text, locale):
+    def get_date_list(self, text: str, locale: Locale | None = None) -> list:
         return list(self.get_dates(text, locale))
 
     def get_date_annotation_list(

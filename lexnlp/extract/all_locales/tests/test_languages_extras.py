@@ -264,3 +264,21 @@ class TestLocaleContextManagerExit:
         cm.__enter__()
         cm.__exit__(None, None, None)
         assert locale.getlocale() == original
+
+
+@pytest.mark.parametrize(
+    "raw,language,region",
+    [
+        ("de", "de", ""),
+        ("de_CH", "de", "CH"),
+        ("ger", "de", ""),
+        ("por-PT", "pt", "PT"),
+        ("en_US.UTF-8", "en", "US"),
+        ("de_DE@euro", "de", "DE"),
+        ("zh-Hant-HK", "zh", "HK"),
+        ("es-419", "es", "419"),
+    ],
+)
+def test_locale_reads_standard_language_tags(raw: str, language: str, region: str) -> None:
+    locale = Locale(raw)
+    assert (locale.language, locale.region) == (language, region)
