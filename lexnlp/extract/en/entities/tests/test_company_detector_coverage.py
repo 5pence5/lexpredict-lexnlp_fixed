@@ -7,8 +7,11 @@ from lexnlp.extract.en.entities.company_detector import CompanyDetector, get_nou
 detector = CompanyDetector(COMPANY_TYPES, COMPANY_DESCRIPTIONS)
 
 
-def test_get_company_annotations_uppercase_text_yields_nothing():
-    assert list(detector.get_company_annotations("ACME LLC IS GREAT")) == []
+def test_get_company_annotations_uppercase_text():
+    annotations = list(detector.get_company_annotations("ACME LLC IS GREAT"))
+    assert [(a.name, a.company_type, a.coords) for a in annotations] == [("ACME", "LLC", (0, 8))]
+    # without a legal form there is nothing to tell a name from a heading
+    assert list(detector.get_company_annotations("THE TRUST BANK IS GREAT")) == []
 
 
 def test_get_company_annotations_basic_match():

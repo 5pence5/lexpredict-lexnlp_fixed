@@ -13,6 +13,11 @@ and specific — both cover 15 of the 15 capabilities that are comparable across
 the three languages. Spanish covers **6**, and closing that is a build project,
 not a wiring job.
 
+**Update 2026-12-23:** money, percents, amounts, distances and ratios now work in
+Spanish too. All languages share one number reader,
+`lexnlp/extract/common/numbers/`. The rows and steps below are updated for it.
+The rest of the document is as measured in September.
+
 ---
 
 ## 1. Capability matrix (measured)
@@ -23,12 +28,12 @@ but produced nothing; `absent` means there is no such module.
 
 | Capability | en | es | pt-BR | Notes |
 | --- | :---: | :---: | :---: | --- |
-| money | OK | **absent** | OK | pt correctly resolves `R$` → BRL |
-| percents | OK | **absent** | OK | |
-| amounts | OK | **absent** | OK | pt parses spelled-out numerals incl. pt-PT and pre-1990 spellings |
+| money | OK | OK | OK | pt correctly resolves `R$` → BRL |
+| percents | OK | OK | OK | |
+| amounts | OK | OK | OK | pt parses spelled-out numerals incl. pt-PT and pre-1990 spellings |
 | durations | OK | **absent** | OK | |
-| distances | OK | **absent** | OK | |
-| ratios | OK | **absent** | OK | pt false-positives on CPF/CNPJ (§5) |
+| distances | OK | OK | OK | |
+| ratios | OK | OK | OK | |
 | citations | OK | **absent** | OK | |
 | trademarks | OK | **absent** | OK | |
 | urls | OK | **absent** | OK | |
@@ -74,7 +79,8 @@ Fixed in `d11fcdb`; see the PR #31 audit, §4.1.
 | Dispatcher | Routes to | Gap |
 | --- | --- | --- |
 | `dates`, `definitions`, `copyrights` | de, en, es, pt | — |
-| `money`, `percents`, `amounts`, `durations`, `citations` | de, en, pt | **es** — no module to route to |
+| `money`, `percents`, `amounts`, `distances`, `ratios`, `measures` | de, en, es, pt | — |
+| `durations`, `citations` | de, en, pt | **es** — no module to route to |
 | `geoentities` | de, en | es, pt |
 | `court_citations` | de | en, es, pt |
 
@@ -151,7 +157,7 @@ Three findings:
 
 ## 5. Known false positives
 
-Portuguese ratio extraction fires inside Brazilian identifiers:
+*Fixed 2026-12-23 by the shared number reader.* Portuguese ratio extraction fired inside Brazilian identifiers:
 `CNPJ 12.345.678/0001-95` yields a "ratio". This predates the branch — only
 the *shape* of the wrong answer changed when the digit-truncation bug was
 fixed. Since `pt/identifiers.py` already recognises CPF and CNPJ with 60/60
@@ -181,7 +187,7 @@ Ordered by value per unit of work.
 
 1. **`pt.pii` should surface CPF/CNPJ.** Delegate to `pt/identifiers.py`.
    Removes a silent PII miss. *Small.*
-2. **Suppress pt ratio matches inside identifier spans** (§5). *Small.*
+2. **Suppress pt ratio matches inside identifier spans** (§5). *Done.*
 3. **Add RG, CEP and Spanish postal codes**, tested against `faker` shapes.
    *Small.*
 4. **Fold diacritics in court lookup**, so OCR text matches. *Small.*
@@ -199,10 +205,10 @@ Ordered by value per unit of work.
 
 ### Tier 3 — the actual Spanish gap
 
-9. **`es/amounts.py`** — port the numeral and separator logic from
+9. *Done.* **`es/amounts.py`** — port the numeral and separator logic from
    `pt/amounts.py`; the `1.500.000,00` convention is shared. Everything below
    depends on this. *Large.*
-10. **`es/money.py`** (EUR, and Latin-American pesos if in scope),
+10. *Done, except durations.* **`es/money.py`** (EUR, and Latin-American pesos if in scope),
     **`es/percents.py`**, **`es/durations.py`**, **`es/distances.py`**,
     **`es/ratios.py`** — each is small *once* step 9 exists. *Large in
     aggregate.*

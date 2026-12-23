@@ -18,23 +18,43 @@ from collections.abc import Generator
 
 import regex as re
 
+from lexnlp.extract.common.annotations.identifier_annotation import IdentifierAnnotation
 from lexnlp.extract.common.annotations.phone_annotation import PhoneAnnotation
 from lexnlp.extract.common.annotations.ssn_annotation import SsnAnnotation
 from lexnlp.extract.common.annotations.text_annotation import TextAnnotation
+from lexnlp.extract.en.identifiers import PERSONAL_TYPES, get_identifier_annotations
 
+# The areas 000, 666 and 9xx are never assigned.
 SSN_PATTERN = r"""
-(?P<block1>[0-9]{3})[\-]?(?P<block2>[0-9]{2})[\-]?(?P<block3>[0-9]{4})
+(?<![\w\-\u2010-\u2013]|\d[.,])
+(?P<block1>(?!000|666|9)[0-9]{3})(?P<separator>[\-\u2010-\u2013\ ]?)(?P<block2>[0-9]{2})(?P=separator)(?P<block3>[0-9]{4})
+(?![\w\-\u2010-\u2013]|[.,]\d)
 """
 RE_SSN = re.compile(SSN_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.VERBOSE)
+# Without dashes nine digits are an SSN only if the text says so.
+RE_SSN_CONTEXT = re.compile(
+    r"\b(?:SSNs?|soc(?:ial|\.)\s+sec(?:urity|\.)|taxpayer\s+id\w*)\b[^;\n]{0,40}$", re.IGNORECASE
+)
+SSN_CONTEXT_LENGTH = 80
 
 US_PHONE_PATTERN = r"""
-[\(]?(?P<area_code>[0-9]{3})[\)]?
-[\-\s]+
-(?P<exchange>[0-9]{3})
-[\-\s]+
+(?<![\w\-.]|\d[)]|\d\()
+(?:\+?1[\-.\s]{1,2}\K|(?<!\d\s)|(?=\())
+(?:\((?P<area_code>[2-9][0-9]{2})\)[\-\s]*|(?P<area_code>[2-9][0-9]{2})(?:\s*[\-\u2010-\u2013.]\s*|(?P<spaced>\s)))
+(?P<exchange>[2-9][0-9]{2})
+(?:\s*[\-\u2010-\u2013.]\s*|\s)
 (?P<last4>[0-9]{4})
+(?![\w]|[\-\u2010-\u2013.,]\d)
 """
 RE_US_PHONE = re.compile(US_PHONE_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.VERBOSE)
+# Three numbers in a row, such as pages of an index, are a phone number only if the text says so.
+RE_PHONE_CONTEXT = re.compile(
+    r"\b(?:tel|(?:tele|cell)?phones?|(?:tele)?fax|facsimile|telecop\w*|mobile|cell|call(?:ing)?|dial|contact|toll[ -]free)\b"
+    r"[^;\n]{0,40}\n?[^;\n]{0,20}$|\b1\s$",
+    re.IGNORECASE,
+)
+# A British NHS number is written like a phone number: 943 476 5919.
+RE_NHS_CONTEXT = re.compile(r"\bNHS\b[^;\n]{0,30}$", re.IGNORECASE)
 
 
 def get_ssns(
@@ -63,6 +83,11 @@ def get_ssn_list(
 
 def get_ssn_annotations(text: str) -> Generator[SsnAnnotation]:
     for match in RE_SSN.finditer(text):  # type: re.Match
+        if match.group("separator") in ("", " "):
+            context = text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]
+            if RE_SSN_CONTEXT.search(context) is None:
+                continue
+
         # Get individual group matches
         captures = match.capturesdict()
         blocks = [int(captures[f"block{i + 1}"].pop()) for i in range(3)]
@@ -108,6 +133,12 @@ def get_us_phone_annotations(text: str) -> Generator[PhoneAnnotation]:
 
     # Iterate through all potential matches
     for match in RE_US_PHONE.finditer(text):
+        if RE_NHS_CONTEXT.search(text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]):
+            continue
+        if match["spaced"] and not RE_PHONE_CONTEXT.search(
+            text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]
+        ):
+            continue
         # Get individual group matches
         captures = match.capturesdict()
         phone = "({area_code}) {exchange}-{last4}".format(
@@ -127,11 +158,14 @@ def get_us_phone_annotation_list(text: str) -> list[PhoneAnnotation]:
     return list(get_us_phone_annotations(text))
 
 
-def get_pii(text: str, return_sources: bool = False) -> Generator[tuple]:
+def get_pii(text: str, return_sources: bool = False, extended: bool = False) -> Generator[tuple]:
     """
     Find possible PII references in the text.
+
     :param text:
     :param return_sources:
+    :param extended: also find the other personal data types of lexnlp.extract.en.identifiers,
+        such as bank accounts, passports, dates of birth and e-mail addresses
     :return:
     """
 
@@ -153,25 +187,45 @@ def get_pii(text: str, return_sources: bool = False) -> Generator[tuple]:
         else:
             yield "us_phone", phone
 
+    if extended:
+        for ant in get_extended_pii_annotations(text):
+            row = (ant.identifier_type, ant.value)
+            yield (*row, ant.text) if return_sources else row
 
-def get_pii_list(text: str, return_sources: bool = False) -> list[tuple]:
+
+def get_pii_list(text: str, return_sources: bool = False, extended: bool = False) -> list[tuple]:
     """
     Get a list of tuples representing PII references found in text.
     """
-    return list(get_pii(text, return_sources))
+    return list(get_pii(text, return_sources, extended))
 
 
-def get_pii_annotations(text: str) -> Generator[TextAnnotation]:
+def get_pii_annotations(text: str, extended: bool = False) -> Generator[TextAnnotation]:
     """
     Find possible PII references in the text.
     """
 
     yield from get_ssn_annotations(text)
     yield from get_us_phone_annotations(text)
+    if extended:
+        yield from get_extended_pii_annotations(text)
 
 
-def get_pii_annotation_list(text: str) -> list[TextAnnotation]:
+def get_pii_annotation_list(text: str, extended: bool = False) -> list[TextAnnotation]:
     """
     Get a list of TextAnnotations representing PII references found in text.
     """
-    return list(get_pii_annotations(text))
+    return list(get_pii_annotations(text, extended))
+
+
+def get_extended_pii_annotations(text: str) -> Generator[IdentifierAnnotation]:
+    """
+    Find the personal data that get_ssn_annotations and get_us_phone_annotations do not find.
+    """
+    known = sorted(ant.coords for ant in (*get_ssn_annotations(text), *get_us_phone_annotations(text)))
+    i = 0
+    for ant in get_identifier_annotations(text, PERSONAL_TYPES):
+        while i < len(known) and known[i][1] <= ant.coords[0]:
+            i += 1
+        if i == len(known) or known[i][0] >= ant.coords[1]:
+            yield ant

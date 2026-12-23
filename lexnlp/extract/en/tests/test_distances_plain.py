@@ -20,7 +20,7 @@ class TestDistancesPlain(TestCase):
         self.assertEqual(1, len(ds))
 
         ant = list(get_distance_annotations(text))[0]
-        self.assertEqual((12, 20), ant.coords)
+        self.assertEqual((12, 19), ant.coords)
         cite = ant.get_cite()
         self.assertEqual("/en/distance/8.0/mile", cite)
 
@@ -30,7 +30,7 @@ class TestDistancesPlain(TestCase):
         self.assertEqual(1, len(ds))
 
         ant = list(get_distance_annotations(text))[0]
-        self.assertEqual((11, 29), ant.coords)
+        self.assertEqual((12, 28), ant.coords)
         cite = ant.get_cite()
         self.assertEqual("/en/distance/8.0/kilometer", cite)
 

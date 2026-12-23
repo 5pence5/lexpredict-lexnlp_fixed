@@ -1,0 +1,288 @@
+{"text": "The Executive's Social Security Number is 219-09-9999.", "expected": [["ssn", 42, 53, ""]]}
+{"text": "Taxpayer: Jane Roe, SSN 536-22-1234, residing in Ohio.", "expected": [["ssn", 24, 35, ""]]}
+{"text": "SSN: 536221234", "expected": [["ssn", 5, 14, ""]]}
+{"text": "Social Security No. 536 22 1234", "expected": [["ssn", 20, 31, ""]]}
+{"text": "Soc. Sec. No. 536-22-1234", "expected": [["ssn", 14, 25, ""]]}
+{"text": "My number (SSN) is 401–33–9876 as shown on the W-4.", "expected": [["ssn", 19, 30, ""]]}
+{"text": "Borrower SS# 401-33-9876; Co-Borrower SS# 402-34-1111", "expected": [["ssn", 13, 24, ""], ["ssn", 42, 53, ""]]}
+{"text": "Employee 401‑33‑9876 was hired in May.", "expected": [["ssn", 9, 20, ""]]}
+{"text": "S.S.N.: 401-33-\n9876", "expected": [["ssn", 8, 20, ""]]}
+{"text": "The parties' SSNs are 401-33-9876 and 402-34-1111.", "expected": [["ssn", 22, 33, ""], ["ssn", 38, 49, ""]]}
+{"text": "401-33-9876 (SSN)", "expected": [["ssn", 0, 11, ""]]}
+{"text": "Order No. 401-33-9876 shipped Tuesday.", "expected": []}
+{"text": "Serial 1-401-33-9876-22 was replaced.", "expected": []}
+{"text": "Invoice 401339876 is overdue.", "expected": []}
+{"text": "The Company issued 401339876 shares of Common Stock.", "expected": []}
+{"text": "See Sections 401-33-9876A and 402.", "expected": []}
+{"text": "The SSN field must contain nine digits. 401339876 records were loaded.", "expected": []}
+{"text": "ITIN: 912-70-1234", "expected": [["itin", 6, 17, ""]]}
+{"text": "Individual Taxpayer Identification Number 955-52-4321", "expected": [["itin", 42, 53, ""]]}
+{"text": "her ITIN (999885678) was issued last year", "expected": [["itin", 10, 19, ""]]}
+{"text": "ITIN 900 65 1234", "expected": [["itin", 5, 16, ""]]}
+{"text": "The nonresident gave 933-94-1234 on Form W-7.", "expected": [["itin", 21, 32, ""]]}
+{"text": "The part 900-66-1234 is out of stock.", "expected": []}
+{"text": "Code 912-89-1234 is reserved.", "expected": []}
+{"text": "Ref. No. 912-93-1234", "expected": []}
+{"text": "EIN: 12-3456789", "expected": [["ein", 5, 15, ""]]}
+{"text": "Employer Identification No. 94-2404110", "expected": [["ein", 28, 38, ""]]}
+{"text": "Federal Tax ID: 363456789", "expected": [["ein", 16, 25, ""]]}
+{"text": "FEIN 36–3456789", "expected": [["ein", 5, 15, ""]]}
+{"text": "Delaware                36-3456789\n(State of incorporation) (I.R.S. Employer Identification No.)", "expected": [["ein", 24, 34, ""]]}
+{"text": "The Company's employer identification number is 36-\n3456789.", "expected": [["ein", 48, 59, ""]]}
+{"text": "IRS Employer ID Number: 04-2456637", "expected": [["ein", 24, 34, ""]]}
+{"text": "Tax I.D. No. 04-2456637", "expected": [["ein", 13, 23, ""]]}
+{"text": "Purchase Order 12-3456789 was cancelled.", "expected": []}
+{"text": "Docket No. 12-3456789", "expected": []}
+{"text": "Case No. 04-2456637 remains pending.", "expected": []}
+{"text": "Under Section 12-3456789 of the code.", "expected": []}
+{"text": "Model 07-1234567 washer", "expected": []}
+{"text": "There were 363456789 page views.", "expected": []}
+{"text": "TIN: 36-3456789", "expected": [["ein", 5, 15, ""]]}
+{"text": "TIN 401-33-9876", "expected": [["ssn", 4, 15, ""]]}
+{"text": "ABA No. 021000021", "expected": [["routing_number", 8, 17, ""]]}
+{"text": "Routing Number: 011401533", "expected": [["routing_number", 16, 25, ""]]}
+{"text": "Wire to ABA# 026009593, Account No. 1234567890", "expected": [["routing_number", 13, 22, ""], ["bank_account", 36, 46, ""]]}
+{"text": "bank routing number 1110-0002-5", "expected": [["routing_number", 20, 31, ""]]}
+{"text": "ABA routing number 021000022", "expected": [["routing_number", 19, 28, "failed"]]}
+{"text": "RTN 122105155", "expected": [["routing_number", 4, 13, ""]]}
+{"text": "Routing/transit number is 122105155.", "expected": [["routing_number", 26, 35, ""]]}
+{"text": "Transit routing no. 021 000 021", "expected": [["routing_number", 20, 31, ""]]}
+{"text": "Fedwire ABA 026009593", "expected": [["routing_number", 12, 21, ""]]}
+{"text": "We counted 021000021 pulses.", "expected": []}
+{"text": "Tracking number 122105155", "expected": []}
+{"text": "The ABA Model Rules were adopted in 1983 by 021000021 votes.", "expected": []}
+{"text": "The project cost $122,105,155.", "expected": []}
+{"text": "Population: 122105155", "expected": []}
+{"text": "Account Number: 000123456789", "expected": [["bank_account", 16, 28, ""]]}
+{"text": "Acct. No. 12-345-678", "expected": [["bank_account", 10, 20, ""]]}
+{"text": "A/C No: 9988776655", "expected": [["bank_account", 8, 18, ""]]}
+{"text": "Checking account number 4455667788 at First Bank", "expected": [["bank_account", 24, 34, ""]]}
+{"text": "Bank Account #55512340", "expected": [["bank_account", 14, 22, ""]]}
+{"text": "credit to account number 400-123456 for further credit", "expected": [["bank_account", 25, 35, ""]]}
+{"text": "Account No.: 0012 3456 7890", "expected": [["bank_account", 13, 27, ""]]}
+{"text": "The account was opened in 2015.", "expected": []}
+{"text": "taken into account 12345 items", "expected": []}
+{"text": "on account of 5,000 units", "expected": []}
+{"text": "The Accounts receivable of 1234567 were sold.", "expected": []}
+{"text": "Account No. to be provided by 12 noon.", "expected": []}
+{"text": "IBAN: GB82 WEST 1234 5698 7654 32", "expected": [["iban", 6, 33, ""]]}
+{"text": "IBAN DE89370400440532013000", "expected": [["iban", 5, 27, ""]]}
+{"text": "pay to FR1420041010050500013M02606 without deduction", "expected": [["iban", 7, 34, ""]]}
+{"text": "GB29 NWBK 6016 1331 9268 19", "expected": [["iban", 0, 27, ""]]}
+{"text": "IBAN: DE89 3704 0044 0532 0130 01", "expected": [["iban", 6, 33, "failed"]]}
+{"text": "Kontonummer / IBAN NL91 ABNA 0417 1643 00", "expected": [["iban", 19, 41, ""]]}
+{"text": "IBAN GB82 WEST 1234\n5698 7654 32", "expected": [["iban", 5, 32, ""]]}
+{"text": "Part DE89370400440532013001 is obsolete.", "expected": []}
+{"text": "Model NL91ABNA0417164301 board", "expected": []}
+{"text": "The code GB82 WEST END 1234 is a sign.", "expected": []}
+{"text": "SWIFT: DEUTDEFF500", "expected": [["bic", 7, 18, ""]]}
+{"text": "SWIFT Code CHASUS33", "expected": [["bic", 11, 19, ""]]}
+{"text": "BIC BOFAUS3N", "expected": [["bic", 4, 12, ""]]}
+{"text": "BIC/SWIFT: MIDLGB22", "expected": [["bic", 11, 19, ""]]}
+{"text": "SWIFT/BIC code is NWBKGB2L.", "expected": [["bic", 18, 26, ""]]}
+{"text": "S.W.I.F.T. address: BARCGB22", "expected": [["bic", 20, 28, ""]]}
+{"text": "The SWIFT TRANSFER rules apply.", "expected": []}
+{"text": "DEUTDEFF is a name we dislike.", "expected": []}
+{"text": "SWIFT messages sent in 2019 are kept.", "expected": []}
+{"text": "SWIFT PAYMENTS shall be final.", "expected": []}
+{"text": "Visa 4111 1111 1111 1111 exp 09/27", "expected": [["payment_card", 5, 24, ""]]}
+{"text": "Card number: 5555555555554444", "expected": [["payment_card", 13, 29, ""]]}
+{"text": "Amex 3782 822463 10005", "expected": [["payment_card", 5, 22, ""]]}
+{"text": "Credit card no. 4111-1111-1111-1112", "expected": [["payment_card", 16, 35, "failed"]]}
+{"text": "charged to 6011-1111-1111-1117 yesterday", "expected": [["payment_card", 11, 30, ""]]}
+{"text": "MasterCard 5105 1051 0510 5100.", "expected": [["payment_card", 11, 30, ""]]}
+{"text": "Card 4012–8888–8888–1881", "expected": [["payment_card", 5, 24, ""]]}
+{"text": "Tracking 4111111111111112 delivered", "expected": []}
+{"text": "2001 2002 2003 2004", "expected": []}
+{"text": "4000 3500 2750 1999 1200", "expected": []}
+{"text": "UPC 0001234567890123", "expected": []}
+{"text": "1000 2000 3000 4000", "expected": []}
+{"text": "4111 1111 1111 1111 1111 1111", "expected": []}
+{"text": "Passport No. 123456789", "expected": [["passport", 13, 22, ""]]}
+{"text": "U.S. Passport Number: A12345678", "expected": [["passport", 22, 31, ""]]}
+{"text": "holder of passport number C01X00T47 issued in Berlin", "expected": [["passport", 26, 35, ""]]}
+{"text": "passport K1234567", "expected": [["passport", 9, 17, ""]]}
+{"text": "Passport #987654321", "expected": [["passport", 10, 19, ""]]}
+{"text": "A passport is valid for 10 years.", "expected": []}
+{"text": "The passport requirements of 2008 apply.", "expected": []}
+{"text": "passport fees of 130 dollars", "expected": []}
+{"text": "passports were issued to 123456789 people", "expected": []}
+{"text": "Date of Birth: 01/02/1980", "expected": [["date_of_birth", 15, 25, ""]]}
+{"text": "DOB 3-15-1975", "expected": [["date_of_birth", 4, 13, ""]]}
+{"text": "D.O.B. 12/31/68", "expected": [["date_of_birth", 7, 15, ""]]}
+{"text": "born on March 4, 1962 in Cleveland", "expected": [["date_of_birth", 8, 21, ""]]}
+{"text": "Date of birth: 4 March 1962", "expected": [["date_of_birth", 15, 27, ""]]}
+{"text": "DOB: 1962-03-04", "expected": [["date_of_birth", 5, 15, ""]]}
+{"text": "Birth date Sept. 9, 1990", "expected": [["date_of_birth", 11, 24, ""]]}
+{"text": "Birthdate:\n07/04/1976", "expected": [["date_of_birth", 11, 21, ""]]}
+{"text": "dated as of March 4, 1962", "expected": []}
+{"text": "Date of Birth: ____ Date: 03/04/2020", "expected": []}
+{"text": "Effective Date: 01/02/1980", "expected": []}
+{"text": "DOB: 02/30/1980", "expected": []}
+{"text": "the Subsidiary was born from a merger; on March 4, 1962 it closed", "expected": []}
+{"text": "Notices to jane.roe@example.com.", "expected": [["email", 11, 31, ""]]}
+{"text": "Email: legal+notices@sub.example.co.uk;", "expected": [["email", 7, 38, ""]]}
+{"text": "<j_doe-1@example.org>", "expected": [["email", 1, 20, ""]]}
+{"text": "send to a@example.io, b@example.io", "expected": [["email", 8, 20, ""], ["email", 22, 34, ""]]}
+{"text": "Contact:Counsel@Example.COM", "expected": [["email", 8, 27, ""]]}
+{"text": "follow @example on social media", "expected": []}
+{"text": "apples @ 5.00 each", "expected": []}
+{"text": "user@localhost", "expected": []}
+{"text": "price@2.50", "expected": []}
+{"text": "foo@bar..com", "expected": []}
+{"text": "Tel: (212) 555-0134", "expected": [["phone", 5, 19, ""]]}
+{"text": "Telephone: +1 212 555 0134", "expected": [["phone", 11, 26, ""]]}
+{"text": "Fax 212-555-0134", "expected": [["phone", 4, 16, ""]]}
+{"text": "call 1-800-555-0199 now", "expected": [["phone", 5, 19, ""]]}
+{"text": "UK office +44 20 7946 0958.", "expected": [["phone", 10, 26, ""]]}
+{"text": "Phone +49 30 901820", "expected": [["phone", 6, 19, ""]]}
+{"text": "Phone: 2125550134", "expected": [["phone", 7, 17, ""]]}
+{"text": "(415) 555‑0123 (mobile)", "expected": [["phone", 0, 14, ""]]}
+{"text": "Tel. 212.555.0134 ext. 45", "expected": [["phone", 5, 25, ""]]}
+{"text": "Paris +33 1 42 68 53 00", "expected": [["phone", 6, 23, ""]]}
+{"text": "Attention: Legal, facsimile (617)\n555-0142", "expected": [["phone", 28, 42, ""]]}
+{"text": "Sections 212-555-0134-6 apply.", "expected": []}
+{"text": "NHS number 943 476 5919", "expected": []}
+{"text": "Order 2125550134", "expected": []}
+{"text": "+5,000,000 shares", "expected": []}
+{"text": "Growth of +12 345 678 units", "expected": []}
+{"text": "213 555 0134 200 14", "expected": []}
+{"text": "range 200-300-4000 mm", "expected": []}
+{"text": "CUSIP No. 037833100", "expected": [["cusip", 10, 19, ""]]}
+{"text": "CUSIP: 17275R102", "expected": [["cusip", 7, 16, ""]]}
+{"text": "CUSIP Number G0177J108", "expected": [["cusip", 13, 22, ""]]}
+{"text": "(CUSIP 38259P508)", "expected": [["cusip", 7, 16, ""]]}
+{"text": "CUSIP Nos. 037833100 and 594918104", "expected": [["cusip", 11, 20, ""], ["cusip", 25, 34, ""]]}
+{"text": "CUSIP 037833 10 0", "expected": [["cusip", 6, 17, ""]]}
+{"text": "CUSIP No. 037833101", "expected": [["cusip", 10, 19, "failed"]]}
+{"text": "PPN: 39298#QT5", "expected": [["cusip", 5, 14, ""]]}
+{"text": "CUSIP Y2573F102", "expected": [["cusip", 6, 15, ""]]}
+{"text": "594918104\n(CUSIP Number)", "expected": [["cusip", 0, 9, ""]]}
+{"text": "Series A Notes  CUSIP: 392690QT3  Due 2030", "expected": [["cusip", 23, 32, ""]]}
+{"text": "The Company has 037833100 shares outstanding.", "expected": []}
+{"text": "037833100", "expected": []}
+{"text": "Part 037833101", "expected": []}
+{"text": "aggregate of 594918104 units", "expected": []}
+{"text": "CUSIP numbers are provided for convenience. The 594918104 Shares are listed.", "expected": []}
+{"text": "ISIN: US0378331005", "expected": [["isin", 6, 18, ""]]}
+{"text": "ISIN GB0002634946", "expected": [["isin", 5, 17, ""]]}
+{"text": "ISIN Code US5949181045", "expected": [["isin", 10, 22, ""]]}
+{"text": "International Securities Identification Number DE000BAY0017", "expected": [["isin", 47, 59, ""]]}
+{"text": "the notes (US0378331005) are listed", "expected": [["isin", 11, 23, ""]]}
+{"text": "ISIN US0378331006", "expected": [["isin", 5, 17, "failed"]]}
+{"text": "ISIN: US 037833100 5", "expected": [["isin", 6, 20, ""]]}
+{"text": "XS0123456789 is a placeholder", "expected": []}
+{"text": "Part US0378331006", "expected": []}
+{"text": "Flight GB0002634947", "expected": []}
+{"text": "SEDOL: 0263494", "expected": [["sedol", 7, 14, ""]]}
+{"text": "SEDOL B0YBKJ7", "expected": [["sedol", 6, 13, ""]]}
+{"text": "SEDOL number 2046251", "expected": [["sedol", 13, 20, ""]]}
+{"text": "SEDOL B0YBKJ8", "expected": [["sedol", 6, 13, "failed"]]}
+{"text": "0263494 was the total", "expected": []}
+{"text": "2046251 shares", "expected": []}
+{"text": "B0YBKJ7 is the locker", "expected": []}
+{"text": "LEI: HWUPKR0MPOU8FGXBT394", "expected": [["lei", 5, 25, ""]]}
+{"text": "Legal Entity Identifier 7LTWFZYICNSX8D621K86", "expected": [["lei", 24, 44, ""]]}
+{"text": "LEI HWUPKR0MPOU8FGXBT395", "expected": [["lei", 4, 24, "failed"]]}
+{"text": "the Issuer (784F5XWPLTWKTBV3E584) agrees", "expected": [["lei", 12, 32, ""]]}
+{"text": "LEI Code: HWUP KR0M POU8 FGXB T394", "expected": [["lei", 10, 34, ""]]}
+{"text": "Token HWUPKR0MPOU8FGXBT395 expired", "expected": []}
+{"text": "SERIAL12345678901234", "expected": []}
+{"text": "FIGI: BBG000B9XRY4", "expected": [["figi", 6, 18, ""]]}
+{"text": "FIGI BBG000BLNNH6", "expected": [["figi", 5, 17, ""]]}
+{"text": "FIGI BBG000B9XRY5", "expected": [["figi", 5, 17, "failed"]]}
+{"text": "instrument BBG000BLNNH6 trades", "expected": [["figi", 11, 23, ""]]}
+{"text": "Key BBG000BLNNH7 is void", "expected": []}
+{"text": "U.S. Patent No. 6,259,615", "expected": [["us_patent", 16, 25, ""]]}
+{"text": "U.S. Patent Nos. 6,259,615, 6,396,722 and 6,804,129", "expected": [["us_patent", 17, 26, ""], ["us_patent", 28, 37, ""], ["us_patent", 42, 51, ""]]}
+{"text": "US Pat. No. 10,123,456 B2", "expected": [["us_patent", 12, 25, ""]]}
+{"text": "Patent Number 7654321", "expected": [["us_patent", 14, 21, ""]]}
+{"text": "Design Patent No. D618,677", "expected": [["us_patent", 18, 26, ""]]}
+{"text": "United States Patent No. RE38,014", "expected": [["us_patent", 25, 33, ""]]}
+{"text": "U.S. Patent No. 6,259,615 was licensed for 5,000,000 dollars.", "expected": [["us_patent", 16, 25, ""]]}
+{"text": "Plant Patent No. PP12,345", "expected": [["us_patent", 17, 25, ""]]}
+{"text": "US 9,123,456 B1 discloses", "expected": [["us_patent", 0, 15, ""]]}
+{"text": "European Patent No. 1234567", "expected": []}
+{"text": "a total of 6,259,615 shares", "expected": []}
+{"text": "Patent costs were 6,259,615 in 2003", "expected": []}
+{"text": "The '615 patent expired.", "expected": []}
+{"text": "Patents, 2,500,000 shares and other assets", "expected": []}
+{"text": "U.S. Patent Application No. 10/123,456", "expected": [["us_patent_application", 28, 38, ""]]}
+{"text": "Application Serial No. 14/567,890, filed May 1, 2014", "expected": [["us_patent_application", 23, 33, ""]]}
+{"text": "Provisional Application No. 62/345,678", "expected": [["us_patent_application", 28, 38, ""]]}
+{"text": "U.S. Provisional Patent Application 61/123456", "expected": [["us_patent_application", 36, 45, ""]]}
+{"text": "Ser. No. 09/876,543", "expected": [["us_patent_application", 9, 19, ""]]}
+{"text": "Application No. 29/123,456 (design)", "expected": [["us_patent_application", 16, 26, ""]]}
+{"text": "Patent Application Publication No. US 2005/0123456 A1", "expected": [["us_patent_publication", 35, 53, ""]]}
+{"text": "Pub. No. 2010/0234567", "expected": [["us_patent_publication", 9, 21, ""]]}
+{"text": "on 10/12/2020 the parties met", "expected": []}
+{"text": "ratio of 10/123 and 45", "expected": []}
+{"text": "10/123,456,789", "expected": []}
+{"text": "Trademark Application Serial No. 88/123,456", "expected": [["us_trademark_serial", 33, 43, ""]]}
+{"text": "U.S. Trademark Serial No. 97123456", "expected": [["us_trademark_serial", 26, 34, ""]]}
+{"text": "Trademark Serial Number 50000123", "expected": [["us_trademark_serial", 24, 32, ""]]}
+{"text": "mark ACME, Serial No. 87/654,321", "expected": [["us_trademark_serial", 22, 32, ""]]}
+{"text": "Trademark App. No. 90/123,456", "expected": [["us_trademark_serial", 19, 29, ""]]}
+{"text": "compressor Serial No. 88123456", "expected": []}
+{"text": "Serial Number 12345678 generator", "expected": []}
+{"text": "Machine S/N 97123456", "expected": []}
+{"text": "U.S. Trademark Registration No. 1,234,567", "expected": [["us_trademark_registration", 32, 41, ""]]}
+{"text": "Trademark Reg. No. 5678901", "expected": [["us_trademark_registration", 19, 26, ""]]}
+{"text": "the ACME mark, U.S. Reg. No. 2,345,678", "expected": [["us_trademark_registration", 29, 38, ""]]}
+{"text": "Service Mark Registration Nos. 1,234,567 and 2,345,678", "expected": [["us_trademark_registration", 31, 40, ""], ["us_trademark_registration", 45, 54, ""]]}
+{"text": "Registration No. 333-123456", "expected": []}
+{"text": "Registration Statement No. 1234567", "expected": []}
+{"text": "Vehicle registration number 1234567", "expected": []}
+{"text": "Copyright Registration No. TX 1-234-567", "expected": [["us_copyright_registration", 27, 39, ""]]}
+{"text": "Copyright Reg. No. TXu001234567", "expected": [["us_copyright_registration", 19, 31, ""]]}
+{"text": "Registration Number VA0001234567", "expected": [["us_copyright_registration", 20, 32, ""]]}
+{"text": "registered as VAu 123-456 in 1988", "expected": [["us_copyright_registration", 14, 25, ""]]}
+{"text": "copyright SR 345-678", "expected": [["us_copyright_registration", 10, 20, ""]]}
+{"text": "U.S. Copyright Office Reg. No. PA 1-987-654", "expected": [["us_copyright_registration", 31, 43, ""]]}
+{"text": "Philadelphia, PA 19103-1234", "expected": []}
+{"text": "Austin, TX 1-800-555-0199x", "expected": []}
+{"text": "Dallas, TX 75201", "expected": []}
+{"text": "Richmond VA 123456 miles", "expected": []}
+{"text": "SSN: xxx-xx-1234", "expected": [["partial_ssn", 5, 16, ""]]}
+{"text": "Social Security No. ***-**-6789", "expected": [["partial_ssn", 20, 31, ""]]}
+{"text": "XXX-XX-4321 resides here", "expected": [["partial_ssn", 0, 11, ""]]}
+{"text": "last four digits of SSN 1234", "expected": [["partial_ssn", 24, 28, ""]]}
+{"text": "SSN ending in 9876", "expected": [["partial_ssn", 14, 18, ""]]}
+{"text": "Account No. xxxxxx1234", "expected": [["partial_account", 12, 22, ""]]}
+{"text": "account ending in 5678", "expected": [["partial_account", 18, 22, ""]]}
+{"text": "Account number ****4321", "expected": [["partial_account", 15, 23, ""]]}
+{"text": "acct. XXXX-XXXX-1234", "expected": [["partial_account", 6, 20, ""]]}
+{"text": "dated xx/xx/2004", "expected": []}
+{"text": "Section xxx-1234", "expected": []}
+{"text": "$xx,xxx,1234", "expected": []}
+{"text": "Form XXX-2004", "expected": []}
+{"text": "1,234,567 shares at $12.50 per share for $15,432,087.50", "expected": []}
+{"text": "Section 10.12.345 and Section 3.2(a)(iv)", "expected": []}
+{"text": "Order #100-2003-4005", "expected": []}
+{"text": "Commission File Number 001-12345", "expected": []}
+{"text": "April 30, 2004 through June 30, 2005", "expected": []}
+{"text": "$123,456,789.00", "expected": []}
+{"text": "12345 67890 13579 24680", "expected": []}
+{"text": "Net sales   123,456   234,567   345,678", "expected": []}
+{"text": "2003 2002 2001 2000 1999", "expected": []}
+{"text": "Zip 60601-1234", "expected": []}
+{"text": "ISBN 978-3-16-148410-0", "expected": []}
+{"text": ".................................. 123", "expected": []}
+{"text": "----------------------------------", "expected": []}
+{"text": "F.3d 123, 125-26 (9th Cir. 1998)", "expected": []}
+{"text": "17 C.F.R. 240.10b-5", "expected": []}
+{"text": "Invoice No. 987654321 dated 1/2/2003", "expected": []}
+{"text": "Policy Number GL-123456789", "expected": []}
+{"text": "123456789", "expected": []}
+{"text": "PO Box 123456789", "expected": []}
+{"text": "1234567890123456789012345678901234567890", "expected": []}
+{"text": "Lot 45, Block 12-34567", "expected": []}
+{"text": "as of 12-31-2003 and 12-31-2002", "expected": []}
+{"text": "150-200-3000", "expected": []}
+{"text": "$1.5 million to 2.5 million", "expected": []}
+{"text": "Permit No. 12-3456789", "expected": []}
+{"text": "0.123456789", "expected": []}
+{"text": "Item 1A. Risk Factors 12", "expected": []}
+{"text": "FIPS code 06037", "expected": []}
+{"text": "latitude 40.712776, longitude -74.005974", "expected": []}
+{"text": "Project 2004-123-4567 closed", "expected": []}

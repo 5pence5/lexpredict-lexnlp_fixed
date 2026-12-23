@@ -24,7 +24,7 @@ class TestCopyrightPlain(TestCase):
         self.assertEqual(1, len(cs))
 
         ant = list(get_copyright_annotations(text))[0]
-        self.assertEqual((0, 58), ant.coords)
+        self.assertEqual((0, 59), ant.coords)
         cite = ant.get_cite()
         self.assertEqual("/en/copyright/Maverick/1999", cite)
 
@@ -66,7 +66,8 @@ signatures, to be effective as of the date set forth above.
         for part in text.split("\n\n"):
             for ant in get_copyright_annotations(part):
                 cs.append(ant)
-        self.assertEqual(3, len(cs))
+        # every (c) in this contract is the third item of a list
+        self.assertEqual(0, len(cs))
 
 
 def get_copyright_verbose_annotations(text: str) -> Generator[CopyrightAnnotation]:

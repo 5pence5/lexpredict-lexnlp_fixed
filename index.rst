@@ -21,7 +21,7 @@ LexNLP provides functionality such as:
 
 -  Pre-trained word embedding and topic models, broadly and for specific
    practice areas
--  Pre-trained classifiers for document type and clause type
+-  Pre-trained classifiers that tell whether a document is a contract, and which type
 -  Broad range of fact extraction, such as:
 
    -  Monetary amounts, non-monetary amounts, percentages, ratios

@@ -14,13 +14,12 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import copy
 from collections.abc import Generator
 
 import regex as re
 
 from lexnlp.extract.common.annotations.constraint_annotation import ConstraintAnnotation
-from lexnlp.nlp.en.segments.sentences import get_sentence_list
+from lexnlp.extract.en.trigger_phrases import find_triggers, join_phrases
 
 CONSTRAINT_PHRASES = [
     "after",
@@ -64,17 +63,28 @@ CONSTRAINT_PHRASES = [
     "least",
 ]
 
-# The trigger phrase is matched directly, between boundary characters. The
-# previous template nested ``(?P<pre>.*?)``, ``(?P<post>.)*?`` and a lazy
-# ``)+?`` repetition around the alternation, which backtracks catastrophically
-# on trigger-free input (~2s for a 10k-character sentence). ``pre`` and
-# ``post`` are now sliced from the sentence, reproducing the old annotations
-# exactly without the ReDoS exposure. The leading boundary is optional so a
-# constraint at the very start of a sentence is still found, which is what the
-# second branch of the old alternation did.
-CONSTRAINT_PATTERN_TEMPLATE = r"""
-(?:^|[\s\.\,\;])(?P<constraint>{constraint_pattern})(?=[\s\.\,\;]|$)
-"""
+# "not less than" is the opposite of "less than", so the negation is a part of the constraint.
+_NEGATED_COMPARISONS = [
+    f"{word} than" for word in ("less", "lesser", "more", "greater", "fewer", "later", "earlier", "sooner")
+]
+CONSTRAINT_PHRASES += [
+    "fewer than",
+    "not exceed",
+    "not exceeding",
+    "not before",
+    "not after",
+    "not prior to",
+    *(
+        f"{negation} {comparison}"
+        for negation in ("no", "not", "not be", "in no event", "in no event be")
+        for comparison in _NEGATED_COMPARISONS
+        if f"{negation} {comparison}" not in CONSTRAINT_PHRASES
+    ),
+]
+
+# The pattern holds nothing but the phrases and their boundaries. Wildcards around them, which the
+# first versions had, backtrack catastrophically on trigger-free text (see find_triggers).
+CONSTRAINT_PATTERN_TEMPLATE = r"""(?<![\w\-])(?P<constraint>{constraint_pattern})(?![\w\-])"""
 
 
 # ================================
@@ -87,13 +97,7 @@ def create_constraint_pattern(constraint_pattern_template, constraint_phrases):
     :param constraint_phrases:
     :return:
     """
-    # Materialize pattern form intermediate word lists
-    pattern_constraint_phrases = copy.copy(constraint_phrases)
-    pattern_constraint_phrases.sort(key=len, reverse=True)
-
-    return constraint_pattern_template.format(
-        constraint_pattern="|".join([p.replace(r" ", r"\ ") for p in pattern_constraint_phrases])
-    )
+    return constraint_pattern_template.format(constraint_pattern=join_phrases(constraint_phrases))
 
 
 # Materialize pattern and create regex
@@ -134,48 +138,24 @@ def get_constraint_annotations(text: str, strict: bool = False) -> Generator[Con
     """
     Find possible constraints in natural language.
     :param text:
-    :param strict:
-    :return:
+    :param strict: skip a trigger phrase which stands alone in its sentence
+    :return: annotations; ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the
+        bounds of the sentence, ``coords`` cover ``pre`` and the trigger phrase
     """
+    for trigger in find_triggers(text, RE_CONSTRAINT, "constraint"):
+        if strict and not trigger.pre and not trigger.post:
+            continue
 
-    # Iterate through all potential matches
-    for sentence in get_sentence_list(text):
-        lowered = sentence.lower()
-        cursor = 0
-        for match in RE_CONSTRAINT.finditer(lowered):
-            start = match.start("constraint")
-            end = match.end("constraint")
-            constraint = match.group("constraint").lower()
+        # "shall not be less than" constrains in the same way as "not less than"
+        constraint = trigger.phrase.replace(" be ", " ")
+        pre = trigger.pre.lower()
 
-            if start == 0:
-                # Trigger at the very start of the sentence: the old pattern's
-                # second branch captured the whole remainder as ``post``.
-                pre = ""
-                post = lowered[min(end + 1, len(lowered)) :]
-                coords = (cursor, len(lowered))
-            else:
-                # Trigger inside the sentence: the old first branch captured
-                # the preceding text as ``pre`` and left ``post`` empty,
-                # because ``(?P<post>.)*?`` is lazy.
-                pre = lowered[cursor : max(cursor, start - 1)]
-                post = ""
-                coords = (cursor, min(end + 1, len(lowered)))
+        # A trailing word of ``pre`` may complete a longer phrase, e.g. "no,less than"
+        combined = f"{pre.rstrip(' ,.;')} {constraint}"
+        if combined in CONSTRAINT_PHRASES:
+            constraint = combined
 
-            # Skip if strict and empty pre/post
-            if strict and not pre and not post:
-                cursor = coords[1]
-                continue
-
-            # A trailing word of ``pre`` may complete a longer phrase, e.g.
-            # "no less than" where "less than" matched on its own.
-            if not post and pre:
-                combined = f"{pre} {constraint}".lower().strip()
-                if combined in CONSTRAINT_PHRASES:
-                    constraint = combined
-
-            ant = ConstraintAnnotation(coords=coords, constraint=constraint, pre=pre, post=post)
-            cursor = coords[1]
-            yield ant
+        yield ConstraintAnnotation(coords=trigger.coords, constraint=constraint, pre=pre, post=trigger.post.lower())
 
 
 def get_constraint_annotation_list(text: str, strict: bool = False) -> list[ConstraintAnnotation]:

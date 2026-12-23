@@ -134,14 +134,14 @@ class TestDatesPlain(TestCase):
         dates = list(get_dates_list(text, strict=True))
         self.assertEqual(0, len(dates))
 
-    def test_should_be_fixed(self):
+    def test_day_of_month_in_strict_mode(self):
         text = """
         This Amendment to the Employment Agreement (the "Amendment") is made as of
         the 20th day of May, 2003 between Cromcor Inc. (the "Company") and [Executive's
         Name - See Schedule A attached hereto] (the "Executive").
         """
         dates = list(get_dates_list(text, strict=True))
-        self.assertEqual(0, len(dates))
+        self.assertEqual([datetime.date(2003, 5, 20)], dates)
 
     def test_is_it_a_date(self):
         """

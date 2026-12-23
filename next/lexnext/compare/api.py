@@ -1,0 +1,901 @@
+"""Compares two versions of a contract."""
+
+from __future__ import annotations
+
+import re
+from bisect import bisect_right
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
+
+from lexnext import Document, Extraction, Span
+from lexnext.compare.align import Side, align
+from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
+from lexnext.compare.classify import label_shift as _shift
+from lexnext.compare.describe import shorten, summarize
+from lexnext.compare.hunks import Hunk, diff, overlap
+from lexnext.compare.lexicon import NEGATIONS
+from lexnext.compare.model import (
+    Change,
+    ClauseMatch,
+    ClauseRef,
+    Comparison,
+    DefinitionImpact,
+    Direction,
+)
+from lexnext.compare.rephrase import rephrased
+from lexnext.compare.structure import Unit, roman, split
+from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
+from lexnext.compare.tokens import Token, Tokenizer, term_key
+
+_LABELLED = re.compile(r"[^:\n]{2,40}(?::| [-\u2013\u2014])\s+\S")
+_SENTENCE = re.compile(r"(?:The|Each|Either|Any|All|No|Both|An?)\s+(?:\w+\s+){1,4}?[a-z]{4,}\b")
+"""Lines such as "Territory: Europe" and "The Customer waives any claim" are not mere headings."""
+_LONG = 6
+"""Content words from which a passage may have moved from elsewhere."""
+
+
+def compare(
+    old: str | Document,
+    new: str | Document,
+    *,
+    template: bool | None = None,
+    old_facts: Iterable[Extraction[object]] = (),
+    new_facts: Iterable[Extraction[object]] = (),
+    judge: Callable[[Change], bool | None] | None = None,
+) -> Comparison:
+    """Compare two versions of a contract by meaning.
+
+    Clauses are matched by content, so they may move, be renumbered, split or
+    merged. Every difference in wording is returned: those that may alter
+    meaning in ``substantive``, the others in ``neutral``.
+
+    Args:
+        old: The earlier version, or the template.
+        new: The later version, or the draft made from the template.
+        template: Whether ``old`` has blanks that ``new`` fills in. ``None``
+            decides by looking for blanks.
+        old_facts: Results of ``extract()`` on the old text. Their money,
+            percentage, date, duration and number values replace the built-in
+            reading of the same words.
+        new_facts: The same for the new text.
+        judge: Asked about each difference that no rule could explain, for
+            example by a language model. ``True`` means it alters meaning,
+            ``False`` that it does not, and ``None`` leaves it unexplained.
+    """
+    first = old if isinstance(old, Document) else Document(old)
+    second = new if isinstance(new, Document) else Document(new)
+    result = _Comparer(first, second, template, list(old_facts), list(new_facts)).run()
+    return _judged(result, judge) if judge else result
+
+
+def _join_passive(hunks: list[Hunk]) -> list[Hunk]:
+    """Join the "be" and the "by" that turn "shall notify X" into "shall be notified by X"."""
+    result: list[Hunk] = []
+    for hunk in hunks:
+        last = result[-1] if result else None
+        if last and hunk.i1 - last.i2 <= 5 and hunk.j1 - last.j2 <= 5:
+            for one, two in ((last.before, hunk.before), (last.after, hunk.after)):
+                if any(t.key == "be" for t in one) and any(t.key == "by" for t in two):
+                    result[-1] = Hunk(hunk.old, hunk.new, last.i1, hunk.i2, last.j1, hunk.j2)
+                    break
+            else:
+                result.append(hunk)
+            continue
+        result.append(hunk)
+    return result
+
+
+def _judged(result: Comparison, judge: Callable[[Change], bool | None]) -> Comparison:
+    settled: dict[int, Change] = {}
+    for change in result.unexplained:
+        verdict = judge(change)
+        if verdict is not None:
+            settled[id(change)] = replace(
+                change, substantive=verdict, explained=True, rule=f"{change.rule}+judge"
+            )
+    impacts = [
+        replace(
+            i,
+            changes=tuple(c for old in i.changes if (c := settled.get(id(old), old)).substantive),
+        )
+        for i in result.impacts
+    ]
+    return replace(
+        result,
+        changes=tuple(settled.get(id(c), c) for c in result.changes),
+        impacts=tuple(i for i in impacts if i.changes),
+    )
+
+
+@dataclass(slots=True, eq=False)
+class _Residue:
+    """A passage with no counterpart where its clause went."""
+
+    hunk: Hunk
+    old_unit: Unit | None
+    new_unit: Unit | None
+
+
+class _Comparer:
+    def __init__(
+        self,
+        old: Document,
+        new: Document,
+        template: bool | None,
+        old_facts: list[Extraction[object]],
+        new_facts: list[Extraction[object]],
+    ) -> None:
+        self.old_text, self.new_text = old.text, new.text
+        old_units, new_units = split(old), split(new)
+        self.old_terms = defined_terms(old.text, old_units)
+        self.new_terms = defined_terms(new.text, new_units)
+        terms = self.old_terms | self.new_terms
+        self.parties = party_terms(old.text, self.old_terms) | party_terms(new.text, self.new_terms)
+        self.old = self._side(old.text, old_units, Tokenizer(terms, old_facts))
+        self.new = self._side(new.text, new_units, Tokenizer(terms, new_facts))
+        blanks = Counter(
+            side is self.old for side in (self.old, self.new) for u in side.tokens for t in u
+            if t.kind == "blank"
+        )  # fmt: skip
+        self.template = blanks[True] > blanks[False] if template is None else template
+        self.changes: list[Change] = []
+        self.renamed: list[tuple[str, str]] = []
+        self.residues: list[_Residue] = []
+
+    @staticmethod
+    def _side(text: str, units: list[Unit], tokenize: Tokenizer) -> Side:
+        tokens = [tokenize(text, u.body, u.end) for u in units]
+        headings = [
+            re.sub(r"\W+", " ", text[slice(*u.heading)]).strip().lower() if u.heading else ""
+            for u in units
+        ]
+        return Side(text, units, tokens, headings)
+
+    def run(self) -> Comparison:
+        """Do the comparison."""
+        self.match = align(self.old, self.new)
+        if self._rename():
+            self.match = align(self.old, self.new)
+        self.backward = {j: i for i, j in self.match.pairs.items()}
+        for i, pieces in self.match.splits.items():
+            self.backward.update(dict.fromkeys(pieces, i))
+        self.forward = dict(self.match.pairs)
+        for j, pieces in self.match.merges.items():
+            self.forward.update(dict.fromkeys(pieces, j))
+        shifts = Counter(
+            shift
+            for i, j in self.match.pairs.items()
+            if (shift := _shift(self.old.units[i].full, self.new.units[j].full))
+        )
+        self.shifts = {shift for shift, count in shifts.items() if count >= 2}
+        self._resolve_references()
+        for i, j in sorted(self.match.pairs.items()):
+            self._compare_pair(i, j)
+        self._collect_unmatched()
+        self._settle_residues()
+        self._settle_knock_on()
+        self._settle_repeats()
+        self._join_neighbours()
+        self.changes.sort(key=self._order)
+        return Comparison(
+            self.old_text,
+            self.new_text,
+            self._matches(),
+            tuple(self.changes),
+            tuple(self.renamed),
+            self._impacts(),
+        )
+
+    # Renamed terms
+
+    def _rename(self) -> bool:
+        def count(side: Side) -> Counter[str]:
+            return Counter(t.key for unit in side.tokens for t in unit)
+
+        pairs = [(self.old.tokens[i], self.new.tokens[j]) for i, j in self.match.pairs.items()]
+        table = renames(
+            pairs,
+            count(self.old),
+            count(self.new),
+            {term_key(t) for t in self.old_terms},
+            {term_key(t) for t in self.new_terms},
+        )
+        self._apply_names(table)
+        hunks = [
+            h
+            for i, j in self.match.pairs.items()
+            for h in diff(
+                self.old.tokens[i], self.new.tokens[j], self.old_text, self.new_text, slide=False
+            )
+        ]
+        phrases = phrase_renames(hunks, self.old.tokens, self.new.tokens)
+        shown_old = {term_key(t): t for t in sorted(self.old_terms)}
+        shown_new = {term_key(t): t for t in sorted(self.new_terms)}
+        pairs_found = [(shown_old[a], shown_new[b]) for b, a in sorted(table.items())]
+        for b_phrase, a_phrase in sorted(phrases.items()):
+            pairs_found.append(
+                (
+                    self._print(self.old_text, self.old.tokens, a_phrase),
+                    self._print(self.new_text, self.new.tokens, b_phrase),
+                )
+            )
+        if not pairs_found:
+            return False
+        if phrases:
+            self.new.tokens = [apply_phrases(unit, phrases) for unit in self.new.tokens]
+        for pair in pairs_found:
+            self.renamed.append(pair)
+            places = [self._find(self.old_text, pair[0]), self._find(self.new_text, pair[1])]
+            # Both names are defined, or one of them could mean somebody or something else.
+            defined = pair[0] in self.old_terms and pair[1] in self.new_terms
+            self.changes.append(
+                Change(
+                    kind="renamed",
+                    direction="changed",
+                    substantive=not defined,
+                    old=places[0],
+                    new=places[1],
+                    old_text=pair[0],
+                    new_text=pair[1],
+                    old_value=None,
+                    new_value=None,
+                    old_clause=None,
+                    new_clause=None,
+                    summary=f"“{pair[0]}” is called “{pair[1]}” throughout."
+                    if defined
+                    else f"“{pair[1]}” replaces “{pair[0]}” throughout.",
+                    rule="term.renamed" if defined else "term.replaced",
+                    explained=defined,
+                )
+            )
+        return True
+
+    @staticmethod
+    def _print(text: str, side: Sequence[Sequence[Token]], phrase: tuple[str, ...]) -> str:
+        """Return the first occurrence of a phrase as printed."""
+        for tokens in side:
+            for n in range(len(tokens) - len(phrase) + 1):
+                part = tokens[n : n + len(phrase)]
+                if tuple(t.key for t in part) == phrase and all(t.capital for t in part):
+                    return " ".join(text[part[0].start : part[-1].end].split())
+        return " ".join(phrase)
+
+    def _apply_names(self, table: dict[str, str]) -> None:
+        self.new.tokens = [
+            [replace(t, key=table[t.key]) if t.key in table else t for t in unit]
+            for unit in self.new.tokens
+        ]
+
+    @staticmethod
+    def _find(text: str, term: str) -> Span | None:
+        m = re.search(r"\s+".join(map(re.escape, term.split())), text)
+        return Span(*m.span()) if m else None
+
+    # References
+
+    def _resolve_references(self) -> None:
+        """Give each reference a key for the clause it points to, shared by both versions."""
+        for side, old in ((self.old, True), (self.new, False)):
+            table: dict[tuple[str, str], int] = {}
+            for unit in side.units:
+                if unit.full:
+                    family = unit.family or "clause"
+                    table.setdefault((family, _plain(unit.full)), unit.index)
+            for n in range(len(side.tokens)):
+                unit_tokens = _bare_references(side.text, side.tokens[n], table)
+                side.tokens[n] = [
+                    replace(t, key="ref:" + "+".join(self._targets(t, table, old)))
+                    if t.refs and not t.key.startswith("?title:")
+                    else t
+                    for t in unit_tokens
+                ]
+
+    def _targets(self, token: Token, table: dict[tuple[str, str], int], old: bool) -> list[str]:
+        family, *labels = token.refs
+        found = []
+        base = ""
+        for raw in labels:
+            if raw == "to":
+                found.append("to")
+                continue
+            label = _plain(raw)
+            if label.startswith("(") and base:
+                label = base + label
+            elif label.startswith("("):
+                found.append(label)
+                continue
+            base = label.split("(")[0]
+            target, rest = table.get((family, label)), ""
+            while target is None and "(" in label:
+                label, tail = label.rsplit("(", 1)
+                rest = f"({tail}{rest}"
+                target = table.get((family, label))
+            if target is None:
+                found.append(f"?{family}{label}{rest}")
+            elif old:
+                found.append(f"@{target}{rest}")
+            else:
+                origin = self.backward.get(target)
+                found.append(f"@{origin}{rest}" if origin is not None else f"new@{target}{rest}")
+        return found
+
+    # Matched clauses
+
+    def _compare_pair(self, i: int, j: int) -> None:
+        olds = sorted([i, *self.match.merges.get(j, ())])
+        news = sorted([j, *self.match.splits.get(i, ())])
+        whole = self._operative_heading(i, j)
+        if not whole:
+            self._compare_heading(i, j)
+        self._compare_place(i, j)
+        old = [t for n in olds for t in self._body(self.old, n, whole)]
+        new = [t for n in news for t in self._body(self.new, n, whole)]
+        self._note_references(old, new)
+        self._report_pair(
+            diff(old, new, self.old_text, self.new_text), self.old.units[i], self.new.units[j]
+        )
+
+    def _operative_heading(self, i: int, j: int) -> bool:
+        """Return whether a changed heading has to be read like any other text.
+
+        "NO WARRANTIES" or a table row that was taken for a heading says something itself.
+        """
+        if self.old.headings[i] == self.new.headings[j]:
+            return False
+        parts = []
+        for side, n in ((self.old, i), (self.new, j)):
+            heading = side.units[n].heading
+            parts.append([t for t in side.tokens[n] if heading and t.start < heading[1]])
+        shown = [side.text[slice(*u.heading)] if (u := side.units[n]).heading else ""
+                 for side, n in ((self.old, i), (self.new, j))]  # fmt: skip
+        if all(_LABELLED.match(text) for text in shown) or all(_SENTENCE.match(t) for t in shown):
+            return True
+        a, b = (Counter(t.key for t in part) for part in parts)
+        changed = (a - b) + (b - a)
+        return any(self._operative(t) for part in parts for t in part if t.key in changed)
+
+    def _operative(self, token: Token) -> bool:
+        return (
+            token.value is not None
+            or token.key in NEGATIONS
+            or token.key in {"shall", "may", "may not"}
+            or token.key.startswith("sign:")
+            or (token.key.removeprefix("term:") in self.parties and token.key != "party")
+        )
+
+    def _body(self, side: Side, n: int, whole: bool = False) -> list[Token]:
+        unit = side.units[n]
+        if unit.heading is None or whole:
+            return side.tokens[n]
+        return [t for t in side.tokens[n] if t.start >= unit.heading[1]]
+
+    @staticmethod
+    def _could_have_moved(hunk: Hunk) -> bool:
+        a = sum(1 for t in hunk.before if not t.light)
+        b = sum(1 for t in hunk.after if not t.light)
+        return max(a, b) >= _LONG and min(a, b) <= max(a, b) / 2
+
+    def _note_references(self, old: Sequence[Token], new: Sequence[Token]) -> None:
+        """Record references whose number changed although they mean the same clause."""
+        waiting: dict[str, list[Token]] = defaultdict(list)
+        for t in old:
+            if t.refs:
+                waiting[t.key].append(t)
+        for t in new:
+            if t.refs and waiting[t.key]:
+                before = waiting[t.key].pop(0)
+                if before.refs != t.refs:
+                    finding = Finding(
+                        "reference_updated", "changed", False, "reference.follows", [before], [t]
+                    )
+                    self._add(finding, None, None)
+
+    def _compare_heading(self, i: int, j: int) -> None:
+        a, b = self.old.units[i], self.new.units[j]
+        if self.old.headings[i] != self.new.headings[j] and (a.heading or b.heading):
+            old = Span(*a.heading) if a.heading else None
+            new = Span(*b.heading) if b.heading else None
+            before = self.old_text[old.start : old.end] if old else ""
+            after = self.new_text[new.start : new.end] if new else ""
+            if a.title_only and self.template and re.search(r"\[|_{3}", before):
+                return
+            self._append(
+                "heading", old, new, a, b, f"Heading “{shorten(before)}” is now “{shorten(after)}”."
+            )
+
+    def _compare_place(self, i: int, j: int) -> None:
+        a, b = self.old.units[i], self.new.units[j]
+        old = Span(a.start, max(a.body, a.start + 1))
+        new = Span(b.start, max(b.body, b.start + 1))
+        if i in self.match.moved:
+            where = self._ref(b)
+            self._append(
+                "moved", old, new, a, b, f"{self._ref(a).name} moved and is now {where.name}."
+            )
+        if a.full != b.full and (a.full or b.full):
+            self._append(
+                "renumbered",
+                old,
+                new,
+                a,
+                b,
+                f"{a.full or 'No number'} is now {b.full or 'unnumbered'}.",
+            )
+        self._compare_lead_in(a, b, old, new)
+
+    def _compare_lead_in(self, a: Unit, b: Unit, old: Span, new: Span) -> None:
+        """Report an item that now follows other opening words, such as "The Customer shall:"."""
+        if a.parent is None or b.parent is None:
+            return
+        above = a.parent, b.parent
+        if self.forward.get(above[0].index) == above[1].index:
+            return
+        if self.backward.get(above[1].index) == above[0].index:
+            return
+        leads = [
+            text[u.body : u.end].rstrip()
+            for text, u in zip((self.old_text, self.new_text), above, strict=True)
+        ]
+        if not all(lead.endswith(":") for lead in leads):
+            return
+        keys = [[t.key for t in side.tokens[u.index]]
+                for side, u in zip((self.old, self.new), above, strict=True)]  # fmt: skip
+        if keys[0] == keys[1]:
+            return
+        self._append(
+            "moved",
+            old,
+            new,
+            a,
+            b,
+            f"{self._ref(a).name} now follows “{shorten(leads[1])}”, not “{shorten(leads[0])}”.",
+            rule="place.lead_in",
+        )
+
+    def _append(
+        self,
+        kind: str,
+        old: Span | None,
+        new: Span | None,
+        a: Unit,
+        b: Unit,
+        summary: str,
+        rule: str = "",
+    ) -> None:
+        self.changes.append(
+            Change(
+                kind=kind,
+                direction="changed",
+                substantive=bool(rule),
+                old=old,
+                new=new,
+                old_text=self.old_text[old.start : old.end] if old else "",
+                new_text=self.new_text[new.start : new.end] if new else "",
+                old_value=None,
+                new_value=None,
+                old_clause=self._ref(a),
+                new_clause=self._ref(b),
+                summary=summary,
+                rule=rule or f"layout.{kind}",
+            )
+        )
+
+    # Text that went elsewhere or has no counterpart
+
+    def _collect_unmatched(self) -> None:
+        for side, matched, old in (
+            (self.old, self.forward, True),
+            (self.new, self.backward, False),
+        ):
+            for unit in side.units:
+                if unit.index in matched:
+                    continue
+                tokens = side.tokens[unit.index]
+                empty: list[Token] = []
+                if old:
+                    hunk = Hunk(tokens, empty, 0, len(tokens), 0, 0)
+                    self.residues.append(_Residue(hunk, unit, None))
+                else:
+                    hunk = Hunk(empty, tokens, 0, 0, 0, len(tokens))
+                    self.residues.append(_Residue(hunk, None, unit))
+
+    def _settle_residues(self) -> None:
+        """Pair text dropped in one place with text that turned up in another."""
+        gone = [r for r in self.residues if self._weight(r.hunk.before) >= _LONG]
+        came = [r for r in self.residues if self._weight(r.hunk.after) >= _LONG]
+        options = []
+        for a in gone:
+            for b in came:
+                if a is b:
+                    continue
+                score = overlap(a.hunk.before, b.hunk.after)
+                if score >= 0.6:
+                    options.append((score, a, b))
+        options.sort(key=lambda o: (-o[0], o[1].hunk.before[0].start))
+        done_old: set[int] = set()
+        done_new: set[int] = set()
+        for _, a, b in options:
+            if id(a) in done_old or id(b) in done_new:
+                continue
+            done_old.add(id(a))
+            done_new.add(id(b))
+            moved = Finding("moved", "changed", False, "text.moved", a.hunk.before, b.hunk.after)
+            self._add(moved, a.old_unit, b.new_unit)
+            for hunk in diff(
+                a.hunk.before, b.hunk.after, self.old_text, self.new_text, slide=False
+            ):
+                self._report(_Residue(hunk, a.old_unit, b.new_unit))
+        for residue in self.residues:
+            hunk = residue.hunk
+            i2 = hunk.i1 if id(residue) in done_old else hunk.i2
+            j2 = hunk.j1 if id(residue) in done_new else hunk.j2
+            if i2 > hunk.i1 or j2 > hunk.j1:
+                rest = Hunk(hunk.old, hunk.new, hunk.i1, i2, hunk.j1, j2)
+                self._report(_Residue(rest, residue.old_unit, residue.new_unit))
+
+    def _join_neighbours(self) -> None:
+        """Report a run of three or more clauses that came or went together as one."""
+        for kind, side in (("clause_removed", self.old), ("clause_added", self.new)):
+            place = {u.start: u for u in side.units}
+
+            def span(change: Change, old: bool = kind == "clause_removed") -> Span:
+                found = change.old if old else change.new
+                assert found is not None  # noqa: S101
+                return found
+
+            whole = [c for c in self.changes if c.kind == kind and c.rule == "clause.unmatched"]
+            whole.sort(key=lambda c: span(c).start)
+            runs: list[list[Change]] = []
+            for change in whole:
+                unit = place[span(change).start]
+                if runs:
+                    last = runs[-1][-1]
+                    between = side.text[span(last).end : span(change).start]
+                    if place[span(last).start].parent is unit.parent and not between.strip():
+                        runs[-1].append(change)
+                        continue
+                runs.append([change])
+            for run in runs:
+                if len(run) < 3:
+                    continue
+                first, last = run[0], run[-1]
+                joined = Span(span(first).start, span(last).end)
+                text = side.text[joined.start : joined.end]
+                refs = [c.old_clause or c.new_clause for c in run]
+                names = [r.label for r in refs if r and r.label]
+                which = f" ({names[0]} to {names[-1]})" if len(set(names)) > 1 else ""
+                old = side is self.old
+                merged = replace(
+                    first,
+                    old=joined if old else None,
+                    new=None if old else joined,
+                    old_text=text if old else "",
+                    new_text="" if old else text,
+                    summary=f"{len(run)} clauses {first.direction}{which}: “{shorten(text)}”.",
+                    rule="clause.run",
+                )
+                self.changes = [c for c in self.changes if not any(c is r for r in run)]
+                self.changes.append(merged)
+
+    def _settle_repeats(self) -> None:
+        """Report "Product" that became "Developer Product" in many places only once."""
+        places: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+        for n, c in enumerate(self.changes):
+            span = c.new or c.old
+            if c.rule != "words.party" or span is None:
+                continue
+            text = self.new_text if c.new else self.old_text
+            following = re.match(r"\s+([A-Z]\w+)", text[span.end : span.end + 40])
+            if following:
+                places[c.old_text.lower(), c.new_text.lower(), following[1].lower()].append(n)
+        for found in places.values():
+            for count, n in enumerate(found):
+                if count:
+                    self.changes[n] = replace(self.changes[n], substantive=False, explained=True)
+                elif len(found) > 1:
+                    first = self.changes[n]
+                    more = f"{first.summary} The same in {len(found) - 1} more places."
+                    self.changes[n] = replace(first, summary=more)
+
+    def _settle_knock_on(self) -> None:
+        """Set aside wording that only follows from a clause having become mutual."""
+        mutual = {
+            c.new_clause.start for c in self.changes if c.rule == "party.mutual" and c.new_clause
+        }
+        for n, c in enumerate(self.changes):
+            if c.rule not in {"party.phrase", "party.named"} or c.new_clause is None:
+                continue
+            words = f"{c.old_text} {c.new_text}".lower()
+            if c.new_clause.start in mutual and re.search(r"\bother\b", words):
+                self.changes[n] = replace(c, substantive=False, kind="wording")
+
+    @staticmethod
+    def _weight(tokens: Sequence[Token]) -> int:
+        return sum(1 for t in tokens if not t.light)
+
+    # Reporting
+
+    def _report(self, residue: _Residue) -> None:
+        a, b = residue.old_unit, residue.new_unit
+        if a is None or b is None:
+            self._report_whole(residue)
+            return
+        setting = Setting(
+            a,
+            b,
+            self.old_text,
+            self.new_text,
+            frozenset(self.parties),
+            template=self.template,
+            shifts=frozenset(self.shifts),
+        )
+        for finding in classify(residue.hunk, setting):
+            self._add(finding, a, b)
+
+    def _report_pair(self, hunks: list[Hunk], a: Unit, b: Unit) -> None:
+        """Report the differences between two matched clauses, sentence by sentence."""
+        rest = hunks
+        for group, finding in rephrased(hunks, self.old_text, self.new_text, self.parties):
+            self._add(finding, a, b)
+            rest = [h for h in rest if h not in group]
+        rest = _join_passive(rest)
+        for hunk in rest:
+            residue = _Residue(hunk, a, b)
+            if self._could_have_moved(hunk):
+                self.residues.append(residue)
+            else:
+                self._report(residue)
+
+    def _report_whole(self, residue: _Residue) -> None:
+        old = residue.old_unit is not None
+        unit = residue.old_unit or residue.new_unit
+        assert unit is not None  # noqa: S101
+        side, matched = (self.old, self.forward) if old else (self.new, self.backward)
+        text = side.text
+        direction: Direction = "removed" if old else "added"
+        # A clause is reported once, with everything below it.
+        if unit.parent and unit.parent.index not in matched and _whole(unit.parent, matched):
+            return
+        end = unit.end
+        below = list(unit.children)
+        while below:
+            child = below.pop()
+            if child.index not in matched:
+                end = max(end, child.end)
+                below.extend(child.children)
+        kind = f"clause_{direction}"
+        substantive = True
+        words = self._weight(side.tokens[unit.index])
+        blank = any(t.kind == "blank" for t in side.tokens[unit.index])
+        if self.template and old and blank and words <= 4:
+            kind, substantive = "filled_blank", False
+        if not substantive or (unit.children and _whole(unit, matched)):
+            pass
+        elif not words or (unit.title_only and not self._speaks(side, unit)):
+            kind, substantive = "heading", False
+        elif unit.defines:
+            kind = "definition"
+        elif words <= 2 and unit.end == end:
+            kind = "other"
+        body = text[unit.start : end]
+        ref = self._ref(unit)
+        what = "Definition" if unit.defines else "Heading" if unit.title_only else "Clause"
+        self.changes.append(
+            Change(
+                kind=kind,
+                direction=direction,
+                substantive=substantive,
+                old=Span(unit.start, end) if old else None,
+                new=None if old else Span(unit.start, end),
+                old_text=body if old else "",
+                new_text="" if old else body,
+                old_value=None,
+                new_value=None,
+                old_clause=ref if old else None,
+                new_clause=None if old else ref,
+                summary=f"{what} {direction}: “{shorten(text[unit.start : unit.end])}”.",
+                rule="clause.unmatched",
+            )
+        )
+
+    def _speaks(self, side: Side, unit: Unit) -> bool:
+        """Return whether a line that looks like a heading says something of its own."""
+        tokens = side.tokens[unit.index]
+        ends = side.text[unit.start : unit.end].rstrip().endswith(".")
+        return any(self._operative(t) and (ends or not self._is_party(t)) for t in tokens)
+
+    def _is_party(self, token: Token) -> bool:
+        return token.key.removeprefix("term:") in self.parties
+
+    def _add(self, finding: Finding, a: Unit | None, b: Unit | None) -> None:
+        old, a = self._place(finding.old, self.old, a)
+        new, b = self._place(finding.new, self.new, b)
+        old_text = self.old_text[old.start : old.end] if old else ""
+        new_text = self.new_text[new.start : new.end] if new else ""
+        if finding.kind == "moved":
+            summary = f"Text moved: “{shorten(old_text)}”."
+        elif not finding.substantive:
+            summary = f"Same meaning: “{shorten(old_text)}” and “{shorten(new_text)}”."
+        else:
+            summary = summarize(finding, old_text, new_text)
+        self.changes.append(
+            Change(
+                kind=finding.kind,
+                direction=finding.direction,
+                substantive=finding.substantive,
+                old=old,
+                new=new,
+                old_text=old_text,
+                new_text=new_text,
+                old_value=finding.old_value,
+                new_value=finding.new_value,
+                old_clause=self._ref(a) if a else None,
+                new_clause=self._ref(b) if b else None,
+                summary=summary,
+                rule=finding.rule,
+                explained=finding.rule not in CATCH_ALL,
+            )
+        )
+
+    @staticmethod
+    def _place(
+        tokens: Sequence[Token], side: Side, unit: Unit | None
+    ) -> tuple[Span | None, Unit | None]:
+        """Return the span of a passage and its clause. A passage never spans two clauses."""
+        if not tokens:
+            return None, unit
+        groups: dict[int, list[Token]] = defaultdict(list)
+        starts = [u.start for u in side.units]
+        for t in tokens:
+            groups[_locate(starts, t.start)].append(t)
+        index, best = max(groups.items(), key=lambda g: len(g[1]))
+        return Span(min(t.start for t in best), max(t.end for t in best)), side.units[index]
+
+    def _ref(self, unit: Unit) -> ClauseRef:
+        side = self.old if unit in self.old.units[unit.index : unit.index + 1] else self.new
+        named: Unit | None = unit
+        while named and not named.full and not named.heading:
+            named = named.parent
+        heading = side.text[slice(*unit.heading)] if unit.heading else None
+        if heading is None and named and named.heading:
+            heading = side.text[slice(*named.heading)]
+        full = named.full if named else None
+        return ClauseRef(full, " ".join(heading.split()) if heading else None, unit.start, unit.end)
+
+    def _order(self, change: Change) -> tuple[int, int]:
+        if change.new:
+            return change.new.start, change.new.end
+        clause = change.new_clause
+        if clause:
+            return clause.start, clause.start
+        # Removed text goes where its nearest surviving neighbour now is.
+        position = change.old.start if change.old else 0
+        best = 0
+        for i in self.match.pairs:
+            if self.old.units[i].start <= position:
+                best = max(best, i)
+        partner = self.match.pairs.get(best)
+        return (self.new.units[partner].end if partner is not None else 0), position
+
+    def _matches(self) -> tuple[ClauseMatch, ...]:
+        found: list[ClauseMatch] = []
+        for i, j in sorted(self.match.pairs.items(), key=lambda p: p[1]):
+            olds = sorted([i, *self.match.merges.get(j, ())])
+            news = sorted([j, *self.match.splits.get(i, ())])
+            a, b = self.old.units[i], self.new.units[j]
+            found.append(
+                ClauseMatch(
+                    tuple(self._ref(self.old.units[n]) for n in olds),
+                    tuple(self._ref(self.new.units[n]) for n in news),
+                    self.match.similarity[i, j],
+                    moved=i in self.match.moved,
+                    renumbered=a.full != b.full,
+                )
+            )
+        found.extend(
+            ClauseMatch((self._ref(u),), (), 0.0)
+            for u in self.old.units
+            if u.index not in self.forward
+        )
+        found.extend(
+            ClauseMatch((), (self._ref(u),), 0.0)
+            for u in self.new.units
+            if u.index not in self.backward
+        )
+        return tuple(found)
+
+    def _impacts(self) -> tuple[DefinitionImpact, ...]:
+        """List the clauses that use a term whose definition changed."""
+        names = dict(self.renamed)
+        touched: dict[str, list[Change]] = {}
+        for change in self.changes:
+            term = self._defined_by(change) if change.substantive else None
+            if term is not None:
+                touched.setdefault(term, []).append(change)
+        found = []
+        for term, changes in touched.items():
+            key = term_key(term)
+            home = {c.new_clause.start for c in changes if c.new_clause}
+            users = [
+                self._ref(u)
+                for u in self.new.units
+                if u.start not in home and any(t.key == key for t in self.new.tokens[u.index])
+            ]
+            if users:
+                found.append(DefinitionImpact(names.get(term, term), tuple(changes), tuple(users)))
+        return tuple(found)
+
+    def _defined_by(self, change: Change) -> str | None:
+        """Return the term, as named in the old version, whose definition a change touches."""
+        clause = change.old_clause or change.new_clause
+        if clause is None:
+            return None
+        side = self.old if change.old_clause else self.new
+        unit = next(u for u in side.units if u.start == clause.start)
+        if unit.defines:
+            back = {b: a for a, b in self.renamed}
+            return back.get(unit.defines, unit.defines)
+        place = change.old if side is self.old else change.new
+        if place is None:
+            return None
+        ahead = re.split(r"\.\s", side.text[place.end : min(unit.end, place.end + 200)])[0]
+        m = re.match(r"[^()]*\([^()\"\u201c]{0,40}[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]", ahead)
+        within = re.search(
+            r"\([^()\"\u201c]{0,40}[\"\u201c]([^\"\u201c\u201d]+)[\"\u201d]\s*\)",
+            side.text[place.start : place.end],
+        )
+        hit = m or within
+        term = hit[1].strip(" ,.") if hit else None
+        if term is None or term.lower() in self.parties or term.lower() == "agreement":
+            return None
+        return term
+
+
+def _whole(unit: Unit, matched: Mapping[int, int]) -> bool:
+    """Return whether a clause went, or came, together with everything below it."""
+    return all(c.index not in matched and _whole(c, matched) for c in unit.children)
+
+
+_TITLED = re.compile(
+    r"(?P<range>\s(?:to|and|-|\u2013)\s\d{1,2}\.\d{1,3})?\s\((?P<title>[A-Z][^()\n]{2,60})\)"
+)
+"""The heading after a number: 8.66 (Mediation), or 8.10 to 8.12 (Audit)."""
+
+
+def _bare_references(
+    text: str, tokens: list[Token], table: dict[tuple[str, str], int]
+) -> list[Token]:
+    """Read "8.66 (Mediation)" as a reference when the contract has a clause 8.66."""
+    result: list[Token] = []
+    skip_to = 0
+    for t in tokens:
+        if t.start < skip_to:
+            continue
+        printed = text[t.start : t.end]
+        dotted = t.kind == "number" and re.fullmatch(r"\d{1,2}(?:\.\d{1,3})+", printed)
+        named = _TITLED.match(text, t.end)
+        if not dotted or (("clause", printed) not in table and not named):
+            result.append(t)
+            continue
+        alone = named is not None and named["range"] is None
+        title = " ".join(named["title"].lower().split()) if named else ""
+        key = t.key
+        if ("clause", printed) not in table:
+            key = f"?title:{'' if alone else 'up to '}{title}"
+        skip_to = named.end() if named and alone else t.end
+        refs = ("clause", printed)
+        result.append(replace(t, kind="reference", value=None, refs=refs, end=skip_to, key=key))
+    return result
+
+
+def _plain(label: str) -> str:
+    """Return a label in the form used to look clauses up."""
+    label = label.rstrip(".")
+    if re.fullmatch(r"[IVXLC]+", label):
+        return str(roman(label))
+    return label.lower() if len(label) > 1 else label.upper()
+
+
+def _locate(starts: list[int], position: int) -> int:
+    return bisect_right(starts, position) - 1

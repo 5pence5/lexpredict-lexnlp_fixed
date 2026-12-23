@@ -19,17 +19,18 @@ import os
 import string
 import unicodedata
 from collections.abc import Generator
+from itertools import pairwise
 from typing import Any, ClassVar
 
 # Packages
 import pandas
 import regex as re
 
-from lexnlp.ml.model_io import load_bundled_model
+from lexnlp.ml.model_io import lazy_bundled_model
 from lexnlp.nlp.en.segments.heading_heuristics import HeadingHeuristics
 
 # Project imports
-from lexnlp.nlp.en.segments.utils import build_document_line_distribution, feature_lines_count
+from lexnlp.nlp.en.segments.utils import build_document_line_distribution, feature_lines_count, normalize_line_endings
 from lexnlp.utils.decorators import safe_failure
 from lexnlp.utils.map import Map
 
@@ -40,7 +41,7 @@ MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 
 class SectionSegmenterModel:
-    SECTION_SEGMENTER_MODEL = load_bundled_model(os.path.join(MODULE_PATH, "./section_segmenter.pickle"))
+    SECTION_SEGMENTER_MODEL = lazy_bundled_model(os.path.join(MODULE_PATH, "./section_segmenter.pickle"))
     FEATURE_NAMES: ClassVar[list[str]] = []
 
 
@@ -214,7 +215,7 @@ def get_sections(text, window_pre=3, window_post=3, score_threshold=0.5) -> Gene
     """
 
     # Get document character distribution
-    doc_distribution = build_document_line_distribution(text)
+    doc_distribution = build_document_line_distribution(normalize_line_endings(text))
     lines = text.splitlines()
     if not lines:
         return
@@ -242,26 +243,20 @@ def get_sections(text, window_pre=3, window_post=3, score_threshold=0.5) -> Gene
     predicted_df = pandas.DataFrame(test_predicted_lines, columns=["prob_false", "prob_true"])
     section_breaks = predicted_df.loc[predicted_df["prob_true"] >= score_threshold, :].index.tolist()
 
-    if len(section_breaks) > 0:
-        # Get first break
-        pos0 = 0
-        pos1 = section_breaks[0]
-        section = "\n".join(lines[pos0:pos1])
-        if len(section.strip()) > 0:
-            yield section
-
-        # Iterate through section breaks
-        for i in range(len(section_breaks) - 1):
-            # Get breaks
-            pos0 = section_breaks[i]
-            pos1 = section_breaks[i + 1]
-            # Get text
-            section = "\n".join(lines[pos0:pos1])
-            if len(section.strip()) > 0:
-                yield section
-
-        # Yield final section
-        section = "\n".join(lines[section_breaks[-1] :])
+    if len(section_breaks) == 0:
+        return
+    # Sections are cut from the source rather than joined from the lines: callers locate them in the source,
+    # which may have other line breaks than "\n".
+    line_starts = []
+    offset = 0
+    for source_line in text.splitlines(keepends=True):
+        line_starts.append(offset)
+        offset += len(source_line)
+    bounds = [0, *section_breaks, len(lines)]
+    for pos0, pos1 in pairwise(bounds):
+        if pos0 == pos1:
+            continue
+        section = text[line_starts[pos0] : line_starts[pos1 - 1] + len(lines[pos1 - 1])]
         if len(section.strip()) > 0:
             yield section
 
@@ -281,7 +276,7 @@ SECTION_TITLE_PTN = r"""
 )
 (?:\.|\s|$)
 """
-SECTION_TITLE_RE1 = re.compile(r"(?<=[,\.:>;\d\n\s]\n)" + SECTION_TITLE_PTN, re.M | re.X)
+SECTION_TITLE_RE1 = re.compile(r"(?<=(?:[,\.:>;\d]|[^\S\r])\r?\n)" + SECTION_TITLE_PTN, re.M | re.X)
 SECTION_TITLE_RE2 = re.compile(r"\A" + SECTION_TITLE_PTN, re.M | re.X)
 
 
@@ -296,12 +291,12 @@ def get_sections_re(text) -> Generator:
     prev_start = None
     for match in SECTION_TITLE_RE1.finditer(text):
         start = match.start()
-        if prev_start:
+        if prev_start is not None:
             yield text[prev_start:start]
         elif start != 0:
             yield text[0:start]
         prev_start = start
-    if prev_start:
+    if prev_start is not None:
         yield text[prev_start:]
 
 
@@ -359,9 +354,9 @@ class SectionLevelParser:
     DEFAULT_SECTION_HIERARCHY: ClassVar[list[str]] = [
         r"(?i:(appendix|exhibit|schedule|part|title)\s+\S+)",
         r"(?i:subtitle\s+\S+)",
+        r"(?i:article\s+\S+)",
         r"(?i:section\s+\S+)",
         r"(?i:subsection\s+\S+)",
-        r"(?i:article\s+\S+)",
         r"\p{Lu}+(?:-\d+(?:\.\d+)?)?",
         r"[\d\.]+",
         r"\p{L}+(?:-\d+(?:\.\d+)?)?",
@@ -411,7 +406,7 @@ class SectionLevelParser:
                 if level_data.abs_level > self.abs_level:
                     self.level += 1
                 elif level_data.abs_level < self.abs_level:
-                    self.level -= 1
+                    self.level = max(self.level - 1, 1)
                 level_data.rel_level = self.level
                 self.abs_level = level_data.abs_level
                 self.prev_level_re = level_data.regex

@@ -45,7 +45,7 @@ total=2
 0)text=BFH hat im Urteil in
 0)get_cite()=/de/court citation/Deutschland, Rechtswesen: Bundesfinanzhof
 
-1)coords=(54, 265)
+1)coords=(54, 266)
 1)short_name=BStBl II 2013
 1)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl II 2013
 

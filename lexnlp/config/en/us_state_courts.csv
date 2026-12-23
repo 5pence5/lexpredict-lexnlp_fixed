@@ -19,7 +19,7 @@ en-US,US State Courts,17,Court of first instance,Alabama,Circuit Court,17th Circ
 en-US,US State Courts,18,Court of first instance,Alabama,Circuit Court,18th Circuit,Eighteenth Circuit
 en-US,US State Courts,19,Court of first instance,Alabama,Circuit Court,19th Circuit,Nineteenth Circuit
 en-US,US State Courts,20,Court of first instance,Alabama,Circuit Court,20th Circuit,Twentieth Circuit
-en-US,US State Courts,21,Court of first instance,Alabama,Circuit Court,21st Circut,Twenty-first Circuit
+en-US,US State Courts,21,Court of first instance,Alabama,Circuit Court,21st Circuit,Twenty-first Circuit
 en-US,US State Courts,22,Court of first instance,Alabama,Circuit Court,22nd Circuit,Twenty-second Circuit
 en-US,US State Courts,23,Court of first instance,Alabama,Circuit Court,23rd Circuit,Twenty-third Circuit
 en-US,US State Courts,24,Court of first instance,Alabama,Circuit Court,24th Circuit,Twenty-fourth Circuit
@@ -48,7 +48,7 @@ en-US,US State Courts,46,Court of first instance,Alaska,Superior Court,First Dis
 en-US,US State Courts,47,Court of first instance,Alaska,Superior Court,Second District Court,Alaska District 02; District 2; 2nd District Court
 en-US,US State Courts,48,Court of first instance,Alaska,Superior Court,Third District Court,Alaska District 03; District 3; 3rd District Court
 en-US,US State Courts,49,Court of first instance,Alaska,Superior Court,Fourth District Court,Alaska District 04; District 4; 4th District Court
-en-US,US State Courts,50,Court of last resort,Alaska,Supreme Court,Alaska Supreme Court,Alabama Supreme Court
+en-US,US State Courts,50,Court of last resort,Alaska,Supreme Court,Alaska Supreme Court,Supreme Court of Alaska
 en-US,US State Courts,51,Court of last resort,American Samoa,Supreme Court,High Court of American Samoa,
 en-US,US State Courts,52,Intermediate appellate court,Arizona,Court of Appeals,"Arizona Court of Appeals, Division One",Division One Court of Appeals; Division 1
 en-US,US State Courts,53,Intermediate appellate court,Arizona,Court of Appeals,"Arizona Court of Appeals, Division Two",Division Two Court of Appeals; Division 2
@@ -259,7 +259,7 @@ en-US,US State Courts,257,Court of first instance,Georgia,Superior Court,Eastern
 en-US,US State Courts,258,Court of first instance,Georgia,Superior Court,Enotah Circuit,
 en-US,US State Courts,259,Court of first instance,Georgia,Superior Court,Flint Circuit,
 en-US,US State Courts,260,Court of first instance,Georgia,Superior Court,Griffin Circuit,
-en-US,US State Courts,261,Court of first instance,Georgia,Superior Court,Gwinnnett Circuit,
+en-US,US State Courts,261,Court of first instance,Georgia,Superior Court,Gwinnett Circuit,
 en-US,US State Courts,262,Court of first instance,Georgia,Superior Court,Houston Circuit,
 en-US,US State Courts,263,Court of first instance,Georgia,Superior Court,Lookout Mountain Circuit,
 en-US,US State Courts,264,Court of first instance,Georgia,Superior Court,Macon Circuit,
@@ -304,7 +304,7 @@ en-US,US State Courts,302,Court of first instance,Idaho,District Court,Sixth Jud
 en-US,US State Courts,303,Court of first instance,Idaho,District Court,Seventh Judicial District,7th Judicial District
 en-US,US State Courts,304,Court of last resort,Idaho,Supreme Court,Idaho Supreme Court,Idaho Supreme Court
 en-US,US State Courts,305,Intermediate appellate court,Illinois,Appellate Court,First District,1st District
-en-US,US State Courts,306,Intermediate appellate court,Illinois,Appellate Court,Second Distric,2nd District
+en-US,US State Courts,306,Intermediate appellate court,Illinois,Appellate Court,Second District,2nd District
 en-US,US State Courts,307,Intermediate appellate court,Illinois,Appellate Court,Third District,3rd District
 en-US,US State Courts,308,Intermediate appellate court,Illinois,Appellate Court,Fourth District,4th District
 en-US,US State Courts,309,Intermediate appellate court,Illinois,Appellate Court,Fifth District,5th District
@@ -328,13 +328,13 @@ en-US,US State Courts,326,Court of first instance,Illinois,Circuit Court,17th Ci
 en-US,US State Courts,327,Court of first instance,Illinois,Circuit Court,18th Circuit,Eighteenth Circuit; DuPage County Circuit Court
 en-US,US State Courts,328,Court of first instance,Illinois,Circuit Court,19th Circuit,Nineteenth Circuit
 en-US,US State Courts,329,Court of first instance,Illinois,Circuit Court,20th Circuit,Twentieth Circuit
-en-US,US State Courts,330,Court of first instance,Illinois,Circuit Court,21st Circut,Twenty-first Circuit
+en-US,US State Courts,330,Court of first instance,Illinois,Circuit Court,21st Circuit,Twenty-first Circuit
 en-US,US State Courts,331,Court of first instance,Illinois,Circuit Court,22nd Circuit,Twenty-second Circuit
 en-US,US State Courts,332,Court of first instance,Illinois,Circuit Court,23rd Circuit,Twenty-third Circuit
 en-US,US State Courts,333,Court of first instance,Illinois,Circuit Court,Circuit Court of Cook County,
 en-US,US State Courts,334,Court of last resort,Illinois,Supreme Court,Supreme Court of Illinois,Illinois Supreme Court
 en-US,US State Courts,335,Intermediate appellate court,Indiana,Appellate Court,First District,1st District
-en-US,US State Courts,336,Intermediate appellate court,Indiana,Appellate Court,Second Distric,2nd District
+en-US,US State Courts,336,Intermediate appellate court,Indiana,Appellate Court,Second District,2nd District
 en-US,US State Courts,337,Intermediate appellate court,Indiana,Appellate Court,Third District,3rd District
 en-US,US State Courts,338,Intermediate appellate court,Indiana,Appellate Court,Fourth District,4th District
 en-US,US State Courts,339,Intermediate appellate court,Indiana,Appellate Court,Fifth District,5th District
@@ -788,63 +788,63 @@ en-US,US State Courts,786,Court of first instance,New Mexico,District Court,11th
 en-US,US State Courts,787,Court of first instance,New Mexico,District Court,12th Judicial District,Twelfth Judicial Circuit
 en-US,US State Courts,788,Court of first instance,New Mexico,District Court,13th Judicial District,Thirteenth Judicial Circuit
 en-US,US State Courts,789,Court of last resort,New Mexico,Supreme Court,New Mexico Supreme Court,
-en-US,US State Courts,790,Court of first instance,New York,Country Court,Albany County Court,
-en-US,US State Courts,791,Court of first instance,New York,Country Court,Allegany County Court,
-en-US,US State Courts,792,Court of first instance,New York,Country Court,Broome County Court,
-en-US,US State Courts,793,Court of first instance,New York,Country Court,Cattaraugus County Court,
-en-US,US State Courts,794,Court of first instance,New York,Country Court,Cayuga County Court,
-en-US,US State Courts,795,Court of first instance,New York,Country Court,Chautauqua County Court,
-en-US,US State Courts,796,Court of first instance,New York,Country Court,Chemung County Court,
-en-US,US State Courts,797,Court of first instance,New York,Country Court,Chenango County Court,
-en-US,US State Courts,798,Court of first instance,New York,Country Court,Clinton County Court,
-en-US,US State Courts,799,Court of first instance,New York,Country Court,Columbia County Court,
-en-US,US State Courts,800,Court of first instance,New York,Country Court,Cortland County Court,
-en-US,US State Courts,801,Court of first instance,New York,Country Court,Delaware County Court,
-en-US,US State Courts,802,Court of first instance,New York,Country Court,Dutchess County Court,
-en-US,US State Courts,803,Court of first instance,New York,Country Court,Erie County Court,
-en-US,US State Courts,804,Court of first instance,New York,Country Court,Essex County Court,
-en-US,US State Courts,805,Court of first instance,New York,Country Court,Franklin County Court,
-en-US,US State Courts,806,Court of first instance,New York,Country Court,Fulton County Court,
-en-US,US State Courts,807,Court of first instance,New York,Country Court,Genesee County Court,
-en-US,US State Courts,808,Court of first instance,New York,Country Court,Greene County Court,
-en-US,US State Courts,809,Court of first instance,New York,Country Court,Hamilton County Court,
-en-US,US State Courts,810,Court of first instance,New York,Country Court,Herkimer County Court,
-en-US,US State Courts,811,Court of first instance,New York,Country Court,Jefferson County Court,
-en-US,US State Courts,812,Court of first instance,New York,Country Court,Lewis County Court,
-en-US,US State Courts,813,Court of first instance,New York,Country Court,Livingston County Court,
-en-US,US State Courts,814,Court of first instance,New York,Country Court,Madison County Court,
-en-US,US State Courts,815,Court of first instance,New York,Country Court,Monroe County Court,
-en-US,US State Courts,816,Court of first instance,New York,Country Court,Montgomery County Court,
-en-US,US State Courts,817,Court of first instance,New York,Country Court,Nassau County Court,
-en-US,US State Courts,818,Court of first instance,New York,Country Court,Niagara County Court,
-en-US,US State Courts,819,Court of first instance,New York,Country Court,Oneida County Court,
-en-US,US State Courts,820,Court of first instance,New York,Country Court,Onondaga County Court,
-en-US,US State Courts,821,Court of first instance,New York,Country Court,Ontario County Court,
-en-US,US State Courts,822,Court of first instance,New York,Country Court,Orange County Court,
-en-US,US State Courts,823,Court of first instance,New York,Country Court,Orleans County Court,
-en-US,US State Courts,824,Court of first instance,New York,Country Court,Oswego County Court,
-en-US,US State Courts,825,Court of first instance,New York,Country Court,Otsego County Court,
-en-US,US State Courts,826,Court of first instance,New York,Country Court,Putnam County Court,
-en-US,US State Courts,827,Court of first instance,New York,Country Court,Rensselaer County Court,
-en-US,US State Courts,828,Court of first instance,New York,Country Court,Rockland County Court,
-en-US,US State Courts,829,Court of first instance,New York,Country Court,St. Lawrence County Court,
-en-US,US State Courts,830,Court of first instance,New York,Country Court,Saratoga County Court,
-en-US,US State Courts,831,Court of first instance,New York,Country Court,Schenectady County Court,
-en-US,US State Courts,832,Court of first instance,New York,Country Court,Schoharie County Court,
-en-US,US State Courts,833,Court of first instance,New York,Country Court,Schuyler County Court,
-en-US,US State Courts,834,Court of first instance,New York,Country Court,Seneca County Court,
-en-US,US State Courts,835,Court of first instance,New York,Country Court,Steuben County Court,
-en-US,US State Courts,836,Court of first instance,New York,Country Court,Suffolk County Court,
-en-US,US State Courts,837,Court of first instance,New York,Country Court,Sullivan County Court,
-en-US,US State Courts,838,Court of first instance,New York,Country Court,Tioga County Court,
-en-US,US State Courts,839,Court of first instance,New York,Country Court,Tompkins County Court,
-en-US,US State Courts,840,Court of first instance,New York,Country Court,Ulster County Court,
-en-US,US State Courts,841,Court of first instance,New York,Country Court,Warren County Court,
-en-US,US State Courts,842,Court of first instance,New York,Country Court,Washington County Court,
-en-US,US State Courts,843,Court of first instance,New York,Country Court,Wayne County Court,
-en-US,US State Courts,844,Court of first instance,New York,Country Court,Westchester County Court,
-en-US,US State Courts,845,Court of first instance,New York,Country Court,Wyoming County Court,
-en-US,US State Courts,846,Court of first instance,New York,Country Court,Yates County Court,
+en-US,US State Courts,790,Court of first instance,New York,County Court,Albany County Court,
+en-US,US State Courts,791,Court of first instance,New York,County Court,Allegany County Court,
+en-US,US State Courts,792,Court of first instance,New York,County Court,Broome County Court,
+en-US,US State Courts,793,Court of first instance,New York,County Court,Cattaraugus County Court,
+en-US,US State Courts,794,Court of first instance,New York,County Court,Cayuga County Court,
+en-US,US State Courts,795,Court of first instance,New York,County Court,Chautauqua County Court,
+en-US,US State Courts,796,Court of first instance,New York,County Court,Chemung County Court,
+en-US,US State Courts,797,Court of first instance,New York,County Court,Chenango County Court,
+en-US,US State Courts,798,Court of first instance,New York,County Court,Clinton County Court,
+en-US,US State Courts,799,Court of first instance,New York,County Court,Columbia County Court,
+en-US,US State Courts,800,Court of first instance,New York,County Court,Cortland County Court,
+en-US,US State Courts,801,Court of first instance,New York,County Court,Delaware County Court,
+en-US,US State Courts,802,Court of first instance,New York,County Court,Dutchess County Court,
+en-US,US State Courts,803,Court of first instance,New York,County Court,Erie County Court,
+en-US,US State Courts,804,Court of first instance,New York,County Court,Essex County Court,
+en-US,US State Courts,805,Court of first instance,New York,County Court,Franklin County Court,
+en-US,US State Courts,806,Court of first instance,New York,County Court,Fulton County Court,
+en-US,US State Courts,807,Court of first instance,New York,County Court,Genesee County Court,
+en-US,US State Courts,808,Court of first instance,New York,County Court,Greene County Court,
+en-US,US State Courts,809,Court of first instance,New York,County Court,Hamilton County Court,
+en-US,US State Courts,810,Court of first instance,New York,County Court,Herkimer County Court,
+en-US,US State Courts,811,Court of first instance,New York,County Court,Jefferson County Court,
+en-US,US State Courts,812,Court of first instance,New York,County Court,Lewis County Court,
+en-US,US State Courts,813,Court of first instance,New York,County Court,Livingston County Court,
+en-US,US State Courts,814,Court of first instance,New York,County Court,Madison County Court,
+en-US,US State Courts,815,Court of first instance,New York,County Court,Monroe County Court,
+en-US,US State Courts,816,Court of first instance,New York,County Court,Montgomery County Court,
+en-US,US State Courts,817,Court of first instance,New York,County Court,Nassau County Court,
+en-US,US State Courts,818,Court of first instance,New York,County Court,Niagara County Court,
+en-US,US State Courts,819,Court of first instance,New York,County Court,Oneida County Court,
+en-US,US State Courts,820,Court of first instance,New York,County Court,Onondaga County Court,
+en-US,US State Courts,821,Court of first instance,New York,County Court,Ontario County Court,
+en-US,US State Courts,822,Court of first instance,New York,County Court,Orange County Court,
+en-US,US State Courts,823,Court of first instance,New York,County Court,Orleans County Court,
+en-US,US State Courts,824,Court of first instance,New York,County Court,Oswego County Court,
+en-US,US State Courts,825,Court of first instance,New York,County Court,Otsego County Court,
+en-US,US State Courts,826,Court of first instance,New York,County Court,Putnam County Court,
+en-US,US State Courts,827,Court of first instance,New York,County Court,Rensselaer County Court,
+en-US,US State Courts,828,Court of first instance,New York,County Court,Rockland County Court,
+en-US,US State Courts,829,Court of first instance,New York,County Court,St. Lawrence County Court,
+en-US,US State Courts,830,Court of first instance,New York,County Court,Saratoga County Court,
+en-US,US State Courts,831,Court of first instance,New York,County Court,Schenectady County Court,
+en-US,US State Courts,832,Court of first instance,New York,County Court,Schoharie County Court,
+en-US,US State Courts,833,Court of first instance,New York,County Court,Schuyler County Court,
+en-US,US State Courts,834,Court of first instance,New York,County Court,Seneca County Court,
+en-US,US State Courts,835,Court of first instance,New York,County Court,Steuben County Court,
+en-US,US State Courts,836,Court of first instance,New York,County Court,Suffolk County Court,
+en-US,US State Courts,837,Court of first instance,New York,County Court,Sullivan County Court,
+en-US,US State Courts,838,Court of first instance,New York,County Court,Tioga County Court,
+en-US,US State Courts,839,Court of first instance,New York,County Court,Tompkins County Court,
+en-US,US State Courts,840,Court of first instance,New York,County Court,Ulster County Court,
+en-US,US State Courts,841,Court of first instance,New York,County Court,Warren County Court,
+en-US,US State Courts,842,Court of first instance,New York,County Court,Washington County Court,
+en-US,US State Courts,843,Court of first instance,New York,County Court,Wayne County Court,
+en-US,US State Courts,844,Court of first instance,New York,County Court,Westchester County Court,
+en-US,US State Courts,845,Court of first instance,New York,County Court,Wyoming County Court,
+en-US,US State Courts,846,Court of first instance,New York,County Court,Yates County Court,
 en-US,US State Courts,847,Court of last resort,New York,Supreme Court,New York Court of Appeals,
 en-US,US State Courts,848,Court of first instance,New York,Trial Court,1st Judicial District,First Judicial District
 en-US,US State Courts,849,Court of first instance,New York,Trial Court,2nd Judicial District,Second Judicial District
@@ -1344,7 +1344,7 @@ en-US,US State Courts,1342,Court of first instance,Texas,District Court,71st Dis
 en-US,US State Courts,1343,Court of first instance,Texas,District Court,72nd District Court,Seventy-second District Court
 en-US,US State Courts,1344,Court of first instance,Texas,District Court,73rd District Court,Seventy-third District Court
 en-US,US State Courts,1345,Court of first instance,Texas,District Court,74th District Court,Seventy-fourth District Court
-en-US,US State Courts,1346,Court of first instance,Texas,District Court,75rd District Court,Seventy-fifth District Court
+en-US,US State Courts,1346,Court of first instance,Texas,District Court,75th District Court,Seventy-fifth District Court
 en-US,US State Courts,1347,Court of first instance,Texas,District Court,76th District Court,Seventy-sixth District Court
 en-US,US State Courts,1348,Court of first instance,Texas,District Court,77th District Court,Seventy-seventh District Court
 en-US,US State Courts,1349,Court of first instance,Texas,District Court,78th District Court,Seventy-eighth District Court
@@ -1490,7 +1490,7 @@ en-US,US State Courts,1488,Court of first instance,Texas,District Court,218th Di
 en-US,US State Courts,1489,Court of first instance,Texas,District Court,219th District Court,Two Hundred Nineteenth District Court
 en-US,US State Courts,1490,Court of first instance,Texas,District Court,220th District Court,Two Hundred Twentieth District Court
 en-US,US State Courts,1491,Court of first instance,Texas,District Court,221st District Court,Two Hundred Twenty-first District Court
-en-US,US State Courts,1492,Court of first instance,Texas,District Court,222st District Court,Two Hundred Twenty-second District Court
+en-US,US State Courts,1492,Court of first instance,Texas,District Court,222nd District Court,Two Hundred Twenty-second District Court
 en-US,US State Courts,1493,Court of first instance,Texas,District Court,223rd District Court,Two Hundred Twenty-third District Court
 en-US,US State Courts,1494,Court of first instance,Texas,District Court,224th District Court,Two Hundred Twenty-fourth District Court
 en-US,US State Courts,1495,Court of first instance,Texas,District Court,225th District Court,Two Hundred Twenty-fifth District Court
@@ -1788,8 +1788,8 @@ en-US,US State Courts,1786,Court of first instance,Virginia,Circuit Court,31st J
 en-US,US State Courts,1787,Intermediate appellate court,Virginia,Appellate Court,Court of Appeals of Virginia,
 en-US,US State Courts,1788,Court of last resort,Virginia,Supreme Court,Supreme Court of Virginia,
 en-US,US State Courts,1789,Intermediate appellate court,Washington,Appellate Court,Washington Court of Appeals Division I,Washington Court of Appeals Division One; Washington Court of Appeals Division 1
-en-US,US State Courts,1790,Intermediate appellate court,Washington,Appellate Court,Washington Court of Appeals Division I,Washington Court of Appeals Division Two; Washington Court of Appeals Division 2
-en-US,US State Courts,1791,Intermediate appellate court,Washington,Appellate Court,Washington Court of Appeals Division I,Washington Court of Appeals Division Three; Washington Court of Appeals Division 3
+en-US,US State Courts,1790,Intermediate appellate court,Washington,Appellate Court,Washington Court of Appeals Division II,Washington Court of Appeals Division Two; Washington Court of Appeals Division 2
+en-US,US State Courts,1791,Intermediate appellate court,Washington,Appellate Court,Washington Court of Appeals Division III,Washington Court of Appeals Division Three; Washington Court of Appeals Division 3
 en-US,US State Courts,1792,Court of first instance,Washington,Trial Court,Adams County Superior Court,
 en-US,US State Courts,1793,Court of first instance,Washington,Trial Court,Asotin County Superior Court,
 en-US,US State Courts,1794,Court of first instance,Washington,Trial Court,Benton County Superior Court,
@@ -1887,3 +1887,13 @@ en-US,US State Courts,1885,Court of first instance,Wyoming,District Court,7th Ju
 en-US,US State Courts,1886,Court of first instance,Wyoming,District Court,8th Judicial District,Eighth Judicial District
 en-US,US State Courts,1887,Court of first instance,Wyoming,District Court,9th Judicial District,Ninth Judicial District
 en-US,US State Courts,1888,Court of last resort,Wyoming,Supreme Court,Wyoming Supreme Court,
+en-US,US State Courts,1889,Intermediate appellate court,Florida,Appellate Court,Sixth District Court of Appeal,6th District Court of Appeal
+en-US,US State Courts,1890,Court of last resort,Maryland,Supreme Court,Supreme Court of Maryland,Maryland Supreme Court
+en-US,US State Courts,1891,Intermediate appellate court,Maryland,Appellate Court,Appellate Court of Maryland,Maryland Appellate Court
+en-US,US State Courts,1892,Intermediate appellate court,Nevada,Appellate Court,Nevada Court of Appeals,Court of Appeals of Nevada
+en-US,US State Courts,1893,Intermediate appellate court,Texas,Appellate Court,Fifteenth Court of Appeals of Texas,15th Court of Appeals of Texas
+en-US,US State Courts,1894,Court of first instance,Texas,Business Court,Texas Business Court,Business Court of Texas; Tex. Bus. Ct.
+en-US,US State Courts,1895,Intermediate appellate court,West Virginia,Appellate Court,Intermediate Court of Appeals of West Virginia,West Virginia Intermediate Court of Appeals
+en-US,US State Courts,1896,Intermediate appellate court,New Jersey,Appellate Court,New Jersey Court of Errors and Appeals,Court of Errors and Appeals of New Jersey; N.J. Ct. Err. & App.
+en-US,US State Courts,1897,Intermediate appellate court,Delaware,Appellate Court,Delaware Court of Errors and Appeals,Court of Errors and Appeals of Delaware; Del. Ct. Err. & App.
+en-US,US State Courts,1898,Intermediate appellate court,Maryland,Appellate Court,General Court of Maryland,Maryland General Court; Md. Gen. Ct.

@@ -1,0 +1,260 @@
+{
+  "": {
+    "entity": "Company registered in England and Wales",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012). No letters: eight digits, zero padded."
+  },
+  "AC": {
+    "entity": "Assurance company",
+    "jurisdiction": "gb-eaw",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). Legacy register; no evidence found of new numbers."
+  },
+  "BR": {
+    "entity": "UK establishment of an overseas company",
+    "jurisdiction": "gb",
+    "current": true,
+    "note": "Not in the 2012 guide. Given to UK establishments from 1 October 2009, including the places of business and branches registered earlier. The overseas company itself has an FC number."
+  },
+  "CE": {
+    "entity": "Charitable incorporated organisation (CIO)",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "Not in the 2012 guide. The register is kept by the Charity Commission."
+  },
+  "CS": {
+    "entity": "Scottish charitable incorporated organisation (SCIO)",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "Not in the 2012 guide. The register is kept by OSCR."
+  },
+  "EN": {
+    "entity": "European public limited-liability company (Societas Europaea)",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). SEs became UK Societas at the end of 2020 and no new ones can be formed."
+  },
+  "ES": {
+    "entity": "European public limited-liability company (Societas Europaea)",
+    "jurisdiction": "gb-sct",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). SEs became UK Societas at the end of 2020 and no new ones can be formed."
+  },
+  "FC": {
+    "entity": "Overseas company",
+    "jurisdiction": "gb",
+    "current": true,
+    "note": "In the Companies House URI guide (2012). Since 1 October 2009 this covers the whole UK."
+  },
+  "FE": {
+    "entity": "Further education or sixth form college corporation",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "Not in the 2012 guide. Added when the Technical and Further Education Act 2017 insolvency rules began on 31 January 2019."
+  },
+  "GE": {
+    "entity": "Economic interest grouping (EEIG, now UKEIG) or EEIG establishment",
+    "jurisdiction": "gb-eaw",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). No new UKEIGs can be registered since the end of 2020."
+  },
+  "GN": {
+    "entity": "Economic interest grouping (EEIG, now UKEIG) or EEIG establishment",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). No new UKEIGs can be registered since the end of 2020."
+  },
+  "GS": {
+    "entity": "Economic interest grouping (EEIG, now UKEIG) or EEIG establishment",
+    "jurisdiction": "gb-sct",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). No new UKEIGs can be registered since the end of 2020."
+  },
+  "IC": {
+    "entity": "Investment company with variable capital (ICVC)",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number. The FCA registers these companies."
+  },
+  "IP": {
+    "entity": "Industrial and provident society",
+    "jurisdiction": "gb-eaw",
+    "current": false,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number. Societies registered since 1 August 2014 are registered societies (RS)."
+  },
+  "LP": {
+    "entity": "Limited partnership",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "NA": {
+    "entity": "Assurance company",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). Legacy register; no evidence found of new numbers."
+  },
+  "NC": {
+    "entity": "Limited liability partnership",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "NF": {
+    "entity": "Overseas company registered in Northern Ireland before 1 October 2009",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). Replaced by FC and BR."
+  },
+  "NI": {
+    "entity": "Company registered in Northern Ireland since partition",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012). A few numbers end in the letter A."
+  },
+  "NL": {
+    "entity": "Limited partnership",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "NO": {
+    "entity": "Northern Ireland credit union or industrial and provident society",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number. An older Companies House help page calls it 'Other Northern Ireland Company'. The difference from NP is not explained."
+  },
+  "NP": {
+    "entity": "Northern Ireland industrial and provident society or credit union",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number. The FCA took over this register on 1 April 2018."
+  },
+  "NR": {
+    "entity": "Royal charter body",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number."
+  },
+  "NV": {
+    "entity": "Investment company with variable capital (ICVC)",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number."
+  },
+  "NZ": {
+    "entity": "Unregistered company (Companies Act 2006, section 1043)",
+    "jurisdiction": "gb-nir",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "OC": {
+    "entity": "Limited liability partnership",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "OE": {
+    "entity": "Overseas entity on the Register of Overseas Entities",
+    "jurisdiction": "gb",
+    "current": true,
+    "note": "Not in the 2012 guide. Register opened in 2022 under the Economic Crime (Transparency and Enforcement) Act 2022. It covers the whole UK but is kept by the registrar for England and Wales."
+  },
+  "PC": {
+    "entity": "Protected cell company",
+    "jurisdiction": "gb",
+    "current": true,
+    "note": "Not in the 2012 guide. Added in April 2017. The FCA registers these companies under the Risk Transformation Regulations 2017."
+  },
+  "R0": {
+    "entity": "Company registered in Ireland before partition, now on the Northern Ireland register",
+    "jurisdiction": "gb-nir",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). The zero is the first digit of a seven-digit number after the letter R."
+  },
+  "RC": {
+    "entity": "Royal charter body",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number."
+  },
+  "RS": {
+    "entity": "Registered society",
+    "jurisdiction": "gb",
+    "current": true,
+    "note": "Not in the 2012 guide. Co-operative, community benefit and other mutual societies registered by the FCA. Older numbers can end in one to three letters, such as R, RS, C or CUS, that name the kind of society."
+  },
+  "SA": {
+    "entity": "Assurance company",
+    "jurisdiction": "gb-sct",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). Legacy register; no evidence found of new numbers."
+  },
+  "SC": {
+    "entity": "Company registered in Scotland",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012). A Scottish charity number (SC0 and five digits) has the same shape."
+  },
+  "SE": {
+    "entity": "European public limited-liability company (Societas Europaea)",
+    "jurisdiction": "gb-eaw",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). SEs became UK Societas at the end of 2020 and no new ones can be formed."
+  },
+  "SF": {
+    "entity": "Overseas company registered in Scotland before 1 October 2009",
+    "jurisdiction": "gb-sct",
+    "current": false,
+    "note": "In the Companies House URI guide (2012). Replaced by FC and BR."
+  },
+  "SG": {
+    "entity": "Scottish qualifying partnership",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "Not in the 2012 guide. In use since 2017, when these partnerships had to start reporting people with significant control."
+  },
+  "SI": {
+    "entity": "Investment company with variable capital (ICVC)",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number."
+  },
+  "SL": {
+    "entity": "Limited partnership",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012). A few numbers end in the letter A."
+  },
+  "SO": {
+    "entity": "Limited liability partnership",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "SP": {
+    "entity": "Scottish industrial and provident society",
+    "jurisdiction": "gb-sct",
+    "current": false,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number. Societies registered since 1 August 2014 are registered societies (RS)."
+  },
+  "SR": {
+    "entity": "Royal charter body",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012), which says Companies House holds only the name and number."
+  },
+  "SZ": {
+    "entity": "Unregistered company (Companies Act 2006, section 1043)",
+    "jurisdiction": "gb-sct",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  },
+  "ZC": {
+    "entity": "Unregistered company (Companies Act 2006, section 1043)",
+    "jurisdiction": "gb-eaw",
+    "current": true,
+    "note": "In the Companies House URI guide (2012)."
+  }
+}
