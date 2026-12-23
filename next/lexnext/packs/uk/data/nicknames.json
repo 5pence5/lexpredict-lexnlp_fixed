@@ -29,7 +29,9 @@
     "Family Procedure Rules": "Family Procedure Rules 2010",
     "FPR": "Family Procedure Rules 2010",
     "Rules of the Court of Session 1994": "Act of Sederunt (Rules of the Court of Session 1994) 1994",
-    "Rules of the Court of Session": "Act of Sederunt (Rules of the Court of Session 1994) 1994"
+    "Rules of the Court of Session": "Act of Sederunt (Rules of the Court of Session 1994) 1994",
+    "Criminal Procedure Rules": "Criminal Procedure Rules 2025",
+    "CrimPR": "Criminal Procedure Rules 2025"
   },
   "required_year": {
     "CA": [
@@ -150,6 +152,10 @@
     "FOIA": [
       "Freedom of Information Act",
       "Freedom of Information (Scotland) Act"
+    ],
+    "IR": [
+      "Insolvency Rules",
+      "Insolvency (England and Wales) Rules"
     ]
   },
   "fixed": {
@@ -240,6 +246,90 @@
     "Rules of the Court of Judicature (Northern Ireland) 1980": [
       "nisr/1980/346",
       "Rules of the Court of Judicature (Northern Ireland) 1980"
+    ],
+    "RCS": [
+      "uksi/1994/1443",
+      "Act of Sederunt (Rules of the Court of Session 1994) 1994"
+    ],
+    "OCR": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "Ordinary Cause Rules 1993": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "Ordinary Cause Rules": [
+      "uksi/1993/1956",
+      "Act of Sederunt (Sheriff Court Ordinary Cause Rules) 1993"
+    ],
+    "RSC": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
+    ],
+    "Rules of the Supreme Court 1965": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
+    ],
+    "CCR": [
+      "uksi/1981/1687",
+      "County Court Rules 1981"
+    ],
+    "Supreme Court Rules 2009": [
+      "uksi/2009/1603",
+      "Supreme Court Rules 2009"
+    ],
+    "Supreme Court Rules 2024": [
+      "uksi/2024/949",
+      "Supreme Court Rules 2024"
+    ],
+    "Rules of the Supreme Court": [
+      "uksi/1965/1776",
+      "Rules of the Supreme Court 1965"
     ]
+  },
+  "principal": {
+    "Companies Act": [2006, 1985, 1948],
+    "Insolvency Act": [1986],
+    "Employment Rights Act": [1996],
+    "Law of Property Act": [1925],
+    "Equality Act": [2010],
+    "Competition Act": [1998],
+    "Limitation Act": [1980],
+    "Patents Act": [1977],
+    "Interpretation Act": [1978],
+    "Arbitration Act": [1996],
+    "Trade Marks Act": [1994],
+    "Sale of Goods Act": [1979],
+    "Copyright, Designs and Patents Act": [1988],
+    "Town and Country Planning Act": [1990],
+    "Highways Act": [1980],
+    "Housing Act": [2004, 1996, 1988, 1985],
+    "Local Government Act": [2003, 2000, 1999, 1988, 1972],
+    "Landlord and Tenant Act": [1987, 1985, 1954, 1927],
+    "Landlord and Tenant (Covenants) Act": [1995],
+    "Data Protection Act": [2018, 1998, 1984],
+    "Value Added Tax Act": [1994],
+    "VAT Act": [1994],
+    "Trustee Act": [2000, 1925],
+    "Land Registration Act": [2002, 1925],
+    "Consumer Credit Act": [1974],
+    "Income Tax Act": [2007],
+    "Corporation Tax Act": [2010, 2009],
+    "Environment Act": [2021, 1995],
+    "Charities Act": [2011, 2006, 1993],
+    "Mental Health Act": [1983],
+    "Children Act": [2004, 1989],
+    "Pensions Act": [2008, 2004, 1995],
+    "Theft Act": [1968],
+    "Fraud Act": [2006],
+    "Enterprise Act": [2002],
+    "Water Industry Act": [1991],
+    "Electricity Act": [1989],
+    "Gas Act": [1986],
+    "Human Rights Act": [1998],
+    "Health and Safety at Work Act": [1974],
+    "Capital Allowances Act": [2001],
+    "Immigration Act": [2016, 2014, 1971]
   }
 }

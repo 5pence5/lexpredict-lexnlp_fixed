@@ -77,6 +77,7 @@ _SEATED = frozenset(
         "Combined Court",
     }
 )
+_SITS_AT = frozenset({"Crown Court", "County Court", "Family Court"})
 _SEAT = re.compile(
     r"(?<![A-Za-z])(?P<seat>[A-Z][a-z]+(?:[-\s](?:[A-Z][a-z]+|upon|on|of|and)){0,3})\s{1,2}$"
 )
@@ -98,6 +99,13 @@ _NOT_SEATS = frozenset(
         "Each",
     }
 )
+_AT = re.compile(
+    r"\s{1,2}(?:sitting\s{1,2})?(?:at|AT)\s{1,2}(?P<seat>[A-Z][A-Za-z]+(?:(?:[ -](?:upon|under|on|le|UPON|UNDER|ON|LE))?[ -][A-Z][A-Za-z]+){0,3})"
+)
+_CHAMBER = re.compile(
+    r"\s{1,2}(?P<chamber>(?:[A-Z][A-Za-z&]+,?\s{1,2}){1,6}(?:Chamber|CHAMBER))\b(?:\s{1,2}\((?P<list>[A-Z][A-Za-z ]{2,40})\))?"
+)
+_A_JUDGE = re.compile(r"\s{1,2}(?:Judges?|JUDGES?|Rules?)\b")
 _COURTS_OF = re.compile(
     r"\b(?:(?P<adjective>English|Scottish|Welsh|Northern Irish)\s{1,3}[Cc]ourts?|"
     r"[Cc]ourts?\s{1,3}of\s{1,3}(?P<place>England(?:\s{1,3}(?:and|&)\s{1,3}Wales)?|Scotland|Northern\s{1,3}Ireland|"
@@ -247,6 +255,8 @@ class UKCourts:
                 text[max(0, match.start() - 5) : match.start()]
             ):
                 continue
+            if _A_JUDGE.match(text, match.end()):
+                continue  # "First-tier Tribunal Judge Osei" is a person
             if shared:
                 word = _WORD_BEFORE.search(text, max(0, match.start() - 30), match.start())
                 if _ELSEWHERE.match(text, match.end()) or (
@@ -263,12 +273,19 @@ class UKCourts:
             if seat and seat["seat"].split()[0] not in _NOT_SEATS:
                 fields["seat"] = " ".join(seat["seat"].split())
                 start = seat.start("seat")
+            end = match.end()
+            if name.title() in _SITS_AT and (at := _AT.match(text, end)) and not seat:
+                fields["seat"] = " ".join(at["seat"].split()).title()
+                end = at.end()
+            elif name.lower() == "first-tier tribunal" and (part := _CHAMBER.match(text, end)):
+                fields["chamber"] = " ".join(part["chamber"].split()).title()
+                end = part.end()
             ids = tuple(f"ukcourt:{c.id}" for c in courts)
             only = courts[0] if len(courts) == 1 else None
             yield Candidate(
                 kind="citation.court",
                 start=start,
-                end=match.end(),
+                end=end,
                 value=ReferenceValue(
                     fields=tuple(fields.items()),
                     jurisdiction=courts[0].jurisdiction,

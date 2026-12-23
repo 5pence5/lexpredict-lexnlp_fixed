@@ -11,6 +11,7 @@ _UNITS = {
     "section": r"(?i:sections?)|[Ss]ect\.|ss?\.?(?=[\s0-9])|SS?\.?(?=\s)|§§?",
     "regulation": r"(?i:regulations?)|[Rr]egs?\.?",
     "article": r"(?i:articles?)|[Aa]rts?\.?",
+    "order": r"(?:Orders?|ORDER|Ord\.?|O\.)(?=\s{0,3}[0-9]{1,3}[A-Z]?(?![0-9A-Za-z/]))",
     "rule": r"(?i:rules?)|rr?\.?(?=[\s0-9])",
     "schedule": r"(?i:schedules?)|[Ss]ch(?:ed)?s?\.?",
     "part": r"(?i:parts?)|[Pp]t\.?",
@@ -55,6 +56,7 @@ _DEPTH = {
     "annex": 0,
     "schedule": 0,
     "part": 1,
+    "order": 1,
     "chapter": 2,
     "section": 3,
     "regulation": 3,
@@ -160,7 +162,8 @@ def _path(unit: str, number: str, groups: tuple[str, ...], parent: Pairs) -> Pai
         levels = _LEVELS.get(top, _LEVELS["section"])
         # "paragraph (a) of section 5(1)" continues after the levels already given.
         return (*parent, *zip(levels[len(parent) - 1 :], groups, strict=False))
-    if unit in TOP and not inside_schedule:
+    in_order = bool(parent) and parent[-1][0] == "order"
+    if unit in TOP and not inside_schedule and not in_order:
         parent = ()
     own: Pairs = ((unit, number),) if number else ()
     return (*parent, *own, *zip(_LEVELS.get(unit, _LEVELS["section"]), groups, strict=False))
@@ -202,7 +205,8 @@ def chain_before(text: str, provisions: list[Provision], last: int, stop: int) -
         )
         if down and len(earlier.items) == 1:
             # "Part I, section 1 of the Act" is one reference, written from the outside in.
-            outer = _items(earlier, ())[0].path if current.unit not in TOP else ()
+            keep = current.unit not in TOP or earlier.unit == "order"
+            outer = _items(earlier, ())[0].path if keep else ()
             items = [
                 replace(item, path=(*outer, *item.path)) if item.start < current.end else item
                 for item in items
@@ -250,7 +254,8 @@ def chain_after(text: str, provisions: list[Provision], first: int, stop: int) -
             break
         gap = text[current.end : provision.start]
         if _DOWN.fullmatch(gap) and _DEPTH[provision.unit] > _DEPTH[current.unit]:
-            made = _items(provision, () if provision.unit in TOP else path)
+            drop = provision.unit in TOP and current.unit != "order"
+            made = _items(provision, () if drop else path)
             made[0] = replace(made[0], start=items[-1].start)
             items[-1:] = made
         elif _SIBLING.fullmatch(gap) and _DEPTH[provision.unit] <= _DEPTH[current.unit]:
@@ -268,7 +273,7 @@ def url_path(path: Pairs) -> str:
     """Return the legislation.gov.uk path for a provision, without a leading slash."""
     steps: list[str] = []
     for index, (unit, value) in enumerate(path):
-        named = unit in {*TOP, "schedule", "part", "chapter", "annex"} or (
+        named = unit in {*TOP, "schedule", "part", "order", "chapter", "annex"} or (
             unit == "paragraph" and (index == 0 or path[index - 1][0] in {"schedule", "part"})
         )
         if named:

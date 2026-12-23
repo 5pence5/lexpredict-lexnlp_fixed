@@ -75,6 +75,7 @@ class TitleTable:
         self._by_title: dict[str, str | tuple[str, ...]] = {}
         self._regnal: dict[tuple[str, str, str], tuple[str, ...]] = {}
         self._loose: dict[str, str | None] = {}
+        self._stems: dict[str, list[str]] | None = None
         last_words = set()
         for line in body.splitlines():
             path, year, ended, title = line.split("\t")
@@ -131,6 +132,20 @@ class TitleTable:
         loose = loose_title(norm)
         path = self._loose.get(loose) if loose else None
         return (path,) if path else ()
+
+    def by_stem(self, stem: str) -> tuple[str, ...]:
+        """Return the works with this normalised title and any year, newest first.
+
+        Only Acts and Regulations are covered.
+        """
+        if self._stems is None:
+            self._stems = {}
+            for norm in self._by_title:
+                name, _, year = norm.rpartition(" ")
+                if name.endswith((" act", " regulations")) and len(year) == 4 and year.isdigit():
+                    self._stems.setdefault(name, []).append(year)
+        years = sorted(self._stems.get(stem, ()), reverse=True)
+        return tuple(p for year in years for p in self.by_title(f"{stem} {year}"))
 
     def by_number(self, kind: str, year: str, number: str) -> tuple[str, ...]:
         """Return the paths for a type, calendar year and number.
