@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 import time
 
 import pytest
@@ -383,3 +385,22 @@ def test_article_is_not_given_to_the_next_code() -> None:
     )
     assert found["Louisiana Civil Code art. 2520"] == "usstate:us-la-cc/s2520"
     assert "usstate:us-la-cc/s17.41" not in found.values()
+
+
+def test_loading_leaves_the_large_tables_for_later() -> None:
+    code = (
+        "from lexnext.packs.us import _data; from lexnext.packs.us.plugin import UsLawExtractor;"
+        "UsLawExtractor().load();"
+        "large = [_data.scotus, _data.usc, _data.cfr, _data.act_sections];"
+        "assert not any(table.cache_info().currsize for table in large)"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def test_large_tables_read_one_key_at_a_time() -> None:
+    assert "15" in usc()
+    assert "999" not in usc()
+    assert usc().get("999", {}) == {}
+    assert scotus().find("sct", "74", 686) == scotus().find("us", "347", 483)
+    assert scotus().find("us", "347", 484) == []
+    assert len(cfr()) == len(list(cfr()))

@@ -115,8 +115,9 @@ to new contracts.
 
 Speed on 5.1 million characters of opinions, one core: 0.78 million characters a second, against 0.24 for eyecite
 with Hyperscan and 0.09 with its default tokenizer. The second check also found it about 3 times
-as fast as eyecite with Hyperscan. The first call takes about two seconds to read the tables;
-`load()` does that ahead of time.
+as fast as eyecite with Hyperscan. The first call takes about a third of a second to read the small tables;
+`load()` does that ahead of time. Rows of the large tables are read when a citation needs them, which adds about
+0.1 seconds to the first such text.
 
 The labels and scoring scripts are not in the repository, because the labels hold passages of contracts whose
 republication has not been agreed yet.
