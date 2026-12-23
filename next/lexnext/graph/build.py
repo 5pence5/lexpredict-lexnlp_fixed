@@ -126,6 +126,7 @@ _ANY_SUM: Final = frozenset(
     )
 )
 _SHORT: Final = 60  # a passage that says little besides "for any such breach"
+_OPENS: Final = re.compile(r"\s*(?:,|:)?\s*(?:\(?\w{1,4}[.)]\s*)?(?:[^.;:]{0,60}[,:]\s*)?")
 _NEXT: Final = 300  # how near "such a breach" must stand to the duty it speaks of
 _CONSENT: Final = frozenset(content("prior written consent approval permission either"))
 _MADE_GOOD: Final = re.compile(r"\b(?:replac|repair|correct|remed|refund|credit|re-?perform)", re.I)
@@ -472,7 +473,27 @@ class _Builder:
                             norm.id, deadline.id, "due", "same_words", [deadline.range],
                             0.75 * deadline.confidence,
                         )  # fmt: skip
+        self.link_opening_times(homes)
         self.link_survival(homes)
+
+    def link_opening_times(self, homes: Mapping[str, _Duty | None]) -> None:
+        """Give "Within 15 days of a request, provide the records" to the duty that follows."""
+        for deadline in self.f.deadlines:
+            if homes[deadline.id] or self.g.into(deadline.id, "due"):
+                continue
+            end = self.sentence(deadline.start)[1]
+            after = [d for d in self.duties if deadline.end <= d.norm.start < end]
+            if not after:
+                continue
+            duty = min(after, key=lambda d: (d.norm.start, d.norm.end))
+            between = self.text[deadline.end : duty.norm.start]
+            if duty.timed or not _OPENS.fullmatch(between):
+                continue
+            duty.timed = True
+            self.link(
+                duty.norm.id, deadline.id, "due", "opens_sentence", [deadline.range],
+                0.7 * deadline.confidence,
+            )  # fmt: skip
 
     def lasts(self, place: Range, use: int) -> bool:
         """Whether a duty runs for a defined period, unlike "at the end of the Term"."""

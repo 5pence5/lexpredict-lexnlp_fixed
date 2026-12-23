@@ -8,6 +8,7 @@ import pytest
 from lexnext.graph import (
     Amount,
     ContractGraph,
+    Deadline,
     Facts,
     Norm,
     Reference,
@@ -1075,3 +1076,17 @@ def test_defects_are_made_good_under_the_warranty_beside_them():
         clauses=[("1", text)],
     )
     assert found == {("warranty", "fix"): True}
+
+
+@pytest.mark.parametrize(
+    ("text", "due"),
+    [
+        ("Within 5 days of a request, Pike shall mow the lawn.", {("mow", "limit")}),
+        ("Within 5 days of a request the bell rings. Pike shall mow the lawn.", set()),
+    ],
+)
+def test_a_time_that_opens_a_sentence_belongs_to_its_duty(text, due):
+    facts = contract(text, [duty("mow", "Pike shall mow the lawn", "Pike")])
+    start, end = at(facts.text, "Within 5 days of a request")
+    limit = Deadline(id="limit", start=start, end=end, relation="within", value=5, unit="day")
+    assert links(build_graph(replace(facts, deadlines=(limit,))), "due") == due
