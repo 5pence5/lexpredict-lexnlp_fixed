@@ -53,7 +53,7 @@ Any other model fits in too. It needs one method, `read(pairs)`, which returns a
 
 `AnswerCheck(checker).check(claims)` does the same for answers to questions. Each claim needs `asked`, `said`, `quotes` and `clauses`, as in `lexnext.ai`. It says "yes", "no" or "unclear". An answer with no quote is never "yes".
 
-On 78 answers to yes-or-no questions, judged by an AI model, it passed 40 of 45 right answers, 8 of 27 wrong ones and all 6 that were partly right. It hasn't been tested on open questions yet.
+On 78 answers to yes-or-no questions, judged by an AI model, it passed 40 of 45 right answers, 8 of 27 wrong ones and all 6 that were partly right. On 70 answers to open questions, such as "What happens if ...?", it did badly: it passed 32 of 39 right answers but also 6 of 7 wrong ones, so don't rely on it there. (17 of 20 partly right ones and 3 of 4 answers saying that the contract is silent passed too.)
 
 ## How well it works
 
@@ -79,8 +79,11 @@ The cut-off of 0.7 was set on 230 facts from training contracts. The figures com
 
 The readers were given more doubtful facts than a contract really holds. Weighted back to what the extractors really return, the check catches 40% of the wrong facts (31 to 49%) and doubts 5% of the right ones (2 to 8%). Without it, 11.0% of facts are wrong. Among those it calls supported, 7.2% are (5.3 to 9.9%). Ranges are 90% intervals over contracts.
 
+**A second set, 190 facts from other contracts, was weaker.** It caught 41 of 86 wrong facts and doubted 15 of 104 right ones. Weighted, that is 45% (34 to 57%) and 7% (3 to 13%), and wrong facts fall from 12.5% to 7.8%. Money was the big difference: 4 of 18 caught, against 10 of 12 in the first set. No ban was caught (0 of 7). This run stopped at 190 of 259 facts, which were in random order, and each of its facts was judged by one reader only.
+
 What to keep in mind:
 
+- **The cut-off is not an error rate.** The share of wrong facts that gets through changes from one set of contracts to the next.
 - **"Supported" still isn't proof.** Weighted as above, it misses 6 in 10 wrong facts.
 - **"Contradicted" and "open" are not told apart well.** Of 24 caught facts that the readers called open, it called 22 contradicted. Treat both as "check this".
 - Rows with fewer than 10 wrong facts say little about that kind.
