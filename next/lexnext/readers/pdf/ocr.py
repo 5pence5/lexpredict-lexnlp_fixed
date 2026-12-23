@@ -21,7 +21,7 @@ from unicodedata import combining, normalize
 
 from lexnext.core.model import Issue
 
-from ._digital import _joined, _underline
+from ._digital import _joined, _underline, open_page
 from ._page import Affine, Page, Rule, Word, middle
 
 if TYPE_CHECKING:
@@ -82,7 +82,10 @@ class RapidOcr:
         }
         if threads:
             settings["EngineConfig.onnxruntime.intra_op_num_threads"] = threads
-        self._engine = RapidOCR(params=settings)
+        try:
+            self._engine = RapidOCR(params=settings)
+        except ImportError as error:  # ONNX Runtime is a package of its own
+            raise OcrMissingError("install the extra 'ocr' to read scanned pages") from error
 
     def read(self, picture: Picture) -> list[OcrWord]:
         """Return the words of a picture."""
@@ -141,10 +144,19 @@ def default_engine() -> OcrEngine:
     return RapidOcr()
 
 
-def read_scan(document: Any, index: int, engine: OcrEngine | None, issues: list[Issue]) -> Page:
-    """Read one page of an open pypdfium2 document from its picture."""
-    engine = engine or default_engine()
-    page = document[index]
+@dataclass(frozen=True, slots=True)
+class Sheet:
+    """The picture of a page, and its size in points."""
+
+    picture: Picture
+    scale: float
+    width: float
+    height: float
+
+
+def draw(document: Any, index: int) -> Sheet:
+    """Draw one page of an open pypdfium2 document."""
+    page, _ = open_page(document, index)
     try:
         width, height = page.get_size()
         scale = min(_DPI / 72, _MAX_SIDE / max(width, height))
@@ -155,9 +167,14 @@ def read_scan(document: Any, index: int, engine: OcrEngine | None, issues: list[
         bitmap.close()
     finally:
         page.close()
-    picture, words, turn = _upright(picture, engine)
-    out = read_picture(picture, words, scale, index + 1)
-    out.shown = out.shown.then(_turn_back(turn, width, height))
+    return Sheet(picture, scale, width, height)
+
+
+def read_scan(sheet: Sheet, index: int, engine: OcrEngine, issues: list[Issue]) -> Page:
+    """Read a page from its picture. ``index`` starts at 0."""
+    picture, words, turn = _upright(sheet.picture, engine)
+    out = read_picture(picture, words, sheet.scale, index + 1)
+    out.shown = out.shown.then(_turn_back(turn, sheet.width, sheet.height))
     if words:
         mean = sum(w.confidence for w in words) / len(words)
         if mean < 0.9:

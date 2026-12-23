@@ -129,8 +129,11 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
         if index - 1 in contents and index not in contents:
             before[index] = None
     hints: list[Hint] = []
+    counted = _counted(lines)
     for index, line in enumerate(lines):
         chance = _chance(before[index], line)
+        if index in counted:
+            chance = max(chance, 0.8)
         hints.append(
             Hint(
                 line.text,
@@ -146,6 +149,31 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
     items = _paragraphs(stream, before, hints, found, contents)
     _find_titles(items, body_size)
     return Flow(items, notes, found)
+
+
+_COUNTED: Final = re.compile(r"\(?(\d{1,3})[.)]\s")
+
+
+def _counted(lines: Sequence[Line]) -> set[int]:
+    """Find lines that begin with 1, 2, 3 and so on, one below the other."""
+    out: set[int] = set()
+    runs: list[list[tuple[int, int]]] = []
+    for index, line in enumerate(lines):
+        if not (m := _COUNTED.match(line.text)):
+            continue
+        value = int(m[1])
+        for run in reversed(runs[-3:]):
+            last = lines[run[-1][0]]
+            same_column = last.region != line.region or abs(last.x0 - line.x0) < 1.5
+            if run[-1][1] + 1 == value and same_column:
+                run.append((index, value))
+                break
+        else:
+            runs.append([(index, value)])
+    for run in runs:
+        if len(run) > 3:
+            out |= {index for index, _ in run}
+    return out
 
 
 def _body_size(lines: Sequence[Line]) -> float:
@@ -217,6 +245,9 @@ def _take_notes(
             small = True
     if not small:
         return region, []
+    # A page in small print can be numbered like notes, but notes do not fill a page.
+    if not any(_is_raised_note(i) for i in region[start:]) and start < 0.4 * len(region):
+        return region, []
     notes: list[Note] = []
     for item in region[start:]:
         if isinstance(item, Table):
@@ -228,6 +259,10 @@ def _take_notes(
         else:
             notes[-1].lines.append(item)
     return region[:start], notes
+
+
+def _is_raised_note(item: Line | Table) -> bool:
+    return isinstance(item, Line) and item.words[0].raised
 
 
 def _next_mark(mark: str) -> set[str]:

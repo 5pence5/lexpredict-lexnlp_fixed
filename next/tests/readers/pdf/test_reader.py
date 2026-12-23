@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import io
+import re
+from typing import Any
+
 import pytest
 
 from lexnext.core.document import Block, Document
@@ -230,9 +234,10 @@ def test_page_number_in_the_middle_of_a_sheet() -> None:
     lines = ["The Buyer shall pay the whole price to the Seller at once and"]
     after = ["shall not hold back any part of it for any reason at all, and"]
     page = paragraph(72, 100, *lines) + text(300, 130, "4") + paragraph(72, 160, *after)
-    page += text(300, 190, "5") + text(72, 220, "it shall give notice of the payment.")
+    page += text(300, 190, "5") + paragraph(72, 220, "it shall give notice of the payment to")
+    page += text(300, 250, "6") + text(72, 280, "every other party.")
     doc = read_pdf(pdf(page))
-    assert kinds(doc, "footer") == ["4", "5"]
+    assert kinds(doc, "footer") == ["4", "5", "6"]
     assert "at once and shall not hold" in doc.text
 
 
@@ -271,3 +276,135 @@ def test_same_file_gives_the_same_document() -> None:
 def test_issues_never_hold_words_of_the_document() -> None:
     doc = read_pdf(pdf(_long(1), _long(2), _long(3)))
     assert not any("carriage" in i.message for i in doc.issues)
+
+
+# Text that must not be taken for headers, footers, line numbers or notes
+
+LINE = "The parties agree that the rules on this matter are set out here in full."
+TITLES = ["Definitions", "Term", "Rent", "Repairs", "Notices", "Law", "Insurance", "Transfer"]
+
+
+def _figures(first: int, *, ruled: bool) -> str:
+    edges = (72, 200, 330, 460)
+    heights = [72 + 18 * i for i in range(37)]
+    page = ""
+    if ruled:
+        page += "".join(rule(72, y, 460, y) for y in heights)
+        page += "".join(rule(x, 72, x, heights[-1]) for x in edges)
+    for i in range(36):
+        n = first + i
+        cells = (f"Month {n}", f"{1000 + 7 * n}.00", f"{50000 - 13 * n}.00")
+        page += "".join(text(x + 4, heights[i] + 13, c) for x, c in zip(edges, cells, strict=False))
+    return page
+
+
+@pytest.mark.parametrize("ruled", [True, False])
+def test_table_rows_at_the_edge_of_a_page_stay(ruled: bool) -> None:
+    doc = read_pdf(pdf(_figures(1, ruled=ruled), _figures(37, ruled=ruled)))
+    assert len(kinds(doc, "table.row")) == 72
+    assert not kinds(doc, "header") + kinds(doc, "footer")
+
+
+def test_like_clauses_at_the_edge_of_a_page_stay() -> None:
+    def page(first: int) -> str:
+        lines = [f"{first + i}. The Buyer shall pay for item {i % 9} in cash." for i in range(50)]
+        return "".join(text(72, 60 + 14 * i, line) for i, line in enumerate(lines))
+
+    doc = read_pdf(pdf(page(1), page(51), page(101)))
+    assert labels(doc) == [str(n) for n in range(1, 151)]
+
+
+def test_signature_lines_on_two_pages_stay() -> None:
+    ends = ["Signature: ____________", "Name of signatory:", "Position held in company:"]
+    lines = "".join(text(72, 640 + 30 * i, t) for i, t in enumerate(ends))
+    doc = read_pdf(pdf(text(72, 100, "First page.") + lines, text(72, 100, "Second.") + lines))
+    assert not kinds(doc, "footer")
+    assert doc.text.count("Name of signatory:") == 2
+
+
+def test_bare_clause_numbers_are_not_line_numbers() -> None:
+    page = ""
+    for i, title in enumerate(TITLES):
+        page += text(72, 90 + 80 * i, str(i + 1)) + text(108, 90 + 80 * i, title, font="F2")
+        page += paragraph(108, 104 + 80 * i, LINE, LINE)
+    assert labels(read_pdf(pdf(page))) == [str(n) for n in range(1, 9)]
+
+
+def test_small_print_with_bare_numbers_is_not_notes() -> None:
+    small = text(72, 60, "TERMS")
+    for i, title in enumerate(TITLES[:5]):
+        small += text(72, 90 + 34 * i, str(i + 1), size=8)
+        small += text(92, 90 + 34 * i, f"{title} apply to all orders.", size=8)
+        small += text(92, 100 + 34 * i, LINE, size=8)
+    doc = read_pdf(pdf(paragraph(72, 100, *[LINE] * 30, size=11), small))
+    assert labels(doc) == ["1", "2", "3", "4", "5"]
+    assert not kinds(doc, "footnote")
+
+
+def test_total_alone_in_the_last_row_stays_in_the_table() -> None:
+    page = text(72, 100, LINE) + "".join(rule(72, y, 460, y) for y in (640, 662, 684, 706, 728))
+    page += "".join(rule(x, 640, x, 728) for x in (72, 300, 460))
+    for i in range(3):
+        page += text(76, 655 + 22 * i, "Item") + text(310, 655 + 22 * i, str(20 + i))
+    doc = read_pdf(pdf(page + text(310, 721, "42")))
+    assert "42" in kinds(doc, "table.row")[-1]
+
+
+def test_number_above_a_centred_title_is_a_label() -> None:
+    page = text(300, 80, "II.") + text(260, 110, "DEFINITIONS") + paragraph(72, 140, LINE, LINE)
+    assert labels(read_pdf(pdf(page))) == ["II"]
+
+
+def test_list_that_fills_every_line() -> None:
+    lines = [f"{i + 1}. The Buyer shall pay for item {chr(97 + i)}a in cash" for i in range(20)]
+    doc = read_pdf(pdf("".join(text(72, 60 + 24 * i, line) for i, line in enumerate(lines))))
+    assert len(labels(doc)) == 20
+
+
+# Odd files
+
+
+def test_sideways_text_is_kept() -> None:
+    side = "BT /F1 10 Tf 0 1 -1 0 300 492 Tm (Maximum liability 5,000,000) Tj ET\n"
+    doc = read_pdf(pdf(text(72, 100, LINE) + side))
+    assert kinds(doc, "stamp") == ["Maximum liability 5,000,000"]
+    assert [i.code for i in doc.issues] == ["pdf.stamp_removed"]
+
+
+def test_filled_form_field() -> None:
+    canvas = pytest.importorskip("reportlab.pdfgen.canvas")
+    file = io.BytesIO()
+    page = canvas.Canvas(file, pagesize=(612, 792))
+    page.drawString(72, 700, "The price is")
+    page.acroForm.textfield(name="price", value="USD 45,000", x=150, y=690, width=100, height=20)
+    page.save()
+    doc = read_pdf(file.getvalue())
+    assert doc.text == "The price is USD 45,000\n"
+    assert float(attributes(doc, "45,000")["x0"]) > 150  # type: ignore[arg-type]
+
+
+def test_damaged_page_does_not_lose_the_others() -> None:
+    file = pdf(text(72, 100, LINE), text(72, 100, LINE))
+    doc = read_pdf(re.sub(rb"(/Kids \[\d+ 0 R) \d+ 0 R", rb"\1 99 0 R", file))
+    assert doc.text == LINE + "\n"
+    assert [i.code for i in doc.issues] == ["pdf.page_damaged"]
+
+
+def test_odd_digits_and_tiny_type() -> None:
+    column = "".join(text(72, 100 + 20 * i, c) for i, c in enumerate("12345678\xb2"))
+    tiny = "".join(text(72, 400 + 12 * i, LINE, size=0.01) for i in range(9))
+    assert "\xb2" in read_pdf(pdf(column + text(100, 100, "words") + tiny)).text
+
+
+def test_page_that_is_only_a_drawing_is_reported() -> None:
+    shapes = "".join(
+        f"{72 + 9 * i} 500 m {78 + 9 * i} 510 l {75 + 9 * i} 520 l f\n" for i in range(9)
+    )
+    doc = read_pdf(pdf(shapes), ocr="never")
+    assert [i.code for i in doc.issues] == ["pdf.no_text"]
+
+
+@pytest.mark.parametrize("wrong", [{"ocr": False}, {"pages": [1, 1]}])
+def test_wrong_arguments(wrong: dict[str, Any]) -> None:
+    with pytest.raises(ValueError, match=r"ocr must be|twice"):
+        read_pdf(pdf(SIMPLE), **wrong)

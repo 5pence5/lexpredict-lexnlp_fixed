@@ -50,7 +50,7 @@ def as_prediction(doc: Document) -> dict[str, Any]:
             }
         )
     tables = [b for b in doc.blocks if b.kind == "table"]
-    tail = {"header", "footer", "footnote"}
+    tail = {"header", "footer", "stamp", "footnote"}
     ends = min((b.start for b in doc.blocks if b.kind in tail), default=len(text))
     plain = list(text)
     for mark in doc.annotations:  # the truth leaves footnote marks out of the text

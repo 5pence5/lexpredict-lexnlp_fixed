@@ -19,7 +19,7 @@ from ._digital import PageFacts, read_digital
 from ._flow import read_flow
 from ._furniture import take_furniture
 from ._page import Line, Page, Table
-from ._tables import open_tables, ruled_tables
+from ._tables import open_tables, ruled_tables, words_in_tables
 
 if TYPE_CHECKING:
     from .ocr import OcrEngine
@@ -39,7 +39,7 @@ class PdfReadError(ValueError):
 
 _PASSWORD_ERROR: Final = 4
 _PDFIUM: Final = threading.Lock()
-"""PDFium must not be called by two threads at once. Use processes to read files side by side."""
+"""PDFium must not be called by two threads at once. OCR runs without this lock."""
 
 type OcrMode = Literal["auto", "never", "always"]
 
@@ -62,7 +62,8 @@ def read_pdf(
 
     The text comes back in reading order, without headers and footers in the
     middle. Clauses, headings, tables and notes are blocks. Every word has an
-    origin with its page and its box in points from the top left of the page.
+    origin with its page and its box from the top left of the page, in points
+    unless the file sets a user unit of its own.
 
     Args:
         source: A path, or the bytes of the file.
@@ -71,7 +72,7 @@ def read_pdf(
             can be trusted. ``never`` uses only the text in the file. ``always``
             reads every page from its picture.
         engine: What reads pictures. The default is RapidOCR, if it is installed.
-        pages: Page numbers to read, from 1. The default is all of them.
+        pages: Page numbers to read, from 1, each once. The default is all of them.
     """
     try:
         import pypdfium2  # noqa: PLC0415
@@ -80,21 +81,27 @@ def read_pdf(
 
     data = source if isinstance(source, bytes) else Path(source).read_bytes()
     name = None if isinstance(source, bytes) else Path(source).name
+    if ocr not in {"auto", "never", "always"}:
+        raise ValueError("ocr must be 'auto', 'never' or 'always'")
+    if pages is not None and len(set(pages)) < len(pages):
+        raise ValueError("a page number is given twice")
     with _PDFIUM:
         try:
             document = pypdfium2.PdfDocument(data, password=password)
         except pypdfium2.PdfiumError as error:
             if getattr(error, "err_code", None) == _PASSWORD_ERROR:
-                raise PdfReadError("pdf.password", "the file needs a password") from error
+                state = "needs a password" if password is None else "has another password"
+                raise PdfReadError("pdf.password", f"the file {state}") from error
             raise PdfReadError("pdf.damaged", "the file is damaged or is not a PDF") from error
-        try:
-            wanted = range(len(document)) if pages is None else [n - 1 for n in pages]
-            if any(not 0 <= n < len(document) for n in wanted):
-                raise ValueError(f"page numbers must be from 1 to {len(document)}")
-            issues: list[Issue] = []
-            read = [_read_page(document, n, ocr, engine, issues) for n in wanted]
-            count = len(document)
-        finally:
+        count = len(document)
+    try:
+        wanted = range(count) if pages is None else [n - 1 for n in pages]
+        if any(not 0 <= n < count for n in wanted):
+            raise ValueError(f"page numbers must be from 1 to {count}")
+        issues: list[Issue] = []
+        read = [_read_page(document, n, ocr, engine, issues) for n in wanted]
+    finally:
+        with _PDFIUM:
             document.close()
     return assemble(read, issues, source_id=name, page_count=count)
 
@@ -102,34 +109,91 @@ def read_pdf(
 def _read_page(
     document: Any, index: int, mode: OcrMode, engine: OcrEngine | None, issues: list[Issue]
 ) -> Page:
-    page, facts = read_digital(document, index)
-    if mode == "never" or (mode == "auto" and _trusted(page, facts)):
-        if not page.words and facts.image_share > 0.3:
-            issues.append(Issue("pdf.no_text", f"page {index + 1} is a picture and was not read"))
-        return page
-    from .ocr import OcrMissingError, read_scan  # noqa: PLC0415
+    from pypdfium2 import PdfiumError  # noqa: PLC0415
+
+    where = f"page {index + 1}"
+    try:
+        with _PDFIUM:
+            page, facts = read_digital(document, index)
+    except PdfiumError:
+        issues.append(Issue("pdf.page_damaged", f"{where} is damaged and was left out"))
+        return Page(index + 1, 595.0, 842.0)
+    if mode == "always" or (mode == "auto" and not _trusted(page, facts)):
+        page = _read_picture(document, index, page, facts, mode, engine, issues)
+    elif facts.image_share > 0.3 and page.words:
+        issues.append(Issue("pdf.picture_not_read", f"{where} has a large picture"))
+    if page.source != "ocr":
+        if facts.unshown_fields:
+            message = f"{where} has a form field whose value is not shown, and was left out"
+            issues.append(Issue("pdf.unshown_field", message))
+        if facts.foreign:
+            message = f"{where} has text written from right to left, and its order may be wrong"
+            issues.append(Issue("pdf.right_to_left", message))
+        if facts.cut_short:
+            issues.append(Issue("pdf.too_complex", f"{where} has too many drawings to look at"))
+    if not page.words and not page.stray and _has_marks(facts):
+        issues.append(Issue("pdf.no_text", f"{where} is not empty, but no text was read from it"))
+    return page
+
+
+def _read_picture(
+    document: Any,
+    index: int,
+    page: Page,
+    facts: PageFacts,
+    mode: OcrMode,
+    engine: OcrEngine | None,
+    issues: list[Issue],
+) -> Page:
+    from .ocr import OcrMissingError, default_engine, draw, read_scan  # noqa: PLC0415
 
     try:
-        return read_scan(document, index, engine, issues)
+        engine = engine or default_engine()
     except OcrMissingError:
         if mode == "always":
             raise
-        code = "pdf.ocr_missing" if not page.words else "pdf.old_text_layer"
-        issues.append(
-            Issue(code, f"page {index + 1} is a scan, and no OCR engine is installed to read it")
-        )
+        code = "pdf.old_text_layer" if page.words else "pdf.ocr_missing"
+        message = f"page {index + 1} is a scan, and no OCR engine is installed to read it"
+        issues.append(Issue(code, message))
         return page
+    with _PDFIUM:
+        sheet = draw(document, index)
+    # The engine runs without the lock, so other threads can read files meanwhile.
+    found: list[Issue] = []
+    scan = read_scan(sheet, index, engine, found)
+    if (
+        mode == "auto"
+        and facts.broken_share <= _BROKEN
+        and _letters(scan) < 0.5 * _letters(page)
+        and _letters(page) >= _STAMP
+    ):
+        message = f"page {index + 1} could not be read from its picture, so its own text was used"
+        issues.append(Issue("pdf.old_text_layer", message))
+        return page
+    issues += found
+    return scan
+
+
+_BROKEN: Final = 0.1
+_STAMP: Final = 200
+"""Fewer characters than this on a page with a large picture are only a stamp on a scan."""
+
+
+def _letters(page: Page) -> int:
+    return sum(len(w.text) for w in page.words)
+
+
+def _has_marks(facts: PageFacts) -> bool:
+    return facts.characters > 0 or facts.image_share > 0.01 or facts.drawings > 0
 
 
 def _trusted(page: Page, facts: PageFacts) -> bool:
     if facts.characters == 0:
-        return facts.image_share < 0.3
-    if facts.broken_share > 0.1:
+        # A page of letters drawn as shapes is as unreadable as a picture.
+        return facts.image_share < 0.05 and facts.drawings < 40
+    if facts.broken_share > _BROKEN or page.source == "text-layer":
         return False
-    if page.source == "text-layer":
-        return False
-    # A stamp or a page number on top of a scan is not the text of the page.
-    return not (facts.image_share > 0.7 and facts.characters < 200)
+    return not (facts.image_share > 0.4 and facts.characters < _STAMP)
 
 
 def assemble(
@@ -141,7 +205,8 @@ def assemble(
 ) -> Document:
     """Turn pages of words into a document. This is the part that OCR and digital pages share."""
     notes = list(issues)
-    furniture = take_furniture(pages)
+    fixed = {i for page in pages for i in words_in_tables(page)}
+    furniture = take_furniture(pages, fixed)
     regions: list[list[Line | Table]] = []
     for page in pages:
         tables = ruled_tables(page)
@@ -153,8 +218,9 @@ def assemble(
     }
     for kind, where in left_out.items():
         if where:
+            action = "moved to the end" if kind == "stamp" else "left out"
             notes.append(
-                Issue(f"pdf.{kind}_removed", f"left out on pages {', '.join(map(str, where))}")
+                Issue(f"pdf.{kind}_removed", f"{action}, on page {', '.join(map(str, where))}")
             )
     metadata: dict[str, DocScalar] = {"format": "pdf", "pages": page_count or len(pages)}
     for page in pages:

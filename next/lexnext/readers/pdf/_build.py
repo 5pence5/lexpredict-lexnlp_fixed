@@ -243,7 +243,7 @@ def build(
         out.add("\n")
     marks = [_marked(out, flow, notes)]
     for piece in furniture:
-        if piece.kind in {"header", "footer"}:
+        if piece.kind in {"header", "footer", "stamp"}:
             out.open(piece.kind, page=piece.page)
             out.words(piece.words)
             out.close()

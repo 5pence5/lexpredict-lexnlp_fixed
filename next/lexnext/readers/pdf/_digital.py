@@ -6,6 +6,7 @@ from __future__ import annotations
 import ctypes
 import math
 import re
+import unicodedata
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -60,6 +61,14 @@ class PageFacts:
     broken_share: float
     """How much of the text has no usable character codes."""
     characters: int
+    drawings: int = 0
+    """The number of drawn shapes that are not straight lines."""
+    unshown_fields: bool = False
+    """Whether a form field has a value that the page does not show."""
+    foreign: bool = False
+    """Whether some of the text is written from right to left."""
+    cut_short: bool = False
+    """Whether the page has more objects than were looked at."""
     covered: bool = False
     """Whether a picture lies on top of all text, as in some scans with an OCR layer."""
 
@@ -81,16 +90,40 @@ def display_map(raw: Any, page: Any, width: float, height: float) -> Affine:
     return Affine((ax - e) / 100, (ay - f) / 100, (cx - e) / 100, (cy - f) / 100, e, f)
 
 
+def open_page(document: Any, index: int) -> tuple[Any, bool]:
+    """Open a page with its filled form fields and notes as part of the page.
+
+    The second value tells whether a form field has a value but no picture of it.
+    """
+    from pypdfium2 import raw  # noqa: PLC0415
+
+    page = document[index]
+    shown = hidden = False
+    for i in range(raw.FPDFPage_GetAnnotCount(page.raw)):
+        note = raw.FPDFPage_GetAnnot(page.raw, i)
+        if not note:
+            continue
+        if raw.FPDFAnnot_GetAP(note, raw.FPDF_ANNOT_APPEARANCEMODE_NORMAL, None, 0) > 2:
+            shown = True
+        elif raw.FPDFAnnot_GetSubtype(note) == raw.FPDF_ANNOT_WIDGET:
+            hidden |= raw.FPDFAnnot_GetStringValue(note, b"V", None, 0) > 2
+        raw.FPDFPage_CloseAnnot(note)
+    if shown and raw.FPDFPage_Flatten(page.raw, raw.FLAT_NORMALDISPLAY) == raw.FLATTEN_SUCCESS:
+        page.close()
+        page = document[index]
+    return page, hidden
+
+
 def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
     """Read one page of an open pypdfium2 document. ``index`` starts at 0."""
     from pypdfium2 import raw  # noqa: PLC0415
 
-    page = document[index]
+    page, unshown = open_page(document, index)
     try:
         width, height = page.get_size()
         shown = display_map(raw, page.raw, width, height)
         chars = _read_chars(raw, page.raw, shown, Box(0, 0, width, height))
-        rules, image_area, covered = _read_objects(raw, page.raw, shown)
+        rules, image_area, covered, drawings, seen = _read_objects(raw, page.raw, shown)
     finally:
         page.close()
 
@@ -113,6 +146,11 @@ def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
         hidden_share=sum(c.style.hidden for c in visible) / total,
         broken_share=sum(_is_broken(c.text) for c in visible) / total,
         characters=len(visible),
+        drawings=drawings,
+        unshown_fields=unshown,
+        foreign=sum(unicodedata.bidirectional(c.text[0]) in {"R", "AL"} for c in visible)
+        > 0.02 * total,
+        cut_short=seen >= _MAX_OBJECTS,
         covered=covered and image_area > 0.9 * width * height,
     )
     if facts.covered or (facts.image_share > 0.5 and facts.hidden_share > 0.5):
@@ -209,7 +247,8 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
                 ):
                     continue
                 seen.add(place)
-            chars.append(_Char(letters, box, base, box.y1 - box.y0, style, hyphen, spaced))
+            size = max(1.0, box.y1 - box.y0)
+            chars.append(_Char(letters, box, base, size, style, hyphen, spaced))
             spaced = False
     finally:
         raw.FPDFText_ClosePage(text)
@@ -305,16 +344,20 @@ def _with_raised_ends(words: list[Word]) -> list[Word]:
     return out
 
 
-def _read_objects(raw: Any, page: Any, shown: Affine) -> tuple[list[Rule], float, bool]:
+def _read_objects(raw: Any, page: Any, shown: Affine) -> tuple[list[Rule], float, bool, int, int]:
     rules: list[Rule] = []
     pictures = 0.0
     covered = False
+    drawings = seen = 0
     for item, place in _objects(raw, page, shown):
+        seen += 1
         kind = raw.FPDFPageObj_GetType(item)
         if kind == raw.FPDF_PAGEOBJ_TEXT:
             covered = False
         elif kind == raw.FPDF_PAGEOBJ_PATH:
-            rules += _path_rules(raw, item, place)
+            lines = _path_rules(raw, item, place)
+            rules += lines
+            drawings += not lines
         elif kind == raw.FPDF_PAGEOBJ_IMAGE:
             box = _bounds(raw, item, place)
             if box:
@@ -322,7 +365,7 @@ def _read_objects(raw: Any, page: Any, shown: Affine) -> tuple[list[Rule], float
                 pictures += max(0.0, box.x1 - box.x0) * max(0.0, box.y1 - box.y0)
                 if min(box.x1 - box.x0, box.y1 - box.y0) < _THIN:
                     rules.append(Rule(*box))
-    return _joined(rules), pictures, covered
+    return _joined(rules), pictures, covered, drawings, seen
 
 
 def _objects(raw: Any, page: Any, shown: Affine) -> Iterator[tuple[Any, Affine]]:

@@ -41,6 +41,21 @@ def ruled_tables(page: Page) -> list[Table]:
     return tables
 
 
+def words_in_tables(page: Page) -> set[int]:
+    """Return the ``id`` of the words in bordered tables that take up some of the page.
+
+    A small grid at the top or bottom edge can be a letterhead, and does not count.
+    """
+    inside: set[int] = set()
+    for across, down in _groups(page.rules):
+        table, used = _grid(page, across, down)
+        if table and len(table.rows) > 2:
+            top, low = 0.16 * page.height, 0.84 * page.height
+            if table.box.y0 < low and table.box.y1 > top:
+                inside |= used
+    return inside
+
+
 def _groups(rules: Sequence[Rule]) -> list[tuple[list[Rule], list[Rule]]]:
     """Group lines that touch, directly or through others."""
     if len(rules) > 3000:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from typing import Any
 
 import pytest
@@ -78,8 +79,33 @@ def test_page_where_nothing_is_found() -> None:
 
 def test_real_engine() -> None:
     pytest.importorskip("rapidocr")
+    pytest.importorskip("onnxruntime")
     lines = [t for _, _, t in LINES]
     page = paragraph(72, 100, lines[0].replace("Seller", "Supplier"), size=11, font="F3")
     doc = read_pdf(pdf(page), ocr="always")
     assert "The Supplier shall deliver the goods to the Buyer" in doc.text
     assert [b.label.full for b in doc.blocks if b.label] == ["1"]
+
+
+def test_engine_may_read_files_itself() -> None:
+    class Reading(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            read_pdf(pdf(PAGE))
+            return super().read(picture)
+
+    done: list[str] = []
+    task = threading.Thread(
+        target=lambda: done.append(read_pdf(pdf(PAGE), ocr="always", engine=Reading(*LINES)).text),
+        daemon=True,
+    )
+    task.start()
+    task.join(20)
+    assert done
+
+
+def test_text_of_the_file_is_kept_if_the_picture_gives_less() -> None:
+    cover = "q 612 0 0 792 0 0 cm BI /W 1 /H 1 /CS /G /BPC 8 ID \xff EI Q\n"
+    long = PAGE + "".join(text(x, y + 100, t) for x, y, t in LINES)
+    doc = read_pdf(pdf(long + cover), engine=FakeEngine())
+    assert "deliver the goods" in doc.text
+    assert "pdf.old_text_layer" in [i.code for i in doc.issues]

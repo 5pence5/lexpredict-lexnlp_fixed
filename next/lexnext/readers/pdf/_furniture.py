@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Sequence, Set
 from dataclasses import dataclass
 from itertools import pairwise
 from typing import Final
@@ -38,6 +38,21 @@ class Row:
     def text(self) -> str:
         """The words from left to right."""
         return " ".join(w.text for w in self.words)
+
+
+@dataclass(slots=True, eq=False)
+class _Edge:
+    """A row near the top or bottom of a page, prepared for comparison."""
+
+    row: Row
+    text: str
+    shape: str
+    numbers: list[int]
+    pairs: dict[str, int]
+    place: float
+    """The distance from that end of the page."""
+    fixed: bool
+    """Whether it is known to be content, such as a row of a table."""
 
 
 @dataclass(slots=True, eq=False)
@@ -74,8 +89,11 @@ def rows_of(words: Sequence[Word]) -> list[Row]:
     return rows
 
 
-def take_furniture(pages: Sequence[Page]) -> list[Furniture]:
-    """Remove furniture from the pages and return it in page order."""
+def take_furniture(pages: Sequence[Page], fixed: Set[int] = frozenset()) -> list[Furniture]:
+    """Remove furniture from the pages and return it in page order.
+
+    ``fixed`` has the ``id`` of words that are known to be content.
+    """
     found: list[Furniture] = []
     body_size = middle([w.size for p in pages for w in p.words])
     for page in pages:
@@ -87,17 +105,23 @@ def take_furniture(pages: Sequence[Page]) -> list[Furniture]:
         numbers = counted[page.number]
         if not numbers and edges and 2 * len(edges) >= len(pages) - 2:
             numbers = _few_line_numbers(page, middle(edges))
-        if numbers:
+        if numbers and not any(id(w) in fixed for w in numbers):
             found.append(Furniture("line_number", page.number, numbers))
             _drop(page, numbers)
     rows = {p.number: rows_of(p.words) for p in pages}
-    for page in pages:
+    edges_of = {
+        header: {p.number: _edges(p, rows[p.number], fixed, header=header) for p in pages}
+        for header in (True, False)
+    }
+    for index, page in enumerate(pages):
+        near = [*pages[max(0, index - _NEAR) : index], *pages[index + 1 : index + 1 + _NEAR]]
+        others = [p for p in near if abs(p.height - page.height) < 40]
         for kind in ("header", "footer"):
-            edge = _repeated_edge(page, pages, rows, header=kind == "header")
-            for row in edge:
+            header = kind == "header"
+            for row in _repeated_edge(page, others, rows, edges_of[header], header=header):
                 found.append(Furniture(kind, page.number, row.words))
                 _drop(page, row.words)
-    found += _loose_numbers(pages, rows)
+    found += _loose_numbers(pages, rows, fixed)
     found.sort(key=lambda f: (f.page, f.kind != "header"))
     return found
 
@@ -107,7 +131,9 @@ _LOOSE: Final = re.compile(r"(?:page )?[-\u2013\u2014~\s]*(\d{1,3})[-\u2013\u201
 _DASHED: Final = re.compile(r"[-\u2013\u2014~]\s*\d{1,3}\s*[-\u2013\u2014~]")
 
 
-def _loose_numbers(pages: Sequence[Page], rows: dict[int, list[Row]]) -> list[Furniture]:
+def _loose_numbers(
+    pages: Sequence[Page], rows: dict[int, list[Row]], fixed: Set[int]
+) -> list[Furniture]:
     """Find page numbers inside a page, left by a contract that was typed on other sheets."""
     seen: list[tuple[int, Page, Row]] = []
     for page in pages:
@@ -119,7 +145,9 @@ def _loose_numbers(pages: Sequence[Page], rows: dict[int, list[Row]]) -> list[Fu
         far = max(r.words[-1].x1 for r in left)
         for before, row, after in zip([None, *left], left, [*left[1:], None], strict=False):
             number = _LOOSE.fullmatch(row.text)
-            if number is None or row.words[0].x0 < edge + 0.25 * (far - edge):
+            if number is None or id(row.words[0]) in fixed:
+                continue
+            if row.words[0].x0 < edge + 0.25 * (far - edge):
                 continue
             size = row.words[0].size
             if all(abs(r.base - row.base) > 1.05 * size for r in (before, after) if r):
@@ -133,13 +161,17 @@ def _loose_numbers(pages: Sequence[Page], rows: dict[int, list[Row]]) -> list[Fu
                 run.append(item)
         if len(run) > len(best):
             best = run
-    kept = best if best and best[-1][0] > best[0][0] else []
+    # Two on one page of a digital file can also be values that a form asks for.
+    sure = len(best) > 2 or len({id(page) for _, page, _ in best}) > 1
+    sure |= any(page.source == "ocr" for _, page, _ in best)
+    kept = best if sure and best[-1][0] > best[0][0] else []
     # The next sheet may begin with its own number, at the left.
     for value, page, row in list(kept):
         order = rows[page.number]
         for near in order[order.index(row) + 1 :][:1]:
             number = _LOOSE.fullmatch(near.text)
-            if number and int(number[1]) == value + 1:
+            known = any(near is r for _, _, r in kept)
+            if number and int(number[1]) == value + 1 and not known:
                 kept.append((value + 1, page, near))
     kept += [s for s in seen if s not in kept and _DASHED.fullmatch(s[2].text)]
     for _, page, row in kept:
@@ -188,7 +220,7 @@ def _touch(a: Word, b: Word) -> bool:
 
 def _line_numbers(page: Page) -> list[Word]:
     """Find a column of rising numbers next to the text, as on court papers."""
-    digits = [w for w in page.words if w.text.isdigit() and len(w.text) <= 4]
+    digits = [w for w in page.words if w.text.isdecimal() and len(w.text) <= 4]
     for left in (True, False):
         edge = (min if left else max)((w.x1 for w in digits), default=0.0)
         near = [w for w in digits if abs(w.x1 - edge) < 1.2 * w.size]
@@ -218,14 +250,29 @@ def _line_numbers(page: Page) -> list[Word]:
             and not headed
             and len(walls) < 3
             and (clear > edge if left else clear < near[0].x0)
+            and _beside_prose(near, rest)
         ):
             return near
     return []
 
 
+def _beside_prose(numbers: Sequence[Word], rest: Sequence[Word]) -> bool:
+    """Return whether some numbers stand beside the middle of a sentence, so count lines."""
+    rows = rows_of(rest)
+    inside = 0
+    for number in numbers:
+        row = next((r for r in rows if abs(r.base - number.base) < 0.5 * number.size), None)
+        inside += row is None or row.words[0].text[:1].islower()
+    return inside >= 0.15 * len(numbers)
+
+
 def _few_line_numbers(page: Page, edge: float) -> list[Word]:
     """Find the line numbers of a short page, given where they end on other pages."""
-    near = [w for w in page.words if w.text.isdigit() and abs(w.x1 - edge) < w.size]
+    near = [
+        w
+        for w in page.words
+        if w.text.isdecimal() and len(w.text) <= 4 and abs(w.x1 - edge) < w.size
+    ]
     near.sort(key=lambda w: w.base)
     values = [int(w.text) for w in near]
     rising = all(a < b for a, b in pairwise(values))
@@ -240,72 +287,114 @@ def _shape(text: str) -> str:
     )
 
 
+def _edges(page: Page, rows: Sequence[Row], fixed: Set[int], *, header: bool) -> list[_Edge]:
+    out: list[_Edge] = []
+    for row in rows[:_EDGE_ROWS] if header else rows[: -_EDGE_ROWS - 1 : -1]:
+        text = row.text
+        shape = _shape(text)
+        out.append(
+            _Edge(
+                row,
+                text,
+                shape,
+                [int(n) for n in re.findall(r"[0-9]{1,9}", text)],
+                _pairs(shape),
+                row.base if header else page.height - row.base,
+                any(id(w) in fixed for w in row.words),
+            )
+        )
+    return out
+
+
 def _repeated_edge(
-    page: Page, pages: Sequence[Page], rows: dict[int, list[Row]], *, header: bool
+    page: Page,
+    others: Sequence[Page],
+    rows: dict[int, list[Row]],
+    edges: dict[int, list[_Edge]],
+    *,
+    header: bool,
 ) -> list[Row]:
     mine = rows[page.number]
     order = mine if header else mine[::-1]
     limit = min(_EDGE_ROWS, max(1, len(mine) // 2) if len(mine) > 3 else len(mine))
-    others = [p for p in pages if p.number != page.number and abs(p.height - page.height) < 40]
-    flags: list[bool] = []
-    for depth, row in enumerate(order[:limit]):
-        flags.append(_is_furniture(row, depth, page, others, rows, header=header, order=order))
+    flags = [
+        not edge.fixed
+        and _is_furniture(edge, depth, page, others, rows, edges, header=header, order=order)
+        for depth, edge in enumerate(edges[page.number][:limit])
+    ]
     # A row between furniture and the edge of the page is furniture as well.
     last = max((i for i, flag in enumerate(flags) if flag), default=-1)
     if last < 0:
         return []
-    taken = order[: last + 1]
-    if sum(flags[: last + 1]) * 2 < last + 1:
-        taken = [r for r, flag in zip(order, flags, strict=False) if flag]
+    known = sum(flags[: last + 1]) * 2 >= last + 1
+    taken = [
+        edge.row
+        for edge, flag in zip(edges[page.number], flags, strict=False)
+        if flag
+        or (known and edge.row in order[:last] and not edge.fixed and not _CLAUSE.match(edge.text))
+    ]
     return taken if header else taken[::-1]
 
 
+def _same_numbers(mine: _Edge, theirs: _Edge, apart: int, *, scanned: bool) -> bool:
+    """Return whether two rows have the same numbers, but for one that counts the pages."""
+    if len(mine.numbers) != len(theirs.numbers):
+        return scanned or not mine.numbers or not theirs.numbers
+    changed = [(a, b) for a, b in zip(mine.numbers, theirs.numbers, strict=True) if a != b]
+    if not changed:
+        return True
+    if _PAGE_NUMBER.fullmatch(mine.text) or _PAGED.search(mine.text):
+        return True  # pages can be missing, and each schedule can count its own
+    return (scanned and len(changed) == 1) or all(b - a == apart for a, b in changed)
+
+
 def _is_furniture(
-    row: Row,
+    edge: _Edge,
     depth: int,
     page: Page,
     others: Sequence[Page],
     rows: dict[int, list[Row]],
+    edges: dict[int, list[_Edge]],
     *,
     header: bool,
     order: Sequence[Row],
 ) -> bool:
-    if _LEADERS.search(row.text):
+    row, text, shape = edge.row, edge.text, edge.shape
+    if _LEADERS.search(text) or _TO_SIGN.search(text):
         return False
-    shape = _shape(row.text)
-    place = row.base if header else page.height - row.base
     hits = 0
-    shift = 14.0 if page.source == "ocr" else 6.0  # sheets move in a scanner
-    named = _NAMED_ROW.match(row.text)
+    scanned = page.source == "ocr"
+    shift = 14.0 if scanned else 6.0  # sheets move in a scanner
+    named = _NAMED_ROW.match(text)
     same = 0
-    clause = re.match(r"\W*\d+(?:\.\d+)*[.)]?\s+[A-Za-z]", row.text)  # also in the contents
+    clause = _CLAUSE.match(text)  # also in the contents
     for other in others:
-        theirs = rows[other.number]
-        edge = theirs[:_EDGE_ROWS] if header else theirs[-_EDGE_ROWS:]
-        for candidate in edge:
-            there = candidate.base if header else other.height - candidate.base
-            apart = abs(there - place)
+        for candidate in edges[other.number]:
+            apart = abs(candidate.place - edge.place)
             # Two long lines of a contract are easily alike, two short ones are not.
             limit = 0.9 if len(shape) > 60 else 0.6 if apart < 2 else 0.82
-            if named and row.text != candidate.text:
+            if named and text != candidate.text:
                 continue  # "Schedule 2" and "Schedule 3" at the top of two pages
-            same += not clause and candidate.text == row.text and depth < 3 and len(row.text) > 12
-            if apart < shift and _alike(shape, _shape(candidate.text), limit):
+            same += not clause and candidate.text == text and depth < 3 and len(text) > 12
+            if (
+                apart < shift
+                and _same_numbers(edge, candidate, other.number - page.number, scanned=scanned)
+                and _alike(edge, candidate, limit)
+            ):
                 hits += 1
                 break
-    margin = 0.16 * page.height
-    outside = place < margin
-    number = _PAGE_NUMBER.fullmatch(row.text)
+    outside = edge.place < 0.16 * page.height
+    number = _PAGE_NUMBER.fullmatch(text)
+    beyond = order[depth + 1] if depth + 1 < len(order) else None
+    gap = abs(beyond.base - row.base) if beyond else 99.0
     if number and outside:
-        beyond = order[depth + 1] if depth + 1 < len(order) else None
-        gap = abs(beyond.base - row.base) if beyond else 99.0
-        if hits or (
-            gap > 1.3 * middle([w.size for w in row.words]) and not number[0].endswith(")")
-        ):
+        listed = header and re.search(r"[A-Za-z0-9][.)]$", text)  # "II." is the label of a clause
+        apart = gap > 1.3 * middle([w.size for w in row.words]) and not text.endswith(")")
+        if not listed and (hits or apart):
             return True
     if number and depth == 0 and _counts_up(row, page, others, rows, header=header):
         return True
-    if others and same >= max(1, len(others) // 2):
+    if len(others) > 1 and same >= max(1, len(others) // 2):
         return True  # the sheet is smaller than the page, or ends early
     if others and _lonely(row, depth, order) and header is False:
         close = [
@@ -327,6 +416,11 @@ def _is_furniture(
     return hits >= need
 
 
+_CLAUSE: Final = re.compile(r"\W*\d+(?:\.\d+)*[.)]?\s+[A-Za-z]")
+_NEAR: Final = 15
+"""How many pages before and after are compared. More would only take longer."""
+_PAGED: Final = re.compile(r"\bpage\W*\d|\bpg\.?\W*\d|\b\d+\s*(?:of|/)\s*\d+\W*$", re.IGNORECASE)
+_TO_SIGN: Final = re.compile(r"_{4,}|\.{8,}|:\s*$|\bsign(?:ed|ature)\b", re.IGNORECASE)
 _NAMED_ROW: Final = re.compile(
     r"(?:schedule|exhibit|annex\w*|appendix|attachment|article|part)\s+\w{1,4}\b", re.IGNORECASE
 )
@@ -358,14 +452,14 @@ def _counts_up(
     return hits >= max(1, len(others) // 2)
 
 
-def _alike(a: str, b: str, limit: float) -> bool:
-    if a == b:
+def _alike(a: _Edge, b: _Edge, limit: float) -> bool:
+    if a.shape == b.shape:
         return True
-    if min(len(a), len(b)) < 8 or abs(len(a) - len(b)) > (1 - limit) * max(len(a), len(b)):
+    long, short = max(len(a.shape), len(b.shape)), min(len(a.shape), len(b.shape))
+    if short < 8 or long - short > (1 - limit) * long:
         return False
-    pairs_a, pairs_b = _pairs(a), _pairs(b)
-    shared = sum(min(count, pairs_b.get(pair, 0)) for pair, count in pairs_a.items())
-    return 2 * shared / (sum(pairs_a.values()) + sum(pairs_b.values())) > limit
+    shared = sum(min(count, b.pairs.get(pair, 0)) for pair, count in a.pairs.items())
+    return 2 * shared / (long + short - 2) > limit
 
 
 def _pairs(text: str) -> dict[str, int]:
