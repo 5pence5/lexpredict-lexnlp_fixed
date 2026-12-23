@@ -1,0 +1,2162 @@
+{
+ "notes": "Page headers repeating the title are not clauses.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5|1.",
+   "heading": "DEFINITIONS"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "17|2.",
+   "heading": "GENERAL"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "22|3.",
+   "heading": "THE PROJECT"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "29|4.",
+   "heading": "TIME OF PERFORMANCE"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "35|5.",
+   "heading": "REJECTION OF PROJECT"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "40|6.",
+   "heading": "CONSULTANT’S PERSONNEL AND SECURITY"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "50|7.",
+   "heading": "PAYMENT"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "58|8.",
+   "heading": "RECOVERY OF SUMS DUE"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "60|9.",
+   "heading": "AUDIT"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "64|10.",
+   "heading": "INTELLECTUAL PROPERTY"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "68|11.",
+   "heading": "HEALTH AND SAFETY"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "72|12.",
+   "heading": "CONFIDENTIALITY AND OFFICIAL SECRETS"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "76|13.",
+   "heading": "CONFLICTS OF INTEREST"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "80|14.",
+   "heading": "INDEMNITY AND INSURANCE"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "86|15.",
+   "heading": "CHANGE CONTROL"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "90|16.",
+   "heading": "ASSIGNMENT OR SUB-CONTRACTING"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "95|17.",
+   "heading": "RIGHTS OF THIRD PARTIES"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "97|18.",
+   "heading": "TERMINATION"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "107|19.",
+   "heading": "NOTICES"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "111|20.",
+   "heading": "DISPUTES AND MEDIATION"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "117|21.",
+   "heading": "GOVERNING LAW"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "18|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "19|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "20|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "21|2.4",
+   "parent": "c2"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "23|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "28|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "30|4.1",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "31|4.2",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "32|4.3",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "33|4.4",
+   "parent": "c4"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "36|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "37|5.2",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "38|5.3",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "39|5.4",
+   "parent": "c5"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "41|6.1",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "42|6.2",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "43|6.3",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "44|6.4",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "at": "48|6.5",
+   "parent": "c6"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "51|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": "52|7.2",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "at": "53|7.3",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "at": "54|7.4",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "at": "55|7.5",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "at": "56|7.6",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "at": "57|7.7",
+   "parent": "c7"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "59|8.1",
+   "parent": "c8"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "61|9.1",
+   "parent": "c9"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "65|10.1",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "66|10.2",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "at": "67|10.3",
+   "parent": "c10"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "at": "69|11.1",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "at": "70|11.2",
+   "parent": "c11"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "at": "73|12.1",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "at": "74|12.2",
+   "parent": "c12"
+  },
+  {
+   "id": "c12.3",
+   "label": "12.3",
+   "at": "75|12.3",
+   "parent": "c12"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "77|13.1",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": "78|13.2",
+   "parent": "c13"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "at": "81|14.1",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "at": "82|14.2",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "at": "83|14.3",
+   "parent": "c14"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "at": "87|15.1",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "at": "88|15.2",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "at": "89|15.3",
+   "parent": "c15"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "at": "91|16.1",
+   "parent": "c16"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "at": "92|16.2",
+   "parent": "c16"
+  },
+  {
+   "id": "c16.3",
+   "label": "16.3",
+   "at": "93|16.3",
+   "parent": "c16"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "at": "96|17.1",
+   "parent": "c17"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "at": "98|18.1",
+   "parent": "c18"
+  },
+  {
+   "id": "c18.2",
+   "label": "18.2",
+   "at": "102|18.2",
+   "parent": "c18"
+  },
+  {
+   "id": "c18.3",
+   "label": "18.3",
+   "at": "105|18.3",
+   "parent": "c18"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "at": "108|19.1",
+   "parent": "c19"
+  },
+  {
+   "id": "c19.2",
+   "label": "19.2",
+   "at": "110|19.2",
+   "parent": "c19"
+  },
+  {
+   "id": "c20.1",
+   "label": "20.1",
+   "at": "112|20.1",
+   "parent": "c20"
+  },
+  {
+   "id": "c20.2",
+   "label": "20.2",
+   "at": "113|20.2",
+   "parent": "c20"
+  },
+  {
+   "id": "c20.3",
+   "label": "20.3",
+   "at": "114|20.3",
+   "parent": "c20"
+  },
+  {
+   "id": "c20.4",
+   "label": "20.4",
+   "at": "115|20.4",
+   "parent": "c20"
+  },
+  {
+   "id": "c20.5",
+   "label": "20.5",
+   "at": "116|20.5",
+   "parent": "c20"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "at": "118|21.1",
+   "parent": "c21"
+  },
+  {
+   "id": "c3.1a",
+   "label": "3.1(a)",
+   "at": "24|a).",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.1b",
+   "label": "3.1(b)",
+   "at": "25|b).",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.1c",
+   "label": "3.1(c)",
+   "at": "26|c).",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.1d",
+   "label": "3.1(d)",
+   "at": "27|d)",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c6.4a",
+   "label": "6.4(a)",
+   "at": "45|a).",
+   "parent": "c6.4"
+  },
+  {
+   "id": "c6.4b",
+   "label": "6.4(b)",
+   "at": "46|b)",
+   "parent": "c6.4"
+  },
+  {
+   "id": "c18.1a",
+   "label": "18.1(a)",
+   "at": "99|a)",
+   "parent": "c18.1"
+  },
+  {
+   "id": "c18.1b",
+   "label": "18.1(b)",
+   "at": "100|b)",
+   "parent": "c18.1"
+  },
+  {
+   "id": "c18.1c",
+   "label": "18.1(c)",
+   "at": "101|c)",
+   "parent": "c18.1"
+  },
+  {
+   "id": "c18.2a",
+   "label": "18.2(a)",
+   "at": "103|a).",
+   "parent": "c18.2"
+  },
+  {
+   "id": "c18.2b",
+   "label": "18.2(b)",
+   "at": "103|b). the",
+   "parent": "c18.2"
+  },
+  {
+   "id": "c18.2c",
+   "label": "18.2(c)",
+   "at": "103|c). the",
+   "parent": "c18.2"
+  },
+  {
+   "id": "c18.2d",
+   "label": "18.2(d)",
+   "at": "103|d).",
+   "parent": "c18.2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for the Home Department",
+   "kind": "public_body",
+   "role": "Authority",
+   "aliases": [
+    "Authority"
+   ],
+   "at": "6|Secretary of State for the Home Department"
+  },
+  {
+   "id": "p2",
+   "name": "Consultant",
+   "kind": "other",
+   "role": "Consultant",
+   "aliases": [
+    "Supplier",
+    "Contractor"
+   ],
+   "at": "14|Consultant",
+   "note": "Unnamed: a person, firm or company named in the Purchase Order. 'Supplier' (14.3) and 'Contractor' (7.7) are drafting slips for the Consultant."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#1|Authority",
+   "meaning": "6|Secretary of State for the Home Department",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "7|Fees",
+   "meaning": "7|price or rate for the Project given in the Purchase Order"
+  },
+  {
+   "id": "d3",
+   "term": "8|Key Personnel",
+   "meaning": "8|any person named >> the course of the Project"
+  },
+  {
+   "id": "d4",
+   "term": "9|Premises",
+   "meaning": "9|any land or building where the Project is to be carried out"
+  },
+  {
+   "id": "d5",
+   "term": "10|Project",
+   "meaning": "10|consultancy services described in the Purchase Order and any associated documentation"
+  },
+  {
+   "id": "d6",
+   "term": "11|Order Number",
+   "meaning": "11|unique number that appears on the Purchase Order"
+  },
+  {
+   "id": "d7",
+   "term": "12|Parties",
+   "meaning": "12|Authority and the Consultant"
+  },
+  {
+   "id": "d8",
+   "term": "13|Purchase Order",
+   "meaning": "13|an order for consultancy services >> to these Terms and Conditions"
+  },
+  {
+   "id": "d9",
+   "term": "14|Consultant",
+   "meaning": "14|person, firm or company whose name appears as the addressee in the Purchase Order",
+   "party": "p2"
+  },
+  {
+   "id": "d10",
+   "term": "15|Terms and Conditions",
+   "meaning": "15|these terms and conditions for the supply of consultancy services"
+  },
+  {
+   "id": "d11",
+   "term": "18|Contract",
+   "meaning": "18|These Terms and Conditions together >> between the Parties for the Project"
+  },
+  {
+   "id": "d12",
+   "term": "113|Mediator",
+   "meaning": "113|neutral advisor or mediator"
+  },
+  {
+   "id": "d13",
+   "term": "114|CEDR",
+   "meaning": "114|Centre for Dispute Resolution"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "28|without the prior written consent of the Authority"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "32|if it becomes aware of any event >> impede the Project"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "33|In the event that the Consultant fails >> contained in the Purchase Order"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "33|on the request of the Authority"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "37|If the Authority rejects all or part of the Project under Condition 5.1 above"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "39|if the Consultant fails to correct >> the Parties have agreed)"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "41|without the prior written approval of the Authority"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "42|If and when requested by the Authority"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "44|Where the Project is being carried out at Premises owned or occupied by the Authority"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "46|if the Authority gives the Consultant notice >> involvement in the Project"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "48|If the Consultant employs anyone for the purposes of providing the Project"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "53|subject to production of such receipts and documentation as the Authority reasonable requires"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "53|on request"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "59|If any sum is recoverable from or payable by the Consultant under the Contract"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "62|on request"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "66|Save where the Project uses documentation and materials supplied by the Authority"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "70|Where the project is being carried out at Premises owned or occupied by the Authority"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "74|Nothing in this clause applies to >> by reason of breach of this clause"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "78|If the Parties are unable to resolve the conflict to the reasonable satisfaction of the Authority"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "82|if an individual"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "85|At the request of the Authority"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": "87|unless the variation or amendment >> Authority and the Consultant"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "89|If any change is agreed to anything included on the Purchase Order"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "91|without the written consent of the Authority"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "93|Where the Consultant enters a sub-contract for the purpose of performing this Contract"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "102|if: >> Mental Health Act 1983"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "113|If the Parties are unable to resolve the dispute"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "114|If the Parties are unable to agree >> to mediation"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "115|failing agreement"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "116|If the Parties reach agreement on the resolution of their dispute"
+  },
+  {
+   "id": "x31",
+   "kind": "exception",
+   "at": "118|Unless the Purchase Order specifies otherwise"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2004-05-07",
+   "role": "other",
+   "at": "2|07/05/04",
+   "note": "'Last Updated'; read as UK day/month/year."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "38|5 (five) working days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "39|5 (five) working days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "54|30 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "61|two years"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "93|30 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "103|thirty days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "105|thirty days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "notice",
+   "at": "108|15 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "period",
+   "at": "110|2 working days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "4",
+   "unit": "business_day",
+   "role": "period",
+   "at": "110|4 working days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "114|7 days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": "30|by the date >> by the Authority"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "32|immediately"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "38|receipt of a notice of rejection of the Services",
+   "at": "38|Following receipt of a notice >> during which"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "at": "39|within 5 (five) working days (or such longer period as the Parties have agreed)"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "54|receipt and agreement of invoices",
+   "at": "54|within 30 days of receipt and agreement of invoices"
+  },
+  {
+   "id": "l6",
+   "relation": "until",
+   "times": [
+    "t5"
+   ],
+   "anchor": "61|Contract has been completed",
+   "at": "61|until two years after the Contract has been completed"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "anchor": "77|becoming aware of the conflict",
+   "at": "77|as soon as is reasonably practicable after becoming aware of the conflict"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "93|receipt of a valid invoice",
+   "at": "93|within 30 days of receipt of a valid invoice"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": "98|occurrence of any of the following events",
+   "at": "98|immediately upon the occurrence of any of the following events"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "103|being required by the Authority in writing to do so",
+   "at": "103|within thirty days of being required by the Authority in writing to do so"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": "105|not less than thirty days' notice"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "at": "108|15 days notice"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": "112|resorting to litigation",
+   "at": "112|Before resorting to litigation"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "114|request by one party to refer the dispute to mediation",
+   "at": "114|within 7 days of the request by one party to refer the dispute to mediation"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "price",
+   "at": "51|Fees"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "expenses",
+   "at": "53|reasonable expenses actually and reasonably incurred in connection with the Project"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "role": "expenses",
+   "at": "53|standard civil service rates"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "tax",
+   "at": "55|a sum equivalent to any Value Added Tax chargeable in respect of the Project"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "variation price",
+   "at": "88|fair and reasonable price >> similar work or services"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|carry out and complete the Project: >> skills and qualifications",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "28|shall not",
+   "action": "28|place or cause to be placed >> name of the Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|carry out the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|submit such detailed programmes >> time to time require",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|notify the Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|arrange to provide all >> cost to the Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|reject anything delivered >> in any material way",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|serve a notice on the Consultant stating the reasons for such rejection",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "38#2|shall",
+   "action": "38|correct the faults which caused the notice of rejection to be issued",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "39|shall be entitled to",
+   "action": "39|terminate this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "41#1|shall",
+   "action": "41|make Key Personnel available for the purposes of the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "41|shall not",
+   "action": "41|make any changes in the Key Personnel",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|provide the Authority with a list >> may reasonably require",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "43#1|shall",
+   "action": "43|comply with any notice >> provision of the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "43#2|shall",
+   "action": "43|bear the cost of complying with such a notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "45#1|shall",
+   "action": "45#1|comply",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Object (the security rules) is shared with the next norm."
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "45#2|shall",
+   "action": "45|ensure that its staff >> security at its premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "46#1|shall",
+   "action": "46|take all reasonable steps to comply with such notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "46#2|shall",
+   "action": "46|bear the cost of any such notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|ensure that any person >> qualifications and experience",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "48|shall not",
+   "action": "48|unlawfully discriminate >> discrimination in employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Partly restates law."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|pay the Consultant the Fees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "52#1|shall",
+   "action": "52|submit an invoice >> in the Purchase Order",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "52#2|shall",
+   "action": "52|contain the Order Number >> applicable Fees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "53|shall be entitled to",
+   "action": "53|be reimbursed its reasonable expenses >> with the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "53#3|shall",
+   "action": "53|provide",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Provides the standard civil service rates."
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|pay the Consultant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "55#1|shall",
+   "action": "55|pay the Consultant a sum equivalent >> respect of the Project",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "55#2|shall",
+   "action": "55|be shown as a separate item on the Consultant’s invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "56|shall be entirely responsible for",
+   "action": "56|payment of all and any income tax >> under this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "57#1|shall",
+   "action": "57|implement any legislative requirement >> instead of or as well as Sterling at no cost to the Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "57#2|shall",
+   "action": "57|provide all reasonable assistance to facilitate any such requirement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "59|may",
+   "action": "59|be deducted from any sum >> agreement with the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|keep and maintain",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Action continues after the deadline: records of reimbursable costs and expenditure."
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "62#2|shall",
+   "action": "62|afford the Authority >> access to those records",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "66|warrants",
+   "action": "66|that none of the documentation >> of any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "note": "Warranty of future conduct; treated as a duty because 10.3 speaks of breach of it."
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|indemnify the Authority >> breach of clause 10.2",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "69|shall",
+   "action": "69|notify the Authority >> performance of this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "70|shall",
+   "action": "70|notify the Consultant >> affect the Consultant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|draw these hazards >> affected by them",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|instruct such persons in connection with any necessary safety measures",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "73|undertakes to",
+   "action": "73#1|comply",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Object (the Official Secrets Acts) is shared with the next norm."
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "73|undertakes to",
+   "action": "73|procure that its employees comply >> 1911 to 1989",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "74|undertakes to",
+   "action": "74|keep secret and not to disclose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "note": "Object is shared with the next norm."
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "74|undertakes to",
+   "action": "74|procure that its employees >> by reason of this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|disclose to the Authority >> arising from the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": "78|shall be entitled to",
+   "action": "78|terminate the Contract with immediate effect",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "81|shall",
+   "action": "81|indemnify the Authority >> breach of this Contract by the Consultant",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "82|shall",
+   "action": "82|indemnify the Authority >> in relation to this Contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "85|shall",
+   "action": "85|produce the relevant policy >> its latest premium",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "trigger": "87|may not",
+   "action": "87|be varied or amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "trigger": "89|reserves the right to",
+   "action": "89|issue a replacement Purchase Order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": "91|shall not",
+   "action": "91|assign or sub-contract any part of the Project",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "93|shall",
+   "action": "93|ensure that the sub-contract has a term >> of a valid invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "98|shall",
+   "action": "98|notify the Authority in writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "102|shall be entitled to",
+   "action": "102|terminate this Contract by notice to the Consultant with immediate effect",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "105|shall be entitled to",
+   "action": "105|terminate this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "108#1|must",
+   "action": "108|be given in writing and must be delivered in person or sent by post",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "108#3|must",
+   "action": "108|be sent to the address for communications given in the Purchase Order",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "108|may",
+   "action": "108|be altered at any time by the altering Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "109|must",
+   "action": "109|be sent to the address >> not to the address for invoices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "112|shall",
+   "action": "112|attempt in good faith to negotiate >> in connection with this Contract",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "113|may",
+   "action": "113|refer the dispute to mediation by a neutral advisor or mediator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "114|shall",
+   "action": "114|apply to the Centre for Dispute Resolution (“CEDR”) to appoint a Mediator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "115#1|shall",
+   "action": "115|seek to agree directions for how the mediation is conducted",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "115#2|shall",
+   "action": "115|seek directions from the Mediator",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "116#1|shall",
+   "action": "116|be reduced to writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "118#2|shall",
+   "action": "118|be subject to the exclusive jurisdiction of the courts of England and Wales",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": "37|Condition 5.1"
+  },
+  {
+   "id": "r2",
+   "relation": "breach_of",
+   "targets": [
+    "c10.2"
+   ],
+   "at": "67|clause 10.2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c12.2"
+   ],
+   "at": "74#1|this clause"
+  },
+  {
+   "id": "r4",
+   "relation": "breach_of",
+   "targets": [
+    "c12.2"
+   ],
+   "at": "74#2|this clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "75|this Condition"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c18.1a",
+    "c18.1c"
+   ],
+   "at": "100|(a) or (c) of this Condition"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c18.1"
+   ],
+   "at": "103|Condition 18.1"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n6",
+   "at": "33|fails to meet a date or dates >> contained in the Purchase Order"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n7",
+   "at": "36|does not comply with the Contract in any material way"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "at": "39|fails to correct the faults >> satisfaction of the Authority"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c10.2",
+   "norm": "n37",
+   "at": "67|breach of clause 10.2"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n48",
+   "at": "81|breach of this Contract by the Consultant"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n56",
+   "at": "103#1|the Consultant has committed a material breach of this Contract"
+  }
+ ]
+}

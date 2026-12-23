@@ -1,0 +1,2049 @@
+{
+ "format": "1.0",
+ "id": "us-doj-delaware-transport",
+ "language": "en",
+ "title": "Voluntary settlement agreement with the Delaware Department of Transportation",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-delaware-transport",
+ "publisher": "US Department of Justice",
+ "page": "https://archive.ada.gov/deldot.htm",
+ "url": "https://archive.ada.gov/deldot.htm",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "d842e093e6c5ac89368bc3e95594ae7425615e883cbb52fa9a11911802c4e563",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 168,
+    "end": 439,
+    "quote": "1. The undersigned acknowledge that the following Agreement is entered into voluntarily, and sets out the terms and conditions to bring certain roads under the jurisdiction of the State of Delaware into further compliance with the Americans With Disabilities Act of 1990."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 441,
+    "end": 1716,
+    "quote": "2. In accordance with the Americans With Disabilities Act of 1990, 42 U.S.C. §§ 12101 – 12134 (“ADA”), as implemented by regulations at 28 C.F.R. Part 35, the Delaware Department of Transportation (“DelDOT”), the Community Legal Aid Society, Inc. (“CLASI”), and the United States Department of Justice, by and through the United States Attorney’s Office for the District of Delaware (“USDOJ”) voluntarily enter into this letter Agreement (“Agreement”) regarding installation of curb ramps at intersections on state-maintained roads throughout the State of Delaware. Section 504 of the Rehabilitation Act of 1973 (“Section 504\") likewise prohibits discrimination against people with disabilities by recipients of federal financial assistance in providing transportation and related services, and its implementing regulations expressly direct recipients of federal transportation assistance to comply with all aspects of the ADA. See 29 C.F.R. §§ 27.7 and 29.19. The following procedures for retrofitting curb ramps at intersections, which have not previously been accessible, take into account DelDOT’s resources, the seasonal constraints of curb ramp construction, and establish a schedule for bringing all applicable state roads into compliance with the ADA and Section 504."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1718,
+    "end": 2107,
+    "quote": "3. The parties agree that under the ADA, pavement rehabilitation projects, including suburban residential streets, must include the construction of accessible curb ramps. 28 C.F.R. § 35.151(e)(1-2); Barden v. City of Sacramento, 292 F.3d 1073 (9th Cir. 2002), cert. denied, U.S. , 123 S. Ct. 2639 (2003); Kinney v. Yerusalim, 9 F.3d 1067 (3d Cir. 1993), cert. denied, 511 U.S. 1033 (1994)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 2109,
+    "end": 2597,
+    "quote": "4. CLASI and USDOJ accept the assurances of DelDOT that DelDOT included, and continues to include, the installation of required accessible curb ramps in all new pavement resurfacing and Community Transportation Needs (CTN) (formerly known as Suburban Street Fund) projects prospectively beginning in 2001 and thereafter. The parties also agree that DelDOT retrofitted all previous projects commenced in the years 1998-2000 with curb ramps, in order to make them accessible where required."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 2599,
+    "end": 3699,
+    "quote": "5. In addition, CLASI and USDOJ accept the assurances of DelDOT that since 1992 DelDOT has installed curb ramps as required under the ADA for all Paving and Rehabilitation Projects with 3” or more of top material removed, and for all large re-paving projects funded with a combination of state and federal dollars. Except under limited circumstances, in addition to the retrofitting described in the paragraph 4 of this Agreement, however, DelDOT did not install curb ramps for resurfacing projects where less than 3” top material was removed, or on suburban residential streets projects, as called for under ADA regulation, 28 C.F.R. 35.151(e)(1-2)¹, at the locations where such curb ramps should have been so installed. The number of curb ramps in Delaware that remain to be retrofitted to comply with the ADA, based on the repaving work done between the 1992 and the 1997 construction seasons, is estimated at approximately 1500. Delaware’s approximate construction cost per ramp varies by contract issued pursuant to the state procurement laws, but has ranged from $800 to $1,500 in recent years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 3701,
+    "end": 4185,
+    "quote": "6. To bring its remaining roads into ADA-compliance with respect to curb ramps where required, DelDOT hereby agrees to undertake to identify and retrofit one hundred (100) additional curb ramps each year, over and above any curb ramps installed pursuant to its normal construction practices, until the estimated 1500 ADA non-conforming sites for the years 1992-1997 or their equivalent have been retrofitted, subject to the funding limitations noted in paragraph 10 of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 4187,
+    "end": 4640,
+    "quote": "7. The parties recognize that some of these ramp locations will be conformed to the ADA as the result of the ongoing and regular resurfacing cycles applicable to all state roads and streets. The parties expect that by completion of the retrofitting schedule described below, all intersections on State of Delaware roads will eventually conform to the ADA’s curb ramp requirements through either routine resurfacing cycles or this retrofitting agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 4642,
+    "end": 5611,
+    "quote": "8. DelDOT hereby agrees to use its best efforts to review its records concerning resurfacing projects from years 1997 to 1992, to identify, to the extent feasible and practical, those intersections in which accessible curb ramps have not yet been installed. Starting with June 2004 and in subsequent years as applicable, DelDOT will identify the additional curb ramp locations that will be retrofitted during the following year’s upcoming construction season. To the extent feasible and practical, DelDOT will set the construction priorities for such ramps based on the following scheme:\n\nOriginal Construction Season Retrofit Schedule Year\n\nCompliance Year\n\n1997 2005\n\n1996 2006\n\n1995 2007\n\n1994 2008\n\n1993 2009\n\n1992 2010\n\nIf any remaining curb ramps have not been retrofitted by the year 2010, upon completion of the above schedule, DelDOT will begin this review cycle again, starting with Compliance Year 1997, until all non-conforming sites have been retrofitted.²"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 5613,
+    "end": 6591,
+    "quote": "9. In addition, in June of each Review Year, DelDOT will post non-conforming ramp locations proposed to be retrofitted for the upcoming construction season on the DelDOT website, http://www.deldot.net, over and above the ramp locations to be retrofitted under the regular resurfacing and reconstruction programs. DelDOT will collaborate with the State Council for Persons with Disabilities and its own advisory council, EDTAC, in order to publicize this process and to facilitate public input into the prioritization of sites. In determining which sites have a higher priority, DelDOT agrees to review the public comments, and consider those comments when scheduling sites for retrofitting for that year. CLASI and USDOJ agree that DelDOT shall have the ability to adjust the above schedule to include sites they deem appropriate due to public comment in any particular year, as long as adjustments do not alter the overall pace of remedial retrofitting outlined in paragraph 8."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 6593,
+    "end": 7408,
+    "quote": "10. Under either procedure outlined in paragraphs 8 and 9 of this Agreement, $150,000 in construction costs will be dedicated each year to the construction of the accessible curb ramps to be built pursuant to this Agreement. These funds are expected to provide sufficient wherewithal for the construction of a minimum of 100 curb ramps each year under this Agreement. If bid prices permit a higher number than 100 curb ramps to be reconstructed within this $150,000 limit, DelDOT will proportionately increase the number of curb ramps to be installed in construction cycle year immediately following the nomination process. The parties also agree that DelDOT’s actual total costs under this program will exceed $150,000 per year, but that the funding limitation relates only to the bid prices for ramp construction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 7410,
+    "end": 8404,
+    "quote": "11. In return for DelDOT’s agreement to conform intersections on the schedule and under the procedure above, CLASI agrees to forebear suit on ADA and § 504 violations related specifically to the installation of curb cuts subject to this agreement, absent a specific new complaint related to installation of curb ramps in state roads that are subject to this agreement. If a specific new complaint does arise, CLASI agrees to attempt to informally resolve the matter with the State of Delaware prior to the filing of any lawsuit. CLASI does not waive or otherwise agree to forebear suit on any other potential ADA, § 504, or other claim related to any other aspect of DelDOT or state activity, including without limitation, any obligation the state may have to maintain sidewalks. It is agreed that any material violation of this Agreement may result in a lawsuit by CLASI and/or a Letter of Finding issued by the USDOJ, subject to any defenses the State of Delaware may have to such litigation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 8406,
+    "end": 9034,
+    "quote": "12. The State of Delaware agrees to waive any statute of limitations defenses as to the intersections covered under this Agreement. In addition, annually, and not later than March 1 each year, DelDOT agrees to issue a report to the Project Director of the Disabilities Law Program, of CLASI, one copy to Chairman of the State Counsel for Persons with Disabilities, in care of the Delaware Division of Administrative Services, Delaware Department of State. The report would provide the following information: (1) The number and location of curbs retrofitted for the prior year; and (2) a synopsis of the public comments received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12(1)",
+   "label": "12(1)",
+   "parent": "c12",
+   "at": {
+    "start": 8914,
+    "end": 8986,
+    "quote": "(1) The number and location of curbs retrofitted for the prior year; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12(2)",
+   "label": "12(2)",
+   "parent": "c12",
+   "at": {
+    "start": 8987,
+    "end": 9034,
+    "quote": "(2) a synopsis of the public comments received."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 9036,
+    "end": 9889,
+    "quote": "13. In entering into this Agreement, the State of Delaware does not admit that the Delaware Department of Transportation, its employees, or any entity on its behalf has violated any legal requirement of the Americans with Disabilities Act, including but not limited to any alleged violations of the curb ramp regulation, 28 C.F.R. 35.151(e)(1-2), but that this Agreement is entered into voluntarily in settlement of disputed claims. Except as provided in paragraph 12 of the Agreement, the Department of Transportation expressly reserves any and all defenses it may be entitled to assert in any subsequent litigation relating the Americans with Disabilities Act, notwithstanding the representations and commitments outlined in this Agreement, none of which may be used against the State of Delaware, its agencies and/or employees in any such proceeding."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p4",
+   "name": "State of Delaware",
+   "kind": "public_body",
+   "at": {
+    "start": 348,
+    "end": 365,
+    "quote": "State of Delaware"
+   },
+   "note": "Not listed as a party, but waives defenses in paragraph 12 and may amend the schedule under footnote 2.",
+   "mentions": [
+    {
+     "start": 348,
+     "end": 365,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 988,
+     "end": 1005,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 4483,
+     "end": 4500,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 7885,
+     "end": 7902,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 8358,
+     "end": 8375,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 8414,
+     "end": 8431,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 9077,
+     "end": 9094,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 9817,
+     "end": 9834,
+     "quote": "State of Delaware"
+    },
+    {
+     "start": 11526,
+     "end": 11543,
+     "quote": "State of Delaware"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "Delaware Department of Transportation",
+   "kind": "public_body",
+   "role": "DelDOT",
+   "aliases": [
+    "DelDOT",
+    "DELAWARE DEPARTMENT OF TRANSPORTATION",
+    "Department of Transportation"
+   ],
+   "at": {
+    "start": 600,
+    "end": 637,
+    "quote": "Delaware Department of Transportation"
+   },
+   "mentions": [
+    {
+     "start": 44,
+     "end": 81,
+     "quote": "DELAWARE DEPARTMENT OF TRANSPORTATION"
+    },
+    {
+     "start": 600,
+     "end": 637,
+     "quote": "Delaware Department of Transportation"
+    },
+    {
+     "start": 640,
+     "end": 646,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 1534,
+     "end": 1540,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2153,
+     "end": 2159,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2165,
+     "end": 2171,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2458,
+     "end": 2464,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2656,
+     "end": 2662,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2679,
+     "end": 2685,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 3039,
+     "end": 3045,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 3796,
+     "end": 3802,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 4645,
+     "end": 4651,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 4963,
+     "end": 4969,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5140,
+     "end": 5146,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5478,
+     "end": 5484,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5658,
+     "end": 5664,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5776,
+     "end": 5782,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5926,
+     "end": 5932,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 6191,
+     "end": 6197,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 6345,
+     "end": 6351,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7066,
+     "end": 7072,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7245,
+     "end": 7251,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7428,
+     "end": 7434,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 8077,
+     "end": 8083,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 8599,
+     "end": 8605,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 9119,
+     "end": 9156,
+     "quote": "Delaware Department of Transportation"
+    },
+    {
+     "start": 9526,
+     "end": 9554,
+     "quote": "Department of Transportation"
+    },
+    {
+     "start": 10336,
+     "end": 10373,
+     "quote": "Delaware Department of Transportation"
+    },
+    {
+     "start": 10504,
+     "end": 10541,
+     "quote": "Delaware Department of Transportation"
+    },
+    {
+     "start": 10547,
+     "end": 10584,
+     "quote": "Delaware Department of Transportation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Community Legal Aid Society, Inc.",
+   "kind": "company",
+   "role": "CLASI",
+   "aliases": [
+    "CLASI",
+    "COMMUNITY LEGAL AID SOCIETY, INC."
+   ],
+   "at": {
+    "start": 654,
+    "end": 687,
+    "quote": "Community Legal Aid Society, Inc."
+   },
+   "mentions": [
+    {
+     "start": 88,
+     "end": 121,
+     "quote": "COMMUNITY LEGAL AID SOCIETY, INC."
+    },
+    {
+     "start": 654,
+     "end": 687,
+     "quote": "Community Legal Aid Society, Inc."
+    },
+    {
+     "start": 690,
+     "end": 695,
+     "quote": "CLASI"
+    },
+    {
+     "start": 2112,
+     "end": 2117,
+     "quote": "CLASI"
+    },
+    {
+     "start": 2615,
+     "end": 2620,
+     "quote": "CLASI"
+    },
+    {
+     "start": 6318,
+     "end": 6323,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7519,
+     "end": 7524,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7819,
+     "end": 7824,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7939,
+     "end": 7944,
+     "quote": "CLASI"
+    },
+    {
+     "start": 8276,
+     "end": 8281,
+     "quote": "CLASI"
+    },
+    {
+     "start": 8691,
+     "end": 8696,
+     "quote": "CLASI"
+    },
+    {
+     "start": 9960,
+     "end": 9993,
+     "quote": "Community Legal Aid Society, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "role": "USDOJ",
+   "aliases": [
+    "USDOJ",
+    "UNITED STATES DEPARTMENT OF JUSTICE"
+   ],
+   "at": {
+    "start": 707,
+    "end": 742,
+    "quote": "United States Department of Justice"
+   },
+   "mentions": [
+    {
+     "start": 131,
+     "end": 166,
+     "quote": "UNITED STATES DEPARTMENT OF JUSTICE"
+    },
+    {
+     "start": 707,
+     "end": 742,
+     "quote": "United States Department of Justice"
+    },
+    {
+     "start": 826,
+     "end": 831,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 2122,
+     "end": 2127,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 2625,
+     "end": 2630,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 6328,
+     "end": 6333,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 8323,
+     "end": 8328,
+     "quote": "USDOJ"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 537,
+    "end": 540,
+    "quote": "ADA"
+   },
+   "meaning": {
+    "start": 463,
+    "end": 506,
+    "quote": "the Americans With Disabilities Act of 1990"
+   },
+   "uses": [
+    {
+     "start": 537,
+     "end": 540,
+     "quote": "ADA"
+    },
+    {
+     "start": 1364,
+     "end": 1367,
+     "quote": "ADA"
+    },
+    {
+     "start": 1696,
+     "end": 1699,
+     "quote": "ADA"
+    },
+    {
+     "start": 1754,
+     "end": 1757,
+     "quote": "ADA"
+    },
+    {
+     "start": 2733,
+     "end": 2736,
+     "quote": "ADA"
+    },
+    {
+     "start": 3208,
+     "end": 3211,
+     "quote": "ADA"
+    },
+    {
+     "start": 3407,
+     "end": 3410,
+     "quote": "ADA"
+    },
+    {
+     "start": 3738,
+     "end": 3741,
+     "quote": "ADA"
+    },
+    {
+     "start": 4018,
+     "end": 4021,
+     "quote": "ADA"
+    },
+    {
+     "start": 4271,
+     "end": 4274,
+     "quote": "ADA"
+    },
+    {
+     "start": 4538,
+     "end": 4541,
+     "quote": "ADA"
+    },
+    {
+     "start": 7552,
+     "end": 7555,
+     "quote": "ADA"
+    },
+    {
+     "start": 8019,
+     "end": 8022,
+     "quote": "ADA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 640,
+    "end": 646,
+    "quote": "DelDOT"
+   },
+   "meaning": {
+    "start": 600,
+    "end": 637,
+    "quote": "Delaware Department of Transportation"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 640,
+     "end": 646,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 1534,
+     "end": 1540,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2153,
+     "end": 2159,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2165,
+     "end": 2171,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2458,
+     "end": 2464,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2656,
+     "end": 2662,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 2679,
+     "end": 2685,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 3039,
+     "end": 3045,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 3796,
+     "end": 3802,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 4645,
+     "end": 4651,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 4963,
+     "end": 4969,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5140,
+     "end": 5146,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5478,
+     "end": 5484,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5658,
+     "end": 5664,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5776,
+     "end": 5782,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 5926,
+     "end": 5932,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 6191,
+     "end": 6197,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 6345,
+     "end": 6351,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7066,
+     "end": 7072,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7245,
+     "end": 7251,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 7428,
+     "end": 7434,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 8077,
+     "end": 8083,
+     "quote": "DelDOT"
+    },
+    {
+     "start": 8599,
+     "end": 8605,
+     "quote": "DelDOT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 690,
+    "end": 695,
+    "quote": "CLASI"
+   },
+   "meaning": {
+    "start": 654,
+    "end": 687,
+    "quote": "Community Legal Aid Society, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 690,
+     "end": 695,
+     "quote": "CLASI"
+    },
+    {
+     "start": 2112,
+     "end": 2117,
+     "quote": "CLASI"
+    },
+    {
+     "start": 2615,
+     "end": 2620,
+     "quote": "CLASI"
+    },
+    {
+     "start": 6318,
+     "end": 6323,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7519,
+     "end": 7524,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7819,
+     "end": 7824,
+     "quote": "CLASI"
+    },
+    {
+     "start": 7939,
+     "end": 7944,
+     "quote": "CLASI"
+    },
+    {
+     "start": 8276,
+     "end": 8281,
+     "quote": "CLASI"
+    },
+    {
+     "start": 8691,
+     "end": 8696,
+     "quote": "CLASI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 826,
+    "end": 831,
+    "quote": "USDOJ"
+   },
+   "meaning": {
+    "start": 707,
+    "end": 742,
+    "quote": "United States Department of Justice"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 826,
+     "end": 831,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 2122,
+     "end": 2127,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 2625,
+     "end": 2630,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 6328,
+     "end": 6333,
+     "quote": "USDOJ"
+    },
+    {
+     "start": 8323,
+     "end": 8328,
+     "quote": "USDOJ"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 881,
+    "end": 890,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 862,
+    "end": 878,
+    "quote": "letter Agreement"
+   },
+   "uses": [
+    {
+     "start": 218,
+     "end": 227,
+     "quote": "Agreement"
+    },
+    {
+     "start": 869,
+     "end": 878,
+     "quote": "Agreement"
+    },
+    {
+     "start": 881,
+     "end": 890,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3019,
+     "end": 3028,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4175,
+     "end": 4184,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6659,
+     "end": 6668,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6807,
+     "end": 6816,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6950,
+     "end": 6959,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8239,
+     "end": 8248,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8527,
+     "end": 8536,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9062,
+     "end": 9071,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9397,
+     "end": 9406,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9511,
+     "end": 9520,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9768,
+     "end": 9777,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11420,
+     "end": 11429,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1055,
+    "end": 1066,
+    "quote": "Section 504"
+   },
+   "meaning": {
+    "start": 1007,
+    "end": 1052,
+    "quote": "Section 504 of the Rehabilitation Act of 1973"
+   },
+   "uses": [
+    {
+     "start": 1007,
+     "end": 1018,
+     "quote": "Section 504"
+    },
+    {
+     "start": 1055,
+     "end": 1066,
+     "quote": "Section 504"
+    },
+    {
+     "start": 1704,
+     "end": 1715,
+     "quote": "Section 504"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2327,
+    "end": 2330,
+    "quote": "CTN"
+   },
+   "meaning": {
+    "start": 2295,
+    "end": 2325,
+    "quote": "Community Transportation Needs"
+   },
+   "uses": [
+    {
+     "start": 2327,
+     "end": 2330,
+     "quote": "CTN"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4782,
+    "end": 4818,
+    "quote": "to the extent feasible and practical"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 5102,
+    "end": 5138,
+    "quote": "To the extent feasible and practical"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5367,
+    "end": 5437,
+    "quote": "If any remaining curb ramps have not been retrofitted by the year 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6489,
+    "end": 6590,
+    "quote": "as long as adjustments do not alter the overall pace of remedial retrofitting outlined in paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6961,
+    "end": 7064,
+    "quote": "If bid prices permit a higher number than 100 curb ramps to be reconstructed within this $150,000 limit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 7658,
+    "end": 7777,
+    "quote": "absent a specific new complaint related to installation of curb ramps in state roads that are subject to this agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7779,
+    "end": 7817,
+    "quote": "If a specific new complaint does arise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 9469,
+    "end": 9520,
+    "quote": "Except as provided in paragraph 12 of the Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 11459,
+    "end": 11499,
+    "quote": "dependent upon the public comment period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11545,
+    "end": 11635,
+    "quote": "when public comments require retrofitting out of sequence for a particular intersection(s)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 11637,
+    "end": 11738,
+    "quote": "as long as adjustments do not alter the overall pace of remedial retrofitting outlined in paragraph 8"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4914,
+    "end": 4923,
+    "quote": "June 2004"
+   },
+   "note": "No day is given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 5632,
+    "end": 5636,
+    "quote": "June"
+   },
+   "note": "June of each Review Year; no day or year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 8580,
+    "end": 8587,
+    "quote": "March 1"
+   },
+   "note": "Every year, so no single value.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2004-07-16",
+   "role": "signature",
+   "at": {
+    "start": 9910,
+    "end": 9932,
+    "quote": "16th day of July, 2004"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2006-05-03",
+   "role": "other",
+   "at": {
+    "start": 11741,
+    "end": 11752,
+    "quote": "May 3, 2006"
+   },
+   "note": "Printed at the foot; not explained.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": {
+    "start": 3999,
+    "end": 4108,
+    "quote": "the estimated 1500 ADA non-conforming sites for the years 1992-1997 or their equivalent have been retrofitted"
+   },
+   "at": {
+    "start": 3993,
+    "end": 4108,
+    "quote": "until the estimated 1500 ADA non-conforming sites for the years 1992-1997 or their equivalent have been retrofitted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "times": [
+    "t1"
+   ],
+   "at": {
+    "start": 4900,
+    "end": 4961,
+    "quote": "Starting with June 2004 and in subsequent years as applicable"
+   },
+   "note": "A start date, then every year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "by",
+   "at": {
+    "start": 5421,
+    "end": 5437,
+    "quote": "by the year 2010"
+   },
+   "note": "Inside the condition. A bare year, so no time record.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 5444,
+    "end": 5476,
+    "quote": "completion of the above schedule"
+   },
+   "at": {
+    "start": 5439,
+    "end": 5476,
+    "quote": "upon completion of the above schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "anchor": {
+    "start": 5563,
+    "end": 5609,
+    "quote": "all non-conforming sites have been retrofitted"
+   },
+   "at": {
+    "start": 5557,
+    "end": 5609,
+    "quote": "until all non-conforming sites have been retrofitted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 5629,
+    "end": 5656,
+    "quote": "in June of each Review Year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": {
+    "start": 7193,
+    "end": 7215,
+    "quote": "the nomination process"
+   },
+   "at": {
+    "start": 7144,
+    "end": 7215,
+    "quote": "in construction cycle year immediately following the nomination process"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": {
+    "start": 7912,
+    "end": 7937,
+    "quote": "the filing of any lawsuit"
+   },
+   "at": {
+    "start": 7903,
+    "end": 7937,
+    "quote": "prior to the filing of any lawsuit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 8551,
+    "end": 8597,
+    "quote": "annually, and not later than March 1 each year"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "800",
+   "currency": "USD",
+   "per": "ramp",
+   "role": "construction cost",
+   "at": {
+    "start": 3668,
+    "end": 3672,
+    "quote": "$800"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "value": "1500",
+   "currency": "USD",
+   "per": "ramp",
+   "role": "construction cost",
+   "at": {
+    "start": 3676,
+    "end": 3682,
+    "quote": "$1,500"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "value": "150000",
+   "currency": "USD",
+   "per": "year",
+   "role": "funding",
+   "at": {
+    "start": 6670,
+    "end": 6678,
+    "quote": "$150,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "value": "150000",
+   "currency": "USD",
+   "role": "funding limit",
+   "at": {
+    "start": 7050,
+    "end": 7058,
+    "quote": "$150,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "value": "150000",
+   "currency": "USD",
+   "per": "year",
+   "role": "cost estimate",
+   "at": {
+    "start": 7304,
+    "end": 7321,
+    "quote": "$150,000 per year"
+   },
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3810,
+    "end": 3832,
+    "quote": "agrees to undertake to"
+   },
+   "action": {
+    "start": 3833,
+    "end": 3991,
+    "quote": "identify and retrofit one hundred (100) additional curb ramps each year, over and above any curb ramps installed pursuant to its normal construction practices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "'Subject to' paragraph 10 is written as a reference.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 4659,
+    "end": 4668,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4669,
+    "end": 4898,
+    "quote": "use its best efforts to review its records concerning resurfacing projects from years 1997 to 1992, to identify, to the extent feasible and practical, those intersections in which accessible curb ramps have not yet been installed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 4970,
+    "end": 4974,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4975,
+    "end": 5100,
+    "quote": "identify the additional curb ramp locations that will be retrofitted during the following year’s upcoming construction season"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5147,
+    "end": 5151,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5152,
+    "end": 5228,
+    "quote": "set the construction priorities for such ramps based on the following scheme"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 5485,
+    "end": 5489,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5490,
+    "end": 5555,
+    "quote": "begin this review cycle again, starting with Compliance Year 1997"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l3",
+    "l4",
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5665,
+    "end": 5669,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5670,
+    "end": 5924,
+    "quote": "post non-conforming ramp locations proposed to be retrofitted for the upcoming construction season on the DelDOT website, http://www.deldot.net, over and above the ramp locations to be retrofitted under the regular resurfacing and reconstruction programs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5933,
+    "end": 5937,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5938,
+    "end": 6138,
+    "quote": "collaborate with the State Council for Persons with Disabilities and its own advisory council, EDTAC, in order to publicize this process and to facilitate public input into the prioritization of sites"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6198,
+    "end": 6207,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6208,
+    "end": 6234,
+    "quote": "review the public comments"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6198,
+    "end": 6207,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6240,
+    "end": 6316,
+    "quote": "consider those comments when scheduling sites for retrofitting for that year"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 6352,
+    "end": 6377,
+    "quote": "shall have the ability to"
+   },
+   "action": {
+    "start": 6378,
+    "end": 6487,
+    "quote": "adjust the above schedule to include sites they deem appropriate due to public comment in any particular year"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 6701,
+    "end": 6705,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6706,
+    "end": 6816,
+    "quote": "be dedicated each year to the construction of the accessible curb ramps to be built pursuant to this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Passive; the ramps and the budget are DelDOT's.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 7073,
+    "end": 7077,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7078,
+    "end": 7143,
+    "quote": "proportionately increase the number of curb ramps to be installed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7525,
+    "end": 7543,
+    "quote": "agrees to forebear"
+   },
+   "action": {
+    "start": 7544,
+    "end": 7656,
+    "quote": "suit on ADA and § 504 violations related specifically to the installation of curb cuts subject to this agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "'Forebear' is a promise not to sue, like 'agrees to refrain from'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 7825,
+    "end": 7834,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7835,
+    "end": 7902,
+    "quote": "attempt to informally resolve the matter with the State of Delaware"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 8249,
+    "end": 8262,
+    "quote": "may result in"
+   },
+   "action": {
+    "start": 8263,
+    "end": 8281,
+    "quote": "a lawsuit by CLASI"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "note": "Worded as a result, read as a right to sue.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 8249,
+    "end": 8262,
+    "quote": "may result in"
+   },
+   "action": {
+    "start": 8289,
+    "end": 8328,
+    "quote": "a Letter of Finding issued by the USDOJ"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "note": "Worded as a result, read as a right to act.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 8432,
+    "end": 8441,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8442,
+    "end": 8536,
+    "quote": "waive any statute of limitations defenses as to the intersections covered under this Agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "'Agrees to waive' is read as a promise; it could also be a plain waiver, which is not a norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 8606,
+    "end": 8615,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8616,
+    "end": 8860,
+    "quote": "issue a report to the Project Director of the Disabilities Law Program, of CLASI, one copy to Chairman of the State Counsel for Persons with Disabilities, in care of the Delaware Division of Administrative Services, Delaware Department of State"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "A copy also goes to the State Council chairman, who is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 8873,
+    "end": 8878,
+    "quote": "would"
+   },
+   "action": {
+    "start": 8879,
+    "end": 9033,
+    "quote": "provide the following information: (1) The number and location of curbs retrofitted for the prior year; and (2) a synopsis of the public comments received"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'Would' sets what the report must hold; items (1) and (2) describe one report.",
+   "found_by": "a"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 9565,
+    "end": 9573,
+    "quote": "reserves"
+   },
+   "action": {
+    "start": 9574,
+    "end": 9697,
+    "quote": "any and all defenses it may be entitled to assert in any subsequent litigation relating the Americans with Disabilities Act"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9779,
+    "end": 9796,
+    "quote": "none of which may"
+   },
+   "action": {
+    "start": 9797,
+    "end": 9888,
+    "quote": "be used against the State of Delaware, its agencies and/or employees in any such proceeding"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "note": "Passive, and does not say who may not use them. The other two signers are read as the ones bound.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 11444,
+    "end": 11447,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11448,
+    "end": 11458,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "note": "In a footnote after the signatures.",
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 2999,
+    "end": 3010,
+    "quote": "paragraph 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 4154,
+    "end": 4166,
+    "quote": "paragraph 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 6579,
+    "end": 6590,
+    "quote": "paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c8",
+    "c9"
+   ],
+   "at": {
+    "start": 6632,
+    "end": 6650,
+    "quote": "paragraphs 8 and 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 9491,
+    "end": 9503,
+    "quote": "paragraph 12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 11727,
+    "end": 11738,
+    "quote": "paragraph 8"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n5",
+   "at": {
+    "start": 5367,
+    "end": 5437,
+    "quote": "If any remaining curb ramps have not been retrofitted by the year 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": {
+    "start": 8208,
+    "end": 8248,
+    "quote": "any material violation of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n16",
+   "at": {
+    "start": 8208,
+    "end": 8248,
+    "quote": "any material violation of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

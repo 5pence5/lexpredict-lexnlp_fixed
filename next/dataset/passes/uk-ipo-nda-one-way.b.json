@@ -1,0 +1,296 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "14|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "15|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "16#1|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "17|4."
+  },
+  {
+   "id": "c4a",
+   "label": "4(a)",
+   "at": "18|a)",
+   "parent": "c4"
+  },
+  {
+   "id": "c4b",
+   "label": "4(b)",
+   "at": "19|b)",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "20|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "21|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "22|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "23|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "24|9."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Recipient",
+   "kind": "other",
+   "at": "8|Recipient",
+   "role": "Recipient"
+  },
+  {
+   "id": "p2",
+   "name": "Discloser",
+   "kind": "other",
+   "at": "13|Discloser",
+   "role": "Discloser"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "8|Recipient",
+   "meaning": "5|[NAME OF INDIVIDUAL RECEIVING INFORMATION] >> Register of Companies]",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "13|Discloser",
+   "meaning": "10|[NAME OF INDIVIDUAL DISCLOSING INFORMATION] >> Register of Companies]",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "14|Confidential Information",
+   "meaning": "14#1|information"
+  },
+  {
+   "id": "d4",
+   "term": "14|Purpose",
+   "meaning": "14|[insert details >> joint venture]"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "17|do not apply to: >> breach of this Agreement)"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "19|any information which is already known >> by the Discloser"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "15|except the Purpose"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "15|without first obtaining the written agreement of the Discloser"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "16|except to its employees >> this clause 3"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "21|on request from the Discloser"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "3|201[ ]",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "23|[insert number] years",
+   "unit": "year",
+   "role": "term"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "15|undertakes not to",
+   "action": "15|use the Confidential Information for any purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3",
+    "x4",
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16|undertakes to",
+   "action": "16|keep the Confidential Information secure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "16|not to",
+   "action": "16|disclose it to any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "20|Nothing in this Agreement will prevent",
+   "action": "20|making any disclosure of the Confidential Information required by law or by any competent authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "21#1|will",
+   "action": "21|return all copies and records of the Confidential Information to the Discloser",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "21|will not",
+   "action": "21|retain any copies or records of the Confidential Information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "22|the right to",
+   "action": "22|copy the Confidential Information solely for the Purpose",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "16|clause 2",
+   "targets": [
+    "c2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r2",
+   "at": "16|this clause 3",
+   "targets": [
+    "c3"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r3",
+   "at": "17|clauses 2 and 3",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r4",
+   "at": "23|clauses 2 and 3",
+   "targets": [
+    "c2",
+    "c3"
+   ],
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": [],
+ "end": "25|If the Recipient is an individual",
+ "notes": "Clause 9's non-exclusive jurisdiction binds no one to act, so it is not a norm."
+}

@@ -35,6 +35,8 @@ English documentation covers:
 * :ref:`definitions <extract_en_definitions>`
 * :ref:`distances <extract_en_distances>`
 * :ref:`durations <extract_en_durations>`
+* :ref:`relative dates <extract_en_relative_dates>`
+* :ref:`times of day <extract_en_times>`
 * :ref:`geographic entities <extract_en_geoentities>`
 * :ref:`money <extract_en_money>`
 * :ref:`percentages <extract_en_percents>`

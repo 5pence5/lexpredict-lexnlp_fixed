@@ -1,0 +1,1465 @@
+{
+ "contract": "franchise_us",
+ "title": "Restaurant Franchise Agreement",
+ "date": "2026-04-06",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "GRANT AND TERM",
+   "parent": null,
+   "starts": "SECTION 1. GRANT AND TERM",
+   "ends": "three miles of the Restaurant."
+  },
+  {
+   "id": "c-1.01",
+   "label": "1.01",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.01 Franchisee",
+   "ends": "center in Tucson, Arizona."
+  },
+  {
+   "id": "c-1.02",
+   "label": "1.02",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.02 This Agreement",
+   "ends": "first serves the public."
+  },
+  {
+   "id": "c-1.03",
+   "label": "1.03",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.03 Franchisee",
+   "ends": " is not then in Default."
+  },
+  {
+   "id": "c-1.04",
+   "label": "1.04",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.04 While this",
+   "ends": "miles of the Restaurant."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "BUILDING AND OPENING",
+   "parent": null,
+   "starts": "SECTION 2. BUILDING AND OPENING",
+   "ends": "protection given by Section 1.04."
+  },
+  {
+   "id": "c-2.01",
+   "label": "2.01",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.01 Franchisee",
+   "ends": "than September 30, 2026."
+  },
+  {
+   "id": "c-2.02",
+   "label": "2.02",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.02 Franchisee",
+   "ends": "any building work begins."
+  },
+  {
+   "id": "c-2.03",
+   "label": "2.03",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.03 Franchisor",
+   "ends": "time are deemed approved."
+  },
+  {
+   "id": "c-2.04",
+   "label": "2.04",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.04 If the Restaurant",
+   "ends": "protection given by Section 1.04."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "TRAINING AND SUPPORT",
+   "parent": null,
+   "starts": "SECTION 3. TRAINING AND SUPPORT",
+   "ends": "initial training program."
+  },
+  {
+   "id": "c-3.01",
+   "label": "3.01",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.01 Franchisor",
+   "ends": "managers chosen by Franchisee."
+  },
+  {
+   "id": "c-3.02",
+   "label": "3.02",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.02 Franchisor",
+   "ends": "telephone during business hours."
+  },
+  {
+   "id": "c-3.03",
+   "label": "3.03",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.03 Franchisor",
+   "ends": " date of this Agreement."
+  },
+  {
+   "id": "c-3.04",
+   "label": "3.04",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.04 Franchisee",
+   "ends": "initial training program."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "FEES AND REPORTS",
+   "parent": null,
+   "starts": "SECTION 4. FEES AND REPORTS",
+   "ends": "less sales tax and refunds."
+  },
+  {
+   "id": "c-4.01",
+   "label": "4.01",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.01 Franchisee",
+   "ends": " date of this Agreement."
+  },
+  {
+   "id": "c-4.02",
+   "label": "4.02",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.02 Every Wednesday",
+   "ends": " on the previous Sunday."
+  },
+  {
+   "id": "c-4.03",
+   "label": "4.03",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.03 Franchisee",
+   "ends": " after the quarter ends."
+  },
+  {
+   "id": "c-4.04",
+   "label": "4.04",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.04 Franchisee",
+   "ends": " 10th day of each month."
+  },
+  {
+   "id": "c-4.05",
+   "label": "4.05",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.05 Payments ",
+   "ends": " percent (18%) per year."
+  },
+  {
+   "id": "c-4.06",
+   "label": "4.06",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.06 Franchisee",
+   "ends": " statement that is late."
+  },
+  {
+   "id": "c-4.07",
+   "label": "4.07",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.07 \"Gross Sales",
+   "ends": "less sales tax and refunds."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "RUNNING THE RESTAURANT",
+   "parent": null,
+   "starts": "SECTION 5. RUNNING THE RESTAURANT",
+   "ends": "and supervising its staff."
+  },
+  {
+   "id": "c-5.01",
+   "label": "5.01",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.01 At all times",
+   "ends": "days in each calendar year."
+  },
+  {
+   "id": "c-5.01(a)",
+   "label": "5.01(a)",
+   "heading": "",
+   "parent": "c-5.01",
+   "starts": "(a) operate the",
+   "ends": "in line with the Manual;"
+  },
+  {
+   "id": "c-5.01(b)",
+   "label": "5.01(b)",
+   "heading": "",
+   "parent": "c-5.01",
+   "starts": "(b) buy coffee",
+   "ends": "Franchisor has approved; and"
+  },
+  {
+   "id": "c-5.01(c)",
+   "label": "5.01(c)",
+   "heading": "",
+   "parent": "c-5.01",
+   "starts": "(c) keep the Restaurant",
+   "ends": "days in each calendar year."
+  },
+  {
+   "id": "c-5.02",
+   "label": "5.02",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.02 Franchisor",
+   "ends": "plus fifteen percent (15%)."
+  },
+  {
+   "id": "c-5.03",
+   "label": "5.03",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.03 Franchisee",
+   "ends": ",000,000 per occurrence."
+  },
+  {
+   "id": "c-5.04",
+   "label": "5.04",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.04 Franchisee",
+   "ends": "and supervising its staff."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "BRAND PROTECTION",
+   "parent": null,
+   "starts": "SECTION 6. BRAND PROTECTION",
+   "ends": "violation of this Section 6."
+  },
+  {
+   "id": "c-6.01",
+   "label": "6.01",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.01 Franchisee",
+   "ends": "Restaurant and on its website."
+  },
+  {
+   "id": "c-6.02",
+   "label": "6.02",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.02 Franchisee",
+   "ends": "employees who need them."
+  },
+  {
+   "id": "c-6.03",
+   "label": "6.03",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.03 For two (",
+   "ends": "miles of the Restaurant."
+  },
+  {
+   "id": "c-6.04",
+   "label": "6.04",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.04 Franchisor",
+   "ends": "violation of this Section 6."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "INDEMNITY AND LIMITS",
+   "parent": null,
+   "starts": "SECTION 7. INDEMNITY AND LIMITS",
+   "ends": "another for punitive damages."
+  },
+  {
+   "id": "c-7.01",
+   "label": "7.01",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.01 Franchisee",
+   "ends": "operation of the Restaurant."
+  },
+  {
+   "id": "c-7.02",
+   "label": "7.02",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.02 Except for",
+   "ends": " than $500,000 in total."
+  },
+  {
+   "id": "c-7.03",
+   "label": "7.03",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.03 No party ",
+   "ends": "another for punitive damages."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "DEFAULT",
+   "parent": null,
+   "starts": "SECTION 8. DEFAULT",
+   "ends": "the cost from Franchisee."
+  },
+  {
+   "id": "c-8.01",
+   "label": "8.01",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.01 Each of the",
+   "ends": "days after written notice."
+  },
+  {
+   "id": "c-8.01(a)",
+   "label": "8.01(a)",
+   "heading": "",
+   "parent": "c-8.01",
+   "starts": "(a) Franchisee",
+   "ends": "notice that it is overdue;"
+  },
+  {
+   "id": "c-8.01(b)",
+   "label": "8.01(b)",
+   "heading": "",
+   "parent": "c-8.01",
+   "starts": "(b) Franchisee",
+   "ends": "Principal violates Section 6;"
+  },
+  {
+   "id": "c-8.01(c)",
+   "label": "8.01(c)",
+   "heading": "",
+   "parent": "c-8.01",
+   "starts": "(c) Franchisee",
+   "ends": "required by Section 5.03;"
+  },
+  {
+   "id": "c-8.01(d)",
+   "label": "8.01(d)",
+   "heading": "",
+   "parent": "c-8.01",
+   "starts": "(d) Franchisee",
+   "ends": "premises of the Restaurant; or"
+  },
+  {
+   "id": "c-8.01(e)",
+   "label": "8.01(e)",
+   "heading": "",
+   "parent": "c-8.01",
+   "starts": "(e) Franchisee",
+   "ends": "days after written notice."
+  },
+  {
+   "id": "c-8.02",
+   "label": "8.02",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.02 Upon a Default",
+   "ends": "until the Default is cured."
+  },
+  {
+   "id": "c-8.02(a)",
+   "label": "8.02(a)",
+   "heading": "",
+   "parent": "c-8.02",
+   "starts": "(a) terminate ",
+   "ends": "Agreement by written notice; or"
+  },
+  {
+   "id": "c-8.02(b)",
+   "label": "8.02(b)",
+   "heading": "",
+   "parent": "c-8.02",
+   "starts": "(b) suspend the",
+   "ends": "until the Default is cured."
+  },
+  {
+   "id": "c-8.03",
+   "label": "8.03",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.03 If Franchisor",
+   "ends": "terminate this Agreement."
+  },
+  {
+   "id": "c-8.04",
+   "label": "8.04",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.04 When this",
+   "ends": "premises within ten (10) days."
+  },
+  {
+   "id": "c-8.04(a)",
+   "label": "8.04(a)",
+   "heading": "",
+   "parent": "c-8.04",
+   "starts": "(a) return the",
+   "ends": "within five (5) days; and"
+  },
+  {
+   "id": "c-8.04(b)",
+   "label": "8.04(b)",
+   "heading": "",
+   "parent": "c-8.04",
+   "starts": "(b) remove every",
+   "ends": "premises within ten (10) days."
+  },
+  {
+   "id": "c-8.05",
+   "label": "8.05",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.05 If any sign",
+   "ends": "the cost from Franchisee."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "PRINCIPAL'S GUARANTY",
+   "parent": null,
+   "starts": "SECTION 9. PRINCIPAL'S GUARANTY",
+   "ends": "Franchisor's written demand."
+  },
+  {
+   "id": "c-9.01",
+   "label": "9.01",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.01 If Franchisee",
+   "ends": "Franchisor's written demand."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "SECTION 10. GENERAL",
+   "ends": "disclosure about the Restaurant."
+  },
+  {
+   "id": "c-10.01",
+   "label": "10.01",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.01 Franchisee",
+   "ends": "the transfer takes place."
+  },
+  {
+   "id": "c-10.02",
+   "label": "10.02",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.02 Notices ",
+   "ends": "sent by overnight courier."
+  },
+  {
+   "id": "c-10.03",
+   "label": "10.03",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.03 The laws",
+   "ends": "disclosure about the Restaurant."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Juniper Griddle Franchising LLC",
+   "aliases": ["Franchisor"],
+   "forms": ["Juniper Griddle Franchising LLC", "Franchisor"],
+   "count": 25,
+   "at": {
+    "clause": null,
+    "quote": "Juniper Griddle Franchising LLC, a Colorado limited liability company (\"Franchisor\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Redmesa Breakfast Partners, Inc.",
+   "aliases": ["Franchisee"],
+   "forms": ["Redmesa Breakfast Partners, Inc.", "Franchisee"],
+   "count": 36,
+   "at": {
+    "clause": null,
+    "quote": "Redmesa Breakfast Partners, Inc., an Arizona corporation (\"Franchisee\")"
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Dolores Whitcombe-Achebe",
+   "aliases": ["Principal"],
+   "forms": ["Dolores Whitcombe-Achebe", "Principal"],
+   "count": 5,
+   "at": {
+    "clause": null,
+    "quote": "Dolores Whitcombe-Achebe, an individual who owns all of Franchisee's shares (\"Principal\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Agreement",
+   "forms": ["Agreement"],
+   "count": 17,
+   "at": {
+    "clause": null,
+    "quote": "This Franchise Agreement (this \"Agreement\") is entered into as of April 6, 2026"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Franchisor",
+   "forms": ["Franchisor"],
+   "count": 23,
+   "at": {
+    "clause": null,
+    "quote": "Juniper Griddle Franchising LLC, a Colorado limited liability company (\"Franchisor\")"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Franchisee",
+   "forms": ["Franchisee"],
+   "count": 34,
+   "at": {
+    "clause": null,
+    "quote": "Redmesa Breakfast Partners, Inc., an Arizona corporation (\"Franchisee\")"
+   }
+  },
+  {
+   "id": "t4",
+   "term": "Principal",
+   "forms": ["Principal"],
+   "count": 3,
+   "at": {
+    "clause": null,
+    "quote": "Dolores Whitcombe-Achebe, an individual who owns all of Franchisee's shares (\"Principal\")"
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Restaurant",
+   "forms": ["Restaurant"],
+   "count": 16,
+   "at": {"clause": "1.01", "quote": "one Juniper Griddle restaurant (the \"Restaurant\")"}
+  },
+  {
+   "id": "t6",
+   "term": "Opening Date",
+   "forms": ["Opening Date"],
+   "count": 1,
+   "at": {
+    "clause": "1.02",
+    "quote": "\"Opening Date\" means the day on which the Restaurant first serves the public."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Manual",
+   "forms": ["Manual"],
+   "count": 3,
+   "at": {"clause": "3.03", "quote": "its operating manual (the \"Manual\")"}
+  },
+  {
+   "id": "t8",
+   "term": "Gross Sales",
+   "forms": ["Gross Sales"],
+   "count": 2,
+   "at": {
+    "clause": "4.07",
+    "quote": "\"Gross Sales\" means all revenue of the Restaurant, less sales tax and refunds."
+   }
+  },
+  {
+   "id": "t9",
+   "term": "Default",
+   "forms": ["Default"],
+   "count": 3,
+   "at": {
+    "clause": "8.01",
+    "quote": "Each of the following is a \"Default\":\n(a) Franchisee fails to make any payment due under this Agreement within ten (10) days after written notice that it is overdue;\n(b) Franchisee or Principal violates Section 6;\n(c) Franchisee fails to carry the insurance required by Section 5.03;\n(d) Franchisee becomes insolvent or loses the right to occupy the premises of the Restaurant; or\n(e) Franchisee fails to comply with any other provision of this Agreement and does not cure the failure within thirty (30) days after written notice."
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["2.01"],
+   "relation": "breach_of",
+   "at": {"clause": "2.04", "quote": "Section 2.01"}
+  },
+  {
+   "id": "r2",
+   "targets": ["1.04"],
+   "relation": "refers_to",
+   "at": {"clause": "2.04", "quote": "Section 1.04"}
+  },
+  {
+   "id": "r3",
+   "targets": ["4"],
+   "relation": "refers_to",
+   "at": {"clause": "4.05", "quote": "this Section 4"}
+  },
+  {
+   "id": "r4",
+   "targets": ["5.01(a)"],
+   "relation": "breach_of",
+   "at": {"clause": "5.02", "quote": "Section 5.01(a)"}
+  },
+  {
+   "id": "r5",
+   "targets": ["6"],
+   "relation": "breach_of",
+   "at": {"clause": "6.04", "quote": "this Section 6"}
+  },
+  {
+   "id": "r6",
+   "targets": ["4"],
+   "relation": "refers_to",
+   "at": {"clause": "7.02", "quote": "Section 4"}
+  },
+  {
+   "id": "r7",
+   "targets": ["7.01"],
+   "relation": "refers_to",
+   "at": {"clause": "7.02", "quote": "Section 7.01"}
+  },
+  {
+   "id": "r8",
+   "targets": ["6"],
+   "relation": "breach_of",
+   "at": {"clause": "8.01(b)", "quote": "Section 6"}
+  },
+  {
+   "id": "r9",
+   "targets": ["5.03"],
+   "relation": "breach_of",
+   "at": {"clause": "8.01(c)", "quote": "Section 5.03"}
+  },
+  {
+   "id": "r10",
+   "targets": ["3"],
+   "relation": "refers_to",
+   "at": {"clause": "8.02(b)", "quote": "Section 3"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-1.01-1",
+   "kind": "right",
+   "at": {
+    "clause": "1.01",
+    "quote": "Franchisee has the right to operate one Juniper Griddle restaurant (the \"Restaurant\") at the Cholla Plaza shopping center in Tucson, Arizona."
+   },
+   "bearer": {"clause": "1.01", "quote": "Franchisee"},
+   "action": {
+    "clause": "1.01",
+    "quote": "operate one Juniper Griddle restaurant (the \"Restaurant\") at the Cholla Plaza shopping center in Tucson, Arizona"
+   }
+  },
+  {
+   "id": "n-1.03-1",
+   "kind": "permission",
+   "at": {
+    "clause": "1.03",
+    "quote": "Franchisee may renew this Agreement for one further period of five (5) years, provided that it gives Franchisor written notice at least one hundred eighty (180) days before the first period expires and is not then in Default."
+   },
+   "bearer": {"clause": "1.03", "quote": "Franchisee"},
+   "action": {"clause": "1.03", "quote": "renew this Agreement for one further period of five (5) years"},
+   "conditions": [
+    {
+     "clause": "1.03",
+     "quote": "provided that it gives Franchisor written notice at least one hundred eighty (180) days before the first period expires and is not then in Default"
+    }
+   ],
+   "timing": [
+    {
+     "clause": "1.03",
+     "quote": "at least one hundred eighty (180) days before the first period expires"
+    }
+   ]
+  },
+  {
+   "id": "n-1.04-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "1.04",
+    "quote": "While this Agreement is in effect, Franchisor will not open or license another Juniper Griddle restaurant within three miles of the Restaurant."
+   },
+   "bearer": {"clause": "1.04", "quote": "Franchisor"},
+   "action": {
+    "clause": "1.04",
+    "quote": "open or license another Juniper Griddle restaurant within three miles of the Restaurant"
+   },
+   "timing": [{"clause": "1.04", "quote": "While this Agreement is in effect"}]
+  },
+  {
+   "id": "n-2.01-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.01",
+    "quote": "Franchisee agrees to open the Restaurant no later than September 30, 2026."
+   },
+   "bearer": {"clause": "2.01", "quote": "Franchisee"},
+   "action": {"clause": "2.01", "quote": "open the Restaurant"},
+   "timing": [{"clause": "2.01", "quote": "no later than September 30, 2026"}]
+  },
+  {
+   "id": "n-2.02-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.02",
+    "quote": "Franchisee agrees to submit its construction drawings to Franchisor before any building work begins."
+   },
+   "bearer": {"clause": "2.02", "quote": "Franchisee"},
+   "action": {"clause": "2.02", "quote": "submit its construction drawings to Franchisor"},
+   "counterparties": [{"clause": "2.02", "quote": "Franchisor"}],
+   "timing": [{"clause": "2.02", "quote": "before any building work begins"}]
+  },
+  {
+   "id": "n-2.03-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.03",
+    "quote": "Franchisor will approve or reject the drawings within fifteen (15) business days after receiving them."
+   },
+   "bearer": {"clause": "2.03", "quote": "Franchisor"},
+   "action": {"clause": "2.03", "quote": "approve or reject the drawings"},
+   "timing": [{"clause": "2.03", "quote": "within fifteen (15) business days after receiving them"}]
+  },
+  {
+   "id": "n-2.03-2",
+   "kind": "obligation",
+   "at": {"clause": "2.03", "quote": "Drawings that are not rejected in that time are deemed approved."},
+   "action": {"clause": "2.03", "quote": "are deemed approved"},
+   "conditions": [{"clause": "2.03", "quote": "Drawings that are not rejected in that time"}]
+  },
+  {
+   "id": "n-2.04-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2.04",
+    "quote": "If the Restaurant has not opened by the date stated in Section 2.01, Franchisee will pay Franchisor $1,000 for each week of delay."
+   },
+   "bearer": {"clause": "2.04", "quote": "Franchisee"},
+   "action": {"clause": "2.04", "quote": "pay Franchisor $1,000 for each week of delay"},
+   "counterparties": [{"clause": "2.04", "quote": "Franchisor", "in": "Franchisor $"}],
+   "conditions": [
+    {
+     "clause": "2.04",
+     "quote": "If the Restaurant has not opened by the date stated in Section 2.01"
+    }
+   ]
+  },
+  {
+   "id": "n-2.04-2",
+   "kind": "permission",
+   "at": {
+    "clause": "2.04",
+    "quote": "If it is still not open ninety (90) days after that date, Franchisor may withdraw the protection given by Section 1.04."
+   },
+   "bearer": {"clause": "2.04", "quote": "Franchisor", "in": "Franchisor may"},
+   "action": {"clause": "2.04", "quote": "withdraw the protection given by Section 1.04"},
+   "conditions": [{"clause": "2.04", "quote": "If it is still not open ninety (90) days after that date"}]
+  },
+  {
+   "id": "n-3.01-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.01",
+    "quote": "Franchisor will provide its initial training program, free of charge, to two managers chosen by Franchisee."
+   },
+   "bearer": {"clause": "3.01", "quote": "Franchisor"},
+   "action": {
+    "clause": "3.01",
+    "quote": "provide its initial training program, free of charge, to two managers chosen by Franchisee"
+   }
+  },
+  {
+   "id": "n-3.02-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.02",
+    "quote": "Franchisor will make a field consultant available by telephone during business hours."
+   },
+   "bearer": {"clause": "3.02", "quote": "Franchisor"},
+   "action": {"clause": "3.02", "quote": "make a field consultant available by telephone"},
+   "timing": [{"clause": "3.02", "quote": "during business hours"}]
+  },
+  {
+   "id": "n-3.03-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.03",
+    "quote": "Franchisor will deliver one copy of its operating manual (the \"Manual\") within ten (10) days after the date of this Agreement."
+   },
+   "bearer": {"clause": "3.03", "quote": "Franchisor"},
+   "action": {"clause": "3.03", "quote": "deliver one copy of its operating manual"},
+   "timing": [{"clause": "3.03", "quote": "within ten (10) days after the date of this Agreement"}]
+  },
+  {
+   "id": "n-3.04-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "3.04",
+    "quote": "Franchisee agrees not to let anyone manage the Restaurant who has not completed the initial training program."
+   },
+   "bearer": {"clause": "3.04", "quote": "Franchisee"},
+   "action": {
+    "clause": "3.04",
+    "quote": "let anyone manage the Restaurant who has not completed the initial training program"
+   }
+  },
+  {
+   "id": "n-4.01-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.01",
+    "quote": "Franchisee agrees to pay an initial franchise fee of $35,000 within five (5) days after the date of this Agreement."
+   },
+   "bearer": {"clause": "4.01", "quote": "Franchisee"},
+   "action": {"clause": "4.01", "quote": "pay an initial franchise fee of $35,000"},
+   "timing": [{"clause": "4.01", "quote": "within five (5) days after the date of this Agreement"}]
+  },
+  {
+   "id": "n-4.02-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.02",
+    "quote": "Every Wednesday, Franchisee agrees to pay Franchisor a royalty of six percent (6%) of Gross Sales for the week that ended on the previous Sunday."
+   },
+   "bearer": {"clause": "4.02", "quote": "Franchisee"},
+   "action": {
+    "clause": "4.02",
+    "quote": "pay Franchisor a royalty of six percent (6%) of Gross Sales for the week that ended on the previous Sunday"
+   },
+   "counterparties": [{"clause": "4.02", "quote": "Franchisor"}],
+   "timing": [{"clause": "4.02", "quote": "Every Wednesday"}]
+  },
+  {
+   "id": "n-4.03-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.03",
+    "quote": "Franchisee agrees to spend at least two percent (2%) of Gross Sales on local advertising in each calendar quarter."
+   },
+   "bearer": {"clause": "4.03", "quote": "Franchisee"},
+   "action": {
+    "clause": "4.03",
+    "quote": "spend at least two percent (2%) of Gross Sales on local advertising"
+   },
+   "timing": [{"clause": "4.03", "quote": "in each calendar quarter"}]
+  },
+  {
+   "id": "n-4.03-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.03",
+    "quote": "If it spends less, it will pay the shortfall to Franchisor within thirty (30) days after the quarter ends."
+   },
+   "bearer": {"clause": "4.03", "quote": "it", "in": "it will"},
+   "action": {"clause": "4.03", "quote": "pay the shortfall to Franchisor"},
+   "counterparties": [{"clause": "4.03", "quote": "Franchisor"}],
+   "conditions": [{"clause": "4.03", "quote": "If it spends less"}],
+   "timing": [{"clause": "4.03", "quote": "within thirty (30) days after the quarter ends"}]
+  },
+  {
+   "id": "n-4.04-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.04",
+    "quote": "Franchisee agrees to submit an income statement for the Restaurant by the 10th day of each month."
+   },
+   "bearer": {"clause": "4.04", "quote": "Franchisee"},
+   "action": {"clause": "4.04", "quote": "submit an income statement for the Restaurant"},
+   "timing": [{"clause": "4.04", "quote": "by the 10th day of each month"}]
+  },
+  {
+   "id": "n-4.05-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.05",
+    "quote": "Payments under this Section 4 that arrive after their due date bear interest at eighteen percent (18%) per year."
+   },
+   "action": {"clause": "4.05", "quote": "bear interest at eighteen percent (18%) per year"},
+   "conditions": [{"clause": "4.05", "quote": "Payments under this Section 4 that arrive after their due date"}]
+  },
+  {
+   "id": "n-4.06-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.06",
+    "quote": "Franchisee will pay a processing charge of $50 for each income statement that is late."
+   },
+   "bearer": {"clause": "4.06", "quote": "Franchisee"},
+   "action": {
+    "clause": "4.06",
+    "quote": "pay a processing charge of $50 for each income statement that is late"
+   },
+   "conditions": [{"clause": "4.06", "quote": "for each income statement that is late"}]
+  },
+  {
+   "id": "n-5.01(a)-1",
+   "kind": "obligation",
+   "at": {"clause": "5.01(a)", "quote": "operate the Restaurant in line with the Manual"},
+   "bearer": {"clause": "5.01", "quote": "Franchisee"},
+   "action": {"clause": "5.01(a)", "quote": "operate the Restaurant in line with the Manual"},
+   "timing": [{"clause": "5.01", "quote": "At all times"}]
+  },
+  {
+   "id": "n-5.01(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.01(b)",
+    "quote": "buy coffee and batter mixes only from suppliers that Franchisor has approved"
+   },
+   "bearer": {"clause": "5.01", "quote": "Franchisee"},
+   "action": {
+    "clause": "5.01(b)",
+    "quote": "buy coffee and batter mixes only from suppliers that Franchisor has approved"
+   },
+   "timing": [{"clause": "5.01", "quote": "At all times"}]
+  },
+  {
+   "id": "n-5.01(c)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.01(c)",
+    "quote": "keep the Restaurant open for at least 340 days in each calendar year"
+   },
+   "bearer": {"clause": "5.01", "quote": "Franchisee"},
+   "action": {
+    "clause": "5.01(c)",
+    "quote": "keep the Restaurant open for at least 340 days in each calendar year"
+   }
+  },
+  {
+   "id": "n-5.02-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.02",
+    "quote": "Franchisor may inspect the Restaurant during opening hours without notice."
+   },
+   "bearer": {"clause": "5.02", "quote": "Franchisor", "in": "Franchisor may inspect"},
+   "action": {"clause": "5.02", "quote": "inspect the Restaurant during opening hours without notice"}
+  },
+  {
+   "id": "n-5.02-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.02",
+    "quote": "If an inspection reveals a violation of Section 5.01(a), Franchisee will correct it within seventy-two (72) hours after written notice"
+   },
+   "bearer": {"clause": "5.02", "quote": "Franchisee", "in": "Franchisee will"},
+   "action": {"clause": "5.02", "quote": "correct it", "in": "correct it within"},
+   "conditions": [{"clause": "5.02", "quote": "If an inspection reveals a violation of Section 5.01(a)"}],
+   "timing": [{"clause": "5.02", "quote": "within seventy-two (72) hours after written notice"}]
+  },
+  {
+   "id": "n-5.02-3",
+   "kind": "permission",
+   "at": {
+    "clause": "5.02",
+    "quote": "failing which Franchisor may correct it and bill Franchisee for the cost plus fifteen percent (15%)"
+   },
+   "bearer": {"clause": "5.02", "quote": "Franchisor", "in": "Franchisor may correct"},
+   "action": {
+    "clause": "5.02",
+    "quote": "correct it and bill Franchisee for the cost plus fifteen percent (15%)"
+   },
+   "conditions": [{"clause": "5.02", "quote": "failing which"}]
+  },
+  {
+   "id": "n-5.03-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.03",
+    "quote": "Franchisee agrees to carry commercial general liability insurance of at least $2,000,000 per occurrence."
+   },
+   "bearer": {"clause": "5.03", "quote": "Franchisee"},
+   "action": {
+    "clause": "5.03",
+    "quote": "carry commercial general liability insurance of at least $2,000,000 per occurrence"
+   }
+  },
+  {
+   "id": "n-5.04-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.04",
+    "quote": "Franchisee is solely responsible for setting its own menu prices and for hiring, paying and supervising its staff."
+   },
+   "bearer": {"clause": "5.04", "quote": "Franchisee"},
+   "action": {
+    "clause": "5.04",
+    "quote": "solely responsible for setting its own menu prices and for hiring, paying and supervising its staff"
+   }
+  },
+  {
+   "id": "n-6.01-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.01",
+    "quote": "Franchisee may display the Juniper Griddle name and logo at the Restaurant and on its website."
+   },
+   "bearer": {"clause": "6.01", "quote": "Franchisee"},
+   "action": {
+    "clause": "6.01",
+    "quote": "display the Juniper Griddle name and logo at the Restaurant and on its website"
+   }
+  },
+  {
+   "id": "n-6.02-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "6.02",
+    "quote": "Franchisee agrees not to disclose the contents of the Manual to anyone other than employees who need them."
+   },
+   "bearer": {"clause": "6.02", "quote": "Franchisee"},
+   "action": {
+    "clause": "6.02",
+    "quote": "disclose the contents of the Manual to anyone other than employees who need them"
+   }
+  },
+  {
+   "id": "n-6.03-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "6.03",
+    "quote": "For two (2) years after this Agreement ends, neither Franchisee nor Principal will own or work in a breakfast restaurant within ten miles of the Restaurant."
+   },
+   "bearer": {"clause": "6.03", "quote": "Franchisee nor Principal"},
+   "action": {
+    "clause": "6.03",
+    "quote": "own or work in a breakfast restaurant within ten miles of the Restaurant"
+   },
+   "timing": [{"clause": "6.03", "quote": "For two (2) years after this Agreement ends"}]
+  },
+  {
+   "id": "n-6.04-1",
+   "kind": "right",
+   "at": {
+    "clause": "6.04",
+    "quote": "Franchisor is entitled to an injunction, without posting a bond, against any violation of this Section 6."
+   },
+   "bearer": {"clause": "6.04", "quote": "Franchisor"},
+   "action": {"clause": "6.04", "quote": "an injunction, without posting a bond"},
+   "conditions": [{"clause": "6.04", "quote": "against any violation of this Section 6"}]
+  },
+  {
+   "id": "n-7.01-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "7.01",
+    "quote": "Franchisee agrees to indemnify Franchisor against all third-party claims arising from the operation of the Restaurant."
+   },
+   "bearer": {"clause": "7.01", "quote": "Franchisee"},
+   "action": {"clause": "7.01", "quote": "indemnify Franchisor against all third-party claims"},
+   "counterparties": [{"clause": "7.01", "quote": "Franchisor"}],
+   "conditions": [{"clause": "7.01", "quote": "arising from the operation of the Restaurant"}]
+  },
+  {
+   "id": "n-7.02-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "7.02",
+    "quote": "Except for sums due under Section 4 and claims covered by Section 7.01, neither Franchisor nor Franchisee will be liable to the other for more than $500,000 in total."
+   },
+   "bearer": {"clause": "7.02", "quote": "Franchisor nor Franchisee"},
+   "action": {"clause": "7.02", "quote": "liable to the other for more than $500,000 in total"},
+   "exceptions": [
+    {
+     "clause": "7.02",
+     "quote": "Except for sums due under Section 4 and claims covered by Section 7.01"
+    }
+   ]
+  },
+  {
+   "id": "n-7.03-1",
+   "kind": "exemption",
+   "at": {"clause": "7.03", "quote": "No party will be liable to another for punitive damages."},
+   "bearer": {"clause": "7.03", "quote": "No party"},
+   "action": {"clause": "7.03", "quote": "liable to another for punitive damages"}
+  },
+  {
+   "id": "n-8.02(a)-1",
+   "kind": "permission",
+   "at": {"clause": "8.02(a)", "quote": "terminate this Agreement by written notice"},
+   "bearer": {"clause": "8.02", "quote": "Franchisor"},
+   "action": {"clause": "8.02(a)", "quote": "terminate this Agreement by written notice"},
+   "conditions": [{"clause": "8.02", "quote": "Upon a Default"}]
+  },
+  {
+   "id": "n-8.02(b)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.02(b)",
+    "quote": "suspend the support described in Section 3 until the Default is cured"
+   },
+   "bearer": {"clause": "8.02", "quote": "Franchisor"},
+   "action": {"clause": "8.02(b)", "quote": "suspend the support described in Section 3"},
+   "conditions": [{"clause": "8.02", "quote": "Upon a Default"}],
+   "timing": [{"clause": "8.02(b)", "quote": "until the Default is cured"}]
+  },
+  {
+   "id": "n-8.03-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.03",
+    "quote": "If Franchisor materially breaches this Agreement and does not cure the breach within sixty (60) days after written notice, Franchisee may terminate this Agreement."
+   },
+   "bearer": {"clause": "8.03", "quote": "Franchisee"},
+   "action": {"clause": "8.03", "quote": "terminate this Agreement"},
+   "conditions": [
+    {
+     "clause": "8.03",
+     "quote": "If Franchisor materially breaches this Agreement and does not cure the breach within sixty (60) days after written notice"
+    }
+   ]
+  },
+  {
+   "id": "n-8.04(a)-1",
+   "kind": "obligation",
+   "at": {"clause": "8.04(a)", "quote": "return the Manual within five (5) days"},
+   "bearer": {"clause": "8.04", "quote": "Franchisee"},
+   "action": {"clause": "8.04(a)", "quote": "return the Manual"},
+   "conditions": [{"clause": "8.04", "quote": "When this Agreement ends"}],
+   "timing": [{"clause": "8.04(a)", "quote": "within five (5) days"}]
+  },
+  {
+   "id": "n-8.04(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.04(b)",
+    "quote": "remove every Juniper Griddle sign from the premises within ten (10) days"
+   },
+   "bearer": {"clause": "8.04", "quote": "Franchisee"},
+   "action": {"clause": "8.04(b)", "quote": "remove every Juniper Griddle sign from the premises"},
+   "conditions": [{"clause": "8.04", "quote": "When this Agreement ends"}],
+   "timing": [{"clause": "8.04(b)", "quote": "within ten (10) days"}]
+  },
+  {
+   "id": "n-8.05-1",
+   "kind": "permission",
+   "at": {
+    "clause": "8.05",
+    "quote": "If any sign is still in place after that time, Franchisor may enter the premises to remove it and recover the cost from Franchisee."
+   },
+   "bearer": {"clause": "8.05", "quote": "Franchisor"},
+   "action": {
+    "clause": "8.05",
+    "quote": "enter the premises to remove it and recover the cost from Franchisee"
+   },
+   "conditions": [{"clause": "8.05", "quote": "If any sign is still in place after that time"}]
+  },
+  {
+   "id": "n-9.01-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "9.01",
+    "quote": "If Franchisee does not make a payment under this Agreement when it is due, Principal will make that payment within fifteen (15) days after Franchisor's written demand."
+   },
+   "bearer": {"clause": "9.01", "quote": "Principal"},
+   "action": {"clause": "9.01", "quote": "make that payment"},
+   "conditions": [
+    {
+     "clause": "9.01",
+     "quote": "If Franchisee does not make a payment under this Agreement when it is due"
+    }
+   ],
+   "timing": [{"clause": "9.01", "quote": "within fifteen (15) days after Franchisor's written demand"}]
+  },
+  {
+   "id": "n-10.01-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "10.01",
+    "quote": "Franchisee may not transfer this Agreement or the Restaurant without Franchisor's written consent."
+   },
+   "bearer": {"clause": "10.01", "quote": "Franchisee", "in": "Franchisee may"},
+   "action": {"clause": "10.01", "quote": "transfer this Agreement or the Restaurant"},
+   "exceptions": [{"clause": "10.01", "quote": "without Franchisor's written consent"}]
+  },
+  {
+   "id": "n-10.01-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.01",
+    "quote": "If Franchisor consents, Franchisee will pay a transfer fee of $7,500 before the transfer takes place."
+   },
+   "bearer": {"clause": "10.01", "quote": "Franchisee", "in": "Franchisee will"},
+   "action": {"clause": "10.01", "quote": "pay a transfer fee of $7,500"},
+   "conditions": [{"clause": "10.01", "quote": "If Franchisor consents"}],
+   "timing": [{"clause": "10.01", "quote": "before the transfer takes place"}]
+  },
+  {
+   "id": "n-10.02-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.02",
+    "quote": "Notices under this Agreement must be in writing and sent by overnight courier."
+   },
+   "action": {"clause": "10.02", "quote": "in writing and sent by overnight courier"}
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1.02-1",
+   "relation": "during",
+   "value": 10.0,
+   "unit": "year",
+   "at": {"clause": "1.02", "quote": "for ten (10) years after the Opening Date"},
+   "trigger": {"clause": "1.02", "quote": "the Opening Date"}
+  },
+  {
+   "id": "d-1.03-1",
+   "relation": "during",
+   "value": 5.0,
+   "unit": "year",
+   "at": {"clause": "1.03", "quote": "five (5) years"}
+  },
+  {
+   "id": "d-1.03-2",
+   "relation": "at_least_before",
+   "value": 180.0,
+   "unit": "day",
+   "at": {
+    "clause": "1.03",
+    "quote": "at least one hundred eighty (180) days before the first period expires"
+   },
+   "trigger": {"clause": "1.03", "quote": "the first period expires"}
+  },
+  {
+   "id": "d-2.01-1",
+   "relation": "by",
+   "date": "2026-09-30",
+   "at": {"clause": "2.01", "quote": "no later than September 30, 2026"}
+  },
+  {
+   "id": "d-2.02-1",
+   "relation": "before",
+   "at": {"clause": "2.02", "quote": "before any building work begins"},
+   "trigger": {"clause": "2.02", "quote": "any building work begins"}
+  },
+  {
+   "id": "d-2.03-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "business_day",
+   "at": {"clause": "2.03", "quote": "within fifteen (15) business days after receiving them"},
+   "trigger": {"clause": "2.03", "quote": "receiving them"}
+  },
+  {
+   "id": "d-2.04-1",
+   "relation": "after",
+   "value": 90.0,
+   "unit": "day",
+   "at": {"clause": "2.04", "quote": "ninety (90) days after that date"},
+   "trigger": {"clause": "2.04", "quote": "that date"}
+  },
+  {
+   "id": "d-3.03-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "3.03", "quote": "within ten (10) days after the date of this Agreement"},
+   "trigger": {"clause": "3.03", "quote": "the date of this Agreement"}
+  },
+  {
+   "id": "d-4.01-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "day",
+   "at": {"clause": "4.01", "quote": "within five (5) days after the date of this Agreement"},
+   "trigger": {"clause": "4.01", "quote": "the date of this Agreement"}
+  },
+  {
+   "id": "d-4.03-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "4.03", "quote": "within thirty (30) days after the quarter ends"},
+   "trigger": {"clause": "4.03", "quote": "the quarter ends"}
+  },
+  {
+   "id": "d-4.04-1",
+   "relation": "by",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "4.04", "quote": "by the 10th day of each month"},
+   "trigger": {"clause": "4.04", "quote": "each month"}
+  },
+  {
+   "id": "d-5.02-1",
+   "relation": "within",
+   "value": 72.0,
+   "unit": "hour",
+   "at": {"clause": "5.02", "quote": "within seventy-two (72) hours after written notice"},
+   "trigger": {"clause": "5.02", "quote": "written notice"}
+  },
+  {
+   "id": "d-6.03-1",
+   "relation": "during",
+   "value": 2.0,
+   "unit": "year",
+   "at": {"clause": "6.03", "quote": "For two (2) years after this Agreement ends"},
+   "trigger": {"clause": "6.03", "quote": "this Agreement ends"}
+  },
+  {
+   "id": "d-8.01(a)-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "8.01(a)", "quote": "within ten (10) days after written notice that it is overdue"},
+   "trigger": {"clause": "8.01(a)", "quote": "written notice that it is overdue"}
+  },
+  {
+   "id": "d-8.01(e)-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "8.01(e)", "quote": "within thirty (30) days after written notice"},
+   "trigger": {"clause": "8.01(e)", "quote": "written notice"}
+  },
+  {
+   "id": "d-8.03-1",
+   "relation": "within",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "8.03", "quote": "within sixty (60) days after written notice"},
+   "trigger": {"clause": "8.03", "quote": "written notice"}
+  },
+  {
+   "id": "d-8.04(a)-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "day",
+   "at": {"clause": "8.04(a)", "quote": "within five (5) days"}
+  },
+  {
+   "id": "d-8.04(b)-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "8.04(b)", "quote": "within ten (10) days"}
+  },
+  {
+   "id": "d-9.01-1",
+   "relation": "within",
+   "value": 15.0,
+   "unit": "day",
+   "at": {"clause": "9.01", "quote": "within fifteen (15) days after Franchisor's written demand"},
+   "trigger": {"clause": "9.01", "quote": "Franchisor's written demand"}
+  },
+  {
+   "id": "d-10.01-1",
+   "relation": "before",
+   "at": {"clause": "10.01", "quote": "before the transfer takes place"},
+   "trigger": {"clause": "10.01", "quote": "the transfer takes place"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-2.04-1",
+   "kind": "rate",
+   "value": "1000",
+   "currency": "USD",
+   "per": "week",
+   "at": {"clause": "2.04", "quote": "$1,000 for each week of delay"}
+  },
+  {
+   "id": "a-4.01-1",
+   "kind": "fixed",
+   "value": "35000",
+   "currency": "USD",
+   "at": {"clause": "4.01", "quote": "$35,000"}
+  },
+  {
+   "id": "a-4.02-1",
+   "kind": "percent",
+   "value": "6",
+   "at": {"clause": "4.02", "quote": "six percent (6%) of Gross Sales"},
+   "base": {"clause": "4.02", "quote": "Gross Sales"}
+  },
+  {
+   "id": "a-4.03-1",
+   "kind": "floor",
+   "value": "2",
+   "at": {"clause": "4.03", "quote": "at least two percent (2%) of Gross Sales"},
+   "base": {"clause": "4.03", "quote": "Gross Sales"}
+  },
+  {
+   "id": "a-4.05-1",
+   "kind": "rate",
+   "value": "18",
+   "per": "year",
+   "at": {"clause": "4.05", "quote": "eighteen percent (18%) per year"}
+  },
+  {
+   "id": "a-4.06-1",
+   "kind": "fixed",
+   "value": "50",
+   "currency": "USD",
+   "at": {"clause": "4.06", "quote": "$50"}
+  },
+  {
+   "id": "a-5.02-1",
+   "kind": "percent",
+   "value": "15",
+   "at": {"clause": "5.02", "quote": "fifteen percent (15%)"}
+  },
+  {
+   "id": "a-5.03-1",
+   "kind": "floor",
+   "value": "2000000",
+   "currency": "USD",
+   "at": {"clause": "5.03", "quote": "at least $2,000,000"}
+  },
+  {
+   "id": "a-7.02-1",
+   "kind": "cap",
+   "value": "500000",
+   "currency": "USD",
+   "at": {"clause": "7.02", "quote": "$500,000"}
+  },
+  {
+   "id": "a-10.01-1",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "at": {"clause": "10.01", "quote": "$7,500"}
+  }
+ ]
+}

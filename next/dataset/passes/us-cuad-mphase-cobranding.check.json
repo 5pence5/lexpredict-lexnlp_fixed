@@ -1,0 +1,18 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 68,
+ "not_shown": [
+  "d3",
+  "l4",
+  "l5",
+  "n7",
+  "t9"
+ ],
+ "disputed": {
+  "n16": {
+   "why": "'Either party wishing to terminate ... must give written notice' is in substance a right to terminate on notice.",
+   "should": "right"
+  }
+ }
+}

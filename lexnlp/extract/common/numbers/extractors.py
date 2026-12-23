@@ -7,7 +7,7 @@ __version__ = "2.3.0"
 __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from decimal import Decimal
 
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
@@ -15,6 +15,7 @@ from lexnlp.extract.common.annotations.measure_annotation import MeasureAnnotati
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
 from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
+from lexnlp.extract.common.numbers import units
 from lexnlp.extract.common.numbers.expressions import (
     MEASURES,
     MONEY,
@@ -45,6 +46,28 @@ def _source(text: str, quantity: Quantity, language: str) -> str:
     return source.lower() if language == "en" and quantity.kind != MONEY else source
 
 
+def add_unit(language: str, unit: str, kind: str, forms: Iterable[str]) -> None:
+    """
+    Teach the reader a unit, for the whole process: ``add_unit("en", "furlong", "length", ["furlong", "furlongs"])``.
+    :param language: "en", "de", "es" or "pt"
+    :param unit: the name that results have, in singular English
+    :param kind: "length", "area", "volume", "mass", "energy" or "power"
+    :param forms: how the text writes it, in any case and of at most four words
+    """
+    if kind not in units.KINDS:
+        raise ValueError(f"{kind!r} is none of {units.KINDS}")
+    if units.UNIT_KINDS.get(unit, kind) != kind:
+        raise ValueError(f"{unit!r} is already of kind {units.UNIT_KINDS[unit]!r}")
+    known = units.UNITS[language]
+    names = [" ".join(form.lower().split()) for form in forms]
+    for name in names:
+        if known.get(name, (kind, unit)) != (kind, unit):
+            raise ValueError(f"{name!r} already means {known[name][1]!r}")
+    units.UNIT_KINDS[unit] = kind
+    known.update(dict.fromkeys(names, (kind, unit)))
+    read_quantities.cache_clear()
+
+
 def find_money(
     text: str, language: str, float_digits: int | None = 4, region: str | None = None
 ) -> Iterator[MoneyAnnotation]:
@@ -61,6 +84,8 @@ def find_money(
 def find_percents(
     text: str, language: str, float_digits: int | None = 4, region: str | None = None
 ) -> Iterator[PercentAnnotation]:
+    # 1.234 percent is 0.01234: a fraction needs two decimals more
+    fraction_digits = float_digits + 2 if float_digits else float_digits
     for quantity in _read(text, language, region, PERCENT):
         sign = _PERCENT_SIGNS.get(language, {}).get(quantity.sign, quantity.sign)
         if language == "de" and "prozent" in sign and sign != "prozentpunkte":
@@ -74,7 +99,7 @@ def find_percents(
             text=_source(text, quantity, language),
             amount=amount,
             sign=sign,
-            fraction=round_value(amount * factor / 100, float_digits, language),
+            fraction=round_value(amount * factor / 100, fraction_digits, language),
         )
 
 

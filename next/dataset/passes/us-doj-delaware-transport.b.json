@@ -1,0 +1,766 @@
+{
+ "end": "46|Executed on this",
+ "notes": "Footnote 1 quotes a regulation; its numbered items are not clauses or norms.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "6|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "10|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "11|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "13|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "17|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "18|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "20|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "32|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "36|10."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "39|11."
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "42|12."
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "44|13."
+  },
+  {
+   "id": "c121",
+   "label": "12(1)",
+   "at": "43|(1)",
+   "parent": "c12"
+  },
+  {
+   "id": "c122",
+   "label": "12(2)",
+   "at": "43|(2)",
+   "parent": "c12"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Delaware Department of Transportation",
+   "kind": "public_body",
+   "aliases": [
+    "DelDOT",
+    "Department of Transportation"
+   ],
+   "at": "6|Delaware Department of Transportation"
+  },
+  {
+   "id": "p2",
+   "name": "Community Legal Aid Society, Inc.",
+   "kind": "company",
+   "aliases": [
+    "CLASI"
+   ],
+   "at": "6|Community Legal Aid Society, Inc."
+  },
+  {
+   "id": "p3",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "aliases": [
+    "USDOJ"
+   ],
+   "at": "7|United States Department of Justice"
+  },
+  {
+   "id": "p4",
+   "name": "State of Delaware",
+   "kind": "public_body",
+   "at": "5|State of Delaware",
+   "note": "Not a signatory in the parties block, but given a duty (12) and rights by name."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|ADA",
+   "meaning": "6|Americans With Disabilities Act of 1990, 42 U.S.C. §§ 12101 – 12134"
+  },
+  {
+   "id": "d2",
+   "term": "6|DelDOT",
+   "meaning": "6|Delaware Department of Transportation",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "7|CLASI",
+   "meaning": "6|Community Legal Aid Society, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "7|USDOJ",
+   "meaning": "7|United States Department of Justice",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "7#2|Agreement",
+   "meaning": "7|letter Agreement"
+  },
+  {
+   "id": "d6",
+   "term": "8#2|Section 504",
+   "meaning": "8|Section 504 of the Rehabilitation Act of 1973"
+  },
+  {
+   "id": "d7",
+   "term": "11|CTN",
+   "meaning": "11|Community Transportation Needs"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "22|To the extent feasible and practical"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "31|If any remaining curb ramps have not been retrofitted by the year 2010"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "35|as long as adjustments do not alter >> paragraph 8"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "37|If bid prices permit >> within this $150,000 limit"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "39|absent a specific new complaint >> subject to this agreement"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "40|If a specific new complaint does arise"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "41|subject to any defenses the State of Delaware may have to such litigation"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "45|Except as provided in paragraph 12 of the Agreement"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "75|when public comments require retrofitting >> particular intersection(s)"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "75|as long as adjustments do not alter >> paragraph 8"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "21|June 2004"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "deadline",
+   "at": "32|June",
+   "note": "Recurring month, no day or year."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "deadline",
+   "at": "42|March 1",
+   "note": "Recurring each year."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2004-07-16",
+   "role": "signature",
+   "at": "46|16th day of July, 2004"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2006-05-03",
+   "role": "other",
+   "at": "76|May 3, 2006",
+   "note": "Stray date at the foot of the file."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "17|estimated 1500 ADA non-conforming sites >> have been retrofitted",
+   "at": "17|until the estimated 1500 >> have been retrofitted"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "times": [
+    "t1"
+   ],
+   "at": "21|Starting with June 2004 and in subsequent years as applicable"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": "31|completion of the above schedule",
+   "at": "31|upon completion of the above schedule"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "anchor": "31|all non-conforming sites have been retrofitted",
+   "at": "31|until all non-conforming sites have been retrofitted"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t2"
+   ],
+   "at": "32|in June of each Review Year"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": "37|nomination process",
+   "at": "37|in construction cycle year immediately following the nomination process"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": "40|filing of any lawsuit",
+   "at": "40|prior to the filing of any lawsuit"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "times": [
+    "t3"
+   ],
+   "at": "42|annually, and not later than March 1 each year"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "construction cost",
+   "at": "16|$800",
+   "value": "800",
+   "currency": "USD",
+   "per": "ramp"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "role": "construction cost",
+   "at": "16|$1,500",
+   "value": "1500",
+   "currency": "USD",
+   "per": "ramp"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "role": "funding",
+   "at": "36|$150,000",
+   "value": "150000",
+   "currency": "USD",
+   "per": "year"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "role": "funding limit",
+   "at": "37|$150,000",
+   "value": "150000",
+   "currency": "USD"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "role": "cost estimate",
+   "at": "38|$150,000",
+   "value": "150000",
+   "currency": "USD",
+   "per": "year"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "17|agrees to",
+   "action": "17|undertake to identify and retrofit >> normal construction practices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "20|agrees to",
+   "action": "20|use its best efforts >> have not yet been installed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "21#1|will",
+   "action": "21|identify the additional curb ramp locations >> upcoming construction season",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|set the construction priorities for such ramps based on the following scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|begin this review cycle again, starting with Compliance Year 1997",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "32|will",
+   "action": "32|post non-conforming ramp locations >> resurfacing and reconstruction programs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|collaborate with the State Council >> prioritization of sites",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "34|review the public comments >> for that year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "35|shall have the ability to",
+   "action": "35|adjust the above schedule >> any particular year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|be dedicated each year >> pursuant to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|proportionately increase the number of curb ramps to be installed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "39|agrees to",
+   "action": "39|forebear suit on ADA >> subject to this agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "40|agrees to",
+   "action": "40|attempt to informally resolve the matter with the State of Delaware",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "41|may result in",
+   "action": "41|a lawsuit by CLASI",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "41|may result in",
+   "action": "41|a Letter of Finding issued by the USDOJ",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "42#1|agrees to",
+   "action": "42|waive any statute of limitations defenses >> under this Agreement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "42#2|agrees to",
+   "action": "42|issue a report >> Delaware Department of State",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "45|reserves",
+   "action": "45|any and all defenses >> Americans with Disabilities Act",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "45|none of which may",
+   "action": "45|be used against the State of Delaware >> in any such proceeding",
+   "counterparties": [
+    "p4"
+   ],
+   "note": "Passive: who may not use them is not said."
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|be amended dependent upon the public comment period",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "14|paragraph 4"
+  },
+  {
+   "id": "r2",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "17|paragraph 10"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "19|retrofitting schedule described below"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "35|above schedule"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "35|paragraph 8"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8",
+    "c9"
+   ],
+   "at": "36|paragraphs 8 and 9"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c8",
+    "c9"
+   ],
+   "at": "39|schedule and under the procedure above"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "45|paragraph 12"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "75|paragraph 8"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n5",
+   "at": "31|If any remaining curb ramps have not been retrofitted by the year 2010"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n14",
+   "at": "41|any material violation of this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": "41|any material violation of this Agreement"
+  }
+ ]
+}

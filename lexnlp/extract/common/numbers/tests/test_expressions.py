@@ -246,3 +246,79 @@ def test_price_without_a_currency_is_in_that_of_the_country():
 @pytest.mark.parametrize("text", ["10%ige", "zehnprozentige"])
 def test_german_percent_adjectives(text):
     assert found(f"eine {text} Beteiligung", "de", PERCENT) == [(text, "10", "percent")]
+
+
+@pytest.mark.parametrize(
+    ("language", "text"),
+    [
+        ("pt", "condutor de 26 a 22 AWG."),
+        ("pt", "Custo total: a - e\n6.15. Cópias das notas"),
+        ("pt", "VALOR GLOBAL R$\n1.1. O licitante deverá"),
+        ("en", "Total cost:\n6.15. Copies of the invoices"),
+    ],
+)
+def test_wire_gauges_and_section_numbers_are_not_money(language, text):
+    check(text, language, [], MONEY)
+
+
+def test_amount_on_the_next_line_is_money():
+    check("The price is $\n6.15. The buyer pays", "en", [("$\n6.15", "6.15", "USD")], MONEY)
+    check("R$\n1,05\nTotal", "pt", [("R$\n1,05", "1.05", "BRL")], MONEY)
+
+
+@pytest.mark.parametrize(
+    "written",
+    [
+        "R$ 601.618,50 (seissentos e um mil sessentos e dezoito reais e cinquenta centavos)",  # misspelt
+        "R$ 601.618,50 (seiscentos e um mil, seiscentos e dezoito\nreais e cinquenta centavos",  # never closed
+    ],
+)
+def test_damaged_words_behind_figures_are_one_amount(written):
+    check(f"valor de {written}.\nMáximo", "pt", [(written, "601618.5", "BRL")], MONEY)
+
+
+def test_other_amounts_in_brackets_stay_separate():
+    text = "$105 (plus five dollars)"
+    check(text, "en", [("$105", "105", "USD"), ("five dollars", "5", "USD")], MONEY)
+
+
+@pytest.mark.parametrize(
+    ("language", "text", "expected"),
+    [
+        # written twice, with a short form of the unit
+        ("en", "five thousand hectares (5,000 has.)", [("five thousand hectares (5,000 has.)", "5000", "hectare")]),
+        ("en", "7,262 acres (Seven Thousand Two Hundred Sixty Two)", [(None, "7262", "acre")]),
+        ("es", "mil pies cúbicos (1.000 PC)", [(None, "1000", "cubic_foot")]),
+        # sides share the unit
+        ("en", "8 1/2 x 11 inches", [("8 1/2", "8.5", "inch"), ("11 inches", "11", "inch")]),
+        (
+            "pt",
+            "10 x 20 x 30 cm",
+            [("10", "10", "centimeter"), ("20", "20", "centimeter"), ("30 cm", "30", "centimeter")],
+        ),
+        # symbols that need their surroundings
+        (
+            "en",
+            "a hub height of 95 m; up to 450,000 t/year",
+            [("95 m", "95", "meter"), ("450,000 t", "450000", "metric_ton")],
+        ),
+        ("en", "a plot of 0.46 km? for the plant", [("0.46 km?", "0.46", "square_kilometer")]),
+        ("en", "123 293.9 MWh in 2016", [("123 293.9 MWh", "123293.9", "megawatt_hour")]),
+        ("pt", "CLORETO DE SÓDIO 0,9% SOL. INJ. 10ML", [("10ML", "10", "milliliter")]),
+        ("pt", "SABONETE EM BARRA DE 90 G", [("90 G", "90", "gram")]),
+        ("pt", "Largura: 48 MM", [("48 MM", "48", "millimeter")]),
+        ("pt", "salbutamol 120mcg/dose", [("120mcg", "120", "microgram")]),
+        ("es", "la capacidad del tanque es de 50,000 litros", [("50,000 litros", "50000", "liter")]),
+        ("de", "eine Fläche von 60 Ar", [("60 Ar", "60", "are")]),
+        # letters that are no units
+        ("de", "§ 270 Rdnr. 20 m. w. N.; Artikel 33–37g; 2 L 823/91", []),
+        ("en", "Block 15/16g, ISP No. 803853-2-2g-00", []),
+        ("es", "DECRETO SUPREMO N° 052-2008L-EM, ARTICULO 167-G", []),
+        ("en", "prices in Dollars per million BTU", []),
+        ("en", "2-7000 gal tanks", [("7000 gal", "7000", "gallon")]),
+    ],
+)
+def test_measures_in_context(language, text, expected):
+    results = found(text, language, *MEASURES)
+    assert [item[1:] for item in results] == [item[1:] for item in expected]
+    assert all(source in (None, item[0]) for (source, *_), item in zip(expected, results, strict=True))

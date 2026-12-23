@@ -1,0 +1,953 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-netgear-amendment",
+ "language": "en",
+ "title": "NETGEAR,INC 04 21 2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "amendment",
+ "split": "dev",
+ "group": "cuad-netgearinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "40b9a08eaf9a9a4cb8062d44af4289e0cb7732b2fe464b083505594978f1b776",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 436,
+    "end": 588,
+    "quote": "1.       Subject to the terms of this Amendment, the Territory listed in Section          2 of the Agreement is amended to be the United States and [*]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 590,
+    "end": 1957,
+    "quote": "2.       During the initial one year period beginning on the Amendment Date,          Distributor shall be the only distributor appointed by NETGEAR in [*],          subject to Distributor conducting mutually agreed to marketing          activities as described in the Marketing Plan for [*] to be developed          and agreed to by and between the parties and which shall be attached to          and made a part of this Agreement as Exhibit 4a. For the purposes of          this provision, distributor shall mean a company acquiring products          directly from NETGEAR for resale or license to dealers or other second          tier resellers which in turn resell or license the products to end use          customers. The foregoing notwithstanding, during the [*] and any          subsequent period, NETGEAR reserves the right to sell or license          Products in [*] to customers other than distributors such as, but not          limited to resellers who procure Products at centralized locations for          resale to end-use customers solely through their wholly or majority          owned retail outlets, both store-front and catalog. Following the [*],          for any extension or renewal term, Distributor's appointment as          Distributor shall be non-exclusive and NETGEAR may appoint other          distributors in [*] at its sole discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1959,
+    "end": 3453,
+    "quote": "3.       The terms and conditions of this Amendment, shall amend and supersede          any conflicting terms of the original Agreement. All other terms of the          original Agreement shall remain unchanged.\n\nIN WITNESS WHEREOF, the parties have executed this Amendment to be effective as of the date first written above.\n\nNETGEAR:                                       DISTRIBUTOR:\n\nNETGEAR, INC.                                  INGRAM MICRO\n\nBy: /s/ Lloyd Cainey                           By: /s/ Michael Terrell     ---------------                                ------------------- Name: /s/ Lloyd Cainey                         Name:   Michael Terrell Title: Exec VP Enterprise Business Group       Title:  Vice President Purchasing Date:  4/30/97                                 Date:   2/21/97\n\nIngram Amendment                        1                                 111296\n\n                         CONFIDENTIAL TREATMENT REQUEST\n\n* Portions denoted with an asterisk have been omitted and filed separately with   the Securities and Exchange Commission pursuant to a request for confidential   treatment.\n\n[INGRAM MICRO LOGO]\n\n                               AMENDMENT #2 TO THE                              DISTRIBUTION AGREEMENT\n\nTHIS AMENDMENT (the \"Amendment\") is entered into this 15th day of July 1998, by and between INGRAM MICRO INC. (\"Ingram\") and NETGEAR, INC. (\"Vendor\").\n\nThe parties have agreed to amend their Distribution Agreement (\"Agreement\") dated October 1,1996."
+   },
+   "note": "First amendment; its signature block and the second amendment's opening follow it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2nd.1",
+   "label": "1",
+   "at": {
+    "start": 3455,
+    "end": 3522,
+    "quote": "1.       Section 2, TERRITORY, is amended to be United States, [*]."
+   },
+   "note": "Second amendment",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2nd.2",
+   "label": "2",
+   "at": {
+    "start": 3524,
+    "end": 3844,
+    "quote": "2.       This Amendment shall remain in effect for the current term and any          renewal term of the Agreement.\n\nNotwithstanding the foregoing, all other provisions of the Agreement remain unchanged. The undersigned has read this Amendment, agrees hereto, and is an authorized representative of its respective party."
+   },
+   "note": "Second amendment",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "NETGEAR, Inc.",
+   "kind": "company",
+   "role": "NETGEAR",
+   "aliases": [
+    "NETGEAR",
+    "NETGEAR, INC.",
+    "Netgear, Inc.",
+    "Vendor"
+   ],
+   "at": {
+    "start": 90,
+    "end": 103,
+    "quote": "NETGEAR, Inc."
+   },
+   "note": "Called Vendor in the second amendment",
+   "mentions": [
+    {
+     "start": 90,
+     "end": 103,
+     "quote": "NETGEAR, Inc."
+    },
+    {
+     "start": 106,
+     "end": 113,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 247,
+     "end": 254,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 731,
+     "end": 738,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1157,
+     "end": 1164,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1396,
+     "end": 1403,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1879,
+     "end": 1886,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 2286,
+     "end": 2293,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 2347,
+     "end": 2360,
+     "quote": "NETGEAR, INC."
+    },
+    {
+     "start": 3329,
+     "end": 3342,
+     "quote": "NETGEAR, INC."
+    },
+    {
+     "start": 3345,
+     "end": 3351,
+     "quote": "Vendor"
+    },
+    {
+     "start": 3899,
+     "end": 3912,
+     "quote": "NETGEAR, INC."
+    },
+    {
+     "start": 4436,
+     "end": 4449,
+     "quote": "Netgear, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Ingram Micro",
+   "kind": "company",
+   "role": "Distributor",
+   "aliases": [
+    "Distributor",
+    "DISTRIBUTOR",
+    "INGRAM MICRO INC.",
+    "INGRAM MICRO",
+    "Ingram"
+   ],
+   "at": {
+    "start": 170,
+    "end": 182,
+    "quote": "Ingram Micro"
+   },
+   "note": "Called Ingram in the second amendment",
+   "not_in": [
+    "Distributor Agreement"
+   ],
+   "mentions": [
+    {
+     "start": 170,
+     "end": 182,
+     "quote": "Ingram Micro"
+    },
+    {
+     "start": 185,
+     "end": 196,
+     "quote": "Distributor"
+    },
+    {
+     "start": 259,
+     "end": 270,
+     "quote": "Distributor"
+    },
+    {
+     "start": 676,
+     "end": 687,
+     "quote": "Distributor"
+    },
+    {
+     "start": 767,
+     "end": 778,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1802,
+     "end": 1813,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1840,
+     "end": 1851,
+     "quote": "Distributor"
+    },
+    {
+     "start": 2333,
+     "end": 2344,
+     "quote": "DISTRIBUTOR"
+    },
+    {
+     "start": 2394,
+     "end": 2406,
+     "quote": "INGRAM MICRO"
+    },
+    {
+     "start": 2766,
+     "end": 2772,
+     "quote": "Ingram"
+    },
+    {
+     "start": 3080,
+     "end": 3092,
+     "quote": "INGRAM MICRO"
+    },
+    {
+     "start": 3296,
+     "end": 3313,
+     "quote": "INGRAM MICRO INC."
+    },
+    {
+     "start": 3316,
+     "end": 3322,
+     "quote": "Ingram"
+    },
+    {
+     "start": 3846,
+     "end": 3863,
+     "quote": "INGRAM MICRO INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 58,
+    "end": 72,
+    "quote": "Amendment Date"
+   },
+   "meaning": {
+    "start": 41,
+    "end": 55,
+    "quote": "October 1,1996"
+   },
+   "uses": [
+    {
+     "start": 58,
+     "end": 72,
+     "quote": "Amendment Date"
+    },
+    {
+     "start": 651,
+     "end": 665,
+     "quote": "Amendment Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 106,
+    "end": 113,
+    "quote": "NETGEAR"
+   },
+   "meaning": {
+    "start": 90,
+    "end": 103,
+    "quote": "NETGEAR, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 90,
+     "end": 97,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 106,
+     "end": 113,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 247,
+     "end": 254,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 731,
+     "end": 738,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1157,
+     "end": 1164,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1396,
+     "end": 1403,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 1879,
+     "end": 1886,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 2286,
+     "end": 2293,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 2347,
+     "end": 2354,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 3329,
+     "end": 3336,
+     "quote": "NETGEAR"
+    },
+    {
+     "start": 3899,
+     "end": 3906,
+     "quote": "NETGEAR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 185,
+    "end": 196,
+    "quote": "Distributor"
+   },
+   "meaning": {
+    "start": 170,
+    "end": 182,
+    "quote": "Ingram Micro"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 185,
+     "end": 196,
+     "quote": "Distributor"
+    },
+    {
+     "start": 259,
+     "end": 270,
+     "quote": "Distributor"
+    },
+    {
+     "start": 304,
+     "end": 315,
+     "quote": "Distributor"
+    },
+    {
+     "start": 676,
+     "end": 687,
+     "quote": "Distributor"
+    },
+    {
+     "start": 767,
+     "end": 778,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1802,
+     "end": 1813,
+     "quote": "Distributor"
+    },
+    {
+     "start": 1840,
+     "end": 1851,
+     "quote": "Distributor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 328,
+    "end": 337,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 302,
+    "end": 325,
+    "quote": "a Distributor Agreement"
+   },
+   "uses": [],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1082,
+    "end": 1093,
+    "quote": "distributor"
+   },
+   "meaning": {
+    "start": 1105,
+    "end": 1312,
+    "quote": "a company acquiring products          directly from NETGEAR for resale or license to dealers or other second          tier resellers which in turn resell or license the products to end use          customers"
+   },
+   "uses": [
+    {
+     "start": 706,
+     "end": 717,
+     "quote": "distributor"
+    },
+    {
+     "start": 1082,
+     "end": 1093,
+     "quote": "distributor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 3225,
+    "end": 3234,
+    "quote": "Amendment"
+   },
+   "meaning": {
+    "start": 3204,
+    "end": 3218,
+    "quote": "THIS AMENDMENT"
+   },
+   "uses": [
+    {
+     "start": 5,
+     "end": 14,
+     "quote": "Amendment"
+    },
+    {
+     "start": 474,
+     "end": 483,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2001,
+     "end": 2010,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2223,
+     "end": 2232,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2773,
+     "end": 2782,
+     "quote": "Amendment"
+    },
+    {
+     "start": 3225,
+     "end": 3234,
+     "quote": "Amendment"
+    },
+    {
+     "start": 3538,
+     "end": 3547,
+     "quote": "Amendment"
+    },
+    {
+     "start": 3758,
+     "end": 3767,
+     "quote": "Amendment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3316,
+    "end": 3322,
+    "quote": "Ingram"
+   },
+   "meaning": {
+    "start": 3296,
+    "end": 3313,
+    "quote": "INGRAM MICRO INC."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 170,
+     "end": 176,
+     "quote": "Ingram"
+    },
+    {
+     "start": 2766,
+     "end": 2772,
+     "quote": "Ingram"
+    },
+    {
+     "start": 3316,
+     "end": 3322,
+     "quote": "Ingram"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3345,
+    "end": 3351,
+    "quote": "Vendor"
+   },
+   "meaning": {
+    "start": 3329,
+    "end": 3342,
+    "quote": "NETGEAR, INC."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 3345,
+     "end": 3351,
+     "quote": "Vendor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3420,
+    "end": 3429,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 3395,
+    "end": 3417,
+    "quote": "Distribution Agreement"
+   },
+   "uses": [
+    {
+     "start": 316,
+     "end": 325,
+     "quote": "Agreement"
+    },
+    {
+     "start": 328,
+     "end": 337,
+     "quote": "Agreement"
+    },
+    {
+     "start": 413,
+     "end": 422,
+     "quote": "Agreement"
+    },
+    {
+     "start": 535,
+     "end": 544,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1012,
+     "end": 1021,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2085,
+     "end": 2094,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2137,
+     "end": 2146,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3408,
+     "end": 3417,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3420,
+     "end": 3429,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3629,
+     "end": 3638,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3700,
+     "end": 3709,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 756,
+    "end": 881,
+    "quote": "subject to Distributor conducting mutually agreed to marketing          activities as described in the Marketing Plan for [*]"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1996-10-01",
+   "role": "effective",
+   "at": {
+    "start": 41,
+    "end": 55,
+    "quote": "October 1,1996"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1996-03-01",
+   "role": "effective",
+   "at": {
+    "start": 366,
+    "end": 378,
+    "quote": "March 1,1996"
+   },
+   "note": "Effective Date of the original agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 618,
+    "end": 626,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1997-04-30",
+   "role": "signature",
+   "at": {
+    "start": 2709,
+    "end": 2716,
+    "quote": "4/30/97"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1997-02-21",
+   "role": "signature",
+   "at": {
+    "start": 2757,
+    "end": 2764,
+    "quote": "2/21/97"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1998-07-15",
+   "role": "agreement",
+   "at": {
+    "start": 3258,
+    "end": 3279,
+    "quote": "15th day of July 1998"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1996-10-01",
+   "role": "agreement",
+   "at": {
+    "start": 3438,
+    "end": 3452,
+    "quote": "October 1,1996"
+   },
+   "note": "Date of the original agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4510,
+    "end": 4514,
+    "quote": "2/97"
+   },
+   "note": "Form revision date, no day given",
+   "found_by": "a"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1998-07-15",
+   "role": "other",
+   "at": {
+    "start": 4560,
+    "end": 4567,
+    "quote": "7/15/98"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 651,
+    "end": 665,
+    "quote": "Amendment Date"
+   },
+   "at": {
+    "start": 599,
+    "end": 665,
+    "quote": "During the initial one year period beginning on the Amendment Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 1345,
+    "end": 1394,
+    "quote": "during the [*] and any          subsequent period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "anchor": {
+    "start": 1753,
+    "end": 1756,
+    "quote": "[*]"
+   },
+   "at": {
+    "start": 1739,
+    "end": 1800,
+    "quote": "Following the [*],          for any extension or renewal term"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 688,
+    "end": 693,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 694,
+    "end": 745,
+    "quote": "be the only distributor appointed by NETGEAR in [*]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Exclusivity: the duty not to appoint others falls on NETGEAR",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 958,
+    "end": 963,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 964,
+    "end": 1035,
+    "quote": "be attached to          and made a part of this Agreement as Exhibit 4a"
+   },
+   "note": "Passive; the text does not say who attaches the plan",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1404,
+    "end": 1425,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 1426,
+    "end": 1737,
+    "quote": "sell or license          Products in [*] to customers other than distributors such as, but not          limited to resellers who procure Products at centralized locations for          resale to end-use customers solely through their wholly or majority          owned retail outlets, both store-front and catalog"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1887,
+    "end": 1890,
+    "quote": "may"
+   },
+   "action": {
+    "start": 1891,
+    "end": 1956,
+    "quote": "appoint other          distributors in [*] at its sole discretion"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 509,
+    "end": 527,
+    "quote": "Section          2"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 1025,
+    "end": 1035,
+    "quote": "Exhibit 4a"
+   },
+   "note": "Not attached to this text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 1066,
+    "end": 1080,
+    "quote": "this provision"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 3464,
+    "end": 3473,
+    "quote": "Section 2"
+   },
+   "external": true,
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}
