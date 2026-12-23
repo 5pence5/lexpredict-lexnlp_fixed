@@ -79,7 +79,10 @@ class Parties:
         found: dict[Range, str] = {}
         for party in facts.parties:
             for mention in party.mentions:
-                found[mention] = party.id
+                start, end = mention
+                if self._text[start] == "[" and self._text[end - 1] == "]":
+                    start, end = start + 1, end - 1  # a blank in a form: "[Buyer's name] shall"
+                found[start, end] = party.id
         if self._names:
             as_given = {
                 re.sub(r"^the\s+(?=\S)", "", " ".join(n.split()), flags=re.I)

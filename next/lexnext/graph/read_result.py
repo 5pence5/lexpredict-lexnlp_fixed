@@ -85,7 +85,6 @@ _SOON: Final = re.compile(
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
-_OFTEN: Final = 3
 _JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
 _LONGER_NAME: Final = re.compile(r"[ \t]+[A-Z][a-z]+")
 _EVENT_RELATION: Final[dict[str, Relation]] = {
@@ -95,46 +94,6 @@ _EVENT_RELATION: Final[dict[str, Relation]] = {
     "after": "after",
     "upon": "on",
 }
-# "Customer", "Childminder agency", "APHA". Not "Services", "Goods" or "Agreement".
-_ROLE_NAME: Final = re.compile(
-    r"(?:[A-Z][\w-]*\s+){0,2}?(?:[A-Z][a-z]*(?:er|or|ee|ant|ent)|Agency|Authority|Bank|Client|Company"
-    r"|Council|Department|Landlord|Trust|University|School|Charity|Carrier|Publisher)"
-    r"|(?!(?:VAT|IP|IPR|GDPR|DPA|PDF|USA|UK|EU)\b)[A-Z]{3,6}"
-)
-_NOT_ROLES: Final = frozenset(
-    {
-        "agreement",
-        "document",
-        "order",
-        "payment",
-        "equipment",
-        "amendment",
-        "statement",
-        "letter",
-        "consent",
-        "number",
-        "matter",
-        "offer",
-        "error",
-        "register",
-        "transfer",
-        "power",
-        "rent",
-        "content",
-        "event",
-        "appointment",
-        "assignment",
-        "either",
-        "neither",
-        "other",
-        "fee",
-        "warrant",
-        "patent",
-        "paper",
-        "report",
-        "invoice",
-    }
-)
 _LABEL: Final = re.compile(r"\s*,?\s*\((?:the\s+|an?\s+)?[\"\u201c'\u2018]", re.I)
 _NAME: Final = re.compile(
     r"[A-Z0-9][\w&.'\u2019-]*(?:,?\s+(?:of|and|the|for|de|&|[A-Z0-9][\w&.'\u2019-]*))*"
@@ -176,7 +135,6 @@ class _Reader:
     def read(self, doc: str, title: str) -> Facts:
         parties = tuple(self.parties())
         parties = (*parties, *self.defined_parties(parties))
-        parties = (*parties, *self.role_parties(parties))
         terms = tuple(self.terms(parties))
         norms = tuple(self.timed(self.cured(tuple(self.norms())), terms))
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
@@ -258,37 +216,6 @@ class _Reader:
                 aliases=tuple(dict.fromkeys(n for n in names if n)),
                 mentions=tuple(sorted({*self.ranges(mentions), *pronouns.get(item.id, ())})),
             )
-
-    def role_parties(self, known: tuple[Party, ...]) -> Iterator[Party]:
-        """Return parties that a form names only by role: "the Customer shall pay APHA".
-
-        Only for a text where fewer than two parties were found, and only for a role
-        name or initials that several duties give as the one who acts.
-        """
-        if len(known) > 1:
-            return
-        names = {_ARTICLE.sub("", n).lower() for p in known for n in (p.name, *p.aliases)}
-        said: dict[str, list[Range]] = defaultdict(list)
-        for start, end in sorted(
-            {r for kind in _NORMS for f in self.of(kind) for r in self.parts(f, "actor")}
-        ):
-            name = _ARTICLE.sub("", " ".join(self.text[start:end].split()))
-            if (
-                _ROLE_NAME.fullmatch(name)
-                and name.split()[-1].lower() not in _NOT_ROLES
-                and name.lower() not in names
-            ):
-                said[name].append((start, end))
-        for name, places in said.items():
-            if len(places) >= _OFTEN:
-                yield Party(
-                    id=f"role-{places[0][0]}",
-                    start=places[0][0],
-                    end=places[0][1],
-                    confidence=0.6,
-                    rule="role_name",
-                    name=name,
-                )
 
     def defined_parties(self, known: tuple[Party, ...]) -> Iterator[Party]:
         """Return parties that only a label shows: 'Acme Ltd ("the Supplier") wants to buy'.

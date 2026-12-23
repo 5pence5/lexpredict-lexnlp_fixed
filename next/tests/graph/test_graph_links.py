@@ -1129,3 +1129,11 @@ def test_a_time_for_the_same_act_belongs_to_the_duty_before_it(second, linked):
     limit = Deadline(id="may", start=start, end=end, relation="by", date="2026-05-01")
     found = links(build_graph(replace(facts, deadlines=(limit,))), "due")
     assert (("build", "may") in found) is linked
+
+
+def test_a_blank_in_a_form_names_its_party():
+    text = "[Buyer's name] must pay the fee."
+    buyer = replace(party(text, "b", "[Buyer's name]"), name="buyer", mentions=((0, 14),))
+    pay = norm(text, "pay", text[1:-1], bearer="Buyer's name")
+    facts = Facts(doc="form", text=text, parties=(buyer,), norms=(pay,))
+    assert links(build_graph(facts), "bound") == {("pay", "b")}

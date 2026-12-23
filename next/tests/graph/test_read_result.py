@@ -417,19 +417,6 @@ def test_a_rate_is_never_given_the_wrong_unit(each, kind, per):
     assert (amount.kind, amount.value, amount.per) == (kind, "50", per)
 
 
-def test_a_form_that_only_uses_roles_still_has_parties():
-    text = (
-        "The Customer shall pay. The Customer shall wait. The Customer shall sign. "
-        "The Equipment shall be blue. The Equipment shall be big. The Equipment shall be new. "
-        "ACME shall help."
-    )
-    b = Builder(text)
-    for quote in text.rstrip(".").split(". "):
-        subject = quote.split(" shall")[0]
-        b.add("obligation", quote, actor=subject, action=quote.split("shall ")[1])
-    assert [p.name for p in b.facts().parties] == ["Customer"]
-
-
 def test_a_time_set_by_an_event_alone_is_a_deadline():
     b = Builder("The Seller shall insure the goods until the Closing. Rain falls during the Term.")
     b.add("obligation", "The Seller shall insure the goods until the Closing", action="insure")
