@@ -49,6 +49,32 @@ def check(text, language, expected, *kinds):
         ("en", "Fifteen cents (15c) per ton", [("Fifteen cents (15c)", "0.15", "USD")]),
         ("es", "mil pesos 17/100 M.N.", [("mil pesos 17/100 M.N.", "1000.17", "MXN")]),
         ("pt", "cinco reais e oitenta centavos", [("cinco reais e oitenta centavos", "5.8", "BRL")]),
+        ("es", "la suma de $1.500.000 M/CTE", [("$1.500.000 M/CTE", "1500000", "COP")]),
+        (
+            "es",
+            "S/ 1,500.00 (mil quinientos con 00/100 soles) al mes",
+            [("S/ 1,500.00 (mil quinientos con 00/100 soles)", "1500", "PEN")],
+        ),
+        (
+            "es",
+            "S/. 92, 700.00 (Noventa y dos mil setecientos con 00/100 soles)",
+            [("S/. 92, 700.00 (Noventa y dos mil setecientos con 00/100 soles)", "92700", "PEN")],
+        ),
+        (
+            "es",
+            "$27'000,507.024 (Veintisiete millones quinientos siete pesos, 024/100 M.N.)",
+            [("$27'000,507.024 (Veintisiete millones quinientos siete pesos, 024/100 M.N.)", "27000507.024", "MXN")],
+        ),
+        ("es", "arriendo de 300 UF mensuales", [("300 UF", "300", "CLF")]),
+        ("es", "Pagará US$ 5 y $1.500", [("US$ 5", "5", "USD"), ("$1.500", "1500", "USD")]),
+        ("de", "TEUR 25 und 1.250 T€", [("TEUR 25", "25000", "EUR"), ("1.250 T€", "1250000", "EUR")]),
+        (
+            "de",
+            "5.000 EUR (in Worten: fünftausend Euro)",
+            [("5.000 EUR (in Worten: fünftausend Euro)", "5000", "EUR")],
+        ),
+        ("de", "Die Kosten 2023 sind bekannt.", []),
+        ("de", "Preis: 1.200 Stück", []),
         # signs
         (
             "en",
@@ -205,3 +231,18 @@ def test_repetition_is_not_slow(unit, language):
     read_quantities(text, language)
     # takes up to a second; a quadratic reader would take minutes
     assert time.perf_counter() - start < 10
+
+
+def test_dollar_without_a_country_is_not_guessed_in_spanish():
+    (item,) = read_quantities("un pago de $1.500 al mes", "es")
+    assert (item.value, item.unit, item.basis) == (Decimal(1500), None, ASSUMED)
+
+
+def test_price_without_a_currency_is_in_that_of_the_country():
+    (item,) = read_quantities("Kaufpreis: 1'500.00", "de", "CH")
+    assert (item.value, item.unit, item.basis) == (Decimal(1500), "CHF", REGION)
+
+
+@pytest.mark.parametrize("text", ["10%ige", "zehnprozentige"])
+def test_german_percent_adjectives(text):
+    assert found(f"eine {text} Beteiligung", "de", PERCENT) == [(text, "10", "percent")]

@@ -55,10 +55,11 @@ MAX_DIGITS = 40
 _TOKEN_RE = re.compile(
     rf"(?P<digits>\.?\d++(?:[.,'’´]\d++)*+)|(?P<symbol>[{''.join(FRACTION_SYMBOLS)}])|(?P<word>[^\W\d_]++)|(?P<other>[^\s])"
 )
-_CURRENCY_BEFORE_RE = re.compile(r"(?:\p{Sc}|\b[A-Z]{3})\s{0,2}[-(\[]?$")
+_CURRENCY_BEFORE_RE = re.compile(r"(?:\p{Sc}|\b[A-Z]{3}|\bS/\.?)\s{0,2}[-(\[]?$")
 _CURRENCY_BEHIND_RE = re.compile(
     r"\s{0,2}(?:\p{Sc}|(?:of\s|de\s)?(?:[A-Z]{3}\b|(?i:dollars?|euros?|pounds?|pesos?|d[óo]lares|reais)\b))"
 )
+_GLUED_PERCENT_RE = re.compile(r"(\w{3,60})(prozentig(?:e[nmrs]?)?)")
 _HARD_SPACE = "\u00a0\u202f\u2009"
 _GROUP_RE = re.compile(r"\d{3}(?:[.,]\d{1,2})?")
 _INDIAN_GROUPS_RE = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}")
@@ -97,6 +98,15 @@ def tokenize(text: str, language: NumberLanguage) -> list[Token]:
     for match in _TOKEN_RE.finditer(text):
         kind = match.lastgroup
         word = match.group().lower()
+        percent = _GLUED_PERCENT_RE.fullmatch(word) if kind == "word" and language.code == "de" else None
+        if percent:
+            # "zehnprozentige": the number is read, "prozentige" stays as its unit
+            start = match.start()
+            parts = language.compound.fullmatch(percent.group(1))
+            spans = parts.spans(1) if parts else [percent.span(1)]
+            if parts or language.starts_number(percent.group(1)):
+                tokens.extend(Token(start + a, start + b, "word", word[a:b]) for a, b in [*spans, percent.span(2)])
+                continue
         if kind == "word" and language.compound is not None and not language.starts_number(word) and len(word) < 120:
             parts = language.compound.fullmatch(word)
             if parts:
@@ -355,10 +365,30 @@ class NumberReader:
             after += 1
             if not group.isdecimal():
                 break
+        if after == index + 1 and self._is_split_after_comma(after):
+            digits, after = f"{digits},{self.tokens[after + 1].text}", after + 2
+            return digits, after
         if (after > index + 1 and digits[-3] in ".,") or digits[-2:-1] in (".", ","):
             head, tail = re.split(r"[.,]", digits)
             digits = f"{head}{self.decimal}{tail}"
         return digits, after
+
+    def _is_split_after_comma(self, index: int) -> bool:
+        """ "S/. 92, 700.00": a stray space inside a sum, behind a currency"""
+        return (
+            self._is(index, "other", ",")
+            and not self._gap(index)
+            and self._is(index + 1, "digits")
+            and self._gap(index + 1) == " "
+            and re.fullmatch(r"\d{3}\.\d\d", self.tokens[index + 1].text) is not None
+            and bool(
+                _CURRENCY_BEFORE_RE.search(
+                    self.text,
+                    max(0, self.tokens[index - 1].start - 6),
+                    self.tokens[index].start - len(self.tokens[index - 1].text),
+                )
+            )
+        )
 
     def _is_part_of_code(self, index: int, after: int) -> bool:
         """Letters or underscores right before the digits: "A5", "EX_10". A currency may stand there: "USD5,000"."""
@@ -421,6 +451,8 @@ class NumberReader:
             return scale, index
         token = self._get(index)
         if token is not None and token.kind == "word" and token.text in self.language.short_scales:
+            if re.compile(r"/\s?[^\W\d_]").match(self.text, token.end):
+                return None  # "$1.500.000 M/CTE", Colombian legal tender
             if len(self._gap(index)) <= 2 and (
                 self.everything or token.text not in ("m", "mm") or self._is_near_currency(index)
             ):
@@ -450,6 +482,8 @@ class NumberReader:
         """ "and one-half", "and 50/100", "and no/100" """
         if self._is(index, "word", *self.language.joiners) or self._is(index, "other", "&"):
             return self._read_fraction(index + 1)
+        if self.language.code == "es" and self._is(index, "word", "con") and self._is(index + 3, "digits", "100"):
+            return self._read_fraction(index + 1)  # "mil quinientos con 00/100 soles"
         return None
 
     def _read_fraction(self, index: int) -> tuple[Decimal, int] | None:

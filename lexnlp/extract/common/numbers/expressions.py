@@ -163,7 +163,7 @@ _PHRASES = {
             **{"m.n.$": "MXN", "ar$": "ARS", "col$": "COP"},
         },
         default_currency="USD",
-        minor_joiner=r"(?:\s+(?:y|con))?\s+",
+        minor_joiner=r"(?:\s*,)?(?:\s+(?:y|con))?\s+",
         price=r"precio|costo?",
     ),
     "pt": _Phrases(
@@ -441,7 +441,8 @@ class QuantityReader:
             return None
         char = text[gap]
         if char in "%％‰":
-            return self.phrases.percent[char], gap + 1, char
+            ending = re.compile(r"ige[nmrs]?(?!\w)").match(text, gap + 1) if self.language == "de" else None
+            return self.phrases.percent[char], ending.end() if ending else gap + 1, char
         if not char.isalpha() or (gap == position and self.language != "de" and char not in "bBp"):
             return None
         for name, end in self._word_runs(gap, 4):
@@ -449,6 +450,8 @@ class QuantityReader:
                 return self.phrases.percent[name], end, name
         if self.language == "de":
             word = re.compile(r"[^\W\d_]+").match(text, gap)
+            if word and re.match(r"prozentig(?:e[nmrs]?)?$", word.group(), re.IGNORECASE):
+                return _PERCENT, word.end(), "prozent"
             if word and word.group().lower().endswith("prozent"):
                 return _PERCENT, word.end(), word.group().lower()
         return None
@@ -485,6 +488,26 @@ class QuantityReader:
     # Money
 
     def _read_money(self, index: int, position: int) -> Quantity | None:
+        return self._read_thousands(index) or self._read_plain_money(index, position)
+
+    def _read_thousands(self, index: int) -> Quantity | None:
+        """ "TEUR 25", "25 T€": German accounts are in thousands"""
+        number = self.numbers[index]
+        if self.language != "de" or not number.in_digits:
+            return None
+        start, end = number.start, number.end
+        found = _THOUSANDS_BEFORE_RE.search(self.text, max(0, start - 8), start)
+        if found:
+            start = found.start()
+        else:
+            found = _THOUSANDS_BEHIND_RE.match(self.text, end)
+            if not found:
+                return None
+            start, end = self._minus(start), found.end()
+        code = {"€": "EUR"}.get(found.group("code"), found.group("code"))
+        return Quantity(MONEY, start, end, self._signed(number.value * 1000, number, start), code, number=number)
+
+    def _read_plain_money(self, index: int, position: int) -> Quantity | None:
         number = self.numbers[index]
         if self.text[number.end : number.end + 1] in ("º", "ª", "°"):
             return None  # "$ 2º do art. 30", a misread "§"
@@ -665,6 +688,8 @@ class QuantityReader:
         if symbol:
             code = "DEM" if symbol.group() == "DM" else currencies.PREFIXES.get(symbol.group().lower())
             return _Currency(code, STATED, symbol.end()) if code else None
+        if self.language == "es" and re.compile(r"UF(?!\w)").match(self.text, position):
+            return _Currency("CLF", STATED, position + 2)  # the Chilean unidad de fomento
         names, longest = _names(self.language)
         for name, end in self._word_runs(position, min(longest, 7)):
             code = names.get(name)
@@ -727,6 +752,8 @@ class QuantityReader:
             country = self._peso_country()
             if country:
                 return country, REGION
+        if self.language == "es" and not re.search(r"\bUS\s?\$|\bUSD\b|\bd[óo]lar(?:es)?\b", self.text, re.IGNORECASE):
+            return None, ASSUMED  # some ten Spanish-speaking countries write "$"
         return "USD", ASSUMED
 
     def _peso_country(self) -> str | None:
@@ -767,6 +794,8 @@ class QuantityReader:
                 self.text, number.end
             )
             is_mexican = local is not None and local.group().strip()[0] in "Mm"
+            if re.match(r"0\d\d/", self.text[number.start : number.end]):
+                number = replace(number, value=number.value / 10)  # "024/100" for .024
             return number.value, local.end() if local else number.end, "MXN" if is_mexican else None
         thousandths = re.compile(r"\s+(cent|mil)[ée]simos?\b", re.IGNORECASE).match(self.text, number.end)
         if thousandths and number.value < 1000:
@@ -830,7 +859,13 @@ class QuantityReader:
             or self._percent_unit(number.end)
         ):
             return None
+        if re.fullmatch(r"(?:19|20)\d\d", written) and ":" not in trigger.group():
+            return None  # "Die Kosten 2023 sind bekannt"
+        if self.language == "de" and re.compile(r"\s+[A-ZÄÖÜ][a-zäöüß]").match(self.text, number.end):
+            return None  # "Preis: 1.200 Stück"
         code, basis = self.phrases.default_currency, ASSUMED
+        if self.language in ("de", "pt") and self.region in currencies.TERRITORY_CURRENCY:
+            code, basis = currencies.TERRITORY_CURRENCY[self.region], REGION
         if self.language in ("en", "es"):
             code, basis = self._shared_currency("$")
         return Quantity(MONEY, number.start, number.end, number.value, code, basis=basis, number=number)
@@ -1132,6 +1167,7 @@ class QuantityReader:
     def _merge_restatements(self, found: list[Quantity]) -> list[Quantity]:
         merged: list[Quantity] = []
         for item in found:
+            item = self._include_legal_tender(item)
             previous = merged[-1] if merged else None
             joined = previous and self._join(previous, item)
             if joined:
@@ -1141,6 +1177,15 @@ class QuantityReader:
             widened = self._include_bare_number(item)
             merged.append(item if previous and widened.start < previous.end else widened)
         return merged
+
+    def _include_legal_tender(self, item: Quantity) -> Quantity:
+        """ "$1.500.000 M/CTE": moneda corriente, the Colombian peso"""
+        if self.language != "es" or item.kind != MONEY or self.region not in (None, "CO"):
+            return item
+        if item.basis == STATED and item.unit != "COP":
+            return item
+        behind = _COLOMBIAN_TENDER_RE.match(self.text, item.end)
+        return replace(item, end=behind.end(), unit="COP", basis=STATED) if behind else item
 
     def _join(self, first: Quantity, second: Quantity) -> Quantity | None:
         if first.kind != second.kind or not _PAREN_BETWEEN_RE.fullmatch(self.text, first.end, second.start):
@@ -1224,6 +1269,11 @@ _DOLLAR_NAMES = {
     "es": frozenset(),
     "pt": frozenset(),
 }
+_THOUSANDS_BEFORE_RE = re.compile(r"(?<!\w)[TtKk](?P<code>EUR|CHF|USD|€)\s{0,2}$")
+_THOUSANDS_BEHIND_RE = re.compile(r"\s{0,2}[TtKk](?P<code>EUR|CHF|USD|€)(?!\w)")
+_COLOMBIAN_TENDER_RE = re.compile(
+    r"\s*\(?(?:M\s?/\s?(?:CTE|L|C)(?!\w)\.?|moneda\s+(?:corriente|legal)(?:\s+colombiana)?(?!\w))", re.I
+)
 _NO_PRICE_RE = re.compile(r"\w|[.,:/]\d|\s*[/:]|\s*(?:times|percent|x)\b", re.IGNORECASE)
 #: "60 miles per hour" and "744 km?", a misread "km²", are no lengths
 _SPEED_RE = re.compile(
@@ -1244,7 +1294,9 @@ _INCHES_BEFORE_RE = re.compile(
 _MAP_SCALE_RE = re.compile(r"1\s?:\s?[1-9]\d{0,2}(?:[,. ]?\d00|00)(?:[,. ]?000)?")
 #: Tables that became text have the currency and the number in cells of their own
 _CELL_RE = re.compile(rf"(?:^|\s)(?:[A-Z]{{1,2}})?[{_SYMBOL_CLASS}]\s*$")
-_PAREN_BETWEEN_RE = re.compile(r"\s*[,-]?\s*[(\[]\s*")
+_PAREN_BETWEEN_RE = re.compile(
+    r"\s*[,-]?\s*[(\[]\s*(?:(?:in\s+(?:worten|words)|en\s+letras?|por\s+extenso|say)\s*:?\s*)?", re.IGNORECASE
+)
 _TIME_UNIT_RE = re.compile(
     r"[\s\)-]*(?:(?:calendar|business|working|trading|consecutive)\s+)?(?:seconds?|minutes?|hours?|days?|weeks?|months?|"
     r"quarters?|years?|tag(?:en?)?|wochen?|monat(?:en?)?|jahr(?:en?)?|stunden?|minuten?|días?|dias?|mes(?:es)?|años?|anos?|"
