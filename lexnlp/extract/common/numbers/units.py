@@ -36,14 +36,24 @@ UNIT_KINDS: dict[str, str] = {
     ),
     **dict.fromkeys(
         [
-            *("milligram", "gram", "kilogram", "metric_ton", "ounce", "troy_ounce", "pound", "hundredweight"),
+            *(
+                "microgram",
+                "milligram",
+                "gram",
+                "kilogram",
+                "metric_ton",
+                "ounce",
+                "troy_ounce",
+                "pound",
+                "hundredweight",
+            ),
             *("ton", "short_ton", "long_ton", "carat", "zentner", "arroba"),
         ],
         "mass",
     ),
     **dict.fromkeys(
         [
-            *("joule", "kilojoule", "megajoule", "gigajoule", "terajoule", "calorie", "kilocalorie"),
+            *("joule", "kilojoule", "megajoule", "gigajoule", "terajoule", "petajoule", "calorie", "kilocalorie"),
             *("watt_hour", "kilowatt_hour", "megawatt_hour", "gigawatt_hour", "terawatt_hour"),
             *("btu", "million_btu", "therm", "dekatherm", "barrel_of_oil_equivalent"),
         ],
@@ -106,6 +116,7 @@ _FORMS: dict[str, dict[str, tuple[str, ...]]] = {
         "gallon": ("gallon", "gallons", "gal.", "us gallons", "u.s. gallon", "u.s. gallons", "imperial gallons"),
         "bushel": ("bushel", "bushels"),
         "barrel": ("barrel", "barrels", "bbls", "bbl.", "bbls.", "barrels of oil"),
+        "microgram": ("microgram", "micrograms"),
         "milligram": ("milligram", "milligrams"),
         "gram": ("gram", "grams", "gramme", "grammes"),
         "kilogram": ("kilogram", "kilograms", "kilogramme", "kilogrammes", "kilo", "kilos", "kgs", "kgs."),
@@ -131,6 +142,7 @@ _FORMS: dict[str, dict[str, tuple[str, ...]]] = {
         "megajoule": ("megajoule", "megajoules"),
         "gigajoule": ("gigajoule", "gigajoules"),
         "terajoule": ("terajoule", "terajoules"),
+        "petajoule": ("petajoule", "petajoules"),
         "calorie": ("calorie", "calories"),
         "kilocalorie": ("kilocalorie", "kilocalories"),
         "watt_hour": ("watt hour", "watt hours", "watt-hour", "watt-hours"),
@@ -176,6 +188,7 @@ _FORMS: dict[str, dict[str, tuple[str, ...]]] = {
         "cubic_foot": ("kubikfuß", "kubikfuss"),
         "gallon": ("gallone", "gallonen"),
         "barrel": ("barrel", "barrels", "fass", "fässer"),
+        "microgram": ("mikrogramm",),
         "milligram": ("milligramm",),
         "gram": ("gramm",),
         "kilogram": ("kilogramm", "kilo", "kilos"),
@@ -368,6 +381,7 @@ SYMBOLS: dict[str, tuple[str, str]] = {
         "barrel": ("bbl", "Bbl", "BBL", "bbls", "Bbls", "BBLS"),
         "thousand_barrel": ("Mbbl", "Mbbls", "MBbl", "MBbls"),
         "million_barrel": ("MMbbl", "MMbbls", "MMBbl", "MMBbls"),
+        "microgram": ("mcg", "µg", "μg"),
         "milligram": ("mg",),
         "gram": ("g",),
         "kilogram": ("kg", "Kg", "KG"),
@@ -380,6 +394,7 @@ SYMBOLS: dict[str, tuple[str, str]] = {
         "megajoule": ("MJ",),
         "gigajoule": ("GJ",),
         "terajoule": ("TJ",),
+        "petajoule": ("PJ",),
         "kilocalorie": ("kcal",),
         "watt_hour": ("Wh",),
         "kilowatt_hour": ("kWh", "KWh", "KWH", "kwh"),
@@ -399,6 +414,15 @@ SYMBOLS: dict[str, tuple[str, str]] = {
         "horsepower": ("hp", "HP", "PS", "CV"),
     }.items()
     for symbol in symbols
+}
+
+#: Tenders in capital letters write the symbols so too: "SORO 500 ML". Elsewhere "5 MM" can be five millions.
+CAPITAL_SYMBOLS: dict[str, tuple[str, str]] = {
+    symbol: (UNIT_KINDS[unit], unit)
+    for symbol, unit in {
+        **{"MM": "millimeter", "CM": "centimeter", "M": "meter", "ML": "milliliter", "L": "liter"},
+        **{"MCG": "microgram", "MG": "milligram", "G": "gram", "T": "metric_ton", "HA": "hectare"},
+    }.items()
 }
 
 #: Forms and symbols that often mean something else after a number, so the reader needs more evidence:
@@ -454,4 +478,4 @@ AMBIGUOUS_UNITS: frozenset[str] = frozenset(
     ]
 )
 
-__all__ = ["AMBIGUOUS_UNITS", "KINDS", "SYMBOLS", "UNITS", "UNIT_KINDS"]
+__all__ = ["AMBIGUOUS_UNITS", "CAPITAL_SYMBOLS", "KINDS", "SYMBOLS", "UNITS", "UNIT_KINDS"]

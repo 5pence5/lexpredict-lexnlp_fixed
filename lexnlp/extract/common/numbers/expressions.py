@@ -132,7 +132,7 @@ _PHRASES = {
         times=r"(?!)",
         of=r"von|eines|vom",
         before_currency="",
-        references=r"§+|art\.|artikel|abs\.|absatz|nr\.|ziff\.|ziffer|rn\.?|rz\.?|satz",
+        references=r"§+|art\.|artikeln?|abs\.|absatz|nr\.|ziff\.|ziffer|rn\.?|rz\.?|satz",
         prefixes={
             **{"fr.": "CHF", "fr": "CHF", "sfr.": "CHF", "euro": "EUR", "dm": "DEM", "franken": "CHF"},
             **{"s": "ATS", "ös": "ATS", "szr": "XDR"},
@@ -890,6 +890,10 @@ class QuantityReader:
             return None
         joined = self.patterns.range_.match(self.text, start)
         is_between = False
+        if first is None:
+            dimensions = self._read_dimensions(index)
+            if dimensions:
+                return dimensions
         if not joined:
             joined = self.patterns.between_and.match(self.text, start)
             is_between = bool(joined)
@@ -936,6 +940,23 @@ class QuantityReader:
                 return [replace(first, value=first.value * following.scale), second]
         return None
 
+    def _read_dimensions(self, index: int) -> list[Quantity] | None:
+        """ "8 1/2 x 11 inches", "10 x 20 x 30 cm": all sides have the unit of the last one"""
+        sides = [self.numbers[index]]
+        while len(sides) < 3 and index + len(sides) < len(self.numbers):
+            following = self.numbers[index + len(sides)]
+            if not _TIMES_RE.fullmatch(self.text, sides[-1].end, following.start):
+                break
+            sides.append(following)
+        if len(sides) == 1 or not all(side.in_digits for side in sides):
+            return None
+        last = self._read_measure(index + len(sides) - 1)
+        if last is None or last.kind != "length":
+            return None
+        return [Quantity("length", side.start, side.end, side.value, last.unit, number=side) for side in sides[:-1]] + [
+            last
+        ]
+
     def _share_currency(self, first: Quantity, index: int) -> Quantity | None:
         """ "$5-10 million": the currency of the first number holds for the second"""
         number, following = self.numbers[index], self.numbers[index + 1]
@@ -952,6 +973,8 @@ class QuantityReader:
     def _can_share(self, number: Number, following: Number) -> bool:
         if number.value >= following.value and number.mantissa > following.mantissa:
             return False
+        if number.in_digits and following.in_digits and 0 < number.value < 10 and following.value > 1000 * number.value:
+            return False  # "2-7000 gal tanks"
         # a year in front: "in 2019 to 5%"
         written = self.text[number.start : number.end]
         return not re.fullmatch(r"(?:19|20)\d\d", written) or following.value > 1000
@@ -1089,15 +1112,54 @@ class QuantityReader:
         if unit is None:
             return None
         kind, name, end = unit
+        written = self.text[first.start : first.end]
+        if not first.in_digits and _BARE_MILLION_RE.fullmatch(written):
+            if re.search(r"\b(?:per|por|pro)\s+$", self.text[max(0, first.start - 6) : first.start], re.IGNORECASE):
+                return None  # "Dollars per million BTU" names a unit of price
+        if (
+            kind == "mass"
+            and end - first.end == 1
+            and _LETTERED_BEFORE_RE.search(self.text, max(0, first.start - 12), first.start)
+        ):
+            return None  # "Artikel 33a, 37g"
+        misread = _SQUARE_KILOMETER_RE.match(self.text, end) if name == "kilometer" else None
+        if misread:
+            kind, name, end = "area", "square_kilometer", misread.end()
         if _SPEED_RE.match(self.text, end) and kind == "length":
             return None
-        value = number.value
+        value = self._measured_value(first, number, name)
+        start = first.start
+        spaced = self._spaced_groups(index, name) if number is first else None
+        if spaced:
+            start, value = spaced
         half = re.compile(r"\s+(?:y\s+medi[oa]|e\s+mei[oa])\b").match(self.text, end)
         if half and self.language in ("es", "pt"):
             # "un metro y medio cuadrado"
             kind, name, end = self._extended(kind, name, half.end())
             value += Decimal("0.5")
-        return Quantity(kind, first.start, end, value, name, number=number)
+        return Quantity(kind, start, end, value, name, number=number)
+
+    def _measured_value(self, first: Number, number: Number, name: str) -> Decimal:
+        """Spanish without a country: "50,000 litros" is fifty thousand in Mexico and Peru, and hardly ever fifty."""
+        written = self.text[number.start : number.end]
+        is_open = self.language == "es" and not self.region and number.other_value is not None and "," in written
+        # surveys measure distances to the millimetre: "66,366 metros"
+        if is_open and (name != "meter" or written.endswith("000")):
+            return max(number.value, number.other_value)
+        return number.value
+
+    def _spaced_groups(self, index: int, name: str) -> tuple[int, Decimal] | None:
+        """ "388 291 ha" in an English text. Units of small things are left out: "item 2 100 ml"."""
+        number = self.numbers[index]
+        if not index or self.language != "en" or name not in _BIG_UNITS:
+            return None
+        head = self.numbers[index - 1]
+        between = self.text[head.start : number.end]
+        if not re.fullmatch(r"\d{2,3} \d{3}(?:\.\d+)?", between) or self._is_reference(head.start):
+            return None
+        if re.search(r"[\d.,]\s?$", self.text[max(0, head.start - 2) : head.start]):
+            return None
+        return head.start, Decimal(between.replace(" ", ""))
 
     def _unit(self, position: int, number: Number) -> tuple[str, str, int] | None:
         text = self.text
@@ -1112,10 +1174,24 @@ class QuantityReader:
         filler = re.compile(r"de\s+", re.IGNORECASE).match(text, gap) if self.language in ("es", "pt") else None
         for start in {filler.end() if filler else gap: None, gap: None}:
             symbol = re.compile(r"[^\W\d_]+(?:[²³23](?!\d))?|[㎡㎥]").match(text, start)
-            if symbol and not text[symbol.end() : symbol.end() + 1].isalnum():
+            if (
+                symbol
+                and not text[symbol.end() : symbol.end() + 1].isalnum()
+                and not self._is_part_of_reference(number, position, start, symbol)
+            ):
                 form = symbol.group()
                 found = units.SYMBOLS.get(form)
-                if found and form not in _UNRELIABLE_UNITS[self.language]:
+                if (
+                    found
+                    and "\n" in text[position:gap]
+                    and form in units.AMBIGUOUS_UNITS
+                    and len(form) == 2
+                    and form.isupper()
+                ):
+                    found = None
+                if found is None or form in _UNRELIABLE_UNITS[self.language]:
+                    found = self._symbol_in_context(form, symbol.end(), number)
+                if found:
                     return self._extended(*found, symbol.end())
             for name, end in self._word_runs(start, 4):
                 found = units.UNITS[self.language].get(name)
@@ -1124,6 +1200,57 @@ class QuantityReader:
                 if name in _MASS_AND_MONEY and not _MASS_BEHIND_RE.match(text, end):
                     continue
                 return self._extended(*found, end)
+        return None
+
+    def _is_part_of_reference(self, number: Number, position: int, start: int, symbol: re.Match) -> bool:
+        """
+        One letter behind a number is a unit less often than something else: "Rdnr. 20 m. w. N.", "052-2008L-EM",
+        "Block 15/16g", "L.1L.C.", "2 L 823/91", "art. 167-G".
+        """
+        text, form, end = self.text, symbol.group(), symbol.end()
+        if form.isupper() and re.compile(r"-[A-Z]").match(text, end):
+            return True
+        if len(form) > 1:
+            return False
+        gap = text[position:start]
+        before = text[max(0, number.start - 1) : number.start]
+        return (
+            bool(re.compile(r"-\w|\.\s?\w\.|\s\d+/\d").match(text, end))
+            or (gap == "-" and form.isupper())
+            or (gap.strip() not in ("", "-"))  # "37 de l'esmentada"
+            or ("\n" in gap and text[number.start : number.end].isdecimal())
+            or (number.is_fraction and "/" in text[number.start : number.end])
+            or (before.isalpha() and before.isupper())
+            or text[number.end - 1 : number.end] in ("-", "–", "—")
+        )
+
+    def _symbol_in_context(self, form: str, end: int, number: Number) -> tuple[str, str] | None:
+        """Symbols that need more evidence: "81 m", "450,000 t" and the capitals of "SORO FISIOLÓGICO 500 ML"."""
+        text = self.text
+        if self.language in ("es", "pt") and form.upper() in units.CAPITAL_SYMBOLS:
+            if form == "HA" or (form.istitle() and len(form) == 2 and form != "Mm"):
+                return units.CAPITAL_SYMBOLS[form.upper()]
+            before = [c for c in text[max(0, number.start - 40) : number.start] if c.isalpha()][-8:]
+            if form.isupper() and len(before) > 4 and all(c.isupper() for c in before):
+                return units.CAPITAL_SYMBOLS[form]
+            if form in ("ML", "CM", "MG", "MCG") or (
+                form in ("MM", "M") and _SIDE_BEFORE_RE.search(text, max(0, number.start - 20), number.start)
+            ):
+                return units.CAPITAL_SYMBOLS[form]
+        if self.language == "es" and form == "Has" and number.is_formatted:
+            return "area", "hectare"
+        if self.language == "es" and form in ("bl", "bls") and number.is_formatted:
+            return "volume", "barrel"
+        if self.language == "de" and form == "Ar":
+            return "area", "are"
+        if self.language != "en":
+            return None
+        if form == "t" and (number.is_formatted or re.compile(r"/\s?(?:year|yr|a|day|d|h|ha)\b").match(text, end)):
+            return "mass", "metric_ton"
+        if form == "m":
+            before, behind = text[max(0, number.start - 45) : number.start], text[end : end + 25]
+            if _METERS_BEFORE_RE.search(before) or _METERS_BEHIND_RE.match(behind):
+                return "length", "meter"
         return None
 
     def _extended(self, kind: str, unit: str, end: int) -> tuple[str, str, int]:
@@ -1231,7 +1358,7 @@ class QuantityReader:
 
     def _include_words_behind(self, item: Quantity) -> Quantity:
         """ "$5,000.00 (five thousand)" """
-        if item.kind != MONEY:
+        if item.kind not in (MONEY, *MEASURES):
             return item
         opening = _PAREN_BETWEEN_RE.match(self.text, item.end)
         if not opening:
@@ -1241,6 +1368,12 @@ class QuantityReader:
             return item
         number = self.numbers[index]
         closing = re.compile(r"\s*[)\]]").match(self.text, number.end)
+        if item.kind in MEASURES:
+            # "five thousand hectares (5,000 has.)", "mil pies cúbicos (1.000 PC)": the short form need not be known
+            closing = closing or re.compile(r"\s*[^\W\d_]{1,4}\.?\s*[)\]]").match(self.text, number.end)
+            if closing and _same(number.value, item.value):
+                return replace(item, end=closing.end())
+            return item
         if number.in_digits or not closing or not _same(number.value, item.value):
             return item
         return replace(item, end=closing.end())
@@ -1302,6 +1435,30 @@ _NO_PRICE_RE = re.compile(r"\w|[.,:/]\d|\s*[/:]|\s*(?:times|percent|x)\b", re.IG
 _SPEED_RE = re.compile(
     r"\s*(?:/\s*(?:h|hr|s|sec|min)|per\s+(?:hour|second|minute)|an\s+hour|pro\s+stunde|por\s+hor?a|por\s+minuto)\b|"
     r"\s*\^|\s*\?\s*[(,;a-zà-ÿ]",
+    re.IGNORECASE,
+)
+#: A scanner reads "km²" as "km?"
+_SQUARE_KILOMETER_RE = re.compile(r"\?(?=\s*(?:[(,;a-zà-ÿ]|\n))")
+_TIMES_RE = re.compile(r"\s?(?:x|X|×|by|por)\s?")
+_BARE_MILLION_RE = re.compile(r"(?:million|mill[óo]n|millones|milh[ãa]o|milh[õo]es)", re.IGNORECASE)
+_LETTERED_BEFORE_RE = re.compile(
+    r"(?:\d[a-z]\s?(?:,|und|bis|[-–])|(?:artikeln?|art\.|§+)(?:\s?\d+\s?(?:bis|und|[-–]))?)\s?$", re.IGNORECASE
+)
+_SIDE_BEFORE_RE = re.compile(
+    r"\b(?:largura|comprimento|altura|di[âa]metro|espessura|profundidade?|ancho|largo|longitud|espesor|medidas?)\s*:?\s*$",
+    re.IGNORECASE,
+)
+_BIG_UNITS = frozenset(
+    ["hectare", "acre", "cubic_meter", "square_meter", "metric_ton", "kilowatt_hour", "megawatt_hour", "gigawatt_hour"]
+)
+_METERS_BEFORE_RE = re.compile(
+    r"\b(?:elevations?|altitude|heights?|depths?|lengths?|widths?|diameter|distance|radius|spacing|thickness|wide|high|deep|"
+    r"long|tall|above|below|within|buffer|perimeter)\b[^.;\d]{0,30}$|\d\s?m\s?(?:x|×|by|to|and|[-–])\s?$",
+    re.IGNORECASE,
+)
+_METERS_BEHIND_RE = re.compile(
+    r"\s*(?:(?:x|×|by|to|and|[-–])\s?\d+(?:[.,]\d+)?\s?m\b|(?:in\s+)?(?:length|width|height|depth|diameter|wide|high|deep|"
+    r"long|tall|thick|above|below|from\s+the)\b)",
     re.IGNORECASE,
 )
 _INCHES_BEHIND_RE = re.compile(
