@@ -40,7 +40,9 @@ _NUMERALS: Final[dict[str, Numeral]] = {
     "upperRoman": "ROMAN", "lowerRoman": "roman", "upperLetter": "LETTER",
     "lowerLetter": "letter", "ordinalText": "word", "cardinalText": "word",
 }  # fmt: skip
-_CONTENTS_STYLE: Final = re.compile(r"(?:toc|table of figures|table of authorities)\b", re.I)
+_CONTENTS_STYLE: Final = re.compile(
+    r"(?:toc (?:\d|heading)|table of (?:figures|authorities)|index \d)$", re.IGNORECASE
+)
 _CLOSING: Final = re.compile(
     r"\s*(?:in witness|as witness|signed\b|executed (?:as|by|on)|this (?:agreement|deed|contract)"
     r" (?:has been|is) (?:entered|executed|signed)|en foi de quoi|zu urkund|en fe de lo cual)",
@@ -198,7 +200,11 @@ class Assembler:
         properties = line.properties
         outline = properties.outline
         plan.outline = outline if outline is not None and 0 <= outline <= 8 else None
-        plan.contents = line.source.in_contents or bool(_CONTENTS_STYLE.match(line.style_name))
+        # Contents pages without a field are known by their style. A list number means that the
+        # style was borrowed for real headings.
+        plan.contents = line.source.in_contents or (
+            line.number is None and bool(_CONTENTS_STYLE.match(line.style_name))
+        )
         if plan.contents:
             return plan
         number = line.number

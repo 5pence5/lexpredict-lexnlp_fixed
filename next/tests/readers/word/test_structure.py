@@ -287,6 +287,16 @@ def test_contents_are_not_clauses() -> None:
     assert len([b for b in document.blocks if b.kind == "clause"]) == 1
 
 
+def test_headings_that_borrow_a_contents_style_are_clauses() -> None:
+    style = '<w:style w:type="paragraph" w:styleId="T"><w:name w:val="{}"/></w:style>'
+    data = [para("Scope", style="T", num=1, level=0), para("It covers all.", num=1, level=1)]
+    for name in ("TOC 2-2", "toc 2"):
+        document = read_docx(docx(*data, numbering=LEGAL, styles=style.format(name)))
+        assert show(document)[0] == "clause 1"
+    entry = docx(para("Scope 4", style="T"), styles=style.format("toc 2"))
+    assert [b.kind for b in read_docx(entry).blocks] == ["contents"]
+
+
 def test_special_characters() -> None:
     inner = "<w:tab/><w:br/><w:noBreakHyphen/><w:softHyphen/>"
     symbol = '<w:sym w:font="Symbol" w:char="F0B7"/>'

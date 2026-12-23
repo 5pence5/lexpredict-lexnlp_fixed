@@ -122,10 +122,10 @@ def test_strange_values(value: str) -> None:
     )
     cell = f'<w:tc><w:tcPr><w:gridSpan w:val="{value}"/></w:tcPr>{para("Cell")}</w:tc>'
     row = f'<w:tr><w:trPr><w:gridBefore w:val="{value}"/></w:trPr>{cell}</w:tr>'
+    level = f'<w:lvl w:ilvl="{value}"><w:start w:val="{value}"/><w:lvlText w:val="%1"/></w:lvl>'
     numbering = (
-        f'<w:abstractNum w:abstractNumId="{value}"><w:lvl w:ilvl="{value}">'
-        f'<w:start w:val="{value}"/><w:lvlText w:val="%1"/></w:lvl></w:abstractNum><w:num w:numId="{value}">'
-        f'<w:abstractNumId w:val="{value}"/></w:num>'
+        f'<w:abstractNum w:abstractNumId="{value}">{level}</w:abstractNum>'
+        f'<w:num w:numId="{value}"><w:abstractNumId w:val="{value}"/></w:num>'
     )
     data = docx(wild, f"<w:tbl>{row}</w:tbl>", numbering=numbering)
     assert "Text\nCell\n" in read_docx(data).text
