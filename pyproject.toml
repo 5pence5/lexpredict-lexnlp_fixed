@@ -86,6 +86,8 @@ test = [
   "pyarrow>=23.0.1",
   # Both citation engines are tested.
   "eyecite>=2.7.8,<2.8",
+  # Only for lexnlp/tests/upload_benchmarks.py
+  "elasticsearch>=8.17,<10",
 ]
 dev = [
   "pytest>=8.3.0",
@@ -98,8 +100,6 @@ dev = [
   "pylint>=3.3.0",
   "sphinx>=7.4.0",
   "twine>=5.1.1",
-  # Only for lexnlp/tests/upload_benchmarks.py
-  "elasticsearch>=8.17,<10",
 ]
 docs = [
   "sphinx>=7.4.0",

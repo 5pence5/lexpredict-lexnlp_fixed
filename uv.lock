@@ -1043,7 +1043,6 @@ citations = [
 ]
 dev = [
     { name = "build" },
-    { name = "elasticsearch" },
     { name = "memory-profiler" },
     { name = "pylint" },
     { name = "pytest" },
@@ -1071,6 +1070,7 @@ ner = [
     { name = "spacy" },
 ]
 test = [
+    { name = "elasticsearch" },
     { name = "eyecite" },
     { name = "pyarrow" },
     { name = "pytest" },
@@ -1113,7 +1113,7 @@ requires-dist = [
     { name = "cloudpickle", specifier = ">=3.0,<4" },
     { name = "courts-db", specifier = ">=0.10.29,<1" },
     { name = "dateparser", specifier = ">=1.2,<2" },
-    { name = "elasticsearch", marker = "extra == 'dev'", specifier = ">=8.17,<10" },
+    { name = "elasticsearch", marker = "extra == 'test'", specifier = ">=8.17,<10" },
     { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<2.8" },
     { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<2.8" },
     { name = "gensim", marker = "python_full_version < '3.14' and extra == 'doc2vec-training'", specifier = ">=4.3.3,<5" },
