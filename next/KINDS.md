@@ -16,6 +16,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `date`, `date.effective`, `date.expiry`, `date.signature` | Calendar dates | `DateValue`, `RangeValue` |
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
 | `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
+| `period.lookback` | A period that is measured and not due, such as "the 12 months before the claim" | `DeadlineRule` |
 | `recurrence` | A time that repeats: "each calendar quarter" | `RecurrenceValue` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
@@ -34,7 +35,8 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `finding.drafting` | Undefined, unused or doubly defined terms, and broken references | `terms.fault` |
 
 Relation kinds have their own names: `clause.part_of`, `term.refers_to`, `mention.refers_to`, `reference.points_to`,
-`citation.antecedent`, and `payment.based_on` (a formula uses an amount the document defines).
+`citation.antecedent`, `payment.based_on` (a formula uses an amount the document defines) and
+`anchored_to` (a deadline starts from a date).
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.
 

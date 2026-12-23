@@ -560,6 +560,7 @@ dev = [
     { name = "hypothesis" },
     { name = "jsonschema" },
     { name = "mypy" },
+    { name = "pypdfium2" },
     { name = "pytest" },
     { name = "pytest-xdist" },
     { name = "ruff" },
@@ -568,7 +569,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "anthropic", marker = "extra == 'claude'", specifier = ">=1.0" },
+    { name = "anthropic", marker = "extra == 'claude'", specifier = ">=1.14" },
     { name = "numpy", marker = "extra == 'ocr'", specifier = ">=2.0" },
     { name = "onnxruntime", marker = "extra == 'ocr'", specifier = ">=1.20" },
     { name = "opencv-python-headless", marker = "extra == 'ocr'", specifier = ">=4.10" },
@@ -580,10 +581,11 @@ provides-extras = ["claude", "pdf", "ocr"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "anthropic", specifier = ">=1.0" },
+    { name = "anthropic", specifier = ">=1.14" },
     { name = "hypothesis", specifier = ">=6.120" },
     { name = "jsonschema", specifier = ">=4.23" },
     { name = "mypy", specifier = ">=1.14" },
+    { name = "pypdfium2", specifier = ">=5.0" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "pytest-xdist", specifier = ">=3.6" },
     { name = "ruff", specifier = ">=0.15" },
