@@ -7,17 +7,28 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from .only import extract
 
-LABELS = Path(__file__).parent / "labels" / "uk_dev.jsonl"
+LABELS = Path(__file__).parent / "labels"
 # kind: (labels found with the exact span and the right value, at least; other results, at most)
 INTERNATIONAL = {"gb.iban", "lei", "isin"}  # left to the European pack
 FLOORS = {
-    "citation.legislation": (110, 0),
-    "citation.rule": (8, 0),
-    "citation.case": (47, 0),
-    "citation.court": (13, 0),
-    "identifier": (35, 1),
+    "uk_dev.jsonl": {
+        "citation.legislation": (110, 0),
+        "citation.rule": (8, 0),
+        "citation.case": (47, 0),
+        "citation.court": (13, 0),
+        "identifier": (35, 1),
+    },
+    "rules_dev.jsonl": {
+        "citation.legislation": (43, 0),
+        "citation.rule": (91, 0),
+        "citation.case": (8, 0),
+        "citation.court": (13, 0),
+        "identifier": (49, 0),
+    },
 }
 
 
@@ -45,10 +56,11 @@ def _agrees(kind: str, value: object, label: dict[str, object]) -> bool:
     return value.id == label["value"]
 
 
-def test_scores_do_not_drop() -> None:
+@pytest.mark.parametrize("name", FLOORS)
+def test_scores_do_not_drop(name: str) -> None:
     right: Counter[str] = Counter()
     extra: Counter[str] = Counter()
-    for line in LABELS.read_text(encoding="utf-8").splitlines():
+    for line in (LABELS / name).read_text(encoding="utf-8").splitlines():
         passage = json.loads(line)
         text = passage["text"]
         spans = [s for s in passage["spans"] if s.get("scheme") not in INTERNATIONAL]
@@ -67,6 +79,6 @@ def test_scores_do_not_drop() -> None:
                 extra[kind] += not overlaps
             elif not label.get("ignore"):
                 right[kind] += _agrees(kind, item.value, label)
-    for kind, (least, most) in FLOORS.items():
+    for kind, (least, most) in FLOORS[name].items():
         assert right[kind] >= least, (kind, right[kind])
         assert extra[kind] <= most, (kind, extra[kind])

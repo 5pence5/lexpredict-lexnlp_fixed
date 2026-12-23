@@ -17,6 +17,17 @@ Added
 * ``get_cusip`` finds CINS codes, which begin with a letter.  ``get_ssns`` and
   ``get_us_phones`` accept non-breaking hyphens, and
   ``get_us_phones`` finds a number inside parentheses.
+* English definition annotations carry the meaning of the term, how it is
+  defined, its aliases and its scope.  Condition annotations carry their kind,
+  the clause they introduce and the clause they govern.  Constraint annotations
+  carry an operator and the limit.  Many more trigger phrases are recognised.
+* A new definition model.  ``parser_ml_classifier`` is now a
+  ``DefinitionCandidateDetector``: ``load_compressed()`` loads the bundled JSON
+  model, annotations have the same shape as those of the rules, and texts over
+  127 words no longer fail.  ``definition_model_layered.skops.zip`` is no longer
+  bundled.  ``LayeredDefinitionDetector`` still reads models trained by users.
+* ``scripts/score_clauses.py`` and labelled contract passages in
+  ``benchmarks/labels`` measure all of this.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the

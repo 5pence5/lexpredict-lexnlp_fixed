@@ -372,6 +372,10 @@ def test_dates(text: str, expected: list[str]) -> None:
 )
 def test_awkward_text_stays_fast(piece: str) -> None:
     text = piece * (20_000 // len(piece))
+    # The first use loads data and compiles patterns, which is not measured here.
+    references("pt").find("")
+    list(values("pt").money(""))
+    companies("pt").find("")
     start = time.perf_counter()
     references("pt").find(text)
     list(values("pt").money(text))

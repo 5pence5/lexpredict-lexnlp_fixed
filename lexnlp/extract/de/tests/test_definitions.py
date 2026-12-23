@@ -65,14 +65,20 @@ class TestParseDeutscheDefinitions(TestCase):
     def test_parse_de_definitions_simple(self):
         text = load_resource_document("lexnlp/extract/de/sample_de_definitions01.txt", "utf-8")
         ret = get_definition_annotation_list(text)
-        self.assertGreater(len(ret), 5)
-
-        start = ret[0].coords[0]
-        end = ret[0].coords[1]
-        def_name = ret[0].name
-        self.assertTrue("Diensteanbieter" in def_name)
-        definition = text[start:end]
-        self.assertTrue(def_name in definition)
+        self.assertEqual(
+            [
+                "TMG",
+                "Diensteanbieter",
+                "niedergelassener Diensteanbieter",
+                "drahtloses lokales Netzwerk",
+                "Nutzer",
+                "Verteildienste",
+                "kommerzielle Kommunikation",
+                "audiovisuelle Mediendienste auf Abruf",
+            ],
+            [d.name for d in ret],
+        )
+        self.assertEqual("Diensteanbieter", text[slice(*ret[1].coords)])
         annotate_definitions_text(text, ret, "output/de_definitions_01.html")
 
     def test_parse_for_clear_def_name(self):
@@ -83,8 +89,8 @@ class TestParseDeutscheDefinitions(TestCase):
             + "mit Ausnahme der in § 2 Absatz 1 Nummer 1 und 2 des Kreditwesengesetzes genannten Institute, oder "
             + "die Versicherungsunternehmen ist im Sinne des Artikels 2 Absatz 1 der Richtlinie 91/674/EWG des Rates vom 19."
         )
-        ret = get_definition_list(text)
-        assert len(ret) > 0
+        # the law refers to terms defined elsewhere, it defines none
+        self.assertEqual([], get_definition_list(text))
 
     def test_parse_de_definitions_tail_break(self):
         """
@@ -104,9 +110,7 @@ class TestParseDeutscheDefinitions(TestCase):
         )
         ret = get_definition_annotation_list(text)
         self.assertGreater(len(ret), 0)
-        # TODO: sind unbewegliches Vermögen im Sinne is a false positive
-        names = {d.name.strip(' "'): True for d in ret}
-        self.assertEqual(True, "Vermögensgegenstände" in names)
+        self.assertEqual(["Vermögensgegenstände"], [d.name for d in ret])
 
     def test_file_samples(self):
         tester = TypedAnnotationsTester()

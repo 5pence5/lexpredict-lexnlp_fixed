@@ -4,7 +4,8 @@ Eu gosto de cantar ao sol
 -------------------------------------------------------------------------------
 total=1
 0)locale=pt
-0)name="O ser humano"
+0)name=O ser humano
+0)coords=(27, 39)
 0)text="O ser humano": uma anatomia moderna humana
 
 
@@ -21,7 +22,7 @@ Pico della Mirandola (PDM)
 -------------------------------------------------------------------------------
 total=1
 0)name=PDM
-0)coords=(0, 20)
+0)coords=(22, 25)
 
 
 -------------------------------------------------------------------------------

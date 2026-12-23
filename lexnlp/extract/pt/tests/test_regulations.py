@@ -117,3 +117,21 @@ class TestRegulationsParserDataFrameInjection(TestCase):
         p = RegulationsParser(regulations_dataframe=custom_df)
         self.assertIn("lei", p.start_triggers)
         self.assertNotIn("regulamento", p.start_triggers)
+
+
+def test_references_as_courts_write_them() -> None:
+    """Forms from Brazilian court decisions which were cut short or ran into the next heading."""
+    cases = {
+        "conforme o art. 457, § 4º, do CPPM.": "art. 457, § 4º, do CPPM",
+        "nos termos da Lei nº 9.494⁄96, que": "Lei nº 9.494⁄96",
+        "viola o art. 73, VI, b, da Lei das Eleições.\nPara o caso": "art. 73, VI, b, da Lei das Eleições",
+        "conforme o ART. 73, VI, B, DA LEI DAS ELEIÇÕES.\nCONFIGURAÇÃO.": "ART. 73, VI, B, DA LEI DAS ELEIÇÕES",
+        "nos termos do § 6º do art. 209 do RI/TCU, cabe": "§ 6º do art. 209 do RI/TCU",
+        "ofensa ao art. 93, IX, da Carta Magna.": "art. 93, IX, da Carta Magna",
+    }
+    for text, expected in cases.items():
+        assert [ant.text for ant in get_regulation_annotations(text)] == [expected], text
+
+
+def test_law_in_capitals_without_a_name_is_not_a_reference() -> None:
+    assert list(get_regulation_annotations("AFRONTA A LEI E DISSÍDIO NÃO DEMONSTRADOS.\nAGRAVO")) == []
