@@ -78,7 +78,7 @@ def answers(capability, text, found):
                 yield item.start, item.end, deadline(item.value)
         elif capability == "clause":
             heading = next((p for p in item.parts if p.role == "heading"), item)
-            yield item.start, heading.end, item.value.label
+            yield item.start, heading.end, None
         else:
             yield item.start, item.end, written(item.value)
 

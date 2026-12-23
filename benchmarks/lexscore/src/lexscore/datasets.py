@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
-from .scoring import LOOSE_EDGES, WHITESPACE, Answer, Document, lines_of
+from .scoring import LOOSE_EDGES, WHITESPACE, Answer, Document, Span, lines_of
 
 _HF = "https://huggingface.co/datasets"
 _SENTENCES = f"{_HF}/rcds/MultiLegalSBD/resolve/990afcdbdacf55f5d39a3ff8ff3a497d5445d5a5/data"
@@ -538,12 +538,14 @@ def label_tasks(path: Path) -> dict[str, Task]:
             if "sha256" in row and hashlib.sha256(text.encode()).hexdigest() != row["sha256"]:
                 raise ValueError(f"{row['id']}: this is not the text that was labelled")
             spans = [s for s in row["spans"] if s["type"] == kind]
-            answers = [
-                Answer((span,), accepted_values(kind, s.get("value")))
-                for s in spans
-                if not s.get("ignore")
-                for span in (lines_of(text, (s["start"], s["end"])) if by_line else [(s["start"], s["end"])])
-            ]
+            # A label two parties share, such as "Sellers", is one place with two right values.
+            places: dict[Span, list[str]] = {}
+            for s in spans:
+                if not s.get("ignore"):
+                    whole = (s["start"], s["end"])
+                    for span in lines_of(text, whole) if by_line else [whole]:
+                        places.setdefault(span, []).extend(accepted_values(kind, s.get("value")))
+            answers = [Answer((span,), tuple(values)) for span, values in places.items()]
             ignore = [(s["start"], s["end"]) for s in spans if s.get("ignore")]
             group = row.get("group", row["id"])
             documents.append(Document(row["id"], group, row["split"], text, answers, ignore))
