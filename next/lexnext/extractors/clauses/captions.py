@@ -11,23 +11,21 @@ from __future__ import annotations
 import re
 from typing import Final
 
-_AGR: Final = (
-    r"(?: (?:of|to|under|in) (?:the |this )?(?:agreement|contract|lease|note|plan|indenture))?"
-)
+_AGR: Final = r"(?: (?:of|to|under|in) (?:the |this )?(?:agreement|contract|lease|note|plan|indenture|deed|licen[sc]e|tenancy|grant))?"
 _NO: Final = r"(?:no |non )?"
 
 # type -> regular expressions matched against a whole normalised caption part
 ALIASES: Final[dict[str, str]] = {
     "governing_law": r"(?:governing|applicable|controlling|choice of|proper) laws?|laws? governing|governed by|governing law and construction|laws?|conflicts? of laws?(?: .*)?",
-    "jurisdiction": r"(?:consent|submission|submit)? ?(?:to )?(?:exclusive )?(?:personal )?jurisdictions?(?: of courts)?|venues?|(?:choice of )?forum(?: selection)?|service of process|(?:exclusive )?(?:jurisdiction|venue)|consent to service(?: of process)?|courts",
+    "jurisdiction": r"(?:consent|submission|submit)? ?(?:to )?(?:exclusive )?(?:personal )?jurisdictions?(?: of courts)?|venues?|(?:choice of )?forum(?: selection)?|service of process|(?:exclusive )?(?:jurisdiction|venue)|consent to service(?: of process)?|courts|agents? for service(?: of process)?",
     "arbitration": r"(?:binding |mandatory )?arbitrations?|agreement to arbitrate|arbitration (?:of disputes|procedures?|agreement)",
     "dispute_resolution": r"(?:informal )?(?:disputes?|dispute resolutions?|resolution of disputes|settlement of disputes|mediation|escalation)(?: procedures?| process)?",
     "jury_waiver": r"(?:mutual )?waiver of (?:right to )?(?:a )?(?:trial by jury|jury trials?)|jury(?: trial)?(?: waiver)?|jury trial",
-    "assignment": rf"{_NO}(?:assignments?|assignability|assignable|nonassignability|nonassignment)(?: by .*)?{_AGR}|restrictions? on assignment|prohibition (?:on|of|against) assignment|assignment (?:or|and) (?:delegation|transfer|subletting|sublease)|sub ?letting|subleasing|delegation(?: of duties)?|assignment of (?:rights|agreement|contract)(?: .*)?|sub ?contract(?:ing|ors?)",
+    "assignment": rf"{_NO}(?:assignments?|assignability|assignable|nonassignability|nonassignment)(?: by .*)?{_AGR}|restrictions? on assignment|prohibition (?:on|of|against) assignment|assignment (?:or|and) (?:delegation|transfer|subletting|sublease)|alienation|sub ?letting|subleasing|delegation(?: of duties)?|assignment of (?:rights|agreement|contract)(?: .*)?|sub ?contract(?:ing|ors?)",
     "successors": r"(?:permitted )?(?:successors?|heirs)(?: and| or)?(?: permitted)? ?(?:assigns|assignees|assignment|legal representatives)?|successors? and assigns(?: bound)?|binding (?:effect|agreement|nature)|benefits? of (?:the )?(?:agreement|parties)|parties bound|binding on successors|inurement|persons bound|successors bound",
     "change_of_control": r"(?:definition of |effect of )?change (?:in|of) control(?: .*)?|fundamental (?:changes?|transactions?)|corporate transactions?",
-    "term": rf"(?:initial )?(?:term|duration)(?: and (?:renewal|duration))?{_AGR}|term of employment|(?:automatic )?renewals?(?: terms?| options?)?|extensions?(?: of term| options?)?|options? to (?:renew|extend)|commencement(?: and duration)?|employment (?:term|period)|expiration(?: date)?|term of (?:the )?plan",
-    "termination": rf"(?:early )?terminations?{_AGR}(?: (?:for|without|upon|by|with) .*)?|termination of (?:employment|services?|agreement)(?: .*)?|rights? (?:to|of) (?:terminate|termination)|events of termination|grounds for termination|cancellation|notice of termination|termination (?:rights?|events?)|resignation",
+    "term": rf"(?:initial )?(?:term|duration)(?: and (?:renewal|duration))?{_AGR}|term of employment|(?:automatic )?renewals?(?: terms?| options?)?|extensions?(?: of term| options?)?|options? to (?:renew|extend)|commencement(?: and duration)?|employment (?:term|period)|expiration(?: date)?|term of (?:the )?plan|(?:contractual|minimum|fixed) term|duration of .*|expiry(?: date)?",
+    "termination": rf"(?:early )?terminations?{_AGR}(?: (?:for|without|upon|by|with) .*)?|termination of (?:employment|services?|agreement)(?: .*)?|rights? (?:to|of) (?:terminate|termination)|events of termination|grounds for termination|cancellation|notice of termination|(?:\w+ s )?(?:break (?:clause|right|option|notice)|right to (?:break|determine))(?: .*)?|determination|winding up|termination (?:rights?|events?)|resignation",
     "effect_of_termination": r"(?:effects?|consequences?) of (?:expiration|termination|expiry)(?: .*)?|(?:rights|obligations|procedures?|duties|payments)(?: and obligations)? (?:upon|on|after|following) (?:expiration|termination)(?: .*)?|wind ?down|post termination(?: .*)?|return of (?:materials|property|company property|documents)",
     "survival": r"survival(?: .*)?|survivorship",
     "indemnification": r"(?:mutual |general |limited )?(?:indemnification|indemnity|indemnities|indemnifications|hold harmless)(?: (?:by|of|for|from|to|obligations?|procedures?|generally|claims?).*)?|defense of claims|third party claims?|contribution",
@@ -38,7 +36,7 @@ ALIASES: Final[dict[str, str]] = {
     "insurance": r"(?:maintenance of |evidence of |general )?(?:insurance|insurances|liability insurance)(?: (?:requirements?|coverage|policies|by .*|proceeds))?|maintenance of insurance|waivers? of subrogation|d and o insurance",
     "confidentiality": r"(?:confidentiality|confidential (?:information|treatment|materials?)|non ?disclosure|nondisclosure|confidential|proprietary information|trade secrets|protection of confidential information|return of confidential information|non ?disclosure of confidential information)(?: (?:agreement|obligations?|undertaking|of .*))?",
     "publicity": r"(?:no )?(?:publicity|public (?:announcements?|statements?|disclosures?)|press releases?|use of names?|announcements|publications?|advertising)(?: .*)?",
-    "data_protection": r"data (?:privacy|protection|security|processing)(?: .*)?|(?:personal data|privacy|information security|personal information|gdpr)(?: .*)?|hipaa(?: compliance)?",
+    "data_protection": r"data (?:privacy|protection|security|processing)(?: .*)?|(?:personal data|privacy|information security|personal information|(?:uk )?gdpr)(?: .*)?|hipaa(?: compliance)?",
     "ip_ownership": r"(?:ownership(?: of (?:intellectual property|work product|inventions|developments|materials|data|rights|documents|proprietary rights).*)?|(?:intellectual property|proprietary)(?: rights)?(?: ownership)?|inventions?(?: assignment)?|assignment of (?:inventions|intellectual property|developments).*|work(?:s)? (?:product|made for hire|for hire)|reservation of rights|patents|copyrights?|trademarks?|ownership rights|patent rights|title to intellectual property)",
     "license_grant": r"(?:grants? of (?:the )?(?:licen[sc]es?|rights?|sublicenses?)|licen[sc]es?(?: grants?)?|licen[sc]e to .*|sub ?licen[sc](?:es?|ing)(?: rights)?|trademark licen[sc]e|licen[sc]e (?:rights|restrictions)|patent licen[sc]e|grant of licen[sc]e to .*)",
     "non_compete": r"(?:covenants? )?(?:not to compete|non ?compet(?:e|ition)|noncompet(?:e|ition))(?: (?:agreement|covenants?|provisions?))?|(?:agreement|covenant) not to compete|competition|competitive (?:activity|activities|business)",
@@ -46,11 +44,11 @@ ALIASES: Final[dict[str, str]] = {
     "exclusivity": r"(?:exclusivity|exclusive (?:dealing|rights|appointment|supplier|arrangement)|non ?exclusivity|nonexclusivity|no ?shop)(?: .*)?",
     "non_disparagement": r"(?:mutual )?(?:non ?disparagement|nondisparagement|no disparagement|disparagement)",
     "first_refusal": r"(?:rights? of first (?:refusal|offer|negotiation)|first refusal(?: right)?)(?: .*)?|preemptive rights",
-    "payment": r"(?:payments?|payment (?:terms|of .*fees?|schedule|procedures?|method)|terms of payment|(?:method|manner|time|form) (?:and time )?of payment|invoic(?:es?|ing)(?: and payment)?|billing|late (?:payments?|charges?|fees?)|fees and payments?|general payment terms|place of payment|interest on (?:late|overdue) .*|payments generally)",
+    "payment": r"(?:payments?|payment (?:terms|of .*fees?|schedule|procedures?|method)|terms of payment|(?:method|manner|time|form) (?:and time )?of payment|repayments?|payment of (?:the )?grant|grant payments?|invoic(?:es?|ing)(?: and payment)?|billing|late (?:charges?|fees?)|fees and payments?|general payment terms|place of payment|payments generally)",
     "interest": r"(?:interest(?: rates?)?|computation of interest|default (?:rate|interest))(?: .*)?",
     "fees": r"(?:fees?|service fees?|management fees?|compensation|consideration|royalt(?:y|ies)(?: .*)?|commissions?|pricing|prices?|charges|purchase price|consulting fees?|commitment fees?|administrative fees?|milestone payments?|license fees?)",
     "expenses": r"(?:(?:reimbursement|payment) of )?(?:(?:business|reasonable|transaction) )?(?:fees and |costs and )?(?:expenses?|costs)(?: (?:reimbursement|of .*))?|costs and expenses|fees and expenses|expense reimbursement|costs expenses(?: .*)?|(?:attorneys?|attorney s|attorneys|legal) fees(?: .*)?|undertaking for costs",
-    "taxes": r"(?:payment of )?(?:taxes|tax|tax matters|tax returns|tax status|tax treatment|sales tax|transfer taxes|property taxes|real estate taxes|gross up|taxes and assessments|tax consequences|federal income tax.*)",
+    "taxes": r"(?:payment of )?(?:taxes|tax|vat|value added tax|tax matters|tax returns|tax status|tax treatment|sales tax|transfer taxes|property taxes|real estate taxes|gross up|taxes and assessments|tax consequences|federal income tax.*)",
     "tax_withholding": r"(?:tax )?withholding(?: taxes| tax| of taxes| obligations?| requirements?)?|withholding and deductions|responsibility for taxes",
     "audit_records": r"(?:books(?: and| of)? (?:records|account).*|records?(?: (?:retention|keeping).*)?|audits?(?: rights?)?|record ?keeping|maintenance of (?:books and )?records|inspection(?:s| rights?| of (?:books|property|records).*)?|books and records.*|right to audit|visitation.*|audit and inspection)",
     "force_majeure": r"force majeure(?: .*)?|excus(?:ed|able) (?:performance|delays?)|acts of god|unavoidable delays?",
@@ -91,7 +89,7 @@ ALIASES: Final[dict[str, str]] = {
     "subsidiaries": r"(?:formation of |additional )?subsidiaries(?: .*)?",
     "solvency": r"solvency(?: .*)?",
     "compliance_with_laws": r"(?:compliance(?: with (?:all |applicable )?(?:laws?|legal requirements|regulations|law and .*|laws and .*|governmental.*))|legal compliance|compliance|laws and regulations|compliance with securities laws.*|export(?: controls?| compliance).*)",
-    "anti_corruption": r"(?:anti ?corruption|anti ?bribery|foreign corrupt practices|fcpa|sanctions|ofac|anti ?money laundering|anti ?terrorism|patriot act|usa patriot act|money laundering)(?: .*)?",
+    "anti_corruption": r"prevention of (?:bribery|corruption|fraud)(?: .*)?|(?:anti ?corruption|anti ?bribery|foreign corrupt practices|fcpa|sanctions|ofac|anti ?money laundering|anti ?terrorism|patriot act|usa patriot act|money laundering)(?: .*)?",
     "environmental": r"(?:environmental|hazardous (?:materials?|substances?|waste))(?: .*)?",
     "erisa": r"(?:certain |compliance with )?erisa(?: .*)?|employee benefit plans",
     "affiliate_transactions": r"(?:transactions|dealings|agreements|contracts) with (?:affiliates|related parties|interested persons)|(?:affiliate|related party|affiliated) transactions|limitations? on transactions with affiliates",
@@ -130,7 +128,7 @@ ALIASES: Final[dict[str, str]] = {
 _COMPILED: Final = {kind: re.compile(pattern) for kind, pattern in ALIASES.items()}
 # Captions that say nothing about the content: neither a type nor "none of these".
 _EMPTY: Final = re.compile(
-    r"(?:[a-z]{1,3}|(?:the|this|all|each|any|other|certain|general|miscellaneous|additional|further|"
+    r"(?:(?!(?:vat|tax)$)[a-z]{1,3}|(?:the|this|all|each|any|other|certain|general|miscellaneous|additional|further|"
     r"section|article|exhibit|ex|schedule|annex|appendix|form|page|table|source|now|if|upon|except|"
     r"notwithstanding|during|with|for|unless|without|to|from|company|employee|employer|borrower|lender|"
     r"tenant|landlord|seller|buyer|purchaser|trustee|agent|party|parties|licensee|licensor|agreement|"
@@ -167,6 +165,9 @@ _ONE_SUBJECT: Final = re.compile(
 )
 
 
+_LATE_INTEREST: Final = re.compile(r"(?:interest on )?(?:late|overdue) (?:payments?|sums|amounts)")
+
+
 def types_of(caption: str) -> frozenset[str] | None:
     """Return the types a caption names.
 
@@ -177,6 +178,8 @@ def types_of(caption: str) -> frozenset[str] | None:
     text = re.sub(r"^(?:section|article)? ?[0-9ivx]{1,4} (?=[a-z]{3})", "", text)
     if not text or _EMPTY.fullmatch(text):
         return None
+    if _LATE_INTEREST.fullmatch(text):
+        return frozenset({"interest", "payment"})
     if not _ONE_SUBJECT.fullmatch(text):
         found = {_single(p) for p in re.split(r" and ", text)}
         if len(found) > 1 and None not in found:
