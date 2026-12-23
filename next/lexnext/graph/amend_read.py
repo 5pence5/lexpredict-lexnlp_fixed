@@ -2659,6 +2659,8 @@ class _Reader:
             return (), None
         # "Add Attachment I, ..., and Attachment J, ..., to Attachment 1"
         every = [x for t in _targets(masked, _refs(masked, verb.end, s.end)) for x in t.labels]
+        if not every:
+            return (), None
         parent = every[-1].rpartition(" > ")[0]
         if not parent:
             return (every[0],), None

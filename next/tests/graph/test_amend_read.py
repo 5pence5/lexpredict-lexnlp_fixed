@@ -682,3 +682,8 @@ def test_repeated_text_takes_linear_time(unit):
         read_amendments(text)
         times.append(time.perf_counter() - start)
     assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise
+
+
+def test_an_addition_that_names_no_number_does_not_crash() -> None:
+    found = read_amendment("This Amendment hereby add section in r entitled \u201cSe\u201d")
+    assert [i.op for i in found.instructions] == ["other"]
