@@ -105,7 +105,7 @@ The rules were changed a little after the first run on this set, using other con
 
 **Invented contracts, held back.** Six contracts written for this test, given facts, on their first run: who is bound .96, deadline .96, amount 1.00, breach of one duty .51 (precision .94, recall .35). Plainly worded questions were fully answered three times in four; loosely worded ones about one time in sixteen. The misses were then used to improve the rules, so today's higher scores on these files prove nothing.
 
-**Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2.
+**Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2. Later, 22 other real contracts were checked by an AI: of 105 changes, 47 were fully right. New wording that ran on into the next instruction and whole sections replaced where only a part changes were the dangerous faults. Both are now fixed for the forms seen there, but have not been checked on fresh amendments. A change to a whole clause is left to a person whenever anything suggests that only a part is meant.
 
 What this means in practice:
 
