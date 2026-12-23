@@ -73,7 +73,7 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 - English only.
 - Calculations that run over several sentences, or are set out in tables, are not joined into one.
 - Outside a liability cap, formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
-- The purpose is right about three times in four. Check it before relying on it. The probability given with it tracks agreement with AI labels to within about 6 points on average, but it is too sure between 80% and 90%.
+- The purpose is right about three times in four on US company filings, and only about 56% of the time on more varied contracts (147 of 264 amounts from 57 contracts in six countries, where two AI readers agreed). Check it before relying on it. The probability given with it was measured on the filings, so it is too sure elsewhere.
 
 ## How well it works
 
