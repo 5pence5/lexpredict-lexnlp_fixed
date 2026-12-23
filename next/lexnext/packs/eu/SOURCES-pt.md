@@ -7,37 +7,26 @@ forms. They hold no text of any provision.
 
 ## Attribution to keep with the data
 
-> Fonte: Diário da República Eletrónico, Imprensa Nacional-Casa da Moeda, S. A. https://diariodarepublica.pt
-> Retrieved 2026-12-23. Changed: selected, shortened and re-encoded. Not an official version and not endorsed.
+> Source: EU Publications Office, Cellar, https://publications.europa.eu. © European Union, reused under Decision
+> 2011/833/EU. Retrieved 2026-12-23. Changed: selected, shortened and re-encoded. Not an official version.
 
-## 1. Diário da República: `data/laws/pt.tsv` and the law names in `pt.toml`
+## 1. National measures reported to the EU: `data/laws/pt.tsv`
 
-- Data: the public search of https://diariodarepublica.pt. `tools/build_pt.py` reads the list of acts that have a
-  consolidated version, then looks up by number the other acts that `pt.toml` names, and writes the table.
-- Site notice, https://diariodarepublica.pt/dr/geral/avisos-legais: "O acesso universal e gratuito compreende a
-  possibilidade de impressão, arquivo, pesquisa e livre acesso ao conteúdo dos atos publicados nas 1.ª e 2.ª séries do
-  Diário da República." The notice names no licence and does not speak of reuse. The page footer reserves all rights.
-- Reuse therefore rests on the law:
-  - Lei n.º 26/2016, artigo 19.º, n.º 1, as worded by Lei n.º 68/2021
-    (https://diariodarepublica.pt/dr/detalhe/lei/68-2021-170221042): "Os documentos administrativos cujo acesso seja
-    autorizado, nos termos da presente lei, podem ser reutilizados para fins comerciais ou não comerciais, salvo o
-    disposto em contrário na presente lei ou em legislação específica."
-  - Decreto-Lei n.º 83/2016, preamble (https://diariodarepublica.pt/dr/detalhe/decreto-lei/83-2016-105371771), on this
-    very service: "a disponibilização desses conteúdos em formatos passíveis de reutilização (dados abertos) de forma
-    livre e integral, a todos os cidadãos".
-  - Código do Direito de Autor (https://diariodarepublica.pt/dr/detalhe/decreto-lei/63-1985-326921), artigo 8.º, n.º 1:
-    texts of laws and official decisions "não beneficiam de protecção".
-  - Lei n.º 26/2016, artigo 19.º, n.º 5, in its first wording, asks to name the source and the date and not to distort
-    the information. Hence the attribution above.
-- **Open point.** Decreto-Lei n.º 122/2000, artigo 12.º, protects the maker of a database against reuse of a
-  substantial part. The table takes seven short fields for a small share of the acts in the journal, but nobody at the
-  Imprensa Nacional has confirmed that this is fine. Ask them if the table is to be sold on its own.
-- ELI addresses (`https://data.dre.pt/eli/…`) follow the journal's own pattern with the date of publication. A sample
-  of each kind of act was opened. The journal has none for acts before 1991 or for resolutions, so those have only
-  the address of their page.
-- No act was found for the Código Comercial and for the Código do IMT as such; they have an id but no act.
+- Data: the laws that Portugal reported as carrying out EU directives, from the SPARQL endpoint
+  https://publications.europa.eu/webapi/rdf/sparql. `tools/build_pt.py` writes the table: 2,119 acts with number, date,
+  short title and, for 172 of them, the ELI.
+- Licence: Decision 2011/833/EU, quoted in `SOURCES-eu.md`.
+- An earlier version of this table came from the website of the Diário da República. It was withdrawn on 2026-12-23,
+  because that site states no licence for its database. No row was carried over.
+- Acts outside the table are recognised by number and date. Their address is made from the pattern of the ELI.
 
-## 2. Courts
+## 2. Names of codes and well-known laws in `pt.toml`
+
+Written by hand for this project: 88 usual names and abbreviations, with the number of the act that approved each. The
+numbers are single facts, checked one by one against https://diariodarepublica.pt. No act was found for the Código
+Comercial and for the Código do IMT as such; they have an id but no act.
+
+## 3. Courts
 
 - Kinds and names of the judicial courts, the five Relações and the courts with special jurisdiction: Lei n.º 62/2013,
   https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514, and Decreto-Lei n.º 49/2014,
@@ -47,13 +36,13 @@ forms. They hold no text of any provision.
 - Names of courts that no longer exist (Tribunal de Círculo, Varas, Supremo Tribunal Militar), the CAAD and the
   short forms (TRL, Rel. Porto, T.R.C. …) are common usage seen in decisions. No single official list was used.
 
-## 3. Company forms
+## 4. Company forms
 
 - GLEIF, Entity Legal Forms (ISO 20275), https://api.gleif.org/api/v1/entity-legal-forms, country PT.
 - Terms, https://www.gleif.org/en/meta/lei-data-terms-of-use: "The data available through the Access Service are
   provided under the CC0 licence, see CC0 1.0 Universal (CC0 1.0)."
 
-## 4. Used for tests only, nothing copied
+## 5. Used for tests only, nothing copied
 
 - Decisions from dgsi.pt as republished in the dataset `hugosousa/dgsi` on Hugging Face, statutes and summaries from
   the Diário da República. The rules were run over them and samples were read. No passage is in this repository.

@@ -121,4 +121,4 @@ Read the figures as agreement with those labels. "Right" means the right law and
 
 Over the six languages with these readers, dates were right in 196 of 198 cases and money in 91 of 93.
 French company names are weak: 7 of 17 found, 2 with the right name.
-The development half scores higher (84% to 100% found) because the rules were tuned on it.
+The passages of that run have since moved to the development files, so a later figure needs new passages.
