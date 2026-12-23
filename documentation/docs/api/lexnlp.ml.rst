@@ -12,6 +12,14 @@ Subpackages
 Submodules
 ----------
 
+lexnlp.ml.doc2vec module
+------------------------
+
+.. automodule:: lexnlp.ml.doc2vec
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 lexnlp.ml.gensim\_utils module
 ------------------------------
 

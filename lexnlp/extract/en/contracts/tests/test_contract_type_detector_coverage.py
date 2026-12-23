@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import joblib
 import pytest
-from gensim.models.doc2vec import Doc2Vec
 from pandas import Series
 
 from lexnlp.extract.en.contracts.contract_type_detector import ContractTypeDetector
+from lexnlp.ml.doc2vec import Doc2VecInference
 
 
 def _vector(values: list[float], labels: list[str]) -> Series:
@@ -33,7 +33,7 @@ class TestInit:
             return d2v_sentinel
 
         monkeypatch.setattr(joblib, "load", _fake_joblib_load)
-        monkeypatch.setattr(Doc2Vec, "load", _fake_d2v_load)
+        monkeypatch.setattr(Doc2VecInference, "load", _fake_d2v_load)
         detector = ContractTypeDetector(str(rf_path), str(d2v_path))
         assert detector.rf_model is rf_sentinel
         assert detector.d2v_model is d2v_sentinel

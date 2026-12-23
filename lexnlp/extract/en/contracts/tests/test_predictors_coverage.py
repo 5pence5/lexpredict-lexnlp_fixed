@@ -58,12 +58,10 @@ class TestIsContractFallbackFailure:
         legacy_path.write_bytes(b"junk")
         monkeypatch.setattr(ml_catalog, "get_path_from_catalog", lambda tag: legacy_path)
 
-        import cloudpickle
-
         def fake_load(_file_obj):
             raise ValueError("cannot unpickle legacy model")
 
-        monkeypatch.setattr(cloudpickle, "load", fake_load)
+        monkeypatch.setattr("lexnlp.ml.doc2vec.load_pickle", fake_load)
         with pytest.raises(RuntimeError, match="legacy fallback model"):
             ProbabilityPredictorIsContract.get_default_pipeline()
 

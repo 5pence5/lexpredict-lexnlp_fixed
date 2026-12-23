@@ -43,10 +43,6 @@ dependencies = [
   "cloudpickle>=3.0,<4",
   "dateparser>=1.2,<2",
   "elasticsearch>=8.17,<10",
-  # gensim has no wheels for Python 3.14 and its sdist does not compile there.
-  # It is needed by the Doc2Vec contract-type helpers and by the published
-  # is-contract model, so is_contract() does not work on 3.14 until gensim does.
-  "gensim>=4.3.3,<5; python_version < '3.14'",
   "joblib>=1.5,<2",
   "lxml>=5.3,<7",
   "nltk>=3.10.4,<4",
@@ -106,6 +102,9 @@ audit = [
   "pip-audit>=2.7",
 ]
 stanford = []
+# Only for training new Doc2Vec models. Using them needs no gensim: see
+# ``lexnlp.ml.doc2vec``. gensim has no build for Python 3.14.
+doc2vec-training = ["gensim>=4.3.3,<5; python_version < '3.14'"]
 tika = ["tika>=2.6.0"]
 hub = ["huggingface_hub>=0.25"]
 arrow = ["pyarrow>=17"]

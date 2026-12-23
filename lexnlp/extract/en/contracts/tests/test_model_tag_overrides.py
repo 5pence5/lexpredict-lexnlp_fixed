@@ -81,13 +81,11 @@ def test_is_contract_default_pipeline_falls_back_to_legacy(monkeypatch, tmp_path
 
     monkeypatch.setattr(ml_catalog, "get_path_from_catalog", get_path)
 
-    import cloudpickle
-
     def fake_load(_file_obj):
         calls["load"] += 1
         return sentinel_pipeline
 
-    monkeypatch.setattr(cloudpickle, "load", fake_load)
+    monkeypatch.setattr("lexnlp.ml.doc2vec.load_pickle", fake_load)
 
     result = ProbabilityPredictorIsContract.get_default_pipeline()
     assert result is sentinel_pipeline

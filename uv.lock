@@ -780,7 +780,6 @@ dependencies = [
     { name = "cloudpickle" },
     { name = "dateparser" },
     { name = "elasticsearch" },
-    { name = "gensim", marker = "python_full_version < '3.14'" },
     { name = "joblib" },
     { name = "lxml" },
     { name = "nltk" },
@@ -820,6 +819,9 @@ dev = [
     { name = "sphinx" },
     { name = "twine" },
     { name = "ty" },
+]
+doc2vec-training = [
+    { name = "gensim", marker = "python_full_version < '3.14'" },
 ]
 docs = [
     { name = "sphinx" },
@@ -871,7 +873,7 @@ requires-dist = [
     { name = "cloudpickle", specifier = ">=3.0,<4" },
     { name = "dateparser", specifier = ">=1.2,<2" },
     { name = "elasticsearch", specifier = ">=8.17,<10" },
-    { name = "gensim", marker = "python_full_version < '3.14'", specifier = ">=4.3.3,<5" },
+    { name = "gensim", marker = "python_full_version < '3.14' and extra == 'doc2vec-training'", specifier = ">=4.3.3,<5" },
     { name = "huggingface-hub", marker = "extra == 'hub'", specifier = ">=0.25" },
     { name = "joblib", specifier = ">=1.5,<2" },
     { name = "lxml", specifier = ">=5.3,<7" },
@@ -912,7 +914,7 @@ requires-dist = [
     { name = "us", specifier = ">=2.0.2,<4" },
     { name = "zahlwort2num", specifier = ">=0.4.3,<1" },
 ]
-provides-extras = ["test", "dev", "docs", "audit", "stanford", "tika", "hub", "arrow", "ner"]
+provides-extras = ["test", "dev", "docs", "audit", "stanford", "doc2vec-training", "tika", "hub", "arrow", "ner"]
 
 [package.metadata.requires-dev]
 dev = [
