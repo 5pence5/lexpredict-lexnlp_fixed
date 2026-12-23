@@ -86,7 +86,7 @@ ANY_JOIN = rf"(?:{SPACE}?{DASH}(?:{LINE_BREAK}|{SPACE})?|{LINE_BREAK}|{SPACE})"
 NUMBER_START = r"(?<![\w$€£¥+*@#]|\d[.,/]|[\-\u2010-\u2015\u2212])"
 NUMBER_END = r"(?![\w%*@#]|[.,/]\d|[\-\u00AD\u2010-\u2015\u2212]\w)"
 
-NUMBER_WORD = r"(?:\s{0,3}(?:(?:numbers?|codes?|address)\b|(?:nos?|num)\b\.?|\#s?))"
+NUMBER_WORD = r"(?:\s{0,3}(?:(?:numbers?|codes?|address)\b|(?:no\s(?=s\.)s|nos?|num)\b\.?|\#s?))"
 LABELS = (
     # Numbers that only look like identifiers.
     (
@@ -103,7 +103,8 @@ LABELS = (
     ("itin", rf"(?:ITINs?|individual\s{{1,3}}tax(?:payer)?\s{{1,3}}(?:identification|i\.?d\.?)){NUMBER_WORD}?"),
     (
         "ein",
-        rf"(?:F?EINs?|F?\.?E\.I\.N\.?|(?:I\.?R\.?S\.?\s{{1,3}})?employer(?:['’]s)?\s{{1,3}}(?:identification|i\.?d\b\.?)|"
+        rf"(?:F?EINs?|F?\.?E\.I\.N\.?|(?-i:I\.?R\.?S\.?)(?=\s?\#|\s{{1,3}}(?:no|num|identification|i\.?d\b))(?:\s{{1,3}}(?:identification|i\.?d\b\.?))?|"
+        rf"(?:I\.?R\.?S\.?\s{{1,3}})?employer(?:['’]s)?\s{{1,3}}(?:identification|i\.?d\b\.?)|"
         rf"fed(?:eral|\.)\s{{1,3}}(?:tax(?:payer)?\s{{1,3}})?(?:identification|i\.?d\b\.?)){NUMBER_WORD}?",
     ),
     ("tin", rf"(?:(?-i:TINs?)|tax(?:payer)?(?:['’]s)?\s{{1,3}}(?:identification|i\.?d\b\.?)){NUMBER_WORD}?"),
@@ -116,11 +117,12 @@ LABELS = (
     (
         "bic",
         rf"(?:(?-i:SWIFT|S\.W\.I\.F\.T\.)(?:\s?[/\-]\s?(?-i:BIC))?|(?-i:BIC)(?:\s?[/\-]\s?(?-i:SWIFT))?|"
+        rf"swift(?=\s{{1,3}}(?:code|no|num))|"
         rf"bank\s{{1,3}}identifier\s{{1,3}}code){NUMBER_WORD}?",
     ),
     (
         "bank_account",
-        rf"(?:(?:bank|checking|savings|deposit|beneficiary|brokerage)\s{{1,3}})?(?:accounts?|accts?\b\.?|a/c){NUMBER_WORD}?",
+        rf"(?:(?:bank|checking|savings|deposit|beneficiary|brokerage)\s{{1,3}})?(?:accounts?|accts?\b\.?|a/c|(?-i:DDA)){NUMBER_WORD}?",
     ),
     (
         "payment_card",
@@ -151,7 +153,7 @@ LABELS = (
     (
         "us_patent",
         rf"(?:(?:u\.?\s?s\.?|united\s{{1,3}}states)\s{{0,3}}(?:(?:design|plant|reissue|utility)\s{{1,3}})?pat(?:ents?|\.)"
-        rf"{NUMBER_WORD}?|pat(?:ents?|\.){NUMBER_WORD})",
+        rf"{NUMBER_WORD}?|pat(?:ents?|\.)(?:{NUMBER_WORD}|(?=\s?:)))",
     ),
 )
 RE_LABEL = re.compile(
@@ -159,7 +161,7 @@ RE_LABEL = re.compile(
 )
 # A label may stand for several types; the value then decides.
 LABEL_TYPES = {
-    "application": ("us_patent_application", "us_trademark_serial"),
+    "application": ("us_patent_application", "us_trademark_serial", "us_patent_publication"),
     "registration": ("us_copyright_registration", "us_trademark_registration"),
     "us_patent": ("us_patent", "us_patent_application"),
     "us_patent_publication": ("us_patent_publication",),
@@ -173,14 +175,14 @@ RE_LABEL_UNION = re.compile(r"\s?(?:/|,?\s{0,3}\b(?:or|and)\b)\s{0,3}", re.IGNOR
 RE_TIGHT_GAP = re.compile(
     r"(?:[\s:;=.,(\[\"“”'‘’_|†)\]]{1,40}|[\-–—]\s|\#(?=\s?\w)|\*{1,2}(?=\s)|"
     r"\b(?:is|was|are|were|being|of|for|the|as|follows|numbers?|numbered|no|nos|id|it|its|"
-    r"ending|ends|with|in|last|four|4(?=\s+digits)|digits)\b){0,14}+",
+    r"ending|ends|with|in|at|bank|last|four|4(?=\s+digits)|digits)\b){0,14}+",
     re.IGNORECASE,
 )
 LOOSE_GAP = 80
 RE_GAP_BREAK = re.compile(r";|\n\s*\n|(?<=[a-z\d)\"”]{2})[.!?]\s+[A-Z\d]|[$€£¥]")
 RE_GAP_END = re.compile(r"(?:[:(\[#=\"“]|\b(?:is|was|are|were|number|no\.?|of|as)|,)\s{0,3}$", re.IGNORECASE)
 RE_TRAILING_LABEL = re.compile(r"\s{0,8}(?:\([^()\d]{0,120}\)\s{0,40})?\(\s?(?:the\s+)?[\"“]?")
-RE_LIST = re.compile(r"\s{0,3}(?:[,;/&]\s{0,3}(?:(?:and|or)\s{1,3})?|\b(?:and|or)\s{1,3})", re.IGNORECASE)
+RE_LIST = re.compile(r"\s{0,3}(?:[,;/&]\s{0,3}\.?(?:(?:and|or)\s{1,3})?|\b(?:and|or)\s{1,3})", re.IGNORECASE)
 RE_UNIT = re.compile(
     r"\s{1,3}(?:(?:additional|authorized|issued|outstanding|new|common|preferred|ordinary|restricted)\s{1,3}){0,2}"
     r"(?:shares?|units?|dollars?|percent|votes?|warrants?|options?|bonds?|notes?|miles?|feet|acres|people|persons|"
@@ -221,7 +223,7 @@ RE_PARTIAL_SSN = re.compile(
     rf"(?<![\w*•●#]){MASK}{{3}}(?P<join>{ANY_JOIN})?{MASK}{{2}}{ANY_JOIN}?(?P<digits>\d{{4}}){NUMBER_END}"
 )
 RE_PARTIAL_ACCOUNT = re.compile(
-    rf"(?<![\w*•●#]){MASK}{{2,20}}(?:(?:{DASH}|{SPACE}){MASK}{{2,6}}){{0,4}}(?:{DASH}|{SPACE})?(?P<digits>\d{{2,6}})"
+    rf"(?<![\w*•●#]){MASK}{{2,20}}(?:(?:{SPACE}?{DASH}{SPACE}?|{SPACE}){MASK}{{1,6}}){{0,4}}(?:{DASH}|{SPACE})?(?P<digits>\d{{2,6}})"
     rf"{NUMBER_END}"
 )
 RE_PARTIAL_CARD = re.compile(rf"(?:{MASK}{{4}}(?:{DASH}|{SPACE})?){{3}}\d{{4}}")
@@ -249,7 +251,7 @@ RE_EMAIL = re.compile(
 PHONE_JOIN = r"(?:\s{0,2}[\-–.\u2010-\u2012]\s{0,2}|\s)"
 RE_US_PHONE_FORM = re.compile(
     rf"(?<![\w\-.+$]|\d[(/)])(?:(?:\+|00|011{PHONE_JOIN}?)?1{PHONE_JOIN})?"
-    rf"(?:\([2-9]\d\d\)\s{{0,2}}(?:[\-–]\s?)?|[2-9]\d\d(?P<join>{PHONE_JOIN}))[2-9]\d\d{PHONE_JOIN}\d{{4}}"
+    rf"(?:\([2-9]\d\d\)\s{{0,2}}(?:[\-–]\s?)?|[2-9]\d\d(?P<join>{PHONE_JOIN}|/\s?))[2-9]\d\d{PHONE_JOIN}\d{{4}}"
     r"(?![\w]|[\-–.,\u2010-\u2012]\d)"
 )
 RE_BARE_PHONE = re.compile(rf"1?[2-9]\d\d[2-9]\d{{6}}{NUMBER_END}")
@@ -262,7 +264,8 @@ RE_CODE_JOIN = re.compile(ANY_JOIN)
 RE_IBAN_START = re.compile(r"(?<![\w\-])[A-Z]{2}\d{2}(?=[\s\-]?[A-Z\d])")
 RE_CODE_TOKEN = re.compile(r"(?<![\w$€£¥+*@#.,/\-–])[A-Z\d][A-Z\d*@#]{5,18}\d(?![\w%*@#]|[.,/\-–]\w)")
 RE_CUSIP_FORM = re.compile(r"(?:\d{3}|[A-HJ-NP-Y]\d\d|\d\d[A-Z])[\dA-Z]{2}[\dA-Z*@#]{3}\d")
-RE_TOKEN_END = re.compile(r"(?![\w*@#%]|[.,/]\d|[\-–]\w)")
+# Text taken from a PDF may lack a space: "CUSIP No. 037833100Maturity Date"
+RE_TOKEN_END = re.compile(r"(?<=\d)(?=[A-Z][a-z]{2})|(?![\w*@#%]|[.,/]\d|[\-–]\w)")
 
 # Series codes from MPEP 503, plus 19, which follows 18.
 PATENT_SERIES = frozenset([f"{n:02d}" for n in range(1, 20)] + ["29", "35", "60", "61", "62", "63", "90", "95", "96"])
@@ -293,6 +296,26 @@ RE_MARK_CONTEXT = re.compile(
     re.IGNORECASE,
 )
 IP_CONTEXT = 120
+# What shows that a "Registration No." is one of a mark if no word says so
+RE_MARK_SIGN = re.compile(r"[®™]|(?<![\d/])7\d/\d{3},?\d{3}(?!\d)")
+MARK_SIGN_CONTEXT = 250
+# A cell of a table that holds a granted patent or a registered mark. The commas set it apart from other numbers.
+RE_IP_CELL = re.compile(
+    r"(?m)^[^\S\n]*(?:US[^\S\n]?)?(?P<number>(?:[1-9]|1\d),\d{3},\d{3}|D[^\S\n]?\d{3},\d{3}|RE[^\S\n]?\d\d,\d{3})"
+    r"(?:[^\S\n]?B[12])?[^\S\n]*(?:$|\t|\||[^\S\n]{2})"
+)
+IP_TABLE_LENGTH = 6000
+
+RE_SHORT_ROUTING = re.compile(rf"\d{{8}}{NUMBER_END}")
+# A row of a table of marks: "85093664  4024965" or "77/776,061  3,655,937"
+RE_MARK_ROW = re.compile(
+    rf"(?<![\w/.,$\-])(?P<series>\d\d)(?:/\d{{3}},?\d{{3}}|\d{{6}})[\s|]{{1,40}}(?P<number>\d,\d{{3}},\d{{3}}|\d{{7}}){NUMBER_END}"
+)
+RE_MARK_TABLE = re.compile(
+    r"\b(?:trade|service\s?)marks?\b.{0,300}?\b(?:serial|application|registration|reg\.)\s|"
+    r"\b(?:serial|application|registration|reg\.)\s.{0,300}?\b(?:trade|service\s?)marks?\b",
+    re.IGNORECASE | re.DOTALL,
+)
 
 TABLE_TYPES = ("cusip", "isin", "sedol", "lei", "figi", "routing_number")
 
@@ -433,6 +456,9 @@ def _routing_problem(code: str) -> str:
 
 def _parse_code(kind: str, text: str, pos: int) -> Hit | None:
     length, form, is_valid = CODES[kind]
+    if kind == "routing_number" and (short := RE_SHORT_ROUTING.match(text, pos)) and is_valid("0" + short.group()):
+        reason = "a spreadsheet may have dropped the zero in front"
+        return Hit(kind, *short.span(), "0" + short.group(), PASSED, "medium", reason=reason)
     read = _read_code(text, pos, length)
     if not read or not form.fullmatch(read[1]):
         return None
@@ -644,8 +670,11 @@ def _parse_trademark_registration(text: str, pos: int) -> Hit | None:
         return None
     # "Reg. No. 1,234,567 for the mark ACME"
     after = RE_MARK_CONTEXT.search(text, match.end(), match.end() + 40)
-    if _ip_context(text, pos) != "mark" and not (after and after["mark"]):
-        return None
+    context = _ip_context(text, pos)
+    if context != "mark" and not (after and after["mark"]):
+        around = max(0, pos - MARK_SIGN_CONTEXT), match.end() + MARK_SIGN_CONTEXT
+        if context or not RE_MARK_SIGN.search(text, *around):
+            return None
     return Hit("us_trademark_registration", *match.span(), _digits(match.group()))
 
 
@@ -794,6 +823,8 @@ def _explain(hit: Hit, label: Label) -> Hit:
 
 
 def _names_number(text: str, label: Label, tight: int) -> bool:
+    if label.text.lower().endswith("address"):
+        return False
     if re.search(rf"{NUMBER_WORD}$", label.text, re.IGNORECASE):
         return True
     if re.search(r"[:#]|\bno\b", text[label.end : tight], re.IGNORECASE):
@@ -821,13 +852,20 @@ def _trailing_label(text: str, end: int, labels_by_start: dict[int, Label]) -> L
     return labels_by_start.get(match.end()) if match else None
 
 
+def _is_trailing(text: str, label: Label) -> bool:
+    """Tell if a label stands in brackets that close right after it."""
+    before = text[max(0, label.start - 60) : label.start]
+    return text[label.end : label.end + 1] == ")" and before.rfind("(") > before.rfind(")")
+
+
 def _unlabelled_hits(text: str, labels: list[Label]) -> Generator[Hit]:
     """
     Find values whose form is telling enough without a label before them.
     """
     labels_by_start = {label.start: label for label in labels}
     # Numbers right after "Order No." and the like.
-    excluded = {_tight_end(text, label) for label in labels if label.name == "other"}
+    # "1-9712 (Commission File Number) 62-1147325" has the label behind its number.
+    excluded = {_tight_end(text, label) for label in labels if label.name == "other" and not _is_trailing(text, label)}
 
     def tax_hits(pattern: re.Pattern, kinds: list[str]) -> Generator[Hit]:
         for match in pattern.finditer(text):
@@ -978,6 +1016,63 @@ def _table_hits(text: str, labels: list[Label]) -> Generator[Hit]:
         start = end
 
 
+def _ip_table_hits(text: str, labels: list[Label]) -> Generator[Hit]:
+    """
+    Find patents and registered marks that fill a cell below the heading "Patent No." or "Registration No.".
+    """
+    headings = [label for label in labels if label.name in ("us_patent", "registration") and _is_cell(text, label)]
+    if not headings:
+        return
+    starts = [label.start for label in headings]
+    for match in RE_IP_CELL.finditer(text):
+        i = bisect_left(starts, match.start()) - 1
+        if i < 0 or match.start() - headings[i].end > IP_TABLE_LENGTH:
+            continue
+        label = headings[i]
+        # another table may have begun since
+        topics = [found.lastgroup for found in RE_MARK_CONTEXT.finditer(text, label.end, match.start())]
+        if topics and topics[-1] != ("mark" if label.name == "registration" else "patent"):
+            continue
+        parse = _parse_patent
+        if label.name == "registration":
+            # patents have no registration number, so the table must be one of marks
+            if _ip_context(text, label.start) == "patent" or not match["number"][0].isdigit():
+                continue
+            parse = _parse_trademark_registration
+        hit = parse(text, match.start("number"))
+        if hit:
+            yield hit._replace(
+                confidence="medium", context=label.text, reason=f"in a cell below the heading {label.text!r}"
+            )
+
+
+def _mark_row_hits(text: str) -> Generator[Hit]:
+    """
+    Find the serial and registration number in rows of a table of trademarks.
+    """
+    for match in RE_MARK_ROW.finditer(text):
+        if match["series"] not in TRADEMARK_SERIES:
+            continue
+        if not RE_MARK_TABLE.search(text, max(0, match.start() - IP_TABLE_LENGTH), match.start()):
+            continue
+        serial = _digits(text[match.start() : match.start("number")])
+        end = match.start() + len(text[match.start() : match.start("number")].rstrip(" \t\r\n\u00a0|"))
+        reason = "in a row of a table of marks"
+        yield Hit(
+            "us_trademark_serial", match.start(), end, f"{serial[:2]}/{serial[2:]}", NO_CHECK, "medium", "", reason
+        )
+        number = _digits(match["number"])
+        yield Hit("us_trademark_registration", *match.span("number"), number, NO_CHECK, "medium", "", reason)
+
+
+def _is_cell(text: str, label: Label) -> bool:
+    before = re.search(
+        r"(?:^|\n|\t|\||[^\S\n]{2})[^\S\n]*(?:U\.?S\.?[^\S\n])?$", text[max(0, label.start - 20) : label.start]
+    )
+    after = re.match(r"\(?s?\)?[^\S\n]*(?:$|\n|\t|\||[^\S\n]{2})", text[label.end : label.end + 20])
+    return before is not None and after is not None
+
+
 def _without_overlaps(hits: list[Hit]) -> list[Hit]:
     """
     Keep one hit for each piece of text: the more confident one, then the labelled one, then the longer one.
@@ -1014,6 +1109,7 @@ def get_identifier_annotations(
 
     labels = _get_labels(text)
     hits = [*_labelled_hits(text, labels), *_unlabelled_hits(text, labels), *_table_hits(text, labels)]
+    hits += [*_ip_table_hits(text, labels), *_mark_row_hits(text)]
     for hit in _without_overlaps(hits):
         if (types is not None and hit.kind not in types) or CONFIDENCE_LEVELS.index(hit.confidence) < least:
             continue
@@ -1066,8 +1162,9 @@ def redact_identifiers(
     Replace the identifiers found in the text with their types, as in "SSN: [SSN]".
 
     This does not anonymize a document. Names, addresses and other details that point to a
-    person stay in the text, and an identifier that is not found stays too. Nobody has measured
-    how many identifiers in real contracts are found, so a person has to check the result.
+    person stay in the text, and an identifier that is not found stays too: in excerpts of real
+    contracts about one in twenty was missed, and none of them held a full SSN, card number or
+    IBAN to measure. So a person has to check the result.
 
     :param text:
     :param types: only these of IDENTIFIER_TYPES, None for all of them

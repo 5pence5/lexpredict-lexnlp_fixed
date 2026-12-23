@@ -59,7 +59,7 @@ def test_tokens_equal_eyecite(text):
     assert _describe_tokens(WindowedTokenizer(), text) == _describe_tokens(_ListOrderTokenizer(), text)
 
 
-@pytest.mark.parametrize("text", [*TEXTS[1:], " ".join(TEXTS)])
+@pytest.mark.parametrize("text", [*TEXTS[1:], pytest.param(" ".join(TEXTS), id="all")])
 def test_citations_equal_eyecite(text):
     expected = eyecite.get_citations(text, tokenizer=_ListOrderTokenizer())
     assert _describe_citations(find_citations(text)) == _describe_citations(expected)
@@ -70,8 +70,8 @@ def test_every_reporter_spelling_is_found():
     spellings = sorted({string for extractor in EXTRACTORS for string in extractor.strings if len(string) > 1})
     assert len(spellings) > 4000
     ours, theirs = WindowedTokenizer(), _ListOrderTokenizer()
-    for start in range(0, len(spellings), 500):
-        some = spellings[start : start + 500]
+    for start in range(0, len(spellings), 100):
+        some = spellings[start : start + 100]
         text = "; ".join(f"{number % 90 + 1} {spelling} {number % 7 + 1}" for number, spelling in enumerate(some))
         text += "\n" + "; ".join(f"see 1999-{number % 9} {s} § 5, {s} at 3" for number, s in enumerate(some))
         assert _describe_tokens(ours, text) == _describe_tokens(theirs, text)
