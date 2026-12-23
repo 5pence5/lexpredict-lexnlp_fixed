@@ -211,3 +211,35 @@ def types_of(caption: str) -> frozenset[str] | None:
         return frozenset({whole})
     known = any(_single(w) for w in (*text.split(), *re.split(r" (?:and|or|of) ", text)))
     return None if known else frozenset()
+
+
+_VALUE = (
+    r"(?!\s*(?:and|or|of the)\b)[^\n]{0,30}?"
+    r"(?:\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty)\b)"
+)
+_FORM_LINES: Final = {
+    kind: re.compile(rf"^[ \t]*(?:[-*\u2022|][ \t]*)?(?=[A-Z])(?i:{pattern})", re.MULTILINE)
+    for kind, pattern in {
+        "governing_law": r"(?:governing|applicable) law(?: and jurisdiction)?"
+        r"[ \t]*(?:[:|\t-][ \t]*(?!\d)|(?=(?:the )?(?:laws? of|state of|england|scotland)\b))",
+        "term": r"(?:(?:(?:minimum|initial|contract(?:ual)?|lease|licen[cs]e|agreement) )?"
+        rf"(?:term|duration)\b|contract period)[ \t]*[:|\t-]?{_VALUE}[^\n]{{0,12}}?"
+        r"(?:years?|months?|weeks?|days?)\b"
+        r"|(?:expiry|end) date[ \t]*[:|\t-][^\n]{0,30}?\d",
+        "termination": rf"(?:notice period|period of notice)[ \t]*[:|\t-]?{_VALUE}[^\n]{{0,12}}?"
+        r"(?:months?|weeks?|days?)\b",
+        "rent": r"(?:(?:annual|yearly|monthly|initial|principal) )?rent[ \t]*[:|\t-]?[ \t]*"
+        r"(?:[\u00a3$\u20ac]|a peppercorn|one peppercorn)",
+        "security_deposit": r"(?:security |rent )?deposit[ \t]*[:|\t-]?[ \t]*[\u00a3$\u20ac]",
+    }.items()
+}
+
+
+def form_lines(text: str, start: int, end: int) -> dict[str, tuple[int, int]]:
+    """Find lines of a form or table such as "Notice period: 3 months", with their types."""
+    found = {}
+    for kind, pattern in _FORM_LINES.items():
+        if match := pattern.search(text, start, end):
+            stop = text.find("\n", match.end(), end)
+            found[kind] = (match.start(), end if stop == -1 else stop)
+    return found

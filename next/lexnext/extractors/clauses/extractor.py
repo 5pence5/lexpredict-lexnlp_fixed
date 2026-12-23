@@ -18,7 +18,7 @@ from lexnext import (
     TextView,
 )
 
-from .captions import types_of
+from .captions import form_lines, types_of
 from .model import ClauseModel
 from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
@@ -186,7 +186,7 @@ class ClauseExtractor:
 
     spec = ExtractorSpec(
         id="clauses.linear",
-        version="1.1.0",
+        version="1.2.0",
         kinds=frozenset({f"clause.{kind}" for kind in (*TYPES, UNKNOWN)}),
         locales=frozenset({"en"}),
         nested=True,
@@ -208,7 +208,8 @@ class ClauseExtractor:
         model = self._model.get()
         scored = model.score(view.text, clause.body, clause.end)
         short = len(scored.words) < _SHORTEST
-        if short and clause.label is None and not types_of(clause.caption or ""):
+        lines = form_lines(view.text, clause.start, clause.end)
+        if short and clause.label is None and not lines and not types_of(clause.caption or ""):
             return  # a page number, a stray word or a line of a form
         scores = dict(zip(model.types, scored.scores, strict=True))
         result = judge(scores, clause.caption)
@@ -227,6 +228,10 @@ class ClauseExtractor:
                     value=value(kind),
                     rule_id="heading",
                 )
+            return
+        if short and lines:
+            for kind, line in lines.items():
+                yield self._from_line(clause, value(kind), line)
             return
         if short:
             result = Judgement(
@@ -258,7 +263,11 @@ class ClauseExtractor:
                 rule_id="sentence",
                 evidence=(sentence,),
             )
-        if not result.chosen and not inside:
+        chosen = {kind for kind, _ in result.chosen}
+        others = {k: line for k, line in lines.items() if k not in chosen and k not in inside}
+        for kind, line in others.items():
+            yield self._from_line(clause, value(kind), line)
+        if not result.chosen and not inside and not others:
             yield Candidate(
                 kind=f"clause.{UNKNOWN}",
                 start=clause.start,
@@ -268,6 +277,17 @@ class ClauseExtractor:
                 raw_score=max(-result.runners_up[0][1], -THRESHOLD),
                 rule_id="text",
             )
+
+    @staticmethod
+    def _from_line(clause: Clause, value: ClauseValue, line: tuple[int, int]) -> Candidate:
+        return Candidate(
+            kind=f"clause.{value.name}",
+            start=clause.start,
+            end=clause.end,
+            value=value,
+            rule_id="line",
+            evidence=(Span(*line),),
+        )
 
     def _inside(self, text: str, clause: Clause, known: set[str]) -> dict[str, tuple[float, Span]]:
         """Find types that one sentence of the clause is about, with that sentence."""

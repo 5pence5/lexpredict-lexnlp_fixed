@@ -5,7 +5,7 @@ import pytest
 
 import lexnext
 from lexnext import Block, Document, Label
-from lexnext.extractors.clauses.captions import ALIASES, types_of
+from lexnext.extractors.clauses.captions import ALIASES, form_lines, types_of
 from lexnext.extractors.clauses.extractor import (
     HEADING_BONUS,
     THRESHOLD,
@@ -371,3 +371,33 @@ def test_numbered_sub_clauses_of_a_reader_are_clauses(labels: tuple[str, str], c
         ),
     )
     assert len([c for c in clauses_of(document) if c.end - c.body > 5]) == count
+
+
+def test_lines_of_a_form_are_read() -> None:
+    text = "Minimum Term: 12 months\nNotice Period 3 Months\nGoverning law: England\nRent \u00a3500"
+    lines = form_lines(text, 0, len(text))
+    assert {kind: text[a:b] for kind, (a, b) in lines.items()} == {
+        "term": "Minimum Term: 12 months",
+        "termination": "Notice Period 3 Months",
+        "governing_law": "Governing law: England",
+        "rent": "Rent \u00a3500",
+    }
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "termination for a period of six (6) years",
+        "Contract Period and for a minimum of 6 years after it",
+        "Terminated within twenty (20) Business Days",
+        "Governing law\t50",
+    ],
+)
+def test_prose_and_contents_are_no_form_lines(text: str) -> None:
+    assert form_lines(text, 0, len(text)) == {}
+
+
+def test_a_short_form_line_gets_its_type() -> None:
+    result = lexnext.extract("Notice Period 3 Months", extractors=["clauses.linear"], locale="en")
+    assert [item.kind for item in result] == ["clause.termination"]
+    assert result[0].confidence is not None
