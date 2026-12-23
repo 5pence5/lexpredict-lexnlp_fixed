@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: MIT
+"""Puts what the model finds beside what the rules find."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator, Sequence
+from dataclasses import replace
+from pathlib import Path
+
+from lexnext import Candidate, Context, ExtractorSpec, Part, Registry, TextView
+from lexnext.core.plugins import LazyResource
+from lexnext.extractors.deadlines import plugin as deadlines
+from lexnext.extractors.deadlines.finds import read_finds
+from lexnext.extractors.parties import plugin as parties
+from lexnext.extractors.parties.names import has_form
+from lexnext.extractors.parties.plugin import PartyRecord
+from lexnext.extractors.parties.roles import is_role
+
+from .decode import key
+from .reader import DateFind, FactModel, OnnxFactModel, PartyFind
+
+LIMITS = frozenset({"deadline", "period.event", "recurrence"})
+"""A time limit from the model that touches one of these from the rules is left out."""
+
+
+DATES = frozenset({"date.agreement", "date.effective", "date.expiry", "date.signature"})
+
+
+class FactExtractor:
+    """Finds parties and times with the rules, and adds what only the model sees.
+
+    Register it instead of ``PartyExtractor`` and ``TimeExtractor``, not beside
+    them, or every fact is reported twice. Nothing that the rules find is
+    dropped, and its value never changes. A plain ``date`` can get a more exact
+    kind, such as ``date.expiry``. Whatever the model decides has a ``rule_id``
+    that starts with ``model-``.
+    """
+
+    def __init__(self, model: FactModel | str | Path) -> None:
+        self._rules = (parties.PartyExtractor(), deadlines.TimeExtractor())
+        self._model: LazyResource[FactModel] = LazyResource(
+            lambda: OnnxFactModel(model) if isinstance(model, (str, Path)) else model
+        )
+        people, times = (rule.spec for rule in self._rules)
+        self.spec: ExtractorSpec = replace(
+            people,
+            id="facts.model",
+            version=f"1.0.0+parties.{people.version}.times.{times.version}",
+            kinds=people.kinds | times.kinds | DATES,
+            relations=people.relations | times.relations,
+            uses=people.uses | times.uses,
+            nested=people.nested or times.nested,
+            optional_layers=people.optional_layers | times.optional_layers,
+        )
+
+    def load(self) -> None:
+        """Load the model now instead of on first use."""
+        self._model.get()
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield all finds of the rules, then the new ones of the model."""
+        known = [found for rule in self._rules for found in rule.extract(view, context)]
+        facts = self._model.get().facts(view.text)
+        for found in known:
+            yield _with_purpose(found, facts.dates) if found.kind == "date" else found
+        yield from _new_parties(facts.parties, known)
+        limits = [c for c in known if c.kind in LIMITS]
+        for found in read_finds(view.text, facts.times):
+            if not any(c.start < found.end and found.start < c.end for c in limits):
+                yield found
+
+
+def register_with(registry: Registry, model: FactModel | str | Path) -> None:
+    """Add the extractor to a registry that has neither the party nor the time extractor yet."""
+    add_values(registry)
+    registry.add(FactExtractor(model))
+
+
+def add_values(registry: Registry) -> None:
+    """Tell a registry how to save the values of parties and times."""
+    known = Registry()
+    for plugin in (parties, deadlines):
+        plugin.register(known)
+    for tag, kind in known.codec.by_tag.items():
+        if tag not in registry.codec.by_tag:
+            registry.add_value_type(kind)
+
+
+def _with_purpose(date: Candidate, finds: Sequence[DateFind]) -> Candidate:
+    """Say what a date is for, if the model can tell."""
+    for find in finds:
+        if date.start < find.end and find.start < date.end:
+            return replace(
+                date, kind=f"date.{find.role}", rule_id="model-date", raw_score=min(1.0, find.score)
+            )
+    return date
+
+
+def _new_parties(finds: Sequence[PartyFind], known: Sequence[Candidate]) -> Iterator[Candidate]:
+    records = [c.value for c in known if isinstance(c.value, PartyRecord)]
+    names = {
+        key(name)
+        for r in records
+        for name in (r.name, r.role, *r.aliases, *r.short_names, *r.former_names)
+        if name
+    }
+    for find in finds:
+        words = [key(find.name), *(key(form.text) for form in find.others)]
+        if any(word in names or _part_of(word, names) for word in words):
+            continue
+        yield _candidate(find)
+
+
+def _part_of(word: str, names: set[str]) -> bool:
+    """Tell whether one of the names begins with the word, or the other way round."""
+    return any(f"{word} ".startswith(f"{n} ") or f"{n} ".startswith(f"{word} ") for n in names)
+
+
+def _candidate(find: PartyFind) -> Candidate:
+    labels = tuple(form for form in find.others if is_role(form.text))
+    named = not is_role(find.name)
+    role = labels[0].text if labels else None if named else find.name
+    rest = tuple(form for form in find.others if form.text != role)
+    return Candidate(
+        kind="party",
+        start=find.start,
+        end=find.end,
+        value=PartyRecord(
+            name=find.name if named else None,
+            kind="company" if has_form(find.name) else "other",
+            role=role,
+            capacity=None,
+            capacity_source=None,
+            aliases=(),
+            short_names=tuple(form.text for form in rest),
+            entity_type=None,
+            jurisdiction=None,
+            jurisdiction_code=None,
+            address=None,
+            registration_number=None,
+            former_names=(),
+            signatories=(),
+        ),
+        raw_score=min(1.0, find.score),
+        rule_id="model-party",
+        parts=(
+            *((Part("name", find.start, find.end),) if named else ()),
+            *(Part("role", f.start, f.end) for f in labels[:1]),
+        ),
+    )
