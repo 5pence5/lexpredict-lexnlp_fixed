@@ -30,6 +30,14 @@ legal entity identifiers or at UK Companies House. Nothing uses the network unle
 the company's name is sent, and individuals are never looked up. A match needs the same name and
 ending and other agreeing facts, listed in `reasons`. Similar names come back as candidates.
 
+`registers.Edgar(lines)` looks companies up in the list of filers that the US Securities and Exchange
+Commission publishes (`cik-lookup-data.txt`). You download the file once and it uses no network.
+
+## Parties named only on signature pages
+
+A loan may say "the lenders party hereto" and name them only where they sign. `signing.py` reads those
+blocks and adds the companies as parties. They have `in_introduction` set to false.
+
 ## How well it works
 
 "Agreement" below means agreement with labels made by AI models, which no person has checked. It is
@@ -42,7 +50,7 @@ once before the rules for letters and notes were written, and once after, on thi
 guided the work, apart from two error lines printed by accident with the last totals, after which no
 rule changed.
 
-F1, this version:
+F1. The kept-back columns were measured before signature pages were read:
 
 | | Tuned on (118) | Kept back A (80) | Kept back B (79) |
 | --- | --- | --- | --- |
@@ -63,6 +71,27 @@ The first runs gave party F1 of 0.80 (A) and 0.74 (B).
 References, on contracts kept back (first run; precision / coverage): "both parties" 0.73 / 0.67,
 "such party" 0.66 / 0.56, pronouns 0.81 / 0.23.
 
+### Long and varied SEC contracts (our labels)
+
+280 contracts of many kinds, among them loans with long lists of lenders: 160 for tuning, 120 kept
+back (145 and 111 of them have parties). The kept-back group was scored once before this round of
+work and once after. Two labellers agreed on 98.6% of the parties.
+
+| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Party F1 | 0.71 | 0.88 | 0.61 | 0.71 |
+| Party recall over all parties | not kept | 0.80 | 0.49 | 0.62 |
+| Party precision | not kept | 0.97 | 0.83 | 0.85 |
+| Contracts with every party right | 66% | 80% | 55% | 53% |
+
+On unseen contracts more parties are found, but the share of contracts with every party right did not
+improve (one or two contracts fewer, which is within chance). The gap to the tuning group shows that
+part of the gain is fitted to it.
+
+A small open tagging model (Ettin, 32M parameters) was tried as a helper. On the tuning group it
+reached a party F1 of 0.64 alone, and no way of combining it with the rules beat the rules. It is not
+included.
+
 ### Newer SEC exhibits (letters, notes, awards, employment and loan agreements)
 
 A public set names up to two parties for each document, using a model. 603 documents were used for
@@ -73,7 +102,8 @@ as "Purchasers", so 100% is not possible. Extra parties are not measured here.
 ### Known gaps
 
 - Recall is much lower on unseen contracts than on the ones used for tuning.
-- Contracts with long lists of parties, or parties named only in a schedule, often lose some.
+- Contracts with long lists of parties, or parties named only in a schedule, often lose some. About
+  four in ten parties are missed in the long, varied set above.
 - `capacity` is right about half the time unless the role word gives it.
 - Only English is read. Scanned text with broken words is not repaired.
 
