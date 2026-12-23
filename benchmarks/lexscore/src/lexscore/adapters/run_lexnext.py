@@ -109,7 +109,13 @@ def build(capability, language):
         extract("Test.", locale=locale, kinds=kinds)
     except CoreError as error:
         raise NotImplementedError from error
-    return lambda text: answers(capability, text, extract(text, locale=locale, kinds=kinds))
+
+    def read(text, region=None):
+        # The country decides whether 01/02/2026 is in January or February, and what "$" means.
+        place = f"{language}-{region}" if region else locale
+        return answers(capability, text, extract(text, locale=place, kinds=kinds))
+
+    return read
 
 
 if __name__ == "__main__":

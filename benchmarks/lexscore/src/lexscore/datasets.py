@@ -518,6 +518,12 @@ def canonical(value: str, kind: str) -> str:
     return re.sub(r"(\d+)\.(\d*?)0*(?!\d)", lambda m: f"{m[1]}.{m[2]}" if m[2] else m[1], value)
 
 
+def country(jurisdiction: str | None) -> str | None:
+    """Two-letter code of a country. ``GB-SCT`` is in ``GB``. The EU is not a country."""
+    code = (jurisdiction or "").partition("-")[0].upper()
+    return {"UK": "GB", "EU": None, "": None}.get(code, code)
+
+
 def label_tasks(path: Path) -> dict[str, Task]:
     """Make one task per language and type found in a label file.
 
@@ -551,7 +557,9 @@ def label_tasks(path: Path) -> dict[str, Task]:
             answers = [Answer((span,), tuple(values)) for span, values in places.items()]
             ignore = [(s["start"], s["end"]) for s in spans if s.get("ignore")]
             group = row.get("group", row["id"])
-            documents.append(Document(row["id"], group, row["split"], text, answers, ignore, row.get("jurisdiction")))
+            documents.append(
+                Document(row["id"], group, row["split"], text, answers, ignore, country(row.get("jurisdiction")))
+            )
         name = f"{Path(path).stem}-{kind}-{language}"
         tasks[name] = Task(
             name,

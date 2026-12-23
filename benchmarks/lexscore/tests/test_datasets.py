@@ -10,6 +10,7 @@ from lexscore.cli import scored
 from lexscore.datasets import (
     accepted_values,
     canonical,
+    country,
     duration_values,
     is_full_date,
     join_tokens,
@@ -148,3 +149,7 @@ def test_label_file_with_altered_text_is_refused(tmp_path):
     path.write_text(json.dumps(label(text="Pay $6.00 now.")), encoding="utf-8")
     with pytest.raises(ValueError, match="not the text"):
         label_tasks(path)
+
+
+def test_country_comes_from_the_jurisdiction():
+    assert [country(j) for j in ("MX", "GB-SCT", "UK", "EU", None)] == ["MX", "GB", "GB", None, None]
