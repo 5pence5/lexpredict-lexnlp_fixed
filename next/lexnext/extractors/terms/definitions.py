@@ -565,7 +565,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         elif m["lead"]:
             led.append(item)
         elif _abbreviates(text, start, m["term"]):
-            sure += [item] if uses(m["term"]) > 1 else []
+            sure.append(item)
         else:
             bare.append(item)
     if (
@@ -584,7 +584,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
 _BRACKET_NOISE = re.compile(
     r"(?:[A-Z]|[IVXL]+|Seal|SEAL|Signature|Print(?:ed)?|Name|Title|Date|Address|City|State"
     r"|Section|Article|Clause|Schedule|Exhibit|Annex|Appendix|Page|See|Note|If|In|For|Including"
-    r"|USD?|GMT|EST|PST"
+    r"|USD?|EU|EC|EEC|GMT|EST|PST"
     r"|Inc|Rev|Continued|January|February|March|April|May|June|July|August|September|October"
     r"|November|December)\b",
     re.IGNORECASE,

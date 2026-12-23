@@ -68,8 +68,13 @@ _INLINE_LETTER = re.compile(
 )
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)[.)]?"
     r"(?=[ \t\xa0]+[A-Z\"“(\[])"
+)
+# Where the recitals end
+AGREED = re.compile(
+    r"\bnow,?\s+therefore\b|\b(?:hereby|mutually)\s+(?:covenant\s+and\s+)?agree\s+as\s+follows",
+    re.IGNORECASE,
 )
 _SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
 _CITED = re.compile(
@@ -221,7 +226,16 @@ class _Collector:
     def _attachments(self) -> None:
         text = self.text
         footers = page_footers(text)
+        lines: dict[str, list[int]] = {}
         for m in _ATTACHMENT.finditer(text):
+            if m["id"] and _line_start(text, m.start()):
+                title = re.findall(r"\w+", text[m.start() : m.start() + 120].split("\n", 1)[0])
+                lines.setdefault(" ".join(title).lower(), []).append(m.start())
+        # The same title on three pages or more is their header.
+        again = {at for same in lines.values() if len(same) > 2 for at in same[1:]}
+        for m in _ATTACHMENT.finditer(text):
+            if m.start() in again:
+                continue
             if (
                 re.search(r"\b(?:hereto|attached) as\s*$", text[max(0, m.start() - 20) : m.start()])
                 or m["id"] in NOT_IDS
@@ -375,8 +389,24 @@ class _Collector:
                         word="article",
                     )
                 )
-        if len(found) >= 3:
-            self.marks += found
+        self.marks += found if len(found) >= 3 else self._roman_heads()
+
+    def _roman_heads(self) -> list[_Mark]:
+        """Find the "I.", "II.", "III." of an outline whose next level is "A.", "B."."""
+        text = self.text
+        lines = [m for m in _LETTERED.finditer(text) if m["close"] == "."]
+        heads: list[re.Match[str]] = []
+        for m in lines:
+            if number(m["id"]) == (len(heads) + 1,) and m["id"].isupper():
+                heads.append(m)
+        firsts = [m.start() for m in lines if m["id"] == "A"]
+        inside = sum(any(a.start() < at < b.start() for at in firsts) for a, b in pairwise(heads))
+        if len(heads) < 3 or inside < 2:
+            return []
+        return [
+            _Mark(m.start("id"), m.end(), "article", m["id"], number(m["id"]) or (), line=True)
+            for m in heads
+        ]
 
     def _decimals(self) -> None:
         text = self.text
@@ -389,7 +419,7 @@ class _Collector:
             line = _line_start(text, m.start())
             weak = False
             value = number(m["id"]) or (0,)
-            if len(value) > 1 and m["close"]:
+            if len(value) > 1 and m["close"] and not line:
                 continue
             if not line:
                 strength = _inline_decimal(text, m, value)
@@ -476,8 +506,9 @@ class _Collector:
 
     def _letters(self) -> None:
         text = self.text
+        heads = {m.start for m in self.marks if m.kind == "article"}
         for m in _LETTERED.finditer(text):
-            if self._cited(m.start("id")):
+            if self._cited(m.start("id")) or m.start("id") in heads:
                 continue
             if options := readings(m["id"]):
                 tag = [(style + m["close"], value) for style, value in options]
@@ -704,7 +735,9 @@ class _Builder:
                     return
                 # The first count in a container is its main numbering, whatever list came before.
                 parent = self.stack[-1] if runs or article is not None else box
-                if n == (1,) and (list_ := _open_list(runs)) is not None:
+                if AGREED.search(self.text, self.stack[-1].mark.start, mark.start):
+                    parent = box  # "Whereas: 1. ... Now, therefore: 1. ..."
+                elif n == (1,) and (list_ := _open_list(runs)) is not None:
                     parent = list_.parent or box  # the next of several lists in one place
                 self._push(_Node(mark, "clause", parent, number=n, style="decimal"))
             return

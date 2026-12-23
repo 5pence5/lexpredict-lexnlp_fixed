@@ -12,7 +12,7 @@ from itertools import zip_longest
 from .labels import letters, number
 from .mentions import ATTACHMENTS, Item, Mention, find_mentions, split_label
 from .model import Clause, Range, ReferenceRelation, ReferenceScope, ReferenceStatus
-from .outline import Outline
+from .outline import AGREED, Outline
 
 _G = r"[\s\xa0]+"
 _O = r"[\s\xa0]*"
@@ -200,6 +200,8 @@ class Resolved:
 class Resolver:
     """Finds the clause a label names. Build one per outline and reuse it."""
 
+    agreed = 0  # where the recitals end, if words such as "now, therefore" say so
+
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
         self.amends = _amends(outline.text)
@@ -313,6 +315,8 @@ class Resolver:
                 for c in self.boxes.get(name, {}).get(num, [])
                 if not suffix or c.label.endswith(suffix)
             ]
+            if head.isalpha() and marks:  # "paragraph II.B" is part B of heading II
+                found = [c for c in found if c.kind == "article"] or found
             if box is not None and box.kind == "part" and only:
                 found = [c for c in found if box in self.outline.chain(c)]
             if found:
@@ -356,6 +360,11 @@ class Resolver:
         if len(found) > 1:
             named = [c for c in found if c.label.lower().startswith(keyword)]
             found = named or found
+        if len(found) > 1 and self.agreed:
+            # "Whereas: 1. ... The parties agree: 1. ...", and the second list is the contract.
+            body = [c for c in found if c.start > self.agreed]
+            if at > self.agreed and body:
+                found = body
         if len(found) > 1:
             # Numbering that restarts in each article: the nearest shared parent wins.
             here = {c.id for c in self.outline.chain(self.outline.at(at))}
@@ -708,6 +717,8 @@ def resolve_mentions(
     names for this contract, the second are defined names of other documents.
     """
     resolver = Resolver(outline)
+    if m := AGREED.search(text, 0, 20_000):
+        resolver.agreed = m.start()
     titles = {start for start, _ in outline.titles}
     mentions = [
         m
@@ -904,7 +915,8 @@ def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | 
             None,
         )
     if keyword == "article":
-        return next((c for c in chain if c.kind == "article"), None)
+        tops = [c for c in chain if c.kind == "clause" and len(c.number) == 1 and not c.marks]
+        return next((c for c in chain if c.kind == "article"), tops[0] if tops else None)
     if keyword in {"section", "clause"}:
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
         return numbered[0] if numbered else None

@@ -313,3 +313,82 @@ def test_a_list_in_a_sentence_lettered_like_the_clauses() -> None:
         "(b) Beta",
         "(c) Both",
     ]
+
+
+def linked(text: str) -> list[tuple[str, list[str]]]:
+    """Return each cited label with the first words of what it was linked to."""
+    a = analyze(text)
+    starts = {c.id: c.start for c in a.clauses}
+    return [(r.label, [text[starts[x] :][:12] for x in r.targets]) for r in a.references]
+
+
+def test_letters_after_a_full_stop() -> None:
+    text = (
+        "1. Fees\na. The fee is ten pounds.\nb. It is due under paragraph a. each year.\n\n"
+        "2. Complaints\na. One is closed under paragraphs b. and c. in ten days.\n"
+        "b. The fee is in 1.a. and the date in paragraph 1.b above.\nc. It is sent.\n"
+    )
+    assert [found for _, found in linked(text)] == [
+        ["a. The fee is"[:12]],
+        ["b. The fee is"[:12]],
+        ["c. It is sent"[:12]],
+        ["a. The fee is"[:12]],
+        ["b. It is due"],
+    ]
+
+
+def test_an_outline_of_roman_numbers_and_letters() -> None:
+    text = (
+        "I. Building--The owner builds.\nA. The owner sends a plan.\nB. The council reads it.\n"
+        "1. It may refuse.\n2. It may agree.\nC. The owner starts.\n"
+        "II. Changes--The procedure in paragraph I.B.2 applies, "
+        "and paragraphs I.A. (Plan) and I.C.\n"
+        "A. The owner writes.\n1. By post.\nB. The council answers.\n"
+        "III. Ending--See paragraph II.A.1.\n"
+    )
+    assert linked(text) == [
+        ("I.B.2", ["2. It may ag"]),
+        ("I.A", ["A. The owner"]),
+        ("I.C", ["C. The owner"]),
+        ("II.A.1", ["1. By post.\n"]),
+    ]
+
+
+def test_clauses_added_later_with_round_brackets() -> None:
+    text = (
+        "19) Rent. It is due.\n\n20) Repair. The tenant repairs.\n\n"
+        "20A) Damp. The owner repairs damp.\n\n20B) Roof. Clauses 20A and 20B come first.\n\n"
+        "21) End. See clause 22.\n\n22.1) Notice is given.\n\n22.2) It is in writing.\n"
+    )
+    assert linked(text) == [
+        ("20A", ["20A) Damp. T"]),
+        ("20B", ["20B) Roof. C"]),
+        ("22", ["22.1) Notice", "22.2) It is "]),
+    ]
+
+
+def test_a_page_header_does_not_open_the_schedule_again() -> None:
+    page = "\nSchedule 16: Payment\n\n"
+    text = (
+        "SCHEDULE 16 PAYMENT\n\n1. Bills. Subject to paragraph 2 the buyer pays "
+        "bills in ten days.\n"
+        f"{page}2. Late bills. Interest runs on them from the day they were due.\n"
+        f"{page}3. More. Paragraph 1 of this Schedule 16 comes first in every case.\n"
+    )
+    assert linked(text)[:2] == [("2", ["2. Late bill"]), ("1", ["1. Bills. Su"])]
+
+
+def test_numbered_recitals_are_not_the_clauses() -> None:
+    text = (
+        "Whereas:\n1. The owner has a ship.\n2. The bank lends.\n3. Both are ready.\n\n"
+        "Now, therefore, the parties agree as follows:\n\n1. Loan. The bank lends "
+        "under Article 2.\n"
+        "2. Interest. It is six percent.\n3. End. This Article ends in May.\n"
+    )
+    assert linked(text) == [("2", ["2. Interest."]), ("", ["3. End. This"])]
+
+
+def test_a_regulation_number_is_not_a_definition() -> None:
+    assert not analyze(
+        "1. Law. Regulation (EU) No 1/2013 and Regulation (EU) No 2/2013."
+    ).definitions

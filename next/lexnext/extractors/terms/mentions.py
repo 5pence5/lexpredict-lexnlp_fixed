@@ -48,7 +48,10 @@ _DECIMAL = (
 _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
 _CLAUSE_LABEL = re.compile(
-    rf"(?P<marks>{_MARK}+)"
+    # "7.f", "4.1.a" and "II.B.1.b", with full stops where others write brackets
+    r"(?P<dotted>(?:\d{1,2}(?:\.\d{1,2})*\.(?:[a-z]|[A-Z](?=\W))|[IVX]{1,5}\.[A-Z])"
+    r"(?:\.(?:\d{1,2}|[a-z]|[ivx]{2,4}|[A-Z]))*)(?![\w(]|\.\w)"
+    rf"|(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
     rf"|(?P<decimal>{_DECIMAL})(?:(?![\w%$£€])|(?<=\.\d)(?=[a-z]{{2,}}\b)"
     r"|(?<=\.\d\d)(?=[a-z]{2,}\b))"  # "Section 3.3shall mean"
@@ -57,7 +60,10 @@ _CLAUSE_LABEL = re.compile(
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
 )
 # "pursuant to Clause", a page break, "13.2 the date"
-_OVER_BREAK = re.compile(r"\s{2,8}(?P<label>\d{1,2}(?:\.\d{1,2})*)(?![\w.]|\)?[ \t]+[A-Z])")
+_OVER_BREAK = re.compile(
+    r"\s{2,8}(?P<label>\d{1,2}(?:\.\d{1,2})*"
+    r"|[IVX]{1,5}(?:\.[A-Z](?:\.\d{1,2})?))(?![\w]|\.\w|\)?[ \t]+[A-Z])"
+)
 _INTO_BREAK = re.compile(
     r"\b(?:to|under|with|in|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
     re.IGNORECASE,
@@ -76,7 +82,7 @@ _THE_ONLY = re.compile(
     r"\b(?:in|to|of|under|by|with|at|on)\s+the\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
     r"(?![\w’'-])(?!\s+(?:[\dA-Z(]|(?:to|of)\s+(?:the|that|such|an?)\b))"
 )
-_PLAIN = r"\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*"
+_PLAIN = r"(?:\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*|\d{1,2}\.[a-z](?!\w))"
 # "as specified in 7.1.1", "in accordance with 8.2 or 8.3"
 _NUMBER_ALONE = re.compile(
     rf"\b(?:in|with|under|to|by|where|per)[ \t\xa0]+(?P<list>{_PLAIN}"
@@ -163,6 +169,15 @@ class Mention:
     main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
 
 
+# "paragraphs e. and f.", for items that are printed as "e." and "f."
+_LOW_LETTER = re.compile(r"[a-z](?:(?=\.(?:[\s,;)–-]|$))|\.$)")
+_LOW_NEXT = re.compile(
+    r"\.(?P<sep>[ \t\xa0]*(?:,|-|–|\band\b|\bor\b|\bto\b)[ \t\xa0]*)"
+    r"(?P<next>[a-z])(?=\.(?:[\s,;)–-]|$))"
+)
+_DOTTED = re.compile(r"(?P<head>\d+(?:\.\d+)*(?=\.[A-Za-z])|[IVX]+(?=\.[A-Z]))(?P<rest>(?:\.\w+)+)")
+
+
 def _clean(label: str) -> str:
     return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
 
@@ -171,6 +186,8 @@ def _clean(label: str) -> str:
 def split_label(label: str) -> tuple[str, tuple[str, ...]]:
     """Split "5.1(b)(ii)" into "5.1" and ("b", "ii")."""
     label = _clean(label)
+    if m := _DOTTED.fullmatch(label):
+        return m["head"], tuple(m["rest"].strip(".").split("."))
     head = label.split("(", 1)[0]
     return head, tuple(re.findall(r"\((\w+)\)", label[len(head) :]))
 
@@ -226,6 +243,8 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
         if not word[0].isupper() and not m["id"].isdigit():
             return None
         return m.start("id"), m.end("id"), m["id"]
+    if keyword == "paragraph" and (low := _LOW_LETTER.match(text, at)):
+        return low.start(), low.end(), f"({low[0]})"
     m = _CLAUSE_LABEL.match(text, at)
     if (
         m is None
@@ -254,9 +273,20 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
 
 def _more(text: str, mention: Mention, plural: bool) -> None:
     """Read the rest of a list: ", 5.2(a), (b) and 7 to 9"."""
+    while _LOW_LETTER.fullmatch(text, mention.items[-1].start, mention.items[-1].end + 1):
+        last = mention.items[-1]
+        m = _LOW_NEXT.match(text, last.end)
+        if m is None:
+            return
+        label = f"({m['next']})"
+        until = m["sep"].strip() in {"-", "–", "to"}
+        mention.items.append(Item(*m.span("next"), label, mention.keyword, until=until))
+        mention.end = m.end("next")
     while True:
         last = mention.items[-1]
         pos = last.end
+        if text.startswith(".", pos) and _DOTTED.fullmatch(text, last.start, pos):
+            pos += 1  # "paragraphs I.C. (Plan amendment) and I.D."
         if title := _TITLE.match(text, pos):
             last.title = title.span("title")
             pos = title.end()
@@ -428,11 +458,18 @@ def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
         start = m.start("list")
         items = [
             Item(start + k.start(), start + k.end(), k[0], "clause")
-            for k in re.finditer(r"[\d.]*\d(?:\(\w+\))*", m["list"])
+            for k in re.finditer(r"[\d.]*\d(?:\.[a-z]\b|(?:\(\w+\))*)", m["list"])
         ]
         i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
         covered = i >= 0 and spans[i][1] > start
-        if not covered and all(item.label.split("(")[0] in known for item in items):
+        if not covered and all(
+            item.label.split("(")[0] in known
+            or (
+                item.label[-1].isalpha()
+                and (text.startswith(f"{item.label[:-1]} ") or f"\n{item.label[:-1]} " in text)
+            )
+            for item in items
+        ):
             out.append(Mention(start, m.end("list"), "clause", items))
     if _ONLY_TITLE.search(text):
         for m in _THE_ONLY.finditer(text):
