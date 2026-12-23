@@ -1,0 +1,30 @@
+# Kinds
+
+A kind is a lowercase dotted name. Asking for `date` also returns `date.effective`.
+Use a name from this table when one fits. Add a row when you add a kind.
+
+| Kind | Meaning | Usual value |
+|---|---|---|
+| `number`, `ratio`, `distance` | Plain quantities | `NumberValue`, own type |
+| `money` | Amounts of money | `MoneyValue`, `RangeValue` |
+| `percent` | Percentages | `PercentValue`, `RangeValue` |
+| `date`, `date.effective`, `date.expiry`, `date.signature` | Calendar dates | `DateValue`, `RangeValue` |
+| `duration` | Lengths of time | `DurationValue`, `RangeValue` |
+| `deadline` | A date or period by which something is due | own type |
+| `party`, `person`, `organization` | Who | `TextValue`, own type |
+| `address`, `place` | Where | own type |
+| `term.definition`, `term.use` | Defined terms | `TextValue` |
+| `reference.clause` | A reference inside the same document | `TextValue` |
+| `citation.case`, `citation.legislation`, `citation.treaty`, `citation.rule`, `citation.court`, `citation.other` | Legal references | `ReferenceValue` |
+| `identifier` | Company, VAT, bank and similar numbers | `IdentifierValue` |
+| `obligation`, `permission`, `prohibition` | Who must, may or must not do what | own type, with parts |
+| `clause`, `clause.<type>` | Clauses by type | own type |
+| `finding` | A drafting problem | own type |
+
+Relation kinds have their own names: `term.refers_to`, `reference.points_to`, `citation.antecedent`.
+
+Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `trigger`.
+
+Layers in common use: `sentences`, `tokens`.
+
+Value types that are not in the core use a tag with a dot, such as `obligation.duty`.
