@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from lexnext import ReferenceValue, extract
@@ -311,7 +313,9 @@ def test_british_acts_are_left_alone() -> None:
     assert (
         ids("The Freedom of Information Act 2000 (“FOIA”) applies. Requests under the FOIA.") == {}
     )
-    assert one("disclosed under the Freedom of Information Act") == "uslm:/us/usc/t5/s552"
+    assert (
+        one("disclosed by the SEC under the Freedom of Information Act") == "uslm:/us/usc/t5/s552"
+    )
 
 
 def test_span_never_ends_in_a_space() -> None:
@@ -325,3 +329,49 @@ def test_defined_code_can_be_a_state_code() -> None:
     )
     value = meanings(text)["Section 9102 of the Code"]
     assert (value.id or "").startswith("usstate:")
+
+
+@pytest.mark.parametrize("space", [" ", "\t", "\n", "\xa0"])
+@pytest.mark.parametrize(
+    "words", ["See Regulation S-K", "Section 1", "the Exchange Act", "Rule 56", "Doe v. Roe", "Id."]
+)
+def test_long_white_space_costs_little(words: str, space: str) -> None:
+    start = time.perf_counter()
+    find_references(f"{words}{space * 100_000}and")
+    assert time.perf_counter() - start < 1
+
+
+def test_places_after_long_white_space() -> None:
+    text = (
+        " " * 500
+        + "42 U.S.C. § 1983"
+        + " " * 300
+        + "\n"
+        + "Rule 10b-5 and"
+        + "\t" * 90
+        + "347 U.S. 483"
+    )
+    quotes = [text[start:end] for start, end, *_ in find_references(text)]
+    assert quotes == ["42 U.S.C. § 1983", "Rule 10b-5", "347 U.S. 483"]
+
+
+ENGLISH = "This Agreement is governed by the laws of England and Wales. "
+
+
+def test_names_that_both_countries_use() -> None:
+    assert (
+        ids(ENGLISH + "It is subject to the Freedom of Information Act and the Copyright Act.")
+        == {}
+    )
+    assert ids(ENGLISH + "The Freedom of Information Act (5 U.S.C. § 552) applies.") != {}
+    assert "ERISA" in ids(ENGLISH + "Each plan complies with ERISA.")
+    texas = (
+        "This Agreement is governed by the laws of the State of Texas. The UK office answers FOIA."
+    )
+    assert ids(texas)["FOIA"] == "uslm:/us/usc/t5/s552"
+
+
+def test_unclear_country_gives_both_acts() -> None:
+    value = meanings("Requests under FOIA shall be passed on within five days.")["FOIA"]
+    assert value.status == "ambiguous"
+    assert value.candidates == ("uslm:/us/usc/t5/s552", "ukleg:ukpga/2000/36")

@@ -7,6 +7,7 @@ import re
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 
+from ..homeland import home
 from ._data import (
     STATE_NAMES,
     Law,
@@ -315,6 +316,19 @@ _NAME_THEN_CITE = re.compile(
 _OFFERING = re.compile(
     r"\b(?:[Rr]egistration\s+[Ss]tatement|Rule\s+(?:144A?|158|424|430A)\s+under\s+the\s+Act|Securities\s+Exchange\s+Act)\b"
 )
+#: Names of acts that both the United States and the United Kingdom have.
+_SHARED = frozenset(
+    [
+        "foia",
+        "freedom of information act",
+        "copyright act",
+        "bankruptcy act",
+        "clean air act",
+        "patent act",
+        "patents act",
+    ]
+)
+_US_CODE_NEXT = re.compile(r"[^.;]{0,30}?\d+\s*U\.?\s?S\.?\s?C")
 _BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
 _AMERICAN = re.compile(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
 _CHAIN = re.compile(
@@ -457,6 +471,7 @@ class Laws:
         self.spans: list[tuple[int, int]] = []
         self.mentions: list[LawMention] = []
         self.foreign: set[str] = set()
+        self.unclear: set[int] = set()
         self.defined: dict[str, tuple[Law, ...]] = {}
         self._codes()
         self._numbered()
@@ -713,6 +728,13 @@ class Laws:
                 )
         self._cited_names()
         self._numbered_names()
+        shared = [x for x in self.mentions if name_key(text[x.start : x.end]) in _SHARED]
+        if shared and not self.opinion and (where := home(text)) != "us":
+            unclear = [x for x in shared if not _US_CODE_NEXT.match(text, x.end)]
+            if where == "gb":
+                self.mentions = [x for x in self.mentions if x not in unclear]
+            else:
+                self.unclear = {x.start for x in unclear if x.laws[0].id.endswith("/s552")}
         if self.foreign:
             british = not _AMERICAN.search(text)
             self.mentions = [
@@ -1888,6 +1910,10 @@ class Laws:
             )
             self._whole(ref, mention)
             self._effect(ref)
+            if mention.start in self.unclear and ref.id:
+                ref.status, ref.raw_score = "ambiguous", 0.6
+                ref.candidates = (ref.id, "ukleg:ukpga/2000/36")
+                ref.id = ref.work_id = None
             self._put(ref)
 
     # -- sections without a law
