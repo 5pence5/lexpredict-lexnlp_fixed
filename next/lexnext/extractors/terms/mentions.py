@@ -34,9 +34,13 @@ _KEYWORD = re.compile(
 
 _GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
 _MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
-_DECIMAL = rf"\d{{1,4}}(?:\.\d{{1,4}})*(?:[A-Z](?![A-Za-z])|[a-z]{{1,2}}(?:[-\xad‑]\d{{1,3}})?(?![\w]))?{_MARK}*"
+_DECIMAL = (
+    r"\d{1,4}(?:\.\d{1,4})*"
+    r"(?:[A-Z](?![A-Za-z])|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
+    rf"{_MARK}*"
+)
 _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
-_NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
+NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
 _CLAUSE_LABEL = re.compile(
     rf"(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
@@ -52,7 +56,8 @@ _ATTACHMENT_LABEL = re.compile(
     rf"|[A-Z]{{1,2}}(?:[.-]?\d{{1,3}})*(?:-[A-Z](?![a-z]))?{_MARK}*)(?![\w])[\"”']?"
 )
 _TITLE = re.compile(
-    r"[ \t\xa0]*\r?\n?[ \t\xa0]*[(\[](?P<title>[\"“]?[A-Z][^()\[\]\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?)[)\]]"
+    r"[ \t\xa0]*\r?\n?[ \t\xa0]*[(\[]"
+    r"(?P<title>[\"“]?[A-Z][^()\[\]\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?)[)\]]"
 )
 _SEPARATOR = re.compile(
     rf"{_GAP}(?:(?P<range>through|thru|to|[-–—])|,?{_GAP}(?:and/or|and|or|&)"
@@ -160,12 +165,11 @@ def _is_plural(word: str) -> bool:
 def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int, str] | None:
     gap = re.compile(_GAP).match(text, pos)
     at = gap.end() if gap else pos
-    if at == pos and not word.endswith((".", "§")):
-        if text[pos : pos + 1] != "(":
-            return None
+    if at == pos and not word.endswith((".", "§")) and text[pos : pos + 1] != "(":
+        return None
     if keyword in ATTACHMENTS:
         m = _ATTACHMENT_LABEL.match(text, at)
-        if m is None or m["id"] in _NOT_IDS:
+        if m is None or m["id"] in NOT_IDS:
             return None
         if not word[0].isupper() and not m["id"].isdigit():
             return None
@@ -233,14 +237,16 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
                 if ";" in sep[0]:
                     return
                 label = _inherit(last.label, split_label(label)[1])
-            elif m["decimal"] and _NOT_A_LABEL.match(text, m.end()):
-                return
-            elif m["decimal"] and "." not in label and "(" not in label and not plural:
-                if not re.match(
+            elif (m["decimal"] and _NOT_A_LABEL.match(text, m.end())) or (
+                m["decimal"]
+                and not plural
+                and not re.search(r"[.(]", label)
+                and not re.match(
                     rf"{_GAP}(?:[.;)]|,|(?:of|above|below|hereof|shall|and|or)\b)",
                     text[m.end() : m.end() + 14],
-                ):
-                    return
+                )
+            ):
+                return
         mention.items.append(Item(*span, _clean(label), mention.keyword, until=bool(sep["range"])))
         mention.end = span[1]
 
@@ -302,7 +308,7 @@ def find_mentions(text: str) -> list[Mention]:
 
 
 def _join(text: str, mentions: list[Mention]) -> None:
-    """Attach "Schedule 2" to "paragraph 3" in both "3 of Schedule 2" and "Schedule 2, paragraph 3"."""
+    """Attach "Schedule 2" to "paragraph 3", whichever of the two is written first."""
     for here, after in zip_longest(mentions, mentions[1:]):
         if here.blank or here.bare:
             continue
@@ -324,13 +330,11 @@ def _join(text: str, mentions: list[Mention]) -> None:
             re.fullmatch(rf",?{_GAP}(?:at{_GAP})?(?:the{_GAP})?", between)
             and len(here.items) == 1
             and not here.this
+            and not after.this
+            and after.keyword != here.keyword
+            and _below(after.keyword, here.keyword)
         ):
-            if (
-                after.keyword != here.keyword
-                and _below(after.keyword, here.keyword)
-                and not after.this
-            ):
-                after.container, here.outer = here, True
+            after.container, here.outer = here, True
 
 
 _RANK = {

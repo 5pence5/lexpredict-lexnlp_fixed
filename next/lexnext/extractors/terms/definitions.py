@@ -4,9 +4,10 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections.abc import Iterable
 from dataclasses import dataclass
-from itertools import zip_longest
+from itertools import pairwise, zip_longest
 
 from .model import DefinitionKind, Range
 from .outline import Outline
@@ -227,7 +228,7 @@ def sentence_end(text: str, pos: int, ceiling: int) -> int:
 
 
 def _parentheses(text: str) -> dict[int, int]:
-    """Return closing position of each round bracket that closes within 600 characters."""
+    """Return the closing position of each round bracket that closes within 600 characters."""
     out: dict[int, int] = {}
     stack: list[int] = []
     for m in re.finditer(r"[()]", text):
@@ -240,60 +241,71 @@ def _parentheses(text: str) -> dict[int, int]:
     return out
 
 
-def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()) -> list[Found]:
-    """Every definition in the text, in order.
+class _Finder:
+    """Finds definitions that are set in quotation marks."""
 
-    ``emphasis`` is the bold or underlined ranges, where a reader knows them.
-    Some contracts mark defined terms that way and use no quotation marks.
-    """
-    quotes = _quotes(text)
-    found: list[Found] = []
-    group = 0
-    brackets = _parentheses(text)
-    opens = sorted(brackets)
-    taken: set[int] = set()
+    def __init__(self, text: str, outline: Outline) -> None:
+        self.text = text
+        self.outline = outline
+        self.quotes = _quotes(text)
+        self.brackets = _parentheses(text)
+        self.found: list[Found] = []
+        self.taken: set[int] = set()  # where a defined term starts
+        self._group = 0
 
-    def limit(pos: int) -> int:
-        """End of the innermost clause around ``pos``."""
-        clause = outline.at(pos)
-        return clause.end if clause else len(text)
+    def run(self) -> None:
+        """Fill ``found`` and ``taken``."""
+        self._bracketed()
+        i = 0
+        while i < len(self.quotes):
+            items = self._together(i)
+            if items[0].start not in self.taken:
+                self._sentence(i, items)
+            i += len(items)
 
-    def add(items: list[_Quote], kind: DefinitionKind, body: Range, rule: str) -> None:
-        nonlocal group
-        group += 1
-        scoped = bool(
-            _SCOPE.search(text[max(0, items[0].outer_start - 120) : items[0].outer_start])
-        ) or bool(_SCOPE.search(text[items[-1].outer_end : items[-1].outer_end + 60]))
+    def _add(self, items: list[_Quote], kind: DefinitionKind, body: Range, rule: str) -> None:
+        self._group += 1
+        first, last = items[0].outer_start, items[-1].outer_end
+        near = (self.text[max(0, first - 120) : first], self.text[last : last + 60])
+        scoped = any(_SCOPE.search(x) for x in near)
         for q in items:
-            term = text[q.start : q.end]
-            if q.start in taken or not _is_term(term):
-                continue
-            taken.add(q.start)
-            found.append(Found(term, q.start, q.end, kind, body, rule, group, scoped))
+            term = self.text[q.start : q.end]
+            if q.start not in self.taken and _is_term(term):
+                self.taken.add(q.start)
+                self.found.append(
+                    Found(term, q.start, q.end, kind, body, rule, self._group, scoped)
+                )
 
-    # 1. In brackets: (the "Buyer"), ("Buyer" or "Purchaser").
-    k = 0
-    stack: list[int] = []
-    inside: dict[int, int] = {}
-    for i, q in enumerate(quotes):
-        while k < len(opens) and opens[k] < q.outer_start:
-            stack.append(opens[k])
-            k += 1
-        while stack and brackets[stack[-1]] < q.outer_start:
-            stack.pop()
-        if stack and brackets[stack[-1]] >= q.outer_end:
-            inside[i] = stack[-1]
-    by_bracket: dict[int, list[int]] = {}
-    for i, start in inside.items():
-        by_bracket.setdefault(start, []).append(i)
-    for start, members in by_bracket.items():
-        items = _bracket_terms(text, start, brackets[start], [quotes[i] for i in members])
-        if items:
-            add(items, "inline", (sentence_start(text, start), brackets[start] + 1), "bracket")
+    def _bracketed(self) -> None:
+        """Find (the "Buyer") and ("Buyer" or "Purchaser")."""
+        text, quotes, opens = self.text, self.quotes, sorted(self.brackets)
+        k = 0
+        stack: list[int] = []
+        inside: dict[int, int] = {}
+        for i, q in enumerate(quotes):
+            while k < len(opens) and opens[k] < q.outer_start:
+                stack.append(opens[k])
+                k += 1
+            while stack and self.brackets[stack[-1]] < q.outer_start:
+                stack.pop()
+            if stack and self.brackets[stack[-1]] >= q.outer_end:
+                inside[i] = stack[-1]
+        by_bracket: dict[int, list[int]] = {}
+        for i, start in inside.items():
+            by_bracket.setdefault(start, []).append(i)
+        for start, members in by_bracket.items():
+            items = _bracket_terms(text, start, self.brackets[start], [quotes[i] for i in members])
+            if items:
+                self._add(
+                    items,
+                    "inline",
+                    (sentence_start(text, start), self.brackets[start] + 1),
+                    "bracket",
+                )
 
-    # 2. "X" means ...; "X" and "Y" have the meanings ...
-    i = 0
-    while i < len(quotes):
+    def _together(self, i: int) -> list[_Quote]:
+        """Return the quotes from ``i`` on that share one definition: "X" and "Y" mean."""
+        text, quotes = self.text, self.quotes
         j = i
         while j + 1 < len(quotes) and quotes[j + 1].outer_start - quotes[j].outer_end < 40:
             m = _JOIN.fullmatch(text, quotes[j].outer_end, quotes[j + 1].outer_start)
@@ -305,14 +317,14 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
             if not between.strip(" ,\n\t") and "," not in between:
                 break
             j += 1
-        items = quotes[i : j + 1]
+        return quotes[i : j + 1]
+
+    def _sentence(self, first_index: int, items: list[_Quote]) -> None:
+        """Find "X" means, hereinafter "X", and rows of a definitions table."""
+        text, quotes, outline = self.text, self.quotes, self.outline
         first, last = items[0], items[-1]
-        i = j + 1
-        if first.start in taken:
-            continue
-        ceiling = limit(last.outer_end)
         clause = outline.at(last.outer_end)
-        ceiling = max(ceiling, min(clause.end if clause else len(text), last.outer_end + 400))
+        ceiling = clause.end if clause else len(text)
         at = _ASIDE.match(text, last.outer_end, min(len(text), last.outer_end + 260))
         verb = _VERB.match(text, at.end()) if at else None
         if verb is None and at is not None:
@@ -325,15 +337,15 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
                 "pointer" if verb["pointer"] else "includes" if verb["includes"] else "means"
             )
             end = _body_end(text, verb.end(), last.outer_end, ceiling, outline)
-            add(items, kind, (first.outer_start, end), "means")
+            self._add(items, kind, (first.outer_start, end), "means")
         elif (
-            _CALLED.search(before) or _continues_list(text, quotes, i - len(items), taken)
+            _CALLED.search(before) or _continues_list(text, quotes, first_index, self.taken)
         ) and not _NOT_DEFINED.search(before):
-            add(
+            self._add(
                 items, "inline", (sentence_start(text, first.outer_start), last.outer_end), "called"
             )
         elif borrowed := _BORROWED.match(text, last.outer_end):
-            add(
+            self._add(
                 items,
                 "pointer",
                 (first.outer_start, sentence_end(text, borrowed.end(), ceiling)),
@@ -345,17 +357,27 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
             ).match(text, last.outer_end)
         ):
             if _signature(text, first.outer_start):
-                continue
+                return
             if (
                 _in_definitions(text, outline, first.outer_start)
                 or ":" in row[0]
-                or _neighbours_are_rows(text, items, quotes, i)
+                or _neighbours_are_rows(text, items, quotes, first_index + len(items))
             ):
-                add(
+                self._add(
                     items, "row", (first.outer_start, sentence_end(text, row.end(), ceiling)), "row"
                 )
 
-    found += _unquoted_brackets(text, brackets, taken)
+
+def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()) -> list[Found]:
+    """Return every definition in the text, in order.
+
+    ``emphasis`` is the bold or underlined ranges, where a reader knows them.
+    Some contracts mark defined terms that way and use no quotation marks.
+    """
+    finder = _Finder(text, outline)
+    finder.run()
+    found, taken = finder.found, finder.taken
+    found += _unquoted_brackets(text, finder.brackets, taken)
     found += _plain(text, outline, taken)
     found += _key_terms(text, taken)
     found += _emphasised(text, outline, emphasis, taken)
@@ -365,6 +387,41 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
         if not out or item.start >= out[-1].end:
             out.append(item)
     return out
+
+
+class _Counter:
+    """Counts how often a term is written, without reading the text again each time."""
+
+    def __init__(self, text: str, but: re.Pattern[str] | None = None) -> None:
+        self._text = text
+        self._but = but
+        self._places: dict[str, list[int]] | None = None
+        self._known: dict[str, list[int]] = {}
+
+    def count(self, term: str, after: int = 0) -> int:
+        """Return the number of places from ``after`` on, except where ``but`` matches behind."""
+        if term not in self._known:
+            self._known[term] = self._find(term)
+        found = self._known[term]
+        return len(found) - bisect_left(found, after)
+
+    def _find(self, term: str) -> list[int]:
+        if self._places is None:
+            self._places = {}
+            for m in re.finditer(r"\w+", self._text):
+                self._places.setdefault(m[0], []).append(m.start())
+        head = re.match(r"\w+", term)
+        found = []
+        for start in self._places.get(head[0], []) if head else []:
+            end = start + len(term)
+            behind = self._text[end : end + 1]
+            if (
+                self._text.startswith(term, start)
+                and not (behind.isalnum() or behind == "_")
+                and not (self._but and self._but.match(self._text, end))
+            ):
+                found.append(start)
+        return found
 
 
 def _bracket_terms(text: str, start: int, end: int, items: list[_Quote]) -> list[_Quote]:
@@ -392,7 +449,7 @@ def _bracket_terms(text: str, start: int, end: int, items: list[_Quote]) -> list
     ):
         return []
     out = [items[0]]
-    for before, q in zip(items, items[1:], strict=False):
+    for before, q in pairwise(items):
         between = text[before.outer_end : q.outer_start]
         if len(between) > 140 or _NOT_DEFINED.search(between):
             break
@@ -413,10 +470,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     led: list[Found] = []
     bare: list[Found] = []
     quoted = 0
-
-    def uses(term: str) -> int:
-        return len(re.findall(rf"\b{re.escape(term)}\b", text))
-
+    uses = _Counter(text).count
     for start, end in sorted(brackets.items()):
         inner = text[start + 1 : end]
         if len(inner) > 160:
@@ -679,11 +733,12 @@ _KEY_TERM = re.compile(
 
 
 def _key_terms(text: str, taken: set[int]) -> list[Found]:
-    """Return a table of key terms, as on the first page of a warrant: "Holder: J. Smith   Issue Date: 30 April".
+    """Find a table of key terms, such as "Holder: J. Smith   Issue Date: 30 April".
 
     Nothing marks where one value stops and the next name starts, so the name
     is the longest run of words before the colon that the contract uses again.
     """
+    counter = _Counter(text, but=re.compile(r"\s?:"))
     runs: list[list[tuple[int, int, int]]] = []
     last = -1000
     for m in _KEY_TERM.finditer(text):
@@ -712,7 +767,7 @@ def _key_terms(text: str, taken: set[int]) -> list[Found]:
                 cut or term.isupper() != text[m.start() : start].isupper()
             ):
                 break  # part of a longer name
-            if len(re.findall(rf"\b{re.escape(term)}\b(?!\s?:)", text[m.end() :])) >= 2:
+            if counter.count(term, m.end()) >= 2:
                 runs[-1].append((start, m.end("term"), m.end()))
                 break
     out: list[Found] = []
@@ -751,7 +806,8 @@ def _emphasised(
     """Terms set in bold and followed by "means", a colon or a tab."""
     out: list[Found] = []
     group = 1 << 21
-    for start, end in emphasis:
+    for low, high in emphasis:
+        start, end = low, high
         while start < end and (text[start].isspace() or text[start] in _OPEN):
             start += 1
         while end > start and (text[end - 1].isspace() or text[end - 1] in ":,”\"’'"):

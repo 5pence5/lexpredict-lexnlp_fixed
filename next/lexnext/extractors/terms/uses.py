@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from .model import Clause, Definition, Range
 from .outline import Outline
 
-_TOKEN = re.compile(r"[^\W_][\w\xad]*(?:[’'\-‐‑\xad&.](?=\w)[\w\xad]+)*|&")
-_FOLD = str.maketrans({"’": "'", "‘": "'", "‐": "-", "‑": "-", "\xad": None})
+_TOKEN = re.compile(r"[^\W_][\w\xad]*(?:[’'\-\u2010\u2011\xad&.](?=\w)[\w\xad]+)*|&")
+_FOLD = str.maketrans({"’": "'", "‘": "'", "\u2010": "-", "\u2011": "-", "\xad": None})
 _SMALL = {
     "of",
     "and",
@@ -34,13 +34,15 @@ _SMALL = {
 
 @dataclass(frozen=True, slots=True)
 class Token:
+    """A word and where it stands."""
+
     start: int
     end: int
     word: str
 
 
 def tokens(text: str) -> list[Token]:
-    """Words, with typographic variants folded and any possessive ending cut off."""
+    """Return the words, with typographic variants folded and any possessive ending cut off."""
     out = []
     for m in _TOKEN.finditer(text):
         word = m[0].translate(_FOLD)
@@ -52,6 +54,7 @@ def tokens(text: str) -> list[Token]:
 
 
 def singular(word: str) -> str:
+    """Return the singular of an English noun, by its ending."""
     low = word.lower()
     if len(word) < 4 or low.endswith(("ss", "us", "is")):
         return word
@@ -63,6 +66,7 @@ def singular(word: str) -> str:
 
 
 def plural(word: str) -> str:
+    """Return the plural of an English noun, by its ending."""
     low = word.lower()
     upper = word.isupper() and len(word) > 1
     if low.endswith("y") and low[-2:-1] not in "aeiou":
@@ -75,13 +79,13 @@ def plural(word: str) -> str:
 
 
 def key(term: str) -> tuple[str, ...]:
-    """The words of a term, ready for comparison. Case is kept."""
+    """Return the words of a term, ready for comparison. Case is kept."""
     term = re.sub(r"\((?:s|es|ies)\)", "", term)
     return tuple(t.word for t in tokens(term))
 
 
 def variants(term: str) -> set[tuple[str, ...]]:
-    """The term as written, and its singular and plural.
+    """Return the term as written, and its singular and plural.
 
     "Process/Processing" and "Intellectual Property Rights or IPR" are two
     names in one, so each part counts as well.
@@ -112,6 +116,8 @@ def _shouting(text: str, start: int, end: int) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class Hit:
+    """A use of a term before it has an id."""
+
     start: int
     end: int
     definition: Definition
@@ -125,6 +131,7 @@ class Governing:
         self.outline = outline
 
     def pick(self, options: Sequence[Definition], pos: int) -> Definition:
+        """Return the definition that holds at ``pos``: its own clause first, then its schedule."""
         if len(options) == 1:
             return options[0]
         chain = {c.id for c in self.outline.chain(self.outline.at(pos))}
@@ -294,4 +301,5 @@ def in_ranges(ranges: Sequence[Range], pos: int) -> bool:
 
 
 def headings(clauses: Iterable[Clause]) -> list[Range]:
+    """Return where the headings are, in order."""
     return sorted({c.heading for c in clauses if c.heading})

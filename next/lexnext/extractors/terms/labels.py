@@ -45,24 +45,6 @@ def roman(text: str) -> int | None:
     return total
 
 
-def to_roman(n: int) -> str:
-    out = ""
-    for value, mark in (
-        (90, "xc"),
-        (50, "l"),
-        (40, "xl"),
-        (10, "x"),
-        (9, "ix"),
-        (5, "v"),
-        (4, "iv"),
-        (1, "i"),
-    ):
-        while n >= value:
-            out += mark
-            n -= value
-    return out
-
-
 def letters(text: str) -> int | None:
     """Value of a letter mark: a=1, z=26, aa=27, bb=28. ``None`` for anything else."""
     low = text.lower()

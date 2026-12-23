@@ -49,7 +49,7 @@ def analyze(source: Any) -> Analysis:
     definitions = _number(text, found, outline)
 
     names = {d.term.lower(): d for d in reversed(definitions)}
-    references = []
+    references: list[Reference] = []
     for r in resolve_mentions(text, mentions, outline, own, foreign):
         term = None
         if r.term is not None:
@@ -82,7 +82,7 @@ def analyze(source: Any) -> Analysis:
         )
     definitions = _sources(definitions, references)
     words = tokens(text)
-    uses = []
+    uses: list[Use] = []
     for hit in find_uses(text, words, definitions, outline):
         here = outline.at(hit.start)
         uses.append(

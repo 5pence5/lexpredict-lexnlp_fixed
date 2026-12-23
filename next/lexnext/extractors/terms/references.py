@@ -26,7 +26,10 @@ _SELF_AFTER = re.compile(
 _ATTACHED = re.compile(
     rf"{_O},?{_O}(?:is{_G})?(?:attached|annexed|appended|hereto)\b", re.IGNORECASE
 )
-_NAME = r"[A-Z0-9][\w’'&.\-/]*(?:[\s\xa0]+(?:(?:of|and|for|the|on|in|to|&)[\s\xa0]+){0,2}[A-Z0-9(][\w’'&.\-/)]*){0,10}"
+_NAME = (
+    r"[A-Z0-9][\w’'&.\-/]*"
+    r"(?:[\s\xa0]+(?:(?:of|and|for|the|on|in|to|&)[\s\xa0]+){0,2}[A-Z0-9(][\w’'&.\-/)]*){0,10}"
+)
 _OTHER_AFTER = re.compile(
     rf"(?:{_O}\([^()\n]{{1,80}}\))?{_O},?{_O}(?:of|to|in|under|and{_G}of){_G}(?:(?:the|that"
     rf"|such|said|each|an?|any|its|their|certain|applicable|your"
@@ -95,6 +98,8 @@ _RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
 
 @dataclass(slots=True)
 class Resolution:
+    """What a label turned out to name."""
+
     status: ReferenceStatus
     clauses: list[Clause]
     confidence: float = 1.0
@@ -150,6 +155,7 @@ class Resolver:
     # --- attachments ---------------------------------------------------------
 
     def attachment(self, keyword: str, label: str, at: int = 0) -> Resolution:
+        """Find "Schedule 2", also when it is printed as "SCHEDULE II"."""
         want = _key(f"{keyword} {label}")
         found = self.attachments.get(want, [])
         if not found and not label:
@@ -220,7 +226,7 @@ class Resolver:
                 result.confidence *= (1.0 if sure else 0.7) * (0.8 if rank else 1.0)
                 return result
         if len(num) == 1 and not marks and not only and keyword in {"article", "section", "clause"}:
-            # The heading above 4.1 to 4.4 has no number of its own, so "Article 4" means all of them.
+            # No number stands above 4.1 to 4.4, so "Article 4" means all of them.
             inside = [
                 c
                 for (n, group) in self.boxes.get(order[0], {}).items()
@@ -313,7 +319,7 @@ class Resolver:
             kids = self.outline.children.get(level.id if level else None, [])
             hits = [c for c in kids if _mark_is(c, marks[0])]
             if hits:
-                # With two lists in one clause, the nearest item before the citation wins, then the nearest after.
+                # Of two lists in one clause, the nearest before the citation wins.
                 hits.sort(key=lambda c: (c.start > at, abs(at - c.start)))
                 result = self._descend(hits[:1], marks[1:])
                 result.confidence *= 0.9 if len(hits) == 1 else 0.7
@@ -321,6 +327,7 @@ class Resolver:
         return Resolution("missing", [])
 
     def part(self, label: str, box: Clause | None, *, only: bool = False) -> Resolution:
+        """Find "Part A", first in the attachment ``box``."""
         found = [c for c in self.parts if _key(c.full) == _key(f"part {label}")]
         near = [c for c in found if box is not None and box in self.outline.chain(c)]
         found = near or ([] if box is not None and box.kind == "attachment" and only else found)
@@ -370,7 +377,7 @@ def _mark_is(clause: Clause, mark: str) -> bool:
 
 
 def resolve_label(label: str, clauses: Iterable[Clause], *, at: int = 0) -> Clause | None:
-    """Find the clause that a citation such as "Section 5.1(b)" or "paragraph 3 of Schedule 2" names.
+    """Find the clause that "Section 5.1(b)" or "paragraph 3 of Schedule 2" names.
 
     Works on the clauses of any document, so an amendment can be resolved
     against the contract it changes. ``at`` is the position it is cited from,
@@ -387,7 +394,7 @@ def resolve_label(label: str, clauses: Iterable[Clause], *, at: int = 0) -> Clau
 
 
 def _outer(resolver: Resolver, mention: Mention, at: int) -> Resolution:
-    """The provision a citation sits in: "Schedule 2" or "this Section"."""
+    """Find the provision a citation sits in: "Schedule 2" or "this Section"."""
     if mention.items:
         return _resolve(resolver, mention, mention.items[0], at)
     target = (
@@ -452,13 +459,22 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
     return resolver.numbered(mention.keyword, item.label, at, box)
 
 
+def _opens_line(text: str, pos: int) -> bool:
+    while pos and text[pos - 1] in " \t\xa0\r":
+        pos -= 1
+    return pos == 0 or text[pos - 1] in "\n\f"
+
+
 def _is_filing(text: str, mention: Mention) -> bool:
-    """The "Exhibit 10.1" that a filing system printed above the title."""
+    """Whether this is the "Exhibit 10.1" a filing system printed above the title."""
     return (
         mention.keyword == "exhibit"
-        and len(text[: mention.start].strip()) < 200
-        and not text[: mention.start].rpartition("\n")[2].strip()
-        and not re.search(r"\b(?:in|to|as|of|see)\s*$", text[: mention.start][-20:])
+        and len(text[: min(mention.start, 2000)].strip()) < 200
+        and mention.start < 2000
+        and _opens_line(text, mention.start)
+        and not re.search(
+            r"\b(?:in|to|as|of|see)\s*$", text[max(0, mention.start - 20) : mention.start]
+        )
     )
 
 
@@ -471,7 +487,7 @@ _FORMS = re.compile(r"Schedule\s+(?:13[DGE]\b|14[A-FN]\b|TO\b|K-1\b)")
 
 
 def _is_title(text: str, mention: Mention) -> bool:
-    """A heading such as "Section B: The Services", which groups clauses and is not cited."""
+    """Whether this is a heading such as "Section B: The Services", not a citation."""
     single = len(mention.items) == 1
     if (
         single
@@ -486,9 +502,7 @@ def _is_title(text: str, mention: Mention) -> bool:
         )
     letter = single and mention.items[0].label.isalpha()
     return (
-        letter
-        and text[mention.end : mention.end + 1] == ":"
-        and not text[: mention.start].rpartition("\n")[2].strip()
+        letter and text[mention.end : mention.end + 1] == ":" and _opens_line(text, mention.start)
     )
 
 
@@ -716,7 +730,7 @@ def _relation(text: str, pos: int) -> ReferenceRelation:
 
 
 def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | None:
-    """What "this Section" means where it is written."""
+    """Find what "this Section" means where it is written."""
     chain = outline.chain(here)
     if keyword in ATTACHMENTS or keyword == "part":
         return next(

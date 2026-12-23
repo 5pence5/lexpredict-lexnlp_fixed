@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Defined terms, cross-references and the drafting faults they reveal.
+r"""Defined terms, cross-references and the drafting faults they reveal.
 
 >>> result = analyze(
-...     '1. Fees. The buyer (the "Buyer") shall pay as set out in Section 2.\\n2. Rate. The Buyer pays 5.'
+...     '1. Fees. The buyer (the "Buyer") shall pay as set out in Section 2.\n'
+...     "2. Rate. The Buyer pays 5."
 ... )
 >>> [(r.label, result.get(r.targets[0]).full) for r in result.references]
 [('2', '2')]

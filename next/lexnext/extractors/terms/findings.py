@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from itertools import pairwise
 
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
@@ -19,8 +20,9 @@ from .outline import Outline
 from .uses import Token, headings, in_ranges, key, singular, variants
 
 _DETERMINERS = {
-    "the", "any", "each", "all", "such", "an", "a", "every", "no", "its", "their", "this", "applicable", "relevant", "other", "of", "or", "and", "by", "to",
-    "with", "for", "under", "in", "his", "her", "either", "both", "these", "those", "one", "additional", "from",
+    "the", "any", "each", "all", "such", "an", "a", "every", "no", "its", "their", "this",
+    "applicable", "relevant", "other", "of", "or", "and", "by", "to", "with", "for", "under",
+    "in", "his", "her", "either", "both", "these", "those", "one", "additional", "from",
 }  # fmt: skip
 _JOINERS = {"of", "and", "or", "for", "to", "in", "the", "&"}
 # Capitalised in ordinary legal English, so not evidence of a missing definition.
@@ -466,8 +468,8 @@ def find_faults(
     _definitions(report, text, outline, definitions, uses, references)
     _undefined(report, text, outline, words, definitions, uses, references)
     _references(report, text, outline, references, definitions)
-    _attachments(report, text, outline, references)
-    _numbers(report, text, outline)
+    _attachments(report, outline, references)
+    _numbers(report, outline)
     report.items.sort(key=lambda f: (f.start, f.end, f.kind))
     return report.items
 
@@ -491,14 +493,13 @@ def _definitions(
     references: Sequence[Reference],
 ) -> None:
     used: Counter[str] = Counter()
-    body = {d.id: d.body for d in definitions}
+    by_id = {d.id: d for d in definitions}
     by_term: dict[tuple[str, ...], list[Definition]] = defaultdict(list)
     for d in definitions:
         by_term[key(d.term)].append(d)
     for use in uses:
-        low, high = body[use.definition]
-        mine = next(d for d in by_id(definitions, use.definition))
-        if mine.kind == "inline" or not low <= use.start < high:
+        mine = by_id[use.definition]
+        if mine.kind == "inline" or not mine.body[0] <= use.start < mine.body[1]:
             used[mine.term] += 1
     refs = {r.id: r for r in references}
 
@@ -526,7 +527,8 @@ def _definitions(
                         "duplicate_definition",
                         "info" if same else "warning",
                         (d.start, d.end),
-                        f'"{d.term}" is defined in {_where(outline, d.start)} and also in {_where(outline, earlier.start)}'
+                        f'"{d.term}" is defined in {_where(outline, d.start)}'
+                        f" and also in {_where(outline, earlier.start)}"
                         + (" in the same words." if same else ", in different words."),
                         [(earlier.start, earlier.end)],
                         d.term,
@@ -599,7 +601,8 @@ def _definitions(
                 "misplaced_definition",
                 "warning",
                 (ref.start, ref.end),
-                f'"{d.term}" is said to be defined in {ref.label}, but its definition is in {_where(outline, others[0].start)}.',
+                f'"{d.term}" is said to be defined in {ref.label}, but its definition is in'
+                f" {_where(outline, others[0].start)}.",
                 [(others[0].start, others[0].end)],
                 d.term,
             )
@@ -608,7 +611,8 @@ def _definitions(
                 "misplaced_definition",
                 "warning",
                 (ref.start, ref.end),
-                f'"{d.term}" is said to be defined in {ref.label}, but the term does not appear there.',
+                f'"{d.term}" is said to be defined in {ref.label},'
+                " but the term does not appear there.",
                 [(target.start, target.label_end)],
                 d.term,
             )
@@ -622,10 +626,6 @@ def _same_place(outline: Outline, target: Clause, pos: int) -> bool:
         here.id == target.parent
         or any(c.number and c.number == target.number for c in outline.chain(here))
     )
-
-
-def by_id(definitions: Sequence[Definition], id_: str) -> list[Definition]:
-    return [definitions[int(id_[1:]) - 1]]
 
 
 def _squash(text: str) -> str:
@@ -676,33 +676,18 @@ def _circles(report: _Report, definitions: Sequence[Definition], uses: Sequence[
                     "circular_definition",
                     "info",
                     (one.start, one.end),
-                    f'"{one.term}" and "{two.term}" are each defined by the other. Check that one of them stands on its own.',
+                    f'"{one.term}" and "{two.term}" are each defined by the other.'
+                    " Check that one of them stands on its own.",
                     [(two.start, two.end)],
                     one.term,
                 )
 
 
-def _undefined(
-    report: _Report,
-    text: str,
-    outline: Outline,
-    words: Sequence[Token],
-    definitions: Sequence[Definition],
-    uses: Sequence[Use],
-    references: Sequence[Reference],
-) -> None:
-    if len(definitions) < 3:
-        return  # this contract does not work with defined terms
-    titles = headings(outline.clauses)
-    titled = {_squash(text[a:b]) for a, b in titles}
-    covered = sorted((u.start, u.end) for u in uses)
-    marks = sorted({r.mention for r in references} | {(d.start, d.end) for d in definitions})
-    names = _names(text, words, definitions)
-    seen: dict[tuple[str, ...], list[Range]] = defaultdict(list)
+def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[Token]]:
+    """Yield names such as "Event of Default" that follow "the", "any" and the like."""
     i = 1
     while i < len(words):
-        token = words[i]
-        before = words[i - 1]
+        before, token = words[i - 1], words[i]
         if (
             not _capital(token.word)
             or before.word not in _DETERMINERS
@@ -726,9 +711,29 @@ def _undefined(
                 j += 2
             else:
                 break
-        run = words[i : j + 1]
-        at = (run[0].start, run[-1].end)
+        yield words[i : j + 1]
         i = j + 1
+
+
+def _undefined(
+    report: _Report,
+    text: str,
+    outline: Outline,
+    words: Sequence[Token],
+    definitions: Sequence[Definition],
+    uses: Sequence[Use],
+    references: Sequence[Reference],
+) -> None:
+    if len(definitions) < 3:
+        return  # this contract does not work with defined terms
+    titles = headings(outline.clauses)
+    titled = {_squash(text[a:b]) for a, b in titles}
+    covered = sorted((u.start, u.end) for u in uses)
+    marks = sorted({r.mention for r in references} | {(d.start, d.end) for d in definitions})
+    names = _names(text, definitions)
+    seen: dict[tuple[str, ...], list[Range]] = defaultdict(list)
+    for run in _capitalised_runs(text, words):
+        at = (run[0].start, run[-1].end)
         phrase = tuple(t.word for t in run)
         if (
             len(phrase) > 5
@@ -794,7 +799,8 @@ def _undefined(
             "undefined_term",
             "info" if imported or len(places) < 3 else "warning",
             places[0],
-            f'"{" ".join(name.split())}" is used {len(places)} times like a defined term but is not defined here.{extra}'
+            f'"{" ".join(name.split())}" is used {len(places)} times like a defined term'
+            f" but is not defined here.{extra}"
             + (
                 " It may come from the other document this one takes definitions from."
                 if imported
@@ -814,7 +820,7 @@ def _loud(text: str, at: Range) -> bool:
     return sum(c.isupper() for c in near) > 0.6 * max(1, len(near))
 
 
-def _names(text: str, words: Sequence[Token], definitions: Sequence[Definition]) -> set[str]:
+def _names(text: str, definitions: Sequence[Definition]) -> set[str]:
     """Words that belong to company, product or personal names."""
     out: set[str] = set()
     for m in re.finditer(
@@ -862,7 +868,7 @@ def _references(
         ):
             continue
         if r.status == "missing" and r.label:
-            head, marks = split_label(r.label)
+            head = split_label(r.label)[0]
             if head and len(tops) < 3:
                 continue  # too little numbering was read to say that one is missing
             if (not head and not any(c.marks for c in outline.clauses)) or r.keyword == "recital":
@@ -880,7 +886,7 @@ def _references(
         elif r.status == "partial" and r.targets:
             base = outline.by_id[r.targets[0]]
             if number(r.label) == base.number:
-                continue  # the number is there but its text has come loose, which is no fault of the drafter
+                continue  # the number is there, but a PDF tore it off its text
             kids = [c for c in outline.children.get(base.id, []) if c.marks or c.number]
             listed = ", ".join(c.label for c in kids[:8])
             report.add(
@@ -944,7 +950,7 @@ def _doubt(kids: Sequence[Clause], marks: Sequence[str], base: Clause) -> Severi
 
 
 def _self(report: _Report, text: str, outline: Outline, r: Reference) -> None:
-    """ "This Section 6.2" must stand in Section 6.2."""
+    """Check that "this Section 6.2" stands in Section 6.2."""
     target = outline.by_id[r.targets[-1]]
     if target.start <= r.start < target.end:
         return
@@ -958,7 +964,8 @@ def _self(report: _Report, text: str, outline: Outline, r: Reference) -> None:
         "wrong_self_reference",
         "warning",
         (r.start, r.end),
-        f'"This {" ".join(text[r.mention[0] : r.end].split())}" is written in {_where(outline, r.start)}, not in {r.label}.',
+        f'"This {" ".join(text[r.mention[0] : r.end].split())}" is written in'
+        f" {_where(outline, r.start)}, not in {r.label}.",
         [(target.start, target.label_end)],
         r.label,
     )
@@ -999,8 +1006,9 @@ def _initials(a: str, b: str) -> bool:
 
 
 def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
-    """ "Clause 23 (Termination)" must be about termination."""
-    assert r.title is not None
+    """Check that "clause 23 (Termination)" is about termination."""
+    if r.title is None:
+        return
     given = text[slice(*r.title)].strip('"“”. ')
     chain = outline.chain(outline.by_id[r.targets[-1]])
     target = chain[0]
@@ -1027,15 +1035,14 @@ def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
         "reference_title_mismatch",
         "error" if better else "warning",
         r.title,
-        f'{r.keyword.capitalize()} {r.label} is called "{given}" here, but its heading is "{text[slice(*target.heading)]}".{hint}',
+        f'{r.keyword.capitalize()} {r.label} is called "{given}" here,'
+        f' but its heading is "{text[slice(*target.heading)]}".{hint}',
         [target.heading, *([better[0].heading] if len(better) == 1 and better[0].heading else [])],
         r.label,
     )
 
 
-def _attachments(
-    report: _Report, text: str, outline: Outline, references: Sequence[Reference]
-) -> None:
+def _attachments(report: _Report, outline: Outline, references: Sequence[Reference]) -> None:
     missing: dict[str, list[Reference]] = defaultdict(list)
     cited: set[str] = set()
     for r in references:
@@ -1072,10 +1079,10 @@ def _attachments(
                 )
 
 
-def _numbers(report: _Report, text: str, outline: Outline) -> None:
-    """The same number given to two neighbouring clauses."""
+def _numbers(report: _Report, outline: Outline) -> None:
+    """Report a number given to two neighbouring clauses."""
     for kids in outline.children.values():
-        for a, b in zip(kids, kids[1:], strict=False):
+        for a, b in pairwise(kids):
             if (
                 a.number
                 and a.number == b.number
