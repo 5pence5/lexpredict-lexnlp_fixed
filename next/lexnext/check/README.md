@@ -41,11 +41,11 @@ The measured model is Perplexity's pplx-decider-flash-v1.3 (4 billion parameters
         llama-server -m pplx-decider-flash-v1.3-Q4_K_M.gguf --host 127.0.0.1 --port 8080 \
             -np 1 -c 2048 -b 2048 -ub 2048 --cache-ram 0
 
-Keep `-np 1`: each question must be read on its own.
+Keep `-np 1`: each question must be read on its own. Text longer than 2,048 tokens isn't read: the verdict is "open" and `verdict.reading` is None. For longer text, raise `-c`, `-b` and `-ub` together.
 
 **Contract text stays on your computer.** `DecisionServer` refuses any other address unless you pass `allow_remote=True`, and it ignores proxy settings.
 
-**It is slow without a graphics card:** about 8 seconds a fact on 4 processor cores, so a contract with 100 facts takes about 13 minutes. Check only the facts that matter or look doubtful.
+**It is slow without a graphics card:** about 8 seconds a fact on 4 processor cores, so a contract with 100 facts takes about 13 minutes. Check the facts that matter most, not only those that look doubtful: many wrong facts come from extractors that were sure of them.
 
 Any other model fits in too. It needs one method, `read(pairs)`, which returns a `Reading` for each pair of passage and statement.
 
@@ -59,7 +59,7 @@ On 78 answers to yes-or-no questions, judged by an AI model, it passed 40 of 45 
 
 All judgements below were made by AI readers: two apart, and a third where they disagreed. No person has checked them, so these figures are agreement with AI readers, not accuracy.
 
-The cut-off of 0.7 was set on 230 facts from training contracts. The figures come from one run on 395 facts from 43 other contracts: every seriously wrong fact among those the readers judged there, and up to 24 right ones of each kind. Small flaws that would mislead nobody are left out.
+The cut-off of 0.7 was set on 230 facts from training contracts. The figures come from one run on 395 facts from 43 other contracts: every seriously wrong fact among those the readers judged there, and up to 24 right ones of each kind. Small flaws that would mislead nobody are left out of the table: of 98 facts with one, the check doubted 8.
 
 | Kind | Wrong facts caught | Right facts doubted |
 | --- | ---: | ---: |

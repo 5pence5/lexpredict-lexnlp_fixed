@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 from typing import Any, Final
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -77,13 +78,20 @@ class DecisionServer:
         # A proxy from the environment would carry the text away from this computer.
         self._opener = build_opener() if allow_remote else build_opener(ProxyHandler({}))
 
-    def read(self, pairs: Sequence[tuple[str, str]]) -> list[Reading]:
-        """Return one reading for each pair of passage and statement."""
+    def read(self, pairs: Sequence[tuple[str, str]]) -> list[Reading | None]:
+        """Return one reading for each pair, or None where it is too long for the server."""
         return [self._ask(passage, statement) for passage, statement in pairs]
 
-    def _ask(self, passage: str, statement: str) -> Reading:
+    def _ask(self, passage: str, statement: str) -> Reading | None:
         body = json.dumps(question(passage, statement)).encode()
         request = Request(self.address, body, {"Content-Type": "application/json"})  # noqa: S310
-        with self._opener.open(request, timeout=self.timeout) as response:
-            shares = json.load(response)["answers"]["q"]["probabilities"]
+        try:
+            with self._opener.open(request, timeout=self.timeout) as response:
+                shares = json.load(response)["answers"]["q"]["probabilities"]
+        except HTTPError as e:
+            said = e.read().decode(errors="replace")
+            if "too large to process" in said or "exceed" in said:
+                return None
+            e.add_note(f"The server said: {said[:500]}")
+            raise
         return Reading(*(float(shares[name]) for name in Reading._fields))

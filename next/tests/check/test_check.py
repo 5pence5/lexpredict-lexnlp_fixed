@@ -5,6 +5,7 @@ from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 from types import SimpleNamespace
+from urllib.error import HTTPError
 
 import pytest
 
@@ -281,6 +282,46 @@ def test_decision_server(server, monkeypatch):
     assert "The words ⟦are⟧ here." in sent["state"]
     assert sent["state"].endswith("It is so.")
     assert set(sent["questions"]["q"]["criteria"]) == set(Reading._fields)
+
+
+@pytest.fixture
+def failing():
+    """A server that answers with an error, whose text the test may change."""
+    says = {"text": "input (3661 tokens) is too large to process."}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(500)
+            self.end_headers()
+            self.wfile.write(says["text"].encode())
+
+        def log_message(self, *args):
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Handler) as http:
+        Thread(target=http.serve_forever, daemon=True).start()
+        yield DecisionServer(f"http://127.0.0.1:{http.server_port}"), says
+        http.shutdown()
+
+
+def test_text_too_long_for_the_model_is_open_not_a_crash(failing):
+    checker = Checker(failing[0])
+    (verdict,) = checker.check([Claim("s", "p")])
+    assert (verdict.support, verdict.score, verdict.reading) == ("open", None, None)
+    asked = SimpleNamespace(asked="q", said="a", quotes=("w",), clauses=())
+    (answer,) = AnswerCheck(checker).check([asked])
+    assert (answer.support, answer.score) == ("unclear", None)
+    assert "too long" in answer.reason
+
+
+def test_other_server_errors_are_raised_with_their_text(failing):
+    server, says = failing
+    says["text"] = "model is on fire"
+    with pytest.raises(HTTPError) as caught:
+        server.read([("p", "s")])
+    caught.value.close()
+    assert "on fire" in caught.value.__notes__[0]
 
 
 def test_contract_cannot_steer_the_model():

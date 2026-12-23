@@ -79,6 +79,10 @@ class AnswerCheck:
                 out.append(AnswerVerdict("unclear", "The answer quotes nothing.", None))
                 continue
             verdict = next(verdicts)
+            if verdict.reading is None:
+                reason = "The quoted text is too long for the second model."
+                out.append(AnswerVerdict("unclear", reason, None))
+                continue
             out.append(
                 AnswerVerdict(_SAID[verdict.support], _REASONS[verdict.support], verdict.score)
             )

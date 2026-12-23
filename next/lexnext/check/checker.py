@@ -22,8 +22,11 @@ class Reading(NamedTuple):
 class SupportModel(Protocol):
     """Anything that can read a passage and a statement together."""
 
-    def read(self, pairs: Sequence[tuple[str, str]]) -> Sequence[Reading]:
-        """Return one reading for each pair of passage and statement, in the same order."""
+    def read(self, pairs: Sequence[tuple[str, str]]) -> Sequence[Reading | None]:
+        """Return one reading for each pair of passage and statement, in the same order.
+
+        None stands for a pair the model could not read, because it is too long for it.
+        """
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,9 +34,10 @@ class Verdict:
     """What the second model makes of one claim."""
 
     support: Support
-    score: float
+    score: float | None
     """The model's own number for "supported", from 0 to 1. It is not a measured probability."""
-    reading: Reading
+    reading: Reading | None
+    """None when the text was too long for the model. Such a claim is "open"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,7 +81,7 @@ class Checker:
         if not claims:
             return []
         readings = self.model.read([(c.passage, c.statement) for c in claims])
-        return [self._judge(c, Reading(*r)) for c, r in zip(claims, readings, strict=True)]
+        return [self._judge(c, r) for c, r in zip(claims, readings, strict=True)]
 
     def check_finds(self, finds: Iterable[Any], text: str) -> Iterator[CheckedFind]:
         """Check finds against the text they came from.
@@ -89,7 +93,10 @@ class Checker:
         for (find, c), verdict in zip(said, verdicts, strict=True):
             yield CheckedFind(find, c, verdict)
 
-    def _judge(self, made: Claim, reading: Reading) -> Verdict:
+    def _judge(self, made: Claim, reading: Reading | None) -> Verdict:
+        if reading is None:
+            return Verdict("open", None, None)
+        reading = Reading(*reading)
         limits = self.limits.get(made.kind) or self.limits.get("*") or DEFAULT_LIMITS
         support: Support = "supported"
         # Written so that a score that is not a number is never called supported.
