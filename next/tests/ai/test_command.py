@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from lexnext.ai import __main__ as command
-from tests.ai.fakes import NOTHING, Fake, says
+from tests.ai.fakes import NOTHING, Fake, points
 
 FEE = "The Buyer shall pay Acme a fee of $5,000 within 30 days."
 
@@ -25,7 +25,7 @@ def use(monkeypatch: pytest.MonkeyPatch, model: Fake) -> None:
 def test_answer_with_its_quote(
     contract: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    use(monkeypatch, Fake(says(("The fee is $5,000.", FEE))))
+    use(monkeypatch, Fake(points(("The fee is $5,000.", FEE))))
     assert command.main([contract, "What is the fee?", "--ollama", "m"]) == 0
     out = capsys.readouterr().out
     assert "A: The fee is $5,000." in out
@@ -35,7 +35,7 @@ def test_answer_with_its_quote(
 def test_an_answer_in_doubt_is_marked(
     contract: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    use(monkeypatch, Fake(says(("The fee is $5,000.", FEE)), blind="unclear"))
+    use(monkeypatch, Fake(points(("The fee is $5,000.", FEE)), blind="unclear"))
     assert command.main([contract, "What is the fee?", "--ollama", "m"]) == 1
     assert "A (check the text): The fee is $5,000." in capsys.readouterr().out
 

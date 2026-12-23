@@ -636,6 +636,39 @@ def sentence_around(text: str, span: Span) -> Span:
     return Span(_start_of_sentence(text, span.start), _end_of_sentence(text, span))
 
 
+_LONG_PIECE: Final = 350
+_ITEM_ENDS: Final = re.compile(rf"(?<=[;:])\s+|,\s+(?=\([A-Za-z\d]{{1,4}}\)\s)|\n\s*(?={_ITEM}\s)")
+
+
+def sentences(text: str, span: Span) -> tuple[Span, ...]:
+    """Cut a passage into sentences, and long sentences into the items of their list."""
+    found: list[Span] = []
+    start = span.start
+    for stop, after in (*_breaks(text, span.start, span.end), (span.end, span.end)):
+        before = stop
+        while before < after and not text[before].isspace():
+            before += 1  # a closing quotation mark or bracket
+        if before > start:
+            found += _items_of(text, Span(start, before))
+        start = after
+    return tuple(found)
+
+
+def _items_of(text: str, sentence: Span) -> Iterable[Span]:
+    ends = [(sentence.end, sentence.end)]
+    if len(sentence) > _LONG_PIECE:
+        cuts = _ITEM_ENDS.finditer(text, sentence.start, sentence.end)
+        ends = [(m.start() + (m.group()[0] == ","), m.end()) for m in cuts] + ends
+    start = sentence.start
+    for before, after in ends:
+        piece = text[start:before]
+        if len(piece.strip()) < 4 and before < sentence.end:
+            continue  # the number of an item belongs to what follows
+        if piece.strip():
+            yield Span(start + len(piece) - len(piece.lstrip()), start + len(piece.rstrip()))
+        start = after
+
+
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:
     """Return whether the rest of the sentence could change what the quote says."""
     for cue in _CUES.finditer(text, sentence.start, sentence.end):

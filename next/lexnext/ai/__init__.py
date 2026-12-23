@@ -22,6 +22,7 @@ from lexnext.ai.quotes import QuoteFinder
 from lexnext.ai.reading import Mask
 from lexnext.ai.recording import Recorder, Replay
 from lexnext.ai.results import Answer, Call, FieldResult, Filled, Found, Quote, Statement
+from lexnext.ai.searching import ClauseSearch, WordSearch
 
 __all__ = [
     "AIError",
@@ -29,6 +30,7 @@ __all__ = [
     "Asker",
     "Call",
     "Claude",
+    "ClauseSearch",
     "ContextOverflowError",
     "Destination",
     "Field",
@@ -50,6 +52,7 @@ __all__ = [
     "Request",
     "SendingNotAllowedError",
     "Statement",
+    "WordSearch",
     "ask",
     "ask_many",
     "fill",

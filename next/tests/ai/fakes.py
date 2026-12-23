@@ -113,6 +113,25 @@ def says(*statements: tuple[str, str | list[str]]) -> dict:
 NOTHING = says()
 
 
+def points(*statements: tuple[str, str | list[str]]) -> Script:
+    """An answer that points at the numbered pieces in which these words stand."""
+
+    def script(request: Request) -> Said:
+        lines = [line for line in request.document.splitlines() if line.startswith("[")]
+
+        def number(words: str) -> int:
+            return next(int(line[1 : line.index("]")]) for line in lines if words in line)
+
+        return {
+            "statements": [
+                {"pieces": [number(q) for q in _list(quotes)], "statement": said}
+                for said, quotes in statements
+            ]
+        }
+
+    return script
+
+
 def gives(**fields: list[tuple[object, str | list[str]]]) -> dict:
     """Values of fields, as (value, quotes)."""
     return {

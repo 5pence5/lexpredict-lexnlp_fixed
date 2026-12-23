@@ -16,6 +16,7 @@ SCHEMA: Final = "answers/2"
 type Status = Literal[
     "answered",
     "check_the_text",
+    "left_blank",
     "not_found",
     "not_found_in_part_read",
     "conflict",
@@ -29,6 +30,9 @@ type Status = Literal[
     There is an answer and all of its quotes are in the document, but the two checks of
     whether they support it disagree. Read the quotes before you use it. An answer with
     this status is false in ``if answer:``.
+``left_blank``
+    The document has a place for it, but the place is empty, as in a form or template:
+    "[insert date]". The quotes show where. Also false in ``if answer:``.
 ``not_found``
     The whole document was read and nothing was found.
 ``not_found_in_part_read``

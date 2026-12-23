@@ -19,13 +19,14 @@ from lexnext.ai.evidence import (
     Proof,
     Verified,
     clauses_around,
+    is_empty_field,
     says_absent,
 )
 from lexnext.ai.fields import Field, FieldValue, check_fields
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
 from lexnext.ai.prompts import Claim, Item
-from lexnext.ai.quotes import merge_spans
+from lexnext.ai.quotes import merge_spans, sentences
 from lexnext.ai.reading import Mask, Window, make_windows, most_relevant, split_passages
 from lexnext.ai.results import (
     Answer,
@@ -38,23 +39,29 @@ from lexnext.ai.results import (
     Status,
     Support,
 )
+from lexnext.ai.searching import ClauseSearch, WordSearch, in_rounds
 from lexnext.core.document import Document
 from lexnext.core.model import Issue, Span
 
 type SecondLook = Literal["auto", "always", "never"]
-type HowMuch = Literal["all", "relevant"]
+type HowMuch = Literal["closest", "all", "relevant"]
 
 _ANSWER_TOKENS: Final = 1500
 _VERDICT_TOKENS: Final = 500
 _TASK_RESERVE: Final = 1200
 _SMALLEST_WINDOW: Final = 400
 _LARGEST_WINDOW: Final = 100_000
+_FIRST_ROUND: Final = 2000
+"""Tokens read first. A small model reads this much well, and quickly."""
+_LATER_ROUND: Final = 3000
 
 _MESSAGES: Final[Mapping[str, str]] = {
     "not_in_text": "a quote was not in the document word for word",
     "cuts_a_word": "a quote began or ended inside a word or figure",
     "too_short": "a quote was too short to prove anything",
     "no_quote": "something was said without a quote",
+    "no_such_piece": "the model pointed at a place that does not exist",
+    "left_blank": "the document leaves this open, to be filled in",
     "value_not_in_quote": "a value was not stated in its quote",
     "part_of_a_name": "a value was only part of a longer name",
     "bad_value": "a value did not have the form asked for",
@@ -116,10 +123,18 @@ class Asker:
     Args:
         model: The model to use. There is no default.
         mask: Names to hide from the model, see :class:`Mask`.
-        read: ``all`` reads the whole document, in several requests if it is long.
+        read: ``closest`` finds the passages that fit the question best and reads those
+            first. It goes on to the next best only while there is no sound answer, for
+            at most ``rounds`` requests. The model points at numbered sentences, and
+            the quotes are cut from the text. This is for questions; fields are read
+            as with ``all``.
+            ``all`` reads the whole document, in several requests if it is long.
             ``relevant`` reads only the passages that share most words with the
             question, in one request. Then "not found" proves little, and the
             result says so.
+        rounds: The most requests for ``closest``. ``None`` goes on to the end of the
+            document. Then "not found" means that all of it was read.
+        search: What finds the passages for ``closest``. By shared words when not given.
         second_look: Whether a model checks in a second request that the quotes
             say what the answer says. ``auto`` does this for everything that code
             cannot check: open answers, yes-or-no and choices.
@@ -139,7 +154,9 @@ class Asker:
         model: Model,
         *,
         mask: Mask | Mapping[str, str] | Iterable[str] = (),
-        read: HowMuch = "all",
+        read: HowMuch = "closest",
+        rounds: int | None = 2,
+        search: ClauseSearch | None = None,
         second_look: SecondLook = "auto",
         judge: Model | None = None,
         look_again: bool = True,
@@ -149,8 +166,10 @@ class Asker:
         max_requests: int | None = None,
         workers: int = 1,
     ) -> None:
-        if read not in ("all", "relevant"):
-            raise ValueError("read is 'all' or 'relevant'")
+        if read not in ("closest", "all", "relevant"):
+            raise ValueError("read is 'closest', 'all' or 'relevant'")
+        if rounds is not None and rounds < 1:
+            raise ValueError("rounds must be 1 or more, or None")
         if second_look not in ("auto", "always", "never"):
             raise ValueError("second_look is 'auto', 'always' or 'never'")
         if correct < 0 or fields_at_once < 1 or workers < 1:
@@ -159,6 +178,8 @@ class Asker:
         self.judge: Final = model if judge is None else judge
         self.mask: Final = mask if isinstance(mask, Mask) else Mask(mask)
         self.read: Final = read
+        self.rounds: Final = rounds
+        self.search: Final[ClauseSearch] = WordSearch() if search is None else search
         self.second_look: Final = second_look
         self.look_again: Final = look_again
         self.correct: Final = correct
@@ -190,6 +211,10 @@ class Asker:
         asked = _questions(questions)
         document = _document(document)
         found = tuple(facts)
+        if self.read == "closest":
+            sessions = [self._open_closest(document, question, found) for question in asked]
+            self._check_plan(sessions, [prompts.pointing_task(self.mask.hide(q)) for q in asked])
+            return self._each(self._step_through, list(zip(sessions, asked, strict=True)))
         sessions = [self._open(document, question, found) for question in asked]
         self._check_plan(sessions, [prompts.answer_task(self.mask.hide(q)) for q in asked])
         outcomes = self._read_all(sessions, asked, self._read_question)
@@ -223,12 +248,17 @@ class Asker:
     ) -> tuple[Request, ...]:
         """Return the first requests exactly as they would be sent, without sending them.
 
-        Later requests, for corrections and the second look, hold only text that
-        is already in these.
+        With ``closest`` some of them may turn out not to be needed. Later requests, for
+        corrections and the second look, hold only text that is already in these.
         """
         document = _document(document)
         requests = []
         for question in _questions(questions):
+            if self.read == "closest":
+                session = self._open_closest(document, question)
+                task = prompts.pointing_task(self.mask.hide(question))
+                requests += [self._pointing_request(session, w, task) for w in session.windows]
+                continue
             session = self._open(document, question)
             task = prompts.answer_task(self.mask.hide(question))
             requests += [
@@ -310,6 +340,26 @@ class Asker:
             seal=seal,
             leads=leads(view, facts),
         )
+
+    def _open_closest(
+        self, document: Document, question: str, facts: tuple[Fact, ...] = ()
+    ) -> _Session:
+        """Open a document with its passages in the order in which they are to be read."""
+        session = self._open(document, question, facts)
+        text = session.checker.view.text
+        passages = split_passages(text)
+        query = self.mask.hide(question)
+        scores = list(self.search.scores(text, [p.span for p in passages], query))
+        useful = useful_leads(session.leads, kinds_for(question))
+        if useful and len(scores) == len(passages):
+            best = max(scores, default=0.0) or 1.0
+            for index, passage in enumerate(passages):
+                scores[index] += best * _LEAD_WEIGHT * _kinds_in(passage.span, useful)
+        most = len(passages) if self.rounds is None else self.rounds
+        first, later = min(_FIRST_ROUND, self._budget), min(_LATER_ROUND, self._budget)
+        windows = in_rounds(text, passages, scores, [first] + [later] * (most - 1))
+        read = sum(len(window.passages) for window in windows)
+        return replace(session, windows=windows, complete=read == len(passages))
 
     def _check_plan(
         self,
@@ -393,6 +443,7 @@ class Asker:
         schema: Mapping[str, Any],
         examine: Callable[[str, Window], _Outcome[T]],
         purpose: Purpose = "read",
+        build: Callable[[_Session, Window, str], Request] | None = None,
     ) -> list[_Outcome[T]]:
         """Read one window. Splits it when it turns out too long for the model."""
         note = ""
@@ -400,7 +451,11 @@ class Asker:
         refused: _Outcome[T] | None = None
         outcome = _Outcome[T](window)
         for attempt in range(self.correct + 1):
-            request = self._request(session, window, task + note, schema)
+            request = (
+                build(session, window, task + note)
+                if build
+                else self._request(session, window, task + note, schema)
+            )
             try:
                 reply = self._send(session, self.model, request, "correct" if attempt else purpose)
             except ContextOverflowError as error:
@@ -410,7 +465,9 @@ class Asker:
                 return [
                     part
                     for half in halves
-                    for part in self._read_window(session, half, task, schema, examine, purpose)
+                    for part in self._read_window(
+                        session, half, task, schema, examine, purpose, build
+                    )
                 ]
             except ModelError as error:
                 if error.fatal:
@@ -434,7 +491,113 @@ class Asker:
             note = self._note(outcome)
         return [refused or outcome]
 
-    # Open questions
+    # Open questions, the closest passages first
+
+    def _pointing_request(self, session: _Session, window: Window, task: str) -> Request:
+        text = session.checker.view.text
+        shown = prompts.show_pieces(text, _pieces(text, window), session.seal)
+        return Request(prompts.POINTING, shown, task, prompts.POINTING_SCHEMA, _ANSWER_TOKENS)
+
+    def _examine_pointed(
+        self, session: _Session, hidden: str, text: str, window: Window
+    ) -> _Outcome[Statement]:
+        pieces = _pieces(session.checker.view.text, window)
+        good, problems, notes = [], [], []
+        for item in prompts.read_pointed(text):
+            if says_absent(item.said) and not any(
+                says_absent(session.checker.view.text[pieces[n - 1].start : pieces[n - 1].end])
+                for n in item.pieces
+                if 1 <= n <= len(pieces)
+            ):
+                notes.append("said_absent")
+                continue
+            checked = session.checker.pointed(item, pieces, hidden)
+            if isinstance(checked, Verified):
+                good.append(checked)
+            else:
+                problems += checked
+        return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
+
+    def _step_through(self, session: _Session, question: str) -> Answer:
+        """Read one round after the other until there is a sound answer."""
+        hidden = self.mask.hide(question)
+        outcomes: list[_Outcome[Statement]] = []
+        kept: tuple[Statement, ...] = ()
+        codes: list[str] = []
+        refused = False
+        for number, window in enumerate(session.windows):
+            now = self._read_window(
+                session,
+                window,
+                prompts.pointing_task(hidden),
+                prompts.POINTING_SCHEMA,
+                partial(self._examine_pointed, session, hidden),
+                "again" if number else "read",
+                self._pointing_request,
+            )
+            outcomes += now
+            found = _once(s for o in now if not o.problems for s in o.good)
+            if not found:
+                continue
+            notes: list[str] = []
+            settled = self._settle_statements(session, hidden, found, notes)
+            if settled is None:
+                refused = True
+                notes.append("not_supported")
+            elif not kept or not any(s.support == "doubtful" for s in settled):
+                kept = settled
+            codes += notes
+            if settled and not any(s.support == "doubtful" for s in settled):
+                break
+        read, read_all = _coverage(replace(session, complete=True), outcomes)
+        # What was planned but not needed was not read.
+        done = {p for o in outcomes for p in o.window.passages}
+        planned = {p for window in session.windows for p in window.passages}
+        read_all = read_all and session.complete and planned <= done
+        status = _status(outcomes, bool(kept), refused and not kept, read_all)
+        if kept and all(is_empty_field(s.text) for s in kept):
+            status = "left_blank"
+            codes.append("left_blank")
+        elif any(s.support == "doubtful" for s in kept):
+            status = "check_the_text"
+            codes.append("check_the_text")
+        elif kept:
+            codes = [c for c in codes if c != "not_supported"]
+        codes = _codes(outcomes) + codes
+        if not read_all and not any(o.failure for o in outcomes):
+            codes.append("read_in_part")
+        return Answer(
+            question=question,
+            status=status,
+            statements=kept,
+            read=read,
+            read_all=read_all,
+            issues=tuple(_issue(code) for code in dict.fromkeys(codes)),
+            calls=tuple(session.calls),
+            document_sha256=session.document.sha256,
+            prompt_version=prompts.PROMPT_VERSION,
+        )
+
+    def _settle_statements(
+        self,
+        session: _Session,
+        hidden: str,
+        found: Sequence[Verified[Statement]],
+        codes: list[str],
+    ) -> tuple[Statement, ...] | None:
+        """Check an answer as a whole. ``None`` if it is refused."""
+        results = tuple(s.result for s in found)
+        if self.second_look == "never" or all(is_empty_field(s.said) for s in found):
+            return results
+        said = " ".join(s.said for s in found)
+        proofs = list(dict.fromkeys(p for s in found for p in s.proofs))
+        verdicts = self._judge(session, [self._claim(session, hidden, said, proofs)], codes)
+        if verdicts is None:
+            return None
+        support = verdicts[0] or "unchecked"
+        return tuple(replace(result, support=support) for result in results)
+
+    # Open questions, the whole document
 
     def _examine_answer(
         self, session: _Session, hidden: str, text: str, window: Window
@@ -882,6 +1045,18 @@ class Asker:
 
 
 # Helpers
+
+_LEAD_WEIGHT: Final = 0.5
+"""A fact of the right kind counts as half of the best score. A second kind counts once more."""
+
+
+def _kinds_in(span: Span, useful: Sequence[Lead]) -> int:
+    return min(2, len({f.kind.split(".")[0] for f in useful if span.overlaps(f.span)}))
+
+
+def _pieces(text: str, window: Window) -> tuple[Span, ...]:
+    """Return the numbered sentences of a window."""
+    return tuple(s for p in window.passages for s in sentences(text, p.span))
 
 
 def _document(document: str | Document) -> Document:

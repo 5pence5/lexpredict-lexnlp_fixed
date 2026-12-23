@@ -9,7 +9,7 @@ from decimal import Decimal
 from typing import Final
 
 from lexnext.ai.fields import Field, FieldValue, check_stated, parse_value
-from lexnext.ai.prompts import PROBLEMS, Item
+from lexnext.ai.prompts import PROBLEMS, Item, Pointed
 from lexnext.ai.quotes import (
     Failure,
     Match,
@@ -129,6 +129,23 @@ class Checker:
         proofs = tuple(self._prove(matches[0], len(matches)) for matches in places)
         said = " ".join(str(item.content).split())
         evidence = "\n\n".join(self.view.text[p.shown.start : p.shown.end] for p in proofs)
+        if not figures_agree(said, evidence, question):
+            return [Problem("figure_not_in_quote")]
+        statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
+        return Verified(statement, proofs, said)
+
+    def pointed(
+        self, item: Pointed, pieces: Sequence[Span], question: str
+    ) -> Verified[Statement] | list[Problem]:
+        """Check a statement that rests on numbered pieces. The quotes are cut from the text."""
+        if not item.pieces:
+            return [Problem("no_quote")]
+        if not all(1 <= number <= len(pieces) for number in item.pieces):
+            return [Problem("no_such_piece")]
+        spans = sorted({pieces[number - 1] for number in item.pieces}, key=lambda s: s.start)
+        proofs = tuple(self._prove(Match(span, exact=True), 1) for span in spans)
+        said = " ".join(item.said.split())
+        evidence = "\n\n".join(self.view.text[p.sentence.start : p.sentence.end] for p in proofs)
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
         statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
@@ -457,3 +474,15 @@ def says_absent(statement: str) -> bool:
     No quote can prove that, so it is not an answer. It counts as finding nothing.
     """
     return _ABSENT.search(statement) is not None
+
+
+_EMPTY_FIELD: Final = re.compile(
+    r"\[[^\[\]]{0,120}\]|\d{0,3}_{2,}|\.{4,}|\u2026{1,40}|[\u25cf\u2022]|\b[xX]{2,}\b"
+)
+_LETTERS_OR_DIGITS: Final = re.compile(r"[^\W_]{2,}|\d")
+
+
+def is_empty_field(statement: str) -> bool:
+    """Return whether a statement only repeats a space left open, such as "\u00a3[insert]"."""
+    rest, spaces = _EMPTY_FIELD.subn(" ", statement)
+    return spaces > 0 and _LETTERS_OR_DIGITS.search(rest) is None

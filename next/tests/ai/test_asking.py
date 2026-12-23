@@ -4,14 +4,14 @@ status never claims more than was done."""
 import json
 from collections import Counter
 from decimal import Decimal
+from typing import Any
 
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from lexnext import DateValue, Document, MoneyValue
+from lexnext import DateValue, Document, MoneyValue, ai
 from lexnext.ai import (
-    Asker,
     ContextOverflowError,
     Destination,
     Field,
@@ -21,8 +21,6 @@ from lexnext.ai import (
     Reply,
     Request,
     SendingNotAllowedError,
-    ask,
-    ask_many,
     fill,
     prompts,
 )
@@ -53,6 +51,21 @@ SMALL = {"window_tokens": 600}
 FEE_FIELD = Field("fee", "the fee", "money")
 LAW_FIELD = Field("law", "the governing law")
 FEE_ITEM = ({"amount": "5000", "currency": None}, FEE)
+
+
+# These tests are about reading the whole document. test_closest.py has the other way.
+
+
+def ask(*args: Any, **options: Any) -> Answer:
+    return ai.ask(*args, **{"read": "all", **options})
+
+
+def ask_many(*args: Any, **options: Any) -> tuple[Answer, ...]:
+    return ai.ask_many(*args, **{"read": "all", **options})
+
+
+def Asker(*args: Any, **options: Any) -> ai.Asker:  # noqa: N802
+    return ai.Asker(*args, **{"read": "all", **options})
 
 
 def codes(result: Answer | FieldResult) -> list[str]:
