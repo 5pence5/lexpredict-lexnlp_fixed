@@ -29,7 +29,9 @@ def core_timeline() -> Timeline | None:
         window = None
         if start:
             first = datetime.date.fromisoformat(start)
-            window = (first, first + datetime.timedelta(days=366))
+            # A date to come can start from an event that has passed, such as last month's end.
+            year = datetime.timedelta(days=366)
+            window = (first - year, first + year)
         return {"timeline": as_rows(module.timeline(text, known, window=window), start)}
 
     return run
