@@ -500,3 +500,157 @@ def test_postcode_before_a_company():
         "INSTITUTE OF MOORLAND AND ENVIRONMENTAL RESEARCH",
         "TERN, INC.",
     ]
+
+
+def test_list_of_public_bodies_without_labels():
+    text = (
+        "This document sets out the partnership agreement between the Home Office (HO), Alder "
+        "Health Security Agency, the Department of Health and Social Care and NHS England.\n\n"
+        "1. Purpose\n\nHO will share data. The Department will pay."
+    )
+    result = extract_parties(text)
+    assert [p.name for p in result.parties] == [
+        "Home Office",
+        "Alder Health Security Agency",
+        "Department of Health and Social Care",
+        "NHS England",
+    ]
+    assert "HO" in [a.text for a in result.parties[0].aliases]
+
+
+def test_institutes_named_after_a_nation():
+    text = (
+        "MEMORANDUM OF UNDERSTANDING\n\nBETWEEN\n\nTHE DEPARTMENT FOR THE ECONOMY AND\n\n"
+        "THE INSTITUTE OF CHARTERED SURVEYORS IN ENGLAND AND WALES; and, THE INSTITUTE OF "
+        "CHARTERED SURVEYORS OF SCOTLAND\n\n1. Purpose"
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "DEPARTMENT FOR THE ECONOMY",
+        "INSTITUTE OF CHARTERED SURVEYORS IN ENGLAND AND WALES",
+        "INSTITUTE OF CHARTERED SURVEYORS OF SCOTLAND",
+    ]
+
+
+def test_names_left_to_an_appendix():
+    text = (
+        "THIS AGREEMENT is made BETWEEN THE GAS COUNCIL (hereinafter called “the Council”) of the "
+        "one part and the TRADE UNIONS whose names are set out in the Appendix 1 to this Agreement "
+        "of the other part\n\nWHEREAS:\n\n1. The Council shall pay.\n\nAPPENDIX 1\n\n"
+        "Alder Workers Union\n\nBirch and Cedar Officers Association\n\nAPPENDIX 2\n\n"
+        "Dale Staff Union\n"
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "THE GAS COUNCIL",
+        "Alder Workers Union",
+        "Birch and Cedar Officers Association",
+    ]
+
+
+def test_roles_printed_one_on_each_line():
+    text = (
+        "MODEL TENANCY AGREEMENT\n\n1 This Agreement is between:\n\nThe Landlord\n\n"
+        "The Tenant or Tenants\n\nThe Guarantor (if applicable)\n\n1.1 Start Date\n\n"
+        "The tenant must pay the rent. The landlord must repair the roof."
+    )
+    result = extract_parties(text)
+    assert [p.role for p in result.parties] == ["Landlord", "Tenant", "Guarantor"]
+    assert "landlord" in [text[m.start : m.end] for m in result.mentions]
+
+
+def test_agency_known_by_its_initials():
+    text = (
+        "The Customer shall pay AHA. “AHA” shall mean the Alder Health Agency. AHA shall test the "
+        "samples. AHA may refuse them. AHA will report. The Customer shall send samples. The "
+        "Customer must label them. The Customer may complain."
+    )
+    parties = extract_parties(text).parties
+    assert [(p.name, p.role) for p in parties] == [
+        (None, "Customer"),
+        ("Alder Health Agency", None),
+    ]
+
+
+def test_template_with_names_in_brackets():
+    text = (
+        "Between [local authority's name] and [childminder agency's name].\n\n"
+        "[Local authority's name] agrees to send a pack to [childminder agency's name]. "
+        "[Childminder agency's name] agrees to send a list to [local authority's name]."
+    )
+    parties = extract_parties(text).parties
+    assert [p.role for p in parties] == ["local authority", "childminder agency"]
+
+
+def test_public_body_writing_to_you():
+    text = (
+        "Dale Homes England makes this grant offer. You must keep records. You must insure. You "
+        "will report each year. Homes England may stop paying. Homes England will visit. Homes "
+        "England may audit."
+    )
+    parties = extract_parties(text).parties
+    assert [p.name for p in parties] == ["Homes England", None]
+    assert [a.text for a in parties[1].aliases] == ["you"]
+
+
+def test_the_borough_stands_for_its_full_name():
+    text = (
+        'This Agreement is between the Borough of Alder and Tern Limited (the "Contractor").\n\n'
+        "The Borough shall pay. The Borough may inspect. The Contractor shall work for the Borough."
+    )
+    result = extract_parties(text)
+    assert "Borough" in [a.text for a in result.parties[0].aliases]
+
+
+def test_initials_two_labels_and_later_label():
+    assert roles(
+        "This agreement is between R. C. Tern Enterprises, LLC, a Texas limited liability company, "
+        'referred to in this Agreement as "Company" or "Tern", and Alder Oil, Inc., a Delaware '
+        'corporation, referred to in this agreement as "Sponsor" or "Alder".\n\nWHEREAS'
+    ) == [
+        ("R. C. Tern Enterprises, LLC", ["Company", "Tern"]),
+        ("Alder Oil, Inc.", ["Sponsor", "Alder"]),
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "made between Sy and(“Grantee)",
+        "between Company and(“Participant)",
+        "between Mo“y)and(“Participant)",
+        "\n\nset forth\nby(“Holder)",
+    ],
+)
+def test_label_with_no_name_has_a_place(text: str):
+    assert all(p.start < p.end for p in extract_parties(text).parties)
+
+
+def test_party_named_in_the_definitions():
+    text = (
+        "FRAMEWORK TERMS\n\n1.1. “Authority” means the Secretary of State for Work and "
+        "Pensions.\n\n1.2. “Contractor” means Tern Limited.\n\nThe Authority shall pay. The "
+        "Authority may audit. "
+        "The Contractor shall work. The Contractor must report."
+    )
+    assert roles(text) == [
+        ("Secretary of State for Work and Pensions", ["Authority"]),
+        ("Tern Limited", ["Contractor"]),
+    ]
+
+
+def test_title_page_with_a_blank_for_one_side():
+    text = "THE COAL AUTHORITY\n\n AND\n\n [TENANT]\n\n MINING\n LEASE\n\nThe Tenant shall pay."
+    parties = extract_parties(text).parties
+    assert [(p.name, p.role) for p in parties] == [("THE COAL AUTHORITY", None), (None, "Tenant")]
+
+
+def test_one_company_on_each_line():
+    text = (
+        "This Guaranty is made by and among\n\nAlder Oil, Inc.\nBirch Gas Holdings, LLC\n"
+        'Cedar Pipe, L.P.\n\nand Tern Bank, N.A. (the "Lender").\n\nWHEREAS'
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "Alder Oil, Inc.",
+        "Birch Gas Holdings, LLC",
+        "Cedar Pipe, L.P.",
+        "Tern Bank, N.A.",
+    ]

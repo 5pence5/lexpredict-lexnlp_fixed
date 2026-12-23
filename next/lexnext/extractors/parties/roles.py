@@ -125,6 +125,10 @@ for _word in [
     "council",
     "applicant",
     "registered provider",
+    "bidder",
+    "relator",
+    "tenderer",
+    "permit holder",
 ]:
     ROLE_CAPACITY.setdefault(_word, None)
 

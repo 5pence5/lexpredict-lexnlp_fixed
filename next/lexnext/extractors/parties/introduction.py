@@ -20,7 +20,7 @@ _ENTRY = re.compile(
 )
 _STOP = re.compile(
     r"\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPremises\b"
-    r"|\bNOW,?\s+THEREFORE|\bNow,?\s+therefore|\b(?i:in\s+consideration\s+of)|\b(?i:it\s+is\s+(?:hereby\s+)?(?:agreed|mutually))|\b(?i:agree(?:s)?\s+as\s+follows)"
+    r"|\bNOW,?\s+THEREFORE|\bNow,?\s+therefore|\b(?i:in\s+consideration\s+of|for\s+the\s+purposes?\s+of\s+(?:ensuring|establishing|setting))|\b(?i:it\s+is\s+(?:hereby\s+)?(?:agreed|mutually))|\b(?i:agree(?:s)?\s+as\s+follows)"
     r"|(?<=\n)[ \t]*(?:ARTICLE|Article|SECTION|Section)\s+[1I]\b|(?<=\n)[ \t]*(?:1|I|A)\.?\s+[A-Z][A-Za-z ]{3,40}[.:\n]|\b1\.\s+[A-Z][A-Z]{3,}|\bDEFINITIONS\b"
 )
 _QUOTE_OPEN = r"(?:\"|“|”|''|``|‘|’’|(?<![\w])['’])"
@@ -30,7 +30,7 @@ _LABEL = re.compile(
 )
 _NOT_LABEL = re.compile(
     r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|licen[cs]e|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
-    r"signing\s+date|.*\bdate|term|products?|services?|(?:common\s+|preferred\s+)?(?:stock|shares?|units?)|warrants?(?:\s+shares?)?|plans?|committee|performance\s+units?|grant\s+\w+|notes?|officers?|program|project|territory|website|site|.*\bact)$"
+    r"signing\s+date|.*\bdate|term|products?|services?|(?:common\s+|preferred\s+)?(?:stock|shares?|units?)|warrants?(?:\s+shares?)?|plans?|committee|performance\s+units?|grant\s+\w+|notes?|officers?|program|project|territory|purchase\s+price|name(?:\s+of\s+.*)?|website|site|.*\bact)$"
 )
 _COLLECTIVE = re.compile(r"(?i)^(?:the\s+)?(?:contracting\s+)?part(?:y|ies)$")
 _BARE_ALIAS = re.compile(
@@ -76,7 +76,7 @@ _ADDRESS_CUE = re.compile(
     r"(?:\s+(?:being|is|are|located|situated|at|in|of|for\s+notice|address|and\s+place\s+of\s+business|for\s+the\s+transaction\s+of\s+business|principally))*\s*(?:at|in|is|of|:|,)?\s*(?:the\s+following\s+address:?\s*)?"
 )
 _LEADING = re.compile(
-    r"(?:\s|,|;|:|\.|&(?=\s)|-{2,}|_{3,}(?=\s*\n)|(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-zA-Z])[).](?=\s))|(?i:and|between|among|the\s+following|each\s+of|on\s+the\s+one\s+hand|on\s+the\s+other(?:\s+hand)?|parties)\b)+"
+    r"(?:\s|,|;|:|\.|&(?=\s)|-{2,}|-(?=\s)|_{3,}(?=\s*\n)|(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z]|[A-Z](?!\.\s[A-Z]\.\s))[).](?=\s))|(?i:and|between|among|the\s+following|each\s+of|on\s+the\s+one\s+hand|on\s+the\s+other(?:\s+hand)?|parties)\b)+"
 )
 _BREAK = re.compile(
     r"(?i)(?<=[\s,;)\"”\-])and\s*:?(?:\s|-)+(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z])[).]\s+)?|;\s*|\n\s*(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-zA-Z])[).]\s+)?|(?<=[\s,;])\(?(?:\d{1,2}|[ivx]{1,4}|[a-z])\)\s+|(?<=\))\s*,?\s*|(?<=[a-z.]),\s+|(?<=[A-Z]{2}),\s+"
@@ -333,13 +333,23 @@ def _address(text: str, start: int, end: int) -> Value | None:
     return None
 
 
+# 'referred to as "Company" or "Boyd"'
+_OR_LABEL = re.compile(
+    r"\s{0,3},?\s{1,3}or\s{1,3}(?:the\s)?[\"“](?:the\s)?([A-Z][\w&.'’\- ]{1,40}?)[.,]?[\"”]"
+)
+
+
 def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
     draft = drafts[index]
     seen = {a.text for a in draft.aliases}
     spans = _parens(text, draft.end, end)
     for a, b in spans:
         inner = text[a:b]
-        labels = [x for x in _labels(text, a, b) if not _COLLECTIVE.match(x[0])]
+        labels = [
+            x
+            for x in _labels(text, a, b)
+            if not _COLLECTIVE.match(x[0]) or (draft.name is None and x[0] == "Party")
+        ]
         before = text[draft.end : a]
         if _UNNAMED.search(text, draft.end, a + 1):
             continue
@@ -394,16 +404,17 @@ def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
     # Labels given without parentheses.
     if not draft.aliases:
         for match in re.finditer(
-            rf"(?i:hereinafter|hereafter|herein|referred\s+to|called|known)\s+(?:(?i:referred|to|called|as|collectively|the|simply|known)\s+)*{_LABEL.pattern}",
+            rf"(?i:hereinafter|hereafter|herein|referred\s+to|called|known)\s+(?:(?i:referred|to|in\s+this\s+(?:agreement|contract)|called|as|collectively|the|simply|known)\s+)*{_LABEL.pattern}",
             text[draft.end : end],
         ):
             label = re.sub(r"^(?:the|The)\s+", "", clean(match[1]).strip(",. "))
             if not _COLLECTIVE.match(label) and not _NOT_LABEL.match(label):
-                draft.aliases.append(
-                    Alias(
-                        label, draft.end + match.start(1), draft.end + match.end(1), is_role(label)
+                at = draft.end + match.start(1)
+                draft.aliases.append(Alias(label, at, draft.end + match.end(1), is_role(label)))
+                if other := _OR_LABEL.match(text, draft.end + match.end(), end):
+                    draft.aliases.append(
+                        Alias(clean(other[1]), *other.span(1), is_role(clean(other[1])))
                     )
-                )
         if (
             not draft.aliases
             and (match := _UNQUOTED.search(text, draft.end, end))
@@ -423,9 +434,9 @@ def _add_agency(text: str, draft: Draft, end: int) -> None:
     """Take the short name in "the United States of America, acting through the Park Service (NPS)"."""
     if not draft.name or not GOVERNMENT_RE.match(draft.name):
         return
-    acting = re.compile(r"(?i)\bacting\s+(?:by\s+and\s+)?through\s+(?:the\s+)?").search(
-        text, draft.end, end
-    )
+    acting = re.compile(
+        r"(?i)\b(?:acting\s+(?:by\s+and\s+)?through|represented\s+by)\s+(?:the\s+)?"
+    ).search(text, draft.end, end)
     agency = read_name(text, acting.end(), end) if acting else None
     if agency is None:
         return
@@ -537,6 +548,38 @@ def read_introduction(text: str) -> list[Draft]:
     return drafts if len(drafts) >= 2 else _read_cover(text) or drafts
 
 
+# A title page that has only "one party / and / the other", with a form's blank for either.
+_BARE_COVER = re.compile(
+    r"(?m)^[ \t]*(?:\(1\)\s*)?(?P<a>[A-Z\[][^\n]{2,90}?)[ \t]*(?:\(1\))?[ \t]*\n\s{0,20}(?:AND|And|and|&)[ \t]*\n\s{0,20}(?:\(2\)\s*)?(?P<b>[A-Z\[][^\n]{2,90}?)[ \t]*(?:\(2\))?[ \t]*$"
+)
+_FIELD_NAME = re.compile(r"\[\s*(?:the\s+|insert\s+)?(?P<role>[A-Za-z]+(?:\s[A-Za-z]+){0,2})\s*\]")
+
+
+def _read_bare_cover(text: str) -> list[Draft]:
+    match = _BARE_COVER.search(text, 0, min(len(text), 2500))
+    if match is None:
+        return []
+    drafts: list[Draft] = []
+    for group in ("a", "b"):
+        if field_name := _FIELD_NAME.fullmatch(match[group]):
+            if not is_role(field_name["role"]):
+                return []
+            at = match.start(group) + field_name.start("role")
+            label = Alias(field_name["role"].title(), at, at + len(field_name["role"]), True)
+            drafts.append(
+                Draft(None, label.start, label.end, kind="other", aliases=[label], score=2.0)
+            )
+            continue
+        span = read_name(text, match.start(group), match.end(group))
+        name = clean(text[slice(*span)]) if span else ""
+        if not span or not (looks_organisational(name) or GOVERNMENT_RE.match(name)):
+            return []
+        if not re.fullmatch(r"\s*(?:\([^()]*\))?\s*", text[span[1] : match.end(group)]):
+            return []
+        drafts.append(Draft(name, *span, kind=kind_of(name, described=False), score=3.0))
+    return drafts
+
+
 _COVER = re.compile(
     r"\b(?:BETWEEN|Between|between|AMONG|Among)\s{0,20}:?\s{0,20}(?P<a>[A-Z][^\n]{2,90})\n\s{0,20}(?:AND|And|and|&)\s{0,20}\n?\s{0,20}(?P<b>[A-Z][^\n]{2,90})\n"
 )
@@ -546,7 +589,7 @@ def _read_cover(text: str) -> list[Draft]:
     """Read a title page that prints "BETWEEN / one party / AND / the other", each on its line."""
     match = _COVER.search(text, 0, min(len(text), 4000))
     if match is None:
-        return []
+        return _read_bare_cover(text)
     drafts = []
     for group in ("a", "b"):
         span = read_name(text, match.start(group), match.end(group))
@@ -660,6 +703,10 @@ def unnamed_label(text: str) -> Alias | None:
     return Alias(*labels[0], is_role(labels[0][0])) if labels else None
 
 
+_CALLED = re.compile(
+    r"(?<![\w.])(?P<name>[A-Z][\w&.'’\-]*(?:\s[A-Z][\w&.'’\-]*){0,4})\s+(?:is|shall\s+be|will\s+be)\s+"
+    r"(?:hereinafter|hereafter|herein)\s+(?:(?:referred\s+to|called|known)\s+)?(?:as\s+)?(?:the\s+)?(?=[\"“])"
+)
 _SHARED = re.compile(
     r"\b[Ee]ach\s+of\s+([^.;]{3,200}?)\s+(?:(?:is|are|shall\s+be|will\s+be|being|may\s+be)\s+)?(?:sometimes\s+)?(?:hereinafter\s+|herein\s+|hereafter\s+)?"
     r"(?:individually\s+)?(?:referred\s+to\s+(?:herein\s+|hereinafter\s+)?as|called)\s+(?:an?\s+|the\s+)?(?=[\"“])"
@@ -676,6 +723,12 @@ def add_shared_labels(text: str, drafts: list[Draft]) -> None:
             _find_label(text, draft, last)
         if draft.name and not draft.aliases:
             _find_label(text, draft, 0)
+    for match in _CALLED.finditer(text, min(d.start for d in drafts), min(len(text), last + 1500)):
+        label = next(iter(_labels(text, match.end(), min(len(text), match.end() + 60))), None)
+        for draft in drafts:
+            names = [a.text for a in draft.aliases] + ([draft.name] if draft.name else [])
+            if label and match["name"].removeprefix("The ") in names and label[0] not in names:
+                draft.aliases.append(Alias(*label, is_role(label[0])))
     for match in _SHARED.finditer(text, min(d.start for d in drafts), min(len(text), last + 3000)):
         label = next(iter(_labels(text, match.end(), min(len(text), match.end() + 60))), None)
         if label is None or _COLLECTIVE.match(label[0]):
@@ -688,6 +741,11 @@ def add_shared_labels(text: str, drafts: list[Draft]) -> None:
                 draft.aliases.append(Alias(*label, is_role(label[0])))
 
 
+# "between the Harbor Association and the bidder named in Section 11"
+_NAMED_ELSEWHERE = re.compile(
+    r"\b(?:and|between|among)\s+(?:the|each)\s+(?P<role>[A-Za-z]+(?:\s[a-z]+)?)\s+"
+    r"(?:named|whose|identified|specified|listed|signing|described|who)\b"
+)
 _NAMELESS = re.compile(r"(?i)\b(?:and|between|by)(?:\s+you)?[\s,_.…]*(?=\()")
 
 
@@ -760,6 +818,15 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
         _add_stated_role(text, draft, stop)
         _add_agency(text, draft, stop)
         draft.kind = kind_of(draft.name, draft.entity_type is not None)
+    for match in _NAMED_ELSEWHERE.finditer(text, max(0, start - 12), end):
+        if is_role(match["role"]):
+            label = Alias(match["role"], match.start("role"), match.end("role"), True)
+            drafts.append(
+                Draft(None, label.start, label.end, kind="other", aliases=[label], score=3.0)
+            )
+    for draft in drafts:
+        if draft.start == draft.end and draft.aliases:  # no name, so the label marks the place
+            draft.start, draft.end = draft.aliases[0].start, draft.aliases[0].end
     return [d for d in drafts if d.name or d.aliases]
 
 
@@ -801,7 +868,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
     if re.match(r"(?i)united\s+states\s+of\s+america$", name):
         # At the end of an address it is only the country.
         named = _BARE_ALIAS.match(text, b + 1, end) or _labels(text, b, min(end, b + 40))
-        return 5 if named or re.match(r"[\s,]*acting\b", after) else 0
+        return 5 if named or re.match(r"[\s,]*(?:acting|represented)\b", after) else 0
     if BLANK_RE.fullmatch(name):
         return (
             3.5
@@ -813,7 +880,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         name,
     ) or re.search(r",\s+Co\.$", name):
         return 0
-    if _NOT_A_NAME.match(name):
+    if _NOT_A_NAME.match(name) and not re.match(r"(?i)(?:the\s+)?secretary\s+of\s+state\b", name):
         return 0
     formed = has_form(name)
     if not formed and re.match(r"\s*:", after):
@@ -837,7 +904,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
     if first:
         score += 2
     if re.search(
-        r"(?i)(?:\band[\s:\-–—]*(?:\(?\w{1,3}[).]\s*)?(?:the\s+)?|;\s*|\)\s*,\s*|\(\w{1,3}\)\s*|\b\d\.\s*|\n\s*)$",
+        r"(?i)(?:\band[\s:\-–—]*(?:\(?\w{1,3}[).]\s*)?(?:the\s+)?|;\s*|\)\s*,?\s*|\(\w{1,3}\)\s*|\b\d\.\s*|\n\s*)$",
         before,
     ):
         score += 1
@@ -902,4 +969,11 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         score -= 4
     if only_role(name) and not formed:
         score -= 2
+    if text.count(";", start, end) >= 3 and a > start:  # one name after the other
+        if formed and re.search(r"[a-z],\s+$", before):
+            score += 1
+        if re.search(r";\s*$", before) and re.fullmatch(
+            r"[A-Z][a-z]+(?:\s[A-Z]\.)?\s[A-Z][a-z]+", name
+        ):
+            score += 2
     return score

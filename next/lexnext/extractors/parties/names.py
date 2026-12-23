@@ -133,6 +133,7 @@ BLANK_RE = re.compile(
 )
 
 
+_INCORPORATED = re.compile(r"(?i)\b(?:inc|corp|llc|ltd|limited|l\.?p|l\.l\.c|plc)\.?$")
 # "Harbor Auto Lease Trust 2024-A"
 _SERIES = re.compile(r"\s+\d{4}-[A-Z\d]{1,3}\b(?!-)$")
 _CITY_BANK = re.compile(r",\s[A-Z][A-Za-z.]+(?:\s[A-Z][a-z]+)?,\s+(?=N\.?\s?A\b)")
@@ -214,10 +215,10 @@ def _form_or_trust(text: str, pos: int, limit: int) -> bool:
     )
 
 
-_CAP = r"[A-Z][\w'’\-]*"
+_CAP = r"(?!(?:AND|OF|FOR)\b)[A-Z][\w'’\-]*"
 _LIST = rf"{_CAP}(?:\s{_CAP}){{0,3}}"
 _POLICY = (
-    r"(?:Agriculture|Business|Borders|Budget|Care|Climate|Communit(?:y|ies)|Culture|Customs|Development|Drugs?|Education|Employment|"
+    r"(?:Agriculture|Animal|Plant|Business|Borders|Budget|Care|Climate|Communit(?:y|ies)|Culture|Customs|Development|Drugs?|Education|Employment|"
     r"Energy|Environment(?:al)?|Exchange|Families|Firearms|Fisheries|Food|Forestry|Health|Homes|Housing|Human|Immigrant|Immigration|"
     r"Industr(?:y|ial)|Infrastructure|Innovation|Labou?r|Levelling|Local|Media|Mobility|Natural|Net|Pensions|Records|Revenue|"
     r"Rural|Science|Security|Skills|Social|Space|Sport|Standards|Technology|Trade|Transport|Urban|Welfare|Wildlife|Work)"
@@ -229,13 +230,23 @@ _PUBLIC_BODY = re.compile(
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
 _NAMED_BODY = re.compile(
-    r"(?i:the\s+)?(?i:commissioners\s+for\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
+    r"(?i:the\s+)?(?i:(?:lords\s+)?commissioners\s+(?:for|of)\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?:(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
+    r"|(?i:government)\s+(?i:in|of)\s+(?i:the\s+)?(?:(?i:commonwealth|dominion|republic|union|kingdom)\s+(?i:of)\s+(?i:the\s+)?)?[A-Z][A-Za-z]+(?:\s(?!(?i:and)\b)[A-Z][A-Za-z]+){0,3})"
 )
 _MINISTRY = re.compile(rf"\s+(?i:for)\s+(?:(?i:the)\s+)?{_LIST}")
 _OF_PLACE = re.compile(
     rf"(?i:of)\s+(?:(?i:the)\s+)?(?=[A-Z])(?i:{PLACE})(?!\s+(?i:inc|corp|ltd|llc))"
 )
+_IN_BODY = re.compile(
+    r"(?i)\b(?:institute|association|council|society|board|union|federation|ministry|commission|office)\b(?:\s+of\s+[\w\s]+)?$|\b(?:accountants|architects|surveyors|engineers)$"
+)
 _BRANCH = re.compile(r",?\s(?:[A-Z][A-Za-z.]+\s){1,3}(?:Branch|BRANCH)\b")
+# "Institute of Chartered Accountants in England and Wales"
+_IN_NATION = re.compile(
+    r"\s+(?i:in|of|for)\s+(?i:the\s+)?(?i:england\s+(?:and|&)\s+wales|england|wales|scotland|northern\s+ireland|ireland|great\s+britain|united\s+kingdom)\b"
+)
+# "Department of the Interior--National Park Service"
+_DASH_UNIT = re.compile(rf"\s?(?:--|—|–)\s?(?:{_CAP}\s){{1,4}}{_OFFICE}\b")
 _UNIT = re.compile(
     rf",\s(?:(?:{_CAP}|and|of|for)\s){{1,6}}(?:Division|Section|Bureau|Branch|Directorate)\b"
 )
@@ -259,7 +270,10 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     span = (start, end) if end else _read_name(text, pos, limit)
     if (
         span
-        and re.search(r"(?i)\b(?:secretary\s+of\s+state|minister)$", text[slice(*span)])
+        and re.search(
+            r"(?i)\b(?:secretary\s+of\s+state|minister|department|ministry|office)$",
+            text[slice(*span)],
+        )
         and (field := _MINISTRY.match(text, span[1], limit))
     ):
         return span[0], field.end()
@@ -272,6 +286,10 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         comma = text.find(",", span[0], end)
         if comma > 0 and not _PUBLIC_BODY.match(text, start, limit) and _UNIT.match(text, comma):
             end = comma
+        if dash := _DASH_UNIT.match(text, end, min(limit, end + 90)):
+            end = dash.end()
+        elif nation := _IN_NATION.match(text, end, limit):
+            end = nation.end()
         while unit := _UNIT.match(text, end, min(limit, end + 90)):
             end = unit.end()
         return span[0], end
@@ -279,6 +297,8 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         after = _skip_space(text, span[1], min(limit, span[1] + 60))
         if place := _OF_PLACE.match(text, after, limit):
             span = span[0], place.end()  # "Morgan Guaranty Trust Company of New York"
+    if span and _IN_BODY.search(text[slice(*span)]) and (nation := _IN_NATION.match(text, span[1])):
+        return (span[0], nation.end()) if nation.end() <= limit else span
     if span and (branch := _BRANCH.match(text, span[1], min(limit, span[1] + 50))):
         return span[0], branch.end()
     return span
@@ -412,6 +432,8 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         token = word[0]
         bare = token.rstrip(".,'’")
         low = bare.lower()
+        if formed and "\n" in gap and _INCORPORATED.search(text[start:end]):
+            break  # the next line of a list holds the next company
         if formed:
             if low == "americas" and re.search(r"(?i)trust\s+company\s*$", text[start:pos]):
                 pos = end = word.end()  # "Deutsche Bank Trust Company Americas"
@@ -480,6 +502,7 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             break
         if words and low in {
             "whereas",
+            "acting",
             "recitals",
             "witnesseth",
             "hereinafter",

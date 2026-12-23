@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from unicodedata import combining, normalize
 
 # Endings that finish a company name.
 _FORMS = r"""
@@ -53,6 +54,7 @@ ORG_WORDS = frozenset(
         "centre",
         "council",
         "ministry",
+        "ministers",
         "department",
         "commission",
         "cooperative",
@@ -173,7 +175,8 @@ def name_key(name: str) -> tuple[str, str]:
     core = strip_form(name)
     ending = name[len(core) :].lower()
     form = "".join(_FORM_WORDS.get(w, w) for w in re.findall(r"[a-z]+", ending.replace(".", "")))
-    return re.sub(r"\W", "", core).lower(), _FORM_WORDS.get(form, form)
+    plain = "".join(c for c in normalize("NFKD", core) if not combining(c))
+    return re.sub(r"\W", "", plain).lower(), _FORM_WORDS.get(form, form)
 
 
 def same_name(a: str, b: str) -> bool:

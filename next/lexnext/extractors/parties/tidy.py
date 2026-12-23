@@ -31,7 +31,7 @@ _TITLES = (
 )
 _JOB_LEAD = re.compile(rf"(?i:(?:{_TITLES}|portfolio)\s+(?:and\s+|of\s+the\s+)?){{2,}}(?=[A-Z])")
 _JUNK = re.compile(
-    rf"(?i)(?:{_TITLES}(?:[\s,&/\-]+(?:and\s+|of\s+the\s+)?|$))+$"
+    rf"(?i)(?:(?:{_TITLES}|controller)(?:[\s,&/\-]+(?:amp;\s*)?(?:and\s+|of\s+the\s+)?|$))+$"
     r"|(?:on\s+)?behalf\s+of\b"
     r"|(?:please|pursuant|total|clawback|guarantees|registrant|whereas|sincerely|regards|"
     r"notwithstanding)\b(?!\s+(?:inc|llc|corp|ltd|limited|holdings|group|energy))"
@@ -40,6 +40,8 @@ _JUNK = re.compile(
     r"the$|"
     r"will\s+be\s|to\s+be\s|shall\s|code\s+of\s|the\s+termination|general\s+release|fixture\s+filing|"
     r"deed\s+of\s+trust|table\s+of\s+contents|signature\s+page)"
+    r"|(?:rights|shares|units|options|awards?)\s+(?:not|non)\b"
+    r"|articles\s+of\s+association|.*\.—"
     r"|.*['\u2019]s\s+(?:social|series|common|preferred|board|obligations|successors)\b"
     r"|(?:[\w\-]+\s+){0,4}(?:agreement|amendment|indenture|supplement|certificate|address|proxy)$"
     rf"|{PLACE}\s+(?:limited\s+liability\s+company|(?:limited\s+|general\s+)?partnership|"
@@ -73,6 +75,14 @@ def _is_junk(text: str, draft: Draft) -> bool:
     return looks_organisational(name) and bool(_LAW_FIRM.search(before)) and not draft.aliases
 
 
+# "SHARE UNIT PROGRAM ALDER CORPORATION": the title of the document runs into the name.
+_TITLED = re.compile(r"\b(?i:agreement|program|plan|lease|guaranty|guarantee|deed|contract)\s+\S")
+
+
+def _ends_with(name: str, other: str) -> bool:
+    return len(name) > len(other) and name.lower().endswith(" " + other.lower())
+
+
 def _incorporated(name: str) -> bool:
     return bool(re.search(r"(?i)\b(?:inc(?:orporated)?|corp(?:oration)?|co(?:mpany)?)\.?$", name))
 
@@ -103,4 +113,9 @@ def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
             ):
                 continue
         out.append(draft)
-    return out
+    names = [d.name for d in out if d.name]
+    return [
+        d
+        for d in out
+        if not (d.name and _TITLED.search(d.name) and any(_ends_with(d.name, n) for n in names))
+    ]

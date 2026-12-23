@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 
+from .bodies import add_common_names, add_defined_names, defined_parties, listed_bodies, read_bodies
 from .forms import role_parties
 from .introduction import (
     Draft,
@@ -23,7 +24,7 @@ from .notices import notice_addresses
 from .openings import first_company, read_openings
 from .places import place_code
 from .records import Party, PartyResult
-from .roles import infer_capacities, is_role, role_capacity
+from .roles import infer_capacities, only_role, role_capacity
 from .signatures import parties_from_signatures, read_signatures
 from .signing import signing_parties
 from .tidy import tidy
@@ -109,12 +110,34 @@ _PRINT = {
 }
 
 
+_MINISTER = re.compile(r"(?i)(?:the\s+)?secretary\s+of\s+state$")
+# A class whose members an appendix names.
+_TRADE_UNIONS = re.compile(r"(?i)(?:the\s+)?(?:trade\s+)?(?:unions|employers|lenders|parties)$")
 # News, which names companies but binds nobody.
 _NO_CONTRACT = re.compile(
     r"(?i)\bfor\s+immediate\s+release\b|(?:^|\n)\s*(?:press|news)\s+release\b"
 )
 # A blank line after every printed line, where a sentence goes on.
 _WRAP = re.compile(r"(?<=[^\n]{45})(?<![.:;])[ \t]*\n(?:[ \t]*\n)+(?=[ \t]*[A-Za-z(\"“])")
+
+
+def _with_bodies(text: str, drafts: list[Draft]) -> list[Draft]:
+    """Add the public bodies of a plain list, and names left to an appendix."""
+    bodies = read_bodies(text)
+    if len(drafts) < 2 <= len(bodies):
+        drafts = tidy(text, bodies)
+    elif len(bodies) > 2:
+        # The heading "among the X, the Y and the Z" can hold one that the opening hides.
+        new = [
+            b
+            for b in bodies
+            if b.name and not any(d.name and _alike(d.name, b.name) for d in drafts)
+        ]
+        if len(new) == 1:
+            drafts = sorted([*drafts, *new], key=lambda d: d.start)
+    if listed := listed_bodies(text, drafts):
+        drafts = [d for d in drafts if not _TRADE_UNIONS.match(d.name or "")] + listed
+    return drafts
 
 
 def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
@@ -129,8 +152,12 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     if _NO_CONTRACT.search(text, 0, 700):
         return PartyResult(())
     drafts = tidy(text, _merge(read_introduction(text)))
-    if drafts and all(d.name and is_role(d.name) and not has_form(d.name) for d in drafts):
+    if drafts and all(
+        d.name and (only_role(d.name) or _MINISTER.match(d.name)) and not has_form(d.name)
+        for d in drafts
+    ):
         drafts = []  # "by and between Bank and Borrower", named above
+    drafts = _with_bodies(text, drafts)
     if len(drafts) < 2:
         # Of two readings, keep the one that finds more, and add what only the other has.
         others = read_openings(text)
@@ -154,12 +181,17 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
             )
         ]
     if len(drafts) < 2:
+        named = defined_parties(text, drafts)
+        drafts = named if len(named) >= 2 else drafts
+    if len(drafts) < 2:
         drafts += role_parties(text, drafts)
     drafts = tidy(text, drafts)
     if not drafts:
         return PartyResult(())
     drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
     _add_unnamed(text, drafts)
+    add_defined_names(text, drafts)
+    add_common_names(text, drafts)
     ids = [f"party-{i + 1}" for i in range(len(drafts))]
     taken = {a.text.lower() for d in drafts for a in d.aliases}
     shorts = [short_names(text, d, taken) for d in drafts]

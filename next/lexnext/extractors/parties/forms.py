@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import re
 
-from .introduction import Draft
+from .bodies import body_kind, is_body
+from .introduction import Draft, clean
+from .names import read_name
 from .records import Alias
 from .roles import is_role
 
@@ -55,41 +57,224 @@ _OUTSIDERS = frozenset(
         "lead",
     ]
 )
-_MORE = frozenset(["council", "seller", "applicant", "grantee", "recipient", "collaborator"])
+_NOT_INITIALS = frozenset(["VAT", "GDPR", "TUPE", "FOIA", "DPA"])
+_MORE = frozenset(
+    ["secretary", "council", "seller", "applicant", "grantee", "recipient", "collaborator"]
+)
+
+
+# The same act by a role in small letters: "the landlord must".
+_PLAIN_ACTOR = re.compile(
+    r"(?<!\w)(?i:the|each|a|an|any)\s+(?P<role>[a-z][a-z\-]+(?:\s[a-z][a-z\-]+)?)(?:\(s\))?\s+"
+    r"(?:shall|must|will|agrees?|undertakes?|may\s+not|is\s+(?:required|responsible|liable))\b"
+)
+_PLAIN = frozenset(
+    "landlord tenant applicant grantee recipient licensee licensor borrower lender supplier "  # noqa: SIM905
+    "contractor customer buyer seller purchaser consultant grantor lessee lessor guarantor "
+    "employer employee provider council bidder owner operator agent".split()
+)
+# "[local authority's name]", "[insert name of the Tenant]"
+_BRACKET = re.compile(
+    r"[\[(]\s*(?i:insert\s+)?(?i:(?:full\s+)?name\s+of\s+)?(?i:the\s+)?(?P<who>[A-Za-z/]+(?:\s[a-z]+){0,2}?)"
+    r"(?:['\u2019]s?)?(?P<name>\s+(?i:(?:full\s+)?name))?\s*[\])]"
+)
+_ORGANISATION = re.compile(
+    r"(?i)(?:\w+\s)?(?:authority|agency|council|company|charity|school|organi[sz]ation|university|"
+    r"trust|hospital|practice)$"
+)
+_BODY_ACTOR = re.compile(
+    r"(?<![\w.])(?P<name>[A-Z][A-Za-z\-]*(?:\s(?:of\s|for\s|and\s)?[A-Z][A-Za-z\-]*){0,4})\s+"
+    r"(?:(?:hereby|also|further)\s+)?(?:shall|will|must|may|agrees?|undertakes?|reserves|grants?|permits|"
+    r"is\s+(?:not\s+)?(?:required|entitled|responsible|liable|obliged))\b"
+)
+_MEANS = (
+    r"[\"\u201c\u201d]\s*(?:the\s+)?{0}\s*[\"\u201c\u201d]\s*,?\s+(?:shall\s+)?means?\s+(?:the\s+)?"
+)
+_YOU = re.compile(
+    r"\b[Yy]ou\s+(?:shall|must|will|agree|undertake|are\s+(?:required|responsible))\b"
+)
+_NATIONS = re.compile(r"(?i)\b(?:commission|court|auditors?|audit|parliament|assembly)\b")
+
+
+def _body_parties(text: str, least: int = 3) -> list[Draft]:
+    """Return the public bodies that the text gives duties to, for example "AHA shall"."""
+    counts: dict[str, int] = {}
+    for match in _BODY_ACTOR.finditer(text):
+        name = re.sub(r"^(?:The|If|Where|That|When|Each)\s+", "", clean(match["name"]))
+        counts[name] = counts.get(name, 0) + 1
+    out: list[Draft] = []
+    top = max((n for k, n in counts.items() if is_body(k) or k.isupper()), default=0)
+    for name, count in counts.items():
+        initials = re.fullmatch(r"[A-Z]{3,6}", name)
+        minister = name == "Secretary of State"
+        if count < max(least, top / 4) or not (initials or is_body(name)):
+            continue
+        if is_role(name) and not minister:
+            continue
+        if _NATIONS.search(name) or (initials and name in _NOT_INITIALS):
+            continue
+        defined = re.search(_MEANS.format(re.escape(name)), text)
+        span = read_name(text, defined.end(), len(text)) if defined else None
+        words = r"\W+(?:(?:of|and|for|the)\s+)*".join(rf"{c}[\w\-]*" for c in name)
+        if initials and defined and (full := re.compile(words).match(text, defined.end())):
+            span = full.span()
+        if minister and (field := re.search(r"Secretary\s+of\s+State\s+for\s+[A-Z]", text)):
+            span = read_name(text, field.start(), len(text))
+        before = re.search(rf"\(\s*(?:the\s+)?[\"\u201c]?{re.escape(name)}[\"\u201d]?\s*\)", text)
+        if initials and not span and before:
+            # "the Animal Health Agency (AHA)": as many words as there are letters.
+            head = text[max(0, before.start() - 120) : before.start()].rstrip()
+            if full := re.search(rf"\b{words}$", head):
+                at = text.index(full[0], max(0, before.start() - 120))
+                span = at, at + len(full[0])
+        first = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text)
+        if initials and not span and not defined:
+            continue
+        if span is None and first:
+            span = first.span()
+        if span is None:
+            continue
+        full_name = clean(text[slice(*span)])
+        draft = Draft(full_name, *span, kind=body_kind(full_name), source="form")
+        if full_name != name and first:
+            draft.aliases.append(Alias(name, *first.span(), False))
+        out.append(draft)
+    return out
+
+
+_PRINTED = re.compile(
+    r"(?i:\bbetween)\s*:\s*\n(?P<lines>(?:\s*(?:The\s+)?[A-Z][A-Za-z]+(?:\s[A-Za-z]+){0,3}"
+    r"(?:\s*\([^()\n]{1,40}\))?[ \t:_]*(?:\n|$)){2,8})"
+)
+
+
+# "OWNER (Name and Address):"
+_NAME_FIELD = re.compile(
+    r"(?m)^[ \t]*([A-Z]{4,20})(?:/[A-Z]+)?\s?\((?i:full\s+)?(?i:name)\b[^()\n]{0,60}\)\s*:"
+)
+
+
+def _printed_roles(text: str) -> list[Draft]:
+    """Read "This agreement is between:" with one role on each line and space for the name."""
+    fields = [m for m in _NAME_FIELD.finditer(text, 0, min(len(text), 6000)) if is_role(m[1])]
+    fields = list({m[1]: m for m in reversed(fields)}.values())[::-1]
+    if 2 <= len(fields) <= 8:
+        return [
+            Draft(
+                None,
+                m.start(1),
+                m.end(1),
+                kind="other",
+                aliases=[
+                    Alias(m[1], m.start(1), m.end(1), True),
+                    Alias(m[1].capitalize(), m.start(1), m.end(1), True),
+                ],
+                source="form",
+            )
+            for m in fields
+        ]
+    match = _PRINTED.search(text, 0, min(len(text), 4000))
+    if match is None:
+        return []
+    out = []
+    for line in re.compile(r"(?:The\s+)?([A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?)[^\n]*").finditer(
+        text, *match.span("lines")
+    ):
+        if not is_role(line[1]):
+            break
+        aliases = [Alias(line[1], *line.span(1), True)]
+        if plain := re.search(rf"(?<!\w){re.escape(line[1].lower())}(?!\w)", text):
+            aliases.append(Alias(plain[0], *plain.span(), True))
+        out.append(Draft(None, *line.span(1), kind="other", aliases=aliases, source="form"))
+    return out if len(out) >= 2 else []
+
+
+def _bracket_parties(text: str) -> list[Draft]:
+    """Return the parties of a template that writes "[authority's name]" for each."""
+    seen: dict[str, list[re.Match[str]]] = {}
+    for match in _BRACKET.finditer(text):
+        who = match["who"].lower()
+        known = is_role(who) or _ORGANISATION.fullmatch(who)
+        if match["name"] or (known and match[0][0] == "["):
+            seen.setdefault(who, []).append(match)
+    out = []
+    for matches in seen.values():
+        if len(matches) < 3 or not (any(m["name"] for m in matches) or matches[0][0][0] == "["):
+            continue
+        label = Alias(matches[0]["who"], *matches[0].span("who"), True)
+        aliases = [label]
+        for match in matches:
+            if match[0] not in {a.text for a in aliases}:
+                aliases.append(Alias(match[0], match.start(), match.end(), False))
+        out.append(
+            Draft(None, label.start, label.end, aliases=aliases, kind="other", source="form")
+        )
+    return out if len(out) >= 2 else []
+
+
+_LABELLED = re.compile(r"\([\"\u201c]?the\s+([A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?)[\"\u201d]?\)")
 
 
 def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     """Return a record without a name for each role that acts, when ``drafts`` has under two."""
     if any(d.name and not any(a.is_role for a in d.aliases) for d in drafts):
         return []  # the party already named may be any of the roles
+    if not drafts and (template := _bracket_parties(text)):
+        return template
     known = {a.text.lower().rstrip("s") for d in drafts for a in d.aliases}
     known |= {d.name.lower() for d in drafts if d.name}
+    labelled = {m[1].lower().rstrip("s") for m in _LABELLED.finditer(text, 0, min(len(text), 5000))}
     counts: dict[str, int] = {}
+    small: set[str] = set()
     for match in _ACTOR.finditer(text):
         role = re.sub(
             r"^(?:The|THE|Each|If|That|Any|No|Neither|Such|Every|Either)\s", "", match["role"]
         )
         key = role.lower().rstrip("s")
         last = key.rsplit(" ", 1)[-1]
-        if last in _OUTSIDERS or not (is_role(role) or last in _MORE):
+        if (last in _OUTSIDERS and key not in labelled) or not (is_role(role) or last in _MORE):
             continue
         counts[key] = counts.get(key, 0) + 1
-    if not counts:
-        return []
-    top = max(counts.values())
-    keys = [k for k, n in counts.items() if n >= 3 and n >= top / 8 and k not in known]
+    for match in _PLAIN_ACTOR.finditer(text):
+        key = match["role"].rsplit(" ", 1)[-1].rstrip("s")
+        if key in _PLAIN:
+            small.add(key)
+            counts[key] = counts.get(key, 0) + 1
+    if not drafts and (printed := _printed_roles(text)):
+        return printed
+    bodies = _body_parties(text) if not drafts else []
+    reader = _YOU.search(text) if len(_YOU.findall(text)) >= 3 and not drafts else None
+    if reader and not bodies:  # a body writes to one reader, who is the other side
+        bodies = sorted(_body_parties(text, 2), key=lambda d: -text.count(d.name or ""))[:1]
+    top = max(counts.values(), default=0)
+    keys = [
+        k
+        for k, n in counts.items()
+        if k not in known and ((n >= 3 and n >= top / 8) or (n >= 2 and k in labelled))
+    ]
     keys = [k for k in keys if not any(k != o and k.endswith(" " + o) for o in keys)]
-    if len(keys) + len(drafts) < 2:
+    if reader and len(bodies) == 1 and not keys:
+        label = Alias("you", reader.start(), reader.start() + 3, False)
+        side = Draft(None, label.start, label.end, aliases=[label], kind="other", source="form")
+        return sorted([*bodies, side], key=lambda d: d.start)
+    if len(keys) + len(drafts) + len(bodies) < 2:
         return []
     if drafts:  # one side is named, so the most active role is the other
-        keys = [max(keys, key=lambda k: counts[k])]
+        most = max(keys, key=lambda k: counts[k])
+        keys = [k for k in keys if k == most or k in labelled]
     found: list[Draft] = []
     for key in keys:
         first = re.search(rf"(?<!\w){re.escape(key)}(?:s)?(?!\w)", text, re.I)
         capital = re.search(rf"(?<!\w){re.escape(key.title())}(?!\w)", text) or first
         if capital:
             alias = Alias(capital[0], capital.start(), capital.end(), True)
-            found.append(
-                Draft(None, alias.start, alias.end, aliases=[alias], kind="other", source="form")
+            draft = Draft(
+                None, alias.start, alias.end, aliases=[alias], kind="other", source="form"
             )
-    return sorted(found, key=lambda d: d.start)
+            plain = re.search(rf"(?<!\w){re.escape(key)}(?!\w)", text)
+            if key in small and plain and alias.text != key:
+                draft.aliases.append(Alias(key, *plain.span(), True))
+            found.append(draft)
+    if len(found) == 1 and bodies and reader:
+        found[0].aliases.append(Alias("you", reader.start(), reader.start() + 3, False))
+    return sorted([*bodies, *found], key=lambda d: d.start)
