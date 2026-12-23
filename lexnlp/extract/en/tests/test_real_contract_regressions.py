@@ -120,6 +120,12 @@ def test_ratios(text, expected):
         ("Internal Revenue Code Section 409A", [("Internal Revenue Code", "409A", None)]),
         ("the Delaware General Corporation Law", [("Delaware General Corporation Law", "", None)]),
         ("THE SECURITIES ACT OF 1933", [("SECURITIES ACT", "", 1933)]),
+        ("fiduciary standards under Section 404 of ERISA", [("ERISA", "404", None)]),
+        ("the French Social Security Code", [("French Social Security Code", "", None)]),
+        ("Section L. 225-197-1 of the French Commercial Code", [("French Commercial Code", "L. 225-197-1", None)]),
+        ("registered under the SECURITIES act", [("SECURITIES act", "", None)]),
+        # a defined term made of a statute's initials
+        ("any ERISA Affiliate", []),
         # neither a deed nor a verb is a statute
         ("as a Voluntary Act and Deed", []),
         ("the Agent may elect to Act on it", []),
@@ -144,6 +150,11 @@ def test_acts(text, expected):
         ("Section 362 of Title 11 of the United States Code", [("United States Code", "11 USC § 362")]),
         ("Pub. L. No. 107-204", [("Public Law", "Public Law No. 107-204")]),
         ("Treas. Reg. § 1.409A-1(b)(4)", [("Treasury Regulations", "Treas. Reg. § 1.409A-1(b)(4)")]),
+        (
+            "Section 1.409A-3(i)(5)(v) of the Treasury Regulations",
+            [("Treasury Regulations", "Treas. Reg. § 1.409A-3(i)(5)(v)")],
+        ),
+        ("Exchange Act Rule 0-11", [("Securities and Exchange Commission", "Rule 0-11")]),
         ("Rule 144A", [("Securities and Exchange Commission", "Rule 144A")]),
         (
             "Rule 12(b)(6) of the Federal Rules of Civil Procedure",

@@ -18,6 +18,11 @@ _WORD = r"(?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3})"
 _SMALL_WORDS = r"(?:(?:of|for|on|to|and|&|in|at|with|against|through|by)\s+)?"
 _GAP = r",?[^\S\n]*\n?[^\S\n]*(?<=\s)"
 
+_COUNTRIES = (
+    "Australian|Austrian|Belgian|Brazilian|Canadian|Chinese|Danish|Dutch|English|Finnish|French|German|Greek|Indian|"
+    "Irish|Israeli|Italian|Japanese|Korean|Luxembourg|Mexican|Norwegian|Philippine|Polish|Portuguese|Russian|Spanish|"
+    "Swedish|Swiss|Turkish"
+)
 # Statutes which aren't called acts. "Governing Law" or "Applicable Law" are no statutes,
 # therefore only these names count, optionally with a state or a country in front of them.
 _CODE_NAMES = "|".join(
@@ -31,7 +36,7 @@ _CODE_NAMES = "|".join(
         "Limited Liability Company Law",
         "Not-for-Profit Corporation Law",
         "Partnership Law",
-        "General Obligations Law",
+        "General Obligations [Ll]aw",
         "Human Rights Law",
         "Insurance Law",
         "Banking Law",
@@ -62,17 +67,24 @@ _CODE_NAMES = "|".join(
         "Securities and Futures Ordinance",
         "Mandatory Provident Fund Schemes Ordinance",
         "Occupational Retirement Schemes Ordinance",
+        # capitals gone wrong: "the SECURITIES act"
+        "(?:[Ss]ecurities|SECURITIES)(?: (?:[Ee]xchange|EXCHANGE))? act",
+        # "the French Social Security Code"
+        rf"(?<=(?:{_COUNTRIES}) )(?:(?:[A-Z][a-z]+|and|of) ){{1,4}}(?:Code|Ordinance)",
     )
 )
+# Statutes that go by their initials, but not the terms made of them ("ERISA Affiliate")
+_ACRONYMS = "ADEA|CERCLA|COBRA|DGCL|ERISA|FATCA|FCPA|FMLA|HIPAA|RCRA|UCC"
 
 # What a reference ends with. The name in front of it is read backwards from here, which takes linear time.
-_ANCHOR_RE = re.compile(rf"(?<!\w)(?:Act|ACT|{_CODE_NAMES})(?!\w)")
+_ANCHOR_RE = re.compile(rf"(?<!\w)(?:Act|ACT|{_CODE_NAMES}|(?:{_ACRONYMS})(?!\s+(?!Section|Title)[A-Z]))(?!\w)")
+_ACRONYM_RE = re.compile(_ACRONYMS)
 _WORD_BEFORE_RE = re.compile(rf"(?r)(?<![\w.])(?P<word>{_WORD}){_GAP}{_SMALL_WORDS}")
 _UPPER_WORD_BEFORE_RE = re.compile(rf"(?r)(?<![\w.])(?P<word>[A-Z][A-Z&'’\-]*){_GAP}")
 _PLACE_BEFORE_RE = re.compile(r"(?r)(?<![\w.])(?P<word>[A-Z][\w\-]*)\s+")
 _MAX_NAME_WORDS = 20
 _MAX_PLACE_WORDS = 3
-_NUMBER = r"\d[\w.\-]*(?:\(\w+\))*"
+_NUMBER = r"(?:[ALRD]\.?\s*)?\d[\w.\-]*(?:\(\w+\))*"
 _SECTION_RE = re.compile(
     rf"(?<!\w)(?:[Ss]ections?|SECTIONS?|[Ss]ecs?\.|§§?)\s*"
     rf"(?P<section>{_NUMBER}(?:(?:,\s+(?:and\s+|or\s+)?|\s+(?:and|or|to|AND|OR|TO)\s+){_NUMBER})*)"
@@ -165,7 +177,8 @@ def get_acts_annotations(text: str) -> Generator[ActAnnotation]:
         anchor = match.group()
         if text.endswith(("to ", "To "), 0, name_start):
             continue  # "Agreement to Act as Agent"
-        name_start = _find_name_start(text, anchor, name_start, last_end)
+        if not _ACRONYM_RE.fullmatch(anchor):
+            name_start = _find_name_start(text, anchor, name_start, last_end)
         if name_start is None:
             continue
         start = name_start

@@ -71,7 +71,7 @@ PUBLIC_LAW_PTN_RE = re.compile(PUBLIC_LAW_PTN, re.IGNORECASE | _FLAGS)
 PUBLIC_LAW_SUB_RE = re.compile(r".+?(\d+[\-–]\d+)", re.MULTILINE | re.DOTALL)
 
 # "Treasury Regulation Section 1.409A-1(h)"
-_TREASURY_NUMBER = r"\d{1,3}\.\d+[A-Z]{0,2}(?:-\d+[A-Z]{0,2})?(?:\([\da-zA-Z]{1,5}\))*"
+_TREASURY_NUMBER = r"\d{1,3}\.\d+[A-Z]{0,2}(?:\([a-z]\)(?=-))?(?:-\d+[A-Z]{0,2})?(?:\([\da-zA-Z]{1,5}\))*"
 TREASURY_PTN = rf"""
 (?<!\w)
 (?P<text>
@@ -79,17 +79,23 @@ TREASURY_PTN = rf"""
 {_SECTION_SIGN}?\s*
 (?P<number>{_TREASURY_NUMBER})
 )
-(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)(?:§§?\s*)?(?P<more>{_TREASURY_NUMBER})(?!\w))*"""
+(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)(?:§§?\s*)?(?P<more>{_TREASURY_NUMBER})(?!\w))*
+|
+(?<!\w)(?P<text>{_SECTION_SIGN}\s*(?P<number>{_TREASURY_NUMBER})\s+of\s+the\s+(?:(?:Treas(?:ury|\.)|Income\s+Tax)\s+|(?<=\d\.\d+\S*-\d\S*\s+of\s+the\s+))Reg(?:ulations?|s?\.))
+"""
 TREASURY_PTN_RE = re.compile(TREASURY_PTN, re.IGNORECASE | _FLAGS)
 
 # "Rule 144A", "Rules 13a-15(f) and 15d-15(f)", "Rule 12g3-2(b)"
 _HYPHEN = r"[\-\u2010\u2011–]\s?"
-_RULE_NUMBER = rf"\d{{1,4}}[A-Za-z]?\d?(?:{_HYPHEN}\d+[A-Za-z]?)?(?:\([\da-zA-Z]{{1,5}}\))*"
+_RULE_NUMBER = rf"(?:2[34]0\.)?\d{{1,4}}[A-Za-z]?\d?(?:{_HYPHEN}\d+[A-Za-z]?)?(?:\([\da-zA-Z]{{1,5}}\))*"
 RULE_PTN = rf"""
 (?<!\w)
 (?P<text>(?:Rules?|RULES?)\s+(?P<number>{_RULE_NUMBER}))(?![\w]|\.\d)
 (?:(?:\s*,\s*(?:(?:and|or|AND|OR)\s+)?|\s+(?:and|or|AND|OR)\s+)(?P<more>{_RULE_NUMBER})(?!\w|\.\d|\s*[Dd]ays))*"""
 RULE_PTN_RE = re.compile(RULE_PTN, _FLAGS)
+SEC_BEFORE_RULE_RE = re.compile(
+    r"(?r)(?<!\w)(?:(?:Securities|Exchange|Company|Advisers|19(?:33|34|40))\s+Act|SEC|Commission)\s+"
+)
 # The rules under the Exchange Act and the Investment Company Act are numbered after its sections: 10b-5
 EXCHANGE_ACT_RULE_RE = re.compile(rf"\d{{1,2}}[A-Za-z]\d?{_HYPHEN}\d+.*", re.DOTALL)
 # Rules which are quoted by their number only
@@ -439,7 +445,7 @@ def _get_rules(text: str) -> Generator[RegulationAnnotation]:
         source = ""
         if context and context.group("rules"):
             source = " ".join(context.group("rules").split())
-        elif context and context.group("sec"):
+        elif (context and context.group("sec")) or SEC_BEFORE_RULE_RE.match(text, 0, match.start()):
             source = SEC_SOURCE
         for span in (match.span("text"), *match.spans("more")):
             number = match.group("number") if span == match.span("text") else text[slice(*span)]
