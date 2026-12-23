@@ -17,6 +17,7 @@ __email__ = "support@contraxsuite.com"
 from bisect import bisect_left
 from dataclasses import dataclass, replace
 from decimal import Context, Decimal, localcontext
+from typing import NamedTuple
 
 import regex as re
 
@@ -63,10 +64,12 @@ _GLUED_PERCENT_RE = re.compile(r"(\w{3,60})(prozentig(?:e[nmrs]?)?)")
 _HARD_SPACE = "\u00a0\u202f\u2009"
 _GROUP_RE = re.compile(r"\d{3}(?:[.,]\d{1,2})?")
 _INDIAN_GROUPS_RE = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}")
+# "2'000.--"
+_DASHES_RE = re.compile(r"[.,]\s?[-–—]{1,2}(?!\w)")
+_SLASH_WORD_RE = re.compile(r"/\s?[^\W\d_]")
 
 
-@dataclass(frozen=True, slots=True)
-class Token:
+class Token(NamedTuple):
     start: int
     end: int
     kind: str
@@ -291,7 +294,7 @@ class NumberReader:
                 part, after = tail
                 value, other = value + part, None
         # "Fr. 2'000.--", "5.000,-"
-        dashes = re.compile(r"[.,]\s?[-–—]{1,2}(?!\w)").match(self.text, self.tokens[after - 1].end)
+        dashes = _DASHES_RE.match(self.text, self.tokens[after - 1].end)
         if dashes and (self.language.code == "en" and "." in dashes.group()[:1] and " " in dashes.group()):
             dashes = None  # the end of a sentence
         end = dashes.end() if dashes else self.tokens[after - 1].end
@@ -451,7 +454,7 @@ class NumberReader:
             return scale, index
         token = self._get(index)
         if token is not None and token.kind == "word" and token.text in self.language.short_scales:
-            if re.compile(r"/\s?[^\W\d_]").match(self.text, token.end):
+            if _SLASH_WORD_RE.match(self.text, token.end):
                 return None  # "$1.500.000 M/CTE", Colombian legal tender
             if len(self._gap(index)) <= 2 and (
                 self.everything or token.text not in ("m", "mm") or self._is_near_currency(index)
