@@ -60,5 +60,6 @@ Duties, rights, bans and exemptions in 91 training contracts that the model had 
 - **Combining beats the best single source. Learning does not beat the hand-written merge:** the last two rows are level. Boosted trees and more signals did no better.
 - **It does tell which finds to doubt.** Of the finds kept, 83% are not marked doubtful, and 85% of those agree. Of the doubtful ones, 48% do. With the rules alone it is 75% of finds, 86% and 55%.
 - On the 50 newest of these contracts, from more varied publishers, everything is lower: .695 combined, 78% for finds not marked doubtful.
+- **Compared with the settling step in `lexnext.calibration`,** which also joins overlapping finds: level on F1 (.767, with its cut-off chosen in its favour), but at 85% agreement this keeps 67% of the labelled facts and that one 59%.
 
 Not measured yet: contracts kept apart from all tuning, other kinds of fact, and more than two sources.
