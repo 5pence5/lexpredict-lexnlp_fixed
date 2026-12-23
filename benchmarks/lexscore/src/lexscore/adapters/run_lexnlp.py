@@ -34,9 +34,16 @@ def number(value):
     return None if value is None else format(value, "f")
 
 
+def duration(annotation):
+    """Business days stay business days. Everything else is in calendar days."""
+    if annotation.duration_type == "business day":
+        return f"{number(annotation.amount)} business_day"
+    return number(annotation.duration_days)
+
+
 VALUE = {
     "date": lambda a: str(a.date)[:10],
-    "duration": lambda a: number(a.duration_days),
+    "duration": duration,
     "money": lambda a: f"{a.currency} {number(a.amount)}",
     "percent": lambda a: number(a.fraction * 100) if a.fraction is not None else None,
     "amount": lambda a: number(a.value),
