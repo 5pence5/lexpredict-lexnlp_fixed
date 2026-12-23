@@ -181,3 +181,6 @@ numbered lines (`template.py`), every seller in "A, B, C and D (each a "Seller")
 after a dash, names cut at "Re" or "All", an authority named only in a definitions table, and
 headings read as names. These contracts were used to write the rules, so they show no score for
 new ones. The other tuning scores stayed the same or changed by one party.
+
+A second set of 24 contracts, new to both sides, gave a truer picture: every party was right in 11,
+against 8 with the version before these fixes. Its mistakes were then fixed too, so it is spent as well.

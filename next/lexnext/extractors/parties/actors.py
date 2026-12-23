@@ -54,18 +54,27 @@ _LABEL = re.compile(
     r"|\bhere(?:in)?after\s+(?:called|referred\s+to\s+as)\s+(?:the\s+)?[“\"]?(?P<b>[A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?)"
     r"|(?:_{3,}|\]|\.{4,}|…)\s*,?\s+as\s+(?P<c>[A-Za-z]{5,14})\b"
     r"|\b[Yy]ou,\s+the\s+(?P<d>[a-z]{4,14}),"
+    r"|\b(?:[Yy]ou|[Ww]e),\s+as\s+(?:the\s+)?(?P<f>[A-Z][a-z]{3,14}),"
     r"|[“\"‘'][Yy]ou[”\"’'][^.;]{0,60}?\bmeans?\s+(?:the\s+)?(?P<e>[a-z]{4,14})\b"
 )
 # A label after a blank, or after "you", belongs to a party that has no name yet.
 _NAMELESS = re.compile(
     r"(?:\b[Yy]ou|\]|_{3,}|\.{3,}|…\.?)[\s,]*(?:[A-Z][a-z]+|\([^()\n]{3,40}\))?[\s,]*$"
 )
+_YOU_AS = re.compile(r"\b[Yy]ou,\s+(?:as|the)\s+(?:the\s+)?([A-Za-z]{4,14}),")
+_WE_AS = re.compile(r"\b([Ww]e),\s+as\s+(?:the\s+)?([A-Za-z]{4,14}),")
 _NOT_LABELS = frozenset("order letter register offer transfer number paper matter".split())  # noqa: SIM905
 _STATES = re.compile(
     r"\b(?P<name>(?:United\s+States|UNITED\s+STATES)(?:\s+(?:of\s+America|OF\s+AMERICA))?)(?!\s+[A-Z])(?:,)?\s+"
     r"(?:will|shall|may|must|is|becomes|sells|agrees|determines|acting|in\s+the\s+sum)\b"
 )
 _CONTRACTING = re.compile(rf"\bContracting\s+Officer\s+{_ACT}")
+_WE_MEANS = re.compile(
+    r"(?:[“\"‘'][Ww]e[”\"’']|\bWe\b)[^.;:]{0,40}?\bmeans?\s+(?i:the\s+)?(?=[A-Z])|\b(?:signed\s+)?(?:for\s+and\s+)?on\s+behalf\s+of\s+(?i:the\s+)?(?=[A-Z])"
+)
+_OFFICE_HOLDER = re.compile(
+    r"(?i)(?:the\s+)?(?:lord|minister|secretary|commissioners?|registrar)\b"
+)
 _SELF = re.compile(
     r"\bI\s+(?:(?:hereby|further|also)\s+)?(?:will|shall|must|agree|understand|acknowledge|certify|promise|undertake)\b"
 )
@@ -106,6 +115,8 @@ def _acting(text: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for match in _NOUN.finditer(text):
         who = _LEADING.sub("", match["who"]).lower()
+        if who.startswith(("future ", "new ", "returning ", "prospective ")):
+            continue
         words = who.split()
         last = words[-1]
         if last == "states":
@@ -124,6 +135,11 @@ def _acting(text: str) -> dict[str, int]:
 
 def _writer(text: str) -> Draft | None:
     """Find the body that says "we": the one that the text names most."""
+    for match in _WE_MEANS.finditer(text):
+        span = read_name(text, match.end(), min(len(text), match.end() + 160))
+        name = clean(text[slice(*span)]) if span else ""
+        if span and (is_body(name) or _OFFICE_HOLDER.match(name)) and not only_role(name):
+            return Draft(name, *span, kind="government", source="form")
     counts: dict[str, tuple[int, tuple[int, int]]] = {}
     for match in re.finditer(r"\b[Tt]he\s+(?=[A-Z])|(?m:^)(?=[A-Z])", text[:40000]):
         span = read_name(text, match.end(), min(len(text), match.end() + 120))
@@ -133,7 +149,12 @@ def _writer(text: str) -> Draft | None:
     if not counts:
         return None
     name, (count, span) = max(counts.items(), key=lambda kv: kv[1][0])
-    return Draft(name, *span, kind=body_kind(name), source="form") if count >= 2 else None
+    # A body that the text only mentions later on is not the writer.
+    acts = re.search(
+        rf"\b{re.escape(name)}\s+(?:will|may|shall|licen[cs]es|grants|pays|offers)\b", text
+    )
+    near = span[0] < 2500 or count >= 4 or acts
+    return Draft(name, *span, kind=body_kind(name), source="form") if count >= 2 and near else None
 
 
 # A share or pension plan binds its company and gives duties to whole classes of people.
@@ -223,6 +244,8 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     out = [] if drafts else _public_side(text)
     officer = _CONTRACTING.search(text)
     top = max(counts.values(), default=0)
+    spoken_for = {m[m.lastindex or 1].lower() for p in (_WE_AS, _YOU_AS) for m in p.finditer(text)}
+    spoken_for &= labels.keys()
     for key in sorted({*counts, *labels}, key=lambda k: -counts.get(k, 0)):
         if key in known or any(k.endswith(" " + key) for k in known):
             continue
@@ -231,7 +254,7 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         enough = acts >= 3 and acts >= top / 6
         partner = is_role(key) and acts >= 1 and uses >= 5 and top >= 3
         clause = key == "contractor" and officer and uses >= 3
-        if not (enough or partner or clause or (key in labels and uses >= 3)):
+        if not (enough or partner or clause or (key in labels and uses >= 3) or key in spoken_for):
             continue
         spellings = _spellings(text, (_longer_role(text, key) or key).lower())
         if spellings and len(out) + len(drafts) < 4:
@@ -241,15 +264,24 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     reader = _READER.search(text) if len(_READER.findall(text)) >= 3 else None
     if reader:
         you = Alias("you", reader.start(), reader.start() + 3, False)
+        said = _YOU_AS.search(text)
+        wanted = {said[1].lower()} if said else set(labels)
         role = next(
-            (d for d in out for a in d.aliases if a.text.lower() in labels and not d.name), None
+            (d for d in out for a in d.aliases if a.text.lower() in wanted and not d.name), None
         )
         if role:
             role.aliases.append(you)
         elif len(out) + len(drafts) < 2:
             if not drafts and not out and _WE.search(text) and (writer := _writer(text)):
+                we = re.search(r"\b[Ww]e\b", text)
+                writer.aliases += [Alias(we[0], *we.span(), False)] if we else []
                 out.append(writer)
             out.append(_side(you))
+    spoken = _WE_AS.search(text)
+    for draft in out if spoken else []:
+        if spoken and any(a.text.lower() == spoken[2].lower() for a in draft.aliases):
+            draft.aliases.append(Alias(spoken[1], *spoken.span(1), False))
+            break
     if len(_SELF.findall(text)) >= 3 and len(out) < 2 and not reader:
         out += _pledge(text, out)
     return sorted(out, key=lambda d: d.start)

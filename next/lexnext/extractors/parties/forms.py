@@ -135,6 +135,8 @@ def _body_parties(text: str, least: int = 3) -> list[Draft]:
             continue
         if is_role(name) and not minister and name != "United States":
             continue
+        if " " not in name and not initials:
+            continue  # "the Service"
         if _NATIONS.search(name) or (initials and name in _NOT_INITIALS):
             continue
         defined = re.search(_MEANS.format(re.escape(name)), text)
@@ -274,7 +276,7 @@ def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         )
         key = role.lower().rstrip("s")
         last = key.rsplit(" ", 1)[-1]
-        if key == "united state":
+        if key == "united state" or key.startswith(("future ", "new ", "returning ")):
             continue
         if (last in _OUTSIDERS and key not in labelled) or not (is_role(role) or last in _MORE):
             continue

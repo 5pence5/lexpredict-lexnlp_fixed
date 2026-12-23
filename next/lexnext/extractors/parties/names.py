@@ -122,6 +122,9 @@ _STOP = frozenset(
 )
 # "Northgate Re Holdings Ltd.", "Cedar All Star Pipeline, L.P."
 _WITHIN_NAMES = frozenset(["re", "all", "our", "now", "source", "title", "page"])
+_LABEL_NEXT = re.compile(r"\s{0,3},?\s?\((?:the\s)?[\"“]")
+# "Bo (Robert) Lee"
+_GIVEN = re.compile(r"\([A-Z][a-z]{1,11}\)\s(?=[A-Z][\w'’\-]+\s?[,(])")
 _PERSON_TITLE = re.compile(r"(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame|Messrs)\.?\s+")
 _SUFFIX = re.compile(
     r",?\s{1,6}(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|MBA|MBBS|DVM|Pharm\.?D|J\.?D|CFA|DDS|D\.D\.S|D\.O|QC|KC)\b\.?"
@@ -131,7 +134,7 @@ PERSON_RE = re.compile(
     r"(?:,?\s+(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|D\.O)\b\.?(?:,?\s+(?:Ph\.?\s?D|M\.?\s?D)\.?)?)?"
 )
 BLANK_RE = re.compile(
-    r"\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]",
+    r"<<[^<>\n]{1,40}>>(?:\s<<[^<>\n]{1,40}>>)?|«[^«»\n]{1,40}»(?:\s«[^«»\n]{1,40}»)?|\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]",
     re.I,
 )
 
@@ -439,6 +442,9 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 if place:
                     end = place.end()
             break
+        if char == "(" and words and (given := _GIVEN.match(text, pos, limit)):
+            pos = given.end()
+            continue
         if char == "(":
             inner = re.compile(
                 r"\(\s*(?:[A-Z]|(?:19|20)\d\d\b)[\w.&\- ]{0,30}\)(?!\s+[Aa]n?\s)"
@@ -531,7 +537,7 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                     break
             pos = word.end()
             continue
-        if low in _JOINERS and words:
+        if low in _JOINERS and words and not (token.isupper() and len(bare) == 1):
             after = _skip_space(text, word.end(), limit)
             following = _WORD.match(text, after, limit)
             if low in {"in", "on", "at", "to", "for", "e", "y"} and not (
@@ -547,7 +553,11 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 break
             pos = word.end()
             continue
-        inside = low in _WITHIN_NAMES and token[0].isupper() and _form_ahead(text, pos, limit)
+        inside = (
+            low in _WITHIN_NAMES
+            and token[0].isupper()
+            and (_form_ahead(text, pos, limit) or _LABEL_NEXT.match(text, word.end(), limit))
+        )
         if words and low in _STOP and not token.isupper() and not inside:
             break
         if words and low in {

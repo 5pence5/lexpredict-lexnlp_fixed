@@ -90,10 +90,17 @@ def _add_unnamed(text: str, drafts: list[Draft]) -> None:
         return
     known = [d.name for d in drafts if d.name]
     for draft in parties_from_signatures(text):
-        if draft.name and not any(same_name(draft.name, k) for k in known):
+        if (
+            draft.name
+            and not only_role(draft.name)
+            and not any(same_name(draft.name, k) for k in known)
+        ):
             draft.aliases.append(label)
             drafts.append(draft)
-    if len(drafts) == len(known):
+    unlabelled = [d for d in drafts if d.name and not d.aliases and d.source == "signature"]
+    if len(drafts) == len(known) and len(unlabelled) == 1:
+        unlabelled[0].aliases.append(label)  # "the signatory below (“Seller”)" is the one who signs
+    elif len(drafts) == len(known):
         drafts.append(Draft(None, label.start, label.end, aliases=[label], kind="other"))
 
 

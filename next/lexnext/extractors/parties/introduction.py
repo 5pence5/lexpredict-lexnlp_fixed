@@ -77,10 +77,10 @@ _ADDRESS_CUE = re.compile(
     r"(?:\s+(?:being|is|are|located|situated|at|in|of|for\s+notice|address|and\s+place\s+of\s+business|for\s+the\s+transaction\s+of\s+business|principally))*\s*(?:at|in|is|of|:|,)?\s*(?:the\s+following\s+address:?\s*)?"
 )
 _LEADING = re.compile(
-    r"(?:\s|,|;|:|\.|&(?=\s)|-{2,}|-(?=\s)|_{3,}(?=\s*\n)|(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z]|[A-Z](?!\.\s[A-Z]\.\s))[).](?=\s))|(?i:and|between|among|the\s+following|each\s+of|on\s+the\s+one\s+hand|on\s+the\s+other(?:\s+hand)?|parties)\b)+"
+    r"(?:\s|,|;|:|\.|&(?=\s)|-{2,}|-(?=\s)|_{3,}(?=\s*\n)|(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z]|[A-Z](?<!and [A-Z])(?!\.\s[A-Z]\.\s))[).](?=\s))|(?i:and|between|among|the\s+following|each\s+of|on\s+the\s+one\s+hand|on\s+the\s+other(?:\s+hand)?|parties)\b)+"
 )
 _BREAK = re.compile(
-    r"(?i)(?<=[\s,;)\"”\-])and\s*:?(?:\s|-)+(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z])[).]\s+)?|;\s*|\n\s*(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-zA-Z])[).]\s+)?|(?<=[\s,;])\(?(?:\d{1,2}|[ivx]{1,4}|[a-z])\)\s+|(?<=\))\s*,?\s*|(?<=[a-z.]),\s+|(?<=[A-Z]{2}),\s+"
+    r"(?i)(?<=[\s,;)\"”\-])and\s*:?(?:\s|-)+(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-z](?!(?<=(?-i:and [A-Z]))\.))[).]\s+)?|;\s*|\n\s*(?:\(?(?:\d{1,2}|[ivx]{1,4}|[a-zA-Z])[).]\s+)?|(?<=[\s,;])\(?(?:\d{1,2}|[ivx]{1,4}|[a-z])\)\s+|(?<=\))\s*,?\s*|(?<=[a-z.]),\s+|(?<=[A-Z]{2}),\s+"
 )
 
 
@@ -687,6 +687,7 @@ def _read_statement(text: str) -> list[Draft]:
 _UNNAMED = re.compile(
     r"(?i)\b(?:each|the|every|all|any)\s+(?:of\s+the\s+)?(?:other\s+)?(?:part(?:y|ies)|persons?|entit(?:y|ies)|investors?|undersigned|stockholders?|shareholders?|purchasers?|holders?)\b[^.()]{0,120}?"
     r"\b(?:signature\s+pages?(?:\(s\))?|undersigned|signator(?:y|ies)|schedule|exhibit|annex)\b[^.()]{0,80}\("
+    r"|\band\s+the\s+(?:undersigned|signator(?:y|ies))\b[^.()]{0,80}\("
 )
 
 

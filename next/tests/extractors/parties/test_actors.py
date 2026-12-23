@@ -205,3 +205,71 @@ def test_authority_named_in_a_definitions_table():
     )
     names = {p.name: p.role for p in extract_parties(text).parties}
     assert names == {None: "Contractor", "Secretary of State for Defence": "Authority"}
+
+
+def _names(text: str) -> list[tuple[str | None, str | None]]:
+    return [(p.name, p.role) for p in extract_parties(text).parties]
+
+
+def test_label_of_the_signatory_below_goes_to_who_signs():
+    text = (
+        "STOCK PURCHASE AGREEMENT\nThis agreement is made by and between Alder Oil, Inc., a Delaware "
+        'corporation ("Buyer"), and the signatory below ("Seller").\n\nSeller shall sell the shares.\n\n'
+        "IN WITNESS WHEREOF\n\nALDER OIL, INC.\nBy: /s/ Ann Reed\nName: Ann Reed\nTitle: President\n\n"
+        "BIRCH CAPITAL LLC\nBy: /s/ Bo Lee\nName: Bo Lee\nTitle: Manager\n"
+    )
+    assert _names(text) == [("Alder Oil, Inc.", "Buyer"), ("BIRCH CAPITAL LLC", "Seller")]
+
+
+def test_undersigned_keeps_its_own_label():
+    text = (
+        'This Agreement is between Alder Oil, Inc. (the "Company") and the undersigned (the '
+        '"Subscriber"). The Subscriber shall pay.\n'
+    )
+    assert _names(text) == [("Alder Oil, Inc.", "Company"), (None, "Subscriber")]
+
+
+def test_merge_field_is_a_blank_name():
+    text = (
+        "UNIT AGREEMENT\nThis agreement is made on <<Grant Date>> between Alder Oil, Inc. (the "
+        '"Company") and <<Name>> (the "Employee"). Section 409A and the Pay Committee apply.\n'
+    )
+    assert _names(text) == [("Alder Oil, Inc.", "Company"), (None, "Employee")]
+
+
+def test_we_and_you_in_the_definitions():
+    text = (
+        "GRANT TERMS\n“We”, “Us” and “Our” means the Minister for Parks.\n“You” means the body named "
+        "in the offer.\nThe Lake Commission has published a note. The Lake Commission wrote it.\n"
+        "We will pay the Grant. You must keep records. You must not sell. You will report.\n"
+    )
+    first, second = extract_parties(text).parties
+    assert first.name == "Minister for Parks"
+    assert first.aliases[0].text == "We"
+    assert second.aliases[0].text == "you"
+
+
+def test_we_as_and_you_as():
+    text = (
+        "We, as Freeholder, write to you, as Developer, about the survey. We grant you a licence. "
+        "You shall repair the wall. You must give notice. You shall insure.\n"
+    )
+    assert _names(text) == [(None, "Freeholder"), (None, "Developer")]
+
+
+def test_title_page_of_blank_names():
+    text = (
+        "UNDERTAKING\n (1) [INSERT NAME OF OWNER]\n (2) [INSERT NAME OF LEASEHOLDER]\n\n TO\n"
+        " (3) [INSERT NAME OF COUNCIL]\n\nThe Owner shall pay the Council.\n"
+    )
+    assert _names(text) == [(None, "Owner"), (None, "Leaseholder"), (None, "Council")]
+
+
+def test_initials_and_nicknames_stay_in_a_name():
+    for name in ("Ann E Reed", "J. Cy Marsh", "Bo (Robert) Lee", "Neil Page"):
+        text = (
+            "EMPLOYMENT AGREEMENT\nThis agreement is made by and between Alder Oil, Inc., a Delaware "
+            f"corporation (the “Company”), and {name} (the “Executive”).\nThe Company shall pay.\n"
+        )
+        person = extract_parties(text).parties[1]
+        assert (person.name, person.kind) == (name, "individual")

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# ruff: noqa: RUF001 - long patterns, and dashes and quotes as contracts print them
+# ruff: noqa: E501, RUF001 - long patterns, and dashes and quotes as contracts print them
 """Reading the parties of a form that prints one party in each numbered line.
 
 "(1) [INSERT NAME] whose office is at [address] (the Institution); and (2) [Developer name]
@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import re
+from itertools import islice
 
 from .introduction import Draft, _describe, clean, kind_of
 from .legal_forms import GOVERNMENT_RE
@@ -17,11 +18,11 @@ from .records import Alias
 from .roles import is_role, only_role
 
 _OPEN = re.compile(
-    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?[ \t]*(?=\n|\(1\)|[\[<])"
+    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?-?[ \t]*(?=\n|\(1\)|[\[<])|(?m:^[ \t]*By:\d?[ \t]*$)"
 )
 _NUMBER = re.compile(r"(?m)^[ \t]*\(?(\d)[.)]\s{1,12}(?=\S)")
 _END = re.compile(
-    r"\b(?:RECITALS?|BACKGROUND|WHEREAS|Recitals?|Background|Whereas|whereas|IT\s+IS\s+(?:HEREBY\s+)?AGREED|It\s+is\s+(?:hereby\s+)?agreed|NOW\s+THEREFORE)"
+    r"\b(?:RECITALS?|BACKGROUND|WHEREAS|Recitals?|Background|Whereas|whereas|IT\s+IS\s+(?:HEREBY\s+)?AGREED|It\s+is\s+(?:hereby\s+)?agreed|NOW\s+(?:THEREFORE|IT\s+IS)|Agreed\s+terms)"
     r"|(?m:^[ \t]*(?:\(A\)|A\.|1\.)\s)|\beach\s+a\s+[\"“]"
 )
 _WORD = r"[A-Z][\w&\-]*(?:\s[A-Z][\w&\-]*){0,3}"
@@ -62,7 +63,11 @@ def _items(text: str, start: int, end: int) -> list[tuple[int, int]]:
     if len(numbers) >= 2:
         stops = [m.start() for m in numbers[1:]] + [end]
         return [(m.end(), stop) for m, stop in zip(numbers, stops, strict=True)]
-    # Without numbers, each paragraph is a party and "and" can stand between two.
+    # Without numbers, each line that ends in a label is a party.
+    lines = [m.span() for m in re.compile(r"[^\n]*\S[^\n]*").finditer(text, start, end)]
+    if 2 <= len(lines) <= 6 and all(re.match(r"\s*[\[<_]", text[a:b]) for a, b in lines):
+        return lines
+    # Or each paragraph is one, and "and" can stand between two.
     out: list[tuple[int, int]] = []
     for part in re.compile(r"\S(?:[^\n]|\n(?![ \t]*\n))*").finditer(text, start, end):
         if not re.fullmatch(r"(?i)\W*and\W*", part[0]):
@@ -71,10 +76,29 @@ def _items(text: str, start: int, end: int) -> list[tuple[int, int]]:
     return out if len(out) == 2 and blank and all(b - a < 900 for a, b in out) else []
 
 
+_FIELD = re.compile(
+    r"(?im)^[ \t]*(?:\(\d\)[ \t]*)?\[[ \t]*(?:insert[ \t]+)?(?:full[ \t]+)?name[ \t]+of[ \t]+(?:the[ \t]+)?(?P<role>[a-z]{4,20})[ \t]*\][ \t]*$"
+)
+
+
+def _cover_fields(text: str) -> list[Draft]:
+    """Read a title page of "[INSERT NAME OF OWNER]" lines."""
+    drafts: list[Draft] = []
+    for match in _FIELD.finditer(text, 0, min(len(text), 3000)):
+        role = match["role"].title()
+        used = re.search(rf"\b{role}\b", text)
+        spot = used.span() if used else match.span("role")
+        if any(a.text == role for d in drafts for a in d.aliases):
+            continue
+        label = Alias(role, *spot, True)
+        drafts.append(Draft(None, *match.span("role"), kind="other", aliases=[label], score=2.0))
+    return drafts if len(drafts) >= 2 else []
+
+
 def template_parties(text: str) -> list[Draft]:
     """Return one draft for each line of a form, when the usual reading would miss one."""
-    window = min(len(text), 14000)
-    for opening in _OPEN.finditer(text, 0, window):
+    window = min(len(text), 40000)  # a long contents page can come first
+    for opening in islice(_OPEN.finditer(text, 0, window), 60):
         stop = _END.search(text, opening.end(), min(len(text), opening.end() + 5000))
         if stop is None:
             continue
@@ -109,4 +133,4 @@ def template_parties(text: str) -> list[Draft]:
         labels = {d.aliases[0].text for d in drafts}
         if len(drafts) >= 2 and (nameless or not plain) and len(labels) == len(drafts):
             return drafts
-    return []
+    return _cover_fields(text)
