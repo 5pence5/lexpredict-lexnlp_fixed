@@ -142,6 +142,8 @@ test = [
   "pytest-cov>=5.0.0",
   "pytest-xdist>=3.6.0",
   "eyecite>=2.7.8,<2.8",
+  # Only for lexnlp/tests/upload_benchmarks.py
+  "elasticsearch>=8.17,<10",
 ]
 lint = [
   "ruff>=0.15.0",

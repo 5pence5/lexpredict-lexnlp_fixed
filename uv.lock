@@ -1084,6 +1084,7 @@ tika = [
 [package.dev-dependencies]
 dev = [
     { name = "build" },
+    { name = "elasticsearch" },
     { name = "eyecite" },
     { name = "memory-profiler" },
     { name = "pylint" },
@@ -1100,6 +1101,7 @@ lint = [
     { name = "ty" },
 ]
 test = [
+    { name = "elasticsearch" },
     { name = "eyecite" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -1166,6 +1168,7 @@ provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "doc
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2.2" },
+    { name = "elasticsearch", specifier = ">=8.17,<10" },
     { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "memory-profiler", specifier = ">=0.61.0" },
     { name = "pylint", specifier = ">=3.3.0" },
@@ -1182,6 +1185,7 @@ lint = [
     { name = "ty", specifier = ">=0.0.1a5" },
 ]
 test = [
+    { name = "elasticsearch", specifier = ">=8.17,<10" },
     { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "pytest", specifier = ">=8.3.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },
