@@ -77,8 +77,8 @@ def test_values_are_compared_as_numbers():
 def test_month_and_year_lengths():
     assert duration_values(30, "day") == ("30",)
     assert duration_values(12, "month") == ("360", "365")
-    assert accepted_values("duration", "6 week") == ("42",)
-    assert accepted_values("duration", "2 year") == ("720", "730")
+    assert accepted_values("duration", "6 week") == ("42", "6 week")
+    assert accepted_values("duration", "2 year") == ("720", "730", "2 year")
     assert accepted_values("duration", "5 business_day") == ("5 business_day",)
 
 
@@ -115,6 +115,12 @@ def test_types_labelled_in_part_are_scored_on_finds_only(tmp_path):
     assert not tasks["mine-money-en"].exhaustive
     assert tasks["mine-money-en"].headline == "exact_recall"
     assert tasks["mine-date-en"].exhaustive
+
+
+def test_people_are_compared_without_case_or_article():
+    assert accepted_values("obligation", "The Supplier") == accepted_values("obligation", "the supplier")
+    assert canonical("Acme,  Inc.", "party_role") == "acme, inc"
+    assert canonical("Theodore", "party_role") == "theodore"
 
 
 def test_clause_numbers_keep_their_trailing_zero():

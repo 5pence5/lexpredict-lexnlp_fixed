@@ -489,6 +489,8 @@ TASKS: dict[str, Task] = {
 # --- Labels supplied as a file ------------------------------------------------
 
 
+#: Label types whose value is a person or company, compared without case, article or closing full stop.
+NAMED = {"obligation", "prohibition", "permission", "exemption", "party_role", "party_alias"}
 #: Label types that cover many lines, such as a whole table of contents.
 REGIONS = {"contents", "signature", "schedule"}
 
@@ -499,7 +501,8 @@ def accepted_values(kind: str, value: str | None) -> tuple[str, ...]:
         return ()
     if kind == "duration":
         match = re.fullmatch(r"(\d+) (day|week|month|quarter|year)", value)
-        return duration_values(int(match[1]), match[2]) if match else (value,)
+        # A tool may convert to days or keep the unit that was written.
+        return (*duration_values(int(match[1]), match[2]), value) if match else (value,)
     return (canonical(value, kind),)
 
 
@@ -507,6 +510,8 @@ def canonical(value: str, kind: str) -> str:
     """Write numbers inside a value one way: ``USD 1500.00`` becomes ``USD 1500``."""
     if kind == "clause":  # Clause 4.10 is not clause 4.1.
         return value
+    if kind in NAMED:
+        return re.sub(r"^(?:the|an?|each|any) ", "", " ".join(value.split()).casefold()).strip(" ,.")
     return re.sub(r"(\d+)\.(\d*?)0*(?!\d)", lambda m: f"{m[1]}.{m[2]}" if m[2] else m[1], value)
 
 

@@ -1,0 +1,82 @@
+"""Ask the new LexNLP 3.0 library (working name lexnext) for its answers."""
+
+from protocol import serve
+
+LOCALES = {"en": "en-US", "de": "de-DE", "es": "es-ES", "pt": "pt-BR"}
+#: capability -> the library's own kinds
+KINDS = {
+    "date": {"date"},
+    "duration": {"duration"},
+    "money": {"money"},
+    "percent": {"percent"},
+    "ratio": {"ratio"},
+    "distance": {"distance"},
+    "definition": {"term.definition"},
+    "clause": {"clause.numbered"},
+    "party": {"party", "mention.party"},
+    "party_role": {"party"},
+    "party_alias": {"party"},
+    "obligation": {"obligation"},
+    "prohibition": {"prohibition"},
+    "permission": {"permission"},
+    "exemption": {"exemption"},
+}
+
+
+def plain(number):
+    return format(number, "f")
+
+
+def written(value):
+    """Give a core value the form that labels use. None when the text leaves it open."""
+    name = type(value).__name__
+    if name == "DateValue" and None not in (value.year, value.month, value.day):
+        return f"{value.year:04}-{value.month:02}-{value.day:02}"
+    if name == "DurationValue":
+        return f"{plain(value.count)} {'business_' if value.business else ''}{value.unit}"
+    if name == "MoneyValue":
+        return f"{value.currency} {plain(value.amount)}"
+    if name == "PercentValue":
+        return plain(value.percent)
+    return None
+
+
+def answers(capability, found):
+    for item in found:
+        if capability in ("money", "percent") and item.kind != capability:
+            continue  # money.cap and the like cover whole clauses around an amount
+        if capability in ("party_role", "party_alias"):
+            wanted = ("role", "alias") if capability == "party_role" else ("alias",)
+            for part in item.parts:
+                if part.role in wanted:
+                    yield part.start, part.end, item.value.name
+        elif capability == "party":
+            if item.kind == "party" or item.provenance.rule_id == "name":
+                name = next((p for p in item.parts if p.role == "name"), item)
+                yield name.start, name.end, None
+        elif capability in ("obligation", "prohibition", "permission", "exemption"):
+            trigger = next(p for p in item.parts if p.role == "trigger")
+            yield trigger.start, trigger.end, item.value.actor or "none"
+        elif capability == "clause":
+            heading = next((p for p in item.parts if p.role == "heading"), item)
+            yield item.start, heading.end, item.value.label
+        else:
+            yield item.start, item.end, written(item.value)
+
+
+def build(capability, language):
+    if capability not in KINDS or language not in LOCALES:
+        raise NotImplementedError
+    from lexnext import extract
+    from lexnext.core.errors import CoreError
+
+    locale, kinds = LOCALES[language], KINDS[capability]
+    try:
+        extract("Test.", locale=locale, kinds=kinds)
+    except CoreError as error:
+        raise NotImplementedError from error
+    return lambda text: answers(capability, extract(text, locale=locale, kinds=kinds).extractions)
+
+
+if __name__ == "__main__":
+    serve(build)
