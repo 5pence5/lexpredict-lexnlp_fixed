@@ -1,0 +1,109 @@
+from __future__ import annotations
+
+import multiprocessing
+import time
+
+import pytest
+
+from lexnext import (
+    Document,
+    DocumentTimeoutError,
+    ExtractionResult,
+    ExtractorError,
+    UnknownKindError,
+    WorkerCrashError,
+    extract,
+    extract_many,
+)
+
+from .fakes import batch_engine, broken_factory, custom_value_engine
+
+OPTIONS = {"locale": "en", "engine_factory": batch_engine}
+
+
+def test_matches_serial_output_in_order():
+    texts = [f"doc {i} " + f"REF-{i} " * (i % 7) for i in range(60)]
+    engine = batch_engine()
+    expected = [extract(t, locale="en", engine=engine) for t in texts]
+    assert list(extract_many(texts, workers=1, **OPTIONS)) == expected
+    assert list(extract_many(texts, workers=3, **OPTIONS)) == expected
+    assert list(extract_many(texts, workers=2, max_pending=40, **OPTIONS)) == expected
+
+
+def test_never_reads_too_far_ahead():
+    read = 0
+
+    def source():
+        nonlocal read
+        for i in range(30):
+            read += 1
+            yield f"REF-{i}"
+
+    for done, _ in enumerate(extract_many(source(), workers=2, max_pending=5, **OPTIONS)):
+        assert read <= done + 5
+
+
+def test_large_documents_do_not_block():
+    texts = ["REF-1 " * 100_000] * 4
+    results = list(extract_many(texts, workers=2, max_pending=16, **OPTIONS))
+    assert [len(r) for r in results] == [100_000] * 4
+
+
+def test_closing_stops_the_workers():
+    results = extract_many((f"REF-{i}" for i in range(1000)), workers=2, **OPTIONS)
+    next(results)
+    results.close()
+    assert not multiprocessing.active_children()
+
+
+def test_a_crash_or_timeout_costs_one_document():
+    texts = ["REF-0", "CRASH", "REF-2", "HANG", "REF-4", "FAIL", "REF-6"]
+    results = list(
+        extract_many(texts, workers=2, max_pending=8, timeout=2, on_error="collect", **OPTIONS)
+    )
+    assert [len(r) for r in results] == [1, 0, 1, 0, 1, 0, 1]
+    assert [r.issues[0].code for r in results if r.issues] == [
+        "worker_crashed",
+        "timeout",
+        "extractor_failed",
+    ]
+    assert [r.document.text for r in results] == texts
+
+
+@pytest.mark.parametrize(
+    ("text", "error"),
+    [("CRASH", WorkerCrashError), ("HANG", DocumentTimeoutError), ("FAIL", ExtractorError)],
+)
+def test_errors_raise_by_default(text, error):
+    results = extract_many(["REF-0", text, "REF-2"], workers=2, timeout=1, **OPTIONS)
+    assert len(next(results)) == 1
+    with pytest.raises(error) as caught:
+        next(results)
+    assert "SECRET" not in str(caught.value)
+    assert not multiprocessing.active_children()
+
+
+def test_a_slow_reader_is_not_a_timeout():
+    results = extract_many([f"REF-{i}" for i in range(6)], workers=2, timeout=0.5, **OPTIONS)
+    for result in results:
+        time.sleep(0.6)
+        assert len(result) == 1
+
+
+def test_argument_errors():
+    with pytest.raises(UnknownKindError):
+        list(extract_many(["x"], workers=2, kinds=["nope"], on_error="collect", **OPTIONS))
+    with pytest.raises(ValueError, match="on_error"):
+        extract_many(["x"], on_error="ignore", **OPTIONS)
+    with pytest.raises(TypeError, match="engine_factory"):
+        extract_many(["x"], locale="en", engine=batch_engine())
+    with pytest.raises(RuntimeError, match="no engine"):
+        list(extract_many(["x"], locale="en", workers=2, engine_factory=broken_factory))
+    assert list(extract_many([], workers=2, **OPTIONS)) == []
+
+
+def test_custom_values_can_be_written_by_the_caller():
+    (result,) = extract_many(["x"], locale="en", workers=2, engine_factory=custom_value_engine)
+    engine = custom_value_engine()
+    assert result.to_dict()["extractions"][0]["value"] == {"type": "fake.custom", "name": "x"}
+    assert ExtractionResult.from_dict(result.to_dict(), Document("x"), codec=engine.codec) == result
