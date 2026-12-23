@@ -35,7 +35,7 @@ _VERB = re.compile(
     r"|(?P<includes>(?:shall|will)?\s*(?:mean\s+and\s+)?includes?\b(?!\s+(?:the\s+)?words)"
     r"|including\s+means)"
     r"|(?P<excludes>excludes?\b|does\s+not\s+include\b)"
-    r"|(?P<means>(?:shall|will|is\s+used\s+to|is\s+intended\s+to|may)?\s*(?:only\s+|also\s+"
+    r"|(?P<means>(?:(?:shall|will)\s+be\s+and\s+|shall|will|is\s+used\s+to|is\s+intended\s+to|may)?\s*(?:only\s+|also\s+"
     r"|each\s+|collectively\s+|individually\s+)?(?:means?|refers?\s+to|denotes?|comprises?)\b"
     r"|(?:shall|will)\s+(?:for\s+[^,;.]{3,60}\s+)?be\s+(?:deemed|construed|interpreted"
     r"|understood)\s+(?:to\s+|as\s+)"
@@ -104,7 +104,7 @@ _NOT_TERMS = {
 # Unquoted: "Applicable Law means ..." at the start of a clause or a line.
 _PLAIN_VERB = re.compile(
     r"(?<=[\s\xa0,)])(?:(?:shall |will )?means?\b|(?:shall |will )?(?:have"
-    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) defined\b)"
+    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) defined\b|shall (?:be equal to|equal)\b)"
 )
 _PLAIN = re.compile(
     r"(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in|on|by|with"
@@ -735,13 +735,15 @@ _OF_THIS = re.compile(
 # The rest of a sentence that goes on after (the "Price"): "shall be ten dollars"
 _GOES_ON = re.compile(
     r"\s*,?\s*(?:(?:(?:shall|will)\s+)?(?:means?|equals?)|(?:shall|will)\s+be"
-    r"(?=\s+(?:(?:the|an?)\b|equal|calculated|determined|US|USD|EUR|GBP|[$£€\d]|(?:one|two|three|four|five|six"
+    r"(?=\s+(?:(?:the|an?)\b|equal|calculated|determined|US|USD|EUR|GBP|[$£€\d]"
+    r"|(?:one|two|three|four|five|six"
     r"|seven|eight|nine|ten|twenty|thirty|fifty)\b)))\b",
     re.IGNORECASE,
 )
 _NEXT_ITEM = re.compile(
-    r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s(?!\s*[“\"])"
-)  # not (b) “Company” means
+    r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s(?!\s*[“\"])"  # not (b) “Company” means
+    r"|[ \t]*\r?\n\s*(?=[a-z]{2})(?!references\b|the\s+term|and\s+[“\"])"  # items with no label
+)
 
 
 def _verb_after_aside(text: str, pos: int) -> re.Match[str] | None:
@@ -882,8 +884,16 @@ _IS_THE = re.compile(
     r"[ ]is[ ](?:the|an?|any|all|each|those)[ ]"
 )
 _COMMON_OPENERS = re.compile(
-    r"(?:Source|This|That|There|The|It|In|If|Any|No|By|Such|Nothing|Each|All|For|Which|What|Neither)\b"
+    r"(?:Source|This|That|There|The|It|In|If|Any|No|By|Such|Said|Nothing|Each|All|For|Which|What|Neither)\b"
 )
+
+
+def _begins(text: str, pos: int, outline: Outline) -> bool:
+    """Whether a sentence begins here, and not just a line."""
+    if re.search(r"(?:^|[.;:])\s*$", text[max(0, pos - 20) : pos]):
+        return True
+    clause = outline.at(pos)
+    return clause is not None and not text[clause.label_end : pos].strip(" \t\n\r\xa0.:-–—")
 
 
 def _starts_entry(text: str, outline: Outline, pos: int) -> bool:
@@ -894,6 +904,24 @@ def _starts_entry(text: str, outline: Outline, pos: int) -> bool:
     before = text[:pos].rstrip(" \t\r\n\xa0")
     title = clause.heading is not None and len(before) == clause.heading[1]
     return title or before[-1:] == "."
+
+
+def _entries_with_is(text: str, outline: Outline, taken: set[int]) -> list[Found]:
+    """Find "Grant is the amount payable each year" among other definitions."""
+    out: list[Found] = []
+    for m in _IS_THE.finditer(text):
+        start, end = m.span("term")
+        if (
+            start not in taken
+            and not _COMMON_OPENERS.match(m["term"])
+            and _in_definitions(text, outline, start, strict=True)
+            and _starts_entry(text, outline, start)
+        ):
+            clause = outline.at(start)
+            ceiling = clause.end if clause else len(text)
+            body = (start, _body_end(text, m.end(), start, ceiling, outline))
+            out.append(Found(m["term"], start, end, "means", body, "plain", (1 << 25) + start))
+    return out
 
 
 def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
@@ -912,13 +940,19 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
             continue
         verb, start = v[0], low + m.start("term")
         term = m["term"].strip()
+        if title := re.match(r".*[a-z]{3}\.[ \xa0]+(?=[A-Z])", term):
+            start += title.end()  # "7. Price. The Option Price shall equal"
+            term = term[title.end() :]
         if start in taken or start + 1 in taken:
             continue
+        opening = start
         article = re.match(r"(?:The|A|An)[ \xa0](?=[A-Z])", term)
         if article:
             start += article.end()
             term = term[article.end() :]
-        if _COMMON_OPENERS.match(term) or not _opens(text, low + m.start("term"), outline):
+        if _COMMON_OPENERS.match(term) or not _opens(text, opening, outline):
+            continue
+        if "equal" in verb and not _begins(text, opening, outline):
             continue
         if verb.endswith("mean") and " " not in verb and not term.endswith("s"):
             continue
@@ -936,20 +970,7 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
                 group,
             )
         )
-    for m in _IS_THE.finditer(text):
-        start, end = m.span("term")
-        if (
-            start in taken
-            or _COMMON_OPENERS.match(m["term"])
-            or not _in_definitions(text, outline, start, strict=True)
-            or not _starts_entry(text, outline, start)
-        ):
-            continue
-        group += 1
-        clause = outline.at(start)
-        ceiling = clause.end if clause else len(text)
-        body = (start, _body_end(text, m.end(), start, ceiling, outline))
-        out.append(Found(m["term"], start, end, "means", body, "plain", group))
+    out += _entries_with_is(text, outline, taken)
     done = {f.start for f in out}
     for m in _ROW.finditer(text):
         start, end = m.span("term")

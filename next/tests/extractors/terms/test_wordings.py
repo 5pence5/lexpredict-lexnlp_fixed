@@ -576,6 +576,21 @@ def test_labels_with_a_loose_last_letter_and_short_words() -> None:
             "Loss",
             "“Loss” means:\n\n(a) a fine;\n\n(b) a cost.",
         ),
+        (
+            "7. Sale. “Exit Event” shall be and mean a sale of the shop.",
+            "Exit Event",
+            "“Exit Event” shall be and mean a sale of the shop.",
+        ),
+        (
+            "7. Price. The Option Price shall be equal to the last price of a share.\n8. Law. Any.",
+            "Option Price",
+            "Option Price shall be equal to the last price of a share.",
+        ),
+        (
+            "“Leaving Pay” means twice the sum of:\n\nthe salary; and\n\nthe bonus.\n\nOther.",
+            "Leaving Pay",
+            "“Leaving Pay” means twice the sum of:\n\nthe salary; and\n\nthe bonus.",
+        ),
     ],
 )
 def test_the_meaning_is_whole(text: str, term: str, meaning: str) -> None:
