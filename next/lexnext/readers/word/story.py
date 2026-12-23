@@ -59,6 +59,13 @@ _RANGES: Final = {
 }
 _RANGE_KINDS: Final = frozenset({*_RANGES.values(), "comment_ref"})
 _CONTENTS: Final = frozenset({"TOC", "TOA", "INDEX"})
+_KNOWN_NEEDS: Final = frozenset(
+    {"a14", "a16", "aink", "am3d", "c14", "cx", "cx1", "cx2", "cx3", "cx4", "cx5", "cx6", "cx7",
+        "cx8", "o", "oel", "r", "v", "w", "w10", "w14", "w15", "w16", "w16cex", "w16cid",
+        "w16du", "w16sdtdh", "w16sdtfl", "w16se", "wne", "wp", "wp14", "wpc", "wpg", "wpi",
+        "wps"}
+)  # fmt: skip
+"""The usual prefixes of what Word can show. Prefixes stand here because the parser drops them."""
 MAX_NESTING: Final = 120
 MAX_OPEN_FIELDS: Final = 100
 _MAX_CODE: Final = 4000
@@ -256,11 +263,16 @@ def is_range(mark: Mark) -> bool:
 
 
 def _pick(element: ET.Element) -> ET.Element | None:
-    """Choose one version of content that the file holds in several forms."""
-    choice = element.find("mc_Choice")
-    if choice is not None and len(choice):
-        return choice
-    return element.find("mc_Fallback")
+    """Choose one version of content that the file holds in several forms.
+
+    Word takes the first version whose needs it knows.
+    """
+    filled = [choice for choice in element.findall("mc_Choice") if len(choice)]
+    for choice in filled:
+        if _KNOWN_NEEDS.issuperset(choice.get("Requires", "").split()):
+            return choice
+    fallback = element.find("mc_Fallback")
+    return fallback if fallback is not None or not filled else filled[0]
 
 
 def _change(element: ET.Element) -> Change:
