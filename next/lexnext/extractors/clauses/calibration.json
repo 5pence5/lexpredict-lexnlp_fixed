@@ -2,11 +2,11 @@
  "shared": {
   "schema": "calibration/1",
   "extractor_id": "clauses.linear",
-  "extractor_version": "1.1.0",
+  "extractor_version": "1.2.0",
   "locale": "en",
   "fitted_on": {
-   "dataset": "673 clauses from 226 contracts in the CUAD development half, labelled by an AI reader and scored by models that had not seen the contract",
-   "examples": 673,
+   "dataset": "1,273 clauses from the CUAD development half and 542 from 72 UK public contracts, labelled by AI readers and scored by models that had not seen the contract",
+   "examples": 1815,
    "date": "2026-12-23"
   }
  },
@@ -117,38 +117,55 @@
   "clause.repairs_alterations",
   "clause.casualty_condemnation",
   "clause.agent_provisions",
-  "clause.increased_costs"
+  "clause.increased_costs",
+  "clause.grant_funding",
+  "clause.staff_transfer",
+  "clause.freedom_of_information",
+  "clause.equality",
+  "clause.service_levels",
+  "clause.order_of_precedence",
+  "clause.exit_management",
+  "clause.business_continuity",
+  "clause.change_control",
+  "clause.minimum_purchase",
+  "clause.governance",
+  "clause.conflicts_of_interest",
+  "clause.health_safety"
  ],
  "groups": {
   "*": {
    "knots": [
     [
      -0.5,
-     0.5
+     0.45
     ],
     [
      -0.35,
-     0.62
+     0.54
     ],
     [
-     -0.2,
-     0.72
+     -0.22,
+     0.65
     ],
     [
-     0,
-     0.9
+     -0.07,
+     0.76
+    ],
+    [
+     0.1,
+     0.87
     ],
     [
      0.35,
-     0.96
+     0.92
     ],
     [
-     0.75,
-     0.98
+     0.7,
+     0.97
     ],
     [
      1.5,
-     0.988
+     0.99
     ]
    ]
   },
@@ -156,28 +173,35 @@
    "knots": [
     [
      -0.1,
-     0.5
+     0.45
     ],
     [
      0.05,
-     0.54
+     0.5
     ],
     [
      0.2,
-     0.65
+     0.57
     ],
     [
-     0.5,
-     0.73
+     0.45,
+     0.7
     ],
     [
-     1.2,
-     0.84
+     0.9,
+     0.82
+    ],
+    [
+     1.5,
+     0.86
     ]
    ]
   },
   "heading": {
    "constant": 0.89
+  },
+  "line": {
+   "constant": 0.7
   }
  },
  "unknown": {
@@ -185,19 +209,19 @@
    "knots": [
     [
      0.5,
-     0.22
+     0.3
     ],
     [
-     0.7,
-     0.41
+     0.75,
+     0.44
     ],
     [
-     0.85,
-     0.5
+     0.9,
+     0.57
     ],
     [
      1.1,
-     0.78
+     0.75
     ]
    ]
   }

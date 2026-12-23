@@ -248,8 +248,8 @@
 {"title": "EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement", "start": 38455, "body": 38507, "end": 39850, "split": "dev", "set": 1, "readers": [{"main": ["indemnification"], "also": []}]}
 {"title": "WESTERN COPPER - NON-COMPETITION AGREEMENT", "start": 99, "body": 99, "end": 265, "split": "test", "set": 1, "readers": [{"main": ["none"], "also": []}, {"main": ["none"], "also": []}]}
 {"title": "WESTERN COPPER - NON-COMPETITION AGREEMENT", "start": 11263, "body": 11267, "end": 11912, "split": "test", "set": 1, "readers": [{"main": ["termination"], "also": []}, {"main": ["termination"], "also": []}]}
-{"title": "LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 6426, "body": 6426, "end": 6527, "split": "dev", "set": 1, "readers": [{"main": ["none"], "also": []}]}
-{"title": "LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 16381, "body": 16387, "end": 17054, "split": "dev", "set": 1, "readers": [{"main": ["compliance_with_laws"], "also": ["notices"]}]}
+{"title": "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 6426, "body": 6426, "end": 6527, "split": "dev", "set": 1, "readers": [{"main": ["none"], "also": []}]}
+{"title": "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 16381, "body": 16387, "end": 17054, "split": "dev", "set": 1, "readers": [{"main": ["compliance_with_laws"], "also": ["notices"]}]}
 {"title": "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement", "start": 41635, "body": 41638, "end": 42789, "split": "dev", "set": 1, "readers": [{"main": ["recitals"], "also": ["compliance_with_laws"]}]}
 {"title": "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement", "start": 54705, "body": 54708, "end": 56773, "split": "dev", "set": 1, "readers": [{"main": ["none"], "also": ["compliance_with_laws", "audit_records"]}]}
 {"title": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4", "start": 394, "body": 413, "end": 507, "split": "test", "set": 1, "readers": [{"main": ["acceptance_testing"], "also": []}, {"main": ["acceptance_testing"], "also": []}]}
@@ -811,7 +811,7 @@
 {"title": "PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement", "start": 21524, "body": 21555, "end": 22152, "split": "dev", "set": 2, "readers": [{"main": ["none"], "also": []}]}
 {"title": "PalmerSquareCapitalBdcInc_20200116_10-12GA_EX-10.6_11949289_EX-10.6_Trademark License Agreement", "start": 13482, "body": 13502, "end": 13829, "split": "dev", "set": 2, "readers": [{"main": ["counterparts"], "also": []}]}
 {"title": "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement", "start": 23051, "body": 23059, "end": 23520, "split": "dev", "set": 2, "readers": [{"main": ["survival"], "also": ["representations"]}]}
-{"title": "LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 17493, "body": 17497, "end": 17541, "split": "dev", "set": 2, "readers": [{"main": ["none"], "also": []}]}
+{"title": "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 17493, "body": 17497, "end": 17541, "split": "dev", "set": 2, "readers": [{"main": ["none"], "also": []}]}
 {"title": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement", "start": 26304, "body": 26323, "end": 26588, "split": "dev", "set": 2, "readers": [{"main": ["warranty_disclaimer"], "also": []}]}
 {"title": "Sonos, Inc. - Manufacturing Agreement ", "start": 37945, "body": 37983, "end": 38248, "split": "dev", "set": 2, "readers": [{"main": ["acceptance_testing", "effect_of_termination"], "also": []}]}
 {"title": "XENCORINC_10_25_2013-EX-10.24-COLLABORATION AGREEMENT (3)", "start": 16254, "body": 16259, "end": 16409, "split": "dev", "set": 2, "readers": [{"main": ["definitions"], "also": []}]}
@@ -1032,7 +1032,7 @@
 {"title": "PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement", "start": 5000, "body": 5004, "end": 6197, "split": "dev", "set": 2, "readers": [{"main": ["acceptance_testing"], "also": []}]}
 {"title": "PalmerSquareCapitalBdcInc_20200116_10-12GA_EX-10.6_11949289_EX-10.6_Trademark License Agreement", "start": 9951, "body": 9968, "end": 10358, "split": "dev", "set": 2, "readers": [{"main": ["assignment"], "also": []}]}
 {"title": "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement", "start": 20831, "body": 20831, "end": 21376, "split": "dev", "set": 2, "readers": [{"main": ["representations"], "also": ["expenses"]}]}
-{"title": "LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 7780, "body": 7783, "end": 7817, "split": "dev", "set": 2, "readers": [{"main": ["none"], "also": []}]}
+{"title": "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT", "start": 7780, "body": 7783, "end": 7817, "split": "dev", "set": 2, "readers": [{"main": ["none"], "also": []}]}
 {"title": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement", "start": 22670, "body": 22693, "end": 26301, "split": "dev", "set": 2, "readers": [{"main": ["confidentiality"], "also": ["definitions"]}]}
 {"title": "Sonos, Inc. - Manufacturing Agreement ", "start": 16491, "body": 16497, "end": 16924, "split": "dev", "set": 2, "readers": [{"main": ["definitions"], "also": []}]}
 {"title": "XENCORINC_10_25_2013-EX-10.24-COLLABORATION AGREEMENT (3)", "start": 82412, "body": 82418, "end": 83330, "split": "dev", "set": 2, "readers": [{"main": ["ip_ownership"], "also": ["cooperation"]}]}
