@@ -10,6 +10,13 @@ Unreleased
 Added
 ~~~~~
 
+* ``lexnlp.extract.en.identifiers`` finds identifiers and personal data in
+  English text, checks their check digits, and says why each one was accepted.
+  ``redact_identifiers`` replaces them with their types.  ``get_pii`` takes
+  ``extended=True`` to return the new personal data types.
+* ``get_cusip`` finds CINS codes, which begin with a letter.  ``get_ssns`` and
+  ``get_us_phones`` accept non-breaking hyphens, and
+  ``get_us_phones`` finds a number inside parentheses.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
