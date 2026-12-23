@@ -86,7 +86,7 @@ _FRACTIONS = {
 }
 _TOKEN = re.compile(
     r"""
-      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount)\])
+      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\])
     | (?P<abbr>(?:[^\W\d_]\.){2,})
     | (?P<num>\d+(?:[.,'’]\d+)*|\.\d+)
     | (?P<frac>[½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])
@@ -533,8 +533,9 @@ class Reader:
             and self.tokens[end + 1].text.isdecimal()
         ):
             below = Decimal(self.tokens[end + 1].text)
-            if not below or not text.isdecimal():
-                return None
+            years = 1900 <= value <= 2100 and below == value + 1
+            if not below or not text.isdecimal() or years:
+                return None  # "2019/2020" is a financial year
             value, end, fraction = value / below, end + 2, True
         elif end < len(self.tokens) and self.tokens[end].kind == "frac":
             value, end = value + _ratio(_FRACTIONS[self.tokens[end].text]), end + 1

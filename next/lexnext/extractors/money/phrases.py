@@ -41,7 +41,7 @@ CHANGES = word_set("increased reduced decreased")
 RATE_NAMES = word_set(
     "libor sofr euribor sonia tibor hibor cdor rate rates prime estr bbsw stibor nibor saron"
 )
-PERCENTAGE_NAMES = word_set("cpi rpi cpih hicp inflation percentage yield")
+PERCENTAGE_NAMES = word_set("cpi rpi cpih hicp inflation percentage proportion yield")
 RISES = word_set("increase change rise decrease fall movement")
 LEGAL_LIMITS = word_set("maximum lawful legal allowable")
 TAX_NAMES = word_set("vat gst hst pst tax taxes")
@@ -104,6 +104,8 @@ SHARED_WORDS = MONEY_WORDS | word_set(
 )
 JOINED_ADJECTIVES = word_set("issued authorized authorised voting unpaid direct legal gross net")
 # A name made of one of these alone says nothing: "the amount", "a rate".
+# "The Applicable Percentage of the Loan" is a share of the Loan, although no figure is given.
+SHARE_NAMES = word_set("proportion percentage")
 BARE_WORDS = word_set(
     "amount amounts rate price sum value payment payments number portion cost other"
 )
@@ -118,6 +120,7 @@ DANGLING = word_set(
 )
 PAID_TO = word_set("paid payable due owed owing granted issued made provided delivered")
 PAYING = word_set("payment payments receipt refund rate amount sum")
+NOT_VALUES = word_set("date day time term period anniversary")
 VALUE_WORDS = SHARED_WORDS | word_set(
     "tax taxes compensation wage wages bonus index margin threshold cap floor allowance credit "
     "settlement award benefit benefits advance advances savings surplus shortfall deficit"

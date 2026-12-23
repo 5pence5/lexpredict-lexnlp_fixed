@@ -60,6 +60,7 @@ from .phrases import (
     NAME_KEEPS,
     NAME_OPENERS,
     NOT_NOUNS,
+    NOT_VALUES,
     NOUN_MARKS,
     OWNERS,
     PAID_TO,
@@ -74,6 +75,7 @@ from .phrases import (
     RATE_NAMES,
     RELATIVE_VERBS,
     RISES,
+    SHARE_NAMES,
     SHARED_WORDS,
     SIDES,
     TAX_NAMES,
@@ -239,6 +241,11 @@ class FormulaReader:
         """Return where a formula triggered by token ``i`` begins, or ``None``."""
         if i in self.by_first:
             return self._alternative_before(i, floor)
+        if self._named_share(i):
+            k = i
+            while k - 1 >= floor and self.tokens[k - 1].kind == "word" and self._is_capital(k - 1):
+                k -= 1
+            return k
         if self._comparison(i) or self._combination(i):
             return i - 1 if i > floor and self.low(i - 1) in ARTICLES else i
         if self._operator(i) is None:
@@ -249,8 +256,21 @@ class FormulaReader:
             return self._noun_before(i - 1, floor)
         if self._amount_soon(i + 1):
             return self._noun_before(i, floor)
-        money = self.low(i - 1) in MONEY_WORDS and self.low(i + 1) in LEADING
+        money = self.low(i - 1) in MONEY_WORDS or (i > 0 and self._is_capital(i - 1))
+        money = money and self.low(i + 1) in LEADING
         return self._noun_before(i, floor) if money else None
+
+    def _named_share(self, i: int) -> bool:
+        """Tell whether "Percentage of" stands here, as in "the Applicable Percentage of"."""
+        return (
+            self.low(i) in SHARE_NAMES
+            and self.low(i + 1) == "of"
+            and self._is_capital(i)
+            and i > 0
+            and self.tokens[i - 1].kind == "word"
+            and self._is_capital(i - 1)
+            and self.low(i - 1) not in LEADING
+        )
 
     def _alternative_before(self, i: int, floor: int) -> int:
         """Go back to the noun in "the total Charges paid, or $100,000 if greater"."""
@@ -574,6 +594,9 @@ class FormulaReader:
             if mark and mark[1] < stop:
                 i = mark[1]
             for j in range(i, min(i + 7, stop - 2)):
+                if self.low(j) == "being" and j > i:
+                    i = j + 1  # "a rate being 1% above the base rate"
+                    break
                 if self.says(j, "equal", "to"):
                     i = j + 2
                     break
@@ -631,8 +654,19 @@ class FormulaReader:
                 return parsed
             if combination[0] == "sum" and not self._list_follows(combination[1]):
                 return self.noun_at(j, stop, listed=listed)
+        if self.low(i) == "zero" and self.low(i + 1) == "point":
+            return None
         if self.low(i) == "zero" and self.low(i + 1) not in INNER_MARKS:
             return Parsed(Const(ZERO), i + 1)
+        for k in range(j, min(stop - 3, j + 5)):
+            if self.tokens[k].kind != "word" or not self._is_capital(k):
+                break
+            if self._named_share(k):
+                base = self.term_at(k + 2, stop, listed=listed)
+                share = self._var(j, j, k + 1, k + 1)
+                if base and share:
+                    share = replace(share, hint="percentage")
+                    return Parsed(_times(share, base.expr), base.end)
         mention = self.by_first.get(i) or self.by_first.get(j)
         if mention:
             return self._quantity(mention, stop, listed=listed)
@@ -1009,7 +1043,7 @@ class FormulaReader:
             if kind == "average" or not items or not is_computed(items[0]):
                 return None
             return Parsed(items[0], end)
-        if kind == "difference" and len(items) > 2:
+        if kind == "difference" and (len(items) > 2 or _is_share(items[-1])):
             return None
         made: dict[str, Expr] = {"sum": Add(items), "product": Mul(items), "average": Avg(items)}
         return Parsed(made.get(kind) or Sub(items[0], items[1]), end)
@@ -1698,7 +1732,10 @@ def _starts_with_value(expr: Expr) -> bool:
         left = left.items[0] if isinstance(left, Add) else left.left
     if left is expr or not isinstance(left, Var) or left.hint or left.counts:
         return True
-    words = set(normal_name(left.name).split())
+    ordered = normal_name(left.name).split()
+    words = set(ordered)
+    if ordered and {ordered[0], ordered[-1]} & NOT_VALUES:
+        return False  # "the Retirement Date shall be reduced by 2%"
     return left.name[:1].isupper() or bool(words & VALUE_WORDS)
 
 
@@ -1739,6 +1776,8 @@ def _is_about_money(expr: Expr) -> bool:
         )
         return money or any(n.hint in {"rate", "percentage"} for n in named)
     enough = any if isinstance(expr, Mul | Max | Min) else all
+    if all(n.name[:1].isupper() for n in named):
+        enough = any  # "the Purchase Price less the Lender Contribution"
     counted = not isinstance(expr, Max | Min)  # "the greater of the orders and the units"
     return enough(
         n.hint in {"rate", "percentage"}
