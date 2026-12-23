@@ -315,19 +315,30 @@ jobs:
           restore-keys: |
             nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
 
-      # NLTK refuses to run a Java that other users could replace. setup-java
-      # installs below /opt, which is world-writable on these runners, so use the
-      # Java 11 that the runner image ships in a root-owned folder.
-      - name: Use the runner's Java 11
+      # NLTK refuses to run a Java that other users could replace, and every
+      # preinstalled or setup-java copy sits below a world-writable folder on
+      # these runners. Keep a private copy in the home folder, as NLTK advises.
+      - name: Set up a private Java 11
         run: |
-          ls -ld /usr/lib/jvm "${JAVA_HOME_11_X64}"
-          echo "JAVA_HOME=${JAVA_HOME_11_X64}" >> "${GITHUB_ENV}"
-          echo "${JAVA_HOME_11_X64}/bin" >> "${GITHUB_PATH}"
+          cp -a "$(readlink -f "${JAVA_HOME_11_X64}")" "${HOME}/java-11"
+          chmod -R go-w "${HOME}/java-11"
+          echo "JAVA_HOME=${HOME}/java-11" >> "${GITHUB_ENV}"
+          echo "${HOME}/java-11/bin" >> "${GITHUB_PATH}"
 
       - name: Install dependencies
         run: |
           uv venv .venv --python "${PYTHON_VERSION}"
           uv sync --frozen --python .venv/bin/python --group dev
+
+      - name: Check that NLTK accepts this Java
+        run: |
+          .venv/bin/python - <<'PY'
+          import os
+          from nltk.pathsec import untrusted_executable_reason
+          java = os.path.join(os.environ["JAVA_HOME"], "bin", "java")
+          reason = untrusted_executable_reason(java)
+          raise SystemExit(reason or 0)
+          PY
 
       # These downloads are large and the host is not always reachable. The archives
       # are pinned releases that never change.
