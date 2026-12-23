@@ -120,6 +120,7 @@
 50:1 clause 5.3
 52:1 clause 6
 56:1 clause 7
+60:1 attachment Schedule 1
 65:1 attachment Schedule 2
 1:1 sentence 'SERVICES AGREEMENT'
 3:1 sentence 'This Agreement is dated 3 March 2026.'
@@ -127,7 +128,7 @@
 7:5 sentence 'HARTWELL ANALYTICS LIMITED, a company registered in Eng ...  LS1 1AA (the "Supplier"); and'
 8:5 sentence 'Northmoor Foods plc, a company registered in Scotland w ... ber SC999992 (the "Customer").'
 10:4 sentence 'Definitions'
-12:5 sentence 'In this Agreement'
+12:5 sentence 'In this Agreement:'
 14:1 sentence '"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
 15:1 sentence '"Confidential Information" means all information disclo ... onnection with this Agreement.'
 16:1 sentence '"Fees" means the fees set out in Schedule 1.'
@@ -153,7 +154,6 @@
 56:4 sentence 'Governing law'
 58:1 sentence 'This Agreement is governed by the law of England and Wa ... d have exclusive jurisdiction.'
 58:116 sentence 'Clause 9.4 survives termination.'
-60:1 sentence 'SCHEDULE 1'
 61:1 sentence 'Fees'
 63:1 sentence '£10,000 per month, payable in advance on the first Business Day of each month.'
 66:1 sentence 'Services'
@@ -166,7 +166,7 @@
 7:5 segment 'HARTWELL ANALYTICS LIMITED, a company registered in Eng ...  LS1 1AA (the "Supplier"); and'
 8:5 segment 'Northmoor Foods plc, a company registered in Scotland w ... ber SC999992 (the "Customer").'
 10:4 segment 'Definitions'
-12:5 segment 'In this Agreement'
+12:5 segment 'In this Agreement:'
 14:1 segment '"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
 15:1 segment '"Confidential Information" means all information disclo ... onnection with this Agreement.'
 16:1 segment '"Fees" means the fees set out in Schedule 1.'
@@ -195,7 +195,6 @@
 56:4 segment 'Governing law'
 58:1 segment 'This Agreement is governed by the law of England and Wa ... d have exclusive jurisdiction.'
 58:116 segment 'Clause 9.4 survives termination.'
-60:1 segment 'SCHEDULE 1'
 61:1 segment 'Fees'
 63:1 segment '£10,000 per month, payable in advance on the first Business Day of each month.'
 66:1 segment 'Services'
