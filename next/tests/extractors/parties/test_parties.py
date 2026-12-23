@@ -683,12 +683,12 @@ def test_department_of_justice_speaks_for_the_united_states():
         "SETTLEMENT AGREEMENT\n\nBETWEEN\n\nTHE UNITED STATES OF AMERICA\n\nAND\n\n"
         "THE CITY OF ALDER\n\n1. A complaint was filed with the United States "
         'Department of Justice, Civil Rights Division ("the Department"). It may inspect. '
-        "The City shall report to the Department."
+        "The City shall report to the Department. The Department of Energy may object."
     )
     result = extract_parties(text)
     assert [p.name for p in result.parties] == ["THE UNITED STATES OF AMERICA", "THE CITY OF ALDER"]
     spots = [text[m.start : m.end] for m in result.mentions_of(result.parties[0].id)]
-    assert spots.count("Department") >= 2
+    assert spots.count("Department") == 2
 
 
 def test_minister_named_only_in_the_definitions():

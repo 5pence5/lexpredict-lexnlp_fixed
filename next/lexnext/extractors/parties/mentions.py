@@ -195,6 +195,12 @@ _COMMON = frozenset(
 )
 
 
+_OFFICE = re.compile(
+    r"(?i)department|ministry|office|agency|commission|minister|secretary(?:\s+of\s+state)?"
+)
+_OF_ANOTHER = re.compile(r"\s+(?:of|for)\s+(?:the\s+)?[A-Z]\w*")
+
+
 def find_mentions(
     text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
 ) -> list[Mention]:
@@ -246,6 +252,7 @@ def find_mentions(
         rf"(?<![\w@/])(?<!\w[.\-])(?:{'|'.join(_flex(s) for s in order)})(?!\w)(?!\.(?:com|net|org)\b)(?![\-@]\w)"
     )
     lookup = {re.sub(r"\s+", " ", s): v for s, v in surfaces.items()}
+    own_names = " | ".join((d.name or "").lower() for d in drafts)
     blocked = _blocked_terms(text, lookup)
     out = []
     for match in pattern.finditer(text):
@@ -256,6 +263,12 @@ def find_mentions(
             for b, back in blocked.get(surface, ())
         ):
             continue
+        if (
+            _OFFICE.fullmatch(surface)
+            and (other := _OF_ANOTHER.match(text, match.end()))
+            and re.sub(r"\s+", " ", surface + other[0]).lower() not in own_names
+        ):
+            continue  # "the Department of Energy" is not "the Department"
         if role and not _is_reference(text, match.start(), match.end()):
             continue
         if not role and _longer_name(text, match.end(), surface):
