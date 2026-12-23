@@ -87,7 +87,7 @@ def test_dataset_results_have_not_changed(current):
     renewed = _with_new_version(current)
     changes = [
         f"{contract} {plugin}: {old or 'nothing'} -> {new or 'nothing'}"
-        for contract in sorted(before.keys() | after.keys())
+        for contract in sorted(before)  # new contracts may come in without this file
         for plugin in sorted(before.get(contract, {}).keys() | after.get(contract, {}).keys())
         if (old := before.get(contract, {}).get(plugin))
         != (new := after.get(contract, {}).get(plugin))

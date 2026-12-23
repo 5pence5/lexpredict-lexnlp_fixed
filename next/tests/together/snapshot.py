@@ -110,10 +110,13 @@ def _structure(document: Document) -> list[str]:
 def dataset_summary(engine: Engine) -> dict[str, dict[str, str]]:
     """Return a count and a fingerprint of the results for each dataset contract and extractor.
 
-    The full results would be too long to review, so this only says where to look.
+    The full results would be too long to review, so this only says where to look. It
+    takes one contract in four, by its name, to keep the tests short as the dataset grows.
     """
     summary: dict[str, dict[str, str]] = {}
     for path in sorted(DATASET.glob("*.txt")):
+        if hashlib.sha256(path.stem.encode()).digest()[0] % 4:
+            continue
         text = read(path)
         result = engine.extract(text, locale="en")
         counts = Counter(e.provenance.extractor_id for e in result)

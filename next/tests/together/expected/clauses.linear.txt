@@ -1,55 +1,61 @@
-version 1.1.0
+version 1.2.0
 ## amendment-one-line
-1:1 clause.unknown 'AMENDMENT NO. 2 TO LICENCE AGREEMENT This Amendment No. ...  January 2022 (the "Licence").' {"heading": null, "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
+1:1 clause.amendments 'AMENDMENT NO. 2 TO LICENCE AGREEMENT This Amendment No. ...  January 2022 (the "Licence").' {"heading": null, "name": "amendments", "number": null, "title": "Amendments", "type": "clause.label"}
 1:257 clause.definitions '1. Defined terms. Capitalised terms not defined here ha ...  meaning given in the Licence.' {"heading": null, "name": "definitions", "number": "1", "title": "Definitions", "type": "clause.label"}
 1:257 clause.interpretation '1. Defined terms. Capitalised terms not defined here ha ...  meaning given in the Licence.' {"heading": null, "name": "interpretation", "number": "1", "title": "Interpretation", "type": "clause.label"}
 1:349 clause.fees '2. Royalty. Section 5.2 of the Licence is replaced with ...  and (b) €15,000 per quarter."' {"heading": "Royalty", "name": "fees", "number": "2", "title": "Fees and price", "type": "clause.label"}
 1:512 clause.term '3. Extension. The term of the Licence is extended until ... three months before that date.' {"heading": "Extension", "name": "term", "number": "3", "title": "Term and renewal", "type": "clause.label"}
 1:713 clause.audit_records '4. Audit. Licensor shall be entitled to inspect License ... shall not charge for an audit.' {"heading": "Audit", "name": "audit_records", "number": "4", "title": "Records and audit", "type": "clause.label"}
-1:854 clause.unknown '5. No other changes. Except as set out in this Amendmen ... ains in full force and effect.' {"heading": null, "name": "unknown", "number": "5", "title": "Unknown", "type": "clause.label"}
+1:713 clause.fees '4. Audit. Licensor shall be entitled to inspect License ... shall not charge for an audit.' {"heading": "Audit", "name": "fees", "number": "4", "title": "Fees and price", "type": "clause.label"}
+1:854 clause.amendments '5. No other changes. Except as set out in this Amendmen ... ains in full force and effect.' {"heading": null, "name": "amendments", "number": "5", "title": "Amendments", "type": "clause.label"}
 1:958 clause.amendments '6. Counterparts. This Amendment may be signed in counterparts.' {"heading": "Counterparts", "name": "amendments", "number": "6", "title": "Amendments", "type": "clause.label"}
 1:958 clause.counterparts '6. Counterparts. This Amendment may be signed in counterparts.' {"heading": "Counterparts", "name": "counterparts", "number": "6", "title": "Counterparts and signatures", "type": "clause.label"}
 
 ## data-terms
 1:1 clause.data_protection 'DATA PROCESSING TERMS Contents' {"heading": "DATA PROCESSING TERMS", "name": "data_protection", "number": null, "title": "Data protection", "type": "clause.label"}
 4:1 clause.unknown '1. Scope' {"heading": "Scope", "name": "unknown", "number": "1", "title": "Unknown", "type": "clause.label"}
+5:1 clause.data_protection '2. Duties of the processor 3. Transfers' {"heading": null, "name": "data_protection", "number": "2", "title": "Data protection", "type": "clause.label"}
 5:1 clause.duties '2. Duties of the processor 3. Transfers' {"heading": null, "name": "duties", "number": "2", "title": "Duties and services", "type": "clause.label"}
-5:1 clause.transfer_restrictions '2. Duties of the processor 3. Transfers' {"heading": null, "name": "transfer_restrictions", "number": "2", "title": "Transfer restrictions", "type": "clause.label"}
 7:1 clause.unknown '4. Breaches' {"heading": "Breaches", "name": "unknown", "number": "4", "title": "Unknown", "type": "clause.label"}
 8:1 clause.unknown 'Annex A' {"heading": null, "name": "unknown", "number": "Annex A", "title": "Unknown", "type": "clause.label"}
+10:1 clause.data_protection '1. Scope These terms apply where Fenwick Cloud GmbH (th ... eans Regulation (EU) 2016/679.' {"heading": "Scope", "name": "data_protection", "number": "1", "title": "Data protection", "type": "clause.label"}
 10:1 clause.definitions '1. Scope These terms apply where Fenwick Cloud GmbH (th ... eans Regulation (EU) 2016/679.' {"heading": "Scope", "name": "definitions", "number": "1", "title": "Definitions", "type": "clause.label"}
+14:1 clause.audit_records '2. Duties of the processor The Processor must: • proces ... ler may object within 14 days.' {"heading": "Duties of the processor", "name": "audit_records", "number": "2", "title": "Records and audit", "type": "clause.label"}
 14:1 clause.data_protection '2. Duties of the processor The Processor must: • proces ... ler may object within 14 days.' {"heading": "Duties of the processor", "name": "data_protection", "number": "2", "title": "Data protection", "type": "clause.label"}
 26:1 clause.data_protection '3.1 Personal data shall not be transferred outside the  ... td and Schrems, EU:C:2020:559.' {"heading": "Transfers", "name": "data_protection", "number": "3.1", "title": "Data protection", "type": "clause.label"}
 26:1 clause.transfer_restrictions '3.1 Personal data shall not be transferred outside the  ... td and Schrems, EU:C:2020:559.' {"heading": "Transfers", "name": "transfer_restrictions", "number": "3.1", "title": "Transfer restrictions", "type": "clause.label"}
-30:1 clause.notices '4.1 The Processor shall notify the Controller without u ... are of a personal data breach.' {"heading": "Breaches", "name": "notices", "number": "4.1", "title": "Notices", "type": "clause.label"}
-32:1 clause.unknown '4.2 If the Processor breaches paragraph 4.1, it shall p ... each, up to €100,000 in total.' {"heading": "Breaches", "name": "unknown", "number": "4.2", "title": "Unknown", "type": "clause.label"}
+30:1 clause.data_protection '4.1 The Processor shall notify the Controller without u ... are of a personal data breach.' {"heading": "Breaches", "name": "data_protection", "number": "4.1", "title": "Data protection", "type": "clause.label"}
+32:1 clause.data_protection '4.2 If the Processor breaches paragraph 4.1, it shall p ... each, up to €100,000 in total.' {"heading": "Breaches", "name": "data_protection", "number": "4.2", "title": "Data protection", "type": "clause.label"}
 34:1 clause.unknown 'Annex A' {"heading": null, "name": "unknown", "number": "Annex A", "title": "Unknown", "type": "clause.label"}
-36:1 clause.unknown 'Categories of data: names, email addresses and order history.' {"heading": null, "name": "unknown", "number": "Annex A", "title": "Unknown", "type": "clause.label"}
+36:1 clause.data_protection 'Categories of data: names, email addresses and order history.' {"heading": null, "name": "data_protection", "number": "Annex A", "title": "Data protection", "type": "clause.label"}
 
 ## uk-services
 1:1 clause.unknown 'SERVICES AGREEMENT This Agreement is dated 3 March 2026.' {"heading": "SERVICES AGREEMENT", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 5:1 clause.unknown 'BETWEEN (1) HARTWELL ANALYTICS LIMITED, a company regis ... ber SC999992 (the "Customer").' {"heading": "BETWEEN", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 12:1 clause.definitions '1.1 In this Agreement: "Business Day" means a day other ... vices described in Schedule 2.' {"heading": "Definitions", "name": "definitions", "number": "1.1", "title": "Definitions", "type": "clause.label"}
+21:1 clause.data_protection '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "data_protection", "number": "2.1", "title": "Data protection", "type": "clause.label"}
+21:1 clause.duties '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "duties", "number": "2.1", "title": "Duties and services", "type": "clause.label"}
 21:1 clause.financial_reporting '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "financial_reporting", "number": "2.1", "title": "Financial statements and reports", "type": "clause.label"}
 26:1 clause.assignment "2.2 The Supplier may appoint a sub-contractor with the Customer's prior written consent." {"heading": "Services", "name": "assignment", "number": "2.2", "title": "Assignment", "type": "clause.label"}
 28:1 clause.assignment '2.3 The Supplier shall not assign this Agreement unless the Customer agrees in writing.' {"heading": "Services", "name": "assignment", "number": "2.3", "title": "Assignment", "type": "clause.label"}
 30:1 clause.unknown '3. Fees and payment' {"heading": null, "name": "unknown", "number": "3", "title": "Unknown", "type": "clause.label"}
 32:1 clause.fees '3.1 The Customer shall pay the Fees within 30 days of receiving a valid invoice.' {"heading": null, "name": "fees", "number": "3.1", "title": "Fees and price", "type": "clause.label"}
 32:1 clause.payment '3.1 The Customer shall pay the Fees within 30 days of receiving a valid invoice.' {"heading": null, "name": "payment", "number": "3.1", "title": "Payment terms", "type": "clause.label"}
-34:1 clause.unknown '3.2 If the Customer fails to pay on time, the Supplier  ... e rate of the Bank of England.' {"heading": null, "name": "unknown", "number": "3.2", "title": "Unknown", "type": "clause.label"}
-36:1 clause.unknown '3.3 The Fees must not exceed £120,000 (one hundred and  ...  pounds) in any Contract Year.' {"heading": null, "name": "unknown", "number": "3.3", "title": "Unknown", "type": "clause.label"}
+34:1 clause.interest '3.2 If the Customer fails to pay on time, the Supplier  ... e rate of the Bank of England.' {"heading": null, "name": "interest", "number": "3.2", "title": "Interest", "type": "clause.label"}
+36:1 clause.fees '3.3 The Fees must not exceed £120,000 (one hundred and  ...  pounds) in any Contract Year.' {"heading": null, "name": "fees", "number": "3.3", "title": "Fees and price", "type": "clause.label"}
 40:1 clause.limitation_of_liability '4.1 Nothing in this Agreement limits liability for deat ... l injury caused by negligence.' {"heading": "Liability", "name": "limitation_of_liability", "number": "4.1", "title": "Limitation of liability", "type": "clause.label"}
 42:1 clause.limitation_of_liability "4.2 Subject to clause 4.1, the Supplier's total liabili ... months before the claim arose." {"heading": "Liability", "name": "limitation_of_liability", "number": "4.2", "title": "Limitation of liability", "type": "clause.label"}
 44:1 clause.unknown '5. Term and termination' {"heading": null, "name": "unknown", "number": "5", "title": "Unknown", "type": "clause.label"}
 46:1 clause.unknown '5.1 This Agreement starts on 1 April 2026 and continues for three years.' {"heading": null, "name": "unknown", "number": "5.1", "title": "Unknown", "type": "clause.label"}
 48:1 clause.termination "5.2 Either party may terminate this Agreement by giving at least 90 days' written notice." {"heading": null, "name": "termination", "number": "5.2", "title": "Termination", "type": "clause.label"}
-50:1 clause.events_of_default '5.3 The Customer may terminate immediately if the Suppl ... each within 14 days of notice.' {"heading": null, "name": "events_of_default", "number": "5.3", "title": "Events of default", "type": "clause.label"}
+50:1 clause.limitation_of_liability '5.3 The Customer may terminate immediately if the Suppl ... each within 14 days of notice.' {"heading": null, "name": "limitation_of_liability", "number": "5.3", "title": "Limitation of liability", "type": "clause.label"}
+50:1 clause.remedies '5.3 The Customer may terminate immediately if the Suppl ... each within 14 days of notice.' {"heading": null, "name": "remedies", "number": "5.3", "title": "Remedies", "type": "clause.label"}
 50:1 clause.termination '5.3 The Customer may terminate immediately if the Suppl ... each within 14 days of notice.' {"heading": null, "name": "termination", "number": "5.3", "title": "Termination", "type": "clause.label"}
 52:1 clause.confidentiality "6. Confidentiality Each party shall keep the other's Co ... hue v Stevenson [1932] AC 562." {"heading": "Confidentiality", "name": "confidentiality", "number": "6", "title": "Confidentiality", "type": "clause.label"}
 56:1 clause.governing_law '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"heading": "Governing law", "name": "governing_law", "number": "7", "title": "Governing law", "type": "clause.label"}
 56:1 clause.jurisdiction '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"heading": "Governing law", "name": "jurisdiction", "number": "7", "title": "Jurisdiction and venue", "type": "clause.label"}
 60:1 clause.rent 'SCHEDULE 1 Fees £10,000 per month, payable in advance o ... st Business Day of each month.' {"heading": "Fees", "name": "rent", "number": "SCHEDULE 1", "title": "Rent", "type": "clause.label"}
-65:1 clause.unknown 'SCHEDULE 2 Services Monthly analysis of sales data.' {"heading": "Services", "name": "unknown", "number": "SCHEDULE 2", "title": "Unknown", "type": "clause.label"}
+65:1 clause.financial_reporting 'SCHEDULE 2 Services Monthly analysis of sales data.' {"heading": "Services", "name": "financial_reporting", "number": "SCHEDULE 2", "title": "Financial statements and reports", "type": "clause.label"}
 70:1 clause.unknown 'Signed by A. Example for and on behalf of HARTWELL ANALYTICS LIMITED' {"heading": null, "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 71:1 clause.unknown 'Signed by B. Example for and on behalf of Northmoor Foods plc' {"heading": "Signed by B", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 
@@ -61,6 +67,7 @@ version 1.1.0
 24:6 clause.delivery 'Section 1.02 Delivery. Seller shall deliver the Product ... delay, up to a maximum of 10%.' {"heading": "Delivery", "name": "delivery", "number": "Section 1.02", "title": "Delivery and risk", "type": "clause.label"}
 32:6 clause.fees 'Section 2.01 Price. The price of each Product is US$42. ... e in the Consumer Price Index.' {"heading": "Price", "name": "fees", "number": "Section 2.01", "title": "Fees and price", "type": "clause.label"}
 36:6 clause.unknown 'Section 2.02 Minimum Purchase. Buyer agrees to purchase ...  after the Effective Date. -2-' {"heading": "Minimum Purchase", "name": "unknown", "number": "Section 2.02", "title": "Unknown", "type": "clause.label"}
+45:6 clause.term 'Section 3.01 Warranty. Seller warrants that the Product ... f two (2) years from delivery.' {"heading": "Warranty", "name": "term", "number": "Section 3.01", "title": "Term and renewal", "type": "clause.label"}
 45:6 clause.warranty 'Section 3.01 Warranty. Seller warrants that the Product ... f two (2) years from delivery.' {"heading": "Warranty", "name": "warranty", "number": "Section 3.01", "title": "Product or service warranty", "type": "clause.label"}
 48:6 clause.indemnification 'Section 3.02 Indemnification. Seller shall indemnify, d ...  before the claim is resolved.' {"heading": "Indemnification", "name": "indemnification", "number": "Section 3.02", "title": "Indemnification", "type": "clause.label"}
 53:6 clause.limitation_of_liability 'Section 3.03 Limitation. EXCEPT FOR SECTION 3.02, NEITH ... ILITY SHALL EXCEED $5,000,000.' {"heading": "Limitation", "name": "limitation_of_liability", "number": "Section 3.03", "title": "Limitation of liability", "type": "clause.label"}
