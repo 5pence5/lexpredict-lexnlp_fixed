@@ -232,6 +232,10 @@ def _open_table(
     starts = [s for s, _ in spans]
     if len(starts) == 2 and _reads_on(lines, starts[1]) and not _short_values(lines, starts[1]):
         return None
+    if len(starts) == 2 and any(_is_item(line) for line in lines):
+        return None
+    if any(_OPENS.fullmatch(line.text) for line in lines):
+        return None
     rows = _rows(lines, starts)
     head = _head_above(items[start - 1] if start > free else None, lines[0], starts)
     if head:
@@ -247,6 +251,20 @@ def _open_table(
     cells = [[cell_lines(c, edges[i], edges[i + 1]) for i, c in enumerate(row)] for row in rows]
     table = Table(lines[0].page, box, edges, cells, ruled=False, keep_open=True)
     return table, start + len(lines) - bool(head), bool(head)
+
+
+_OPENS: Final = re.compile(
+    r"(?:made )?between\W*|this .{0,60}\b(?:is )?(?:made|dated)\b.{0,40}|"
+    r"(?:now )?it is (?:hereby )?agreed\b.{0,30}",
+    re.IGNORECASE,
+)
+"""How a contract opens. A gap for the date is not a column."""
+
+
+def _is_item(line: Line) -> bool:
+    """Return whether this is a long line of a numbered list, such as one that names a party."""
+    numbered = re.match(r"\((?:\d{1,2}|[A-Za-z])\)", line.text)
+    return bool(numbered) and len(line.words) >= 8 and len(_pieces(line)) == 1
 
 
 def _head_above(

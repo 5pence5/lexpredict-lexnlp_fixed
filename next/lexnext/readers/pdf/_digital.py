@@ -9,7 +9,7 @@ import re
 import unicodedata
 from collections import Counter
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 from typing import Any, Final
 
@@ -288,6 +288,8 @@ def _read_style(raw: Any, handle: Any, angle: int) -> _Style:
 def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
     words: list[Word] = []
     run: list[_Char] = []
+    if not stray:
+        chars = _in_order(chars)
 
     def close() -> None:
         if not run:
@@ -335,6 +337,29 @@ def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
 
 _ORDINAL: Final = re.compile(r"(?:st|nd|rd|th)\b.*")
 _UNIT: Final = re.compile(r".*(?:^|\d)(?:[kcm]?m|ft|in)")
+
+
+def _in_order(chars: list[_Char]) -> list[_Char]:
+    """Sort the letters of lines that the file does not store from left to right."""
+    out: list[_Char] = []
+    start = 0
+    for end in range(1, len(chars) + 1):
+        if end < len(chars) and abs(chars[end].base - chars[end - 1].base) < 0.1:
+            continue
+        line = chars[start:end]
+        back = sum(b.box.x0 < a.box.x0 - 0.3 * a.size for a, b in pairwise(line))
+        if back:
+            placed = sorted(line, key=lambda c: c.box.x0)
+            letters = [c for c in placed if c.text.strip()]
+            clash = sum(
+                b.box.x0 < (a.box.x0 + a.box.x1) / 2 and a.box != b.box
+                for a, b in pairwise(letters)
+            )
+            if clash <= 0.1 * len(letters):  # or else two texts lie on top of each other
+                line = [replace(c, spaced=False) for c in placed]
+        out += line
+        start = end
+    return out
 
 
 def _letter_spacing(chars: list[_Char]) -> list[float]:

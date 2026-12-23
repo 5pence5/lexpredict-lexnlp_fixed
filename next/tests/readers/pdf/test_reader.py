@@ -528,3 +528,80 @@ def test_letters_set_wide_apart(space: float) -> None:
     lines = ("COLLABORATION AGREEMENT", "THIS AGREEMENT is dated 21 May 2018", "NAME")
     page = f"{space} Tc " + "".join(text(72, 90 + 30 * i, t) for i, t in enumerate(lines))
     assert read_pdf(pdf(page)).text.split() == " ".join(lines).split()
+
+
+def _full_numbers(page: str) -> list[str]:
+    return [b.label.full for b in read_pdf(pdf(page)).blocks if b.label]
+
+
+def test_numbered_notes_on_the_cover_do_not_hold_the_contract() -> None:
+    page = text(72, 60, "Notes:", font="F2")
+    page += text(72, 80, "1. This form is intended for use by lawyers.")
+    page += text(72, 100, "2. Please check the website for changes before using it.")
+    page += text(72, 130, "10 Queen Street Place")
+    page += text(72, 160, "BETWEEN", font="F2")
+    page += text(72, 180, "(1) Alpha Limited; and") + text(72, 200, "(2) Beta Limited.")
+    page += text(72, 220, "WHEREAS", font="F2")
+    page += text(72, 240, "A   The Seller makes pumps.") + text(
+        72, 260, "B   [The Buyer needs them.]"
+    )
+    page += text(72, 280, "IT IS AGREED as follows:", font="F2")
+    page += text(72, 300, "1. DEFINITIONS", font="F2") + text(72, 320, "1.1 Words have a meaning.")
+    assert _full_numbers(page) == ["1", "2", "(1)", "(2)", "A", "B", "1", "1.1"]
+
+
+def test_section_that_holds_clauses_is_not_part_of_their_number() -> None:
+    page = text(72, 60, "Section 1: Notes", font="F2") + text(72, 80, "Read these with care.")
+    page += text(72, 100, "Section 2: Model Tenancy", font="F2")
+    page += text(72, 120, "1. RENT", font="F2") + text(72, 140, "The tenant pays the rent.")
+    page += text(72, 160, "2. REPAIRS", font="F2") + text(72, 180, "The landlord repairs.")
+    assert _full_numbers(page) == ["1", "2", "1", "2"]
+
+
+def test_section_with_a_few_points_is_a_clause() -> None:
+    page = "".join(text(72, 60 + 40 * n, f"SECTION {n}. WORK", font="F2") for n in range(1, 5))
+    page += text(72, 240, "1. Notices go by post.") + text(72, 260, "2. Oregon law applies.")
+    assert _full_numbers(page) == ["1", "2", "3", "4", "4.1", "4.2"]
+
+
+def test_title_right_after_the_contents_is_a_clause() -> None:
+    rows = ["1. Definitions", "2. Term", "3. Price", "4. Delivery", "5. Notices", "6. Law"]
+    page = text(72, 60, "CONTENTS", font="F2")
+    page += "".join(text(72, 80 + 14 * i, f"{t} {'.' * 40} {i + 2}") for i, t in enumerate(rows))
+    page += "".join(
+        text(72, 190 + 40 * i, t, font="F2")
+        + text(72, 210 + 40 * i, f"{_FILLER[i]} {_FILLER[i + 6]}")
+        for i, t in enumerate(rows)
+    )
+    assert _full_numbers(page) == ["1", "2", "3", "4", "5", "6"]
+
+
+def test_gap_for_the_date_does_not_make_a_table() -> None:
+    page = text(72, 60, "THIS AGREEMENT is made on") + text(400, 60, "2013")
+    page += text(72, 74, "BETWEEN:")
+    page += text(72, 88, "(1) Alpha Limited, whose office is in Leeds;") + text(400, 88, "and")
+    page += text(72, 102, "(2) Beta Limited, whose registered office") + text(400, 102, "is at")
+    page += text(72, 116, "Hull.")
+    doc = read_pdf(pdf(page))
+    assert not [b for b in doc.blocks if b.kind == "table"]
+    assert _full_numbers(page) == ["(1)", "(2)"]
+
+
+def test_letters_stored_out_of_order() -> None:
+    # Helvetica: N and A are 7.22 and 6.67 wide at size 10, M is 8.33.
+    page = text(72, 90, "N") + text(94.22, 90, "E") + text(79.22, 90, "A") + text(85.89, 90, "M")
+    assert read_pdf(pdf(page)).text.strip() == "NAME"
+
+
+def test_high_mark_of_a_footnote() -> None:
+    page = text(
+        72, 90, "1.1 The Buyer pays the price in full on the first day of every month.", size=12
+    )
+    page += text(108, 110, "(a) any person who visits the school;", size=12)
+    page += text(72, 696, "7", size=6) + text(
+        78, 700, "Income under the agreement is meant.", size=8.5
+    )
+    page += text(72, 716, "8", size=6) + text(78, 720, "Funding bodies may differ.", size=8.5)
+    doc = read_pdf(pdf(page))
+    notes = [b.label.text for b in doc.blocks if b.kind == "footnote" and b.label]
+    assert notes == ["7", "8"]

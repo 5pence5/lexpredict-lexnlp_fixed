@@ -138,10 +138,16 @@ Read these with care:
 
 ### Against Word's own numbers
 
-30 public contracts and forms from gov.uk, saved as PDF by LibreOffice 24.2, compared with what the Word reader gives for the original
-(7,985 numbered clauses). At first look 91% had the same full number. After fixing what this showed it is 98.5%, so these files are
-now used up as a test. Of the 118 that still differ, at least 38 are right here and wrong in the Word reading: a typed contents page and
-five points under clause 8.7.
+Public contracts and forms from UK government sites, saved as PDF by LibreOffice 24.2 and compared with what the Word reader gives
+for the original. The two sets share a few files.
+
+| Same full number | First look | Now |
+|---|---|---|
+| 30 files, 7,985 clauses | 91% | 98.6% |
+| 23 files, 5,710 clauses | 95.5% | 98.1% |
+
+The first look at the second set came after the fixes for the first. Both sets have now been used for fixing, so expect less on new
+files. Not all differences are faults here: in one lease, for example, the Word reading takes the 33 lines of the contents for clauses.
 These PDFs are clean: they say little about scans or about PDFs from other programs.
 
 ## Weak spots

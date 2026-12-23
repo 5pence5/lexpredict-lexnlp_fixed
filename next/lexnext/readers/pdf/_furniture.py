@@ -73,7 +73,15 @@ def rows_of(words: Sequence[Word]) -> list[Row]:
             shared = min(row.y1, word.y1) - max(row.y0, word.y0)
             near = abs(row.base - word.base) < 0.35 * max(word.size, 1.0)
             low = min(row.y1 - row.y0, word.y1 - word.y0)
-            if near or (shared > 0.6 * low and abs(row.base - word.base) < 0.55 * word.size):
+            limit = 0.55 * word.size
+            enough = 0.6
+            size = middle([w.size for w in row.words])
+            if word.confidence is None and min(word.size, size) < 0.85 * max(word.size, size):
+                small = word if word.size < size else row.words[0]
+                if small.text.isdecimal() and len(small.text) < 4:
+                    # The mark of a footnote can stand high.
+                    limit, enough = 0.55 * max(word.size, size), 0.35
+            if near or (shared > enough * low and abs(row.base - word.base) < limit):
                 best = row
                 break
         if best is None:

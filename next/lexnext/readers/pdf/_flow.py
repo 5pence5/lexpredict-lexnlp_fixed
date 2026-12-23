@@ -358,6 +358,8 @@ def _contents(lines: Sequence[Line]) -> set[int]:
             _keep_run(run, out, leaders, title)
             run = []
     _keep_run(run, out, leaders, title)
+    if title + 1 in out or title + 2 in out:
+        return out  # what follows the last page number is the contract
     return out | _plain_contents(lines, title)
 
 
