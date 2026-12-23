@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import replace
+from decimal import Decimal
 
 import pytest
 from hypothesis import given, settings
@@ -227,7 +228,7 @@ def test_reader_blocks_are_used() -> None:
         body = f"The Customer shall pay within {period}."
         text = f"{number}.{body}"
         label = Label(f"{number}.", full=str(number), value=(number,))
-        return Document(text, blocks=[Block("a", "clause", 0, len(text), label=label)])
+        return Document(text, blocks=(Block("a", "clause", 0, len(text), label=label),))
 
     result = compare(document("30 days", 4), document("60 days", 7))
     assert only(result) == ("duration", "increased")
@@ -245,7 +246,7 @@ def test_extracted_facts_replace_the_built_in_reading() -> None:
             start = view.text.find("a grand")
             if start >= 0:
                 yield Candidate(
-                    kind="money", start=start, end=start + 7, value=MoneyValue(1000, "GBP")
+                    kind="money", start=start, end=start + 7, value=MoneyValue(Decimal(1000), "GBP")
                 )
 
     registry = Registry()
