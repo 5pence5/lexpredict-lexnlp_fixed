@@ -1,0 +1,1484 @@
+# Italian. README.md in the pack explains every field. Sources: SOURCES-it.md.
+
+[language]
+name = "Italian"
+country = "it"
+capital_names = true
+
+[ordinals]
+1 = ["prim(o|a|i|e)"]
+2 = ["second(o|a|i|e)"]
+3 = ["terz(o|a|i|e)"]
+4 = ["quart(o|a|i|e)"]
+5 = ["quint(o|a|i|e)"]
+6 = ["sest(o|a|i|e)"]
+7 = ["settim(o|a|i|e)"]
+8 = ["ottav(o|a|i|e)"]
+9 = ["non(o|a|i|e)"]
+10 = ["decim(o|a|i|e)"]
+11 = ["undicesim(o|a)"]
+12 = ["dodicesim(o|a)"]
+13 = ["tredicesim(o|a)"]
+14 = ["quattordicesim(o|a)"]
+15 = ["quindicesim(o|a)"]
+16 = ["sedicesim(o|a)"]
+
+[macros]
+# "18 gennaio - 9 maggio 2018": the day of the hearing and the day the decision was filed
+day = '(?:\d{1,2}[°º]?(?: <month>)?(?: \d{4})? ?[-–] ?)?<date>'
+# "n. 241/1990", "n. 241 del 1990", "n. 241 del 7 agosto 1990", "7 agosto 1990, n. 241", "del 7 agosto 1990 n. 241"
+cited = '(?:(?:del(?:l[\x27’])? ?)?(?P<date><date>),? ?)?(?:n(?:n?\.|r\.?|um(?:ero|\.))? ?|(?=\d{1,5}/\d))(?P<number>\d{1,5})(?!\d|\.\d)(?:(?: ?/ ?| ?del(?:l[\x27’])?(?: \d{1,2}[°º]? <month>)? ?)(?P<year>\d{4}|\d{2})(?![\d/]))?'
+cass = '(?:(?:[Cc]orte (?:[Ss]uprema )?di cassazione|[Ss]uprema [Cc]orte(?: di cassazione)?|Cassazione|CASS\.|Cass\.|Corte Cass\.))'
+united = '(?:sezioni unite|sez(?:ioni|ione|\.)? ?un(?:ite|\.)?|SS\.? ?UU\.?|S\.? ?U\.?)'
+part = '(?:sezion[ei]|sez\.?) (?:<united>|[IVX]{1,5}|\d|prima|seconda|terza|quarta|quinta|sesta|settima|feriale)(?:[-–/ ]\d{1,2})?|<united>'
+ruling = '(?:sentenz[ae]|ordinanz[ae]|sentt?\.?|ordd?\.?|ord(?:inanza|\.) interl(?:ocutoria|\.)?|decret[oi]|decision[ei]|dec\.|parer[ei])'
+region = '(?:[Ss]iciliana|Abruzzo|Basilicata|Calabria|Campania|Emilia[- ]Romagna|Friuli[- ]?Venezia Giulia|Lazio|Liguria|Lombardia|Marche|Molise|Piemonte|Puglia|Sardegna|Sicilia|Toscana|Trentino[- ]Alto Adige|Umbria|Valle d[\x27’]Aosta|Veneto|Trento|Bolzano)'
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " ", "'", "’"]
+compound = true
+links = []
+articles = ["un", "uno", "una"]
+
+[numbers.words]
+0 = ["zero"]
+1 = ["un", "uno", "una"]
+2 = ["due"]
+3 = ["tre", "tré"]
+4 = ["quattro"]
+5 = ["cinque"]
+6 = ["sei"]
+7 = ["sette"]
+8 = ["otto"]
+9 = ["nove"]
+10 = ["dieci"]
+11 = ["undici"]
+12 = ["dodici"]
+13 = ["tredici"]
+14 = ["quattordici"]
+15 = ["quindici"]
+16 = ["sedici"]
+17 = ["diciassette"]
+18 = ["diciotto"]
+19 = ["diciannove"]
+20 = ["venti", "vent"]
+30 = ["trenta", "trent"]
+40 = ["quaranta", "quarant"]
+50 = ["cinquanta", "cinquant"]
+60 = ["sessanta", "sessant"]
+70 = ["settanta", "settant"]
+80 = ["ottanta", "ottant"]
+90 = ["novanta", "novant"]
+
+[numbers.multipliers]
+100 = ["cento", "cent"]
+1000 = ["mille", "mila"]
+1000000 = ["milion(e|i)"]
+1000000000 = ["miliard(o|i)"]
+
+[money]
+of = ["di", "d'"]
+cents = ["centesim(o|i)", "cent"]
+cents_link = ["e"]
+
+[money.currencies]
+EUR = ["euro", "EUR", "€", "Eur"]
+ITL = ["lire", "lira", "ITL", "Lit."]
+USD = ["USD", "US$", "$", "dollar(o|i) (USA|statunitensi|americani)", "dollar(o|i)"]
+GBP = ["GBP", "£", "sterlin(a|e)", "lir(a|e) sterlin(a|e)"]
+CHF = ["CHF", "franc(o|hi) svizzer(o|i)"]
+JPY = ["JPY", "yen"]
+HUF = ["HUF", "fiorin(o|i) ungheres(e|i)"]
+CZK = ["CZK", "coron(a|e) cech(a|e)"]
+PLN = ["PLN", "zloty"]
+SEK = ["SEK", "coron(a|e) svedes(e|i)"]
+DKK = ["DKK", "coron(a|e) danes(e|i)"]
+RON = ["RON"]
+BGN = ["BGN"]
+
+[money.scales]
+3 = ["mila"]
+6 = ["milion(e|i)", "mln", "mln.", "mio"]
+9 = ["miliard(o|i)", "mld", "mld."]
+
+[percent]
+words = ["per cento", "percento", "p.c.", "punt(o|i) percentual(e|i)"]
+
+[dates]
+months = [
+  ["gennaio", "genn.", "gen."], ["febbraio", "febbr.", "feb."], ["marzo", "mar."], ["aprile", "apr."], ["maggio", "mag."],
+  ["giugno", "giu."], ["luglio", "lug."], ["agosto", "ago."], ["settembre", "sett.", "set."], ["ottobre", "ott."],
+  ["novembre", "nov."], ["dicembre", "dic."],
+]
+written = ['\d{1,2}[°º]? <month> \d{4}']
+patterns = [
+  '(?<!\w)(?P<day>\d{1,2})(?:[°º]|o(?= ))? ?(?P<month><month>)(?: del)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<month><month>)(?: del)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<day>prim[oa]|[a-zé]{3,12}) (?:del mese di )?(?P<month><month>) (?:dell[\x27’]anno )?(?P<year_words>duemila\w*|mille(?:novecento|ottocento)\w*)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+suffix_join = "-"
+suffixes = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "nonies", "decies", "undecies", "duodecies", "terdecies", "quaterdecies"]
+strip = "°º)"
+separator = '(?:, ?|; (?=[^;\n]{0,12}(?:art|comm|paragraf|lett|punt)))?(?:e|ed|o|od|ovvero|nonch[eé][\x27’]?|oppure)(?!\w)(?: ?(?:dell[\x27’]|degli|agli|all[\x27’]|gli|l[\x27’]))?|(?:,|;(?= ?(?:(?:dell|all|l)[\x27’]|degli |agli |gli )? ?(?:art|comm|paragraf|lett|punt)))(?: ?(?:dell[\x27’]|degli|agli|all[\x27’]|gli|l[\x27’]))?'
+range = '(?:a|al|alla|all[\x27’]|sino a(?:l|ll[\x27’])?|fino a(?:l|ll[\x27’])?)(?![\w)])|[-–—]'
+joiner = ',? ?(?:(?:letto |letti |lette |in )?(?:in )?combinato disposto (?:con|del(?:l[\x27’])?)|(?:in )?relazione a(?:l|ll[\x27’])|in combinazione con)(?: (?=art)|(?=art))'
+following = '(?:e )?(?:ss\.?|segg\.?|seguenti|sgg\.?)(?!\w)(?: ?ti)?'
+# "articolo 3, lettera m), dell'articolo 10": a comma closes the first article
+outward_next = '(?: ?)(?:del(?:l[\x27’]|lo|la)?|degli|dei|di cui (?:all[\x27’]|agli))'
+outward = ',? ?(?:del(?:l[\x27’]|lo|la)?|degli|dei|di cui (?:all[\x27’]|agli))'
+link = '(?:,? (?:(?:pen)?ultim[oa]|prima|seconda|terza) (?:comma|periodo|parte|alinea|inciso|capoverso|trattino))?(?:(?:,|\)|\()? ?(?:del(?:l[\x27’]|lo|la|le|e)?|dei|degli|di cui al(?:l[\x27’]|la|lo)?|al(?:l[\x27’]|la)?|nel(?:l[\x27’]|la)?|ex)(?: (?:citat[oa]|predett[oa]|medesim[oa]|stess[oa]|richiamat[oa]|suddett[oa]|menzionat[oa]|vigente|nuov[oa]|previgente|R\. ?D\.(?= c\.)))?|,| ?\[)?'
+link_back = '[\s,:(]{1,3}'
+unknown_law = '(?:CCNL|C\.C\.N\.L\.|CCRL|C\.C\.R\.L\.|T\.U\.[A-Z.]{0,14}|TU[A-Z]{1,5}|[Nn]orme integrative(?: per i giudizi (?:davanti|innanzi) alla Corte costituzionale)?|N\.O\.I\.F\.|disp\. (?:att|prel|trans)\.)(?!\w)'
+# "l'articolo 21 della Convenzione di Istanbul": not the European Convention
+foreign_law = '[Cc]onvenzion[ei] (?:(?:internazionale|quadro|ONU|europea) )?(?:di|del(?:la|l[\x27’])?|sul(?:la|lo|le|l[\x27’])?|sui|sugli|relativa|per|tra|fra|contro|unica|collettiva) ?\w{2,40}'
+
+[[provisions.unit]]
+name = "annex"
+words = ["allegat(o|i)", "All."]
+patterns = ['[IVXLCDM]{1,7}(?!\w)', '\d{1,3}(?!\w)', '[A-Z](?![\w\x27’])']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "article"
+words = ["articol(o|i)", "articoli da(|l|ll')", "art.", "artt.", "artt. da", "art", "artt"]
+plural = ["articoli", "articoli da(|l|ll')", "artt. da", "artt.", "artt"]
+patterns = ['\d{1,4}(?:[- ]?(?:quinquies|quaterdecies|quater|quinquiesdecies|sexies|septies|octies|novies|nonies|undecies|duodecies|terdecies|decies|vicies|bis|ter)(?:\.\d{1,2})?(?!\w))?(?:\.\d{1,2}(?![\d/]))?(?:[°º]|/[A-Z](?!\w))?', '[LRDA]\. ?\d{1,4}(?:-\d{1,3}){0,3}']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["considerand(o|i)", "considerand(o|i) da"]
+patterns = ['\(?\d{1,3}\)?(?!\w)']
+shapes = []
+opens = true
+
+# "articolo 7, paragrafo 2, terzo comma" in EU acts: the comma is then the subparagraph
+[[provisions.unit]]
+name = "paragraph"
+words = ["paragraf(o|i)", "paragrafi da(|l)", "par.", "parr.", "§", "§§"]
+plural = ["paragrafi", "paragrafi da(|l)", "parr.", "§§"]
+patterns = ['\d{1,4}(?:[- ]?(?:quinquies|quaterdecies|quater|quinquiesdecies|sexies|septies|octies|novies|nonies|undecies|duodecies|terdecies|decies|vicies|bis|ter)(?:\.\d{1,2})?(?!\w))?(?:\.\d{1,2}(?![\d/]))?[°º]?(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "paragraph"
+again = "subparagraph"
+words = ["comm(a|i)", "commi da(|l)", "co.", "cc.", "cpv."]
+plural = ["commi", "commi da(|l)"]
+patterns = ['\d{1,4}(?:[- ]?(?:quinquies|quaterdecies|quater|quinquiesdecies|sexies|septies|octies|novies|nonies|undecies|duodecies|terdecies|decies|vicies|bis|ter)(?:\.\d{1,2})?(?!\w))?(?:\.\d{1,2}(?![\d/]))?[°º]?(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["alinea", "capovers(o|i)"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "sentence"
+words = ["period(o|i)"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "letter"
+words = ["letter(a|e)", "lettere da(|lla)", "lett.", "lett", "lettt."]
+plural = ["lettere", "lettere da(|lla)"]
+patterns = ['\(?[a-z]{1,2}(?:[- ]?(?:bis|ter|quater|quinquies|sexies))?(?:\.\d{1,2})?\)', '[a-z](?![\w\x27’]|\.\w)', '[A-Z](?![\w\x27’])\)?', '«[a-z]»', '[a-z][-](?:bis|ter|quater|quinquies)(?!\w)']
+shapes = []
+
+[[provisions.unit]]
+name = "number"
+words = ["numer(o|i)", "n.", "nn.", "nr."]
+plural = ["numeri", "nn."]
+patterns = ['\d{1,3}(?:[- ]?(?:bis|ter|quater))?\)?(?![\w/]|[.,]\d| del )']
+shapes = []
+
+[[provisions.unit]]
+name = "point"
+words = ["punt(o|i)", "punti da(|l)"]
+plural = ["punti", "punti da(|l)"]
+patterns = ['\d{1,3}(?:\.\d{1,3}){0,3}\)?(?!\w)', '[ivx]{1,4}\)', '\(?[a-z]\)']
+shapes = []
+
+[[provisions.unit]]
+name = "indent"
+words = ["trattin(o|i)"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = ',?\s{0,2}(?:c|co|com)\.\s?(\d{1,3}(?:[- ]?(?:bis|ter|quater|quinquies))?)(?!\w)'
+
+[pointing]
+own = '(?:il |del |al |nel |la |della |alla |nella )?(?:present[ei]) (?:regolamento|direttiva|decisione|legge|decreto(?:[- ]legge| legislativo)?|codice|contratto|accordo|testo unico|statuto)(?!\w)'
+same = '(?:medesim[oa]|stess[oa]|citat[oa]|predett[oa]|suddett[oa]|richiamat[oa]|menzionat[oa]|suindicat[oa]|summenzionat[oa]|dett[oa]|tale) (?P<what>regolamento|direttiva|decisione(?: quadro)?|legge|decreto(?:[- ]legge| legislativo)?|codice)(?!\w)(?! (?:\d|n\.|del \d|\())'
+amending = '(?:modificat|sostituit|inserit|introdott|aggiunt|abrogat|novellat|integrat)[oaie],? (?:da ultimo )?dal(?:la|l[\x27’])?(?: art\. \d{1,3},)? ?'
+# Aliases of laws, not of funds and bodies: "(TUB)", "(CCII)"
+alias_form = '(?:TU|CC|CP|CA|CD|COD|GDPR|RGPD|DS|DM|DG|LF|L[A-Z]$|AI ?A).*'
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["UE", "CE", "CEE", "CECA", "Euratom", "CEEA", "GAI", "PESC"]
+number = '(?:nn?\.?|numeri|numero)'
+and = '(?:e|ed|o|nonch[eé])'
+bare = "RLD"
+issuer = '(?:del (?:Consiglio|Parlamento europeo e del Consiglio)|della Commissione|UE|CE|CEE)'
+
+[eu.words]
+R = ["regolament(o|i)(| di esecuzione| delegat(o|i))", "reg.", "Reg.to"]
+L = ["direttiv(a|e)(| di esecuzione| delegat(a|e)| quadro)", "dir."]
+D = ["decision(e|i)(| di esecuzione| delegata| quadro)", "dec."]
+E = ["azione comune", "posizione comune"]
+H = ["raccomandazion(e|i)"]
+
+[eu_cases]
+prefix = '(?:nelle |nella )?caus[ae](?: riunite)?(?: nn?\.)?'
+pinpoint = 'punt[oi]|par(?:\.|agraf[oi])|§§?'
+lead = '(?:sentenz[ae]|ordinanz[ae]|conclusioni|parere)(?: della (?:Corte|Corte di giustizia))?(?: del(?:l[\x27’])?)? ?<date>,?(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
+lead_next = '(?<=del\s)<date>,(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
+joined = 'riunite'
+range = 'a|da|[-–]'
+tail = '(?:,? ?\(?Racc\.? ?(?:\d{4},? )?(?:pagg?\. ?)?(?:I{1,2} ?[-–‑] ?)?\d{1,5}\)?)'
+
+# ---------------------------------------------------------------- courts
+
+[[court]]
+id = "cass-civ"
+name = "Corte di cassazione"
+abbr = ["Cass. civ.", "Cass. Civ."]
+
+[[court]]
+id = "cass-pen"
+name = "Corte di cassazione"
+abbr = ["Cass. pen.", "Cass. Pen."]
+
+[[court]]
+id = "cass"
+name = "Corte di cassazione"
+names = ["Corte di cassazione", "Corte suprema di cassazione", "Suprema Corte di cassazione", "Suprema Corte"]
+abbr = ["Cass.", "Cassazione", "Corte Cass."]
+
+[[court]]
+id = "corte-cost"
+name = "Corte costituzionale"
+names = ["Corte costituzionale", "C. costituzionale"]
+abbr = ["Corte cost.", "Corte Cost.", "C. cost.", "Consulta"]
+
+[[court]]
+id = "cds"
+name = "Consiglio di Stato"
+names = ["Consiglio di Stato", "Adunanza plenaria del Consiglio di Stato"]
+abbr = ["Cons. Stato", "Cons. St.", "Cons. di Stato", "Cons.Stato", "C.d.S.", "CdS", "C.d.s."]
+
+[[court]]
+id = "cga"
+name = "Consiglio di giustizia amministrativa per la Regione Siciliana"
+names = ["Consiglio di giustizia amministrativa per la Regione (S|s)iciliana", "Consiglio di giustizia amministrativa"]
+abbr = ["C.G.A.R.S.", "C.G.A.", "CGARS", "Cons. giust. amm. Sicilia"]
+
+[[court]]
+id = "tar"
+name = "Tribunale amministrativo regionale"
+names = ["Tribunale amministrativo regionale", "Tribunale regionale di giustizia amministrativa", "Tribunale Amm.vo Regionale"]
+abbr = ["TAR", "T.A.R.", "Tar", "T.a.r.", "TRGA", "T.R.G.A."]
+place = true
+link = 'per (?:il|la|le|l[\x27’]|gli)|del(?:la|le|l[\x27’]|l[\x27’])?|di'
+places = '<region>(?:(?:,? ?[-–] ?|, | \(|, sede di |, sezione staccata di |, sezione di )(?:L[\x27’]Aquila|Pescara|Potenza|Catanzaro|Reggio Calabria|Napoli|Salerno|Bologna|Parma|Trieste|Roma|Latina|Genova|Milano|Brescia|Ancona|Campobasso|Torino|Bari|Lecce|Cagliari|Palermo|Catania|Firenze|Trento|Bolzano|Perugia|Aosta|Venezia)\)?)?'
+
+[[court]]
+id = "corte-conti"
+name = "Corte dei conti"
+names = ["Corte dei conti"]
+
+[[court]]
+id = "eca"
+name = "Corte dei conti europea"
+names = ["Corte dei conti (e|E)uropea", "Corte dei conti dell'Unione europea"]
+
+[[court]]
+id = "corte-appello"
+name = "Corte d'appello di"
+names = ["Corte (d'|di )appello"]
+abbr = ["C. App.", "App.", "C.d.A.", "Corte App."]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "corte-assise-appello"
+name = "Corte di assise di appello di"
+names = ["Corte (di |d')assise (di |d')appello"]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "corte-assise"
+name = "Corte di assise di"
+names = ["Corte (di |d')assise"]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "trib-minorenni"
+name = "Tribunale per i minorenni di"
+names = ["Tribunale per i minorenni"]
+place = true
+link = 'di|dell[\x27’]|del'
+
+[[court]]
+id = "trib-sorveglianza"
+name = "Tribunale di sorveglianza di"
+names = ["Tribunale di sorveglianza"]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "trib-imprese"
+name = "Tribunale delle imprese di"
+names = ["Tribunale delle imprese"]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "trib"
+name = "Tribunale di"
+names = ["Tribunale(| civile| penale)(| ordinario)"]
+abbr = ["Trib."]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "gdp"
+name = "Giudice di pace di"
+names = ["Giudice di pace"]
+abbr = ["GdP", "G.d.P."]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "ctr"
+name = "Commissione tributaria regionale"
+names = ["Commissione tributaria regionale", "Corte di giustizia tributaria di secondo grado"]
+abbr = ["CTR", "C.T.R.", "Comm. trib. reg."]
+place = true
+link = 'per (?:il|la|le|l[\x27’])|del(?:la|le|l[\x27’])?|di'
+
+[[court]]
+id = "ctp"
+name = "Commissione tributaria provinciale di"
+names = ["Commissione tributaria provinciale", "Corte di giustizia tributaria di primo grado"]
+abbr = ["CTP", "C.T.P.", "Comm. trib. prov."]
+place = true
+link = 'di|dell[\x27’]'
+
+[[court]]
+id = "tsap"
+name = "Tribunale superiore delle acque pubbliche"
+names = ["Tribunale superiore delle acque pubbliche"]
+abbr = ["TSAP", "T.S.A.P."]
+
+[[court]]
+id = "cjeu"
+name = "Corte di giustizia dell'Unione europea"
+names = ["Corte di giustizia dell'Unione europea", "Corte di giustizia delle Comunità europee", "Corte di giustizia UE", "Corte di giustizia dell'UE", "Corte di giustizia europea"]
+abbr = ["CGUE", "CGCE", "C.G.U.E.", "Corte giust. UE"]
+
+[[court]]
+id = "eugc"
+name = "Tribunale dell'Unione europea"
+names = ["Tribunale dell'Unione europea", "Tribunale di primo grado delle Comunità europee"]
+
+[[court]]
+id = "ecthr"
+name = "Corte europea dei diritti dell'uomo"
+names = ["Corte europea dei diritti (dell'uomo|umani)"]
+abbr = ["Corte EDU", "Corte E.D.U.", "Corte Edu", "C.EDU"]
+
+# ---------------------------------------------------------------- cases
+
+# The civil and the criminal registers of the Court of Cassation number their rulings apart.
+[[case]]
+name = "it.cass.civ"
+ignore_case = false
+court = "cass"
+id = "itcase:cass-civ/{number}/{year}"
+pattern = '''(?<!\w)(?P<court><cass>)(?=[^;()\n]{0,45}\n?[^;()\n]{0,30}(?i:civ|lav|trib)(?i:\.|il|oro|utar))(?:,? ?\(?(?i:civ(?:ile|\.)|<part>|(?:sezione |sez\. ?)?(?:lav(?:oro|\.)|trib(?:utaria|\.))|civili|<ruling>|in data|del)){1,6},? ?(?:(?P<date><day>),? ?(?:\([^()\n]{1,30}\),? ?)?)?(?:(?i:<ruling>),? )?nn?\.? ?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d))?'''
+more = '''(?:,|;|,? e)(?: nonch[eé]| anche)? ?(?P<item>(?:(?P<date><day>),? ?)?(?:nn?\.? ?)?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?P<year>\d{4}|\d{2})(?!\d))?)(?!\d|\.\d|° )(?=[,;.)]| e )'''
+
+[[case]]
+name = "it.cass.pen"
+ignore_case = false
+court = "cass"
+id = "itcase:cass-pen/{number}/{year}"
+pattern = '''(?<!\w)(?P<court><cass>)(?=[^;()\n]{0,45}\n?[^;()\n]{0,30}(?i:pen)(?:\.|al))(?:,? ?\(?(?i:pen(?:ale|\.)|<part>|penali|<ruling>|in data|del)){1,6},? ?(?:(?P<date><day>),? ?(?:\([^()\n]{1,30}\),? ?)?)?(?:(?i:<ruling>),? )?nn?\.? ?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d))?'''
+more = '''(?:,|;|,? e)(?: nonch[eé]| anche)? ?(?P<item>(?:(?P<date><day>),? ?)?(?:nn?\.? ?)?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?P<year>\d{4}|\d{2})(?!\d))?)(?!\d|\.\d|° )(?=[,;.)]| e )'''
+
+[[case]]
+name = "it.cass"
+ignore_case = false
+court = "cass"
+id = "itcase:cass/{number}/{year}"
+pattern = '''(?<!\w)(?P<court><cass>)(?:,? ?\(?(?i:<part>|<ruling>|in data|del)){0,5},? ?(?:(?P<date><day>),? ?(?:\([^()\n]{1,30}\),? ?)?)?(?:(?i:<ruling>),? )?nn?\.? ?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d))?'''
+more = '''(?:,|;|,? e)(?: nonch[eé]| anche)? ?(?P<item>(?:(?P<date><day>),? ?)?(?:nn?\.? ?)?(?P<number>\d{1,6})(?:(?: ?/ ?| del )(?P<year>\d{4}|\d{2})(?!\d))?)(?!\d|\.\d|° )(?=[,;.)]| e )'''
+
+# "sentenza n. 26972 del 2008 delle Sezioni Unite", "Cass. 11 novembre 2008, n. 26972" without "n." before years
+[[case]]
+name = "it.court"
+ignore_case = false
+id = "itcase:{court}/{number}/{year}"
+pattern = '''(?<![\w.])(?P<court><court>)(?:,? ?\(?(?i:nella|con(?: la| l[\x27’])?|<part>(?:[- ](?:bis|ter|quater))?|ad(?:unanza|\.) plen(?:aria|\.)|sez(?:ione|\.)? ?[IVX]{1,5}(?:[- ](?:bis|ter|quater))?|<ruling>|in data|depositata il|del)){0,6},? ?(?:(?P<date><day>),? ?)?(?:(?i:<ruling>),? )?nn?\.? ?(?P<number>\d{1,6})(?:(?=(?:(?:,|;|,? e|,? nonch[eé])? ?(?:nn?\. ?)?\d{1,6}){0,12}(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d))(?:(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?\d{2,4}(?![\d/]))?)?'''
+more = '''(?:,|;|,? e)(?: nonch[eé]| anche)? ?(?P<item>(?:(?P<date><day>),? ?)?nn?\.? ?(?P<number>\d{1,6})(?:(?=(?:(?:,|;|,? e|,? nonch[eé])? ?(?:nn?\. ?)?\d{1,6}){0,12}(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d))(?:(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?\d{2,4}(?![\d/]))?)?)(?!\d|\.\d|° )(?=[,;.)]| e )'''
+
+# "sentenza n. 3273 del 2022 del Consiglio di Stato"
+[[case]]
+name = "it.court.after"
+ignore_case = false
+id = "itcase:{court}/{number}/{year}"
+pattern = '''(?<!\w)(?i:<ruling>) (?:(?P<date><day>),? )?nn?\. ?(?P<number>\d{1,6})(?: ?/ ?| del )(?:\d{1,2}[°º]? (?i:<month>) )?(?P<year>\d{4}|\d{2})(?!\d),? (?:del(?:la|l[\x27’])?|di) ?(?P<court><court>)'''
+
+# "sentenze n. 182 del 2014 e n. 119 del 2013": the court is that of the text or named elsewhere, so there is no id
+[[case]]
+name = "it.bare"
+score = 0.5
+pattern = '''(?<!\w)(?:sentenz[ae]|ordinanz[ae]|sentt?\.|ordd?\.) (?:di questa Corte )?(?:nn?\.|numer[oi]) ?(?P<docket>\d{1,5})(?=(?:,? (?:e|en\.)? ?(?:nn?\. ?)?\d{1,5}){0,12} ?(?:/|del (?:\d{1,2}[°º]? <month> )?)(?P<year>(?:19|20)\d\d))(?: ?/ ?\d{4}| del (?:\d{1,2}[°º]? <month> )?\d{4})?(?! reg)'''
+more = '''(?:[,;]|[,;]? e|[,;]? nonch[eé])(?: anche)?(?: (?:sentenz[ae]|ordinanz[ae]))? ?(?P<item>(?:nn?\. ?)?(?P<docket>\d{1,5})(?=(?:,? (?:e|en\.)? ?(?:nn?\. ?)?\d{1,5}){0,12} ?(?:/|del )(?P<year>(?:19|20)\d\d))(?: ?/ ?\d{4}| del \d{4})?)'''
+
+[[case]]
+name = "echr.case"
+jurisdiction = "int"
+court = "ecthr"
+pattern = '''(?<!\w)ricors[oi](?: riuniti)? nn?\.? ?(?P<docket>\d{1,5}/(?:[5-9]\d|[0-4]\d))(?![\d/])(?P<point_part>,? ?(?:§§?|par\.|paragraf[oi]) ?(?P<point>\d{1,4}))?'''
+more = '''(?:,|;|,? e) ?(?:n\.? ?)?(?P<docket>\d{1,5}/\d\d)(?![\d/])(?P<point_part>,? ?(?:§§?|par\.|paragraf[oi]) ?(?P<point>\d{1,4}))?'''
+id = "echr:{docket}"
+
+# "sentenza 29 aprile 2002, Pretty contro Regno Unito": the number is missing
+[[case]]
+name = "echr.party"
+jurisdiction = "int"
+court = "ecthr"
+ignore_case = false
+score = 0.6
+pattern = '''(?<!\w)(?:[Ss]entenz[ae]|[Dd]ecision[ei])(?: del(?:l[\x27’])?)? ?(?P<date><date>),? (?P<name><capital>[^;()\n]{1,60}(?:\n[^;()\n]{1,40})? (?:contro|c\.|v\.) (?:il |la |l[\x27’])?(?:Regno Unito|San Marino|Paesi Bassi|Repubblica ceca|<capital>[\w-]{2,20}))'''
+
+# ---------------------------------------------------------------- laws by number
+
+[[act]]
+name = "it.legge"
+pattern = '''(?<![\w.])(?:legge(?: delega| quadro| ordinaria)?|l\.|L\.) <cited>'''
+more = '''(?:,|,? e) n\. ?(?P<number>\d{1,4})(?: del |/)(?P<year>\d{4}|\d{2}(?!\d))'''
+id = "itleg:legge/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.dlgs"
+pattern = '''(?<![\w.])(?:decret[oi] legislativ[oi]|d\.? ?lgs\.?(?: ?vo)?|d\.? ?l\.? ?(?:gs\.?|vo\.?)|d\.? ?leg\.?(?:vo)?) ?<cited>'''
+id = "itleg:dlgs/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.dl"
+pattern = '''(?<![\w.])(?:decret[oi][- ]legge|d\. ?l\.|dl(?= n))(?! ?gs) ?<cited>'''
+id = "itleg:dl/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.dpr"
+pattern = '''(?<![\w.])(?:decreto del Presidente della Repubblica|d\. ?p\. ?r\.|dpr) ?<cited>'''
+id = "itleg:dpr/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.rd"
+pattern = '''(?<![\w.])(?:regio decreto|r\. ?d\.|rd(?= n)) ?<cited>'''
+id = "itleg:rd/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.rdl"
+pattern = '''(?<![\w.])(?:regio decreto[- ]legge|r\. ?d\. ?l\.) ?<cited>'''
+id = "itleg:rdl/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto.legge:{year};{number}[~art{article}]"
+
+[[act]]
+name = "it.lcost"
+pattern = '''(?<![\w.])(?:legg[ei] costituzional[ei]|l\. ?cost\.) ?<cited>'''
+id = "itleg:lcost/{number}/{year}"
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge.costituzionale:{year};{number}[~art{article}]"
+
+# Ministries number their decrees apart, so the number alone may stand for more than one.
+[[act]]
+name = "it.dm"
+pattern = '''(?<![\w.])(?:decret[oi] (?:ministeriale|interministeriale)|decreto del Ministr[oi] [^\d;()]{3,120}?|d\. ?m\.|dm(?= n)) ?<cited>'''
+id = "itleg:dm/{number}/{year}"
+
+[[act]]
+name = "it.dm.date"
+pattern = '''(?<![\w.])(?:decreto (?:ministeriale|interministeriale)|d\. ?m\.) (?:del(?:l[\x27’])? ?)?(?P<date><date>)(?!,? ?n)'''
+id = "itleg:dm/{date}"
+
+[[act]]
+name = "it.dpcm"
+pattern = '''(?<![\w.])(?:decreto del Presidente del Consiglio dei ministri|d\. ?p\. ?c\. ?m\.|dpcm) ?(?:del(?:l[\x27’])? ?)?(?P<date><date>)(?:, n\. ?(?P<number>\d{1,4})(?!\d))?'''
+id = "itleg:dpcm/{date}"
+
+# "legge regionale Toscana 10 novembre 2014, n. 65". Without the region it has no id.
+[[act]]
+name = "it.regional"
+pattern = '''(?<![\w.])(?P<rank>(?:legge regionale|l\. ?r\.|legge reg\.|legge regione)(?: (?:della )?(?:Regione )?|(?= n))(?:<region>)|legge della Regione(?: autonoma)? (?:<region>)|legge della Provincia autonoma di (?:Trento|Bolzano)) ?<cited>'''
+id = "itleg:{rank}/{number}/{year}"
+
+[[act]]
+name = "it.regional.unknown"
+pattern = '''(?<![\w.])(?:legge (?:regionale|reg\.|provinciale|prov\.)|l\. ?[rp]\.) ?<cited>'''
+
+[ranks]
+lr-abruzzo = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Abruzzo", "legge della Regione Abruzzo"]
+lr-basilicata = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Basilicata", "legge della Regione Basilicata"]
+lr-calabria = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Calabria", "legge della Regione Calabria"]
+lr-campania = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Campania", "legge della Regione Campania"]
+lr-emilia-romagna = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Emilia(-| )Romagna", "legge della Regione Emilia(-| )Romagna"]
+lr-friuli-venezia-giulia = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Friuli(-| |)Venezia Giulia", "legge della Regione (|autonoma )Friuli(-| |)Venezia Giulia"]
+lr-lazio = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Lazio", "legge della Regione Lazio"]
+lr-liguria = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Liguria", "legge della Regione Liguria"]
+lr-lombardia = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Lombardia", "legge della Regione Lombardia"]
+lr-marche = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Marche", "legge della Regione Marche"]
+lr-molise = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Molise", "legge della Regione Molise"]
+lr-piemonte = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Piemonte", "legge della Regione Piemonte"]
+lr-puglia = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Puglia", "legge della Regione Puglia"]
+lr-sardegna = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Sardegna", "legge della Regione (|autonoma )Sardegna"]
+lr-sicilia = ["(legge regionale|legge reg.|legge|l.r.|l. r.) (|della )(|Regione )siciliana", "legge della Regione siciliana", "(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Sicilia", "legge della Regione Sicilia"]
+lr-toscana = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Toscana", "legge della Regione Toscana"]
+lr-trentino-alto-adige = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Trentino-Alto Adige", "legge della Regione (|autonoma )Trentino-Alto Adige"]
+lr-umbria = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Umbria", "legge della Regione Umbria"]
+lr-valle-aosta = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Valle d'Aosta", "legge della Regione (|autonoma )Valle d'Aosta"]
+lr-veneto = ["(legge regionale|legge reg.|l.r.|l. r.) (|della )(|Regione )Veneto", "legge della Regione Veneto"]
+lp-trento = ["legge della Provincia autonoma di Trento"]
+lp-bolzano = ["legge della Provincia autonoma di Bolzano"]
+
+# ---------------------------------------------------------------- laws by name (numbers checked in Normattiva)
+[[law]]
+id = "itleg:cost"
+title = "Costituzione della Repubblica italiana"
+names = ["Costituzione(| italiana)", "Costituzione della Repubblica(| italiana)", "Carta costituzionale"]
+ambiguous = ["Cost.", "Cost"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:costituzione[~art{article}]"
+
+[[law]]
+id = "itleg:cc"
+title = "Codice civile"
+names = ["codice civile", "cod. civ.", "cod. civile"]
+ambiguous = ["c.c.", "cc", "c. civ.", "CC"]
+same_as = ["itleg:rd/262/1942"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262[~art{article}]"
+
+[[law]]
+id = "itleg:disp-att-cc"
+title = "Disposizioni per l'attuazione del Codice civile e disposizioni transitorie"
+names = ["disposizioni (di|per l') attuazione del codice civile", "disposizioni di attuazione al codice civile", "disp. att. c.c.", "disp. att. cod. civ."]
+same_as = ["itleg:rd/318/1942"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-30;318[~art{article}]"
+
+[[law]]
+id = "itleg:cp"
+title = "Codice penale"
+names = ["codice penale", "cod. pen."]
+ambiguous = ["c.p.", "cp", "c. pen.", "CP"]
+same_as = ["itleg:rd/1398/1930"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398[~art{article}]"
+
+[[law]]
+id = "itleg:cpc"
+title = "Codice di procedura civile"
+names = ["codice di procedura civile", "cod. proc. civ.", "codice di rito civile"]
+ambiguous = ["c.p.c.", "cpc", "CPC"]
+same_as = ["itleg:rd/1443/1940"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443[~art{article}]"
+
+[[law]]
+id = "itleg:disp-att-cpc"
+title = "Disposizioni per l'attuazione del Codice di procedura civile e disposizioni transitorie"
+names = ["disposizioni di attuazione del codice di procedura civile", "disp. att. c.p.c.", "disp. att. cod. proc. civ."]
+same_as = ["itleg:rd/1368/1941"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1941-08-25;1368[~art{article}]"
+
+[[law]]
+id = "itleg:cpp"
+title = "Codice di procedura penale"
+names = ["codice di procedura penale", "cod. proc. pen."]
+ambiguous = ["c.p.p.", "cpp", "CPP"]
+same_as = ["itleg:dpr/447/1988"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1988-09-22;447[~art{article}]"
+
+[[law]]
+id = "itleg:disp-att-cpp"
+title = "Norme di attuazione, di coordinamento e transitorie del codice di procedura penale"
+names = ["disposizioni di attuazione del codice di procedura penale", "disp. att. c.p.p.", "disp. att. cod. proc. pen."]
+same_as = ["itleg:dlgs/271/1989"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1989-07-28;271[~art{article}]"
+
+[[law]]
+id = "itleg:cod-nav"
+title = "Codice della navigazione"
+names = ["codice della navigazione", "cod. nav."]
+same_as = ["itleg:rd/327/1942"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-30;327[~art{article}]"
+
+[[law]]
+id = "itleg:cpmp"
+title = "Codice penale militare di pace"
+names = ["codice penale militare di pace", "cod. pen. mil. pace"]
+ambiguous = ["c.p.m.p."]
+
+[[law]]
+id = "itleg:cpmg"
+title = "Codice penale militare di guerra"
+names = ["codice penale militare di guerra"]
+ambiguous = ["c.p.m.g."]
+
+[[law]]
+id = "itleg:dlgs/285/1992"
+title = "Codice della strada"
+names = ["codice della strada", "cod. strada"]
+ambiguous = ["c.d.s.", "C.d.S."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/495/1992"
+title = "Regolamento di esecuzione e di attuazione del nuovo codice della strada"
+names = []
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/546/1992"
+title = "Codice del processo tributario"
+names = ["codice del processo tributario"]
+ambiguous = ["c.p.t."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/196/2003"
+title = "Codice in materia di protezione dei dati personali"
+names = ["codice in materia di protezione dei dati personali", "codice (della |)privacy"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/259/2003"
+title = "Codice delle comunicazioni elettroniche"
+names = ["codice delle comunicazioni elettroniche"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-08-01;259[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/42/2004"
+title = "Codice dei beni culturali e del paesaggio"
+names = ["codice dei beni culturali(| e del paesaggio)"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/30/2005"
+title = "Codice della proprietà industriale"
+names = ["codice della proprietà industriale"]
+ambiguous = ["c.p.i."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-10;30[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/82/2005"
+title = "Codice dell'amministrazione digitale"
+names = ["codice dell'amministrazione digitale"]
+ambiguous = ["CAD", "C.A.D."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/171/2005"
+title = "Codice della nautica da diporto"
+names = ["codice della nautica da diporto"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-07-18;171[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/206/2005"
+title = "Codice del consumo"
+names = ["codice del consumo", "cod. cons.", "cod. consumo"]
+ambiguous = ["c. cons."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/209/2005"
+title = "Codice delle assicurazioni private"
+names = ["codice delle assicurazioni(| private)", "cod. ass."]
+ambiguous = ["c.a.p."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/152/2006"
+title = "Norme in materia ambientale"
+names = ["codice dell'ambiente", "codice ambientale", "testo unico (dell'ambiente|ambientale)"]
+ambiguous = ["T.U.A."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/36/2023"
+title = "Codice dei contratti pubblici"
+names = ["nuovo codice dei contratti pubblici", "codice dei contratti pubblici", "codice (dei contratti|degli appalti)"]
+ambiguous = ["c.c.p."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36[~art{article}]"
+older = ["itleg:dlgs/50/2016", "itleg:dlgs/163/2006"]
+
+[[law]]
+id = "itleg:dlgs/50/2016"
+title = "Codice dei contratti pubblici (2016)"
+names = []
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-04-18;50[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/163/2006"
+title = "Codice dei contratti pubblici (2006)"
+names = []
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-12;163[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/198/2006"
+title = "Codice delle pari opportunità tra uomo e donna"
+names = ["codice delle pari opportunità"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-11;198[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/66/2010"
+title = "Codice dell'ordinamento militare"
+names = ["codice dell'ordinamento militare"]
+ambiguous = ["c.o.m.", "COM"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-03-15;66[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/104/2010"
+title = "Codice del processo amministrativo"
+names = ["codice del processo amministrativo", "cod. proc. amm."]
+ambiguous = ["c.p.a.", "cpa", "CPA"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-07-02;104[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/79/2011"
+title = "Codice del turismo"
+names = ["codice del turismo"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-05-23;79[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/159/2011"
+title = "Codice antimafia"
+names = ["codice antimafia", "codice delle leggi antimafia"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-09-06;159[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/174/2016"
+title = "Codice di giustizia contabile"
+names = ["codice di giustizia contabile"]
+ambiguous = ["c.g.c."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-26;174[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/117/2017"
+title = "Codice del Terzo settore"
+names = ["codice del (T|t)erzo settore"]
+ambiguous = ["CTS", "C.T.S."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-07-03;117[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/1/2018"
+title = "Codice della protezione civile"
+names = ["codice della protezione civile"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2018-01-02;1[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/14/2019"
+title = "Codice della crisi d'impresa e dell'insolvenza"
+names = ["codice della crisi(| d'impresa)(| e dell'insolvenza)"]
+ambiguous = ["CCII", "CCI", "C.C.I.I.", "c.c.i.i."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/184/2025"
+title = "Codice degli incentivi"
+names = ["codice degli incentivi"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-11-27;184[~art{article}]"
+
+[[law]]
+id = "itleg:legge/300/1970"
+title = "Statuto dei lavoratori"
+names = ["(S|s)tatuto dei lavoratori", "St. lav.", "Stat. lav."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300[~art{article}]"
+
+[[law]]
+id = "itleg:rd/267/1942"
+title = "Legge fallimentare"
+names = ["legge fallimentare", "l. fall.", "L. Fall.", "l.fall."]
+ambiguous = ["LF", "l.f."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;267[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/385/1993"
+title = "Testo unico delle leggi in materia bancaria e creditizia"
+names = ["(T|t)esto (U|u)nico (B|b)ancario"]
+ambiguous = ["TUB", "T.U.B.", "t.u.b."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/58/1998"
+title = "Testo unico delle disposizioni in materia di intermediazione finanziaria"
+names = ["(T|t)esto (U|u)nico della (F|f)inanza"]
+ambiguous = ["TUF", "T.U.F.", "t.u.f."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-02-24;58[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/917/1986"
+title = "Testo unico delle imposte sui redditi"
+names = ["testo unico delle imposte sui redditi"]
+ambiguous = ["TUIR", "T.U.I.R.", "t.u.i.r."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/267/2000"
+title = "Testo unico delle leggi sull'ordinamento degli enti locali"
+names = ["testo unico delle leggi sull'ordinamento degli enti locali", "testo unico (degli |)enti locali"]
+ambiguous = ["TUEL", "T.U.E.L.", "t.u.e.l."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/165/2001"
+title = "Testo unico sul pubblico impiego"
+names = ["testo unico (sul|del) pubblico impiego"]
+ambiguous = ["TUPI", "T.U.P.I."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-30;165[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/380/2001"
+title = "Testo unico delle disposizioni in materia edilizia"
+names = ["testo unico (dell'edilizia|edilizia|in materia edilizia)"]
+ambiguous = ["T.U. edilizia", "TUE"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-06-06;380[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/286/1998"
+title = "Testo unico sull'immigrazione"
+names = ["testo unico (sull'|dell'|in materia di )immigrazione"]
+ambiguous = ["TUI", "T.U.I.", "T.U. imm.", "t.u. imm.", "t.u.i."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/115/2002"
+title = "Testo unico in materia di spese di giustizia"
+names = ["testo unico (in materia di |sulle |delle )spese di giustizia"]
+ambiguous = ["TUSG", "T.U.S.G."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2002-05-30;115[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/445/2000"
+title = "Testo unico in materia di documentazione amministrativa"
+names = ["testo unico (sulla|in materia di) documentazione amministrativa"]
+ambiguous = ["TUDA"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2000-12-28;445[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/309/1990"
+title = "Testo unico delle leggi in materia di stupefacenti"
+names = ["testo unico (sugli |in materia di |delle leggi in materia di )stupefacenti"]
+ambiguous = ["T.U. stup.", "t.u. stup."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1990-10-09;309[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/131/1986"
+title = "Testo unico dell'imposta di registro"
+names = ["testo unico (dell'|sull')imposta di registro"]
+ambiguous = ["TUR", "T.U.R."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-04-26;131[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/327/2001"
+title = "Testo unico in materia di espropriazione per pubblica utilità"
+names = ["testo unico (sugli |degli |in materia di )espropr(i|iazione|iazioni)"]
+ambiguous = ["T.U. espr.", "TUEs"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-06-08;327[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/81/2008"
+title = "Testo unico sulla salute e sicurezza sul lavoro"
+names = ["testo unico (sulla |in materia di )(|salute e )sicurezza(| sul lavoro)"]
+ambiguous = ["TUSL", "T.U.S.L."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/175/2016"
+title = "Testo unico in materia di società a partecipazione pubblica"
+names = ["testo unico (in materia di |sulle )società (a partecipazione pubblica|partecipate)"]
+ambiguous = ["TUSP", "T.U.S.P."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175[~art{article}]"
+
+[[law]]
+id = "itleg:rd/773/1931"
+title = "Testo unico delle leggi di pubblica sicurezza"
+names = ["testo unico delle leggi di pubblica sicurezza"]
+ambiguous = ["TULPS", "T.U.L.P.S.", "t.u.l.p.s."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1931-06-18;773[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/346/1990"
+title = "Testo unico dell'imposta sulle successioni e donazioni"
+names = ["testo unico (delle|dell'imposta sulle) successioni(| e donazioni)"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;346[~art{article}]"
+
+[[law]]
+id = "itleg:rd/12/1941"
+title = "Ordinamento giudiziario"
+names = []
+ambiguous = ["ord. giud."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1941-01-30;12[~art{article}]"
+
+[[law]]
+id = "itleg:legge/354/1975"
+title = "Ordinamento penitenziario"
+names = []
+ambiguous = ["ord. pen.", "ordinamento penitenziario", "o.p."]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-07-26;354[~art{article}]"
+
+[[law]]
+id = "itleg:legge/212/2000"
+title = "Statuto dei diritti del contribuente"
+names = ["(S|s)tatuto (dei diritti |)del contribuente"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212[~art{article}]"
+
+[[law]]
+id = "itleg:legge/633/1941"
+title = "Protezione del diritto d'autore"
+names = ["legge sul diritto d'autore", "legge (sulla protezione |)del diritto d'autore"]
+ambiguous = ["l.d.a.", "l. aut.", "LDA"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1941-04-22;633[~art{article}]"
+
+[[law]]
+id = "itleg:legge/241/1990"
+title = "Nuove norme sul procedimento amministrativo"
+names = ["legge sul procedimento amministrativo"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241[~art{article}]"
+
+[[law]]
+id = "itleg:legge/287/1990"
+title = "Norme per la tutela della concorrenza e del mercato"
+names = ["legge antitrust"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-10-10;287[~art{article}]"
+
+[[law]]
+id = "itleg:legge/247/2012"
+title = "Nuova disciplina dell'ordinamento della professione forense"
+names = ["legge professionale forense", "nuova legge forense"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2012-12-31;247[~art{article}]"
+
+[[law]]
+id = "itleg:legge/104/1992"
+title = "Legge-quadro per l'assistenza, l'integrazione sociale e i diritti delle persone handicappate"
+names = ["legge 104"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104[~art{article}]"
+
+[[law]]
+id = "itleg:legge/24/2017"
+title = "Sicurezza delle cure e responsabilità professionale sanitaria"
+names = ["legge Gelli(|-Bianco)"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2017-03-08;24[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/276/2003"
+title = "Attuazione delle deleghe in materia di occupazione e mercato del lavoro"
+names = []
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-09-10;276[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/231/2001"
+title = "Responsabilità amministrativa delle persone giuridiche"
+names = ["decreto 231"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-06-08;231[~art{article}]"
+
+[[law]]
+id = "itleg:dlgs/33/2013"
+title = "Accesso civico, pubblicità e trasparenza"
+names = ["decreto trasparenza"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33[~art{article}]"
+
+[[law]]
+id = "itleg:dpr/633/1972"
+title = "Istituzione e disciplina dell'imposta sul valore aggiunto"
+names = ["decreto IVA"]
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633[~art{article}]"
+
+[[law]]
+id = "itleg:legge/87/1953"
+title = "Norme sulla costituzione e sul funzionamento della Corte costituzionale"
+names = []
+url = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1953-03-11;87[~art{article}]"
+
+# EU acts. The CELEX numbers were compared with the Italian titles in Cellar. Title, ELI and address are found by the number.
+
+[[law]]
+id = "celex:12016M/TXT"
+names = ["trattato sull'Unione europea", "trattato UE"]
+ambiguous = ["TUE"]
+
+[[law]]
+id = "celex:12016E/TXT"
+names = ["TFUE", "trattato FUE", "trattato sul funzionamento dell'Unione europea"]
+
+[[law]]
+id = "celex:12016P/TXT"
+names = ["Carta dei diritti fondamentali(| dell'Unione europea| dell'UE)", "Carta di Nizza", "CDFUE"]
+ambiguous = ["Carta"]
+
+[[law]]
+id = "celex:12002E/TXT"
+names = ["trattato che istituisce la Comunità europea", "trattato CE"]
+ambiguous = ["TCE"]
+
+[[law]]
+id = "celex:32016R0679"
+names = ["GDPR", "RGPD", "regolamento generale sulla protezione dei dati"]
+
+[[law]]
+id = "celex:32002L0058"
+names = ["direttiva e-?privacy", "direttiva ePrivacy", "direttiva relativa alla vita privata e alle comunicazioni elettroniche"]
+
+[[law]]
+id = "celex:32016L0680"
+names = ["direttiva sulla protezione dei dati nelle attività di polizia e giudiziarie"]
+ambiguous = ["LED"]
+
+[[law]]
+id = "celex:32022R2065"
+names = ["regolamento sui servizi digitali", "Digital Services Act"]
+ambiguous = ["DSA"]
+
+[[law]]
+id = "celex:32022R1925"
+names = ["regolamento sui mercati digitali", "Digital Markets Act"]
+ambiguous = ["DMA"]
+
+[[law]]
+id = "celex:32024R1689"
+names = ["regolamento sull'intelligenza artificiale", "AI Act", "legge sull'intelligenza artificiale"]
+
+[[law]]
+id = "celex:32023R2854"
+names = ["regolamento sui dati", "Data Act"]
+
+[[law]]
+id = "celex:32022R0868"
+names = ["regolamento sulla governance dei dati", "Data Governance Act"]
+ambiguous = ["DGA"]
+
+[[law]]
+id = "celex:32022R2554"
+names = ["regolamento DORA"]
+ambiguous = ["DORA"]
+
+[[law]]
+id = "celex:32022L2555"
+names = ["direttiva NIS( |)2", "NIS2"]
+ambiguous = ["NIS 2"]
+
+[[law]]
+id = "celex:32014R0910"
+names = ["regolamento eIDAS", "eIDAS"]
+
+[[law]]
+id = "celex:32011L0083"
+names = ["direttiva sui diritti dei consumatori"]
+
+[[law]]
+id = "celex:31993L0013"
+names = ["direttiva sulle clausole abusive"]
+
+[[law]]
+id = "celex:32005L0029"
+names = ["direttiva sulle pratiche commerciali sleali"]
+
+[[law]]
+id = "celex:32000L0031"
+names = ["direttiva sul commercio elettronico", "direttiva e-commerce"]
+
+[[law]]
+id = "celex:32019L0790"
+names = ["direttiva (copyright|sul diritto d'autore nel mercato unico digitale)"]
+
+[[law]]
+id = "celex:32012R1215"
+names = ["regolamento Bruxelles I bis", "Bruxelles I bis"]
+
+[[law]]
+id = "celex:32001R0044"
+names = ["regolamento Bruxelles I", "Bruxelles I"]
+
+[[law]]
+id = "celex:32008R0593"
+names = ["regolamento Roma I", "Roma I"]
+
+[[law]]
+id = "celex:32007R0864"
+names = ["regolamento Roma II", "Roma II"]
+
+[[law]]
+id = "celex:32019R1111"
+names = ["regolamento Bruxelles II ter", "Bruxelles II ter"]
+
+[[law]]
+id = "celex:32003R2201"
+names = ["regolamento Bruxelles II bis", "Bruxelles II bis"]
+
+[[law]]
+id = "celex:32015R0848"
+names = ["regolamento sull'insolvenza", "regolamento sulle procedure di insolvenza"]
+
+[[law]]
+id = "celex:32014R0596"
+names = ["regolamento sugli abusi di mercato"]
+ambiguous = ["MAR"]
+
+[[law]]
+id = "celex:32014L0065"
+names = ["MiFID II", "direttiva MiFID II"]
+
+[[law]]
+id = "celex:32014R0600"
+names = ["MiFIR", "regolamento MiFIR"]
+
+[[law]]
+id = "celex:32012R0648"
+names = ["EMIR", "regolamento EMIR"]
+
+[[law]]
+id = "celex:32013R0575"
+names = ["regolamento sui requisiti patrimoniali"]
+ambiguous = ["CRR"]
+
+[[law]]
+id = "celex:32014L0059"
+names = ["BRRD", "direttiva BRRD"]
+
+[[law]]
+id = "celex:32015L2366"
+names = ["PSD( |)2", "direttiva PSD( |)2"]
+
+[[law]]
+id = "celex:32017R1129"
+names = ["regolamento prospetto", "regolamento sul prospetto"]
+
+[[law]]
+id = "celex:32023R1114"
+names = ["MiCAR", "regolamento MiCA"]
+ambiguous = ["MiCA"]
+
+[[law]]
+id = "celex:32004R0139"
+names = ["regolamento (comunitario |)sulle concentrazioni"]
+
+[[law]]
+id = "celex:32014L0024"
+names = ["direttiva appalti", "direttiva sugli appalti pubblici"]
+
+[[law]]
+id = "celex:32006L0123"
+names = ["direttiva servizi", "direttiva Bolkestein", "direttiva Servizi"]
+
+[[law]]
+id = "celex:32006L0112"
+names = ["direttiva IVA"]
+
+[[law]]
+id = "celex:32003L0088"
+names = ["direttiva (sull'|)orario di lavoro"]
+
+[[law]]
+id = "celex:32013R0604"
+names = ["regolamento Dublino III", "Dublino III"]
+
+[[law]]
+id = "celex:32011L0095"
+names = ["direttiva qualifiche"]
+
+[[law]]
+id = "celex:32013L0032"
+names = ["direttiva procedure"]
+
+[[law]]
+id = "celex:32008L0115"
+names = ["direttiva rimpatri"]
+
+[[law]]
+id = "celex:32016R0399"
+names = ["codice frontiere Schengen"]
+
+[[law]]
+id = "celex:32019L1937"
+names = ["direttiva whistleblowing"]
+
+[[law]]
+id = "celex:32006R1907"
+names = ["REACH", "regolamento REACH"]
+
+[[law]]
+id = "celex:31992L0043"
+names = ["direttiva (h|H)abitat"]
+
+[[law]]
+id = "celex:32009L0147"
+names = ["direttiva (u|U)ccelli"]
+
+[[law]]
+id = "celex:32008L0098"
+names = ["direttiva (quadro |)(sui |)rifiuti"]
+
+[[law]]
+id = "int:echr"
+title = "Convenzione per la salvaguardia dei diritti dell'uomo e delle libertà fondamentali"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Convenzione (europea |)per la salvaguardia dei diritti dell'uomo(| e delle libertà fondamentali)", "Convenzione europea dei diritti dell'uomo", "Convenzione EDU", "CEDU", "Convenzione europea per la salvaguardia dei diritti dell'uomo(| e delle libertà fondamentali)"]
+ambiguous = ["Convenzione"]
+
+[[law]]
+id = "int:crc"
+title = "Convenzione sui diritti del fanciullo"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Convenzione (internazionale |ONU |)sui diritti del fanciullo"]
+
+[[law]]
+id = "int:echr/protocol-1"
+title = "Protocollo addizionale alla Convenzione per la salvaguardia dei diritti dell'uomo"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Prot(ocollo|.) addiz(ionale|.) (alla |)CEDU", "Protocollo n. 1 (alla |)CEDU", "Primo Protocollo addizionale alla CEDU"]
+
+[[law]]
+id = "int:echr/protocol-4"
+title = "Protocollo n. 4 alla Convenzione per la salvaguardia dei diritti dell'uomo"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Prot(ocollo|.) n. 4 (alla |)CEDU"]
+
+[[law]]
+id = "int:echr/protocol-7"
+title = "Protocollo n. 7 alla Convenzione per la salvaguardia dei diritti dell'uomo"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Prot(ocollo|.) n. 7 (alla |)CEDU"]
+
+[[law]]
+id = "int:iccpr"
+title = "Patto internazionale relativo ai diritti civili e politici"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Patto internazionale (relativo ai|sui) diritti civili e politici"]
+
+[[law]]
+id = "int:esc"
+title = "Carta sociale europea"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Carta sociale(| europea)"]
+
+# ---------------------------------------------------------------- gazettes
+
+[[other]]
+name = "eu.oj"
+pattern = '(?<!\w)(?:GU|G\.U\.)(?:[UCE.]{0,3})?,? (?:(?P<year>\d{4}),? )?(?:serie )?(?P<series>[LC]) ?(?P<number>\d{1,3})(?!\w)(?:,? (?:del(?:l[\x27’])? ?)?(?P<date><date>))?(?:,? (?:pag|pagg|p)\. ?(?P<page>\d{1,4}))?'
+id = "oj:{series}/{year}/{number}"
+
+[[other]]
+name = "it.gu"
+pattern = '(?<!\w)(?:Gazzetta Ufficiale|G\. ?U\.|GU)(?: della Repubblica(?: italiana)?)?,?(?: ?[-–])? ?(?:\(?serie generale\)?,?(?: ?[-–])? ?)?(?:n\. ?(?P<number>\d{1,3}) )?(?:del(?:l[\x27’])? ?)?(?P<date><date>)(?!,? ?(?:\(?serie generale\)?,? ?)?n\. ?\d)'
+id = "itgu:{year}/{number}"
+
+# "Gazzetta Ufficiale del 3 luglio 2023, n. 153"
+[[other]]
+name = "it.gu.after"
+pattern = '(?<!\w)(?:Gazzetta Ufficiale|G\. ?U\.|GU)(?: della Repubblica(?: italiana)?)?,?(?: ?[-–])? ?(?:\(?serie generale\)?,?(?: ?[-–])? ?)?(?:del(?:l[\x27’])? ?)?(?P<date><date>),? ?(?:\(?serie generale\)?,? ?)?n\. ?(?P<number>\d{1,3})(?!\d)'
+id = "itgu:{year}/{number}"
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+inside_name = ["di", "del", "della", "dello", "dei", "delle", "degli", "per", "la", "le", "il", "e", "in", "sul", "a", "al", "con", "da", "d'", "ed", "società", "societa'", "su"]
+not_in_name = ["La", "Il", "Lo", "Le", "Gli", "Società", "Societa'", "Spett.le", "Ditta", "Impresa", "Titolare", "Contro", "Con", "Per", "Da", "Alla", "Dalla", "Della", "Nei", "Se", "Con", "Che", "In", "Una", "Un", "Quale"]
+[[companies.form]]
+short = "S.p.A."
+names = ["SpA", "Spa", "SPA", "S.P.A.", "s.p.a.", "S.p.a.", "spa", "S. p. A.", "società per azioni"]
+elf = "P418"
+
+[[companies.form]]
+short = "S.r.l."
+names = ["Srl", "SRL", "S.R.L.", "s.r.l.", "srl", "S. r. l.", "società a responsabilità limitata", "società a r.l."]
+elf = "OV32"
+
+[[companies.form]]
+short = "S.r.l.s."
+names = ["Srls", "SRLS", "S.R.L.S.", "s.r.l.s.", "società a responsabilità limitata semplificata"]
+elf = "8GU1"
+
+[[companies.form]]
+short = "S.r.l. unipersonale"
+names = ["S.r.l. con (socio unico|unico socio)", "s.r.l. unipersonale", "srl unipersonale", "S.r.l. a socio unico", "società a responsabilità limitata con unico socio"]
+elf = "B5TO"
+
+[[companies.form]]
+short = "S.p.A. con socio unico"
+names = ["S.p.A. unipersonale", "S.p.A. a socio unico", "società per azioni con socio unico"]
+elf = "X32V"
+
+[[companies.form]]
+short = "S.a.p.a."
+names = ["S.A.P.A.", "Sapa", "s.a.p.a.", "società in accomandita per azioni"]
+elf = "DLS4"
+
+[[companies.form]]
+short = "S.a.s."
+names = ["Sas", "SAS", "S.A.S.", "s.a.s.", "sas", "società in accomandita semplice"]
+elf = "CGSO"
+
+[[companies.form]]
+short = "S.n.c."
+names = ["Snc", "SNC", "S.N.C.", "s.n.c.", "snc", "società in nome collettivo"]
+elf = "T2X1"
+
+[[companies.form]]
+short = "S.s."
+names = ["società semplice"]
+elf = "2XXH"
+
+[[companies.form]]
+short = "Soc. coop."
+names = ["Soc. Coop.", "soc. coop.", "S.C.", "Società Cooperativa", "società cooperativa", "Coop."]
+elf = "QRZJ"
+
+[[companies.form]]
+short = "Soc. coop. a r.l."
+names = ["Soc. Coop. a r.l.", "soc. coop. a r.l.", "S.C.A.R.L.", "s.c.a.r.l.", "Scarl", "SCARL", "s.c. a r.l.", "S.C. a R.L.", "S.c. a r.l.", "società cooperativa a (responsabilità limitata|r.l.)", "Soc. coop. r.l."]
+elf = "CTNS"
+
+[[companies.form]]
+short = "Società cooperativa sociale"
+names = ["Soc. Coop. Soc.", "soc. coop. sociale", "Cooperativa Sociale", "Coop. Soc.", "S.C.S.", "Coop. sociale", "Società Cooperativa Sociale(| ONLUS| Onlus)", "Soc. Coop. Sociale"]
+elf = "PHMS"
+
+[[companies.form]]
+short = "S.c.p.a."
+names = ["S.C.p.A.", "s.c.p.a.", "S.C.P.A.", "Soc. cons. p.a.", "società consortile per azioni"]
+elf = "LZZD"
+
+[[companies.form]]
+short = "Soc. cons. a r.l."
+names = ["S.c.r.l.", "s.c.r.l.", "S.C.R.L.", "Scrl", "soc. cons. a r.l.", "Soc. Cons. a r.l.", "società consortile a (responsabilità limitata|r.l.)"]
+elf = "BL52"
+
+[[companies.form]]
+short = "S.t.p."
+names = ["STP", "società tra professionisti"]
+elf = "ZZOG"
+
+[[companies.form]]
+short = "SE"
+names = ["Società europea", "Societas Europaea"]
+elf = "VUPE"
+
+[[companies.form]]
+short = "SCE"
+names = ["Società cooperativa europea"]
+elf = "9KGS"
+
+[[companies.form]]
+short = "GEIE"
+names = ["Gruppo europeo di interesse economico"]
+elf = "634M"
+
+# Foreign companies that appear in Italian texts
+
+[[companies.form]]
+short = "GmbH"
+names = []
+
+[[companies.form]]
+short = "AG"
+names = []
+
+[[companies.form]]
+short = "Ltd"
+names = ["Ltd.", "Limited"]
+
+[[companies.form]]
+short = "Inc."
+names = ["Inc"]
+
+[[companies.form]]
+short = "LLC"
+names = []
+
+[[companies.form]]
+short = "LLP"
+names = []
+
+[[companies.form]]
+short = "PLC"
+names = ["plc"]
+
+[[companies.form]]
+short = "SA"
+names = ["S.A."]
+
+[[companies.form]]
+short = "BV"
+names = ["B.V."]
+
+[[companies.form]]
+short = "NV"
+names = ["N.V."]
+
+[[companies.form]]
+short = "a.s."
+names = []
+
+[[companies.form]]
+short = "Kft."
+names = []
+
+[[companies.form]]
+short = "sp. z o.o."
+names = ["Sp. z o.o."]
+
+[[companies.form]]
+short = "SARL"
+names = ["Sàrl", "S.à r.l.", "S.a.r.l.", "S.à.r.l."]
+
+# ---------------------------------------------------------------- numbers of companies
+
+# The numbers of a public tender (CIG) and of an investment project (CUP)
+[[identifier]]
+scheme = "it.cig"
+what = "other"
+jurisdiction = "it"
+pattern = '[A-Z0-9]{10}'
+label = 'C\.?I\.?G\.?(?: n\.)?'
+
+[[identifier]]
+scheme = "it.cup"
+what = "other"
+jurisdiction = "it"
+pattern = '[A-Z]\d{2}[A-Z0-9]{12}'
+label = 'C\.?U\.?P\.?(?: n\.)?'

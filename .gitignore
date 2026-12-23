@@ -113,6 +113,8 @@ ENV/
 artifacts/
 
 benchmarks
+# The accuracy scoreboard is source, not output.
+!/benchmarks
 lexnlp/extract/en/contracts/data/*.model
 /.pytest_cache/
 

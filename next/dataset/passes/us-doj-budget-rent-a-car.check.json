@@ -1,0 +1,19 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 98,
+ "not_shown": [
+  "l5",
+  "l7",
+  "n2",
+  "n33",
+  "n9",
+  "x4"
+ ],
+ "disputed": {
+  "n11": {
+   "why": "\"The renter must be required to sign the rental contract\": the one who must sign is the renter.",
+   "should": "p5"
+  }
+ }
+}

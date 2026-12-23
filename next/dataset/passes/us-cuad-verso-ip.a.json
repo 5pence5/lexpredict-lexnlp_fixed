@@ -1,0 +1,177 @@
+{
+ "end": "18|IN WITNESS",
+ "notes": "Present-tense assignment in unit 9 (\"does hereby transfer\") is a completed transfer, not a norm. Asset Purchase Agreement is another document and is mentioned as a whole, so no reference is recorded.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "ASSIGNMENT",
+   "at": "8|ASSIGNMENT:"
+  },
+  {
+   "id": "sA",
+   "label": "Schedule A",
+   "at": "28|SCHEDULE A"
+  },
+  {
+   "id": "sB",
+   "label": "Schedule B",
+   "at": "30|SCHEDULE B"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "NMS COMMUNICATIONS CORP.",
+   "kind": "company",
+   "role": "Seller",
+   "aliases": [
+    "Seller",
+    "NMS Communications Corporation"
+   ],
+   "at": "4|NMS COMMUNICATIONS CORP."
+  },
+  {
+   "id": "p2",
+   "name": "VERSO BACKHAUL SOLUTIONS, INC.",
+   "kind": "company",
+   "role": "Backhaul",
+   "aliases": [
+    "Backhaul"
+   ],
+   "at": "4|VERSO BACKHAUL SOLUTIONS, INC."
+  },
+  {
+   "id": "p3",
+   "name": "Verso Technologies, Inc.",
+   "kind": "company",
+   "role": "Buyer",
+   "aliases": [
+    "Buyer",
+    "Verso Technologies"
+   ],
+   "at": "6|Verso Technologies, Inc.",
+   "note": "Does not sign, but may ask for further assurances."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Intellectual Property Agreement",
+   "meaning": "4#1|THIS INTELLECTUAL PROPERTY AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "4|Seller",
+   "meaning": "4|NMS COMMUNICATIONS CORP.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|Backhaul",
+   "meaning": "4|VERSO BACKHAUL SOLUTIONS, INC.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "6#1|Buyer",
+   "meaning": "6|Verso Technologies, Inc.",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "6#2|Asset Purchase Agreement",
+   "meaning": "6|that certain Asset Purchase Agreement, dated as of the date hereof"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "10|upon the reasonable written request of Backhaul or Buyer"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "agreement",
+   "at": "4|December 20, 2007"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "signature",
+   "at": "22|20th day of December, 2007",
+   "note": "Date of the notary acknowledgment."
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2013-11-01",
+   "role": "other",
+   "at": "23|November 1, 2013",
+   "note": "Expiry of the notary commission, not of the contract."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "signature",
+   "at": "26|20th day of December, 2007",
+   "note": "Date of the notary acknowledgment."
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2010-08-10",
+   "role": "other",
+   "at": "27|Aug. 10, 2010",
+   "note": "Expiry of the notary commission, not of the contract."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "anchor": "10|the reasonable written request of Backhaul or Buyer",
+   "at": "10|forthwith upon the reasonable written request of Backhaul or Buyer"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "10|will",
+   "action": "10|do, execute, acknowledge and deliver >> Assigned Intellectual Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "At Backhaul's cost and expense."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "sA",
+    "sB"
+   ],
+   "at": "9|Schedules A and B"
+  }
+ ],
+ "consequences": []
+}

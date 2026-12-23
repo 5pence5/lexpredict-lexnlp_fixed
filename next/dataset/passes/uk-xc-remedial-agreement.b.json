@@ -1,0 +1,918 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "5#1|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "6#1|2."
+  },
+  {
+   "id": "cBackground",
+   "label": "Background",
+   "at": "7|Background",
+   "heading": "Background"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "8#1|3.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "9#1|4.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "10#1|5.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "11#1|6.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "12#1|7.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "13#1|8.",
+   "parent": "cBackground"
+  },
+  {
+   "id": "cCommencement and Term",
+   "label": "Commencement and Term",
+   "at": "14|Commencement and Term",
+   "heading": "Commencement and Term"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "15#1|9.",
+   "parent": "cCommencement and Term"
+  },
+  {
+   "id": "cRemedial Commitments",
+   "label": "Remedial Commitments",
+   "at": "18|Remedial Commitments",
+   "heading": "Remedial Commitments"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "19#1|10.",
+   "parent": "cRemedial Commitments"
+  },
+  {
+   "id": "c10.a",
+   "label": "10.a",
+   "at": "20|a.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.b",
+   "label": "10.b",
+   "at": "21|b.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.c",
+   "label": "10.c",
+   "at": "22|c.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.d",
+   "label": "10.d",
+   "at": "23|d.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.e",
+   "label": "10.e",
+   "at": "24|e.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.f",
+   "label": "10.f",
+   "at": "25|f.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.g",
+   "label": "10.g",
+   "at": "26|g.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.h",
+   "label": "10.h",
+   "at": "27|h.",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.i",
+   "label": "10.i",
+   "at": "28|i.",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "29#1|11.",
+   "parent": "cRemedial Commitments"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "30#1|12.",
+   "parent": "cRemedial Commitments"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "34#1|13.",
+   "parent": "cRemedial Commitments"
+  },
+  {
+   "id": "c13.a",
+   "label": "13.a",
+   "at": "35|a.",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.b",
+   "label": "13.b",
+   "at": "36|b.",
+   "parent": "c13"
+  },
+  {
+   "id": "cImplementation of the Remedial Agreement",
+   "label": "Implementation of the Remedial Agreement",
+   "at": "38|Implementation of the Remedial Agreement",
+   "heading": "Implementation of the Remedial Agreement"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "39#1|14.",
+   "parent": "cImplementation of the Remedial Agreement"
+  },
+  {
+   "id": "cEntire Agreement",
+   "label": "Entire Agreement",
+   "at": "40|Entire Agreement",
+   "heading": "Entire Agreement"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "41#1|15.",
+   "parent": "cEntire Agreement"
+  },
+  {
+   "id": "cCounterparts",
+   "label": "Counterparts",
+   "at": "42|Counterparts",
+   "heading": "Counterparts"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "43#1|16.",
+   "parent": "cCounterparts"
+  },
+  {
+   "id": "cGoverning Law and Jurisdiction",
+   "label": "Governing Law and Jurisdiction",
+   "at": "44|Governing Law and Jurisdiction",
+   "heading": "Governing Law and Jurisdiction"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "45#1|17.",
+   "parent": "cGoverning Law and Jurisdiction"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "46#1|18.",
+   "parent": "cGoverning Law and Jurisdiction"
+  },
+  {
+   "id": "cAnnex1",
+   "label": "Annex 1",
+   "at": "52|ANNEX 1",
+   "heading": "REMEDIAL COMMITMENTS"
+  },
+  {
+   "id": "cAnnex11",
+   "label": "Annex 1.1",
+   "at": "53|1.",
+   "parent": "cAnnex1"
+  },
+  {
+   "id": "cAnnex11a",
+   "label": "Annex 1.1(a)",
+   "at": "54|(a)",
+   "parent": "cAnnex11"
+  },
+  {
+   "id": "cAnnex11b",
+   "label": "Annex 1.1(b)",
+   "at": "55|(b)",
+   "parent": "cAnnex11"
+  },
+  {
+   "id": "cAnnex12",
+   "label": "Annex 1.2",
+   "at": "57|2.",
+   "parent": "cAnnex1"
+  },
+  {
+   "id": "cAnnex13",
+   "label": "Annex 1.3",
+   "at": "58|3.",
+   "parent": "cAnnex1"
+  },
+  {
+   "id": "cAnnex13b",
+   "label": "Annex 1.3(b)",
+   "at": "60|(b)",
+   "parent": "cAnnex13"
+  },
+  {
+   "id": "cAnnex13c",
+   "label": "Annex 1.3(c)",
+   "at": "61|(c)",
+   "parent": "cAnnex13"
+  },
+  {
+   "id": "cAnnex14",
+   "label": "Annex 1.4",
+   "at": "62|4.",
+   "parent": "cAnnex1"
+  },
+  {
+   "id": "cAnnex15",
+   "label": "Annex 1.5",
+   "at": "65|5.",
+   "parent": "cAnnex1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Transport",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "SECRETARY OF STATE",
+    "SECRETARY OF STATE FOR TRANSPORT",
+    "SoS"
+   ],
+   "at": "4|SECRETARY OF STATE FOR TRANSPORT"
+  },
+  {
+   "id": "p2",
+   "name": "XC Trains Limited",
+   "kind": "company",
+   "role": "Operator",
+   "aliases": [
+    "XC TRAINS LIMITED",
+    "Operator",
+    "OPERATOR"
+   ],
+   "at": "1|XC Trains Limited"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#2|RAIL CONTRACT",
+   "meaning": "4|NATIONAL RAIL CONTRACT ENTERED INTO DATED 19 SEPTEMBER 2023"
+  },
+  {
+   "id": "d2",
+   "term": "4#2|SECRETARY OF STATE",
+   "meaning": "4#1|SECRETARY OF STATE FOR TRANSPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|OPERATOR",
+   "meaning": "4|XC TRAINS LIMITED",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "4|PARTIES",
+   "meaning": "4|SECRETARY OF STATE FOR TRANSPORT >> AND XC TRAINS LIMITED"
+  },
+  {
+   "id": "d5",
+   "term": "6#2|Remedial Agreement",
+   "meaning": "6#1|Remedial Agreement"
+  },
+  {
+   "id": "d6",
+   "term": "9|Benchmark Contravention",
+   "meaning": "9|contravention of the Rail Contract pursuant to paragraph 8.2 of Chapter 4.4 of the Rail Contract"
+  },
+  {
+   "id": "d7",
+   "term": "10#1|Remedial Plan",
+   "meaning": "10|remedial plan"
+  },
+  {
+   "id": "d8",
+   "term": "12#1|Applicable Benchmark",
+   "meaning": "12|TOC On Self Cancellations Enforcement Benchmark"
+  },
+  {
+   "id": "d9",
+   "term": "15|Remedial Term",
+   "meaning": "15|from the date of its signing >> expiry of the Rail Contract"
+  },
+  {
+   "id": "d10",
+   "term": "20#1|Remedial Commitments",
+   "meaning": "20|commitments set out in Annex 1 of this Remedial Agreement"
+  },
+  {
+   "id": "d11",
+   "term": "30|Headcount Benchmarks",
+   "meaning": "30|benchmarks in relation to absence and retirement within each period"
+  },
+  {
+   "id": "d12",
+   "term": "34|Resilience Timetable",
+   "meaning": "34|alternative Timetable"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "13|where this can be achieved effectively and reliably"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "13|subject to maintaining the delivery of the outputs required under this Remedial Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "24|reasonably requested by the Secretary of State"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "33|If the Headcount Benchmarks are not met within each period"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "2|9 August 2024",
+   "value": "2024-08-09",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "4|19 SEPTEMBER 2023",
+   "value": "2023-09-19",
+   "role": "other"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "9|26 July 2024",
+   "value": "2024-07-26",
+   "role": "other"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "9|3 July 2024",
+   "value": "2024-07-03",
+   "role": "other"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "10|2 August 2024",
+   "value": "2024-08-02",
+   "role": "other"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "13|10 November 2024",
+   "value": "2024-11-10",
+   "role": "deadline"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "15|[REDACTED 4]",
+   "role": "expiry"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "17|[REDACTED 6]",
+   "role": "deadline"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "34|26 July 2024",
+   "value": "2024-07-26",
+   "role": "other"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "49|9 August 2024",
+   "value": "2024-08-09",
+   "role": "signature"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "51|9 August 2024",
+   "value": "2024-08-09",
+   "role": "signature"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "at": "53|10 November 2024",
+   "value": "2024-11-10",
+   "role": "deadline"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "at": "65|9 November 2024",
+   "value": "2024-11-09",
+   "role": "deadline"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "at": "65|26 July 2024",
+   "value": "2024-07-26",
+   "role": "other"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "13|before 10 November 2024",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "16|during the Remedial Term"
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "at": "17|no later than [REDACTED 6]",
+   "times": [
+    "t8"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "at": "20|by no later than the end of the Remedial Term",
+   "anchor": "20|end of the Remedial Term"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "26|for the duration of the Remedial Term"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": "53|by no later than 10 November 2024",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "at": "58|by no later than the relevant date specified in the table below",
+   "anchor": "58|relevant date specified in the table below"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "61|throughout the Remedial Term"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": "62|for the duration of the Resilience Timetable"
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": "65|up until 9 November 2024",
+   "times": [
+    "t13"
+   ]
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|use all reasonable endeavours to reinstate passenger services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16|shall",
+   "action": "16|hold at least one review meeting in each Reporting Period in order to monitor progress of the Remedial Plan",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17|shall",
+   "action": "17|be held",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "20#1|shall",
+   "action": "20|ensure the sucessful completion >> (the \"Remedial Commitments\")",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20#2|shall",
+   "action": "20|submit to the Secretary of State for approval >> delivery of the Remedial Commitments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|provide within the periodic reports >> delivering the Remedial Commitments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "23#2|shall",
+   "action": "23|be agreed with the Secretary of State",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|provide any information reasonably requested >> alternative road transport",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be borne by the Operator as a Disallowable Cost",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|act reasonably and in good faith to agree such amendments >> failure to meet the Headcount Benchmarks",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "46|have exclusive jurisdiction to determine any dispute >> non-contractual obligations",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "agreed forum for disputes"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "54|[REDACTED 16]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "the duty's content is redacted"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "55|[REDACTED 17]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "the duty's content is redacted"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "58|shall",
+   "action": "58|achieve the outcomes for both >> operational resilience and performance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|keep the Secretary of State informed on the recruitment process",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "62|shall, for the duration of the Resilience Timetable, not",
+   "action": "62|exceed the following projection of TOC on self cancellations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "65|shall",
+   "action": "65|operate the Resilience Timetable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "4|PARAGRAPH 5 OF CHAPTER 9.4.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "at": "9|paragraph 8.2 of Chapter 4.4",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "at": "10|paragraph 4 of Chapter 9.4.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "at": "11|paragraph 4.2(a) to (d) of Chapter 9.4.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "at": "20|paragraph 5 of Chapter 9.4.3",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "at": "23|paragraph 5.1 of Chapter 1.1",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "at": "25|paragraph 4.5 of Chapter 7.7",
+   "relation": "refers_to",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "at": "10|Annex 1",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex1"
+   ]
+  },
+  {
+   "id": "r9",
+   "at": "11|Annex 1",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex1"
+   ]
+  },
+  {
+   "id": "r10",
+   "at": "20|Annex 1",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex1"
+   ]
+  },
+  {
+   "id": "r11",
+   "at": "28|clause 10",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ]
+  },
+  {
+   "id": "r12",
+   "at": "30|paragraph 10.a",
+   "relation": "refers_to",
+   "targets": [
+    "c10.a"
+   ]
+  },
+  {
+   "id": "r13",
+   "at": "58|paragraph 3(b)",
+   "relation": "subject_to",
+   "targets": [
+    "cAnnex13b"
+   ]
+  },
+  {
+   "id": "r14",
+   "at": "61|commitment 3",
+   "relation": "refers_to",
+   "targets": [
+    "cAnnex13"
+   ]
+  }
+ ],
+ "consequences": [],
+ "end": "47|Please sign",
+ "notes": "Clause 10.e-style lettered items are labelled 10.a to 10.i; Annex 1 paragraphs are labelled Annex 1.n."
+}

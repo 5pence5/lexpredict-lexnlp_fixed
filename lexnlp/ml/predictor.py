@@ -11,7 +11,9 @@ __email__ = "support@contraxsuite.com"
 # standard library
 import os
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Protocol, runtime_checkable
 
 # third-party imports
@@ -21,6 +23,7 @@ from sklearn.utils.validation import check_is_fitted
 
 # LexNLP
 from lexnlp.ml.catalog import get_path_from_catalog
+from lexnlp.ml.linear_text_model import load_linear_text_model
 from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, load_model
 
 
@@ -59,6 +62,9 @@ class ProbabilityPredictor(ABC):
 
     _DEFAULT_PIPELINE: str = NotImplemented
     _DEFAULT_PIPELINE_ENV_VAR: str | None = None
+
+    #: Pipelines shipped inside the package, by tag. These need no download.
+    _BUNDLED_PIPELINES: Mapping[str, Path] = MappingProxyType({})
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -143,5 +149,8 @@ class ProbabilityPredictor(ABC):
         Returns:
             A default Scikit-Learn Pipeline for usage with this ProbabilityPredictor.
         """
-        path: Path = get_path_from_catalog(cls.get_default_pipeline_tag())
+        tag: str = cls.get_default_pipeline_tag()
+        if tag in cls._BUNDLED_PIPELINES:
+            return load_linear_text_model(cls._BUNDLED_PIPELINES[tag])
+        path: Path = get_path_from_catalog(tag)
         return load_model(path, trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)

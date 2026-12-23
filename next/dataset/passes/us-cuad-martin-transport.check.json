@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 101,
+ "not_shown": [
+  "d1",
+  "l8",
+  "n13",
+  "n23",
+  "n34",
+  "n9",
+  "x21",
+  "x22"
+ ],
+ "disputed": {
+  "t3": {
+   "why": "\"3rd anniversary\" is a point in time that ends the initial term, not a length of time.",
+   "should": "not a separate duration"
+  },
+  "n19": {
+   "why": "\"shall be modified or amended only by written agreement\" is a bar on varying except in writing, which the rulings treat as a prohibition with an exception.",
+   "should": "prohibition"
+  }
+ }
+}

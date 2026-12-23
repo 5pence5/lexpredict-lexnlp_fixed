@@ -1,0 +1,191 @@
+{
+ "end": "19|IN WITNESS",
+ "notes": "No norms: every operative sentence amends, continues or governs without anyone having to act.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1. Definitions.",
+   "heading": "Definitions"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. Non-Competition.",
+   "heading": "Non-Competition"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "11|3. Non-Solicitation.",
+   "heading": "Non-Solicitation"
+  },
+  {
+   "id": "c3t",
+   "label": "Term",
+   "at": "12|Term.",
+   "heading": "Term",
+   "parent": "c3",
+   "note": "Quoted replacement text for Section 4 of the other agreement."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "13|4. Continuation.",
+   "heading": "Continuation"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "16|5. Master Framework Agreement.",
+   "heading": "Master Framework Agreement"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "VIVINT SOLAR, INC.",
+   "kind": "company",
+   "role": "Vivint Solar",
+   "aliases": [
+    "Vivint Solar",
+    "VIVINT SOLAR"
+   ],
+   "at": "1|VIVINT SOLAR, INC.",
+   "note": "Name matching also hits Vivint Solar Developer, LLC, a different entity."
+  },
+  {
+   "id": "p2",
+   "name": "VIVINT, INC.",
+   "kind": "company",
+   "role": "Vivint",
+   "aliases": [
+    "Vivint",
+    "VIVINT"
+   ],
+   "at": "1|VIVINT, INC."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Amendment",
+   "meaning": "1#2|NON-COMPETITION AGREEMENT AMENDMENT NO. 1"
+  },
+  {
+   "id": "d2",
+   "term": "1|Vivint Solar",
+   "meaning": "1|VIVINT SOLAR, INC.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1#2|Vivint",
+   "meaning": "1|VIVINT, INC.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2|Party",
+   "meaning": "2|Vivint Solar and Vivint"
+  },
+  {
+   "id": "d5",
+   "term": "2|Parties",
+   "meaning": "2|Vivint Solar and Vivint"
+  },
+  {
+   "id": "d6",
+   "term": "4#2|Non-Competition Agreement",
+   "meaning": "4|Non-Competition Agreement dated >> between the Parties"
+  },
+  {
+   "id": "d7",
+   "term": "9#2|Master Framework Agreement",
+   "meaning": "9|Master Framework Agreement, dated >> between the Parties"
+  },
+  {
+   "id": "d8",
+   "term": "12|Sales Term",
+   "meaning": "12|that term is defined >> Vivint Solar Developer, LLC"
+  },
+  {
+   "id": "d9",
+   "term": "12#3|Term",
+   "meaning": "12|will become effective >> Vivint Solar Developer, LLC"
+  }
+ ],
+ "conditions": [],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-08-16",
+   "role": "agreement",
+   "at": "1|August 16, 2017"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2014-09-30",
+   "role": "other",
+   "at": "4|September 30, 2014"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-09-30",
+   "role": "other",
+   "at": "9|September 30, 2016"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2017-08-16",
+   "role": "other",
+   "at": "12|August 16, 2017"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10#1|Section 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10#2|Section 2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10|Sections 5 and 6"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10#3|Section 2"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "11|Section 4"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "16|Sections 4 (Confidentiality) and 6 (Miscellaneous)"
+  }
+ ],
+ "consequences": []
+}

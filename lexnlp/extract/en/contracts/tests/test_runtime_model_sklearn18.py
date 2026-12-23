@@ -101,3 +101,26 @@ def test_pipeline_round_trips_via_skops(tmp_path: Path, tiny_corpus: tuple[list[
 
     reloaded = load_model(destination, trusted=True)
     assert list(reloaded.predict(texts)) == expected
+
+
+def test_released_pipeline_correction_reads_the_opening_and_states_more_confidence(
+    tiny_corpus: tuple[list[str], list[str]],
+) -> None:
+    """A model without the head step gets one. A model with it is only rescaled."""
+    from sklearn.pipeline import Pipeline
+
+    from lexnlp.extract.en.contracts.runtime_model import (
+        CONTRACT_TYPE_HEAD_CHARACTERS,
+        correct_released_pipeline,
+        train_contract_type_pipeline,
+    )
+
+    texts, labels = tiny_corpus
+    current = train_contract_type_pipeline(texts, labels, random_state=7)
+    released = Pipeline(current.steps[1:])
+    opening = texts[0].ljust(CONTRACT_TYPE_HEAD_CHARACTERS)
+    for pipeline in (released, current):
+        corrected = correct_released_pipeline(pipeline)
+        assert [name for name, _ in corrected.steps] == ["head", "tfidf", "logistic_regression"]
+        assert (corrected.predict_proba([opening + texts[3] * 50]) == corrected.predict_proba([opening])).all()
+        assert corrected.predict_proba([opening]).max() > released.predict_proba([opening]).max()

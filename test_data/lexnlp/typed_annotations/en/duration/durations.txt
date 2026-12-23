@@ -62,8 +62,8 @@ total=1
 0)coords=(8, 24)
 0)amount=90.0
 0)prefix=
-0)duration_days=90.0
-0)duration_type=day
+0)duration_days=126.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------
@@ -117,8 +117,8 @@ total=1
 0)coords=(8, 28)
 0)amount=90.0
 0)prefix=
-0)duration_days=90.0
-0)duration_type=day
+0)duration_days=126.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------
@@ -128,8 +128,8 @@ total=1
 0)coords=(8, 32)
 0)amount=45.0
 0)prefix=
-0)duration_days=45.0
-0)duration_type=day
+0)duration_days=63.0
+0)duration_type=business day
 
 
 -------------------------------------------------------------------------------

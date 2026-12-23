@@ -1,0 +1,1596 @@
+{
+ "clauses": [
+  {
+   "id": "cB",
+   "label": "BACKGROUND",
+   "at": "7|BACKGROUND"
+  },
+  {
+   "id": "cS",
+   "label": "SCOPE OF THE INVESTIGATION",
+   "parent": "cB",
+   "at": "8|SCOPE"
+  },
+  {
+   "id": "cJ",
+   "label": "JURISDICTION",
+   "parent": "cB",
+   "at": "14|JURISDICTION"
+  },
+  {
+   "id": "cR",
+   "label": "REMEDIAL ACTION",
+   "at": "23|REMEDIAL"
+  },
+  {
+   "id": "cN",
+   "label": "NOTIFICATION",
+   "parent": "cR",
+   "at": "24|NOTIFICATION"
+  },
+  {
+   "id": "cI",
+   "label": "IMPLEMENTATION AND ENFORCEMENT",
+   "at": "55|IMPLEMENTATION"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cS",
+   "at": "9|1. The United"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cS",
+   "at": "10|2. The combined"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cS",
+   "at": "11|3. As part"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cS",
+   "at": "13|4. The United"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cJ",
+   "at": "15|5. The ADA"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cJ",
+   "at": "16|6. The County"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cJ",
+   "at": "17|7. Under"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cJ",
+   "at": "18|8. The United"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cJ",
+   "at": "20|9. The parties"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cJ",
+   "at": "21|10. In order"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cJ",
+   "at": "22|11. In consideration"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cN",
+   "at": "25|12. Within"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cN",
+   "at": "27|13. Within"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cN",
+   "at": "28|14. Beginning"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cN",
+   "at": "29|15. Within"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cN",
+   "at": "31|16. Within"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cN",
+   "at": "33|17. The Lancaster"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cN",
+   "at": "35|18. a. Develop"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cN",
+   "at": "43|19. The County"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cN",
+   "at": "45|20. The elements"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cN",
+   "at": "46|21. The County"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Altered Facilities",
+   "parent": "cN",
+   "at": "47|22. Altered"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Program Access in Existing Facilities",
+   "parent": "cN",
+   "at": "48|23. Program"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cN",
+   "at": "49|24. Within"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cN",
+   "at": "50|25. Beginning"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cN",
+   "at": "51|26. Except"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "parent": "cN",
+   "at": "53|27. Throughout"
+  },
+  {
+   "id": "c18a",
+   "label": "18.a",
+   "parent": "c18",
+   "at": "35|a. Develop"
+  },
+  {
+   "id": "c18b",
+   "label": "18.b",
+   "parent": "c18",
+   "at": "36|b. Purchase"
+  },
+  {
+   "id": "c18c",
+   "label": "18.c",
+   "parent": "c18",
+   "at": "37|c. Have"
+  },
+  {
+   "id": "c18d",
+   "label": "18.d",
+   "parent": "c18",
+   "at": "38|d. Train"
+  },
+  {
+   "id": "c18e",
+   "label": "18.e",
+   "parent": "c18",
+   "at": "39|e. Post"
+  },
+  {
+   "id": "c18f",
+   "label": "18.f",
+   "parent": "c18",
+   "at": "40|f. i. Name"
+  },
+  {
+   "id": "c18fi",
+   "label": "18.f.i",
+   "parent": "c18f",
+   "at": "40|i. Name"
+  },
+  {
+   "id": "c18fii",
+   "label": "18.f.ii",
+   "parent": "c18f",
+   "at": "41|ii. Procedures"
+  },
+  {
+   "id": "c18fiii",
+   "label": "18.f.iii",
+   "parent": "c18f",
+   "at": "42|iii. Procedures"
+  },
+  {
+   "id": "c27b",
+   "label": "27",
+   "parent": "cI",
+   "at": "56|27. If at any time",
+   "note": "The number 27 is printed twice"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "parent": "cI",
+   "at": "58|28. The United"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "parent": "cI",
+   "at": "60|29. For purposes"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "parent": "cI",
+   "at": "61|30. Failure"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "parent": "cI",
+   "at": "62|31. A copy"
+  },
+  {
+   "id": "c32",
+   "label": "32",
+   "parent": "cI",
+   "at": "63|32. This"
+  },
+  {
+   "id": "c33",
+   "label": "33",
+   "parent": "cI",
+   "at": "65|33. This"
+  },
+  {
+   "id": "c34",
+   "label": "34",
+   "parent": "cI",
+   "at": "66|34. The person"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "role": "United States",
+   "aliases": [
+    "UNITED STATES OF AMERICA",
+    "United States",
+    "United States Department of Justice",
+    "U.S. Department of Justice",
+    "Department"
+   ],
+   "at": "2|UNITED STATES OF AMERICA"
+  },
+  {
+   "id": "p2",
+   "name": "Lancaster County, Pennsylvania",
+   "kind": "public_body",
+   "role": "County",
+   "aliases": [
+    "LANCASTER COUNTY, PENNSYLVANIA",
+    "Lancaster County",
+    "County",
+    "County of Lancaster"
+   ],
+   "at": "4|LANCASTER COUNTY, PENNSYLVANIA"
+  },
+  {
+   "id": "p3",
+   "name": "United States Attorney General",
+   "kind": "public_body",
+   "role": "Attorney General",
+   "aliases": [
+    "Attorney General"
+   ],
+   "at": "19|United States Attorney General"
+  },
+  {
+   "id": "p4",
+   "name": "ADA Coordinator(s)",
+   "kind": "class",
+   "role": "ADA Coordinator(s)",
+   "at": "29#1|ADA Coordinator(s)",
+   "note": "Appointed or hired by the County"
+  },
+  {
+   "id": "p5",
+   "name": "Complainant",
+   "kind": "person",
+   "role": "Complainant",
+   "at": "49#1|Complainant",
+   "note": "Not named"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "9#2|United States",
+   "meaning": "9|United States Department of Justice",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "9#2|County",
+   "meaning": "9#1|Lancaster County",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "9#2|Courthouse",
+   "meaning": "9|Lancaster County Courthouse"
+  },
+  {
+   "id": "d4",
+   "term": "9#2|Magistrates' Offices",
+   "meaning": "9|Lancaster County Magistrates' Offices"
+  },
+  {
+   "id": "d5",
+   "term": "9|ADA",
+   "meaning": "9|Americans with Disabilities Act of 1990"
+  },
+  {
+   "id": "d6",
+   "term": "19#2|Attorney General",
+   "meaning": "19|United States Attorney General",
+   "party": "p3"
+  },
+  {
+   "id": "d7",
+   "term": "45#2|Standards",
+   "meaning": "45|ADA Standards for Accessible Design"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "22|except as provided in the section entitled \"Implementation and Enforcement.\""
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "26|upon request"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "28|when notifying people of hearings >> inaccessible Magistrates' Offices"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "32|upon request"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "46|when taking the actions required by this Agreement"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "50|if a person with a disability is required >> is not accessible"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "51|Except as otherwise specified in this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "54|does not prohibit isolated or temporary interruptions >> maintenance or repairs"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "56|If at any time the County desires >> any other reason"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "58|If the United States believes >> relevant terms"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "59|If the United States is unable >> notice to the County"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "62|on request"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": "11|January 26, 1992"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "25|six months"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "27|six months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "28|six months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "29|six months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "31|six months"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "43|6 months"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "43|3 months"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1992-01-26",
+   "role": "other",
+   "at": "47|January 26, 1992"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|60 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "deadline",
+   "at": "50|12 months"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "59|30 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "term",
+   "at": "65|three years"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": "86|___________________________"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2010-06-09",
+   "role": "signature",
+   "at": "88|June 9, 2010"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2010-06-14",
+   "role": "signature",
+   "at": "89|June 14, 2010",
+   "note": "Stands alone at the foot of the signature block"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "25#1|effective date of this Agreement",
+   "at": "25|Within six months of the effective date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "26|for the life of this Agreement"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "27#1|effective date of this Agreement",
+   "at": "27|Within six months of the effective date of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": "27|yearly anniversaries of this Agreement",
+   "at": "27|on yearly anniversaries of this Agreement until it expires"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "times": [
+    "t4"
+   ],
+   "anchor": "28#1|effective date of this Agreement",
+   "at": "28|Beginning six months from the effective date of this Agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "29#1|effective date of this Agreement",
+   "at": "29|Within six months of the effective date of this Agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "31#1|effective date of this Agreement",
+   "at": "31|Within six months of the effective date of this Agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "32|for the life of the Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "43|effective date of this Agreement",
+   "at": "43|within 6 months of the effective date of this Agreement"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "43|completing the actions outlined above",
+   "at": "43|Within 3 months of completing the actions outlined above"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "49|effective date of this agreement",
+   "at": "49|Within 60 days of the effective date of this agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "anchor": "50#1|effective date of this Agreement",
+   "at": "50|Beginning 12 months from the effective date of this Agreement"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "anchor": "51|yearly anniversaries of the effective date of this Agreement",
+   "at": "51|at yearly anniversaries of the effective date of this Agreement until it expires"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": "53|Throughout the life of this Agreement"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": "56|promptly"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "59|date it provides notice to the County",
+   "at": "59|within 30 days of the date it provides notice to the County"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "1000.00",
+   "currency": "USD",
+   "role": "compensation",
+   "at": "49|$1,000.00"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "reimbursement",
+   "at": "50|reasonable additional costs incurred due to the extended travel"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "22|agrees to refrain from",
+   "action": "22|filing a civil suit in this matter regarding all matters contained within this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|adopt the attached Notice (Attachment A)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|distribute it to all agency heads",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|publish the Notice in a local newspaper of general circulation serving the County",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|post the Notice on its Internet Homepage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|post copies in conspicuous locations in its public buildings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "26#1|will",
+   "action": "26|refresh the posted copies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "26#1|will",
+   "action": "26|update the contact information contained on the Notice, as necessary",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "26#2|will",
+   "action": "26|be provided to any person",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Passive; the County holds the copies"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|implement and report >> programs, services, and activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "The duty to implement; the object is shared with 'report'"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|report to the United States its written procedures >> programs, services, and activities",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "28#1|will",
+   "action": "28|clearly state on the notification that the facility is not accessible to people using wheelchairs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "28#2|will",
+   "action": "28|instruct the recipient on how to request an accessible site or other accommodation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "29#1|will",
+   "action": "29|appoint or hire one or more ADA Coordinator(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "29#2|will",
+   "action": "29|coordinate the County's effort >> prohibited under title II",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The coordinator is the County's own appointee"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|make available to all interested individuals >> of the ADA Coordinator(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|adopt the attached ADA Grievance Procedure (Attachment B)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|distribute it to all agency heads",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|post copies of it in conspicuous locations in each of its public buildings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "32#1|will",
+   "action": "32|refresh the posted copies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "32#1|will",
+   "action": "32|update the contact information contained on it, as necessary",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "32#2|will",
+   "action": "32|be provided to any person",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Passive; the County holds the copies"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "35|Develop a policy about the provision of auxiliary aids and services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "36|Purchase and make available >> each of the Magistrates' Offices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "37|Have available at least two (2) receivers >> for the Magistrates' Offices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "38|Train appropriate court personnel >> its receivers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "39|Post a notice >> availability of the listening system",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "39|distribute the notice to all judges and appropriate staff of the Courthouse and Magistrates' Offices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|include the following: >> maintenance of the assistive listening system",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Items i to iii list the notice's contents"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|send written confirmation of completion to the United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "44|will",
+   "action": "44|include a description >> maintenance of the equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|comply with the cited provisions of the Standards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "47|will",
+   "action": "47|take the actions listed in Attachment C",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|take the actions listed in Attachment D",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "49#1|will",
+   "action": "49|compensate the Complainant >> supplied by the United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "49#2|will",
+   "action": "49|provide the United States with a copy of the check",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "50|will",
+   "action": "50|offer to reimburse the person with a disability >> extended travel",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Performed to a person who is a stranger to the contract"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|submit written reports to the United States >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|include detailed photographs >> renovations or equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "53#1|will",
+   "action": "53|maintain the accessibility of its programs, activities, services, facilities, and equipment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "53#2|will",
+   "action": "53|take whatever actions are necessary >> to do so",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "56|will",
+   "action": "56|notify the United States in writing >> substance of the proposed modification",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "57|must",
+   "action": "57|receive the prior written approval of the United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Subject is 'These actions'"
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": "57#2|will not",
+   "action": "57|be unreasonably withheld or delayed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "58|may",
+   "action": "58|review compliance with this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'at any time' is not a deadline"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "58#1|will",
+   "action": "58|notify the County in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "58#2|will",
+   "action": "58|attempt to resolve the issue or issues in good faith",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": "59#1|may",
+   "action": "59|institute a civil action in federal district court to enforce the terms of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "59#2|may",
+   "action": "59|initiate appropriate steps to enforce title II",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|be made available to any person",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "By the County or the United States"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "66#1|will",
+   "action": "66|actively monitor compliance with the agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cI"
+   ],
+   "at": "22|section entitled \"Implementation and Enforcement.\""
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "25|Attachment A",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "31|Attachment B",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "45|Attachments C and D",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "47|Attachment C",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "48|Attachment D",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "63|Attachments",
+   "note": "Not in this text"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c27"
+   ],
+   "at": "54|This provision"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c28"
+   ],
+   "at": "60|immediately preceding paragraph"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n46",
+   "at": "58|the County has failed to comply in a timely manner with any requirement of this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n47",
+   "at": "58|the County has failed to comply in a timely manner with any requirement of this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n48",
+   "at": "58|the County has failed to comply in a timely manner with any requirement of this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n49",
+   "at": "58|the County has failed to comply in a timely manner with any requirement of this Agreement"
+  }
+ ],
+ "end": "67|For the County of Lancaster",
+ "notes": "Two paragraphs are numbered 27. The attachments are not in the text. Duties performed to the public are given the United States as counterparty."
+}
