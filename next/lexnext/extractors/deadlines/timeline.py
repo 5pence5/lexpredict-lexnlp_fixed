@@ -29,6 +29,7 @@ from .compute import DueDate, add_months, count_from, roll_date, unknown_years
 from .contract import ContractTime, Roll, plain_date, read_contract_time
 from .dates import DateMention
 from .events import event_type, role_of
+from .gaps import shorten
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, scan
 
@@ -472,6 +473,8 @@ def timeline(
     """
     if window is not None and window[0] > window[1]:
         raise ValueError("the window ends before it begins")
+    short = shorten(text)
+    text = short.text
     found = scan(text, day_first=day_first)
     given = sorted(
         ((" ".join(name.lower().split()), day) for name, day in (events or {}).items()),
@@ -488,6 +491,7 @@ def timeline(
         for entry in resolver.period(item, window)
     ]
     entries += [entry for item in found.cues for entry in resolver.cue(item, window)]
+    entries = [replace(e, start=short.start(e.start), end=short.end(e.end)) for e in entries]
     return tuple(sorted(entries, key=lambda e: (e.start, _day(e))))
 
 

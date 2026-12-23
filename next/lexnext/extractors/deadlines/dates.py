@@ -75,6 +75,10 @@ _WORD_DAYS: Final = [
 ]
 _WORD_DAY: Final = "|".join(sorted(_WORD_DAYS, key=len, reverse=True))
 
+# A page number above a date is no day: "1", a blank line, "May 3, 2016".
+_PAGE_BREAK: Final = r"[^\S\n]*\n[^\S\n]*\n"
+_MONTH_FIRST: Final = rf"{_MONTH}\s+{_DAY}{_SUFFIX}\s*,?\s*{_YEAR}"
+
 _DATE: Final = re.compile(
     rf"(?<![\w/.-])(?:"
     # "the 5th day of March, 1999", "____ day of June, 2001"
@@ -86,7 +90,7 @@ _DATE: Final = re.compile(
     rf"|(?P<m2>{_MONTH})\s+(?:(?P<d2>{_DAY}){_SUFFIX}(?![\d%:])|(?P<b2>{_BLANK}))"
     rf"(?:\s*,?\s*(?P<y2>{_YEAR}))?"
     # "5 March 1999", "5th of March 1999"
-    rf"|(?P<d3>{_DAY}){_SUFFIX}\s+(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?P<y3>{_YEAR}))?"
+    rf"|(?P<d3>{_DAY}){_SUFFIX}(?!{_PAGE_BREAK})\s+(?!{_MONTH_FIRST})(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?P<y3>{_YEAR}))?"
     # "March 1999"
     rf"|(?P<m4>{_MONTH})\s*,?\s+(?:of\s+)?(?P<y4>{_YEAR})"
     # "15-Mar-2021"

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from lexnext import (
@@ -20,6 +20,7 @@ from lexnext import (
 
 from .contract import ContractTime, read_contract_time
 from .events import EventType, Role, event_type, role_of
+from .gaps import ShortText, shorten
 from .scan import Limit, Link, Relation, TimeScan, scan
 from .timeline import duration
 
@@ -167,7 +168,11 @@ class TimeExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Return everything about time in the text."""
-        text = view.text
+        short = shorten(view.text)
+        for found in self._read(short.text, context):
+            yield _moved(found, short) if short.starts else found
+
+    def _read(self, text: str, context: Context) -> Iterator[Candidate]:
         found = scan(text, day_first=_day_first(context.locale))
         contract = read_contract_time(text, found.dates, found.periods)
         yield from self._facts(contract, found)
@@ -242,6 +247,19 @@ class TimeExtractor:
                 value=RollValue(rule.roll, rule.scope, rule.subject),
                 rule_id="roll",
             )
+
+
+def _moved(found: Candidate, short: ShortText) -> Candidate:
+    """Put a result back where it stands in the text with its long gaps."""
+    return replace(
+        found,
+        start=short.start(found.start),
+        end=short.end(found.end),
+        parts=tuple(
+            replace(part, start=short.start(part.start), end=short.end(part.end))
+            for part in found.parts
+        ),
+    )
 
 
 def _day_first(locale: str) -> bool:
