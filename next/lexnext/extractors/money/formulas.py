@@ -32,6 +32,7 @@ from .phrases import (
     AFTER_PERIOD,
     ARTICLES,
     BACK_STOPS,
+    BACK_WORDS,
     BARE_WORDS,
     CAP_LEADS,
     CAP_NOUNS,
@@ -988,6 +989,8 @@ class FormulaReader:
             "average",
         }:
             return word, i + 2 + (self.low(i + 2) == ":")
+        if word in {"multiplying", "dividing"} and self.low(i - 1) != "without":
+            return word, i + 1
         if word == "aggregate" and following == "of" and self._adds_up(i + 2):
             return "sum", i + 2
         if word == "excess" and self.says(i + 1, ",", "if", "any", ",", "of"):
@@ -1028,6 +1031,8 @@ class FormulaReader:
             return None
         if kind == "exceeds":
             return self._exceeds(i, stop)
+        if kind in {"multiplying", "dividing"}:
+            return self._by(kind, i, stop)
         if kind == "excess":
             j = self._find(i, stop, {"over"})
             left = self.sum_at(i, j, listed=True) if j else None
@@ -1047,6 +1052,8 @@ class FormulaReader:
         items, end = self._items(i, stop, joined=True)
         if any(self.says(k, "or", ",", "in", "the", "case") for k in range(i, end)):
             return None  # other members apply in other cases
+        if kind == "sum" and self.says(i - 4, "in", "the", "sum", "of"):
+            return None  # "bound in the sum of $5, for which we bind ourselves and our heirs"
         if len(items) < 2:
             if kind == "average" or not items or not is_computed(items[0]):
                 return None
@@ -1055,6 +1062,19 @@ class FormulaReader:
             return None
         made: dict[str, Expr] = {"sum": Add(items), "product": Mul(items), "average": Avg(items)}
         return Parsed(made.get(kind) or Sub(items[0], items[1]), end)
+
+    def _by(self, kind: str, i: int, stop: int) -> Parsed | None:
+        """Read "multiplying the unit price by the quantity"."""
+        middle = [k for k in range(i, min(stop, i + 40)) if self.low(k) == "by"]
+        if len(middle) != 1:
+            return None  # with two, it is not clear which one splits the parts
+        left = self.sum_at(i, middle[0], listed=True)
+        right = self.term_at(middle[0] + 1, stop) if left and left.end == middle[0] else None
+        if left is None or right is None or _refers_back(left.expr) or _refers_back(right.expr):
+            return None
+        if kind == "dividing":
+            return Parsed(Div(left.expr, right.expr), right.end)
+        return Parsed(_times(left.expr, right.expr), right.end)
 
     def _single_amount(self, parsed: Parsed) -> bool:
         """Tell whether this is one figure with no second member after it."""
@@ -1721,6 +1741,12 @@ def _join(sign: str, left: Expr, right: Expr) -> Expr:
     if sign == "-":
         return Sub(left, right)
     return _times(left, right) if sign == "*" else Div(left, right)
+
+
+def _refers_back(expr: Expr) -> bool:
+    """Tell whether this is only "the result" or "such amount", worked out in another place."""
+    names = normal_name(expr.name).split() if isinstance(expr, Var) and not expr.hint else ["x"]
+    return not names or (len(names) == 1 and names[0] in BACK_WORDS)
 
 
 def _times(left: Expr, right: Expr) -> Expr:

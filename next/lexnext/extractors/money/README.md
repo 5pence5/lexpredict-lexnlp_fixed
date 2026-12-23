@@ -41,7 +41,7 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 
 ## Tables
 
-In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Rows must be on lines of their own.
+In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". Rows must be on lines of their own.
 
 ## When there is no formula
 

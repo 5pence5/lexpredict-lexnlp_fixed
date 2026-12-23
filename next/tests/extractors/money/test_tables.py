@@ -76,3 +76,27 @@ def test_a_year_heading_is_not_an_amount() -> None:
         "250000",
         "145833",
     ]
+
+
+def test_short_lines_split_a_table_into_groups() -> None:
+    text = "Number | Fee | Unit cost\n\n5 | £ 96.80 | £19.36\n\n6-9\n\n10 | 155.25 | 15.48\n"
+    assert [v for v, _ in money(text)] == ["96.80", "19.36", "155.25", "15.48"]
+
+
+def test_a_unit_on_a_line_of_its_own_and_gaps_in_a_row() -> None:
+    text = "£m\nResource Capital Total\nA B C\n25.481 N/A 28.431\n"
+    assert [Decimal(v) for v, _ in money(text)] == [Decimal(25481000), Decimal(28431000)]
+
+
+def test_percent_columns() -> None:
+    text = (
+        "Date Minimum Target\n(% of Arrears) (% of Arrears)\nFirst payment\n"
+        "30 July 2024 6.7074 Not applicable\n30 May 2025 5.1596 23.218\n"
+    )
+    found = [m.quantity.percent for m in Reader(text).mentions() if m.quantity]
+    assert found == [Decimal("6.7074"), Decimal("5.1596"), Decimal("23.218")]
+
+
+def test_a_figure_that_starts_with_its_point() -> None:
+    text = "Current price | $3.38\nAdd adjustment | + .29\nNew price | $3.67\n"
+    assert [Decimal(v) for v, _ in money(text)] == [Decimal(v) for v in ("3.38", ".29", "3.67")]

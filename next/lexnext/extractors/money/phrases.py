@@ -112,8 +112,12 @@ BARE_WORDS = word_set(
 # What "plus fees, costs and interest" adds one by one.
 EXTRAS = word_set("fees costs expenses charges interest penalties taxes premium premiums")
 THEN_AFTER = ("'s", "’s")  # "the Executive's then salary"
+# On their own, these stand for something worked out elsewhere.
+BACK_WORDS = word_set(
+    "result amount product sum figure number same it that this resulting quotient total"
+)
 # No noun phrase begins with these.
-NOT_NOUNS = word_set("solely only pay pays provided no not except otherwise respectively")
+NOT_NOUNS = word_set("equals solely only pay pays provided no not except otherwise respectively")
 # Before the left side of a sum, these show that the noun belongs to something longer.
 DANGLING = word_set(
     "of in into under for on with from by preceding following after before during within"

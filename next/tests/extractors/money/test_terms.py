@@ -302,3 +302,41 @@ def test_a_list_after_a_colon() -> None:
 )
 def test_half_a_phrase_makes_no_formula(text: str) -> None:
     assert analyse(text).terms == ()
+
+
+@pytest.mark.parametrize(
+    ("text", "formula"),
+    [
+        (
+            "It is found by multiplying the new unit price by the estimated quantity.",
+            "[new unit price] × [estimated quantity]",
+        ),
+        (
+            "It is found by dividing the Total Cost by the number of units.",
+            "[Total Cost] ÷ [number of units]",
+        ),
+        ("It is found by multiplying $5 by the number of cars.", "USD 5 × [number of cars]"),
+    ],
+)
+def test_multiplying_and_dividing(text: str, formula: str) -> None:
+    assert to_text(only(text).formula) == formula
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "It is found by multiplying the result by the quantity.",
+        "It is found by multiplying the amount set by the Board by the quantity.",
+    ],
+)
+def test_unclear_multiplying_makes_no_formula(text: str) -> None:
+    assert analyse(text).terms == ()
+
+
+def test_a_bond_in_the_sum_of_an_amount() -> None:
+    text = "We are bound in the sum of $5,000, for which we bind ourselves, our heirs, and assigns."
+    assert to_text(only(text).formula) == "USD 5,000"
+
+
+def test_mills() -> None:
+    assert to_text(only("Energy costs 6.39 Mills per hour.").formula).startswith("USD 0.00639")

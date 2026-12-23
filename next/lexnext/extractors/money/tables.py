@@ -27,15 +27,18 @@ _CODES |= {"chf": "CHF", "rmb": "CNY", "inr": "INR", "₹": "INR", "hk$": "HKD",
 _CODES |= {"dollars": None, "pounds": "GBP", "euros": "EUR", "euro": "EUR"}
 _UNIT = r"US\$|C\$|A\$|HK\$|S\$|[$£€¥₹]|\b(?:USD|GBP|EUR|JPY|CAD|AUD|CHF|RMB|INR)\b"
 _WORDS = r"\b(?:dollars|pounds|euros?)\b"
-_NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+_NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+"
+_NOTHING = r"(?:N/A|NA|nil|none|TBD|TBC|not[ \t]+applicable)\b"
 _CELL = re.compile(
-    rf"(?P<sign>{_UNIT})?[ \t]*(?P<open>\()?(?P<sign2>{_UNIT})?[ \t]*"
-    rf"(?:(?P<number>{_NUMBER})(?![\w,.]*\w)|(?P<dash>[-\u2013\u2014]+)(?!\w))\)?"
+    rf"(?:\+[ \t]*)?(?P<sign>{_UNIT})?[ \t]*(?P<open>\()?(?P<sign2>{_UNIT})?[ \t]*"
+    rf"(?:(?P<number>{_NUMBER})(?![\w,.]*\w)|(?P<dash>[-\u2013\u2014]+(?!\w)|{_NOTHING}))\)?"
     r"[ \t]*(?P<percent>%)?"
     r"[*\u2020\u2021]*(?=\s|\||$)",
     re.IGNORECASE,
 )
-_LAST_CELL_END = re.compile(r"[\d)%\-\u2013\u2014*†‡|][ \t|]*$")
+_LAST_CELL_END = re.compile(
+    rf"(?:[\d)%\-\u2013\u2014*\u2020\u2021|]|{_NOTHING})[ \t|]*$", re.IGNORECASE
+)
 _YEAR = re.compile(r"(?:19|20)\d\d$")
 _GROUPED = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
 _SCALE = {"thousand": 3, "million": 6, "billion": 9}
@@ -48,14 +51,15 @@ _SCALE_WORDS = re.compile(
 )
 _HEADING_UNIT = re.compile(
     rf"\((?:(?:in|all figures in|amounts in)[ \t]+)?(?P<inside>{_UNIT})[ \t]*(?:{_SHORT_SCALE})?\)"
-    rf"|(?P<short>{_UNIT})[ \t]*{_NOUGHTS}"
+    rf"|(?P<short>{_UNIT})[ \t]*{_SHORT_SCALE}"
     rf"|(?P<open>{_UNIT})(?=\s|$)(?![ \t]*[\d(.])"
     r"|\bin[ \t]+(?:(?:thousands|millions|billions)[ \t]+of[ \t]+)?(?:U\.?S\.?[ \t]+)?"
-    rf"(?P<word>{_WORDS})",
+    rf"(?P<word>{_WORDS})"
+    r"|(?P<share>\((?:%|percent|per cent)[^()]{0,40}\))",
     re.IGNORECASE,
 )
 _SENTENCE = re.compile(
-    r"\b(?:shall|will|must|may|is|are|was|were|has|have|agrees?)\b", re.IGNORECASE
+    r"\b(?:shall|will|must|(?-i:may)|is|are|was|were|has|have|agrees?)\b", re.IGNORECASE
 )
 _NOT_MONEY = re.compile(
     r"\b(?:quantity|qty|units?|number|no\.|shares?|hours?|days?|months?|year|percent(?:age)?|rate|"
@@ -64,7 +68,8 @@ _NOT_MONEY = re.compile(
 )
 _MOST_ROWS = 400
 _MOST_LINE = 400
-_HEADING_LINES = 5
+_HEADING_LINES = 10
+_SHORT_LINE = 40  # a line between rows, such as "Later payments"
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,6 +86,7 @@ class Cell:
     code: str | None
     """The ISO code, or ``None`` for a bare "$"."""
     scale: int = 0
+    form: str = "money"  # or "percent"
 
 
 @dataclass(slots=True)
@@ -112,6 +118,9 @@ def table_cells(text: str) -> Iterator[Cell]:
             blank += 1
             continue
         row = _row(line, begin)
+        if not row and rows and blank <= 1 and _divides(line):
+            blank = 0
+            continue
         if row and (blank <= 1 or not rows) and len(rows) < _MOST_ROWS:
             rows.append(row)
         else:
@@ -128,6 +137,18 @@ def table_cells(text: str) -> Iterator[Cell]:
         blank = 0
     if rows:
         yield from _read(rows, heading)
+
+
+def _divides(line: str) -> bool:
+    """Tell a line that only splits a table into groups from one that ends it."""
+    words = line.strip()
+    return (
+        len(words) <= _SHORT_LINE
+        and words[-1] not in ".:;,"
+        and not _SENTENCE.search(words)
+        and not _HEADING_UNIT.search(words)
+        and not _SCALE_WORDS.search(words)
+    )
 
 
 def _row(line: str, begin: int) -> _Row | None:
@@ -240,33 +261,34 @@ def _without_notes(figures: list[_Figure]) -> list[_Figure]:
 
 def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Cell]:
     """Use a currency in the heading or the caption when no figure has its own."""
-    last = heading[-1] if heading else ""
-    marks = list(_HEADING_UNIT.finditer(last))
-    if marks and not _SENTENCE.search(last):
-        tail = last[marks[-1].end() :].strip(" |)")
-        columns = len(marks) if not tail else 0
-    else:
-        columns = 0
-        for line in reversed(heading[:-1]):
-            marks = [] if _SENTENCE.search(line) else list(_HEADING_UNIT.finditer(line))
-            if marks:
-                break
+    lines = list(heading)
+    while len(lines) > 1 and _divides(lines[-1]):
+        lines.pop()  # "First payment", over the first group of rows
+    marks: list[re.Match[str]] = []
+    columns = 0
+    for line in reversed(lines):
+        marks = [] if _SENTENCE.search(line) else list(_HEADING_UNIT.finditer(line))
+        if marks:
+            at_end = line is lines[-1] and not line[marks[-1].end() :].strip(" |)")
+            columns = len(marks) if at_end else 0
+            break
     if not marks:
         return
-    codes = {_CODES.get(_unit(m)) for m in marks}
-    if len(codes) != 1:
+    kinds = ["percent" if m["share"] else "money" for m in marks]
+    codes = {_CODES.get(_unit(m)) for m in marks if not m["share"]}
+    if len(codes) > 1 or (not codes and not columns):
         return
-    code = codes.pop()
+    code = next(iter(codes), None)
     mixed = bool(_NOT_MONEY.search(" ".join(heading)))
     for row in rows:
         size = len(row.figures)
         for k, figure in enumerate(row.figures):
-            if columns and size >= columns:
-                money = k >= size - columns
-                money = money or (not mixed and bool(_GROUPED.match(figure.text)))
-            else:
-                money = bool(_GROUPED.match(figure.text)) or (not mixed and bool(scale))
-            cell = _cell(figure, code, scale) if money else None
+            form = None
+            if columns and size >= columns and k >= size - columns:
+                form = kinds[k - size + columns]
+            elif codes and (_GROUPED.match(figure.text) or (scale and not mixed)):
+                form = "money"
+            cell = _cell(figure, code, scale, form) if form else None
             if cell:
                 yield cell
 
@@ -275,8 +297,10 @@ def _unit(mark: re.Match[str]) -> str:
     return (mark["inside"] or mark["short"] or mark["open"] or mark["word"]).lower()
 
 
-def _cell(figure: _Figure, code: str | None, scale: int) -> Cell | None:
+def _cell(figure: _Figure, code: str | None, scale: int, form: str = "money") -> Cell | None:
     if figure.percent or len(figure.text) == 1:  # "Year 1", or a dash
         return None
-    value = Decimal(figure.text.replace(",", "")).scaleb(scale)
-    return Cell(figure.after_sign, figure.end, value, code, scale)
+    value = Decimal(figure.text.replace(",", ""))
+    if form == "percent":
+        return Cell(figure.after_sign, figure.end, value, None, 0, form)
+    return Cell(figure.after_sign, figure.end, value.scaleb(scale), code, scale)

@@ -877,6 +877,9 @@ class Reader:
         if pence and (self.has_pounds or following in {"per", "a", "/"}):
             pounds = _Currency("GBP", i + 1, "stated" if self.has_pounds else "assumed")
             return "money", i + 1, replace(pounds, factor=Decimal("0.01"))
+        if word in {"mill", "mills"} and following in {"per", "/"} and number:
+            # a tenth of a cent, used in electricity rates
+            return "money", i + 1, replace(self._settle("$", i + 1), factor=Decimal("0.001"))
         if word in SUBUNITS:
             base = SUBUNITS[word]
             currency = (
@@ -1092,6 +1095,8 @@ class Reader:
             return None
         if self.tokens[last - 1].end != cell.end:
             return None
+        if cell.form == "percent":
+            return self._make(first, last, "percent", _Number(cell.value, last))
         currency = (
             _Currency(cell.code, last, "table")
             if cell.code
