@@ -32,6 +32,7 @@ from lexnlp.extract.en.durations import get_duration_list
 from lexnlp.extract.en.entities.nltk_maxent import get_companies, get_parties_as
 from lexnlp.extract.en.money import get_money_list
 from lexnlp.extract.en.percents import get_percent_list
+from lexnlp.extract.en.regulations import get_regulation_list
 from lexnlp.extract.en.trademarks import get_trademark_list
 from lexnlp.extract.en.urls import get_url_list
 from lexnlp.extract.es.definitions import get_definition_list as get_es_definitions
@@ -64,6 +65,7 @@ HANGS: list[tuple[str, Callable, str, int | None]] = [
     ("en-amount-digits", get_amount_list, "1" * 12000, 1),
     ("en-amount-headings", get_amount_list, "\n1. " * 1000, 1000),
     ("en-act-titles", get_act_list, "Aa   " * 2000 + "; the Clean Air Act of 1970", 1),
+    ("en-regulation-digits", get_regulation_list, "1" * 40000 + "; 123 Stat. 45", 1),
     ("en-company-banks", lambda text: list(get_companies(text)), "Bank " * 2000 + "; Acme, Inc.", None),
     ("en-trademark-letters", get_trademark_list, "A" * 12000 + " (Widget™)", 1),
     ("en-copyright-percents", get_copyright_list, "% " * 5000 + "© 2019 Acme Corp", None),
