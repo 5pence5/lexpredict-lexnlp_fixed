@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 
+from .actors import acting_parties
 from .bodies import add_common_names, add_defined_names, defined_parties, listed_bodies, read_bodies
 from .forms import role_parties
 from .introduction import (
@@ -119,7 +120,7 @@ _NO_CONTRACT = re.compile(
     r"(?i)\bfor\s+immediate\s+release\b|(?:^|\n)\s*(?:press|news)\s+release\b"
 )
 # A blank line after every printed line, where a sentence goes on.
-_WRAP = re.compile(r"(?<=[^\n]{45})(?<![.:;])[ \t]*\n(?:[ \t]*\n)+(?=[ \t]*[A-Za-z(\"“])")
+_WRAP = re.compile(r"(?<=[^\n]{45})(?<![.:; \t])[ \t]*\n(?:[ \t]*\n)+(?=[ \t]*[A-Za-z(\"“])")
 
 
 def _with_bodies(text: str, drafts: list[Draft]) -> list[Draft]:
@@ -150,17 +151,8 @@ def _without_bare_roles(drafts: list[Draft]) -> list[Draft]:
     return [] if bare else drafts
 
 
-def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
-    """Return one record for each party to the contract in ``text``.
-
-    ``title`` is the contract's title when it is known from elsewhere. It only
-    helps to work out what each party does when the contract gives no role.
-    """
-    text = _WRAP.sub(
-        lambda m: m[0].replace("\n", " ", m[0].count("\n") - 1), text.translate(_PRINT)
-    )
-    if _NO_CONTRACT.search(text, 0, 700):
-        return PartyResult(())
+def _find_drafts(text: str) -> list[Draft]:
+    """Try each reading in turn, the surest first, until two parties are known."""
     drafts = tidy(text, _merge(read_introduction(text)))
     drafts = _without_bare_roles(drafts)
     drafts = _with_bodies(text, drafts)
@@ -192,7 +184,23 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
         drafts = named if len(named) >= 2 else drafts
     if len(drafts) < 2:
         drafts += role_parties(text, drafts)
-    drafts = tidy(text, drafts)
+    if len(drafts) < 2:
+        drafts = sorted([*drafts, *acting_parties(text, drafts)], key=lambda d: d.start)
+    return drafts
+
+
+def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
+    """Return one record for each party to the contract in ``text``.
+
+    ``title`` is the contract's title when it is known from elsewhere. It only
+    helps to work out what each party does when the contract gives no role.
+    """
+    text = _WRAP.sub(
+        lambda m: m[0].replace("\n", " ", m[0].count("\n") - 1), text.translate(_PRINT)
+    )
+    if _NO_CONTRACT.search(text, 0, 700):
+        return PartyResult(())
+    drafts = tidy(text, _find_drafts(text))
     if not drafts:
         return PartyResult(())
     drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])

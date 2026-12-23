@@ -229,6 +229,17 @@ _PUBLIC_BODY = re.compile(
     rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s{{1,3}}(?i:and|&)\s{{1,3}}(?=(?i:{_POLICY})\b){_LIST}"
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
+# "the Health and Safety Executive", "Office of Rail and Road (ORR)": one body, not two.
+_JOINED_BODY = re.compile(
+    rf"(?:{_CAP}\s){{1,2}}(?i:and)\s(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b"
+    rf"|(?i:office|department|ministry|institute)\s(?i:of|for)\s{_CAP}(?:\s{_CAP})?\s(?i:and)\s{_CAP}(?:\s{_CAP})?(?=\s*(?:[(,.\n]|(?i:in|for|concerning|regarding|relating)\b))"
+)
+# Countries with "and" in their names.
+_LAND_AND = re.compile(
+    r"(?i:governments?|republic|state|kingdom)\s+(?i:of)\s+(?i:the\s+)?(?i:united\s+kingdom\s+of\s+great\s+britain\s+and\s+(?:northern\s+)?ireland"
+    r"|(?:(?:republic|state|federation)\s+of\s+)?(?:trinidad\s+and\s+tobago|antigua\s+and\s+barbuda|bosnia\s+and\s+herzegovina|"
+    r"(?:saint|st\.?)\s+kitts\s+and\s+nevis|sao\s+tome\s+and\s+principe))\b"
+)
 _NAMED_BODY = re.compile(
     r"(?i:the\s+)?(?i:(?:lords\s+)?commissioners\s+(?:for|of)\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?:(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
     r"|(?i:government)\s+(?i:in|of)\s+(?i:the\s+)?(?:(?i:commonwealth|dominion|republic|union|kingdom)\s+(?i:of)\s+(?i:the\s+)?)?[A-Z][A-Za-z]+(?:\s(?!(?i:and)\b)[A-Z][A-Za-z]+){0,3})"
@@ -261,12 +272,29 @@ def _public_body(text: str, pos: int, limit: int) -> int | None:
     return None if FORM_RE.match(after.lstrip(" ,")) or has_form(match[0]) else match.end()
 
 
+def _joined_body(text: str, start: int, limit: int) -> int | None:
+    if land := _LAND_AND.match(text, start, limit):
+        return land.end()
+    if text[max(0, start - 4) : start].lower().strip() != "the":
+        return None  # "Alder and Harbor Agency" can be two parties
+    match = _JOINED_BODY.match(text, start, min(limit, start + 160))
+    if match is None:
+        return None
+    left = re.split(r"(?i)\sand\s", match[0])[0]
+    own = looks_organisational(left) and not re.match(
+        r"(?i)(?:office|department|ministry|institute)\b", left
+    )
+    return None if own or has_form(match[0]) else match.end()
+
+
 def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     """Read a party name that starts at ``pos``; return its range, or ``None``."""
     pos = _skip_space(text, pos, limit)
     start = pos + 4 if text.startswith("the ", pos) else pos
     named = _NAMED_BODY.match(text, start, limit)
     end = named.end() if named else _public_body(text, start, limit)
+    if end is None:
+        end = _joined_body(text, start, limit)
     span = (start, end) if end else _read_name(text, pos, limit)
     if (
         span
@@ -283,6 +311,8 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         and re.match(r"\s+(?:REGARDS|FOLLOWS|TO|THE|AN?)\b", text[span[1] : span[1] + 12])
     ):
         return span[0], span[1] - 3  # "... IN IRELAND AS REGARDS THE GATEWAY"
+    if span and (topic := re.search(r"\s(?:CONCERNING|REGARDING|RELATING)\b", text[slice(*span)])):
+        return span[0], span[0] + topic.start()
     if span and not end and has_form(text[slice(*span)]):
         office = re.compile(
             r"(?i)(?:\w+\s){0,3}?(?:department|ministry|commonwealth|state|republic|kingdom|government|city|county)\sof\s.*?(?=\sand\s)"

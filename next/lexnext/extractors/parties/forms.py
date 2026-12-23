@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: PLR0915, RUF001 - quotes as contracts print them, and one long reading
 
 """Finding the parties of forms and templates that never name them.
 
@@ -94,11 +95,22 @@ _MEANS = (
 _YOU = re.compile(
     r"\b[Yy]ou\s+(?:shall|must|will|agree|undertake|are\s+(?:required|responsible))\b"
 )
+_YOU_THE = re.compile(
+    r"\b[Yy]ou,\s+the\s+(?P<a>[a-z]{4,14}),|[“\"‘'][Yy]ou[”\"’'][^.;]{0,60}?\bmeans?\s+(?:the\s+)?(?P<b>[a-z]{4,14})\b"
+)
 _NATIONS = re.compile(r"(?i)\b(?:commission|court|auditors?|audit|parliament|assembly)\b")
+
+
+_THROUGH = re.compile(
+    r"\b[Tt]he\s+((?:United\s+States|UNITED\s+STATES)(?:\s+(?:of|OF)\s+(?:America|AMERICA))?),?\s+"
+    r"acting\s+(?:by\s+and\s+)?through\b"
+)
 
 
 def _body_parties(text: str, least: int = 3) -> list[Draft]:
     """Return the public bodies that the text gives duties to, for example "AHA shall"."""
+    if through := _THROUGH.search(text, 0, min(len(text), 4000)):
+        return [Draft(clean(through[1]), *through.span(1), kind="government", source="form")]
     counts: dict[str, int] = {}
     for match in _BODY_ACTOR.finditer(text):
         name = re.sub(r"^(?:The|If|Where|That|When|Each)\s+", "", clean(match["name"]))
@@ -109,12 +121,19 @@ def _body_parties(text: str, least: int = 3) -> list[Draft]:
         r"\bSecretary\s+of\s+State(?:\s+for\s[^.;]{3,60}?)?\s(?:lays|sets)\s+(?:down|out)\b", text
     ):
         counts["Secretary of State"] = max(top, least, counts.get("Secretary of State", 0))
+    states = re.findall(
+        r"\b[Tt]he\s+(United\s+States)\s+(?:shall|will|may|must|is|becomes)\s", text
+    )
+    if len(states) >= 2:
+        counts["United States"] = max(top, least)
     for name, count in counts.items():
         initials = re.fullmatch(r"[A-Z]{3,6}", name)
         minister = name == "Secretary of State"
-        if count < max(least, top / 4) or not (initials or is_body(name)):
+        if count < max(least, top / 4) or not (
+            initials or is_body(name) or name == "United States"
+        ):
             continue
-        if is_role(name) and not minister:
+        if is_role(name) and not minister and name != "United States":
             continue
         if _NATIONS.search(name) or (initials and name in _NOT_INITIALS):
             continue
@@ -237,6 +256,8 @@ def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
         )
         key = role.lower().rstrip("s")
         last = key.rsplit(" ", 1)[-1]
+        if key == "united state":
+            continue
         if (last in _OUTSIDERS and key not in labelled) or not (is_role(role) or last in _MORE):
             continue
         counts[key] = counts.get(key, 0) + 1
@@ -261,6 +282,11 @@ def role_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     if reader and len(bodies) == 1 and not keys:
         label = Alias("you", reader.start(), reader.start() + 3, False)
         side = Draft(None, label.start, label.end, aliases=[label], kind="other", source="form")
+        if named := _YOU_THE.search(text):
+            role = named["a"] or named["b"]
+            if is_role(role):
+                at = named.start("a") if named["a"] else named.start("b")
+                side.aliases.append(Alias(role, at, at + len(role), True))
         return sorted([*bodies, side], key=lambda d: d.start)
     if len(keys) + len(drafts) + len(bodies) < 2:
         return []

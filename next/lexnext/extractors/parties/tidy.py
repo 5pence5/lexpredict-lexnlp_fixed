@@ -42,6 +42,7 @@ _JUNK = re.compile(
     r"deed\s+of\s+trust|table\s+of\s+contents|signature\s+page)"
     r"|(?:rights|shares|units|options|awards?)\s+(?:not|non)\b"
     r"|(?:inc|llc|corp|ltd|l\.?p|co)\.?,?\s+as$|notice\s+of\b|(?:stock\s+)?purchase\s+rights?$"
+    r"|(?:health|safety)$|government\s+and\s"
     r"|under\s+the\b|collectively\b|announcement\b|termination\s+of\b|(?:services?|add)$"
     r"|(?:compensation\s+|audit\s+)?committee\b|s\.?\s?\u00e0\s?r\.?\s?l\.?$"
     r"|(?:covered|eligible|participating|existing|each|such|several)\s+(?:employees?|persons?|participants?|purchasers?|lenders?|holders?)$"

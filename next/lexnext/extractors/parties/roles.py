@@ -163,6 +163,7 @@ def only_role(name: str) -> bool:
     return (
         is_role(name)
         and bool(first)
+        and not re.search(r"(?i)\b(?:association|union|federation|institute)\s+of\b", name)
         and (
             len(first) == 1
             or is_role(first[0])

@@ -89,7 +89,9 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             options.append(words[-1])
     else:
         words = core.split()
-        for size in range(len(words) - 1, 0, -1):
+        # "Wire" is the trade of the Wire Makers Union, and not a name for it.
+        least = 1 if words[-1:] and words[-1].lower() in {"union", "federation"} else 0
+        for size in range(len(words) - 1, least, -1):
             options.append(" ".join(words[:size]).rstrip(",&"))
         initials = "".join(
             w[0]

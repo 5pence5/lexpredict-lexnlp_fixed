@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: E501, RUF001 - long patterns, and dashes and quotes as contracts print them
 """Reading public bodies and unions that agree without the usual labels.
 
 "This memorandum is made between the Home Office, NHS England and the Department of
@@ -53,6 +54,124 @@ def body_kind(name: str) -> PartyKind:
     return "government" if kind == "individual" else kind
 
 
+_PARENT = re.compile(r"(?i)(?:U\.\s?S\.\s+)?department\s+of\b")
+_INITIALS = re.compile(r"\s{0,3}\(\s*(?:the\s+)?[\"“]?([A-Z][A-Za-z&]{1,8})[\"”]?\s*\)")
+# "between DCLG and NHBC", "given by FDQ to the Office of ... (Ofqual)"
+_SHORT_PAIR = re.compile(
+    r"\b(?i:between)\s+(?:the\s+)?(?P<a>[A-Z]{3,8})\s+(?i:and)\s+(?:the\s+)?(?P<b>[A-Z]{3,8})\b(?![ \t]+[A-Z])"
+)
+_GIVEN = re.compile(
+    r"\b(?i:undertaking|assurance|guarantee|commitment|pledge)s?\s+(?i:given|made|provided|offered)\s+(?i:by)\s+(?i:the\s+)?"
+    r"(?=[A-Z])"
+)
+
+
+def _stands_for(short: str, name: str) -> bool:
+    """Tell whether "CGA" is made of the first letters of "Common Ground Alliance"."""
+    words = re.findall(r"[A-Za-z][\w’']*", name)
+    letters = "".join(w[0] for w in words if w.lower() not in {"of", "and", "the", "for"})
+    return len(words) > 1 and letters.upper() == short.upper()
+
+
+def _short_sides(text: str, window: int) -> list[Draft]:
+    """Read parties that only have initials, or the two sides of an undertaking."""
+    for match in _SHORT_PAIR.finditer(text, 0, window):
+        if all(len(re.findall(rf"\b{match[g]}\b", text)) >= 3 for g in "ab"):
+            return [
+                Draft(match[g], *match.span(g), kind="other", source="form", score=2.0)
+                for g in "ab"
+            ]
+    for match in _GIVEN.finditer(text, 0, window):
+        giver = read_name(text, match.end(), window)
+        to = re.compile(r"\s*(?:\([^()\n]{1,40}\)\s*)?(?i:to)\s+(?i:the\s+)?").match(
+            text, giver[1] if giver else match.end(), window
+        )
+        taker = read_name(text, to.end(), window) if to else None
+        if giver and taker and is_body(clean(text[slice(*taker)])):
+            out = []
+            for span in (giver, taker):
+                name = clean(text[slice(*span)])
+                draft = Draft(name, *span, kind=body_kind(name), source="form", score=2.0)
+                if short := re.compile(r"\s*\(\s*([A-Z][A-Za-z]{2,9})\s*\)").match(text, span[1]):
+                    draft.aliases.append(Alias(short[1], *short.span(1), False))
+                out.append(draft)
+            return out
+    return []
+
+
+_JOB = re.compile(r"(?i)(?:deputy|chief|head|director|permanent|assistant|managing|executive)\s")
+_PLACES = frozenset(["city", "town", "village", "county", "state"])
+_DEAR = re.compile(r"(?m)^[ \t]*Dear\s+[A-Z\[]")
+
+
+def _letterhead(text: str) -> list[Draft]:
+    """Read the body that writes a letter and the body it writes to, both above "Dear"."""
+    dear = _DEAR.search(text, 0, 2500)
+    if dear is None:
+        return []
+    found: list[Draft] = []
+    for line in re.compile(r"(?m)^[ \t]*(?=[A-Z])").finditer(text, 0, dear.start()):
+        span = read_name(text, line.end(), dear.start())
+        name = clean(text[slice(*span)]) if span else ""
+        if (
+            not span
+            or len(name.split()) < 2
+            or _JOB.match(name)
+            or not is_body(name)
+            or only_role(name)
+        ):
+            continue
+        if has_form(name) or name.split()[0].lower() in _PLACES:
+            return []
+        if "\n" not in text[slice(*span)] and all(not same_name(d.name or "", name) for d in found):
+            found.append(Draft(name, *span, kind=body_kind(name), source="form", score=2.0))
+    return found if len(found) == 2 else []
+
+
+_HEADING = re.compile(r"(?im)^[ \t]*parties\s+to\s+(?:the|this)\s[^\n]{0,60}$")
+_ITEM = re.compile(
+    r"[ \t]*(?:(?:[-–•*]|\(?(?:\d{1,2}|[a-z]|[ivx]{1,4})[.)])[ \t]*)*(?:[Tt]he[ \t]+)?(?P<item>[^\n]*)$",
+    re.M,
+)
+
+
+def _under_heading(text: str, window: int) -> list[Draft]:
+    """Read the names below "PARTIES TO THE AGREEMENT", one on each line."""
+    heading = _HEADING.search(text, 0, window)
+    if heading is None:
+        return []
+    out: list[Draft] = []
+    label: Alias | None = None
+    for line in _ITEM.finditer(text, heading.end(), min(len(text), heading.end() + 3000)):
+        item = line["item"].rstrip(" \t.;,").removesuffix(" and").rstrip(" \t.;,")
+        if not item:
+            continue
+        at = line.start("item")
+        if item.endswith(":"):
+            word = item[:-1].strip()
+            label = Alias(word, at, at + len(word), True) if is_role(word) else None
+            continue
+        if _NEXT_PART.match(line[0]) or len(item.split()) > 14:
+            break
+        span = read_name(text, at, line.end())
+        if not (is_body(item) or has_form(item)) or not item[0].isupper():
+            if out:
+                break
+            continue
+        # A name that fills its line is whole, whatever it has inside.
+        end = (
+            at + len(item)
+            if span is None or item[len(clean(text[slice(*span)])) :].strip()
+            else span[1]
+        )
+        name = clean(text[at:end])
+        out.append(
+            Draft(name, at, end, kind=body_kind(name), aliases=[label] if label else [], score=3.0)
+        )
+        label = None
+    return out if len(out) >= 2 else []
+
+
 def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
     """Read "A, B (B's label) and C" for as long as each item is a body."""
     out: list[Draft] = []
@@ -70,7 +189,12 @@ def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
             return out, group.end()
         span = read_name(text, at, limit)
         name = clean(text[slice(*span)]) if span else ""
-        if not span or not is_body(name) or only_role(name):
+        if span and _PARENT.match(name) and out and not text[pos:at].strip():
+            pos = span[1]  # "the Safety Administration, U.S. Department of Labor"
+            continue
+        short = _INITIALS.match(text, span[1], limit) if span else None
+        known = is_body(name) or bool(short and _stands_for(short[1], name))
+        if not span or not known or only_role(name):
             break
         draft = Draft(name, *span, kind=body_kind(name), score=3.0)
         pos = span[1]
@@ -95,6 +219,8 @@ def _read_list(text: str, start: int, limit: int) -> tuple[list[Draft], int]:
 def read_bodies(text: str) -> list[Draft]:
     """Read the longest list of bodies that the first pages say the document is between."""
     window = min(len(text), 5000)
+    if listed := _under_heading(text, window):
+        return listed
     best: list[Draft] = []
     for pattern in (_BETWEEN, _SENTENCE):
         for match in pattern.finditer(text, 0, window):
@@ -106,7 +232,7 @@ def read_bodies(text: str) -> list[Draft]:
                 sum(len(d.name or "") for d in best),
             ):
                 best = found
-    return best
+    return best or _short_sides(text, window) or _letterhead(text)
 
 
 _NAMES_IN = re.compile(
