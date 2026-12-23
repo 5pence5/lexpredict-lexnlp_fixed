@@ -296,7 +296,8 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
         if cue == "upon" and _about_time(toks, j, b):
             kind = "timing"
         end = _end(toks, j, b, cue, kind, front)
-        out.append(Phrase(kind, i, end, cue))
+        if cue in CLOSED or any(t.low not in ("that", ",") for t in toks[j:end]):
+            out.append(Phrase(kind, i, end, cue))
         i = max(end, i + 1)
     return out
 

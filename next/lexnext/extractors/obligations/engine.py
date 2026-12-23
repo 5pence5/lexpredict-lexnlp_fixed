@@ -93,6 +93,8 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
 
     def _draft(self, t: Trigger, a: int, b: int, its: list[Item], out: list[Draft]) -> Draft | None:  # noqa: PLR0915
         toks = self.toks
+        if t.verb >= len(toks):  # the text stops before saying what is to be done
+            return None
         prev = out[-1] if out else None
         if self._ghost and (prev is None or self._ghost.trig.a > prev.trig.a):
             prev = self._ghost

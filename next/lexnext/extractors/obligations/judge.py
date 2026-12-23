@@ -171,9 +171,8 @@ class JudgeReader(TextReader):
             if s.person:
                 if kind == "exemption" and self._low(t.verb + 1) in ("breach", "default"):
                     return kind, bearer, 0.8
-                if (
-                    verb in ("a", "an", "the", "in", "deemed", "subject", "considered")
-                    or self.toks[t.verb].cap
+                if verb in ("a", "an", "the", "in", "deemed", "subject", "considered") or (
+                    t.verb < len(self.toks) and self.toks[t.verb].cap
                 ):
                     return None
                 return kind, bearer, 0.6

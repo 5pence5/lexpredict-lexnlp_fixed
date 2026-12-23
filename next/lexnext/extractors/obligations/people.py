@@ -82,6 +82,7 @@ class People:
                 j += n.low in lx.MODALS
                 while j < len(toks) - 1 and (is_adverb(toks[j]) or toks[j].low == "hereby"):
                     j += 1
+                j = min(j, len(toks) - 1)
                 if (
                     n.low not in lx.MODALS
                     or toks[j].low in _ACTIVE
@@ -159,6 +160,8 @@ class People:
 
     def phrase(self, i: int, b: int) -> int | None:
         """If a noun phrase naming a person starts at ``i``, return the index after it."""
+        if i >= len(self.toks):
+            return None
         t = self.toks[i]
         if t.low in lx.PRONOUNS:
             return i + 1

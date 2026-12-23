@@ -21,6 +21,12 @@ SAMPLES = [
     "Overdue sums bear interest at 4% per annum.",
     "Nothing here is a duty.",
 ]
+# Each one used to fail when the text stopped after "will", "not be" or "by".
+FRAGMENTS = [
+    "In no event will the City will be liable, and they will not be the owner of the Site.",
+    "All fees will be paid by the Buyer, and the Agent shall be solely responsible for tax.",
+    "Upon termination of this Agreement the Licensee shall not be entitled to use the Marks.",
+]
 
 
 def one(text: str) -> Norm:
@@ -164,6 +170,19 @@ def test_plugin_rules() -> None:
     check_extractor(ObligationExtractor(), SAMPLES, "en", setup=register)
     check_scaling(ObligationExtractor(), SAMPLES[2], setup=register)
     check_hostile(ObligationExtractor(), setup=register)
+
+
+@pytest.mark.parametrize("text", [*SAMPLES, *FRAGMENTS])
+def test_text_cut_anywhere(text: str) -> None:
+    for i in range(len(text) + 1):
+        for piece in (text[:i], text[i:]):
+            for norm in extract(piece).norms:
+                assert piece[norm.span.start : norm.span.end] == norm.span.text
+
+
+def test_cue_without_content_is_no_condition() -> None:
+    norm = one("The Buyer shall accept all orders, provided, however, that")
+    assert norm.conditions == ()
 
 
 def test_through_the_core() -> None:

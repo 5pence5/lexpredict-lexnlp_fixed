@@ -72,7 +72,7 @@ class TextReader:
             t = self.toks[j]
             if t.text in ".;:" or t.label:
                 return None
-            if t.text == ",":
+            if t.text == "," or t.low == "nor":
                 return None
             if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
                 return j
