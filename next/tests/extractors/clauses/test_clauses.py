@@ -221,7 +221,8 @@ def test_finds_a_type_that_only_one_sentence_is_about() -> None:
     filler = (
         "The Supplier shall deliver the Goods to the warehouse named in each purchase order and "
         "shall pack them for sea freight. The Buyer shall inspect the Goods on arrival and report "
-        "any shortage or damage to the Supplier. The Supplier shall replace damaged Goods in ten days. "
+        "any shortage or damage to the Supplier. The Supplier shall then replace the damaged Goods "
+        "within ten days. "
     )
     text = filler * 3 + LAW + " " + filler * 3
     (law,) = lexnext.extract(text, kinds=["clause.governing_law"], locale="en")
