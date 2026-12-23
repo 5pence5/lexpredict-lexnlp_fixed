@@ -246,3 +246,37 @@ def test_price_without_a_currency_is_in_that_of_the_country():
 @pytest.mark.parametrize("text", ["10%ige", "zehnprozentige"])
 def test_german_percent_adjectives(text):
     assert found(f"eine {text} Beteiligung", "de", PERCENT) == [(text, "10", "percent")]
+
+
+@pytest.mark.parametrize(
+    ("language", "text"),
+    [
+        ("pt", "condutor de 26 a 22 AWG."),
+        ("pt", "Custo total: a - e\n6.15. Cópias das notas"),
+        ("pt", "VALOR GLOBAL R$\n1.1. O licitante deverá"),
+        ("en", "Total cost:\n6.15. Copies of the invoices"),
+    ],
+)
+def test_wire_gauges_and_section_numbers_are_not_money(language, text):
+    check(text, language, [], MONEY)
+
+
+def test_amount_on_the_next_line_is_money():
+    check("The price is $\n6.15. The buyer pays", "en", [("$\n6.15", "6.15", "USD")], MONEY)
+    check("R$\n1,05\nTotal", "pt", [("R$\n1,05", "1.05", "BRL")], MONEY)
+
+
+@pytest.mark.parametrize(
+    "written",
+    [
+        "R$ 601.618,50 (seissentos e um mil sessentos e dezoito reais e cinquenta centavos)",  # misspelt
+        "R$ 601.618,50 (seiscentos e um mil, seiscentos e dezoito\nreais e cinquenta centavos",  # never closed
+    ],
+)
+def test_damaged_words_behind_figures_are_one_amount(written):
+    check(f"valor de {written}.\nMáximo", "pt", [(written, "601618.5", "BRL")], MONEY)
+
+
+def test_other_amounts_in_brackets_stay_separate():
+    text = "$105 (plus five dollars)"
+    check(text, "en", [("$105", "105", "USD"), ("five dollars", "5", "USD")], MONEY)

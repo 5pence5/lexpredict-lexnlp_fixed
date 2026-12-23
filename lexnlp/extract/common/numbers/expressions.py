@@ -588,6 +588,9 @@ class QuantityReader:
             window[-1] in _SYMBOLS or window[-1].isspace() or window[-1].isalpha() or window[-1] in ".:[/"
         ):
             return None
+        # "$" at the end of a line, then "1.1. The bidder". "$\n6.15. The buyer" can be a price in English
+        if self._is_heading(number) and (self.language != "en" or number.value.as_tuple().exponent > -2):
+            return None
         match = _SLASHED_PREFIX_RE.search(window)
         if match:
             code = {"cz$": "BRC", "ncz$": "BRN"}.get(match.group("word").lower())
@@ -620,6 +623,11 @@ class QuantityReader:
         if (required and required != word) or (word.isupper() and len(word) == 2 and not number.is_formatted):
             return None
         return _Currency(currencies.PREFIXES[lower], STATED, edge)
+
+    def _is_heading(self, number: Number) -> bool:
+        """The number of a section on a new line: "6.15. Copies of the invoices" """
+        lead = self.text[max(0, number.start - 3) : number.start].rstrip(" \t")
+        return lead.endswith("\n") and bool(_HEADING_RE.match(self.text, number.start))
 
     def _symbol_before(self, match: re.Match, offset: int) -> _Currency:
         symbol, word, space = match.group("symbol"), match.group("word"), match.group("space")
@@ -848,7 +856,7 @@ class QuantityReader:
             return None
         begin = max(self.numbers[index - 1].end if index else 0, number.start - 60)
         trigger = self.patterns.price.search(self.text, begin, number.start)
-        if not trigger:
+        if not trigger or self._is_heading(number):
             return None
         written = self.text[number.start : number.end]
         if not (trigger.group("near") is not None or re.search(r"\d[.,]\d\d$", written)):
@@ -1169,7 +1177,7 @@ class QuantityReader:
         for item in found:
             item = self._include_legal_tender(item)
             previous = merged[-1] if merged else None
-            joined = previous and self._join(previous, item)
+            joined = previous and (self._join(previous, item) or self._join_misspelt(previous, item))
             if joined:
                 merged[-1] = joined
                 continue
@@ -1190,10 +1198,12 @@ class QuantityReader:
     def _join(self, first: Quantity, second: Quantity) -> Quantity | None:
         if first.kind != second.kind or not _PAREN_BETWEEN_RE.fullmatch(self.text, first.end, second.start):
             return None
-        closing = re.compile(r"[^()\[\]]{0,24}[)\]]").match(self.text, second.end)
-        if not closing or not _same(first.value, second.value):
+        if not _same(first.value, second.value):
             return None
-        end = second.end if closing.group().strip(" )]\n") else closing.end()
+        closing = re.compile(r"[^()\[\]]{0,24}[)\]]").match(self.text, second.end)
+        if not closing and re.search(r"\d", self.text[second.start : second.end]):
+            return None  # words that repeat the figures are enough, even when the bracket is never closed
+        end = closing.end() if closing and not closing.group().strip(" )]\n") else second.end
         if first.kind == RATIO and first.right != second.right:
             return None
         unit, basis = first.unit, first.basis
@@ -1205,6 +1215,19 @@ class QuantityReader:
         # "one third percent (0.33%)": the words are more exact here
         exact = first if first.value.as_tuple().exponent < second.value.as_tuple().exponent else second
         return replace(first, end=end, value=exact.value, unit=unit, basis=basis)
+
+    def _join_misspelt(self, first: Quantity, second: Quantity) -> Quantity | None:
+        """ "R$ 601.618,50 (seissentos e um mil e dezoito reais e cinquenta centavos)": only the last words are readable"""
+        if first.kind != MONEY or second.kind != MONEY or first.unit != second.unit or second.value >= first.value:
+            return None
+        if re.search(r"\d", self.text[second.start : second.end]) or not _MISSPELT_SUM_RE.fullmatch(
+            self.text, first.end, second.start
+        ):
+            return None
+        closing = re.compile(r"\s*[)\]]").match(self.text, second.end)
+        if not closing or all(first.value % part != second.value for part in (10, 100, 1000)):
+            return None
+        return replace(first, end=closing.end())
 
     def _include_words_behind(self, item: Quantity) -> Quantity:
         """ "$5,000.00 (five thousand)" """
@@ -1303,6 +1326,10 @@ _TIME_UNIT_RE = re.compile(
     r"semanas?|horas?|minutos?|people|persons|pages|copies|units|shares)(?!\w)",
     re.IGNORECASE,
 )
+
+
+_HEADING_RE = re.compile(r"\d{1,2}\.\d{1,2}\.\s+[^\W\d_]")
+_MISSPELT_SUM_RE = re.compile(r"\s{0,2}[(\[][^()\[\]\d]{3,120}\s(?:and|e|y|und|mil|thousand)\s+")
 
 
 def _is_sum(written: str) -> bool:
