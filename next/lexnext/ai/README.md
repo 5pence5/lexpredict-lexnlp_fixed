@@ -24,6 +24,7 @@ else:
 |---|---|
 | `answered` | There is an answer, and every quote behind it is in the document |
 | `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree. Read the quotes first |
+| `left_blank` | The contract has a place for it that is still empty, such as "[insert date]". The quotes show where |
 | `not_found` | The model read all of the document and found nothing |
 | `not_found_in_part_read` | Nothing was found, but some of the document was not read |
 | `conflict` | A field has several different values. They are in `alternatives` |
@@ -32,7 +33,16 @@ else:
 
 An answer you should check is false in `if answer:`, so it is never used by accident. Its text and quotes are there when you ask for them. For a field, `value` is then `None` and the value is in `found`.
 
-For several questions about one document, use `ask_many`. It is faster, because the model reads the text only once if its server keeps what it read last.
+Use `ask_many` for several questions about one document.
+
+## How a question is answered
+
+1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
+2. **Read.** The model sees those passages with a number before each sentence. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
+3. **Check.** The answer is checked against its sentences, see below.
+4. **Read on.** Without a sound answer, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+
+`search=` takes a better search: any object with `scores(text, spans, query)`. It must run on this machine.
 
 ## Fill in fields
 
@@ -65,16 +75,20 @@ facts = extract(text, locale="en-US").extractions
 answer = ask(text, "When does the agreement end?", model=model, facts=facts)
 ```
 
-When the first reading finds nothing, or only something that fails the checks, the model takes one closer look at the few passages most likely to hold the answer. They are chosen by the words of the question. With `facts`, passages with a fact of the right kind count for more, such as dates for "when", and the model is told what those facts are. It still has to quote the contract. Such an answer has the issue `found_on_second_reading`. `look_again=False` turns this off.
+Passages with a fact of the right kind are then read earlier, such as those with dates for "when".
+
+Fields are read from the whole contract. When nothing sound is found, the model takes one closer look at the likeliest passages, and is told which facts are in them. It still has to quote the contract. Such a value has the issue `found_on_second_reading`. `look_again=False` turns this off.
 
 ## What is checked
 
-1. **The quote is in the document.** Every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
+1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies it, so that the value stands in few words, and the copy is checked: every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
 5. **The figures in an answer are in its quotes.**
 6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
+
+The second check is made for every answer and every single value. For a field with `many=True` it is made only with `second_look="always"`.
 
 A model that fails gets one more try.
 
@@ -118,7 +132,9 @@ From the command line:
 
 ## Long documents
 
-By default all of a document is read, in several requests if needed. Answers from different parts are then put side by side and asked about again. `read="relevant"` reads only the passages that share most words with the question. It is much quicker, but then "not found" proves little, and the status says so. `max_requests` refuses a document that would take more first requests than you want.
+A question about 200 pages takes as long as one about 20, because only the closest passages are read. Fields are read from the whole document, in several requests if needed.
+
+`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` reads only one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
 
 ## How well it works
 
