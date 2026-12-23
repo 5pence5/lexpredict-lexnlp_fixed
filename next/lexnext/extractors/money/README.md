@@ -70,3 +70,5 @@ Agreement with labels made by AI readers, on 140 passages from contracts that we
 | Formula, matching in full | 77 of 98 | 79% | 79 (71 to 87) |
 
 Two AI readers gave the same purpose 90.5% of the time, so about 90 is the most to expect there.
+
+On 76 whole contracts kept unseen and scored once, amounts printed with a figure reached 98% precision and 86% recall (F1 91, 81 to 99). The table reading described above changed nothing there: it was built on a few layouts, and tables set out in other ways are still missed.
