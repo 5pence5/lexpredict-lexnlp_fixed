@@ -89,7 +89,7 @@ test = [
   # which was otherwise skipped for want of the optional dependency.
   "pyarrow>=17",
   # Both citation engines are tested.
-  "eyecite>=2.7.8,<3",
+  "eyecite>=2.7.8,<2.8",
 ]
 dev = [
   "pytest>=8.3.0",
@@ -114,7 +114,7 @@ stanford = []
 # Case citations through Free Law Project's eyecite: case names, short forms,
 # supra and id. An extra because its dependency ``fast-diff-match-patch`` has
 # no wheel for Python 3.13+, so installing it needs a C++ compiler.
-citations = ["eyecite>=2.7.8,<3"]
+citations = ["eyecite>=2.7.8,<2.8"]
 tika = ["tika>=2.6.0"]
 hub = ["huggingface_hub>=0.25"]
 arrow = ["pyarrow>=17"]
@@ -140,7 +140,7 @@ test = [
   "pytest>=8.3.0",
   "pytest-cov>=5.0.0",
   "pytest-xdist>=3.6.0",
-  "eyecite>=2.7.8,<3",
+  "eyecite>=2.7.8,<2.8",
 ]
 lint = [
   "ruff>=0.15.0",
