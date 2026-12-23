@@ -124,7 +124,7 @@ LABELS = (
     ),
     (
         "payment_card",
-        rf"(?:visa|master\s?card|amex|american\s{{1,3}}express|(?:(?:credit|debit|payment|charge|discover)\s{{1,3}})?cards?)"
+        rf"(?:visa|master\s?card|amex|american\s{{1,3}}express|(?:(?:credit|debit|payment|charge|discover)\s{{1,3}})?(?<!\bID\s)cards?)"
         rf"{NUMBER_WORD}?",
     ),
     ("passport", rf"passports?{NUMBER_WORD}?"),
@@ -866,6 +866,9 @@ def _unlabelled_hits(text: str, labels: list[Label]) -> Generator[Hit]:
             # A mistyped FIGI may pass as an ISIN of Barbados.
             if kind == "isin" and token.startswith("BBG"):
                 continue
+            # "PROVISIONS30" is a line of a table of contents.
+            if kind == "isin" and sum(c.isdigit() for c in token) < 4:
+                continue
             # One in ten nine-digit numbers passes as a CUSIP.
             if kind == "cusip" and (token.isdigit() or not RE_CUSIP_FORM.fullmatch(token)):
                 continue
@@ -887,7 +890,7 @@ def _unlabelled_hits(text: str, labels: list[Label]) -> Generator[Hit]:
         # A row of a table is not a card number.
         spaced = " " in found and re.match(r"\s\d", text[match.end() : match.end() + 2])
         spaced = spaced or (" " in found and re.search(r"[\d,.]\s$", text[max(0, match.start() - 2) : match.start()]))
-        if hit and hit.check == PASSED and hit.confidence == "high" and not spaced:
+        if hit and hit.check == PASSED and hit.confidence == "high" and not spaced and "\n" not in found:
             confidence = "low" if found.isdigit() else "medium"
             yield hit._replace(confidence=confidence, reason="issuer prefix known, check digit passed")
 
@@ -908,9 +911,10 @@ def _unlabelled_hits(text: str, labels: list[Label]) -> Generator[Hit]:
     for match in RE_US_PHONE_FORM.finditer(text):
         if match.start() in excluded:
             continue
-        # "213 555 0134 200" is a row of a table, "29401 843-577-0660" is a zip code and a phone number.
+        # "213 555 0134" may be a row of a table, "29401 843-577-0660" is a zip code and a phone number.
         is_row = (match["join"] or "").isspace() and (
-            re.match(r"\s\d", text[match.end() : match.end() + 2])
+            match.group()[0] in "23456789"
+            or re.match(r"\s\d", text[match.end() : match.end() + 2])
             or re.search(r"\d\s$", text[max(0, match.start() - 2) : match.start()])
         )
         hit = None if is_row else _parse_us_phone(text, match.start(), labelled=False)

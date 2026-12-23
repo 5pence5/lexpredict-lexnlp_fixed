@@ -325,3 +325,10 @@ def test_probe():
             if found != case["expected"]:
                 wrong.append((case["text"], found))
     assert wrong == []
+
+
+def test_lines_of_contents_and_identity_cards_are_not_codes():
+    assert get_identifier_list("INDEMNIFICATION30\n\n36.\n\nMISCELLANEOUS PROVISIONS30\n") == []
+    assert get_identifier_list("(PRC ID Card No.: 150103600421102)") == []
+    assert get_identifier_list("4111\n1111\n1111\n1111") == []
+    assert get_identifier_list("in this lease;\n\n253\n254 1968, No. 15]") == []

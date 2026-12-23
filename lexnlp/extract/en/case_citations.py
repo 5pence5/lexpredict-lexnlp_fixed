@@ -34,6 +34,7 @@ from collections.abc import Generator, Iterable
 from dataclasses import dataclass, field
 
 from lexnlp.extract.common.annotations.case_citation_annotation import CaseCitationAnnotation
+from lexnlp.extract.en.court_registry import resolve_court
 
 try:
     from eyecite.models import (
@@ -594,7 +595,7 @@ class _Resolver:
             citation.year = None
         citation.court_text = court_text
         metadata.parenthetical = parenthetical or None
-        metadata.court = _get_court_id(court_text) if court_text else None
+        metadata.court = _get_court_id(court_text, citation.year) if court_text else None
         if metadata.court is None and any(edition.reporter.is_scotus for edition in citation.all_editions):
             metadata.court = "scotus"
         return end
@@ -674,19 +675,13 @@ _DATE_RE = re.compile(
     r"(?P<year>1[6-9]\d\d|20\d\d)(?:-\d\d)?[)\]]",
     re.IGNORECASE,
 )
-_CIRCUIT_RE = re.compile(
-    r"(?P<number>[1-9]|1[01])(?:st|nd|rd|th|d)? ?Cir\.?|C\.?A\.? ?(?:(?P<ca_number>[1-9]|1[01])(?:st|nd|rd|th|d)?|D\.? ?C\.?)"
-    r"(?: Cir\.?)?"
-)
 _BETWEEN_CITE_AND_DATE_RE = re.compile(r"(?:[\s\d,*&¶§_-]|\b(?:at|nn?|pp?|note|footnote|fn)\b\.?|\.\s?$)*")
 
 
-def _get_court_id(court_text: str) -> str | None:
-    circuit = _CIRCUIT_RE.fullmatch(court_text)
-    if circuit is None:
-        return eyecite_engine.get_court_id(court_text)
-    # courts-db knows "2d Cir." but not "3d Cir.", "2 Cir." or "CA 2"
-    return f"ca{circuit['number'] or circuit['ca_number'] or 'dc'}"
+def _get_court_id(court_text: str, year: int | None) -> str | None:
+    """Get the id of the court, or None if the text fits several courts."""
+    court = resolve_court(court_text, year).court
+    return court.court_id if court is not None else None
 
 
 def _read_parenthetical(text: str, start: int) -> str | None:

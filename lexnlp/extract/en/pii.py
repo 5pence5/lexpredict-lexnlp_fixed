@@ -38,15 +38,21 @@ RE_SSN_CONTEXT = re.compile(
 SSN_CONTEXT_LENGTH = 80
 
 US_PHONE_PATTERN = r"""
-(?<![\w\-.]|\d[\s)]|\d\()
-(?:\+?1[\-.\s]{1,2}\K)?
-(?:\((?P<area_code>[2-9][0-9]{2})\)[\-\s]*|(?P<area_code>[2-9][0-9]{2})(?:\s*[\-\u2010-\u2013.]\s*|\s))
+(?<![\w\-.]|\d[)]|\d\()
+(?:\+?1[\-.\s]{1,2}\K|(?<!\d\s)|(?=\())
+(?:\((?P<area_code>[2-9][0-9]{2})\)[\-\s]*|(?P<area_code>[2-9][0-9]{2})(?:\s*[\-\u2010-\u2013.]\s*|(?P<spaced>\s)))
 (?P<exchange>[2-9][0-9]{2})
 (?:\s*[\-\u2010-\u2013.]\s*|\s)
 (?P<last4>[0-9]{4})
 (?![\w]|[\-\u2010-\u2013.,]\d)
 """
 RE_US_PHONE = re.compile(US_PHONE_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.VERBOSE)
+# Three numbers in a row, such as pages of an index, are a phone number only if the text says so.
+RE_PHONE_CONTEXT = re.compile(
+    r"\b(?:tel|(?:tele|cell)?phones?|(?:tele)?fax|facsimile|telecop\w*|mobile|cell|call(?:ing)?|dial|contact|toll[ -]free)\b"
+    r"[^;\n]{0,40}\n?[^;\n]{0,20}$|\b1\s$",
+    re.IGNORECASE,
+)
 # A British NHS number is written like a phone number: 943 476 5919.
 RE_NHS_CONTEXT = re.compile(r"\bNHS\b[^;\n]{0,30}$", re.IGNORECASE)
 
@@ -128,6 +134,10 @@ def get_us_phone_annotations(text: str) -> Generator[PhoneAnnotation]:
     # Iterate through all potential matches
     for match in RE_US_PHONE.finditer(text):
         if RE_NHS_CONTEXT.search(text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]):
+            continue
+        if match["spaced"] and not RE_PHONE_CONTEXT.search(
+            text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]
+        ):
             continue
         # Get individual group matches
         captures = match.capturesdict()

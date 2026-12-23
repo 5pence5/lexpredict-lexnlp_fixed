@@ -291,6 +291,7 @@ _CIRCUIT_COURT_RE = re.compile(
 )
 # "4th Cir. Md." is the federal court on appeal from Maryland
 _CIRCUIT_AND_STATE_RE = re.compile(r"(\d{1,2}(?:st|nd|rd|th|d) Cir\.?),? ([A-Z][\w. ]*)")
+_INITIALS_RE = re.compile(r"(?:[A-Za-z]\. ?){2,6}")
 _DIVISION_RE = re.compile(r" ?[A-Z][\w.]+(?: [A-Z][\w.]+)? (?:Division|Div\.)")
 
 
@@ -828,6 +829,9 @@ class CourtRegistry:
         if court_ids:
             return court_ids, True
         key = _get_key(name)
+        if _INITIALS_RE.fullmatch(name) and not key.places:
+            # "I.C.C." is the Interstate Commerce Commission and not an intermediate court
+            return None
         if not key.words.difference(key.places) and (key.names_court or not key.words):
             return None
         places = key.places + ([UNITED_STATES] if key.is_federal else [])

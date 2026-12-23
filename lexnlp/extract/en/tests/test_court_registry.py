@@ -293,3 +293,16 @@ def test_time_grows_linearly_with_repeated_courts():
     short = min(measure(2000) for _ in range(3))
     # eight times the text took more than thirty times as long when each find was compared with all others
     assert measure(16000) < 20 * short
+
+
+@pytest.mark.parametrize(
+    ("abbreviation", "court_id"),
+    [("CADC", "cadc"), ("CA DC", "cadc"), ("C.A.D.C.", "cadc"), ("CAFC", "cafc"), ("C.A.Fed.", "cafc")],
+)
+def test_short_abbreviations_of_circuits(abbreviation, court_id):
+    assert resolve_court(abbreviation).court.court_id == court_id
+
+
+def test_unknown_initials_are_not_a_court():
+    # the Interstate Commerce Commission, not an intermediate court
+    assert resolve_court("I.C.C.").court is None

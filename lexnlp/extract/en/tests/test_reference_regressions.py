@@ -114,8 +114,8 @@ def test_neighbouring_trademarks_are_separate():
 
 
 def test_cusips():
-    text = "037833100 17275R102"
-    assert spans(get_cusip_annotations(text), text) == text.split()
+    text = "CUSIP: 037833100 17275R102"
+    assert spans(get_cusip_annotations(text), text) == text.split()[1:]
     (tba,) = get_cusip_annotations("trade 01F0406B8 settles")
     assert tba.tba["settlement_month_name"] == "November"
 
