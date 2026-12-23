@@ -137,6 +137,31 @@ def test_kit_rejects_slow_extractors():
         check_hostile(backtracking, characters=2600, seconds=0.2)
 
 
+def test_a_slow_machine_is_not_a_slow_extractor():
+    def steady(view, context):
+        time.sleep(len(view.text) / 25_000)
+        return []
+
+    def squared(view, context):
+        time.sleep((len(view.text) / 4500) ** 2)
+        return []
+
+    check_hostile(Fake(spec("t.steady"), steady), characters=2000, seconds=0.07)
+    with pytest.raises(AssertionError, match="2000 characters"):
+        check_hostile(Fake(spec("t.squared"), squared), characters=2000, seconds=0.07)
+
+
+def test_loading_at_first_use_is_not_measured():
+    waits = [0.3]
+
+    def loads_late(view, context):
+        if waits:
+            time.sleep(waits.pop())
+        return []
+
+    check_hostile(Fake(spec("t.late"), loads_late), characters=1000, seconds=0.2)
+
+
 def test_lazy_resource_loads_once_and_retries():
     loads = []
 
