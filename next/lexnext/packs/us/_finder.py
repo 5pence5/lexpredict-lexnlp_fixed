@@ -1,3 +1,4 @@
+# ruff: noqa: PLC0415, PLR0915, RUF001
 """Puts the parts together: everything in one text, in order, tied to what it means."""
 
 from __future__ import annotations
@@ -12,11 +13,13 @@ from ._ref import Ref, read_sections, section_pinpoint
 
 _ID = re.compile(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
 _SUPRA = re.compile(r"\b[Ss]upra\b")
-_ID_PIN = re.compile(r"\s*,?\s*(?:at\s+)(?:pp?\.\s*)?(?P<page>\*?\d{1,5})(?P<more>\s?[-–]\s?\d{1,5})?")
+_ID_PIN = re.compile(
+    r"\s*,?\s*(?:at\s+)(?:pp?\.\s*)?(?P<page>\*?\d{1,5})(?P<more>\s?[-–]\s?\d{1,5})?"
+)
 _ID_SECTION = re.compile(r"\s*,?\s*(?:at\s+)?§§?\s*(?=\d)")
 _ID_SUB = re.compile(r"\s*,?\s*(?:at\s+)?(?P<subs>(?:\([A-Za-z0-9]{1,4}\))+)")
 _RECORD = re.compile(
-    r"\((?:R|Tr|App|Ex|Dkt|Doc|Compl|Def|Pl|Resp|Pet|JA|J\.A|Aff|Dep|Br|Mot|ECF|D\.I|Record)[a-z']*\.?\s[^()]{0,60}\d"
+    r"\((?:[Ss]ee\s+(?:also\s+|id\.;\s+)?)?(?:R|Tr|App|Ex|Dkt|Doc|Compl|Def|Pl|Resp|Pet|JA|J\.A|Aff|Dep|Decl|Br|Mot|ECF|D\.I|Record)[a-z'’]*\.?(?:['’]s\s)?\s?[^()]{0,60}\d"
     r"|\b(?:Tr|App|Compl|Dep|Dkt|Doc|Br)\.\s(?:at\s|¶\s?|No\.\s)?\d|\bDeposition\b|\b(?:Restatement|Webster)"
 )
 
@@ -25,8 +28,10 @@ def find(text: str) -> list[Ref]:
     """Every US legal reference in ``text``, in order, without overlaps."""
     cases = Cases(text)
     strong = sum(1 for r in cases.refs if r.kind == "case")
-    opinion = strong >= 2 or (strong == 1 and "Agreement" not in text) or (
-        "Court" in text and "Agreement" not in text and bool(_ID.search(text))
+    opinion = (
+        strong >= 2
+        or (strong == 1 and "Agreement" not in text)
+        or ("Court" in text and "Agreement" not in text and bool(_ID.search(text)))
     )
     laws = Laws(text, opinion=opinion)
     supras = []
@@ -36,7 +41,9 @@ def find(text: str) -> list[Ref]:
         ref.nested = is_nested(text, ref.start)
         cases.supra(ref)
         supras.append(ref)
-    laws.refs = [r for r in laws.refs if not any(a <= r.start and r.end <= b for a, b in cases.names)]
+    laws.refs = [
+        r for r in laws.refs if not any(a <= r.start and r.end <= b for a, b in cases.names)
+    ]
     for ref in laws.refs:
         ref.nested = is_nested(text, ref.start)
     refs = _merge([*cases.refs, *supras], [*laws.refs, *find_courts(text)])
@@ -97,7 +104,9 @@ def _resolve_id(text: str, ref: Ref, before: list[Ref], cases: Cases) -> None:
     for other in reversed(before[-60:]):
         if other.kind in ("court", "other") or other.form in ("named", "relative") or other.history:
             continue
-        if other.rule_id in ("constitution", "court_rule.bare", "court_rule.of", "rule.sec"):
+        if other.rule_id in ("constitution", "rule.sec") or (
+            other.kind == "rule" and ref.start - other.end > 40
+        ):
             continue
         if other.nested and not (opened >= 0 and other.start > opened):
             continue
@@ -112,7 +121,12 @@ def _resolve_id(text: str, ref: Ref, before: list[Ref], cases: Cases) -> None:
     gap = text[target.end : ref.start]
     if page and text[page.end() : page.end() + 1] in ("a", "b"):  # "at 311a" is an appendix
         return
-    if target.status == "unresolved" and target.form != "id" and target.id is None and id(target) not in cases.of:
+    if (
+        target.status == "unresolved"
+        and target.form != "id"
+        and target.id is None
+        and id(target) not in cases.of
+    ):
         return
     if target.form in ("id", "supra") and target.status == "unresolved":
         return
@@ -124,7 +138,16 @@ def _resolve_id(text: str, ref: Ref, before: list[Ref], cases: Cases) -> None:
         number = int(page["page"].lstrip("*"))
         pages = [p for _, _, p in case.keys]
         if not any(p <= number <= p + 400 for p in pages) and number > 60:
-            earlier = next((o for o in reversed(before[-60:]) if (c := cases.of.get(id(o))) and c is not case and any(p <= number <= p + 150 for _, _, p in c.keys)), None)
+            earlier = next(
+                (
+                    o
+                    for o in reversed(before[-60:])
+                    if (c := cases.of.get(id(o)))
+                    and c is not case
+                    and any(p <= number <= p + 150 for _, _, p in c.keys)
+                ),
+                None,
+            )
             if earlier is None:
                 return
             target, case = earlier, cases.of[id(earlier)]
@@ -148,10 +171,10 @@ def _resolve_id(text: str, ref: Ref, before: list[Ref], cases: Cases) -> None:
             fill_usc(ref, target.work_id.rsplit("/t", 1)[1], items[0].number, items[0].subs)
     elif sub and target.id:
         subs = tuple(re.findall(r"\(([^()]+)\)", sub["subs"]))
-        number = dict(target.pinpoint).get("section")
-        if number and f"/s{number}" in target.id:
-            ref.id = target.id.split(f"/s{number}")[0] + f"/s{number}" + "".join(f"/{s}" for s in subs)
-            ref.pinpoint = section_pinpoint(number, subs)
+        base = dict(target.pinpoint).get("section")
+        if base and f"/s{base}" in target.id:
+            ref.id = target.id.split(f"/s{base}")[0] + f"/s{base}" + "".join(f"/{s}" for s in subs)
+            ref.pinpoint = section_pinpoint(base, subs)
 
 
 def _copy_law(ref: Ref, source: Ref) -> None:

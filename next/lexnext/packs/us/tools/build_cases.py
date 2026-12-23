@@ -116,7 +116,7 @@ class Finder:
         for attempt in range(5):
             try:
                 with self.opener.open(FINDER, data, timeout=120) as response:
-                    page = response.read().decode("utf-8", "replace")
+                    page: str = response.read().decode("utf-8", "replace")
                 time.sleep(1.1)
                 return page
             except OSError:
@@ -382,10 +382,10 @@ def add_later_parallels(cases: list[Case], cache: Path, stats: Counter[str]) -> 
         winners = {json.dumps(c, sort_keys=True) for s, c in scored if s == best}
         if best[0] >= 0.75 and len(winners) == 1:
             found[winners.pop()].append(case)
-    for cites, group in found.items():
+    for printed, group in found.items():
         # Two decisions cannot both be the one opinion printed on that page.
         if len(group) == 1:
-            group[0].cites = json.loads(cites)
+            group[0].cites = json.loads(printed)
             stats["later parallel cites added"] += 1
 
 
@@ -423,7 +423,7 @@ def main() -> None:
     drop_strays(cases, stats)
     add_later_parallels(cases, args.cache, stats)
     lines = list(rows_in_order(cases))
-    with (args.out / "scotus.tsv.gz").open("wb") as raw:
+    with (args.out / "scotus.tsv.gz").open("wb") as raw:  # noqa: SIM117
         with gzip.GzipFile("", "wb", 9, raw, mtime=0) as out:
             out.write(("\n".join(lines) + "\n").encode())
     print("rows:", len(lines), dict(stats))

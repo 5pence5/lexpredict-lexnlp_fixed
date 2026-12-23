@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: E501
 """Build ``data/cfr.tsv.gz``, ``data/cfr_dates.tsv`` and ``data/cfr_named.tsv``.
 
 Source: eCFR versioner API (https://www.ecfr.gov/api/versioner/v1/), a work of
@@ -232,7 +233,9 @@ def fetch(url: str, target: Path) -> None:
         return
     for attempt in range(5):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+            request = urllib.request.Request(
+                url, headers={"User-Agent": AGENT, "Accept": "application/json"}
+            )
             with urllib.request.urlopen(request, timeout=300) as response:
                 body = response.read()
             json.loads(body)  # a cut-off body must not enter the cache
@@ -259,7 +262,12 @@ def walk(node: dict[str, Any], title: str, above: str = "") -> Iterator[tuple[st
     if kind in ("part", "section"):
         name = clean(node.get("identifier")).translate(DASHES)
         shape = PART if kind == "part" else SECTION
-        if shape.fullmatch(name) and not node.get("reserved") and not RESERVED.search(heading) and heading != "XXX":
+        if (
+            shape.fullmatch(name)
+            and not node.get("reserved")
+            and not RESERVED.search(heading)
+            and heading != "XXX"
+        ):
             yield title, f"p{name}" if kind == "part" else name, heading, above
     inside = f"{above} / {heading}"
     for child in node.get("children") or ():
@@ -294,17 +302,27 @@ def derived_rows(rows: dict[tuple[str, str], str]) -> Iterator[tuple[str, str, s
         part = key[1:]
         if title == "12" and (letter := re.search(r"\((Regulation [A-Z]{1,2})\)$", heading)):
             yield letter[1], title, part, "§"
-        number = int(re.match(r"\d+", part)[0])
+        number = int(re.sub(r"\D.*", "", part))
         if title == "31" and 510 <= number <= 599 and heading.endswith("Regulations"):
             yield heading, title, part, "§"
 
 
-def check_named(prefix: str, title: str, expect: str, rows: dict[tuple[str, str], str], above: dict[tuple[str, str], str]) -> str:
+def check_named(
+    prefix: str,
+    title: str,
+    expect: str,
+    rows: dict[tuple[str, str], str],
+    above: dict[tuple[str, str], str],
+) -> str:
     """Return why a named row disagrees with the eCFR data, or an empty string."""
     if not prefix:
         texts = [text for (t, _), text in above.items() if t == title]
     elif prefix.endswith("-"):
-        texts = [f"{text} / {rows[t, k]}" for (t, k), text in above.items() if t == title and k.startswith(prefix)]
+        texts = [
+            f"{text} / {rows[t, k]}"
+            for (t, k), text in above.items()
+            if t == title and k.startswith(prefix)
+        ]
     else:
         texts = []
         for end in prefix.split(".."):
@@ -321,9 +339,15 @@ def check_named(prefix: str, title: str, expect: str, rows: dict[tuple[str, str]
 
 def main() -> int:
     """Download what is missing, write the tables, and check the named rows."""
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--cache", type=Path, required=True, help="directory for the JSON downloads")
-    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parent.parent / "data")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--cache", type=Path, required=True, help="directory for the JSON downloads"
+    )
+    parser.add_argument(
+        "--data", type=Path, default=Path(__file__).resolve().parent.parent / "data"
+    )
     parser.add_argument("--date", help="use this date for every title, not its newest")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -352,9 +376,13 @@ def main() -> int:
     if len(blob) > SIZE_LIMIT:
         blob = pack(table, headings=False)
     (args.data / "cfr.tsv.gz").write_bytes(blob)
-    (args.data / "cfr_dates.tsv").write_text("".join(f"{t}\t{d}\n" for t, d in sorted(dates)), encoding="utf-8")
+    (args.data / "cfr_dates.tsv").write_text(
+        "".join(f"{t}\t{d}\n" for t, d in sorted(dates)), encoding="utf-8"
+    )
     parts = sum(key.startswith("p") for _, key, _ in table)
-    print(f"{len(dates)} titles, {parts} parts, {len(table) - parts} sections, {clashes} clashes, {len(blob)} bytes")
+    print(
+        f"{len(dates)} titles, {parts} parts, {len(table) - parts} sections, {clashes} clashes, {len(blob)} bytes"
+    )
 
     named = set(derived_rows(rows))
     failures = 0

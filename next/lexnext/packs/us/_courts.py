@@ -9,7 +9,34 @@ from ._ref import Ref
 
 _ANCHOR = re.compile(r"\b(?:Courts?|COURTS?|Chancery|CHANCERY)\b")
 _TOKEN = re.compile(r"[^\s,;()“”\"]+,?")
-_SMALL = frozenset("of the for and in district southern northern eastern western central middle".split())
+_GENERIC = frozenset(
+    [
+        "courtofchancery",
+        "supremecourt",
+        "districtcourt",
+        "courtofappeals",
+        "superiorcourt",
+        "circuitcourt",
+        "chancerycourt",
+        "bankruptcycourt",
+    ]
+)
+_SMALL = frozenset(
+    [
+        "of",
+        "the",
+        "for",
+        "and",
+        "in",
+        "district",
+        "southern",
+        "northern",
+        "eastern",
+        "western",
+        "central",
+        "middle",
+    ]
+)
 
 
 def find_courts(text: str) -> list[Ref]:
@@ -37,25 +64,31 @@ def find_courts(text: str) -> list[Ref]:
 
 
 def _shorter(name: str) -> list[str]:
-    parts = re.split(r"\s+(?:of|for)\s+the\s+(?:State|Commonwealth|District|\w+\s+District)\b", name)
+    parts = re.split(
+        r"\s+(?:of|for)\s+the\s+(?:State|Commonwealth|District|\w+\s+District)\b", name
+    )
     return [court_key(parts[0])] if len(parts) > 1 and len(parts[0].split()) > 1 else []
 
 
 def _widest(text: str, m: re.Match[str]) -> tuple[int, int, Court, bool] | None:
     low = max(0, m.start() - 70)
-    gap = max(text.rfind(c, low, m.start()) for c in ";()“”\"")
-    before = [w for w in _TOKEN.finditer(text, max(low, gap + 1), m.start())]
+    gap = max(text.rfind(c, low, m.start()) for c in ';()“”"')
+    before = list(_TOKEN.finditer(text, max(low, gap + 1), m.start()))
     starts = [m.start()]
     for word in reversed(before[-8:]):
-        if not (word[0][0].isupper() or word[0].lower().strip(",") in _SMALL):
+        if _ANCHOR.match(word[0]) or not (
+            word[0][0].isupper() or word[0].lower().strip(",") in _SMALL
+        ):
             break
         if word[0][0].isupper():
             starts.append(word.start())
     ends = [m.end()]
     for word in _TOKEN.finditer(text, m.end(), min(len(text), m.end() + 110)):
-        if len(ends) > 14 or not (word[0][0].isupper() or word[0].lower().strip(",") in _SMALL or word[0][0].isdigit()):
+        if len(ends) > 14 or not (
+            word[0][0].isupper() or word[0].lower().strip(",") in _SMALL or word[0][0].isdigit()
+        ):
             break
-        if text[ends[-1] : word.start()].count("\n") > 1:
+        if text[ends[-1] : word.start()].count("\n") > 1 or word[0].startswith(("Court", "COURT")):
             break
         ends.append(word.end() - word[0].endswith(","))
     if len(starts) == len(ends) == 1:
@@ -69,12 +102,21 @@ def _widest(text: str, m: re.Match[str]) -> tuple[int, int, Court, bool] | None:
             if hits:
                 states = {c.id for c in hits}
                 name = text[start:end]
-                sure = len(states) == 1 and (len(name.split()) > 3 or hits[0].place != "us")
-                return start, end, hits[0], sure and name.lower() not in ("supreme court", "district court")
+                if re.search(r"[a-z]{5}\.$", name):
+                    name = name[:-1]  # the full stop of the sentence
+                sure = (
+                    court_key(name) not in _GENERIC
+                    and len(states) == 1
+                    and (len(name.split()) > 3 or hits[0].place != "us")
+                )
+                return start, start + len(name), hits[0], sure
     if len(starts) > 1 or len(ends) > 2:
-        name = re.match(r"Court\s+of\s+Chancery|Supreme\s+Court|District\s+Court", text[m.start() : m.start() + 20])
-        if name:
-            return m.start(), m.start() + name.end(), Court("", "", "", "", 0, 0), False
+        bare = re.match(
+            r"Court\s+of\s+Chancery|Supreme\s+Court|District\s+Court",
+            text[m.start() : m.start() + 20],
+        )
+        if bare:
+            return m.start(), m.start() + bare.end(), Court("", "", "", "", 0, 0), False
     return None
 
 

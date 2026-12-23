@@ -1,3 +1,4 @@
+# ruff: noqa: E501, PLR0915, PLW2901, RUF001, RUF003
 """Build the United States Code tables of the US law pack.
 
 Writes three gzip'd TSV files (UTF-8, no header, sorted, reproducible):
@@ -118,7 +119,10 @@ REGULATION_TITLES = (
     50,
 )  # read for act acronyms only
 # Volumes of static.case.law read for the same purpose: reporter, volumes.
-OPINION_VOLUMES = (("f3d", tuple(range(500, 921, 30))), ("f-supp-2d", (500, 600, *range(700, 951, 50))))
+OPINION_VOLUMES = (
+    ("f3d", tuple(range(500, 921, 30))),
+    ("f-supp-2d", (500, 600, *range(700, 951, 50))),
+)
 SEED = 20260101
 MAX_PAIRS = 20_000
 
@@ -148,7 +152,7 @@ def flat(elem: ET.Element | None, paragraph: str = " ") -> str:
     """Text of an element without footnotes and footnote marks.
 
     With ``paragraph="\\n"`` the result keeps one line per paragraph.
-    """
+    """  # noqa: D301
     if elem is None:
         return ""
     out: list[str] = []
@@ -183,7 +187,8 @@ def natural_key(text: str) -> list[tuple[int, int, str]]:
 
 def write_table(path: Path, rows: Iterable[tuple[str, ...]]) -> int:
     """Write sorted, unique rows as a reproducible gzip'd TSV; return the count."""
-    unique = sorted(set(rows), key=lambda r: [natural_key(c) for c in r])
+    stripped = {tuple(cell.strip() for cell in row) for row in rows}
+    unique = sorted(stripped, key=lambda r: [natural_key(c) for c in r])
     buffer = io.StringIO()
     for row in unique:
         assert not any("\t" in c or "\n" in c for c in row), row
@@ -218,7 +223,9 @@ def fetch(work: Path, popular: Path) -> None:
             return ""
         for attempt in range(5):
             try:
-                request = urllib.request.Request(BASE_URL + path, headers={"User-Agent": USER_AGENT})
+                request = urllib.request.Request(
+                    BASE_URL + path, headers={"User-Agent": USER_AGENT}
+                )
                 with urllib.request.urlopen(request, timeout=60) as response:
                     body = response.read()
                 if not body.rstrip().endswith(b"</html>"):
@@ -265,7 +272,17 @@ def fetch(work: Path, popular: Path) -> None:
 # --------------------------------------------------------------------------
 
 _LEVELS = {
-    NS + t for t in ("subsection", "paragraph", "subparagraph", "clause", "subclause", "item", "subitem", "level")
+    NS + t
+    for t in (
+        "subsection",
+        "paragraph",
+        "subparagraph",
+        "clause",
+        "subclause",
+        "item",
+        "subitem",
+        "level",
+    )
 }
 _UNITS = {NS + "section", NS + "courtRule", NS + "reorganizationPlan"}
 
@@ -309,7 +326,14 @@ def extract_file(job: tuple[str, str]) -> None:
                     "status": elem.get("status") or "",
                     "num": norm(num.get("value") or "") if num is not None else "",
                     "head": flat(elem.find(NS + "heading")),
-                    "act": next((flat(e.find(NS + "heading")) for e in stack if e.tag == NS + "compiledAct"), ""),
+                    "act": next(
+                        (
+                            flat(e.find(NS + "heading"))
+                            for e in stack
+                            if e.tag == NS + "compiledAct"
+                        ),
+                        "",
+                    ),
                     "subs": subs,
                     "credit": " ".join(flat(c) for c in elem.findall(NS + "sourceCredit")),
                     "notes": [n for ns in elem.findall(NS + "notes") for n in _notes(ns)],
@@ -320,7 +344,13 @@ def extract_file(job: tuple[str, str]) -> None:
             elem.clear()
             elem.tail = tail
         elif elem.tag == NS + "notes" and not inside & _UNITS:
-            records.append({"tag": "upper", "id": norm(stack[-1].get("identifier") or ""), "notes": _notes(elem)})
+            records.append(
+                {
+                    "tag": "upper",
+                    "id": norm(stack[-1].get("identifier") or ""),
+                    "notes": _notes(elem),
+                }
+            )
             elem.clear()
     Path(target).write_text(json.dumps(records, ensure_ascii=False), "utf-8")
 
@@ -337,7 +367,10 @@ def load_records(work: Path, xml: Path) -> dict[str, list[dict[str, Any]]]:
     if jobs:
         with ProcessPoolExecutor(4) as pool:
             list(pool.map(extract_file, jobs))
-    return {p.stem[3:].lstrip("0"): json.loads(p.read_text("utf-8")) for p in sorted(cache.glob("usc*.json"))}
+    return {
+        p.stem[3:].lstrip("0"): json.loads(p.read_text("utf-8"))
+        for p in sorted(cache.glob("usc*.json"))
+    }
 
 
 # --------------------------------------------------------------------------
@@ -346,7 +379,9 @@ def load_records(work: Path, xml: Path) -> dict[str, list[dict[str, Any]]]:
 
 _MONTHS = {
     m: i + 1
-    for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"])
+    for i, m in enumerate(
+        ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"]
+    )
 }
 _DATE = r"(?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{1,2}, \d{4}"
 _SEC1 = r"\d+[A-Za-z]*(?:[-.]\d+[A-Za-z]*|-[A-Z]{1,2}\b)*(?:\([0-9A-Za-z]{1,6}\))*"
@@ -355,7 +390,7 @@ _SPEC = rf"(?:{_SEC1}|{_SUB})(?:(?:, and |, or |, | and | or | to |-|–)(?:{_SE
 
 
 def _verbose(pattern: str) -> str:
-    """A pattern for use inside a re.X expression, where bare spaces do not count."""
+    """Return a pattern for use inside a re.X expression, where bare spaces do not count."""
     return pattern.replace(" ", "\\ ")
 
 
@@ -416,7 +451,7 @@ def _level(label: str) -> str:
 
 
 def fill_range(first: str, last: str) -> list[str]:
-    """What lies between two section numbers, when the numbering makes it plain."""
+    """Return what lies between two section numbers, when the numbering makes it plain."""
     if first.isdigit() and last.isdigit():
         a, b = int(first), int(last)
         return [str(n) for n in range(a + 1, b)] if a < b <= a + 400 else []
@@ -427,9 +462,21 @@ def fill_range(first: str, last: str) -> list[str]:
                 tail = rest[len(sep) :]
                 if one == "1" and sep and tail.isdigit() and int(tail) < 200:
                     return [f"{first}-{n}" for n in range(1, int(tail))]
-                if not sep and len(tail) == 1 and tail >= one and tail.isupper() == one.isupper() and tail.isalpha():
+                if (
+                    not sep
+                    and len(tail) == 1
+                    and tail >= one
+                    and tail.isupper() == one.isupper()
+                    and tail.isalpha()
+                ):
                     return [first + chr(n) for n in range(ord(one), ord(tail))]
-        if m and first[:-1] == last[:-1] and first[-1].isalpha() and last[-1].isalpha() and first[-1] < last[-1]:
+        if (
+            m
+            and first[:-1] == last[:-1]
+            and first[-1].isalpha()
+            and last[-1].isalpha()
+            and first[-1] < last[-1]
+        ):
             return [first[:-1] + chr(n) for n in range(ord(first[-1]) + 1, ord(last[-1]))]
         a2, b2 = re.fullmatch(r"(.*-)(\d+)", first), re.fullmatch(r"(.*-)(\d+)", last)
         if a2 and b2 and a2[1] == b2[1] and int(a2[2]) < int(b2[2]) < int(a2[2]) + 200:
@@ -453,7 +500,9 @@ def expand_sections(spec: str) -> list[str]:
         if not piece:
             continue
         ends = [piece]
-        plain = re.fullmatch(r"(\d+)([A-Z]*)((?:\([^()]*\))*)-(\d+)([A-Za-z]*)((?:\([^()]*\))*)", piece)
+        plain = re.fullmatch(
+            r"(\d+)([A-Z]*)((?:\([^()]*\))*)-(\d+)([A-Za-z]*)((?:\([^()]*\))*)", piece
+        )
         if plain and (int(plain[4]) > int(plain[1]) or (plain[4] == plain[1] and plain[5])):
             left, right = piece.split("-", 1)
             ends = [left, right]
@@ -471,7 +520,9 @@ def expand_sections(spec: str) -> list[str]:
                 last = split_ref(item)[0]
                 between = fill_range(previous, last)
                 if not between and previous.isdigit() and (whole := re.match(r"\d+", last)):
-                    between = fill_range(previous, whole[0]) + ([whole[0]] if whole[0] not in (last, previous) else [])
+                    between = fill_range(previous, whole[0]) + (
+                        [whole[0]] if whole[0] not in (last, previous) else []
+                    )
                 out += between
             elif is_range and previous:
                 base, subs = split_ref(previous)
@@ -484,7 +535,7 @@ def expand_sections(spec: str) -> list[str]:
                         mid = [chr(n) for n in range(ord(a) + 1, ord(b))]
                     else:
                         mid = []
-                    out += [_join(base, subs[:-1] + [m]) for m in mid]
+                    out += [_join(base, subs[:-1] + [m]) for m in mid]  # noqa: RUF005
             out.append(item)
             previous = item
     return list(dict.fromkeys(out))
@@ -605,7 +656,7 @@ _LIVE_ORDER = {"": 0, "transferred": 1, "renumbered": 2, "reserved": 3, "omitted
 
 
 def split_title_ref(text: str, title: str) -> str:
-    """``this title`` or ``Title 42`` -> title number."""
+    """Return ``this title`` or ``Title 42`` -> title number."""
     m = re.match(r"[Tt]itle (\d+)", text)
     return m[1] if m else title
 
@@ -648,7 +699,7 @@ class Section:
     record: dict[str, Any] = field(default_factory=dict)
 
     @property
-    def key(self) -> str:
+    def key(self) -> str:  # noqa: D102
         return f"{self.title}:{self.section}"
 
 
@@ -674,7 +725,9 @@ def _record_sections(title: str, record: dict[str, Any], act: str) -> list[str]:
     return out or section_list(record["num"])
 
 
-def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[str, list[str]]]) -> dict[str, Section]:
+def build_usc(
+    records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[str, list[str]]]
+) -> dict[str, Section]:
     """All sections by key, with transfer targets followed to their end."""
     table: dict[str, Section] = {}
 
@@ -690,7 +743,10 @@ def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[s
                 continue
             if record["act"] and record["act"] not in law_of_act:
                 # The appendix to title 5 prints whole acts without identifiers.
-                m = re.search(r"Pub\. L\. (\d+)-(\d+), (?:title \w+, )?§", " ".join(n[2] for n in record["notes"]))
+                m = re.search(
+                    r"Pub\. L\. (\d+)-(\d+), (?:title \w+, )?§",
+                    " ".join(n[2] for n in record["notes"]),
+                )
                 if m:
                     law_of_act[record["act"]] = f"pl/{m[1]}/{m[2]}"
             sections = _record_sections(title, record, law_of_act.get(record["act"], ""))
@@ -717,10 +773,14 @@ def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[s
                 elif title == "5a" and status in ("repealed", "omitted"):
                     target = _see_section(title, number, record)
                 add(Section(title, number, status, target, heading, subs, record))
-            if len(sections) > 1 and status in ("repealed", "omitted", "transferred") and title != "5a":
+            if (
+                len(sections) > 1
+                and status in ("repealed", "omitted", "transferred")
+                and title != "5a"
+            ):
                 for topic, _, text in record["notes"]:
                     m = re.match(rf"Section ({_SECNUM}), ", text)
-                    if topic == "removalDescription" and m and f"{title}:{m[1]}" not in table:
+                    if topic == "removalDescription" and m and f"{title}:{m[1]}" not in table:  # noqa: SIM102
                         if not any(m[1] == s for s in sections):
                             add(Section(title, m[1], status, "", heading))
 
@@ -733,7 +793,9 @@ def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[s
             if topic != "codification":
                 continue
             for m in _FORMERLY.finditer(text.replace("\n", " ")):
-                old_title = split_title_ref(re.sub(r"^the former Appendix to ", "", m["where"]), section.title)
+                old_title = split_title_ref(
+                    re.sub(r"^the former Appendix to ", "", m["where"]), section.title
+                )
                 if "Appendix" in m["where"]:
                     old_title += "a"
                 old = table.get(f"{old_title}:{m['sec']}")
@@ -746,7 +808,11 @@ def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[s
         for old_section, new in table1.get(title, {}).items():
             live = [n for n in new if n in table]
             if re.fullmatch(_SECNUM, old_section) and len(live) == len(new) == 1:
-                add(Section(title, old_section, "transferred", live[0], "Restated in positive law title"))
+                add(
+                    Section(
+                        title, old_section, "transferred", live[0], "Restated in positive law title"
+                    )
+                )
 
     # Titles 10, 14, 38, 46 ...: "Added Pub. L. ..., 110 Stat. 424, § 7362; renumbered
     # § 8702, Pub. L. 115-232": the old number, when nothing else uses it now.
@@ -758,7 +824,15 @@ def build_usc(records: dict[str, list[dict[str, Any]]], table1: dict[str, dict[s
         olds = ([first[1]] if first else []) + re.findall(rf"renumbered § ({_SECNUM})\b", credit)
         for old_number in olds:
             if old_number != section.section and f"{section.title}:{old_number}" not in table:
-                add(Section(section.title, old_number, "renumbered", section.key, f"Renumbered § {section.section}"))
+                add(
+                    Section(
+                        section.title,
+                        old_number,
+                        "renumbered",
+                        section.key,
+                        f"Renumbered § {section.section}",
+                    )
+                )
 
     for section in table.values():
         seen = {section.key}
@@ -796,11 +870,15 @@ def _transfer_target(title: str, section: str, sections: list[str], record: dict
     moves = list(_MOVED.finditer(text))
     if not moves:
         return ""
-    best = next((m for m in moves if "editorially" in text[max(0, m.start() - 20) : m.start()]), moves[0])
+    best = next(
+        (m for m in moves if "editorially" in text[max(0, m.start() - 20) : m.start()]), moves[0]
+    )
     return f"{split_title_ref(best['title'], title)}:{section_list(best['to'])[0]}"
 
 
-_SEE = re.compile(rf"See sections? (?P<to>{_SEC_LIST})(?:\([^ ]*)? of (?P<title>this title|Title \d+)")
+_SEE = re.compile(
+    rf"See sections? (?P<to>{_SEC_LIST})(?:\([^ ]*)? of (?P<title>this title|Title \d+)"
+)
 
 
 def _see_section(title: str, section: str, record: dict[str, Any]) -> str:
@@ -810,7 +888,9 @@ def _see_section(title: str, section: str, record: dict[str, Any]) -> str:
         if topic == "removalDescription" and re.match(rf"Section(?: {re.escape(number)})?,", text):
             m = _SEE.search(text)
             if m:
-                return f"{split_title_ref(m['title'], title.rstrip('a'))}:{section_list(m['to'])[0]}"
+                return (
+                    f"{split_title_ref(m['title'], title.rstrip('a'))}:{section_list(m['to'])[0]}"
+                )
     return ""
 
 
@@ -827,7 +907,9 @@ def parse_table1(path: Path) -> dict[str, dict[str, list[str]]]:
             (strip_tags(" ".join(re.findall(r"<th.*?</th>", t, re.S))), t)
             for t in re.findall(r"<table>.*?</table>", chunk, re.S)
         ]
-        if any("Revision Sections" in header for header, _ in tables):  # revised twice: last step only
+        if any(
+            "Revision Sections" in header for header, _ in tables
+        ):  # revised twice: last step only
             tables = [t for t in tables if "Revision Sections" in t[0]]
         for header, table in tables:
             m = re.match(r"Title (\d+)(,? App)?", header)  # 10 also lists former title 34
@@ -868,7 +950,7 @@ class Act:
 
 
 def clean_name(text: str) -> str:
-    """A name as printed, with straight quotes."""
+    """Return a name as printed, with straight quotes."""
     text = norm(text).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return text.strip(" ,;")
 
@@ -929,7 +1011,9 @@ class Popular:
                 continue
             short = ""
             cites: list[tuple[str, str, str]] = []
-            for kind, attrs, body in re.findall(r"content-type='([^']*)'([^>]*)>(.*?)</p>", entry, re.S):
+            for kind, attrs, body in re.findall(
+                r"content-type='([^']*)'([^>]*)>(.*?)</p>", entry, re.S
+            ):
                 plain = strip_tags(body)
                 if kind == "short-title-ref":
                     k = re.search(r"usckey='(\d+a?:[^'(]+)", attrs)
@@ -941,8 +1025,12 @@ class Popular:
                     day = re.search(r"datekey='([\d-]+)'", attrs)
                     cites.append((plain, day[1] if day else "", attrs))
             for plain, date, attrs in cites:
-                if (k := re.search(r"t3searchkey='\d{4}:(\d+[A-Z]?)'", attrs)) and plain.count(", ch. ") == 1:
-                    plain = re.sub(r", ch\. \d+[A-Z]?", f", ch. {k[1]}", plain)  # the link is right when they differ
+                if (k := re.search(r"t3searchkey='\d{4}:(\d+[A-Z]?)'", attrs)) and plain.count(
+                    ", ch. "
+                ) == 1:
+                    plain = re.sub(
+                        r", ch\. \d+[A-Z]?", f", ch. {k[1]}", plain
+                    )  # the link is right when they differ
                 self._cite(name, plain, date, short)
 
     def _cite(self, name: str, plain: str, date: str, short: str) -> None:
@@ -966,7 +1054,9 @@ class Popular:
             if page and div:
                 start = tuple(int(n) for n in page[1].split("-") if n)
                 old = self.div_pages[law].get(div[1])
-                self.div_pages[law][div[1]] = min(start, old) if old and len(old) == len(start) else start
+                self.div_pages[law][div[1]] = (
+                    min(start, old) if old and len(old) == len(start) else start
+                )
 
 
 _CITED_AS = re.compile(
@@ -1012,7 +1102,9 @@ _MEANS = re.compile(  # "Exchange Act means the Securities Exchange Act of 1934 
 )
 
 
-def short_forms(text: str, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]) -> None:
+def short_forms(
+    text: str, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]
+) -> None:
     """Count the acronyms and short names a text gives for act names."""
     for m in _ACRONYM.finditer(text):
         acronyms[clean_name(m[1]), m[2]] += 1
@@ -1020,8 +1112,10 @@ def short_forms(text: str, acronyms: Counter[tuple[str, str]], defined: Counter[
         defined[clean_name(m["a1"] or m["a2"]), clean_name(m["n1"] or m["n2"])] += 1
 
 
-def regulation_forms(folder: Path, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]) -> None:
-    """The same from the Code of Federal Regulations, which abbreviates far more."""
+def regulation_forms(
+    folder: Path, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]
+) -> None:
+    """Return the same from the Code of Federal Regulations, which abbreviates far more."""
     for path in sorted(folder.glob("ECFR-title*.xml")):
         for line in re.findall(r"<P>(.*?)</P>|<FP[^>]*>(.*?)</FP>", path.read_text("utf-8"), re.S):
             if "Act" not in (raw := line[0] or line[1]):
@@ -1032,8 +1126,10 @@ def regulation_forms(folder: Path, acronyms: Counter[tuple[str, str]], defined: 
                 defined[clean_name(m["a"]), clean_name(m["n"])] += 1
 
 
-def opinion_forms(folder: Path, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]) -> None:
-    """The same from court opinions (Caselaw Access Project volumes)."""
+def opinion_forms(
+    folder: Path, acronyms: Counter[tuple[str, str]], defined: Counter[tuple[str, str]]
+) -> None:
+    """Return the same from court opinions (Caselaw Access Project volumes)."""
     for path in sorted(folder.glob("*.zip")):
         with zipfile.ZipFile(path) as volume:
             for name in sorted(n for n in volume.namelist() if n.startswith("json/")):
@@ -1076,7 +1172,9 @@ def xml_names(
 
     def add(law: str, scope: str, name: str, kind: str, usc: str, date: str) -> None:
         name = clean_name(name)
-        if not re.search(r"\b(?:Act|Acts|Amendments?|Law|Code|Resolution|Statutes?|Reauthorization)\b", name):
+        if not re.search(  # noqa: SIM102
+            r"\b(?:Act|Acts|Amendments?|Law|Code|Resolution|Statutes?|Reauthorization)\b", name
+        ):
             if kind == "alias" or not re.search(r"^[A-Z]", name):
                 return
         year, number = law_number(law)
@@ -1093,16 +1191,28 @@ def xml_names(
                     law = parse_statement(m["law"], "host")
                     date = re.search(_DATE, m["law"] + m["rest"])
                     if law and date:
-                        scope = scope_path((m["part"] or "") + re.sub(r"§.*", "", m["rest"].split("Stat.")[0]))
+                        scope = scope_path(
+                            (m["part"] or "") + re.sub(r"§.*", "", m["rest"].split("Stat.")[0])
+                        )
                         base = re.search(
-                            rf"\(§ ({_SECNUM}) et seq\.\) of (this title|Title \d+)", text[m.end() :][:300]
+                            rf"\(§ ({_SECNUM}) et seq\.\) of (this title|Title \d+)",
+                            text[m.end() :][:300],
                         )
                         usc = f"{split_title_ref(base[2], title)}:{base[1]}" if base else ""
-                        add(law[0].law, scope, re.sub(r"^the ", "", m["name"]), "alias", usc, date[0])
+                        add(
+                            law[0].law,
+                            scope,
+                            re.sub(r"^the ", "", m["name"]),
+                            "alias",
+                            usc,
+                            date[0],
+                        )
             for text in texts:
                 for intro, quote in note_laws(text):
                     cited = _CITED_AS.search(quote[:1200])
-                    laws = [p for p in parse_statement(intro.split(";")[0], "note") if p.role == "note"]
+                    laws = [
+                        p for p in parse_statement(intro.split(";")[0], "note") if p.role == "note"
+                    ]
                     date = re.search(_DATE, intro)
                     if not cited or not laws or not date:
                         continue
@@ -1125,7 +1235,11 @@ def xml_names(
                     elif kind == "division":
                         scope = p.wrap + (f"/d{p.div}" if p.div else "")
                     elif kind in ("title", "subtitle"):
-                        scope = p.wrap + (f"/d{p.div}" if p.div else "") + (f"/t{p.title}" if p.title else "")
+                        scope = (
+                            p.wrap
+                            + (f"/d{p.div}" if p.div else "")
+                            + (f"/t{p.title}" if p.title else "")
+                        )
                     else:
                         continue  # a chapter or section with its own name: too small to cite sections of
                     for n in (cited["name"], cited["also"]):
@@ -1135,15 +1249,30 @@ def xml_names(
             if key and record.get("credit") and (own := _CITED_AS.search(record["body"][:600])):
                 host = [p for p in parse_credit(record["credit"]) if p.role == "host"]
                 lead = record["body"][: own.start()].lower()
-                if host and re.search(r"this (?:act|chapter|title|subchapter|division|subtitle)\b", lead):
+                if host and re.search(
+                    r"this (?:act|chapter|title|subchapter|division|subtitle)\b", lead
+                ):
                     p = host[0]
                     if title == "26":  # FUTA, FICA: cited with Code numbers
                         acts.append(
-                            Act("/us/usc/t26", clean_name(own["name"]), "code", key, p.law.split("/")[3][:4], "ch. 736")
+                            Act(
+                                "/us/usc/t26",
+                                clean_name(own["name"]),
+                                "code",
+                                key,
+                                p.law.split("/")[3][:4],
+                                "ch. 736",
+                            )
                         )
                         continue
-                    whole = (re.search(r"this (?:act|chapter)\b", lead) and p.section in ("1", "")) or not p.title
-                    scope = p.wrap + (f"/d{p.div}" if p.div else "") + ("" if whole or not p.title else f"/t{p.title}")
+                    whole = (
+                        re.search(r"this (?:act|chapter)\b", lead) and p.section in ("1", "")
+                    ) or not p.title
+                    scope = (
+                        p.wrap
+                        + (f"/d{p.div}" if p.div else "")
+                        + ("" if whole or not p.title else f"/t{p.title}")
+                    )
                     date = re.search(_DATE, record["credit"])
                     if date:
                         for n in (own["name"], own["also"]):
@@ -1168,7 +1297,14 @@ CODES: tuple[tuple[str, str, str, str, str, str], ...] = (
     ("/us/usc/t35", "Patent Act of 1952", "35:1", "1952", "ch. 950", ""),
     ("/us/usc/t10/ch47", "Uniform Code of Military Justice", "10:801", "1956", "ch. 1041", ""),
     ("/us/usc/t10/ch47", "UCMJ", "10:801", "1956", "ch. 1041", ""),
-    ("/us/usc/t5/ch5", "Administrative Procedure Act", "5:551", "1966", "89-554", r"55[1-9]|70[1-6]"),
+    (
+        "/us/usc/t5/ch5",
+        "Administrative Procedure Act",
+        "5:551",
+        "1966",
+        "89-554",
+        r"55[1-9]|70[1-6]",
+    ),
     ("/us/usc/t5/ch5", "APA", "5:551", "1966", "89-554", r"55[1-9]|70[1-6]"),
     ("/us/usc/t5/s552", "Freedom of Information Act", "5:552", "1966", "89-554", r"552"),
     ("/us/usc/t5/s552", "FOIA", "5:552", "1966", "89-554", r"552"),
@@ -1183,7 +1319,14 @@ CODES: tuple[tuple[str, str, str, str, str, str], ...] = (
         "91-452",
         r"196[1-8]",
     ),
-    ("/us/usc/t28/ch171", "Federal Tort Claims Act", "28:2671", "1948", "ch. 646", r"1346|26[78]\d"),
+    (
+        "/us/usc/t28/ch171",
+        "Federal Tort Claims Act",
+        "28:2671",
+        "1948",
+        "ch. 646",
+        r"1346|26[78]\d",
+    ),
     ("/us/usc/t28/ch171", "FTCA", "28:2671", "1948", "ch. 646", r"1346|26[78]\d"),
 )
 
@@ -1210,7 +1353,7 @@ FEDERAL_REGISTER_NAMES: tuple[tuple[str, str, str], ...] = (
 
 
 def acronym_fits(name: str, acronym: str) -> bool:
-    """True when the capitals of an acronym spell the name.
+    """Return true when the capitals of an acronym spell the name.
 
     Each capital starts a word of the name in order, or follows the last matched
     letter ("SOX" for Sarbanes-Oxley). One capital of four or more may fail.
@@ -1295,7 +1438,7 @@ def build_acts(
         add(act)
 
     def known_tail(name: str, test: Any = None) -> str:
-        """The longest end of a phrase that is a known act name."""
+        """Return the longest end of a phrase that is a known act name."""
         words = name.split(" ")
         for i in range(len(words) - 1):
             candidate = " ".join(words[i:])
@@ -1320,7 +1463,10 @@ def build_acts(
             votes[frozenset(by_key[name_key(full)])] += count
         ids, top = votes.most_common(1)[0]
         if name_key(short) not in by_key and top * 5 >= sum(votes.values()) * 4:
-            alias(short, max((c, f) for f, c in options.items() if frozenset(by_key[name_key(f)]) == ids)[1])
+            alias(
+                short,
+                max((c, f) for f, c in options.items() if frozenset(by_key[name_key(f)]) == ids)[1],
+            )
 
     for short, name, _ in FEDERAL_REGISTER_NAMES:
         if name_key(name) not in by_key:
@@ -1344,11 +1490,17 @@ def build_acts(
             if not hosts:
                 continue
             host = hosts[-1]
-            if law.startswith("/us/act") and host.law != law and host.law.rpartition("/")[0] == law.rpartition("/")[0]:
+            if (
+                law.startswith("/us/act")
+                and host.law != law
+                and host.law.rpartition("/")[0] == law.rpartition("/")[0]
+            ):
                 # Same day, other chapter: a slip in the Popular Name Tool.
                 new = host.law + act.act_id[len(law) :]
                 del slot[act.act_id]
-                slot.setdefault(new, Act(new, act.name, act.kind, act.usc, act.year, law_number(new)[1]))
+                slot.setdefault(
+                    new, Act(new, act.name, act.kind, act.usc, act.year, law_number(new)[1])
+                )
                 print("chapter corrected:", act.name, act.act_id, "->", new)
                 continue
             if host.law != law and any(p.role == "adder" and p.law == law for p in credit):
@@ -1358,7 +1510,9 @@ def build_acts(
                 del slot[law]
             else:
                 continue
-            slot.setdefault(new, Act(new, act.name, act.kind, act.usc, act.year, law_number(new)[1]))
+            slot.setdefault(
+                new, Act(new, act.name, act.kind, act.usc, act.year, law_number(new)[1])
+            )
     out: list[Act] = []
     for slot in by_key.values():
         for act in slot.values():
@@ -1555,7 +1709,9 @@ class ActMap:
                         if p.section and p.role == "host" and not section.status:
                             # Title 9 keeps the numbers and text of the act it restates.
                             same = section.key == f"{section.title}:{p.section}"
-                            self.put(self.scope(p), p.title, p.section, key, HOST if same else RESTATED)
+                            self.put(
+                                self.scope(p), p.title, p.section, key, HOST if same else RESTATED
+                            )
             elif topic in ("priorProvisions", "amendments"):
                 continue
             elif topic == "removalDescription":
@@ -1565,7 +1721,13 @@ class ActMap:
                 if m and not section.record["id"].count(" "):
                     for p in parse_statement(m[1].split(";")[0], "host"):
                         if p.section and p.role == "host":
-                            self.put(self.scope(p), p.title, p.section, key, DEAD if not section.target else RESTATED)
+                            self.put(
+                                self.scope(p),
+                                p.title,
+                                p.section,
+                                key,
+                                DEAD if not section.target else RESTATED,
+                            )
             elif section.status == "" or section.target:
                 self._note(key, lines)
 
@@ -1582,14 +1744,18 @@ class ActMap:
         self._remember(p, key)
         if p.role == "host":
             self.hosts[key].add((p.law, base))
-            self.put(self.scope(p), p.title, p.section, self._retained(section, key, p.section), HOST)
+            self.put(
+                self.scope(p), p.title, p.section, self._retained(section, key, p.section), HOST
+            )
         elif p.role == "adder":
             self.others[key][p.law, base] = ENACTS
             self.added.add((self.scope(p), base))
             self.put(self.scope(p), p.title, p.section, key, ENACTS)
         elif p.role == "former":
             self.others[key].setdefault((p.law, base), FORMER)
-            self.put(self.scope(p), p.title, p.section, self._retained(section, key, p.section), FORMER)
+            self.put(
+                self.scope(p), p.title, p.section, self._retained(section, key, p.section), FORMER
+            )
         else:
             self.others[key].setdefault((p.law, base), AMENDS)
             self.put(self.scope(p), p.title, p.section, key, AMENDS)
@@ -1627,7 +1793,11 @@ class ActMap:
             for p in parse_statement(head.split(";")[0], "note"):
                 if p.role != "note":
                     continue
-                sections = [p.section] if p.section else re.findall(r"“(?:SEC\.|SECTION|Sec\.) (\d+[A-Z]?)\.\s", quote)
+                sections = (
+                    [p.section]
+                    if p.section
+                    else re.findall(r"“(?:SEC\.|SECTION|Sec\.) (\d+[A-Z]?)\.\s", quote)
+                )
                 for section in sections:  # without a section the note sets out the whole act
                     q = p._replace(section=section)
                     self._remember(q, key)
@@ -1635,7 +1805,9 @@ class ActMap:
 
     def _restated(self, key: str, text: str) -> None:
         """Revision notes of positive law titles name the act sections they restate."""
-        for m in re.finditer(rf"\d+(?: App\.)?:[^ .]+(?: \([^)]*\))*\.? ?(?=(?:Pub\. L\. \d|{_DATE}, ch\. ))", text):
+        for m in re.finditer(
+            rf"\d+(?: App\.)?:[^ .]+(?: \([^)]*\))*\.? ?(?=(?:Pub\. L\. \d|{_DATE}, ch\. ))", text
+        ):
             statement = re.split(r";|Stat\.", text[m.end() : m.end() + 400])[0]
             for p in parse_statement(statement, "host"):
                 if p.section and p.role == "host":
@@ -1673,7 +1845,11 @@ class ActMap:
         note = usc.endswith("/note")
         title, _, number = usc.removesuffix("/note").partition(":")
         if row.status.startswith("Rev. T"):
-            targets = [(c, RESTATED) for t in table1_current(self.table1, title, number) for c in self.current(t)]
+            targets = [
+                (c, RESTATED)
+                for t in table1_current(self.table1, title, number)
+                for c in self.current(t)
+            ]
         elif row.status:
             key = usc.removesuffix("/note")
             known = self.table.get(key)
@@ -1725,7 +1901,7 @@ class ActMap:
     # -- result -----------------------------------------------------------
 
     def rows(self) -> Iterator[tuple[str, str, str, int]]:
-        """Final rows: best tier per section, parents filled in, redundancy removed."""
+        """Return final rows: best tier per section, parents filled in, redundancy removed."""
         for (scope, base), sections in self.data.items():
             titles = {
                 t
@@ -1735,7 +1911,9 @@ class ActMap:
                 for t in ts
                 if t
             }
-            groups: dict[str, dict[str, dict[int, set[str]]]] = defaultdict(lambda: defaultdict(dict))
+            groups: dict[str, dict[str, dict[int, set[str]]]] = defaultdict(
+                lambda: defaultdict(dict)
+            )
             for section, tiers in sections.items():
                 for tier, targets in tiers.items():
                     for usc, ts in targets.items():
@@ -1778,7 +1956,9 @@ class ActMap:
             if parent and tier >= AMENDS and parent[0] < RESTATED:
                 self.stats["amending, former or dead parts of a codified section, dropped"] += 1
                 continue
-            if parent and targets == {p + "".join("/" + r for r in rest) for p in parent[1] if "/note" not in p}:
+            if parent and targets == {
+                p + "".join("/" + r for r in rest) for p in parent[1] if "/note" not in p
+            }:
                 continue
             for usc in targets:
                 fixed = tier in (ENACTS, RESTATED, AMENDS) and (act_id, base) in self.added
@@ -1791,7 +1971,7 @@ def yearless_aliases(acts: list[Act], rows: Iterable[tuple[str, str, str, int]])
 
     Given only when no act bears the bare name and one law has at least 20
     codified sections and ten times those of any other law with that name.
-    """
+    """  # noqa: D210
     size: Counter[str] = Counter()
     for act_id, _, _, tier in rows:
         if tier in (HOST, ENACTS):
@@ -1808,7 +1988,9 @@ def yearless_aliases(acts: list[Act], rows: Iterable[tuple[str, str, str, int]])
             and name_key(bare) not in known
             and not bare.endswith(("Year", "Years", "Congress"))
         ):
-            groups[name_key(bare)][act.act_id] = Act(act.act_id, bare, "alias", act.usc, act.year, act.number)
+            groups[name_key(bare)][act.act_id] = Act(
+                act.act_id, bare, "alias", act.usc, act.year, act.number
+            )
 
     def codified(act_id: str) -> int:
         start = bisect_left(ids, act_id)
@@ -1826,12 +2008,16 @@ def yearless_aliases(acts: list[Act], rows: Iterable[tuple[str, str, str, int]])
     for options in groups.values():
         ranked = sorted(options.values(), key=lambda a: (-codified(a.act_id), a.act_id))
         top = codified(ranked[0].act_id)
-        if len(ranked) == 1 or (top >= 20 and all(codified(a.act_id) * 10 <= top for a in ranked[1:])):
+        if len(ranked) == 1 or (
+            top >= 20 and all(codified(a.act_id) * 10 <= top for a in ranked[1:])
+        ):
             out.append(ranked[0])
     return out
 
 
-def build(work: Path, xml: Path, popular_path: Path, table1_path: Path, table2_path: Path, out: Path) -> None:
+def build(
+    work: Path, xml: Path, popular_path: Path, table1_path: Path, table2_path: Path, out: Path
+) -> None:
     """Build the three tables."""
     records = load_records(work, xml)
     table1 = parse_table1(table1_path)
@@ -1883,14 +2069,23 @@ def build(work: Path, xml: Path, popular_path: Path, table1_path: Path, table2_p
 
     print(
         "usc",
-        write_table(out / "usc.tsv.gz", [(s.title, s.section, s.status, s.target, s.heading) for s in table.values()]),
+        write_table(
+            out / "usc.tsv.gz",
+            [(s.title, s.section, s.status, s.target, s.heading) for s in table.values()],
+        ),
     )
-    print("acts", write_table(out / "acts.tsv.gz", [(a.act_id, a.name, a.kind, a.usc, a.year, a.number) for a in acts]))
+    print(
+        "acts",
+        write_table(
+            out / "acts.tsv.gz", [(a.act_id, a.name, a.kind, a.usc, a.year, a.number) for a in acts]
+        ),
+    )
     print("act_sections", write_table(out / "act_sections.tsv.gz", result))
     print("table3 pages with rows", pages, dict(mapping.stats))
     print("status", Counter(s.status for s in table.values()))
     print(
-        "moved without target", sum(s.status in ("transferred", "renumbered") and not s.target for s in table.values())
+        "moved without target",
+        sum(s.status in ("transferred", "renumbered") and not s.target for s in table.values()),
     )
     print("kinds", Counter(a.kind for a in acts))
     print("bytes", {p.name: p.stat().st_size for p in out.glob("*.gz")})
@@ -1917,7 +2112,9 @@ class Resolver:
         self.sorted_ids = sorted(self.sections)
         self.used: list[tuple[str, str, str]] = []
         self.status: dict[str, str] = {}
-        self.moved = {f"{t}:{s}": target for t, s, _, target, _ in read_table(data / "usc.tsv.gz") if target}
+        self.moved = {
+            f"{t}:{s}": target for t, s, _, target, _ in read_table(data / "usc.tsv.gz") if target
+        }
         self.status = {f"{t}:{s}": status for t, s, status, *_ in read_table(data / "usc.tsv.gz")}
 
     def acts(self, name: str) -> list[str]:
@@ -1937,7 +2134,10 @@ class Resolver:
             if hit := table.get(_join(base, subs[:n])):  # type: ignore[union-attr]
                 self.used = [(act_id, _join(base, subs[:n]), h) for h in hit]
                 rest = "".join("/" + s for s in subs[n:])
-                return [h if h.endswith("/note") else h[:-1] if h.endswith("/") else h + rest for h in hit]
+                return [
+                    h if h.endswith("/note") else h[:-1] if h.endswith("/") else h + rest
+                    for h in hit
+                ]
         return []
 
     def _parts(self, act_id: str, base: str) -> list[str]:
@@ -1995,9 +2195,14 @@ def extract_pairs(records: dict[str, list[dict[str, Any]]]) -> list[tuple[str, s
     found: dict[tuple[str, str, str], str] = {}
     for recs in records.values():
         for record in recs:
-            for text in [record.get("body", ""), *(n[2].replace("\n", " ") for n in record["notes"])]:
+            for text in [
+                record.get("body", ""),
+                *(n[2].replace("\n", " ") for n in record["notes"]),
+            ]:
                 for m in _PAIR.finditer(text):
-                    name = re.sub(r",? (?:as (?:so )?amended|\d+ Stat\.).*", "", clean_name(m["name"]))
+                    name = re.sub(
+                        r",? (?:as (?:so )?amended|\d+ Stat\.).*", "", clean_name(m["name"])
+                    )
                     if not re.search(_NAME_END, name) or re.fullmatch(
                         r"(?:\d+ |Reform |such |said )?(?:Act|Code|Law)(?: of \d{4})?|.*\bof such Act|.*\b[Ss]ection .*"
                         r"|.*\bPublic Law\b.*|Act (?:approved |entitled )?.*|.*\bTitle \d+\b.*",
@@ -2016,7 +2221,9 @@ def extract_pairs(records: dict[str, list[dict[str, Any]]]) -> list[tuple[str, s
     return sorted((q, *k) for k, q in found.items())
 
 
-def present_day(resolver: Resolver, table1: dict[str, dict[str, list[str]]], quote: str, usc: str) -> list[str]:
+def present_day(
+    resolver: Resolver, table1: dict[str, dict[str, list[str]]], quote: str, usc: str
+) -> list[str]:
     """Where a printed citation is today: transfers and, for old text, Table I.
 
     Revised titles reuse numbers, so Table I is used only when the quote speaks
@@ -2025,12 +2232,18 @@ def present_day(resolver: Resolver, table1: dict[str, dict[str, list[str]]], quo
     key, _, rest = usc.partition("/")
     title, _, section = key.partition(":")
     now = resolver.current(usc)
-    old = re.search(r"substituted|in the original|struck out|former|for “?\"?section", quote[: quote.rfind("section")])
+    old = re.search(
+        r"substituted|in the original|struck out|former|for “?\"?section",
+        quote[: quote.rfind("section")],
+    )
     if not old and resolver.status.get(key) == "":
         return [now]
     subs = rest.split("/") if rest and rest != "note" else []
     # "section 306108 of title 54" substituted for "section 106 of the ... Act"
-    said = [f"{m[2]}:{split_ref(m[1])[0]}" for m in re.finditer(rf"sections? ({_SEC1}) of title (\d+)", quote)]
+    said = [
+        f"{m[2]}:{split_ref(m[1])[0]}"
+        for m in re.finditer(rf"sections? ({_SEC1}) of title (\d+)", quote)
+    ]
     return (table1_current(table1, title, _join(section, subs)) or [now]) + (said if old else [])
 
 
@@ -2051,7 +2264,9 @@ def judge(resolver: Resolver, section: str, name: str, want: list[str]) -> tuple
 
 def measure(work: Path, table1_path: Path, data: Path, evaluation: Path) -> None:
     """Extract the pairs, write the sample and report how the tables do."""
-    records = {p.stem: json.loads(p.read_text("utf-8")) for p in sorted((work / "ext").glob("usc*.json"))}
+    records = {
+        p.stem: json.loads(p.read_text("utf-8")) for p in sorted((work / "ext").glob("usc*.json"))
+    }
     table1 = parse_table1(table1_path)
     pairs = extract_pairs(records)
     resolver = Resolver(data)
@@ -2075,13 +2290,21 @@ def measure(work: Path, table1_path: Path, data: Path, evaluation: Path) -> None
         if len(want) == 1:
             kept.append((quote, section, name, want[0]))
         if kind != "exact":
-            lines.append("\t".join([kind, section, name, ",".join(want), ",".join(got[:6]), names[tier], quote]))
+            lines.append(
+                "\t".join(
+                    [kind, section, name, ",".join(want), ",".join(got[:6]), names[tier], quote]
+                )
+            )
     total = len(pairs)
     good = counts["exact"] + counts["section"]
     resolved = good + counts["wrong"]
     print(f"pairs {total}; printed citation since moved: {moved}")
-    print(f"resolved {resolved} ({resolved / total:.1%}); right section {good / resolved:.2%} of those;")
-    print(f"right to the last level {counts['exact'] / resolved:.2%}; more than one section returned: {several}")
+    print(
+        f"resolved {resolved} ({resolved / total:.1%}); right section {good / resolved:.2%} of those;"
+    )
+    print(
+        f"right to the last level {counts['exact'] / resolved:.2%}; more than one section returned: {several}"
+    )
     print(dict(counts))
     for tier_name, c in by_tier.items():
         print(f"  {tier_name:9}", dict(c))

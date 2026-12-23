@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: E501
 """Build the state law tables from the lists in this file.
 
 Writes three UTF-8 TSV files without a header, sorted, one record per line:
@@ -58,7 +59,7 @@ _S = r"(?:\.\d{1,4})?"
 DASH3 = rf"\d{{1,3}}[A-Z]{{0,2}}(?:\.\d)?-\d{{1,3}}[A-Za-z]{{0,2}}(?:\.\d{{1,2}})?-\d{{1,5}}{_S}[A-Za-z]{{0,2}}"
 DASH23 = rf"\d{{1,3}}[A-Za-z]{{0,2}}(?:\.\d)?(?:-\d{{1,5}}[A-Za-z]{{0,2}}{_S}){{1,3}}"
 DOT3 = r"\d{1,3}[A-Z]?\.\d{1,3}[A-Z]?\.\d{3,4}[A-Z]?"
-PLAIN = rf"\d{{1,5}}[A-Za-z]{{0,3}}(?:[-.]\d{{1,4}}[A-Za-z]{{0,2}}){{0,3}}"
+PLAIN = r"\d{1,5}[A-Za-z]{0,3}(?:[-.]\d{1,4}[A-Za-z]{0,2}){0,3}"
 CAL = r"\d{1,6}(?:\.\d{1,4}){0,2}[a-z]{0,2}"
 NYS = r"\d{1,4}(?:[-.][0-9A-Za-z]{1,4}){0,4}"
 TEX = r"\d{1,4}[A-Z]{0,2}\.\d{2,6}(?:-[a-z]{1,2})?"
@@ -68,23 +69,62 @@ ARTICLE = r"\d{1,4}(?:\.\d{1,3})?[A-Z]?"
 
 #: Postal code -> (name, Bluebook abbreviation).
 STATES: dict[str, tuple[str, str]] = {
-    "ak": ("Alaska", "Alaska"), "al": ("Alabama", "Ala."), "ar": ("Arkansas", "Ark."),
-    "as": ("American Samoa", "Am. Samoa"), "az": ("Arizona", "Ariz."), "ca": ("California", "Cal."),
-    "co": ("Colorado", "Colo."), "ct": ("Connecticut", "Conn."), "dc": ("District of Columbia", "D.C."),
-    "de": ("Delaware", "Del."), "fl": ("Florida", "Fla."), "ga": ("Georgia", "Ga."), "gu": ("Guam", "Guam"),
-    "hi": ("Hawaii", "Haw."), "ia": ("Iowa", "Iowa"), "id": ("Idaho", "Idaho"), "il": ("Illinois", "Ill."),
-    "in": ("Indiana", "Ind."), "ks": ("Kansas", "Kan."), "ky": ("Kentucky", "Ky."), "la": ("Louisiana", "La."),
-    "ma": ("Massachusetts", "Mass."), "md": ("Maryland", "Md."), "me": ("Maine", "Me."),
-    "mi": ("Michigan", "Mich."), "mn": ("Minnesota", "Minn."), "mo": ("Missouri", "Mo."),
-    "mp": ("Northern Mariana Islands", "N. Mar. I."), "ms": ("Mississippi", "Miss."), "mt": ("Montana", "Mont."),
-    "nc": ("North Carolina", "N.C."), "nd": ("North Dakota", "N.D."), "ne": ("Nebraska", "Neb."),
-    "nh": ("New Hampshire", "N.H."), "nj": ("New Jersey", "N.J."), "nm": ("New Mexico", "N.M."),
-    "nv": ("Nevada", "Nev."), "ny": ("New York", "N.Y."), "oh": ("Ohio", "Ohio"), "ok": ("Oklahoma", "Okla."),
-    "or": ("Oregon", "Or."), "pa": ("Pennsylvania", "Pa."), "pr": ("Puerto Rico", "P.R."),
-    "ri": ("Rhode Island", "R.I."), "sc": ("South Carolina", "S.C."), "sd": ("South Dakota", "S.D."),
-    "tn": ("Tennessee", "Tenn."), "tx": ("Texas", "Tex."), "ut": ("Utah", "Utah"), "va": ("Virginia", "Va."),
-    "vi": ("Virgin Islands", "V.I."), "vt": ("Vermont", "Vt."), "wa": ("Washington", "Wash."),
-    "wi": ("Wisconsin", "Wis."), "wv": ("West Virginia", "W. Va."), "wy": ("Wyoming", "Wyo."),
+    "ak": ("Alaska", "Alaska"),
+    "al": ("Alabama", "Ala."),
+    "ar": ("Arkansas", "Ark."),
+    "as": ("American Samoa", "Am. Samoa"),
+    "az": ("Arizona", "Ariz."),
+    "ca": ("California", "Cal."),
+    "co": ("Colorado", "Colo."),
+    "ct": ("Connecticut", "Conn."),
+    "dc": ("District of Columbia", "D.C."),
+    "de": ("Delaware", "Del."),
+    "fl": ("Florida", "Fla."),
+    "ga": ("Georgia", "Ga."),
+    "gu": ("Guam", "Guam"),
+    "hi": ("Hawaii", "Haw."),
+    "ia": ("Iowa", "Iowa"),
+    "id": ("Idaho", "Idaho"),
+    "il": ("Illinois", "Ill."),
+    "in": ("Indiana", "Ind."),
+    "ks": ("Kansas", "Kan."),
+    "ky": ("Kentucky", "Ky."),
+    "la": ("Louisiana", "La."),
+    "ma": ("Massachusetts", "Mass."),
+    "md": ("Maryland", "Md."),
+    "me": ("Maine", "Me."),
+    "mi": ("Michigan", "Mich."),
+    "mn": ("Minnesota", "Minn."),
+    "mo": ("Missouri", "Mo."),
+    "mp": ("Northern Mariana Islands", "N. Mar. I."),
+    "ms": ("Mississippi", "Miss."),
+    "mt": ("Montana", "Mont."),
+    "nc": ("North Carolina", "N.C."),
+    "nd": ("North Dakota", "N.D."),
+    "ne": ("Nebraska", "Neb."),
+    "nh": ("New Hampshire", "N.H."),
+    "nj": ("New Jersey", "N.J."),
+    "nm": ("New Mexico", "N.M."),
+    "nv": ("Nevada", "Nev."),
+    "ny": ("New York", "N.Y."),
+    "oh": ("Ohio", "Ohio"),
+    "ok": ("Oklahoma", "Okla."),
+    "or": ("Oregon", "Or."),
+    "pa": ("Pennsylvania", "Pa."),
+    "pr": ("Puerto Rico", "P.R."),
+    "ri": ("Rhode Island", "R.I."),
+    "sc": ("South Carolina", "S.C."),
+    "sd": ("South Dakota", "S.D."),
+    "tn": ("Tennessee", "Tenn."),
+    "tx": ("Texas", "Tex."),
+    "ut": ("Utah", "Utah"),
+    "va": ("Virginia", "Va."),
+    "vi": ("Virgin Islands", "V.I."),
+    "vt": ("Vermont", "Vt."),
+    "wa": ("Washington", "Wash."),
+    "wi": ("Wisconsin", "Wis."),
+    "wv": ("West Virginia", "W. Va."),
+    "wy": ("Wyoming", "Wyo."),
 }
 
 #: (code_id, name, cite form, section regex, URL template, forms split at ";").
@@ -92,333 +132,1011 @@ STATES: dict[str, tuple[str, str]] = {
 #: the forms automatically.
 CODES: list[tuple[str, str, str, str, str, str]] = [
     # -- statutes, one code per state --------------------------------------
-    ("us-ak-stat", "Alaska Statutes", "Alaska Stat. § {section}", DOT3,
-     "https://www.akleg.gov/basis/statutes.asp?media=print&secStart={section}&secEnd={section}",
-     "Alaska Stat. Ann.;AS;A.S.;Alaska Statutes Annotated;West's Alaska Statutes Annotated"),
-    ("us-al-code", "Code of Alabama", "Ala. Code § {section}", DASH3, "",
-     "Alabama Code;Ala. Code 1975;Code of Alabama 1975;Code of Alabama, 1975;Michie's Alabama Code"),
-    ("us-ar-code", "Arkansas Code", "Ark. Code Ann. § {section}", DASH3, "",
-     "Ark. Code;Arkansas Code Annotated;Arkansas Code of 1987 Annotated;A.C.A.;ACA;"
-     "West's Arkansas Code Annotated"),
-    ("us-as-code", "American Samoa Code", "Am. Samoa Code Ann. § {section}", r"\d{1,2}\.\d{3,4}", "",
-     "American Samoa Code Annotated;A.S.C.A.;ASCA"),
-    ("us-az-rs", "Arizona Revised Statutes", "Ariz. Rev. Stat. § {section}",
-     r"\d{1,2}-\d{1,5}(?:[A-Z]\d{3})?(?:\.\d{2})?", "https://www.azleg.gov/ars/{1}/{2:05}.htm",
-     "Ariz. Rev. Stat. Ann.;Arizona Revised Statutes Annotated;A.R.S.;ARS;Ariz. Revised Statutes"),
-    ("us-co-rs", "Colorado Revised Statutes", "Colo. Rev. Stat. § {section}", DASH3, "",
-     "Colo. Rev. Stat. Ann.;C.R.S.;CRS;C.R.S.A.;West's Colorado Revised Statutes Annotated;"
-     "Colorado Revised Statutes Annotated"),
-    ("us-ct-gs", "General Statutes of Connecticut", "Conn. Gen. Stat. § {section}", DASH23, "",
-     "Conn. Gen. Stat. Ann.;Connecticut General Statutes;Connecticut General Statutes Annotated;C.G.S.;CGS;"
-     "C.G.S.A.;Conn. Gen. Stats."),
-    ("us-dc-code", "District of Columbia Official Code", "D.C. Code § {section}",
-     r"\d{1,2}[A-Z]?(?:-\d{1,5}[a-z]?|:\d{1,2}[A-Z]?-\d{3}[a-z]?)(?:\.\d{1,3}[a-z]?)?",
-     "https://code.dccouncil.gov/us/dc/council/code/sections/{section}",
-     "D.C. Code Ann.;DC Code;D.C. Official Code;District of Columbia Code;District of Columbia Code Annotated;"
-     "West's District of Columbia Code Annotated"),
-    ("us-de-code", "Delaware Code", "Del. Code Ann. tit. {title}, § {section}",
-     r"\d{1,5}[A-Z]{0,2}(?:-\d{1,4}[A-Z]?)?", "",
-     "Del. Code;Del. Code tit.;Del. C.;Del.C.;Delaware Code Annotated;West's Delaware Code Annotated"),
-    ("us-fl-stat", "Florida Statutes", "Fla. Stat. § {section}", r"\d{1,4}\.\d{1,5}[a-z]?",
-     "https://www.flsenate.gov/Laws/Statutes/2026/{section}",
-     "Fla. Stat. Ann.;Fla. Stats.;F.S.;FS;F.S.A.;Florida Statutes Annotated;West's Florida Statutes Annotated;"
-     "LexisNexis Florida Statutes Annotated;Fla. Statutes"),
-    ("us-ga-code", "Official Code of Georgia", "Ga. Code Ann. § {section}", DASH3, "",
-     "Ga. Code;O.C.G.A.;OCGA;Official Code of Georgia Annotated;Georgia Code;Georgia Code Annotated;"
-     "West's Code of Georgia Annotated"),
-    ("us-gu-gca", "Guam Code", "{title} Guam Code Ann. § {section}", PLAIN, "",
-     "Guam Code Annotated;G.C.A.;GCA"),
-    ("us-hi-rs", "Hawaii Revised Statutes", "Haw. Rev. Stat. § {section}",
-     r"\d{1,3}[A-Z]{0,2}(?:-\d{1,4}|:\d{1,2}[A-Z]?-\d{3})(?:\.\d{1,3})?[A-Z]?", "",
-     "Haw. Rev. Stat. Ann.;HRS;H.R.S.;Hawai'i Revised Statutes;Hawaii Revised Statutes Annotated;"
-     "Michie's Hawaii Revised Statutes Annotated;West's Hawai'i Revised Statutes"),
-    ("us-ia-code", "Code of Iowa", "Iowa Code § {section}", r"\d{1,3}[A-Z]{0,2}\.\d{1,5}[A-Z]{0,2}",
-     "https://www.legis.iowa.gov/docs/code/{section}.pdf",
-     "Iowa Code Ann.;Iowa Code Annotated;West's Iowa Code Annotated;I.C.A."),
-    ("us-id-code", "Idaho Code", "Idaho Code § {section}", DASH23, "",
-     "Idaho Code Ann.;Idaho Code Annotated;West's Idaho Code Annotated;I.C."),
-    ("us-il-ilcs", "Illinois Compiled Statutes", "{title} Ill. Comp. Stat. {section}",
-     r"\d{1,4}(?:\.\d)?/\d{1,4}[A-Za-z]{0,2}(?:[-.]\d{1,4}[A-Za-z]?){0,3}", "",
-     "Ill. Comp. Stat. Ann.;ILCS;I.L.C.S.;Ill. Compiled Statutes;Illinois Compiled Statutes Annotated;"
-     "West's Smith-Hurd Illinois Compiled Statutes Annotated"),
-    ("us-in-code", "Indiana Code", "Ind. Code § {section}",
-     r"\d{1,2}-\d{1,2}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?", "",
-     "Ind. Code Ann.;I.C.;IC;Indiana Code Annotated;West's Annotated Indiana Code;"
-     "Burns Indiana Statutes Annotated"),
-    ("us-ks-sa", "Kansas Statutes", "Kan. Stat. Ann. § {section}",
-     r"\d{1,2}[a-z]?-(?:\d{1,2}[a-z]?-)?\d{1,3}(?:,\d{3})?[a-z]{0,2}", "",
-     "Kan. Stat.;K.S.A.;KSA;Kansas Statutes Annotated;West's Kansas Statutes Annotated;K.S.A. Supp."),
-    ("us-ky-krs", "Kentucky Revised Statutes", "Ky. Rev. Stat. Ann. § {section}",
-     r"\d{1,3}[A-Z]?\.\d{1,2}[A-Z]?-?\d{1,4}", "",
-     "Ky. Rev. Stat.;KRS;K.R.S.;Kentucky Revised Statutes Annotated;Baldwin's Kentucky Revised Statutes Annotated;"
-     "Michie's Kentucky Revised Statutes Annotated"),
-    ("us-ma-gl", "General Laws of Massachusetts", "Mass. Gen. Laws ch. {title}, § {section}",
-     r"\d{1,3}[A-Z]{0,2}(?:-\d{3}[A-Z]?|\.\d{2})?(?:\s?[¼½¾])?",
-     "https://malegislature.gov/Laws/GeneralLaws/Chapter{title}/Section{section}",
-     "Mass. Gen. Laws Ann.;Mass. Gen. Laws Ann. ch.;Mass. Ann. Laws;Mass. Ann. Laws ch.;Mass. Gen. L.;"
-     "Mass. Gen. L. ch.;Mass. G.L. c.;M.G.L.;MGL;M.G.L. c.;M.G.L. ch.;M.G.L.A.;G.L. c.;G. L. c.;G.L.;"
-     "Massachusetts General Laws;Massachusetts General Laws Annotated;Annotated Laws of Massachusetts;"
-     "Massachusetts General Laws Chapter"),
-    ("us-me-stat", "Maine Revised Statutes", "Me. Rev. Stat. Ann. tit. {title}, § {section}",
-     r"\d{1,5}(?:-[A-Z]{1,3}|-\d{1,4})?",
-     "https://www.mainelegislature.org/legis/statutes/{title}/title{title}sec{section}.html",
-     "Me. Rev. Stat.;Me. Rev. Stat. tit.;Me. Stat.;Me. Stat. tit.;M.R.S.;M.R.S.A.;MRSA;"
-     "Maine Revised Statutes Annotated;West's Maine Statutes"),
-    ("us-mi-mcl", "Michigan Compiled Laws", "Mich. Comp. Laws § {section}", r"\d{1,3}\.\d{1,5}[a-z]{0,3}",
-     "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-{1}-{2}",
-     "Mich. Comp. Laws Ann.;Mich. Comp. Laws Serv.;MCL;M.C.L.;MCLA;M.C.L.A.;MCLS;M.C.L.S.;"
-     "Michigan Compiled Laws Annotated;Michigan Compiled Laws Service"),
-    ("us-mn-stat", "Minnesota Statutes", "Minn. Stat. § {section}",
-     r"\d{1,3}[A-Z]{0,2}\.(?:\d{1,2}[A-Z]?-)?\d{2,4}", "https://www.revisor.mn.gov/statutes/cite/{section}",
-     "Minn. Stat. Ann.;Minn. Stats.;M.S.A.;Minnesota Statutes Annotated"),
-    ("us-mo-rs", "Missouri Revised Statutes", "Mo. Rev. Stat. § {section}",
-     r"\d{1,3}\.(?:\d{1,2}[A-Z]?-)?\d{3,4}(?:\.\d)?",
-     "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
-     "Mo. Ann. Stat.;RSMo;R.S.Mo.;RSMo.;R.S. Mo.;V.A.M.S.;Revised Statutes of Missouri;"
-     "Vernon's Annotated Missouri Statutes;Missouri Annotated Statutes"),
-    ("us-mp-cmc", "Commonwealth Code (Northern Mariana Islands)", "{title} N. Mar. I. Code § {section}",
-     r"\d{3,5}[a-z]?", "https://cnmilaw.org/pdf/cmc_section/T{title}/{section}.pdf",
-     "CMC;C.M.C.;N. Mar. I. Commw. Code;Northern Mariana Islands Commonwealth Code"),
-    ("us-ms-code", "Mississippi Code of 1972", "Miss. Code Ann. § {section}", DASH3, "",
-     "Miss. Code;Mississippi Code;Mississippi Code Annotated;Mississippi Code 1972 Annotated;"
-     "Mississippi Code of 1972 Annotated;West's Annotated Mississippi Code"),
-    ("us-mt-code", "Montana Code", "Mont. Code Ann. § {section}", DASH3, "",
-     "Mont. Code;Montana Code Annotated;MCA;M.C.A."),
-    ("us-nc-gs", "General Statutes of North Carolina", "N.C. Gen. Stat. § {section}",
-     r"\d{1,3}[A-Z]?-\d{1,5}[A-Z]?(?:[-.]\d{1,4}[A-Z]?){0,2}",
-     "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_{1}/GS_{section}.html",
-     "N.C. Gen. Stat. Ann.;N.C.G.S.;NCGS;N.C.G.S.A.;N.C. Gen. Stats.;North Carolina General Statutes;"
-     "West's North Carolina General Statutes Annotated;G.S."),
-    ("us-nd-cc", "North Dakota Century Code", "N.D. Cent. Code § {section}",
-     r"\d{1,2}(?:\.\d)?-\d{2}(?:\.\d{1,2})?-\d{2,3}(?:\.\d{1,2})?", "https://ndlegis.gov/cencode/t{1:02}c{2:02}.html",
-     "N.D. Cent. Code Ann.;N.D.C.C.;NDCC;North Dakota Century Code Annotated;"
-     "West's North Dakota Century Code Annotated"),
-    ("us-ne-stat", "Revised Statutes of Nebraska", "Neb. Rev. Stat. § {section}",
-     r"\d{1,2}-\d{1,5}(?:,\d{3})?(?:\.\d{2})?", "https://nebraskalegislature.gov/laws/statutes.php?statute={section}",
-     "Neb. Rev. Stat. Ann.;Nebraska Revised Statutes;Nebraska Revised Statutes Annotated;R.R.S. Neb.;Neb. Rev. St."),
-    ("us-ne-ucc", "Nebraska Uniform Commercial Code", "Neb. U.C.C. § {section}", r"\d{1,2}[A-Z]?-\d{3}[A-Z]?",
-     "https://nebraskalegislature.gov/laws/ucc.php?code={section}", "Neb. UCC;Neb. Rev. Stat. U.C.C."),
-    ("us-nh-rsa", "New Hampshire Revised Statutes", "N.H. Rev. Stat. Ann. § {section}",
-     r"\d{1,3}(?:-[A-Z]{1,2})?:(?:\d{1,2}[A-Z]?-)?\d{1,4}(?:\.\d{1,2})?(?:-[a-z]{1,2})?", "",
-     "N.H. Rev. Stat.;RSA;R.S.A.;New Hampshire Revised Statutes Annotated;N.H. RSA"),
-    ("us-nj-stat", "New Jersey Statutes", "N.J. Stat. Ann. § {section}",
-     r"\d{1,2}[A-Z]?:\d{1,3}[A-Z]{0,2}-\d{1,4}(?:\.\d{1,3})?[a-z]{0,2}", "",
-     "N.J. Rev. Stat.;N.J. Stat.;N.J.S.A.;NJSA;N.J.S.;N.J.R.S.;New Jersey Statutes Annotated;"
-     "New Jersey Revised Statutes"),
-    ("us-nm-stat", "New Mexico Statutes", "N.M. Stat. Ann. § {section}", DASH3, "",
-     "N.M. Stat.;NMSA;N.M.S.A.;NMSA 1978;N.M.S.A. 1978;New Mexico Statutes Annotated;"
-     "New Mexico Statutes Annotated 1978;West's New Mexico Statutes Annotated"),
-    ("us-nv-rs", "Nevada Revised Statutes", "Nev. Rev. Stat. § {section}", r"\d{1,3}[A-Z]?\.\d{1,7}",
-     "https://www.leg.state.nv.us/nrs/nrs-{1:03}.html",
-     "Nev. Rev. Stat. Ann.;NRS;N.R.S.;Nevada Revised Statutes Annotated;"
-     "West's Nevada Revised Statutes Annotated"),
-    ("us-oh-rc", "Ohio Revised Code", "Ohio Rev. Code Ann. § {section}", r"\d{3,4}\.\d{1,5}",
-     "https://codes.ohio.gov/ohio-revised-code/section-{section}",
-     "Ohio Rev. Code;R.C.;ORC;O.R.C.;Ohio R.C.;Ohio Revised Code Annotated;Page's Ohio Revised Code Annotated;"
-     "Baldwin's Ohio Revised Code Annotated"),
-    ("us-ok-stat", "Oklahoma Statutes", "Okla. Stat. tit. {title}, § {section}",
-     r"\d{1,5}[A-Z]{0,2}(?:[-.]\d{1,4}[A-Z]{0,2}){0,3}", "",
-     "Okla. Stat. Ann.;Okla. Stat. Ann. tit.;O.S.;Oklahoma Statutes Annotated;West's Oklahoma Statutes Annotated"),
-    ("us-or-ors", "Oregon Revised Statutes", "Or. Rev. Stat. § {section}", r"\d{1,3}[A-Z]?\.\d{3,4}",
-     "https://www.oregonlegislature.gov/bills_laws/ors/ors{1:03}.html",
-     "Or. Rev. Stat. Ann.;ORS;O.R.S.;Oregon Revised Statutes Annotated;West's Oregon Revised Statutes Annotated"),
-    ("us-pa-cs", "Pennsylvania Consolidated Statutes", "{title} Pa. Cons. Stat. § {section}",
-     r"\d{1,5}[A-Z]?(?:\d{3})?(?:\.\d{1,3})?", "",
-     "Pa.C.S.;Pa. C.S.;Pa.C.S.A.;Pa. C.S.A.;Pa. Cons. Stat. Ann.;Pennsylvania Consolidated Statutes Annotated"),
-    ("us-pa-ps", "Pennsylvania Statutes", "{title} Pa. Stat. § {section}",
-     r"\d{1,5}(?:-\d{1,4})?(?:\.\d{1,3})?[a-z]?", "",
-     "P.S.;Pa. Stat. Ann.;Pa. Stat. and Cons. Stat. Ann.;Pa. Stat. and Cons. Stat.;"
-     "Purdon's Pennsylvania Statutes;Purdon's Pennsylvania Statutes and Consolidated Statutes Annotated"),
-    ("us-pr-lpra", "Laws of Puerto Rico", "P.R. Laws Ann. tit. {title}, § {section}", r"\d{1,5}[a-z]{0,2}(?:-\d{1,3})?",
-     "", "P.R. Laws;L.P.R.A.;LPRA;Laws of Puerto Rico Annotated;P.R. Leyes An.;P.R. Leyes An. tit.;"
-     "Leyes de Puerto Rico Anotadas"),
-    ("us-ri-gl", "General Laws of Rhode Island", "R.I. Gen. Laws § {section}",
-     r"\d{1,2}[A-Z]?-\d{1,3}(?:\.\d{1,2})?-\d{1,4}(?:\.\d{1,3})?",
-     "https://webserver.rilegislature.gov/Statutes/TITLE{1}/{1}-{2}/{section}.htm",
-     "R.I. Gen. Laws Ann.;R.I.G.L.;RIGL;Rhode Island General Laws;General Laws of Rhode Island Annotated;"
-     "West's General Laws of Rhode Island Annotated"),
-    ("us-sc-code", "Code of Laws of South Carolina", "S.C. Code Ann. § {section}", DASH3,
-     "https://www.scstatehouse.gov/code/t{1:02}c{2:03}.php",
-     "S.C. Code;South Carolina Code;South Carolina Code Annotated;South Carolina Code of Laws;"
-     "Code of Laws of South Carolina 1976 Annotated"),
-    ("us-sd-cl", "South Dakota Codified Laws", "S.D. Codified Laws § {section}", DASH23,
-     "https://sdlegislature.gov/api/Statutes/{section}.html",
-     "SDCL;S.D.C.L.;S.D. Codified Laws Ann.;West's South Dakota Codified Laws"),
-    ("us-tn-code", "Tennessee Code", "Tenn. Code Ann. § {section}", DASH3, "",
-     "Tenn. Code;T.C.A.;TCA;Tennessee Code Annotated;West's Tennessee Code Annotated"),
-    ("us-ut-code", "Utah Code", "Utah Code § {section}", DASH3,
-     "https://le.utah.gov/xcode/Title{1}/Chapter{2}/{1}-{2}-S{3}.html",
-     "Utah Code Ann.;U.C.A.;UCA;Utah Code Annotated;West's Utah Code Annotated"),
-    ("us-va-code", "Code of Virginia", "Va. Code Ann. § {section}",
-     r"\d{1,2}\.?\d?[A-Z]?-\d{1,5}(?:\.\d{1,3}){0,3}(?::\d{1,3})?", "https://law.lis.virginia.gov/vacode/{section}/",
-     "Va. Code;Virginia Code;Virginia Code Annotated;Code of Virginia 1950;West's Annotated Code of Virginia"),
-    ("us-vi-code", "Virgin Islands Code", "V.I. Code Ann. tit. {title}, § {section}", PLAIN, "",
-     "V.I. Code;V.I.C.;VIC;Virgin Islands Code Annotated"),
-    ("us-vt-stat", "Vermont Statutes", "Vt. Stat. Ann. tit. {title}, § {section}",
-     r"\d{1,5}[A-Za-z]{0,2}(?:-\d{3})?", "", "V.S.A.;VSA;Vt. Stat.;Vermont Statutes Annotated;"
-     "West's Vermont Statutes Annotated"),
-    ("us-wa-rcw", "Revised Code of Washington", "Wash. Rev. Code § {section}",
-     r"\d{1,2}[A-Z]?\.(?:\d{1,3}[A-Z]?\.\d{3,4}|\d{1,2}[A-Z]?-\d{3,4}[A-Z]?)",
-     "https://app.leg.wa.gov/RCW/default.aspx?cite={section}",
-     "Wash. Rev. Code Ann.;RCW;R.C.W.;RCWA;Washington Revised Code;Revised Code of Washington Annotated"),
-    ("us-wi-stat", "Wisconsin Statutes", "Wis. Stat. § {section}", r"\d{1,3}\.\d{1,4}[a-z]{0,2}", "",
-     "Wis. Stat. Ann.;Wis. Stats.;Wisconsin Statutes Annotated;West's Wisconsin Statutes Annotated;W.S.A."),
-    ("us-wv-code", "West Virginia Code", "W. Va. Code § {section}", DASH3,
-     "https://code.wvlegislature.gov/{section}/",
-     "W. Va. Code Ann.;Michie's West Virginia Code Annotated;West's Annotated Code of West Virginia;WV Code"),
-    ("us-wy-stat", "Wyoming Statutes", "Wyo. Stat. Ann. § {section}",
-     r"\d{1,2}(?:\.\d)?-\d{1,2}(?:\.[A-Z])?-\d{3,4}", "", "Wyo. Stat.;W.S.;Wyoming Statutes Annotated;"
-     "West's Wyoming Statutes Annotated"),
-    ("us-ucc", "Uniform Commercial Code", "U.C.C. § {section}", r"\d{1,2}[A-Z]?-\d{3}[A-Z]?", "",
-     "UCC;U.C.C.;U. C. C."),
+    (
+        "us-ak-stat",
+        "Alaska Statutes",
+        "Alaska Stat. § {section}",
+        DOT3,
+        "https://www.akleg.gov/basis/statutes.asp?media=print&secStart={section}&secEnd={section}",
+        "Alaska Stat. Ann.;AS;A.S.;Alaska Statutes Annotated;West's Alaska Statutes Annotated",
+    ),
+    (
+        "us-al-code",
+        "Code of Alabama",
+        "Ala. Code § {section}",
+        DASH3,
+        "",
+        "Alabama Code;Ala. Code 1975;Code of Alabama 1975;Code of Alabama, 1975;Michie's Alabama Code",
+    ),
+    (
+        "us-ar-code",
+        "Arkansas Code",
+        "Ark. Code Ann. § {section}",
+        DASH3,
+        "",
+        "Ark. Code;Arkansas Code Annotated;Arkansas Code of 1987 Annotated;A.C.A.;ACA;"
+        "West's Arkansas Code Annotated",
+    ),
+    (
+        "us-as-code",
+        "American Samoa Code",
+        "Am. Samoa Code Ann. § {section}",
+        r"\d{1,2}\.\d{3,4}",
+        "",
+        "American Samoa Code Annotated;A.S.C.A.;ASCA",
+    ),
+    (
+        "us-az-rs",
+        "Arizona Revised Statutes",
+        "Ariz. Rev. Stat. § {section}",
+        r"\d{1,2}-\d{1,5}(?:[A-Z]\d{3})?(?:\.\d{2})?",
+        "https://www.azleg.gov/ars/{1}/{2:05}.htm",
+        "Ariz. Rev. Stat. Ann.;Arizona Revised Statutes Annotated;A.R.S.;ARS;Ariz. Revised Statutes",
+    ),
+    (
+        "us-co-rs",
+        "Colorado Revised Statutes",
+        "Colo. Rev. Stat. § {section}",
+        DASH3,
+        "",
+        "Colo. Rev. Stat. Ann.;C.R.S.;CRS;C.R.S.A.;West's Colorado Revised Statutes Annotated;"
+        "Colorado Revised Statutes Annotated",
+    ),
+    (
+        "us-ct-gs",
+        "General Statutes of Connecticut",
+        "Conn. Gen. Stat. § {section}",
+        DASH23,
+        "",
+        "Conn. Gen. Stat. Ann.;Connecticut General Statutes;Connecticut General Statutes Annotated;C.G.S.;CGS;"
+        "C.G.S.A.;Conn. Gen. Stats.",
+    ),
+    (
+        "us-dc-code",
+        "District of Columbia Official Code",
+        "D.C. Code § {section}",
+        r"\d{1,2}[A-Z]?(?:-\d{1,5}[a-z]?|:\d{1,2}[A-Z]?-\d{3}[a-z]?)(?:\.\d{1,3}[a-z]?)?",
+        "https://code.dccouncil.gov/us/dc/council/code/sections/{section}",
+        "D.C. Code Ann.;DC Code;D.C. Official Code;District of Columbia Code;District of Columbia Code Annotated;"
+        "West's District of Columbia Code Annotated",
+    ),
+    (
+        "us-de-code",
+        "Delaware Code",
+        "Del. Code Ann. tit. {title}, § {section}",
+        r"\d{1,5}[A-Z]{0,2}(?:-\d{1,4}[A-Z]?)?",
+        "",
+        "Del. Code;Del. Code tit.;Del. C.;Del.C.;Delaware Code Annotated;West's Delaware Code Annotated",
+    ),
+    (
+        "us-fl-stat",
+        "Florida Statutes",
+        "Fla. Stat. § {section}",
+        r"\d{1,4}\.\d{1,5}[a-z]?",
+        "https://www.flsenate.gov/Laws/Statutes/2026/{section}",
+        "Fla. Stat. Ann.;Fla. Stats.;F.S.;FS;F.S.A.;Florida Statutes Annotated;West's Florida Statutes Annotated;"
+        "LexisNexis Florida Statutes Annotated;Fla. Statutes",
+    ),
+    (
+        "us-ga-code",
+        "Official Code of Georgia",
+        "Ga. Code Ann. § {section}",
+        DASH3,
+        "",
+        "Ga. Code;O.C.G.A.;OCGA;Official Code of Georgia Annotated;Georgia Code;Georgia Code Annotated;"
+        "West's Code of Georgia Annotated",
+    ),
+    (
+        "us-gu-gca",
+        "Guam Code",
+        "{title} Guam Code Ann. § {section}",
+        PLAIN,
+        "",
+        "Guam Code Annotated;G.C.A.;GCA",
+    ),
+    (
+        "us-hi-rs",
+        "Hawaii Revised Statutes",
+        "Haw. Rev. Stat. § {section}",
+        r"\d{1,3}[A-Z]{0,2}(?:-\d{1,4}|:\d{1,2}[A-Z]?-\d{3})(?:\.\d{1,3})?[A-Z]?",
+        "",
+        "Haw. Rev. Stat. Ann.;HRS;H.R.S.;Hawai'i Revised Statutes;Hawaii Revised Statutes Annotated;"
+        "Michie's Hawaii Revised Statutes Annotated;West's Hawai'i Revised Statutes",
+    ),
+    (
+        "us-ia-code",
+        "Code of Iowa",
+        "Iowa Code § {section}",
+        r"\d{1,3}[A-Z]{0,2}\.\d{1,5}[A-Z]{0,2}",
+        "https://www.legis.iowa.gov/docs/code/{section}.pdf",
+        "Iowa Code Ann.;Iowa Code Annotated;West's Iowa Code Annotated;I.C.A.",
+    ),
+    (
+        "us-id-code",
+        "Idaho Code",
+        "Idaho Code § {section}",
+        DASH23,
+        "",
+        "Idaho Code Ann.;Idaho Code Annotated;West's Idaho Code Annotated;I.C.",
+    ),
+    (
+        "us-il-ilcs",
+        "Illinois Compiled Statutes",
+        "{title} Ill. Comp. Stat. {section}",
+        r"\d{1,4}(?:\.\d)?/\d{1,4}[A-Za-z]{0,2}(?:[-.]\d{1,4}[A-Za-z]?){0,3}",
+        "",
+        "Ill. Comp. Stat. Ann.;ILCS;I.L.C.S.;Ill. Compiled Statutes;Illinois Compiled Statutes Annotated;"
+        "West's Smith-Hurd Illinois Compiled Statutes Annotated",
+    ),
+    (
+        "us-in-code",
+        "Indiana Code",
+        "Ind. Code § {section}",
+        r"\d{1,2}-\d{1,2}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?-\d{1,3}(?:\.\d{1,2})?",
+        "",
+        "Ind. Code Ann.;I.C.;IC;Indiana Code Annotated;West's Annotated Indiana Code;"
+        "Burns Indiana Statutes Annotated",
+    ),
+    (
+        "us-ks-sa",
+        "Kansas Statutes",
+        "Kan. Stat. Ann. § {section}",
+        r"\d{1,2}[a-z]?-(?:\d{1,2}[a-z]?-)?\d{1,3}(?:,\d{3})?[a-z]{0,2}",
+        "",
+        "Kan. Stat.;K.S.A.;KSA;Kansas Statutes Annotated;West's Kansas Statutes Annotated;K.S.A. Supp.",
+    ),
+    (
+        "us-ky-krs",
+        "Kentucky Revised Statutes",
+        "Ky. Rev. Stat. Ann. § {section}",
+        r"\d{1,3}[A-Z]?\.\d{1,2}[A-Z]?-?\d{1,4}",
+        "",
+        "Ky. Rev. Stat.;KRS;K.R.S.;Kentucky Revised Statutes Annotated;Baldwin's Kentucky Revised Statutes Annotated;"
+        "Michie's Kentucky Revised Statutes Annotated",
+    ),
+    (
+        "us-ma-gl",
+        "General Laws of Massachusetts",
+        "Mass. Gen. Laws ch. {title}, § {section}",
+        r"\d{1,3}[A-Z]{0,2}(?:-\d{3}[A-Z]?|\.\d{2})?(?:\s?[¼½¾])?",
+        "https://malegislature.gov/Laws/GeneralLaws/Chapter{title}/Section{section}",
+        "Mass. Gen. Laws Ann.;Mass. Gen. Laws Ann. ch.;Mass. Ann. Laws;Mass. Ann. Laws ch.;Mass. Gen. L.;"
+        "Mass. Gen. L. ch.;Mass. G.L. c.;M.G.L.;MGL;M.G.L. c.;M.G.L. ch.;M.G.L.A.;G.L. c.;G. L. c.;G.L.;"
+        "Massachusetts General Laws;Massachusetts General Laws Annotated;Annotated Laws of Massachusetts;"
+        "Massachusetts General Laws Chapter",
+    ),
+    (
+        "us-me-stat",
+        "Maine Revised Statutes",
+        "Me. Rev. Stat. Ann. tit. {title}, § {section}",
+        r"\d{1,5}(?:-[A-Z]{1,3}|-\d{1,4})?",
+        "https://www.mainelegislature.org/legis/statutes/{title}/title{title}sec{section}.html",
+        "Me. Rev. Stat.;Me. Rev. Stat. tit.;Me. Stat.;Me. Stat. tit.;M.R.S.;M.R.S.A.;MRSA;"
+        "Maine Revised Statutes Annotated;West's Maine Statutes",
+    ),
+    (
+        "us-mi-mcl",
+        "Michigan Compiled Laws",
+        "Mich. Comp. Laws § {section}",
+        r"\d{1,3}\.\d{1,5}[a-z]{0,3}",
+        "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-{1}-{2}",
+        "Mich. Comp. Laws Ann.;Mich. Comp. Laws Serv.;MCL;M.C.L.;MCLA;M.C.L.A.;MCLS;M.C.L.S.;"
+        "Michigan Compiled Laws Annotated;Michigan Compiled Laws Service",
+    ),
+    (
+        "us-mn-stat",
+        "Minnesota Statutes",
+        "Minn. Stat. § {section}",
+        r"\d{1,3}[A-Z]{0,2}\.(?:\d{1,2}[A-Z]?-)?\d{2,4}",
+        "https://www.revisor.mn.gov/statutes/cite/{section}",
+        "Minn. Stat. Ann.;Minn. Stats.;M.S.A.;Minnesota Statutes Annotated",
+    ),
+    (
+        "us-mo-rs",
+        "Missouri Revised Statutes",
+        "Mo. Rev. Stat. § {section}",
+        r"\d{1,3}\.(?:\d{1,2}[A-Z]?-)?\d{3,4}(?:\.\d)?",
+        "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
+        "Mo. Ann. Stat.;RSMo;R.S.Mo.;RSMo.;R.S. Mo.;V.A.M.S.;Revised Statutes of Missouri;"
+        "Vernon's Annotated Missouri Statutes;Missouri Annotated Statutes",
+    ),
+    (
+        "us-mp-cmc",
+        "Commonwealth Code (Northern Mariana Islands)",
+        "{title} N. Mar. I. Code § {section}",
+        r"\d{3,5}[a-z]?",
+        "https://cnmilaw.org/pdf/cmc_section/T{title}/{section}.pdf",
+        "CMC;C.M.C.;N. Mar. I. Commw. Code;Northern Mariana Islands Commonwealth Code",
+    ),
+    (
+        "us-ms-code",
+        "Mississippi Code of 1972",
+        "Miss. Code Ann. § {section}",
+        DASH3,
+        "",
+        "Miss. Code;Mississippi Code;Mississippi Code Annotated;Mississippi Code 1972 Annotated;"
+        "Mississippi Code of 1972 Annotated;West's Annotated Mississippi Code",
+    ),
+    (
+        "us-mt-code",
+        "Montana Code",
+        "Mont. Code Ann. § {section}",
+        DASH3,
+        "",
+        "Mont. Code;Montana Code Annotated;MCA;M.C.A.",
+    ),
+    (
+        "us-nc-gs",
+        "General Statutes of North Carolina",
+        "N.C. Gen. Stat. § {section}",
+        r"\d{1,3}[A-Z]?-\d{1,5}[A-Z]?(?:[-.]\d{1,4}[A-Z]?){0,2}",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_{1}/GS_{section}.html",
+        "N.C. Gen. Stat. Ann.;N.C.G.S.;NCGS;N.C.G.S.A.;N.C. Gen. Stats.;North Carolina General Statutes;"
+        "West's North Carolina General Statutes Annotated;G.S.",
+    ),
+    (
+        "us-nd-cc",
+        "North Dakota Century Code",
+        "N.D. Cent. Code § {section}",
+        r"\d{1,2}(?:\.\d)?-\d{2}(?:\.\d{1,2})?-\d{2,3}(?:\.\d{1,2})?",
+        "https://ndlegis.gov/cencode/t{1:02}c{2:02}.html",
+        "N.D. Cent. Code Ann.;N.D.C.C.;NDCC;North Dakota Century Code Annotated;"
+        "West's North Dakota Century Code Annotated",
+    ),
+    (
+        "us-ne-stat",
+        "Revised Statutes of Nebraska",
+        "Neb. Rev. Stat. § {section}",
+        r"\d{1,2}-\d{1,5}(?:,\d{3})?(?:\.\d{2})?",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute={section}",
+        "Neb. Rev. Stat. Ann.;Nebraska Revised Statutes;Nebraska Revised Statutes Annotated;R.R.S. Neb.;Neb. Rev. St.",
+    ),
+    (
+        "us-ne-ucc",
+        "Nebraska Uniform Commercial Code",
+        "Neb. U.C.C. § {section}",
+        r"\d{1,2}[A-Z]?-\d{3}[A-Z]?",
+        "https://nebraskalegislature.gov/laws/ucc.php?code={section}",
+        "Neb. UCC;Neb. Rev. Stat. U.C.C.",
+    ),
+    (
+        "us-nh-rsa",
+        "New Hampshire Revised Statutes",
+        "N.H. Rev. Stat. Ann. § {section}",
+        r"\d{1,3}(?:-[A-Z]{1,2})?:(?:\d{1,2}[A-Z]?-)?\d{1,4}(?:\.\d{1,2})?(?:-[a-z]{1,2})?",
+        "",
+        "N.H. Rev. Stat.;RSA;R.S.A.;New Hampshire Revised Statutes Annotated;N.H. RSA",
+    ),
+    (
+        "us-nj-stat",
+        "New Jersey Statutes",
+        "N.J. Stat. Ann. § {section}",
+        r"\d{1,2}[A-Z]?:\d{1,3}[A-Z]{0,2}-\d{1,4}(?:\.\d{1,3})?[a-z]{0,2}",
+        "",
+        "N.J. Rev. Stat.;N.J. Stat.;N.J.S.A.;NJSA;N.J.S.;N.J.R.S.;New Jersey Statutes Annotated;"
+        "New Jersey Revised Statutes",
+    ),
+    (
+        "us-nm-stat",
+        "New Mexico Statutes",
+        "N.M. Stat. Ann. § {section}",
+        DASH3,
+        "",
+        "N.M. Stat.;NMSA;N.M.S.A.;NMSA 1978;N.M.S.A. 1978;New Mexico Statutes Annotated;"
+        "New Mexico Statutes Annotated 1978;West's New Mexico Statutes Annotated",
+    ),
+    (
+        "us-nv-rs",
+        "Nevada Revised Statutes",
+        "Nev. Rev. Stat. § {section}",
+        r"\d{1,3}[A-Z]?\.\d{1,7}",
+        "https://www.leg.state.nv.us/nrs/nrs-{1:03}.html",
+        "Nev. Rev. Stat. Ann.;NRS;N.R.S.;Nevada Revised Statutes Annotated;"
+        "West's Nevada Revised Statutes Annotated",
+    ),
+    (
+        "us-oh-rc",
+        "Ohio Revised Code",
+        "Ohio Rev. Code Ann. § {section}",
+        r"\d{3,4}\.\d{1,5}",
+        "https://codes.ohio.gov/ohio-revised-code/section-{section}",
+        "Ohio Rev. Code;R.C.;ORC;O.R.C.;Ohio R.C.;Ohio Revised Code Annotated;Page's Ohio Revised Code Annotated;"
+        "Baldwin's Ohio Revised Code Annotated",
+    ),
+    (
+        "us-ok-stat",
+        "Oklahoma Statutes",
+        "Okla. Stat. tit. {title}, § {section}",
+        r"\d{1,5}[A-Z]{0,2}(?:[-.]\d{1,4}[A-Z]{0,2}){0,3}",
+        "",
+        "Okla. Stat. Ann.;Okla. Stat. Ann. tit.;O.S.;Oklahoma Statutes Annotated;West's Oklahoma Statutes Annotated",
+    ),
+    (
+        "us-or-ors",
+        "Oregon Revised Statutes",
+        "Or. Rev. Stat. § {section}",
+        r"\d{1,3}[A-Z]?\.\d{3,4}",
+        "https://www.oregonlegislature.gov/bills_laws/ors/ors{1:03}.html",
+        "Or. Rev. Stat. Ann.;ORS;O.R.S.;Oregon Revised Statutes Annotated;West's Oregon Revised Statutes Annotated",
+    ),
+    (
+        "us-pa-cs",
+        "Pennsylvania Consolidated Statutes",
+        "{title} Pa. Cons. Stat. § {section}",
+        r"\d{1,5}[A-Z]?(?:\d{3})?(?:\.\d{1,3})?",
+        "",
+        "Pa.C.S.;Pa. C.S.;Pa.C.S.A.;Pa. C.S.A.;Pa. Cons. Stat. Ann.;Pennsylvania Consolidated Statutes Annotated",
+    ),
+    (
+        "us-pa-ps",
+        "Pennsylvania Statutes",
+        "{title} Pa. Stat. § {section}",
+        r"\d{1,5}(?:-\d{1,4})?(?:\.\d{1,3})?[a-z]?",
+        "",
+        "P.S.;Pa. Stat. Ann.;Pa. Stat. and Cons. Stat. Ann.;Pa. Stat. and Cons. Stat.;"
+        "Purdon's Pennsylvania Statutes;Purdon's Pennsylvania Statutes and Consolidated Statutes Annotated",
+    ),
+    (
+        "us-pr-lpra",
+        "Laws of Puerto Rico",
+        "P.R. Laws Ann. tit. {title}, § {section}",
+        r"\d{1,5}[a-z]{0,2}(?:-\d{1,3})?",
+        "",
+        "P.R. Laws;L.P.R.A.;LPRA;Laws of Puerto Rico Annotated;P.R. Leyes An.;P.R. Leyes An. tit.;"
+        "Leyes de Puerto Rico Anotadas",
+    ),
+    (
+        "us-ri-gl",
+        "General Laws of Rhode Island",
+        "R.I. Gen. Laws § {section}",
+        r"\d{1,2}[A-Z]?-\d{1,3}(?:\.\d{1,2})?-\d{1,4}(?:\.\d{1,3})?",
+        "https://webserver.rilegislature.gov/Statutes/TITLE{1}/{1}-{2}/{section}.htm",
+        "R.I. Gen. Laws Ann.;R.I.G.L.;RIGL;Rhode Island General Laws;General Laws of Rhode Island Annotated;"
+        "West's General Laws of Rhode Island Annotated",
+    ),
+    (
+        "us-sc-code",
+        "Code of Laws of South Carolina",
+        "S.C. Code Ann. § {section}",
+        DASH3,
+        "https://www.scstatehouse.gov/code/t{1:02}c{2:03}.php",
+        "S.C. Code;South Carolina Code;South Carolina Code Annotated;South Carolina Code of Laws;"
+        "Code of Laws of South Carolina 1976 Annotated",
+    ),
+    (
+        "us-sd-cl",
+        "South Dakota Codified Laws",
+        "S.D. Codified Laws § {section}",
+        DASH23,
+        "https://sdlegislature.gov/api/Statutes/{section}.html",
+        "SDCL;S.D.C.L.;S.D. Codified Laws Ann.;West's South Dakota Codified Laws",
+    ),
+    (
+        "us-tn-code",
+        "Tennessee Code",
+        "Tenn. Code Ann. § {section}",
+        DASH3,
+        "",
+        "Tenn. Code;T.C.A.;TCA;Tennessee Code Annotated;West's Tennessee Code Annotated",
+    ),
+    (
+        "us-ut-code",
+        "Utah Code",
+        "Utah Code § {section}",
+        DASH3,
+        "https://le.utah.gov/xcode/Title{1}/Chapter{2}/{1}-{2}-S{3}.html",
+        "Utah Code Ann.;U.C.A.;UCA;Utah Code Annotated;West's Utah Code Annotated",
+    ),
+    (
+        "us-va-code",
+        "Code of Virginia",
+        "Va. Code Ann. § {section}",
+        r"\d{1,2}\.?\d?[A-Z]?-\d{1,5}(?:\.\d{1,3}){0,3}(?::\d{1,3})?",
+        "https://law.lis.virginia.gov/vacode/{section}/",
+        "Va. Code;Virginia Code;Virginia Code Annotated;Code of Virginia 1950;West's Annotated Code of Virginia",
+    ),
+    (
+        "us-vi-code",
+        "Virgin Islands Code",
+        "V.I. Code Ann. tit. {title}, § {section}",
+        PLAIN,
+        "",
+        "V.I. Code;V.I.C.;VIC;Virgin Islands Code Annotated",
+    ),
+    (
+        "us-vt-stat",
+        "Vermont Statutes",
+        "Vt. Stat. Ann. tit. {title}, § {section}",
+        r"\d{1,5}[A-Za-z]{0,2}(?:-\d{3})?",
+        "",
+        "V.S.A.;VSA;Vt. Stat.;Vermont Statutes Annotated;West's Vermont Statutes Annotated",
+    ),
+    (
+        "us-wa-rcw",
+        "Revised Code of Washington",
+        "Wash. Rev. Code § {section}",
+        r"\d{1,2}[A-Z]?\.(?:\d{1,3}[A-Z]?\.\d{3,4}|\d{1,2}[A-Z]?-\d{3,4}[A-Z]?)",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite={section}",
+        "Wash. Rev. Code Ann.;RCW;R.C.W.;RCWA;Washington Revised Code;Revised Code of Washington Annotated",
+    ),
+    (
+        "us-wi-stat",
+        "Wisconsin Statutes",
+        "Wis. Stat. § {section}",
+        r"\d{1,3}\.\d{1,4}[a-z]{0,2}",
+        "",
+        "Wis. Stat. Ann.;Wis. Stats.;Wisconsin Statutes Annotated;West's Wisconsin Statutes Annotated;W.S.A.",
+    ),
+    (
+        "us-wv-code",
+        "West Virginia Code",
+        "W. Va. Code § {section}",
+        DASH3,
+        "https://code.wvlegislature.gov/{section}/",
+        "W. Va. Code Ann.;Michie's West Virginia Code Annotated;West's Annotated Code of West Virginia;WV Code",
+    ),
+    (
+        "us-wy-stat",
+        "Wyoming Statutes",
+        "Wyo. Stat. Ann. § {section}",
+        r"\d{1,2}(?:\.\d)?-\d{1,2}(?:\.[A-Z])?-\d{3,4}",
+        "",
+        "Wyo. Stat.;W.S.;Wyoming Statutes Annotated;West's Wyoming Statutes Annotated",
+    ),
+    (
+        "us-ucc",
+        "Uniform Commercial Code",
+        "U.C.C. § {section}",
+        r"\d{1,2}[A-Z]?-\d{3}[A-Z]?",
+        "",
+        "UCC;U.C.C.;U. C. C.",
+    ),
     # -- Louisiana ---------------------------------------------------------
-    ("us-la-rs", "Louisiana Revised Statutes", "La. Stat. Ann. § {section}",
-     r"\d{1,2}:(?:\d{1,2}[A-Z]?-\d{3}|\d{1,5}(?:\.\d{1,3}){0,3})", "",
-     "La. Rev. Stat.;La. Rev. Stat. Ann.;La. R.S.;LSA-R.S.;La. Stat.;West's Louisiana Statutes Annotated;"
-     "West's Louisiana Revised Statutes;Louisiana Statutes Annotated"),
-    ("us-la-chc", "Louisiana Children's Code", "La. Child. Code Ann. art. {section}", ARTICLE, "",
-     "La. Child. Code;La. Ch. C.;La. Ch.C.;La. Children's Code;LSA-Ch.C.;West's Louisiana Children's Code Annotated"),
-    ("us-la-cc", "Louisiana Civil Code", "La. Civ. Code Ann. art. {section}", ARTICLE, "",
-     "La. Civ. Code;La. C.C.;LSA-C.C.;La. Civil Code;West's Louisiana Civil Code Annotated"),
-    ("us-la-ccp", "Louisiana Code of Civil Procedure", "La. Code Civ. Proc. Ann. art. {section}", ARTICLE, "",
-     "La. Code Civ. Proc.;La. C.C.P.;LSA-C.C.P.;La. Code Civ. P.;West's Louisiana Code of Civil Procedure Annotated"),
-    ("us-la-ccrp", "Louisiana Code of Criminal Procedure", "La. Code Crim. Proc. Ann. art. {section}", ARTICLE, "",
-     "La. Code Crim. Proc.;La. C.Cr.P.;LSA-C.Cr.P.;La. Code Crim. P.;"
-     "West's Louisiana Code of Criminal Procedure Annotated"),
-    ("us-la-ce", "Louisiana Code of Evidence", "La. Code Evid. Ann. art. {section}", ARTICLE, "",
-     "La. Code Evid.;La. C.E.;LSA-C.E.;West's Louisiana Code of Evidence Annotated"),
+    (
+        "us-la-rs",
+        "Louisiana Revised Statutes",
+        "La. Stat. Ann. § {section}",
+        r"\d{1,2}:(?:\d{1,2}[A-Z]?-\d{3}|\d{1,5}(?:\.\d{1,3}){0,3})",
+        "",
+        "La. Rev. Stat.;La. Rev. Stat. Ann.;La. R.S.;LSA-R.S.;La. Stat.;West's Louisiana Statutes Annotated;"
+        "West's Louisiana Revised Statutes;Louisiana Statutes Annotated",
+    ),
+    (
+        "us-la-chc",
+        "Louisiana Children's Code",
+        "La. Child. Code Ann. art. {section}",
+        ARTICLE,
+        "",
+        "La. Child. Code;La. Ch. C.;La. Ch.C.;La. Children's Code;LSA-Ch.C.;West's Louisiana Children's Code Annotated",
+    ),
+    (
+        "us-la-cc",
+        "Louisiana Civil Code",
+        "La. Civ. Code Ann. art. {section}",
+        ARTICLE,
+        "",
+        "La. Civ. Code;La. C.C.;LSA-C.C.;La. Civil Code;West's Louisiana Civil Code Annotated",
+    ),
+    (
+        "us-la-ccp",
+        "Louisiana Code of Civil Procedure",
+        "La. Code Civ. Proc. Ann. art. {section}",
+        ARTICLE,
+        "",
+        "La. Code Civ. Proc.;La. C.C.P.;LSA-C.C.P.;La. Code Civ. P.;West's Louisiana Code of Civil Procedure Annotated",
+    ),
+    (
+        "us-la-ccrp",
+        "Louisiana Code of Criminal Procedure",
+        "La. Code Crim. Proc. Ann. art. {section}",
+        ARTICLE,
+        "",
+        "La. Code Crim. Proc.;La. C.Cr.P.;LSA-C.Cr.P.;La. Code Crim. P.;"
+        "West's Louisiana Code of Criminal Procedure Annotated",
+    ),
+    (
+        "us-la-ce",
+        "Louisiana Code of Evidence",
+        "La. Code Evid. Ann. art. {section}",
+        ARTICLE,
+        "",
+        "La. Code Evid.;La. C.E.;LSA-C.E.;West's Louisiana Code of Evidence Annotated",
+    ),
     # -- Texas outside the subject codes -----------------------------------
-    ("us-tx-cr", "Texas Code of Criminal Procedure", "Tex. Code Crim. Proc. Ann. art. {section}",
-     r"\d{1,3}[A-Z]?\.\d{1,4}[a-z]?(?:-\d{1,2})?", "https://statutes.capitol.texas.gov/Docs/CR/htm/CR.{1}.htm#{section}",
-     "Tex. Code Crim. Proc.;Tex. Crim. Proc. Code;Tex. Crim. Proc. Code Ann.;Tex. Code of Crim. Proc.;"
-     "Vernon's Texas Code of Criminal Procedure Annotated"),
-    ("us-tx-rcs", "Texas Revised Civil Statutes", "Tex. Rev. Civ. Stat. Ann. art. {section}",
-     r"\d{1,4}[a-z]{0,2}(?:-\d{1,3}[a-z]?)?", "",
-     "Tex. Rev. Civ. Stat.;V.T.C.S.;VTCS;Vernon's Texas Revised Civil Statutes Annotated;Vernon's Ann. Civ. St."),
-    ("us-tx-bca", "Texas Business Corporation Act (expired 2010)", "Tex. Bus. Corp. Act Ann. art. {section}",
-     r"\d{1,2}\.\d{2}(?:-\d{1,2})?", "", "Tex. Bus. Corp. Act;TBCA;Texas Business Corporation Act;"
-     "Vernon's Texas Business Corporation Act Annotated"),
-    ("us-tx-prob", "Texas Probate Code (repealed 2014)", "Tex. Prob. Code Ann. § {section}", r"\d{1,4}[A-Z]{0,2}", "",
-     "Tex. Prob. Code;Texas Probate Code;Vernon's Texas Probate Code Annotated"),
-    ("us-tx-insart", "Texas Insurance Code (old articles)", "Tex. Ins. Code Ann. art. {section}",
-     r"\d{1,2}[A-Z]?\.\d{1,3}(?:-\d{1,2}[A-Z]?)?", "", "Tex. Ins. Code art.;Vernon's Texas Insurance Code Annotated"),
+    (
+        "us-tx-cr",
+        "Texas Code of Criminal Procedure",
+        "Tex. Code Crim. Proc. Ann. art. {section}",
+        r"\d{1,3}[A-Z]?\.\d{1,4}[a-z]?(?:-\d{1,2})?",
+        "https://statutes.capitol.texas.gov/Docs/CR/htm/CR.{1}.htm#{section}",
+        "Tex. Code Crim. Proc.;Tex. Crim. Proc. Code;Tex. Crim. Proc. Code Ann.;Tex. Code of Crim. Proc.;"
+        "Vernon's Texas Code of Criminal Procedure Annotated",
+    ),
+    (
+        "us-tx-rcs",
+        "Texas Revised Civil Statutes",
+        "Tex. Rev. Civ. Stat. Ann. art. {section}",
+        r"\d{1,4}[a-z]{0,2}(?:-\d{1,3}[a-z]?)?",
+        "",
+        "Tex. Rev. Civ. Stat.;V.T.C.S.;VTCS;Vernon's Texas Revised Civil Statutes Annotated;Vernon's Ann. Civ. St.",
+    ),
+    (
+        "us-tx-bca",
+        "Texas Business Corporation Act (expired 2010)",
+        "Tex. Bus. Corp. Act Ann. art. {section}",
+        r"\d{1,2}\.\d{2}(?:-\d{1,2})?",
+        "",
+        "Tex. Bus. Corp. Act;TBCA;Texas Business Corporation Act;"
+        "Vernon's Texas Business Corporation Act Annotated",
+    ),
+    (
+        "us-tx-prob",
+        "Texas Probate Code (repealed 2014)",
+        "Tex. Prob. Code Ann. § {section}",
+        r"\d{1,4}[A-Z]{0,2}",
+        "",
+        "Tex. Prob. Code;Texas Probate Code;Vernon's Texas Probate Code Annotated",
+    ),
+    (
+        "us-tx-insart",
+        "Texas Insurance Code (old articles)",
+        "Tex. Ins. Code Ann. art. {section}",
+        r"\d{1,2}[A-Z]?\.\d{1,3}(?:-\d{1,2}[A-Z]?)?",
+        "",
+        "Tex. Ins. Code art.;Vernon's Texas Insurance Code Annotated",
+    ),
     # -- other places in the laws.json list --------------------------------
-    ("us-nn-code", "Navajo Nation Code", "Navajo Nation Code Ann. tit. {title}, § {section}", PLAIN, "",
-     "Navajo Nation Code Annotated;N.N.C.;NNC;Navajo Nation Code"),
-    ("us-cz-code", "Panama Canal Code", "C.Z. Code tit. {title}, § {section}", PLAIN, "", "Canal Zone Code"),
+    (
+        "us-nn-code",
+        "Navajo Nation Code",
+        "Navajo Nation Code Ann. tit. {title}, § {section}",
+        PLAIN,
+        "",
+        "Navajo Nation Code Annotated;N.N.C.;NNC;Navajo Nation Code",
+    ),
+    (
+        "us-cz-code",
+        "Panama Canal Code",
+        "C.Z. Code tit. {title}, § {section}",
+        PLAIN,
+        "",
+        "Canal Zone Code",
+    ),
     # -- administrative codes ----------------------------------------------
-    ("us-ak-admin", "Alaska Administrative Code", "Alaska Admin. Code tit. {title}, § {section}", r"\d{2,3}\.\d{3}",
-     "https://www.akleg.gov/basis/aac.asp?media=print&secStart={title}.{section}&secEnd={title}.{section}",
-     "AAC;A.A.C."),
+    (
+        "us-ak-admin",
+        "Alaska Administrative Code",
+        "Alaska Admin. Code tit. {title}, § {section}",
+        r"\d{2,3}\.\d{3}",
+        "https://www.akleg.gov/basis/aac.asp?media=print&secStart={title}.{section}&secEnd={title}.{section}",
+        "AAC;A.A.C.",
+    ),
     ("us-al-admin", "Alabama Administrative Code", "Ala. Admin. Code r. {section}", ADMIN, "", ""),
-    ("us-ar-admin", "Code of Arkansas Rules", "{title} Ark. Code R. § {section}", ADMIN, "",
-     "CARR;Ark. Admin. Code;Arkansas Administrative Code"),
-    ("us-as-admin", "American Samoa Administrative Code", "Am. Samoa Admin. Code § {section}", ADMIN, "",
-     "A.S.A.C.;ASAC"),
-    ("us-az-admin", "Arizona Administrative Code", "Ariz. Admin. Code § {section}",
-     r"R\d{1,2}-\d{1,2}(?:\.\d)?-[A-Z]?\d{1,5}(?:\.\d{2})?", "", "A.A.C."),
-    ("us-ca-ccr", "California Code of Regulations", "Cal. Code Regs. tit. {title}, § {section}",
-     r"\d{1,6}(?:[-.]\d{1,5}){0,4}[a-z]{0,2}", "", "C.C.R.;CCR;Cal. Code of Regs.;Cal. Admin. Code;"
-     "California Administrative Code"),
-    ("us-co-admin", "Colorado Code of Regulations", "{title} Colo. Code Regs. § {section}", ADMIN, "",
-     "CCR;C.C.R.;Code of Colorado Regulations"),
-    ("us-ct-admin", "Regulations of Connecticut State Agencies", "Conn. Agencies Regs. § {section}", ADMIN, "",
-     "RCSA;R.C.S.A.;Regs., Conn. State Agencies"),
-    ("us-dc-admin", "District of Columbia Municipal Regulations", "D.C. Mun. Regs. tit. {title}, § {section}", ADMIN,
-     "", "DCMR;D.C.M.R.;D.C. Code Mun. Regs.;D.C. Code Mun. Regs. tit.;Code of D.C. Municipal Regulations"),
-    ("us-de-admin", "Delaware Administrative Code", "{title} Del. Admin. Code § {section}", ADMIN, "",
-     "Del. Code Regs.;DE Admin. Code;Code of Delaware Regulations"),
-    ("us-fl-admin", "Florida Administrative Code", "Fla. Admin. Code Ann. r. {section}",
-     r"\d{1,2}[A-Z]{0,3}\d{0,3}-\d{1,3}\.\d{3,6}", "https://flrules.org/gateway/ruleno.asp?id={section}",
-     "Fla. Admin. Code;Fla. Admin. Code R.;F.A.C.;FAC;Florida Administrative Code Annotated"),
-    ("us-ga-admin", "Rules and Regulations of the State of Georgia", "Ga. Comp. R. & Regs. {section}", ADMIN, "",
-     "Ga. Comp. R. & Regs. r.;Official Compilation Rules and Regulations of the State of Georgia"),
-    ("us-gu-admin", "Administrative Rules and Regulations of the Government of Guam",
-     "{title} Guam Admin. R. & Regs. § {section}", ADMIN, "", "G.A.R.;GAR;Guam Administrative Rules and Regulations"),
-    ("us-hi-admin", "Hawaii Administrative Rules", "Haw. Code R. § {section}", ADMIN, "",
-     "Haw. Admin. Rules;HAR;H.A.R.;Hawai'i Administrative Rules;Code of Hawaii Rules"),
-    ("us-ia-admin", "Iowa Administrative Code", "Iowa Admin. Code r. {title}-{section}", r"\d{1,3}[A-Z]?\.\d{1,3}",
-     "https://www.legis.iowa.gov/docs/iac/rule/{title}.{section}.pdf", "IAC;I.A.C."),
-    ("us-id-admin", "Idaho Administrative Code", "Idaho Admin. Code r. {section}", ADMIN, "", "IDAPA;I.D.A.P.A."),
-    ("us-il-admin", "Illinois Administrative Code", "Ill. Admin. Code tit. {title}, § {section}", ADMIN, "",
-     "Ill. Adm. Code;Ill. Code R.;Code of Illinois Rules"),
-    ("us-in-admin", "Indiana Administrative Code", "{title} Ind. Admin. Code {section}", ADMIN, "",
-     "IAC;I.A.C.;West's Indiana Administrative Code"),
-    ("us-ks-admin", "Kansas Administrative Regulations", "Kan. Admin. Regs. § {section}", ADMIN, "", "K.A.R.;KAR"),
-    ("us-ky-admin", "Kentucky Administrative Regulations", "{title} Ky. Admin. Regs. {section}",
-     r"\d{1,3}:\d{3}[EP]?", "https://apps.legislature.ky.gov/law/kar/titles/{title:03}/{1:03}/{2:03}/",
-     "KAR;K.A.R.;Kentucky Administrative Regulations Service"),
-    ("us-la-admin", "Louisiana Administrative Code", "La. Admin. Code tit. {title}, § {section}", ADMIN, "",
-     "LAC;L.A.C."),
-    ("us-ma-admin", "Code of Massachusetts Regulations", "{title} Mass. Code Regs. {section}", ADMIN, "",
-     "CMR;C.M.R.;Mass. Regs. Code tit."),
-    ("us-md-admin", "Code of Maryland Regulations", "Md. Code Regs. {section}",
-     r"\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}(?:-\d{1,2})?[A-Z]?", "", "COMAR;C.O.M.A.R."),
-    ("us-me-admin", "Code of Maine Rules", "{title} Me. Code R. § {section}", ADMIN, "", "C.M.R.;CMR"),
-    ("us-mi-admin", "Michigan Administrative Code", "Mich. Admin. Code r. {section}", ADMIN, "",
-     "Mich. Admin. Code R;MAC R;Mich. Admin. Code, R"),
-    ("us-mn-admin", "Minnesota Rules", "Minn. R. {section}", r"\d{4}\.\d{4}",
-     "https://www.revisor.mn.gov/rules/{section}/", "Minn. Rules;Minn. Rule"),
-    ("us-mo-admin", "Missouri Code of State Regulations", "Mo. Code Regs. Ann. tit. {title}, § {section}", ADMIN, "",
-     "Mo. Code Regs.;CSR;C.S.R.;Code of State Regulations"),
-    ("us-mp-admin", "Northern Mariana Islands Administrative Code", "{title} N. Mar. I. Admin. Code § {section}",
-     ADMIN, "", "NMIAC"),
-    ("us-ms-admin", "Mississippi Administrative Code", "{title} Miss. Code R. § {section}", ADMIN, "",
-     "Miss. Admin. Code;Code of Mississippi Rules"),
-    ("us-mt-admin", "Administrative Rules of Montana", "Mont. Admin. R. {section}", r"\d{1,2}\.\d{1,3}\.\d{1,5}[A-Z]?",
-     "", "ARM;A.R.M.;Admin. R. Mont."),
-    ("us-nc-admin", "North Carolina Administrative Code", "{title} N.C. Admin. Code {section}",
-     r"(?:\d{1,3}[A-Z]? ?)?\.\d{4}", "", "NCAC;N.C.A.C.;N.C. Admin. Code tit."),
-    ("us-nd-admin", "North Dakota Administrative Code", "N.D. Admin. Code {section}",
-     r"\d{1,3}(?:\.\d)?(?:-\d{2}(?:\.\d{1,2})?){2,3}", "https://ndlegis.gov/information/acdata/pdf/{1}-{2}-{3}.pdf",
-     "NDAC;N.D.A.C."),
-    ("us-ne-admin", "Nebraska Administrative Code", "{title} Neb. Admin. Code § {section}", ADMIN, "",
-     "NAC;N.A.C.;Neb. Admin. R. & Regs."),
-    ("us-nh-admin", "New Hampshire Code of Administrative Rules", "N.H. Code Admin. R. Ann. {title} {section}", ADMIN,
-     "", "N.H. Code Admin. R.;N.H. Admin. Rules;N.H. Admin. R.;N.H. Code R.;Code of New Hampshire Rules"),
-    ("us-nj-admin", "New Jersey Administrative Code", "N.J. Admin. Code § {section}",
-     r"\d{1,2}[A-Z]{0,2}:\d{1,3}[A-Z]{0,2}-\d{1,3}[A-Z]?(?:\.\d{1,3}[A-Z]?)?", "", "N.J.A.C.;NJAC"),
-    ("us-nm-admin", "New Mexico Administrative Code", "N.M. Code R. § {section}", r"\d{1,2}(?:\.\d{1,4}){1,3}", "",
-     "NMAC;N.M.A.C.;N.M. Admin. Code;Code of New Mexico Rules"),
-    ("us-nv-admin", "Nevada Administrative Code", "Nev. Admin. Code § {section}", r"\d{1,3}[A-Z]?\.\d{1,7}",
-     "https://www.leg.state.nv.us/nac/nac-{1:03}.html", "NAC;N.A.C."),
-    ("us-ny-nycrr", "New York Codes, Rules and Regulations", "N.Y. Comp. Codes R. & Regs. tit. {title}, § {section}",
-     ADMIN, "", "NYCRR;N.Y.C.R.R.;New York Compilation of Codes, Rules and Regulations;"
-     "Official Compilation of Codes, Rules and Regulations of the State of New York"),
-    ("us-oh-admin", "Ohio Administrative Code", "Ohio Admin. Code {section}",
-     r"\d{3,4}(?::\d{1,2})?(?:-\d{1,3}){2,4}(?:\.\d{1,3})?", "https://codes.ohio.gov/ohio-administrative-code/rule-{section}",
-     "Ohio Adm. Code;Ohio Adm.Code;OAC;O.A.C.;Ohio Admin. Code Ann."),
-    ("us-ok-admin", "Oklahoma Administrative Code", "Okla. Admin. Code § {section}", ADMIN, "", "OAC;O.A.C."),
-    ("us-or-admin", "Oregon Administrative Rules", "Or. Admin. R. {section}", r"\d{3}-\d{3}-\d{4}",
-     "https://secure.sos.state.or.us/oard/view.action?ruleNumber={section}", "OAR;O.A.R.;Or. Admin. Rules"),
-    ("us-pa-admin", "Pennsylvania Code", "{title} Pa. Code § {section}", r"\d{1,4}[a-z]?\.\d{1,4}[a-z]{0,2}",
-     "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/{title:03}/chapter{1}/s{section}.html",
-     "Pa. Admin. Code;Pennsylvania Administrative Code"),
-    ("us-ri-admin", "Rhode Island Code of Regulations", "{title} R.I. Code R. § {section}", ADMIN, "",
-     "RICR;R.I.C.R.;R.I. Admin. Code"),
-    ("us-sc-admin", "South Carolina Code of Regulations", "S.C. Code Ann. Regs. {section}", ADMIN, "",
-     "S.C. Code Regs.;S.C. Code Reg.;Code of Laws of South Carolina 1976 Annotated: Code of Regulations"),
-    ("us-sd-admin", "Administrative Rules of South Dakota", "S.D. Admin. R. {section}",
-     r"\d{2}(?::\d{2}(?:\.\d{2})?){2,3}(?:\.\d{2})?", "https://sdlegislature.gov/api/Rules/{section}.html",
-     "ARSD;A.R.S.D."),
-    ("us-tn-admin", "Rules and Regulations of the State of Tennessee", "Tenn. Comp. R. & Regs. {section}", ADMIN, "",
-     "Tenn. Comp. R. & Regs. R.;Official Compilation Rules and Regulations of the State of Tennessee"),
-    ("us-tx-admin", "Texas Administrative Code", "{title} Tex. Admin. Code § {section}", r"\d{1,4}\.\d{1,5}[a-z]?", "",
-     "TAC;T.A.C."),
-    ("us-ut-admin", "Utah Administrative Code", "Utah Admin. Code r. {section}", ADMIN, "", "U.A.C."),
-    ("us-va-admin", "Virginia Administrative Code", "{title} Va. Admin. Code § {section}",
-     r"\d{1,3}(?:-\d{1,5}(?::\d{1,3})?){1,3}", "https://law.lis.virginia.gov/admincode/{title}VAC{section}/", "VAC"),
-    ("us-vi-admin", "Virgin Islands Rules and Regulations", "{title} V.I. Code R. § {section}", ADMIN, "",
-     "V.I.R. & Regs.;Code of U.S. Virgin Islands Rules"),
-    ("us-vt-admin", "Code of Vermont Rules", "{title} Vt. Code R. § {section}", ADMIN, "", "CVR;Vt. Admin. Code"),
-    ("us-wa-admin", "Washington Administrative Code", "Wash. Admin. Code § {section}",
-     r"\d{1,3}[A-Z]?-\d{1,3}[A-Z]?-\d{3,5}[A-Z]?", "https://app.leg.wa.gov/WAC/default.aspx?cite={section}",
-     "WAC;W.A.C."),
-    ("us-wi-admin", "Wisconsin Administrative Code", "Wis. Admin. Code {title} § {section}", ADMIN, "", "Wis. Adm. Code"),
-    ("us-wv-admin", "West Virginia Code of State Rules", "W. Va. Code R. § {section}", ADMIN, "",
-     "W. Va. C.S.R.;W. Va. CSR"),
-    ("us-wy-admin", "Wyoming Administrative Rules", "{title} Wyo. Code R. § {section}", ADMIN, "",
-     "Code of Wyoming Rules;Wyo. Admin. Code"),
+    (
+        "us-ar-admin",
+        "Code of Arkansas Rules",
+        "{title} Ark. Code R. § {section}",
+        ADMIN,
+        "",
+        "CARR;Ark. Admin. Code;Arkansas Administrative Code",
+    ),
+    (
+        "us-as-admin",
+        "American Samoa Administrative Code",
+        "Am. Samoa Admin. Code § {section}",
+        ADMIN,
+        "",
+        "A.S.A.C.;ASAC",
+    ),
+    (
+        "us-az-admin",
+        "Arizona Administrative Code",
+        "Ariz. Admin. Code § {section}",
+        r"R\d{1,2}-\d{1,2}(?:\.\d)?-[A-Z]?\d{1,5}(?:\.\d{2})?",
+        "",
+        "A.A.C.",
+    ),
+    (
+        "us-ca-ccr",
+        "California Code of Regulations",
+        "Cal. Code Regs. tit. {title}, § {section}",
+        r"\d{1,6}(?:[-.]\d{1,5}){0,4}[a-z]{0,2}",
+        "",
+        "C.C.R.;CCR;Cal. Code of Regs.;Cal. Admin. Code;California Administrative Code",
+    ),
+    (
+        "us-co-admin",
+        "Colorado Code of Regulations",
+        "{title} Colo. Code Regs. § {section}",
+        ADMIN,
+        "",
+        "CCR;C.C.R.;Code of Colorado Regulations",
+    ),
+    (
+        "us-ct-admin",
+        "Regulations of Connecticut State Agencies",
+        "Conn. Agencies Regs. § {section}",
+        ADMIN,
+        "",
+        "RCSA;R.C.S.A.;Regs., Conn. State Agencies",
+    ),
+    (
+        "us-dc-admin",
+        "District of Columbia Municipal Regulations",
+        "D.C. Mun. Regs. tit. {title}, § {section}",
+        ADMIN,
+        "",
+        "DCMR;D.C.M.R.;D.C. Code Mun. Regs.;D.C. Code Mun. Regs. tit.;Code of D.C. Municipal Regulations",
+    ),
+    (
+        "us-de-admin",
+        "Delaware Administrative Code",
+        "{title} Del. Admin. Code § {section}",
+        ADMIN,
+        "",
+        "Del. Code Regs.;DE Admin. Code;Code of Delaware Regulations",
+    ),
+    (
+        "us-fl-admin",
+        "Florida Administrative Code",
+        "Fla. Admin. Code Ann. r. {section}",
+        r"\d{1,2}[A-Z]{0,3}\d{0,3}-\d{1,3}\.\d{3,6}",
+        "https://flrules.org/gateway/ruleno.asp?id={section}",
+        "Fla. Admin. Code;Fla. Admin. Code R.;F.A.C.;FAC;Florida Administrative Code Annotated",
+    ),
+    (
+        "us-ga-admin",
+        "Rules and Regulations of the State of Georgia",
+        "Ga. Comp. R. & Regs. {section}",
+        ADMIN,
+        "",
+        "Ga. Comp. R. & Regs. r.;Official Compilation Rules and Regulations of the State of Georgia",
+    ),
+    (
+        "us-gu-admin",
+        "Administrative Rules and Regulations of the Government of Guam",
+        "{title} Guam Admin. R. & Regs. § {section}",
+        ADMIN,
+        "",
+        "G.A.R.;GAR;Guam Administrative Rules and Regulations",
+    ),
+    (
+        "us-hi-admin",
+        "Hawaii Administrative Rules",
+        "Haw. Code R. § {section}",
+        ADMIN,
+        "",
+        "Haw. Admin. Rules;HAR;H.A.R.;Hawai'i Administrative Rules;Code of Hawaii Rules",
+    ),
+    (
+        "us-ia-admin",
+        "Iowa Administrative Code",
+        "Iowa Admin. Code r. {title}-{section}",
+        r"\d{1,3}[A-Z]?\.\d{1,3}",
+        "https://www.legis.iowa.gov/docs/iac/rule/{title}.{section}.pdf",
+        "IAC;I.A.C.",
+    ),
+    (
+        "us-id-admin",
+        "Idaho Administrative Code",
+        "Idaho Admin. Code r. {section}",
+        ADMIN,
+        "",
+        "IDAPA;I.D.A.P.A.",
+    ),
+    (
+        "us-il-admin",
+        "Illinois Administrative Code",
+        "Ill. Admin. Code tit. {title}, § {section}",
+        ADMIN,
+        "",
+        "Ill. Adm. Code;Ill. Code R.;Code of Illinois Rules",
+    ),
+    (
+        "us-in-admin",
+        "Indiana Administrative Code",
+        "{title} Ind. Admin. Code {section}",
+        ADMIN,
+        "",
+        "IAC;I.A.C.;West's Indiana Administrative Code",
+    ),
+    (
+        "us-ks-admin",
+        "Kansas Administrative Regulations",
+        "Kan. Admin. Regs. § {section}",
+        ADMIN,
+        "",
+        "K.A.R.;KAR",
+    ),
+    (
+        "us-ky-admin",
+        "Kentucky Administrative Regulations",
+        "{title} Ky. Admin. Regs. {section}",
+        r"\d{1,3}:\d{3}[EP]?",
+        "https://apps.legislature.ky.gov/law/kar/titles/{title:03}/{1:03}/{2:03}/",
+        "KAR;K.A.R.;Kentucky Administrative Regulations Service",
+    ),
+    (
+        "us-la-admin",
+        "Louisiana Administrative Code",
+        "La. Admin. Code tit. {title}, § {section}",
+        ADMIN,
+        "",
+        "LAC;L.A.C.",
+    ),
+    (
+        "us-ma-admin",
+        "Code of Massachusetts Regulations",
+        "{title} Mass. Code Regs. {section}",
+        ADMIN,
+        "",
+        "CMR;C.M.R.;Mass. Regs. Code tit.",
+    ),
+    (
+        "us-md-admin",
+        "Code of Maryland Regulations",
+        "Md. Code Regs. {section}",
+        r"\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}[A-Z]?\.\d{2}(?:-\d{1,2})?[A-Z]?",
+        "",
+        "COMAR;C.O.M.A.R.",
+    ),
+    (
+        "us-me-admin",
+        "Code of Maine Rules",
+        "{title} Me. Code R. § {section}",
+        ADMIN,
+        "",
+        "C.M.R.;CMR",
+    ),
+    (
+        "us-mi-admin",
+        "Michigan Administrative Code",
+        "Mich. Admin. Code r. {section}",
+        ADMIN,
+        "",
+        "Mich. Admin. Code R;MAC R;Mich. Admin. Code, R",
+    ),
+    (
+        "us-mn-admin",
+        "Minnesota Rules",
+        "Minn. R. {section}",
+        r"\d{4}\.\d{4}",
+        "https://www.revisor.mn.gov/rules/{section}/",
+        "Minn. Rules;Minn. Rule",
+    ),
+    (
+        "us-mo-admin",
+        "Missouri Code of State Regulations",
+        "Mo. Code Regs. Ann. tit. {title}, § {section}",
+        ADMIN,
+        "",
+        "Mo. Code Regs.;CSR;C.S.R.;Code of State Regulations",
+    ),
+    (
+        "us-mp-admin",
+        "Northern Mariana Islands Administrative Code",
+        "{title} N. Mar. I. Admin. Code § {section}",
+        ADMIN,
+        "",
+        "NMIAC",
+    ),
+    (
+        "us-ms-admin",
+        "Mississippi Administrative Code",
+        "{title} Miss. Code R. § {section}",
+        ADMIN,
+        "",
+        "Miss. Admin. Code;Code of Mississippi Rules",
+    ),
+    (
+        "us-mt-admin",
+        "Administrative Rules of Montana",
+        "Mont. Admin. R. {section}",
+        r"\d{1,2}\.\d{1,3}\.\d{1,5}[A-Z]?",
+        "",
+        "ARM;A.R.M.;Admin. R. Mont.",
+    ),
+    (
+        "us-nc-admin",
+        "North Carolina Administrative Code",
+        "{title} N.C. Admin. Code {section}",
+        r"(?:\d{1,3}[A-Z]? ?)?\.\d{4}",
+        "",
+        "NCAC;N.C.A.C.;N.C. Admin. Code tit.",
+    ),
+    (
+        "us-nd-admin",
+        "North Dakota Administrative Code",
+        "N.D. Admin. Code {section}",
+        r"\d{1,3}(?:\.\d)?(?:-\d{2}(?:\.\d{1,2})?){2,3}",
+        "https://ndlegis.gov/information/acdata/pdf/{1}-{2}-{3}.pdf",
+        "NDAC;N.D.A.C.",
+    ),
+    (
+        "us-ne-admin",
+        "Nebraska Administrative Code",
+        "{title} Neb. Admin. Code § {section}",
+        ADMIN,
+        "",
+        "NAC;N.A.C.;Neb. Admin. R. & Regs.",
+    ),
+    (
+        "us-nh-admin",
+        "New Hampshire Code of Administrative Rules",
+        "N.H. Code Admin. R. Ann. {title} {section}",
+        ADMIN,
+        "",
+        "N.H. Code Admin. R.;N.H. Admin. Rules;N.H. Admin. R.;N.H. Code R.;Code of New Hampshire Rules",
+    ),
+    (
+        "us-nj-admin",
+        "New Jersey Administrative Code",
+        "N.J. Admin. Code § {section}",
+        r"\d{1,2}[A-Z]{0,2}:\d{1,3}[A-Z]{0,2}-\d{1,3}[A-Z]?(?:\.\d{1,3}[A-Z]?)?",
+        "",
+        "N.J.A.C.;NJAC",
+    ),
+    (
+        "us-nm-admin",
+        "New Mexico Administrative Code",
+        "N.M. Code R. § {section}",
+        r"\d{1,2}(?:\.\d{1,4}){1,3}",
+        "",
+        "NMAC;N.M.A.C.;N.M. Admin. Code;Code of New Mexico Rules",
+    ),
+    (
+        "us-nv-admin",
+        "Nevada Administrative Code",
+        "Nev. Admin. Code § {section}",
+        r"\d{1,3}[A-Z]?\.\d{1,7}",
+        "https://www.leg.state.nv.us/nac/nac-{1:03}.html",
+        "NAC;N.A.C.",
+    ),
+    (
+        "us-ny-nycrr",
+        "New York Codes, Rules and Regulations",
+        "N.Y. Comp. Codes R. & Regs. tit. {title}, § {section}",
+        ADMIN,
+        "",
+        "NYCRR;N.Y.C.R.R.;New York Compilation of Codes, Rules and Regulations;"
+        "Official Compilation of Codes, Rules and Regulations of the State of New York",
+    ),
+    (
+        "us-oh-admin",
+        "Ohio Administrative Code",
+        "Ohio Admin. Code {section}",
+        r"\d{3,4}(?::\d{1,2})?(?:-\d{1,3}){2,4}(?:\.\d{1,3})?",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-{section}",
+        "Ohio Adm. Code;Ohio Adm.Code;OAC;O.A.C.;Ohio Admin. Code Ann.",
+    ),
+    (
+        "us-ok-admin",
+        "Oklahoma Administrative Code",
+        "Okla. Admin. Code § {section}",
+        ADMIN,
+        "",
+        "OAC;O.A.C.",
+    ),
+    (
+        "us-or-admin",
+        "Oregon Administrative Rules",
+        "Or. Admin. R. {section}",
+        r"\d{3}-\d{3}-\d{4}",
+        "https://secure.sos.state.or.us/oard/view.action?ruleNumber={section}",
+        "OAR;O.A.R.;Or. Admin. Rules",
+    ),
+    (
+        "us-pa-admin",
+        "Pennsylvania Code",
+        "{title} Pa. Code § {section}",
+        r"\d{1,4}[a-z]?\.\d{1,4}[a-z]{0,2}",
+        "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/{title:03}/chapter{1}/s{section}.html",
+        "Pa. Admin. Code;Pennsylvania Administrative Code",
+    ),
+    (
+        "us-ri-admin",
+        "Rhode Island Code of Regulations",
+        "{title} R.I. Code R. § {section}",
+        ADMIN,
+        "",
+        "RICR;R.I.C.R.;R.I. Admin. Code",
+    ),
+    (
+        "us-sc-admin",
+        "South Carolina Code of Regulations",
+        "S.C. Code Ann. Regs. {section}",
+        ADMIN,
+        "",
+        "S.C. Code Regs.;S.C. Code Reg.;Code of Laws of South Carolina 1976 Annotated: Code of Regulations",
+    ),
+    (
+        "us-sd-admin",
+        "Administrative Rules of South Dakota",
+        "S.D. Admin. R. {section}",
+        r"\d{2}(?::\d{2}(?:\.\d{2})?){2,3}(?:\.\d{2})?",
+        "https://sdlegislature.gov/api/Rules/{section}.html",
+        "ARSD;A.R.S.D.",
+    ),
+    (
+        "us-tn-admin",
+        "Rules and Regulations of the State of Tennessee",
+        "Tenn. Comp. R. & Regs. {section}",
+        ADMIN,
+        "",
+        "Tenn. Comp. R. & Regs. R.;Official Compilation Rules and Regulations of the State of Tennessee",
+    ),
+    (
+        "us-tx-admin",
+        "Texas Administrative Code",
+        "{title} Tex. Admin. Code § {section}",
+        r"\d{1,4}\.\d{1,5}[a-z]?",
+        "",
+        "TAC;T.A.C.",
+    ),
+    (
+        "us-ut-admin",
+        "Utah Administrative Code",
+        "Utah Admin. Code r. {section}",
+        ADMIN,
+        "",
+        "U.A.C.",
+    ),
+    (
+        "us-va-admin",
+        "Virginia Administrative Code",
+        "{title} Va. Admin. Code § {section}",
+        r"\d{1,3}(?:-\d{1,5}(?::\d{1,3})?){1,3}",
+        "https://law.lis.virginia.gov/admincode/{title}VAC{section}/",
+        "VAC",
+    ),
+    (
+        "us-vi-admin",
+        "Virgin Islands Rules and Regulations",
+        "{title} V.I. Code R. § {section}",
+        ADMIN,
+        "",
+        "V.I.R. & Regs.;Code of U.S. Virgin Islands Rules",
+    ),
+    (
+        "us-vt-admin",
+        "Code of Vermont Rules",
+        "{title} Vt. Code R. § {section}",
+        ADMIN,
+        "",
+        "CVR;Vt. Admin. Code",
+    ),
+    (
+        "us-wa-admin",
+        "Washington Administrative Code",
+        "Wash. Admin. Code § {section}",
+        r"\d{1,3}[A-Z]?-\d{1,3}[A-Z]?-\d{3,5}[A-Z]?",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite={section}",
+        "WAC;W.A.C.",
+    ),
+    (
+        "us-wi-admin",
+        "Wisconsin Administrative Code",
+        "Wis. Admin. Code {title} § {section}",
+        ADMIN,
+        "",
+        "Wis. Adm. Code",
+    ),
+    (
+        "us-wv-admin",
+        "West Virginia Code of State Rules",
+        "W. Va. Code R. § {section}",
+        ADMIN,
+        "",
+        "W. Va. C.S.R.;W. Va. CSR",
+    ),
+    (
+        "us-wy-admin",
+        "Wyoming Administrative Rules",
+        "{title} Wyo. Code R. § {section}",
+        ADMIN,
+        "",
+        "Code of Wyoming Rules;Wyo. Admin. Code",
+    ),
 ]
 
 #: California: id, name, abbreviation (Indigo Book), other short forms used
@@ -762,7 +1480,7 @@ def table(text: str) -> list[list[str]]:
 
 
 def lead(cite: str) -> str:
-    """The words of a cite form that come before the number: ``Ala. Code``."""
+    """Return the words of a cite form that come before the number: ``Ala. Code``."""
     words = cite.replace("{title}", "").replace("{section}", "")
     return re.sub(r"\s*(?:§|, §|,|-)?\s*$", "", re.sub(r"\s+", " ", words)).strip(" ,-")
 
@@ -776,8 +1494,11 @@ def spellings(form: str) -> set[str]:
         out.add(form.replace(" and ", " & "))
     for one in list(out):
         if len(re.findall(r"[a-z.]\. (?=[A-Z&])", one)) and " and " not in one:
-            closed = re.sub(r"(?<=\.) (?=[A-Z&])", "", one).replace("& ", "&") if "&" in one else \
-                re.sub(r"(?<=\.) (?=[A-Z])", "", one)
+            closed = (
+                re.sub(r"(?<=\.) (?=[A-Z&])", "", one).replace("& ", "&")
+                if "&" in one
+                else re.sub(r"(?<=\.) (?=[A-Z])", "", one)
+            )
             out.add(closed)
     return out
 
@@ -790,41 +1511,101 @@ def subject_codes() -> tuple[list[tuple[str, str, str, str, str, str]], dict[str
         full = name[1:] if name.startswith("*") else f"{name} Code"
         code = f"us-ca-{key}"
         codes.append((code, f"California {full}", f"Cal. {short} Code § {{section}}", CAL, "", ""))
-        forms[code] = {f"Cal. {full}", f"California {full}", f"West's Annotated California {full}",
-                       f"Deering's California {full}", f"Cal. {short} Code Ann.", f"{full} of California",
-                       f"{full} of the State of California"}
+        forms[code] = {
+            f"Cal. {full}",
+            f"California {full}",
+            f"West's Annotated California {full}",
+            f"Deering's California {full}",
+            f"Cal. {short} Code Ann.",
+            f"{full} of California",
+            f"{full} of the State of California",
+        }
         for one in filter(None, bare.split(";")):
             forms[code] |= {one, f"Cal. {one}"}
     for key, name, short in table(MARYLAND):
         code = f"us-md-{key}"
-        codes.append((code, f"Maryland Code, {name}", f"Md. Code Ann., {short} § {{section}}",
-                      r"\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?",
-                      f"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article={key}&section={{section}}", ""))
-        forms[code] = {f"{a}{b}" for a in ("Md. Code Ann., ", "Md. Code, ", "Md. Ann. Code, ") for b in (short, name)}
-        forms[code] |= {f"Maryland Code Annotated, {name}", f"Maryland {name} Article", f"{name} Article",
-                        f"{name} Article of the Annotated Code of Maryland", f"Annotated Code of Maryland, {name}"}
+        codes.append(
+            (
+                code,
+                f"Maryland Code, {name}",
+                f"Md. Code Ann., {short} § {{section}}",
+                r"\d{1,2}[A-Z]?(?:\.\d)?-\d{3,4}(?:\.\d{1,3})?",
+                f"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article={key}&section={{section}}",
+                "",
+            )
+        )
+        forms[code] = {
+            f"{a}{b}"
+            for a in ("Md. Code Ann., ", "Md. Code, ", "Md. Ann. Code, ")
+            for b in (short, name)
+        }
+        forms[code] |= {
+            f"Maryland Code Annotated, {name}",
+            f"Maryland {name} Article",
+            f"{name} Article",
+            f"{name} Article of the Annotated Code of Maryland",
+            f"Annotated Code of Maryland, {name}",
+        }
     for key, name, short, acronyms in table(NEW_YORK):
         code, law = f"us-ny-{key[:3]}", f"{name} Law"
-        url = f"https://www.nysenate.gov/legislation/laws/{key[:3].upper()}/{{section}}" if "+" in key else ""
-        codes.append((code, f"New York {law}", f"N.Y. {short or name} Law § {{section}}", NYS, url, ""))
-        forms[code] = {f"N.Y. {law}", f"NY {law}", f"New York State {law}", f"McKinney's {law}",
-                       f"{law} of the State of New York"}
+        url = (
+            f"https://www.nysenate.gov/legislation/laws/{key[:3].upper()}/{{section}}"
+            if "+" in key
+            else ""
+        )
+        codes.append(
+            (code, f"New York {law}", f"N.Y. {short or name} Law § {{section}}", NYS, url, "")
+        )
+        forms[code] = {
+            f"N.Y. {law}",
+            f"NY {law}",
+            f"New York State {law}",
+            f"McKinney's {law}",
+            f"{law} of the State of New York",
+        }
         if " " in name or "~" in key:
             forms[code].add(law)
         for one in filter(None, acronyms.split(";")):
             forms[code] |= {one, f"N.Y. {one}"}
     for key, name, short, more in table(NEW_YORK_OTHER):
         code = f"us-ny-{key}"
-        url = f"https://www.nysenate.gov/legislation/laws/{key.upper()}/{{section}}" if key in ("cvp", "ucc") else ""
+        url = (
+            f"https://www.nysenate.gov/legislation/laws/{key.upper()}/{{section}}"
+            if key in ("cvp", "ucc")
+            else ""
+        )
         gap = " " if key == "cvp" else " § "
-        codes.append((code, name, f"{short}{gap}{{section}}", r"R?" + NYS if key == "cvp" else NYS, url, more))
+        codes.append(
+            (
+                code,
+                name,
+                f"{short}{gap}{{section}}",
+                r"R?" + NYS if key == "cvp" else NYS,
+                url,
+                more,
+            )
+        )
         forms[code] = {name.replace("New York", "N.Y.", 1)}
     for key, name, short, more in table(TEXAS):
         code, page = f"us-tx-{key}", key.upper()
-        codes.append((code, f"Texas {name} Code", f"Tex. {short} Code Ann. § {{section}}", TEX,
-                      f"https://statutes.capitol.texas.gov/Docs/{page}/htm/{page}.{{1}}.htm#{{section}}", more))
-        forms[code] = {f"Tex. {short} Code", f"Tex. {name} Code", f"Vernon's Texas {name} Code Annotated",
-                       f"V.T.C.A., {name} Code", f"Tex. {name} Code Ann.", f"{name} Code of Texas"}
+        codes.append(
+            (
+                code,
+                f"Texas {name} Code",
+                f"Tex. {short} Code Ann. § {{section}}",
+                TEX,
+                f"https://statutes.capitol.texas.gov/Docs/{page}/htm/{page}.{{1}}.htm#{{section}}",
+                more,
+            )
+        )
+        forms[code] = {
+            f"Tex. {short} Code",
+            f"Tex. {name} Code",
+            f"Vernon's Texas {name} Code Annotated",
+            f"V.T.C.A., {name} Code",
+            f"Tex. {name} Code Ann.",
+            f"{name} Code of Texas",
+        }
     return codes, forms
 
 
@@ -836,15 +1617,34 @@ def constitutions() -> tuple[list[tuple[str, str, str, str, str, str]], dict[str
         if state in NO_CONSTITUTION:
             continue
         code = f"us-{state}-const"
-        codes.append((code, f"Constitution of {name}", f"{short} Const. art. {{title}}, § {{section}}", CONST,
-                      CONSTITUTION_URL.get(state, ""), ""))
-        forms[code] = {f"{short} Const.", f"{name} Constitution", f"{name} State Constitution", f"{name} Const.",
-                       f"Constitution of the State of {name}"}
-    forms["us-la-const"] |= {"La. Const. Ann.", "La. Const. Ann. art.", "West's Louisiana Constitution Annotated"}
+        codes.append(
+            (
+                code,
+                f"Constitution of {name}",
+                f"{short} Const. art. {{title}}, § {{section}}",
+                CONST,
+                CONSTITUTION_URL.get(state, ""),
+                "",
+            )
+        )
+        forms[code] = {
+            f"{short} Const.",
+            f"{name} Constitution",
+            f"{name} State Constitution",
+            f"{name} Const.",
+            f"Constitution of the State of {name}",
+        }
+    forms["us-la-const"] |= {
+        "La. Const. Ann.",
+        "La. Const. Ann. art.",
+        "West's Louisiana Constitution Annotated",
+    }
     forms["us-md-const"] |= {"Md. Code Ann., Const."}
     for state in ("ky", "ma", "pa", "va"):
         name = STATES[state][0]
-        forms[f"us-{state}-const"] = {f.replace("the State of", "the Commonwealth of") for f in forms[f"us-{state}-const"]}
+        forms[f"us-{state}-const"] = {
+            f.replace("the State of", "the Commonwealth of") for f in forms[f"us-{state}-const"]
+        }
         forms[f"us-{state}-const"].add(f"Constitution of {name}")
     for state in ("pr", "mp", "as"):
         forms[f"us-{state}-const"] = {f for f in forms[f"us-{state}-const"] if "State" not in f}
@@ -867,8 +1667,11 @@ def build() -> tuple[list[tuple[str, ...]], list[tuple[str, ...]], list[tuple[st
         codes.append((jurisdiction(code), code, name, cite, regex, url))
         first = lead(cite)
         plain = re.sub(r" (?:tit|ch|art|r)\.$", "", first)
-        written = {re.sub(r" \([^)]*\)$", "", name), first, plain} | extra.get(code, set()) | \
-            set(filter(None, more.split(";")))
+        written = (
+            {re.sub(r" \([^)]*\)$", "", name), first, plain}
+            | extra.get(code, set())
+            | set(filter(None, more.split(";")))
+        )
         for form in written:
             forms |= {(one, jurisdiction(code), code) for one in spellings(form)}
     acts: list[tuple[str, ...]] = []
@@ -881,10 +1684,14 @@ def build() -> tuple[list[tuple[str, ...]], list[tuple[str, ...]], list[tuple[st
 
 def main() -> int:
     """Command line entry point."""
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parent.parent / "data")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--data", type=Path, default=Path(__file__).resolve().parent.parent / "data"
+    )
     options = parser.parse_args()
-    for name, rows in zip(("state_codes", "state_code_forms", "state_acts"), build()):
+    for name, rows in zip(("state_codes", "state_code_forms", "state_acts"), build()):  # noqa: B905
         path = options.data / f"{name}.tsv"
         path.write_text("".join("\t".join(row) + "\n" for row in rows), encoding="utf-8")
         print(f"{path.name}: {len(rows)} rows")

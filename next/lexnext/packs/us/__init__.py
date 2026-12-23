@@ -16,7 +16,7 @@ def find_references(text: str) -> list[tuple[int, int, str, ReferenceValue]]:
 
 
 def to_value(ref: Ref) -> ReferenceValue:
-    """The public form of a reference."""
+    """Return the public form of a reference."""
     return ReferenceValue(
         jurisdiction=ref.jurisdiction,
         form=ref.form,  # type: ignore[arg-type]

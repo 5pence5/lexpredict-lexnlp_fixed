@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """The working record of one reference while a text is being read."""
 
 from __future__ import annotations
@@ -56,7 +57,9 @@ _NEXT = re.compile(
     rf"(?P<sep>\s*(?:,\s*(?:and/or|and|or|&)?|;\s*(?:and|or)?|and/or\b|and\b|or\b|&|through\b|thru\b|to\b|[-–—])\s*){_MARK}"
 )
 #: What follows a number that is not a section after all, such as the start of a case citation.
-_NOT_SECTION = re.compile(r"\s+(?:U\.?\s?S\b|[A-Z][A-Za-z]{0,4}\.|[A-Z]\.|(?:days?|years?|months?|percent|shares)\b)|/\d")
+_NOT_SECTION = re.compile(
+    r"\s+(?:U\.?\s?S\b|[A-Z][A-Za-z]{0,4}\.|[A-Z]\.|(?:days?|years?|months?|percent|shares)\b)|/\d"
+)
 _PARTS = re.compile(r"\(([^()]*)\)")
 _DASHES = str.maketrans("–‑", "--")
 
@@ -88,7 +91,12 @@ def read_sections(text: str, pos: int, limit: int = 60) -> list[Item]:
         if found:
             number = found["num"]
             after = _NOT_SECTION.match(text, found.end())
-            is_year = len(number) == 4 and number[:2] in ("18", "19", "20") and "," in word and not found["subs"]
+            is_year = (
+                len(number) == 4
+                and number[:2] in ("18", "19", "20")
+                and "," in word
+                and not found["subs"]
+            )
             if after or is_year:
                 break
             items.append(_item(found, word))
@@ -112,7 +120,9 @@ def _relative(before: Item, m: re.Match[str], joined: str) -> Item:
         (i for i in range(len(before.subs) - 1, -1, -1) if _shape(before.subs[i]) == level),
         len(before.subs) - 1,
     )
-    return Item(m.start(), m.end(), before.number, before.subs[:depth] + subs, joined, relative=True)
+    return Item(
+        m.start(), m.end(), before.number, before.subs[:depth] + subs, joined, relative=True
+    )
 
 
 def _shape(label: str) -> str:

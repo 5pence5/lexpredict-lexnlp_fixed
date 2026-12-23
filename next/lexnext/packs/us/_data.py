@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """The tables of the pack. Each is read on first use and shared by all threads."""
 
 from __future__ import annotations
@@ -61,9 +62,17 @@ def reporters() -> dict[str, tuple[Edition, ...]]:
     for form, name, _root, kind, first, last, places, flags in _rows("reporters.tsv.gz"):
         states = frozenset(p.split(";")[0].split(":")[1] for p in places.split("|") if ":" in p)
         edition = Edition(
-            name, squash(name), kind, int(first or 0), int(last or 9999), states, frozenset(flags.split(","))
+            name,
+            squash(name),
+            kind,
+            int(first or 0),
+            int(last or 9999),
+            states,
+            frozenset(flags.split(",")),
         )
-        found[reporter_key(form)].setdefault(name, edition)
+        known = found[reporter_key(form)].get(name)
+        if known is None or "edition" in edition.flags:
+            found[reporter_key(form)][name] = edition
     for form, name in _MORE_REPORTERS.items():
         original = next(e for e in found[reporter_key(name)].values() if e.name == name)
         found[reporter_key(form)].setdefault(name, original)
@@ -77,7 +86,9 @@ _MORE_REPORTERS = {"N.E.3rd": "N.E.3d", "Fed.Appx.": "F. App'x", "Fed. App'x.": 
 @lru_cache(maxsize=1)
 def reporter_courts() -> dict[str, str]:
     """Edition to the one court it reports."""
-    return {row[0]: row[2] for row in _rows("reporter_court.tsv") if not row[3] or float(row[3]) >= 0.97}
+    return {
+        row[0]: row[2] for row in _rows("reporter_court.tsv") if not row[3] or float(row[3]) >= 0.97
+    }
 
 
 class Decision(NamedTuple):
@@ -96,20 +107,39 @@ class Scotus:
 
     def __init__(self) -> None:
         self.by_cite: dict[tuple[str, str, int], list[Decision]] = defaultdict(list)
+        self.volumes: dict[tuple[str, str], list[tuple[int, Decision]]] = defaultdict(list)
         self.pages: dict[int, list[Decision]] = defaultdict(list)
         for volume, page, year, name, sct, led, last in _rows("scotus.tsv.gz"):
-            row = Decision(int(volume), int(page), year, name, int(last or page), tuple(c for c in (sct, led) if c))
+            row = Decision(
+                int(volume),
+                int(page),
+                year,
+                name,
+                int(last or page),
+                tuple(c for c in (sct, led) if c),
+            )
             self.by_cite["us", volume, row.page].append(row)
             self.pages[row.volume].append(row)
             for cite in row.parallel:
                 vol, reporter, first = re.match(r"(\d+) (.+) (\d+)$", cite).groups()  # type: ignore[union-attr]
                 self.by_cite[squash(reporter), vol, int(first)].append(row)
+                self.volumes[squash(reporter), vol].append((int(first), row))
         for rows in self.pages.values():
             rows.sort(key=lambda d: d.page)
 
     def find(self, slug: str, volume: str, page: int) -> list[Decision]:
         """Decisions that start at this page."""
         return self.by_cite.get((slug, volume, page), [])
+
+    def near(self, slug: str, volume: str, pin: str) -> Decision | None:
+        """Return the decision in a parallel reporter that starts closest before a page."""
+        lead = re.match(r"\d+", pin)
+        rows = [
+            (first, d)
+            for first, d in self.volumes.get((slug, volume), [])
+            if lead and first <= int(lead[0])
+        ]
+        return max(rows, key=lambda x: x[0])[1] if rows else None
 
     def around(self, volume: int, page: int) -> list[Decision]:
         """Decisions of the U.S. Reports that contain this page."""
@@ -122,7 +152,7 @@ class Scotus:
 
 @lru_cache(maxsize=1)
 def scotus() -> Scotus:
-    """The index of Supreme Court decisions."""
+    """Return the index of Supreme Court decisions."""
     return Scotus()
 
 
@@ -145,7 +175,9 @@ def courts() -> dict[str, tuple[Court, ...]]:
     """Written court (see ``squash``) to the courts it can mean."""
     found: dict[str, dict[str, Court]] = defaultdict(dict)
     for form, court, name, place, level, first, last in _rows("courts.tsv.gz"):
-        found[court_key(form)][court] = Court(court, name, place, level, int(first or 0), int(last or 9999))
+        found[court_key(form)][court] = Court(
+            court, name, place, level, int(first or 0), int(last or 9999)
+        )
     return {key: tuple(value.values()) for key, value in found.items()}
 
 
@@ -225,7 +257,11 @@ def laws() -> dict[str, tuple[Law, ...]]:
         if len(squash(form)) > 4 and not any(law.base for law in found.get(key, {}).values()):
             found[key][code, ""] = Law(form, code, place, "", "{n}", "", True)
     for key, readings in dated.items():
-        if key not in found and " " in key and len({law.id.split("/t")[0] for law in readings.values()}) == 1:
+        if (
+            key not in found
+            and " " in key
+            and len({law.id.split("/t")[0] for law in readings.values()}) == 1
+        ):
             found[key] = readings
     for name, act in _MORE_LAWS.items():
         if act in found:
@@ -238,7 +274,9 @@ def laws() -> dict[str, tuple[Law, ...]]:
 
 
 _DATED = re.compile(r"(.+?)(?: of)? \d{4}")
-_NOT_A_NAME = frozenset({"act", "code", "law", "laws", "the act", "the code", "general laws", "public law"})
+_NOT_A_NAME = frozenset(
+    {"act", "code", "law", "laws", "the act", "the code", "general laws", "public law"}
+)
 #: Laws that the Popular Name Tool lacks, or starts at an unhelpful place. An empty act keeps the known one.
 _BY_HAND = (
     ("Stark Law", "/us/usc/t42", "42:1395nn"),
@@ -274,10 +312,10 @@ class ActSections:
     """
 
     def __init__(self) -> None:
-        self.rows: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+        rows: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
         for act, section, place in _rows("act_sections.tsv.gz"):
-            self.rows[act][section].append(place)
-        self.rows = {act: dict(sections) for act, sections in self.rows.items()}  # type: ignore[assignment]
+            rows[act][section].append(place)
+        self.rows = {act: dict(sections) for act, sections in rows.items()}
         self.acts = sorted(self.rows)
 
     def find(self, act: str, number: str, subs: tuple[str, ...]) -> list[str]:
@@ -310,7 +348,12 @@ class ActSections:
 
     def _inside(self, act: str, number: str, _subs: tuple[str, ...]) -> list[str]:
         table = self.rows.get(act, {})
-        hits = [h for section, places in table.items() if section.startswith(number + "(") for h in places]
+        hits = [
+            h
+            for section, places in table.items()
+            if section.startswith(number + "(")
+            for h in places
+        ]
         return list(dict.fromkeys(h if h.endswith("/note") else h.split("/")[0] for h in hits))
 
 
@@ -322,7 +365,7 @@ def _place(target: str, rest: str) -> str:
 
 @lru_cache(maxsize=1)
 def act_sections() -> ActSections:
-    """The index of act sections."""
+    """Return the index of act sections."""
     return ActSections()
 
 
@@ -355,11 +398,36 @@ def state_forms() -> dict[str, tuple[str, ...]]:
     acts = {squash(row[0]) for row in _rows("state_acts.tsv")}
     acts -= {"rs"}
     found: dict[str, dict[str, None]] = defaultdict(dict)
-    for form, _place_, code in _rows("state_code_forms.tsv"):
+    for form, _, code in _rows("state_code_forms.tsv"):
         key = squash(form)
         for ending in ("tit", "art", "ch"):
             if key.endswith(ending) and re.search(rf"\b{ending}\.?$", form):
                 key = key[: -len(ending)]
         if key not in acts:
             found[key][code] = None
+    found["rs"] = dict.fromkeys(("us-la-rs", "us-nj-stat"))
     return {key: tuple(codes) for key, codes in found.items()}
+
+
+@lru_cache(maxsize=1)
+def _ucc() -> dict[tuple[str, str], tuple[str, str]]:
+    return {(place, key): (code, target) for place, code, key, target, _ in _rows("ucc_states.tsv")}
+
+
+def ucc_section(place: str, section: str) -> tuple[str, str] | None:
+    """Code and section where a state enacted a section of the Uniform Commercial Code."""
+    table = _ucc()
+    if (exact := table.get((place, section))) and "{n}" not in exact[1]:
+        return exact
+    article, _, number = section.partition("-")
+    rule = table.get((place, article))
+    return (rule[0], rule[1].replace("{n}", number)) if rule else None
+
+
+def load_all() -> None:
+    """Read every table."""
+    for table in (
+        reporters, reporter_courts, scotus, courts, usc, cfr, named_rules, laws, act_sections,
+        state_codes, state_forms, _ucc,
+    ):  # fmt: skip
+        table()

@@ -1,3 +1,4 @@
+# ruff: noqa: E501, PLR0915, PLW2901, RUF001
 """Build the reporter and court tables of the US pack.
 
 Inputs (all BSD-2-Clause or CC0):
@@ -51,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import importlib
 import itertools
 import json
 import re
@@ -69,12 +71,115 @@ USER_AGENT = "Mozilla/5.0 (compatible; data-build/1.0)"
 # English words first, then surnames and place names that end sentences or
 # stand before a number.
 ENGLISH = frozenset(
-    """add all bail bay bee black bland bond bush call chase col cold con day dem den des dev
-    dig div doc docket ed gall gill grant gray green hall hand hard harp head hill how hum id ill
-    in just law lit low mar marsh mass me met mill mills min miner minor misc miss mo mon oh on op
-    or pen penny pet pick pin port posey power rand raw reporter rice rich rob root rose saw sick
-    so south stock story sum swan tax ten terry tribal wall ware wash watts will win woods wool
-    digest economist idea landslide nexus risk scholar taxes briefcase""".split()
+    [
+        "add",
+        "all",
+        "bail",
+        "bay",
+        "bee",
+        "black",
+        "bland",
+        "bond",
+        "bush",
+        "call",
+        "chase",
+        "col",
+        "cold",
+        "con",
+        "day",
+        "dem",
+        "den",
+        "des",
+        "dev",
+        "dig",
+        "div",
+        "doc",
+        "docket",
+        "ed",
+        "gall",
+        "gill",
+        "grant",
+        "gray",
+        "green",
+        "hall",
+        "hand",
+        "hard",
+        "harp",
+        "head",
+        "hill",
+        "how",
+        "hum",
+        "id",
+        "ill",
+        "in",
+        "just",
+        "law",
+        "lit",
+        "low",
+        "mar",
+        "marsh",
+        "mass",
+        "me",
+        "met",
+        "mill",
+        "mills",
+        "min",
+        "miner",
+        "minor",
+        "misc",
+        "miss",
+        "mo",
+        "mon",
+        "oh",
+        "on",
+        "op",
+        "or",
+        "pen",
+        "penny",
+        "pet",
+        "pick",
+        "pin",
+        "port",
+        "posey",
+        "power",
+        "rand",
+        "raw",
+        "reporter",
+        "rice",
+        "rich",
+        "rob",
+        "root",
+        "rose",
+        "saw",
+        "sick",
+        "so",
+        "south",
+        "stock",
+        "story",
+        "sum",
+        "swan",
+        "tax",
+        "ten",
+        "terry",
+        "tribal",
+        "wall",
+        "ware",
+        "wash",
+        "watts",
+        "will",
+        "win",
+        "woods",
+        "wool",
+        "digest",
+        "economist",
+        "idea",
+        "landslide",
+        "nexus",
+        "risk",
+        "scholar",
+        "taxes",
+        "briefcase",
+    ]
 )
 
 NEUTRAL_PATTERNS = ("$volume_year", "$full_cite_format_neutral", "$full_cite_illinois_neutral")
@@ -486,7 +591,7 @@ def reporter_rows(data: Path) -> tuple[list[tuple[str, ...]], set[tuple[str, str
     owners = defaultdict(set)
     for row in raw:
         owners[row[0]].add(row[2])
-    rows = [
+    rows: list[tuple[str, ...]] = [
         (*row[:7], ",".join(sorted(row[7] | ({"amb"} if len(owners[row[0]]) > 1 else set()))))
         for row in raw
     ]
@@ -685,8 +790,8 @@ def former_circuit_courts(courts: list[dict[str, Any]]) -> Iterator[tuple[str, s
 def expand(pattern: str, limit: int = 600) -> list[str]:
     """List every string a finite regular expression matches, or [] if there are too many."""
     # The parser moved inside the standard library but has kept this tree format since 3.11.
-    from re import _constants as code
-    from re import _parser as parser
+    code: Any = importlib.import_module("re._constants")
+    parser: Any = importlib.import_module("re._parser")
 
     def join(items: Iterable[Any]) -> list[str]:
         found = [""]
@@ -841,7 +946,7 @@ def court_rows(folder: Path) -> tuple[list[tuple[str, ...]], dict[str, str], Cou
                     stats["county form shared by two states dropped"] += 1
     if clashes:
         raise ValueError(f"generated forms claimed by two courts: {clashes}")
-    rows = []
+    rows: list[tuple[str, ...]] = []
     for form, court_id in kept.values():
         court = by_id[court_id]
         region = regions.get(court.get("location") or "", "")
@@ -893,7 +998,8 @@ def sample_reporter(slug: str, cache: Path) -> dict[str, int]:
             counts.update(c["court"]["name_abbreviation"] for c in fetch_json(path, cache))
             (cache / path.replace("/", "_")).unlink()
         summary.write_text(json.dumps(counts, sort_keys=True))
-    return json.loads(summary.read_text())
+    found: dict[str, int] = json.loads(summary.read_text())
+    return found
 
 
 def reporter_court_rows(
