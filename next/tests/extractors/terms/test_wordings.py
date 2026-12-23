@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from lexnext import extract
+from lexnext import Annotation, Document, extract
 from lexnext.extractors.terms import analyze
 
 BASE = (
@@ -502,3 +502,52 @@ def test_another_name_and_an_example_are_not_second_definitions() -> None:
         "“Retirement”), and Retirement is final.\n"
     )
     assert _shown(text) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "terms"),
+    [
+        ("Acme, hereinafter called the Customer, pays.", ["Customer"]),
+        (
+            "Ten hours shall be referred to in this deed as the guaranteed week.",
+            ["guaranteed week"],
+        ),
+        ("The school board (to be known as S.B.L.) has met.", ["S.B.L."]),
+        ("For purposes of this paragraph, the term duty includes any taxes.", ["duty"]),
+        ("(1) “$” and “dollars” denote American money.", ["$", "dollars"]),
+        ("“Works” comprises the wall and the roof.\n“Site” excludes the road.", ["Works", "Site"]),
+        (
+            "A = F x (t - n)\nWhere “t” is the number of months and “n” is the months served.",
+            ["t", "n"],
+        ),
+        ("It is an agency of the Department for Ferries (DfF). It is small.", ["DfF"]),
+        ("They keep to the Safe Harbours and Docks Act (SHD Act).", ["SHD Act"]),
+        ("We write for High Speed Two (HS2). HS2 is a company.", ["HS2"]),
+        ("It is for work at Warbucks AFB (WAFB) only. WAFB is a base.", ["WAFB"]),
+        ("They are workers under the Ferry Workers (Consolidation) Act 1978.", []),
+    ],
+)
+def test_terms_with_unusual_words_or_no_quotes(text: str, terms: list[str]) -> None:
+    assert [d.term for d in analyze(text).definitions] == terms
+
+
+def test_bold_titles_in_references_are_not_terms() -> None:
+    parts = (
+        "1. Price. It follows Schedule 17 (", "Governance", ") and clauses 3 (Pay), 4 (", "Term",
+        ").\n2. Pay. The owner (the ", "Seller", ") is paid.\n[", "Note",
+        ": Where including this.]\n",
+    )  # fmt: skip
+    text = "".join(parts)
+    ends = [sum(map(len, parts[: i + 1])) for i in range(len(parts))]
+    bold = tuple(Annotation("emphasis.bold", ends[i - 1], ends[i]) for i in range(1, 9, 2))
+    assert [d.term for d in analyze(Document(text, annotations=bold)).definitions] == ["Seller"]
+
+
+def test_labels_with_a_loose_last_letter_and_short_words() -> None:
+    text = (
+        "Sec. 1. Rates - They are paid.\n(1) They are:\na. low;\nb. high.\n(2) They are due.\n"
+        "Sec. 2. Law - Any. See Section 1(1)b, "
+        "Section 1(1) a and Section 1.\n"
+    )
+    assert [r.label for r in analyze(text).references] == ["1(1)b", "1(1)a", "1"]
+    assert {r.status for r in analyze(text).references} == {"resolved"}

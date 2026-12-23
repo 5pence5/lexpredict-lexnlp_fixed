@@ -89,7 +89,9 @@ class TermsExtractor:
         """Analyse the document and return every record as a candidate."""
         analysis = analyze(context.document)
         text = context.document.text
-        yield from (_trimmed(text, c) for c in _candidates(analysis))
+        for c in _candidates(analysis):
+            if text[c.start : c.end].strip():
+                yield _trimmed(text, c)
 
 
 def _candidates(analysis: Analysis) -> Iterator[Candidate]:
@@ -109,8 +111,12 @@ def _trimmed(text: str, c: Candidate) -> Candidate:
         return (first, start + len(whole.rstrip())) if first < end else (start, end)
 
     start, end = inner(c.start, c.end)
-    parts = tuple(Part(p.role, *inner(p.start, p.end)) for p in c.parts)
-    evidence = tuple(Span(*inner(e.start, e.end)) for e in c.evidence)
+    parts = tuple(
+        Part(p.role, *inner(p.start, p.end)) for p in c.parts if text[p.start : p.end].strip()
+    )
+    evidence = tuple(
+        Span(*inner(e.start, e.end)) for e in c.evidence if text[e.start : e.end].strip()
+    )
     if (start, end, parts, evidence) == (c.start, c.end, c.parts, c.evidence):
         return c
     return replace(c, start=start, end=end, parts=parts, evidence=evidence)

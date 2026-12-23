@@ -51,6 +51,9 @@ _CLAUSE_LABEL = re.compile(
     # "7.f", "4.1.a" and "II.B.1.b", with full stops where others write brackets
     r"(?P<dotted>(?:\d{1,2}(?:\.\d{1,2})*\.(?:[a-z]|[A-Z](?=\W))|[A-Z]\.\d{1,2}|[IVX]{1,5}\.[A-Z])"
     r"(?:\.(?:\d{1,2}|[a-z]|[ivx]{2,4}|[A-Z]))*)(?![\w(]|\.\w)"
+    # "4(1)a" and "4(1) a", where the last letter has no brackets
+    rf"|(?P<trailing>\d{{1,3}}(?:\.\d{{1,3}})*{_MARK}+(?:[a-z](?!\w)"
+    r"|[ \xa0][a-z](?=[,;.]|[ \xa0]?\(|\s+(?:and|or|of)\b)))"
     rf"|(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
     rf"|(?P<decimal>{_DECIMAL})(?:(?![\w%$£€])|(?<=\.\d)(?=[a-z]{{2,}}\b)"
@@ -85,7 +88,7 @@ _NEIGHBOUR = re.compile(
 )
 _IN_ARTICLE = re.compile(r"\bArticle\s+[IVXL\d]+,\s+$")  # "Article II, section E"
 _THE_ONLY = re.compile(
-    r"\b(?:in|to|of|under|by|with|at|on)\s+the\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
+    r"\b(?:in|to|of|under|by|with|at|on)\s+(?:the|its|the\s+attached)\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
     r"(?![\w’'-])(?!\s+(?:[\dA-Z(]|(?:to|of)\s+(?:the|that|such|an?)\b))"
 )
 _PLAIN = r"(?:\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*|\d{1,2}\.[a-z](?!\w))"
@@ -187,6 +190,9 @@ _DOTTED = re.compile(
 )
 
 
+_DOT_IN_LIST = re.compile(r"(?<=\d)\.(?=[ \t]?[–—-][ \t]?\d+\.\d)")
+
+
 def _clean(label: str) -> str:
     return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
 
@@ -197,6 +203,7 @@ def split_label(label: str) -> tuple[str, tuple[str, ...]]:
     label = _clean(label)
     if m := _DOTTED.fullmatch(label):
         return m["head"], tuple(m["rest"].strip(".").split("."))
+    label = re.sub(r"\)([a-z])$", r")(\1)", label)  # "4(1)a"
     head = label.split("(", 1)[0]
     return head, tuple(re.findall(r"\((\w+)\)", label[len(head) :]))
 
@@ -249,7 +256,7 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
             " \t\xa0"
         )[-1:] in {"", "\n"}:
             return None  # the title SCHEDULE, and "1." of its first paragraph
-        if not word[0].isupper() and not m["id"].isdigit():
+        if not (word[0].isupper() or m["id"].isdigit() or re.fullmatch("[A-HJ-Z]", m["id"])):
             return None
         return m.start("id"), m.end("id"), m["id"]
     if keyword == "paragraph" and (low := _LOW_LETTER.match(text, at)):
@@ -300,6 +307,8 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
         pos = last.end
         if text.startswith(".", pos) and _DOTTED.fullmatch(text, last.start, pos):
             pos += 1  # "paragraphs I.C. (Plan amendment) and I.D."
+        elif _DOT_IN_LIST.match(text, pos):
+            pos += 1  # "paras 5.2.1.-5.2.2."
         if title := _TITLE.match(text, pos):
             last.title = title.span("title")
             pos = title.end()

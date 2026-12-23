@@ -461,6 +461,14 @@ class _Report:
         )
 
 
+def _visible(text: str, at: Range) -> Range:
+    """Give a clause that Word numbers, so that its label is not in the text, its first line."""
+    if at[0] < at[1]:
+        return at
+    line = re.compile(r"\s*(\S[^\r\n]*)").match(text, at[0])
+    return line.span(1) if line else at
+
+
 def find_faults(
     text: str,
     outline: Outline,
@@ -486,7 +494,9 @@ def find_faults(
         likely = (f.kind, f.subject) not in shown and support.likely(f)
         if likely and f.subject:
             shown.add((f.kind, f.subject))  # one slip that is repeated is shown once
-        out.append(replace(f, likely=likely))
+        start, end = _visible(text, (f.start, f.end))
+        related = tuple(_visible(text, at) for at in f.related)
+        out.append(replace(f, start=start, end=end, related=related, likely=likely))
     return out
 
 

@@ -42,7 +42,7 @@ _PART = re.compile(
     r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
 )
 _NAMED = re.compile(
-    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
+    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause)[ \t\xa0]+"
     r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
     r"|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
