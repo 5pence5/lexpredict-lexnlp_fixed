@@ -6,9 +6,9 @@ from pathlib import Path
 from unittest import mock
 
 import pytest
-from gensim.models.doc2vec import Doc2Vec
 from numpy import ndarray
 
+from lexnlp.ml.doc2vec import Doc2VecInference
 from lexnlp.ml.vectorizers import Vectorizer, VectorizerDoc2Vec, VectorizerKeywordSearch
 
 
@@ -35,36 +35,26 @@ def test_keyword_search_vectorize_marks_hits_and_misses() -> None:
     assert result.tolist() == [0.0, 1.0]
 
 
-def test_doc2vec_init_with_instance_keeps_model() -> None:
-    model = Doc2Vec(vector_size=5, min_count=1)
-    vec = VectorizerDoc2Vec(model)
-    assert vec.doc2vec is model
+class _Model:
+    def infer_vector(self, doc_words) -> list[int]:
+        return [len(doc_words)]
 
 
-def test_load_doc2vec_with_instance_returns_same_object() -> None:
-    model = Doc2Vec(vector_size=5, min_count=1)
-    assert VectorizerDoc2Vec._load_doc2vec(model) is model
+def test_doc2vec_keeps_a_model_it_is_given() -> None:
+    model = _Model()
+    vectorizer = VectorizerDoc2Vec(model)
+    assert vectorizer.doc2vec is model
+    assert vectorizer.vectorize(["a", "b"]) == [2]
 
 
-def test_load_doc2vec_with_pathlike_calls_doc2vec_load() -> None:
-    sentinel = object()
-    with mock.patch.object(Doc2Vec, "load", return_value=sentinel) as mock_load:
-        result = VectorizerDoc2Vec._load_doc2vec(Path("some-model.bin"))
-    mock_load.assert_called_once()
-    assert result is sentinel
+def test_doc2vec_loads_a_model_from_its_path() -> None:
+    with mock.patch.object(Doc2VecInference, "load", return_value=_Model()) as load:
+        vectorizer = VectorizerDoc2Vec(Path("some-model.bin"))
+    load.assert_called_once_with(Path("some-model.bin"))
+    assert vectorizer.vectorize(["a"]) == [1]
 
 
-def test_load_doc2vec_with_invalid_type_raises_value_error() -> None:
+@pytest.mark.parametrize("value", ["not-a-model", 12345])
+def test_doc2vec_refuses_anything_else(value) -> None:
     with pytest.raises(ValueError):
-        VectorizerDoc2Vec._load_doc2vec("not-a-model")
-
-
-def test_doc2vec_init_with_invalid_type_raises_value_error() -> None:
-    with pytest.raises(ValueError):
-        VectorizerDoc2Vec(12345)  # type: ignore[arg-type]
-
-
-def test_doc2vec_vectorize_infers_from_tokens(monkeypatch) -> None:
-    model = Doc2Vec(vector_size=2)
-    monkeypatch.setattr(model, "infer_vector", lambda doc_words: [len(doc_words)])
-    assert VectorizerDoc2Vec(model).vectorize(["a", "b"]) == [2]
+        VectorizerDoc2Vec(value)

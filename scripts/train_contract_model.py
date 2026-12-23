@@ -13,7 +13,6 @@ import tarfile
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
-from cloudpickle import load
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
@@ -200,9 +199,11 @@ def patch_legacy_estimator_attributes(pipeline: Pipeline) -> None:
 
 
 def load_pipeline_for_tag(tag: str) -> tuple[Path, Pipeline]:
+    from lexnlp.ml.doc2vec import load_pickle
+
     path = ensure_tag_downloaded(tag)
     with path.open("rb") as model_file:
-        pipeline = load(model_file)
+        pipeline = load_pickle(model_file)
     patch_legacy_estimator_attributes(pipeline)
     return path, pipeline
 

@@ -38,7 +38,7 @@ TRADEMARK_PTN_RE = re.compile(
 # capitalised token sequence as the company name. Matches ``XYZ Ltda.``,
 # ``Foo Bar S.A.``, ``Empresa S/A``, ``Foo EIRELI``.
 ENTITY_SUFFIX_RE = re.compile(
-    r"(?P<full>(?:[\p{Lu}][\p{L}\.&'-]*\s+){1,5}"
+    r"(?P<full>(?:[\p{Lu}][\p{L}\.&'-]{0,80}\s+){1,5}"
     r"(?P<suffix>Ltda\.?|S\.?A\.?|S/A|EIRELI|ME|MEI|EPP|LTDA\.?))"
     r"(?!\w)",
     re.UNICODE,
