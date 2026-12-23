@@ -689,6 +689,15 @@ def _sentence_end_of_list(text: str, start: int, end: int) -> int:
     return end if first < end else first
 
 
+_NOT_A_NAME = re.compile(
+    r"(?i)(?:the\s+)?(?:(?:titling\s+)?company(?:\s+group)?|restated|amended|second\s+amended|servicing|underwriting|indenture|securities\s+intermediary|trading\s+day|board|parties|undersigned)$"
+    r"|of\s|(?:president|secretary|treasurer|director|officer|chairman|chief\s[\w\s]{3,30}|(?:common\s+)?stock|shares?|board|subsidiary|affiliate|registrar)\s+of\s|depositor\s+and\s|use\s+only"
+    r"|(?:amended|restated)\b|(?:employee|executive|company|payee|maker|holder|lender|borrower|purchaser|seller|buyer)s?\s+(?:and|affiliates?|shareholders?|stockholders?)\b"
+    r"|(?:purchase\s+price|down\s+payment|mail\s+code|fair\s+market\s+value|secured\s+party|payors?|financial\s+assets|security|securities\s+exchange\s+act|(?:securities\s+and\s+)?exchange\s+commission|(?:human\s+resources|compensation)\s+committee|trust|companies|l\.?p\.?|distribution|separation|appendix\s+\w+)$"
+    r"|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d"
+)
+
+
 def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: bool) -> float:
     a, b = span
     name = text[a:b]
@@ -704,6 +713,8 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         r"(?i)(?:effective|date|suite|floor|p\.?\s?o\.?\s+box|room|building|unit|attention|page|source|exhibit|section|tel|fax|phone|united\s+states|u\.?s\.?a\.?$|its|registration|company\s+number|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d|company\s+and|in$|department\s+of\s+justice\s+complaint)\b",
         name,
     ) or re.search(r",\s+Co\.$", name):
+        return 0
+    if _NOT_A_NAME.match(name):
         return 0
     formed = has_form(name)
     if not formed and re.match(r"\s*:", after):
@@ -741,9 +752,12 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         )
     if labels and not _COLLECTIVE.match(labels[0][0]):
         score += 2.5 + 0.5 * bool(PERSON_RE.fullmatch(name))
-    elif paren and _BARE_ALIAS.match(text, b + paren.end() - 1, end):
-        score += 1.5
-    if re.match(r"(?i)[\s,]*(?:\([^)]{0,80}\))?[\s,]*(?:an?\s+individual|residing)\b", after):
+    elif paren and (bare := _BARE_ALIAS.match(text, b + paren.end() - 1, end)):
+        score += 3 if is_role(clean(bare[1])) else 1.5
+    if re.match(
+        r"(?i)[\s,]*(?:\([^)]{0,80}\))?[\s,]*(?:an?\s+(?:individual|resident|citizen|natural\s+person|(?:single|married)\s+(?:wo)?man)|residing)\b",
+        after,
+    ):
         score += 1.5
     if re.match(
         r"(?i)[\s,]*(?:\([^)]{0,80}\))?[\s,]*(?:an?|the|whose|having|with|located|organi[sz]ed|incorporated|existing|of|at|acting|represented|duly|residing|on\s+behalf|doing|formerly|d/b/a|f/k/a)\b",

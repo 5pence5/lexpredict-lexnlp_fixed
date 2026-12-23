@@ -10,6 +10,7 @@ from itertools import pairwise
 from .introduction import Draft
 from .legal_forms import FORM_RE, ORG_WORDS, strip_form
 from .names import BLANK_RE, has_form
+from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
 
@@ -115,6 +116,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low in taken
             or low in ORG_WORDS
             or low in _COMMON
+            or place_code(low)
             or is_role(option)
             or low.split()[-1] in {"of", "and", "the", "&"}
         ):

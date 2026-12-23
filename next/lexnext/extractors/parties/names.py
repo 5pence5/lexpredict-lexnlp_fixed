@@ -108,6 +108,14 @@ _STOP = frozenset(
         "email",
         "signed",
         "agreed",
+        "for",
+        "during",
+        "following",
+        "regardless",
+        "notwithstanding",
+        "upon",
+        "until",
+        "provided",
     ]
 )
 _PERSON_TITLE = re.compile(r"(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame|Messrs)\.?\s+")
@@ -122,6 +130,10 @@ BLANK_RE = re.compile(
     r"\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]",
     re.I,
 )
+
+
+# "Harbor Auto Lease Trust 2024-A"
+_SERIES = re.compile(r"\s+\d{4}-[A-Z\d]{1,3}\b(?!-)$")
 
 
 def _starts_name(token: str) -> bool:
@@ -140,6 +152,8 @@ def _starts_name(token: str) -> bool:
 
 def has_form(name: str) -> bool:
     """Tell whether a name ends in a company ending ("Inc.", "GmbH")."""
+    if series := _SERIES.search(name):
+        return bool(re.search(r"(?i)\btrust$", name[: series.start()]))
     return any(
         m.end() == len(name) and m.start() > 0 and not name[m.start() - 1].isalnum()
         for m in FORM_RE.finditer(name)
@@ -334,7 +348,7 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 right = text[after : form_end or after]
                 many_left = len(left.split()) >= 2 and not GOVERNMENT_RE.match(left)
                 generic = re.fullmatch(
-                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services)\b.*",
+                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|systems|exploration|minerals|light|power|electric|engineering)\b.*",
                     right,
                 )
                 if (
@@ -380,6 +394,8 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         if not _starts_name(token):
             if words == 0 or (token[0].islower() and re.search(r"\.\w", token)):
                 pass
+            elif words == 1 and _form_ahead(text, pos, limit) and len(token) < 12:
+                pass  # "2seventy bio, Inc."
             elif (
                 text[start].islower()
                 and "\n" not in gap
@@ -401,6 +417,10 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             break
     if words == 0:
         return None
+    if re.search(r"(?i)\btrust$", text[start:end]) and (
+        series := re.compile(r"\s{1,3}\d{4}-[A-Z\d]{1,3}\b(?!-)").match(text, end, limit)
+    ):
+        end = series.end()
     name = text[start:end]
     trimmed = re.sub(r"(?:[\s,;:'’\-–*]|(?<=[a-z]{4})\.)+$", "", name)
     return (start, start + len(trimmed)) if len(trimmed) > 1 else None

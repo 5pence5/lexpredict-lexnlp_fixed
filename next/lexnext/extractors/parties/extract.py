@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001 - quotes and dashes as contracts print them
 
 """Turning a contract into party records."""
 
@@ -17,6 +18,7 @@ from .introduction import (
 from .legal_forms import name_key, same_name, strip_form
 from .mentions import find_mentions, find_references, short_names
 from .notices import notice_addresses
+from .openings import first_company, read_openings
 from .places import place_code
 from .records import Party, PartyResult
 from .roles import infer_capacities, role_capacity
@@ -37,6 +39,10 @@ def _role(draft: Draft) -> str | None:
     if not roles:
         return None
     return next((r for r in roles if role_capacity(r)), roles[0])
+
+
+def _alike(a: str, b: str) -> bool:
+    return same_name(a, b) or SequenceMatcher(None, name_key(a)[0], name_key(b)[0]).ratio() > 0.9
 
 
 def _merge(drafts: list[Draft]) -> list[Draft]:
@@ -79,13 +85,39 @@ def _add_unnamed(text: str, drafts: list[Draft]) -> None:
         drafts.append(Draft(None, label.start, label.end, aliases=[label], kind="other"))
 
 
+# Quotes and dashes that old web pages leave as control characters, and invisible spaces.
+# One character for one character, so that positions stay true.
+_PRINT = {
+    0x82: "‚",
+    0x84: "„",
+    0x91: "‘",
+    0x92: "’",
+    0x93: "“",
+    0x94: "”",
+    0x96: "–",
+    0x97: "—",
+    0x200B: " ",
+    0xFEFF: " ",
+}
+
+
 def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     """Return one record for each party to the contract in ``text``.
 
     ``title`` is the contract's title when it is known from elsewhere. It only
     helps to work out what each party does when the contract gives no role.
     """
+    text = text.translate(_PRINT)
     drafts = _merge(read_introduction(text))
+    if len(drafts) < 2:
+        # Of two readings, keep the one that finds more, and add what only the other has.
+        others = read_openings(text)
+        if not any(d.name for d in drafts):
+            drafts = others or drafts or first_company(text)
+        else:
+            for other in others:
+                if other.name and not any(d.name and _alike(d.name, other.name) for d in drafts):
+                    drafts.append(other)
     add_shared_labels(text, drafts)
     if len(drafts) < 2:
         signed = parties_from_signatures(text)

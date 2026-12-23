@@ -135,3 +135,48 @@ Signed in agreement:   /s/ Mara Lindqvist   Mara Lindqvist   President   Tern Ba
 
 Signed in agreement:   /s/ Owen Achterberg   Owen Achterberg   Director   Quill Foods Inc.   Date: June 2, 2020
 """
+
+OFFER_LETTER = """March 3, 2024
+
+Ms. Mara Lindqvist
+4 Orchard Lane
+Dayton, OH 45402
+
+Dear Mara:
+
+We are pleased to offer you a post with Quill Foods Inc. (the "Company"). You will start on April 1, 2024 and
+report to the Chief Financial Officer. The Company will pay you $9,000 a month.
+
+/s/ Owen Achterberg
+"""
+
+NOTE = """PROMISSORY NOTE
+
+FOR VALUE RECEIVED, Tern Bakery Ltd., a Nevada corporation (the "Borrower"), promises to pay to the order of
+Quill Lending LLC (the "Lender") the sum of $50,000. The Borrower may repay the Lender early.
+"""
+
+AWARD = """STOCK OPTION AWARD
+
+Participant: Priya Castellanos
+Shares: 500
+
+This award is granted by Quill Foods Inc. (the "Company") under its 2020 share plan.
+"""
+
+MEMO = """TO: Priya Castellanos FROM: Owen Achterberg, Chairman DATE: May 1, 2024
+
+Quill Foods Inc. (the "Company") has approved your bonus for the year.
+"""
+
+OLD_WEB_QUOTES = """This Agreement is between Quill Foods Inc. (\x93Quill\x94) and Tern Bakery Ltd. (\x93Tern\x94). Quill pays Tern.
+"""
+
+SERIES_TRUST = """ADMINISTRATION AGREEMENT between HARBOR AUTO LEASE TRUST 2031-A, as Issuer, and QUILL SERVICING LLC, as
+Administrator, dated as of January 2, 2031.
+"""
+
+PLAN = """Quill Foods Inc. Executive Bonus Plan
+
+1. Purpose. This plan rewards senior staff.
+"""

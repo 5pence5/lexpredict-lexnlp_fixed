@@ -230,3 +230,33 @@ def test_company_printed_under_the_signature():
         "Director",
     )
     assert (tern.signatories[0].name, tern.signatories[0].title) == ("Mara Lindqvist", "President")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (S.OFFER_LETTER, {"Mara Lindqvist": [], "Quill Foods Inc.": ["Company"]}),
+        (S.NOTE, {"Tern Bakery Ltd.": ["Borrower"], "Quill Lending LLC": ["Lender"]}),
+        (S.AWARD, {"Priya Castellanos": ["Participant"], "Quill Foods Inc.": ["Company"]}),
+        (S.MEMO, {"Priya Castellanos": [], "Quill Foods Inc.": ["Company"]}),
+        (S.PLAN, {"Quill Foods Inc.": []}),
+    ],
+    ids=["letter", "note", "award", "memo", "plan"],
+)
+def test_documents_that_never_say_between(text, expected):
+    found = {p.name: [a.text for a in p.aliases if a.stated] for p in extract_parties(text).parties}
+    assert found == expected
+
+
+def test_quotes_left_as_control_characters():
+    result = extract_parties(S.OLD_WEB_QUOTES)
+    assert [[a.text for a in p.aliases if a.stated] for p in result.parties] == [
+        ["Quill"],
+        ["Tern"],
+    ]
+    assert S.OLD_WEB_QUOTES[slice(result.mentions[-1].start, result.mentions[-1].end)] == "Tern"
+
+
+def test_trust_with_a_series_number():
+    names = [p.name for p in extract_parties(S.SERIES_TRUST).parties]
+    assert names == ["HARBOR AUTO LEASE TRUST 2031-A", "QUILL SERVICING LLC"]
