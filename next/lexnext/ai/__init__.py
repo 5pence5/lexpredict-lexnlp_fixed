@@ -5,6 +5,7 @@ machine also needs ``allow_send_to`` with that machine's name.
 """
 
 from lexnext.ai.asking import Asker, ask, ask_many, fill
+from lexnext.ai.checking import SupportCheck, Verdict
 from lexnext.ai.claude import Claude
 from lexnext.ai.errors import (
     AIError,
@@ -18,17 +19,21 @@ from lexnext.ai.fields import Field
 from lexnext.ai.models import Destination, Model, Reply, Request
 from lexnext.ai.ollama import Ollama
 from lexnext.ai.openai_compatible import OpenAICompatible
+from lexnext.ai.prompts import Claim
 from lexnext.ai.quotes import QuoteFinder
 from lexnext.ai.reading import Mask
 from lexnext.ai.recording import Recorder, Replay
 from lexnext.ai.results import Answer, Call, FieldResult, Filled, Found, Quote, Statement
+from lexnext.ai.searching import ClauseSearch, WordSearch
 
 __all__ = [
     "AIError",
     "Answer",
     "Asker",
     "Call",
+    "Claim",
     "Claude",
+    "ClauseSearch",
     "ContextOverflowError",
     "Destination",
     "Field",
@@ -50,6 +55,9 @@ __all__ = [
     "Request",
     "SendingNotAllowedError",
     "Statement",
+    "SupportCheck",
+    "Verdict",
+    "WordSearch",
     "ask",
     "ask_many",
     "fill",

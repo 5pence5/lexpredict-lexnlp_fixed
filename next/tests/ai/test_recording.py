@@ -8,7 +8,7 @@ import threading
 import pytest
 
 from lexnext.ai import Asker, Model, ModelError, Recorder, Replay, Reply, Request
-from tests.ai.fakes import Fake, says
+from tests.ai.fakes import Fake, points
 
 TEXT = "The fee is $5 per year."
 ODD = 'lone \ud800 pair \ud83d\ude00 😀 \u2028 \x85 \r\n "é" \x00'
@@ -20,7 +20,7 @@ def request(document: str) -> Request:
 
 def test_a_recording_gives_the_same_answer(tmp_path) -> None:
     path = tmp_path / "replies.jsonl"
-    recorder = Recorder(Fake(says(("The fee is $5.", TEXT))), path)
+    recorder = Recorder(Fake(points(("The fee is $5.", TEXT))), path)
     first = Asker(recorder).ask(TEXT, "What is the fee?")
     again = Asker(Replay(path)).ask(TEXT, "What is the fee?")
     assert first
