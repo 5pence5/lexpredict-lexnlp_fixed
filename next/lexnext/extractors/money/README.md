@@ -58,7 +58,35 @@ In a payment table the currency often stands only beside the first figure, in a 
 
 ## Which dollar
 
-A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. `currency_basis` is `assumed` unless the document says it. When calling `analyse` directly, pass `dollar="AUD"`.
+A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. When the document does not name the currency, `currency_basis` and the rule id say what it rests on: `country` (the locale), `law` (the governing law) or `assumed` (nothing says, so check it). Confidence can then be measured for each. When calling `analyse` directly, pass `dollar="AUD"`.
+
+## A better reader of purpose, if you have the model
+
+The built-in purpose model is small and needs nothing. `PurposeEncoder` uses a language model of 77 MB instead, through [`lexnext.models`](../../models/README.md). **The model is not published**, so this is only useful if you have a copy or train your own.
+
+```python
+from lexnext import Engine, Registry
+from lexnext.extractors.money.plugin import register_with_model
+
+registry = Registry()
+register_with_model(registry, "/models/money-purpose")  # instead of register(registry)
+result = Engine(registry).extract(text, locale="en")
+```
+
+Without a folder it looks for `money-purpose` in the folder `LEXNEXT_MODELS` gives. Results carry the extractor id `money.model` and the version of the model. Only the purpose and its probability change. Amounts, limits and formulas are read as before, and the wording of a liability cap still decides its purpose. `purpose_words` is there only when both models agree.
+
+On 264 amounts from 57 varied contracts in six countries, none of them used for training. The labels are those on which two AI readers agreed, and no person has checked them:
+
+| | Purpose is right |
+| --- | --: |
+| Built-in model | 56% |
+| Nanbeige 4.3, 3B, not trained for this (120 of the amounts) | 58% |
+| This model, full size | 67% |
+| This model, 77 MB | 66% |
+
+The gain of the full-size model over the built-in one is 11 points, with a 95% interval of 1 to 21 when whole contracts are drawn again.
+
+**The probability is worth using.** The full-size model gives 70% or more to 47% of these amounts, and is right on 97% of those. It is right on 40% of the rest, so treat a low probability as "not known".
 
 ## When there is no formula
 

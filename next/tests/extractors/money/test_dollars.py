@@ -50,5 +50,5 @@ def test_what_the_text_says_comes_first() -> None:
     ],
 )
 def test_the_governing_law_decides_without_a_country(text: str, code: str) -> None:
-    assert dollar_for("en", text) == code
-    assert dollar_for("en-US", text) == "USD"
+    assert dollar_for("en", text)[0] == code
+    assert dollar_for("en-US", text) == ("USD", "country")

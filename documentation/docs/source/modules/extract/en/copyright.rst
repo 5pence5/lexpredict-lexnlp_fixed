@@ -14,12 +14,9 @@ Extracting copyright references
 
 .. autofunction:: get_copyrights
 
-.. code-block:: python
+Example ::
 
-   from lexnlp.extract.en.copyright import get_copyrights
-
-   notices = list(
-       get_copyrights(
-           "(C) Copyright 1993-1996 Hughes Information Systems Company"
-       )
-   )
+    >>> from lexnlp.extract.en.copyright import get_copyrights
+    >>> text = "(C) Copyright 1993-1996 Hughes Information Systems Company"
+    >>> print(list(get_copyrights(text)))
+    [('Copyright', '1993-1996', 'Hughes Information Systems Company')]

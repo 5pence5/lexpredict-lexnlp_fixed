@@ -18,3 +18,8 @@ The rules were tuned on passages from two collections, both CC BY 4.0. No text f
 - **What it is.** A linear model: one row of weights for each word or pair of words near an amount. It holds only words that appear in at least five unrelated filings, so that names of people and parties stay out.
 - **Labels.** AI readers (Claude) labelled about 4,200 amounts from those two collections. No person has checked them. On 200 amounts read twice, two AI readers gave the same purpose 90.5% of the time.
 - **Teacher.** `jhu-clsp/ettin-encoder-68m` (MIT, https://huggingface.co/jhu-clsp/ettin-encoder-68m) was trained on those labels and then labelled about 11,000 more amounts. The linear model learned from both. The teacher is not included.
+
+## The optional purpose model
+
+- **What it is.** `jhu-clsp/ettin-encoder-68m` (MIT) with one added layer, trained for this package. The weights are not included or published.
+- **Labels.** The labels above, less 21 companies whose contracts are in the comparison, and 2,800 more amounts from about 1,190 other contracts, also labelled by AI readers (Claude). No person has checked them.
