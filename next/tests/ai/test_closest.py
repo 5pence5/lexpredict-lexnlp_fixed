@@ -277,6 +277,13 @@ def test_the_clause_is_named_when_the_question_asks_for_it() -> None:
     )
 
 
+def test_the_same_thing_is_said_once_with_all_its_quotes() -> None:
+    model = Fake(points(("The fee is $5,000.", FEE), ("The fee is $5,000.", [FEE, LAW])))
+    answer = ask(TEXT, "What is the fee?", model=model)
+    assert answer.text == "The fee is $5,000."
+    assert [quote.text for quote in answer.quotes] == [FEE, LAW]
+
+
 # What was left out
 
 BOTH = "Which law governs it, and what is the fee?"
@@ -291,6 +298,32 @@ def test_what_was_left_out_is_added_after_its_own_check() -> None:
     (request,) = model.completed
     assert "- English law governs it." in request.task
     assert request.document == model.reads[0].document
+
+
+@pytest.mark.parametrize(
+    ("marked", "told"),
+    [
+        ([1, 2, 3], "[1], [3]"),
+        ([2, 3, 3, 99, 0, -1], "[3]"),
+        ([2], None),
+        ([], None),
+        (["3"], None),
+        ("all", None),
+        ([True], None),
+        (None, None),
+    ],
+)
+def test_what_was_marked_and_not_used_is_asked_about(marked: object, told: str | None) -> None:
+    def reads(request: Request) -> dict[str, object]:
+        return {"relevant": marked, **LAW_ONLY(request)}
+
+    model = Fake(reads)
+    assert ask(TEXT, BOTH, model=model).text == "English law governs it."
+    (request,) = model.completed
+    if told is None:
+        assert "marked as relevant" not in request.task
+    else:
+        assert f"does not use them: {told}." in request.task
 
 
 @pytest.mark.parametrize(
@@ -495,6 +528,17 @@ def test_rounds_share_out_every_passage_once() -> None:
     assert all(
         [p.number for p in w.passages] == sorted(p.number for p in w.passages) for w in windows
     )
+
+
+def test_a_list_comes_with_the_line_that_introduces_it() -> None:
+    items = "(a) theft, and\n\n(b) fraud."
+    text = f"{far_apart(LAW)}\n\nCause means:\n\n{items}\n\n{far_apart(FEE)}"
+    passages = split_passages(text)
+    scores = [1.0 * text[p.span.start : p.span.end].startswith("Cause") for p in passages]
+    (window,) = in_rounds(text, passages, scores, [400])
+    shown = "".join(text[p.span.start : p.span.end] for p in window.passages)
+    assert "Cause means:" in shown
+    assert "(a) theft" in shown
 
 
 # Sentences
