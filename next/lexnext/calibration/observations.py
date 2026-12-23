@@ -27,8 +27,9 @@ class Opinion(NamedTuple):
 
     model: str
     """Its name and version. Scores of different models never mix."""
-    score: float
-    """From 0, surely wrong, to 1, surely right. It need not be a probability."""
+    score: float | None
+    """From 0, surely wrong, to 1, surely right. It need not be a probability. ``None``
+    if the model was asked but could not say, for example because the text was too long."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,7 +53,8 @@ class Observation:
 
     def __post_init__(self) -> None:
         """Refuse a score that is not between 0 and 1."""
-        if self.opinion is not None and not 0 <= self.opinion.score <= 1:
+        score = None if self.opinion is None else self.opinion.score
+        if score is not None and not 0 <= score <= 1:
             raise ValueError("a second opinion must be between 0 and 1")
 
 

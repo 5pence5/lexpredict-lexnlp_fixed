@@ -41,6 +41,8 @@ class SecondOpinion:
     def apply(self, claims: Iterable[Claim]) -> list[Claim]:
         """Return the claims with the opinion worked into their confidence.
 
+        Where the model could not say, the confidence stays as it was.
+
         Raises ``ValueError`` when an opinion is missing, or comes from another
         model than the one that was measured.
         """
@@ -54,6 +56,8 @@ class SecondOpinion:
             raise ValueError(f"a claim of kind {item.source.kind!r} has no second opinion")
         if item.opinion.model != self.model:
             raise ValueError(f"{self.model!r} was measured, not {item.opinion.model!r}")
+        if item.opinion.score is None:
+            return claim
         push = self.base + self.weight * logit(item.opinion.score)
 
         def shift(p: float) -> float:
@@ -87,7 +91,11 @@ def fit_second(claims: Sequence[Claim]) -> SecondOpinion | None:
     It must have read every claim of the kinds it covers. If only the doubtful
     ones were read, the numbers would not fit claims read later.
     """
-    kinds = frozenset(c.item.source.kind for c in claims if c.item.opinion is not None)
+    kinds = frozenset(
+        c.item.source.kind
+        for c in claims
+        if c.item.opinion is not None and c.item.opinion.score is not None
+    )
     if not kinds:
         return None
     rows: list[tuple[float, float, float]] = []
@@ -102,6 +110,8 @@ def fit_second(claims: Sequence[Claim]) -> SecondOpinion | None:
         if item.correct is None:
             raise ValueError("measuring needs claims that somebody marked right or wrong")
         models.add(item.opinion.model)
+        if item.opinion.score is None:
+            continue
         rows.append((1.0, logit(claim.confidence), logit(item.opinion.score)))
         right.append(item.correct)
     if len(models) > 1:

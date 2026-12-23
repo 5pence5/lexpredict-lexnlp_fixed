@@ -91,6 +91,18 @@ def test_partly_read_or_mixed_opinions_are_refused() -> None:
         replace(items[0].item, opinion=Opinion(READER, float("nan")))
 
 
+def test_a_reader_that_could_not_say_leaves_the_confidence_alone() -> None:
+    rng = random.Random(8)
+    items = with_opinions(claims(rng, "a", 60, honest=0.0), rng, 1.0)
+    silent = [replace(c, item=replace(c.item, opinion=Opinion(READER, None))) for c in items[:9]]
+    second = fit_second([*silent, *items[9:]])
+    assert second == fit_second(items[9:])
+    assert second is not None
+    assert second.apply(silent) == silent
+    assert not second.missing(silent[0].item)
+    assert fit_second(silent) is None
+
+
 def test_the_proven_limit_holds_and_more_is_accepted() -> None:
     broken, gains = 0, []
     for seed in range(12):

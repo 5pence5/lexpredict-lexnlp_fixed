@@ -71,6 +71,7 @@ review = reviewer.review(result, contract_type="License", opinions=opinions)
 ```
 
 - The model must read **every** claim of the kinds it covers, when measuring and later. Measuring only the doubtful ones is refused. A new claim it has not read goes to a person, with the reason `"no second opinion"`.
+- If it was asked but could not say, for example because the text was too long, pass `Opinion(name, None)`. The find keeps the confidence it had, when measuring and later.
 - Kinds it never read keep their confidence.
 - The name in `Opinion` belongs to the measurement. Another model, or a new version, is refused until it is measured.
 - A model that does not help gets no weight.
@@ -87,6 +88,7 @@ First measurement, with a ready-made 4-billion-parameter model that nobody train
 
 - The readers and the second model answer the same question, which favours the model. With the labels as the key the gain could still be chance.
 - These are the best cut-offs for those 43 contracts, not proven limits. A cut-off for 10% chosen on the first 73 let through 17% wrong on the others, by the readers' key. That is why the limit must be proven, as `build_reviewer` does. It has not been proven with this model yet, because only a sample of the finds was read.
+- A third set of 28 contracts (190 finds, small mistakes left out) showed the same with the weights unchanged: at 5% wrong 30% to 74% by the readers' key (gain 7 to 59 points), at 10% 83% to 94% (0 to 56). With the labels as the key it went from 55% to 48% and from 66% to 84%, both within chance.
 - It misses most small mistakes: of 98 that the readers called minor, it doubted 8.
 
 ## Results
