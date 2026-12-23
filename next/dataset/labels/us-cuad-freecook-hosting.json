@@ -1,0 +1,2217 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-freecook-hosting",
+ "language": "en",
+ "title": "Freecook 20180605 S-1 EX-10.3 11233807 EX-10.3 Hosting Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "hosting",
+ "split": "test",
+ "group": "cuad-freecook",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "2f6b37b85a74830fdfa7d9aaa4aee2b4806242404fbd8baa5730d15f20fd4933",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Website Design and Development",
+   "at": {
+    "start": 388,
+    "end": 3609,
+    "quote": "1. Website Design and Development. Client agrees to pay to Company the sum of $5,000 (the \"Contract Price\") to design and develop a website for Client (the \"Client Website\") in accordance with the accompanying Scope of Work, attached to this Agreement as Exhibit A.\n\n(a) Change Orders. Any changes to the Scope of Work following the execution of this Agreement requiring Additional Work must be submitted to and accepted by Company in writing as a \"Change Order\". The costs of any such changes shall be added to the Contract Price. Additional Work shall be defined as the addition or revision of pages, graphics, or other features, any text, graphic or page design or programming requiring more than two rounds of textual or graphical revisions, substantial revisions to text and/or content provided by Client, changes to elements which have been finalized, or significant changes in the Scope of Work.\n\n(b) Due Dates and Delays. Company will use its best efforts to deliver the Client Website in the time frame specified in the Scope of Work. Terms of the project: 12 weeks from February 8, 2018 to May 3, 2018. Client acknowledges and agrees that any due dates set forth in the Scope of Work are subject to delay if Company does not receive the required materials or documentation in a timely manner or in the required format or if approvals are delayed by Client or if the Scope of Work is changed by Client.\n\n(c) Client Submitted Content. All written content submitted by Client for use in the Client Website must be typewritten, proofread and delivered to Company in the body of an email message or as a Microsoft Word electronic document or plaint text electronic document. Any content submitted by Client in any other manner or format, including, but not limited to Adobe PDF format, will be returned to Client for resubmission. Company will not make any attempt to proof read or correct any contextual, grammatical or typographical errors in the written content submitted by Client. It is Client's sole responsibility to check the accuracy of the written content and correct any errors prior to submission for final publication. Company will assume that all the written content submitted by Client has been proofread and is ready for publication. Client may elect to pay Company the Hourly Rate set forth below to type and proofread any written content not submitted in the electronic formats specified above.\n\n(d) Company License and Credit. Client hereby grants to Company a non-exclusive and limited license to use Client's trade names, logos and other trademarks in connection with Company advertising, marketing and promotion of its products and services. Client agrees that any unsolicited positive feedback Client provides to Company may be used in any Company marketing and/or advertising materials (i.e., customer testimonials). Client further agrees that Company may use and display the graphics and other web design elements of Client's website as examples of Company website design and development work. To maintain Company's portfolio credentials, and the integrity of any applicable copyrights, Company shall be entitled to place an unobtrusive credit in the footer on each page of Client's website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1a",
+   "label": "1(a)",
+   "heading": "Change Orders",
+   "parent": "c1",
+   "at": {
+    "start": 655,
+    "end": 1290,
+    "quote": "(a) Change Orders. Any changes to the Scope of Work following the execution of this Agreement requiring Additional Work must be submitted to and accepted by Company in writing as a \"Change Order\". The costs of any such changes shall be added to the Contract Price. Additional Work shall be defined as the addition or revision of pages, graphics, or other features, any text, graphic or page design or programming requiring more than two rounds of textual or graphical revisions, substantial revisions to text and/or content provided by Client, changes to elements which have been finalized, or significant changes in the Scope of Work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1b",
+   "label": "1(b)",
+   "heading": "Due Dates and Delays",
+   "parent": "c1",
+   "at": {
+    "start": 1292,
+    "end": 1799,
+    "quote": "(b) Due Dates and Delays. Company will use its best efforts to deliver the Client Website in the time frame specified in the Scope of Work. Terms of the project: 12 weeks from February 8, 2018 to May 3, 2018. Client acknowledges and agrees that any due dates set forth in the Scope of Work are subject to delay if Company does not receive the required materials or documentation in a timely manner or in the required format or if approvals are delayed by Client or if the Scope of Work is changed by Client."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1c",
+   "label": "1(c)",
+   "heading": "Client Submitted Content",
+   "parent": "c1",
+   "at": {
+    "start": 1801,
+    "end": 2805,
+    "quote": "(c) Client Submitted Content. All written content submitted by Client for use in the Client Website must be typewritten, proofread and delivered to Company in the body of an email message or as a Microsoft Word electronic document or plaint text electronic document. Any content submitted by Client in any other manner or format, including, but not limited to Adobe PDF format, will be returned to Client for resubmission. Company will not make any attempt to proof read or correct any contextual, grammatical or typographical errors in the written content submitted by Client. It is Client's sole responsibility to check the accuracy of the written content and correct any errors prior to submission for final publication. Company will assume that all the written content submitted by Client has been proofread and is ready for publication. Client may elect to pay Company the Hourly Rate set forth below to type and proofread any written content not submitted in the electronic formats specified above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1d",
+   "label": "1(d)",
+   "heading": "Company License and Credit",
+   "parent": "c1",
+   "at": {
+    "start": 2807,
+    "end": 3609,
+    "quote": "(d) Company License and Credit. Client hereby grants to Company a non-exclusive and limited license to use Client's trade names, logos and other trademarks in connection with Company advertising, marketing and promotion of its products and services. Client agrees that any unsolicited positive feedback Client provides to Company may be used in any Company marketing and/or advertising materials (i.e., customer testimonials). Client further agrees that Company may use and display the graphics and other web design elements of Client's website as examples of Company website design and development work. To maintain Company's portfolio credentials, and the integrity of any applicable copyrights, Company shall be entitled to place an unobtrusive credit in the footer on each page of Client's website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Payment Terms",
+   "at": {
+    "start": 3610,
+    "end": 3820,
+    "quote": "2. Payment Terms. Upon the signing of this Agreement, Client agrees to pay to Company a total of $5,000. Client shall make a prepayment of $1,900 and pay the remaining $3,100 on completion of the Scope of Work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Business Hours; Rush Work",
+   "at": {
+    "start": 3822,
+    "end": 4517,
+    "quote": "3. Business Hours; Rush Work. Company representatives are available during Company's normal business hours which are 9 a.m. to 5 p.m. UTC +2, Monday through Friday. Any email or telephone correspondence received after normal business hours will be processed the following business day. Client shall pay an additional surcharge for any services requiring work to be performed outside of normal business hours by reason of a rush deadline requested by Client or as a result of Client's failure to meet scheduled times for delivery and/or review and approval of information, content and materials. The surcharge for rush work shall be the standard hourly rate of $40 plus twenty-five percent (25%)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Customer Service",
+   "at": {
+    "start": 4519,
+    "end": 5145,
+    "quote": "4. Customer Service. Company, either directly or through its authorized service provider, shall provide customer service (the \"Customer Service\") relating to Client Website consisting of replying to customer questions or complaints regarding website hosting services during the normal business hours set forth. Company is not obligated to provide any Customer Service except as specified in this Section. Company at its sole discretion may at any time alter or cease providing the Customer Service which it has agreed to provide to Client relating to Client Website pursuant to this Agreement without any liability to Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Exhibit A",
+   "heading": "Scope of Work",
+   "at": {
+    "start": 5539,
+    "end": 6341,
+    "quote": "Exhibit A\n\nScope of Work Development of design of Free Cook\n\nStage 1: 1. Search for competitors, collecting additional information on the subject. 2. Development of unique style of the Client Website. 3. Development of a logo based on the unique corporate style. 4. Designing UI/UX-practical parts. 5. Development of the main and internal pages of the Client Website.\n\nStage 2: 6. Emotional design (creation of web-assistants). 7. Adaptive design (mobile version of the Client Website). 8. Design adaptation to other languages. 9. Development of a prototype and interface testing.\n\nStage 3: 10. Search Engine Optimization.\n\nMitchell's Web Advance - Website Design, Development and Hosting Agreement Page 2 of 2 Client: /s/ Natalija Tunevic Company: /s/ Mitchell Vitalis\n\nSource: FREECOOK, S-1, 6/5/2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Exhibit A Stage 1",
+   "parent": "cA",
+   "at": {
+    "start": 5600,
+    "end": 5906,
+    "quote": "Stage 1: 1. Search for competitors, collecting additional information on the subject. 2. Development of unique style of the Client Website. 3. Development of a logo based on the unique corporate style. 4. Designing UI/UX-practical parts. 5. Development of the main and internal pages of the Client Website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.1",
+   "label": "Exhibit A Stage 1.1",
+   "parent": "cA1",
+   "at": {
+    "start": 5609,
+    "end": 5685,
+    "quote": "1. Search for competitors, collecting additional information on the subject."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.2",
+   "label": "Exhibit A Stage 1.2",
+   "parent": "cA1",
+   "at": {
+    "start": 5686,
+    "end": 5739,
+    "quote": "2. Development of unique style of the Client Website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.3",
+   "label": "Exhibit A Stage 1.3",
+   "parent": "cA1",
+   "at": {
+    "start": 5740,
+    "end": 5801,
+    "quote": "3. Development of a logo based on the unique corporate style."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.4",
+   "label": "Exhibit A Stage 1.4",
+   "parent": "cA1",
+   "at": {
+    "start": 5802,
+    "end": 5837,
+    "quote": "4. Designing UI/UX-practical parts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1.5",
+   "label": "Exhibit A Stage 1.5",
+   "parent": "cA1",
+   "at": {
+    "start": 5838,
+    "end": 5906,
+    "quote": "5. Development of the main and internal pages of the Client Website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2",
+   "label": "Exhibit A Stage 2",
+   "parent": "cA",
+   "at": {
+    "start": 5908,
+    "end": 6119,
+    "quote": "Stage 2: 6. Emotional design (creation of web-assistants). 7. Adaptive design (mobile version of the Client Website). 8. Design adaptation to other languages. 9. Development of a prototype and interface testing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.6",
+   "label": "Exhibit A Stage 2.6",
+   "parent": "cA2",
+   "at": {
+    "start": 5917,
+    "end": 5966,
+    "quote": "6. Emotional design (creation of web-assistants)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.7",
+   "label": "Exhibit A Stage 2.7",
+   "parent": "cA2",
+   "at": {
+    "start": 5967,
+    "end": 6025,
+    "quote": "7. Adaptive design (mobile version of the Client Website)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.8",
+   "label": "Exhibit A Stage 2.8",
+   "parent": "cA2",
+   "at": {
+    "start": 6026,
+    "end": 6066,
+    "quote": "8. Design adaptation to other languages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA2.9",
+   "label": "Exhibit A Stage 2.9",
+   "parent": "cA2",
+   "at": {
+    "start": 6067,
+    "end": 6119,
+    "quote": "9. Development of a prototype and interface testing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3",
+   "label": "Exhibit A Stage 3",
+   "parent": "cA",
+   "at": {
+    "start": 6121,
+    "end": 6341,
+    "quote": "Stage 3: 10. Search Engine Optimization.\n\nMitchell's Web Advance - Website Design, Development and Hosting Agreement Page 2 of 2 Client: /s/ Natalija Tunevic Company: /s/ Mitchell Vitalis\n\nSource: FREECOOK, S-1, 6/5/2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA3.10",
+   "label": "Exhibit A Stage 3.10",
+   "parent": "cA3",
+   "at": {
+    "start": 6130,
+    "end": 6341,
+    "quote": "10. Search Engine Optimization.\n\nMitchell's Web Advance - Website Design, Development and Hosting Agreement Page 2 of 2 Client: /s/ Natalija Tunevic Company: /s/ Mitchell Vitalis\n\nSource: FREECOOK, S-1, 6/5/2018"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "FreeCook",
+   "kind": "company",
+   "role": "Client",
+   "aliases": [
+    "Client",
+    "FREECOOK"
+   ],
+   "at": {
+    "start": 238,
+    "end": 246,
+    "quote": "FreeCook"
+   },
+   "note": "Written as \"Natalija Tunevic, director of FreeCook (... \"Client\")\", read as the business. \"Client\" also appears inside the term \"Client Website\".",
+   "not_in": [
+    "Client Website",
+    "Client Submitted Content"
+   ],
+   "mentions": [
+    {
+     "start": 3,
+     "end": 9,
+     "quote": "Client"
+    },
+    {
+     "start": 238,
+     "end": 246,
+     "quote": "FreeCook"
+    },
+    {
+     "start": 276,
+     "end": 282,
+     "quote": "Client"
+    },
+    {
+     "start": 423,
+     "end": 429,
+     "quote": "Client"
+    },
+    {
+     "start": 532,
+     "end": 538,
+     "quote": "Client"
+    },
+    {
+     "start": 1191,
+     "end": 1197,
+     "quote": "Client"
+    },
+    {
+     "start": 1501,
+     "end": 1507,
+     "quote": "Client"
+    },
+    {
+     "start": 1747,
+     "end": 1753,
+     "quote": "Client"
+    },
+    {
+     "start": 1792,
+     "end": 1798,
+     "quote": "Client"
+    },
+    {
+     "start": 1864,
+     "end": 1870,
+     "quote": "Client"
+    },
+    {
+     "start": 2093,
+     "end": 2099,
+     "quote": "Client"
+    },
+    {
+     "start": 2199,
+     "end": 2205,
+     "quote": "Client"
+    },
+    {
+     "start": 2371,
+     "end": 2377,
+     "quote": "Client"
+    },
+    {
+     "start": 2385,
+     "end": 2391,
+     "quote": "Client"
+    },
+    {
+     "start": 2587,
+     "end": 2593,
+     "quote": "Client"
+    },
+    {
+     "start": 2643,
+     "end": 2649,
+     "quote": "Client"
+    },
+    {
+     "start": 2839,
+     "end": 2845,
+     "quote": "Client"
+    },
+    {
+     "start": 2914,
+     "end": 2920,
+     "quote": "Client"
+    },
+    {
+     "start": 3057,
+     "end": 3063,
+     "quote": "Client"
+    },
+    {
+     "start": 3110,
+     "end": 3116,
+     "quote": "Client"
+    },
+    {
+     "start": 3234,
+     "end": 3240,
+     "quote": "Client"
+    },
+    {
+     "start": 3335,
+     "end": 3341,
+     "quote": "Client"
+    },
+    {
+     "start": 3592,
+     "end": 3598,
+     "quote": "Client"
+    },
+    {
+     "start": 3664,
+     "end": 3670,
+     "quote": "Client"
+    },
+    {
+     "start": 3715,
+     "end": 3721,
+     "quote": "Client"
+    },
+    {
+     "start": 4108,
+     "end": 4114,
+     "quote": "Client"
+    },
+    {
+     "start": 4272,
+     "end": 4278,
+     "quote": "Client"
+    },
+    {
+     "start": 4297,
+     "end": 4303,
+     "quote": "Client"
+    },
+    {
+     "start": 5051,
+     "end": 5057,
+     "quote": "Client"
+    },
+    {
+     "start": 5198,
+     "end": 5206,
+     "quote": "FREECOOK"
+    },
+    {
+     "start": 5368,
+     "end": 5374,
+     "quote": "Client"
+    },
+    {
+     "start": 5436,
+     "end": 5444,
+     "quote": "FREECOOK"
+    },
+    {
+     "start": 6250,
+     "end": 6256,
+     "quote": "Client"
+    },
+    {
+     "start": 6318,
+     "end": 6326,
+     "quote": "FREECOOK"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Mitchell's Web Advance, PLC",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Mitchell's Web Advance"
+   ],
+   "at": {
+    "start": 319,
+    "end": 346,
+    "quote": "Mitchell's Web Advance, PLC"
+   },
+   "note": "Written as \"Mitchell Vitalis, director of Mitchell's Web Advance, PLC (... \"Company\")\", read as the business.",
+   "not_in": [
+    "Company License"
+   ],
+   "mentions": [
+    {
+     "start": 319,
+     "end": 346,
+     "quote": "Mitchell's Web Advance, PLC"
+    },
+    {
+     "start": 376,
+     "end": 383,
+     "quote": "Company"
+    },
+    {
+     "start": 447,
+     "end": 454,
+     "quote": "Company"
+    },
+    {
+     "start": 812,
+     "end": 819,
+     "quote": "Company"
+    },
+    {
+     "start": 1318,
+     "end": 1325,
+     "quote": "Company"
+    },
+    {
+     "start": 1606,
+     "end": 1613,
+     "quote": "Company"
+    },
+    {
+     "start": 1949,
+     "end": 1956,
+     "quote": "Company"
+    },
+    {
+     "start": 2224,
+     "end": 2231,
+     "quote": "Company"
+    },
+    {
+     "start": 2525,
+     "end": 2532,
+     "quote": "Company"
+    },
+    {
+     "start": 2667,
+     "end": 2674,
+     "quote": "Company"
+    },
+    {
+     "start": 2863,
+     "end": 2870,
+     "quote": "Company"
+    },
+    {
+     "start": 2982,
+     "end": 2989,
+     "quote": "Company"
+    },
+    {
+     "start": 3129,
+     "end": 3136,
+     "quote": "Company"
+    },
+    {
+     "start": 3156,
+     "end": 3163,
+     "quote": "Company"
+    },
+    {
+     "start": 3261,
+     "end": 3268,
+     "quote": "Company"
+    },
+    {
+     "start": 3367,
+     "end": 3374,
+     "quote": "Company"
+    },
+    {
+     "start": 3424,
+     "end": 3431,
+     "quote": "Company"
+    },
+    {
+     "start": 3505,
+     "end": 3512,
+     "quote": "Company"
+    },
+    {
+     "start": 3688,
+     "end": 3695,
+     "quote": "Company"
+    },
+    {
+     "start": 3852,
+     "end": 3859,
+     "quote": "Company"
+    },
+    {
+     "start": 3897,
+     "end": 3904,
+     "quote": "Company"
+    },
+    {
+     "start": 4540,
+     "end": 4547,
+     "quote": "Company"
+    },
+    {
+     "start": 4830,
+     "end": 4837,
+     "quote": "Company"
+    },
+    {
+     "start": 4924,
+     "end": 4931,
+     "quote": "Company"
+    },
+    {
+     "start": 5137,
+     "end": 5144,
+     "quote": "Company"
+    },
+    {
+     "start": 5230,
+     "end": 5237,
+     "quote": "Company"
+    },
+    {
+     "start": 5281,
+     "end": 5303,
+     "quote": "Mitchell's Web Advance"
+    },
+    {
+     "start": 5397,
+     "end": 5404,
+     "quote": "Company"
+    },
+    {
+     "start": 5465,
+     "end": 5487,
+     "quote": "Mitchell's Web Advance"
+    },
+    {
+     "start": 6163,
+     "end": 6185,
+     "quote": "Mitchell's Web Advance"
+    },
+    {
+     "start": 6279,
+     "end": 6286,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 145,
+    "end": 154,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 84,
+    "end": 138,
+    "quote": "This Website Design, Development and Hosting Agreement"
+   },
+   "uses": [
+    {
+     "start": 73,
+     "end": 82,
+     "quote": "Agreement"
+    },
+    {
+     "start": 129,
+     "end": 138,
+     "quote": "Agreement"
+    },
+    {
+     "start": 145,
+     "end": 154,
+     "quote": "Agreement"
+    },
+    {
+     "start": 630,
+     "end": 639,
+     "quote": "Agreement"
+    },
+    {
+     "start": 739,
+     "end": 748,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3653,
+     "end": 3662,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5102,
+     "end": 5111,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5346,
+     "end": 5355,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5528,
+     "end": 5537,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6228,
+     "end": 6237,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 276,
+    "end": 282,
+    "quote": "Client"
+   },
+   "meaning": {
+    "start": 238,
+    "end": 246,
+    "quote": "FreeCook"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 3,
+     "end": 9,
+     "quote": "Client"
+    },
+    {
+     "start": 276,
+     "end": 282,
+     "quote": "Client"
+    },
+    {
+     "start": 423,
+     "end": 429,
+     "quote": "Client"
+    },
+    {
+     "start": 532,
+     "end": 538,
+     "quote": "Client"
+    },
+    {
+     "start": 1191,
+     "end": 1197,
+     "quote": "Client"
+    },
+    {
+     "start": 1501,
+     "end": 1507,
+     "quote": "Client"
+    },
+    {
+     "start": 1747,
+     "end": 1753,
+     "quote": "Client"
+    },
+    {
+     "start": 1792,
+     "end": 1798,
+     "quote": "Client"
+    },
+    {
+     "start": 1805,
+     "end": 1811,
+     "quote": "Client"
+    },
+    {
+     "start": 1864,
+     "end": 1870,
+     "quote": "Client"
+    },
+    {
+     "start": 2093,
+     "end": 2099,
+     "quote": "Client"
+    },
+    {
+     "start": 2199,
+     "end": 2205,
+     "quote": "Client"
+    },
+    {
+     "start": 2371,
+     "end": 2377,
+     "quote": "Client"
+    },
+    {
+     "start": 2385,
+     "end": 2391,
+     "quote": "Client"
+    },
+    {
+     "start": 2587,
+     "end": 2593,
+     "quote": "Client"
+    },
+    {
+     "start": 2643,
+     "end": 2649,
+     "quote": "Client"
+    },
+    {
+     "start": 2839,
+     "end": 2845,
+     "quote": "Client"
+    },
+    {
+     "start": 2914,
+     "end": 2920,
+     "quote": "Client"
+    },
+    {
+     "start": 3057,
+     "end": 3063,
+     "quote": "Client"
+    },
+    {
+     "start": 3110,
+     "end": 3116,
+     "quote": "Client"
+    },
+    {
+     "start": 3234,
+     "end": 3240,
+     "quote": "Client"
+    },
+    {
+     "start": 3335,
+     "end": 3341,
+     "quote": "Client"
+    },
+    {
+     "start": 3592,
+     "end": 3598,
+     "quote": "Client"
+    },
+    {
+     "start": 3664,
+     "end": 3670,
+     "quote": "Client"
+    },
+    {
+     "start": 3715,
+     "end": 3721,
+     "quote": "Client"
+    },
+    {
+     "start": 4108,
+     "end": 4114,
+     "quote": "Client"
+    },
+    {
+     "start": 4272,
+     "end": 4278,
+     "quote": "Client"
+    },
+    {
+     "start": 4297,
+     "end": 4303,
+     "quote": "Client"
+    },
+    {
+     "start": 5051,
+     "end": 5057,
+     "quote": "Client"
+    },
+    {
+     "start": 5368,
+     "end": 5374,
+     "quote": "Client"
+    },
+    {
+     "start": 6250,
+     "end": 6256,
+     "quote": "Client"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 376,
+    "end": 383,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 319,
+    "end": 346,
+    "quote": "Mitchell's Web Advance, PLC"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 376,
+     "end": 383,
+     "quote": "Company"
+    },
+    {
+     "start": 447,
+     "end": 454,
+     "quote": "Company"
+    },
+    {
+     "start": 812,
+     "end": 819,
+     "quote": "Company"
+    },
+    {
+     "start": 1318,
+     "end": 1325,
+     "quote": "Company"
+    },
+    {
+     "start": 1606,
+     "end": 1613,
+     "quote": "Company"
+    },
+    {
+     "start": 1949,
+     "end": 1956,
+     "quote": "Company"
+    },
+    {
+     "start": 2224,
+     "end": 2231,
+     "quote": "Company"
+    },
+    {
+     "start": 2525,
+     "end": 2532,
+     "quote": "Company"
+    },
+    {
+     "start": 2667,
+     "end": 2674,
+     "quote": "Company"
+    },
+    {
+     "start": 2811,
+     "end": 2818,
+     "quote": "Company"
+    },
+    {
+     "start": 2863,
+     "end": 2870,
+     "quote": "Company"
+    },
+    {
+     "start": 2982,
+     "end": 2989,
+     "quote": "Company"
+    },
+    {
+     "start": 3129,
+     "end": 3136,
+     "quote": "Company"
+    },
+    {
+     "start": 3156,
+     "end": 3163,
+     "quote": "Company"
+    },
+    {
+     "start": 3261,
+     "end": 3268,
+     "quote": "Company"
+    },
+    {
+     "start": 3367,
+     "end": 3374,
+     "quote": "Company"
+    },
+    {
+     "start": 3424,
+     "end": 3431,
+     "quote": "Company"
+    },
+    {
+     "start": 3505,
+     "end": 3512,
+     "quote": "Company"
+    },
+    {
+     "start": 3688,
+     "end": 3695,
+     "quote": "Company"
+    },
+    {
+     "start": 3852,
+     "end": 3859,
+     "quote": "Company"
+    },
+    {
+     "start": 3897,
+     "end": 3904,
+     "quote": "Company"
+    },
+    {
+     "start": 4540,
+     "end": 4547,
+     "quote": "Company"
+    },
+    {
+     "start": 4830,
+     "end": 4837,
+     "quote": "Company"
+    },
+    {
+     "start": 4924,
+     "end": 4931,
+     "quote": "Company"
+    },
+    {
+     "start": 5137,
+     "end": 5144,
+     "quote": "Company"
+    },
+    {
+     "start": 5230,
+     "end": 5237,
+     "quote": "Company"
+    },
+    {
+     "start": 5397,
+     "end": 5404,
+     "quote": "Company"
+    },
+    {
+     "start": 6279,
+     "end": 6286,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 479,
+    "end": 493,
+    "quote": "Contract Price"
+   },
+   "meaning": {
+    "start": 455,
+    "end": 472,
+    "quote": "the sum of $5,000"
+   },
+   "uses": [
+    {
+     "start": 479,
+     "end": 493,
+     "quote": "Contract Price"
+    },
+    {
+     "start": 904,
+     "end": 918,
+     "quote": "Contract Price"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 545,
+    "end": 559,
+    "quote": "Client Website"
+   },
+   "meaning": {
+    "start": 518,
+    "end": 538,
+    "quote": "a website for Client"
+   },
+   "uses": [
+    {
+     "start": 545,
+     "end": 559,
+     "quote": "Client Website"
+    },
+    {
+     "start": 1367,
+     "end": 1381,
+     "quote": "Client Website"
+    },
+    {
+     "start": 1886,
+     "end": 1900,
+     "quote": "Client Website"
+    },
+    {
+     "start": 4677,
+     "end": 4691,
+     "quote": "Client Website"
+    },
+    {
+     "start": 5070,
+     "end": 5084,
+     "quote": "Client Website"
+    },
+    {
+     "start": 5724,
+     "end": 5738,
+     "quote": "Client Website"
+    },
+    {
+     "start": 5891,
+     "end": 5905,
+     "quote": "Client Website"
+    },
+    {
+     "start": 6009,
+     "end": 6023,
+     "quote": "Client Website"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 837,
+    "end": 849,
+    "quote": "Change Order"
+   },
+   "meaning": {
+    "start": 678,
+    "end": 774,
+    "quote": "changes to the Scope of Work following the execution of this Agreement requiring Additional Work"
+   },
+   "uses": [
+    {
+     "start": 837,
+     "end": 849,
+     "quote": "Change Order"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 920,
+    "end": 935,
+    "quote": "Additional Work"
+   },
+   "meaning": {
+    "start": 956,
+    "end": 1289,
+    "quote": "the addition or revision of pages, graphics, or other features, any text, graphic or page design or programming requiring more than two rounds of textual or graphical revisions, substantial revisions to text and/or content provided by Client, changes to elements which have been finalized, or significant changes in the Scope of Work"
+   },
+   "uses": [
+    {
+     "start": 759,
+     "end": 774,
+     "quote": "Additional Work"
+    },
+    {
+     "start": 920,
+     "end": 935,
+     "quote": "Additional Work"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3907,
+    "end": 3928,
+    "quote": "normal business hours"
+   },
+   "meaning": {
+    "start": 3939,
+    "end": 3985,
+    "quote": "9 a.m. to 5 p.m. UTC +2, Monday through Friday"
+   },
+   "uses": [
+    {
+     "start": 3907,
+     "end": 3928,
+     "quote": "normal business hours"
+    },
+    {
+     "start": 4040,
+     "end": 4061,
+     "quote": "normal business hours"
+    },
+    {
+     "start": 4208,
+     "end": 4229,
+     "quote": "normal business hours"
+    },
+    {
+     "start": 4797,
+     "end": 4818,
+     "quote": "normal business hours"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4646,
+    "end": 4662,
+    "quote": "Customer Service"
+   },
+   "meaning": {
+    "start": 4623,
+    "end": 4639,
+    "quote": "customer service"
+   },
+   "uses": [
+    {
+     "start": 4522,
+     "end": 4538,
+     "quote": "Customer Service"
+    },
+    {
+     "start": 4646,
+     "end": 4662,
+     "quote": "Customer Service"
+    },
+    {
+     "start": 4870,
+     "end": 4886,
+     "quote": "Customer Service"
+    },
+    {
+     "start": 5000,
+     "end": 5016,
+     "quote": "Customer Service"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 4887,
+    "end": 4922,
+    "quote": "except as specified in this Section"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "agreement",
+   "at": {
+    "start": 176,
+    "end": 192,
+    "quote": "January 11, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "12",
+   "unit": "week",
+   "role": "term",
+   "at": {
+    "start": 1454,
+    "end": 1462,
+    "quote": "12 weeks"
+   },
+   "note": "How long the project lasts.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2018-02-08",
+   "role": "other",
+   "at": {
+    "start": 1468,
+    "end": 1484,
+    "quote": "February 8, 2018"
+   },
+   "note": "Start of the project.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2018-05-03",
+   "role": "deadline",
+   "at": {
+    "start": 1488,
+    "end": 1499,
+    "quote": "May 3, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 4084,
+    "end": 4106,
+    "quote": "following business day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "signature",
+   "at": {
+    "start": 5175,
+    "end": 5188,
+    "quote": "Jan. 11, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": {
+    "start": 5213,
+    "end": 5221,
+    "quote": "6/5/2018"
+   },
+   "note": "Filing date in the source line.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2018-01-11",
+   "role": "signature",
+   "at": {
+    "start": 5266,
+    "end": 5279,
+    "quote": "Jan. 11, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": {
+    "start": 5451,
+    "end": 5459,
+    "quote": "6/5/2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2018-06-05",
+   "role": "other",
+   "at": {
+    "start": 6333,
+    "end": 6341,
+    "quote": "6/5/2018"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 1382,
+    "end": 1430,
+    "quote": "in the time frame specified in the Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "times": [
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "at": {
+    "start": 1454,
+    "end": 1499,
+    "quote": "12 weeks from February 8, 2018 to May 3, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": {
+    "start": 2491,
+    "end": 2523,
+    "quote": "submission for final publication"
+   },
+   "at": {
+    "start": 2482,
+    "end": 2523,
+    "quote": "prior to submission for final publication"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": {
+    "start": 3637,
+    "end": 3662,
+    "quote": "signing of this Agreement"
+   },
+   "at": {
+    "start": 3628,
+    "end": 3662,
+    "quote": "Upon the signing of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 3788,
+    "end": 3819,
+    "quote": "completion of the Scope of Work"
+   },
+   "at": {
+    "start": 3785,
+    "end": 3819,
+    "quote": "on completion of the Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 4080,
+    "end": 4106,
+    "quote": "the following business day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": {
+    "start": 4797,
+    "end": 4828,
+    "quote": "normal business hours set forth"
+   },
+   "at": {
+    "start": 4786,
+    "end": 4828,
+    "quote": "during the normal business hours set forth"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 466,
+    "end": 472,
+    "quote": "$5,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "change costs",
+   "at": {
+    "start": 856,
+    "end": 881,
+    "quote": "costs of any such changes"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "5000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 3707,
+    "end": 3713,
+    "quote": "$5,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "1900",
+   "currency": "USD",
+   "role": "deposit",
+   "at": {
+    "start": 3749,
+    "end": 3755,
+    "quote": "$1,900"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "3100",
+   "currency": "USD",
+   "role": "balance",
+   "at": {
+    "start": 3778,
+    "end": 3784,
+    "quote": "$3,100"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "value": "40",
+   "currency": "USD",
+   "per": "hour",
+   "role": "hourly rate",
+   "at": {
+    "start": 4482,
+    "end": 4485,
+    "quote": "$40"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "25",
+   "role": "surcharge",
+   "base": {
+    "start": 4458,
+    "end": 4485,
+    "quote": "standard hourly rate of $40"
+   },
+   "at": {
+    "start": 4491,
+    "end": 4516,
+    "quote": "twenty-five percent (25%)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 430,
+    "end": 439,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 440,
+    "end": 472,
+    "quote": "pay to Company the sum of $5,000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 775,
+    "end": 779,
+    "quote": "must"
+   },
+   "action": {
+    "start": 780,
+    "end": 850,
+    "quote": "be submitted to and accepted by Company in writing as a \"Change Order\""
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Changes are submitted to the Company, so by the Client.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1326,
+    "end": 1330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1331,
+    "end": 1381,
+    "quote": "use its best efforts to deliver the Client Website"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1901,
+    "end": 1905,
+    "quote": "must"
+   },
+   "action": {
+    "start": 1906,
+    "end": 2066,
+    "quote": "be typewritten, proofread and delivered to Company in the body of an email message or as a Microsoft Word electronic document or plaint text electronic document"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2179,
+    "end": 2183,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2184,
+    "end": 2222,
+    "quote": "be returned to Client for resubmission"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": {
+    "start": 2232,
+    "end": 2240,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 2241,
+    "end": 2377,
+    "quote": "make any attempt to proof read or correct any contextual, grammatical or typographical errors in the written content submitted by Client"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Reads as a disclaimer, so an exemption, though worded \"will not\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2382,
+    "end": 2416,
+    "quote": "is Client's sole responsibility to"
+   },
+   "action": {
+    "start": 2417,
+    "end": 2458,
+    "quote": "check the accuracy of the written content"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2382,
+    "end": 2416,
+    "quote": "is Client's sole responsibility to"
+   },
+   "action": {
+    "start": 2463,
+    "end": 2481,
+    "quote": "correct any errors"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 2650,
+    "end": 2653,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2654,
+    "end": 2804,
+    "quote": "elect to pay Company the Hourly Rate set forth below to type and proofread any written content not submitted in the electronic formats specified above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2846,
+    "end": 2859,
+    "quote": "hereby grants"
+   },
+   "action": {
+    "start": 2910,
+    "end": 3055,
+    "quote": "use Client's trade names, logos and other trademarks in connection with Company advertising, marketing and promotion of its products and services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3137,
+    "end": 3140,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3141,
+    "end": 3232,
+    "quote": "be used in any Company marketing and/or advertising materials (i.e., customer testimonials)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Unsolicited positive feedback from the Client.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 3269,
+    "end": 3272,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3273,
+    "end": 3410,
+    "quote": "use and display the graphics and other web design elements of Client's website as examples of Company website design and development work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 3513,
+    "end": 3533,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 3534,
+    "end": 3608,
+    "quote": "place an unobtrusive credit in the footer on each page of Client's website"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3671,
+    "end": 3680,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3681,
+    "end": 3713,
+    "quote": "pay to Company a total of $5,000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 3722,
+    "end": 3727,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3728,
+    "end": 3755,
+    "quote": "make a prepayment of $1,900"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 3722,
+    "end": 3727,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3760,
+    "end": 3784,
+    "quote": "pay the remaining $3,100"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4062,
+    "end": 4066,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4067,
+    "end": 4079,
+    "quote": "be processed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Email or telephone correspondence received after normal business hours.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4115,
+    "end": 4120,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4121,
+    "end": 4415,
+    "quote": "pay an additional surcharge for any services requiring work to be performed outside of normal business hours by reason of a rush deadline requested by Client or as a result of Client's failure to meet scheduled times for delivery and/or review and approval of information, content and materials"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 4609,
+    "end": 4614,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4615,
+    "end": 4785,
+    "quote": "provide customer service (the \"Customer Service\") relating to Client Website consisting of replying to customer questions or complaints regarding website hosting services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": {
+    "start": 4838,
+    "end": 4857,
+    "quote": "is not obligated to"
+   },
+   "action": {
+    "start": 4858,
+    "end": 4886,
+    "quote": "provide any Customer Service"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 4955,
+    "end": 4958,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4971,
+    "end": 5144,
+    "quote": "alter or cease providing the Customer Service which it has agreed to provide to Client relating to Client Website pursuant to this Agreement without any liability to Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 598,
+    "end": 611,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 643,
+    "end": 652,
+    "quote": "Exhibit A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 693,
+    "end": 706,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1276,
+    "end": 1289,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1417,
+    "end": 1430,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1568,
+    "end": 1581,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1764,
+    "end": 1777,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 3806,
+    "end": 3819,
+    "quote": "Scope of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 4910,
+    "end": 4922,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n5",
+   "norm": "n6",
+   "at": {
+    "start": 2072,
+    "end": 2129,
+    "quote": "content submitted by Client in any other manner or format"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c1b",
+   "norm": "n19",
+   "at": {
+    "start": 4297,
+    "end": 4415,
+    "quote": "Client's failure to meet scheduled times for delivery and/or review and approval of information, content and materials"
+   },
+   "note": "The scheduled times are those behind the due dates in 1(b); no single labelled duty states them.",
+   "found_by": "ab",
+   "disputed": "Clause 1(b) sets no Client duty \"to meet scheduled times for delivery and/or review and approval\", so it is unclear what failed. Should be: no clear duty or clause to point at"
+  }
+ ]
+}

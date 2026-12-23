@@ -1,0 +1,368 @@
+# SPDX-License-Identifier: MIT
+"""Checks for the tools, and for every file in the set."""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+
+import pytest
+
+from .. import compare, export, quick, records, review, spans, store, texts
+
+TEXT = (
+    "This Agreement is between Acme Ltd (“Supplier”) and Bolt plc (“Buyer”).\n\n"
+    "1. Delivery\n\n"
+    "1.1 The Supplier shall deliver the Goods within thirty  (30)\ndays of the order.\n\n"
+    "1.2 If the Supplier fails to deliver, the Buyer may end this Agreement. The Buyer’s Group Buyer Ltd is not a party.\n\n"
+    "Signed"
+)
+DRAFT = {
+    "clauses": [
+        {"id": "c1", "label": "1", "heading": "Delivery", "at": "2|1. Delivery"},
+        {"id": "c1.1", "label": "1.1", "parent": "c1", "at": "3|1.1"},
+        {"id": "c1.2", "label": "1.2", "parent": "c1", "at": "4|1.2"},
+    ],
+    "parties": [
+        {
+            "id": "p1",
+            "name": "Acme Ltd",
+            "kind": "company",
+            "aliases": ["Supplier"],
+            "at": "1|Acme Ltd",
+        },
+        {
+            "id": "p2",
+            "name": "Bolt plc",
+            "kind": "company",
+            "aliases": ["Buyer"],
+            "not_in": ["Group Buyer Ltd"],
+            "at": "1|Bolt plc",
+        },
+    ],
+    "conditions": [{"id": "x1", "kind": "condition", "at": "4|If the Supplier fails to deliver"}],
+    "times": [
+        {
+            "id": "t1",
+            "kind": "duration",
+            "value": "30",
+            "unit": "day",
+            "at": "3|thirty (30) days",
+        }
+    ],
+    "deadlines": [
+        {
+            "id": "l1",
+            "relation": "within",
+            "times": ["t1"],
+            "anchor": "3|the order",
+            "at": "3|within >> the order",
+        }
+    ],
+    "norms": [
+        {
+            "id": "n1",
+            "type": "obligation",
+            "trigger": "3|shall",
+            "action": "3|deliver the Goods",
+            "bearers": ["p1"],
+            "counterparties": ["p2"],
+            "deadlines": ["l1"],
+        },
+        {
+            "id": "n2",
+            "type": "right",
+            "trigger": "4|may",
+            "action": "4|end this Agreement",
+            "bearers": ["p2"],
+            "counterparties": ["p1"],
+            "conditions": ["x1"],
+        },
+    ],
+    "consequences": [
+        {
+            "id": "q1",
+            "scope": "duty",
+            "duty": "n1",
+            "norm": "n2",
+            "at": "4|If the Supplier fails to deliver",
+        }
+    ],
+}
+DRAFT["end"] = "5|Signed"
+
+
+@pytest.fixture
+def built() -> dict:
+    out, problems = records.build(copy.deepcopy(DRAFT), TEXT)
+    assert problems == []
+    return out
+
+
+@pytest.fixture
+def labels(built: dict) -> dict:
+    return {
+        "id": "demo",
+        "title": "Demo",
+        "sha256": records.digest(TEXT),
+        "labelled_by": "ai",
+        "review": None,
+        **built,
+    }
+
+
+def test_units_cover_every_word() -> None:
+    for name in store.names():
+        text = store.text(name)
+        kept = "".join(text[a:b] for a, b in spans.units(text))
+        assert "".join(kept.split()) == "".join(text.split()), name
+
+
+def test_quotes_ignore_spacing_and_quote_style() -> None:
+    quotes = spans.Quotes(TEXT)
+    start, end = quotes.find("3|thirty (30) days")
+    assert TEXT[start:end] == "thirty  (30)\ndays"
+    start, end = quotes.find('1|("Buyer")')
+    assert TEXT[start:end] == "(“Buyer”)"
+
+
+@pytest.mark.parametrize(
+    ("reference", "reason"),
+    [
+        ("4|the Buyer may not", "don't start"),
+        ("4|Buyer", "found 3 times"),
+        ("4#9|Buyer", "found only 3"),
+        ("99|Buyer", "no unit 99"),
+        ("Buyer", "unit|quote"),
+        ("3|deliv", "don't start"),
+        ("3|within >> the invoice", "after >>"),
+    ],
+)
+def test_a_quote_that_is_not_one_place_is_refused(reference: str, reason: str) -> None:
+    with pytest.raises(spans.QuoteError, match=reason.replace("|", r"\|")):
+        spans.Quotes(TEXT).find(reference)
+
+
+def test_clauses_end_where_the_next_one_begins(built: dict) -> None:
+    ends = {c["id"]: c["at"]["quote"] for c in built["clauses"]}
+    assert ends["c1"].endswith("not a party.")
+    assert ends["c1.1"].endswith("of the order.")
+
+
+def test_mentions_skip_longer_names(built: dict) -> None:
+    buyer = next(p for p in built["parties"] if p["id"] == "p2")
+    assert [m["quote"] for m in buyer["mentions"]] == [
+        "Bolt plc",
+        "Buyer",
+        "Buyer",
+        "Buyer",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("layer", "change", "reason"),
+    [
+        ("norms", {"bearers": ["p9"]}, "not found in parties"),
+        ("norms", {"bearers": "p1"}, "must be a list"),
+        ("norms", {"type": "duty"}, "not one of"),
+        ("norms", {"colour": "red"}, "unknown field"),
+        ("times", {"value": "thirty"}, "needs a number"),
+        ("times", {"kind": "date", "value": "2026-13-01"}, "not YYYY-MM-DD"),
+        ("consequences", {"duty": None}, "needs 'duty'"),
+        ("clauses", {"parent": "c1.1"}, "inside itself"),
+    ],
+)
+def test_mistakes_in_a_draft_are_reported(layer: str, change: dict, reason: str) -> None:
+    draft = copy.deepcopy(DRAFT)
+    draft[layer][0].update(change)
+    _, problems = records.build(draft, TEXT)
+    assert any(reason in p for p in problems), problems
+
+
+def test_a_draft_compared_with_itself_agrees_fully(built: dict) -> None:
+    counts = compare.compare(built, built)
+    for name in (
+        "norms",
+        "norms.bearers",
+        "norms.deadlines",
+        "consequences.duty",
+        "consequences.norm",
+    ):
+        assert compare.f1(counts, name) == 1.0
+
+
+def test_a_link_to_the_wrong_party_costs_the_link_only(built: dict) -> None:
+    other = copy.deepcopy(built)
+    next(n for n in other["norms"] if n["id"] == "n1")["bearers"] = ["p2"]
+    counts = compare.compare(built, other)
+    assert compare.f1(counts, "norms") == 1.0
+    assert counts["norms.bearers.both"] == 1
+    assert counts["norms.bearers.a"] == counts["norms.bearers.b"] == 2
+
+
+def test_ids_do_not_matter_when_comparing(built: dict) -> None:
+    swap = {"p1": "p2", "p2": "p1"}
+    other = json.loads(json.dumps(built))
+    for party in other["parties"]:
+        party["id"] = swap[party["id"]]
+    for norm in other["norms"]:
+        norm["bearers"] = [swap[i] for i in norm["bearers"]]
+        norm["counterparties"] = [swap[i] for i in norm["counterparties"]]
+    assert compare.f1(compare.compare(built, other), "norms.bearers") == 1.0
+
+
+def _review(labels: dict, **changes: object) -> dict:
+    prints = review.fingerprints(labels)
+    answers = [{"record": i, "right": True, "print": p} for i, p in prints.items()]
+    return {
+        "id": "demo",
+        "sha256": labels["sha256"],
+        "by": "A Person",
+        "on": "2026-12-23",
+        "read_through": True,
+        "missed": [],
+        "answers": answers,
+        **changes,
+    }
+
+
+def test_only_a_full_review_makes_a_file_human_checked(labels: dict) -> None:
+    assert review.apply(labels, [_review(labels)]) == []
+    assert labels["labelled_by"] == "ai+human"
+    assert records.check(labels, TEXT) == []
+
+
+@pytest.mark.parametrize("flaw", ["one wrong", "one missing", "not read", "missed something", "no reviews"])
+def test_a_partial_review_leaves_the_file_marked_ai(labels: dict, flaw: str) -> None:
+    given = _review(labels)
+    if flaw == "one wrong":
+        given["answers"][0]["right"] = False
+    elif flaw == "one missing":
+        given["answers"].pop()
+    elif flaw == "not read":
+        given["read_through"] = False
+    elif flaw == "missed something":
+        given["missed"] = [{"quote": "Signed", "note": "a date"}]
+    assert review.apply(labels, [] if flaw == "no reviews" else [given])
+    assert labels["labelled_by"] == "ai"
+
+
+def test_an_answer_lapses_when_its_record_changes(labels: dict) -> None:
+    given = _review(labels)
+    next(n for n in labels["norms"] if n["id"] == "n1")["bearers"] = ["p2"]
+    left = review.apply(labels, [given])
+    assert left == [f"1 of {len(given['answers'])} records not checked yet"]
+
+
+def test_a_review_needs_a_name_and_the_right_text(labels: dict) -> None:
+    with pytest.raises(ValueError, match="name"):
+        review.apply(labels, [_review(labels, by=" ")])
+    with pytest.raises(ValueError, match="current text"):
+        review.apply(labels, [_review(labels, sha256="0")])
+
+
+def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
+    labels["labelled_by"] = "ai+human"
+    assert any("no person has checked" in p for p in records.check(labels, TEXT))
+
+
+def test_contract_text_cannot_break_out_of_the_page(labels: dict) -> None:
+    html = review.page(labels, TEXT + "</script><script>alert(1)</script>")
+    assert "<script>alert" not in html
+
+
+def test_every_label_file_is_sound() -> None:
+    assert store.names()
+    for name in store.names():
+        assert records.check(store.labels(name), store.text(name)) == [], name
+
+
+def test_label_files_match_their_settled_drafts() -> None:
+    for name in store.names():
+        out, problems = records.build(store.draft(name, "final"), store.text(name))
+        assert problems == [], name
+        data = store.labels(name)
+        for layer in records.LAYERS:
+            kept = [{k: v for k, v in r.items() if k not in {"found_by", "checked", "disputed"}} for r in data[layer]]
+            assert kept == out[layer], f"{name} {layer}"
+
+
+def test_human_checked_files_have_a_review_behind_them() -> None:
+    for name in store.names():
+        if store.labels(name)["labelled_by"] != "ai":
+            assert store.reviews(name), name
+
+
+def test_related_contracts_share_a_split() -> None:
+    splits: dict[str, set[str]] = {}
+    for name in store.names():
+        data = store.labels(name)
+        splits.setdefault(data["group"], set()).add(data["split"])
+    assert all(len(found) == 1 for found in splits.values())
+
+
+def test_scoreboard_spans_quote_the_text() -> None:
+    for name in store.names():
+        row = export.flat(store.labels(name), store.text(name))
+        for span in row["spans"]:
+            assert row["text"][span["start"] : span["end"]] == span["quote"]
+            assert "value" in span or span.get("ignore") or span["type"] in {"party", "definition"}
+
+
+@pytest.mark.parametrize("name", store.names())
+def test_no_direct_contact_details(name):
+    """Contracts name officers and officials, but nobody's own email or a source we may not reuse."""
+    assert not re.search(r"[\w.+-]+@[\w-]+\.\w+", store.text(name))
+    source = texts.sources()[name]
+    assert source["licence"] in {"OGL-UK-3.0", "CC-BY-4.0", "US-PD"}
+    for start, end in source.get("mask", []):
+        assert set(store.text(name)[start:end]) <= {"X", " "}
+
+
+def test_quick_check_puts_disputed_labels_first_then_random_ones(labels: dict) -> None:
+    norm = labels["norms"][0]
+    norm["disputed"] = "The bearer looks wrong."
+    picked = quick.choose([labels], doubtful=1, at_random=3)
+    assert [p[3] for p in picked] == ["doubtful", "random", "random", "random"]
+    assert picked[0][2] is norm
+    assert len({p[2]["id"] for p in picked}) == 4
+    assert "clauses" not in {p[1] for p in picked}
+    norm["checked"] = {"by": "A Person", "on": "2026-12-23"}
+    assert norm["id"] not in {p[2]["id"] for p in quick.choose([labels], 1, 100)}
+
+
+def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
+    prints = review.fingerprints(labels)
+    n1, n2, x1 = labels["norms"][0]["id"], labels["norms"][1]["id"], labels["conditions"][0]["id"]
+    given = {
+        "by": "A Person",
+        "on": "2026-12-23",
+        "quick": [
+            {
+                "file": "demo",
+                "sha256": labels["sha256"],
+                "record": i,
+                "print": prints[i],
+                "picked": p,
+                "right": r,
+                "note": "",
+            }
+            for i, p, r in ((n1, "random", True), (n2, "doubtful", False), (x1, "random", None))
+        ],
+    }
+    left = review.apply(labels, quick.split(given))
+    assert [n.get("checked") for n in labels["norms"][:2]] == [{"by": "A Person", "on": "2026-12-23"}, None]
+    assert f"{n2} marked wrong:" in left and f"{x1} not sure:" in left
+    assert labels["labelled_by"] == "ai"
+    assert quick.tally([given]) == (
+        "Picked at random: 1 right, 0 wrong, 1 not sure\nMost doubtful: 0 right, 1 wrong, 0 not sure"
+    )
+
+
+def test_every_label_can_be_said_in_plain_words() -> None:
+    for name in store.names():
+        plain = quick.Plain(data := store.labels(name))
+        for layer in records.LAYERS:
+            if layer != "clauses":
+                assert all(plain.claim(layer, record)[0] for record in data[layer])
