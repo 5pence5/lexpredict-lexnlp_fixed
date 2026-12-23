@@ -69,6 +69,8 @@ EXPECTED_ERRORS: dict[str, tuple[type[Exception], ...]] = {
     "lexnlp.extract.common.durations.durations_parser.": (NotImplementedError,),
     # Documented: the text has to be a number.
     "lexnlp.extract.en.amounts.text2num": (RuntimeError, ValueError),
+    # A language without rules of its own. The functions behind these are fuzzed directly too.
+    "lexnlp.extract.all_locales.": (ValueError,),
     # These need the optional spaCy and GLiNER packages.
     "lexnlp.extract.ml.classifier.spacy_token_sequence_model.": (ImportError,),
     "lexnlp.extract.ner.gliner_backend.": (ImportError,),
