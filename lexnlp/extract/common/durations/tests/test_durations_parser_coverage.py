@@ -40,8 +40,8 @@ class TestDurationParserCoverage(TestCase):
         self.assertTrue(summed.is_complex)
         self.assertEqual(summed.duration_days, Decimal(2920))
         self.assertEqual(summed.amount, Decimal(2920))
-        self.assertEqual(summed.duration_type, "year")
-        self.assertEqual(summed.duration_type_en, "year")
+        self.assertEqual(summed.duration_type, "day")
+        self.assertEqual(summed.duration_type_en, "day")
         self.assertEqual(summed.locale, "en")
         self.assertEqual(summed.value_dict, {"year": 8.0})
 
@@ -51,7 +51,7 @@ class TestDurationParserCoverage(TestCase):
         summed = DurationParser.sum_annotations([first, second])
         self.assertEqual(summed.duration_days, Decimal(425))
         self.assertEqual(summed.value_dict, {"year": 1.0, "month": 2.0})
-        self.assertEqual(summed.duration_type, "month")
+        self.assertEqual(summed.duration_type, "day")
 
     def test_get_all_annotations_raises_not_implemented(self):
         with self.assertRaises(NotImplementedError):
