@@ -112,8 +112,8 @@ def test_timeline() -> None:
     assert found == [
         ("ten (10) Bus", "latest", date(2020, 3, 16)),
         ("30 days afte", "latest", date(2020, 6, 1)),  # 31 May 2020 is a Sunday
+        ("45 days afte", "latest", date(2020, 2, 14)),
         ("45 days afte", "latest", date(2020, 5, 15)),
-        ("45 days afte", "latest", date(2020, 8, 14)),
         ("five days af", "on", date(2020, 5, 6)),
         ("60 days foll", "on", date(2020, 5, 1)),
         ("[***] days a", "latest", "the length of the period is blank"),

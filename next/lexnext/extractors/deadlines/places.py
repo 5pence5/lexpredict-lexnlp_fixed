@@ -77,6 +77,14 @@ _NOT_A_PLACE: Final = re.compile(
 )
 
 
+_STATE: Final = _place(rf"{_US_STATES}|{_US_CITIES}")
+
+
+def names_state(words: str) -> bool:
+    """Return whether a definition names a state or city whose own holidays are not built in."""
+    return _STATE.search(words) is not None
+
+
 def match_places(words: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Return the calendar codes a definition calls for, and places without a calendar."""
     codes: list[str] = []
