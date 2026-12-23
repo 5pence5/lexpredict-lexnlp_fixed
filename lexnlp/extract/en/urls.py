@@ -18,6 +18,10 @@ from typing import Final
 
 from lexnlp.extract.common.annotations.url_annotation import UrlAnnotation
 
+# The repeated groups consume one character at a time. Repeating a group that is
+# itself a run (``(?:[^\s()<>]+)+``) gives the engine exponentially many ways to
+# split the same text, which it tries whenever the URL ends in punctuation, as in
+# "www.example.com.........." from a table of contents.
 URL_PTN = r"""
 (?xi)
 \b
@@ -30,12 +34,12 @@ URL_PTN = r"""
     [a-z0-9.\-]+[.][a-z]{2,4}/  # looks like domain name followed by a slash
   )
   (?:                       # One or more:
-    [^\s()<>]+                  # Run of non-space, non-()<>
+    [^\s()<>]                   # A non-space, non-()<> character
     |                           #   or
-    \(([^\s()<>]+|(\([^\s()<>]+\)))*\)  # balanced parens, up to 2 levels
+    \(([^\s()<>]|(\([^\s()<>]+\)))*\)  # balanced parens, up to 2 levels
   )+
   (?:                       # End with:
-    \(([^\s()<>]+|(\([^\s()<>]+\)))*\)  # balanced parens, up to 2 levels
+    \(([^\s()<>]|(\([^\s()<>]+\)))*\)  # balanced parens, up to 2 levels
     |                               #   or
     [^\s`!()\[\]{};:'".,<>?«»“”‘’]        # not a space or one of these punct chars
   )

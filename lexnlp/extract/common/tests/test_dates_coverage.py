@@ -33,11 +33,11 @@ class TestGetDateAnnotationsCoverage:
         with pytest.raises(RuntimeError, match="Define text and language"):
             list(parser.get_date_annotations())
 
-    def test_search_error_yields_nothing_and_prints(self, capsys: pytest.CaptureFixture[str]) -> None:
+    def test_search_error_yields_nothing_and_logs(self, caplog: pytest.LogCaptureFixture) -> None:
         parser = DateParser(characters=[], text=None, locale=Locale("en"), enable_classifier_check=False)
         with patch.object(parser, "get_dateparser_dates", side_effect=ValueError("boom")):
             assert list(parser.get_date_annotations("January 5, 2024")) == []
-        assert "boom" in capsys.readouterr().out
+        assert "boom" in caplog.text
 
 
 class _RejectingModel:

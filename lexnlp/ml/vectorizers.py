@@ -1,5 +1,7 @@
 """ """
 
+from __future__ import annotations
+
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
 __license__ = "https://github.com/LexPredict/lexpredict-lexnlp/blob/2.3.0/LICENSE"
@@ -12,11 +14,13 @@ __email__ = "support@contraxsuite.com"
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from os import PathLike
-
-from gensim.models.doc2vec import Doc2Vec
+from typing import TYPE_CHECKING
 
 # third-party imports
 from numpy import fromiter, ndarray
+
+if TYPE_CHECKING:
+    from gensim.models.doc2vec import Doc2Vec
 
 
 class Vectorizer(ABC):
@@ -82,6 +86,10 @@ class VectorizerDoc2Vec(Vectorizer):
         Raises:
             ValueError if a Gensim Doc2Vec language model cannot be returned.
         """
+        # gensim publishes no build for Python 3.14 yet, so it is imported only
+        # where a Doc2Vec model is actually used.
+        from gensim.models.doc2vec import Doc2Vec
+
         if isinstance(doc2vec, Doc2Vec):
             return doc2vec
         elif isinstance(doc2vec, PathLike):

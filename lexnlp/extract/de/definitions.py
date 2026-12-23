@@ -8,8 +8,9 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import re
 from collections.abc import Generator
+
+import regex as re
 
 from lexnlp.extract.common.annotations.definition_annotation import DefinitionAnnotation
 from lexnlp.extract.common.definitions.common_definition_patterns import CommonDefinitionPatterns
@@ -26,8 +27,12 @@ class DeutscheParsingMethods:
     the methods are used for finding definition "candidates"
     """
 
+    # When there is no match from the start of a line (or from the end of the
+    # previous match, ``\G``) there is none from any later point in that line
+    # either, so the pattern is not retried there.
     reg_im_sinne = re.compile(
-        r"(.+(?=im Sinne.+[\s\b]sind[\s\b]))|(.+(?=im Sinne.+[\s\b]ist[\s\b]))", re.UNICODE | re.IGNORECASE
+        r"(?:\G|(?<=\n))(?:(.+(?=im Sinne.+[\s\b]sind[\s\b]))|(.+(?=im Sinne.+[\s\b]ist[\s\b])))",
+        re.UNICODE | re.IGNORECASE,
     )
     ist_sind = ["ist", "sind"]
     ist_break_words = DeLanguageTokens.articles + ["jede"]

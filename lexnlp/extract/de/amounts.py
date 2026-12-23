@@ -16,6 +16,7 @@ __email__ = "support@contraxsuite.com"
 
 # pylint: disable=broad-except
 
+import logging
 import string
 from collections.abc import Generator
 from decimal import Decimal
@@ -25,8 +26,17 @@ import regex as re
 from num2words import CONVERTER_CLASSES, num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
-from lexnlp.extract.en.amounts import fraction_smb_to_string, fraction_symbols, quantize_by_float_digit
+from lexnlp.extract.en.amounts import (
+    following_text,
+    fraction_smb_to_string,
+    fraction_symbols,
+    preceding_text,
+    quantize_by_float_digit,
+)
 from lexnlp.utils.amount_delimiting import infer_delimiters
+from lexnlp.utils.nltk_models import pos_tag
+
+LOGGER = logging.getLogger(__name__)
 
 CURRENCY_SYMBOL_MAP = {
     "$": "USD",
@@ -60,7 +70,7 @@ chunker = nltk.RegexpParser(grammar)
 
 def get_np(text) -> Generator:
     tokens = nltk.word_tokenize(text)
-    pos_tokens = nltk.tag.pos_tag(tokens)
+    pos_tokens = pos_tag(tokens)
     chunks = chunker.parse(pos_tokens)
     for subtree in chunks.subtrees(filter=lambda t: t.label() == "NP"):
         np = " ".join([i[0] for i in subtree.leaves()])
@@ -310,8 +320,8 @@ class AmountParserDE:
             found_item = match.group()
             try:
                 amount = self.text2num(found_item)
-            except Exception as e:
-                print(e)
+            except Exception:
+                LOGGER.debug("Could not convert %r to a number", found_item, exc_info=True)
                 continue
             if amount is None:
                 continue
@@ -322,15 +332,16 @@ class AmountParserDE:
 
             if return_sources:
                 unit = ""
-                next_text = text[match.end() + 1 :]  # skip the character which delimits the number
+                next_text = following_text(text, match.end() + 1)  # skip the character which delimits the number
                 if next_text:
                     for np in get_np(next_text):
                         if next_text.startswith(np):
                             unit = np
+                            break
                     if unit:
                         found_item = " ".join([found_item.strip(), unit])
                 if not unit:
-                    prev_text = text[: match.span()[0]]
+                    prev_text = preceding_text(text, match.start())
                     prev_text_tags = nltk.word_tokenize(prev_text)
                     if prev_text_tags and prev_text_tags[-1].lower() in allowed_prev_units:
                         sep = " " if text[match.span()[0] - 1] == " " else ""

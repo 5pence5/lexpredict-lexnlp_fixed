@@ -43,10 +43,13 @@ dependencies = [
   "cloudpickle>=3.0,<4",
   "dateparser>=1.2,<2",
   "elasticsearch>=8.17,<10",
-  "gensim>=4.3.3,<5",
+  # gensim has no wheels for Python 3.14 and its sdist does not compile there.
+  # It is needed by the Doc2Vec contract-type helpers and by the published
+  # is-contract model, so is_contract() does not work on 3.14 until gensim does.
+  "gensim>=4.3.3,<5; python_version < '3.14'",
   "joblib>=1.5,<2",
   "lxml>=5.3,<7",
-  "nltk>=3.10.3,<4",
+  "nltk>=3.10.4,<4",
   "num2words>=0.5.13,<1",
   "numpy>=2.3,<3",
   "pandas>=2.2.0,<3",
@@ -56,7 +59,10 @@ dependencies = [
   "regex>=2024.0",
   "reporters-db>=3.2.61,<4",
   "requests>=2.32,<3",
-  "scikit-learn>=1.5,<2",
+  # The bundled models are pickled trees. scikit-learn 1.10 changed the tree
+  # constructor and the attributes its models need, so they no longer load there.
+  # Raise the cap together with a re-export of the models.
+  "scikit-learn>=1.5,<1.10",
   "scipy>=1.13,<2",
   "skops>=0.11,<1",
   "tqdm>=4.67,<5",

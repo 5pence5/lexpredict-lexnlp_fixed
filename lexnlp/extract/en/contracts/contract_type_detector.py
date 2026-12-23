@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
 __license__ = "https://github.com/LexPredict/lexpredict-lexnlp/blob/2.3.0/LICENSE"
@@ -6,12 +8,16 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+from typing import TYPE_CHECKING
+
 import joblib
-from gensim.models.doc2vec import Doc2Vec
 from pandas import Series
 from sklearn.ensemble import RandomForestClassifier
 
 from lexnlp.nlp.en.tokens import get_tokens
+
+if TYPE_CHECKING:
+    from gensim.models.doc2vec import Doc2Vec
 
 
 class ContractTypeDetector:
@@ -26,6 +32,10 @@ class ContractTypeDetector:
             rf_model_path (str):
             d2v_model_path (str):
         """
+        # gensim publishes no build for Python 3.14 yet, so it is imported only
+        # where a Doc2Vec model is actually loaded.
+        from gensim.models.doc2vec import Doc2Vec
+
         with open(rf_model_path, "rb") as rf_model_file:
             self.rf_model: RandomForestClassifier = joblib.load(rf_model_file)
         self.d2v_model: Doc2Vec = Doc2Vec.load(d2v_model_path)
@@ -49,11 +59,11 @@ class ContractTypeDetector:
         if type_vector.empty:
             return unknown_category
 
-        if type_vector[0] < min_prob:
+        if type_vector.iloc[0] < min_prob:
             return unknown_category
 
-        next_closest_probability: float = 0.0 if len(type_vector) < 2 else type_vector[1]
-        if next_closest_probability > (type_vector[0] * (max_closest_prob_percent / 100)):
+        next_closest_probability: float = 0.0 if len(type_vector) < 2 else type_vector.iloc[1]
+        if next_closest_probability > (type_vector.iloc[0] * (max_closest_prob_percent / 100)):
             return unknown_category
 
         return type_vector.index[0]

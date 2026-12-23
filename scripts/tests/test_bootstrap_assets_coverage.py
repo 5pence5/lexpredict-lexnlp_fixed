@@ -10,9 +10,11 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from http.client import IncompleteRead
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
+from urllib.error import HTTPError, URLError
 
 import pytest
 
@@ -158,14 +160,57 @@ class TestDownloadFile:
         assert not stale.exists()
 
     def test_failure_cleans_part_and_reraises(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-        _mock_urlopen(monkeypatch, [b"partial", OSError("connection reset")])
+        _mock_urlopen(monkeypatch, [b"partial", ValueError("bad data")])
         destination = tmp_path / "file.zip"
-        with pytest.raises(OSError, match="connection reset"):
+        with pytest.raises(ValueError, match="bad data"):
             bootstrap_assets.download_file(
                 "https://example.com/file.zip", destination, force=True, dry_run=False, timeout=5
             )
         assert not destination.exists()
         assert not destination.with_name(destination.name + ".part").exists()
+
+    @pytest.mark.parametrize(
+        "error",
+        [
+            TimeoutError("timed out"),
+            URLError("connection refused"),
+            IncompleteRead(b""),
+            HTTPError("https://example.com", 503, "busy", {}, None),
+            HTTPError("https://example.com", 429, "slow down", {}, None),
+        ],
+    )
+    def test_transient_failure_is_retried(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, error: Exception
+    ) -> None:
+        mock_open = _mock_urlopen(monkeypatch, [b"part", b""])
+        mock_open.side_effect = [error, mock_open.return_value]
+        delays: list[int] = []
+        monkeypatch.setattr(bootstrap_assets.time, "sleep", delays.append)
+        destination = tmp_path / "file.zip"
+        bootstrap_assets.download_file("https://example.com/f", destination, force=True, dry_run=False, timeout=5)
+        assert destination.read_bytes() == b"part"
+        assert delays == [bootstrap_assets.DOWNLOAD_RETRY_DELAY]
+
+    def test_gives_up_after_the_last_attempt(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        mock_open = _mock_urlopen(monkeypatch, [])
+        mock_open.side_effect = TimeoutError("timed out")
+        delays: list[int] = []
+        monkeypatch.setattr(bootstrap_assets.time, "sleep", delays.append)
+        with pytest.raises(TimeoutError):
+            bootstrap_assets.download_file(
+                "https://example.com/f", tmp_path / "file.zip", force=True, dry_run=False, timeout=5
+            )
+        assert mock_open.call_count == bootstrap_assets.DOWNLOAD_ATTEMPTS
+        assert delays == [5, 10, 20]
+
+    def test_missing_file_is_not_retried(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        mock_open = _mock_urlopen(monkeypatch, [])
+        mock_open.side_effect = HTTPError("https://example.com", 404, "gone", {}, None)
+        with pytest.raises(HTTPError):
+            bootstrap_assets.download_file(
+                "https://example.com/f", tmp_path / "file.zip", force=True, dry_run=False, timeout=5
+            )
+        assert mock_open.call_count == 1
 
     def test_dry_run_writes_nothing(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         mock_open = _mock_urlopen(monkeypatch, [b"data", b""])

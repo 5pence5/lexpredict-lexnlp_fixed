@@ -115,9 +115,9 @@ class BaseTokenSequenceClassifierModel:
         if str(save_path).lower().endswith(".skops"):
             from pathlib import Path
 
-            from lexnlp.ml.model_io import load_model
+            from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, load_model
 
-            return load_model(Path(save_path), trusted=True)
+            return load_model(Path(save_path), trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)
         with open(save_path, "rb") as fr:
             model = renamed_load(fr)
         return model

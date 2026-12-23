@@ -6,7 +6,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from re import Match
 
 import regex as re
@@ -18,6 +18,7 @@ from lexnlp.extract.common.pattern_found import PatternFound
 class CommonDefinitionPatterns:
     reg_semicolon = re.compile("([\"'“„])(?:(?=(\\\\?))\\2.)*?\\1(?=:)", re.UNICODE | re.IGNORECASE)
     reg_quoted = re.compile("([\"'“„])(?:(?=(\\\\?))\\2.)*?\\1", re.UNICODE | re.IGNORECASE)
+    reg_quote_mark = re.compile("[\"'“„]")
     reg_acronyms = re.compile(r"\(\p{Lu}\p{L}*\p{Lu}\)", re.UNICODE)
 
     @staticmethod
@@ -80,6 +81,28 @@ class CommonDefinitionPatterns:
         return acr_start if uppercases > 1 and acr_index < 0 else -1
 
     @staticmethod
+    def _find_quoted_before_colon(phrase: str) -> Iterator[Match]:
+        """
+        Same as ``reg_semicolon.finditer(phrase)``, except that a quotation mark
+        with no closing mark and colon anywhere after it is passed over at once.
+        Leaving that to the pattern means scanning the rest of the phrase again
+        for every such mark, which is quadratic on heavily quoted text.
+        """
+        last_closing: dict[str, int] = {}
+        position = 0
+        while quote := CommonDefinitionPatterns.reg_quote_mark.search(phrase, position):
+            mark = quote.group()
+            position = quote.end()
+            if mark not in last_closing:
+                last_closing[mark] = phrase.rfind(f"{mark}:")
+            if quote.start() >= last_closing[mark]:
+                continue
+            match = CommonDefinitionPatterns.reg_semicolon.match(phrase, quote.start())
+            if match:
+                position = match.end()
+                yield match
+
+    @staticmethod
     def match_es_def_by_semicolon(phrase: str) -> list[PatternFound]:
         """
         :param phrase: "Modern anatomy human": a human of modern anatomy.
@@ -88,7 +111,7 @@ class CommonDefinitionPatterns:
         prob = 100
         defs = []
 
-        for match in CommonDefinitionPatterns.reg_semicolon.finditer(phrase):
+        for match in CommonDefinitionPatterns._find_quoted_before_colon(phrase):
             df = PatternFound()
             df.name = match.group()
             df.start = 0

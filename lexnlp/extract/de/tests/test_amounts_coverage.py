@@ -34,13 +34,13 @@ def test_parse_without_sources_returns_values_only():
     assert list(parser.parse("dreißig", return_sources=False)) == [Decimal("30")]
 
 
-def test_parse_annotations_skips_unparseable_match_and_prints_error(capsys):
+def test_parse_annotations_skips_unparseable_match_and_logs_error(caplog):
     # "1.2.3" matches the numeric pattern but Decimal() rejects it, so the
-    # annotation is skipped after printing the conversion error.
+    # annotation is skipped after logging the conversion error.
     parser = AmountParserDE()
-    assert list(parser.parse_annotations("1.2.3")) == []
-    captured = capsys.readouterr()
-    assert "ConversionSyntax" in captured.out
+    with caplog.at_level("DEBUG"):
+        assert list(parser.parse_annotations("1.2.3")) == []
+    assert "ConversionSyntax" in caplog.text
 
 
 def test_parse_annotations_skips_none_amount(monkeypatch):

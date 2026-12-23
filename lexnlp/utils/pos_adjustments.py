@@ -38,7 +38,7 @@ class TokenPosTagAdjustment:
                 to_pos=lambda _p: 'NNP'
             ),
         )
-        pos_tokens = nltk.tag.pos_tag(tokens)
+        pos_tokens = pos_tag(tokens)
         for adjustment in self.token_pos_tag_adjustments:
             pos_tokens = [*map(adjustment, pos_tokens)]
         ```

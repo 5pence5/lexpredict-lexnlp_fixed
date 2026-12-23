@@ -6,6 +6,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import copy
 from collections.abc import Generator
 
 import regex as re
@@ -79,11 +80,14 @@ class CourtCitationsParser:
 
     def parse(self, text: str, language: str = "de") -> list[CourtCitationAnnotation]:
         # TODO: can we turn this into a generator?
-        self.language: str = language
-        self.items: list[CourtCitationAnnotation] = []
+        # The module publishes one shared parser. Collect into a private copy so
+        # concurrent calls do not append to each other's results.
+        session = copy.copy(self)
+        session.language = language
+        session.items = []
         # the last characters of a text are never a part of a chunk, so give it some which don't matter
-        self.find_citations_in_embraced_text(text + "  ")
-        return self.items
+        session.find_citations_in_embraced_text(text + "  ")
+        return session.items
 
     def find_citations_in_embraced_text(self, text: str) -> None:
         fragment_start = 0

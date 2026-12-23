@@ -132,7 +132,15 @@ jobs:
         run: .venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
 
       - name: Run base suite (advisory, 3.14)
-        run: .venv/bin/pytest lexnlp
+        # gensim has no Python 3.14 build, so it is not installed here (see
+        # pyproject.toml). These files import it directly and cannot be collected;
+        # they run in the 3.13 job above. test_is_contract also needs it, through
+        # the published model, and is left to fail here: that is a real gap on 3.14.
+        run: |
+          .venv/bin/pytest lexnlp \
+            --ignore=lexnlp/ml/tests/test_gensim_utils_coverage.py \
+            --ignore=lexnlp/ml/tests/test_vectorizers_coverage.py \
+            --ignore=lexnlp/extract/en/contracts/tests/test_contract_type_detector_coverage.py
 
   segmentation-quality:
     name: Lossless Segmentation Quality, Performance, and Scaling
@@ -307,16 +315,38 @@ jobs:
           restore-keys: |
             nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "11"
+      # NLTK refuses to run a Java that other users could replace, and every
+      # preinstalled or setup-java copy sits below a world-writable folder on
+      # these runners. Keep a private copy in the home folder, as NLTK advises.
+      - name: Set up a private Java 11
+        run: |
+          cp -a "$(readlink -f "${JAVA_HOME_11_X64}")" "${HOME}/java-11"
+          chmod -R go-w "${HOME}/java-11"
+          echo "JAVA_HOME=${HOME}/java-11" >> "${GITHUB_ENV}"
+          echo "${HOME}/java-11/bin" >> "${GITHUB_PATH}"
 
       - name: Install dependencies
         run: |
           uv venv .venv --python "${PYTHON_VERSION}"
           uv sync --frozen --python .venv/bin/python --group dev
+
+      - name: Check that NLTK accepts this Java
+        run: |
+          .venv/bin/python - <<'PY'
+          import os
+          from nltk.pathsec import untrusted_executable_reason
+          java = os.path.join(os.environ["JAVA_HOME"], "bin", "java")
+          reason = untrusted_executable_reason(java)
+          raise SystemExit(reason or 0)
+          PY
+
+      # These downloads are large and the host is not always reachable. The archives
+      # are pinned releases that never change.
+      - name: Cache Stanford archives
+        uses: actions/cache@v4
+        with:
+          path: libs/stanford_nlp/*.zip
+          key: stanford-nlp-2017-06-09
 
       - name: Bootstrap required assets (including Stanford)
         env:

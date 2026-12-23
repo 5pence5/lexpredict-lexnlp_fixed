@@ -23,6 +23,7 @@ from lexnlp.extract.en.entities.company_np_extractor import CompanyNPExtractor
 from lexnlp.extract.en.utils import replace_upper_words_with_titled, strip_unicode_punctuation
 from lexnlp.nlp.en.segments.sentences import get_sentence_list, get_sentence_span_list
 from lexnlp.nlp.en.tokens import get_token_list
+from lexnlp.utils.nltk_models import ne_chunk, pos_tag
 from lexnlp.utils.pos_adjustments import TokenPosTagAdjustment
 
 VALID_PUNCTUATION = [",", ".", "&"]
@@ -304,13 +305,13 @@ class CompanyDetector:
             # Tag sentence
             original_sentence = copy.copy(sentence)
             sentence = replace_upper_words_with_titled(sentence)
-            sentence_pos = nltk.pos_tag(get_token_list(sentence))
+            sentence_pos = pos_tag(get_token_list(sentence))
 
             # Iterate through chunks
             persons = []
             last_person_pos = None
 
-            for i, chunk in enumerate(nltk.ne_chunk(sentence_pos)):
+            for i, chunk in enumerate(ne_chunk(sentence_pos)):
                 if isinstance(chunk, nltk.tree.Tree):
                     # Check label
                     if chunk.label() == "PERSON":
@@ -486,7 +487,7 @@ def get_noun_phrases(text, strict=False, return_source=False, window=3, valid_pu
     # Iterate through sentences
     for sentence in get_sentence_list(text):
         # Tag sentence
-        sentence_pos = nltk.pos_tag(get_token_list(sentence))
+        sentence_pos = pos_tag(get_token_list(sentence))
 
         # Iterate through chunks
         nnps = []
