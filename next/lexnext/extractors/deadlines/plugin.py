@@ -171,7 +171,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.7.0",
+        version="1.8.0",
         kinds=frozenset(
             {
                 "date",
@@ -260,24 +260,26 @@ class TimeExtractor:
             d.date_start for d in contract.defined_dates if d.term.lower() == "effective date"
         }
         own = contract.agreement_date
+        made = own.mention.start if own is not None and own.made else None
+        starts = contract.start_date
+        if not effective and starts is not None and starts.start != made:
+            effective.add(starts.start)
         if own is not None and own.effective and not effective:
             effective.add(own.mention.start)
-        starts = contract.start_date
-        if own is None and starts is not None and not effective:
-            effective.add(starts.start)
-        made = own.mention.start if own is not None else None
         for mention in found.dates:
+            both = mention.start == made and mention.start in effective
             yield Candidate(
-                kind="date.effective"
-                if mention.start in effective
-                else "date.agreement"
+                kind="date.agreement"
                 if mention.start == made
+                else "date.effective"
+                if mention.start in effective
                 else "date",
                 start=mention.start,
                 end=mention.end,
                 value=mention.value,
                 alternatives=mention.alternatives,
                 rule_id="date",
+                attributes={"effective": True} if both else {},
                 key=_date_key(mention.start),
             )
         for repeat in found.recurring:
