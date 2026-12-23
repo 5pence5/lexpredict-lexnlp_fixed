@@ -150,8 +150,9 @@ def _nltk_extract(text: str) -> list[HybridNERMatch]:
     # ``(start, end)`` offsets directly, sidestepping the
     # ``word_tokenize`` / ``text.find`` mismatch that occurs whenever the
     # tokenizer normalises characters (e.g. ``"`` -> `` `` `` / ``''``).
-    from nltk import ne_chunk, pos_tag
     from nltk.tokenize import TreebankWordTokenizer
+
+    from lexnlp.utils.nltk_models import ne_chunk, pos_tag
 
     tokenizer = TreebankWordTokenizer()
     spans = list(tokenizer.span_tokenize(text))
@@ -164,7 +165,7 @@ def _nltk_extract(text: str) -> list[HybridNERMatch]:
     # offsets in the final matches.
     tokens = tokenizer.tokenize(text)
     tagged = pos_tag(tokens)
-    tree = ne_chunk(tagged, binary=False)
+    tree = ne_chunk(tagged)
 
     matches: list[HybridNERMatch] = []
     token_idx = 0

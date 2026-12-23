@@ -99,9 +99,9 @@ def load_classifier():
 
     skops_path = os.path.join(os.path.dirname(__file__), "addresses_clf.skops")
     if os.path.exists(skops_path):
-        from lexnlp.ml.model_io import load_model
+        from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, load_model
 
-        return load_model(skops_path, trusted=True)
+        return load_model(skops_path, trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)
     with open(NGRAM_CLASSIFIER_FN, "rb") as f:
         return renamed_load(f)
 
@@ -148,9 +148,8 @@ def get_address_annotations(text: str) -> Generator[AddressAnnotation]:
     for address, start, end in get_address_spans(text):
         yield AddressAnnotation(
             coords=(start, end),
-            name="",
             locale="en",
-            text=text,
+            text=address,
         )
 
 

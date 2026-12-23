@@ -130,9 +130,6 @@ class TestAddressGenerators:
         start, end = spans[0][1], spans[0][2]
         assert ADDRESS_TEXT[start:end] == EXPECTED_SPAN_TEXT
 
-    def test_get_address_annotations_propagates_constructor_type_error(self) -> None:
-        # The wrapper reaches its yield lines, but AddressAnnotation takes no
-        # `name` keyword, so construction raises TypeError. Recorded here as
-        # observed behaviour; the wrapper likely needs a source fix.
-        with pytest.raises(TypeError, match="name"):
-            list(get_address_annotations(ADDRESS_TEXT))
+    def test_get_address_annotations_describes_the_span(self) -> None:
+        annotations = list(get_address_annotations(ADDRESS_TEXT))
+        assert [(a.text, a.coords, a.locale) for a in annotations] == [(EXPECTED_SPAN_TEXT, (20, 52), "en")]

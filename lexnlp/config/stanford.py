@@ -12,6 +12,8 @@ __email__ = "support@contraxsuite.com"
 
 import os
 
+import nltk.data
+
 from lexnlp import get_lib_path
 
 # Setup Stanford configuration
@@ -27,3 +29,9 @@ if not os.path.exists(STANFORD_POS_PATH):
 STANFORD_NER_PATH = os.path.join(STANFORD_BASE_PATH, f"stanford-ner-{STANFORD_VERSION}")
 if not os.path.exists(STANFORD_NER_PATH):
     STANFORD_NER_PATH = os.path.join(get_lib_path(), "stanford_nlp", f"stanford-ner-{STANFORD_VERSION}")
+
+# NLTK only hands Stanford model files to Java when they lie inside one of its
+# data directories. Authorize the two folders this package installs, nothing else.
+for _stanford_path in (STANFORD_POS_PATH, STANFORD_NER_PATH):
+    if os.path.isdir(_stanford_path) and _stanford_path not in nltk.data.path:
+        nltk.data.path.append(_stanford_path)

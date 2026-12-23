@@ -9,6 +9,7 @@ __email__ = "support@contraxsuite.com"
 # -*- coding: utf-8 -*-
 
 import locale
+import threading
 from typing import NamedTuple
 
 from lexnlp.extract.all_locales.languages import LocaleContextManager
@@ -123,6 +124,31 @@ def check_block_grouping(
     return True
 
 
+#: The two locales the extractors pass. ``setlocale`` changes the whole process,
+#: which is unsafe while other threads run, and these packs are missing from most
+#: containers anyway, so their conventions are stated here instead.
+_KNOWN_CONVENTIONS: dict[str, tuple[str, str]] = {
+    "de_de": (",", "."),
+    "en_us": (".", ","),
+}
+_LOCALE_LOCK = threading.Lock()
+
+
+def _numeric_conventions(_locale: str) -> tuple[str, str, list[int]]:
+    """Return ``(decimal_delimiter, group_delimiter, grouping)`` for a locale."""
+    known = _KNOWN_CONVENTIONS.get(_locale.lower()[:5])
+    if known:
+        return *known, [3, 3, 0]
+
+    # TODO: be careful with the locale string!
+    #   - ".UTF-8" is hardcoded... will this always be correct?
+    with _LOCALE_LOCK, LocaleContextManager(locale.LC_NUMERIC, f"{_locale}.UTF-8"):
+        conventions = locale.localeconv()
+    # A locale that resolved to ``C`` lacks grouping information. Assume the
+    # common "groups of three" convention so lookups like ``grouping[0]`` work.
+    return conventions["decimal_point"], conventions["thousands_sep"], conventions["grouping"] or [3, 3, 0]
+
+
 def infer_delimiters(
     text: str,
     _locale: str,
@@ -159,40 +185,7 @@ def infer_delimiters(
         if not temp_text.isnumeric():
             return None
 
-    # TODO: be careful with the locale string!
-    #   - ".UTF-8" is hardcoded... will this always be correct?
-    #   - exception handling for when locales are not available
-    with LocaleContextManager(locale.LC_NUMERIC, f"{_locale}.UTF-8"):
-        locale_conventions = locale.localeconv()
-        decimal_delimiter: str = locale_conventions["decimal_point"]
-        group_delimiter: str = locale_conventions["thousands_sep"]
-        grouping: list[int] = locale_conventions["grouping"]
-
-    # Some runners do not have locale packs (e.g., de_DE.UTF-8) installed and
-    # silently fall back to another locale (often C or en_US). This breaks
-    # delimiter inference for values like "10.800" in German contexts.
-    # de_DE is hardcoded in DE extractors, so enforce its canonical delimiters
-    # whenever locale resolution does not match those conventions.
-    if _locale.lower().startswith("de_de") and (
-        decimal_delimiter != "," or group_delimiter != "." or grouping != [3, 3, 0]
-    ):
-        decimal_delimiter = ","
-        group_delimiter = "."
-        grouping = [3, 3, 0]
-    elif _locale.lower().startswith("en_us") and (
-        decimal_delimiter != "." or group_delimiter != "," or grouping != [3, 3, 0]
-    ):
-        # Runners without the en_US.UTF-8 locale pack fall back to the "C"
-        # locale where ``grouping`` is ``[]`` and ``thousands_sep`` is empty.
-        # Enforce the canonical en_US conventions the extractors rely on.
-        decimal_delimiter = "."
-        group_delimiter = ","
-        grouping = [3, 3, 0]
-    elif not grouping:
-        # Generic fallback: any locale that resolved to ``C`` lacks grouping
-        # information. Assume the common "groups of three" convention so
-        # downstream lookups like ``grouping[0]`` do not crash.
-        grouping = [3, 3, 0]
+    decimal_delimiter, group_delimiter, grouping = _numeric_conventions(_locale)
 
     delimiters, blocks = get_delimited_blocks(text)
     len_delimiters: int = len(delimiters)

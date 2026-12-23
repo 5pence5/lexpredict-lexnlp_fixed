@@ -42,7 +42,8 @@ class PortugueseParsingMethods:
     # hereinafter: "doravante denominado 'X'" / "a seguir denominado 'X'" / "doravante X"
     reg_hereafter = re.compile(
         r"(?<=((?:doravante|a seguir denominad[oa]|a seguir denominadas?|"
-        r"doravante denominad[oa]s?|doravante designad[oa]s?)[,\s]+))"
+        # Bounded and possessive so that a long run of spaces stays linear.
+        r"doravante denominad[oa]s?|doravante designad[oa]s?)[,\s]{1,50}+))"
         r"[\w\s\"'*]+",
         re.UNICODE | re.IGNORECASE,
     )

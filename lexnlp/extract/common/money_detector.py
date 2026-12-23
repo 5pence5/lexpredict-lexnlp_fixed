@@ -26,6 +26,7 @@ class MoneyDetector:
         num_ptn: str,
         trigger_words: list[str],
         get_amounts: Callable,
+        num_ptn_before_unit: str | None = None,
     ):
         self.locale = locale
         self.default_currency = default_currency  # 'USD' or ...
@@ -37,6 +38,8 @@ class MoneyDetector:
         )
         self.currency_prefixes = set(list(currency_preffix_map.keys()) + list(currency_symbol_map.values()))
         self.curr_num_ptn = num_ptn.replace("(?<=\\W|^)", "")
+        # Cheaper equivalent of ``num_ptn`` for where a currency must follow.
+        self.curr_num_ptn_before_unit = (num_ptn_before_unit or num_ptn).replace("(?<=\\W|^)", "")
         self.trigger_words = trigger_words  # ['price', 'cost']
         currency_ptrn = self.build_currency_pattern()
         self.currency_ptn_re = re.compile(currency_ptrn, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
@@ -50,8 +53,8 @@ class MoneyDetector:
         trigger_words = "|".join(self.trigger_words)
         return (
             rf"(?P<text>(?P<prefix>{currency_prefixes}|[{currency_symbols}])\s*(?P<amount>{self.curr_num_ptn})|"
-            rf"(?P<amount>{self.curr_num_ptn})\s*(?P<postfix>{currency_tokens}|{currency_abbreviations})(?:\W|$)|"
-            rf"(?P<amount>{self.curr_num_ptn})\s*(?P<prefix>{currency_prefixes}|[{currency_symbols}])|"
+            rf"(?P<amount>{self.curr_num_ptn_before_unit})\s*(?P<postfix>{currency_tokens}|{currency_abbreviations})(?:\W|$)|"
+            rf"(?P<amount>{self.curr_num_ptn_before_unit})\s*(?P<prefix>{currency_prefixes}|[{currency_symbols}])|"
             # The trigger-word branch must use the SAME number sub-pattern as the
             # branches above. It carried its own `\d+(?:\.\d{1,16})?`, which
             # cannot span a thousands separator -- and because "price"/"cost"

@@ -22,33 +22,6 @@ from lexnlp.extract.ner import (
 )
 
 
-def _nltk_data_available() -> bool:
-    """Best-effort probe: NLTK ``punkt_tab`` and ``averaged_perceptron_tagger``
-    must be downloaded for the NLTK fallback to run end-to-end. CI workers
-    that haven't run ``nltk.download(...)`` should skip those tests rather
-    than fail."""
-
-    try:
-        import nltk
-
-        nltk.data.find("tokenizers/punkt_tab")
-        nltk.data.find("taggers/averaged_perceptron_tagger_eng")
-        nltk.data.find("chunkers/maxent_ne_chunker_tab")
-        nltk.data.find("corpora/words")
-    except (ImportError, LookupError):
-        return False
-    return True
-
-
-_REQUIRES_NLTK_DATA = pytest.mark.skipif(
-    not _nltk_data_available(),
-    reason=(
-        "NLTK data (punkt_tab, averaged_perceptron_tagger_eng, "
-        "maxent_ne_chunker_tab, words) not available in this environment"
-    ),
-)
-
-
 class TestSpacyAvailability:
     def test_returns_bool(self) -> None:
         """spacy_is_available() must always return a bool, never raise."""
@@ -67,13 +40,11 @@ class TestExtractEntitiesType:
         with pytest.raises(TypeError, match="text must be str"):
             extract_entities(123)  # type: ignore[arg-type]
 
-    @_REQUIRES_NLTK_DATA
     def test_returns_list(self) -> None:
         """extract_entities returns a list (possibly empty), not a generator."""
         result = extract_entities("Acme Corp signed an NDA.", prefer_spacy=False)
         assert isinstance(result, list)
 
-    @_REQUIRES_NLTK_DATA
     def test_returns_match_dataclass(self) -> None:
         """Each item is a HybridNERMatch dataclass with the documented fields."""
         result = extract_entities(
@@ -89,7 +60,6 @@ class TestExtractEntitiesType:
             assert isinstance(item.label, str) and item.label
             assert item.backend in {"spacy", "nltk"}
 
-    @_REQUIRES_NLTK_DATA
     def test_match_offsets_round_trip(self) -> None:
         """``text[start:end] == match.text`` for every emitted match."""
         sample = "John Smith works at Acme Corporation in New York."
@@ -99,13 +69,11 @@ class TestExtractEntitiesType:
 
 
 class TestPreferSpacyToggle:
-    @_REQUIRES_NLTK_DATA
     def test_prefer_spacy_false_forces_nltk(self) -> None:
         """prefer_spacy=False uses NLTK regardless of spaCy availability."""
         result = extract_entities("Apple announced a product.", prefer_spacy=False)
         assert all(m.backend == "nltk" for m in result)
 
-    @_REQUIRES_NLTK_DATA
     def test_default_backend_is_nltk(self) -> None:
         """Default backend is NLTK — explicit substitution for the gated
         ``en_core_web_sm`` so callers don't need ``python -m spacy download``."""

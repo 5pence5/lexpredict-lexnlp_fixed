@@ -18,7 +18,7 @@ import regex as re
 
 from lexnlp.extract.common.annotations.duration_annotation import DurationAnnotation
 from lexnlp.extract.common.durations.durations_parser import DurationParser
-from lexnlp.extract.en.amounts import NUM_PTN, get_amounts, quantize_by_float_digit
+from lexnlp.extract.en.amounts import NUM_PTN_BEFORE_UNIT, get_amounts, quantize_by_float_digit
 
 
 class EnDurationParser(DurationParser):
@@ -42,7 +42,9 @@ class EnDurationParser(DurationParser):
     # in future unit keys stay safe.
     _DURATION_KEYS = sorted(DURATION_MAP, key=len, reverse=True)
     _DURATION_ALTS = "|".join(re.escape(k) for k in _DURATION_KEYS)
-    DURATION_PTN = rf"(({NUM_PTN})(?:\s*(?:calendar|business|actual))?[\s-]*({_DURATION_ALTS})s?(?!-))(?:\W|$)"
+    DURATION_PTN = (
+        rf"(({NUM_PTN_BEFORE_UNIT})(?:\s*(?:calendar|business|actual))?[\s-]*({_DURATION_ALTS})s?(?!-))(?:\W|$)"
+    )
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
     INNER_CONJUNCTIONS = ["and", "plus"]

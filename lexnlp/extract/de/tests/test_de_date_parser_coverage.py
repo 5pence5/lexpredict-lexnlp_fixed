@@ -74,8 +74,8 @@ class TestGetDateAnnotations:
         with pytest.raises(RuntimeError, match=r"Define text and language\."):
             list(parser.get_date_annotations("5. Oktober 2011"))
 
-    def test_dateparser_error_printed_and_skipped(
-        self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    def test_dateparser_error_logged_and_skipped(
+        self, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
     ) -> None:
         parser = _parser()
 
@@ -84,7 +84,7 @@ class TestGetDateAnnotations:
 
         monkeypatch.setattr(parser, "get_dateparser_dates", _boom)
         assert list(parser.get_date_annotations("5. Oktober 2011", strict=False)) == []
-        assert "boom" in capsys.readouterr().out
+        assert "boom" in caplog.text
 
     def test_overlapping_candidate_skipped(self, monkeypatch: pytest.MonkeyPatch) -> None:
         parser = _parser()

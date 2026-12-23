@@ -19,13 +19,16 @@ class TestCatalogInitCoverage:
         monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path / "home"))
         assert catalog._resolve_nltk_data_dir() == tmp_path / "home" / "nltk_data"
 
-    def test_resolve_falls_back_to_cwd(self, monkeypatch) -> None:
+    def test_resolve_falls_back_to_cwd(self, monkeypatch, tmp_path) -> None:
         import nltk.data
 
         import lexnlp.ml.catalog as catalog
 
         monkeypatch.setattr(nltk.data, "path", [])
-        monkeypatch.setattr(Path, "home", classmethod(lambda cls: Path("/definitely/missing/home")))
+        # A home below a regular file cannot be created by anyone, root included.
+        blocker = tmp_path / "file"
+        blocker.write_text("")
+        monkeypatch.setattr(Path, "home", classmethod(lambda cls: blocker / "home"))
         assert catalog._resolve_nltk_data_dir() == Path.cwd() / "nltk_data"
 
     def test_get_path_refreshes_cache_on_miss(self, tmp_path) -> None:

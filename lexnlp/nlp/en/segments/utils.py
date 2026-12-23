@@ -17,6 +17,20 @@ import string
 from lexnlp.utils.decorators import handle_invalid_text
 
 
+def feature_lines_count(lines_count: int, line_window_pre: int, line_window_post: int) -> int:
+    """
+    Return the line count to derive a segmenter's feature columns from.
+
+    The feature-name builders drop window offsets that a short document cannot
+    reach. The bundled models were trained on every offset and do not check the
+    width of their input, so a narrower row makes scikit-learn read past the end
+    of the array and return arbitrary predictions. Never going below the window
+    keeps every column; offsets without a line are then filled with -1, which is
+    how lines near the edge of longer documents are already represented.
+    """
+    return max(lines_count, line_window_pre + 1, line_window_post + 1)
+
+
 @handle_invalid_text(return_value={})
 def build_document_distribution(text: str, characters=string.printable, norm=True) -> dict[str, int | float]:
     """
@@ -34,8 +48,10 @@ def build_document_distribution(text: str, characters=string.printable, norm=Tru
     # Norm if requested
     if norm:
         total = float(sum(char_vector.values()))
+        # ``total`` is zero when the text has none of ``characters`` at all, as
+        # with a document written entirely in a non-Latin script.
         for key in char_vector:
-            char_vector[key] = char_vector[key] / total
+            char_vector[key] = char_vector[key] / total if total else 0.0
 
     return char_vector
 
@@ -72,7 +88,7 @@ def build_document_line_distribution(text: str, characters=string.printable, nor
 
         for character in feature_vector:
             if character.startswith("doc_char"):
-                feature_vector[character] = feature_vector[character] / total_char
+                feature_vector[character] = feature_vector[character] / total_char if total_char else 0.0
             elif character.startswith("doc_startchar"):
                 feature_vector[character] = (
                     feature_vector[character] / total_startchar if total_startchar != 0.0 else 0.0

@@ -22,7 +22,11 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
-from lexnlp.extract.pt.amounts import NUM_PTN, _parse_pt_number  # noqa: PLC2701 - reuse pt number parser
+from lexnlp.extract.pt.amounts import (  # noqa: PLC2701 - reuse pt number parser
+    NUM_PTN,
+    _parse_pt_number,
+    round_amount,
+)
 
 RATIO_PTN_RE = re.compile(
     rf"(?P<text>(?P<left>{NUM_PTN})\s*"
@@ -51,9 +55,9 @@ def get_ratio_annotations(text: str, float_digits: int = 4) -> Iterator[RatioAnn
             continue
         ratio = left / right
         if float_digits:
-            left = round(left, float_digits)
-            right = round(right, float_digits)
-            ratio = round(ratio, float_digits)
+            left = round_amount(left, float_digits)
+            right = round_amount(right, float_digits)
+            ratio = round_amount(ratio, float_digits)
         yield RatioAnnotation(
             coords=match.span("text"),
             text=match.group("text"),

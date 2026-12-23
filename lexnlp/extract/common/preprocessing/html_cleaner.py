@@ -26,6 +26,7 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+import re
 from collections.abc import Iterable
 
 from bs4 import BeautifulSoup
@@ -42,10 +43,18 @@ except ImportError:  # pragma: no cover
     _DEFAULT_PARSER = "html.parser"
 
 
+_LONE_SURROGATE_RE = re.compile("[\ud800-\udfff]")
+
 # Tags whose contents are not human-readable prose and should be dropped
 # entirely before text extraction. Keeps the helper output focused on
 # the actual contract body.
 _NOISE_TAGS: tuple[str, ...] = ("script", "style", "noscript", "meta", "link")
+
+
+def _make_soup(html: str, parser: str | None) -> BeautifulSoup:
+    # Text decoded with ``surrogateescape`` can hold lone surrogates, which lxml
+    # refuses to encode.
+    return BeautifulSoup(_LONE_SURROGATE_RE.sub("\ufffd", html), parser or _DEFAULT_PARSER)
 
 
 def html_to_text(
@@ -73,7 +82,7 @@ def html_to_text(
     """
     if not html:
         return ""
-    soup = BeautifulSoup(html, parser or _DEFAULT_PARSER)
+    soup = _make_soup(html, parser)
     for tag in soup.find_all(_NOISE_TAGS):
         tag.decompose()
     return soup.get_text(separator=separator, strip=strip)
@@ -102,7 +111,7 @@ def clean_html(
     """
     if not html:
         return ""
-    soup = BeautifulSoup(html, parser or _DEFAULT_PARSER)
+    soup = _make_soup(html, parser)
     for tag in soup.find_all(tuple(drop_tags)):
         tag.decompose()
     return str(soup)
@@ -132,7 +141,7 @@ def extract_clauses(
     """
     if not html:
         return []
-    soup = BeautifulSoup(html, parser or _DEFAULT_PARSER)
+    soup = _make_soup(html, parser)
     for tag in soup.find_all(_NOISE_TAGS):
         tag.decompose()
     fragments: list[str] = []

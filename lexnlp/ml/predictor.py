@@ -21,7 +21,7 @@ from sklearn.utils.validation import check_is_fitted
 
 # LexNLP
 from lexnlp.ml.catalog import get_path_from_catalog
-from lexnlp.ml.model_io import load_model
+from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, load_model
 
 
 @runtime_checkable
@@ -144,4 +144,4 @@ class ProbabilityPredictor(ABC):
             A default Scikit-Learn Pipeline for usage with this ProbabilityPredictor.
         """
         path: Path = get_path_from_catalog(cls.get_default_pipeline_tag())
-        return load_model(path, trusted=True)
+        return load_model(path, trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)

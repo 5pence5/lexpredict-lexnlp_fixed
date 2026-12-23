@@ -62,3 +62,9 @@ def test_load_doc2vec_with_invalid_type_raises_value_error() -> None:
 def test_doc2vec_init_with_invalid_type_raises_value_error() -> None:
     with pytest.raises(ValueError):
         VectorizerDoc2Vec(12345)  # type: ignore[arg-type]
+
+
+def test_doc2vec_vectorize_infers_from_tokens(monkeypatch) -> None:
+    model = Doc2Vec(vector_size=2)
+    monkeypatch.setattr(model, "infer_vector", lambda doc_words: [len(doc_words)])
+    assert VectorizerDoc2Vec(model).vectorize(["a", "b"]) == [2]

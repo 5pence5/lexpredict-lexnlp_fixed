@@ -390,6 +390,8 @@ class DateFinder:
         # otherwise self._find_and_replace method might corrupt them.
         was_raised_error = False
         as_dt = None
+        # dateparser rejects an explicit ``None``; leave it out to mean "now".
+        settings = {"RELATIVE_BASE": self.base_date} if self.base_date else None
 
         # A ``Locale("")`` with empty language is how callers spell "no locale
         # hint"; treat it as such so dateparser is not asked to look up the
@@ -398,18 +400,16 @@ class DateFinder:
 
         if not has_real_locale:
             try:
-                as_dt = dateparser.parse(date_string, settings={"RELATIVE_BASE": self.base_date})
+                as_dt = dateparser.parse(date_string, settings=settings)
                 # Dateparser has issues with time when parsing something like `29MAY19 1350`
                 as_dateutil = parser.parse(date_string, default=self.base_date)
                 if as_dt != as_dateutil:
                     as_dt = as_dateutil
-            except ValueError:
+            except (ValueError, OverflowError):
                 was_raised_error = True
         else:
             try:
-                as_dt = dateparser.parse(
-                    date_string, settings={"RELATIVE_BASE": self.base_date}, locales=[locale.get_locale()]
-                )
+                as_dt = dateparser.parse(date_string, settings=settings, locales=[locale.get_locale()])
             except ValueError:
                 was_raised_error = True
 
@@ -419,9 +419,7 @@ class DateFinder:
         # have a real language identity to retry with.
         if (was_raised_error or as_dt is None) and has_real_locale:
             try:
-                as_dt = dateparser.parse(
-                    date_string, settings={"RELATIVE_BASE": self.base_date}, languages=[locale.language]
-                )
+                as_dt = dateparser.parse(date_string, settings=settings, languages=[locale.language])
                 was_raised_error = False
             except ValueError:
                 pass

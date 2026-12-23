@@ -17,7 +17,7 @@ from collections.abc import Generator
 from decimal import Decimal
 
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
-from lexnlp.extract.en.amounts import NUM_PTN, get_amounts
+from lexnlp.extract.en.amounts import NUM_PTN_BEFORE_UNIT, get_amounts
 
 DISTANCE_SYMBOL_MAP = {
     "km": "kilometer",
@@ -35,7 +35,7 @@ DISTANCE_PTN = r"""
 (({num_ptn})\s*
 ({distance_tokens}|{distance_symbols}))(?:\W|$)
 """.format(
-    num_ptn=NUM_PTN.replace("(?:\\W|$)", "").replace("(?<=\\W|^)", ""),
+    num_ptn=NUM_PTN_BEFORE_UNIT.replace("(?:\\W|$)", "").replace("(?<=\\W|^)", ""),
     distance_symbols="|".join(DISTANCE_SYMBOL_MAP),
     distance_tokens="|".join(DISTANCE_TOKEN_MAP),
 )

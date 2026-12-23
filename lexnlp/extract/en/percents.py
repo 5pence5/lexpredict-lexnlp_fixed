@@ -20,7 +20,7 @@ from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotati
 from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
 from lexnlp.extract.en.ratios import get_ratio_annotations
 
-from .amounts import NUM_PTN, get_amounts, quantize_by_float_digit
+from .amounts import NUM_PTN_BEFORE_UNIT, get_amounts, quantize_by_float_digit
 from .money import CURRENCY_PREFIX_MAP, CURRENCY_SYMBOL_MAP
 
 PERCENT_UNIT_MAP: dict[str, Decimal] = {
@@ -40,7 +40,7 @@ PERCENT_UNIT_LIST.sort(key=len, reverse=True)
 PERCENT_PTN = r"""
 (({num_ptn})[\s\)]*({percent_units}))(?:\W|$)
 """.format(
-    num_ptn=NUM_PTN.replace("(?:\\W|$)", "").replace(
+    num_ptn=NUM_PTN_BEFORE_UNIT.replace("(?:\\W|$)", "").replace(
         "[\\.\\d][\\d\\.,]",
         "((?:{currency_prefixes}|[{currency_symbols}])\\s*)?[\\.\\d][\\d\\.,]".format(
             currency_prefixes="|".join(CURRENCY_PREFIX_MAP),

@@ -24,7 +24,11 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
-from lexnlp.extract.pt.amounts import NUM_PTN, _parse_pt_number  # noqa: PLC2701 - reuse pt number parser
+from lexnlp.extract.pt.amounts import (  # noqa: PLC2701 - reuse pt number parser
+    NUM_PTN,
+    _parse_pt_number,
+    round_amount,
+)
 
 # Symbol -> canonical English unit name (matches the EN convention so the
 # annotation's ``distance_type`` stays comparable across locales).
@@ -91,7 +95,7 @@ def get_distance_annotations(text: str, float_digits: int = 4) -> Iterator[Dista
     for match in DISTANCE_PTN_RE.finditer(text):
         amount = _parse_pt_number(match.group("num"))
         if float_digits:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         yield DistanceAnnotation(
             coords=match.span("text"),
             text=match.group("text"),

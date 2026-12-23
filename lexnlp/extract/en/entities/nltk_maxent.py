@@ -31,6 +31,7 @@ from lexnlp.extract.en.entities.nltk_re import RE_PARTY_AS
 from lexnlp.extract.en.utils import strip_unicode_punctuation
 from lexnlp.nlp.en.segments.sentences import get_sentence_list
 from lexnlp.nlp.en.tokens import get_token_list
+from lexnlp.utils.nltk_models import ne_chunk, pos_tag
 
 default_company_detector = CompanyDetector(COMPANY_TYPES, COMPANY_DESCRIPTIONS)
 
@@ -55,12 +56,12 @@ def get_geopolitical(text, strict=False, return_source=False, window=2) -> Gener
     # Iterate through sentences
     for sentence in get_sentence_list(text):
         # Tag sentence
-        sentence_pos = nltk.pos_tag(get_token_list(sentence))
+        sentence_pos = pos_tag(get_token_list(sentence))
 
         # Iterate through chunks
         gpes = []
         last_gpe_pos = None
-        for i, chunk in enumerate(nltk.ne_chunk(sentence_pos)):
+        for i, chunk in enumerate(ne_chunk(sentence_pos)):
             if isinstance(chunk, nltk.tree.Tree):
                 # Check label
                 if chunk.label() == "GPE":
@@ -138,6 +139,6 @@ def get_parties_as(text: str, detail_type=False) -> Generator[tuple[str, str, st
         if party_type.lower().startswith("of "):
             continue
 
-        # noinspection PyTypeChecker
-        for ant in get_companies(party_string):  # type: CompanyAnnotation
+        # ``get_companies`` yields plain tuples; the annotations carry the fields.
+        for ant in get_company_annotations(party_string):
             yield ant.name, ant.company_type, ant.description, party_type

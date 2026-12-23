@@ -18,7 +18,13 @@ from collections.abc import Generator
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
 from lexnlp.extract.common.money_detector import MoneyDetector
-from lexnlp.extract.en.amounts import CURRENCY_PREFIX_MAP, CURRENCY_SYMBOL_MAP, NUM_PTN, get_amounts
+from lexnlp.extract.en.amounts import (
+    CURRENCY_PREFIX_MAP,
+    CURRENCY_SYMBOL_MAP,
+    NUM_PTN,
+    NUM_PTN_BEFORE_UNIT,
+    get_amounts,
+)
 
 CURRENCY_TOKEN_MAP = OrderedDict(
     [
@@ -41,7 +47,15 @@ CURRENCY_TOKEN_MAP = OrderedDict(
 TRIGGER_WORDS = ["price", "cost"]
 
 money_detector = MoneyDetector(
-    "en", "USD", CURRENCY_TOKEN_MAP, CURRENCY_SYMBOL_MAP, CURRENCY_PREFIX_MAP, NUM_PTN, TRIGGER_WORDS, get_amounts
+    "en",
+    "USD",
+    CURRENCY_TOKEN_MAP,
+    CURRENCY_SYMBOL_MAP,
+    CURRENCY_PREFIX_MAP,
+    NUM_PTN,
+    TRIGGER_WORDS,
+    get_amounts,
+    num_ptn_before_unit=NUM_PTN_BEFORE_UNIT,
 )
 
 
