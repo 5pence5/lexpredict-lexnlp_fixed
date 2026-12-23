@@ -121,6 +121,20 @@ them, so these are rates of agreement.
 The gain is far smaller on the kept-back contracts, so these rules mostly fit the documents that
 they were written for. Do not expect most parties of an unseen public contract to be found.
 
+The labels now tell the parties that make the contract from bodies that only have duties in passing.
+Counting only the first kind, on groups kept back from tuning. The version before is the first one,
+without signature pages, forms or public bodies. The third group was new; the first two had been
+scored before.
+
+| | Parties found, before | Parties found, after | Precision, after | Every party right, after |
+| --- | --- | --- | --- | --- |
+| First set, 10 contracts | 7 of 22 | 10 of 22 | 0.83 | 4 of 10 |
+| Second set, 12 contracts | 13 of 70 | 20 of 70 | 0.91 | 4 of 12 |
+| Third set, 10 contracts | 14 of 30 | 18 of 30 | 0.95 | 5 of 10 |
+
+On the matching tuning contracts 87% to 95% are found, so the rules still fit those far better. In the
+third set mention F1 fell from 0.71 to 0.67: more mentions are returned and fewer of them are right.
+
 This is the weakest kind of document. A form that never names a party gives a record with a role and
 no name.
 
