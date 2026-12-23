@@ -1,11 +1,12 @@
-"""Turn the pages saved by ``fetch_legislation_titles.py`` into ``data/titles.tsv.gz``.
+"""Turn the pages saved by ``fetch_legislation_titles.py`` into the data files of the pack.
 
 python tools/build_titles.py CACHE_DIR
 
-One line for each Act or instrument, with four columns: the legislation.gov.uk path, the calendar
-year (only when the path has a regnal year), ``R`` when the site marks it as repealed or revoked,
-and the short title. Acts that only have a long title ("An Act to ...") keep an empty title, so
-that they can still be found by chapter number.
+``titles.tsv.gz`` has one line for each Act or instrument, with four columns: the
+legislation.gov.uk path, the calendar year (only when the path has a regnal year), ``R`` when the
+site marks it as repealed or revoked, and the short title. Acts that only have a long title ("An
+Act to ...") keep an empty title, so that they can still be found by chapter number.
+``titles.index.gz`` makes looking up a title fast.
 """
 
 from __future__ import annotations
@@ -17,7 +18,10 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from lexnext.packs.uk.titles import pack_index
+
 TARGET = Path(__file__).resolve().parents[1] / "data" / "titles.tsv.gz"
+INDEX = TARGET.with_name("titles.index.gz")
 FIRST_YEARS = {"uksi": 1948, "nisr": 1974, "ssi": 1999, "wsi": 1999}
 """Lists that are saved year by year, and the first year of each."""
 NEARLY_FULL = 290
@@ -66,8 +70,10 @@ def main() -> None:
             for row in csv.DictReader(handle):
                 path = row["ID"].partition("/id/")[2]
                 lines.add(clean(path, row["YEAR"], row["TITLE"]))
-    body = "\n".join(sorted(lines)) + "\n"
+    ordered = sorted(lines)
+    body = "\n".join(ordered) + "\n"
     TARGET.write_bytes(gzip.compress(body.encode("utf-8"), 9, mtime=0))
+    INDEX.write_bytes(gzip.compress(pack_index(ordered), 9, mtime=0))
     print(f"{len(lines)} titles, {TARGET.stat().st_size} bytes")
 
 

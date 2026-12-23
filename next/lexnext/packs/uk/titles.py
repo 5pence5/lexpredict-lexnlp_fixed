@@ -5,8 +5,14 @@ from __future__ import annotations
 import gzip
 import re
 import string
+import struct
+import sys
+from array import array
+from bisect import bisect_left, bisect_right
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from importlib.resources import files
+from zlib import crc32
 
 from lexnext import LazyResource
 
@@ -81,47 +87,134 @@ class Work:
         return self.path.partition("/")[0]
 
 
-class TitleTable:
-    """Finds works by title, by number and by path."""
+class HashIndex:
+    """Maps a 32-bit checksum of a name to the lines that may carry it.
 
-    def __init__(self, body: str) -> None:
-        self._works: dict[str, str] = {}
-        self._by_title: dict[str, str | tuple[str, ...]] = {}
-        self._regnal: dict[tuple[str, str, str], tuple[str, ...]] = {}
-        self._loose: dict[str, str | None] | None = None
-        self._stems: dict[str, list[str]] | None = None
-        last_words = set()
-        for line in body.splitlines():
-            path, year, _, title = line.split("\t")
-            parts = path.split("/")
-            self._works[path] = line
-            if len(parts) == _REGNAL_PATH_PARTS:
-                key = (parts[0], year, parts[-1])
-                self._regnal[key] = (*self._regnal.get(key, ()), path)
-            if not title:
-                continue
-            # Welsh instruments give the title in both languages.
-            for name in title.split(" / "):
-                norm = _normalise_fast(name)
-                known = self._by_title.get(norm)
-                if known is None:
-                    self._by_title[norm] = path
-                elif isinstance(known, str):
-                    self._by_title[norm] = (known, path)
-                else:
-                    self._by_title[norm] = (*known, path)
-                stem = norm.rsplit(" ", 2)
-                if len(stem) > 1 and stem[-1].isdigit():
-                    last_words.add(stem[-2])
-        self.last_words = frozenset(last_words)
+    Two names can share a checksum, so whoever asks has to compare the names as well.
+    """
+
+    def __init__(self, keys: array[int], lines: array[int]) -> None:
+        self._keys = keys
+        self._lines = lines
+
+    @classmethod
+    def build(cls, names: Iterable[tuple[str, int]]) -> HashIndex:
+        """Make an index of (name, line number) pairs."""
+        pairs = sorted((crc32(name.encode()), line) for name, line in names)
+        return cls(array("I", (k for k, _ in pairs)), array("I", (n for _, n in pairs)))
+
+    def find(self, name: str) -> array[int]:
+        """Return the numbers of the lines that may carry this name, in order."""
+        key = crc32(name.encode())
+        first = bisect_left(self._keys, key)
+        return self._lines[first : bisect_right(self._keys, key, first)]
+
+    def pack(self) -> bytes:
+        """Return the index as bytes. Equal bytes of the numbers stand together, to pack well."""
+        body = struct.pack("<I", len(self._keys))
+        for column in (self._keys, self._lines):
+            raw = struct.pack(f"<{len(column)}I", *column)
+            body += b"".join(raw[n::4] for n in range(4))
+        return body
+
+    @classmethod
+    def unpack(cls, body: bytes, start: int) -> tuple[HashIndex, int]:
+        """Read what ``pack`` wrote. Return the index and where the next one starts."""
+        (count,) = struct.unpack_from("<I", body, start)
+        start += 4
+        columns = []
+        for _ in range(2):
+            raw = bytearray(4 * count)
+            for n in range(4):
+                raw[n::4] = body[start : start + count]
+                start += count
+            column = array("I", bytes(raw))
+            if sys.byteorder == "big":
+                column.byteswap()
+            columns.append(column)
+        return cls(*columns), start
+
+
+def _split_year(norm: str) -> tuple[str, str]:
+    """Split "companies act 2006" into its name and year. The year is empty without one."""
+    name, _, year = norm.rpartition(" ")
+    return (name, year) if name and year.isdigit() else (norm, "")
+
+
+def pack_index(lines: list[str]) -> bytes:
+    """Work out the lookup file for the lines of the title table."""
+    names: list[tuple[str, int]] = []
+    loose: dict[str, int | None] = {}
+    titles: dict[str, int] = {}
+    last_words = set()
+    for number, line in enumerate(lines):
+        for norm in _names(line):
+            name, year = _split_year(norm)
+            names.append((name, number))
+            if year:
+                last_words.add(name.rpartition(" ")[2])
+            titles[norm] = -1 if norm in titles else number
+    for norm, number in titles.items():
+        if (key := loose_title(norm)) is not None:
+            # Two laws under one loose title cancel each other out.
+            loose[key] = None if number < 0 or key in loose else number
+    alone = ((key, number) for key, number in loose.items() if number is not None)
+    words = " ".join(sorted(last_words)).encode()
+    return (
+        struct.pack("<I", len(words))
+        + words
+        + HashIndex.build(names).pack()
+        + HashIndex.build(alone).pack()
+    )
+
+
+def _names(line: str) -> list[str]:
+    """Return the normalised titles on a line. Welsh instruments have one in each language."""
+    title = line.rpartition("\t")[2]
+    return [_normalise_fast(name) for name in title.split(" / ")] if title else []
+
+
+class TitleTable:
+    """Finds works by title, by number and by path.
+
+    ``lines`` are those of the title table, in order, and ``index`` is what ``pack_index`` makes
+    of them. Titles are normalised only when a name may be theirs.
+    """
+
+    def __init__(self, lines: list[str], index: bytes) -> None:
+        self._lines = lines
+        self._known: dict[int, list[str]] = {}
+        self._regnal: dict[tuple[str, str, str], tuple[str, ...]] | None = None
+        (size,) = struct.unpack_from("<I", index)
+        self.last_words = frozenset(index[4 : 4 + size].decode().split(" "))
         """Every word that comes right before the year in some title."""
+        self._names, end = HashIndex.unpack(index, 4 + size)
+        self._loose, _ = HashIndex.unpack(index, end)
 
     def __len__(self) -> int:
-        return len(self._works)
+        return len(self._lines)
+
+    def _titles_of(self, number: int) -> list[str]:
+        known = self._known.get(number)
+        if known is None:
+            known = self._known[number] = _names(self._lines[number])
+        return known
+
+    def _path(self, number: int) -> str:
+        return self._lines[number].partition("\t")[0]
+
+    def _line(self, path: str) -> str | None:
+        number = bisect_left(self._lines, f"{path}\t")
+        line = self._lines[number] if number < len(self._lines) else ""
+        return line if line.startswith(f"{path}\t") else None
+
+    def paths(self) -> Iterator[str]:
+        """Yield the path of every work."""
+        return (line.partition("\t")[0] for line in self._lines)
 
     def get(self, path: str) -> Work | None:
         """Return the work at a path, or ``None``."""
-        line = self._works.get(path)
+        line = self._line(path)
         if line is None:
             return None
         _, year, ended, title = line.split("\t")
@@ -129,11 +222,10 @@ class TitleTable:
 
     def by_title(self, norm: str) -> tuple[str, ...]:
         """Return the paths of the works with this normalised title."""
-        found = self._by_title.get(norm)
-        if found is None:
-            return ()
-        if isinstance(found, str):
-            return (found,)
+        lines = self._names.find(_split_year(norm)[0])
+        found = [self._path(n) for n in lines if norm in self._titles_of(n)]
+        if len(found) < 2:
+            return tuple(found)
         shadowed = {
             path.replace(kind, other, 1)
             for path in found
@@ -144,44 +236,57 @@ class TitleTable:
 
     def by_loose_title(self, norm: str) -> tuple[str, ...]:
         """Return the one law whose title differs only in small words or a plural."""
-        if self._loose is None:
-            self._loose = {}
-            for title, paths in self._by_title.items():
-                if (key := loose_title(title)) is not None:
-                    # Two laws under one loose title cancel each other out.
-                    alone = isinstance(paths, str) and key not in self._loose
-                    self._loose[key] = paths if alone and isinstance(paths, str) else None
         loose = loose_title(norm)
-        path = self._loose.get(loose) if loose else None
-        return (path,) if path else ()
+        if not loose:
+            return ()
+        lines = self._loose.find(loose)
+        return tuple(self._path(n) for n in lines if loose in map(loose_title, self._titles_of(n)))[
+            :1
+        ]
 
     def by_stem(self, stem: str) -> tuple[str, ...]:
         """Return the works with this normalised title and any year, newest first.
 
         Only Acts and Regulations are covered.
         """
-        if self._stems is None:
-            self._stems = {}
-            for norm in self._by_title:
-                name, _, year = norm.rpartition(" ")
-                if name.endswith((" act", " regulations")) and len(year) == 4 and year.isdigit():
-                    self._stems.setdefault(name, []).append(year)
-        years = sorted(self._stems.get(stem, ()), reverse=True)
-        return tuple(p for year in years for p in self.by_title(f"{stem} {year}"))
+        if not stem.endswith((" act", " regulations")):
+            return ()
+        years = {
+            year
+            for number in self._names.find(stem)
+            for name, year in map(_split_year, self._titles_of(number))
+            if name == stem and len(year) == 4
+        }
+        return tuple(p for y in sorted(years, reverse=True) for p in self.by_title(f"{stem} {y}"))
 
     def by_number(self, kind: str, year: str, number: str) -> tuple[str, ...]:
         """Return the paths for a type, calendar year and number.
 
         A year before 1963 can hold two sessions, so there can be two answers.
         """
+        if self._regnal is None:
+            self._regnal = {}
+            for path in self.paths():
+                if path.count("/") == _REGNAL_PATH_PARTS - 1:
+                    work = self.get(path)
+                    key = (
+                        path.partition("/")[0],
+                        work.year or "" if work else "",
+                        path.rpartition("/")[2],
+                    )
+                    self._regnal[key] = (*self._regnal.get(key, ()), path)
         found = self._regnal.get((kind, year, number), ())
         direct = f"{kind}/{year}/{number}"
-        return (*found, direct) if direct in self._works else found
+        return (*found, direct) if self._line(direct) else found
 
 
 def _load() -> TitleTable:
-    packed = files(__package__).joinpath("data", "titles.tsv.gz").read_bytes()
-    return TitleTable(gzip.decompress(packed).decode("utf-8"))
+    data = files(__package__).joinpath("data")
+    body, index = (
+        gzip.decompress(data.joinpath(name).read_bytes())
+        for name in ("titles.tsv.gz", "titles.index.gz")
+    )
+    return TitleTable(body.decode("utf-8").rstrip("\n").split("\n"), index)
 
 
 TITLES = LazyResource(_load)

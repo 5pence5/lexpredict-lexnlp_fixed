@@ -5,7 +5,7 @@ section, only facts were taken: names, dates, number formats and check-digit wei
 
 ## Data taken from a source
 
-### legislation.gov.uk: `data/titles.tsv.gz`
+### legislation.gov.uk: `data/titles.tsv.gz` and its lookup file `data/titles.index.gz`
 
 Titles, years, numbers and repeal marks of UK legislation, from the site's lists (`/ukpga/data.csv` and so on).
 
