@@ -63,6 +63,11 @@ def test_words_that_are_not_there_are_dropped():
     assert CapReader(model).read(ODD) == ()
 
 
+def test_a_minimum_is_never_a_cap():
+    text = "The policy shall have an aggregate limit of liability of not less than $1,000,000."
+    assert CapReader(Fake(answer(cap="$1,000,000"))).read(text) == ()
+
+
 def test_words_from_another_passage_are_dropped():
     def shifted(request: Request) -> dict[str, str | None]:
         keys = request.schema["required"]
@@ -89,6 +94,13 @@ def test_spacing_and_quote_marks_may_differ():
     model = Fake(lambda _: {"1": 'the "Annual Fees"'})
     [cap] = CapReader(model).read(text)
     assert text[cap.start : cap.end] == "the  “Annual\nFees”"
+
+
+def test_capitals_may_differ_and_the_contracts_own_are_kept():
+    [cap] = CapReader(Fake(answer(cap="THE FEES PAID"))).read(ODD)
+    [same] = CapReader(Fake(lambda _: {"1": "the FEES PAID", "2": None, "3": None})).read(ODD)
+    assert same == cap
+    assert ODD[same.start : same.end] == "THE FEES PAID"
 
 
 def test_a_sentence_cut_by_a_page_break_is_shown():
