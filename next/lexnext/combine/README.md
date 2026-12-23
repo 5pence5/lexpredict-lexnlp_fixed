@@ -1,0 +1,64 @@
+# Several sources, one answer
+
+Rules and models find different things in the same text. This folder pools their finds, keeps the ones most likely to be right, and marks those a person should check. What it knows about each source is learned from labelled contracts. It needs no other package.
+
+```python
+from lexnext import Engine, Registry
+from lexnext.combine import Chooser, Combined
+
+chooser = Chooser.from_dict(json.load(open("norms.json")))
+registry = Registry()
+registry.add(Combined("norms.combined", "1.0.0", [rules, model], [chooser]))
+for item in Engine(registry).extract(text, locale="en"):
+    item.attribute("doubtful")  # should a person look?
+    item.attribute("sources")  # who saw it, such as "obligations.rules obligations.model"
+```
+
+- **No model installed?** Give `Combined` the sources you have. The chooser holds separate weights for every set of sources it was fitted on, because "not installed" is not the same as "looked and found nothing".
+- **Never measured?** For a set of sources that nobody fitted, only the most trusted source counts, and `doubtful` stays empty. No weights come with the package yet, so this is what you get until you fit your own.
+- **Another version?** A chooser refuses sources of another version than it was fitted on.
+- **Register `Combined` instead of its sources.** Beside them, every fact is reported twice.
+- `raw_score` is the chooser's estimate, not a measured confidence. `rule_id` names the sources that agree. A confidence table for `Combined` is fitted like any other, see `lexnext.calibration`.
+
+## How it works
+
+1. **Pool** (`pool.py`). Finds of one family of kinds that cover the same words, or whose cue words touch, form a group with at most one find per source.
+2. **Describe** (`signals.py`). Which sources agree, on what, which rule fired, how sure a model was, and what lies around it. A second model's verdict can be added as `checks`.
+3. **Judge** (`choose.py`). A logistic model gives each group a score. One cut-off decides what is kept, a second one what is doubtful.
+4. **Merge** (`extractor.py`). Position and value come from the most trusted source that saw the fact. Other values become `alternatives`. `parts_from` takes named parts from one source, for example conditions from the model.
+
+The design follows system combination by candidate scoring: [SpanNER](https://aclanthology.org/2021.acl-long.558/) (2021), [NetEase.AI at SemEval-2023](https://aclanthology.org/2023.semeval-1.124/) and [a trained selector over five models](https://arxiv.org/abs/2612.16771) (2026). No code or data was taken from them.
+
+## Fitting
+
+```python
+from lexnext.combine import Family, Labelled, fit
+
+NORM = Family(
+    name="norm",
+    kinds=frozenset({"obligation", "prohibition", "permission", "exemption"}),
+    main="action",
+    cue="trigger",
+    parts_from=(("condition", "obligations.model"), ("timing", "obligations.model")),
+)
+chooser = fit(contracts, family=NORM, order=("obligations.rules", "obligations.model"), ...)
+```
+
+`contracts` are `Labelled`. **A model's finds must come from a run that never trained on that contract.** Otherwise the model looks better than it is and is trusted too much. Contracts that belong together, such as those of one company, share a `unit`.
+
+## What it does so far
+
+Duties, rights, bans and exemptions in 91 training contracts that the model had not trained on. Each contract was scored by a chooser fitted without it, averaged over four ways to split them. The labels were made by an AI and checked by no person, so this is agreement with them, not accuracy. The rules had been improved with these contracts in view. The kind must be right too.
+
+| | Finds that agree | Labelled facts found | F1 |
+|---|---|---|---|
+| Rules alone | 77% | 68% | .721 |
+| Model alone, from 0.5 | 81% | 70% | .746 |
+| Hand-written merge of both | 77% | 76% | .763 |
+| Combined here | 79% | 74% | .766 |
+
+- **Combining beats the best single source. Learning does not beat the hand-written merge:** the last two rows are level. Boosted trees and more signals did no better.
+- **It does tell which finds to doubt.** Of the finds kept, 83% are not marked doubtful, and 85% of those agree. Of the doubtful ones, 48% do. With the rules alone it is 75% of finds, 86% and 55%.
+- On the 50 newest of these contracts, from more varied publishers, everything is lower: .695 combined, 78% for finds not marked doubtful.
+
+Not measured yet: contracts kept apart from all tuning, other kinds of fact, and more than two sources.
