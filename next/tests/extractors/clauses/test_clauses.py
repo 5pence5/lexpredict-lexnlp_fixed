@@ -5,7 +5,7 @@ import pytest
 
 import lexnext
 from lexnext import Block, Document, Label
-from lexnext.extractors.clauses.captions import ALIASES, types_of
+from lexnext.extractors.clauses.captions import ALIASES, form_lines, types_of
 from lexnext.extractors.clauses.extractor import (
     HEADING_BONUS,
     THRESHOLD,
@@ -165,6 +165,10 @@ def test_numbers_in_running_text_do_not_start_a_clause() -> None:
         ("AMENDMENTS AND WAIVERS", {"amendments", "waiver"}),
         ("Attorneys\u2019 Fees", {"expenses"}),
         ("Quality Agreement", set()),
+        ("Interest on late payment", {"interest", "payment"}),
+        ("Termination of this Deed", {"termination"}),
+        ("Tenant\u2019s Break Right", {"termination"}),
+        ("VAT", {"taxes"}),
         ("Miscellaneous", None),
         ("The", None),
     ],
@@ -336,3 +340,64 @@ def test_no_text_is_lost_between_the_blocks_of_a_reader() -> None:
         ("1", f"1. {TERM}"),
         (None, LAW),
     ]
+
+
+def test_letters_after_a_number_and_square_brackets() -> None:
+    text = f"6. GENERAL\n6.A {SECRET}\n6.B {TERM}\n[7. Law\n[7.1 {LAW}]"
+    assert [(c.label, c.caption) for c in split_clauses(text)] == [
+        ("6.A", "GENERAL"),
+        ("6.B", "GENERAL"),
+        ("7.1", "Law"),
+    ]
+
+
+def test_a_heading_on_its_own_belongs_to_the_paragraph_below() -> None:
+    assert split(f"Employment Term:\n\n{TERM}\n\nSalary\n\n{SECRET}") == [
+        (None, "Employment Term", TERM),
+        (None, "Salary", SECRET),
+    ]
+
+
+@pytest.mark.parametrize(("labels", "count"), [(("1.1", "1.2"), 2), (("(a)", "(b)"), 1)])
+def test_numbered_sub_clauses_of_a_reader_are_clauses(labels: tuple[str, str], count: int) -> None:
+    text = f"1 {labels[0]} {SECRET}\n{labels[1]} {TERM}"
+    middle = text.index(labels[1])
+    document = Document(
+        text,
+        blocks=(
+            Block("a", "clause", 0, len(text), label=Label("1")),
+            Block("b", "clause", 2, middle - 1, parent="a", label=Label(labels[0])),
+            Block("c", "clause", middle, len(text), parent="a", label=Label(labels[1])),
+        ),
+    )
+    assert len([c for c in clauses_of(document) if c.end - c.body > 5]) == count
+
+
+def test_lines_of_a_form_are_read() -> None:
+    text = "Minimum Term: 12 months\nNotice Period 3 Months\nGoverning law: England\nRent \u00a3500"
+    lines = form_lines(text, 0, len(text))
+    assert {kind: text[a:b] for kind, (a, b) in lines.items()} == {
+        "term": "Minimum Term: 12 months",
+        "termination": "Notice Period 3 Months",
+        "governing_law": "Governing law: England",
+        "rent": "Rent \u00a3500",
+    }
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "termination for a period of six (6) years",
+        "Contract Period and for a minimum of 6 years after it",
+        "Terminated within twenty (20) Business Days",
+        "Governing law\t50",
+    ],
+)
+def test_prose_and_contents_are_no_form_lines(text: str) -> None:
+    assert form_lines(text, 0, len(text)) == {}
+
+
+def test_a_short_form_line_gets_its_type() -> None:
+    result = lexnext.extract("Notice Period 3 Months", extractors=["clauses.linear"], locale="en")
+    assert [item.kind for item in result] == ["clause.termination"]
+    assert result[0].confidence is not None

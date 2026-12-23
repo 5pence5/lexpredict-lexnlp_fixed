@@ -1,0 +1,44 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 213,
+ "not_shown": [
+  "d1",
+  "d10",
+  "d2",
+  "d4",
+  "d6",
+  "l13",
+  "l7",
+  "n12",
+  "n13",
+  "n3",
+  "r31",
+  "t10",
+  "t15",
+  "t17",
+  "x25"
+ ],
+ "disputed": {
+  "n19": {
+   "why": "Later readers split on deadlines: [76] is how long paragraph 3.9 survives, not when the claim must be reduced / [76] is how long paragraph survives, not a time to reduce claim / \"This paragraph 3.9 shall continue to be effective until 7 years\" covers this duty",
+   "should": "(none)"
+  },
+  "n20": {
+   "why": "Later readers split on deadlines: \"promptly issue a refund\"; [76] is survival of the paragraph, not a refund deadline / only \"promptly\" times the refund; [76] is survival of the paragraph / \"promptly\" plus the 7-year limit that [76] puts on all of paragraph 3.9",
+   "should": "\"promptly\" [65]"
+  },
+  "n21": {
+   "why": "Later readers split on deadlines: [76] is survival of paragraph 3.9, not a time limit for adding the uplift / no time for the uplift itself; [76] is survival / [76] limits all of paragraph 3.9, including the uplift, to 7 years",
+   "should": "(none)"
+  },
+  "n23": {
+   "why": "Later readers split on deadlines: \"within 15 Working Days of receiving that Authority request\"; survival dates do not / \"within 15 Working Days of receiving that Authority request\" / 15 Working Days, plus 6.3 keeps paragraph 3.10 effective only until those two dates",
+   "should": "\"within 15 Working Days of receiving that Authority request\" [78]"
+  },
+  "q6": {
+   "why": "Later readers split on real: \"If no such evidence can be provided ... the Supplier shall refund\": clause 4.1.2A(c) failure / trigger is no evidence on request, not breach of the whole clause",
+   "should": "yes"
+  }
+ }
+}

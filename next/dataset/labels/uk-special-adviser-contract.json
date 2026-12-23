@@ -1,0 +1,4239 @@
+{
+ "format": "1.0",
+ "id": "uk-special-adviser-contract",
+ "language": "en",
+ "title": "Model Contract for Special Advisers (July 2026)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "employment",
+ "split": "test",
+ "group": "special-adviser-contract",
+ "publisher": "Cabinet Office",
+ "page": "https://www.gov.uk/government/publications/special-advisers-code-of-conduct",
+ "url": "https://assets.publishing.service.gov.uk/media/6a6b6e110ddb7e4831c62a84/2026-07-29_2026_Model_Contract_for_Special_Advisers.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "d04656a53ed7059be3d658dee92eb0621fb6c419146585cb66886ceb3ea5ab31",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Commencement of employment",
+   "at": {
+    "start": 648,
+    "end": 727,
+    "quote": "1. Commencement of employment\n\nYour employment will begin on [...............]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Job title and duties",
+   "at": {
+    "start": 729,
+    "end": 1189,
+    "quote": "2. Job title and duties\n\n2a. You are appointed in accordance with section 15 of the Constitutional Reform and Governance Act 2010 as a special adviser to assist [name of appointing minister], in [the Department], the Prime Minister, and the Government as a whole.\n\n2b. You will carry out your duties in accordance with the Code of Conduct for Special Advisers which is in force at the time. The Code also includes a description of the role of special advisers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2a",
+   "parent": "c2",
+   "at": {
+    "start": 754,
+    "end": 992,
+    "quote": "2a. You are appointed in accordance with section 15 of the Constitutional Reform and Governance Act 2010 as a special adviser to assist [name of appointing minister], in [the Department], the Prime Minister, and the Government as a whole."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2b",
+   "parent": "c2",
+   "at": {
+    "start": 994,
+    "end": 1189,
+    "quote": "2b. You will carry out your duties in accordance with the Code of Conduct for Special Advisers which is in force at the time. The Code also includes a description of the role of special advisers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Handbook",
+   "at": {
+    "start": 1191,
+    "end": 1429,
+    "quote": "3. Handbook\n\nFurther details of relevant policies in relation to your terms and conditions are set out in the Code of Conduct for Special Advisers and on the Special Advisers intranet, and are available from the Propriety and Ethics Team."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Salary",
+   "at": {
+    "start": 1431,
+    "end": 1819,
+    "quote": "4. Salary\n\n4a. Your salary is £[...............] a year within special adviser grade [number]. You will be paid monthly in arrears by credit transfer to your bank or building society.\n\n4b. Any increase in your salary will be determined by the Special Adviser People Board, in accordance with the procedures set out in the Special Adviser Pay Policy. Your salary will be reviewed annually."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4a",
+   "label": "4a",
+   "parent": "c4",
+   "at": {
+    "start": 1442,
+    "end": 1614,
+    "quote": "4a. Your salary is £[...............] a year within special adviser grade [number]. You will be paid monthly in arrears by credit transfer to your bank or building society."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4b",
+   "label": "4b",
+   "parent": "c4",
+   "at": {
+    "start": 1616,
+    "end": 1819,
+    "quote": "4b. Any increase in your salary will be determined by the Special Adviser People Board, in accordance with the procedures set out in the Special Adviser Pay Policy. Your salary will be reviewed annually."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Performance management and appraisal",
+   "at": {
+    "start": 1821,
+    "end": 2121,
+    "quote": "5. Performance management and appraisal\n\nYour employment requires a consistently high standard of performance. Your performance will be subject to regular appraisal and review, with an opportunity to discuss that performance with [name of appointing minister] and the Prime Minister’s Chief of Staff."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Probation and security clearance",
+   "at": {
+    "start": 2123,
+    "end": 3299,
+    "quote": "6. Probation and security clearance\n\n6a. The first 4 months of your appointment will be a probationary period.\n\n6b. Your appointment will be confirmed at the end of this period provided that you have shown you can meet the required standards of your role, and your conduct and attendance have been satisfactory. During the probationary period, your performance and suitability for continued employment will be monitored.\n\n6c. Your appointment may be terminated at any time during the probationary period, with 5 weeks’ notice. If you do not meet the required standards, your appointment will normally be terminated. In exceptional circumstances, your probationary period may be extended.\n\n6d. Your ongoing employment is conditional upon you receiving [level of security clearance] level security clearance within 4 months of the commencement of your appointment, or within any other such longer period as may be notified to you.\n\n6e. If you do not receive the required security clearance for any reason within 4 months of the commencement of your appointment, or other such period as is notified to you as above, your employment may be terminated with 5 weeks’ written notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6a",
+   "label": "6a",
+   "parent": "c6",
+   "at": {
+    "start": 2160,
+    "end": 2233,
+    "quote": "6a. The first 4 months of your appointment will be a probationary period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6b",
+   "label": "6b",
+   "parent": "c6",
+   "at": {
+    "start": 2235,
+    "end": 2543,
+    "quote": "6b. Your appointment will be confirmed at the end of this period provided that you have shown you can meet the required standards of your role, and your conduct and attendance have been satisfactory. During the probationary period, your performance and suitability for continued employment will be monitored."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6c",
+   "label": "6c",
+   "parent": "c6",
+   "at": {
+    "start": 2545,
+    "end": 2810,
+    "quote": "6c. Your appointment may be terminated at any time during the probationary period, with 5 weeks’ notice. If you do not meet the required standards, your appointment will normally be terminated. In exceptional circumstances, your probationary period may be extended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6d",
+   "label": "6d",
+   "parent": "c6",
+   "at": {
+    "start": 2812,
+    "end": 3051,
+    "quote": "6d. Your ongoing employment is conditional upon you receiving [level of security clearance] level security clearance within 4 months of the commencement of your appointment, or within any other such longer period as may be notified to you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6e",
+   "label": "6e",
+   "parent": "c6",
+   "at": {
+    "start": 3053,
+    "end": 3299,
+    "quote": "6e. If you do not receive the required security clearance for any reason within 4 months of the commencement of your appointment, or other such period as is notified to you as above, your employment may be terminated with 5 weeks’ written notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Hours of work",
+   "at": {
+    "start": 3301,
+    "end": 3731,
+    "quote": "7. Hours of work\n\n[EITHER]\n\n7a. You are required to work a minimum (over a 5 day week) of 37 hours, excluding breaks.\n\n[OR if part time]\n\n7a. You are required to work a minimum of [...] hours a week, excluding breaks.\n\n7b. You will be required to work such additional hours as may from time to time be reasonable and necessary for the efficient performance of your duties.\n\n7c. You are not entitled to the payment of any overtime."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a",
+   "label": "7a",
+   "parent": "c7",
+   "at": {
+    "start": 3329,
+    "end": 3437,
+    "quote": "7a. You are required to work a minimum (over a 5 day week) of 37 hours, excluding breaks.\n\n[OR if part time]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7a2",
+   "label": "7a (alternative)",
+   "parent": "c7",
+   "at": {
+    "start": 3439,
+    "end": 3518,
+    "quote": "7a. You are required to work a minimum of [...] hours a week, excluding breaks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7b",
+   "label": "7b",
+   "parent": "c7",
+   "at": {
+    "start": 3520,
+    "end": 3673,
+    "quote": "7b. You will be required to work such additional hours as may from time to time be reasonable and necessary for the efficient performance of your duties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7c",
+   "label": "7c",
+   "parent": "c7",
+   "at": {
+    "start": 3675,
+    "end": 3731,
+    "quote": "7c. You are not entitled to the payment of any overtime."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Annual leave",
+   "at": {
+    "start": 3733,
+    "end": 4644,
+    "quote": "8. Annual leave\n\n8a. Your annual leave allowance is 25 days, with one additional day accrued per year of service, up to a maximum of 30 days. Further details are set out in the attached Schedule 1.\n\n[OR if part time]\n\n8a. Your annual leave allowance is [...] days, with [...] additional days accrued per year of service, up to a maximum of [...] days. Further details are set out in the attached Schedule 1.\n\n8b. Your leave year runs from 1 September to 31 August.\n\n8c. When you leave the Civil Service, you may be required to use any remaining holiday entitlement during any notice period. Alternatively, where this is not possible, you will be able to claim payment on a pro rata basis for any accrued but untaken leave from that year’s annual leave entitlement. In addition, and if appropriate, you may also claim payment for up to 10 days’ unused holiday permitted to be carried over from the previous year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8a",
+   "parent": "c8",
+   "at": {
+    "start": 3750,
+    "end": 3949,
+    "quote": "8a. Your annual leave allowance is 25 days, with one additional day accrued per year of service, up to a maximum of 30 days. Further details are set out in the attached Schedule 1.\n\n[OR if part time]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a2",
+   "label": "8a (alternative)",
+   "parent": "c8",
+   "at": {
+    "start": 3951,
+    "end": 4140,
+    "quote": "8a. Your annual leave allowance is [...] days, with [...] additional days accrued per year of service, up to a maximum of [...] days. Further details are set out in the attached Schedule 1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8b",
+   "parent": "c8",
+   "at": {
+    "start": 4142,
+    "end": 4197,
+    "quote": "8b. Your leave year runs from 1 September to 31 August."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8c",
+   "parent": "c8",
+   "at": {
+    "start": 4199,
+    "end": 4644,
+    "quote": "8c. When you leave the Civil Service, you may be required to use any remaining holiday entitlement during any notice period. Alternatively, where this is not possible, you will be able to claim payment on a pro rata basis for any accrued but untaken leave from that year’s annual leave entitlement. In addition, and if appropriate, you may also claim payment for up to 10 days’ unused holiday permitted to be carried over from the previous year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Public and privilege holidays",
+   "at": {
+    "start": 4646,
+    "end": 4945,
+    "quote": "9. Public and privilege holidays\n\nSubject to the detailed rules in the Special Adviser Leave Policy, you are entitled to all public holidays and to one privilege day in addition to your annual leave allowance and you will be paid for each day. Further details are set out in the attached Schedule 1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Sickness",
+   "at": {
+    "start": 4947,
+    "end": 5226,
+    "quote": "10. Sickness\n\nThe rules relating to sickness and injury are to be found in the Special Adviser Sickness Absence Policy. These provide for absence on full pay and on half pay, depending on the length of absence and subject to a ceiling on total paid absence within a given period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Pensions",
+   "at": {
+    "start": 5228,
+    "end": 6774,
+    "quote": "11. Pensions\n\n11a. As a civil servant you are eligible to be a member of the Civil Service pension arrangements. If you were a civil servant up to the date of this appointment then your existing pension arrangement will continue. If you are new to the Civil Service, or are re-joining the Civil Service, then your pension arrangements will be as set out in your letter of appointment.\n\n11b. You can find information about the pension arrangements on the Civil Service Pensions website http://www.civilservicepensionscheme.org.uk or you can speak to the pensions administrators who are Capita.\n\n11c. Irrespective of whether you join the Civil Service pension arrangements or opt out, you will be covered by the provisions of the Civil Service Injury Benefit Scheme in the event that your death or an impairment of earning capacity results from a qualifying injury.\n\n11d. You will not be covered during your appointment as a special adviser by the provisions of the Civil Service Compensation Scheme, irrespective of whether you join the Civil Service pension arrangements or opt out.\n\n11e. Ill health retirement: in the event that you join the Civil Service pension arrangements and your health subsequently becomes such that our medical adviser agrees that you should be medically retired, you will be entitled to the ill health retirement benefits provided by the relevant pension arrangement. For this purpose, you will be treated as serving for a fixed term, expiring at the latest date at which the Administration that appointed you must end."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11a",
+   "label": "11a",
+   "parent": "c11",
+   "at": {
+    "start": 5242,
+    "end": 5612,
+    "quote": "11a. As a civil servant you are eligible to be a member of the Civil Service pension arrangements. If you were a civil servant up to the date of this appointment then your existing pension arrangement will continue. If you are new to the Civil Service, or are re-joining the Civil Service, then your pension arrangements will be as set out in your letter of appointment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11b",
+   "label": "11b",
+   "parent": "c11",
+   "at": {
+    "start": 5614,
+    "end": 5820,
+    "quote": "11b. You can find information about the pension arrangements on the Civil Service Pensions website http://www.civilservicepensionscheme.org.uk or you can speak to the pensions administrators who are Capita."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11c",
+   "label": "11c",
+   "parent": "c11",
+   "at": {
+    "start": 5822,
+    "end": 6091,
+    "quote": "11c. Irrespective of whether you join the Civil Service pension arrangements or opt out, you will be covered by the provisions of the Civil Service Injury Benefit Scheme in the event that your death or an impairment of earning capacity results from a qualifying injury."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11d",
+   "label": "11d",
+   "parent": "c11",
+   "at": {
+    "start": 6093,
+    "end": 6310,
+    "quote": "11d. You will not be covered during your appointment as a special adviser by the provisions of the Civil Service Compensation Scheme, irrespective of whether you join the Civil Service pension arrangements or opt out."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11e",
+   "label": "11e",
+   "heading": "Ill health retirement",
+   "parent": "c11",
+   "at": {
+    "start": 6312,
+    "end": 6774,
+    "quote": "11e. Ill health retirement: in the event that you join the Civil Service pension arrangements and your health subsequently becomes such that our medical adviser agrees that you should be medically retired, you will be entitled to the ill health retirement benefits provided by the relevant pension arrangement. For this purpose, you will be treated as serving for a fixed term, expiring at the latest date at which the Administration that appointed you must end."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Maternity, paternity, adoption, shared parental and parental leave",
+   "at": {
+    "start": 6776,
+    "end": 7104,
+    "quote": "12. Maternity, paternity, adoption, shared parental and parental leave Entitlements to maternity, paternity, adoption and shared parental leave and pay, and to unpaid parental leave, are set out in the policies for special advisers, which details the qualifying conditions for such leave and the manner in which it may be taken."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Special leave",
+   "at": {
+    "start": 7106,
+    "end": 7212,
+    "quote": "13. Special leave\n\nDetails of provision for special leave are set out in the Special Adviser Leave Policy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Place of work",
+   "at": {
+    "start": 7214,
+    "end": 7398,
+    "quote": "14. Place of work\n\nYour current place of employment is [...............] but you may be required to work at any place which is within reasonable daily travelling distance of your home."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Training",
+   "at": {
+    "start": 7400,
+    "end": 7882,
+    "quote": "15. Training\n\nDuring your employment:\n\ni. you must complete all mandatory training required by your department, which will be paid for. Further details of this training are set out on the intranet of your host department and the Civil Service learning platform; and\n\nii. you are entitled to take part in various training courses which we may provide from time to time in-house. Specific details of what courses might be available can be found on the Civil Service learning platform."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15i",
+   "label": "15(i)",
+   "parent": "c15",
+   "at": {
+    "start": 7439,
+    "end": 7665,
+    "quote": "i. you must complete all mandatory training required by your department, which will be paid for. Further details of this training are set out on the intranet of your host department and the Civil Service learning platform; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15ii",
+   "label": "15(ii)",
+   "parent": "c15",
+   "at": {
+    "start": 7667,
+    "end": 7882,
+    "quote": "ii. you are entitled to take part in various training courses which we may provide from time to time in-house. Specific details of what courses might be available can be found on the Civil Service learning platform."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Benefits",
+   "at": {
+    "start": 7884,
+    "end": 7964,
+    "quote": "16. Benefits\n\nYou are not entitled to any other benefits during your employment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Notice and termination",
+   "at": {
+    "start": 7966,
+    "end": 10145,
+    "quote": "17. Notice and termination\n\n17a. Because of the power of the Crown to dismiss at will, you are not entitled to a period of notice terminating your employment. Given the terms of the Constitutional Reform and Governance Act (2010), you will be dismissed if the Prime Minister withdraws his consent, or the minister who selected you for appointment no longer wishes you to continue in the role. However, unless your employment is terminated (i) by agreement, (ii) in accordance with paragraph 17b below, or (iii) on grounds justifying summary dismissal at common law, you will normally be given not less than 3 months’ notice in writing terminating your employment. On the expiry of such notice, your employment will terminate.\n\n17b. Your employment will automatically terminate without notice not later than:\n\ni. when [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her; or\n\nii. if earlier, at the end of the day after the day of the UK parliamentary general election following your appointment; or\n\niii. if earlier (except, in either of the dates in this paragraph 17b(iii) where you have the express agreement of your appointing minister and the Prime Minister to continue in post):\n\na. on the first day of the Pre-Election Period immediately prior to a UK general election; or\n\nb. if it is agreed that your appointment can continue beyond the start of the Pre-Election Period until the dissolution of Parliament, on the dissolution of Parliament prior to a UK general election.\n\n17c. You may terminate your employment by giving not less than 5 weeks’ notice in writing to your appointing minister and the Prime Minister’s Chief of Staff.\n\n17d. If your employment is terminated in circumstances other than those set out in paragraph 17b i, ii or iii, then we may, in our sole and absolute discretion, make a payment in lieu of notice. This will be equal to the basic salary (as at the date of termination) which you would have been entitled to receive during the notice period or, if notice has already been given, during the remainder of the notice period, less tax and National Insurance contributions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17a",
+   "label": "17a",
+   "parent": "c17",
+   "at": {
+    "start": 7994,
+    "end": 8691,
+    "quote": "17a. Because of the power of the Crown to dismiss at will, you are not entitled to a period of notice terminating your employment. Given the terms of the Constitutional Reform and Governance Act (2010), you will be dismissed if the Prime Minister withdraws his consent, or the minister who selected you for appointment no longer wishes you to continue in the role. However, unless your employment is terminated (i) by agreement, (ii) in accordance with paragraph 17b below, or (iii) on grounds justifying summary dismissal at common law, you will normally be given not less than 3 months’ notice in writing terminating your employment. On the expiry of such notice, your employment will terminate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17ai",
+   "label": "17a(i)",
+   "parent": "c17a",
+   "at": {
+    "start": 8405,
+    "end": 8422,
+    "quote": "(i) by agreement,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17aii",
+   "label": "17a(ii)",
+   "parent": "c17a",
+   "at": {
+    "start": 8423,
+    "end": 8470,
+    "quote": "(ii) in accordance with paragraph 17b below, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17aiii",
+   "label": "17a(iii)",
+   "parent": "c17a",
+   "at": {
+    "start": 8471,
+    "end": 8691,
+    "quote": "(iii) on grounds justifying summary dismissal at common law, you will normally be given not less than 3 months’ notice in writing terminating your employment. On the expiry of such notice, your employment will terminate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17b",
+   "label": "17b",
+   "parent": "c17",
+   "at": {
+    "start": 8693,
+    "end": 9519,
+    "quote": "17b. Your employment will automatically terminate without notice not later than:\n\ni. when [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her; or\n\nii. if earlier, at the end of the day after the day of the UK parliamentary general election following your appointment; or\n\niii. if earlier (except, in either of the dates in this paragraph 17b(iii) where you have the express agreement of your appointing minister and the Prime Minister to continue in post):\n\na. on the first day of the Pre-Election Period immediately prior to a UK general election; or\n\nb. if it is agreed that your appointment can continue beyond the start of the Pre-Election Period until the dissolution of Parliament, on the dissolution of Parliament prior to a UK general election."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17bi",
+   "label": "17b(i)",
+   "parent": "c17b",
+   "at": {
+    "start": 8775,
+    "end": 8912,
+    "quote": "i. when [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17bii",
+   "label": "17b(ii)",
+   "parent": "c17b",
+   "at": {
+    "start": 8914,
+    "end": 9037,
+    "quote": "ii. if earlier, at the end of the day after the day of the UK parliamentary general election following your appointment; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17biii",
+   "label": "17b(iii)",
+   "parent": "c17b",
+   "at": {
+    "start": 9039,
+    "end": 9519,
+    "quote": "iii. if earlier (except, in either of the dates in this paragraph 17b(iii) where you have the express agreement of your appointing minister and the Prime Minister to continue in post):\n\na. on the first day of the Pre-Election Period immediately prior to a UK general election; or\n\nb. if it is agreed that your appointment can continue beyond the start of the Pre-Election Period until the dissolution of Parliament, on the dissolution of Parliament prior to a UK general election."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17biiia",
+   "label": "17b(iii)(a)",
+   "parent": "c17biii",
+   "at": {
+    "start": 9225,
+    "end": 9318,
+    "quote": "a. on the first day of the Pre-Election Period immediately prior to a UK general election; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17biiib",
+   "label": "17b(iii)(b)",
+   "parent": "c17biii",
+   "at": {
+    "start": 9320,
+    "end": 9519,
+    "quote": "b. if it is agreed that your appointment can continue beyond the start of the Pre-Election Period until the dissolution of Parliament, on the dissolution of Parliament prior to a UK general election."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17c",
+   "label": "17c",
+   "parent": "c17",
+   "at": {
+    "start": 9521,
+    "end": 9679,
+    "quote": "17c. You may terminate your employment by giving not less than 5 weeks’ notice in writing to your appointing minister and the Prime Minister’s Chief of Staff."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17d",
+   "label": "17d",
+   "parent": "c17",
+   "at": {
+    "start": 9681,
+    "end": 10145,
+    "quote": "17d. If your employment is terminated in circumstances other than those set out in paragraph 17b i, ii or iii, then we may, in our sole and absolute discretion, make a payment in lieu of notice. This will be equal to the basic salary (as at the date of termination) which you would have been entitled to receive during the notice period or, if notice has already been given, during the remainder of the notice period, less tax and National Insurance contributions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Severance",
+   "at": {
+    "start": 10147,
+    "end": 12307,
+    "quote": "18. Severance\n\n18a. If your employment automatically terminates in any of the circumstances set out in paragraph 17b i, ii or iii, you are entitled to a severance payment calculated in accordance with paragraph 18c. This is subject to your agreement that should you be reappointed as a special adviser you will repay your severance pay less the amount of salary you would have been paid had you been employed during the period between the termination of your previous contract and your re-appointment on a fresh contract.\n\n18b. Special advisers who have been publicly identified as a candidate or prospective candidate for election to the UK Parliament, the Scottish Parliament, the Welsh Parliament, or the Northern Ireland Assembly must resign at the start of the short campaign period ahead of the election. Special advisers who resign in these circumstances are not entitled to receive a severance payment.\n\n18c. Severance pay will be calculated as follows:\n\n[EITHER]\n\nIf termination occurs at any time during the first year of service, you will receive three months’ pay. You will receive a month’s pay for each additional completed year of service after the first year, subject to an overall maximum of six months’ pay. If you have been re-appointed as soon as practicable following an earlier appointment then any service accrued in your previous appointment(s) will be included in the calculation.\n\n[OR, if employed less than 6 months ahead of a UK general election]\n\nSince a UK general election has to take place within the next 6 months you will not be entitled to any severance pay (unless you are covered by the circumstances applicable on re-appointment as set out in paragraph 18a).\n\nBut if [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her before the dissolution of Parliament prior to the general election, you will receive severance pay equivalent to the amount of salary you would have been paid had you been employed up to the dissolution of Parliament, subject to a maximum of 3 months’ pay.\n\n18d. Any severance payment made under paragraph 18a is non-pensionable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18a",
+   "label": "18a",
+   "parent": "c18",
+   "at": {
+    "start": 10162,
+    "end": 10668,
+    "quote": "18a. If your employment automatically terminates in any of the circumstances set out in paragraph 17b i, ii or iii, you are entitled to a severance payment calculated in accordance with paragraph 18c. This is subject to your agreement that should you be reappointed as a special adviser you will repay your severance pay less the amount of salary you would have been paid had you been employed during the period between the termination of your previous contract and your re-appointment on a fresh contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18b",
+   "label": "18b",
+   "parent": "c18",
+   "at": {
+    "start": 10670,
+    "end": 11057,
+    "quote": "18b. Special advisers who have been publicly identified as a candidate or prospective candidate for election to the UK Parliament, the Scottish Parliament, the Welsh Parliament, or the Northern Ireland Assembly must resign at the start of the short campaign period ahead of the election. Special advisers who resign in these circumstances are not entitled to receive a severance payment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18c",
+   "label": "18c",
+   "parent": "c18",
+   "at": {
+    "start": 11059,
+    "end": 12234,
+    "quote": "18c. Severance pay will be calculated as follows:\n\n[EITHER]\n\nIf termination occurs at any time during the first year of service, you will receive three months’ pay. You will receive a month’s pay for each additional completed year of service after the first year, subject to an overall maximum of six months’ pay. If you have been re-appointed as soon as practicable following an earlier appointment then any service accrued in your previous appointment(s) will be included in the calculation.\n\n[OR, if employed less than 6 months ahead of a UK general election]\n\nSince a UK general election has to take place within the next 6 months you will not be entitled to any severance pay (unless you are covered by the circumstances applicable on re-appointment as set out in paragraph 18a).\n\nBut if [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her before the dissolution of Parliament prior to the general election, you will receive severance pay equivalent to the amount of salary you would have been paid had you been employed up to the dissolution of Parliament, subject to a maximum of 3 months’ pay."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18d",
+   "label": "18d",
+   "parent": "c18",
+   "at": {
+    "start": 12236,
+    "end": 12307,
+    "quote": "18d. Any severance payment made under paragraph 18a is non-pensionable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Conduct and Confidentiality",
+   "at": {
+    "start": 12309,
+    "end": 15252,
+    "quote": "19. Conduct and Confidentiality\n\n19a. You are a servant of the Crown and you owe duties of confidentiality and loyal service to the Crown. You are required to exercise care in the use of information acquired in the course of your official duties and to protect information which is held in confidence. An account of the constitutional position and the rules governing confidentiality and the use of official information is set out in the Code of Conduct for Special Advisers and on the intranets of both the Cabinet Office and your host department. You are also subject to the Official Secrets Act 1989.\n\n19b. You are required to abide by the conduct provisions of the Departmental Staff Handbook, including those relating to the acceptance of gifts or hospitality. Provisions relating to declaration of interests are set out in a separate policy for special advisers. The rules which apply to you relating to involvement in political activities are set out in the Code of Conduct for Special Advisers.\n\n19c. You are required to conduct yourself in accordance with the provisions of the Code of Conduct for Special Advisers and the Civil Service Code, except for those aspects which relate to the impartiality and objectivity of the Civil Service and of civil servants. Copies of both Codes have been provided to you.\n\n19d. If you wish to take part in any outside activity where information or experience gained in the course of your work is likely to be relevant, you must first seek permission from your appointing minister, the Head of the Department where you work, and the Prime Minister’s Chief of Staff.\n\n19e. You must comply with the rules on the publication of personal memoirs and books based on official experience set out in the Code of Conduct for Special Advisers and the Civil Service Management Code. You must not publish or broadcast personal memoirs reflecting your experience in government, or enter into commitments to do so, while in Crown employment. After leaving Crown employment, the permission of the Cabinet Secretary must be obtained before publishing any such memoirs or books. You must submit any draft manuscripts for comment to the Cabinet Secretary in good time in advance of publication.\n\n19f. Special adviser positions are designated as sensitive posts within departments. As a condition of taking up such a post, you will be taken to have assigned to the Crown copyright in any future work which relates to your employment and/or which contains or relies upon official information which came into your possession by virtue of your employment as a special adviser. Where permission to publish the work (or parts of it) is provided by the Head of the Department and the Cabinet Secretary, the Crown will reassign copyright in the relevant part of the work. Detailed rules are set out in section 4.2 of the Civil Service Management Code and on the intranets of both the Cabinet Office and your host department."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19a",
+   "label": "19a",
+   "parent": "c19",
+   "at": {
+    "start": 12342,
+    "end": 12912,
+    "quote": "19a. You are a servant of the Crown and you owe duties of confidentiality and loyal service to the Crown. You are required to exercise care in the use of information acquired in the course of your official duties and to protect information which is held in confidence. An account of the constitutional position and the rules governing confidentiality and the use of official information is set out in the Code of Conduct for Special Advisers and on the intranets of both the Cabinet Office and your host department. You are also subject to the Official Secrets Act 1989."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19b",
+   "label": "19b",
+   "parent": "c19",
+   "at": {
+    "start": 12914,
+    "end": 13311,
+    "quote": "19b. You are required to abide by the conduct provisions of the Departmental Staff Handbook, including those relating to the acceptance of gifts or hospitality. Provisions relating to declaration of interests are set out in a separate policy for special advisers. The rules which apply to you relating to involvement in political activities are set out in the Code of Conduct for Special Advisers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19c",
+   "label": "19c",
+   "parent": "c19",
+   "at": {
+    "start": 13313,
+    "end": 13626,
+    "quote": "19c. You are required to conduct yourself in accordance with the provisions of the Code of Conduct for Special Advisers and the Civil Service Code, except for those aspects which relate to the impartiality and objectivity of the Civil Service and of civil servants. Copies of both Codes have been provided to you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19d",
+   "label": "19d",
+   "parent": "c19",
+   "at": {
+    "start": 13628,
+    "end": 13919,
+    "quote": "19d. If you wish to take part in any outside activity where information or experience gained in the course of your work is likely to be relevant, you must first seek permission from your appointing minister, the Head of the Department where you work, and the Prime Minister’s Chief of Staff."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19e",
+   "label": "19e",
+   "parent": "c19",
+   "at": {
+    "start": 13921,
+    "end": 14530,
+    "quote": "19e. You must comply with the rules on the publication of personal memoirs and books based on official experience set out in the Code of Conduct for Special Advisers and the Civil Service Management Code. You must not publish or broadcast personal memoirs reflecting your experience in government, or enter into commitments to do so, while in Crown employment. After leaving Crown employment, the permission of the Cabinet Secretary must be obtained before publishing any such memoirs or books. You must submit any draft manuscripts for comment to the Cabinet Secretary in good time in advance of publication."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19f",
+   "label": "19f",
+   "parent": "c19",
+   "at": {
+    "start": 14532,
+    "end": 15252,
+    "quote": "19f. Special adviser positions are designated as sensitive posts within departments. As a condition of taking up such a post, you will be taken to have assigned to the Crown copyright in any future work which relates to your employment and/or which contains or relies upon official information which came into your possession by virtue of your employment as a special adviser. Where permission to publish the work (or parts of it) is provided by the Head of the Department and the Cabinet Secretary, the Crown will reassign copyright in the relevant part of the work. Detailed rules are set out in section 4.2 of the Civil Service Management Code and on the intranets of both the Cabinet Office and your host department."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Disciplinary and grievance procedures",
+   "at": {
+    "start": 15254,
+    "end": 15930,
+    "quote": "20. Disciplinary and grievance procedures\n\n20a. Disciplinary matters are dealt with in accordance with procedures which are set out in the Special Adviser Discipline Policy. The responsibility for disciplinary matters rests with your appointing minister and the Prime Minister’s Chief of Staff. The inefficiency policies set out in the Cabinet Office policies do not apply to you.\n\n20b. If you have any grievances relating to your employment, or if you wish to appeal against any decisions or actions which affect you adversely, you must bring this to the attention of [name of appointing minister], the Permanent Secretary, and the Prime Minister’s Chief of Staff in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20a",
+   "label": "20a",
+   "parent": "c20",
+   "at": {
+    "start": 15297,
+    "end": 15634,
+    "quote": "20a. Disciplinary matters are dealt with in accordance with procedures which are set out in the Special Adviser Discipline Policy. The responsibility for disciplinary matters rests with your appointing minister and the Prime Minister’s Chief of Staff. The inefficiency policies set out in the Cabinet Office policies do not apply to you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20b",
+   "label": "20b",
+   "parent": "c20",
+   "at": {
+    "start": 15636,
+    "end": 15930,
+    "quote": "20b. If you have any grievances relating to your employment, or if you wish to appeal against any decisions or actions which affect you adversely, you must bring this to the attention of [name of appointing minister], the Permanent Secretary, and the Prime Minister’s Chief of Staff in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Acceptance of outside appointments",
+   "at": {
+    "start": 15932,
+    "end": 17373,
+    "quote": "21. Acceptance of outside appointments\n\n21a. Special advisers are subject to the Business Appointment Rules for Civil Servants. Under the Rules, they are required to submit an application to the Head of their former Department for any new appointments or employment they wish to take up after leaving the Civil Service. This requirement applies to special advisers of equivalent standing to the Senior Civil Service for two years after leaving the Civil Service, and to other special advisers for one year.\n\n21b. Applications from special advisers of equivalent standing to Director General and above are referred to the Civil Service Commission. Decisions on these applications are taken by the former Head of Department based on the Commission’s advice. The target timescale for completion of this process is 20 working days. Applications from other special advisers are handled within the relevant former Department, and the Head of the former Department makes the decision on the application. A special adviser who is unhappy with the decision on their application may appeal to the Lead Non- Executive Director of their former Department. In the case of special advisers of equivalent standing to Director General and above, the Commission’s advice, and the decision of the Head of the former Department, will be published. The full Business Appointment Rules for Civil Servants are appended to the Code of Conduct for Special Advisers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21a",
+   "label": "21a",
+   "parent": "c21",
+   "at": {
+    "start": 15972,
+    "end": 16438,
+    "quote": "21a. Special advisers are subject to the Business Appointment Rules for Civil Servants. Under the Rules, they are required to submit an application to the Head of their former Department for any new appointments or employment they wish to take up after leaving the Civil Service. This requirement applies to special advisers of equivalent standing to the Senior Civil Service for two years after leaving the Civil Service, and to other special advisers for one year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21b",
+   "label": "21b",
+   "parent": "c21",
+   "at": {
+    "start": 16440,
+    "end": 17373,
+    "quote": "21b. Applications from special advisers of equivalent standing to Director General and above are referred to the Civil Service Commission. Decisions on these applications are taken by the former Head of Department based on the Commission’s advice. The target timescale for completion of this process is 20 working days. Applications from other special advisers are handled within the relevant former Department, and the Head of the former Department makes the decision on the application. A special adviser who is unhappy with the decision on their application may appeal to the Lead Non- Executive Director of their former Department. In the case of special advisers of equivalent standing to Director General and above, the Commission’s advice, and the decision of the Head of the former Department, will be published. The full Business Appointment Rules for Civil Servants are appended to the Code of Conduct for Special Advisers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Collective Bargaining",
+   "at": {
+    "start": 17375,
+    "end": 17822,
+    "quote": "22. Collective Bargaining\n\nYour terms of employment will be in accordance with collective agreements entered into with the trade unions recognised in respect of special advisers from time to time. When changes to terms of employment are agreed through collective bargaining those changes are automatically incorporated into your contract. You will be notified of any such changes through correspondence or notices on the Special Advisers intranet."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Statutory Particulars",
+   "at": {
+    "start": 17824,
+    "end": 18065,
+    "quote": "23. Statutory Particulars\n\nThe further particulars of terms of employment not contained in the body of this contract which must be given to you in compliance with Part 1 of the Employment Rights Act 1996 are given in the attached Schedule 1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS1",
+   "label": "Schedule 1",
+   "heading": "EMPLOYMENT RIGHTS ACT 1996 - PART 1",
+   "at": {
+    "start": 18175,
+    "end": 19091,
+    "quote": "SCHEDULE 1\n\nEMPLOYMENT RIGHTS ACT 1996 - PART 1\n\nThe following information is given to supplement the information given in the body of the contract in order to comply with the requirements of Part 1 of the Act.\n\nContinuous employment\n\nYour period of continuous employment began on [...............].\n\nAnnual leave\n\nYou will be entitled to 25 days annual leave plus one additional day accrued as per the table below:\n\nLength of Service Annual leave entitlement Up to 1 year 25 days 1 year - up to 2 years 26 days 2 years - up to 3 years 27 days 3 years - up to 4 years 28 days 4 years - up to 5 years 29 days 5 years or more 30 days Public and privilege holidays\n\nThere is one privilege day for the King's Birthday holiday (i.e. either the Friday preceding, or the Tuesday after, the Spring Bank Holiday).\n\nYou may be required to work on a public holiday or privilege day. If so, you are entitled to time off in lieu."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS1a",
+   "label": "Continuous employment",
+   "heading": "Continuous employment",
+   "parent": "cS1",
+   "at": {
+    "start": 18387,
+    "end": 18474,
+    "quote": "Continuous employment\n\nYour period of continuous employment began on [...............]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS1b",
+   "label": "Annual leave",
+   "heading": "Annual leave",
+   "parent": "cS1",
+   "at": {
+    "start": 18476,
+    "end": 18806,
+    "quote": "Annual leave\n\nYou will be entitled to 25 days annual leave plus one additional day accrued as per the table below:\n\nLength of Service Annual leave entitlement Up to 1 year 25 days 1 year - up to 2 years 26 days 2 years - up to 3 years 27 days 3 years - up to 4 years 28 days 4 years - up to 5 years 29 days 5 years or more 30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS1c",
+   "label": "Public and privilege holidays",
+   "heading": "Public and privilege holidays",
+   "parent": "cS1",
+   "at": {
+    "start": 18807,
+    "end": 19091,
+    "quote": "Public and privilege holidays\n\nThere is one privilege day for the King's Birthday holiday (i.e. either the Friday preceding, or the Tuesday after, the Spring Bank Holiday).\n\nYou may be required to work on a public holiday or privilege day. If so, you are entitled to time off in lieu."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Employee",
+   "kind": "person",
+   "at": {
+    "start": 562,
+    "end": 570,
+    "quote": "Employee"
+   },
+   "role": "Employee",
+   "note": "Blank name. Written as 'you' in the body.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 562,
+     "end": 570,
+     "quote": "Employee"
+    },
+    {
+     "start": 18104,
+     "end": 18112,
+     "quote": "Employee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "appointing minister",
+   "kind": "person",
+   "at": {
+    "start": 582,
+    "end": 601,
+    "quote": "appointing minister"
+   },
+   "note": "Blank name. Acts for the Crown as appointing authority.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 582,
+     "end": 601,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 899,
+     "end": 918,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 2060,
+     "end": 2079,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 8792,
+     "end": 8811,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 9159,
+     "end": 9178,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 9619,
+     "end": 9638,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 11861,
+     "end": 11880,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 13815,
+     "end": 13834,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 15488,
+     "end": 15507,
+     "quote": "appointing minister"
+    },
+    {
+     "start": 15832,
+     "end": 15851,
+     "quote": "appointing minister"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Crown",
+   "kind": "public_body",
+   "at": {
+    "start": 640,
+    "end": 645,
+    "quote": "Crown"
+   },
+   "note": "The employer, written as 'we' and 'our'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 513,
+     "end": 518,
+     "quote": "Crown"
+    },
+    {
+     "start": 640,
+     "end": 645,
+     "quote": "Crown"
+    },
+    {
+     "start": 8027,
+     "end": 8032,
+     "quote": "Crown"
+    },
+    {
+     "start": 12372,
+     "end": 12377,
+     "quote": "Crown"
+    },
+    {
+     "start": 12441,
+     "end": 12446,
+     "quote": "Crown"
+    },
+    {
+     "start": 14264,
+     "end": 14269,
+     "quote": "Crown"
+    },
+    {
+     "start": 14296,
+     "end": 14301,
+     "quote": "Crown"
+    },
+    {
+     "start": 14700,
+     "end": 14705,
+     "quote": "Crown"
+    },
+    {
+     "start": 15036,
+     "end": 15041,
+     "quote": "Crown"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Special Adviser People Board",
+   "kind": "public_body",
+   "at": {
+    "start": 1674,
+    "end": 1702,
+    "quote": "Special Adviser People Board"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1674,
+     "end": 1702,
+     "quote": "Special Adviser People Board"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "p4",
+   "name": "Prime Minister’s Chief of Staff",
+   "kind": "person",
+   "at": {
+    "start": 2089,
+    "end": 2120,
+    "quote": "Prime Minister’s Chief of Staff"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 2089,
+     "end": 2120,
+     "quote": "Prime Minister’s Chief of Staff"
+    },
+    {
+     "start": 9647,
+     "end": 9678,
+     "quote": "Prime Minister’s Chief of Staff"
+    },
+    {
+     "start": 13887,
+     "end": 13918,
+     "quote": "Prime Minister’s Chief of Staff"
+    },
+    {
+     "start": 15516,
+     "end": 15547,
+     "quote": "Prime Minister’s Chief of Staff"
+    },
+    {
+     "start": 15887,
+     "end": 15918,
+     "quote": "Prime Minister’s Chief of Staff"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "Head of the Department",
+   "kind": "person",
+   "at": {
+    "start": 13840,
+    "end": 13862,
+    "quote": "Head of the Department"
+   },
+   "aliases": [
+    "Head of their former Department",
+    "former Head of Department",
+    "Head of the former Department"
+   ],
+   "note": "Also used for the former Department's head, who is taken as the same office. The department itself is not named.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 13840,
+     "end": 13862,
+     "quote": "Head of the Department"
+    },
+    {
+     "start": 14982,
+     "end": 15004,
+     "quote": "Head of the Department"
+    },
+    {
+     "start": 16127,
+     "end": 16158,
+     "quote": "Head of their former Department"
+    },
+    {
+     "start": 16628,
+     "end": 16653,
+     "quote": "former Head of Department"
+    },
+    {
+     "start": 16860,
+     "end": 16889,
+     "quote": "Head of the former Department"
+    },
+    {
+     "start": 17211,
+     "end": 17240,
+     "quote": "Head of the former Department"
+    }
+   ],
+   "found_by": "ab",
+   "disputed": "'Head of the Department where you work' and 'Head of the former Department' after leaving may be different office-holders."
+  },
+  {
+   "id": "p6",
+   "name": "Cabinet Secretary",
+   "kind": "person",
+   "at": {
+    "start": 14336,
+    "end": 14353,
+    "quote": "Cabinet Secretary"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 14336,
+     "end": 14353,
+     "quote": "Cabinet Secretary"
+    },
+    {
+     "start": 14473,
+     "end": 14490,
+     "quote": "Cabinet Secretary"
+    },
+    {
+     "start": 15013,
+     "end": 15030,
+     "quote": "Cabinet Secretary"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 562,
+    "end": 570,
+    "quote": "Employee"
+   },
+   "meaning": {
+    "start": 539,
+    "end": 556,
+    "quote": "[...............]"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 562,
+     "end": 570,
+     "quote": "Employee"
+    },
+    {
+     "start": 18104,
+     "end": 18112,
+     "quote": "Employee"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2300,
+    "end": 2433,
+    "quote": "provided that you have shown you can meet the required standards of your role, and your conduct and attendance have been satisfactory"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2650,
+    "end": 2691,
+    "quote": "If you do not meet the required standards"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2739,
+    "end": 2767,
+    "quote": "In exceptional circumstances"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3057,
+    "end": 3234,
+    "quote": "If you do not receive the required security clearance for any reason within 4 months of the commencement of your appointment, or other such period as is notified to you as above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4203,
+    "end": 4235,
+    "quote": "When you leave the Civil Service"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4339,
+    "end": 4365,
+    "quote": "where this is not possible"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4515,
+    "end": 4529,
+    "quote": "if appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 5992,
+    "end": 6090,
+    "quote": "in the event that your death or an impairment of earning capacity results from a qualifying injury"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6340,
+    "end": 6516,
+    "quote": "in the event that you join the Civil Service pension arrangements and your health subsequently becomes such that our medical adviser agrees that you should be medically retired"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 8219,
+    "end": 8357,
+    "quote": "if the Prime Minister withdraws his consent, or the minister who selected you for appointment no longer wishes you to continue in the role"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 8368,
+    "end": 8530,
+    "quote": "unless your employment is terminated (i) by agreement, (ii) in accordance with paragraph 17b below, or (iii) on grounds justifying summary dismissal at common law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 9686,
+    "end": 9790,
+    "quote": "If your employment is terminated in circumstances other than those set out in paragraph 17b i, ii or iii"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 10167,
+    "end": 10276,
+    "quote": "If your employment automatically terminates in any of the circumstances set out in paragraph 17b i, ii or iii"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10371,
+    "end": 10667,
+    "quote": "subject to your agreement that should you be reappointed as a special adviser you will repay your severance pay less the amount of salary you would have been paid had you been employed during the period between the termination of your previous contract and your re-appointment on a fresh contract"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 10402,
+    "end": 10448,
+    "quote": "should you be reappointed as a special adviser"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 10692,
+    "end": 10880,
+    "quote": "who have been publicly identified as a candidate or prospective candidate for election to the UK Parliament, the Scottish Parliament, the Welsh Parliament, or the Northern Ireland Assembly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 10975,
+    "end": 11008,
+    "quote": "who resign in these circumstances"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 11120,
+    "end": 11186,
+    "quote": "If termination occurs at any time during the first year of service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 11741,
+    "end": 11841,
+    "quote": "unless you are covered by the circumstances applicable on re-appointment as set out in paragraph 18a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 11849,
+    "end": 12044,
+    "quote": "if [name of appointing minister] ceases to hold the ministerial office in relation to which you were appointed to assist him/her before the dissolution of Parliament prior to the general election"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 13461,
+    "end": 13577,
+    "quote": "except for those aspects which relate to the impartiality and objectivity of the Civil Service and of civil servants"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 13633,
+    "end": 13772,
+    "quote": "If you wish to take part in any outside activity where information or experience gained in the course of your work is likely to be relevant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 14909,
+    "end": 15030,
+    "quote": "Where permission to publish the work (or parts of it) is provided by the Head of the Department and the Cabinet Secretary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 15641,
+    "end": 15781,
+    "quote": "If you have any grievances relating to your employment, or if you wish to appeal against any decisions or actions which affect you adversely"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 16947,
+    "end": 17000,
+    "quote": "who is unhappy with the decision on their application"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 17076,
+    "end": 17160,
+    "quote": "In the case of special advisers of equivalent standing to Director General and above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 19047,
+    "end": 19052,
+    "quote": "If so"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 52,
+    "end": 61,
+    "quote": "July 2026"
+   },
+   "note": "Date of the model contract. No day given.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 709,
+    "end": 726,
+    "quote": "[...............]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "4",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 2174,
+    "end": 2182,
+    "quote": "4 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 2633,
+    "end": 2640,
+    "quote": "5 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2936,
+    "end": 2944,
+    "quote": "4 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 3133,
+    "end": 3141,
+    "quote": "4 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "5",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 3275,
+    "end": 3282,
+    "quote": "5 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 3376,
+    "end": 3381,
+    "quote": "5 day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "37",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 3391,
+    "end": 3399,
+    "quote": "37 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 3481,
+    "end": 3492,
+    "quote": "[...] hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "25",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 3785,
+    "end": 3792,
+    "quote": "25 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 3799,
+    "end": 3817,
+    "quote": "one additional day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 3866,
+    "end": 3873,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 3986,
+    "end": 3996,
+    "quote": "[...] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 4003,
+    "end": 4024,
+    "quote": "[...] additional days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 4073,
+    "end": 4083,
+    "quote": "[...] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 4172,
+    "end": 4183,
+    "quote": "1 September"
+   },
+   "note": "No year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 4187,
+    "end": 4196,
+    "quote": "31 August"
+   },
+   "note": "No year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 4568,
+    "end": 4575,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t52",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 4794,
+    "end": 4811,
+    "quote": "one privilege day"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 8573,
+    "end": 8581,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "5",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 9584,
+    "end": 9591,
+    "quote": "5 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 11205,
+    "end": 11217,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 11241,
+    "end": 11248,
+    "quote": "a month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 11356,
+    "end": 11366,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 11581,
+    "end": 11589,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 11685,
+    "end": 11693,
+    "quote": "6 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 12220,
+    "end": 12228,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t28",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 16352,
+    "end": 16361,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 16429,
+    "end": 16437,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 16743,
+    "end": 16758,
+    "quote": "20 working days"
+   },
+   "note": "A target for deciding applications, with no duty word.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t31",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 18147,
+    "end": 18157,
+    "quote": "…………………….."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t32",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 18162,
+    "end": 18173,
+    "quote": "……………………………"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t33",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 18456,
+    "end": 18473,
+    "quote": "[...............]"
+   },
+   "note": "Start of continuous employment.",
+   "found_by": "a"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "value": "25",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18514,
+    "end": 18521,
+    "quote": "25 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t35",
+   "kind": "duration",
+   "value": "1",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18540,
+    "end": 18558,
+    "quote": "one additional day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t36",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18641,
+    "end": 18647,
+    "quote": "1 year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t37",
+   "kind": "duration",
+   "value": "25",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18648,
+    "end": 18655,
+    "quote": "25 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t38",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18656,
+    "end": 18662,
+    "quote": "1 year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t39",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18671,
+    "end": 18678,
+    "quote": "2 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t40",
+   "kind": "duration",
+   "value": "26",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18679,
+    "end": 18686,
+    "quote": "26 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t41",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18687,
+    "end": 18694,
+    "quote": "2 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t42",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18703,
+    "end": 18710,
+    "quote": "3 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t43",
+   "kind": "duration",
+   "value": "27",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18711,
+    "end": 18718,
+    "quote": "27 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t44",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18719,
+    "end": 18726,
+    "quote": "3 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t45",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18735,
+    "end": 18742,
+    "quote": "4 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t46",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18743,
+    "end": 18750,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t47",
+   "kind": "duration",
+   "value": "4",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18751,
+    "end": 18758,
+    "quote": "4 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t48",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18767,
+    "end": 18774,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t49",
+   "kind": "duration",
+   "value": "29",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18775,
+    "end": 18782,
+    "quote": "29 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t50",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 18783,
+    "end": 18790,
+    "quote": "5 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t51",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 18799,
+    "end": 18806,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 2281,
+    "end": 2299,
+    "quote": "end of this period"
+   },
+   "at": {
+    "start": 2274,
+    "end": 2299,
+    "quote": "at the end of this period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 2435,
+    "end": 2465,
+    "quote": "During the probationary period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 2596,
+    "end": 2626,
+    "quote": "during the probationary period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 2628,
+    "end": 2648,
+    "quote": "with 5 weeks’ notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 3149,
+    "end": 3181,
+    "quote": "commencement of your appointment"
+   },
+   "at": {
+    "start": 3126,
+    "end": 3234,
+    "quote": "within 4 months of the commencement of your appointment, or other such period as is notified to you as above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 3270,
+    "end": 3298,
+    "quote": "with 5 weeks’ written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": {
+    "start": 4298,
+    "end": 4322,
+    "quote": "during any notice period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 6122,
+    "end": 6166,
+    "quote": "during your appointment as a special adviser"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 7414,
+    "end": 7436,
+    "quote": "During your employment"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": {
+    "start": 7941,
+    "end": 7963,
+    "quote": "during your employment"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t20"
+   ],
+   "at": {
+    "start": 8559,
+    "end": 8589,
+    "quote": "not less than 3 months’ notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "times": [
+    "t21"
+   ],
+   "at": {
+    "start": 9570,
+    "end": 9599,
+    "quote": "not less than 5 weeks’ notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "anchor": {
+    "start": 10896,
+    "end": 10956,
+    "quote": "the start of the short campaign period ahead of the election"
+   },
+   "at": {
+    "start": 10893,
+    "end": 10956,
+    "quote": "at the start of the short campaign period ahead of the election"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "at": {
+    "start": 14255,
+    "end": 14280,
+    "quote": "while in Crown employment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "after",
+   "anchor": {
+    "start": 14288,
+    "end": 14312,
+    "quote": "leaving Crown employment"
+   },
+   "at": {
+    "start": 14282,
+    "end": 14312,
+    "quote": "After leaving Crown employment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "before",
+   "anchor": {
+    "start": 14378,
+    "end": 14414,
+    "quote": "publishing any such memoirs or books"
+   },
+   "at": {
+    "start": 14371,
+    "end": 14414,
+    "quote": "before publishing any such memoirs or books"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "before",
+   "anchor": {
+    "start": 14518,
+    "end": 14529,
+    "quote": "publication"
+   },
+   "at": {
+    "start": 14491,
+    "end": 14529,
+    "quote": "in good time in advance of publication"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "during",
+   "times": [
+    "t28"
+   ],
+   "anchor": {
+    "start": 16368,
+    "end": 16393,
+    "quote": "leaving the Civil Service"
+   },
+   "at": {
+    "start": 16348,
+    "end": 16393,
+    "quote": "for two years after leaving the Civil Service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "during",
+   "times": [
+    "t29"
+   ],
+   "at": {
+    "start": 16425,
+    "end": 16437,
+    "quote": "for one year"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": {
+    "start": 1461,
+    "end": 1486,
+    "quote": "£[...............] a year"
+   },
+   "currency": "GBP",
+   "per": "year",
+   "role": "salary",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "leave pay",
+   "at": {
+    "start": 4401,
+    "end": 4420,
+    "quote": "on a pro rata basis"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": {
+    "start": 9898,
+    "end": 10144,
+    "quote": "the basic salary (as at the date of termination) which you would have been entitled to receive during the notice period or, if notice has already been given, during the remainder of the notice period, less tax and National Insurance contributions"
+   },
+   "role": "payment in lieu",
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "at": {
+    "start": 10464,
+    "end": 10667,
+    "quote": "your severance pay less the amount of salary you would have been paid had you been employed during the period between the termination of your previous contract and your re-appointment on a fresh contract"
+   },
+   "role": "repayment",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": {
+    "start": 11205,
+    "end": 11222,
+    "quote": "three months’ pay"
+   },
+   "role": "severance pay",
+   "cap": "a3",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "rate",
+   "at": {
+    "start": 11241,
+    "end": 11300,
+    "quote": "a month’s pay for each additional completed year of service"
+   },
+   "per": "year",
+   "role": "severance pay",
+   "cap": "a3",
+   "found_by": "a"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "at": {
+    "start": 11356,
+    "end": 11371,
+    "quote": "six months’ pay"
+   },
+   "role": "severance cap",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "at": {
+    "start": 12091,
+    "end": 12194,
+    "quote": "the amount of salary you would have been paid had you been employed up to the dissolution of Parliament"
+   },
+   "role": "severance pay",
+   "cap": "a6",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "cap",
+   "at": {
+    "start": 12220,
+    "end": 12233,
+    "quote": "3 months’ pay"
+   },
+   "role": "severance cap",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1002,
+    "end": 1006,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1007,
+    "end": 1118,
+    "quote": "carry out your duties in accordance with the Code of Conduct for Special Advisers which is in force at the time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1530,
+    "end": 1534,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1535,
+    "end": 1613,
+    "quote": "be paid monthly in arrears by credit transfer to your bank or building society"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1648,
+    "end": 1652,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1653,
+    "end": 1779,
+    "quote": "be determined by the Special Adviser People Board, in accordance with the procedures set out in the Special Adviser Pay Policy"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1793,
+    "end": 1797,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1798,
+    "end": 1818,
+    "quote": "be reviewed annually"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Reviewer not named; taken as the employer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1878,
+    "end": 1886,
+    "quote": "requires"
+   },
+   "action": {
+    "start": 1887,
+    "end": 1930,
+    "quote": "a consistently high standard of performance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1949,
+    "end": 1953,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1954,
+    "end": 2120,
+    "quote": "be subject to regular appraisal and review, with an opportunity to discuss that performance with [name of appointing minister] and the Prime Minister’s Chief of Staff"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2256,
+    "end": 2260,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2261,
+    "end": 2273,
+    "quote": "be confirmed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2525,
+    "end": 2529,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2530,
+    "end": 2542,
+    "quote": "be monitored"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "What is monitored: your performance and suitability for continued employment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 2566,
+    "end": 2569,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2570,
+    "end": 2583,
+    "quote": "be terminated"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 2710,
+    "end": 2714,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2724,
+    "end": 2737,
+    "quote": "be terminated"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "'Will' states what the employer may do, not a promise to the Employee, so it is a right.",
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2794,
+    "end": 2797,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2798,
+    "end": 2809,
+    "quote": "be extended"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3252,
+    "end": 3255,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3256,
+    "end": 3269,
+    "quote": "be terminated"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5",
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3337,
+    "end": 3352,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 3353,
+    "end": 3417,
+    "quote": "work a minimum (over a 5 day week) of 37 hours, excluding breaks"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3447,
+    "end": 3462,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 3463,
+    "end": 3517,
+    "quote": "work a minimum of [...] hours a week, excluding breaks"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3528,
+    "end": 3547,
+    "quote": "will be required to"
+   },
+   "action": {
+    "start": 3548,
+    "end": 3672,
+    "quote": "work such additional hours as may from time to time be reasonable and necessary for the efficient performance of your duties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": {
+    "start": 3683,
+    "end": 3702,
+    "quote": "are not entitled to"
+   },
+   "action": {
+    "start": 3703,
+    "end": 3730,
+    "quote": "the payment of any overtime"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'You are not entitled to' frees the employer, so it is labelled as the Crown's exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": {
+    "start": 3759,
+    "end": 3873,
+    "quote": "annual leave allowance is 25 days, with one additional day accrued per year of service, up to a maximum of 30 days"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No trigger word: the entitlement is stated as a fact.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "action": {
+    "start": 3960,
+    "end": 4083,
+    "quote": "annual leave allowance is [...] days, with [...] additional days accrued per year of service, up to a maximum of [...] days"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No trigger word: the entitlement is stated as a fact.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 4241,
+    "end": 4244,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4245,
+    "end": 4297,
+    "quote": "be required to use any remaining holiday entitlement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 4371,
+    "end": 4386,
+    "quote": "will be able to"
+   },
+   "action": {
+    "start": 4387,
+    "end": 4496,
+    "quote": "claim payment on a pro rata basis for any accrued but untaken leave from that year’s annual leave entitlement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x5"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 4535,
+    "end": 4538,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4544,
+    "end": 4643,
+    "quote": "claim payment for up to 10 days’ unused holiday permitted to be carried over from the previous year"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 4751,
+    "end": 4766,
+    "quote": "are entitled to"
+   },
+   "action": {
+    "start": 4767,
+    "end": 4854,
+    "quote": "all public holidays and to one privilege day in addition to your annual leave allowance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 4863,
+    "end": 4867,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4868,
+    "end": 4888,
+    "quote": "be paid for each day"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 5270,
+    "end": 5285,
+    "quote": "are eligible to"
+   },
+   "action": {
+    "start": 5286,
+    "end": 5339,
+    "quote": "be a member of the Civil Service pension arrangements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 5915,
+    "end": 5919,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5920,
+    "end": 5991,
+    "quote": "be covered by the provisions of the Civil Service Injury Benefit Scheme"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": {
+    "start": 6102,
+    "end": 6110,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6111,
+    "end": 6225,
+    "quote": "be covered during your appointment as a special adviser by the provisions of the Civil Service Compensation Scheme"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Frees the employer from giving this cover, so it is the Crown's exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 6522,
+    "end": 6541,
+    "quote": "will be entitled to"
+   },
+   "action": {
+    "start": 6542,
+    "end": 6621,
+    "quote": "the ill health retirement benefits provided by the relevant pension arrangement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 7295,
+    "end": 7298,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7299,
+    "end": 7397,
+    "quote": "be required to work at any place which is within reasonable daily travelling distance of your home"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 7446,
+    "end": 7450,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7451,
+    "end": 7510,
+    "quote": "complete all mandatory training required by your department"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7518,
+    "end": 7522,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7523,
+    "end": 7534,
+    "quote": "be paid for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 7675,
+    "end": 7690,
+    "quote": "are entitled to"
+   },
+   "action": {
+    "start": 7691,
+    "end": 7776,
+    "quote": "take part in various training courses which we may provide from time to time in-house"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": {
+    "start": 7902,
+    "end": 7921,
+    "quote": "are not entitled to"
+   },
+   "action": {
+    "start": 7922,
+    "end": 7940,
+    "quote": "any other benefits"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "'You are not entitled to' frees the employer, so it is labelled as the Crown's exemption.",
+   "found_by": "a"
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": {
+    "start": 8057,
+    "end": 8076,
+    "quote": "are not entitled to"
+   },
+   "action": {
+    "start": 8077,
+    "end": 8123,
+    "quote": "a period of notice terminating your employment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'You are not entitled to' frees the employer, so it is labelled as the Crown's exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 8201,
+    "end": 8205,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8206,
+    "end": 8218,
+    "quote": "be dismissed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "'Will' states what the employer may do, not a promise to the Employee, so it is a right.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8536,
+    "end": 8540,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8550,
+    "end": 8628,
+    "quote": "be given not less than 3 months’ notice in writing terminating your employment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 9530,
+    "end": 9533,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9534,
+    "end": 9678,
+    "quote": "terminate your employment by giving not less than 5 weeks’ notice in writing to your appointing minister and the Prime Minister’s Chief of Staff"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Notice goes to the appointing minister and the Prime Minister's Chief of Staff.",
+   "found_by": "b"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 9800,
+    "end": 9803,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9842,
+    "end": 9874,
+    "quote": "make a payment in lieu of notice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 10282,
+    "end": 10297,
+    "quote": "are entitled to"
+   },
+   "action": {
+    "start": 10298,
+    "end": 10361,
+    "quote": "a severance payment calculated in accordance with paragraph 18c"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a3",
+    "a7",
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10453,
+    "end": 10457,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10458,
+    "end": 10667,
+    "quote": "repay your severance pay less the amount of salary you would have been paid had you been employed during the period between the termination of your previous contract and your re-appointment on a fresh contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10881,
+    "end": 10885,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10886,
+    "end": 10892,
+    "quote": "resign"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "Said of special advisers in general; given to the Employee.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": {
+    "start": 11009,
+    "end": 11028,
+    "quote": "are not entitled to"
+   },
+   "action": {
+    "start": 11029,
+    "end": 11056,
+    "quote": "receive a severance payment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "note": "'You are not entitled to' frees the employer, so it is labelled as the Crown's exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 11192,
+    "end": 11196,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11197,
+    "end": 11222,
+    "quote": "receive three months’ pay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "amounts": [
+    "a4",
+    "a3"
+   ],
+   "note": "'You will receive' is a promise by the employer to pay.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 11228,
+    "end": 11232,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11233,
+    "end": 11321,
+    "quote": "receive a month’s pay for each additional completed year of service after the first year"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a5",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "exemption",
+   "trigger": {
+    "start": 11698,
+    "end": 11721,
+    "quote": "will not be entitled to"
+   },
+   "action": {
+    "start": 11722,
+    "end": 11739,
+    "quote": "any severance pay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "'You are not entitled to' frees the employer, so it is labelled as the Crown's exemption.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 12050,
+    "end": 12054,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12055,
+    "end": 12233,
+    "quote": "receive severance pay equivalent to the amount of salary you would have been paid had you been employed up to the dissolution of Parliament, subject to a maximum of 3 months’ pay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "amounts": [
+    "a7",
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 12386,
+    "end": 12389,
+    "quote": "owe"
+   },
+   "action": {
+    "start": 12390,
+    "end": 12446,
+    "quote": "duties of confidentiality and loyal service to the Crown"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12452,
+    "end": 12467,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 12468,
+    "end": 12554,
+    "quote": "exercise care in the use of information acquired in the course of your official duties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12452,
+    "end": 12467,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 12562,
+    "end": 12609,
+    "quote": "protect information which is held in confidence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 12923,
+    "end": 12938,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 12939,
+    "end": 13073,
+    "quote": "abide by the conduct provisions of the Departmental Staff Handbook, including those relating to the acceptance of gifts or hospitality"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 13322,
+    "end": 13337,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 13338,
+    "end": 13459,
+    "quote": "conduct yourself in accordance with the provisions of the Code of Conduct for Special Advisers and the Civil Service Code"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 13778,
+    "end": 13782,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13789,
+    "end": 13918,
+    "quote": "seek permission from your appointing minister, the Head of the Department where you work, and the Prime Minister’s Chief of Staff"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p7",
+    "p4"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 13930,
+    "end": 13934,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13935,
+    "end": 14124,
+    "quote": "comply with the rules on the publication of personal memoirs and books based on official experience set out in the Code of Conduct for Special Advisers and the Civil Service Management Code"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14130,
+    "end": 14138,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 14139,
+    "end": 14217,
+    "quote": "publish or broadcast personal memoirs reflecting your experience in government"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14130,
+    "end": 14138,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 14222,
+    "end": 14253,
+    "quote": "enter into commitments to do so"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 14354,
+    "end": 14358,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14359,
+    "end": 14370,
+    "quote": "be obtained"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "deadlines": [
+    "l15",
+    "l16"
+   ],
+   "note": "What must be obtained: the permission of the Cabinet Secretary.",
+   "found_by": "a"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 14420,
+    "end": 14424,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14425,
+    "end": 14490,
+    "quote": "submit any draft manuscripts for comment to the Cabinet Secretary"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 15042,
+    "end": 15046,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15047,
+    "end": 15098,
+    "quote": "reassign copyright in the relevant part of the work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 15432,
+    "end": 15450,
+    "quote": "responsibility for"
+   },
+   "action": {
+    "start": 15451,
+    "end": 15471,
+    "quote": "disciplinary matters"
+   },
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 15787,
+    "end": 15791,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15792,
+    "end": 15929,
+    "quote": "bring this to the attention of [name of appointing minister], the Permanent Secretary, and the Prime Minister’s Chief of Staff in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "note": "Also goes to the Permanent Secretary, who has no duties of their own and is not listed as a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 16082,
+    "end": 16097,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 16098,
+    "end": 16250,
+    "quote": "submit an application to the Head of their former Department for any new appointments or employment they wish to take up after leaving the Civil Service"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l18",
+    "l19"
+   ],
+   "note": "Said of special advisers in general; given to the Employee. The length depends on seniority.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": {
+    "start": 17001,
+    "end": 17004,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17005,
+    "end": 17074,
+    "quote": "appeal to the Lead Non- Executive Director of their former Department"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "note": "Said of special advisers in general; given to the Employee.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 17242,
+    "end": 17246,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17247,
+    "end": 17259,
+    "quote": "be published"
+   },
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "note": "Who publishes is not said.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 17718,
+    "end": 17722,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17723,
+    "end": 17821,
+    "quote": "be notified of any such changes through correspondence or notices on the Special Advisers intranet"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 18494,
+    "end": 18513,
+    "quote": "will be entitled to"
+   },
+   "action": {
+    "start": 18514,
+    "end": 18589,
+    "quote": "25 days annual leave plus one additional day accrued as per the table below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": {
+    "start": 18985,
+    "end": 18988,
+    "quote": "may"
+   },
+   "action": {
+    "start": 18989,
+    "end": 19045,
+    "quote": "be required to work on a public holiday or privilege day"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "trigger": {
+    "start": 19058,
+    "end": 19073,
+    "quote": "are entitled to"
+   },
+   "action": {
+    "start": 19074,
+    "end": 19090,
+    "quote": "time off in lieu"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cS1"
+   ],
+   "at": {
+    "start": 3919,
+    "end": 3929,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cS1"
+   ],
+   "at": {
+    "start": 4129,
+    "end": 4139,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cS1"
+   ],
+   "at": {
+    "start": 4934,
+    "end": 4944,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c17b"
+   ],
+   "at": {
+    "start": 8447,
+    "end": 8460,
+    "quote": "paragraph 17b"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c17biii"
+   ],
+   "at": {
+    "start": 9090,
+    "end": 9113,
+    "quote": "this paragraph 17b(iii)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c17bi",
+    "c17bii",
+    "c17biii"
+   ],
+   "at": {
+    "start": 9764,
+    "end": 9790,
+    "quote": "paragraph 17b i, ii or iii"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c17bi",
+    "c17bii",
+    "c17biii"
+   ],
+   "at": {
+    "start": 10250,
+    "end": 10276,
+    "quote": "paragraph 17b i, ii or iii"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c18c"
+   ],
+   "at": {
+    "start": 10348,
+    "end": 10361,
+    "quote": "paragraph 18c"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c18a"
+   ],
+   "at": {
+    "start": 11828,
+    "end": 11841,
+    "quote": "paragraph 18a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c18a"
+   ],
+   "at": {
+    "start": 12274,
+    "end": 12287,
+    "quote": "paragraph 18a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 15130,
+    "end": 15141,
+    "quote": "section 4.2"
+   },
+   "external": true,
+   "found_by": "a"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cS1"
+   ],
+   "at": {
+    "start": 18054,
+    "end": 18064,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n5",
+   "norm": "n10",
+   "at": {
+    "start": 2653,
+    "end": 2691,
+    "quote": "you do not meet the required standards"
+   },
+   "found_by": "a"
+  }
+ ]
+}

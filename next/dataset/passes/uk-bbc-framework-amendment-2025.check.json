@@ -1,0 +1,33 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 174,
+ "not_shown": [
+  "d12",
+  "d13",
+  "d9",
+  "n27",
+  "n31",
+  "r97",
+  "t16",
+  "x5"
+ ],
+ "disputed": {
+  "n12": {
+   "why": "n11's action already covers 'from time to time to review and revise', so this repeats it.",
+   "should": "narrow n11 to 'set' or drop n12"
+  },
+  "n7": {
+   "why": "Later readers split on counterparties: protects the BBC, which must get the complaint first / Ofcom's restriction on complaints is owed to no plain party",
+   "should": "BRITISH BROADCASTING CORPORATION"
+  },
+  "n8": {
+   "why": "Later readers split on counterparties: power used in complaints against the BBC, about BBC material / Ofcom's discretion is held against no plain party",
+   "should": "BRITISH BROADCASTING CORPORATION"
+  },
+  "n9": {
+   "why": "Later readers split on counterparties: intervention is in complaints against the BBC, so held against it / Ofcom's power to intervene names no one it is held against",
+   "should": "BRITISH BROADCASTING CORPORATION"
+  }
+ }
+}

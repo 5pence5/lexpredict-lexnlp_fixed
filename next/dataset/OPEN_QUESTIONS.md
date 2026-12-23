@@ -5,7 +5,6 @@ Each was settled one way by AI and could fairly go the other. Record ids are tho
 | Contract | Record | Settled as | Could be |
 | --- | --- | --- | --- |
 | uk-apha-terms | n1 | "May only be varied with written agreement" is a right with a condition | A prohibition. Both labellers first said so |
-| uk-dfe-information-sharing | q1 | Missed "timeframes" means the background-check limit | Any time limit in the agreement |
 | uk-dwp-attendance-allowance | n8 | 12 months' notice is an obligation | A right to terminate |
 | uk-dwp-attendance-allowance | p3 | Social Security Scotland is a separate party, as it has named duties | An alias of the Scottish Ministers, under clause 1.2 |
 | uk-dwp-compensation-recovery | p2 | Social Security Scotland is an alias of the Scottish Ministers | A separate party, as in the agreement above |

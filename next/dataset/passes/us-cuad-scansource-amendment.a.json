@@ -1,0 +1,803 @@
+{
+ "end": "54|IN WITNESS",
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cisco Systems, Inc.",
+   "kind": "company",
+   "role": "Cisco",
+   "aliases": [
+    "Cisco"
+   ],
+   "at": "4|Cisco Systems, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "ScanSource, Inc.",
+   "kind": "company",
+   "role": "Distributor",
+   "aliases": [
+    "Distributor",
+    "SCANSOURCE, INC."
+   ],
+   "at": "4|ScanSource, Inc.",
+   "not_in": [
+    "Nonexclusive Value Added Distributor Agreement"
+   ]
+  }
+ ],
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "10|1. The Term"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "13|2. Section 6.0"
+  },
+  {
+   "id": "c6.7",
+   "label": "6.7",
+   "parent": "c2",
+   "at": "13#2|6.7",
+   "note": "The whole text is redacted."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "14|3. Section 12"
+  },
+  {
+   "id": "c12.0",
+   "label": "12.0",
+   "heading": "INVENTORY BALANCE",
+   "parent": "c3",
+   "at": "15|12.0 INVENTORY"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12.0",
+   "at": "16|12.1 Distributor"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12.0",
+   "at": "20|12.2 For all"
+  },
+  {
+   "id": "c12.2.1",
+   "label": "12.2.1",
+   "parent": "c12.2",
+   "at": "21|12.2.1 [*****]"
+  },
+  {
+   "id": "c12.2.2",
+   "label": "12.2.2",
+   "parent": "c12.2",
+   "at": "22|12.2.2 [*****]"
+  },
+  {
+   "id": "c12.2.3",
+   "label": "12.2.3",
+   "parent": "c12.2",
+   "at": "25|12.2.3 Distributor"
+  },
+  {
+   "id": "c12.2.4",
+   "label": "12.2.4",
+   "parent": "c12.2",
+   "at": "26|12.2.4 Distributor"
+  },
+  {
+   "id": "c12.2.5",
+   "label": "12.2.5",
+   "parent": "c12.2",
+   "at": "27|12.2.5 Distributor"
+  },
+  {
+   "id": "c4",
+   "label": "4.0",
+   "at": "28|4.0 Section 21.0"
+  },
+  {
+   "id": "c21",
+   "label": "21.0",
+   "heading": "COMPLIANCE WITH LAWS, INCLUDING ANTI-CORRUPTIONLAWS",
+   "parent": "c4",
+   "at": "29|21.0 COMPLIANCE"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "parent": "c21",
+   "at": "30|21.1 In connection"
+  },
+  {
+   "id": "c21a",
+   "label": "21.1(a)",
+   "parent": "c21.1",
+   "at": "31|(a) Distributor"
+  },
+  {
+   "id": "c21b",
+   "label": "21.1(b)",
+   "parent": "c21.1",
+   "at": "33|(b) Distributor"
+  },
+  {
+   "id": "c21c",
+   "label": "21.1(c)",
+   "parent": "c21.1",
+   "at": "34|(c) Distributor"
+  },
+  {
+   "id": "c21d",
+   "label": "21.1(d)",
+   "parent": "c21.1",
+   "at": "37|(d) Distributor"
+  },
+  {
+   "id": "c21e",
+   "label": "21.1(e)",
+   "parent": "c21.1",
+   "at": "38|(e) Distributor's"
+  },
+  {
+   "id": "c21f",
+   "label": "21.1(f)",
+   "parent": "c21.1",
+   "at": "39|(f) Distributor's"
+  },
+  {
+   "id": "c21g",
+   "label": "21.1(g)",
+   "parent": "c21.1",
+   "at": "40|(g) In no"
+  },
+  {
+   "id": "c21h",
+   "label": "21.1(h)",
+   "parent": "c21.1",
+   "at": "41|(h) Distributor"
+  },
+  {
+   "id": "c21i",
+   "label": "21.1(i)",
+   "parent": "c21.1",
+   "at": "42|(i) The directors"
+  },
+  {
+   "id": "c21j",
+   "label": "21.1(j)",
+   "parent": "c21.1",
+   "at": "45|(j) Neither"
+  },
+  {
+   "id": "c21k",
+   "label": "21.1(k)",
+   "parent": "c21.1",
+   "at": "46|(k) Distributor"
+  },
+  {
+   "id": "c21l",
+   "label": "21.1(l)",
+   "parent": "c21.1",
+   "at": "47|(l) Distributor"
+  },
+  {
+   "id": "c21m",
+   "label": "21.1(m)",
+   "parent": "c21.1",
+   "at": "48|(m) If"
+  },
+  {
+   "id": "c21n",
+   "label": "21.1(n)",
+   "parent": "c21.1",
+   "at": "50|(n) Notwithstanding"
+  },
+  {
+   "id": "c21o",
+   "label": "21.1(o)",
+   "parent": "c21.1",
+   "at": "51|(o) Distributor"
+  },
+  {
+   "id": "c21p",
+   "label": "21.1(p)",
+   "parent": "c21.1",
+   "at": "52|(p) Distributor"
+  },
+  {
+   "id": "c21c1",
+   "label": "21.1(c)(i)",
+   "parent": "c21c",
+   "at": "35|(i) Government"
+  },
+  {
+   "id": "c21c2",
+   "label": "21.1(c)(ii)",
+   "parent": "c21c",
+   "at": "36|(ii) Political"
+  },
+  {
+   "id": "c21c3",
+   "label": "21.1(c)(iii)",
+   "parent": "c21c",
+   "at": "36|(iii) Candidates"
+  },
+  {
+   "id": "c21c4",
+   "label": "21.1(c)(iii) (alternative)",
+   "parent": "c21c",
+   "at": "36|(iii) Any person",
+   "note": "(iii) is printed twice."
+  },
+  {
+   "id": "c5",
+   "label": "5.0",
+   "at": "53|5.0 All capitalized"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|CONFIDENTIAL INFORMATION",
+   "meaning": "2|CERTAIN IDENTIFIED INFORMATION"
+  },
+  {
+   "id": "d2",
+   "term": "4#2|Amendment No. 3",
+   "meaning": "4#1|This Amendment No. 3"
+  },
+  {
+   "id": "d3",
+   "term": "4#2|Agreement",
+   "meaning": "4|the Nonexclusive Value Added Distributor Agreement, as amended"
+  },
+  {
+   "id": "d4",
+   "term": "4#2|Cisco",
+   "meaning": "4|Cisco Systems, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d5",
+   "term": "5|Distributor",
+   "meaning": "4|ScanSource, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d6",
+   "term": "5|Amendment Effective Date",
+   "meaning": "5|the date last signed below"
+  },
+  {
+   "id": "d7",
+   "term": "16|Balancing Cap",
+   "meaning": "16|up [*****] of the dollar value >> period"
+  },
+  {
+   "id": "d8",
+   "term": "19|Return Credit",
+   "meaning": "19|the amount of the price paid >> related to the Product returned"
+  },
+  {
+   "id": "d9",
+   "term": "25|RMA",
+   "meaning": "25|Return Materials Authorization"
+  },
+  {
+   "id": "d10",
+   "term": "32|Applicable Laws",
+   "meaning": "31|all country, federal, state and local laws >> Foreign Corrupt Practices Act"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-01-22",
+   "role": "other",
+   "at": "7|January 22, 2007"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2012-01-20",
+   "role": "expiry",
+   "at": "10|January 20, 2012"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "period",
+   "at": "16#2|[*****]"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2019-08-22",
+   "role": "other",
+   "at": "23|8/22/2019"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2019-08-22",
+   "role": "other",
+   "at": "43|8/22/2019"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2019-08-22",
+   "role": "other",
+   "at": "60|8/22/2019"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "38|12 months"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2010-08-04",
+   "role": "signature",
+   "at": "59|8/4/10"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2010-07-29",
+   "role": "signature",
+   "at": "59|7-29-10"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "role": "return cap",
+   "at": "16#1|[*****]",
+   "base": "16|the dollar value of Products",
+   "note": "Redacted."
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "credit",
+   "at": "19|the price paid by Distributor therefore >> related to the Product returned"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "16|shall have the option to",
+   "action": "16|return to Cisco, for credit, up [*****] >> preceding Cisco fiscal quarter",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "17|shall rest solely upon",
+   "action": "17|manage the Balancing Cap",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "18|shall be entitled to",
+   "action": "18|return Product once per quarter",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|credit Distributor's account in the amount of >> related to the Product returned",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20|must",
+   "action": "21|[*****]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Redacted requirement."
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "20|must",
+   "action": "22|[*****]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Redacted requirement."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|bear all shipping and handling charges >> returned for credit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "26#1|shall",
+   "action": "26|obtain an RMA number",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "26#2|shall",
+   "action": "26|follow Cisco's then-current RMA process",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "27|must",
+   "action": "27|be provided to Cisco In accordance with the terms of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|comply with all country, federal >> Foreign Corrupt Practices Act",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "33|take any action or permit or authorize any action in violation of the Applicable Laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "34#1|will not",
+   "action": "34|use money or other consideration >> to any of the following",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "37|remains responsible for",
+   "action": "37|undertaking appropriate and reasonable measures >> applicable anti-corruption laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "38|will",
+   "action": "38|have completed training >> compliance with applicable anti-corruption laws",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Printed as 'have or will have completed'; part promise, part statement of fact."
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": "40|shall",
+   "action": "40|be obligated under this Agreement >> or the Applicable Laws",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'In no event' is printed away from 'shall'."
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "47|will",
+   "action": "47|pay, any political contributions to any person or entity on behalf of Cisco",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'nor' is printed away from 'will'. The rest of (l) is a statement of fact."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|notify Cisco In writing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "49|will",
+   "action": "49|inform Cisco",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "50|may",
+   "action": "50|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|provided such returns do not exceed the Balancing Cap"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "48|If Distributor is a non-governmental entity"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "48|lf any of its owners >> by such government"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "49|if any other portion >> above changes"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "50|if Distributor breaches any of the representations and warranties set forth in this section"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "26|returning any Product to Cisco",
+   "at": "26|prior to returning any Product to Cisco"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "38|the date when this Agreement becomes effective",
+   "at": "38|within the past 12 months (from the date when this Agreement becomes effective)"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "49|promptly"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": "50|written notice",
+   "at": "50|immediately upon written notice"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c21",
+   "norm": "n20",
+   "at": "50|Distributor breaches any of the representations and warranties set forth in this section"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "13|Section 6.0",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c6.7"
+   ],
+   "at": "13|Section 6.7"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "14|Section 12",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "18|Section 13",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12.0"
+   ],
+   "at": "20|Section 12"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "28|Section 21.0",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "39|\"Audit\" provision",
+   "external": true,
+   "note": "A provision of the Agreement being amended."
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "39|this section"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c21g",
+    "c21h",
+    "c21i",
+    "c21j",
+    "c21k"
+   ],
+   "at": "49|subsections (g) through (k)"
+  },
+  {
+   "id": "r10",
+   "relation": "breach_of",
+   "targets": [
+    "c21"
+   ],
+   "at": "50|this section"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 114,
+ "not_shown": [
+  "d14",
+  "n12",
+  "n24",
+  "q4",
+  "r16",
+  "r5",
+  "sup",
+  "x13"
+ ],
+ "disputed": {
+  "l8": {
+   "why": "Later readers split on relation: Monthly frequency: once within each month, no fixed day given / \"on a Monthly basis\" is a frequency; guide fixes no relation",
+   "should": "within"
+  }
+ }
+}

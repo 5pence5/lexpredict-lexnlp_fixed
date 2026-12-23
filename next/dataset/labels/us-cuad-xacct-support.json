@@ -1,0 +1,3476 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-xacct-support",
+ "language": "en",
+ "title": "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "software support",
+ "split": "dev",
+ "group": "cuad-xaccttechnologiesincsupportandmaintenanceagreement",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "caf3ed803f22678ad41977cc950225b240d52506d14ad45a3e619f50a4f3fb5b",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 1143,
+    "end": 2395,
+    "quote": "1.       DEFINITIONS\n\n1.1      \"Designated Support Contact \" means Licensee's employee who is          authorized to contact the XACCT           support center.\n\n1.2      \"Incident\" means a single, discrete, malfunction or other problem which          may require more than one (1) response before it is closed.\n\n1.3      \"Major Release\" means a version of the Product containing significant          changes in functionality which usually will be designated with a whole          number product version change such as 3.x to 4.x.\n\n1.4      \"Minor Release\" means a version of the Product containing minor          improvements which usually will be designated with a one (1) decimal          version change such as 3.x to 3.x; also sometimes referred to as \"dot          releases.\"\n\n1.5      \"Product Maintenance\" means the Product updates and revisions that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time.\n\n1.6      \"Support Services\" means the software support services that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 1165,
+    "end": 1303,
+    "quote": "1.1      \"Designated Support Contact \" means Licensee's employee who is          authorized to contact the XACCT           support center."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 1305,
+    "end": 1454,
+    "quote": "1.2      \"Incident\" means a single, discrete, malfunction or other problem which          may require more than one (1) response before it is closed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 1456,
+    "end": 1673,
+    "quote": "1.3      \"Major Release\" means a version of the Product containing significant          changes in functionality which usually will be designated with a whole          number product version change such as 3.x to 4.x."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": {
+    "start": 1675,
+    "end": 1924,
+    "quote": "1.4      \"Minor Release\" means a version of the Product containing minor          improvements which usually will be designated with a one (1) decimal          version change such as 3.x to 3.x; also sometimes referred to as \"dot          releases.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": {
+    "start": 1926,
+    "end": 2163,
+    "quote": "1.5      \"Product Maintenance\" means the Product updates and revisions that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": {
+    "start": 2165,
+    "end": 2395,
+    "quote": "1.6      \"Support Services\" means the software support services that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "COVERAGE AND PAYMENT OF FEES",
+   "at": {
+    "start": 2397,
+    "end": 3096,
+    "quote": "2.       COVERAGE AND PAYMENT OF FEES\n\n         Licensee may purchase the level of Product Maintenance and Support          Services set forth in Attachment 1 to this Agreement. XACCT will          provide the Product Maintenance and Support Services purchased by          Licensee subject to the terms and conditions of this Agreement and the          License Agreement. Fees shall be payable within thirty (30) days of          invoice which shall be exclusive of any applicable local, state,          federal, use, excise, value added, GST or other taxes imposed on the          fees payable for the Product Maintenance and Support Services which          shall be the responsibility of Licensee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "SUPPORT SERVICES",
+   "at": {
+    "start": 3098,
+    "end": 7940,
+    "quote": "3.       SUPPORT SERVICES\n\n3.1      XACCT will provide reasonable commercial efforts to provide the          appropriate solutions for reported Incidents. Initial response times          for reported Incidents are as set forth in Attachment 1.\n\n3.2      In order for Licensee to receive the Support Services referenced above,          Licensee must:\n\n         (a)      Appoint Designated Support Contact(s), trained and qualified,                   who will maintain the integrity of the&sbsp;Product and who will                   act as Licensee's liaison for all technical communications                   with XACCT. The number of Designated Support Contact(s) will                   be determined by the level of Support Services purchased by                   Licensee set forth in Attachment 1referenced in Section 2.                   Names of Designated Support Contact(s) must be provided to                   XACCT prior to initial contact with the XACCT support center.                   All technical communications by Licensee to XACCT shall only                   be made by the Designated Support Contact(s). All information                   and materials provided to Licensee by XACCT pursuant to this                   Agreement will be routed to the Designated Support Contact(s).                   Licensee may change the Designated Support Contact(s) upon                   written notice to XACCT;\n\n         (b)      Promptly obtain training on the use of the Product for the                   Designated Support Contact(s), and any other employee                   substituting or replacing the Designated Support Contact(s);\n\n         (c)      Subject to Licensee's applicable security requirements,                   provide XACCT with access to and use of all information and\n\n\n\n\n\n                  system facilities including but not limited to a modem                   connection to Licensee's systems determined necessary by XACCT                   to provide timely Support Services pursuant to this Agreement;\n\n         (d)      Follow operating instructions and procedures as specified in,                   but not limited to, XACCT's documentation and other                   correspondence related to the Product;\n\n         (e)      Follow procedures and recommendations provided by the XACCT                   support center in an effort to correct problems; or\n\n         (f)      Notify XACCT of a malfunction or other problem in accordance                   with XACCT's then current problem reporting procedures and as                   provided in Attachment 1. If XACCT determines that a problem                   reported by Licensee is not due to an error in the Product,                   XACCT will so notify Licensee. XACCT may in its sole                   discretion charge additional fees for time and materials for                   the resolution of problems that are not attributable to an                   error in the Product or which are excluded from XACCT's                   support obligations as set forth below.\n\n3.5      XACCT shall have no obligation to support:\n\n         (a)      altered, damaged or Licensee-modified Product, or any portion                   of the Product incorporated with or into other software other                   than as contemplated by XACCT's documentation or as otherwise                   expressly approved by XACCT in writing;\n\n         (b)      any version of the Product other than the current version of                   the Product, the immediately previous version and the version                   preceding the immediately previous version; XACCT's obligation                   to support the version prior to the immediately previous                   version shall not extend beyond six (6) months after the                   release of the current Major Release of the Product;\n\n         (c)      Product problems caused by Licensee's negligence, abuse or                   misapplication, use of Product other than as specified in the                   XACCT documentation, or other causes beyond the reasonable                   control of XACCT;\n\n         (d)      Product installed on any hardware, operating system version or                   network environment that is not supported by XACCT; or\n\n         (e)      Incidents if XACCT makes a good faith determination that the                   primary cause of the problem results from the failure or                   malfunction of any system, equipment, facilities or devices                   not furnished by XACCT.\n\n3.6      Any obligation for Support for non-standard versions of the Product or          portions thereof developed for Licensee on a customized basis shall be          only as set forth in an amendment or other supplement to this          Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 3125,
+    "end": 3341,
+    "quote": "3.1      XACCT will provide reasonable commercial efforts to provide the          appropriate solutions for reported Incidents. Initial response times          for reported Incidents are as set forth in Attachment 1."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 3343,
+    "end": 6173,
+    "quote": "3.2      In order for Licensee to receive the Support Services referenced above,          Licensee must:\n\n         (a)      Appoint Designated Support Contact(s), trained and qualified,                   who will maintain the integrity of the&sbsp;Product and who will                   act as Licensee's liaison for all technical communications                   with XACCT. The number of Designated Support Contact(s) will                   be determined by the level of Support Services purchased by                   Licensee set forth in Attachment 1referenced in Section 2.                   Names of Designated Support Contact(s) must be provided to                   XACCT prior to initial contact with the XACCT support center.                   All technical communications by Licensee to XACCT shall only                   be made by the Designated Support Contact(s). All information                   and materials provided to Licensee by XACCT pursuant to this                   Agreement will be routed to the Designated Support Contact(s).                   Licensee may change the Designated Support Contact(s) upon                   written notice to XACCT;\n\n         (b)      Promptly obtain training on the use of the Product for the                   Designated Support Contact(s), and any other employee                   substituting or replacing the Designated Support Contact(s);\n\n         (c)      Subject to Licensee's applicable security requirements,                   provide XACCT with access to and use of all information and\n\n\n\n\n\n                  system facilities including but not limited to a modem                   connection to Licensee's systems determined necessary by XACCT                   to provide timely Support Services pursuant to this Agreement;\n\n         (d)      Follow operating instructions and procedures as specified in,                   but not limited to, XACCT's documentation and other                   correspondence related to the Product;\n\n         (e)      Follow procedures and recommendations provided by the XACCT                   support center in an effort to correct problems; or\n\n         (f)      Notify XACCT of a malfunction or other problem in accordance                   with XACCT's then current problem reporting procedures and as                   provided in Attachment 1. If XACCT determines that a problem                   reported by Licensee is not due to an error in the Product,                   XACCT will so notify Licensee. XACCT may in its sole                   discretion charge additional fees for time and materials for                   the resolution of problems that are not attributable to an                   error in the Product or which are excluded from XACCT's                   support obligations as set forth below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3458,
+    "end": 4518,
+    "quote": "(a)      Appoint Designated Support Contact(s), trained and qualified,                   who will maintain the integrity of the&sbsp;Product and who will                   act as Licensee's liaison for all technical communications                   with XACCT. The number of Designated Support Contact(s) will                   be determined by the level of Support Services purchased by                   Licensee set forth in Attachment 1referenced in Section 2.                   Names of Designated Support Contact(s) must be provided to                   XACCT prior to initial contact with the XACCT support center.                   All technical communications by Licensee to XACCT shall only                   be made by the Designated Support Contact(s). All information                   and materials provided to Licensee by XACCT pursuant to this                   Agreement will be routed to the Designated Support Contact(s).                   Licensee may change the Designated Support Contact(s) upon                   written notice to XACCT;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4529,
+    "end": 4747,
+    "quote": "(b)      Promptly obtain training on the use of the Product for the                   Designated Support Contact(s), and any other employee                   substituting or replacing the Designated Support Contact(s);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4758,
+    "end": 5140,
+    "quote": "(c)      Subject to Licensee's applicable security requirements,                   provide XACCT with access to and use of all information and\n\n\n\n\n\n                  system facilities including but not limited to a modem                   connection to Licensee's systems determined necessary by XACCT                   to provide timely Support Services pursuant to this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(d)",
+   "label": "3.2(d)",
+   "parent": "c3.2",
+   "at": {
+    "start": 5151,
+    "end": 5348,
+    "quote": "(d)      Follow operating instructions and procedures as specified in,                   but not limited to, XACCT's documentation and other                   correspondence related to the Product;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(e)",
+   "label": "3.2(e)",
+   "parent": "c3.2",
+   "at": {
+    "start": 5359,
+    "end": 5497,
+    "quote": "(e)      Follow procedures and recommendations provided by the XACCT                   support center in an effort to correct problems; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(f)",
+   "label": "3.2(f)",
+   "parent": "c3.2",
+   "at": {
+    "start": 5508,
+    "end": 6173,
+    "quote": "(f)      Notify XACCT of a malfunction or other problem in accordance                   with XACCT's then current problem reporting procedures and as                   provided in Attachment 1. If XACCT determines that a problem                   reported by Licensee is not due to an error in the Product,                   XACCT will so notify Licensee. XACCT may in its sole                   discretion charge additional fees for time and materials for                   the resolution of problems that are not attributable to an                   error in the Product or which are excluded from XACCT's                   support obligations as set forth below."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": {
+    "start": 6175,
+    "end": 7688,
+    "quote": "3.5      XACCT shall have no obligation to support:\n\n         (a)      altered, damaged or Licensee-modified Product, or any portion                   of the Product incorporated with or into other software other                   than as contemplated by XACCT's documentation or as otherwise                   expressly approved by XACCT in writing;\n\n         (b)      any version of the Product other than the current version of                   the Product, the immediately previous version and the version                   preceding the immediately previous version; XACCT's obligation                   to support the version prior to the immediately previous                   version shall not extend beyond six (6) months after the                   release of the current Major Release of the Product;\n\n         (c)      Product problems caused by Licensee's negligence, abuse or                   misapplication, use of Product other than as specified in the                   XACCT documentation, or other causes beyond the reasonable                   control of XACCT;\n\n         (d)      Product installed on any hardware, operating system version or                   network environment that is not supported by XACCT; or\n\n         (e)      Incidents if XACCT makes a good faith determination that the                   primary cause of the problem results from the failure or                   malfunction of any system, equipment, facilities or devices                   not furnished by XACCT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5(a)",
+   "label": "3.5(a)",
+   "parent": "c3.5",
+   "at": {
+    "start": 6237,
+    "end": 6525,
+    "quote": "(a)      altered, damaged or Licensee-modified Product, or any portion                   of the Product incorporated with or into other software other                   than as contemplated by XACCT's documentation or as otherwise                   expressly approved by XACCT in writing;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5(b)",
+   "label": "3.5(b)",
+   "parent": "c3.5",
+   "at": {
+    "start": 6536,
+    "end": 6987,
+    "quote": "(b)      any version of the Product other than the current version of                   the Product, the immediately previous version and the version                   preceding the immediately previous version; XACCT's obligation                   to support the version prior to the immediately previous                   version shall not extend beyond six (6) months after the                   release of the current Major Release of the Product;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5(c)",
+   "label": "3.5(c)",
+   "parent": "c3.5",
+   "at": {
+    "start": 6998,
+    "end": 7258,
+    "quote": "(c)      Product problems caused by Licensee's negligence, abuse or                   misapplication, use of Product other than as specified in the                   XACCT documentation, or other causes beyond the reasonable                   control of XACCT;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5(d)",
+   "label": "3.5(d)",
+   "parent": "c3.5",
+   "at": {
+    "start": 7269,
+    "end": 7413,
+    "quote": "(d)      Product installed on any hardware, operating system version or                   network environment that is not supported by XACCT; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5(e)",
+   "label": "3.5(e)",
+   "parent": "c3.5",
+   "at": {
+    "start": 7424,
+    "end": 7688,
+    "quote": "(e)      Incidents if XACCT makes a good faith determination that the                   primary cause of the problem results from the failure or                   malfunction of any system, equipment, facilities or devices                   not furnished by XACCT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "parent": "c3",
+   "at": {
+    "start": 7690,
+    "end": 7940,
+    "quote": "3.6      Any obligation for Support for non-standard versions of the Product or          portions thereof developed for Licensee on a customized basis shall be          only as set forth in an amendment or other supplement to this          Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "PRODUCT MAINTENANCE",
+   "at": {
+    "start": 7942,
+    "end": 8937,
+    "quote": "4.       PRODUCT MAINTENANCE\n\n4.1      XACCT will use reasonable commercial efforts to provide maintenance          releases and Minor Releases to the then-current embodiment of the          Product that it provides to its customers generally. Maintenance          Releases and Minor Releases may also include one copy of revisions to          the documentation applicable to such maintenance releases and Minor          Releases.\n\n4.2      From time to time XACCT in its sole discretion may develop and provide          Major Releases which will be made available to Licensee with or without          additional fees according to the level of Support Services purchased by          Licensee as set forth in Attachment 1 referenced in Section 2.\n\n4.3      THE TERMS OF THE LICENSE AGREEMENT PERTAINING TO LIMITED WARRANTY,          DISCLAIMERS OF WARRANTY AND LIMITATION OF LIABILITY SHALL APPLY TO THE          MAJOR AND MINOR RELEASES OF PRODUCT DELIVERED ACCORDING TO THIS          AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 7972,
+    "end": 8372,
+    "quote": "4.1      XACCT will use reasonable commercial efforts to provide maintenance          releases and Minor Releases to the then-current embodiment of the          Product that it provides to its customers generally. Maintenance          Releases and Minor Releases may also include one copy of revisions to          the documentation applicable to such maintenance releases and Minor          Releases."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 8374,
+    "end": 8687,
+    "quote": "4.2      From time to time XACCT in its sole discretion may develop and provide          Major Releases which will be made available to Licensee with or without          additional fees according to the level of Support Services purchased by          Licensee as set forth in Attachment 1 referenced in Section 2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 8689,
+    "end": 8937,
+    "quote": "4.3      THE TERMS OF THE LICENSE AGREEMENT PERTAINING TO LIMITED WARRANTY,          DISCLAIMERS OF WARRANTY AND LIMITATION OF LIABILITY SHALL APPLY TO THE          MAJOR AND MINOR RELEASES OF PRODUCT DELIVERED ACCORDING TO THIS          AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "TERM AND TERMINATION",
+   "at": {
+    "start": 8939,
+    "end": 10490,
+    "quote": "5.       TERM AND TERMINATION\n\n5.1      The initial term of this Agreement is one (1) year from the date of          delivery of the Product to Licensee unless earlier terminated in          accordance with this Agreement. The Agreement will be automatically          renewed for additional one (1) year terms (subject to applicable fee          adjustments) unless thirty (30) days prior to the anniversary of the          Effective Date Licensee gives written notice to XACCT of its intention          not to renew.\n\n5.2      XACCT may suspend or terminate Product Maintenance and Support Services          if Licensee fails to timely pay Product Maintenance and Support Service          fees as provided in this Agreement. XACCT may also terminate Support          Services if Licensee breaches any provision of this Agreement or the          License Agreement and such breach is not remedied within thirty (30)          days after Licensee receives written notice of the breach. XACCT shall          also have the right not to renew this Agreement with respect to any          Product by providing written notice of such election at least sixty          (60) days prior to the termination of Support Services for such          Product, provided that XACCT no longer generally provides Support          Services for such Product, or no longer provides the specific Support\n\n\n\n\n\n         Services previously offered.\n\n5.3      Product Maintenance and Support Services shall automatically terminate          upon termination of the License Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 8970,
+    "end": 9456,
+    "quote": "5.1      The initial term of this Agreement is one (1) year from the date of          delivery of the Product to Licensee unless earlier terminated in          accordance with this Agreement. The Agreement will be automatically          renewed for additional one (1) year terms (subject to applicable fee          adjustments) unless thirty (30) days prior to the anniversary of the          Effective Date Licensee gives written notice to XACCT of its intention          not to renew."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 9458,
+    "end": 10357,
+    "quote": "5.2      XACCT may suspend or terminate Product Maintenance and Support Services          if Licensee fails to timely pay Product Maintenance and Support Service          fees as provided in this Agreement. XACCT may also terminate Support          Services if Licensee breaches any provision of this Agreement or the          License Agreement and such breach is not remedied within thirty (30)          days after Licensee receives written notice of the breach. XACCT shall          also have the right not to renew this Agreement with respect to any          Product by providing written notice of such election at least sixty          (60) days prior to the termination of Support Services for such          Product, provided that XACCT no longer generally provides Support          Services for such Product, or no longer provides the specific Support\n\n\n\n\n\n         Services previously offered."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 10359,
+    "end": 10490,
+    "quote": "5.3      Product Maintenance and Support Services shall automatically terminate          upon termination of the License Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "REINSTATEMENT OR RENEWAL OF PRODUCT MAINTENANCE AND SUPPORT SERVICES",
+   "at": {
+    "start": 10492,
+    "end": 11108,
+    "quote": "6.       REINSTATEMENT OR RENEWAL OF PRODUCT MAINTENANCE AND SUPPORT SERVICES\n\n         In the event Product Maintenance and Support Services are terminated by          Licensee by notice of non-renewal, Product Maintenance and Support          Services shall be discontinued at the end of the then current term. If          Product Maintenance and Support Services are terminated for any reason,          at XACCT's sole option, Licensee may reinstate or renew Product          Maintenance and Support Services by paying XACCT all applicable Product          Maintenance and Support Services and reinstatement fees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "LIMITATION OF LIABILITY",
+   "at": {
+    "start": 11110,
+    "end": 12156,
+    "quote": "7.       LIMITATION OF LIABILITY\n\n7.1      Direct Damages. XACCT'S SOLE LIABILITY AND LICENSEE'S EXCLUSIVE REMEDY          FOR DAMAGES WITH RESPECT TO THE SUPPORT SERVICES UNDER ANY CONTRACT,          TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHER THEORY, SHALL BE          LIMITED TO THE AMOUNT PAID BY LICENSEE FOR THE SUPPORT SERVICES FOR THE          PRIOR 12 MONTHS. XACCT'S SOLE LIABILITY AND LICENSEE'S EXCLUSIVE REMEDY          FOR DAMAGES WITH RESPECT TO PRODUCT MAINTENANCE SHALL BE AS SET FORTH          IN THE LICENSE AGREEMENT.\n\n7.2      Consequential Damages. UNDER NO CIRCUMSTANCES, INCLUDING NEGLIGENCE,          SHALL XACCT BE LIABLE FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL          DAMAGES INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOST PROFITS, LOSS          OF DATA, OR COSTS OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,          ARISING IN ANY WAY OUT OF THIS AGREEMENT OR THE USE OF THE PRODUCT AND          DOCUMENTATION EVEN IF XACCT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH          DAMAGES OR LOSSES."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "heading": "Direct Damages",
+   "parent": "c7",
+   "at": {
+    "start": 11144,
+    "end": 11658,
+    "quote": "7.1      Direct Damages. XACCT'S SOLE LIABILITY AND LICENSEE'S EXCLUSIVE REMEDY          FOR DAMAGES WITH RESPECT TO THE SUPPORT SERVICES UNDER ANY CONTRACT,          TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHER THEORY, SHALL BE          LIMITED TO THE AMOUNT PAID BY LICENSEE FOR THE SUPPORT SERVICES FOR THE          PRIOR 12 MONTHS. XACCT'S SOLE LIABILITY AND LICENSEE'S EXCLUSIVE REMEDY          FOR DAMAGES WITH RESPECT TO PRODUCT MAINTENANCE SHALL BE AS SET FORTH          IN THE LICENSE AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "heading": "Consequential Damages",
+   "parent": "c7",
+   "at": {
+    "start": 11660,
+    "end": 12156,
+    "quote": "7.2      Consequential Damages. UNDER NO CIRCUMSTANCES, INCLUDING NEGLIGENCE,          SHALL XACCT BE LIABLE FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL          DAMAGES INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOST PROFITS, LOSS          OF DATA, OR COSTS OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,          ARISING IN ANY WAY OUT OF THIS AGREEMENT OR THE USE OF THE PRODUCT AND          DOCUMENTATION EVEN IF XACCT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH          DAMAGES OR LOSSES."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "GENERAL",
+   "at": {
+    "start": 12158,
+    "end": 13485,
+    "quote": "8.       GENERAL\n\n         This Agreement, the attachments and the License Agreement constitute          the entire agreement between the parties regarding Product Maintenance          and Support Services and supersede all previous agreements or\n\n         representations, oral or written, regarding the subject matter. This          Agreement may not be modified or amended except in a writing signed by          a duly authorized representative of each party. Both parties          acknowledge having read the terms and conditions set forth in this          Agreement and attachments hereto, understand all terms and conditions,          and agree to be bound thereby. The laws of the State of California          shall govern all issues arising under or relating to this Agreement,          without giving effect to the conflict of laws principles thereof. All          disputes arising under or relating to this Agreement shall be resolved          exclusively in the appropriate state court in Santa Clara County,          California or in the federal court in the Northern District of          California, and it is explicitly agreed that no other court shall have          such jurisdiction. This Agreement shall not be governed by the United          Nations Convention on Contracts for the International Sale of Goods"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "XACCT Technologies, Inc.",
+   "kind": "company",
+   "role": "XACCT",
+   "aliases": [
+    "XACCT",
+    "XACCT TECHNOLOGIES, INC."
+   ],
+   "at": {
+    "start": 268,
+    "end": 292,
+    "quote": "XACCT Technologies, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 268,
+     "end": 292,
+     "quote": "XACCT Technologies, Inc."
+    },
+    {
+     "start": 319,
+     "end": 324,
+     "quote": "XACCT"
+    },
+    {
+     "start": 648,
+     "end": 653,
+     "quote": "XACCT"
+    },
+    {
+     "start": 804,
+     "end": 809,
+     "quote": "XACCT"
+    },
+    {
+     "start": 1272,
+     "end": 1277,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2030,
+     "end": 2035,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2262,
+     "end": 2267,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2575,
+     "end": 2580,
+     "quote": "XACCT"
+    },
+    {
+     "start": 3134,
+     "end": 3139,
+     "quote": "XACCT"
+    },
+    {
+     "start": 3712,
+     "end": 3717,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4018,
+     "end": 4023,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4058,
+     "end": 4063,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4142,
+     "end": 4147,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4295,
+     "end": 4300,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4512,
+     "end": 4517,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4849,
+     "end": 4854,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5054,
+     "end": 5059,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5260,
+     "end": 5265,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5422,
+     "end": 5427,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5524,
+     "end": 5529,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5601,
+     "end": 5606,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5705,
+     "end": 5710,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5833,
+     "end": 5838,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5864,
+     "end": 5869,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6108,
+     "end": 6113,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6184,
+     "end": 6189,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6430,
+     "end": 6435,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6508,
+     "end": 6513,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6748,
+     "end": 6753,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7164,
+     "end": 7169,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7252,
+     "end": 7257,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7404,
+     "end": 7409,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7446,
+     "end": 7451,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7682,
+     "end": 7687,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7981,
+     "end": 7986,
+     "quote": "XACCT"
+    },
+    {
+     "start": 8401,
+     "end": 8406,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9411,
+     "end": 9416,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9467,
+     "end": 9472,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9665,
+     "end": 9670,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9922,
+     "end": 9927,
+     "quote": "XACCT"
+    },
+    {
+     "start": 10193,
+     "end": 10198,
+     "quote": "XACCT"
+    },
+    {
+     "start": 10901,
+     "end": 10906,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11014,
+     "end": 11019,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11169,
+     "end": 11174,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11490,
+     "end": 11495,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11753,
+     "end": 11758,
+     "quote": "XACCT"
+    },
+    {
+     "start": 12079,
+     "end": 12084,
+     "quote": "XACCT"
+    },
+    {
+     "start": 13650,
+     "end": 13674,
+     "quote": "XACCT TECHNOLOGIES, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "company",
+   "role": "Licensee",
+   "aliases": [
+    "LICENSEE"
+   ],
+   "at": {
+    "start": 498,
+    "end": 506,
+    "quote": "Licensee"
+   },
+   "note": "Name is blank in the form",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 498,
+     "end": 506,
+     "quote": "Licensee"
+    },
+    {
+     "start": 783,
+     "end": 791,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1210,
+     "end": 1218,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2052,
+     "end": 2060,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2284,
+     "end": 2292,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2445,
+     "end": 2453,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2670,
+     "end": 2678,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3087,
+     "end": 3095,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3365,
+     "end": 3373,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3433,
+     "end": 3441,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3637,
+     "end": 3645,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3864,
+     "end": 3872,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4130,
+     "end": 4138,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4283,
+     "end": 4291,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4417,
+     "end": 4425,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4778,
+     "end": 4786,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5011,
+     "end": 5019,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5767,
+     "end": 5775,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5854,
+     "end": 5862,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6266,
+     "end": 6274,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7034,
+     "end": 7042,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7810,
+     "end": 7818,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8510,
+     "end": 8518,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8625,
+     "end": 8633,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9083,
+     "end": 9091,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9378,
+     "end": 9386,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9551,
+     "end": 9559,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9719,
+     "end": 9727,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9874,
+     "end": 9882,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10661,
+     "end": 10669,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10922,
+     "end": 10930,
+     "quote": "Licensee"
+    },
+    {
+     "start": 11196,
+     "end": 11204,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 11422,
+     "end": 11430,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 11517,
+     "end": 11525,
+     "quote": "LICENSEE"
+    },
+    {
+     "start": 13608,
+     "end": 13616,
+     "quote": "LICENSEE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Designated Support Contact",
+   "kind": "class",
+   "role": "Designated Support Contact",
+   "at": {
+    "start": 1175,
+    "end": 1201,
+    "quote": "Designated Support Contact"
+   },
+   "note": "Licensee's employees, but given duties under a defined label in 3.2(a)",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1175,
+     "end": 1201,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3475,
+     "end": 3501,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3733,
+     "end": 3759,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3950,
+     "end": 3976,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4192,
+     "end": 4218,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4368,
+     "end": 4394,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4441,
+     "end": 4467,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4615,
+     "end": 4641,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4717,
+     "end": 4743,
+     "quote": "Designated Support Contact"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 143,
+    "end": 152,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 102,
+    "end": 140,
+    "quote": "This Support and Maintenance Agreement"
+   },
+   "uses": [
+    {
+     "start": 131,
+     "end": 140,
+     "quote": "Agreement"
+    },
+    {
+     "start": 143,
+     "end": 152,
+     "quote": "Agreement"
+    },
+    {
+     "start": 590,
+     "end": 599,
+     "quote": "Agreement"
+    },
+    {
+     "start": 903,
+     "end": 912,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1081,
+     "end": 1090,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2564,
+     "end": 2573,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2723,
+     "end": 2732,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4336,
+     "end": 4345,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5130,
+     "end": 5139,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7930,
+     "end": 7939,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9004,
+     "end": 9013,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9151,
+     "end": 9160,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9166,
+     "end": 9175,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9654,
+     "end": 9663,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9759,
+     "end": 9768,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9981,
+     "end": 9990,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12190,
+     "end": 12199,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12493,
+     "end": 12502,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12719,
+     "end": 12728,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12933,
+     "end": 12942,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13075,
+     "end": 13084,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13363,
+     "end": 13372,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13540,
+     "end": 13549,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 236,
+    "end": 250,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 194,
+    "end": 229,
+    "quote": "the ____ day of _______________2000"
+   },
+   "uses": [
+    {
+     "start": 236,
+     "end": 250,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 9363,
+     "end": 9377,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 319,
+    "end": 324,
+    "quote": "XACCT"
+   },
+   "meaning": {
+    "start": 268,
+    "end": 292,
+    "quote": "XACCT Technologies, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 268,
+     "end": 273,
+     "quote": "XACCT"
+    },
+    {
+     "start": 319,
+     "end": 324,
+     "quote": "XACCT"
+    },
+    {
+     "start": 648,
+     "end": 653,
+     "quote": "XACCT"
+    },
+    {
+     "start": 804,
+     "end": 809,
+     "quote": "XACCT"
+    },
+    {
+     "start": 1272,
+     "end": 1277,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2030,
+     "end": 2035,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2262,
+     "end": 2267,
+     "quote": "XACCT"
+    },
+    {
+     "start": 2575,
+     "end": 2580,
+     "quote": "XACCT"
+    },
+    {
+     "start": 3134,
+     "end": 3139,
+     "quote": "XACCT"
+    },
+    {
+     "start": 3712,
+     "end": 3717,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4018,
+     "end": 4023,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4058,
+     "end": 4063,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4142,
+     "end": 4147,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4295,
+     "end": 4300,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4512,
+     "end": 4517,
+     "quote": "XACCT"
+    },
+    {
+     "start": 4849,
+     "end": 4854,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5054,
+     "end": 5059,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5260,
+     "end": 5265,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5422,
+     "end": 5427,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5524,
+     "end": 5529,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5601,
+     "end": 5606,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5705,
+     "end": 5710,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5833,
+     "end": 5838,
+     "quote": "XACCT"
+    },
+    {
+     "start": 5864,
+     "end": 5869,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6108,
+     "end": 6113,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6184,
+     "end": 6189,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6430,
+     "end": 6435,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6508,
+     "end": 6513,
+     "quote": "XACCT"
+    },
+    {
+     "start": 6748,
+     "end": 6753,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7164,
+     "end": 7169,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7252,
+     "end": 7257,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7404,
+     "end": 7409,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7446,
+     "end": 7451,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7682,
+     "end": 7687,
+     "quote": "XACCT"
+    },
+    {
+     "start": 7981,
+     "end": 7986,
+     "quote": "XACCT"
+    },
+    {
+     "start": 8401,
+     "end": 8406,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9411,
+     "end": 9416,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9467,
+     "end": 9472,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9665,
+     "end": 9670,
+     "quote": "XACCT"
+    },
+    {
+     "start": 9922,
+     "end": 9927,
+     "quote": "XACCT"
+    },
+    {
+     "start": 10193,
+     "end": 10198,
+     "quote": "XACCT"
+    },
+    {
+     "start": 10901,
+     "end": 10906,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11014,
+     "end": 11019,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11169,
+     "end": 11174,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11490,
+     "end": 11495,
+     "quote": "XACCT"
+    },
+    {
+     "start": 11753,
+     "end": 11758,
+     "quote": "XACCT"
+    },
+    {
+     "start": 12079,
+     "end": 12084,
+     "quote": "XACCT"
+    },
+    {
+     "start": 13650,
+     "end": 13655,
+     "quote": "XACCT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 498,
+    "end": 506,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 433,
+    "end": 465,
+    "quote": "________________________________"
+   },
+   "party": "p2",
+   "note": "The name is blank",
+   "uses": [
+    {
+     "start": 498,
+     "end": 506,
+     "quote": "Licensee"
+    },
+    {
+     "start": 783,
+     "end": 791,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1210,
+     "end": 1218,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2052,
+     "end": 2060,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2284,
+     "end": 2292,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2445,
+     "end": 2453,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2670,
+     "end": 2678,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3087,
+     "end": 3095,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3365,
+     "end": 3373,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3433,
+     "end": 3441,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3637,
+     "end": 3645,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3864,
+     "end": 3872,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4130,
+     "end": 4138,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4283,
+     "end": 4291,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4417,
+     "end": 4425,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4778,
+     "end": 4786,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5011,
+     "end": 5019,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5767,
+     "end": 5775,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5854,
+     "end": 5862,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6266,
+     "end": 6274,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7034,
+     "end": 7042,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7810,
+     "end": 7818,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8510,
+     "end": 8518,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8625,
+     "end": 8633,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9083,
+     "end": 9091,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9378,
+     "end": 9386,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9551,
+     "end": 9559,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9719,
+     "end": 9727,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9874,
+     "end": 9882,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10661,
+     "end": 10669,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10922,
+     "end": 10930,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 850,
+    "end": 867,
+    "quote": "License Agreement"
+   },
+   "meaning": {
+    "start": 804,
+    "end": 847,
+    "quote": "XACCT's End User Software License Agreement"
+   },
+   "uses": [
+    {
+     "start": 830,
+     "end": 847,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 850,
+     "end": 867,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 952,
+     "end": 969,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 1123,
+     "end": 1140,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 2750,
+     "end": 2767,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 9785,
+     "end": 9802,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 10472,
+     "end": 10489,
+     "quote": "License Agreement"
+    },
+    {
+     "start": 12225,
+     "end": 12242,
+     "quote": "License Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1175,
+    "end": 1201,
+    "quote": "Designated Support Contact"
+   },
+   "meaning": {
+    "start": 1210,
+    "end": 1302,
+    "quote": "Licensee's employee who is          authorized to contact the XACCT           support center"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1175,
+     "end": 1201,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3475,
+     "end": 3501,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3733,
+     "end": 3759,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 3950,
+     "end": 3976,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4192,
+     "end": 4218,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4368,
+     "end": 4394,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4441,
+     "end": 4467,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4615,
+     "end": 4641,
+     "quote": "Designated Support Contact"
+    },
+    {
+     "start": 4717,
+     "end": 4743,
+     "quote": "Designated Support Contact"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1315,
+    "end": 1323,
+    "quote": "Incident"
+   },
+   "meaning": {
+    "start": 1331,
+    "end": 1453,
+    "quote": "a single, discrete, malfunction or other problem which          may require more than one (1) response before it is closed"
+   },
+   "uses": [
+    {
+     "start": 1315,
+     "end": 1323,
+     "quote": "Incident"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1466,
+    "end": 1479,
+    "quote": "Major Release"
+   },
+   "meaning": {
+    "start": 1487,
+    "end": 1672,
+    "quote": "a version of the Product containing significant          changes in functionality which usually will be designated with a whole          number product version change such as 3.x to 4.x"
+   },
+   "uses": [
+    {
+     "start": 1466,
+     "end": 1479,
+     "quote": "Major Release"
+    },
+    {
+     "start": 6958,
+     "end": 6971,
+     "quote": "Major Release"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1685,
+    "end": 1698,
+    "quote": "Minor Release"
+   },
+   "meaning": {
+    "start": 1706,
+    "end": 1868,
+    "quote": "a version of the Product containing minor          improvements which usually will be designated with a one (1) decimal          version change such as 3.x to 3.x"
+   },
+   "uses": [
+    {
+     "start": 1685,
+     "end": 1698,
+     "quote": "Minor Release"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1901,
+    "end": 1922,
+    "quote": "dot          releases"
+   },
+   "meaning": {
+    "start": 1685,
+    "end": 1698,
+    "quote": "Minor Release"
+   },
+   "uses": [
+    {
+     "start": 1901,
+     "end": 1922,
+     "quote": "dot          releases"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1936,
+    "end": 1955,
+    "quote": "Product Maintenance"
+   },
+   "meaning": {
+    "start": 1963,
+    "end": 2162,
+    "quote": "the Product updates and revisions that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time"
+   },
+   "uses": [
+    {
+     "start": 667,
+     "end": 686,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 1936,
+     "end": 1955,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 2480,
+     "end": 2499,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 2607,
+     "end": 2626,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 3000,
+     "end": 3019,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 9498,
+     "end": 9517,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 9580,
+     "end": 9599,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 10368,
+     "end": 10387,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 10593,
+     "end": 10612,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 10696,
+     "end": 10715,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 10817,
+     "end": 10836,
+     "quote": "Product Maintenance"
+    },
+    {
+     "start": 10954,
+     "end": 10982,
+     "quote": "Product          Maintenance"
+    },
+    {
+     "start": 11035,
+     "end": 11063,
+     "quote": "Product          Maintenance"
+    },
+    {
+     "start": 12314,
+     "end": 12333,
+     "quote": "Product Maintenance"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2175,
+    "end": 2191,
+    "quote": "Support Services"
+   },
+   "meaning": {
+    "start": 2199,
+    "end": 2394,
+    "quote": "the software support services that are          available from XACCT and selected by Licensee, as further referenced          herein and the attachments hereto as may be amended from time to time"
+   },
+   "uses": [
+    {
+     "start": 710,
+     "end": 726,
+     "quote": "Support Services"
+    },
+    {
+     "start": 2175,
+     "end": 2191,
+     "quote": "Support Services"
+    },
+    {
+     "start": 2504,
+     "end": 2529,
+     "quote": "Support          Services"
+    },
+    {
+     "start": 2631,
+     "end": 2647,
+     "quote": "Support Services"
+    },
+    {
+     "start": 3024,
+     "end": 3040,
+     "quote": "Support Services"
+    },
+    {
+     "start": 3389,
+     "end": 3405,
+     "quote": "Support Services"
+    },
+    {
+     "start": 3816,
+     "end": 3832,
+     "quote": "Support Services"
+    },
+    {
+     "start": 5096,
+     "end": 5112,
+     "quote": "Support Services"
+    },
+    {
+     "start": 8586,
+     "end": 8602,
+     "quote": "Support Services"
+    },
+    {
+     "start": 9522,
+     "end": 9538,
+     "quote": "Support Services"
+    },
+    {
+     "start": 9690,
+     "end": 9715,
+     "quote": "Support          Services"
+    },
+    {
+     "start": 10135,
+     "end": 10151,
+     "quote": "Support Services"
+    },
+    {
+     "start": 10228,
+     "end": 10253,
+     "quote": "Support          Services"
+    },
+    {
+     "start": 10307,
+     "end": 10337,
+     "quote": "Support\n\n\n\n\n\n         Services"
+    },
+    {
+     "start": 10392,
+     "end": 10408,
+     "quote": "Support Services"
+    },
+    {
+     "start": 10617,
+     "end": 10633,
+     "quote": "Support Services"
+    },
+    {
+     "start": 10720,
+     "end": 10745,
+     "quote": "Support          Services"
+    },
+    {
+     "start": 10841,
+     "end": 10857,
+     "quote": "Support Services"
+    },
+    {
+     "start": 10987,
+     "end": 11003,
+     "quote": "Support Services"
+    },
+    {
+     "start": 11068,
+     "end": 11084,
+     "quote": "Support Services"
+    },
+    {
+     "start": 12347,
+     "end": 12363,
+     "quote": "Support Services"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3352,
+    "end": 3422,
+    "quote": "In order for Licensee to receive the Support Services referenced above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4471,
+    "end": 4517,
+    "quote": "upon                   written notice to XACCT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4767,
+    "end": 4821,
+    "quote": "Subject to Licensee's applicable security requirements"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5702,
+    "end": 5813,
+    "quote": "If XACCT determines that a problem                   reported by Licensee is not due to an error in the Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 6382,
+    "end": 6524,
+    "quote": "other                   than as contemplated by XACCT's documentation or as otherwise                   expressly approved by XACCT in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 6572,
+    "end": 6746,
+    "quote": "other than the current version of                   the Product, the immediately previous version and the version                   preceding the immediately previous version"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 7115,
+    "end": 7183,
+    "quote": "other than as specified in the                   XACCT documentation"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7443,
+    "end": 7687,
+    "quote": "if XACCT makes a good faith determination that the                   primary cause of the problem results from the failure or                   malfunction of any system, equipment, facilities or devices                   not furnished by XACCT"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9548,
+    "end": 9663,
+    "quote": "if Licensee fails to timely pay Product Maintenance and Support Service          fees as provided in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 9716,
+    "end": 9920,
+    "quote": "if Licensee breaches any provision of this Agreement or the          License Agreement and such breach is not remedied within thirty (30)          days after Licensee receives written notice of the breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 10179,
+    "end": 10356,
+    "quote": "provided that XACCT no longer generally provides Support          Services for such Product, or no longer provides the specific Support\n\n\n\n\n\n         Services previously offered"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 10805,
+    "end": 10887,
+    "quote": "If          Product Maintenance and Support Services are terminated for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 10898,
+    "end": 10920,
+    "quote": "at XACCT's sole option"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 12534,
+    "end": 12619,
+    "quote": "except in a writing signed by          a duly authorized representative of each party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2000-01-12",
+   "role": "other",
+   "at": {
+    "start": 33,
+    "end": 40,
+    "quote": "1/12/00"
+   },
+   "note": "Draft date, read as month first (Americas form)",
+   "found_by": "a"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 198,
+    "end": 229,
+    "quote": "____ day of _______________2000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2798,
+    "end": 2814,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 6892,
+    "end": 6906,
+    "quote": "six (6) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 9017,
+    "end": 9029,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 9230,
+    "end": 9242,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 9305,
+    "end": 9321,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9842,
+    "end": 9867,
+    "quote": "thirty (30)          days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 10082,
+    "end": 10106,
+    "quote": "sixty          (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 11479,
+    "end": 11488,
+    "quote": "12 MONTHS"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 14118,
+    "end": 14149,
+    "quote": "-------------------------------"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 14160,
+    "end": 14193,
+    "quote": "---------------------------------"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 2827,
+    "end": 2834,
+    "quote": "invoice"
+   },
+   "at": {
+    "start": 2791,
+    "end": 2834,
+    "quote": "within thirty (30) days of          invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 4033,
+    "end": 4078,
+    "quote": "initial contact with the XACCT support center"
+   },
+   "at": {
+    "start": 4024,
+    "end": 4078,
+    "quote": "prior to initial contact with the XACCT support center"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 4538,
+    "end": 4546,
+    "quote": "Promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 6935,
+    "end": 6986,
+    "quote": "release of the current Major Release of the Product"
+   },
+   "at": {
+    "start": 6885,
+    "end": 6986,
+    "quote": "beyond six (6) months after the                   release of the current Major Release of the Product"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 9335,
+    "end": 9377,
+    "quote": "anniversary of the          Effective Date"
+   },
+   "at": {
+    "start": 9305,
+    "end": 9377,
+    "quote": "thirty (30) days prior to the anniversary of the          Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 9874,
+    "end": 9920,
+    "quote": "Licensee receives written notice of the breach"
+   },
+   "at": {
+    "start": 9835,
+    "end": 9920,
+    "quote": "within thirty (30)          days after Licensee receives written notice of the breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 10120,
+    "end": 10177,
+    "quote": "termination of Support Services for such          Product"
+   },
+   "at": {
+    "start": 10073,
+    "end": 10177,
+    "quote": "at least sixty          (60) days prior to the termination of Support Services for such          Product"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 11407,
+    "end": 11488,
+    "quote": "AMOUNT PAID BY LICENSEE FOR THE SUPPORT SERVICES FOR THE          PRIOR 12 MONTHS"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 2454,
+    "end": 2457,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2458,
+    "end": 2573,
+    "quote": "purchase the level of Product Maintenance and Support          Services set forth in Attachment 1 to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2581,
+    "end": 2585,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2595,
+    "end": 2678,
+    "quote": "provide the Product Maintenance and Support Services purchased by          Licensee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2774,
+    "end": 2779,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2780,
+    "end": 2790,
+    "quote": "be payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2841,
+    "end": 2846,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3062,
+    "end": 3095,
+    "quote": "be the responsibility of Licensee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The taxes on the fees",
+   "found_by": "b"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3140,
+    "end": 3144,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3145,
+    "end": 3251,
+    "quote": "provide reasonable commercial efforts to provide the          appropriate solutions for reported Incidents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3467,
+    "end": 3527,
+    "quote": "Appoint Designated Support Contact(s), trained and qualified"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3551,
+    "end": 3555,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3556,
+    "end": 3598,
+    "quote": "maintain the integrity of the&sbsp;Product"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3607,
+    "end": 3611,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3630,
+    "end": 3717,
+    "quote": "act as Licensee's liaison for all technical communications                   with XACCT"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3980,
+    "end": 3984,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3985,
+    "end": 4023,
+    "quote": "be provided to                   XACCT"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4148,
+    "end": 4153,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4154,
+    "end": 4221,
+    "quote": "only                   be made by the Designated Support Contact(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4346,
+    "end": 4350,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4351,
+    "end": 4397,
+    "quote": "be routed to the Designated Support Contact(s)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 4426,
+    "end": 4429,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4430,
+    "end": 4470,
+    "quote": "change the Designated Support Contact(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4547,
+    "end": 4746,
+    "quote": "obtain training on the use of the Product for the                   Designated Support Contact(s), and any other employee                   substituting or replacing the Designated Support Contact(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4841,
+    "end": 5139,
+    "quote": "provide XACCT with access to and use of all information and\n\n\n\n\n\n                  system facilities including but not limited to a modem                   connection to Licensee's systems determined necessary by XACCT                   to provide timely Support Services pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5160,
+    "end": 5347,
+    "quote": "Follow operating instructions and procedures as specified in,                   but not limited to, XACCT's documentation and other                   correspondence related to the Product"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5368,
+    "end": 5493,
+    "quote": "Follow procedures and recommendations provided by the XACCT                   support center in an effort to correct problems"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 3442,
+    "end": 3446,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5517,
+    "end": 5700,
+    "quote": "Notify XACCT of a malfunction or other problem in accordance                   with XACCT's then current problem reporting procedures and as                   provided in Attachment 1"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5839,
+    "end": 5843,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5844,
+    "end": 5862,
+    "quote": "so notify Licensee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 5870,
+    "end": 5873,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5915,
+    "end": 6172,
+    "quote": "charge additional fees for time and materials for                   the resolution of problems that are not attributable to an                   error in the Product or which are excluded from XACCT's                   support obligations as set forth below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": {
+    "start": 6190,
+    "end": 6217,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": {
+    "start": 6246,
+    "end": 6381,
+    "quote": "altered, damaged or Licensee-modified Product, or any portion                   of the Product incorporated with or into other software"
+   },
+   "conditions": [
+    "x5"
+   ],
+   "note": "The verb, 'support', is in the lead-in",
+   "found_by": "settling"
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": {
+    "start": 6190,
+    "end": 6217,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": {
+    "start": 6545,
+    "end": 6571,
+    "quote": "any version of the Product"
+   },
+   "conditions": [
+    "x6"
+   ],
+   "note": "The verb, 'support', is in the lead-in",
+   "found_by": "settling"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": {
+    "start": 6868,
+    "end": 6877,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6788,
+    "end": 6867,
+    "quote": "support the version prior to the immediately previous                   version"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n35",
+   "type": "exemption",
+   "trigger": {
+    "start": 6190,
+    "end": 6217,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": {
+    "start": 7007,
+    "end": 7257,
+    "quote": "Product problems caused by Licensee's negligence, abuse or                   misapplication, use of Product other than as specified in the                   XACCT documentation, or other causes beyond the reasonable                   control of XACCT"
+   },
+   "conditions": [
+    "x14"
+   ],
+   "note": "The verb, 'support', is in the lead-in. The exception covers only 'use of Product'",
+   "found_by": "b"
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "trigger": {
+    "start": 6190,
+    "end": 6217,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": {
+    "start": 7278,
+    "end": 7409,
+    "quote": "Product installed on any hardware, operating system version or                   network environment that is not supported by XACCT"
+   },
+   "note": "The verb, 'support', is in the lead-in",
+   "found_by": "b"
+  },
+  {
+   "id": "n37",
+   "type": "exemption",
+   "trigger": {
+    "start": 6190,
+    "end": 6217,
+    "quote": "shall have no obligation to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": {
+    "start": 7433,
+    "end": 7442,
+    "quote": "Incidents"
+   },
+   "conditions": [
+    "x7"
+   ],
+   "note": "The verb, 'support', is in the lead-in",
+   "found_by": "settling"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": {
+    "start": 7841,
+    "end": 7846,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7847,
+    "end": 7939,
+    "quote": "be          only as set forth in an amendment or other supplement to this          Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call: read as no duty to support custom versions without an amendment",
+   "found_by": "b",
+   "disputed": "Later readers split on real: only says where such obligations would be found; nobody has to act / Limits XACCT's support obligation, an exemption of XACCT Should be: no"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7987,
+    "end": 7991,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7992,
+    "end": 8184,
+    "quote": "use reasonable commercial efforts to provide maintenance          releases and Minor Releases to the then-current embodiment of the          Product that it provides to its customers generally"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 8430,
+    "end": 8433,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8434,
+    "end": 8477,
+    "quote": "develop and provide          Major Releases"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8484,
+    "end": 8488,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8489,
+    "end": 8686,
+    "quote": "be made available to Licensee with or without          additional fees according to the level of Support Services purchased by          Licensee as set forth in Attachment 1 referenced in Section 2"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "action": {
+    "start": 9387,
+    "end": 9455,
+    "quote": "gives written notice to XACCT of its intention          not to renew"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 9473,
+    "end": 9476,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9477,
+    "end": 9538,
+    "quote": "suspend or terminate Product Maintenance and Support Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 9671,
+    "end": 9674,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9680,
+    "end": 9715,
+    "quote": "terminate Support          Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 9928,
+    "end": 9962,
+    "quote": "shall          also have the right"
+   },
+   "action": {
+    "start": 9963,
+    "end": 10072,
+    "quote": "not to renew this Agreement with respect to any          Product by providing written notice of such election"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 10931,
+    "end": 10934,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10935,
+    "end": 11107,
+    "quote": "reinstate or renew Product          Maintenance and Support Services by paying XACCT all applicable Product          Maintenance and Support Services and reinstatement fees"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": {
+    "start": 11374,
+    "end": 11379,
+    "quote": "SHALL"
+   },
+   "action": {
+    "start": 11380,
+    "end": 11488,
+    "quote": "BE          LIMITED TO THE AMOUNT PAID BY LICENSEE FOR THE SUPPORT SERVICES FOR THE          PRIOR 12 MONTHS"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "exemption",
+   "trigger": {
+    "start": 11602,
+    "end": 11607,
+    "quote": "SHALL"
+   },
+   "action": {
+    "start": 11608,
+    "end": 11657,
+    "quote": "BE AS SET FORTH          IN THE LICENSE AGREEMENT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The limit itself is in the License Agreement",
+   "found_by": "b"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 11747,
+    "end": 11752,
+    "quote": "SHALL"
+   },
+   "action": {
+    "start": 11759,
+    "end": 12070,
+    "quote": "BE LIABLE FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL          DAMAGES INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOST PROFITS, LOSS          OF DATA, OR COSTS OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,          ARISING IN ANY WAY OUT OF THIS AGREEMENT OR THE USE OF THE PRODUCT AND          DOCUMENTATION"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12503,
+    "end": 12510,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 12511,
+    "end": 12533,
+    "quote": "be modified or amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 12803,
+    "end": 12811,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 12812,
+    "end": 12828,
+    "quote": "be bound thereby"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "id": "nnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 13085,
+    "end": 13090,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13091,
+    "end": 13269,
+    "quote": "be resolved          exclusively in the appropriate state court in Santa Clara County,          California or in the federal court in the Northern District of          California"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 1043,
+    "end": 1052,
+    "quote": "Section 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 2104,
+    "end": 2119,
+    "quote": "the attachments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 2336,
+    "end": 2351,
+    "quote": "the attachments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 2543,
+    "end": 2555,
+    "quote": "Attachment 1"
+   },
+   "note": "Attachment is not in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 3328,
+    "end": 3340,
+    "quote": "Attachment 1"
+   },
+   "note": "Attachment is not in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 3886,
+    "end": 3908,
+    "quote": "Attachment 1referenced"
+   },
+   "note": "Attachment 1, run together with the next word in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3912,
+    "end": 3921,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 5688,
+    "end": 5700,
+    "quote": "Attachment 1"
+   },
+   "note": "Attachment is not in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 8650,
+    "end": 8662,
+    "quote": "Attachment 1"
+   },
+   "note": "Attachment is not in the text",
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 8677,
+    "end": 8686,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 12201,
+    "end": 12216,
+    "quote": "the attachments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 12733,
+    "end": 12744,
+    "quote": "attachments"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n26",
+   "at": {
+    "start": 9548,
+    "end": 9663,
+    "quote": "if Licensee fails to timely pay Product Maintenance and Support Service          fees as provided in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n27",
+   "at": {
+    "start": 9716,
+    "end": 9802,
+    "quote": "if Licensee breaches any provision of this Agreement or the          License Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

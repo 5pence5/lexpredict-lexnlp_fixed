@@ -1,0 +1,3759 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-rise-services",
+ "language": "en",
+ "title": "RISEEDUCATIONCAYMANLTD 04 17 2020-EX-4.23-SERVICE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "services",
+ "split": "test",
+ "group": "cuad-riseeducationcaymanltd",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "9d70929c915dacc38ffc33fe7a7c9981535fc9480d9ebb04b205ecd8ff8ff82c",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Scope of Services",
+   "at": {
+    "start": 1246,
+    "end": 4930,
+    "quote": "1. Scope of Services\n\nService Provider shall provide the following operation support services (the \"Services\") to Service Recipient: (1) Academic Support Services\n\nService Provider, having a dedicated team for research and development in courses and teaching methods, will provide Service Recipient with customized academic supports, including those in respect of teaching skills, operation guidance for teachers, codes of conduct and staff training, to meet the needs of Service Recipient for academic support in its operations. 1\n\n\n\n\n\nRise Education Group (2) Enrollment Support Services\n\nService Provider, having a dedicated student enrollment support team, will provide Service Recipient with customized student enrollment support services, including recommending Service Recipient's courses to potential users, through the internet, WeChat, offline activities and other methods, to meet the needs of Service Recipient for student enrollment support in its operations and promote student enrollments with Service Recipient. (3) [Human Resources Support Services\n\nService Provider, having a dedicated human resources support team, will provide Service Recipient with customized human resources support services, including but not limited to those in connection with staff recruitment, onboarding, probation, job transfers, departure, social security and provident funds, to meet the needs of Service Recipient for human resources support in its operations.] (4) [Financial Management Support Services\n\nService Provider, having a dedicated financial management support team, will provide Service Recipient with customized financial management support services, including but not limited to consulting services relating to accounting management, cash flow management, financial analysis and financial budgeting, to meet the needs of Service Recipient for financial management support in its operations.] (5) [Legal Support Services\n\nService Provider, having a dedicated legal support team, will provide Service Recipient with customized legal support services, including but not limited to those relating to the management of legal and regulatory matters, contract review, dispute resolution, litigation and arbitration proceedings, and acquisition and merger transactions, to meet the needs of Service Recipient for legal support in its operations.] (6) Customer Support Services\n\nService Provider, having a dedicated team operating a national customer service center, will provide Service Recipient with customized customer support services, including but not limited to answering customers' incoming calls, following up on customers' telephone inquiries, arranging return visits, inviting customers to trial courses, assisting on handling customers' complaints and conducting ad hoc customer satisfaction surveys, to meet the needs of Service Recipient for customer support services in its operations. (7) [Internet Technology Support Services\n\nService Provider, having a dedicated internet technology support team, will provide Service Recipient with customized internet technology support services, including but not limited to network engineering services and cybersecurity support services, to meet the needs of Service Recipient for internet technology support in its operations.] (8) [Administrative Support Services\n\nService Provider, having a dedicated administrative support team, will provide Service Recipient with customized administrative support services, including but not limited to centralized procurement services and inventory management services, to meet the needs of Service Recipient for administrative support in its operations.] 2\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "heading": "Academic Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 1379,
+    "end": 1803,
+    "quote": "(1) Academic Support Services\n\nService Provider, having a dedicated team for research and development in courses and teaching methods, will provide Service Recipient with customized academic supports, including those in respect of teaching skills, operation guidance for teachers, codes of conduct and staff training, to meet the needs of Service Recipient for academic support in its operations. 1\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "heading": "Enrollment Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 1804,
+    "end": 2273,
+    "quote": "(2) Enrollment Support Services\n\nService Provider, having a dedicated student enrollment support team, will provide Service Recipient with customized student enrollment support services, including recommending Service Recipient's courses to potential users, through the internet, WeChat, offline activities and other methods, to meet the needs of Service Recipient for student enrollment support in its operations and promote student enrollments with Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "heading": "Human Resources Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 2274,
+    "end": 2706,
+    "quote": "(3) [Human Resources Support Services\n\nService Provider, having a dedicated human resources support team, will provide Service Recipient with customized human resources support services, including but not limited to those in connection with staff recruitment, onboarding, probation, job transfers, departure, social security and provident funds, to meet the needs of Service Recipient for human resources support in its operations.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1(4)",
+   "heading": "Financial Management Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 2707,
+    "end": 3150,
+    "quote": "(4) [Financial Management Support Services\n\nService Provider, having a dedicated financial management support team, will provide Service Recipient with customized financial management support services, including but not limited to consulting services relating to accounting management, cash flow management, financial analysis and financial budgeting, to meet the needs of Service Recipient for financial management support in its operations.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1(5)",
+   "heading": "Legal Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 3151,
+    "end": 3597,
+    "quote": "(5) [Legal Support Services\n\nService Provider, having a dedicated legal support team, will provide Service Recipient with customized legal support services, including but not limited to those relating to the management of legal and regulatory matters, contract review, dispute resolution, litigation and arbitration proceedings, and acquisition and merger transactions, to meet the needs of Service Recipient for legal support in its operations.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1(6)",
+   "heading": "Customer Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 3598,
+    "end": 4151,
+    "quote": "(6) Customer Support Services\n\nService Provider, having a dedicated team operating a national customer service center, will provide Service Recipient with customized customer support services, including but not limited to answering customers' incoming calls, following up on customers' telephone inquiries, arranging return visits, inviting customers to trial courses, assisting on handling customers' complaints and conducting ad hoc customer satisfaction surveys, to meet the needs of Service Recipient for customer support services in its operations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.7",
+   "label": "1(7)",
+   "heading": "Internet Technology Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 4152,
+    "end": 4535,
+    "quote": "(7) [Internet Technology Support Services\n\nService Provider, having a dedicated internet technology support team, will provide Service Recipient with customized internet technology support services, including but not limited to network engineering services and cybersecurity support services, to meet the needs of Service Recipient for internet technology support in its operations.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.8",
+   "label": "1(8)",
+   "heading": "Administrative Support Services",
+   "parent": "c1",
+   "at": {
+    "start": 4536,
+    "end": 4930,
+    "quote": "(8) [Administrative Support Services\n\nService Provider, having a dedicated administrative support team, will provide Service Recipient with customized administrative support services, including but not limited to centralized procurement services and inventory management services, to meet the needs of Service Recipient for administrative support in its operations.] 2\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Non-exclusivity",
+   "at": {
+    "start": 4931,
+    "end": 5185,
+    "quote": "2. Non-exclusivity\n\nThe provision of the Services under this Agreement is non-exclusive. Service Provider may use the Services by itself or provide similar services to any other third party within the area where Service Recipient operates or other areas."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Assignment",
+   "at": {
+    "start": 5186,
+    "end": 5617,
+    "quote": "3. Assignment\n\nUnless otherwise provided herein, Service Recipient shall not assign or transfer any rights or obligations hereunder to any third party without the prior written consent of Service Provider. Service Provider may assign or transfer its rights and obligations hereunder to any third party in connection with, among other things, equity restructuring or business restructuring, without the consent of Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Service Fee",
+   "at": {
+    "start": 5618,
+    "end": 6091,
+    "quote": "4. Service Fee\n\nService Recipient shall pay Service Provider the [service fees]/ [commissions and service fees] ([collectively,] \"Service Fee\") (inclusive of all applicable taxes) in accordance with Schedule 1 for the Services provided by Service Provider.\n\n[To facilitate the operation of Service Recipient, in the event that Service Recipient incurs losses, Service Provider may agree to waive the obligations of Service Recipient to pay Service Fee to Service Provider.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Payment Methods",
+   "at": {
+    "start": 6092,
+    "end": 6440,
+    "quote": "5. Payment Methods\n\nService Recipient shall make the payment of Service Fee through bank remittance or other payment methods to the following account designated by Service Provider:\n\nAccount Name: Rise (Tianjin) Education Information Consulting Co., Ltd.\n\nAccount Bank: Bank of China (Tianjin Ronghe Square Sub-branch)\n\nAccount Number: XXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Intellectual Property",
+   "at": {
+    "start": 6441,
+    "end": 7119,
+    "quote": "6. Intellectual Property\n\nAll the legal rights in respect of the Services shall be owned by Service Provider. Service Recipient does not obtain any intellectual property rights in respect of the Services by entering into this Agreement. All the intellectual property rights created or derived from the provision of the Services, including but without limitation, copyrights, patents, patent applications, trademarks, trademark applications, software, know-how, technology data and commercial secrets, regardless of whether being developed or created by Service Provider or Service Recipient, shall be exclusively and solely owned by Service Provider. 3\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Representations and Warranties",
+   "at": {
+    "start": 7120,
+    "end": 9157,
+    "quote": "7. Representations and Warranties (1) Service Provider hereby represents and warrants to Service Recipient as follows: (a) Service Provider is a limited liability company duly organized and existing under the laws of China. (b) Service Provider has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Provider. Service Provider has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement. (c) The execution and performance of this Agreement by Service Provider will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Provider, and will not violate any of its agreements with, or commitments to, any third party. (d) This Agreement constitutes legal, valid and enforceable obligations of Service Provider. (2) Service Recipient hereby represents and warrants to Service Provider as follows: (a) Service Recipient is a [private non-enterprise entity]/ [limited liability company] duly organized and existing under the laws of China. (b) Service Recipient has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Recipient. Service Recipient has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement. (c) The execution and performance of this Agreement by Service Recipient will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Recipient, and will not violate any of its agreements with, or commitments to, any third party. (d) This Agreement constitutes legal, valid and enforceable obligations of Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7(1)",
+   "parent": "c7",
+   "at": {
+    "start": 7154,
+    "end": 8134,
+    "quote": "(1) Service Provider hereby represents and warrants to Service Recipient as follows: (a) Service Provider is a limited liability company duly organized and existing under the laws of China. (b) Service Provider has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Provider. Service Provider has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement. (c) The execution and performance of this Agreement by Service Provider will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Provider, and will not violate any of its agreements with, or commitments to, any third party. (d) This Agreement constitutes legal, valid and enforceable obligations of Service Provider."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1a",
+   "label": "7(1)(a)",
+   "parent": "c7.1",
+   "at": {
+    "start": 7239,
+    "end": 7343,
+    "quote": "(a) Service Provider is a limited liability company duly organized and existing under the laws of China."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1b",
+   "label": "7(1)(b)",
+   "parent": "c7.1",
+   "at": {
+    "start": 7344,
+    "end": 7699,
+    "quote": "(b) Service Provider has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Provider. Service Provider has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1c",
+   "label": "7(1)(c)",
+   "parent": "c7.1",
+   "at": {
+    "start": 7700,
+    "end": 8041,
+    "quote": "(c) The execution and performance of this Agreement by Service Provider will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Provider, and will not violate any of its agreements with, or commitments to, any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1d",
+   "label": "7(1)(d)",
+   "parent": "c7.1",
+   "at": {
+    "start": 8042,
+    "end": 8134,
+    "quote": "(d) This Agreement constitutes legal, valid and enforceable obligations of Service Provider."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7(2)",
+   "parent": "c7",
+   "at": {
+    "start": 8135,
+    "end": 9157,
+    "quote": "(2) Service Recipient hereby represents and warrants to Service Provider as follows: (a) Service Recipient is a [private non-enterprise entity]/ [limited liability company] duly organized and existing under the laws of China. (b) Service Recipient has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Recipient. Service Recipient has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement. (c) The execution and performance of this Agreement by Service Recipient will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Recipient, and will not violate any of its agreements with, or commitments to, any third party. (d) This Agreement constitutes legal, valid and enforceable obligations of Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2a",
+   "label": "7(2)(a)",
+   "parent": "c7.2",
+   "at": {
+    "start": 8220,
+    "end": 8360,
+    "quote": "(a) Service Recipient is a [private non-enterprise entity]/ [limited liability company] duly organized and existing under the laws of China."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2b",
+   "label": "7(2)(b)",
+   "parent": "c7.2",
+   "at": {
+    "start": 8361,
+    "end": 8719,
+    "quote": "(b) Service Recipient has legal rights to execute and perform this Agreement. The execution and performance of this Agreement does not contravene the articles of association or other constitutional documents of Service Recipient. Service Recipient has obtained all necessary and appropriate approvals and authorizations to execute and perform this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2c",
+   "label": "7(2)(c)",
+   "parent": "c7.2",
+   "at": {
+    "start": 8720,
+    "end": 9063,
+    "quote": "(c) The execution and performance of this Agreement by Service Recipient will not violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Recipient, and will not violate any of its agreements with, or commitments to, any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2d",
+   "label": "7(2)(d)",
+   "parent": "c7.2",
+   "at": {
+    "start": 9064,
+    "end": 9157,
+    "quote": "(d) This Agreement constitutes legal, valid and enforceable obligations of Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Confidentiality",
+   "at": {
+    "start": 9158,
+    "end": 10102,
+    "quote": "8. Confidentiality\n\nThe Parties covenant and confirm that any verbal communications, written documents or electronic information (including but not limited to software codes and any contents contained in the software) relating to this Agreement between the Parties shall be confidential information. Neither Party may disclose any confidential information of the other Party without prior written consent from the other Party, except that: (1) relevant information has been made public not as a result of any fault or disclosure by the information recipient; (2) such disclosure is required under applicable laws or regulations or rules of securities exchanges. Any employees of one Party disclosing any confidential information shall be deemed as the Party disclosing confidential information and such Party shall be liable therefor under this Agreement. This clause shall survive the termination of this Agreement. 4\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8(1)",
+   "parent": "c8",
+   "at": {
+    "start": 9598,
+    "end": 9716,
+    "quote": "(1) relevant information has been made public not as a result of any fault or disclosure by the information recipient;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8(2)",
+   "parent": "c8",
+   "at": {
+    "start": 9717,
+    "end": 10102,
+    "quote": "(2) such disclosure is required under applicable laws or regulations or rules of securities exchanges. Any employees of one Party disclosing any confidential information shall be deemed as the Party disclosing confidential information and such Party shall be liable therefor under this Agreement. This clause shall survive the termination of this Agreement. 4\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Events of Default",
+   "at": {
+    "start": 10103,
+    "end": 11235,
+    "quote": "9. Events of Default\n\nFailure by a Party to perform its obligations under this Agreement or any non-compliance of its performance of obligations with this Agreement or any of its representations and warranties under this Agreement being materially untrue or inaccurate shall constitute an event of default. The defaulting Party shall indemnify the non-defaulting Party for all the direct and indirect losses arising from its default.\n\nNotwithstanding the foregoing, upon any delay by Service Recipient in its payment of any Service Fee to Service Provider, for each day of delay in such payment, Service Recipient must pay Service Provider liquidated damages at 0.5 percent (0.5%) of the Service Fee that are due and unpaid. In the event that such delay in payment is more than fifteen (15) days, Service Provider may terminate this Agreement. Service Recipient shall be liable for indemnifying Service Provider in full for the losses it incurred therefrom.\n\nEither Party's failure to exercise the right to claim liquidated damages or indemnification for losses against the other Party shall not be deemed as a waiver of such right."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Termination",
+   "at": {
+    "start": 11236,
+    "end": 11775,
+    "quote": "10. Termination\n\nThis Agreement shall be terminated upon the occurrence of any of the following: (1) The validity period of this Agreement expires and the Parties fail to reach an agreement on renewal; (2) The Parties mutually agree to terminate this Agreement; or (3) Service Provider exercises the right to terminate this Agreement upon a default by Service Recipient.\n\nIf this Agreement is terminated by Service Provider upon a default by Service Recipient, Service Provider will not refund the prepaid Service Fee to Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10(1)",
+   "parent": "c10",
+   "at": {
+    "start": 11333,
+    "end": 11437,
+    "quote": "(1) The validity period of this Agreement expires and the Parties fail to reach an agreement on renewal;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10(2)",
+   "parent": "c10",
+   "at": {
+    "start": 11438,
+    "end": 11500,
+    "quote": "(2) The Parties mutually agree to terminate this Agreement; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10(3)",
+   "parent": "c10",
+   "at": {
+    "start": 11501,
+    "end": 11775,
+    "quote": "(3) Service Provider exercises the right to terminate this Agreement upon a default by Service Recipient.\n\nIf this Agreement is terminated by Service Provider upon a default by Service Recipient, Service Provider will not refund the prepaid Service Fee to Service Recipient."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Notice",
+   "at": {
+    "start": 11776,
+    "end": 12784,
+    "quote": "11. Notice\n\nAny written notice sent by registered or express mail shall be deemed being delivered three (3) business days after the date on which the mail is dispatched (evidenced by the postmark) unless the address on the mailing slip is different from the address specified in this Agreement. Any written notice sent by facsimile shall be deemed being delivered when the receipt is confirmed.\n\nIn addition, Service Provider may send any notice by email to the email address provided by Service Recipient in this Agreement, and the notice shall be deemed as being delivered when such email is successfully sent. 5\n\n\n\n\n\nRise Education Group The address of each Party for notice purposes shall be as follows:\n\nService Provider: Rise (Tianjin) Education Information Consulting Co., Ltd.\n\nMailing address: Room C209, C210, C213, C214, C217 and C218, 2/F, Building 1, No.8 Huanhe West Road, Airport Economic Zone, Tianjin, China\n\nAttention: SUN Yiding\n\nService Provider: [•]\n\nMailing address: [•]\n\nAttention: [•]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Dispute Resolution and Governing Law",
+   "at": {
+    "start": 12785,
+    "end": 13264,
+    "quote": "12. Dispute Resolution and Governing Law\n\nThe Parties shall seek to resolve all the disputes arising from or in connection with this Agreement through friendly consultation. In the event that any dispute cannot be resolved through such consultation, such dispute shall be submitted to the Beijing Arbitration Commission (\"BAC\") for arbitration pursuant to the then effective arbitration procedures and rules of BAC. The arbitral award shall be final and binding upon the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Renewal",
+   "at": {
+    "start": 13265,
+    "end": 13581,
+    "quote": "13. Renewal\n\nThis Agreement shall be effective as of the date set forth above in this Agreement. The term of this Agreement shall be five (5) years. This Agreement shall be renewed automatically for another five (5) years upon the expiration unless the Parties confirm, in writing, the termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 13582,
+    "end": 14287,
+    "quote": "14. Miscellaneous (1) [This Agreement shall supersede other service agreements previously entered into by both Parties. In case of any conflicts in any terms and conditions or any dispute on the interpretation, application or implementation of this Agreement, this Agreement shall prevail. Any amendment to this Agreement shall be in writing and executed by both Parties hereto.] (2) This Agreement is executed in two (2) original copies and each Party shall hold one original copy. Both original copies shall have the same legal effect. (3) This Agreement shall become effective upon being affixed with both Parties' official seals.\n\n[The remainder of this page is left blank] 6\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14(1)",
+   "parent": "c14",
+   "at": {
+    "start": 13600,
+    "end": 13961,
+    "quote": "(1) [This Agreement shall supersede other service agreements previously entered into by both Parties. In case of any conflicts in any terms and conditions or any dispute on the interpretation, application or implementation of this Agreement, this Agreement shall prevail. Any amendment to this Agreement shall be in writing and executed by both Parties hereto.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14(2)",
+   "parent": "c14",
+   "at": {
+    "start": 13962,
+    "end": 14119,
+    "quote": "(2) This Agreement is executed in two (2) original copies and each Party shall hold one original copy. Both original copies shall have the same legal effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.3",
+   "label": "14(3)",
+   "parent": "c14",
+   "at": {
+    "start": 14120,
+    "end": 14287,
+    "quote": "(3) This Agreement shall become effective upon being affixed with both Parties' official seals.\n\n[The remainder of this page is left blank] 6\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule 1",
+   "heading": "Service Fees",
+   "at": {
+    "start": 14500,
+    "end": 15406,
+    "quote": "SCHEDULE 1\n\nService Fees\n\nDuring the term of this Agreement, Service Recipient shall pay to Service Provider the Service Fee on a quarterly basis. The amount of the Service Fee shall be [determined on the basis of the actual costs incurred by Service Provider in connection with its provision of the services, plus a mark-up at a percentage as agreed upon between both Parties, to be allocated to Service Recipient and other service recipients in proportion to their respective revenues] / [computed at a percentage (as agreed upon between both Parties) of Service Recipient's revenues] and confirmed by a letter of confirmation substantially in the form attached hereto.\n\nService Fee shall be paid after each quarter. Service Recipient shall pay the Service Fee for the preceding quarter in accordance with a written payment instruction of Service Provider during each quarter. 8\n\n\n\n\n\nRise Education Group"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cX",
+   "label": "Annex 1",
+   "heading": "Form of the Letter of Confirmation on the Amount of Service Fee",
+   "at": {
+    "start": 15407,
+    "end": 16372,
+    "quote": "Annex 1 - Form of the Letter of Confirmation on the Amount of Service Fee\n\nLetter of Confirmation on the Amount of Service Fee\n\nReference is made to the Service Agreement (the \"Agreement\"), dated as of [Date], by and between Rise (Tianjin) Education Information Consulting Co., Ltd. (\"Service Provider\") and [•] (\"Service Recipient\"). Pursuant to Section 4 and Schedule 1 of the Agreement, Service Provider and Service Recipient agree that the amount of the Service Fee for the [•] quarter of 20[•] shall be [RMB [•] ([•][in letters]) in total]/[set at [•]% of the revenues booked by Service Recipient during the quarter, amounting to RMB [•] ([•][in letters])]. The above-referenced Service Fee shall be paid by Service Recipient to the account designated by Service Provider not later than [Date] in accordance with a written payment instruction of Service Provider. Rise (Tianjin) Education Information Consulting Co., Ltd. [•]\n\n(Corporate Seal) (Seal)\n\n[Date] 9"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Rise (Tianjin) Education Information Consulting Co., Ltd.",
+   "kind": "company",
+   "role": "Service Provider",
+   "aliases": [
+    "Service Provider",
+    "Party A"
+   ],
+   "at": {
+    "start": 171,
+    "end": 228,
+    "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+   },
+   "note": "'Service Provider: [•]' in unit 60 is plainly a slip for Service Recipient",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 162,
+     "end": 169,
+     "quote": "Party A"
+    },
+    {
+     "start": 171,
+     "end": 228,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    },
+    {
+     "start": 231,
+     "end": 247,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 446,
+     "end": 462,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 825,
+     "end": 841,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 896,
+     "end": 912,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1041,
+     "end": 1057,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1268,
+     "end": 1284,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1410,
+     "end": 1426,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1837,
+     "end": 1853,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 2313,
+     "end": 2329,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 2751,
+     "end": 2767,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 3180,
+     "end": 3196,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 3629,
+     "end": 3645,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 4195,
+     "end": 4211,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 4574,
+     "end": 4590,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5020,
+     "end": 5036,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5374,
+     "end": 5390,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5392,
+     "end": 5408,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5662,
+     "end": 5678,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5857,
+     "end": 5873,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5978,
+     "end": 5994,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6073,
+     "end": 6089,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6256,
+     "end": 6272,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6289,
+     "end": 6346,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    },
+    {
+     "start": 6533,
+     "end": 6549,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6994,
+     "end": 7010,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7074,
+     "end": 7090,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7158,
+     "end": 7174,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7243,
+     "end": 7259,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7348,
+     "end": 7364,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7554,
+     "end": 7570,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7572,
+     "end": 7588,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7755,
+     "end": 7771,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7939,
+     "end": 7955,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 8117,
+     "end": 8133,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 8191,
+     "end": 8207,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10642,
+     "end": 10658,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10726,
+     "end": 10742,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10900,
+     "end": 10916,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10998,
+     "end": 11014,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11505,
+     "end": 11521,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11643,
+     "end": 11659,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11697,
+     "end": 11713,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12185,
+     "end": 12201,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12485,
+     "end": 12501,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12503,
+     "end": 12560,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    },
+    {
+     "start": 12725,
+     "end": 12741,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 14369,
+     "end": 14426,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    },
+    {
+     "start": 14592,
+     "end": 14608,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 14743,
+     "end": 14759,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 15341,
+     "end": 15357,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 15632,
+     "end": 15689,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    },
+    {
+     "start": 15692,
+     "end": 15708,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 15797,
+     "end": 15813,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 16167,
+     "end": 16183,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 16258,
+     "end": 16274,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 16276,
+     "end": 16333,
+     "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Service Recipient",
+   "kind": "company",
+   "role": "Service Recipient",
+   "aliases": [
+    "Party B"
+   ],
+   "at": {
+    "start": 399,
+    "end": 416,
+    "quote": "Service Recipient"
+   },
+   "note": "Name left blank",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 384,
+     "end": 391,
+     "quote": "Party B"
+    },
+    {
+     "start": 399,
+     "end": 416,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 704,
+     "end": 721,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 790,
+     "end": 807,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1062,
+     "end": 1079,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1360,
+     "end": 1377,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1527,
+     "end": 1544,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1718,
+     "end": 1735,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1920,
+     "end": 1937,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2014,
+     "end": 2031,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2151,
+     "end": 2168,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2255,
+     "end": 2272,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2393,
+     "end": 2410,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2641,
+     "end": 2658,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2836,
+     "end": 2853,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3080,
+     "end": 3097,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3250,
+     "end": 3267,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3542,
+     "end": 3559,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3730,
+     "end": 3747,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4085,
+     "end": 4102,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4279,
+     "end": 4296,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4466,
+     "end": 4483,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4653,
+     "end": 4670,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4838,
+     "end": 4855,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5143,
+     "end": 5160,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5235,
+     "end": 5252,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5599,
+     "end": 5616,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5634,
+     "end": 5651,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5908,
+     "end": 5925,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5945,
+     "end": 5962,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6033,
+     "end": 6050,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6112,
+     "end": 6129,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6551,
+     "end": 6568,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 7014,
+     "end": 7031,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 7209,
+     "end": 7226,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8139,
+     "end": 8156,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8224,
+     "end": 8241,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8365,
+     "end": 8382,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8572,
+     "end": 8589,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8591,
+     "end": 8608,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8775,
+     "end": 8792,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8960,
+     "end": 8977,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 9139,
+     "end": 9156,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10587,
+     "end": 10604,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10699,
+     "end": 10716,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10947,
+     "end": 10964,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11588,
+     "end": 11605,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11678,
+     "end": 11695,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11757,
+     "end": 11774,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 12264,
+     "end": 12281,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 14561,
+     "end": 14578,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 14897,
+     "end": 14914,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15057,
+     "end": 15074,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15219,
+     "end": 15236,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15721,
+     "end": 15738,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15818,
+     "end": 15835,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15991,
+     "end": 16008,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 16120,
+     "end": 16137,
+     "quote": "Service Recipient"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 85,
+    "end": 94,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 55,
+    "end": 77,
+    "quote": "This Service Agreement"
+   },
+   "uses": [
+    {
+     "start": 68,
+     "end": 77,
+     "quote": "Agreement"
+    },
+    {
+     "start": 85,
+     "end": 94,
+     "quote": "Agreement"
+    },
+    {
+     "start": 874,
+     "end": 883,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1000,
+     "end": 1009,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4992,
+     "end": 5001,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6667,
+     "end": 6676,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7410,
+     "end": 7419,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7459,
+     "end": 7468,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7689,
+     "end": 7698,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7742,
+     "end": 7751,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8051,
+     "end": 8060,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8428,
+     "end": 8437,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8477,
+     "end": 8486,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8709,
+     "end": 8718,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8762,
+     "end": 8771,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9073,
+     "end": 9082,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9393,
+     "end": 9402,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10003,
+     "end": 10012,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10064,
+     "end": 10073,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10182,
+     "end": 10191,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10258,
+     "end": 10267,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10324,
+     "end": 10333,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10936,
+     "end": 10945,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11258,
+     "end": 11267,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11365,
+     "end": 11374,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11487,
+     "end": 11496,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11560,
+     "end": 11569,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11616,
+     "end": 11625,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12060,
+     "end": 12069,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12290,
+     "end": 12299,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12918,
+     "end": 12927,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13283,
+     "end": 13292,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13351,
+     "end": 13360,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13379,
+     "end": 13388,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13419,
+     "end": 13428,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13571,
+     "end": 13580,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13610,
+     "end": 13619,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13831,
+     "end": 13840,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13847,
+     "end": 13856,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13894,
+     "end": 13903,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13971,
+     "end": 13980,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14129,
+     "end": 14138,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14344,
+     "end": 14353,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14550,
+     "end": 14559,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 231,
+    "end": 247,
+    "quote": "Service Provider"
+   },
+   "meaning": {
+    "start": 171,
+    "end": 228,
+    "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 231,
+     "end": 247,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 446,
+     "end": 462,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 825,
+     "end": 841,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 896,
+     "end": 912,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1041,
+     "end": 1057,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1268,
+     "end": 1284,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1410,
+     "end": 1426,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 1837,
+     "end": 1853,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 2313,
+     "end": 2329,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 2751,
+     "end": 2767,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 3180,
+     "end": 3196,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 3629,
+     "end": 3645,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 4195,
+     "end": 4211,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 4574,
+     "end": 4590,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5020,
+     "end": 5036,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5374,
+     "end": 5390,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5392,
+     "end": 5408,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5662,
+     "end": 5678,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5857,
+     "end": 5873,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 5978,
+     "end": 5994,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6073,
+     "end": 6089,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6256,
+     "end": 6272,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6533,
+     "end": 6549,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 6994,
+     "end": 7010,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7074,
+     "end": 7090,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7158,
+     "end": 7174,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7243,
+     "end": 7259,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7348,
+     "end": 7364,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7554,
+     "end": 7570,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7572,
+     "end": 7588,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7755,
+     "end": 7771,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 7939,
+     "end": 7955,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 8117,
+     "end": 8133,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 8191,
+     "end": 8207,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10642,
+     "end": 10658,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10726,
+     "end": 10742,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10900,
+     "end": 10916,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 10998,
+     "end": 11014,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11505,
+     "end": 11521,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11643,
+     "end": 11659,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 11697,
+     "end": 11713,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12185,
+     "end": 12201,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12485,
+     "end": 12501,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 12725,
+     "end": 12741,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 14592,
+     "end": 14608,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 14743,
+     "end": 14759,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 15341,
+     "end": 15357,
+     "quote": "Service Provider"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 399,
+    "end": 416,
+    "quote": "Service Recipient"
+   },
+   "meaning": {
+    "start": 393,
+    "end": 396,
+    "quote": "[•]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 399,
+     "end": 416,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 704,
+     "end": 721,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 790,
+     "end": 807,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1062,
+     "end": 1079,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1360,
+     "end": 1377,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1527,
+     "end": 1544,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1718,
+     "end": 1735,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 1920,
+     "end": 1937,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2014,
+     "end": 2031,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2151,
+     "end": 2168,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2255,
+     "end": 2272,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2393,
+     "end": 2410,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2641,
+     "end": 2658,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 2836,
+     "end": 2853,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3080,
+     "end": 3097,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3250,
+     "end": 3267,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3542,
+     "end": 3559,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 3730,
+     "end": 3747,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4085,
+     "end": 4102,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4279,
+     "end": 4296,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4466,
+     "end": 4483,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4653,
+     "end": 4670,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 4838,
+     "end": 4855,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5143,
+     "end": 5160,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5235,
+     "end": 5252,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5599,
+     "end": 5616,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5634,
+     "end": 5651,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5908,
+     "end": 5925,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 5945,
+     "end": 5962,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6033,
+     "end": 6050,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6112,
+     "end": 6129,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 6551,
+     "end": 6568,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 7014,
+     "end": 7031,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 7209,
+     "end": 7226,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8139,
+     "end": 8156,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8224,
+     "end": 8241,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8365,
+     "end": 8382,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8572,
+     "end": 8589,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8591,
+     "end": 8608,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8775,
+     "end": 8792,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 8960,
+     "end": 8977,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 9139,
+     "end": 9156,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10587,
+     "end": 10604,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10699,
+     "end": 10716,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 10947,
+     "end": 10964,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11588,
+     "end": 11605,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11678,
+     "end": 11695,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 11757,
+     "end": 11774,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 12264,
+     "end": 12281,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 14561,
+     "end": 14578,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 14897,
+     "end": 14914,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15057,
+     "end": 15074,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15219,
+     "end": 15236,
+     "quote": "Service Recipient"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1089,
+    "end": 1094,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 1041,
+    "end": 1079,
+    "quote": "Service Provider and Service Recipient"
+   },
+   "uses": [
+    {
+     "start": 162,
+     "end": 167,
+     "quote": "Party"
+    },
+    {
+     "start": 384,
+     "end": 389,
+     "quote": "Party"
+    },
+    {
+     "start": 1089,
+     "end": 1094,
+     "quote": "Party"
+    },
+    {
+     "start": 9466,
+     "end": 9471,
+     "quote": "Party"
+    },
+    {
+     "start": 9527,
+     "end": 9532,
+     "quote": "Party"
+    },
+    {
+     "start": 9578,
+     "end": 9583,
+     "quote": "Party"
+    },
+    {
+     "start": 9841,
+     "end": 9846,
+     "quote": "Party"
+    },
+    {
+     "start": 9910,
+     "end": 9915,
+     "quote": "Party"
+    },
+    {
+     "start": 9961,
+     "end": 9966,
+     "quote": "Party"
+    },
+    {
+     "start": 10138,
+     "end": 10143,
+     "quote": "Party"
+    },
+    {
+     "start": 10425,
+     "end": 10430,
+     "quote": "Party"
+    },
+    {
+     "start": 10466,
+     "end": 10471,
+     "quote": "Party"
+    },
+    {
+     "start": 11069,
+     "end": 11074,
+     "quote": "Party"
+    },
+    {
+     "start": 11183,
+     "end": 11188,
+     "quote": "Party"
+    },
+    {
+     "start": 12437,
+     "end": 12442,
+     "quote": "Party"
+    },
+    {
+     "start": 14029,
+     "end": 14034,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1119,
+    "end": 1126,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 1041,
+    "end": 1079,
+    "quote": "Service Provider and Service Recipient"
+   },
+   "uses": [
+    {
+     "start": 1119,
+     "end": 1126,
+     "quote": "Parties"
+    },
+    {
+     "start": 9182,
+     "end": 9189,
+     "quote": "Parties"
+    },
+    {
+     "start": 9415,
+     "end": 9422,
+     "quote": "Parties"
+    },
+    {
+     "start": 11391,
+     "end": 11398,
+     "quote": "Parties"
+    },
+    {
+     "start": 11446,
+     "end": 11453,
+     "quote": "Parties"
+    },
+    {
+     "start": 12831,
+     "end": 12838,
+     "quote": "Parties"
+    },
+    {
+     "start": 13256,
+     "end": 13263,
+     "quote": "Parties"
+    },
+    {
+     "start": 13518,
+     "end": 13525,
+     "quote": "Parties"
+    },
+    {
+     "start": 13693,
+     "end": 13700,
+     "quote": "Parties"
+    },
+    {
+     "start": 13945,
+     "end": 13952,
+     "quote": "Parties"
+    },
+    {
+     "start": 14191,
+     "end": 14198,
+     "quote": "Parties"
+    },
+    {
+     "start": 14312,
+     "end": 14319,
+     "quote": "Parties"
+    },
+    {
+     "start": 14869,
+     "end": 14876,
+     "quote": "Parties"
+    },
+    {
+     "start": 15045,
+     "end": 15052,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1346,
+    "end": 1354,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1299,
+    "end": 1339,
+    "quote": "the following operation support services"
+   },
+   "uses": [
+    {
+     "start": 1258,
+     "end": 1266,
+     "quote": "Services"
+    },
+    {
+     "start": 1346,
+     "end": 1354,
+     "quote": "Services"
+    },
+    {
+     "start": 1400,
+     "end": 1408,
+     "quote": "Services"
+    },
+    {
+     "start": 1827,
+     "end": 1835,
+     "quote": "Services"
+    },
+    {
+     "start": 2303,
+     "end": 2311,
+     "quote": "Services"
+    },
+    {
+     "start": 2741,
+     "end": 2749,
+     "quote": "Services"
+    },
+    {
+     "start": 3170,
+     "end": 3178,
+     "quote": "Services"
+    },
+    {
+     "start": 3619,
+     "end": 3627,
+     "quote": "Services"
+    },
+    {
+     "start": 4185,
+     "end": 4193,
+     "quote": "Services"
+    },
+    {
+     "start": 4564,
+     "end": 4572,
+     "quote": "Services"
+    },
+    {
+     "start": 4972,
+     "end": 4980,
+     "quote": "Services"
+    },
+    {
+     "start": 5049,
+     "end": 5057,
+     "quote": "Services"
+    },
+    {
+     "start": 5836,
+     "end": 5844,
+     "quote": "Services"
+    },
+    {
+     "start": 6506,
+     "end": 6514,
+     "quote": "Services"
+    },
+    {
+     "start": 6636,
+     "end": 6644,
+     "quote": "Services"
+    },
+    {
+     "start": 6760,
+     "end": 6768,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 5748,
+    "end": 5759,
+    "quote": "Service Fee"
+   },
+   "meaning": {
+    "start": 5679,
+    "end": 5729,
+    "quote": "the [service fees]/ [commissions and service fees]"
+   },
+   "uses": [
+    {
+     "start": 5621,
+     "end": 5632,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 5748,
+     "end": 5759,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 6058,
+     "end": 6069,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 6156,
+     "end": 6167,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 10627,
+     "end": 10638,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 10791,
+     "end": 10802,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 11742,
+     "end": 11753,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 14613,
+     "end": 14624,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 14665,
+     "end": 14676,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 15173,
+     "end": 15184,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 15251,
+     "end": 15262,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 15469,
+     "end": 15480,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 15522,
+     "end": 15533,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 15865,
+     "end": 15876,
+     "quote": "Service Fee"
+    },
+    {
+     "start": 16091,
+     "end": 16102,
+     "quote": "Service Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 9432,
+    "end": 9456,
+    "quote": "confidential information"
+   },
+   "meaning": {
+    "start": 9216,
+    "end": 9422,
+    "quote": "any verbal communications, written documents or electronic information (including but not limited to software codes and any contents contained in the software) relating to this Agreement between the Parties"
+   },
+   "uses": [
+    {
+     "start": 9432,
+     "end": 9456,
+     "quote": "confidential information"
+    },
+    {
+     "start": 9489,
+     "end": 9513,
+     "quote": "confidential information"
+    },
+    {
+     "start": 9862,
+     "end": 9886,
+     "quote": "confidential information"
+    },
+    {
+     "start": 9927,
+     "end": 9951,
+     "quote": "confidential information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 10392,
+    "end": 10408,
+    "quote": "event of default"
+   },
+   "meaning": {
+    "start": 10125,
+    "end": 10371,
+    "quote": "Failure by a Party to perform its obligations under this Agreement or any non-compliance of its performance of obligations with this Agreement or any of its representations and warranties under this Agreement being materially untrue or inaccurate"
+   },
+   "uses": [
+    {
+     "start": 10392,
+     "end": 10408,
+     "quote": "event of default"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 13107,
+    "end": 13110,
+    "quote": "BAC"
+   },
+   "meaning": {
+    "start": 13070,
+    "end": 13104,
+    "quote": "the Beijing Arbitration Commission"
+   },
+   "uses": [
+    {
+     "start": 13107,
+     "end": 13110,
+     "quote": "BAC"
+    },
+    {
+     "start": 13196,
+     "end": 13199,
+     "quote": "BAC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 15584,
+    "end": 15593,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 15556,
+    "end": 15577,
+    "quote": "the Service Agreement"
+   },
+   "uses": [
+    {
+     "start": 15568,
+     "end": 15577,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15584,
+     "end": 15593,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15786,
+     "end": 15795,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 15692,
+    "end": 15708,
+    "quote": "Service Provider"
+   },
+   "meaning": {
+    "start": 15632,
+    "end": 15689,
+    "quote": "Rise (Tianjin) Education Information Consulting Co., Ltd."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 15692,
+     "end": 15708,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 15797,
+     "end": 15813,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 16167,
+     "end": 16183,
+     "quote": "Service Provider"
+    },
+    {
+     "start": 16258,
+     "end": 16274,
+     "quote": "Service Provider"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 15721,
+    "end": 15738,
+    "quote": "Service Recipient"
+   },
+   "meaning": {
+    "start": 15715,
+    "end": 15718,
+    "quote": "[•]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 15721,
+     "end": 15738,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15818,
+     "end": 15835,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 15991,
+     "end": 16008,
+     "quote": "Service Recipient"
+    },
+    {
+     "start": 16120,
+     "end": 16137,
+     "quote": "Service Recipient"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 5201,
+    "end": 5233,
+    "quote": "Unless otherwise provided herein"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 5337,
+    "end": 5390,
+    "quote": "without the prior written consent of Service Provider"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5927,
+    "end": 5976,
+    "quote": "in the event that Service Recipient incurs losses"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 9533,
+    "end": 9583,
+    "quote": "without prior written consent from the other Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 9585,
+    "end": 9715,
+    "quote": "except that: (1) relevant information has been made public not as a result of any fault or disclosure by the information recipient"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 9721,
+    "end": 9818,
+    "quote": "such disclosure is required under applicable laws or regulations or rules of securities exchanges"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 10569,
+    "end": 10658,
+    "quote": "upon any delay by Service Recipient in its payment of any Service Fee to Service Provider"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 10828,
+    "end": 10898,
+    "quote": "In the event that such delay in payment is more than fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 11608,
+    "end": 11695,
+    "quote": "If this Agreement is terminated by Service Provider upon a default by Service Recipient"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 12959,
+    "end": 13033,
+    "quote": "In the event that any dispute cannot be resolved through such consultation"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 119,
+    "end": 125,
+    "quote": "[Date]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10881,
+    "end": 10898,
+    "quote": "fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 11874,
+    "end": 11897,
+    "quote": "three (3) business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 13398,
+    "end": 13412,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 13472,
+    "end": 13486,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 14446,
+    "end": 14450,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 14466,
+    "end": 14470,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 15609,
+    "end": 15615,
+    "quote": "[Date]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 16199,
+    "end": 16205,
+    "quote": "[Date]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 16364,
+    "end": 16370,
+    "quote": "[Date]"
+   },
+   "note": "Date of the letter",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 10846,
+    "end": 10867,
+    "quote": "such delay in payment"
+   },
+   "at": {
+    "start": 10871,
+    "end": 10898,
+    "quote": "more than fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": {
+    "start": 14526,
+    "end": 14559,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "anchor": {
+    "start": 15205,
+    "end": 15217,
+    "quote": "each quarter"
+   },
+   "at": {
+    "start": 15199,
+    "end": 15217,
+    "quote": "after each quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 15358,
+    "end": 15377,
+    "quote": "during each quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 16184,
+    "end": 16205,
+    "quote": "not later than [Date]"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.5",
+   "role": "liquidated damages",
+   "at": {
+    "start": 10765,
+    "end": 10783,
+    "quote": "0.5 percent (0.5%)"
+   },
+   "per": "day",
+   "base": {
+    "start": 10787,
+    "end": 10826,
+    "quote": "the Service Fee that are due and unpaid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 14687,
+    "end": 14986,
+    "quote": "determined on the basis of the actual costs incurred by Service Provider in connection with its provision of the services, plus a mark-up at a percentage as agreed upon between both Parties, to be allocated to Service Recipient and other service recipients in proportion to their respective revenues"
+   },
+   "note": "First bracketed option",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "role": "mark-up",
+   "at": {
+    "start": 14828,
+    "end": 14876,
+    "quote": "a percentage as agreed upon between both Parties"
+   },
+   "note": "Part of the first bracketed option; no figure given",
+   "found_by": "b"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "role": "price",
+   "at": {
+    "start": 15003,
+    "end": 15053,
+    "quote": "a percentage (as agreed upon between both Parties)"
+   },
+   "note": "Second bracketed option; no figure given",
+   "base": {
+    "start": 15057,
+    "end": 15085,
+    "quote": "Service Recipient's revenues"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 15916,
+    "end": 15941,
+    "quote": "RMB [•] ([•][in letters])"
+   },
+   "currency": "CNY",
+   "note": "Blank, first option",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "role": "price",
+   "at": {
+    "start": 15960,
+    "end": 15964,
+    "quote": "[•]%"
+   },
+   "base": {
+    "start": 15968,
+    "end": 16027,
+    "quote": "the revenues booked by Service Recipient during the quarter"
+   },
+   "note": "Blank, second option",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 16042,
+    "end": 16067,
+    "quote": "RMB [•] ([•][in letters])"
+   },
+   "currency": "CNY",
+   "note": "Blank, second option",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1514,
+    "end": 1518,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1519,
+    "end": 1774,
+    "quote": "provide Service Recipient with customized academic supports, including those in respect of teaching skills, operation guidance for teachers, codes of conduct and staff training, to meet the needs of Service Recipient for academic support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1907,
+    "end": 1911,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1912,
+    "end": 2272,
+    "quote": "provide Service Recipient with customized student enrollment support services, including recommending Service Recipient's courses to potential users, through the internet, WeChat, offline activities and other methods, to meet the needs of Service Recipient for student enrollment support in its operations and promote student enrollments with Service Recipient"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2380,
+    "end": 2384,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2385,
+    "end": 2704,
+    "quote": "provide Service Recipient with customized human resources support services, including but not limited to those in connection with staff recruitment, onboarding, probation, job transfers, departure, social security and provident funds, to meet the needs of Service Recipient for human resources support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2823,
+    "end": 2827,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2828,
+    "end": 3148,
+    "quote": "provide Service Recipient with customized financial management support services, including but not limited to consulting services relating to accounting management, cash flow management, financial analysis and financial budgeting, to meet the needs of Service Recipient for financial management support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3237,
+    "end": 3241,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3242,
+    "end": 3595,
+    "quote": "provide Service Recipient with customized legal support services, including but not limited to those relating to the management of legal and regulatory matters, contract review, dispute resolution, litigation and arbitration proceedings, and acquisition and merger transactions, to meet the needs of Service Recipient for legal support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3717,
+    "end": 3721,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3722,
+    "end": 4150,
+    "quote": "provide Service Recipient with customized customer support services, including but not limited to answering customers' incoming calls, following up on customers' telephone inquiries, arranging return visits, inviting customers to trial courses, assisting on handling customers' complaints and conducting ad hoc customer satisfaction surveys, to meet the needs of Service Recipient for customer support services in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4266,
+    "end": 4270,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4271,
+    "end": 4533,
+    "quote": "provide Service Recipient with customized internet technology support services, including but not limited to network engineering services and cybersecurity support services, to meet the needs of Service Recipient for internet technology support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4640,
+    "end": 4644,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4645,
+    "end": 4900,
+    "quote": "provide Service Recipient with customized administrative support services, including but not limited to centralized procurement services and inventory management services, to meet the needs of Service Recipient for administrative support in its operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 5037,
+    "end": 5040,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5041,
+    "end": 5184,
+    "quote": "use the Services by itself or provide similar services to any other third party within the area where Service Recipient operates or other areas"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5253,
+    "end": 5262,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5263,
+    "end": 5336,
+    "quote": "assign or transfer any rights or obligations hereunder to any third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 5409,
+    "end": 5412,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5413,
+    "end": 5616,
+    "quote": "assign or transfer its rights and obligations hereunder to any third party in connection with, among other things, equity restructuring or business restructuring, without the consent of Service Recipient"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5652,
+    "end": 5657,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5658,
+    "end": 5873,
+    "quote": "pay Service Provider the [service fees]/ [commissions and service fees] ([collectively,] \"Service Fee\") (inclusive of all applicable taxes) in accordance with Schedule 1 for the Services provided by Service Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 5995,
+    "end": 5998,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5999,
+    "end": 6089,
+    "quote": "agree to waive the obligations of Service Recipient to pay Service Fee to Service Provider"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6130,
+    "end": 6135,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6136,
+    "end": 6272,
+    "quote": "make the payment of Service Fee through bank remittance or other payment methods to the following account designated by Service Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7772,
+    "end": 7780,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7781,
+    "end": 8040,
+    "quote": "violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Provider, and will not violate any of its agreements with, or commitments to, any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call: a warranty worded as a promise about the future",
+   "found_by": "b"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8793,
+    "end": 8801,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8802,
+    "end": 9062,
+    "quote": "violate any provisions of laws and regulations, governmental approvals, authorizations, notifications, or any other regulatory documents binding or affecting Service Recipient, and will not violate any of its agreements with, or commitments to, any third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Judgement call: a warranty worded as a promise about the future",
+   "found_by": "b"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9472,
+    "end": 9475,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9476,
+    "end": 9532,
+    "quote": "disclose any confidential information of the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5",
+    "x6"
+   ],
+   "note": "'Neither' carries the negative",
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 9967,
+    "end": 9972,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9973,
+    "end": 10012,
+    "quote": "be liable therefor under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 10431,
+    "end": 10436,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10437,
+    "end": 10535,
+    "quote": "indemnify the non-defaulting Party for all the direct and indirect losses arising from its default"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 10717,
+    "end": 10721,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10722,
+    "end": 10826,
+    "quote": "pay Service Provider liquidated damages at 0.5 percent (0.5%) of the Service Fee that are due and unpaid"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 10917,
+    "end": 10920,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10921,
+    "end": 10945,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 10965,
+    "end": 10984,
+    "quote": "shall be liable for"
+   },
+   "action": {
+    "start": 10985,
+    "end": 11059,
+    "quote": "indemnifying Service Provider in full for the losses it incurred therefrom"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "exemption",
+   "trigger": {
+    "start": 11714,
+    "end": 11722,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11723,
+    "end": 11774,
+    "quote": "refund the prepaid Service Fee to Service Recipient"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 12202,
+    "end": 12205,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12206,
+    "end": 12299,
+    "quote": "send any notice by email to the email address provided by Service Recipient in this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 12839,
+    "end": 12844,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12845,
+    "end": 12957,
+    "quote": "seek to resolve all the disputes arising from or in connection with this Agreement through friendly consultation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 13048,
+    "end": 13053,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13054,
+    "end": 13199,
+    "quote": "be submitted to the Beijing Arbitration Commission (\"BAC\") for arbitration pursuant to the then effective arbitration procedures and rules of BAC"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": {
+    "start": 13526,
+    "end": 13580,
+    "quote": "confirm, in writing, the termination of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Judgement call: stops the automatic renewal, but both parties must confirm it together",
+   "found_by": "b"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 13904,
+    "end": 13909,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13910,
+    "end": 13959,
+    "quote": "be in writing and executed by both Parties hereto"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 14035,
+    "end": 14040,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14041,
+    "end": 14063,
+    "quote": "hold one original copy"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 14579,
+    "end": 14584,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14585,
+    "end": 14645,
+    "quote": "pay to Service Provider the Service Fee on a quarterly basis"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5",
+    "l2"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 14677,
+    "end": 14685,
+    "quote": "shall be"
+   },
+   "action": {
+    "start": 15091,
+    "end": 15170,
+    "quote": "confirmed by a letter of confirmation substantially in the form attached hereto"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The annexed letter is signed by both sides",
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 15237,
+    "end": 15242,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15243,
+    "end": 15357,
+    "quote": "pay the Service Fee for the preceding quarter in accordance with a written payment instruction of Service Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 16103,
+    "end": 16108,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16109,
+    "end": 16274,
+    "quote": "be paid by Service Recipient to the account designated by Service Provider not later than [Date] in accordance with a written payment instruction of Service Provider"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 5817,
+    "end": 5827,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 10014,
+    "end": 10025,
+    "quote": "This clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cX"
+   ],
+   "at": {
+    "start": 15150,
+    "end": 15170,
+    "quote": "form attached hereto"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 15754,
+    "end": 15763,
+    "quote": "Section 4"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 15768,
+    "end": 15778,
+    "quote": "Schedule 1"
+   },
+   "found_by": "b"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n16",
+   "norm": "n17",
+   "at": {
+    "start": 9820,
+    "end": 9886,
+    "quote": "Any employees of one Party disclosing any confidential information"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": {
+    "start": 10125,
+    "end": 10371,
+    "quote": "Failure by a Party to perform its obligations under this Agreement or any non-compliance of its performance of obligations with this Agreement or any of its representations and warranties under this Agreement being materially untrue or inaccurate"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n19",
+   "at": {
+    "start": 10574,
+    "end": 10658,
+    "quote": "any delay by Service Recipient in its payment of any Service Fee to Service Provider"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n20",
+   "at": {
+    "start": 10846,
+    "end": 10898,
+    "quote": "such delay in payment is more than fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n21",
+   "at": {
+    "start": 10846,
+    "end": 10898,
+    "quote": "such delay in payment is more than fifteen (15) days"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n22",
+   "at": {
+    "start": 11667,
+    "end": 11695,
+    "quote": "default by Service Recipient"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

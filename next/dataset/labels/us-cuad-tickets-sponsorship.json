@@ -1,0 +1,2588 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-tickets-sponsorship",
+ "language": "en",
+ "title": "TICKETSCOMINC 06 22 1999-EX-10.22-SPONSORSHIP AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "sponsorship",
+ "split": "dev",
+ "group": "cuad-ticketscominc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "d7f1d31ed2530cc1a34b0c2f3787d60b94c67240ed3d768103cec949d35d83de",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Form of Sponsorship",
+   "at": {
+    "start": 1133,
+    "end": 1676,
+    "quote": "1. Form of Sponsorship. During the term of this Agreement, Tickets shall be MP3.com's exclusive partner/source for sports, entertainment, and travel tickets, and MP3.com shall include a Tickets Portal on the \"Music\" page and the \"Pop,\" \"Rock\" and \"Alternative\" genre pages on the Website. A \"Portal\" is defined as a web graphic with the dimensions not to exceed 125 x 125 pixels and 20Kb in size. The content of the Portal shall be supplied by Tickets and shall conform with reasonable technical and content specifications supplied by MP3.com."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Impressions",
+   "at": {
+    "start": 1678,
+    "end": 1919,
+    "quote": "2. Impressions. MP3.com agrees to deliver a guaranteed minimum of 3,000,000 Impressions per month for the term of this Agreement. An \"Impression\" is defined as the display of the Tickets Portal to a user on one of the above referenced pages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Sponsor Fees",
+   "at": {
+    "start": 1921,
+    "end": 2596,
+    "quote": "3. Sponsor Fees. Tickets agrees to pay MP3.com, during the term of this Agreement, as follows: (i) $[***] payable on the Effective Date; (ii) $[***] payable on or before one month subsequent to the Effective Date; (iii) $[***] payable on or before two months subsequent to the Effective Date; (iv) $[***] payable on or before three months subsequent to the Effective Date; (v) $[***] payable on or before four months subsequent to the Effective Date; (vi) $[***] payable on or before five months subsequent to the Effective Date. Any late payments under this Agreement will be assessed a service fee of one and one-half percent (1.5%) per month, to the extent allowed by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": {
+    "start": 2016,
+    "end": 2057,
+    "quote": "(i) $[***] payable on the Effective Date;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.ii",
+   "label": "3(ii)",
+   "parent": "c3",
+   "at": {
+    "start": 2058,
+    "end": 2134,
+    "quote": "(ii) $[***] payable on or before one month subsequent to the Effective Date;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.iii",
+   "label": "3(iii)",
+   "parent": "c3",
+   "at": {
+    "start": 2135,
+    "end": 2213,
+    "quote": "(iii) $[***] payable on or before two months subsequent to the Effective Date;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.iv",
+   "label": "3(iv)",
+   "parent": "c3",
+   "at": {
+    "start": 2214,
+    "end": 2293,
+    "quote": "(iv) $[***] payable on or before three months subsequent to the Effective Date;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.v",
+   "label": "3(v)",
+   "parent": "c3",
+   "at": {
+    "start": 2294,
+    "end": 2371,
+    "quote": "(v) $[***] payable on or before four months subsequent to the Effective Date;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.vi",
+   "label": "3(vi)",
+   "parent": "c3",
+   "at": {
+    "start": 2372,
+    "end": 2596,
+    "quote": "(vi) $[***] payable on or before five months subsequent to the Effective Date. Any late payments under this Agreement will be assessed a service fee of one and one-half percent (1.5%) per month, to the extent allowed by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Term and Termination",
+   "at": {
+    "start": 2598,
+    "end": 3419,
+    "quote": "4. Term and Termination. This Agreement shall commence on the Effective Date and shall remain in full force and effect until one (1) year subsequent to the Effective Date, provided however, that Tickets may terminate this Agreement for any reason upon thirty (30) days' notice to MP3. com at any time prior to the expiration of sixty (60) days subsequent to the Effective Date. Furthermore, for a thirty (30) day period, beginning thirty (30) days prior to the first anniversary of this Agreement, Tickets shall have the right to renew the Agreement for another year with Sponsor Fees that do not exceed a [***] percent increase over the existing Sponsor Fees. Any payments which have accrued prior to the date of termination shall remain due and payable. Sections 6, 7, and 8 shall survive termination of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Measurement",
+   "at": {
+    "start": 3421,
+    "end": 4712,
+    "quote": "5. Measurement. Upon request, Tickets shall have access to pertinent statistics related to Impressions covering the period of this contract. Tickets agrees to accept MP3.com's measurement of Impressions (the \"Count\") according to MP3.com's logs and other tracking devices and/or software MP3.com may use, provided however, that Tickets shall have the right to audit MP3.com's records in this regard. If Tickets reasonably disputes the Count pursuant to this Agreement, then Tickets shall have the right to select the independent auditor of its choice to conduct an audit of MP3.com's records (the \"Audit\"). The Audit will be conducted in such a way so as not to interfere to any material extent with MP3.com's operations. If, for any applicable period, the independent auditor determines that MP3.com overstated the Count by more than five percent (5%), than MP3.com shall pay the cost of the Audit and shall refund Tickets the difference between the amount originally paid and the amount which should have been paid, or MP3.com shall credit the appropriate amount of Impressions to Tickets' account.\n\n[***] Confidential treatment has been requested for redacted portion. The confidential redacted portion has been omitted and filed separately with the Securities and Exchange Commission.\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Representations and Warranties",
+   "at": {
+    "start": 4714,
+    "end": 6007,
+    "quote": "6. Representations and Warranties. Each party is solely responsible for any legal liability arising out of or relating to the content of its site and any material to which users can link through the sites. Each party represents and warrants that its sites will not: (i) infringe upon any third party's copyright, patent, trademark, trade secret or other proprietary rights or rights of publicity or privacy; (ii) violate any law, statue, ordinance or regulation, including without limitation any laws regarding unfair competition, antidiscrimination or false advertising; (iii) be pornographic or obscene; (iv) be defamatory or trade libelous; or (v) contain viruses other harmful programming routines. Each party agrees to defend, indemnify and hold harmless the other and its shareholders, directors, officers, agents and employees for any and all losses, costs, liabilities or expenses (including without limitation\n\n\n\n\n\nreasonable attorneys' and expert witnesses' fees) incurred or arising from: (a) any breach of the foregoing representations or warranties; (b) any claim arising from the sale or license of either party's goods or services; or (c) any other act, omission or representation by either party. Either party may participate in the defense of itself at its option and expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.i",
+   "label": "6(i)",
+   "parent": "c6",
+   "at": {
+    "start": 4980,
+    "end": 5121,
+    "quote": "(i) infringe upon any third party's copyright, patent, trademark, trade secret or other proprietary rights or rights of publicity or privacy;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.ii",
+   "label": "6(ii)",
+   "parent": "c6",
+   "at": {
+    "start": 5122,
+    "end": 5285,
+    "quote": "(ii) violate any law, statue, ordinance or regulation, including without limitation any laws regarding unfair competition, antidiscrimination or false advertising;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.iii",
+   "label": "6(iii)",
+   "parent": "c6",
+   "at": {
+    "start": 5286,
+    "end": 5319,
+    "quote": "(iii) be pornographic or obscene;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.iv",
+   "label": "6(iv)",
+   "parent": "c6",
+   "at": {
+    "start": 5320,
+    "end": 5360,
+    "quote": "(iv) be defamatory or trade libelous; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.v",
+   "label": "6(v)",
+   "parent": "c6",
+   "at": {
+    "start": 5361,
+    "end": 5713,
+    "quote": "(v) contain viruses other harmful programming routines. Each party agrees to defend, indemnify and hold harmless the other and its shareholders, directors, officers, agents and employees for any and all losses, costs, liabilities or expenses (including without limitation\n\n\n\n\n\nreasonable attorneys' and expert witnesses' fees) incurred or arising from:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.a",
+   "label": "6(a)",
+   "parent": "c6",
+   "at": {
+    "start": 5714,
+    "end": 5776,
+    "quote": "(a) any breach of the foregoing representations or warranties;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.b",
+   "label": "6(b)",
+   "parent": "c6",
+   "at": {
+    "start": 5777,
+    "end": 5863,
+    "quote": "(b) any claim arising from the sale or license of either party's goods or services; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.c",
+   "label": "6(c)",
+   "parent": "c6",
+   "at": {
+    "start": 5864,
+    "end": 6007,
+    "quote": "(c) any other act, omission or representation by either party. Either party may participate in the defense of itself at its option and expense."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "No Consequential Damages",
+   "at": {
+    "start": 6009,
+    "end": 6184,
+    "quote": "7. No Consequential Damages. Except for claims arising under section 6, in no event will either party be liable for any special, indirect, incidental or consequential damages."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 6186,
+    "end": 7495,
+    "quote": "8. Miscellaneous. This Agreement shall be governed by and construed in accordance with the laws of the State of California without reference to conflict of law principles thereof. Any claim arising out of or related to this Agreement must be brought exclusively in the state or federal courts located in San Diego County, California, and each party hereby consent to the jurisdiction thereof. In any action to enforce this Agreement the prevailing party will be entitled to costs and attorneys' fees. This Agreement constitutes the entire agreement between the parties with respect to the subject matter hereof and supersedes all prior discussions, documents, agreements and prior course of dealing, and shall not be effective until signed by both parties. This Agreement may not be assigned by Tickets without MP3.com's written consent, which shall be promptly granted or denied and not unreasonably withheld, except that Tickets may assign this Agreement without MP3.com's consent if another entity acquires substantially all the assets of Tickets. The parties to this Agreement are independent contractors, and no agency, partnership, joint venture or employee-employer relationship is created by this Agreement. MP3.com intends to, and does, bind its successors and assigns to the terms of this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Tickets.com, Inc.",
+   "kind": "company",
+   "role": "Tickets",
+   "aliases": [
+    "Tickets"
+   ],
+   "at": {
+    "start": 849,
+    "end": 866,
+    "quote": "Tickets.com, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 849,
+     "end": 866,
+     "quote": "Tickets.com, Inc."
+    },
+    {
+     "start": 949,
+     "end": 956,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1192,
+     "end": 1199,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1319,
+     "end": 1326,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1577,
+     "end": 1584,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1857,
+     "end": 1864,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1938,
+     "end": 1945,
+     "quote": "Tickets"
+    },
+    {
+     "start": 2793,
+     "end": 2800,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3096,
+     "end": 3103,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3451,
+     "end": 3458,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3562,
+     "end": 3569,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3749,
+     "end": 3756,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3824,
+     "end": 3831,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3895,
+     "end": 3902,
+     "quote": "Tickets"
+    },
+    {
+     "start": 4337,
+     "end": 4344,
+     "quote": "Tickets"
+    },
+    {
+     "start": 4504,
+     "end": 4511,
+     "quote": "Tickets"
+    },
+    {
+     "start": 6981,
+     "end": 6988,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7109,
+     "end": 7116,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7228,
+     "end": 7235,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7705,
+     "end": 7722,
+     "quote": "Tickets.com, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "MP3.com, Inc.",
+   "kind": "company",
+   "role": "MP3.com",
+   "aliases": [
+    "MP3.com",
+    "MP3. com"
+   ],
+   "at": {
+    "start": 963,
+    "end": 976,
+    "quote": "MP3.com, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 420,
+     "end": 433,
+     "quote": "MP3.com, Inc."
+    },
+    {
+     "start": 963,
+     "end": 976,
+     "quote": "MP3.com, Inc."
+    },
+    {
+     "start": 1043,
+     "end": 1050,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1054,
+     "end": 1061,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1209,
+     "end": 1216,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1295,
+     "end": 1302,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1668,
+     "end": 1675,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1694,
+     "end": 1701,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1960,
+     "end": 1967,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 2878,
+     "end": 2886,
+     "quote": "MP3. com"
+    },
+    {
+     "start": 3587,
+     "end": 3594,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3651,
+     "end": 3658,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3709,
+     "end": 3716,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3787,
+     "end": 3794,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3995,
+     "end": 4002,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4121,
+     "end": 4128,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4214,
+     "end": 4221,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4280,
+     "end": 4287,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4442,
+     "end": 4449,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 6997,
+     "end": 7004,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7151,
+     "end": 7158,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7402,
+     "end": 7409,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7660,
+     "end": 7667,
+     "quote": "MP3.com"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 757,
+    "end": 766,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 728,
+    "end": 754,
+    "quote": "This Sponsorship Agreement"
+   },
+   "uses": [
+    {
+     "start": 745,
+     "end": 754,
+     "quote": "Agreement"
+    },
+    {
+     "start": 757,
+     "end": 766,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1181,
+     "end": 1190,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1797,
+     "end": 1806,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1993,
+     "end": 2002,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2480,
+     "end": 2489,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2628,
+     "end": 2637,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2820,
+     "end": 2829,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3085,
+     "end": 3094,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3138,
+     "end": 3147,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3879,
+     "end": 3888,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6209,
+     "end": 6218,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6410,
+     "end": 6419,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6609,
+     "end": 6618,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6692,
+     "end": 6701,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6948,
+     "end": 6957,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7133,
+     "end": 7142,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7257,
+     "end": 7266,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7391,
+     "end": 7400,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7485,
+     "end": 7494,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 816,
+    "end": 830,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 796,
+    "end": 813,
+    "quote": "February 17, 1999"
+   },
+   "uses": [
+    {
+     "start": 816,
+     "end": 830,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2042,
+     "end": 2056,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2119,
+     "end": 2133,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2198,
+     "end": 2212,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2278,
+     "end": 2292,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2356,
+     "end": 2370,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2435,
+     "end": 2449,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2660,
+     "end": 2674,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2754,
+     "end": 2768,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 2960,
+     "end": 2974,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 949,
+    "end": 956,
+    "quote": "Tickets"
+   },
+   "meaning": {
+    "start": 849,
+    "end": 866,
+    "quote": "Tickets.com, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 849,
+     "end": 856,
+     "quote": "Tickets"
+    },
+    {
+     "start": 949,
+     "end": 956,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1192,
+     "end": 1199,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1319,
+     "end": 1326,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1577,
+     "end": 1584,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1857,
+     "end": 1864,
+     "quote": "Tickets"
+    },
+    {
+     "start": 1938,
+     "end": 1945,
+     "quote": "Tickets"
+    },
+    {
+     "start": 2793,
+     "end": 2800,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3096,
+     "end": 3103,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3451,
+     "end": 3458,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3562,
+     "end": 3569,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3749,
+     "end": 3756,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3824,
+     "end": 3831,
+     "quote": "Tickets"
+    },
+    {
+     "start": 3895,
+     "end": 3902,
+     "quote": "Tickets"
+    },
+    {
+     "start": 4337,
+     "end": 4344,
+     "quote": "Tickets"
+    },
+    {
+     "start": 4504,
+     "end": 4511,
+     "quote": "Tickets"
+    },
+    {
+     "start": 6981,
+     "end": 6988,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7109,
+     "end": 7116,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7228,
+     "end": 7235,
+     "quote": "Tickets"
+    },
+    {
+     "start": 7705,
+     "end": 7712,
+     "quote": "Tickets"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1043,
+    "end": 1050,
+    "quote": "MP3.com"
+   },
+   "meaning": {
+    "start": 963,
+    "end": 976,
+    "quote": "MP3.com, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 420,
+     "end": 427,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 963,
+     "end": 970,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1043,
+     "end": 1050,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1054,
+     "end": 1061,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1209,
+     "end": 1216,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1295,
+     "end": 1302,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1668,
+     "end": 1675,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1694,
+     "end": 1701,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 1960,
+     "end": 1967,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3587,
+     "end": 3594,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3651,
+     "end": 3658,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3709,
+     "end": 3716,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3787,
+     "end": 3794,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 3995,
+     "end": 4002,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4121,
+     "end": 4128,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4214,
+     "end": 4221,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4280,
+     "end": 4287,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 4442,
+     "end": 4449,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 6997,
+     "end": 7004,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7151,
+     "end": 7158,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7402,
+     "end": 7409,
+     "quote": "MP3.com"
+    },
+    {
+     "start": 7660,
+     "end": 7667,
+     "quote": "MP3.com"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1121,
+    "end": 1128,
+    "quote": "Website"
+   },
+   "meaning": {
+    "start": 1080,
+    "end": 1114,
+    "quote": "the website located at www.mp3.com"
+   },
+   "uses": [
+    {
+     "start": 1121,
+     "end": 1128,
+     "quote": "Website"
+    },
+    {
+     "start": 1413,
+     "end": 1420,
+     "quote": "Website"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1425,
+    "end": 1431,
+    "quote": "Portal"
+   },
+   "meaning": {
+    "start": 1447,
+    "end": 1528,
+    "quote": "a web graphic with the dimensions not to exceed 125 x 125 pixels and 20Kb in size"
+   },
+   "uses": [
+    {
+     "start": 1327,
+     "end": 1333,
+     "quote": "Portal"
+    },
+    {
+     "start": 1425,
+     "end": 1431,
+     "quote": "Portal"
+    },
+    {
+     "start": 1549,
+     "end": 1555,
+     "quote": "Portal"
+    },
+    {
+     "start": 1865,
+     "end": 1871,
+     "quote": "Portal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1812,
+    "end": 1822,
+    "quote": "Impression"
+   },
+   "meaning": {
+    "start": 1838,
+    "end": 1918,
+    "quote": "the display of the Tickets Portal to a user on one of the above referenced pages"
+   },
+   "uses": [
+    {
+     "start": 1812,
+     "end": 1822,
+     "quote": "Impression"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3630,
+    "end": 3635,
+    "quote": "Count"
+   },
+   "meaning": {
+    "start": 3587,
+    "end": 3623,
+    "quote": "MP3.com's measurement of Impressions"
+   },
+   "uses": [
+    {
+     "start": 3630,
+     "end": 3635,
+     "quote": "Count"
+    },
+    {
+     "start": 3856,
+     "end": 3861,
+     "quote": "Count"
+    },
+    {
+     "start": 4237,
+     "end": 4242,
+     "quote": "Count"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4019,
+    "end": 4024,
+    "quote": "Audit"
+   },
+   "meaning": {
+    "start": 3983,
+    "end": 4012,
+    "quote": "an audit of MP3.com's records"
+   },
+   "uses": [
+    {
+     "start": 4019,
+     "end": 4024,
+     "quote": "Audit"
+    },
+    {
+     "start": 4032,
+     "end": 4037,
+     "quote": "Audit"
+    },
+    {
+     "start": 4314,
+     "end": 4319,
+     "quote": "Audit"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2567,
+    "end": 2595,
+    "quote": "to the extent allowed by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3437,
+    "end": 3449,
+    "quote": "Upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3821,
+    "end": 3888,
+    "quote": "If Tickets reasonably disputes the Count pursuant to this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4143,
+    "end": 4273,
+    "quote": "If, for any applicable period, the independent auditor determines that MP3.com overstated the Count by more than five percent (5%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 6038,
+    "end": 6079,
+    "quote": "Except for claims arising under section 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6579,
+    "end": 6618,
+    "quote": "In any action to enforce this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 6989,
+    "end": 7022,
+    "quote": "without MP3.com's written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 7097,
+    "end": 7235,
+    "quote": "except that Tickets may assign this Agreement without MP3.com's consent if another entity acquires substantially all the assets of Tickets"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7169,
+    "end": 7235,
+    "quote": "if another entity acquires substantially all the assets of Tickets"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1999-02-17",
+   "role": "agreement",
+   "at": {
+    "start": 796,
+    "end": 813,
+    "quote": "February 17, 1999"
+   },
+   "note": "Also the Effective Date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2091,
+    "end": 2100,
+    "quote": "one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2169,
+    "end": 2179,
+    "quote": "two months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2247,
+    "end": 2259,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2326,
+    "end": 2337,
+    "quote": "four months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2405,
+    "end": 2416,
+    "quote": "five months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 2723,
+    "end": 2735,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 2850,
+    "end": 2866,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2926,
+    "end": 2941,
+    "quote": "sixty (60) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 2995,
+    "end": 3010,
+    "quote": "thirty (30) day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3029,
+    "end": 3045,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 3059,
+    "end": 3076,
+    "quote": "first anniversary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": {
+    "start": 3152,
+    "end": 3164,
+    "quote": "another year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8031,
+    "end": 8035,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 8076,
+    "end": 8080,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 1157,
+    "end": 1190,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 1776,
+    "end": 1806,
+    "quote": "for the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 1969,
+    "end": 2002,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": {
+    "start": 2038,
+    "end": 2056,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2035,
+    "end": 2056,
+    "quote": "on the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2115,
+    "end": 2133,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2078,
+    "end": 2133,
+    "quote": "on or before one month subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 2194,
+    "end": 2212,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2156,
+    "end": 2212,
+    "quote": "on or before two months subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 2274,
+    "end": 2292,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2234,
+    "end": 2292,
+    "quote": "on or before three months subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 2352,
+    "end": 2370,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2313,
+    "end": 2370,
+    "quote": "on or before four months subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 2431,
+    "end": 2449,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2392,
+    "end": 2449,
+    "quote": "on or before five months subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 2845,
+    "end": 2886,
+    "quote": "upon thirty (30) days' notice to MP3. com"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 2956,
+    "end": 2974,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 2899,
+    "end": 2974,
+    "quote": "prior to the expiration of sixty (60) days subsequent to the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "times": [
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "anchor": {
+    "start": 3055,
+    "end": 3094,
+    "quote": "the first anniversary of this Agreement"
+   },
+   "at": {
+    "start": 2989,
+    "end": 3094,
+    "quote": "for a thirty (30) day period, beginning thirty (30) days prior to the first anniversary of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 7039,
+    "end": 7047,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2020,
+    "end": 2026,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2063,
+    "end": 2069,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2141,
+    "end": 2147,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2219,
+    "end": 2225,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2298,
+    "end": 2304,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 2377,
+    "end": 2383,
+    "quote": "$[***]"
+   },
+   "note": "Redacted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "value": "1.5",
+   "role": "interest",
+   "per": "month",
+   "base": {
+    "start": 2451,
+    "end": 2489,
+    "quote": "Any late payments under this Agreement"
+   },
+   "at": {
+    "start": 2524,
+    "end": 2565,
+    "quote": "one and one-half percent (1.5%) per month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "role": "maximum increase",
+   "base": {
+    "start": 3232,
+    "end": 3257,
+    "quote": "the existing Sponsor Fees"
+   },
+   "at": {
+    "start": 3204,
+    "end": 3217,
+    "quote": "[***] percent"
+   },
+   "note": "Redacted. A maximum",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "base": {
+    "start": 4233,
+    "end": 4242,
+    "quote": "the Count"
+   },
+   "at": {
+    "start": 4256,
+    "end": 4273,
+    "quote": "five percent (5%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "refund",
+   "at": {
+    "start": 4345,
+    "end": 4437,
+    "quote": "the difference between the amount originally paid and the amount which should have been paid"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1200,
+    "end": 1205,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1206,
+    "end": 1289,
+    "quote": "be MP3.com's exclusive partner/source for sports, entertainment, and travel tickets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Tickets is the subject, so the duty is put on Tickets. In practice the exclusivity may be meant to stop MP3.com using other ticket sellers; the text does not say who may not deal with others.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1303,
+    "end": 1308,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1309,
+    "end": 1420,
+    "quote": "include a Tickets Portal on the \"Music\" page and the \"Pop,\" \"Rock\" and \"Alternative\" genre pages on the Website"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1556,
+    "end": 1561,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1562,
+    "end": 1584,
+    "quote": "be supplied by Tickets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1589,
+    "end": 1594,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1595,
+    "end": 1675,
+    "quote": "conform with reasonable technical and content specifications supplied by MP3.com"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1702,
+    "end": 1711,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1712,
+    "end": 1775,
+    "quote": "deliver a guaranteed minimum of 3,000,000 Impressions per month"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1946,
+    "end": 1955,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1956,
+    "end": 1967,
+    "quote": "pay MP3.com"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8",
+    "l9"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6"
+   ],
+   "note": "Six instalments, (i) to (vi), taken as one payment duty",
+   "found_by": "b"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2490,
+    "end": 2494,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2495,
+    "end": 2565,
+    "quote": "be assessed a service fee of one and one-half percent (1.5%) per month"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "note": "The late payer is not named; Tickets is the one who pays under the agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 2801,
+    "end": 2804,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2805,
+    "end": 2844,
+    "quote": "terminate this Agreement for any reason"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 3104,
+    "end": 3127,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 3128,
+    "end": 3257,
+    "quote": "renew the Agreement for another year with Sponsor Fees that do not exceed a [***] percent increase over the existing Sponsor Fees"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3324,
+    "end": 3329,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3330,
+    "end": 3352,
+    "quote": "remain due and payable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 3459,
+    "end": 3469,
+    "quote": "shall have"
+   },
+   "action": {
+    "start": 3470,
+    "end": 3560,
+    "quote": "access to pertinent statistics related to Impressions covering the period of this contract"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3570,
+    "end": 3579,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3580,
+    "end": 3724,
+    "quote": "accept MP3.com's measurement of Impressions (the \"Count\") according to MP3.com's logs and other tracking devices and/or software MP3.com may use"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 3757,
+    "end": 3780,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 3781,
+    "end": 3819,
+    "quote": "audit MP3.com's records in this regard"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 3903,
+    "end": 3926,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 3927,
+    "end": 4012,
+    "quote": "select the independent auditor of its choice to conduct an audit of MP3.com's records"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4038,
+    "end": 4042,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4043,
+    "end": 4141,
+    "quote": "be conducted in such a way so as not to interfere to any material extent with MP3.com's operations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Carried out by the auditor Tickets selects",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4288,
+    "end": 4293,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4294,
+    "end": 4319,
+    "quote": "pay the cost of the Audit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4324,
+    "end": 4329,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4330,
+    "end": 4437,
+    "quote": "refund Tickets the difference between the amount originally paid and the amount which should have been paid"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a9",
+    "a10"
+   ],
+   "note": "Or the credit of Impressions",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4450,
+    "end": 4455,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4456,
+    "end": 4520,
+    "quote": "credit the appropriate amount of Impressions to Tickets' account"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "note": "Or the refund",
+   "found_by": "a",
+   "disputed": "Later readers split on amounts: overstatement above 5% is the threshold that triggers the credit too / 5% is the overstatement trigger, not the Impressions credited Should be: \"five percent (5%)\" [18]"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4760,
+    "end": 4785,
+    "quote": "is solely responsible for"
+   },
+   "action": {
+    "start": 4786,
+    "end": 4918,
+    "quote": "any legal liability arising out of or relating to the content of its site and any material to which users can link through the sites"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4970,
+    "end": 4978,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4984,
+    "end": 5120,
+    "quote": "infringe upon any third party's copyright, patent, trademark, trade secret or other proprietary rights or rights of publicity or privacy"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4970,
+    "end": 4978,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5127,
+    "end": 5284,
+    "quote": "violate any law, statue, ordinance or regulation, including without limitation any laws regarding unfair competition, antidiscrimination or false advertising"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4970,
+    "end": 4978,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5292,
+    "end": 5318,
+    "quote": "be pornographic or obscene"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4970,
+    "end": 4978,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5325,
+    "end": 5356,
+    "quote": "be defamatory or trade libelous"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4970,
+    "end": 4978,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5365,
+    "end": 5415,
+    "quote": "contain viruses other harmful programming routines"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 5428,
+    "end": 5437,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5438,
+    "end": 5925,
+    "quote": "defend, indemnify and hold harmless the other and its shareholders, directors, officers, agents and employees for any and all losses, costs, liabilities or expenses (including without limitation\n\n\n\n\n\nreasonable attorneys' and expert witnesses' fees) incurred or arising from: (a) any breach of the foregoing representations or warranties; (b) any claim arising from the sale or license of either party's goods or services; or (c) any other act, omission or representation by either party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 5940,
+    "end": 5943,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5944,
+    "end": 6006,
+    "quote": "participate in the defense of itself at its option and expense"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "exemption",
+   "trigger": {
+    "start": 6081,
+    "end": 6097,
+    "quote": "in no event will"
+   },
+   "action": {
+    "start": 6111,
+    "end": 6183,
+    "quote": "be liable for any special, indirect, incidental or consequential damages"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6420,
+    "end": 6424,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6425,
+    "end": 6518,
+    "quote": "be brought exclusively in the state or federal courts located in San Diego County, California"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": {
+    "start": 6640,
+    "end": 6659,
+    "quote": "will be entitled to"
+   },
+   "action": {
+    "start": 6660,
+    "end": 6685,
+    "quote": "costs and attorneys' fees"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "Whichever party prevails",
+   "found_by": "ab",
+   "disputed": "Later readers split on type: prevailing party's costs fall on the other of two parties, the payer / prevailing party \"entitled to\" fees; payer not named: right Should be: obligation"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6958,
+    "end": 6965,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6966,
+    "end": 6988,
+    "quote": "be assigned by Tickets"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7030,
+    "end": 7035,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7036,
+    "end": 7065,
+    "quote": "be promptly granted or denied"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7030,
+    "end": 7035,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7070,
+    "end": 7095,
+    "quote": "not unreasonably withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": {
+    "start": 7117,
+    "end": 7120,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7121,
+    "end": 7168,
+    "quote": "assign this Agreement without MP3.com's consent"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "at": {
+    "start": 3354,
+    "end": 3374,
+    "quote": "Sections 6, 7, and 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 6070,
+    "end": 6079,
+    "quote": "section 6"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n7",
+   "at": {
+    "start": 2451,
+    "end": 2489,
+    "quote": "Any late payments under this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c6",
+   "norm": "n25",
+   "at": {
+    "start": 5718,
+    "end": 5775,
+    "quote": "any breach of the foregoing representations or warranties"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

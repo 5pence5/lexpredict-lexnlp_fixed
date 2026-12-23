@@ -325,6 +325,7 @@
     "end": 58,
     "quote": "UNITED STATES OF AMERICA"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 34,
@@ -362,6 +363,7 @@
    "not_in": [
     "City Hall"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 69,
@@ -562,6 +564,7 @@
     "end": 355,
     "quote": "United States Department of Justice"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 105,
@@ -674,7 +677,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "An office of the United States that is given a duty by name.",
+   "note": "An office of the United States that is given a duty by name. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 1076,
@@ -2187,6 +2191,28 @@
  ],
  "references": [],
  "consequences": [
+  {
+   "id": "qnew1",
+   "norm": "n18",
+   "at": {
+    "start": 6166,
+    "end": 6251,
+    "quote": "If the Department believes that this Agreement or any portion of it has been violated"
+   },
+   "scope": "agreement",
+   "found_by": "settling"
+  },
+  {
+   "id": "qnew2",
+   "norm": "n17",
+   "at": {
+    "start": 6166,
+    "end": 6251,
+    "quote": "If the Department believes that this Agreement or any portion of it has been violated"
+   },
+   "scope": "agreement",
+   "found_by": "settling"
+  },
   {
    "id": "q1",
    "scope": "agreement",

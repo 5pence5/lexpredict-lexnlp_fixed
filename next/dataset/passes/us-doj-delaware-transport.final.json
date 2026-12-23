@@ -89,7 +89,8 @@
     "DELAWARE DEPARTMENT OF TRANSPORTATION",
     "Department of Transportation"
    ],
-   "at": "6|Delaware Department of Transportation"
+   "at": "6|Delaware Department of Transportation",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -100,7 +101,8 @@
     "CLASI",
     "COMMUNITY LEGAL AID SOCIETY, INC."
    ],
-   "at": "6|Community Legal Aid Society, Inc."
+   "at": "6|Community Legal Aid Society, Inc.",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -111,14 +113,16 @@
     "USDOJ",
     "UNITED STATES DEPARTMENT OF JUSTICE"
    ],
-   "at": "7|United States Department of Justice"
+   "at": "7|United States Department of Justice",
+   "standing": "contracting"
   },
   {
    "id": "p4",
    "name": "State of Delaware",
    "kind": "public_body",
    "at": "5|State of Delaware",
-   "note": "Not listed as a party, but waives defenses in paragraph 12 and may amend the schedule under footnote 2."
+   "note": "Not listed as a party, but waives defenses in paragraph 12 and may amend the schedule under footnote 2.",
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -196,21 +200,6 @@
    "id": "x7",
    "kind": "condition",
    "at": "40|If a specific new complaint does arise"
-  },
-  {
-   "id": "x8",
-   "kind": "condition",
-   "at": "75|dependent upon the public comment period"
-  },
-  {
-   "id": "x9",
-   "kind": "condition",
-   "at": "75|when public comments require retrofitting out of sequence for a particular intersection(s)"
-  },
-  {
-   "id": "x10",
-   "kind": "condition",
-   "at": "75|as long as adjustments >> outlined in paragraph 8"
   },
   {
    "id": "x11",
@@ -701,25 +690,6 @@
     "p1"
    ],
    "note": "Passive, and does not say who may not use them. The other two signers are read as the ones bound."
-  },
-  {
-   "id": "n22",
-   "type": "right",
-   "trigger": "75|may",
-   "action": "75|be amended",
-   "bearers": [
-    "p4"
-   ],
-   "counterparties": [
-    "p2",
-    "p3"
-   ],
-   "conditions": [
-    "x8",
-    "x9",
-    "x10"
-   ],
-   "note": "In a footnote after the signatures."
   }
  ],
  "references": [

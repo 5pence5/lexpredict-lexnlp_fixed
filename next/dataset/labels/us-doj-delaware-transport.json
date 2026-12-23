@@ -188,6 +188,7 @@
     "quote": "State of Delaware"
    },
    "note": "Not listed as a party, but waives defenses in paragraph 12 and may amend the schedule under footnote 2.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 348,
@@ -252,6 +253,7 @@
     "end": 637,
     "quote": "Delaware Department of Transportation"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 44,
@@ -420,6 +422,7 @@
     "end": 687,
     "quote": "Community Legal Aid Society, Inc."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 88,
@@ -498,6 +501,7 @@
     "end": 742,
     "quote": "United States Department of Justice"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 131,
@@ -1080,36 +1084,6 @@
     "quote": "Except as provided in paragraph 12 of the Agreement"
    },
    "found_by": "b"
-  },
-  {
-   "id": "x8",
-   "kind": "condition",
-   "at": {
-    "start": 11459,
-    "end": 11499,
-    "quote": "dependent upon the public comment period"
-   },
-   "found_by": "a"
-  },
-  {
-   "id": "x9",
-   "kind": "condition",
-   "at": {
-    "start": 11545,
-    "end": 11635,
-    "quote": "when public comments require retrofitting out of sequence for a particular intersection(s)"
-   },
-   "found_by": "ab"
-  },
-  {
-   "id": "x10",
-   "kind": "condition",
-   "at": {
-    "start": 11637,
-    "end": 11738,
-    "quote": "as long as adjustments do not alter the overall pace of remedial retrofitting outlined in paragraph 8"
-   },
-   "found_by": "ab"
   }
  ],
  "times": [
@@ -1203,7 +1177,8 @@
     "quote": "Starting with June 2004 and in subsequent years as applicable"
    },
    "note": "A start date, then every year.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: \"Starting with ... and in subsequent years\" runs from June 2004 onward / Identification is done in June, \"Starting with June 2004\" Should be: after"
   },
   {
    "id": "l9",
@@ -1899,34 +1874,6 @@
    ],
    "note": "Passive, and does not say who may not use them. The other two signers are read as the ones bound.",
    "found_by": "ab"
-  },
-  {
-   "id": "n22",
-   "type": "right",
-   "trigger": {
-    "start": 11444,
-    "end": 11447,
-    "quote": "may"
-   },
-   "action": {
-    "start": 11448,
-    "end": 11458,
-    "quote": "be amended"
-   },
-   "bearers": [
-    "p4"
-   ],
-   "counterparties": [
-    "p2",
-    "p3"
-   ],
-   "conditions": [
-    "x8",
-    "x9",
-    "x10"
-   ],
-   "note": "In a footnote after the signatures.",
-   "found_by": "a"
   }
  ],
  "references": [
@@ -2021,7 +1968,8 @@
     "end": 5437,
     "quote": "If any remaining curb ramps have not been retrofitted by the year 2010"
    },
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Later readers split on real: sites can remain in 2010 even if 100 a year were done; no breach / [31] repeats cycle if ramps \"have not been retrofitted\" Should be: no"
   },
   {
    "id": "q2",

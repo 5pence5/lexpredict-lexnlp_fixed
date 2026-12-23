@@ -1,0 +1,2414 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "12|1 The LICENSOR"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "13|2 The"
+  },
+  {
+   "id": "c2i",
+   "label": "2(i)",
+   "parent": "c2",
+   "at": "14|(i)"
+  },
+  {
+   "id": "c2ii",
+   "label": "2(ii)",
+   "parent": "c2",
+   "at": "15|(ii)"
+  },
+  {
+   "id": "c2iii",
+   "label": "2(iii)",
+   "parent": "c2",
+   "at": "16|(iii)"
+  },
+  {
+   "id": "c2iv",
+   "label": "2(iv)",
+   "parent": "c2",
+   "at": "17|(iv)"
+  },
+  {
+   "id": "c2v",
+   "label": "2(v)",
+   "parent": "c2",
+   "at": "18|(v)"
+  },
+  {
+   "id": "c2vi",
+   "label": "2(vi)",
+   "parent": "c2",
+   "at": "19|(vi)"
+  },
+  {
+   "id": "c2vii",
+   "label": "2(vii)",
+   "parent": "c2",
+   "at": "20|(vii)"
+  },
+  {
+   "id": "c2viii",
+   "label": "2(viii)",
+   "parent": "c2",
+   "at": "21|(viii)"
+  },
+  {
+   "id": "c2ix",
+   "label": "2(ix)",
+   "parent": "c2",
+   "at": "22|(ix)"
+  },
+  {
+   "id": "c2ixa",
+   "label": "2(ix)(a)",
+   "parent": "c2ix",
+   "at": "23|(a)"
+  },
+  {
+   "id": "c2ixb",
+   "label": "2(ix)(b)",
+   "parent": "c2ix",
+   "at": "24|(b)"
+  },
+  {
+   "id": "c2ixc",
+   "label": "2(ix)(c)",
+   "parent": "c2ix",
+   "at": "25|(c)"
+  },
+  {
+   "id": "c2x",
+   "label": "2(x)",
+   "parent": "c2",
+   "at": "26|(x)"
+  },
+  {
+   "id": "c2xi",
+   "label": "2(xi)",
+   "parent": "c2",
+   "at": "27|(xi)"
+  },
+  {
+   "id": "c2xii",
+   "label": "2(xii)",
+   "parent": "c2",
+   "at": "28|(xii)"
+  },
+  {
+   "id": "c2xiii",
+   "label": "2(xii) (alternative)",
+   "parent": "c2",
+   "at": "29|(xii)",
+   "note": "Printed as a second (xii); (xiii) is missing."
+  },
+  {
+   "id": "c2xiv",
+   "label": "2(xiv)",
+   "parent": "c2",
+   "at": "30|(xiv)"
+  },
+  {
+   "id": "c2xv",
+   "label": "2(xv)",
+   "parent": "c2",
+   "at": "31|(xv)"
+  },
+  {
+   "id": "c2xvi",
+   "label": "2(xvi)",
+   "parent": "c2",
+   "at": "32|(xvi)"
+  },
+  {
+   "id": "c2xvii",
+   "label": "2(xvii)",
+   "parent": "c2",
+   "at": "33|(xvii)"
+  },
+  {
+   "id": "c2xviii",
+   "label": "2(xviii)",
+   "parent": "c2",
+   "at": "34|(xviii)"
+  },
+  {
+   "id": "c2xix",
+   "label": "2(xix)",
+   "parent": "c2",
+   "at": "35|(xix)"
+  },
+  {
+   "id": "c2xx",
+   "label": "2(xx)",
+   "parent": "c2",
+   "at": "37|(xx)"
+  },
+  {
+   "id": "c2xxi",
+   "label": "2(xxi)",
+   "parent": "c2",
+   "at": "38|(xxi)"
+  },
+  {
+   "id": "c2xxii",
+   "label": "2(xxii)",
+   "parent": "c2",
+   "at": "39|(xxii)"
+  },
+  {
+   "id": "c2xxiii",
+   "label": "2(xxiii)",
+   "parent": "c2",
+   "at": "40|(xxiii)"
+  },
+  {
+   "id": "c2xxiv",
+   "label": "2(xxiv)",
+   "parent": "c2",
+   "at": "41|(xxiv)"
+  },
+  {
+   "id": "c2xxiva",
+   "label": "2(xxiv)(a)",
+   "parent": "c2xxiv",
+   "at": "42|(a)"
+  },
+  {
+   "id": "c2xxivb",
+   "label": "2(xxiv)(b)",
+   "parent": "c2xxiv",
+   "at": "43|(b)"
+  },
+  {
+   "id": "c2xxivc",
+   "label": "2(xxiv)(c)",
+   "parent": "c2xxiv",
+   "at": "44|(c)"
+  },
+  {
+   "id": "c2xxivd",
+   "label": "2(xxiv)(d)",
+   "parent": "c2xxiv",
+   "at": "45|(d)"
+  },
+  {
+   "id": "c2xxive",
+   "label": "2(xxiv)(e)",
+   "parent": "c2xxiv",
+   "at": "46|(e)"
+  },
+  {
+   "id": "c2xxivf",
+   "label": "2(xxiv)(f)",
+   "parent": "c2xxiv",
+   "at": "47|(f)"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "48|3 The"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "49|4 The"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "50|5 The"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "51|6 Upon"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "52|7 It"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "53|8 This"
+  },
+  {
+   "id": "c8i",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": "54|(i)"
+  },
+  {
+   "id": "c8ii",
+   "label": "8(ii)",
+   "parent": "c8",
+   "at": "55|(ii)"
+  },
+  {
+   "id": "c8iii",
+   "label": "8(iii)",
+   "parent": "c8",
+   "at": "56|(iii)"
+  },
+  {
+   "id": "c8iv",
+   "label": "8(iv)",
+   "parent": "c8",
+   "at": "57|(iv)"
+  },
+  {
+   "id": "c8v",
+   "label": "8(v)",
+   "parent": "c8",
+   "at": "58|(v)"
+  },
+  {
+   "id": "c8vi",
+   "label": "8(vi)",
+   "parent": "c8",
+   "at": "59|(vi)"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "60|9 The"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "61|10. In"
+  },
+  {
+   "id": "c10a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": "68|(a)",
+   "note": "Item inside the definition of Information."
+  },
+  {
+   "id": "c10b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": "69|(b)",
+   "note": "Item inside the definition of Information."
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "71|10.1"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": "73|10.2"
+  },
+  {
+   "id": "c10.2.1",
+   "label": "10.2.1",
+   "parent": "c10.2",
+   "at": "74|10.2.1"
+  },
+  {
+   "id": "c10.2.2",
+   "label": "10.2.2",
+   "parent": "c10.2",
+   "at": "75|10.2.2"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": "76|10.3"
+  },
+  {
+   "id": "c10.3.1",
+   "label": "10.3.1",
+   "parent": "c10.3",
+   "at": "77|10.3.1"
+  },
+  {
+   "id": "c10.3.2",
+   "label": "10.3.2",
+   "parent": "c10.3",
+   "at": "78|10.3.2"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": "79|10.4"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "parent": "c10",
+   "at": "80|10.5"
+  },
+  {
+   "id": "c10.5.1",
+   "label": "10.5.1",
+   "parent": "c10.5",
+   "at": "81|10.5.1"
+  },
+  {
+   "id": "c10.5.2",
+   "label": "10.5.2",
+   "parent": "c10.5",
+   "at": "82|10.5.2"
+  },
+  {
+   "id": "c10.5.3",
+   "label": "10.5.3",
+   "parent": "c10.5",
+   "at": "83|10.5.3"
+  },
+  {
+   "id": "c10.5.4",
+   "label": "10.5.4",
+   "parent": "c10.5",
+   "at": "84|10.5.4"
+  },
+  {
+   "id": "c10.5.5",
+   "label": "10.5.5",
+   "parent": "c10.5",
+   "at": "85|10.5.5"
+  },
+  {
+   "id": "c10.6",
+   "label": "10.6",
+   "parent": "c10",
+   "at": "86|10.6",
+   "note": "Read as not a norm: it only says nothing stops the Licensor obeying the Commissioner, and 10.2 already lets it decide on disclosure. Could be an exemption."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "86|11 In this clause"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": "88|11.1"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": "89|11.2"
+  },
+  {
+   "id": "c11.2.1",
+   "label": "11.2.1",
+   "parent": "c11.2",
+   "at": "90|11.2.1"
+  },
+  {
+   "id": "c11.2.2",
+   "label": "11.2.2",
+   "parent": "c11.2",
+   "at": "91|11.2.2"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "parent": "c11",
+   "at": "92|11.3"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "92|12 In this Agreement"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Rights of Third Parties",
+   "at": "92|13 Rights of Third Parties"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "94|14 In"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": "95|14.1"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "c14",
+   "at": "96|14.2"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "parent": "c14",
+   "at": "97|14.3"
+  },
+  {
+   "id": "c14.4",
+   "label": "14.4",
+   "parent": "c14",
+   "at": "98|14.4"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "99|15 This"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule",
+   "heading": "Rights Excepted and Reserved to the LICENSOR",
+   "at": "100|THE SCHEDULE"
+  },
+  {
+   "id": "cS1",
+   "label": "Schedule, paragraph 1",
+   "heading": "Minerals and Other Underground Resources",
+   "parent": "cS",
+   "at": "101|1 Minerals and Other Underground Resources"
+  },
+  {
+   "id": "cS2",
+   "label": "Schedule, paragraph 2",
+   "heading": "Water Resources",
+   "parent": "cS",
+   "at": "102|2 Water Resources"
+  },
+  {
+   "id": "cS3",
+   "label": "Schedule, paragraph 3",
+   "heading": "Easements and Wayleaves",
+   "parent": "cS",
+   "at": "103|3 Easements and Wayleaves"
+  },
+  {
+   "id": "cS4",
+   "label": "Schedule, paragraph 4",
+   "heading": "Timber",
+   "parent": "cS",
+   "at": "105|4 Timber"
+  },
+  {
+   "id": "cS5",
+   "label": "Schedule, paragraph 5",
+   "heading": "Sport",
+   "parent": "cS",
+   "at": "106|5 Sport"
+  },
+  {
+   "id": "cS5.1",
+   "label": "Schedule, paragraph 5.1",
+   "parent": "cS5",
+   "at": "107|5.1"
+  },
+  {
+   "id": "cS5.1a",
+   "label": "Schedule, paragraph 5.1(a)",
+   "parent": "cS5.1",
+   "at": "108|(a)"
+  },
+  {
+   "id": "cS5.1b",
+   "label": "Schedule, paragraph 5.1(b)",
+   "parent": "cS5.1",
+   "at": "109|(b)"
+  },
+  {
+   "id": "cS5.2",
+   "label": "Schedule, paragraph 5.2",
+   "parent": "cS5",
+   "at": "110|5.2"
+  },
+  {
+   "id": "cS6",
+   "label": "Schedule, paragraph 6",
+   "heading": "Access",
+   "parent": "cS",
+   "at": "110|6 Access"
+  },
+  {
+   "id": "cS7",
+   "label": "Schedule, paragraph 7",
+   "heading": "Rights in Respect of Service Media",
+   "parent": "cS",
+   "at": "111|7 Rights in Respect of Service Media"
+  },
+  {
+   "id": "cS8",
+   "label": "Schedule, paragraph 8",
+   "heading": "Rights of Way",
+   "parent": "cS",
+   "at": "112|8 Rights of Way"
+  },
+  {
+   "id": "cS9",
+   "label": "Schedule, paragraph 9",
+   "heading": "Wayleave Agreements",
+   "parent": "cS",
+   "at": "113|9 Wayleave Agreements"
+  },
+  {
+   "id": "cS10",
+   "label": "Schedule, paragraph 10",
+   "heading": "Historical and other objects",
+   "parent": "cS",
+   "at": "114|10 Historical and other objects"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HOMES AND COMMUNITIES AGENCY",
+   "kind": "public_body",
+   "at": "10|HOMES AND COMMUNITIES AGENCY",
+   "role": "Licensor",
+   "aliases": [
+    "Homes England",
+    "Licensor",
+    "LICENSOR",
+    "Landlord"
+   ],
+   "note": "Landlord in Schedule paragraph 1 is a slip for Licensor.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "person",
+   "at": "11#1|LICENSEE",
+   "role": "Licensee",
+   "aliases": [
+    "LICENSEE"
+   ],
+   "note": "Name left blank.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "10|Licensor",
+   "meaning": "10|HOMES AND COMMUNITIES AGENCY",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "11|Licensee",
+   "meaning": "11|LICENSEE NAME",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "12|Property",
+   "meaning": "12|ALL THAT piece of land >> annexed hereto"
+  },
+  {
+   "id": "d4",
+   "term": "43|RIDDOR",
+   "meaning": "43|the Reporting of Injuries >> from time to time)"
+  },
+  {
+   "id": "d5",
+   "term": "49#1|Licensor’s Land",
+   "meaning": "49|all or any part of the Property and any other land of the Licensor"
+  },
+  {
+   "id": "d6",
+   "term": "62|EIR",
+   "meaning": "62|the Environmental Information Regulations 2004 >> in relation to such legislation"
+  },
+  {
+   "id": "d7",
+   "term": "63|EIR Exception",
+   "meaning": "63|any application exemption to EIR"
+  },
+  {
+   "id": "d8",
+   "term": "64|Exempted Information",
+   "meaning": "64|any information that is designated >> EIR Exceptions"
+  },
+  {
+   "id": "d9",
+   "term": "65|FOIA",
+   "meaning": "65|the Freedom of Information Act 2000 >> in relation to such legislation"
+  },
+  {
+   "id": "d10",
+   "term": "66|FOIA Exemption",
+   "meaning": "66|any application exemption to FOIA"
+  },
+  {
+   "id": "d11",
+   "term": "67|Information",
+   "meaning": "68|in relation to FOIA >> section 2 of EIR"
+  },
+  {
+   "id": "d12",
+   "term": "70#1|Request for Information",
+   "meaning": "70|the meaning set out in FOIA >> business of the Licensor"
+  },
+  {
+   "id": "d13",
+   "term": "87|FOIA",
+   "meaning": "87|the Freedom of Information Act 2000 >> in relation to such legislation",
+   "note": "Defined a second time, for clause 11."
+  },
+  {
+   "id": "d14",
+   "term": "92|Animal Legislation",
+   "meaning": "92|the Animal Welfare Act 2006 >> (SI 2007/2078)"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "1|20■"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "agreement",
+   "at": "8|day of 20■"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "effective",
+   "at": "12#1|[date]"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": "12#2|[date]"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": "50#1|one month"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": "50#2|one month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "81|two working days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "83|five working days"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "licence fee",
+   "at": "12|[AMOUNT (£000.00)]",
+   "currency": "GBP"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "water charge",
+   "at": "30|the full cost of water consumed as assessed at the water meter serving the Property"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "maintenance contribution",
+   "at": "30|a reasonable proportion >> to the trough"
+  },
+  {
+   "id": "a4",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": "35|[two/five] million pounds",
+   "currency": "GBP",
+   "note": "Two options offered."
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "refund",
+   "at": "51|a proportionate part of the licence fee (calculated on a daily basis) applicable to any unexpired term of the Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "12|on the Licensee paying therefore the license fee of [AMOUNT (£000.00)] on the date of this agreement"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "15|other than for the permitted purpose specified in clause 2(i) above"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "16|if the Licensor shall give >> being caused"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "16|if necessary"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "17|where applicable"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "27|unless being used"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "27|upon the expiration of this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "28|on the expiration of this Agreement whether by effluxion of time or otherwise"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "33|except as set out in clause (iv) above"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "37|On termination of this Agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "41|on the occurrence of any of the following events >> this Licence generally"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "48|if the Licensee observes and performs the Licensee’s agreements and obligations in this Agreement"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "49|reasonable notice having first been given to the Licensee"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "51|Upon the determination of the Agreement by the Licensor pursuant to clause 5"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "75|except to confirm receipt >> has been passed to the Licensor"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "75|unless otherwise expressly authorised to do so by the Licensor"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "79|in the event that the Licensor receives a Request for Information"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "79|where appropriate"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "85|as requested from time to time"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "88|except for any information which is exempt from disclosure in accordance with the FOIA"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "102|provided sufficient water is left >> pursuant to this Agreement"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "104|provided a claim in writing is made >> occurrence of the damage"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "104|subject to the payment of reasonable compensation for damage"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "80|as requested by the Licensor"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "at": "12|for a licence period commencing on [date] and expiring on [date]"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "16|immediately"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "anchor": "29|the period of this Agreement",
+   "at": "29|during the period of this Agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "37|forthwith"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "anchor": "39|the licence period",
+   "at": "39|during the licence period"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "anchor": "40|the date hereof",
+   "at": "40|prior to the date hereof"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "41|immediately"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "anchor": "48|the Licence Period",
+   "at": "48|for the Licence Period"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": "50#1|not less than one month's notice"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t6"
+   ],
+   "at": "50#2|not less than one month's notice"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "79|as soon as reasonably practicable"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "anchor": "81|receipt",
+   "at": "81|as soon as practicable after receipt"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "81|receiving a Request for Information",
+   "at": "81|within two working days of receiving a Request for Information"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "83|the Licensor requesting that Information",
+   "at": "83|within five working days >> requesting that Information"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "anchor": "104|the occurrence of the damage",
+   "at": "104|within a reasonable time from the occurrence of the damage"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "anchor": "12|the date of this agreement",
+   "at": "12|on the date of this agreement",
+   "note": "When the fee that the licence is conditional on must be paid."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "12|PERMITS",
+   "action": "12|OCCUPY ALL THAT piece of land >> annexed hereto",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1",
+    "l16"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The fee is a condition of the licence. Its receipt is already acknowledged, so there is no separate duty to pay."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "14#1|use the Property solely for >> recreational use and enjoyment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "14|mow all or part of the Property for hay >> horses/ponies on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Worded as a duty, but may be meant as a permitted use."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "14|use the buildings if any on the Property only for purposes ancillary to the exercise of such rights",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "14|right to",
+   "action": "14|pass and repass over and along >> but not for any other purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Optional wording in square brackets."
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": "14|is strictly prohibited",
+   "action": "14|grazing of stallions on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "15|Not to",
+   "action": "15|use the Property or any part of it at any time for any purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "15|not to",
+   "action": "15#2|use the Property or any part of it >> any other business",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "16|ensure that the Property is not over grazed >> not damaged",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "16|ensure that the Property or any part of it does not become poached by treading",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "16|remove the horses or ponies from the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "16|apply to any parts of the Property which have been mown an appropriate fertiliser",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "17|use all reasonable endeavours to keep the Property free from disease or infestation by pests",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "17|destroy all thistles >> Himalayan Balsam",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "17|spread all the manure produced at the Property on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "18|Not to",
+   "action": "18|tip or permit to be tipped surplus or waste material on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "18|keep the Property free from litter and debris",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "19|Not to",
+   "action": "19|erect any buildings or structures on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n92",
+   "type": "prohibition",
+   "trigger": "19|Not to",
+   "action": "19|alter or make any additions to any existing buildings",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "19|shall not",
+   "action": "19|apply for planning permission in respect of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "20|indemnify the Licensor and keep >> not from a public highway",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "21|Not to",
+   "action": "21|do or permit anything on the Property that is illegal >> adjoining land",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "24|has no right to",
+   "action": "24|exclude from the Property the Licensor or others authorised by the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "25|is not",
+   "action": "25|assignable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Ban on assigning the licence, put as a statement."
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "25|may only",
+   "action": "25|be exercised by the Licensee or the Licensee’s employees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "26|be responsible for the maintenance of all fences >> from straying",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "27|keep all gates to the Property locked",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "27|provide and maintain suitable padlocks and chains for this purpose",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "27|lodge with the Licensor a set of keys",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|be returned together with any padlocks",
+   "conditions": [
+    "x7"
+   ],
+   "note": "Not clear who returns the keys to whom."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "28|ensure that on the expiration >> commencement of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "28|the Property is left in a neat and tidy condition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "29|pay all rates including >> usually be paid by a Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "30|reimburse to the Licensor the full cost >> to the trough",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "31|Not to",
+   "action": "31|register the Property on the Rural Land Registry",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n93",
+   "type": "prohibition",
+   "trigger": "31|Not to",
+   "action": "31|complete an application to establish entitlement >> environmental scheme",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "31|not to",
+   "action": "31|do anything or permit anything to be done >> affecting the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "32|observe and comply with any and every legal requirement >> horses/ponies on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "33|Not to",
+   "action": "33|undertake any cultivations or drainage works",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "33|nor",
+   "action": "33|use any fertilisers or manures, pesticides or herbicides on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "34|Not to",
+   "action": "34|destroy or damage any trees, hedges, fences, gates, watercourses, ponds, ditchers, historical",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "34|Not to",
+   "action": "34|do anything that might cause the pollution or any watercourse or any supply of water",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "34|Not to",
+   "action": "34|permit any person onto the Property to search for or remove any archaeological features on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "34|ensure that no such damage is caused by the horses/ponies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "34|not to",
+   "action": "34|obstruct the access road or allow others to obstruct it",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "35|insure to an adequate level of cover >> endorsed on the policy]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": "35#1|not to",
+   "action": "35|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": "36|shall not",
+   "action": "36|do anything that may vitiate >> held by the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "37|remove all horses/ponies from the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "38|obtain all consents and approvals >> Environmental Health",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "13|AGREES",
+   "action": "39|be responsible for all health and safety >> any trespass on the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "40|It is the Licensee’s responsibility to",
+   "action": "40|provide a competent nominated person who will be responsible for health, safety, environmental and security issues",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "40#2|will",
+   "action": "40|have been provided to the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "What must be provided is the person's name and qualifications."
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "40#3|will",
+   "action": "40|ensure that a sufficient number of competent staff >> use of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "To be done by the Licensee's nominated person."
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|notify the Licensor’s Health and Safety Manager immediately by email >> 0300 1234 500",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|exercise the rights granted to it in relation to the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "49|reserves the right",
+   "action": "49|enter upon any part of the Property >> from any neighbouring land",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": "50#1|may",
+   "action": "50|terminate this Agreement at any time as regards the whole or any part or parts of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "50#2|may",
+   "action": "50|terminate this Agreement at any time as regards the whole of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": "51#1|shall",
+   "action": "51|no compensation shall be payable to the Licensee for disturbance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "51|shall be entitled to",
+   "action": "51|a refund of a proportionate part >> to which the notice relates",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "51|right to",
+   "action": "51|deduct from such sum a reasonable amount >> breach of any provision of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "exemption",
+   "trigger": "52|does not undertake to",
+   "action": "52|repeat this Agreement for another period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "60|reserves the right to",
+   "action": "60|register the Property on the Rural Land Registry",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "73|shall be responsible for",
+   "action": "73|determining in its absolute discretion whether: >> in response to a Request for Information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "prohibition",
+   "trigger": "75|in no event shall",
+   "action": "75|respond directly to a Request for Information to which the Licensor is required to respond to",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "79|will",
+   "action": "79|notify the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "80#1|will",
+   "action": "80|assist and co-operate with the Licensor as requested >> prescribed periods for compliance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "81|transfer any Request for Information received by the Licensee to the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "82|provide all such assistance as may be required from time to time by the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "82|supply such data or information as may be requested by the Licensor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "83|provide the Licensor with any data or information in its possession or power in the form that the Licensor requires",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "84|ensure that all Information produced >> is retained for disclosure",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "80#2|will",
+   "action": "85|permit the Licensor to inspect all records retained in accordance with clause 10.5.4",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": "88|consents for",
+   "action": "88|publish this Licence to the general public >> changes to the contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "89|shall be responsible for",
+   "action": "89|determining in its absolute discretion whether any of the content of the Licence is exempt from disclosure in accordance with the provisions of the FOIA",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "92|shall",
+   "action": "92|assist and co-operate with the Licensor to enable the Licensor to publish this Licence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "trigger": "101#1|power",
+   "action": "101|enter on the Property to search >> over any other part of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "101#1|power",
+   "action": "101|execute all incidental works including the right to let down the surface of the land",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "101|being paid",
+   "action": "101|reasonable compensation for all damage caused by the exercise of such power",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "right",
+   "trigger": "102#1|right",
+   "action": "102|enter the Property and >> by means of pipes or otherwise howsoever",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "right",
+   "trigger": "104#1|right to",
+   "action": "104|grant any wayleave contract easement or licence >> carry out their works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "104|subject to",
+   "action": "104|payment of reasonable compensation for damage",
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "note": "Written as a limit on the right to grant wayleaves. It does not say whether the Licensor or the company doing the works pays.",
+   "bearers": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "right",
+   "trigger": "105|liberty",
+   "action": "105|enter upon the Property in order to mark >> for such use",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "trigger": "107|exclusive right",
+   "action": "108|rear preserve shoot kill and take them away",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "right",
+   "trigger": "107|exclusive right",
+   "action": "109|shoot hunt hawk sport and fish on or over the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "right",
+   "trigger": "110#1|right",
+   "action": "110|kill and take away rabbits hares pigeons or any other pests",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "right",
+   "trigger": "110#2|right",
+   "action": "110|enter onto any part of the Property >> all other reasonable purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "right",
+   "trigger": "111#1|right to",
+   "action": "111|run pipes drains conduits cables wires or other works >> neighbouring land",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n88",
+   "type": "right",
+   "trigger": "111#2|right to",
+   "action": "111|carry out works for the benefit of such land",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": "111|being paid",
+   "action": "111|reasonable compensation for all damage caused to him by the exercise of such rights",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n90",
+   "type": "right",
+   "trigger": "113|power to",
+   "action": "113|carry out on the Property at the Licensor cost anything required to be done under them by the Licensor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n10",
+   "at": "16|any such damage is in the Licensor's opinion being caused"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n11",
+   "at": "16|any such damage is in the Licensor's opinion being caused"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n10",
+   "at": "16|any such damage is in the Licensor's opinion being caused"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "at": "16|any such damage is in the Licensor's opinion being caused"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": "20|any breach of the Licensee’s obligations in this licence"
+  },
+  {
+   "id": "q6",
+   "norm": "n19",
+   "at": "20|any breach by the Licensee of the Animal Legislation",
+   "scope": "agreement"
+  },
+  {
+   "id": "q7",
+   "norm": "n19",
+   "at": "20|the escape of any animals from the Property",
+   "scope": "agreement"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n59",
+   "at": "51|the Licensee's breach of any provision of this Agreement"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "12|the Schedule to this Agreement"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2i"
+   ],
+   "at": "15|clause 2(i)"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2iv"
+   ],
+   "at": "33|clause (iv)"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "51|clause 5"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "61|this clause"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c10.4"
+   ],
+   "at": "76|clause 10.4"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c10.1",
+    "c10.3"
+   ],
+   "at": "79|clauses 10.1 and 10.3"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c10.5.4"
+   ],
+   "at": "85|clause 10.5.4"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": "86|this clause"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "110|this Schedule"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "110|clause 4"
+  },
+  {
+   "id": "r13",
+   "relation": "notwithstanding",
+   "targets": [
+    "cS3"
+   ],
+   "at": "111|paragraph 3 of this Schedule"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "12|the plan reference AG-[REF] annexed hereto",
+   "note": "The plan is not attached."
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "14|the plan",
+   "note": "The plan is not attached."
+  }
+ ],
+ "end": "115|AS WITNESS",
+ "notes": "Clause 2 is one long list under AGREES, so its positive items share that trigger and its negative items use their own Not to."
+}

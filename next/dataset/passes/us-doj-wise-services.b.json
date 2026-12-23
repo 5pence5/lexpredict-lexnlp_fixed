@@ -1,0 +1,2711 @@
+{
+ "end": "106|THE",
+ "notes": "Signature block is OCR-garbled. Quarterly dates take the year printed once at the end of each list. Releases and the 'Company' label: releases are waivers, not norms; Company duties are borne by Wise, WCCI and DFA.",
+ "clauses": [
+  {
+   "id": "cTERMS",
+   "label": "TERMS AND CONDITIONS",
+   "heading": "TERMS AND CONDITIONS",
+   "at": "14|TERMS AND CONDITIONS"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "15|1. Defendant agrees",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c1.A",
+   "label": "1.A",
+   "at": "16|A. Over",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.B",
+   "label": "1.B",
+   "at": "17|B. Schedule",
+   "heading": "Schedule of Payments Over Time",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.B.1",
+   "label": "1.B.1",
+   "at": "18|1. The first",
+   "parent": "c1.B"
+  },
+  {
+   "id": "c1.B.2",
+   "label": "1.B.2",
+   "at": "19|2. The second",
+   "parent": "c1.B"
+  },
+  {
+   "id": "c1.B.3",
+   "label": "1.B.3",
+   "at": "20|3. The third",
+   "parent": "c1.B"
+  },
+  {
+   "id": "c1.B.4",
+   "label": "1.B.4",
+   "at": "21|4. The fourth",
+   "parent": "c1.B"
+  },
+  {
+   "id": "c1.B.5",
+   "label": "1.B.5",
+   "at": "22|5. The fifth",
+   "parent": "c1.B"
+  },
+  {
+   "id": "c1.C",
+   "label": "1.C",
+   "at": "23|C. Interest",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.D",
+   "label": "1.D",
+   "at": "25|D. In addition",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.D.1",
+   "label": "1.D.1",
+   "at": "26|1. If,",
+   "parent": "c1.D"
+  },
+  {
+   "id": "c1.D.2",
+   "label": "1.D.2",
+   "at": "34|2. If,",
+   "parent": "c1.D"
+  },
+  {
+   "id": "c1.D.3",
+   "label": "1.D.3",
+   "at": "37|3. If,",
+   "parent": "c1.D"
+  },
+  {
+   "id": "c1.E",
+   "label": "1.E",
+   "at": "38|E. The",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "39|2. Subject",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "41|3. Notwithstanding",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c3.a",
+   "label": "3.a",
+   "at": "42|a. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.b",
+   "label": "3.b",
+   "at": "43|b. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.c",
+   "label": "3.c",
+   "at": "44|c. Except",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.d",
+   "label": "3.d",
+   "at": "46|d. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.e",
+   "label": "3.e",
+   "at": "47|e. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.f",
+   "label": "3.f",
+   "at": "48|f. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.g",
+   "label": "3.g",
+   "at": "49|g. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.h",
+   "label": "3.h",
+   "at": "50|h. Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "51|4. Defendant",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "at": "53|(a) rescind",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b)",
+   "label": "4(b)",
+   "at": "53|(b) collect",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(i)",
+   "label": "4(i)",
+   "at": "54|(i) a ten",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(ii)",
+   "label": "4(ii)",
+   "at": "54|(ii) the",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(a) (alternative)",
+   "label": "4(a) (alternative)",
+   "at": "56|(a) are filed",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b) (alternative)",
+   "label": "4(b) (alternative)",
+   "at": "56|(b) relate",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "57|5. Defendant",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "58|6. Defendant",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "59|7. a.",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": "59|a. Unallowable Costs Defined",
+   "heading": "Unallowable Costs Defined",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.a(1)",
+   "label": "7.a(1)",
+   "at": "60|(1) the",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(2)",
+   "label": "7.a(2)",
+   "at": "61|(2) the",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(3)",
+   "label": "7.a(3)",
+   "at": "63|(3) Defendant",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(4)",
+   "label": "7.a(4)",
+   "at": "65|(4) the",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.a(5)",
+   "label": "7.a(5)",
+   "at": "66|(5) the",
+   "parent": "c7.a"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": "67|b. Future",
+   "heading": "Future Treatment of Unallowable Costs",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": "68|c. Treatment",
+   "heading": "Treatment of Unallowable Costs Previously Submitted for Payment",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "71|8. The",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": "72|a. In the event",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": "76|b. In the event",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.b(i)",
+   "label": "8.b(i)",
+   "at": "76|(i) retain",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(ii)",
+   "label": "8.b(ii)",
+   "at": "77|(ii) take",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(iii)",
+   "label": "8.b(iii)",
+   "at": "77|(iii) offset",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(iv)",
+   "label": "8.b(iv)",
+   "at": "77|(iv) exercise",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(i) (alternative)",
+   "label": "8.b(i) (alternative)",
+   "at": "79|(i) a ten",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(ii) (alternative)",
+   "label": "8.b(ii) (alternative)",
+   "at": "79|(ii) the",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(i) (alternative 2)",
+   "label": "8.b(i) (alternative 2)",
+   "at": "80|(i) filed",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c8.b(ii) (alternative 2)",
+   "label": "8.b(ii) (alternative 2)",
+   "at": "80|(ii) relate",
+   "parent": "c8.b"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "82|9. In exchange",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c9.a",
+   "label": "9.a",
+   "at": "83|a. Defendant",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.b",
+   "label": "9.b",
+   "at": "84|b. In evaluating",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.c",
+   "label": "9.c",
+   "at": "85|c. The mutual",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.d",
+   "label": "9.d",
+   "at": "86|d. The Parties",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.e",
+   "label": "9.e",
+   "at": "87|e. If Defendant",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.f",
+   "label": "9.f",
+   "at": "90|f. Defendant agrees",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.e(i)",
+   "label": "9.e(i)",
+   "at": "88|(i) the",
+   "parent": "c9.e"
+  },
+  {
+   "id": "c9.e(ii)",
+   "label": "9.e(ii)",
+   "at": "89|(ii) the",
+   "parent": "c9.e"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "93|10. This",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "94|11. Upon",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "95|12. Each",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "96|13. Each",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "97|14. This",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "99|15. This",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "101|16. The",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "102|17. This",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "103|18. This",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "104|19. All",
+   "parent": "cTERMS"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "105|20. This",
+   "parent": "cTERMS"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "aliases": [
+    "United States"
+   ],
+   "at": "2|United States of America",
+   "role": "United States",
+   "not_in": [
+    "United States Department of Energy",
+    "United States Department of Justice",
+    "United States District Court",
+    "United States Attorney",
+    "United States v."
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "United States Department of Justice",
+   "kind": "public_body",
+   "aliases": [
+    "Department of Justice",
+    "U.S. Departrnent of Justice"
+   ],
+   "at": "2|United States Department of Justice"
+  },
+  {
+   "id": "p3",
+   "name": "Wise Services, Inc.",
+   "kind": "company",
+   "aliases": [
+    "Wise",
+    "Defendant",
+    "Defendant Wise",
+    "WtSE SERVICES, INC.",
+    "Wise Services, lnc."
+   ],
+   "at": "2|Wise Services, Inc.",
+   "role": "Defendant",
+   "not_in": [
+    "Wise Subcontracts",
+    "Wise Construction Company"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Wise Construction Company, Inc.",
+   "kind": "company",
+   "aliases": [
+    "WCCI"
+   ],
+   "at": "26|Wise Construction Company, Inc."
+  },
+  {
+   "id": "p5",
+   "name": "D.F.A. Properties",
+   "kind": "company",
+   "aliases": [
+    "DFA"
+   ],
+   "at": "26|D.F.A. Properties"
+  },
+  {
+   "id": "p6",
+   "name": "Financial Litigation Unit of the United States Attorney’s Office for the District of South Carolina",
+   "kind": "public_body",
+   "aliases": [],
+   "at": "29|Financial >> District of South Carolina"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Agreement",
+   "meaning": "2|This Settlement Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2#3|United States",
+   "meaning": "2|United States of America >> National Nuclear Security Administration",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3#1|Wise",
+   "meaning": "2|Wise Services, Inc.",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "3#1|Defendant",
+   "meaning": "3#2|Wise",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "3|Parties",
+   "meaning": "3|The United States and the Defendant"
+  },
+  {
+   "id": "d6",
+   "term": "5|DOE",
+   "meaning": "5|United States Department of Energy"
+  },
+  {
+   "id": "d7",
+   "term": "6|MOX Project",
+   "meaning": "6|the design, construction, and operation of the Mixed Oxide Fuel Fabrication Facility"
+  },
+  {
+   "id": "d8",
+   "term": "8#1|MOX",
+   "meaning": "8|MOX Services, LLC, formerly known as CB&I AREVA MOX Services, LLC"
+  },
+  {
+   "id": "d9",
+   "term": "8|Wise Subcontracts",
+   "meaning": "8|three subcontracts with MOX to perform services at the MOX Project"
+  },
+  {
+   "id": "d10",
+   "term": "9|Civil Action",
+   "meaning": "9|an action in the United States District Court >> C.A. No. 1:19-cv-00444-TLW"
+  },
+  {
+   "id": "d11",
+   "term": "10|Covered Conduct",
+   "meaning": "10|Wise’s submission of false >> December 31, 2015"
+  },
+  {
+   "id": "d12",
+   "term": "15|Settlement Amount",
+   "meaning": "15|the sum of $302,500 (three hundred two thousand five hundred dollars)"
+  },
+  {
+   "id": "d13",
+   "term": "16|Payments Over Time",
+   "meaning": "16|the remaining $252,500 >> payment schedule identified below"
+  },
+  {
+   "id": "d14",
+   "term": "24|Settlement Payments",
+   "meaning": "24|the Settlement Amount and interest received by the United States"
+  },
+  {
+   "id": "d15",
+   "term": "26|WCCI",
+   "meaning": "26|Wise Construction Company, Inc.",
+   "party": "p4"
+  },
+  {
+   "id": "d16",
+   "term": "26|DFA",
+   "meaning": "26|D.F.A. Properties",
+   "party": "p5"
+  },
+  {
+   "id": "d17",
+   "term": "27|Company",
+   "meaning": "26|Wise’s, Wise Construction >> (“DFA”)"
+  },
+  {
+   "id": "d18",
+   "term": "28|Revenue Contingency",
+   "meaning": "28|an amount equal to four percent (4%) of the amount in excess of $6,000,000"
+  },
+  {
+   "id": "d19",
+   "term": "35|Net sale proceeds",
+   "meaning": "35|gross sales proceeds less >> transaction closing costs"
+  },
+  {
+   "id": "d20",
+   "term": "51#1|Financial Disclosures",
+   "meaning": "51|sworn financial disclosures and supporting documents"
+  },
+  {
+   "id": "d21",
+   "term": "72#2|Default",
+   "meaning": "72|Default of Defendant’s payment obligations"
+  },
+  {
+   "id": "d22",
+   "term": "75|Uncured Default",
+   "meaning": "74|Defendant fails to cure >> modified payment schedule"
+  },
+  {
+   "id": "d23",
+   "term": "66|Unallowable Costs",
+   "meaning": "59|All costs >> for government contracting purposes"
+  },
+  {
+   "id": "d24",
+   "term": "105|Effective Date of this Agreement",
+   "meaning": "105|the date of signature of the last signatory to the Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "26|If, within >> exceed $6,000,000 in any one year"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "34|If, within >> affiliated entity"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "36|This paragraph shall not apply where >> are less than $10,000"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "37|If, within >> total assets of the Company"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "52|If within the five (5) years >> in connection with, the Financial Disclosures"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "52|if such nondisclosure, false statement >> (fifty thousand dollars) or more"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "55|In the event that the United States, pursuant to this paragraph rescinds this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "56|except to the extent these defenses were available on June 22, 2016"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "72|In the event that Defendant fails to pay >> in Paragraph 1 above"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "74|If Defendant fails to cure the Default >> modified payment schedule"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "76|In the event of Uncured Default"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "79|In the event the United States pursues a collection action"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "80|In the event that the United States opts to rescind this Agreement pursuant to this paragraph"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "80|except to the extent these defenses were available on June 22, 2016"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "81|except on the grounds of actual payment to the United States"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "87|If Defendant’s obligations under >> Defendant’s assets"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "89|provided, however, that >> or similar official"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "91|to the extent necessary"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "92|except to the extent such defenses were available on June 22, 2016"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "94|Upon receipt of the initial $50,000 payment described in Paragraph 1 above"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "100|except by written consent of the Parties"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "9|February 14, 2019",
+   "value": "2019-02-14"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "period",
+   "at": "10|January 1, 2008",
+   "value": "2008-01-01"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "period",
+   "at": "10|December 31, 2015",
+   "value": "2015-12-31"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "15|thirty (30) days",
+   "value": "30",
+   "unit": "day"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "term",
+   "at": "16|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": "18|March 31",
+   "value": "2023-03-31"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "deadline",
+   "at": "18|June 30",
+   "value": "2023-06-30"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "deadline",
+   "at": "18|September 30",
+   "value": "2023-09-30"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "deadline",
+   "at": "18|December 31, 2023",
+   "value": "2023-12-31"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "deadline",
+   "at": "19|March 31",
+   "value": "2024-03-31"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "deadline",
+   "at": "19|June 30",
+   "value": "2024-06-30"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "deadline",
+   "at": "19|September 30",
+   "value": "2024-09-30"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "deadline",
+   "at": "19|December 31, 2024",
+   "value": "2024-12-31"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "deadline",
+   "at": "20|March 31",
+   "value": "2025-03-31"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "deadline",
+   "at": "20|June 30",
+   "value": "2025-06-30"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "deadline",
+   "at": "20|September 30",
+   "value": "2025-09-30"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "deadline",
+   "at": "20|December 31, 2025",
+   "value": "2025-12-31"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|March 31",
+   "value": "2026-03-31"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|June 30",
+   "value": "2026-06-30"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|September 30",
+   "value": "2026-09-30"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "role": "deadline",
+   "at": "21|December 31, 2026",
+   "value": "2026-12-31"
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|March 31",
+   "value": "2027-03-31"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|June 30",
+   "value": "2027-06-30"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|September 30",
+   "value": "2027-09-30"
+  },
+  {
+   "id": "t25",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|December 31, 2027",
+   "value": "2027-12-31"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "role": "period",
+   "at": "26|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "role": "period",
+   "at": "28|one year",
+   "value": "1",
+   "unit": "year"
+  },
+  {
+   "id": "t28",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "30|one hundred fifty (150) days",
+   "value": "150",
+   "unit": "day"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "30|one hundred eighty (180) days",
+   "value": "180",
+   "unit": "day"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "role": "period",
+   "at": "34|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t31",
+   "kind": "duration",
+   "role": "period",
+   "at": "37|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t32",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "37|fifteen (15) days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t33",
+   "kind": "duration",
+   "role": "period",
+   "at": "52|five (5) years",
+   "value": "5",
+   "unit": "year"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "role": "period",
+   "at": "56|one hundred twenty (120) calendar days",
+   "value": "120",
+   "unit": "day"
+  },
+  {
+   "id": "t35",
+   "kind": "date",
+   "role": "other",
+   "at": "56|June 22, 2016",
+   "value": "2016-06-22"
+  },
+  {
+   "id": "t36",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "68|ninety (90) days",
+   "value": "90",
+   "unit": "day"
+  },
+  {
+   "id": "t37",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "73|twenty-one (21) calendar days",
+   "value": "21",
+   "unit": "day"
+  },
+  {
+   "id": "t38",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "74|twenty-one >> calendar days",
+   "value": "21",
+   "unit": "day"
+  },
+  {
+   "id": "t39",
+   "kind": "duration",
+   "role": "period",
+   "at": "80|one hundred twenty (120) days",
+   "value": "120",
+   "unit": "day"
+  },
+  {
+   "id": "t40",
+   "kind": "date",
+   "role": "other",
+   "at": "80|June 22, 2016",
+   "value": "2016-06-22"
+  },
+  {
+   "id": "t41",
+   "kind": "duration",
+   "role": "period",
+   "at": "92|one hundred twenty (120) days",
+   "value": "120",
+   "unit": "day"
+  },
+  {
+   "id": "t42",
+   "kind": "date",
+   "role": "other",
+   "at": "92|June 22, 2016",
+   "value": "2016-06-22"
+  },
+  {
+   "id": "t43",
+   "kind": "date",
+   "role": "signature",
+   "at": "107|DATED"
+  },
+  {
+   "id": "t44",
+   "kind": "date",
+   "role": "signature",
+   "at": "107|DArED"
+  },
+  {
+   "id": "t45",
+   "kind": "date",
+   "role": "signature",
+   "at": "109|DATED"
+  },
+  {
+   "id": "t46",
+   "kind": "date",
+   "role": "signature",
+   "at": "110|DATED"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "15|Within thirty (30) days of the Effective Date of this Agreement",
+   "times": [
+    "t4"
+   ],
+   "anchor": "15|Effective Date of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "16|Over a period of five (5) years",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "at": "18|on or before March 31, June 30, September 30, and December 31, 2023",
+   "times": [
+    "t6",
+    "t7",
+    "t8",
+    "t9"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "at": "19|on or before March 31, June 30, September 30, and December 31, 2024",
+   "times": [
+    "t10",
+    "t11",
+    "t12",
+    "t13"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": "20|on or before March 31, June 30, September 30, and December 31, 2025",
+   "times": [
+    "t14",
+    "t15",
+    "t16",
+    "t17"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": "21|on or before March 31, June 30, September 30, and December 31, 2026",
+   "times": [
+    "t18",
+    "t19",
+    "t20",
+    "t21"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "at": "22|on or before March 31, June 30, September 30, and December 31, 2027",
+   "times": [
+    "t22",
+    "t23",
+    "t24",
+    "t25"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "26|within the five (5) years from the Effective Date of this Agreement",
+   "times": [
+    "t26"
+   ],
+   "anchor": "26|Effective Date of this Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "30|within one hundred fifty (150) days after the Company's fiscal year end",
+   "times": [
+    "t28"
+   ],
+   "anchor": "30#1|Company's fiscal year end"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "30|within one hundred eighty (180) days of the Company’s fiscal year end",
+   "times": [
+    "t29"
+   ],
+   "anchor": "30#2|Company’s fiscal year end"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "34|within the five (5) years from the Effective Date of this Agreement",
+   "times": [
+    "t30"
+   ],
+   "anchor": "34|Effective Date of this Agreement"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "37|within the five (5) years from the Effective Date of this Agreement",
+   "times": [
+    "t31"
+   ],
+   "anchor": "37|Effective Date of this Agreement"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "37|within fifteen (15) days after the transaction",
+   "times": [
+    "t32"
+   ],
+   "anchor": "37|transaction"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "52|within the five (5) years from the Effective Date of this Agreement",
+   "times": [
+    "t33"
+   ],
+   "anchor": "52#2|Effective Date of this Agreement"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": "54|immediately"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "68|Within ninety (90) days of the Effective Date of this Agreement",
+   "times": [
+    "t36"
+   ],
+   "anchor": "68|Effective Date of this Agreement"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": "73|within twenty-one (21) calendar days from the date of receipt of the Notice of Default",
+   "times": [
+    "t37"
+   ],
+   "anchor": "73|receipt of the Notice of Default"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "75|immediately"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": "79|immediately"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": "94|promptly"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "settlement amount",
+   "at": "15|$302,500 (three hundred two thousand five hundred dollars)",
+   "value": "302500",
+   "currency": "USD"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "initial payment",
+   "at": "15|$50,000 (fifty thousand dollars)",
+   "value": "50000",
+   "currency": "USD"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "balance",
+   "at": "16|$252,500 (two hundred fifty-two thousand five hundred dollars)",
+   "value": "252500",
+   "currency": "USD"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "role": "interest",
+   "at": "16|one percent (1%)",
+   "value": "1",
+   "per": "year"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "installment",
+   "at": "18|$80,833 (eighty thousand eight hundred thirty-three dollars)",
+   "value": "80833",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "installment",
+   "at": "19|$80,833 (eighty thousand eight hundred thirty-three dollars)",
+   "value": "80833",
+   "currency": "USD"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "role": "installment",
+   "at": "20|$80,833 (eighty thousand eight hundred thirty-three dollars)",
+   "value": "80833",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "role": "installment",
+   "at": "21|$5,000 (five thousand dollars)",
+   "value": "5000",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "role": "installment",
+   "at": "22|$5,000 (five thousand dollars)",
+   "value": "5000",
+   "currency": "USD"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "28#1|$6,000,000",
+   "value": "6000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "role": "revenue share",
+   "at": "28|four percent (4%)",
+   "value": "4",
+   "base": "28|amount in excess of $6,000,000"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "28#2|$6,000,000",
+   "value": "6000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "role": "example",
+   "at": "32|$7,000,000",
+   "value": "7000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "role": "example",
+   "at": "32|$40,000",
+   "value": "40000",
+   "currency": "USD"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "role": "example",
+   "at": "33|$7,000,000",
+   "value": "7000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "role": "example",
+   "at": "33|$6,000,000",
+   "value": "6000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "role": "example",
+   "at": "33|$1,000,000",
+   "value": "1000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "role": "example",
+   "at": "33|4%",
+   "value": "4"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "role": "example",
+   "at": "33|$40,000",
+   "value": "40000",
+   "currency": "USD"
+  },
+  {
+   "id": "a20",
+   "kind": "percent",
+   "role": "sale proceeds share",
+   "at": "35|ten percent (10%)",
+   "value": "10",
+   "base": "35#1|net sale proceeds"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "role": "example",
+   "at": "35|$3,000,000",
+   "value": "3000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "role": "example",
+   "at": "35|$300,000",
+   "value": "300000",
+   "currency": "USD"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "role": "example",
+   "at": "36|$3,000,000",
+   "value": "3000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "role": "example",
+   "at": "36|10%",
+   "value": "10"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "role": "example",
+   "at": "36|$300,000",
+   "value": "300000",
+   "currency": "USD"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "36|$10,000",
+   "value": "10000",
+   "currency": "USD"
+  },
+  {
+   "id": "a27",
+   "kind": "percent",
+   "role": "minimum share of assets",
+   "at": "37|fifty percent (50%)",
+   "value": "50",
+   "base": "37|total assets of the Company"
+  },
+  {
+   "id": "a28",
+   "kind": "percent",
+   "role": "sale proceeds share",
+   "at": "37|ten percent (10%)",
+   "value": "10",
+   "base": "37|net sale proceeds"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "52|$50,000 (fifty thousand dollars)",
+   "value": "50000",
+   "currency": "USD"
+  },
+  {
+   "id": "a30",
+   "kind": "percent",
+   "role": "penalty",
+   "at": "53|one hundred percent (100%)",
+   "value": "100",
+   "base": "53|net value of Defendant’s previously undisclosed assets"
+  },
+  {
+   "id": "a31",
+   "kind": "percent",
+   "role": "surcharge",
+   "at": "54|ten percent (10%)",
+   "value": "10",
+   "base": "54|amount collected"
+  },
+  {
+   "id": "a32",
+   "kind": "rate",
+   "role": "default interest",
+   "at": "75|twelve percent (12%)",
+   "value": "12",
+   "per": "year"
+  },
+  {
+   "id": "a33",
+   "kind": "percent",
+   "role": "surcharge",
+   "at": "79|ten percent (10%)",
+   "value": "10",
+   "base": "79|amount collected"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "role": "allowed claim",
+   "at": "89|$11,047,135.49",
+   "value": "11047135.49",
+   "currency": "USD"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "role": "initial payment",
+   "at": "94|$50,000",
+   "value": "50000",
+   "currency": "USD"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "15|pay the United States the sum of $302,500",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a1"
+   ],
+   "trigger": "15|agrees to"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "15|make a payment to the United States in the amount of $50,000 (fifty thousand dollars)",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "trigger": "15|will"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "16|pay the remaining $252,500 >> (the “Payments Over Time”)",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ],
+   "trigger": "16|will"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "18|be paid in four equal quarterly installments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": "18#2|shall"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "19|be paid in four equal quarterly installments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "trigger": "19#2|shall"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "20|be paid in four equal quarterly installments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "trigger": "20#2|shall"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "21|be paid in four equal quarterly installments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "trigger": "21#2|shall"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": "22|be paid in four equal quarterly installments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "trigger": "22#2|shall"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "23|accrue on the unpaid Settlement Amount as indicated above",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [
+    "a4"
+   ],
+   "trigger": "23|shall"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "28|pay the United States an amount equal >> excess of $6,000,000",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l8",
+    "l10"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "trigger": "28|shall"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "29|submit to the Financial >> requested by the United States",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [],
+   "trigger": "29|will"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "35|pay the United States ten percent (10%) of the net sale proceeds",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a20"
+   ],
+   "trigger": "35|shall"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "37|pay the United States ten percent (10%) of the net sale proceeds",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a28"
+   ],
+   "trigger": "37|shall"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "37|become due and payable to the United States",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [],
+   "trigger": "37|will",
+   "note": "Acceleration of remaining payments; bearer read as Wise"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "action": "38|be prepaid, in whole or in part, without penalty or premium",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "38|may"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "action": "53|rescind this Agreement and reinstate its suit or file suit based on the Covered Conduct",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [],
+   "trigger": "52|may"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": "53|collect the full Settlement Amount >> undisclosed assets",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [
+    "a1",
+    "a30"
+   ],
+   "trigger": "52|may"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "action": "54|contest any collection action undertaken by the United States pursuant to this provision",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "54|agrees not to"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "54|pay the United States the greater of >> incurred in such an action",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l15"
+   ],
+   "amounts": [
+    "a31"
+   ],
+   "trigger": "54|will"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "action": "55|plead, argue, or otherwise raise any defenses >> relate to the Covered Conduct",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "55|agrees not to"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "action": "57|assert any defenses >> criminal prosecution or administrative action.",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "57|shall not"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "67|be separately determined and accounted for by Defendant",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "67|will"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "action": "67|charge such Unallowable Costs directly or indirectly to any contract with the United States",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "67|shall not"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "68|identify",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l16"
+   ],
+   "amounts": [],
+   "trigger": "68|shall"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "68|repay by adjustment >> from the United States",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [
+    "l16"
+   ],
+   "amounts": [],
+   "trigger": "68|shall"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "action": "69|recoup from Defendant any overpayment >> previously-submitted requests for payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "69|shall be entitled to"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "action": "70|audit, examine, or re-examine Defendant’s books and records",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "70|reserves its rights to"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "action": "70|disagree with any calculations >> on the amount of such payments",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "70|reserves its rights to"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": "73|provide a written Notice of Default",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "73|will"
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "action": "73|cure such Default >> up to the date of payment",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "amounts": [],
+   "trigger": "73|shall have an opportunity to"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": "74|be delivered to Defendant, or to such other representative as Defendant shall designate in advance in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "74|will"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "75|become immediately due and payable",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "amounts": [],
+   "trigger": "75#1|shall"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "75|accrue at the rate of twelve percent (12%) >> (principal and interest balance)",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a32"
+   ],
+   "trigger": "75#2|shall"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": "76|retain any payments previously made >> under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76|may"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "action": "77|take any action to enforce this Agreement in a new action or by reinstating the Civil Action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76|may"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "action": "77|offset the remaining unpaid balance >> at the time of Default or subsequently",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76|may"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "action": "77|exercise any other right granted by law >> at common law or in equity",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "76|may"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "action": "78|any other rights granted by law >> private collection",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "78|shall be entitled to"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "79|pay the United States the greater of >> incurred in such an action",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [
+    "a33"
+   ],
+   "trigger": "79|agrees"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "action": "80|plead, argue, or otherwise raise any defenses >> relate to the Covered Conduct",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "80|agrees not to"
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "action": "81|contest any offset, recoupment >> in any state or federal court",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "81|agrees not to"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": "83|remain solvent following payment to the United States of the Settlement Amount",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "83|shall"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "action": "88|rescind the releases in this Agreement >> Paragraph 2 above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "88|may"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "action": "89|has an undisputed, noncontingent >> pursuant to Paragraph 1 of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [],
+   "amounts": [
+    "a34"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "action": "91|argue or otherwise contend >> subject to an automatic stay",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "91|shall not"
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "action": "91|relief from the automatic stay for cause under 11 U.S.C. § 362(d)(1)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "91|consents to"
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "action": "92|plead, argue, or otherwise raise any defenses >> have been rescinded pursuant to this paragraph",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "92|shall not"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": "94|sign and file in the Civil Action >> pursuant to Rule 41(a)(1)",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "amounts": [],
+   "trigger": "94|shall"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": "95|bear its own legal and other costs >> performance of this Agreement",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "95|shall"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": "97|exclusive venue >> District of South Carolina",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "97#2|is"
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "action": "100|be amended",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "100|may not"
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "action": "104|disclosure of this Agreement, and information about this Agreement, to the public",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [],
+   "deadlines": [],
+   "amounts": [],
+   "trigger": "104|consent to"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.B"
+   ],
+   "at": "16|payment schedule identified below"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c1.D.2"
+   ],
+   "at": "36|This paragraph"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "39|Paragraph 3"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "39|Paragraph 4"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "39|Paragraph 8"
+  },
+  {
+   "id": "r6",
+   "relation": "subject_to",
+   "targets": [
+    "c9"
+   ],
+   "at": "39|Paragraph 9"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "39|Paragraph 1"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2"
+   ],
+   "at": "41|Paragraph 2 of this Agreement"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "54|this provision"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "55|this paragraph"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "71|Paragraph 4"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "72|Paragraph 1 above"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "76|Paragraph 2 above"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c8.b"
+   ],
+   "at": "80|this paragraph"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c8.b"
+   ],
+   "at": "81|this paragraph"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "88|Paragraph 2 above"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "89|Paragraph 1 of this Agreement"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c9.e"
+   ],
+   "at": "90|Paragraph 9.e"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c9.e"
+   ],
+   "at": "92|this paragraph"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "94|Paragraph 1 above"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "norm": "n29",
+   "at": "72|Defendant fails to pay the Settlement Amount as provided in the payment schedule",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q2",
+   "norm": "n30",
+   "at": "72|Defendant fails to pay the Settlement Amount as provided in the payment schedule",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q3",
+   "norm": "n32",
+   "at": "74|Defendant fails to cure the Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q4",
+   "norm": "n33",
+   "at": "74|Defendant fails to cure the Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q5",
+   "norm": "n34",
+   "at": "76|Uncured Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q6",
+   "norm": "n35",
+   "at": "76|Uncured Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q7",
+   "norm": "n36",
+   "at": "76|Uncured Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q8",
+   "norm": "n37",
+   "at": "76|Uncured Default",
+   "scope": "clause",
+   "clause": "c1"
+  },
+  {
+   "id": "q9",
+   "norm": "n38",
+   "at": "78|by reason of Default",
+   "scope": "clause",
+   "clause": "c1"
+  }
+ ]
+}

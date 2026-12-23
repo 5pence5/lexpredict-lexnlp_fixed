@@ -1,0 +1,1861 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "2|1. DEFINITIONS",
+   "heading": "DEFINITIONS AND INTERPRETATION"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "3|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "4|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "5|1.3",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": "6|1.4",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "at": "7|1.5",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "at": "8|1.6",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "at": "9|1.7",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.8",
+   "label": "1.8",
+   "at": "10|1.8",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.9",
+   "label": "1.9",
+   "at": "13|1.9",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.10",
+   "label": "1.10",
+   "at": "14|1.10",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.11",
+   "label": "1.11",
+   "at": "15|1.11",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "16|2. LICENCE",
+   "heading": "LICENCE"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "17|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "18|3. LICENSEE",
+   "heading": "LICENSEE’S OBLIGATIONS"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "20|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "21|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "22|3.3",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "23|3.4",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "24|3.5",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "25|3.6",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": "26|3.7",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": "27|3.8",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": "28|3.9",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": "29|3.10",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "at": "30|3.11",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "at": "31|3.12",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.13",
+   "label": "3.13",
+   "at": "32|3.13",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.14",
+   "label": "3.14",
+   "at": "33|3.14",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.15",
+   "label": "3.15",
+   "at": "34|3.15",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.16",
+   "label": "3.16",
+   "at": "35|3.16",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.17",
+   "label": "3.17",
+   "at": "36|3.17",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.18",
+   "label": "3.18",
+   "at": "37|3.18",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.19",
+   "label": "3.19",
+   "at": "38|3.19",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.20",
+   "label": "3.20",
+   "at": "39|3.20",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.21",
+   "label": "3.21",
+   "at": "40|3.21",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.22",
+   "label": "3.22",
+   "at": "41|3.22",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.23",
+   "label": "3.23",
+   "at": "42|3.23",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.24",
+   "label": "3.24",
+   "at": "43|3.24",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "44|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "45|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "48|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "50|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "51|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "52|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "53|10."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "54|11."
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "56|12."
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "57|13."
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "58|14."
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "59|15."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Environment Agency",
+   "kind": "public_body",
+   "at": "3|Environment Agency",
+   "aliases": [
+    "Agency"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "person",
+   "at": "6|Licensee"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#1|Agency",
+   "meaning": "3|the Environment Agency >> PE2 5ZR",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "4|Agency’s Site Officer",
+   "meaning": "4|the Agency’s supervisor >> behalf of the Agency)"
+  },
+  {
+   "id": "d3",
+   "term": "5|Boat",
+   "meaning": "5|the specified boat/vessel >> mooring fees)"
+  },
+  {
+   "id": "d4",
+   "term": "6|Licensee",
+   "meaning": "6|the person(s) detailed >> of this Agreement",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "7|Licence Fee",
+   "meaning": "7|the sum stated >> at the Mooring Site"
+  },
+  {
+   "id": "d6",
+   "term": "8|Mooring Berth",
+   "meaning": "8|the mooring structure >> Licence Period"
+  },
+  {
+   "id": "d7",
+   "term": "9|Mooring Site",
+   "meaning": "9|the mooring location >> of this Agreement"
+  },
+  {
+   "id": "d8",
+   "term": "10|Site Rules and Regulations",
+   "meaning": "10|the Agency’s rules and regulations >> to this Agreement)"
+  },
+  {
+   "id": "d9",
+   "term": "17|Mooring Right",
+   "meaning": "17|the right to moor >> Licence Period"
+  },
+  {
+   "id": "d10",
+   "term": "50|general lien",
+   "meaning": "50|a general right"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "24|in default"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "27|without obtaining the prior written consent of the Agency"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "31|where waste bins are located at the Mooring Site"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "32|except when aboard vessels"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "35|or in the event of emergency at any time without notice"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "38|unless previously agreed in writing by the Agency"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "40|In the event of accidental spillage of a pollutant"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "44|If there is any breach >> notice of the breach"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "46|If the Mooring Right is terminated by the Licensee pursuant to this clause"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "47|If this recalculation results in a balance payable to either party"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "48|Upon termination or expiry of this Agreement"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "48|in default"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "49|If the Boat has not been removed >> termination or expiry"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "50|if this Agreement is terminated or expires while >> right of detention"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "51|if is not occupied by the Licensee >> during the Licence Period"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "51|in the event that the Agency shall exercise this right"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "52|except in the case of emergency when no notice is required"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "52|in the event that the Agency shall exercise the right contained in this clause"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "52|in default"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "53|except to the extent caused by the Agency’s negligence"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": "44|28 days"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "8",
+   "unit": "week",
+   "role": "notice",
+   "at": "45|eight weeks"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|fourteen days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "period",
+   "at": "50|21 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "34|seven days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "notice",
+   "at": "35|24 hours"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": "40|24 hour"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "period",
+   "at": "48|24 hour"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "period",
+   "at": "50|24 hour"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "period",
+   "at": "51|seven days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "21|promptly"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "21|upon receiving demand for payment",
+   "anchor": "21|receiving demand for payment"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "24#1|immediately"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "at": "27|before commencing any works within the Mooring Site",
+   "anchor": "27|commencing any works"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "32|immediately"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "34|within seven days of request",
+   "times": [
+    "t5"
+   ],
+   "anchor": "34|request"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "35|upon giving 24 hours prior notice",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "36|promptly"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "40|immediately"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "44|within 28 days of receiving notice of the breach",
+   "times": [
+    "t1"
+   ],
+   "anchor": "44|receiving notice of the breach"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "44|immediately"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "at": "45|not less than eight weeks written notice",
+   "times": [
+    "t2"
+   ]
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "at": "47|prior to the date of termination",
+   "anchor": "47|date of termination"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "48|immediately"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": "49|within fourteen days of termination or expiry",
+   "times": [
+    "t3"
+   ],
+   "anchor": "49|termination or expiry"
+  },
+  {
+   "id": "l16",
+   "relation": "after",
+   "at": "50|for 21 days after the date upon which the same ought to have been paid",
+   "times": [
+    "t4"
+   ],
+   "anchor": "50|date upon which the same ought to have been paid"
+  },
+  {
+   "id": "l17",
+   "relation": "at_least_before",
+   "at": "52|upon giving the Licensee reasonable notice"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "52|as soon as reasonably practicable"
+  },
+  {
+   "id": "l19",
+   "relation": "before",
+   "at": "54|prior to undertaking works",
+   "anchor": "54|undertaking works"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "34|£3 million",
+   "value": "3000000",
+   "currency": "GBP",
+   "role": "minimum insurance"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "46|at the rate that would have been applicable >> annual rate",
+   "role": "price"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": "48|Agency’s 24 hour rate for overnight visitors",
+   "per": "day",
+   "role": "charge"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "at": "50|Agency’s 24 hour rate for overnight visitors",
+   "per": "day",
+   "role": "charge"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7|payable",
+   "action": "7|payable in advance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "stated only inside the definition of Licence Fee"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "8|shall not be entitled",
+   "action": "8|to the exclusive use of any particular berth within the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "11|reserves the right to",
+   "action": "11|introduce new rules and regulations >> management of the Mooring Site",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "11|reserves the right to",
+   "action": "11|amend such rules and regulations >> deemed necessary",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "12|shall have",
+   "action": "12|the same rights against the Licensee >> Regulations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "17|hereby grants",
+   "action": "17|moor the Boat at the Mooring Berth during the Licence Period",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "20|pay and discharge >> Mooring Right",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "21|pay for all electricity >> result of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "22|comply at all times with the Site Rules >> Site Officer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "23#1|not to",
+   "action": "23|make any alterations whatsoever to the Mooring Berth",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "23#2|not to",
+   "action": "23|place on or attach >> of any description",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "24|make good and reinstate >> purported exercise of the Mooring Right",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|carry out such reinstatement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|recover on demand the costs >> recoverable by action immediately",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "25|ensure that appropriate boat registration requirements are complied with",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "25|relevant navigation charges are paid in respect of the current year",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "25|display the Boat’s registration licence in a prominent place at all times",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "26|keep the Boat at all times >> parallel to the Mooring Berth",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "26|take all such other steps >> other adverse conditions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "26|accept all responsibility >> safety thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "27|ensure that any gas systems >> Regulations 1998",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "27|not to",
+   "action": "27|permit any such work to be carried out",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "27|ensuring that all contractors first register with the Agency’s Site Officer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "28|provide and maintain at least one fire extinguisher >> portable fire extinguishers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "28|ensure that it is fit for purpose >> in case of fire",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "29|comply with the Environment Agency’s Land Drainage >> Mooring Right",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "29|comply with all other legislation >> Mooring Berth",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "30|ensure that use of the Mooring Berth >> rights of navigation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "31|keep the Mooring Berth in a clean and tidy condition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "31|not to",
+   "action": "31|leave any rubbish at the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "31|should",
+   "action": "31|be deposited in the containers provided",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "32|ensure that any domestic pets >> at all times",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "32|clear up any fouling within the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "32|must",
+   "action": "32|be kept on a lead at all times when on or about the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "33|indemnify and keep indemnified >> relating to the Mooring Berth",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "34|effect and maintain insurance cover >> Mooring Right",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "34|produce evidence of such insurance to the Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "35|permit the Agency >> at all reasonable times",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "35|causing as little inconvenience to the Licensee as reasonably practicable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "36|notify the Agency in writing >> of the Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": "37|not to",
+   "action": "37|assign share or sub-licence >> personal to the Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "38|not to",
+   "action": "38|allow any vessel other than the Boat to have use of the Mooring Berth",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": "39|not to",
+   "action": "39|use the Mooring Berth in connection with any trade or business whatsoever",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "prohibition",
+   "trigger": "40|not to",
+   "action": "40|discharge any sewage waste >> by any other means",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "40|be pumped out at an appropriate sanitary station",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "18|agrees and undertakes",
+   "action": "40|notify the Agency (24 hour incident hotline: 0800 80 70 60)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": "41|not to",
+   "action": "41|do anything which may cause >> about the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "42|not to",
+   "action": "42|impede in any way >> berth allocation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": "43|not to",
+   "action": "43|fish either from >> the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "43|should",
+   "action": "43|be directed to the appropriate local Angling Association",
+   "bearers": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": "44|may",
+   "action": "44|be determined by the Agency giving the Licensee written notice to that effect",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": "44|shall not be entitled",
+   "action": "44|to any refund in respect of the Licence Fee paid",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|terminate this Agreement for any reason",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "46|shall be entitled to",
+   "action": "46|recalculate the Licence Fee >> annual rate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|be paid",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "48#1|shall",
+   "action": "48|remove the Boat from the Mooring Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "48|shall be entitled to",
+   "action": "48|charge the Licensee >> actual date of removal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "49|shall be entitled",
+   "action": "49|to remove the Boat from the Mooring Site >> secure it elsewhere",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": "49|not obliged",
+   "action": "49|to remove the Boat from the Mooring Site",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "49|shall be entitled",
+   "action": "49|to charge the Licensee with all reasonable costs >> alternative berthing fees",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "50|reserves a general right",
+   "action": "50|to detain the Boat >> pursuant to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "trigger": "50|shall be entitled to",
+   "action": "50|charge the Licensee >> actual date of payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": "51|reserved unto the Agency the right to",
+   "action": "51|sublet the Mooring Berth on a daily or weekly basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|be provided with an alternative mooring berth during such period of subletting",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "52|reserved unto the Agency the right",
+   "action": "52|to relocate the Mooring Berth >> for any reason",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "52#2|shall",
+   "action": "52|relocate the Boat to such alternative berth as may be specified by the Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "trigger": "52|shall be entitled to",
+   "action": "52#2|relocate the Boat",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": "52|shall be entitled to",
+   "action": "52|charge the Licensee with all reasonable costs arising from such relocation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "exemption",
+   "trigger": "53|accepts no responsibility",
+   "action": "53|for the safety of the craft >> exercise of the Mooring Right",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "54|must",
+   "action": "54|obtain the Agency’s written consent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "55#1|must",
+   "action": "55|be made available for inspection by the Agency",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "55#2|must",
+   "action": "55|register with the Agency’s Site Officer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "56|it is the Licensee’s responsibility to",
+   "action": "56|ensure that the Boat is secured >> fluctuations in water level",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "6|front page"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "7|front page"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "8|front page"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "9|front page"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "at": "17|Licensee’s Obligations",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "breach_of",
+   "at": "44|clause 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "46|this clause",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "52|this clause",
+   "targets": [
+    "c9"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n5",
+   "at": "12|for a breach of the Site Rules and Regulations"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n13",
+   "at": "24|in default"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n12",
+   "norm": "n14",
+   "at": "24|in default"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c3",
+   "norm": "n51",
+   "at": "44|any breach by the Licensee of any conditions set out in clause 3"
+  },
+  {
+   "id": "q5",
+   "scope": "clause",
+   "clause": "c3",
+   "norm": "n52",
+   "at": "44|any breach by the Licensee of any conditions set out in clause 3"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n56",
+   "norm": "n57",
+   "at": "48|in default"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n56",
+   "norm": "n58",
+   "at": "49|If the Boat has not been removed"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "duty": "n56",
+   "norm": "n60",
+   "at": "49|If the Boat has not been removed"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n61",
+   "at": "50|remain unpaid"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n66",
+   "norm": "n67",
+   "at": "52|in default"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "duty": "n66",
+   "norm": "n68",
+   "at": "52|in default"
+  }
+ ]
+}

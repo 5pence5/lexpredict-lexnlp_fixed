@@ -282,6 +282,7 @@
     "end": 211,
     "quote": "Stremick's Heritage Foods, LLC"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 19,
@@ -476,6 +477,7 @@
     "end": 256,
     "quote": "Premier Nutrition Corporation"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 54,
@@ -618,6 +620,7 @@
     "quote": "Jasper Products, LLC"
    },
    "note": "Not in the parties line, but Heritage signs 'as and for' it.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 2435,
@@ -1578,7 +1581,8 @@
     "quote": "[***]"
    },
    "note": "Redacted; the kind is a guess.",
-   "found_by": "settling"
+   "found_by": "settling",
+   "disputed": "Later readers split on kind: the charge is wholly redacted; nothing shows a single sum or a calculation / Redacted price per schedule; no calculation shown Should be: both fair"
   },
   {
    "id": "a2",
@@ -1590,7 +1594,8 @@
     "quote": "[***]"
    },
    "note": "Redacted pricing schedule; the kind is a guess.",
-   "found_by": "settling"
+   "found_by": "settling",
+   "disputed": "Later readers split on kind: whole pricing schedule is redacted; nothing shows single sum or calculation / Redacted price schedule; no formula shown Should be: both fair"
   }
  ],
  "norms": [
@@ -1706,7 +1711,8 @@
     "p2"
    ],
    "counterparties": [
-    "p1"
+    "p1",
+    "p3"
    ],
    "found_by": "ab"
   },

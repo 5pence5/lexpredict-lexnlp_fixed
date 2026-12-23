@@ -350,6 +350,7 @@
     "quote": "United States Department of Justice"
    },
    "note": "Acts for the United States, but is given rights and a duty under its own label.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 284,
@@ -433,6 +434,7 @@
     "end": 378,
     "quote": "Budget Rent a Car Systems, Inc."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 116,
@@ -715,6 +717,7 @@
     "end": 1246,
     "quote": "United States of America"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 85,
@@ -765,6 +768,7 @@
     "quote": "authorized driver"
    },
    "note": "'driver' alone also appears in 'driver's license' and 'additional driver', so it is not an alias.",
+   "standing": "other",
    "mentions": [
     {
      "start": 3536,
@@ -795,6 +799,7 @@
     "quote": "renter"
    },
    "note": "Defined as the customer with a disability. The plural is often used for all renters, so it is not an alias.",
+   "standing": "other",
    "mentions": [
     {
      "start": 3779,
@@ -872,7 +877,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
-   "note": "Acts for the United States. Named as the one who agrees not to sue.",
+   "note": "Acts for the United States. Named as the one who agrees not to sue. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 7362,

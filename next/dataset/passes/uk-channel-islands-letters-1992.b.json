@@ -1,0 +1,426 @@
+{
+ "clauses": [
+  {
+   "id": "L1",
+   "label": "No. 1",
+   "at": "2|No. 1",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE SOCIAL SECURITY COMMITTEE"
+  },
+  {
+   "id": "L2",
+   "label": "No. 2",
+   "at": "27|No. 2",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE STATES INSURNACE AUTHORITY"
+  },
+  {
+   "id": "L3",
+   "label": "No. 3",
+   "at": "35|No. 3",
+   "heading": "THE SOCIAL SECURITY COMMITTEE TO THE SECRETARY OF STATE FOR SOCIAL SECURITY"
+  },
+  {
+   "id": "L4",
+   "label": "No. 4",
+   "at": "44|No. 4",
+   "heading": "THE STATES INSURANCE AUTHORITY TO THE SECRETARY OF STATE FOR SOCIAL SECURITY"
+  },
+  {
+   "id": "aa",
+   "label": "No. 1(a)",
+   "at": "8|(a)",
+   "parent": "L1"
+  },
+  {
+   "id": "ab",
+   "label": "No. 1(b)",
+   "at": "10|(b)",
+   "parent": "L1"
+  },
+  {
+   "id": "ac",
+   "label": "No. 1(c)",
+   "at": "12|(c)",
+   "parent": "L1"
+  },
+  {
+   "id": "ad",
+   "label": "No. 1(d)",
+   "at": "14|(d)",
+   "parent": "L1"
+  },
+  {
+   "id": "ae",
+   "label": "No. 1(e)",
+   "at": "15|(e)",
+   "parent": "L1"
+  },
+  {
+   "id": "af",
+   "label": "No. 1(f)",
+   "at": "17|(f)",
+   "parent": "L1"
+  },
+  {
+   "id": "k",
+   "label": "Article 1(1)(k)",
+   "at": "9|(k)",
+   "parent": "aa"
+  },
+  {
+   "id": "a171",
+   "label": "Article 17(1)",
+   "at": "11|(1) Where",
+   "parent": "ab"
+  },
+  {
+   "id": "a1710",
+   "label": "Article 17(10)",
+   "at": "13|(10)",
+   "parent": "ac"
+  },
+  {
+   "id": "a213",
+   "label": "Article 21(3)",
+   "at": "16|(3)",
+   "parent": "ae"
+  },
+  {
+   "id": "p6",
+   "label": "Part VI",
+   "at": "18|PART VI",
+   "parent": "af",
+   "heading": "ATTENDANCE BENEFIT"
+  },
+  {
+   "id": "a23",
+   "label": "Article 23",
+   "at": "20|ARTICLE 23",
+   "parent": "p6"
+  },
+  {
+   "id": "a231",
+   "label": "Article 23(1)",
+   "at": "21|(1)",
+   "parent": "a23"
+  },
+  {
+   "id": "a232",
+   "label": "Article 23(2)",
+   "at": "22|(2)",
+   "parent": "a23"
+  },
+  {
+   "id": "a233",
+   "label": "Article 23(3)",
+   "at": "23|(3)",
+   "parent": "a23"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Social Security",
+   "kind": "public_body",
+   "aliases": [
+    "SECRETARY OF STATE FOR SOCIAL SECURITY"
+   ],
+   "at": "1|SECRETARY OF STATE FOR SOCIAL SECURITY"
+  },
+  {
+   "id": "p2",
+   "name": "Social Security Committee",
+   "kind": "public_body",
+   "aliases": [
+    "SOCIAL SECURITY COMMITTEE"
+   ],
+   "at": "1|SOCIAL SECURITY COMMITTEE"
+  },
+  {
+   "id": "p3",
+   "name": "States Insurance Authority",
+   "kind": "public_body",
+   "aliases": [
+    "STATES INSURANCE AUTHORITY",
+    "STATES INSURNACE AUTHORITY"
+   ],
+   "at": "1|STATES INSURANCE AUTHORITY"
+  },
+  {
+   "id": "p4",
+   "name": "Department of Health and Social Services for Northern Ireland",
+   "kind": "public_body",
+   "at": "6|Department of Health and Social Services for Northern Ireland"
+  },
+  {
+   "id": "p5",
+   "name": "Lieutenant-Governor of the Isle of Man",
+   "kind": "public_body",
+   "at": "6|Lieutenant-Governor of the Isle of Man"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|Principal Agreement",
+   "meaning": "6|the Agreement on Social Security between >> on 6 November 1978"
+  },
+  {
+   "id": "d2",
+   "term": "9|attendance benefit",
+   "meaning": "9|in relation to the United Kingdom >> legislation of Guernsey"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "11|Where, but for the provisions of this Article >> legislation of one country"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "11|where such benefit would be so payable >> legislation of the first country"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "16|except in the case of a person who is on 27 July 1992 >> either the United Kingdom or the Isle of Man"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "23|Where, but for the provisions of this paragraph >> for the same period"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "agreement",
+   "at": "1|30th JUNE 1992"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": "4|16 June 1992"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1978-11-06",
+   "role": "effective",
+   "at": "6|6 November 1978"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "other",
+   "at": "16|27 July 1992"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": "24|27 July 1992"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": "29|16 June 1992"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": "32|27 July 1992"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "signature",
+   "at": "37|30th June 1992"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": "39|16 June 1992"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1992-06-19",
+   "role": "signature",
+   "at": "46|19 June 1992"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": "48|16 June 1992"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11|shall",
+   "action": "11|be payable under the legislation of that country",
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "note": "the paying authority is not a named party"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16#1|shall",
+   "action": "16|be by whatever method the competent authority >> shall determine",
+   "conditions": [
+    "x3"
+   ],
+   "note": "made by the competent authority of the UK or Isle of Man"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "23|shall be entitled to",
+   "action": "23|receive payment only under the legislation >> currently ordinarily resident",
+   "conditions": [
+    "x4"
+   ],
+   "note": "held by the claimant, who is not a party"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "8|Article 1",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "8|sub-paragraph (j) of paragraph (1)",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "10|Article 17",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "10|paragraph (1)",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "11|this Article",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "12|Article 17",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "12|paragraph (9)",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "13|this Article",
+   "external": true
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "14|Article 21(2)",
+   "external": true
+  },
+  {
+   "id": "r10",
+   "relation": "subject_to",
+   "targets": [
+    "a213"
+   ],
+   "at": "14|paragraph (3)"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "15|Article 21",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "15|paragraph (2)",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "17|Part VI",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "a233"
+   ],
+   "at": "23|this paragraph"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": "31|No. 1"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": "40|No. 1"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "L2"
+   ],
+   "at": "49|No. 2"
+  }
+ ],
+ "consequences": [],
+ "end": "51|L C Morgan",
+ "notes": "Deeming provisions and the amending words 'there shall be added/substituted' are not labelled as norms."
+}

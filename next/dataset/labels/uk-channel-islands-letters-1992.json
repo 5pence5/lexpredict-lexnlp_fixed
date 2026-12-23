@@ -1,0 +1,1061 @@
+{
+ "format": "1.0",
+ "id": "uk-channel-islands-letters-1992",
+ "language": "en",
+ "title": "Letters exchanged on 30 June 1992 amending the UK, Jersey and Guernsey social security agreement (Schedule to SI 1992/1735)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "intergovernmental agreement",
+ "split": "test",
+ "group": "channel-islands-letters-1992",
+ "publisher": "The National Archives, legislation.gov.uk (Crown copyright)",
+ "page": "https://www.legislation.gov.uk/uksi/1992/1735/schedule/made",
+ "url": "https://www.legislation.gov.uk/uksi/1992/1735/schedule/made",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "711a319dc795c2fb816505a6d5304388684644a8900b809cd75fbc605e799b61",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "L1",
+   "label": "No. 1",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE SOCIAL SECURITY COMMITTEE",
+   "at": {
+    "start": 173,
+    "end": 5122,
+    "quote": "No. 1\n\nTHE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE SOCIAL SECURITY COMMITTEE\n\n16 June 1992\n\nSir\n\nI refer to the Agreement on Social Security between the Secretary of State for Social Services, the Department of Health and Social Services for Northern Ireland and the Lieutenant-Governor of the Isle of Man, with the advice and consent of the Isle of Man Board of Social Security constituted under the Isle of Man Board of Social Security Act 1970 of the first part, the Social Security Committee, with the consent of the States of Jersey, of the second part, and the States Insurance Authority, with the consent of the States of Guernsey, of the third part, which entered into force on 6 November 1978 (which in this letter is referred to as “the Principal Agreement”) and to recent discussions between the Department of Social Security, the Social Security Committee and the States Insurance Authority concerning the need to amend the Agreement. The Secretary of State for Social Security, with the concurrence of the Department of Health and Social Services for Northern Ireland and the Lieutenant-Governor of the Isle of Man, proposes the following amendments:\n\n(a) In Article 1 of the Principal Agreement, after sub-paragraph (j) of paragraph (1) there shall be added the following sub-paragraph:\n\n“(k) “attendance benefit” means, in relation to the United Kingdom or the Isle of Man, attendance or disability living allowance payable under the legislation of the United Kingdom or the Isle of Man, in relation to Jersey, attendance allowance payable under the legislation of Jersey and, in relation to Guernsey, attendance allowance payable under the legislation of Guernsey.”.\n\n(b) In Article 17 of the Principal Agreement for paragraph (1) there shall be substituted the following paragraph:\n\n“(1) Where, but for the provisions of this Article, old age benefit or widow’s benefit would not be payable under the legislation of one country, such benefit shall be payable under the legislation of that country where such benefit would be so payable if the contributions paid by or credited to a person under the legislation of the other two countries were treated as if they had been paid or credited under the legislation of the first country.”.\n\n(c) In Article 17 of the Principal Agreement, after paragraph (9) there shall be added the following paragraph:\n\n“(10) For the purposes of this Article and in respect of a person who is or was married, any reference to contributions paid by or credited to a person shall, where applicable under the legislation of the country concerned, be deemed to include contributions paid by or credited to that person’s spouse or former spouse.”.\n\n(d) In Article 21(2) of the Principal Agreement, at the beginning there shall be inserted the words “Subject to paragraph (3),”.\n\n(e) In Article 21 of the Principal Agreement, after paragraph (2) there shall be added the following paragraph:\n\n“(3) The payment of any old age or widow’s benefit under the legislation of the United Kingdom or the Isle of Man to a person residing in Jersey or Guernsey shall be by whatever method the competent authority of the United Kingdom or the Isle of Man shall determine, except in the case of a person who is on 27 July 1992 residing in Jersey or Guernsey and is being paid any such a benefit by serial order under the legislation of either the United Kingdom or the Isle of Man.”.\n\n(f) For Part VI of the Principal Agreement there shall be substituted the following Part:\n\n“PART VI\n\nATTENDANCE BENEFIT\n\nARTICLE 23\n\n(1) For the purpose of determining entitlement to attendance benefit under the legislation of any of the countries Party to this Agreement, any period of residence or presence, as the case may be, in one country of the person or persons in respect of whom the appropriate residence or presence conditions apply shall be treated as if it had been a period of residence or presence, as the case may be, in any of the other countries.\n\n(2) For the purpose of any right to receive attendance benefit under the legislation of any of the countries Party to this Agreement a person who is resident or present, as the case may be, in one country shall be treated as if he were resident or present, as the case may be, in any of the other countries.\n\n(3) Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period he shall be entitled to receive payment only under the legislation of the country in which he is currently ordinarily resident.”.\n\nI suggest that if these proposals are acceptable to you that this letter and your reply together with the letter I have sent to the States Insurance Authority and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ca",
+   "label": "No. 1(a)",
+   "parent": "L1",
+   "at": {
+    "start": 1344,
+    "end": 1861,
+    "quote": "(a) In Article 1 of the Principal Agreement, after sub-paragraph (j) of paragraph (1) there shall be added the following sub-paragraph:\n\n“(k) “attendance benefit” means, in relation to the United Kingdom or the Isle of Man, attendance or disability living allowance payable under the legislation of the United Kingdom or the Isle of Man, in relation to Jersey, attendance allowance payable under the legislation of Jersey and, in relation to Guernsey, attendance allowance payable under the legislation of Guernsey.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n1k",
+   "label": "Article 1(1)(k)",
+   "parent": "ca",
+   "at": {
+    "start": 1482,
+    "end": 1861,
+    "quote": "(k) “attendance benefit” means, in relation to the United Kingdom or the Isle of Man, attendance or disability living allowance payable under the legislation of the United Kingdom or the Isle of Man, in relation to Jersey, attendance allowance payable under the legislation of Jersey and, in relation to Guernsey, attendance allowance payable under the legislation of Guernsey.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cb",
+   "label": "No. 1(b)",
+   "parent": "L1",
+   "at": {
+    "start": 1863,
+    "end": 2429,
+    "quote": "(b) In Article 17 of the Principal Agreement for paragraph (1) there shall be substituted the following paragraph:\n\n“(1) Where, but for the provisions of this Article, old age benefit or widow’s benefit would not be payable under the legislation of one country, such benefit shall be payable under the legislation of that country where such benefit would be so payable if the contributions paid by or credited to a person under the legislation of the other two countries were treated as if they had been paid or credited under the legislation of the first country.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n171",
+   "label": "Article 17(1)",
+   "parent": "cb",
+   "at": {
+    "start": 1980,
+    "end": 2429,
+    "quote": "(1) Where, but for the provisions of this Article, old age benefit or widow’s benefit would not be payable under the legislation of one country, such benefit shall be payable under the legislation of that country where such benefit would be so payable if the contributions paid by or credited to a person under the legislation of the other two countries were treated as if they had been paid or credited under the legislation of the first country.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cc",
+   "label": "No. 1(c)",
+   "parent": "L1",
+   "at": {
+    "start": 2431,
+    "end": 2866,
+    "quote": "(c) In Article 17 of the Principal Agreement, after paragraph (9) there shall be added the following paragraph:\n\n“(10) For the purposes of this Article and in respect of a person who is or was married, any reference to contributions paid by or credited to a person shall, where applicable under the legislation of the country concerned, be deemed to include contributions paid by or credited to that person’s spouse or former spouse.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n1710",
+   "label": "Article 17(10)",
+   "parent": "cc",
+   "at": {
+    "start": 2545,
+    "end": 2866,
+    "quote": "(10) For the purposes of this Article and in respect of a person who is or was married, any reference to contributions paid by or credited to a person shall, where applicable under the legislation of the country concerned, be deemed to include contributions paid by or credited to that person’s spouse or former spouse.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cd",
+   "label": "No. 1(d)",
+   "parent": "L1",
+   "at": {
+    "start": 2868,
+    "end": 2996,
+    "quote": "(d) In Article 21(2) of the Principal Agreement, at the beginning there shall be inserted the words “Subject to paragraph (3),”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ce",
+   "label": "No. 1(e)",
+   "parent": "L1",
+   "at": {
+    "start": 2998,
+    "end": 3588,
+    "quote": "(e) In Article 21 of the Principal Agreement, after paragraph (2) there shall be added the following paragraph:\n\n“(3) The payment of any old age or widow’s benefit under the legislation of the United Kingdom or the Isle of Man to a person residing in Jersey or Guernsey shall be by whatever method the competent authority of the United Kingdom or the Isle of Man shall determine, except in the case of a person who is on 27 July 1992 residing in Jersey or Guernsey and is being paid any such a benefit by serial order under the legislation of either the United Kingdom or the Isle of Man.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n213",
+   "label": "Article 21(3)",
+   "parent": "ce",
+   "at": {
+    "start": 3112,
+    "end": 3588,
+    "quote": "(3) The payment of any old age or widow’s benefit under the legislation of the United Kingdom or the Isle of Man to a person residing in Jersey or Guernsey shall be by whatever method the competent authority of the United Kingdom or the Isle of Man shall determine, except in the case of a person who is on 27 July 1992 residing in Jersey or Guernsey and is being paid any such a benefit by serial order under the legislation of either the United Kingdom or the Isle of Man.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cf",
+   "label": "No. 1(f)",
+   "parent": "L1",
+   "at": {
+    "start": 3590,
+    "end": 5122,
+    "quote": "(f) For Part VI of the Principal Agreement there shall be substituted the following Part:\n\n“PART VI\n\nATTENDANCE BENEFIT\n\nARTICLE 23\n\n(1) For the purpose of determining entitlement to attendance benefit under the legislation of any of the countries Party to this Agreement, any period of residence or presence, as the case may be, in one country of the person or persons in respect of whom the appropriate residence or presence conditions apply shall be treated as if it had been a period of residence or presence, as the case may be, in any of the other countries.\n\n(2) For the purpose of any right to receive attendance benefit under the legislation of any of the countries Party to this Agreement a person who is resident or present, as the case may be, in one country shall be treated as if he were resident or present, as the case may be, in any of the other countries.\n\n(3) Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period he shall be entitled to receive payment only under the legislation of the country in which he is currently ordinarily resident.”.\n\nI suggest that if these proposals are acceptable to you that this letter and your reply together with the letter I have sent to the States Insurance Authority and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "label": "Part VI",
+   "heading": "ATTENDANCE BENEFIT",
+   "parent": "cf",
+   "at": {
+    "start": 3682,
+    "end": 5122,
+    "quote": "PART VI\n\nATTENDANCE BENEFIT\n\nARTICLE 23\n\n(1) For the purpose of determining entitlement to attendance benefit under the legislation of any of the countries Party to this Agreement, any period of residence or presence, as the case may be, in one country of the person or persons in respect of whom the appropriate residence or presence conditions apply shall be treated as if it had been a period of residence or presence, as the case may be, in any of the other countries.\n\n(2) For the purpose of any right to receive attendance benefit under the legislation of any of the countries Party to this Agreement a person who is resident or present, as the case may be, in one country shall be treated as if he were resident or present, as the case may be, in any of the other countries.\n\n(3) Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period he shall be entitled to receive payment only under the legislation of the country in which he is currently ordinarily resident.”.\n\nI suggest that if these proposals are acceptable to you that this letter and your reply together with the letter I have sent to the States Insurance Authority and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "label": "Article 23",
+   "parent": "n6",
+   "at": {
+    "start": 3711,
+    "end": 5122,
+    "quote": "ARTICLE 23\n\n(1) For the purpose of determining entitlement to attendance benefit under the legislation of any of the countries Party to this Agreement, any period of residence or presence, as the case may be, in one country of the person or persons in respect of whom the appropriate residence or presence conditions apply shall be treated as if it had been a period of residence or presence, as the case may be, in any of the other countries.\n\n(2) For the purpose of any right to receive attendance benefit under the legislation of any of the countries Party to this Agreement a person who is resident or present, as the case may be, in one country shall be treated as if he were resident or present, as the case may be, in any of the other countries.\n\n(3) Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period he shall be entitled to receive payment only under the legislation of the country in which he is currently ordinarily resident.”.\n\nI suggest that if these proposals are acceptable to you that this letter and your reply together with the letter I have sent to the States Insurance Authority and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n231",
+   "label": "Article 23(1)",
+   "parent": "n23",
+   "at": {
+    "start": 3723,
+    "end": 4154,
+    "quote": "(1) For the purpose of determining entitlement to attendance benefit under the legislation of any of the countries Party to this Agreement, any period of residence or presence, as the case may be, in one country of the person or persons in respect of whom the appropriate residence or presence conditions apply shall be treated as if it had been a period of residence or presence, as the case may be, in any of the other countries."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n232",
+   "label": "Article 23(2)",
+   "parent": "n23",
+   "at": {
+    "start": 4156,
+    "end": 4463,
+    "quote": "(2) For the purpose of any right to receive attendance benefit under the legislation of any of the countries Party to this Agreement a person who is resident or present, as the case may be, in one country shall be treated as if he were resident or present, as the case may be, in any of the other countries."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n233",
+   "label": "Article 23(3)",
+   "parent": "n23",
+   "at": {
+    "start": 4465,
+    "end": 5122,
+    "quote": "(3) Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period he shall be entitled to receive payment only under the legislation of the country in which he is currently ordinarily resident.”.\n\nI suggest that if these proposals are acceptable to you that this letter and your reply together with the letter I have sent to the States Insurance Authority and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "L2",
+   "label": "No. 2",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE STATES INSURNACE AUTHORITY",
+   "at": {
+    "start": 5124,
+    "end": 5643,
+    "quote": "No. 2\n\nTHE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE STATES INSURNACE AUTHORITY\n\n16 June 1992\n\nSir\n\n[The letter here sets out the text as in No. 1 except final paragraph.]\n\nI suggest that if these proposals are acceptable to the States Insurance Authority that this letter and your reply together with the letter I have sent to the Social Security Committee and their reply shall constitute an Agreement between us which shall enter into force on 27 July 1992.\n\nPeter Lilley\n\nSecretary of State for Social Security."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "L3",
+   "label": "No. 3",
+   "heading": "THE SOCIAL SECURITY COMMITTEE TO THE SECRETARY OF STATE FOR SOCIAL SECURITY",
+   "at": {
+    "start": 5645,
+    "end": 6287,
+    "quote": "No. 3\n\nTHE SOCIAL SECURITY COMMITTEE TO THE SECRETARY OF STATE FOR SOCIAL SECURITY\n\n30th June 1992\n\nSir\n\nI refer to your letter of 16 June 1992 which reads as follows:\n\n[The letter here sets out the text of No. 1.]\n\nThe Social Security Committee accept these proposals of the Secretary of State for Social Security, the Department of Health and Social Services for Northern Ireland and the Lieutenant-Governor of the Isle of Man and agree that your letter and this reply (together with that of the States Insurance Authority) shall constitute an Agreement between us.\n\nG H C Coppock\n\nGreffier of the States, For the Social Security Committee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "L4",
+   "label": "No. 4",
+   "heading": "THE STATES INSURANCE AUTHORITY TO THE SECRETARY OF STATE FOR SOCIAL SECURITY",
+   "at": {
+    "start": 6289,
+    "end": 6904,
+    "quote": "No. 4\n\nTHE STATES INSURANCE AUTHORITY TO THE SECRETARY OF STATE FOR SOCIAL SECURITY\n\n19 June 1992\n\nSir\n\nI refer to your letter of 16 June 1992 which reads as follows:\n\n[The letter here sets out the text of No. 2.]\n\nThe States Insurance Authority accept these proposals of the Secretary of State for Social Security, the Department of Health and Social Services for Northern Ireland and the Lieutenant-Governor of the Isle of Man and agree that your letter and this reply (together with that of the Social Security Committee) shall constitute an Agreement between us.\n\nL C Morgan\n\nFor the States Insurance Authority."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pS",
+   "name": "Secretary of State for Social Security",
+   "kind": "public_body",
+   "aliases": [
+    "SECRETARY OF STATE FOR SOCIAL SECURITY"
+   ],
+   "at": {
+    "start": 48,
+    "end": 86,
+    "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 48,
+     "end": 86,
+     "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+    },
+    {
+     "start": 184,
+     "end": 222,
+     "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+    },
+    {
+     "start": 1130,
+     "end": 1168,
+     "quote": "Secretary of State for Social Security"
+    },
+    {
+     "start": 5083,
+     "end": 5121,
+     "quote": "Secretary of State for Social Security"
+    },
+    {
+     "start": 5135,
+     "end": 5173,
+     "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+    },
+    {
+     "start": 5604,
+     "end": 5642,
+     "quote": "Secretary of State for Social Security"
+    },
+    {
+     "start": 5689,
+     "end": 5727,
+     "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+    },
+    {
+     "start": 5921,
+     "end": 5959,
+     "quote": "Secretary of State for Social Security"
+    },
+    {
+     "start": 6334,
+     "end": 6372,
+     "quote": "SECRETARY OF STATE FOR SOCIAL SECURITY"
+    },
+    {
+     "start": 6565,
+     "end": 6603,
+     "quote": "Secretary of State for Social Security"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pJ",
+   "name": "Social Security Committee",
+   "kind": "public_body",
+   "aliases": [
+    "JERSEY SOCIAL SECURITY COMMITTEE",
+    "SOCIAL SECURITY COMMITTEE"
+   ],
+   "at": {
+    "start": 95,
+    "end": 127,
+    "quote": "JERSEY SOCIAL SECURITY COMMITTEE"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 95,
+     "end": 127,
+     "quote": "JERSEY SOCIAL SECURITY COMMITTEE"
+    },
+    {
+     "start": 230,
+     "end": 255,
+     "quote": "SOCIAL SECURITY COMMITTEE"
+    },
+    {
+     "start": 649,
+     "end": 674,
+     "quote": "Social Security Committee"
+    },
+    {
+     "start": 1021,
+     "end": 1046,
+     "quote": "Social Security Committee"
+    },
+    {
+     "start": 5460,
+     "end": 5485,
+     "quote": "Social Security Committee"
+    },
+    {
+     "start": 5656,
+     "end": 5681,
+     "quote": "SOCIAL SECURITY COMMITTEE"
+    },
+    {
+     "start": 5865,
+     "end": 5890,
+     "quote": "Social Security Committee"
+    },
+    {
+     "start": 6261,
+     "end": 6286,
+     "quote": "Social Security Committee"
+    },
+    {
+     "start": 6787,
+     "end": 6812,
+     "quote": "Social Security Committee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pG",
+   "name": "States Insurance Authority",
+   "kind": "public_body",
+   "aliases": [
+    "GUERNSEY STATES INSURANCE AUTHORITY",
+    "STATES INSURANCE AUTHORITY",
+    "STATES INSURNACE AUTHORITY"
+   ],
+   "at": {
+    "start": 136,
+    "end": 171,
+    "quote": "GUERNSEY STATES INSURANCE AUTHORITY"
+   },
+   "note": "'INSURNACE' is a misprint in the text.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 136,
+     "end": 171,
+     "quote": "GUERNSEY STATES INSURANCE AUTHORITY"
+    },
+    {
+     "start": 746,
+     "end": 772,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 1055,
+     "end": 1081,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 4938,
+     "end": 4964,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 5181,
+     "end": 5207,
+     "quote": "STATES INSURNACE AUTHORITY"
+    },
+    {
+     "start": 5357,
+     "end": 5383,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 6143,
+     "end": 6169,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 6300,
+     "end": 6326,
+     "quote": "STATES INSURANCE AUTHORITY"
+    },
+    {
+     "start": 6508,
+     "end": 6534,
+     "quote": "States Insurance Authority"
+    },
+    {
+     "start": 6877,
+     "end": 6903,
+     "quote": "States Insurance Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pD",
+   "name": "Department of Health and Social Services for Northern Ireland",
+   "kind": "public_body",
+   "at": {
+    "start": 376,
+    "end": 437,
+    "quote": "Department of Health and Social Services for Northern Ireland"
+   },
+   "note": "Joins in making the proposals that the other two accept, but does not sign a letter. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 376,
+     "end": 437,
+     "quote": "Department of Health and Social Services for Northern Ireland"
+    },
+    {
+     "start": 1198,
+     "end": 1259,
+     "quote": "Department of Health and Social Services for Northern Ireland"
+    },
+    {
+     "start": 5965,
+     "end": 6026,
+     "quote": "Department of Health and Social Services for Northern Ireland"
+    },
+    {
+     "start": 6609,
+     "end": 6670,
+     "quote": "Department of Health and Social Services for Northern Ireland"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "pI",
+   "name": "Lieutenant-Governor of the Isle of Man",
+   "kind": "public_body",
+   "at": {
+    "start": 446,
+    "end": 484,
+    "quote": "Lieutenant-Governor of the Isle of Man"
+   },
+   "note": "Joins in making the proposals that the other two accept, but does not sign a letter. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 446,
+     "end": 484,
+     "quote": "Lieutenant-Governor of the Isle of Man"
+    },
+    {
+     "start": 1268,
+     "end": 1306,
+     "quote": "Lieutenant-Governor of the Isle of Man"
+    },
+    {
+     "start": 6035,
+     "end": 6073,
+     "quote": "Lieutenant-Governor of the Isle of Man"
+    },
+    {
+     "start": 6679,
+     "end": 6717,
+     "quote": "Lieutenant-Governor of the Isle of Man"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "pC",
+   "name": "competent authority of the United Kingdom or the Isle of Man",
+   "kind": "public_body",
+   "at": {
+    "start": 3300,
+    "end": 3360,
+    "quote": "competent authority of the United Kingdom or the Isle of Man"
+   },
+   "note": "Chooses how benefit is paid under the new Article 21(3).",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3300,
+     "end": 3360,
+     "quote": "competent authority of the United Kingdom or the Isle of Man"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 926,
+    "end": 945,
+    "quote": "Principal Agreement"
+   },
+   "meaning": {
+    "start": 287,
+    "end": 880,
+    "quote": "the Agreement on Social Security between the Secretary of State for Social Services, the Department of Health and Social Services for Northern Ireland and the Lieutenant-Governor of the Isle of Man, with the advice and consent of the Isle of Man Board of Social Security constituted under the Isle of Man Board of Social Security Act 1970 of the first part, the Social Security Committee, with the consent of the States of Jersey, of the second part, and the States Insurance Authority, with the consent of the States of Guernsey, of the third part, which entered into force on 6 November 1978"
+   },
+   "uses": [
+    {
+     "start": 926,
+     "end": 945,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 1368,
+     "end": 1387,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 1888,
+     "end": 1907,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 2456,
+     "end": 2475,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 2896,
+     "end": 2915,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 3023,
+     "end": 3042,
+     "quote": "Principal Agreement"
+    },
+    {
+     "start": 3613,
+     "end": 3632,
+     "quote": "Principal Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1487,
+    "end": 1505,
+    "quote": "attendance benefit"
+   },
+   "meaning": {
+    "start": 1514,
+    "end": 1858,
+    "quote": "in relation to the United Kingdom or the Isle of Man, attendance or disability living allowance payable under the legislation of the United Kingdom or the Isle of Man, in relation to Jersey, attendance allowance payable under the legislation of Jersey and, in relation to Guernsey, attendance allowance payable under the legislation of Guernsey"
+   },
+   "uses": [
+    {
+     "start": 1487,
+     "end": 1505,
+     "quote": "attendance benefit"
+    },
+    {
+     "start": 3773,
+     "end": 3791,
+     "quote": "attendance benefit"
+    },
+    {
+     "start": 4200,
+     "end": 4218,
+     "quote": "attendance benefit"
+    },
+    {
+     "start": 4556,
+     "end": 4574,
+     "quote": "attendance benefit"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1984,
+    "end": 2123,
+    "quote": "Where, but for the provisions of this Article, old age benefit or widow’s benefit would not be payable under the legislation of one country"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2193,
+    "end": 2426,
+    "quote": "where such benefit would be so payable if the contributions paid by or credited to a person under the legislation of the other two countries were treated as if they had been paid or credited under the legislation of the first country"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 3378,
+    "end": 3585,
+    "quote": "except in the case of a person who is on 27 July 1992 residing in Jersey or Guernsey and is being paid any such a benefit by serial order under the legislation of either the United Kingdom or the Isle of Man"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4469,
+    "end": 4674,
+    "quote": "Where, but for the provisions of this paragraph, a person would be entitled to receive attendance benefit under the legislation of more than one of the countries Party to this Agreement for the same period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "agreement",
+   "at": {
+    "start": 21,
+    "end": 35,
+    "quote": "30th JUNE 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": {
+    "start": 257,
+    "end": 269,
+    "quote": "16 June 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1978-11-06",
+   "role": "other",
+   "at": {
+    "start": 865,
+    "end": 880,
+    "quote": "6 November 1978"
+   },
+   "note": "When the Principal Agreement took effect.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "other",
+   "at": {
+    "start": 3419,
+    "end": 3431,
+    "quote": "27 July 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": {
+    "start": 5054,
+    "end": 5066,
+    "quote": "27 July 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": {
+    "start": 5209,
+    "end": 5221,
+    "quote": "16 June 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": {
+    "start": 5575,
+    "end": 5587,
+    "quote": "27 July 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "signature",
+   "at": {
+    "start": 5729,
+    "end": 5743,
+    "quote": "30th June 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": {
+    "start": 5776,
+    "end": 5788,
+    "quote": "16 June 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1992-06-19",
+   "role": "signature",
+   "at": {
+    "start": 6374,
+    "end": 6386,
+    "quote": "19 June 1992"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": {
+    "start": 6419,
+    "end": 6431,
+    "quote": "16 June 1992"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2138,
+    "end": 2143,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2144,
+    "end": 2192,
+    "quote": "be payable under the legislation of that country"
+   },
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "note": "The payer is whichever country's scheme applies, and is not named.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3268,
+    "end": 3273,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3274,
+    "end": 3376,
+    "quote": "be by whatever method the competent authority of the United Kingdom or the Isle of Man shall determine"
+   },
+   "bearers": [
+    "pC"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "The competent authority is taken as the payer. Owed to the person residing in Jersey or Guernsey, who is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 4678,
+    "end": 4698,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 4699,
+    "end": 4801,
+    "quote": "receive payment only under the legislation of the country in which he is currently ordinarily resident"
+   },
+   "conditions": [
+    "x4"
+   ],
+   "note": "Held by 'a person', who is not a party.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1351,
+    "end": 1360,
+    "quote": "Article 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1395,
+    "end": 1429,
+    "quote": "sub-paragraph (j) of paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1870,
+    "end": 1880,
+    "quote": "Article 17"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1912,
+    "end": 1925,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2017,
+    "end": 2029,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2438,
+    "end": 2448,
+    "quote": "Article 17"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2483,
+    "end": 2496,
+    "quote": "paragraph (9)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2570,
+    "end": 2582,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2875,
+    "end": 2888,
+    "quote": "Article 21(2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "subject_to",
+   "targets": [
+    "n213"
+   ],
+   "at": {
+    "start": 2980,
+    "end": 2993,
+    "quote": "paragraph (3)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3005,
+    "end": 3015,
+    "quote": "Article 21"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3050,
+    "end": 3063,
+    "quote": "paragraph (2)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3598,
+    "end": 3605,
+    "quote": "Part VI"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "n233"
+   ],
+   "at": {
+    "start": 4502,
+    "end": 4516,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": {
+    "start": 5269,
+    "end": 5274,
+    "quote": "No. 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": {
+    "start": 5852,
+    "end": 5857,
+    "quote": "No. 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "L2"
+   ],
+   "at": {
+    "start": 6495,
+    "end": 6500,
+    "quote": "No. 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

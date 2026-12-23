@@ -749,6 +749,7 @@
     "end": 170,
     "quote": "Data Call Technologies, Inc."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 142,
@@ -939,6 +940,7 @@
     "quote": "PLAN_B MEDIA AG"
    },
    "note": "'Licensee' in clause 5.3 can only mean plan_b.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 414,
@@ -2251,23 +2253,6 @@
    "found_by": "ab"
   },
   {
-   "id": "a4",
-   "kind": "formula",
-   "at": {
-    "start": 3635,
-    "end": 3671,
-    "quote": "respective  applying value added tax"
-   },
-   "role": "tax",
-   "base": {
-    "start": 3601,
-    "end": 3611,
-    "quote": "All shares"
-   },
-   "note": "VAT on top of the share, rate not stated.",
-   "found_by": "b"
-  },
-  {
    "id": "a3",
    "kind": "percent",
    "at": {
@@ -2578,8 +2563,7 @@
     "l7"
    ],
    "amounts": [
-    "a3",
-    "a4"
+    "a3"
    ],
    "found_by": "ab"
   },
@@ -2937,30 +2921,6 @@
    "found_by": "ab"
   },
   {
-   "id": "n26",
-   "type": "obligation",
-   "trigger": {
-    "start": 9462,
-    "end": 9467,
-    "quote": "shall"
-   },
-   "action": {
-    "start": 9469,
-    "end": 9484,
-    "quote": "be  in  writing"
-   },
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ],
-   "note": "'No effect before signed' is a rule of effect and is left out.",
-   "found_by": "ab"
-  },
-  {
    "id": "n27",
    "type": "obligation",
    "trigger": {
@@ -3146,7 +3106,8 @@
     "quote": "the other Party will           commit  a  breach  of  contract"
    },
    "note": "A breach that is expected, not yet made.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Later readers split on real: breach is only anticipated, \"will commit\"; no duty has yet failed / Right to cancel answers an evident coming breach of the agreement Should be: no"
   }
  ]
 }

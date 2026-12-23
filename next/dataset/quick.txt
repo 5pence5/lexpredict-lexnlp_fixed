@@ -1,0 +1,13 @@
+# Labels a person's answer settles for many others like them. Contract, label, question.
+us-cfr-construction-fund n10 Does a rule for working out a sum count as a duty?
+us-cfr-construction-fund n13 “Shall be made only upon consent”: a right, or a ban without consent?
+us-cfr-tomato-insurance n1 “May select only one”: a right, or a ban on more?
+us-cuad-martin-transport n19 “Modified only by written agreement”: a duty, or a ban on other changes?
+uk-goods-short-form n26 “Shall only accept liability if”: a duty, or a release from liability?
+us-cuad-mphase-cobranding n16 A party wishing to terminate must give notice: a duty, or a right?
+uk-apha-terms n30 “X shall, jointly with Y”: is it a duty on X alone, or on both?
+uk-pace-software-eula x20 “Upon receipt of your order”: a condition, or only the time?
+us-cuad-virtuoso-licence n74 Does “but only if” reach the earlier item as well?
+uk-grazing-licence q7 Is this indemnity what follows from breaking the fencing duty?
+us-cuad-lifeway-endorsement q1 Is an indemnity for false statements a consequence of breach?
+us-cuad-playa-amendment q1 Is arbitration after failed talks a consequence of breach?

@@ -1,0 +1,759 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "at": "5|ARTICLE 1."
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "at": "9|ARTICLE 2."
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "at": "11|ARTICLE 3."
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "at": "13|ARTICLE 4."
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "at": "15|ARTICLE 5."
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "at": "17|ARTICLE 6."
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "at": "19|ARTICLE 7."
+  },
+  {
+   "id": "c8",
+   "label": "Article 8",
+   "at": "21|ARTICLE 8."
+  },
+  {
+   "id": "c9",
+   "label": "Article 9",
+   "at": "24|ARTICLE 9."
+  },
+  {
+   "id": "c10",
+   "label": "Article 10",
+   "at": "27|ARTICLE 10."
+  },
+  {
+   "id": "c11",
+   "label": "Article 11",
+   "at": "29|ARTICLE 11."
+  },
+  {
+   "id": "c12",
+   "label": "Article 12",
+   "at": "32|ARTICLE 12."
+  },
+  {
+   "id": "c13",
+   "label": "Article 13",
+   "at": "34|ARTICLE 13."
+  },
+  {
+   "id": "c14",
+   "label": "Article 14",
+   "at": "36|ARTICLE 14."
+  },
+  {
+   "id": "c15",
+   "label": "Article 15",
+   "at": "45|ARTICLE 15."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "His Majesty’s Government in London",
+   "kind": "public_body",
+   "aliases": [
+    "HIS MAJESTY’S GOVERNMENT IN LONDON",
+    "Government of the United Kingdom"
+   ],
+   "at": "1|HIS MAJESTY’S GOVERNMENT IN LONDON",
+   "note": "Art 8 calls the three 'Governments of the United Kingdom, ...'"
+  },
+  {
+   "id": "p2",
+   "name": "Government of the Commonwealth of Australia",
+   "kind": "public_body",
+   "aliases": [
+    "GOVERNMENT OF THE COMMONWEALTH OF AUSTRALIA",
+    "Australian Government"
+   ],
+   "at": "1|GOVERNMENT OF THE COMMONWEALTH OF AUSTRALIA"
+  },
+  {
+   "id": "p3",
+   "name": "Government of the Dominion of New Zealand",
+   "kind": "public_body",
+   "aliases": [
+    "GOVERNMENT OF THE DOMINION OF NEW ZEALAND"
+   ],
+   "at": "1|GOVERNMENT OF THE DOMINION OF NEW ZEALAND"
+  },
+  {
+   "id": "p4",
+   "name": "Board of Commissioners",
+   "kind": "class",
+   "aliases": [
+    "Commissioners",
+    "Commissioner"
+   ],
+   "at": "12|Board of Commissioners"
+  },
+  {
+   "id": "p5",
+   "name": "Administrator",
+   "kind": "person",
+   "at": "6|Administrator"
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "10|so far as they are not met by other revenue"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "22|in the event of their failing to agree within three months of this Agreement coming into force"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "26|so far as those requirements extend"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "28|except with the unanimous consent of the three Commissioners"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "33|if by reason of sales >> surplus funds are accumulated"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "33|if so directed by the Government for which they are held"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "43|If in any year any of the three Governments does not require any portion of its allotment"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "43|so far as their requirements for home consumption extend"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "44|Where any proportion of the allotment of one of the Governments is not taken up by that Government"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "44|if such phosphates are sold to a purchaser other than one of the Governments"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "7|five years"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "22|three months"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "42#1|five years"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "42#2|five years"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1919-07-02",
+   "role": "agreement",
+   "at": "47|second day of July in the year of Our Lord one thousand nine hundred and nineteen"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "22|this Agreement coming into force",
+   "at": "22|within three months of this Agreement coming into force"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": "37|readjustment hereinafter mentioned",
+   "at": "37|Until the readjustment hereinafter mentioned"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "anchor": "42|coming into force of this Agreement",
+   "at": "42|At the expiration of the period of five years >> every five years thereafter"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "anchor": "44#1|phosphates are sold",
+   "at": "44|when the phosphates are sold"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "compensation",
+   "at": "20|at a fair valuation"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "contribution",
+   "at": "22|in proportions to be mutually agreed upon >> under Article 14 of this Agreement"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "price",
+   "at": "30|at the same f.o.b. price >> and other charges"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "price",
+   "at": "31|at the best price obtainable"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "surplus share",
+   "at": "33|in the proportion in which the three Governments have contributed under Article 8 of this Agreement"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "42",
+   "role": "allotment",
+   "base": "37|phosphates produced or estimated to be produced in each year",
+   "at": "38|42 per cent."
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "42",
+   "role": "allotment",
+   "base": "37|phosphates produced or estimated to be produced in each year",
+   "at": "39|42 per cent."
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "16",
+   "role": "allotment",
+   "base": "37|phosphates produced or estimated to be produced in each year",
+   "at": "40|16 per cent."
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "credit",
+   "at": "44|amount of the cost price as fixed by the Commissioners"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "surplus",
+   "at": "44|any profit above the said cost price"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "7#1|shall",
+   "action": "7|be appointed for a term of five years by the Australian Government",
+   "bearers": [
+    "p2"
+   ],
+   "note": "term of five years set by t1"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "7#2|shall",
+   "action": "7|be appointed in such manner as the three Governments decide",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "passive; the three Governments choose the manner"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "8|shall have power to",
+   "action": "8|make Ordinances >> civil and criminal jurisdiction",
+   "bearers": [
+    "p5"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "10|shall",
+   "action": "10|be defrayed out of the proceeds of the sales of the phosphates",
+   "conditions": [
+    "x1"
+   ],
+   "note": "payer not stated"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "12|shall",
+   "action": "12|be a Board of Commissioners >> parties to this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "16|shall",
+   "action": "16|fix the remuneration of the Commissioners",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "if unable to agree, a majority decides"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|be contributed by the Governments >> under Article 14 of this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a2",
+    "a1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|be contributed by the three Governments in the same proportions",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|be worked and sold under the direction, management and control of the Commissioners",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "26|It shall be the duty of",
+   "action": "26|dispose of the phosphates >> Australia and New Zealand",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "28|shall not",
+   "action": "28|sell or supply any phosphates >> Australia or New Zealand",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be supplied to the United Kingdom >> and other charges",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "31|may",
+   "action": "31|be sold by the Commissioners at the best price obtainable",
+   "bearers": [
+    "p4"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "33#1|shall",
+   "action": "33|be debited against receipts",
+   "bearers": [
+    "p4"
+   ],
+   "note": "bearer taken from the rest of the sentence"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|be credited by the Commissioners to the three Governments",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|held by the Commissioners in trust for the three Governments",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|direct",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "33#3|shall",
+   "action": "33|be paid over to that Government",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "35|shall be no",
+   "action": "35|interference by any of the three Governments >> selling the phosphates",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "35|binds itself not to",
+   "action": "35|do or to permit any act >> purposes of this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "37|shall be entitled to",
+   "action": "37|an allotment of the following proportions >> 16 per cent",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a6",
+    "a7",
+    "a8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|be for home consumption >> and not for export",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|be readjusted in accordance with the actual requirements of each country",
+   "deadlines": [
+    "l3"
+   ],
+   "note": "who readjusts is not stated"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "43|shall be entitled",
+   "action": "43|to have that portion allotted >> entitled as above",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "44#1|shall",
+   "action": "44|be credited with the amount >> first paragraph of Article 11",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "note": "passive; the Commissioners sell and fix the price"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "44#2|shall",
+   "action": "44|be carried to the surplus fund mentioned in Article 12",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "amounts": [
+    "a10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "8|this Article"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ],
+   "at": "22|Article 14"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "33|Article 8"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": "44|first paragraph of Article 11"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": "44|Article 12"
+  }
+ ],
+ "consequences": [],
+ "end": "47|Dated",
+ "notes": "Pacific Phosphate Company (Art 7) left out: its right is only converted into a claim by operation of the agreement. Art 4 (tenure at pleasure) and vesting clauses not labelled as norms."
+}

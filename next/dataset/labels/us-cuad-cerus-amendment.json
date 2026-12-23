@@ -1,0 +1,2808 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-cerus-amendment",
+ "language": "en",
+ "title": "Cerus Corporation - FIRST AMEND TO SUPPLY AND MANUFACTURING AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "manufacturing",
+ "split": "dev",
+ "group": "cuad-ceruscorporation",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "43adbd649147ab9c56ac019476f00d76a3c5719a4fbfe29451959cb875babea1",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 1182,
+    "end": 2038,
+    "quote": "1. New Exhibits AA-1, AA-2, AA-3 and AA-4, as set forth in Schedule 1 to this Amendment, shall be attached to the Agreement (inserted between Exhibit A-5 and Exhibit B-1) and incorporated therein by reference. The parties acknowledge and agree that Exhibits AA-1, AA-2, AA-3 and AA-4 set forth the revised specifications for Platelet Wafers manufactured by Porex for Cerus (collectively, the \"Revised Wafer Specifications\"). Unless otherwise agreed in writing, Porex shall continue to manufacture and produce Platelet Wafers using the existing specifications for Platelet Wafers until Cerus gives written notice to Porex that Platelet Wafers shall be thereafter manufactured in accordance with the Revised Wafer Specifications. References in the Agreement to \"Specifications\" shall be interpreted to include the Revised Wafer Specifications, as applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 2039,
+    "end": 3072,
+    "quote": "2. A new Exhibit D-1, as set forth in Schedule 2 to this Amendment, shall be attached to the Agreement and incorporated therein by reference. As of April 1, 2018 and continuing until Cerus determines, in its sole discretion, that the Protocol EPP-029-886 under which Porex is currently operating can be discontinued, the price for Platelet Wafers shall be the prices set forth in Exhibit D-1. Upon Cerus' determination that the Protocol EPP-029- 886 can be discontinued, Cerus shall provide written notice thereof to Porex, along with a new purchase order for Platelet Wafers (the \"New Pricing PO\"). On and after the date of such notice, the \"Pricing\" table for Platelet Wafers in Exhibit D, as of the date immediately preceding the date of this Amendment, shall be reinstated and apply to Platelet Wafers that are produced pursuant to the New Pricing PO and were also produced after the date of the written notice. References in Section 1.5.1 of the Agreement to \"Exhibit D\" shall be amended to include \"Exhibit D-1,\" as applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 3073,
+    "end": 3336,
+    "quote": "3. The penultimate sentence in Section 1.3 shall be deleted in its entirety and replaced with the following: \"In no event shall any Purchase Order: require delivery of more than [*] units of [*] and [*] units of [*] in any [*] (the \"Porex Capacity Limitations\").\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 3337,
+    "end": 5034,
+    "quote": "4. A new Section 1.5.3 shall be added to the Agreement as follows:\n\n\n\n\n\n1.5.3 Porex will invoice Cerus monthly for Services performed by Porex during the prior month. Unless otherwise expressly provided in the applicable Statement of Work payment to Porex of undisputed fees shall be due [*] days following Cerus' receipt of the invoice submitted by Porex. Payment information, including Tax Identification Number will be included on each invoice.\n\nCerus shall have the right to accept or reject the Services, or any portion thereof, in writing within [*] days from Porex's completion of the Services. Such acceptance or rejection shall be consistent with the criteria set forth in the Statement of Work, if any. If Cerus does not reject in writing within [*] days, the Services shall be considered accepted by Cerus. Within [*] days of any notice of rejection, Porex shall present a corrective plan of action to Cerus. Upon approval by Cerus of the corrective plan, Porex, at no additional expense to Cerus, shall then make the corrections and, where applicable, Porex shall resubmit the corrected Services to Cerus. For disputed invoices or the disputed portion of an invoice, Cerus shall use reasonable efforts to provide to Porex, in writing, within [*] days, a description of the disputed amounts. Cerus and Porex shall negotiate in a timely, good faith manner to resolve billing queries. Cerus will not have responsibility to pay for identified errors, incomplete or inaccurate items (collectively the \"invoice errors\") which result in increases to previously invoiced amounts if the aforementioned invoice errors are communicated to Cerus later than [*] days from the original invoice date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5.3",
+   "label": "1.5.3",
+   "parent": "c4",
+   "at": {
+    "start": 3409,
+    "end": 5034,
+    "quote": "1.5.3 Porex will invoice Cerus monthly for Services performed by Porex during the prior month. Unless otherwise expressly provided in the applicable Statement of Work payment to Porex of undisputed fees shall be due [*] days following Cerus' receipt of the invoice submitted by Porex. Payment information, including Tax Identification Number will be included on each invoice.\n\nCerus shall have the right to accept or reject the Services, or any portion thereof, in writing within [*] days from Porex's completion of the Services. Such acceptance or rejection shall be consistent with the criteria set forth in the Statement of Work, if any. If Cerus does not reject in writing within [*] days, the Services shall be considered accepted by Cerus. Within [*] days of any notice of rejection, Porex shall present a corrective plan of action to Cerus. Upon approval by Cerus of the corrective plan, Porex, at no additional expense to Cerus, shall then make the corrections and, where applicable, Porex shall resubmit the corrected Services to Cerus. For disputed invoices or the disputed portion of an invoice, Cerus shall use reasonable efforts to provide to Porex, in writing, within [*] days, a description of the disputed amounts. Cerus and Porex shall negotiate in a timely, good faith manner to resolve billing queries. Cerus will not have responsibility to pay for identified errors, incomplete or inaccurate items (collectively the \"invoice errors\") which result in increases to previously invoiced amounts if the aforementioned invoice errors are communicated to Cerus later than [*] days from the original invoice date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 5036,
+    "end": 6811,
+    "quote": "5. A new Section 3a shall be added to the Agreement as follows: \"3a Non-Production Related Work. From time to time, Cerus may submit to Porex written work orders substantially in the form of Schedule 3 that specify development activities, engineering analysis, part, material and/or fixture design and development, or other services or activities that Cerus requests Porex to perform that are not activities or services that are necessary for the then-current manufacture and production of Components for Cerus under the Agreement (collectively, as defined in each work order, the \"Services\"). Each work order shall set forth the terms and conditions (including specifications (if applicable), delivery and performance schedules, and fees) pursuant to which Porex will perform the Services. Upon acceptance of a work order by Porex (in writing), such work order shall become a \"Statement of Work.\" If Porex begins to perform services under a work order that has not been formally agreed in writing, then Porex shall bear the costs of any expenses incurred prior to formal written agreement of the Statement of Work. Cerus hereby consents to Porex's use of the Cerus Dedicated Space and Equipment, as specified in a Statement of Work, solely as necessary to perform the Services under that Statement of Work. Such consent shall automatically terminate upon the completion of the applicable Statement of Work and is limited by the terms of the Agreement. In the event of any conflict between the Agreement and a Statement of Work, the Agreement shall control unless the Statement of Work expressly refers to the Parties' intent to alter the terms of the Agreement with respect to that Statement of Work and shall not be construed as an amendment to the terms of the Agreement.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "3a",
+   "heading": "Non-Production Related Work",
+   "parent": "c5",
+   "at": {
+    "start": 5101,
+    "end": 6811,
+    "quote": "3a Non-Production Related Work. From time to time, Cerus may submit to Porex written work orders substantially in the form of Schedule 3 that specify development activities, engineering analysis, part, material and/or fixture design and development, or other services or activities that Cerus requests Porex to perform that are not activities or services that are necessary for the then-current manufacture and production of Components for Cerus under the Agreement (collectively, as defined in each work order, the \"Services\"). Each work order shall set forth the terms and conditions (including specifications (if applicable), delivery and performance schedules, and fees) pursuant to which Porex will perform the Services. Upon acceptance of a work order by Porex (in writing), such work order shall become a \"Statement of Work.\" If Porex begins to perform services under a work order that has not been formally agreed in writing, then Porex shall bear the costs of any expenses incurred prior to formal written agreement of the Statement of Work. Cerus hereby consents to Porex's use of the Cerus Dedicated Space and Equipment, as specified in a Statement of Work, solely as necessary to perform the Services under that Statement of Work. Such consent shall automatically terminate upon the completion of the applicable Statement of Work and is limited by the terms of the Agreement. In the event of any conflict between the Agreement and a Statement of Work, the Agreement shall control unless the Statement of Work expressly refers to the Parties' intent to alter the terms of the Agreement with respect to that Statement of Work and shall not be construed as an amendment to the terms of the Agreement.\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 6812,
+    "end": 7098,
+    "quote": "6. A new section titled \"Pricing for Non-Production Related Work Orders from Cerus\" is added to Exhibit D as set forth in Schedule 2 attached. Such pricing, upon mutual agreement of the Parties, shall apply to any Statement of Work mutually agreed by the Parties pursuant to Section 3a."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 7099,
+    "end": 7495,
+    "quote": "7. No other changes are made to the Agreement, including without limitation, the original Exhibit D, and the Agreement, the Plasma Disk pricing and related information as set forth in Exhibit D remain the same. Except as amended herein, the Agreement shall remain in full force and effect. Capitalized terms not otherwise defined herein shall have the same meanings as set forth in the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "at": {
+    "start": 8319,
+    "end": 9490,
+    "quote": "Schedule 1 Exhibit AA-1 SPC 00562 {7 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended.\n\n\n\n\n\nExhibit AA-2 SPC 00628 {3 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended.\n\n\n\n\n\nExhibit AA-3 SPC 00628A {3 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended.\n\n\n\n\n\nExhibit AA-4 SPC 00628B {2 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aa1",
+   "label": "Exhibit AA-1",
+   "heading": "SPC 00562",
+   "parent": "s1",
+   "at": {
+    "start": 8330,
+    "end": 8615,
+    "quote": "Exhibit AA-1 SPC 00562 {7 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aa2",
+   "label": "Exhibit AA-2",
+   "heading": "SPC 00628",
+   "parent": "s1",
+   "at": {
+    "start": 8621,
+    "end": 8906,
+    "quote": "Exhibit AA-2 SPC 00628 {3 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aa3",
+   "label": "Exhibit AA-3",
+   "heading": "SPC 00628A",
+   "parent": "s1",
+   "at": {
+    "start": 8912,
+    "end": 9198,
+    "quote": "Exhibit AA-3 SPC 00628A {3 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "aa4",
+   "label": "Exhibit AA-4",
+   "heading": "SPC 00628B",
+   "parent": "s1",
+   "at": {
+    "start": 9204,
+    "end": 9490,
+    "quote": "Exhibit AA-4 SPC 00628B {2 pages omitted}\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s2",
+   "label": "Schedule 2",
+   "at": {
+    "start": 9496,
+    "end": 9787,
+    "quote": "Schedule 2 Exhibit D-1 Pricing [*] Pricing [*]\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "exd1",
+   "label": "Exhibit D-1",
+   "heading": "Pricing",
+   "parent": "s2",
+   "at": {
+    "start": 9507,
+    "end": 9787,
+    "quote": "Exhibit D-1 Pricing [*] Pricing [*]\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3",
+   "label": "Schedule 3",
+   "heading": "FORM STATEMENT OF WORK",
+   "at": {
+    "start": 9793,
+    "end": 11420,
+    "quote": "SCHEDULE 3\n\nFORM STATEMENT OF WORK\n\nThis Statement of Work is incorporated into the Amended and Restated Supply and Manufacturing Agreement dated April 1, 2017 by and between Cerus Corporation and Porex Corporation, as amended by First Amendment to Supply and Manufacturing Agreement, effective April 1, 2018 (for the purposes of this Statement of Work, the \"Agreement\"). This Statement of Work describes Services to be performed and provided by Porex pursuant to the Agreement. All capitalized terms used and not expressly defined in this Statement of Work will have the meanings given to them in the Agreement. Approach Deliverables Obligations of Cerus, if any Specifications Points of Contact For Cerus: Contact name Address Phone Email For Porex: Contact name Address Phone Email Budget Payment Schedule In full consideration for Porex's timely and satisfactory performance of the Services, Porex will be compensated as follows: Term\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended.\n\n\n\n\n\nThe term of this Statement of Work will begin on ___________ and shall terminate on ____________.\n\nCerus Corporation\n\nSigned: Name: Title: Dated:\n\nPorex Corporation\n\nSigned: Name: Title: Dated:\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.1",
+   "label": "Approach",
+   "heading": "Approach",
+   "parent": "s3",
+   "at": {
+    "start": 10406,
+    "end": 10414,
+    "quote": "Approach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.2",
+   "label": "Deliverables",
+   "heading": "Deliverables",
+   "parent": "s3",
+   "at": {
+    "start": 10415,
+    "end": 10427,
+    "quote": "Deliverables"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.3",
+   "label": "Obligations of Cerus, if any",
+   "heading": "Obligations of Cerus, if any",
+   "parent": "s3",
+   "at": {
+    "start": 10428,
+    "end": 10456,
+    "quote": "Obligations of Cerus, if any"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.4",
+   "label": "Specifications",
+   "heading": "Specifications",
+   "parent": "s3",
+   "at": {
+    "start": 10457,
+    "end": 10471,
+    "quote": "Specifications"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.5",
+   "label": "Points of Contact",
+   "heading": "Points of Contact",
+   "parent": "s3",
+   "at": {
+    "start": 10472,
+    "end": 10577,
+    "quote": "Points of Contact For Cerus: Contact name Address Phone Email For Porex: Contact name Address Phone Email"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.6",
+   "label": "Budget",
+   "heading": "Budget",
+   "parent": "s3",
+   "at": {
+    "start": 10578,
+    "end": 10584,
+    "quote": "Budget"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.7",
+   "label": "Payment Schedule",
+   "heading": "Payment Schedule",
+   "parent": "s3",
+   "at": {
+    "start": 10585,
+    "end": 10726,
+    "quote": "Payment Schedule In full consideration for Porex's timely and satisfactory performance of the Services, Porex will be compensated as follows:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s3.8",
+   "label": "Term",
+   "heading": "Term",
+   "parent": "s3",
+   "at": {
+    "start": 10727,
+    "end": 11420,
+    "quote": "Term\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended.\n\n\n\n\n\nThe term of this Statement of Work will begin on ___________ and shall terminate on ____________.\n\nCerus Corporation\n\nSigned: Name: Title: Dated:\n\nPorex Corporation\n\nSigned: Name: Title: Dated:\n\n[*] = Certain confidential information contained in this document, marked by brackets, has been omitted and filed separately with the Securities and Exchange Commission pursuant to Rule 24b-2 of the Securities Exchange Act of 1934, as amended."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cerus Corporation",
+   "kind": "company",
+   "role": "Cerus",
+   "aliases": [
+    "Cerus"
+   ],
+   "at": {
+    "start": 416,
+    "end": 433,
+    "quote": "Cerus Corporation"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 416,
+     "end": 433,
+     "quote": "Cerus Corporation"
+    },
+    {
+     "start": 436,
+     "end": 441,
+     "quote": "Cerus"
+    },
+    {
+     "start": 540,
+     "end": 545,
+     "quote": "Cerus"
+    },
+    {
+     "start": 808,
+     "end": 813,
+     "quote": "Cerus"
+    },
+    {
+     "start": 1549,
+     "end": 1554,
+     "quote": "Cerus"
+    },
+    {
+     "start": 1767,
+     "end": 1772,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2222,
+     "end": 2227,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2437,
+     "end": 2442,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2510,
+     "end": 2515,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3434,
+     "end": 3439,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3644,
+     "end": 3649,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3786,
+     "end": 3791,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4053,
+     "end": 4058,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4148,
+     "end": 4153,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4250,
+     "end": 4255,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4274,
+     "end": 4279,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4339,
+     "end": 4344,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4448,
+     "end": 4453,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4516,
+     "end": 4521,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4640,
+     "end": 4645,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4731,
+     "end": 4736,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4977,
+     "end": 4982,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5152,
+     "end": 5157,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5388,
+     "end": 5393,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5541,
+     "end": 5546,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6152,
+     "end": 6157,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6196,
+     "end": 6201,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6889,
+     "end": 6894,
+     "quote": "Cerus"
+    },
+    {
+     "start": 7974,
+     "end": 7979,
+     "quote": "Cerus"
+    },
+    {
+     "start": 7981,
+     "end": 7998,
+     "quote": "Cerus Corporation"
+    },
+    {
+     "start": 9968,
+     "end": 9985,
+     "quote": "Cerus Corporation"
+    },
+    {
+     "start": 10443,
+     "end": 10448,
+     "quote": "Cerus"
+    },
+    {
+     "start": 10494,
+     "end": 10499,
+     "quote": "Cerus"
+    },
+    {
+     "start": 11081,
+     "end": 11098,
+     "quote": "Cerus Corporation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Porex Corporation",
+   "kind": "company",
+   "role": "Porex",
+   "aliases": [
+    "Porex"
+   ],
+   "at": {
+    "start": 448,
+    "end": 465,
+    "quote": "Porex Corporation"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 448,
+     "end": 465,
+     "quote": "Porex Corporation"
+    },
+    {
+     "start": 468,
+     "end": 473,
+     "quote": "Porex"
+    },
+    {
+     "start": 550,
+     "end": 555,
+     "quote": "Porex"
+    },
+    {
+     "start": 818,
+     "end": 823,
+     "quote": "Porex"
+    },
+    {
+     "start": 1539,
+     "end": 1544,
+     "quote": "Porex"
+    },
+    {
+     "start": 1643,
+     "end": 1648,
+     "quote": "Porex"
+    },
+    {
+     "start": 1797,
+     "end": 1802,
+     "quote": "Porex"
+    },
+    {
+     "start": 2306,
+     "end": 2311,
+     "quote": "Porex"
+    },
+    {
+     "start": 2556,
+     "end": 2561,
+     "quote": "Porex"
+    },
+    {
+     "start": 3306,
+     "end": 3311,
+     "quote": "Porex"
+    },
+    {
+     "start": 3415,
+     "end": 3420,
+     "quote": "Porex"
+    },
+    {
+     "start": 3474,
+     "end": 3479,
+     "quote": "Porex"
+    },
+    {
+     "start": 3587,
+     "end": 3592,
+     "quote": "Porex"
+    },
+    {
+     "start": 3687,
+     "end": 3692,
+     "quote": "Porex"
+    },
+    {
+     "start": 3903,
+     "end": 3908,
+     "quote": "Porex"
+    },
+    {
+     "start": 4199,
+     "end": 4204,
+     "quote": "Porex"
+    },
+    {
+     "start": 4304,
+     "end": 4309,
+     "quote": "Porex"
+    },
+    {
+     "start": 4401,
+     "end": 4406,
+     "quote": "Porex"
+    },
+    {
+     "start": 4565,
+     "end": 4570,
+     "quote": "Porex"
+    },
+    {
+     "start": 4650,
+     "end": 4655,
+     "quote": "Porex"
+    },
+    {
+     "start": 5172,
+     "end": 5177,
+     "quote": "Porex"
+    },
+    {
+     "start": 5403,
+     "end": 5408,
+     "quote": "Porex"
+    },
+    {
+     "start": 5794,
+     "end": 5799,
+     "quote": "Porex"
+    },
+    {
+     "start": 5862,
+     "end": 5867,
+     "quote": "Porex"
+    },
+    {
+     "start": 5937,
+     "end": 5942,
+     "quote": "Porex"
+    },
+    {
+     "start": 6040,
+     "end": 6045,
+     "quote": "Porex"
+    },
+    {
+     "start": 6177,
+     "end": 6182,
+     "quote": "Porex"
+    },
+    {
+     "start": 7869,
+     "end": 7874,
+     "quote": "Porex"
+    },
+    {
+     "start": 7876,
+     "end": 7893,
+     "quote": "Porex Corporation"
+    },
+    {
+     "start": 9990,
+     "end": 10007,
+     "quote": "Porex Corporation"
+    },
+    {
+     "start": 10239,
+     "end": 10244,
+     "quote": "Porex"
+    },
+    {
+     "start": 10538,
+     "end": 10543,
+     "quote": "Porex"
+    },
+    {
+     "start": 10628,
+     "end": 10633,
+     "quote": "Porex"
+    },
+    {
+     "start": 10689,
+     "end": 10694,
+     "quote": "Porex"
+    },
+    {
+     "start": 11129,
+     "end": 11146,
+     "quote": "Porex Corporation"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 334,
+    "end": 343,
+    "quote": "Amendment"
+   },
+   "meaning": {
+    "start": 311,
+    "end": 331,
+    "quote": "This First Amendment"
+   },
+   "uses": [
+    {
+     "start": 322,
+     "end": 331,
+     "quote": "Amendment"
+    },
+    {
+     "start": 334,
+     "end": 343,
+     "quote": "Amendment"
+    },
+    {
+     "start": 1260,
+     "end": 1269,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2096,
+     "end": 2105,
+     "quote": "Amendment"
+    },
+    {
+     "start": 2785,
+     "end": 2794,
+     "quote": "Amendment"
+    },
+    {
+     "start": 7555,
+     "end": 7564,
+     "quote": "Amendment"
+    },
+    {
+     "start": 10029,
+     "end": 10038,
+     "quote": "Amendment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 436,
+    "end": 441,
+    "quote": "Cerus"
+   },
+   "meaning": {
+    "start": 416,
+    "end": 433,
+    "quote": "Cerus Corporation"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 416,
+     "end": 421,
+     "quote": "Cerus"
+    },
+    {
+     "start": 436,
+     "end": 441,
+     "quote": "Cerus"
+    },
+    {
+     "start": 540,
+     "end": 545,
+     "quote": "Cerus"
+    },
+    {
+     "start": 808,
+     "end": 813,
+     "quote": "Cerus"
+    },
+    {
+     "start": 1549,
+     "end": 1554,
+     "quote": "Cerus"
+    },
+    {
+     "start": 1767,
+     "end": 1772,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2222,
+     "end": 2227,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2437,
+     "end": 2442,
+     "quote": "Cerus"
+    },
+    {
+     "start": 2510,
+     "end": 2515,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3434,
+     "end": 3439,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3644,
+     "end": 3649,
+     "quote": "Cerus"
+    },
+    {
+     "start": 3786,
+     "end": 3791,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4053,
+     "end": 4058,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4148,
+     "end": 4153,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4250,
+     "end": 4255,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4274,
+     "end": 4279,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4339,
+     "end": 4344,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4448,
+     "end": 4453,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4516,
+     "end": 4521,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4640,
+     "end": 4645,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4731,
+     "end": 4736,
+     "quote": "Cerus"
+    },
+    {
+     "start": 4977,
+     "end": 4982,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5152,
+     "end": 5157,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5388,
+     "end": 5393,
+     "quote": "Cerus"
+    },
+    {
+     "start": 5541,
+     "end": 5546,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6152,
+     "end": 6157,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6196,
+     "end": 6201,
+     "quote": "Cerus"
+    },
+    {
+     "start": 6889,
+     "end": 6894,
+     "quote": "Cerus"
+    },
+    {
+     "start": 7974,
+     "end": 7979,
+     "quote": "Cerus"
+    },
+    {
+     "start": 7981,
+     "end": 7986,
+     "quote": "Cerus"
+    },
+    {
+     "start": 9968,
+     "end": 9973,
+     "quote": "Cerus"
+    },
+    {
+     "start": 10443,
+     "end": 10448,
+     "quote": "Cerus"
+    },
+    {
+     "start": 10494,
+     "end": 10499,
+     "quote": "Cerus"
+    },
+    {
+     "start": 11081,
+     "end": 11086,
+     "quote": "Cerus"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 468,
+    "end": 473,
+    "quote": "Porex"
+   },
+   "meaning": {
+    "start": 448,
+    "end": 465,
+    "quote": "Porex Corporation"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 448,
+     "end": 453,
+     "quote": "Porex"
+    },
+    {
+     "start": 468,
+     "end": 473,
+     "quote": "Porex"
+    },
+    {
+     "start": 550,
+     "end": 555,
+     "quote": "Porex"
+    },
+    {
+     "start": 818,
+     "end": 823,
+     "quote": "Porex"
+    },
+    {
+     "start": 1539,
+     "end": 1544,
+     "quote": "Porex"
+    },
+    {
+     "start": 1643,
+     "end": 1648,
+     "quote": "Porex"
+    },
+    {
+     "start": 1797,
+     "end": 1802,
+     "quote": "Porex"
+    },
+    {
+     "start": 2306,
+     "end": 2311,
+     "quote": "Porex"
+    },
+    {
+     "start": 2556,
+     "end": 2561,
+     "quote": "Porex"
+    },
+    {
+     "start": 3415,
+     "end": 3420,
+     "quote": "Porex"
+    },
+    {
+     "start": 3474,
+     "end": 3479,
+     "quote": "Porex"
+    },
+    {
+     "start": 3587,
+     "end": 3592,
+     "quote": "Porex"
+    },
+    {
+     "start": 3687,
+     "end": 3692,
+     "quote": "Porex"
+    },
+    {
+     "start": 3903,
+     "end": 3908,
+     "quote": "Porex"
+    },
+    {
+     "start": 4199,
+     "end": 4204,
+     "quote": "Porex"
+    },
+    {
+     "start": 4304,
+     "end": 4309,
+     "quote": "Porex"
+    },
+    {
+     "start": 4401,
+     "end": 4406,
+     "quote": "Porex"
+    },
+    {
+     "start": 4565,
+     "end": 4570,
+     "quote": "Porex"
+    },
+    {
+     "start": 4650,
+     "end": 4655,
+     "quote": "Porex"
+    },
+    {
+     "start": 5172,
+     "end": 5177,
+     "quote": "Porex"
+    },
+    {
+     "start": 5403,
+     "end": 5408,
+     "quote": "Porex"
+    },
+    {
+     "start": 5794,
+     "end": 5799,
+     "quote": "Porex"
+    },
+    {
+     "start": 5862,
+     "end": 5867,
+     "quote": "Porex"
+    },
+    {
+     "start": 5937,
+     "end": 5942,
+     "quote": "Porex"
+    },
+    {
+     "start": 6040,
+     "end": 6045,
+     "quote": "Porex"
+    },
+    {
+     "start": 6177,
+     "end": 6182,
+     "quote": "Porex"
+    },
+    {
+     "start": 7869,
+     "end": 7874,
+     "quote": "Porex"
+    },
+    {
+     "start": 7876,
+     "end": 7881,
+     "quote": "Porex"
+    },
+    {
+     "start": 9990,
+     "end": 9995,
+     "quote": "Porex"
+    },
+    {
+     "start": 10239,
+     "end": 10244,
+     "quote": "Porex"
+    },
+    {
+     "start": 10538,
+     "end": 10543,
+     "quote": "Porex"
+    },
+    {
+     "start": 10628,
+     "end": 10633,
+     "quote": "Porex"
+    },
+    {
+     "start": 10689,
+     "end": 10694,
+     "quote": "Porex"
+    },
+    {
+     "start": 11129,
+     "end": 11134,
+     "quote": "Porex"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 482,
+    "end": 491,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 349,
+    "end": 465,
+    "quote": "the Supply and Manufacturing Agreement dated April 1, 2017 between Cerus Corporation (\"Cerus\") and Porex Corporation"
+   },
+   "uses": [
+    {
+     "start": 378,
+     "end": 387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 482,
+     "end": 491,
+     "quote": "Agreement"
+    },
+    {
+     "start": 754,
+     "end": 763,
+     "quote": "Agreement"
+    },
+    {
+     "start": 797,
+     "end": 806,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1160,
+     "end": 1169,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1296,
+     "end": 1305,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1928,
+     "end": 1937,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2132,
+     "end": 2141,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2990,
+     "end": 2999,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3382,
+     "end": 3391,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5078,
+     "end": 5087,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5557,
+     "end": 5566,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6478,
+     "end": 6487,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6530,
+     "end": 6539,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6569,
+     "end": 6578,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6688,
+     "end": 6697,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6800,
+     "end": 6809,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7135,
+     "end": 7144,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7208,
+     "end": 7217,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7340,
+     "end": 7349,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7485,
+     "end": 7494,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1575,
+    "end": 1603,
+    "quote": "Revised Wafer Specifications"
+   },
+   "meaning": {
+    "start": 1476,
+    "end": 1554,
+    "quote": "the revised specifications for Platelet Wafers manufactured by Porex for Cerus"
+   },
+   "uses": [
+    {
+     "start": 1575,
+     "end": 1603,
+     "quote": "Revised Wafer Specifications"
+    },
+    {
+     "start": 1880,
+     "end": 1908,
+     "quote": "Revised Wafer Specifications"
+    },
+    {
+     "start": 1994,
+     "end": 2022,
+     "quote": "Revised Wafer Specifications"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2621,
+    "end": 2635,
+    "quote": "New Pricing PO"
+   },
+   "meaning": {
+    "start": 2574,
+    "end": 2614,
+    "quote": "a new purchase order for Platelet Wafers"
+   },
+   "uses": [
+    {
+     "start": 2621,
+     "end": 2635,
+     "quote": "New Pricing PO"
+    },
+    {
+     "start": 2879,
+     "end": 2893,
+     "quote": "New Pricing PO"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3306,
+    "end": 3332,
+    "quote": "Porex Capacity Limitations"
+   },
+   "meaning": {
+    "start": 3251,
+    "end": 3299,
+    "quote": "[*] units of [*] and [*] units of [*] in any [*]"
+   },
+   "uses": [
+    {
+     "start": 3306,
+     "end": 3332,
+     "quote": "Porex Capacity Limitations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 4846,
+    "end": 4860,
+    "quote": "invoice errors"
+   },
+   "meaning": {
+    "start": 4777,
+    "end": 4826,
+    "quote": "identified errors, incomplete or inaccurate items"
+   },
+   "uses": [
+    {
+     "start": 4846,
+     "end": 4860,
+     "quote": "invoice errors"
+    },
+    {
+     "start": 4942,
+     "end": 4956,
+     "quote": "invoice errors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 5618,
+    "end": 5626,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 5251,
+    "end": 5566,
+    "quote": "development activities, engineering analysis, part, material and/or fixture design and development, or other services or activities that Cerus requests Porex to perform that are not activities or services that are necessary for the then-current manufacture and production of Components for Cerus under the Agreement"
+   },
+   "uses": [
+    {
+     "start": 3452,
+     "end": 3460,
+     "quote": "Services"
+    },
+    {
+     "start": 3837,
+     "end": 3845,
+     "quote": "Services"
+    },
+    {
+     "start": 3929,
+     "end": 3937,
+     "quote": "Services"
+    },
+    {
+     "start": 4107,
+     "end": 4115,
+     "quote": "Services"
+    },
+    {
+     "start": 4436,
+     "end": 4444,
+     "quote": "Services"
+    },
+    {
+     "start": 5618,
+     "end": 5626,
+     "quote": "Services"
+    },
+    {
+     "start": 5817,
+     "end": 5825,
+     "quote": "Services"
+    },
+    {
+     "start": 6305,
+     "end": 6313,
+     "quote": "Services"
+    },
+    {
+     "start": 10198,
+     "end": 10206,
+     "quote": "Services"
+    },
+    {
+     "start": 10679,
+     "end": 10687,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5914,
+    "end": 5931,
+    "quote": "Statement of Work"
+   },
+   "meaning": {
+    "start": 5882,
+    "end": 5897,
+    "quote": "such work order"
+   },
+   "uses": [
+    {
+     "start": 3558,
+     "end": 3575,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 4023,
+     "end": 4040,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 5914,
+     "end": 5931,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6133,
+     "end": 6150,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6251,
+     "end": 6268,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6325,
+     "end": 6342,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6425,
+     "end": 6442,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6546,
+     "end": 6563,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6604,
+     "end": 6621,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 6719,
+     "end": 6736,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 7026,
+     "end": 7043,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 9834,
+     "end": 9851,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 10128,
+     "end": 10145,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 10170,
+     "end": 10187,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 10333,
+     "end": 10350,
+     "quote": "Statement of Work"
+    },
+    {
+     "start": 10999,
+     "end": 11016,
+     "quote": "Statement of Work"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 10152,
+    "end": 10161,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 9873,
+    "end": 10101,
+    "quote": "the Amended and Restated Supply and Manufacturing Agreement dated April 1, 2017 by and between Cerus Corporation and Porex Corporation, as amended by First Amendment to Supply and Manufacturing Agreement, effective April 1, 2018"
+   },
+   "note": "A second meaning, for the Statement of Work form.",
+   "uses": [
+    {
+     "start": 9923,
+     "end": 9932,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10067,
+     "end": 10076,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10152,
+     "end": 10161,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10261,
+     "end": 10270,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10395,
+     "end": 10404,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 1607,
+    "end": 1641,
+    "quote": "Unless otherwise agreed in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2432,
+    "end": 2508,
+    "quote": "Upon Cerus' determination that the Protocol EPP-029- 886 can be discontinued"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 3504,
+    "end": 3575,
+    "quote": "Unless otherwise expressly provided in the applicable Statement of Work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4257,
+    "end": 4302,
+    "quote": "Upon approval by Cerus of the corrective plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4383,
+    "end": 4399,
+    "quote": "where applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4920,
+    "end": 5033,
+    "quote": "if the aforementioned invoice errors are communicated to Cerus later than [*] days from the original invoice date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5934,
+    "end": 6033,
+    "quote": "If Porex begins to perform services under a work order that has not been formally agreed in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6270,
+    "end": 6342,
+    "quote": "solely as necessary to perform the Services under that Statement of Work"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-04-01",
+   "role": "other",
+   "at": {
+    "start": 394,
+    "end": 407,
+    "quote": "April 1, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2018-06-22",
+   "role": "agreement",
+   "at": {
+    "start": 507,
+    "end": 526,
+    "quote": "22 day of June 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2018-04-01",
+   "role": "effective",
+   "at": {
+    "start": 2187,
+    "end": 2200,
+    "quote": "April 1, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 3296,
+    "end": 3299,
+    "quote": "[*]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3625,
+    "end": 3633,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3889,
+    "end": 3897,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4093,
+    "end": 4101,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4162,
+    "end": 4170,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4591,
+    "end": 4599,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4994,
+    "end": 5002,
+    "quote": "[*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2017-04-01",
+   "role": "other",
+   "at": {
+    "start": 9939,
+    "end": 9952,
+    "quote": "April 1, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2018-04-01",
+   "role": "other",
+   "at": {
+    "start": 10088,
+    "end": 10101,
+    "quote": "April 1, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 11031,
+    "end": 11042,
+    "quote": "___________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 11066,
+    "end": 11078,
+    "quote": "____________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 11121,
+    "end": 11126,
+    "quote": "Dated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 11169,
+    "end": 11174,
+    "quote": "Dated"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": {
+    "start": 1767,
+    "end": 1908,
+    "quote": "Cerus gives written notice to Porex that Platelet Wafers shall be thereafter manufactured in accordance with the Revised Wafer Specifications"
+   },
+   "at": {
+    "start": 1761,
+    "end": 1908,
+    "quote": "until Cerus gives written notice to Porex that Platelet Wafers shall be thereafter manufactured in accordance with the Revised Wafer Specifications"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 2181,
+    "end": 2200,
+    "quote": "As of April 1, 2018"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l9",
+   "relation": "until",
+   "anchor": {
+    "start": 2222,
+    "end": 2238,
+    "quote": "Cerus determines"
+   },
+   "at": {
+    "start": 2216,
+    "end": 2354,
+    "quote": "until Cerus determines, in its sole discretion, that the Protocol EPP-029-886 under which Porex is currently operating can be discontinued"
+   },
+   "found_by": "settling"
+  },
+  {
+   "relation": "during",
+   "at": {
+    "start": 3440,
+    "end": 3447,
+    "quote": "monthly"
+   },
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 3644,
+    "end": 3692,
+    "quote": "Cerus' receipt of the invoice submitted by Porex"
+   },
+   "at": {
+    "start": 3625,
+    "end": 3692,
+    "quote": "[*] days following Cerus' receipt of the invoice submitted by Porex"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 3903,
+    "end": 3937,
+    "quote": "Porex's completion of the Services"
+   },
+   "at": {
+    "start": 3882,
+    "end": 3937,
+    "quote": "within [*] days from Porex's completion of the Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 4086,
+    "end": 4101,
+    "quote": "within [*] days"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 4174,
+    "end": 4197,
+    "quote": "any notice of rejection"
+   },
+   "at": {
+    "start": 4155,
+    "end": 4197,
+    "quote": "Within [*] days of any notice of rejection"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": {
+    "start": 4584,
+    "end": 4599,
+    "quote": "within [*] days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 5008,
+    "end": 5033,
+    "quote": "the original invoice date"
+   },
+   "at": {
+    "start": 4983,
+    "end": 5033,
+    "quote": "later than [*] days from the original invoice date"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 9527,
+    "end": 9530,
+    "quote": "[*]"
+   },
+   "note": "Redacted price table.",
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "price",
+   "at": {
+    "start": 9539,
+    "end": 9542,
+    "quote": "[*]"
+   },
+   "note": "Redacted price table, apparently for the non-production work orders in clause 6; not linked because it applies only by mutual agreement.",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1649,
+    "end": 1654,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1655,
+    "end": 1760,
+    "quote": "continue to manufacture and produce Platelet Wafers using the existing specifications for Platelet Wafers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "action": {
+    "start": 1773,
+    "end": 1908,
+    "quote": "gives written notice to Porex that Platelet Wafers shall be thereafter manufactured in accordance with the Revised Wafer Specifications"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Printed as the event that ends the duty before it.",
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 2240,
+    "end": 2262,
+    "quote": "in its sole discretion"
+   },
+   "action": {
+    "start": 2228,
+    "end": 2354,
+    "quote": "determines, in its sole discretion, that the Protocol EPP-029-886 under which Porex is currently operating can be discontinued"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The trigger sits inside the action.",
+   "found_by": "a"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 2386,
+    "end": 2391,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2392,
+    "end": 2430,
+    "quote": "be the prices set forth in Exhibit D-1"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8",
+    "l9"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "No payer is named; nothing else in this text orders payment for Platelet Wafers, so it is read as a duty of Cerus to pay these prices.",
+   "found_by": "settling",
+   "disputed": "Exhibit D-1 prints two redacted prices ('Pricing [*] Pricing [*]') and only a1 is linked. Should be: a1, a2"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2516,
+    "end": 2521,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2522,
+    "end": 2614,
+    "quote": "provide written notice thereof to Porex, along with a new purchase order for Platelet Wafers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3183,
+    "end": 3200,
+    "quote": "In no event shall"
+   },
+   "action": {
+    "start": 3221,
+    "end": 3299,
+    "quote": "require delivery of more than [*] units of [*] and [*] units of [*] in any [*]"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Limits the Purchase Orders, which are Cerus's.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 3421,
+    "end": 3425,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3426,
+    "end": 3502,
+    "quote": "invoice Cerus monthly for Services performed by Porex during the prior month"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3612,
+    "end": 3617,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3618,
+    "end": 3624,
+    "quote": "be due"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3751,
+    "end": 3755,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3756,
+    "end": 3783,
+    "quote": "be included on each invoice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 3792,
+    "end": 3815,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 3816,
+    "end": 3881,
+    "quote": "accept or reject the Services, or any portion thereof, in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3968,
+    "end": 3973,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3974,
+    "end": 4048,
+    "quote": "be consistent with the criteria set forth in the Statement of Work, if any"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 4205,
+    "end": 4210,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4211,
+    "end": 4255,
+    "quote": "present a corrective plan of action to Cerus"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 4346,
+    "end": 4351,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4357,
+    "end": 4377,
+    "quote": "make the corrections"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "'at no additional expense to Cerus' is printed before the trigger.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 4407,
+    "end": 4412,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4413,
+    "end": 4453,
+    "quote": "resubmit the corrected Services to Cerus"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4522,
+    "end": 4527,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4528,
+    "end": 4638,
+    "quote": "use reasonable efforts to provide to Porex, in writing, within [*] days, a description of the disputed amounts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4656,
+    "end": 4661,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4662,
+    "end": 4729,
+    "quote": "negotiate in a timely, good faith manner to resolve billing queries"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": {
+    "start": 4737,
+    "end": 4768,
+    "quote": "will not have responsibility to"
+   },
+   "action": {
+    "start": 4769,
+    "end": 4919,
+    "quote": "pay for identified errors, incomplete or inaccurate items (collectively the \"invoice errors\") which result in increases to previously invoiced amounts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 5158,
+    "end": 5161,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5162,
+    "end": 5566,
+    "quote": "submit to Porex written work orders substantially in the form of Schedule 3 that specify development activities, engineering analysis, part, material and/or fixture design and development, or other services or activities that Cerus requests Porex to perform that are not activities or services that are necessary for the then-current manufacture and production of Components for Cerus under the Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5646,
+    "end": 5651,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5652,
+    "end": 5825,
+    "quote": "set forth the terms and conditions (including specifications (if applicable), delivery and performance schedules, and fees) pursuant to which Porex will perform the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "What a work order from Cerus must contain.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6046,
+    "end": 6051,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6052,
+    "end": 6150,
+    "quote": "bear the costs of any expenses incurred prior to formal written agreement of the Statement of Work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 6158,
+    "end": 6176,
+    "quote": "hereby consents to"
+   },
+   "action": {
+    "start": 6185,
+    "end": 6268,
+    "quote": "use of the Cerus Dedicated Space and Equipment, as specified in a Statement of Work"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Works like a licence to use the space.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 10695,
+    "end": 10699,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10700,
+    "end": 10725,
+    "quote": "be compensated as follows"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Form wording; the sums are not filled in.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 780,
+    "end": 789,
+    "quote": "Section 3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 912,
+    "end": 921,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "aa1",
+    "aa2",
+    "aa3",
+    "aa4"
+   ],
+   "at": {
+    "start": 1189,
+    "end": 1223,
+    "quote": "Exhibits AA-1, AA-2, AA-3 and AA-4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "s1"
+   ],
+   "at": {
+    "start": 1241,
+    "end": 1251,
+    "quote": "Schedule 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 1324,
+    "end": 1335,
+    "quote": "Exhibit A-5"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 1340,
+    "end": 1351,
+    "quote": "Exhibit B-1"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "aa1",
+    "aa2",
+    "aa3",
+    "aa4"
+   ],
+   "at": {
+    "start": 1431,
+    "end": 1465,
+    "quote": "Exhibits AA-1, AA-2, AA-3 and AA-4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": {
+    "start": 2048,
+    "end": 2059,
+    "quote": "Exhibit D-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "s2"
+   ],
+   "at": {
+    "start": 2077,
+    "end": 2087,
+    "quote": "Schedule 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": {
+    "start": 2419,
+    "end": 2430,
+    "quote": "Exhibit D-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 2720,
+    "end": 2729,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 2969,
+    "end": 2982,
+    "quote": "Section 1.5.1"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 3004,
+    "end": 3013,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": {
+    "start": 3044,
+    "end": 3055,
+    "quote": "Exhibit D-1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 3104,
+    "end": 3115,
+    "quote": "Section 1.3"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c1.5.3"
+   ],
+   "at": {
+    "start": 3346,
+    "end": 3359,
+    "quote": "Section 1.5.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c3a"
+   ],
+   "at": {
+    "start": 5045,
+    "end": 5055,
+    "quote": "Section 3a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "s3"
+   ],
+   "at": {
+    "start": 5227,
+    "end": 5237,
+    "quote": "Schedule 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": {
+    "start": 6908,
+    "end": 6917,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "s2"
+   ],
+   "at": {
+    "start": 6934,
+    "end": 6944,
+    "quote": "Schedule 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c3a"
+   ],
+   "at": {
+    "start": 7087,
+    "end": 7097,
+    "quote": "Section 3a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": {
+    "start": 7189,
+    "end": 7198,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": {
+    "start": 7283,
+    "end": 7292,
+    "quote": "Exhibit D"
+   },
+   "external": true,
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

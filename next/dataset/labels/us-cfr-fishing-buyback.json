@@ -1,0 +1,999 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-fishing-buyback",
+ "language": "en",
+ "title": "Relinquishment contract for Southeast Alaska salmon purse seine permit holders, 50 CFR 600.1107 appendix B",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "surrender of rights",
+ "split": "dev",
+ "group": "cfr-fishing-buyback",
+ "publisher": "US National Marine Fisheries Service (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title50-vol12/xml/CFR-2025-title50-vol12-part600.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "c4bd68a4ce75137826d5aaeb8db8080d02ec69c11e79919ccfe7fce0eac1aeaf",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 1304,
+    "end": 1442,
+    "quote": "1. The foregoing, including the Bid and specifically the definitions under section 1, are expressly incorporated herein by this reference."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1444,
+    "end": 1550,
+    "quote": "2. Under AS 16.43.150(i), the Bidder agrees to permanently relinquish and have the CFEC revoke the permit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1552,
+    "end": 1720,
+    "quote": "3. The Bidder represents that, as of the date of submitting the contract, he or she is the holder of record of the permit according to the CFEC official permit records."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 1722,
+    "end": 1959,
+    "quote": "4. Upon notification by the SRA to the Bidder that the SRA accepted the bid; the SRA will submit to the CFEC the Permit Holder's executed notice form (Appendix C to § 600.1107) and executed relinquishment form (Appendix D to § 600.1107)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 1961,
+    "end": 2187,
+    "quote": "5. In the event an authorized third party holds a security interest in the permit, NMFS will not make payment until receiving notice of written consent by the third party to the SRA and the CFEC on a form provided by the CFEC."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 2189,
+    "end": 2344,
+    "quote": "6. NMFS' payment to the accepted bidder in the exact amount of the accepted bid amount is full and complete consideration for the CFEC revoking the permit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 2346,
+    "end": 2567,
+    "quote": "7. The bidder shall, upon the SRA or the CFEC request, furnish such additional documents, information, or take such other actions as may be reasonably required to enable the CFEC to implement relinquishment of the permit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 2569,
+    "end": 2727,
+    "quote": "8. The bidder consents to the public release of any information provided in connection with the contract or program requirements after completion of the plan."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 2729,
+    "end": 2886,
+    "quote": "9. The contract contains the final terms and conditions of this agreement between the parties and represents the entire and exclusive agreement between them."
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 2888,
+    "end": 3079,
+    "quote": "10. The contract terms are severable, and, in the event that any portion of the contract is held to be unenforceable, the remaining portion shall remain fully enforceable against the parties."
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 3081,
+    "end": 3392,
+    "quote": "11. Any and all disputes involving the contract shall be governed by laws of the State of Alaska. The bidder expressly acknowledges that by submitting the Bid, he/she makes an irrevocable offer to relinquish the permit, and once having submitted the Bid, is not entitled to withdraw or in any way amend the Bid."
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 3394,
+    "end": 3968,
+    "quote": "12. The failure of a bidder to perform his/her obligations under the Bid will result in irreparable damage to the SRA and its members upon submittal of the Plan to the Secretary for approval. Accordingly, the SRA and the bidder expressly acknowledge that money damages are an inadequate means of redress and agree that upon failure of the bidder to fulfill his/her obligations under the Bid that specific performance of those obligations may be obtained by suit in equity brought by the SRA in any court of competent jurisdiction without obligation to arbitrate such action."
+   },
+   "found_by": "settling"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Southeast Revitalization Association",
+   "kind": "company",
+   "at": {
+    "start": 186,
+    "end": 222,
+    "quote": "Southeast Revitalization Association"
+   },
+   "aliases": [
+    "SRA"
+   ],
+   "role": "SRA",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 186,
+     "end": 222,
+     "quote": "Southeast Revitalization Association"
+    },
+    {
+     "start": 225,
+     "end": 228,
+     "quote": "SRA"
+    },
+    {
+     "start": 703,
+     "end": 706,
+     "quote": "SRA"
+    },
+    {
+     "start": 1750,
+     "end": 1753,
+     "quote": "SRA"
+    },
+    {
+     "start": 1777,
+     "end": 1780,
+     "quote": "SRA"
+    },
+    {
+     "start": 1803,
+     "end": 1806,
+     "quote": "SRA"
+    },
+    {
+     "start": 2139,
+     "end": 2142,
+     "quote": "SRA"
+    },
+    {
+     "start": 2376,
+     "end": 2379,
+     "quote": "SRA"
+    },
+    {
+     "start": 3508,
+     "end": 3511,
+     "quote": "SRA"
+    },
+    {
+     "start": 3603,
+     "end": 3606,
+     "quote": "SRA"
+    },
+    {
+     "start": 3881,
+     "end": 3884,
+     "quote": "SRA"
+    },
+    {
+     "start": 4710,
+     "end": 4746,
+     "quote": "Southeast Revitalization Association"
+    },
+    {
+     "start": 4757,
+     "end": 4793,
+     "quote": "Southeast Revitalization Association"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "bidder",
+   "kind": "person",
+   "at": {
+    "start": 239,
+    "end": 245,
+    "quote": "bidder"
+   },
+   "aliases": [
+    "Bidder",
+    "Permit Holder"
+   ],
+   "role": "Bidder",
+   "note": "No name in the text: 'the bidder named in Section 11(a) of the Bid'. 'Permit Holder' in clause 4 is the same person.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 239,
+     "end": 245,
+     "quote": "bidder"
+    },
+    {
+     "start": 316,
+     "end": 322,
+     "quote": "bidder"
+    },
+    {
+     "start": 1474,
+     "end": 1480,
+     "quote": "Bidder"
+    },
+    {
+     "start": 1559,
+     "end": 1565,
+     "quote": "Bidder"
+    },
+    {
+     "start": 1761,
+     "end": 1767,
+     "quote": "Bidder"
+    },
+    {
+     "start": 1835,
+     "end": 1848,
+     "quote": "Permit Holder"
+    },
+    {
+     "start": 2222,
+     "end": 2228,
+     "quote": "bidder"
+    },
+    {
+     "start": 2353,
+     "end": 2359,
+     "quote": "bidder"
+    },
+    {
+     "start": 2576,
+     "end": 2582,
+     "quote": "bidder"
+    },
+    {
+     "start": 3183,
+     "end": 3189,
+     "quote": "bidder"
+    },
+    {
+     "start": 3415,
+     "end": 3421,
+     "quote": "bidder"
+    },
+    {
+     "start": 3615,
+     "end": 3621,
+     "quote": "bidder"
+    },
+    {
+     "start": 3733,
+     "end": 3739,
+     "quote": "bidder"
+    },
+    {
+     "start": 3970,
+     "end": 3976,
+     "quote": "Bidder"
+    },
+    {
+     "start": 4037,
+     "end": 4043,
+     "quote": "Bidder"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Alaska Commercial Fisheries Entry Commission",
+   "kind": "public_body",
+   "at": {
+    "start": 420,
+    "end": 464,
+    "quote": "Alaska Commercial Fisheries Entry Commission"
+   },
+   "aliases": [
+    "CFEC"
+   ],
+   "role": "CFEC",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 420,
+     "end": 464,
+     "quote": "Alaska Commercial Fisheries Entry Commission"
+    },
+    {
+     "start": 467,
+     "end": 471,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1126,
+     "end": 1130,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1527,
+     "end": 1531,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1691,
+     "end": 1695,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1826,
+     "end": 1830,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2151,
+     "end": 2155,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2182,
+     "end": 2186,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2319,
+     "end": 2323,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2387,
+     "end": 2391,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2520,
+     "end": 2524,
+     "quote": "CFEC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "NMFS",
+   "kind": "public_body",
+   "at": {
+    "start": 740,
+    "end": 744,
+    "quote": "NMFS"
+   },
+   "note": "Not spelled out in the text and not a signatory, but it makes the payment.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 740,
+     "end": 744,
+     "quote": "NMFS"
+    },
+    {
+     "start": 2044,
+     "end": 2048,
+     "quote": "NMFS"
+    },
+    {
+     "start": 2192,
+     "end": 2196,
+     "quote": "NMFS"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "term": {
+    "start": 133,
+    "end": 141,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 102,
+    "end": 130,
+    "quote": "This Relinquishment Contract"
+   },
+   "id": "d1",
+   "uses": [
+    {
+     "start": 40,
+     "end": 48,
+     "quote": "Contract"
+    },
+    {
+     "start": 122,
+     "end": 130,
+     "quote": "Contract"
+    },
+    {
+     "start": 133,
+     "end": 141,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 225,
+    "end": 228,
+    "quote": "SRA"
+   },
+   "meaning": {
+    "start": 186,
+    "end": 222,
+    "quote": "Southeast Revitalization Association"
+   },
+   "party": "p1",
+   "id": "d2",
+   "uses": [
+    {
+     "start": 225,
+     "end": 228,
+     "quote": "SRA"
+    },
+    {
+     "start": 703,
+     "end": 706,
+     "quote": "SRA"
+    },
+    {
+     "start": 1750,
+     "end": 1753,
+     "quote": "SRA"
+    },
+    {
+     "start": 1777,
+     "end": 1780,
+     "quote": "SRA"
+    },
+    {
+     "start": 1803,
+     "end": 1806,
+     "quote": "SRA"
+    },
+    {
+     "start": 2139,
+     "end": 2142,
+     "quote": "SRA"
+    },
+    {
+     "start": 2376,
+     "end": 2379,
+     "quote": "SRA"
+    },
+    {
+     "start": 3508,
+     "end": 3511,
+     "quote": "SRA"
+    },
+    {
+     "start": 3603,
+     "end": 3606,
+     "quote": "SRA"
+    },
+    {
+     "start": 3881,
+     "end": 3884,
+     "quote": "SRA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 467,
+    "end": 471,
+    "quote": "CFEC"
+   },
+   "meaning": {
+    "start": 420,
+    "end": 464,
+    "quote": "Alaska Commercial Fisheries Entry Commission"
+   },
+   "party": "p3",
+   "id": "d3",
+   "uses": [
+    {
+     "start": 467,
+     "end": 471,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1126,
+     "end": 1130,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1527,
+     "end": 1531,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1691,
+     "end": 1695,
+     "quote": "CFEC"
+    },
+    {
+     "start": 1826,
+     "end": 1830,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2151,
+     "end": 2155,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2182,
+     "end": 2186,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2319,
+     "end": 2323,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2387,
+     "end": 2391,
+     "quote": "CFEC"
+    },
+    {
+     "start": 2520,
+     "end": 2524,
+     "quote": "CFEC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 528,
+    "end": 535,
+    "quote": "fishery"
+   },
+   "meaning": {
+    "start": 482,
+    "end": 525,
+    "quote": "Southeast Alaska salmon purse seine fishery"
+   },
+   "id": "d4",
+   "uses": [
+    {
+     "start": 518,
+     "end": 525,
+     "quote": "fishery"
+    },
+    {
+     "start": 528,
+     "end": 535,
+     "quote": "fishery"
+    },
+    {
+     "start": 644,
+     "end": 651,
+     "quote": "fishery"
+    },
+    {
+     "start": 960,
+     "end": 967,
+     "quote": "fishery"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "at": {
+    "start": 1725,
+    "end": 1797,
+    "quote": "Upon notification by the SRA to the Bidder that the SRA accepted the bid"
+   },
+   "kind": "condition",
+   "id": "x1",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 1964,
+    "end": 2042,
+    "quote": "In the event an authorized third party holds a security interest in the permit"
+   },
+   "kind": "condition",
+   "id": "x2",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 2071,
+    "end": 2186,
+    "quote": "until receiving notice of written consent by the third party to the SRA and the CFEC on a form provided by the CFEC"
+   },
+   "kind": "condition",
+   "id": "x3",
+   "found_by": "b"
+  },
+  {
+   "at": {
+    "start": 2367,
+    "end": 2399,
+    "quote": "upon the SRA or the CFEC request"
+   },
+   "kind": "condition",
+   "id": "x4",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 3305,
+    "end": 3334,
+    "quote": "once having submitted the Bid"
+   },
+   "kind": "condition",
+   "id": "x5",
+   "found_by": "b"
+  },
+  {
+   "at": {
+    "start": 3713,
+    "end": 3784,
+    "quote": "upon failure of the bidder to fulfill his/her obligations under the Bid"
+   },
+   "kind": "condition",
+   "id": "x6",
+   "found_by": "b"
+  }
+ ],
+ "times": [
+  {
+   "at": {
+    "start": 4174,
+    "end": 4186,
+    "quote": "signing date"
+   },
+   "kind": "date",
+   "role": "signature",
+   "id": "t1",
+   "found_by": "b"
+  },
+  {
+   "at": {
+    "start": 4191,
+    "end": 4203,
+    "quote": "signing date"
+   },
+   "kind": "date",
+   "role": "signature",
+   "id": "t2",
+   "found_by": "b"
+  },
+  {
+   "at": {
+    "start": 4236,
+    "end": 4259,
+    "quote": "date commission expires"
+   },
+   "kind": "date",
+   "role": "other",
+   "note": "Notary's commission.",
+   "id": "t3",
+   "found_by": "b"
+  },
+  {
+   "at": {
+    "start": 4795,
+    "end": 4800,
+    "quote": "Dated"
+   },
+   "kind": "date",
+   "role": "signature",
+   "id": "t4",
+   "found_by": "b"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "at": {
+    "start": 2232,
+    "end": 2275,
+    "quote": "the exact amount of the accepted bid amount"
+   },
+   "kind": "formula",
+   "role": "price",
+   "id": "a1",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 707,
+    "end": 712,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 713,
+    "end": 744,
+    "quote": "submit a Reduction Plan to NMFS"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "promise in a whereas paragraph; 'upon accepting and signing the Bid' has no record to link",
+   "id": "nnew1",
+   "found_by": "settling"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 1481,
+    "end": 1490,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1491,
+    "end": 1549,
+    "quote": "permanently relinquish and have the CFEC revoke the permit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "id": "n1",
+   "found_by": "ab"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 1807,
+    "end": 1811,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1812,
+    "end": 1958,
+    "quote": "submit to the CFEC the Permit Holder's executed notice form (Appendix C to § 600.1107) and executed relinquishment form (Appendix D to § 600.1107)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "id": "n2",
+   "found_by": "ab"
+  },
+  {
+   "type": "exemption",
+   "trigger": {
+    "start": 2049,
+    "end": 2057,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 2058,
+    "end": 2070,
+    "quote": "make payment"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "id": "n3",
+   "note": "Payment held back until the consent arrives. No clause states the duty to pay outright, so the price is linked here.",
+   "found_by": "ab"
+  },
+  {
+   "type": "obligation",
+   "trigger": {
+    "start": 2360,
+    "end": 2365,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2401,
+    "end": 2566,
+    "quote": "furnish such additional documents, information, or take such other actions as may be reasonably required to enable the CFEC to implement relinquishment of the permit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "id": "n4",
+   "note": "One duty to help, with two ways of doing it.",
+   "found_by": "ab"
+  },
+  {
+   "type": "prohibition",
+   "trigger": {
+    "start": 3336,
+    "end": 3354,
+    "quote": "is not entitled to"
+   },
+   "action": {
+    "start": 3355,
+    "end": 3391,
+    "quote": "withdraw or in any way amend the Bid"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "id": "n5",
+   "found_by": "b"
+  },
+  {
+   "type": "right",
+   "trigger": {
+    "start": 3832,
+    "end": 3835,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3836,
+    "end": 3967,
+    "quote": "be obtained by suit in equity brought by the SRA in any court of competent jurisdiction without obligation to arbitrate such action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "id": "n6",
+   "found_by": "b"
+  }
+ ],
+ "references": [
+  {
+   "at": {
+    "start": 255,
+    "end": 279,
+    "quote": "Section 11(a) of the Bid"
+   },
+   "relation": "refers_to",
+   "external": true,
+   "id": "r1",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 1147,
+    "end": 1179,
+    "quote": "Appendices C and D to § 600.1107"
+   },
+   "relation": "refers_to",
+   "id": "r3",
+   "note": "The CFEC forms, part of this contract but not attached.",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 1379,
+    "end": 1388,
+    "quote": "section 1"
+   },
+   "relation": "refers_to",
+   "external": true,
+   "note": "Section 1 of the Bid.",
+   "id": "r2",
+   "found_by": "ab"
+  },
+  {
+   "at": {
+    "start": 1873,
+    "end": 1897,
+    "quote": "Appendix C to § 600.1107"
+   },
+   "relation": "refers_to",
+   "id": "r4",
+   "found_by": "a"
+  },
+  {
+   "at": {
+    "start": 1933,
+    "end": 1957,
+    "quote": "Appendix D to § 600.1107"
+   },
+   "relation": "refers_to",
+   "id": "r5",
+   "found_by": "a"
+  }
+ ],
+ "consequences": [
+  {
+   "at": {
+    "start": 3713,
+    "end": 3784,
+    "quote": "upon failure of the bidder to fulfill his/her obligations under the Bid"
+   },
+   "scope": "agreement",
+   "norm": "n6",
+   "id": "q1",
+   "note": "The duties meant are those under the Bid, which clause 1 brings into this contract.",
+   "found_by": "b"
+  }
+ ]
+}

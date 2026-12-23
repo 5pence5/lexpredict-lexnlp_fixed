@@ -1,0 +1,910 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": "9|1. DEFINITIONS"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GRANT OF SECURITY INTEREST",
+   "at": "11|2. GRANT OF SECURITY INTEREST"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OBLIGATIONS SECURED",
+   "at": "13|3. OBLIGATIONS SECURED"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": "14|(a)"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": "15|(b)"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": "16|(c)"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": "16|(d)"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "COLLATERAL DESCRIPTION",
+   "at": "18|4. COLLATERAL DESCRIPTION"
+  },
+  {
+   "id": "c4.a",
+   "label": "4.a",
+   "parent": "c4",
+   "at": "20|a. Equipment"
+  },
+  {
+   "id": "c4.f",
+   "label": "4.f",
+   "parent": "c4",
+   "at": "20|f. Chattel"
+  },
+  {
+   "id": "c4.b",
+   "label": "4.b",
+   "parent": "c4",
+   "at": "21|b. Fixtures"
+  },
+  {
+   "id": "c4.g",
+   "label": "4.g",
+   "parent": "c4",
+   "at": "21|g. General"
+  },
+  {
+   "id": "c4.c",
+   "label": "4.c",
+   "parent": "c4",
+   "at": "22|c. Inventory"
+  },
+  {
+   "id": "c4.h",
+   "label": "4.h",
+   "parent": "c4",
+   "at": "22|h. Documents"
+  },
+  {
+   "id": "c4.d",
+   "label": "4.d",
+   "parent": "c4",
+   "at": "23|d. Accounts"
+  },
+  {
+   "id": "c4.i",
+   "label": "4.i",
+   "parent": "c4",
+   "at": "23|i. Farm"
+  },
+  {
+   "id": "c4.e",
+   "label": "4.e",
+   "parent": "c4",
+   "at": "24|e. Instruments"
+  },
+  {
+   "id": "c4.j",
+   "label": "4.j",
+   "parent": "c4",
+   "at": "24|j. Deposit"
+  },
+  {
+   "id": "c4.k",
+   "label": "4.k",
+   "parent": "c4",
+   "at": "25|k. Investment"
+  },
+  {
+   "id": "c4.l",
+   "label": "4.l",
+   "parent": "c4",
+   "at": "26|l. Titled"
+  },
+  {
+   "id": "c4.m",
+   "label": "4.m",
+   "parent": "c4",
+   "at": "27|m. Other"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "RESTRICTIONS ON COLLATERAL TRANSFER",
+   "at": "28|5. RESTRICTIONS ON COLLATERAL TRANSFER"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "MAINTENANCE AND LOCATION OF COLLATERAL; INSPECTION; INSURANCE",
+   "at": "31|6. MAINTENANCE AND LOCATION OF COLLATERAL; INSPECTION; INSURANCE"
+  },
+  {
+   "id": "c6a",
+   "label": "6(a)",
+   "parent": "c6",
+   "at": "33|(a)"
+  },
+  {
+   "id": "c6b",
+   "label": "6(b)",
+   "parent": "c6",
+   "at": "33|(b)"
+  },
+  {
+   "id": "c6c",
+   "label": "6(c)",
+   "parent": "c6",
+   "at": "33|(c)"
+  },
+  {
+   "id": "c6d",
+   "label": "6(d)",
+   "parent": "c6",
+   "at": "33|(d)"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "CHANGES TO DEBTOR’S LEGAL STRUCTURE, PLACE OF BUSINESS, JURISDICTION OF ORGANIZATION, OR NAME",
+   "at": "35|7. CHANGES TO DEBTOR’S LEGAL STRUCTURE, PLACE OF BUSINESS, JURISDICTION OF ORGANIZATION, OR NAME"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": "36|(a)"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": "37|(b)"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": "37|(c)"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "parent": "c7",
+   "at": "37|(d)"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "PERFECTION OF SECURITY INTEREST",
+   "at": "38|8. PERFECTION OF SECURITY INTEREST"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "DEFAULT",
+   "at": "43|9. DEFAULT"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": "44|(a)"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": "44|(b)"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": "45|(c)"
+  },
+  {
+   "id": "c9d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": "45|(d)"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "FEDERAL RIGHTS",
+   "at": "48|10. FEDERAL RIGHTS"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "GOVERNING LAW",
+   "at": "51|11. GOVERNING LAW"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Secured party rights",
+   "at": "53|12. Secured party rights"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "SEVERABILITY",
+   "at": "57|13. SEVERABILITY"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "DEBTOR CERTIFICATIONS",
+   "at": "59|14. DEBTOR CERTIFICATIONS"
+  },
+  {
+   "id": "c14a",
+   "label": "14(a)",
+   "parent": "c14",
+   "at": "60|(a)"
+  },
+  {
+   "id": "c14b",
+   "label": "14(b)",
+   "parent": "c14",
+   "at": "60|(b)"
+  },
+  {
+   "id": "c14c",
+   "label": "14(c)",
+   "parent": "c14",
+   "at": "61|(c)"
+  },
+  {
+   "id": "c14d",
+   "label": "14(d)",
+   "parent": "c14",
+   "at": "61|(d)"
+  },
+  {
+   "id": "c14e",
+   "label": "14(e)",
+   "parent": "c14",
+   "at": "62|(e)"
+  },
+  {
+   "id": "c14f",
+   "label": "14(f)",
+   "parent": "c14",
+   "at": "62|(f)"
+  },
+  {
+   "id": "c14g",
+   "label": "14(g)",
+   "parent": "c14",
+   "at": "62|(g)"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "DEBTOR NAME(S) AND SIGNATURE(S)",
+   "at": "63|15. DEBTOR NAME(S) AND SIGNATURE(S)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Debtor",
+   "kind": "other",
+   "role": "Debtor",
+   "at": "5|Debtor",
+   "note": "Template. May be individuals or an organization."
+  },
+  {
+   "id": "p2",
+   "name": "Secured Party",
+   "kind": "company",
+   "role": "Secured Party",
+   "aliases": [
+    "Secured party"
+   ],
+   "at": "6|Secured Party"
+  },
+  {
+   "id": "p3",
+   "name": "Small Business Administration",
+   "kind": "public_body",
+   "role": "SBA",
+   "aliases": [
+    "SBA",
+    "U.S. Small Business Administration"
+   ],
+   "at": "10|Small Business Administration"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "10|UCC",
+   "meaning": "10|the Official Text of the Uniform Commercial Code, as it may be amended from time to time"
+  },
+  {
+   "id": "d2",
+   "term": "10|SBA",
+   "meaning": "10|the Small Business Administration, an Agency of the U.S. Government",
+   "party": "p3"
+  },
+  {
+   "id": "d3",
+   "term": "12|Collateral",
+   "meaning": "12|the property described below in paragraph 4"
+  },
+  {
+   "id": "d4",
+   "term": "14#2|Note",
+   "meaning": "14|a Note dated >> in the amount of $"
+  },
+  {
+   "id": "d5",
+   "term": "17|Obligations",
+   "meaning": "17|The Note and all other obligations secured hereby"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "29|without Secured Party’s written or electronically communicated approval"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "29|except that Debtor may sell inventory in the ordinary course of business on customary terms"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "32|upon reasonable notice"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "37|in the event of any such change"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "40|Upon request of Secured Party"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "46|In the event of default"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "46|if Secured Party requests"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "46|Upon default"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "47|Unless otherwise required under applicable law"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "56|Unless otherwise required under applicable law"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "7|Date"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "14|dated",
+   "note": "Blank date of the Note"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "36|30 days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "30|notified otherwise >> electronic communication",
+   "at": "30|until notified otherwise >> electronic communication"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "32|promptly"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "33|promptly"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": "36|taking any of the following actions",
+   "at": "36|not less than 30 days before taking any of the following actions"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "currency": "USD",
+   "role": "principal",
+   "at": "14|$",
+   "note": "Blank"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "role": "insurance cover",
+   "at": "33|the replacement cost of that Collateral"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "prohibition",
+   "trigger": "29|will not",
+   "action": "29|sell, lease, license >> interest in t he Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "29|may",
+   "action": "29|sell inventory in the ordinary course of business on customary terms",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "30|may",
+   "action": "30|collect and use amounts due >> ordinary course of business",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "32|must",
+   "action": "32|notify Secured Party >> the new location",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "32|grants to Secured Party the right to",
+   "action": "32|inspect the Collateral at all reasonable times",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "33|must",
+   "action": "33|maintain the Collateral in good condition",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "33|must",
+   "action": "33|pay promptly all taxes, judgments, or charges of any kind levied or assessed thereon",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "33|must",
+   "action": "33|keep current all rent >> Collateral is located",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "33|must",
+   "action": "33|maintain hazard insurance >> in favor of Secured Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "34|authorizes and empowers",
+   "action": "34|collect such sums",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "34|authorizes and empowers",
+   "action": "34|execute and endorse in Debtor’s name >> obtain such payments",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "36|must",
+   "action": "36|notify Secured Party by written or electronic communication",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|pay for the preparation and filing >> Secured Party’s security interest",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "39|consents",
+   "action": "39|filing or recording of any documents >> its security interest",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Consent to the other side's act, read as its right"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "40|sign or otherwise authenticate >> interest in the Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "41|will",
+   "action": "41|pay the filing and recording costs of any documents relating to Secured Party’s security interest",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "42|will",
+   "action": "42|cooperate with Secured Party >> any other Collateral",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|assemble and make available >> designated by Secured Party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "46#1|may",
+   "action": "46|declare all Obligations secured hereby immediately due and payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "46#2|may",
+   "action": "46|proceed to enforce payment >> Collateral is located",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": "47|has no obligation to",
+   "action": "47|clean or otherwise prepare the Collateral for sale or other disposition",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "49|may",
+   "action": "49|use state or local procedures >> any other purposes",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "50|may not",
+   "action": "50|claim or assert any local or state law >> preempt federal law",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|be exercised simultaneously",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "exemption",
+   "trigger": "56|is not liable for",
+   "action": "56|any loss or damage to Collateral in its possession or under its control",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "60|certifies",
+   "action": "62|none of the Obligations are or will be primarily for personal, family or household purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Certificate covering present and future. Labelled for its promise about the future."
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": "60|certifies",
+   "action": "62|none of the Collateral is or will be used >> household purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Certificate covering present and future. Labelled for its promise about the future."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "12|paragraph 4"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4.a",
+    "c4.b",
+    "c4.c",
+    "c4.d",
+    "c4.e",
+    "c4.f",
+    "c4.g",
+    "c4.h",
+    "c4.i",
+    "c4.j",
+    "c4.k"
+   ],
+   "at": "27|categories a through k"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": "44|Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": "44|Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n20",
+   "at": "44|Debtor fails to pay, perform or otherwise comply with any provision of this Agreement"
+  }
+ ],
+ "end": "65|[INSERT APPROPRIATE"
+}

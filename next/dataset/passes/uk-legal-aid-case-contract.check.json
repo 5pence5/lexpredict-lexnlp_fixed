@@ -1,0 +1,50 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 322,
+ "not_shown": [
+  "a29",
+  "a45",
+  "a54",
+  "a55",
+  "d14",
+  "l4",
+  "l8",
+  "n13",
+  "n16",
+  "n21",
+  "n30",
+  "n35",
+  "n48",
+  "n61",
+  "n8",
+  "n87",
+  "q4",
+  "r20",
+  "r4",
+  "r48",
+  "t17",
+  "x16",
+  "x18",
+  "x25",
+  "x44"
+ ],
+ "disputed": {
+  "l17": {
+   "why": "Later readers split on relation: payment is due by a time counted from assessment, so within / \"due 28 days after assessment\"",
+   "should": "within"
+  },
+  "l9": {
+   "why": "Later readers split on relation: six months \"from its start\" is counted from an event / \"every six months from its start\" fixes points, not a window",
+   "should": "within"
+  },
+  "n11": {
+   "why": "Later readers split on type: trigger is \"must\", no \"not\" or \"may only\"; a positive duty on staffing / \"must only use\" reads like \"may only use\": prohibition LATER",
+   "should": "obligation"
+  },
+  "n51": {
+   "why": "Later readers split on bearers: \"entitled to\" money is the payer's obligation; payments come from the Lord Chancellor LATER / [164] Counsel \"are entitled to payment\"",
+   "should": "Lord Chancellor"
+  }
+ }
+}

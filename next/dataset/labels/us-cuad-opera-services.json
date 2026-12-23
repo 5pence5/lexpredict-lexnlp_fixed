@@ -1,0 +1,5991 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-opera-services",
+ "language": "en",
+ "title": "OPERALTD 04 30 2020-EX-4.14-SERVICE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "services",
+ "split": "dev",
+ "group": "cuad-operaltd",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "579818d20eb50a9cb9893ff4dea109b70d2e74094c06489a994506b2079414fa",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 812,
+    "end": 2580,
+    "quote": "1. DEFINITIONS 1.1 \"Activity\" means the offering of small, unsecured loans to businesses and individuals in the Territory by PC Financial. 1.2 \"Business Data\" means all end user data and user account details, as well as commercial records, relating to PC Financial operation of the Activity in the Territory 1.3 \"Confidential Information\" means non-public information that a Party or Its affiliates (\"disclosing Party\") discloses to the other Party or its affiliates (\"receiving Party\") which is designated as being 'proprietary' or 'confidential' or which by its nature or the circumstances reasonably ought to be treated as confidential. Confidential Information includes the disclosing Party's software end prototypes and information relating to the disclosing Party's business affairs, including business methods, marketing strategies, pricing, competitor Information, product development strategies, and financial results. Confidential Information does not include information which (a) is known by the receiving Party, free of any obligation to keep it confidential; (b) is at the time of disclosure, or thereafter becomes, publicly available through no wrongful act of the receiving Party; (c) Is independently developed by the receiving Party, without relying on or referring to the Confidential Information of disclosing Party; or (d) is approved for release by prior written authorization of the disclosing Party. 1.4 \"Marks\" means the trademarks and brand names used by the PC Financial to operate the Activity in the Territory. 1.5 \"Service Period\" means April. 1st 2019 through to March 30, 2020. 1.6 \"Services\" means the services to be performed by Mobimagic as stated in clause 2.2 of this Agreement in terms of this Agreement during the Service Period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 827,
+    "end": 950,
+    "quote": "1.1 \"Activity\" means the offering of small, unsecured loans to businesses and individuals in the Territory by PC Financial."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 951,
+    "end": 1119,
+    "quote": "1.2 \"Business Data\" means all end user data and user account details, as well as commercial records, relating to PC Financial operation of the Activity in the Territory"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 1120,
+    "end": 2235,
+    "quote": "1.3 \"Confidential Information\" means non-public information that a Party or Its affiliates (\"disclosing Party\") discloses to the other Party or its affiliates (\"receiving Party\") which is designated as being 'proprietary' or 'confidential' or which by its nature or the circumstances reasonably ought to be treated as confidential. Confidential Information includes the disclosing Party's software end prototypes and information relating to the disclosing Party's business affairs, including business methods, marketing strategies, pricing, competitor Information, product development strategies, and financial results. Confidential Information does not include information which (a) is known by the receiving Party, free of any obligation to keep it confidential; (b) is at the time of disclosure, or thereafter becomes, publicly available through no wrongful act of the receiving Party; (c) Is independently developed by the receiving Party, without relying on or referring to the Confidential Information of disclosing Party; or (d) is approved for release by prior written authorization of the disclosing Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3(a)",
+   "label": "1.3(a)",
+   "parent": "c1.3",
+   "at": {
+    "start": 1800,
+    "end": 1884,
+    "quote": "(a) is known by the receiving Party, free of any obligation to keep it confidential;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3(b)",
+   "label": "1.3(b)",
+   "parent": "c1.3",
+   "at": {
+    "start": 1885,
+    "end": 2008,
+    "quote": "(b) is at the time of disclosure, or thereafter becomes, publicly available through no wrongful act of the receiving Party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3(c)",
+   "label": "1.3(c)",
+   "parent": "c1.3",
+   "at": {
+    "start": 2009,
+    "end": 2151,
+    "quote": "(c) Is independently developed by the receiving Party, without relying on or referring to the Confidential Information of disclosing Party; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3(d)",
+   "label": "1.3(d)",
+   "parent": "c1.3",
+   "at": {
+    "start": 2152,
+    "end": 2235,
+    "quote": "(d) is approved for release by prior written authorization of the disclosing Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": {
+    "start": 2236,
+    "end": 2351,
+    "quote": "1.4 \"Marks\" means the trademarks and brand names used by the PC Financial to operate the Activity in the Territory."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": {
+    "start": 2352,
+    "end": 2421,
+    "quote": "1.5 \"Service Period\" means April. 1st 2019 through to March 30, 2020."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": {
+    "start": 2422,
+    "end": 2580,
+    "quote": "1.6 \"Services\" means the services to be performed by Mobimagic as stated in clause 2.2 of this Agreement in terms of this Agreement during the Service Period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "THE SERVICES",
+   "at": {
+    "start": 2581,
+    "end": 3185,
+    "quote": "2. THE SERVICES 2.1 PC Financial hereby engages Mobimagic to provide Services to PC Financial during the Service Period, and Mobimagic hereby accepts such engagement in order to gain the income from the Territory. 1\n\n\n\n\n\n2.2 Mobimagic will provide the system / platform maintenance services and data processing services to PC Financial. 2.3 where required, Mobimagic may assign its employees to India for short durations to support wont for facilitating the rendering of Services and the estimated presence days of those employees in any case will be less than 183 days in the aggregate in any 12 months."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2597,
+    "end": 2796,
+    "quote": "2.1 PC Financial hereby engages Mobimagic to provide Services to PC Financial during the Service Period, and Mobimagic hereby accepts such engagement in order to gain the income from the Territory. 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2802,
+    "end": 2917,
+    "quote": "2.2 Mobimagic will provide the system / platform maintenance services and data processing services to PC Financial."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2918,
+    "end": 3185,
+    "quote": "2.3 where required, Mobimagic may assign its employees to India for short durations to support wont for facilitating the rendering of Services and the estimated presence days of those employees in any case will be less than 183 days in the aggregate in any 12 months."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "WARRANTIES",
+   "at": {
+    "start": 3186,
+    "end": 6231,
+    "quote": "3. WARRANTIES 3.1 Each Party represents and warrants that it has, and will retain during the Service Period hereof, all right, title and authority to enter into this Agreement, and to perform all of its obligations under this Agreement. 3.2 Mobimagic represents and warrants that, (a) Mobimagic is not subject to any Agreement or duty that would be breached by Mobimagic's entering into or performing Mobimagic's obligations under this Agreement or that is otherwise inconsistent with this Agreement; (b) the Services provided hereunder will not infringe any legal rights or interests of any potential customers or third parties, and will not violate any provision of laws and regulations; (c) the Services will be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services: (d) Mobimagic shall not store or retain and shall not be required to store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement at any time, save and except the metadata or hashed data collected in full compliance with applicable law and PC Financial's privacy policy and solely for the purpose of invoicing .and billing PC Financial; (e) on the Effective Date and during the Service Period of this Agreement it will conduct its business in accordance with applicable law and without violating the rights of any third party. (f) It will not intend to access to the data relating to Indian operations of the PC Financial except for the data passing through Services. (g) neither Mobimagic, nor any Individual holding any direct or indirect Interest in Mobimagic, is listed on the U.S. Specially Designated Nationals (SDN) List or Consolidated Sanction List (ref. https://sanctionssearch.ofac.treas.govn), nor is Mobimagic otherwise associated with any of the listed individuals or organizations; and (h) in connection with performance of the Services In the Territory, as well as its performance of this Agreement, Mobimagic and its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Ad., or any anti- corruption related laws in the Territory. 3.3 PC Financial represents and warrants that on the Effective Date and during the Service Period of this Agreement: (a) it will conduct its business in Territory in accordance with applicable law and without violating the rights of any third party; and (b) in connection with the conduct of its business in Territory, as well as its performance of this Agreement, PC Financial and Its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Act, or any anti-corruption related laws in the Territory. 2\n\n\n\n\n\n3.4 Except as set forth in this Section 3, the Parties and their suppliers disclaim all warranties, either express or implied, statutory or otherwise, inducing without limitation warranties of functionality, merchantability, fitness for a particular purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 3200,
+    "end": 3422,
+    "quote": "3.1 Each Party represents and warrants that it has, and will retain during the Service Period hereof, all right, title and authority to enter into this Agreement, and to perform all of its obligations under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 3423,
+    "end": 5422,
+    "quote": "3.2 Mobimagic represents and warrants that, (a) Mobimagic is not subject to any Agreement or duty that would be breached by Mobimagic's entering into or performing Mobimagic's obligations under this Agreement or that is otherwise inconsistent with this Agreement; (b) the Services provided hereunder will not infringe any legal rights or interests of any potential customers or third parties, and will not violate any provision of laws and regulations; (c) the Services will be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services: (d) Mobimagic shall not store or retain and shall not be required to store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement at any time, save and except the metadata or hashed data collected in full compliance with applicable law and PC Financial's privacy policy and solely for the purpose of invoicing .and billing PC Financial; (e) on the Effective Date and during the Service Period of this Agreement it will conduct its business in accordance with applicable law and without violating the rights of any third party. (f) It will not intend to access to the data relating to Indian operations of the PC Financial except for the data passing through Services. (g) neither Mobimagic, nor any Individual holding any direct or indirect Interest in Mobimagic, is listed on the U.S. Specially Designated Nationals (SDN) List or Consolidated Sanction List (ref. https://sanctionssearch.ofac.treas.govn), nor is Mobimagic otherwise associated with any of the listed individuals or organizations; and (h) in connection with performance of the Services In the Territory, as well as its performance of this Agreement, Mobimagic and its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Ad., or any anti- corruption related laws in the Territory."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3467,
+    "end": 3686,
+    "quote": "(a) Mobimagic is not subject to any Agreement or duty that would be breached by Mobimagic's entering into or performing Mobimagic's obligations under this Agreement or that is otherwise inconsistent with this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3687,
+    "end": 3875,
+    "quote": "(b) the Services provided hereunder will not infringe any legal rights or interests of any potential customers or third parties, and will not violate any provision of laws and regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": {
+    "start": 3876,
+    "end": 4072,
+    "quote": "(c) the Services will be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(d)",
+   "label": "3.2(d)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4073,
+    "end": 4467,
+    "quote": "(d) Mobimagic shall not store or retain and shall not be required to store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement at any time, save and except the metadata or hashed data collected in full compliance with applicable law and PC Financial's privacy policy and solely for the purpose of invoicing .and billing PC Financial;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(e)",
+   "label": "3.2(e)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4468,
+    "end": 4657,
+    "quote": "(e) on the Effective Date and during the Service Period of this Agreement it will conduct its business in accordance with applicable law and without violating the rights of any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(f)",
+   "label": "3.2(f)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4658,
+    "end": 4798,
+    "quote": "(f) It will not intend to access to the data relating to Indian operations of the PC Financial except for the data passing through Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(g)",
+   "label": "3.2(g)",
+   "parent": "c3.2",
+   "at": {
+    "start": 4799,
+    "end": 5131,
+    "quote": "(g) neither Mobimagic, nor any Individual holding any direct or indirect Interest in Mobimagic, is listed on the U.S. Specially Designated Nationals (SDN) List or Consolidated Sanction List (ref. https://sanctionssearch.ofac.treas.govn), nor is Mobimagic otherwise associated with any of the listed individuals or organizations; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2(h)",
+   "label": "3.2(h)",
+   "parent": "c3.2",
+   "at": {
+    "start": 5132,
+    "end": 5422,
+    "quote": "(h) in connection with performance of the Services In the Territory, as well as its performance of this Agreement, Mobimagic and its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Ad., or any anti- corruption related laws in the Territory."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 5423,
+    "end": 5967,
+    "quote": "3.3 PC Financial represents and warrants that on the Effective Date and during the Service Period of this Agreement: (a) it will conduct its business in Territory in accordance with applicable law and without violating the rights of any third party; and (b) in connection with the conduct of its business in Territory, as well as its performance of this Agreement, PC Financial and Its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Act, or any anti-corruption related laws in the Territory. 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3(a)",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": {
+    "start": 5540,
+    "end": 5676,
+    "quote": "(a) it will conduct its business in Territory in accordance with applicable law and without violating the rights of any third party; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3(b)",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": {
+    "start": 5677,
+    "end": 5967,
+    "quote": "(b) in connection with the conduct of its business in Territory, as well as its performance of this Agreement, PC Financial and Its affiliates will not violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Act, or any anti-corruption related laws in the Territory. 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": {
+    "start": 5973,
+    "end": 6231,
+    "quote": "3.4 Except as set forth in this Section 3, the Parties and their suppliers disclaim all warranties, either express or implied, statutory or otherwise, inducing without limitation warranties of functionality, merchantability, fitness for a particular purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "RIGHTS AND OBLIGATIONS",
+   "at": {
+    "start": 6232,
+    "end": 11058,
+    "quote": "4. RIGHTS AND OBLIGATIONS 4.1 PC Financial shall pay a monthly Fee to Mobimagic in accordance with this Agreement and within the timeline as permitted under the prevailing India regulations. 4.2 PC Financial shall be responsible for acquiring the technical equipment necessary for receiving the Service, and shall also in other respects bear its own costs in the carrying out of any activities relating to its own products and software applications. 4.3 Mobimagic warrants that the Services provided hereunder will not infringe any legal rights and interests of any potential customers and third parties, and will not violate any provision of laws and regulations. The Services it provides pursuant to the Agreement will be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services and PC Financial has the right to continuous review and assesses the Services provided by Mobimagic and give its necessary suggestions towards the Services. Mobimagic may take necessary corrective measures of its Services according to PC Financial's requirements. 4.4 PC Financial shall maintain an updated privacy policy and consent driven architecture, to ensure that it has adequate approvals from the concerned persons, entities and/or authorities as required by law to access, collect, store and transmit personal data of any entity using the Services. The Parties hereby agree and confirm, and Mobimagic. warrants, that Mobimagic shall not store or retain and shall not be required to store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement at any time, save and except the records of transactions just for the purpose of Invoicing and billing the PC Financial. Mobimagic warrants that it will not take any action, or collect any data, which causes a breach of applicable law or PC Financial'& privacy policy and consent driven architecture. Subject to the foregoing as wen as Mobimagic's obligations under this Agreement, Mobimagic shall not in any manner be held or be responsible or liable for any unforeseen contingency, claims, liabilities, demands. losses, damages or expenses arising due to absence of storage or retention of any PC Financial data which shall be the sole responsibility of PC Financial . 4.5 According to this Agreement, the Services provided by the Mobimagic are only for PC Financial's reference, it does not constitute any recommendation or decision. Any judgments, inferences or views made by PC Financial on the basis of the Information provided by the Mobimagic do not represent the positions and opinions of the Mobimagic. PC Financial shall be responsible for data security management and confidentiality responsibilities. According to this agreement, Mobimagic shall not be responsible for the usage and consequences of the data information acquired by PC Financial. 4.6 PC Financial shall not, directly or Indirectly: (a) remove any proprietary notices or labels; (b) make the Services available to any third party without the prior written consent of the Mobimagic, other than the authorized users In furtherance of the Activity; (c) falsely imply any sponsorship or association with Mobimagic; (d) use the Services to send unsolicited communications junk mail, spam, pyramid schemes or other forms of duplicative or unsolicited messages; (e) use the Services to store or transmit any content that infringes upon any person's intellectual property rights (f) use the Services to knowingly post, transmit, upload, link to, send or store any viruses, malware, Trojan horses or any other similar harmful software; or (g) knowingly use the Services in violation of this Agreement. 3\n\n\n\n\n\n4.7 Data protection. Each Party agrees to comply with all applicable data protection and privacy laws arising from its obligations, if any, under the Agreement and to reasonably co-operate with the other Party in order to allow the other Party to comply with any laws as deemed necessary from time to time. Each Party shall treat all data, information relating to Services, including but not limit to the customer personal data, as confidential. Each party warrants that it shall take appropriate technical and organizational measures against unauthorized or unlawful processing of personal data and against accidental loss or destruction of, or damage to, the personal data of the other party. 4.8 Both Parties acknowledge and confirm that the Reserve Bank of India (hereafter \"RBI\") or persons authorized by it has right to access and inspect the PC Financial's documents, records of Service transactions and other necessary information related to the Services or Activity given to, stored or processed by Mobimagic within a reasonable time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 6258,
+    "end": 6422,
+    "quote": "4.1 PC Financial shall pay a monthly Fee to Mobimagic in accordance with this Agreement and within the timeline as permitted under the prevailing India regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 6423,
+    "end": 6681,
+    "quote": "4.2 PC Financial shall be responsible for acquiring the technical equipment necessary for receiving the Service, and shall also in other respects bear its own costs in the carrying out of any activities relating to its own products and software applications."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 6682,
+    "end": 7390,
+    "quote": "4.3 Mobimagic warrants that the Services provided hereunder will not infringe any legal rights and interests of any potential customers and third parties, and will not violate any provision of laws and regulations. The Services it provides pursuant to the Agreement will be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services and PC Financial has the right to continuous review and assesses the Services provided by Mobimagic and give its necessary suggestions towards the Services. Mobimagic may take necessary corrective measures of its Services according to PC Financial's requirements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 7391,
+    "end": 8607,
+    "quote": "4.4 PC Financial shall maintain an updated privacy policy and consent driven architecture, to ensure that it has adequate approvals from the concerned persons, entities and/or authorities as required by law to access, collect, store and transmit personal data of any entity using the Services. The Parties hereby agree and confirm, and Mobimagic. warrants, that Mobimagic shall not store or retain and shall not be required to store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement at any time, save and except the records of transactions just for the purpose of Invoicing and billing the PC Financial. Mobimagic warrants that it will not take any action, or collect any data, which causes a breach of applicable law or PC Financial'& privacy policy and consent driven architecture. Subject to the foregoing as wen as Mobimagic's obligations under this Agreement, Mobimagic shall not in any manner be held or be responsible or liable for any unforeseen contingency, claims, liabilities, demands. losses, damages or expenses arising due to absence of storage or retention of any PC Financial data which shall be the sole responsibility of PC Financial ."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": {
+    "start": 8608,
+    "end": 9195,
+    "quote": "4.5 According to this Agreement, the Services provided by the Mobimagic are only for PC Financial's reference, it does not constitute any recommendation or decision. Any judgments, inferences or views made by PC Financial on the basis of the Information provided by the Mobimagic do not represent the positions and opinions of the Mobimagic. PC Financial shall be responsible for data security management and confidentiality responsibilities. According to this agreement, Mobimagic shall not be responsible for the usage and consequences of the data information acquired by PC Financial."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "parent": "c4",
+   "at": {
+    "start": 9196,
+    "end": 10009,
+    "quote": "4.6 PC Financial shall not, directly or Indirectly: (a) remove any proprietary notices or labels; (b) make the Services available to any third party without the prior written consent of the Mobimagic, other than the authorized users In furtherance of the Activity; (c) falsely imply any sponsorship or association with Mobimagic; (d) use the Services to send unsolicited communications junk mail, spam, pyramid schemes or other forms of duplicative or unsolicited messages; (e) use the Services to store or transmit any content that infringes upon any person's intellectual property rights (f) use the Services to knowingly post, transmit, upload, link to, send or store any viruses, malware, Trojan horses or any other similar harmful software; or (g) knowingly use the Services in violation of this Agreement. 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(a)",
+   "label": "4.6(a)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9248,
+    "end": 9293,
+    "quote": "(a) remove any proprietary notices or labels;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(b)",
+   "label": "4.6(b)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9294,
+    "end": 9460,
+    "quote": "(b) make the Services available to any third party without the prior written consent of the Mobimagic, other than the authorized users In furtherance of the Activity;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(c)",
+   "label": "4.6(c)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9461,
+    "end": 9525,
+    "quote": "(c) falsely imply any sponsorship or association with Mobimagic;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(d)",
+   "label": "4.6(d)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9526,
+    "end": 9669,
+    "quote": "(d) use the Services to send unsolicited communications junk mail, spam, pyramid schemes or other forms of duplicative or unsolicited messages;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(e)",
+   "label": "4.6(e)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9670,
+    "end": 9785,
+    "quote": "(e) use the Services to store or transmit any content that infringes upon any person's intellectual property rights"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(f)",
+   "label": "4.6(f)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9786,
+    "end": 9944,
+    "quote": "(f) use the Services to knowingly post, transmit, upload, link to, send or store any viruses, malware, Trojan horses or any other similar harmful software; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6(g)",
+   "label": "4.6(g)",
+   "parent": "c4.6",
+   "at": {
+    "start": 9945,
+    "end": 10009,
+    "quote": "(g) knowingly use the Services in violation of this Agreement. 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "heading": "Data protection",
+   "parent": "c4",
+   "at": {
+    "start": 10015,
+    "end": 10709,
+    "quote": "4.7 Data protection. Each Party agrees to comply with all applicable data protection and privacy laws arising from its obligations, if any, under the Agreement and to reasonably co-operate with the other Party in order to allow the other Party to comply with any laws as deemed necessary from time to time. Each Party shall treat all data, information relating to Services, including but not limit to the customer personal data, as confidential. Each party warrants that it shall take appropriate technical and organizational measures against unauthorized or unlawful processing of personal data and against accidental loss or destruction of, or damage to, the personal data of the other party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "parent": "c4",
+   "at": {
+    "start": 10710,
+    "end": 11058,
+    "quote": "4.8 Both Parties acknowledge and confirm that the Reserve Bank of India (hereafter \"RBI\") or persons authorized by it has right to access and inspect the PC Financial's documents, records of Service transactions and other necessary information related to the Services or Activity given to, stored or processed by Mobimagic within a reasonable time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": {
+    "start": 11059,
+    "end": 11810,
+    "quote": "5. INTELLECTUAL PROPERTY RIGHTS 5.1 Nothing in this Agreement shall be construed as transferring the Intellectual Property Rights of either Party or its suppliers to the other Party. For the avoidance of doubt: (a) all Intellectual Property Rights In and to the Marks and the Business Data shall remain the property of PC Financial or its Affiliates as the case may be. Mobimagic acknowledges that it shall acquire no proprietary rights whatsoever in and to the Marks used in the Activity or the Business Data generated by the Activity, which shall remain the sole and exclusive property of PC Financial and Its Affiliates for their unlimited exploitation and all use and acquired goodwill shall inure to PC Financial and its Affiliates' sole benefit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 11091,
+    "end": 11810,
+    "quote": "5.1 Nothing in this Agreement shall be construed as transferring the Intellectual Property Rights of either Party or its suppliers to the other Party. For the avoidance of doubt: (a) all Intellectual Property Rights In and to the Marks and the Business Data shall remain the property of PC Financial or its Affiliates as the case may be. Mobimagic acknowledges that it shall acquire no proprietary rights whatsoever in and to the Marks used in the Activity or the Business Data generated by the Activity, which shall remain the sole and exclusive property of PC Financial and Its Affiliates for their unlimited exploitation and all use and acquired goodwill shall inure to PC Financial and its Affiliates' sole benefit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(a)",
+   "label": "5.1(a)",
+   "parent": "c5.1",
+   "at": {
+    "start": 11270,
+    "end": 11810,
+    "quote": "(a) all Intellectual Property Rights In and to the Marks and the Business Data shall remain the property of PC Financial or its Affiliates as the case may be. Mobimagic acknowledges that it shall acquire no proprietary rights whatsoever in and to the Marks used in the Activity or the Business Data generated by the Activity, which shall remain the sole and exclusive property of PC Financial and Its Affiliates for their unlimited exploitation and all use and acquired goodwill shall inure to PC Financial and its Affiliates' sole benefit."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "COMPENSATION AND EXPENSES",
+   "at": {
+    "start": 11811,
+    "end": 13861,
+    "quote": "6. COMPENSATION AND EXPENSES 6.1 Subject to the terms and conditions of this Agreement. PC Financial shall pay to Mobimagic a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month (the \"Fee\") within the timeline as permitted under the prevailing India regulations. It is stipulated in this Agreement that Mobimagic will send an invoice to PC Financial on monthly basis according to the progress of the service. After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus. 6.2 The payment is effected by means of bank transfer to the account specified In Mobimagic's invoice. 6.3 The Fee provided is exclusive of Goods and Service Tax (GST) which may be levied under Reverse Charge Mechanism. Any respective taxes for each party will be the responsibility by each party. If law requires that taxes be withheld PC Financial shall (a) deduct those taxes from the Fee; (b) pay the taxes to the proper governmental body; (c) send evidence of the obligation and proof of tax payment to Mobimagic; (d) remit the Fee amount, after deductions and withholding; and (e) cooperate with Mobimagic to obtain refunds of such taxes if there Is any preferential tax treatment available. 6.4 The Fee may be changed by mutual agreement in writing between Mobimagic and PC Financial according to the service content, complexity of services involved or arm's length principles. 4\n\n\n\n\n\n6.5 In case of any complaint about using the Services as set out in this Agreement PC Financial shall raise the problems within 20 business days after getting Mobimaigc's invoice. Both Parties shall engage in reasonable efforts to negotiate and solve the problems together. If the cause of the difference remains undetermined after the aforesaid efforts of the Parties, an independent third party, (e.g., external auditors) may be employed to give an inspection. The costs arising out of the third- party inspection shall be borne by the Parties according to their respective faults."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 11840,
+    "end": 12385,
+    "quote": "6.1 Subject to the terms and conditions of this Agreement. PC Financial shall pay to Mobimagic a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month (the \"Fee\") within the timeline as permitted under the prevailing India regulations. It is stipulated in this Agreement that Mobimagic will send an invoice to PC Financial on monthly basis according to the progress of the service. After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 12386,
+    "end": 12488,
+    "quote": "6.2 The payment is effected by means of bank transfer to the account specified In Mobimagic's invoice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 12489,
+    "end": 13083,
+    "quote": "6.3 The Fee provided is exclusive of Goods and Service Tax (GST) which may be levied under Reverse Charge Mechanism. Any respective taxes for each party will be the responsibility by each party. If law requires that taxes be withheld PC Financial shall (a) deduct those taxes from the Fee; (b) pay the taxes to the proper governmental body; (c) send evidence of the obligation and proof of tax payment to Mobimagic; (d) remit the Fee amount, after deductions and withholding; and (e) cooperate with Mobimagic to obtain refunds of such taxes if there Is any preferential tax treatment available."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3(a)",
+   "label": "6.3(a)",
+   "parent": "c6.3",
+   "at": {
+    "start": 12742,
+    "end": 12778,
+    "quote": "(a) deduct those taxes from the Fee;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3(b)",
+   "label": "6.3(b)",
+   "parent": "c6.3",
+   "at": {
+    "start": 12779,
+    "end": 12829,
+    "quote": "(b) pay the taxes to the proper governmental body;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3(c)",
+   "label": "6.3(c)",
+   "parent": "c6.3",
+   "at": {
+    "start": 12830,
+    "end": 12904,
+    "quote": "(c) send evidence of the obligation and proof of tax payment to Mobimagic;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3(d)",
+   "label": "6.3(d)",
+   "parent": "c6.3",
+   "at": {
+    "start": 12905,
+    "end": 12968,
+    "quote": "(d) remit the Fee amount, after deductions and withholding; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3(e)",
+   "label": "6.3(e)",
+   "parent": "c6.3",
+   "at": {
+    "start": 12969,
+    "end": 13083,
+    "quote": "(e) cooperate with Mobimagic to obtain refunds of such taxes if there Is any preferential tax treatment available."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 13084,
+    "end": 13272,
+    "quote": "6.4 The Fee may be changed by mutual agreement in writing between Mobimagic and PC Financial according to the service content, complexity of services involved or arm's length principles. 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "parent": "c6",
+   "at": {
+    "start": 13278,
+    "end": 13861,
+    "quote": "6.5 In case of any complaint about using the Services as set out in this Agreement PC Financial shall raise the problems within 20 business days after getting Mobimaigc's invoice. Both Parties shall engage in reasonable efforts to negotiate and solve the problems together. If the cause of the difference remains undetermined after the aforesaid efforts of the Parties, an independent third party, (e.g., external auditors) may be employed to give an inspection. The costs arising out of the third- party inspection shall be borne by the Parties according to their respective faults."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "CONFIDENTIALITY & PUBLICITY",
+   "at": {
+    "start": 13862,
+    "end": 14402,
+    "quote": "7. CONFIDENTIALITY & PUBLICITY Neither Party shall disclose the other Party's Confidential Information to any third party or use Confidential Information for any purpose other than fur the proper fulfillment of this Agreement. Each Party undertakes to safeguard the Confidential Information of the other Party with the same degree of care as it would apply to Its own Confidential Information and, in any case, with no less than reasonable care. Such obligations will survive the expiration of this Agreement for a period of five (5) years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "INDEMNIFICATION",
+   "at": {
+    "start": 14403,
+    "end": 15940,
+    "quote": "8. INDEMNIFICATION 8.1 PC Financial shall defend at its own expense and indemnify Mobimagic against any cost, loss or damage arising out of any claim, demand, suit or action (\"Action\") brought against Mobimagic by a third party to the extent that such Action is related to PC Financial's breach of this Agreement. Mobimagic will promptly inform PC Financial in writing of any such Action and will co-operate in the defence and/or settlement of the Action. PC Financial agrees that in negotiating any settlement, it shall act reasonably and shall obtain Mobimagic's prior, written consent which consent shall not be unreasonably withheld. 8.2 Mobimagic shall indemnify and hold harmless PC Financial and its officers, direct0l8 and Affiliates, (\"PCF Indemnified Parties\") against any cost, penalty, loss or damage arising out of or related to the Services, or Mobimagic's breach of this Agreement or applicable law. PC Financial will promptly inform Mobimagic in writing of any such Action and will co-operate in the defence and/or settlement of the Action. Mobimagic agrees that in negotiating any settlement, it shall act reasonably and shall obtain PC Financial's prior, written consent which consent shall not be unreasonably withheld. 8.3 Neither Party shall be liable to the other Party in contract, tort or otherwise, whatever the cause, for any loss of profit, business or goodwill or any indirect, incidental or consequential costs, damages or expenses of any kind, except for such loss attributable to breach of confidentiality."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 14422,
+    "end": 15040,
+    "quote": "8.1 PC Financial shall defend at its own expense and indemnify Mobimagic against any cost, loss or damage arising out of any claim, demand, suit or action (\"Action\") brought against Mobimagic by a third party to the extent that such Action is related to PC Financial's breach of this Agreement. Mobimagic will promptly inform PC Financial in writing of any such Action and will co-operate in the defence and/or settlement of the Action. PC Financial agrees that in negotiating any settlement, it shall act reasonably and shall obtain Mobimagic's prior, written consent which consent shall not be unreasonably withheld."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 15041,
+    "end": 15641,
+    "quote": "8.2 Mobimagic shall indemnify and hold harmless PC Financial and its officers, direct0l8 and Affiliates, (\"PCF Indemnified Parties\") against any cost, penalty, loss or damage arising out of or related to the Services, or Mobimagic's breach of this Agreement or applicable law. PC Financial will promptly inform Mobimagic in writing of any such Action and will co-operate in the defence and/or settlement of the Action. Mobimagic agrees that in negotiating any settlement, it shall act reasonably and shall obtain PC Financial's prior, written consent which consent shall not be unreasonably withheld."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 15642,
+    "end": 15940,
+    "quote": "8.3 Neither Party shall be liable to the other Party in contract, tort or otherwise, whatever the cause, for any loss of profit, business or goodwill or any indirect, incidental or consequential costs, damages or expenses of any kind, except for such loss attributable to breach of confidentiality."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "TERM & TERMINATION",
+   "at": {
+    "start": 15941,
+    "end": 17514,
+    "quote": "9. TERM & TERMINATION 9.1 The Agreement shall commence on the Effective Date and continue in effect for the Service Period, unless terminated earlier as provided in this Section. This Agreement is a memorialization of an earlier oral Agreement and shall be deemed to apply for the entire Service Period. The Agreement may be extended or renewed by the Parties in a writing executed by authorized representatives of each of the Parties. 9.2 This Agreement may be terminated by either Party prior to the end of the Service Period if the other Party is in material breach of any tem, or condition of this Agreement and such breach la not remedied for a period of thirty (30) days after the Party in breach has been notified In writing of such breach by the other Party. 9.3 This Agreement terminates automatically, with no further act or action of either Party, if: (a) so required by applicable law or regulations; or (b) a receiver is appointed for a Party or its property, a Party makes an assignment for the benefit of its creditors, goes bankrupt or is liquidated or dissolved. 5\n\n\n\n\n\n9.4 Upon termination or expiration of this Agreement (i) Each Party shall return to the other Party or destroy (If so authorized in writing by the other Party) any Confidential information in the Party's possession or control, and cause an officer to certify in writing to the other Party that it has done so; (ii) Each Party's rights to be paid and each Party's obligations to pay all amounts due hereunder, as well as Sections 3 through 10 shall survive termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 15963,
+    "end": 16376,
+    "quote": "9.1 The Agreement shall commence on the Effective Date and continue in effect for the Service Period, unless terminated earlier as provided in this Section. This Agreement is a memorialization of an earlier oral Agreement and shall be deemed to apply for the entire Service Period. The Agreement may be extended or renewed by the Parties in a writing executed by authorized representatives of each of the Parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 16377,
+    "end": 16707,
+    "quote": "9.2 This Agreement may be terminated by either Party prior to the end of the Service Period if the other Party is in material breach of any tem, or condition of this Agreement and such breach la not remedied for a period of thirty (30) days after the Party in breach has been notified In writing of such breach by the other Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "parent": "c9",
+   "at": {
+    "start": 16708,
+    "end": 17022,
+    "quote": "9.3 This Agreement terminates automatically, with no further act or action of either Party, if: (a) so required by applicable law or regulations; or (b) a receiver is appointed for a Party or its property, a Party makes an assignment for the benefit of its creditors, goes bankrupt or is liquidated or dissolved. 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3(a)",
+   "label": "9.3(a)",
+   "parent": "c9.3",
+   "at": {
+    "start": 16804,
+    "end": 16856,
+    "quote": "(a) so required by applicable law or regulations; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.3(b)",
+   "label": "9.3(b)",
+   "parent": "c9.3",
+   "at": {
+    "start": 16857,
+    "end": 17022,
+    "quote": "(b) a receiver is appointed for a Party or its property, a Party makes an assignment for the benefit of its creditors, goes bankrupt or is liquidated or dissolved. 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "parent": "c9",
+   "at": {
+    "start": 17028,
+    "end": 17514,
+    "quote": "9.4 Upon termination or expiration of this Agreement (i) Each Party shall return to the other Party or destroy (If so authorized in writing by the other Party) any Confidential information in the Party's possession or control, and cause an officer to certify in writing to the other Party that it has done so; (ii) Each Party's rights to be paid and each Party's obligations to pay all amounts due hereunder, as well as Sections 3 through 10 shall survive termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4(i)",
+   "label": "9.4(i)",
+   "parent": "c9.4",
+   "at": {
+    "start": 17081,
+    "end": 17337,
+    "quote": "(i) Each Party shall return to the other Party or destroy (If so authorized in writing by the other Party) any Confidential information in the Party's possession or control, and cause an officer to certify in writing to the other Party that it has done so;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.4(ii)",
+   "label": "9.4(ii)",
+   "parent": "c9.4",
+   "at": {
+    "start": 17338,
+    "end": 17514,
+    "quote": "(ii) Each Party's rights to be paid and each Party's obligations to pay all amounts due hereunder, as well as Sections 3 through 10 shall survive termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 17515,
+    "end": 20695,
+    "quote": "10. MISCELLANEOUS 10.1 The Parties to this Agreement are independent contractors. Nothing in this Agreement is intended or should be construed to create an agency, partnership, Joint venture, or employer-employee relationship between PC Financial and Mobimagic. Either Party will represent itself to be an employee or agent of the other Party or enter into any agreement on the other Party's behalf or in the other Party's name. Each Party will retain full control over the manner and means by which it conducts its business and neither Party will be entitled to waive any entitlement to workers' compensation, disability, retirement, insurance, stock options or any other benefits afforded to its employees. 10.2 IN NO EVENT WILL EITHER PARTY BE LIABLE FOR ANY CONSEQUENTIAL, INDIRECT, EXEMPLARY, SPECIAL, OR INCIDENTAL DAMAGES ARISING FROM OR RELATING TO THIS AGREEMENT. NEITHER PARTIES' TOTAL CUMULATIVE LIABILITY IN CONNECTION WITH THIS AGREEMENT, WHETHER IN AGREEMENT OR TORT OR OTHERWISE, WILL NOT EXCEED THE AGGREGATE AMOUNT OF FEES AND EXPENSES OWED BY PC FINANCIAL TO MOBIMAGIC FOR SERVICES PERFORMED UNDER THIS AGREEMENT. 10.3 This Agreement (and any question about its subsistence, effect or termination) is to be interpreted in accordance with the laws of India, save for that body of law which governs the conflict of laws. The courts of New Delhi shall have exclusive jurisdiction to settle any dispute between the Parties whether arising In connection with this agreement or otherwise. In the event of any dispute with respect to the construction, execution and performance of the provisions of this Agreement, such dispute shall be settled by arbitration in accordance with the Arbitration and Conciliation Act, 1996 and rules made thereunder in force as on that date. The arbitration shall be carried out in English language and the venue/seat of arbitration shall be New Delhi. The Arbitration award shall be final and binding on the parties. 10.4 If any provision of this Agreement is, for any reason, held to be Invalid or unenforceable, the other provisions of this Agreement will be unimpaired and the invalid or unenforceable provision will be deemed modified so that it is valid and enforceable to the maximum extent permitted by law. 10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void. 10.6 All waivers must be in writing and signed by the Party to be charged. Any waiver or failure to enforce any provision of this Agreement on one occasion will not be deemed a waiver of any other provision or of such provision on any other occasion. 6\n\n\n\n\n\n10.7 This Agreement is the final, complete, and exclusive agreement of the Parties with respect to the subject matter hereof and supersedes and merges all prior or contemporaneous communications and understandings between the Parties. No modification of or amendment to this Agreement will be effective unless in writing and signed by the Party to be charged."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 17533,
+    "end": 18223,
+    "quote": "10.1 The Parties to this Agreement are independent contractors. Nothing in this Agreement is intended or should be construed to create an agency, partnership, Joint venture, or employer-employee relationship between PC Financial and Mobimagic. Either Party will represent itself to be an employee or agent of the other Party or enter into any agreement on the other Party's behalf or in the other Party's name. Each Party will retain full control over the manner and means by which it conducts its business and neither Party will be entitled to waive any entitlement to workers' compensation, disability, retirement, insurance, stock options or any other benefits afforded to its employees."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 18224,
+    "end": 18646,
+    "quote": "10.2 IN NO EVENT WILL EITHER PARTY BE LIABLE FOR ANY CONSEQUENTIAL, INDIRECT, EXEMPLARY, SPECIAL, OR INCIDENTAL DAMAGES ARISING FROM OR RELATING TO THIS AGREEMENT. NEITHER PARTIES' TOTAL CUMULATIVE LIABILITY IN CONNECTION WITH THIS AGREEMENT, WHETHER IN AGREEMENT OR TORT OR OTHERWISE, WILL NOT EXCEED THE AGGREGATE AMOUNT OF FEES AND EXPENSES OWED BY PC FINANCIAL TO MOBIMAGIC FOR SERVICES PERFORMED UNDER THIS AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 18647,
+    "end": 19475,
+    "quote": "10.3 This Agreement (and any question about its subsistence, effect or termination) is to be interpreted in accordance with the laws of India, save for that body of law which governs the conflict of laws. The courts of New Delhi shall have exclusive jurisdiction to settle any dispute between the Parties whether arising In connection with this agreement or otherwise. In the event of any dispute with respect to the construction, execution and performance of the provisions of this Agreement, such dispute shall be settled by arbitration in accordance with the Arbitration and Conciliation Act, 1996 and rules made thereunder in force as on that date. The arbitration shall be carried out in English language and the venue/seat of arbitration shall be New Delhi. The Arbitration award shall be final and binding on the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": {
+    "start": 19476,
+    "end": 19773,
+    "quote": "10.4 If any provision of this Agreement is, for any reason, held to be Invalid or unenforceable, the other provisions of this Agreement will be unimpaired and the invalid or unenforceable provision will be deemed modified so that it is valid and enforceable to the maximum extent permitted by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "parent": "c10",
+   "at": {
+    "start": 19774,
+    "end": 20077,
+    "quote": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.6",
+   "label": "10.6",
+   "parent": "c10",
+   "at": {
+    "start": 20078,
+    "end": 20330,
+    "quote": "10.6 All waivers must be in writing and signed by the Party to be charged. Any waiver or failure to enforce any provision of this Agreement on one occasion will not be deemed a waiver of any other provision or of such provision on any other occasion. 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.7",
+   "label": "10.7",
+   "parent": "c10",
+   "at": {
+    "start": 20336,
+    "end": 20695,
+    "quote": "10.7 This Agreement is the final, complete, and exclusive agreement of the Parties with respect to the subject matter hereof and supersedes and merges all prior or contemporaneous communications and understandings between the Parties. No modification of or amendment to this Agreement will be effective unless in writing and signed by the Party to be charged."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "PC Financial Services Private Limited",
+   "kind": "company",
+   "role": "PC Financial",
+   "aliases": [
+    "PC Financial",
+    "PC FINANCIAL"
+   ],
+   "at": {
+    "start": 138,
+    "end": 175,
+    "quote": "PC Financial Services Private Limited"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 138,
+     "end": 175,
+     "quote": "PC Financial Services Private Limited"
+    },
+    {
+     "start": 282,
+     "end": 294,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 616,
+     "end": 628,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 937,
+     "end": 949,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 1064,
+     "end": 1076,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2297,
+     "end": 2309,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2601,
+     "end": 2613,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2662,
+     "end": 2674,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2904,
+     "end": 2916,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4191,
+     "end": 4203,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4371,
+     "end": 4383,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4454,
+     "end": 4466,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4740,
+     "end": 4752,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 5427,
+     "end": 5439,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 5788,
+     "end": 5800,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 6262,
+     "end": 6274,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 6427,
+     "end": 6439,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7131,
+     "end": 7143,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7362,
+     "end": 7374,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7395,
+     "end": 7407,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7867,
+     "end": 7879,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8044,
+     "end": 8056,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8175,
+     "end": 8187,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8533,
+     "end": 8545,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8593,
+     "end": 8605,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8693,
+     "end": 8705,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8817,
+     "end": 8829,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8950,
+     "end": 8962,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 9182,
+     "end": 9194,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 9200,
+     "end": 9212,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 10864,
+     "end": 10876,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11378,
+     "end": 11390,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11650,
+     "end": 11662,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11764,
+     "end": 11776,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11899,
+     "end": 11911,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12190,
+     "end": 12202,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12268,
+     "end": 12280,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12325,
+     "end": 12337,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12723,
+     "end": 12735,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 13164,
+     "end": 13176,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 13361,
+     "end": 13373,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14426,
+     "end": 14438,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14676,
+     "end": 14688,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14748,
+     "end": 14760,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14859,
+     "end": 14871,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15089,
+     "end": 15101,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15318,
+     "end": 15330,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15554,
+     "end": 15566,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 17749,
+     "end": 17761,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 18576,
+     "end": 18588,
+     "quote": "PC FINANCIAL"
+    },
+    {
+     "start": 20783,
+     "end": 20820,
+     "quote": "PC Financial Services Private Limited"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Mobimagic Co., Ltd.",
+   "kind": "company",
+   "role": "Mobimagic",
+   "aliases": [
+    "Mobimagic",
+    "MOBIMAGIC",
+    "Mobimaigc"
+   ],
+   "at": {
+    "start": 362,
+    "end": 381,
+    "quote": "Mobimagic Co., Ltd."
+   },
+   "note": "Mobimaigc is a slip in 6.5",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 362,
+     "end": 381,
+     "quote": "Mobimagic Co., Ltd."
+    },
+    {
+     "start": 603,
+     "end": 612,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 633,
+     "end": 642,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2475,
+     "end": 2484,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2629,
+     "end": 2638,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2706,
+     "end": 2715,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2806,
+     "end": 2815,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2938,
+     "end": 2947,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3427,
+     "end": 3436,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3471,
+     "end": 3480,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3547,
+     "end": 3556,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3587,
+     "end": 3596,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4077,
+     "end": 4086,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4811,
+     "end": 4820,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4884,
+     "end": 4893,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 5044,
+     "end": 5053,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 5247,
+     "end": 5256,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 6302,
+     "end": 6311,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 6686,
+     "end": 6695,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7217,
+     "end": 7226,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7284,
+     "end": 7293,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7727,
+     "end": 7736,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7753,
+     "end": 7762,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8058,
+     "end": 8067,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8273,
+     "end": 8282,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8319,
+     "end": 8328,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8670,
+     "end": 8679,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8878,
+     "end": 8887,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8939,
+     "end": 8948,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9080,
+     "end": 9089,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9386,
+     "end": 9395,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9515,
+     "end": 9524,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11023,
+     "end": 11032,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11429,
+     "end": 11438,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11925,
+     "end": 11934,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12156,
+     "end": 12165,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12468,
+     "end": 12477,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12894,
+     "end": 12903,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12988,
+     "end": 12997,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 13150,
+     "end": 13159,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 13437,
+     "end": 13446,
+     "quote": "Mobimaigc"
+    },
+    {
+     "start": 14485,
+     "end": 14494,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14604,
+     "end": 14613,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14717,
+     "end": 14726,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14956,
+     "end": 14965,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15045,
+     "end": 15054,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15262,
+     "end": 15271,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15352,
+     "end": 15361,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15460,
+     "end": 15469,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 17766,
+     "end": 17775,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 18592,
+     "end": 18601,
+     "quote": "MOBIMAGIC"
+    },
+    {
+     "start": 20821,
+     "end": 20840,
+     "quote": "Mobimagic Co., Ltd."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Reserve Bank of India",
+   "kind": "public_body",
+   "role": "RBI",
+   "aliases": [
+    "RBI"
+   ],
+   "at": {
+    "start": 10760,
+    "end": 10781,
+    "quote": "Reserve Bank of India"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 10760,
+     "end": 10781,
+     "quote": "Reserve Bank of India"
+    },
+    {
+     "start": 10794,
+     "end": 10797,
+     "quote": "RBI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "PCF Indemnified Parties",
+   "kind": "class",
+   "role": "PCF Indemnified Parties",
+   "at": {
+    "start": 15148,
+    "end": 15171,
+    "quote": "PCF Indemnified Parties"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 15148,
+     "end": 15171,
+     "quote": "PCF Indemnified Parties"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 56,
+    "end": 65,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 31,
+    "end": 53,
+    "quote": "This Service Agreement"
+   },
+   "uses": [
+    {
+     "start": 44,
+     "end": 53,
+     "quote": "Agreement"
+    },
+    {
+     "start": 56,
+     "end": 65,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2517,
+     "end": 2526,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2544,
+     "end": 2553,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3352,
+     "end": 3361,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3412,
+     "end": 3421,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3503,
+     "end": 3512,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3622,
+     "end": 3631,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3676,
+     "end": 3685,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4251,
+     "end": 4260,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4532,
+     "end": 4541,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5236,
+     "end": 5245,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5529,
+     "end": 5538,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5777,
+     "end": 5786,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6336,
+     "end": 6345,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6938,
+     "end": 6947,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7927,
+     "end": 7936,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8308,
+     "end": 8317,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8630,
+     "end": 8639,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9997,
+     "end": 10006,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10165,
+     "end": 10174,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11111,
+     "end": 11120,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11888,
+     "end": 11897,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12141,
+     "end": 12150,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13351,
+     "end": 13360,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14078,
+     "end": 14087,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14361,
+     "end": 14370,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14706,
+     "end": 14715,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15289,
+     "end": 15298,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15971,
+     "end": 15980,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16125,
+     "end": 16134,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16175,
+     "end": 16184,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16249,
+     "end": 16258,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16386,
+     "end": 16395,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16543,
+     "end": 16552,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16717,
+     "end": 16726,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17071,
+     "end": 17080,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17504,
+     "end": 17513,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17558,
+     "end": 17567,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17613,
+     "end": 17622,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18657,
+     "end": 18666,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19130,
+     "end": 19139,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19506,
+     "end": 19515,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19602,
+     "end": 19611,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19784,
+     "end": 19793,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20208,
+     "end": 20217,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20346,
+     "end": 20355,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20611,
+     "end": 20620,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20747,
+     "end": 20756,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 105,
+    "end": 119,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 87,
+    "end": 102,
+    "quote": "April. 1st 2019"
+   },
+   "uses": [
+    {
+     "start": 105,
+     "end": 119,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 4479,
+     "end": 4493,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 5476,
+     "end": 5490,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 16003,
+     "end": 16017,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 20767,
+     "end": 20781,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 282,
+    "end": 294,
+    "quote": "PC Financial"
+   },
+   "meaning": {
+    "start": 138,
+    "end": 175,
+    "quote": "PC Financial Services Private Limited"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 138,
+     "end": 150,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 282,
+     "end": 294,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 616,
+     "end": 628,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 937,
+     "end": 949,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 1064,
+     "end": 1076,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2297,
+     "end": 2309,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2601,
+     "end": 2613,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2662,
+     "end": 2674,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 2904,
+     "end": 2916,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4191,
+     "end": 4203,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4371,
+     "end": 4383,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4454,
+     "end": 4466,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 4740,
+     "end": 4752,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 5427,
+     "end": 5439,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 5788,
+     "end": 5800,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 6262,
+     "end": 6274,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 6427,
+     "end": 6439,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7131,
+     "end": 7143,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7362,
+     "end": 7374,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7395,
+     "end": 7407,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 7867,
+     "end": 7879,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8044,
+     "end": 8056,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8175,
+     "end": 8187,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8533,
+     "end": 8545,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8593,
+     "end": 8605,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8693,
+     "end": 8705,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8817,
+     "end": 8829,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 8950,
+     "end": 8962,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 9182,
+     "end": 9194,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 9200,
+     "end": 9212,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 10864,
+     "end": 10876,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11378,
+     "end": 11390,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11650,
+     "end": 11662,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11764,
+     "end": 11776,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 11899,
+     "end": 11911,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12190,
+     "end": 12202,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12268,
+     "end": 12280,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12325,
+     "end": 12337,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 12723,
+     "end": 12735,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 13164,
+     "end": 13176,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 13361,
+     "end": 13373,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14426,
+     "end": 14438,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14676,
+     "end": 14688,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14748,
+     "end": 14760,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 14859,
+     "end": 14871,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15089,
+     "end": 15101,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15318,
+     "end": 15330,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 15554,
+     "end": 15566,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 17749,
+     "end": 17761,
+     "quote": "PC Financial"
+    },
+    {
+     "start": 20783,
+     "end": 20795,
+     "quote": "PC Financial"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 342,
+    "end": 346,
+    "quote": "NBFC"
+   },
+   "meaning": {
+    "start": 311,
+    "end": 340,
+    "quote": "Non-banking Financial Company"
+   },
+   "uses": [
+    {
+     "start": 342,
+     "end": 346,
+     "quote": "NBFC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 603,
+    "end": 612,
+    "quote": "Mobimagic"
+   },
+   "meaning": {
+    "start": 362,
+    "end": 381,
+    "quote": "Mobimagic Co., Ltd."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 362,
+     "end": 371,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 603,
+     "end": 612,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 633,
+     "end": 642,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2475,
+     "end": 2484,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2629,
+     "end": 2638,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2706,
+     "end": 2715,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2806,
+     "end": 2815,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 2938,
+     "end": 2947,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3427,
+     "end": 3436,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3471,
+     "end": 3480,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3547,
+     "end": 3556,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 3587,
+     "end": 3596,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4077,
+     "end": 4086,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4811,
+     "end": 4820,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 4884,
+     "end": 4893,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 5044,
+     "end": 5053,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 5247,
+     "end": 5256,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 6302,
+     "end": 6311,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 6686,
+     "end": 6695,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7217,
+     "end": 7226,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7284,
+     "end": 7293,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7727,
+     "end": 7736,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 7753,
+     "end": 7762,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8058,
+     "end": 8067,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8273,
+     "end": 8282,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8319,
+     "end": 8328,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8670,
+     "end": 8679,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8878,
+     "end": 8887,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 8939,
+     "end": 8948,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9080,
+     "end": 9089,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9386,
+     "end": 9395,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 9515,
+     "end": 9524,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11023,
+     "end": 11032,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11429,
+     "end": 11438,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 11925,
+     "end": 11934,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12156,
+     "end": 12165,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12468,
+     "end": 12477,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12894,
+     "end": 12903,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 12988,
+     "end": 12997,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 13150,
+     "end": 13159,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14485,
+     "end": 14494,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14604,
+     "end": 14613,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14717,
+     "end": 14726,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 14956,
+     "end": 14965,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15045,
+     "end": 15054,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15262,
+     "end": 15271,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15352,
+     "end": 15361,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 15460,
+     "end": 15469,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 17766,
+     "end": 17775,
+     "quote": "Mobimagic"
+    },
+    {
+     "start": 20821,
+     "end": 20830,
+     "quote": "Mobimagic"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 690,
+    "end": 695,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 616,
+    "end": 642,
+    "quote": "PC Financial and Mobimagic"
+   },
+   "uses": [
+    {
+     "start": 690,
+     "end": 695,
+     "quote": "Party"
+    },
+    {
+     "start": 1187,
+     "end": 1192,
+     "quote": "Party"
+    },
+    {
+     "start": 1255,
+     "end": 1260,
+     "quote": "Party"
+    },
+    {
+     "start": 3209,
+     "end": 3214,
+     "quote": "Party"
+    },
+    {
+     "start": 10041,
+     "end": 10046,
+     "quote": "Party"
+    },
+    {
+     "start": 10219,
+     "end": 10224,
+     "quote": "Party"
+    },
+    {
+     "start": 10253,
+     "end": 10258,
+     "quote": "Party"
+    },
+    {
+     "start": 10327,
+     "end": 10332,
+     "quote": "Party"
+    },
+    {
+     "start": 11199,
+     "end": 11204,
+     "quote": "Party"
+    },
+    {
+     "start": 11235,
+     "end": 11240,
+     "quote": "Party"
+    },
+    {
+     "start": 13901,
+     "end": 13906,
+     "quote": "Party"
+    },
+    {
+     "start": 13932,
+     "end": 13937,
+     "quote": "Party"
+    },
+    {
+     "start": 14094,
+     "end": 14099,
+     "quote": "Party"
+    },
+    {
+     "start": 14166,
+     "end": 14171,
+     "quote": "Party"
+    },
+    {
+     "start": 15654,
+     "end": 15659,
+     "quote": "Party"
+    },
+    {
+     "start": 15689,
+     "end": 15694,
+     "quote": "Party"
+    },
+    {
+     "start": 16424,
+     "end": 16429,
+     "quote": "Party"
+    },
+    {
+     "start": 16482,
+     "end": 16487,
+     "quote": "Party"
+    },
+    {
+     "start": 16628,
+     "end": 16633,
+     "quote": "Party"
+    },
+    {
+     "start": 16701,
+     "end": 16706,
+     "quote": "Party"
+    },
+    {
+     "start": 16793,
+     "end": 16798,
+     "quote": "Party"
+    },
+    {
+     "start": 16891,
+     "end": 16896,
+     "quote": "Party"
+    },
+    {
+     "start": 16916,
+     "end": 16921,
+     "quote": "Party"
+    },
+    {
+     "start": 17090,
+     "end": 17095,
+     "quote": "Party"
+    },
+    {
+     "start": 17122,
+     "end": 17127,
+     "quote": "Party"
+    },
+    {
+     "start": 17181,
+     "end": 17186,
+     "quote": "Party"
+    },
+    {
+     "start": 17224,
+     "end": 17229,
+     "quote": "Party"
+    },
+    {
+     "start": 17311,
+     "end": 17316,
+     "quote": "Party"
+    },
+    {
+     "start": 17348,
+     "end": 17353,
+     "quote": "Party"
+    },
+    {
+     "start": 17383,
+     "end": 17388,
+     "quote": "Party"
+    },
+    {
+     "start": 17784,
+     "end": 17789,
+     "quote": "Party"
+    },
+    {
+     "start": 17852,
+     "end": 17857,
+     "quote": "Party"
+    },
+    {
+     "start": 17899,
+     "end": 17904,
+     "quote": "Party"
+    },
+    {
+     "start": 17930,
+     "end": 17935,
+     "quote": "Party"
+    },
+    {
+     "start": 17949,
+     "end": 17954,
+     "quote": "Party"
+    },
+    {
+     "start": 18052,
+     "end": 18057,
+     "quote": "Party"
+    },
+    {
+     "start": 19912,
+     "end": 19917,
+     "quote": "Party"
+    },
+    {
+     "start": 19936,
+     "end": 19941,
+     "quote": "Party"
+    },
+    {
+     "start": 20132,
+     "end": 20137,
+     "quote": "Party"
+    },
+    {
+     "start": 20675,
+     "end": 20680,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 722,
+    "end": 729,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 616,
+    "end": 642,
+    "quote": "PC Financial and Mobimagic"
+   },
+   "uses": [
+    {
+     "start": 722,
+     "end": 729,
+     "quote": "Parties"
+    },
+    {
+     "start": 779,
+     "end": 786,
+     "quote": "Parties"
+    },
+    {
+     "start": 6020,
+     "end": 6027,
+     "quote": "Parties"
+    },
+    {
+     "start": 7689,
+     "end": 7696,
+     "quote": "Parties"
+    },
+    {
+     "start": 10719,
+     "end": 10726,
+     "quote": "Parties"
+    },
+    {
+     "start": 13463,
+     "end": 13470,
+     "quote": "Parties"
+    },
+    {
+     "start": 13639,
+     "end": 13646,
+     "quote": "Parties"
+    },
+    {
+     "start": 13816,
+     "end": 13823,
+     "quote": "Parties"
+    },
+    {
+     "start": 16293,
+     "end": 16300,
+     "quote": "Parties"
+    },
+    {
+     "start": 16368,
+     "end": 16375,
+     "quote": "Parties"
+    },
+    {
+     "start": 17542,
+     "end": 17549,
+     "quote": "Parties"
+    },
+    {
+     "start": 18944,
+     "end": 18951,
+     "quote": "Parties"
+    },
+    {
+     "start": 20411,
+     "end": 20418,
+     "quote": "Parties"
+    },
+    {
+     "start": 20562,
+     "end": 20569,
+     "quote": "Parties"
+    },
+    {
+     "start": 20720,
+     "end": 20727,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 832,
+    "end": 840,
+    "quote": "Activity"
+   },
+   "meaning": {
+    "start": 848,
+    "end": 949,
+    "quote": "the offering of small, unsecured loans to businesses and individuals in the Territory by PC Financial"
+   },
+   "uses": [
+    {
+     "start": 832,
+     "end": 840,
+     "quote": "Activity"
+    },
+    {
+     "start": 1094,
+     "end": 1102,
+     "quote": "Activity"
+    },
+    {
+     "start": 2325,
+     "end": 2333,
+     "quote": "Activity"
+    },
+    {
+     "start": 9451,
+     "end": 9459,
+     "quote": "Activity"
+    },
+    {
+     "start": 10981,
+     "end": 10989,
+     "quote": "Activity"
+    },
+    {
+     "start": 11539,
+     "end": 11547,
+     "quote": "Activity"
+    },
+    {
+     "start": 11586,
+     "end": 11594,
+     "quote": "Activity"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 956,
+    "end": 969,
+    "quote": "Business Data"
+   },
+   "meaning": {
+    "start": 977,
+    "end": 1119,
+    "quote": "all end user data and user account details, as well as commercial records, relating to PC Financial operation of the Activity in the Territory"
+   },
+   "uses": [
+    {
+     "start": 956,
+     "end": 969,
+     "quote": "Business Data"
+    },
+    {
+     "start": 11335,
+     "end": 11348,
+     "quote": "Business Data"
+    },
+    {
+     "start": 11555,
+     "end": 11568,
+     "quote": "Business Data"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1125,
+    "end": 1149,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 1157,
+    "end": 1450,
+    "quote": "non-public information that a Party or Its affiliates (\"disclosing Party\") discloses to the other Party or its affiliates (\"receiving Party\") which is designated as being 'proprietary' or 'confidential' or which by its nature or the circumstances reasonably ought to be treated as confidential"
+   },
+   "uses": [
+    {
+     "start": 1125,
+     "end": 1149,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 1452,
+     "end": 1476,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 1740,
+     "end": 1764,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 2103,
+     "end": 2127,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 13940,
+     "end": 13964,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 13991,
+     "end": 14015,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 14128,
+     "end": 14152,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 14230,
+     "end": 14254,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1213,
+    "end": 1229,
+    "quote": "disclosing Party"
+   },
+   "meaning": {
+    "start": 1185,
+    "end": 1210,
+    "quote": "a Party or Its affiliates"
+   },
+   "uses": [
+    {
+     "start": 1213,
+     "end": 1229,
+     "quote": "disclosing Party"
+    },
+    {
+     "start": 1490,
+     "end": 1506,
+     "quote": "disclosing Party"
+    },
+    {
+     "start": 1565,
+     "end": 1581,
+     "quote": "disclosing Party"
+    },
+    {
+     "start": 2131,
+     "end": 2147,
+     "quote": "disclosing Party"
+    },
+    {
+     "start": 2218,
+     "end": 2234,
+     "quote": "disclosing Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 1281,
+    "end": 1296,
+    "quote": "receiving Party"
+   },
+   "meaning": {
+    "start": 1245,
+    "end": 1278,
+    "quote": "the other Party or its affiliates"
+   },
+   "uses": [
+    {
+     "start": 1281,
+     "end": 1296,
+     "quote": "receiving Party"
+    },
+    {
+     "start": 1820,
+     "end": 1835,
+     "quote": "receiving Party"
+    },
+    {
+     "start": 1992,
+     "end": 2007,
+     "quote": "receiving Party"
+    },
+    {
+     "start": 2047,
+     "end": 2062,
+     "quote": "receiving Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 2241,
+    "end": 2246,
+    "quote": "Marks"
+   },
+   "meaning": {
+    "start": 2254,
+    "end": 2350,
+    "quote": "the trademarks and brand names used by the PC Financial to operate the Activity in the Territory"
+   },
+   "uses": [
+    {
+     "start": 2241,
+     "end": 2246,
+     "quote": "Marks"
+    },
+    {
+     "start": 11321,
+     "end": 11326,
+     "quote": "Marks"
+    },
+    {
+     "start": 11521,
+     "end": 11526,
+     "quote": "Marks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2357,
+    "end": 2371,
+    "quote": "Service Period"
+   },
+   "meaning": {
+    "start": 2379,
+    "end": 2420,
+    "quote": "April. 1st 2019 through to March 30, 2020"
+   },
+   "uses": [
+    {
+     "start": 2357,
+     "end": 2371,
+     "quote": "Service Period"
+    },
+    {
+     "start": 2565,
+     "end": 2579,
+     "quote": "Service Period"
+    },
+    {
+     "start": 2686,
+     "end": 2700,
+     "quote": "Service Period"
+    },
+    {
+     "start": 3279,
+     "end": 3293,
+     "quote": "Service Period"
+    },
+    {
+     "start": 4509,
+     "end": 4523,
+     "quote": "Service Period"
+    },
+    {
+     "start": 5506,
+     "end": 5520,
+     "quote": "Service Period"
+    },
+    {
+     "start": 16049,
+     "end": 16063,
+     "quote": "Service Period"
+    },
+    {
+     "start": 16229,
+     "end": 16243,
+     "quote": "Service Period"
+    },
+    {
+     "start": 16454,
+     "end": 16468,
+     "quote": "Service Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 2427,
+    "end": 2435,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 2443,
+    "end": 2579,
+    "quote": "the services to be performed by Mobimagic as stated in clause 2.2 of this Agreement in terms of this Agreement during the Service Period"
+   },
+   "uses": [
+    {
+     "start": 151,
+     "end": 159,
+     "quote": "Services"
+    },
+    {
+     "start": 2427,
+     "end": 2435,
+     "quote": "Services"
+    },
+    {
+     "start": 2650,
+     "end": 2658,
+     "quote": "Services"
+    },
+    {
+     "start": 3052,
+     "end": 3060,
+     "quote": "Services"
+    },
+    {
+     "start": 3695,
+     "end": 3703,
+     "quote": "Services"
+    },
+    {
+     "start": 3884,
+     "end": 3892,
+     "quote": "Services"
+    },
+    {
+     "start": 4224,
+     "end": 4232,
+     "quote": "Services"
+    },
+    {
+     "start": 4789,
+     "end": 4797,
+     "quote": "Services"
+    },
+    {
+     "start": 5174,
+     "end": 5182,
+     "quote": "Services"
+    },
+    {
+     "start": 6714,
+     "end": 6722,
+     "quote": "Services"
+    },
+    {
+     "start": 6901,
+     "end": 6909,
+     "quote": "Services"
+    },
+    {
+     "start": 7196,
+     "end": 7204,
+     "quote": "Services"
+    },
+    {
+     "start": 7274,
+     "end": 7282,
+     "quote": "Services"
+    },
+    {
+     "start": 7340,
+     "end": 7348,
+     "quote": "Services"
+    },
+    {
+     "start": 7675,
+     "end": 7683,
+     "quote": "Services"
+    },
+    {
+     "start": 7900,
+     "end": 7908,
+     "quote": "Services"
+    },
+    {
+     "start": 8645,
+     "end": 8653,
+     "quote": "Services"
+    },
+    {
+     "start": 9307,
+     "end": 9315,
+     "quote": "Services"
+    },
+    {
+     "start": 9538,
+     "end": 9546,
+     "quote": "Services"
+    },
+    {
+     "start": 9682,
+     "end": 9690,
+     "quote": "Services"
+    },
+    {
+     "start": 9798,
+     "end": 9806,
+     "quote": "Services"
+    },
+    {
+     "start": 9967,
+     "end": 9975,
+     "quote": "Services"
+    },
+    {
+     "start": 10379,
+     "end": 10387,
+     "quote": "Services"
+    },
+    {
+     "start": 10969,
+     "end": 10977,
+     "quote": "Services"
+    },
+    {
+     "start": 13323,
+     "end": 13331,
+     "quote": "Services"
+    },
+    {
+     "start": 15249,
+     "end": 15257,
+     "quote": "Services"
+    },
+    {
+     "start": 20796,
+     "end": 20804,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 4949,
+    "end": 4952,
+    "quote": "SDN"
+   },
+   "meaning": {
+    "start": 4917,
+    "end": 4947,
+    "quote": "Specially Designated Nationals"
+   },
+   "uses": [
+    {
+     "start": 4949,
+     "end": 4952,
+     "quote": "SDN"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 10794,
+    "end": 10797,
+    "quote": "RBI"
+   },
+   "meaning": {
+    "start": 10756,
+    "end": 10781,
+    "quote": "the Reserve Bank of India"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 10794,
+     "end": 10797,
+     "quote": "RBI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 12037,
+    "end": 12040,
+    "quote": "Fee"
+   },
+   "meaning": {
+    "start": 11935,
+    "end": 12030,
+    "quote": "a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month"
+   },
+   "uses": [
+    {
+     "start": 6295,
+     "end": 6298,
+     "quote": "Fee"
+    },
+    {
+     "start": 12037,
+     "end": 12040,
+     "quote": "Fee"
+    },
+    {
+     "start": 12497,
+     "end": 12500,
+     "quote": "Fee"
+    },
+    {
+     "start": 12774,
+     "end": 12777,
+     "quote": "Fee"
+    },
+    {
+     "start": 12919,
+     "end": 12922,
+     "quote": "Fee"
+    },
+    {
+     "start": 13092,
+     "end": 13095,
+     "quote": "Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 12549,
+    "end": 12552,
+    "quote": "GST"
+   },
+   "meaning": {
+    "start": 12526,
+    "end": 12547,
+    "quote": "Goods and Service Tax"
+   },
+   "uses": [
+    {
+     "start": 12549,
+     "end": 12552,
+     "quote": "GST"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 14579,
+    "end": 14585,
+    "quote": "Action"
+   },
+   "meaning": {
+    "start": 14543,
+    "end": 14576,
+    "quote": "any claim, demand, suit or action"
+   },
+   "uses": [
+    {
+     "start": 14579,
+     "end": 14585,
+     "quote": "Action"
+    },
+    {
+     "start": 14655,
+     "end": 14661,
+     "quote": "Action"
+    },
+    {
+     "start": 14784,
+     "end": 14790,
+     "quote": "Action"
+    },
+    {
+     "start": 14851,
+     "end": 14857,
+     "quote": "Action"
+    },
+    {
+     "start": 15385,
+     "end": 15391,
+     "quote": "Action"
+    },
+    {
+     "start": 15452,
+     "end": 15458,
+     "quote": "Action"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 15148,
+    "end": 15171,
+    "quote": "PCF Indemnified Parties"
+   },
+   "meaning": {
+    "start": 15089,
+    "end": 15144,
+    "quote": "PC Financial and its officers, direct0l8 and Affiliates"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 15148,
+     "end": 15171,
+     "quote": "PCF Indemnified Parties"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2922,
+    "end": 2936,
+    "quote": "where required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 4274,
+    "end": 4466,
+    "quote": "save and except the metadata or hashed data collected in full compliance with applicable law and PC Financial's privacy policy and solely for the purpose of invoicing .and billing PC Financial"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 4753,
+    "end": 4797,
+    "quote": "except for the data passing through Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 7950,
+    "end": 8056,
+    "quote": "save and except the records of transactions just for the purpose of Invoicing and billing the PC Financial"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 9345,
+    "end": 9395,
+    "quote": "without the prior written consent of the Mobimagic"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 9397,
+    "end": 9459,
+    "quote": "other than the authorized users In furtherance of the Activity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 12262,
+    "end": 12323,
+    "quote": "After PC Financial confirms that invoice contents are correct"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 12684,
+    "end": 12722,
+    "quote": "If law requires that taxes be withheld"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 13030,
+    "end": 13082,
+    "quote": "if there Is any preferential tax treatment available"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 13282,
+    "end": 13360,
+    "quote": "In case of any complaint about using the Services as set out in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 13552,
+    "end": 13646,
+    "quote": "If the cause of the difference remains undetermined after the aforesaid efforts of the Parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 14032,
+    "end": 14087,
+    "quote": "other than fur the proper fulfillment of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 14631,
+    "end": 14715,
+    "quote": "to the extent that such Action is related to PC Financial's breach of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 15877,
+    "end": 15939,
+    "quote": "except for such loss attributable to breach of confidentiality"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 16469,
+    "end": 16706,
+    "quote": "if the other Party is in material breach of any tem, or condition of this Agreement and such breach la not remedied for a period of thirty (30) days after the Party in breach has been notified In writing of such breach by the other Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 17032,
+    "end": 17080,
+    "quote": "Upon termination or expiration of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 17140,
+    "end": 17186,
+    "quote": "If so authorized in writing by the other Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 19016,
+    "end": 19139,
+    "quote": "In the event of any dispute with respect to the construction, execution and performance of the provisions of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": {
+    "start": 19918,
+    "end": 19973,
+    "quote": "without the other Party's express prior written consent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "effective",
+   "at": {
+    "start": 87,
+    "end": 102,
+    "quote": "April. 1st 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "effective",
+   "at": {
+    "start": 2379,
+    "end": 2394,
+    "quote": "April. 1st 2019"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2020-03-30",
+   "role": "expiry",
+   "at": {
+    "start": 2406,
+    "end": 2420,
+    "quote": "March 30, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "183",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 3142,
+    "end": 3150,
+    "quote": "183 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 3175,
+    "end": 3184,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12355,
+    "end": 12362,
+    "quote": "45 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 13406,
+    "end": 13422,
+    "quote": "20 business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 14387,
+    "end": 14401,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 16601,
+    "end": 16617,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 3268,
+    "end": 3293,
+    "quote": "during the Service Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 4472,
+    "end": 4523,
+    "quote": "on the Effective Date and during the Service Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 5469,
+    "end": 5520,
+    "quote": "on the Effective Date and during the Service Period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6350,
+    "end": 6421,
+    "quote": "within the timeline as permitted under the prevailing India regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 11033,
+    "end": 11057,
+    "quote": "within a reasonable time"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 12043,
+    "end": 12114,
+    "quote": "within the timeline as permitted under the prevailing India regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "relation": "during",
+   "at": {
+    "start": 12203,
+    "end": 12219,
+    "quote": "on monthly basis"
+   },
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 12369,
+    "end": 12384,
+    "quote": "confirming thus"
+   },
+   "at": {
+    "start": 12348,
+    "end": 12384,
+    "quote": "within 45 days after confirming thus"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 13429,
+    "end": 13456,
+    "quote": "getting Mobimaigc's invoice"
+   },
+   "at": {
+    "start": 13399,
+    "end": 13456,
+    "quote": "within 20 business days after getting Mobimaigc's invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 14342,
+    "end": 14370,
+    "quote": "expiration of this Agreement"
+   },
+   "at": {
+    "start": 14338,
+    "end": 14401,
+    "quote": "the expiration of this Agreement for a period of five (5) years"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 14732,
+    "end": 14740,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 15336,
+    "end": 15344,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "anchor": {
+    "start": 16443,
+    "end": 16468,
+    "quote": "end of the Service Period"
+   },
+   "at": {
+    "start": 16430,
+    "end": 16468,
+    "quote": "prior to the end of the Service Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 16628,
+    "end": 16706,
+    "quote": "Party in breach has been notified In writing of such breach by the other Party"
+   },
+   "at": {
+    "start": 16585,
+    "end": 16706,
+    "quote": "for a period of thirty (30) days after the Party in breach has been notified In writing of such breach by the other Party"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: \"not remedied for a period of\" is like \"continues for five days\", so after LATER / breach continuing unremedied for thirty days: after LATER / ruling treats \"not remedied within 30 days\" inside a condition as a within deadline Should be: after"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "fee",
+   "at": {
+    "start": 11972,
+    "end": 12015,
+    "quote": "970,000 United States Dollars (USD 970,000)"
+   },
+   "value": "970000",
+   "currency": "USD",
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 18530,
+    "end": 18645,
+    "quote": "AGGREGATE AMOUNT OF FEES AND EXPENSES OWED BY PC FINANCIAL TO MOBIMAGIC FOR SERVICES PERFORMED UNDER THIS AGREEMENT"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2816,
+    "end": 2820,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2821,
+    "end": 2916,
+    "quote": "provide the system / platform maintenance services and data processing services to PC Financial"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 2948,
+    "end": 2951,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2952,
+    "end": 3060,
+    "quote": "assign its employees to India for short durations to support wont for facilitating the rendering of Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3124,
+    "end": 3128,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3129,
+    "end": 3184,
+    "quote": "be less than 183 days in the aggregate in any 12 months"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'estimated' presence days; read as a limit because of 'in any case'",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3256,
+    "end": 3260,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3261,
+    "end": 3421,
+    "quote": "retain during the Service Period hereof, all right, title and authority to enter into this Agreement, and to perform all of its obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3723,
+    "end": 3731,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3732,
+    "end": 3814,
+    "quote": "infringe any legal rights or interests of any potential customers or third parties"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3820,
+    "end": 3828,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 3829,
+    "end": 3874,
+    "quote": "violate any provision of laws and regulations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3893,
+    "end": 3897,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3898,
+    "end": 4071,
+    "quote": "be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4087,
+    "end": 4096,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4097,
+    "end": 4112,
+    "quote": "store or retain"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "The object, 'any information belonging to the PC Financial', is shared with the next norm",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "exemption",
+   "trigger": {
+    "start": 4117,
+    "end": 4141,
+    "quote": "shall not be required to"
+   },
+   "action": {
+    "start": 4142,
+    "end": 4260,
+    "quote": "store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4545,
+    "end": 4549,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4550,
+    "end": 4656,
+    "quote": "conduct its business in accordance with applicable law and without violating the rights of any third party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4665,
+    "end": 4673,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4674,
+    "end": 4752,
+    "quote": "intend to access to the data relating to Indian operations of the PC Financial"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5276,
+    "end": 5284,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5285,
+    "end": 5421,
+    "quote": "violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Ad., or any anti- corruption related laws in the Territory"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5547,
+    "end": 5551,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5552,
+    "end": 5671,
+    "quote": "conduct its business in Territory in accordance with applicable law and without violating the rights of any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5820,
+    "end": 5828,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5829,
+    "end": 5964,
+    "quote": "violate any provision of the US Foreign Corrupt Practices Act, the UK Bribery Act, or any anti-corruption related laws in the Territory"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6275,
+    "end": 6280,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6281,
+    "end": 6345,
+    "quote": "pay a monthly Fee to Mobimagic in accordance with this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6440,
+    "end": 6464,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 6465,
+    "end": 6534,
+    "quote": "acquiring the technical equipment necessary for receiving the Service"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6540,
+    "end": 6545,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6569,
+    "end": 6680,
+    "quote": "bear its own costs in the carrying out of any activities relating to its own products and software applications"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6742,
+    "end": 6750,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6751,
+    "end": 6835,
+    "quote": "infringe any legal rights and interests of any potential customers and third parties"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6841,
+    "end": 6849,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6850,
+    "end": 6895,
+    "quote": "violate any provision of laws and regulations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6948,
+    "end": 6952,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6953,
+    "end": 7126,
+    "quote": "be provided in a good and workmanlike manner with at least the same degree of skill and competence normally practiced by professionals providing the same or similar services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 7144,
+    "end": 7160,
+    "quote": "has the right to"
+   },
+   "action": {
+    "start": 7161,
+    "end": 7226,
+    "quote": "continuous review and assesses the Services provided by Mobimagic"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 7144,
+    "end": 7160,
+    "quote": "has the right to"
+   },
+   "action": {
+    "start": 7231,
+    "end": 7282,
+    "quote": "give its necessary suggestions towards the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 7294,
+    "end": 7297,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7298,
+    "end": 7389,
+    "quote": "take necessary corrective measures of its Services according to PC Financial's requirements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7408,
+    "end": 7413,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7414,
+    "end": 7683,
+    "quote": "maintain an updated privacy policy and consent driven architecture, to ensure that it has adequate approvals from the concerned persons, entities and/or authorities as required by law to access, collect, store and transmit personal data of any entity using the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7763,
+    "end": 7772,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7773,
+    "end": 7788,
+    "quote": "store or retain"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Shares its object with the next norm",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": {
+    "start": 7793,
+    "end": 7817,
+    "quote": "shall not be required to"
+   },
+   "action": {
+    "start": 7818,
+    "end": 7936,
+    "quote": "store or retain any information belonging to the PC Financial (passed through the Services) pursuant to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8085,
+    "end": 8093,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8094,
+    "end": 8236,
+    "quote": "take any action, or collect any data, which causes a breach of applicable law or PC Financial'& privacy policy and consent driven architecture"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "exemption",
+   "trigger": {
+    "start": 8329,
+    "end": 8338,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8353,
+    "end": 8550,
+    "quote": "be held or be responsible or liable for any unforeseen contingency, claims, liabilities, demands. losses, damages or expenses arising due to absence of storage or retention of any PC Financial data"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8557,
+    "end": 8562,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8563,
+    "end": 8605,
+    "quote": "be the sole responsibility of PC Financial"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Responsibility for what arises from not keeping the data; the clause can also be read as covering the data itself",
+   "found_by": "b"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 8963,
+    "end": 8987,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 8988,
+    "end": 9049,
+    "quote": "data security management and confidentiality responsibilities"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 9090,
+    "end": 9118,
+    "quote": "shall not be responsible for"
+   },
+   "action": {
+    "start": 9119,
+    "end": 9194,
+    "quote": "the usage and consequences of the data information acquired by PC Financial"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9252,
+    "end": 9292,
+    "quote": "remove any proprietary notices or labels"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9298,
+    "end": 9344,
+    "quote": "make the Services available to any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9465,
+    "end": 9524,
+    "quote": "falsely imply any sponsorship or association with Mobimagic"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9530,
+    "end": 9668,
+    "quote": "use the Services to send unsolicited communications junk mail, spam, pyramid schemes or other forms of duplicative or unsolicited messages"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9674,
+    "end": 9785,
+    "quote": "use the Services to store or transmit any content that infringes upon any person's intellectual property rights"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9790,
+    "end": 9940,
+    "quote": "use the Services to knowingly post, transmit, upload, link to, send or store any viruses, malware, Trojan horses or any other similar harmful software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9213,
+    "end": 9222,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 9949,
+    "end": 10006,
+    "quote": "knowingly use the Services in violation of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 10047,
+    "end": 10056,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 10057,
+    "end": 10174,
+    "quote": "comply with all applicable data protection and privacy laws arising from its obligations, if any, under the Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10047,
+    "end": 10056,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 10182,
+    "end": 10320,
+    "quote": "reasonably co-operate with the other Party in order to allow the other Party to comply with any laws as deemed necessary from time to time"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 10333,
+    "end": 10338,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10339,
+    "end": 10459,
+    "quote": "treat all data, information relating to Services, including but not limit to the customer personal data, as confidential"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 10489,
+    "end": 10494,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10495,
+    "end": 10708,
+    "quote": "take appropriate technical and organizational measures against unauthorized or unlawful processing of personal data and against accidental loss or destruction of, or damage to, the personal data of the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 10828,
+    "end": 10840,
+    "quote": "has right to"
+   },
+   "action": {
+    "start": 10841,
+    "end": 11032,
+    "quote": "access and inspect the PC Financial's documents, records of Service transactions and other necessary information related to the Services or Activity given to, stored or processed by Mobimagic"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 11912,
+    "end": 11917,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11918,
+    "end": 12042,
+    "quote": "pay to Mobimagic a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month (the \"Fee\")"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 12166,
+    "end": 12170,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12171,
+    "end": 12260,
+    "quote": "send an invoice to PC Financial on monthly basis according to the progress of the service"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 12338,
+    "end": 12343,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12344,
+    "end": 12347,
+    "quote": "pay"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "action": {
+    "start": 12405,
+    "end": 12487,
+    "quote": "effected by means of bank transfer to the account specified In Mobimagic's invoice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No trigger word: 'The payment is effected'",
+   "found_by": "b"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 12642,
+    "end": 12646,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12647,
+    "end": 12682,
+    "quote": "be the responsibility by each party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12736,
+    "end": 12741,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12746,
+    "end": 12777,
+    "quote": "deduct those taxes from the Fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12736,
+    "end": 12741,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12783,
+    "end": 12828,
+    "quote": "pay the taxes to the proper governmental body"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 12736,
+    "end": 12741,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12834,
+    "end": 12903,
+    "quote": "send evidence of the obligation and proof of tax payment to Mobimagic"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 12736,
+    "end": 12741,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12909,
+    "end": 12963,
+    "quote": "remit the Fee amount, after deductions and withholding"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 12736,
+    "end": 12741,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12973,
+    "end": 13029,
+    "quote": "cooperate with Mobimagic to obtain refunds of such taxes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 13374,
+    "end": 13379,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13380,
+    "end": 13398,
+    "quote": "raise the problems"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 13471,
+    "end": 13476,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13477,
+    "end": 13550,
+    "quote": "engage in reasonable efforts to negotiate and solve the problems together"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": {
+    "start": 13702,
+    "end": 13705,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13706,
+    "end": 13739,
+    "quote": "be employed to give an inspection"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Passive: the Parties are taken to be the ones employing the third party",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 13907,
+    "end": 13912,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13800,
+    "end": 13860,
+    "quote": "be borne by the Parties according to their respective faults"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13893,
+    "end": 13912,
+    "quote": "Neither Party shall"
+   },
+   "action": {
+    "start": 13913,
+    "end": 13983,
+    "quote": "disclose the other Party's Confidential Information to any third party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13893,
+    "end": 13912,
+    "quote": "Neither Party shall"
+   },
+   "action": {
+    "start": 13987,
+    "end": 14031,
+    "quote": "use Confidential Information for any purpose"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 14100,
+    "end": 14113,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 14114,
+    "end": 14306,
+    "quote": "safeguard the Confidential Information of the other Party with the same degree of care as it would apply to Its own Confidential Information and, in any case, with no less than reasonable care"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 14439,
+    "end": 14444,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14445,
+    "end": 14470,
+    "quote": "defend at its own expense"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 14439,
+    "end": 14444,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14475,
+    "end": 14630,
+    "quote": "indemnify Mobimagic against any cost, loss or damage arising out of any claim, demand, suit or action (\"Action\") brought against Mobimagic by a third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 14727,
+    "end": 14731,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14741,
+    "end": 14790,
+    "quote": "inform PC Financial in writing of any such Action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 14795,
+    "end": 14799,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14800,
+    "end": 14857,
+    "quote": "co-operate in the defence and/or settlement of the Action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 14918,
+    "end": 14923,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14924,
+    "end": 14938,
+    "quote": "act reasonably"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 14943,
+    "end": 14948,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14949,
+    "end": 14990,
+    "quote": "obtain Mobimagic's prior, written consent"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15005,
+    "end": 15014,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15015,
+    "end": 15039,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 15055,
+    "end": 15060,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15061,
+    "end": 15316,
+    "quote": "indemnify and hold harmless PC Financial and its officers, direct0l8 and Affiliates, (\"PCF Indemnified Parties\") against any cost, penalty, loss or damage arising out of or related to the Services, or Mobimagic's breach of this Agreement or applicable law"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 15331,
+    "end": 15335,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15345,
+    "end": 15391,
+    "quote": "inform Mobimagic in writing of any such Action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 15396,
+    "end": 15400,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15401,
+    "end": 15458,
+    "quote": "co-operate in the defence and/or settlement of the Action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 15516,
+    "end": 15521,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15522,
+    "end": 15536,
+    "quote": "act reasonably"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 15541,
+    "end": 15546,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15547,
+    "end": 15591,
+    "quote": "obtain PC Financial's prior, written consent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15606,
+    "end": 15615,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15616,
+    "end": 15640,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "exemption",
+   "trigger": {
+    "start": 15646,
+    "end": 15665,
+    "quote": "Neither Party shall"
+   },
+   "action": {
+    "start": 15666,
+    "end": 15875,
+    "quote": "be liable to the other Party in contract, tort or otherwise, whatever the cause, for any loss of profit, business or goodwill or any indirect, incidental or consequential costs, damages or expenses of any kind"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "right",
+   "trigger": {
+    "start": 16396,
+    "end": 16399,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16400,
+    "end": 16429,
+    "quote": "be terminated by either Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": {
+    "start": 17096,
+    "end": 17101,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17102,
+    "end": 17253,
+    "quote": "return to the other Party or destroy (If so authorized in writing by the other Party) any Confidential information in the Party's possession or control"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "note": "The authorisation applies to destruction only",
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 17096,
+    "end": 17101,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17259,
+    "end": 17336,
+    "quote": "cause an officer to certify in writing to the other Party that it has done so"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": {
+    "start": 17790,
+    "end": 17794,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17795,
+    "end": 17857,
+    "quote": "represent itself to be an employee or agent of the other Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The text says 'Either Party will', plainly a slip for 'Neither'; labelled as printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 17790,
+    "end": 17794,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17861,
+    "end": 17942,
+    "quote": "enter into any agreement on the other Party's behalf or in the other Party's name"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The text says 'Either Party will', plainly a slip for 'Neither'; labelled as printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18044,
+    "end": 18077,
+    "quote": "neither Party will be entitled to"
+   },
+   "action": {
+    "start": 18078,
+    "end": 18222,
+    "quote": "waive any entitlement to workers' compensation, disability, retirement, insurance, stock options or any other benefits afforded to its employees"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "exemption",
+   "trigger": {
+    "start": 18241,
+    "end": 18245,
+    "quote": "WILL"
+   },
+   "action": {
+    "start": 18259,
+    "end": 18386,
+    "quote": "BE LIABLE FOR ANY CONSEQUENTIAL, INDIRECT, EXEMPLARY, SPECIAL, OR INCIDENTAL DAMAGES ARISING FROM OR RELATING TO THIS AGREEMENT"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "exemption",
+   "trigger": {
+    "start": 18510,
+    "end": 18518,
+    "quote": "WILL NOT"
+   },
+   "action": {
+    "start": 18519,
+    "end": 18645,
+    "quote": "EXCEED THE AGGREGATE AMOUNT OF FEES AND EXPENSES OWED BY PC FINANCIAL TO MOBIMAGIC FOR SERVICES PERFORMED UNDER THIS AGREEMENT"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Printed as a double negative ('NEITHER PARTIES' ... WILL NOT EXCEED'); read as a cap",
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": {
+    "start": 18876,
+    "end": 18881,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18887,
+    "end": 19014,
+    "quote": "exclusive jurisdiction to settle any dispute between the Parties whether arising In connection with this agreement or otherwise"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": {
+    "start": 19154,
+    "end": 19159,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19160,
+    "end": 19298,
+    "quote": "be settled by arbitration in accordance with the Arbitration and Conciliation Act, 1996 and rules made thereunder in force as on that date"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": {
+    "start": 19316,
+    "end": 19321,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19322,
+    "end": 19356,
+    "quote": "be carried out in English language"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": {
+    "start": 19391,
+    "end": 19396,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19397,
+    "end": 19409,
+    "quote": "be New Delhi"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n86",
+   "type": "prohibition",
+   "trigger": {
+    "start": 19794,
+    "end": 19801,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 19802,
+    "end": 19917,
+    "quote": "be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 2498,
+    "end": 2508,
+    "quote": "clause 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 6000,
+    "end": 6014,
+    "quote": "this Section 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 16106,
+    "end": 16118,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "at": {
+    "start": 17448,
+    "end": 17469,
+    "quote": "Sections 3 through 10"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n60",
+   "at": {
+    "start": 14676,
+    "end": 14715,
+    "quote": "PC Financial's breach of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n61",
+   "at": {
+    "start": 14676,
+    "end": 14715,
+    "quote": "PC Financial's breach of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n67",
+   "at": {
+    "start": 15262,
+    "end": 15316,
+    "quote": "Mobimagic's breach of this Agreement or applicable law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n74",
+   "at": {
+    "start": 16469,
+    "end": 16552,
+    "quote": "if the other Party is in material breach of any tem, or condition of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

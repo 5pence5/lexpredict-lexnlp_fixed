@@ -1,0 +1,461 @@
+{
+ "end": "30|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "GRANT",
+   "at": "7|1. GRANT"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "TERM",
+   "at": "9|2. TERM"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "FRANCHISE FEE",
+   "at": "10|3. FRANCHISE FEE"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "BUSINESS OFFICE",
+   "at": "20|4. BUSINESS OFFICE"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "NONDISCRIMINATION",
+   "at": "21|5. NONDISCRIMINATION"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "NOTICE",
+   "at": "22|6. NOTICE"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "EFFECTIVE DATE",
+   "at": "26|7. EFFECTIVE DATE"
+  },
+  {
+   "id": "c3_a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": "11|(a) Grantee shall pay"
+  },
+  {
+   "id": "c3_b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": "18|(b) For each"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "TOWN OF VINTON, VIRGINIA",
+   "kind": "public_body",
+   "role": "Grantor",
+   "aliases": [
+    "Grantor",
+    "Town of Vinton",
+    "Vinton"
+   ],
+   "at": "3|TOWN OF VINTON, VIRGINIA",
+   "not_in": [
+    "Vinton, Virginia 24179"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "ROANOKE GAS COMPANY",
+   "kind": "company",
+   "role": "Grantee",
+   "aliases": [
+    "Grantee",
+    "Roanoke Gas Company"
+   ],
+   "at": "3|ROANOKE GAS COMPANY"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3|Agreement",
+   "meaning": "3|THIS AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "3|Grantor",
+   "meaning": "3|TOWN OF VINTON, VIRGINIA",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|Grantee",
+   "meaning": "3|ROANOKE GAS COMPANY",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "7|Franchise",
+   "meaning": "7|a franchise to construct >> set forth below"
+  },
+  {
+   "id": "d5",
+   "term": "8#3|Ordinance",
+   "meaning": "8|Grantor's Franchise Ordinance (Ordinance No. 967), adopted November 17, 2015"
+  },
+  {
+   "id": "d6",
+   "term": "11#2|Roanoke",
+   "meaning": "11|the City of Roanoke"
+  },
+  {
+   "id": "d7",
+   "term": "11#2|Salem",
+   "meaning": "11|the City of Salem"
+  },
+  {
+   "id": "d8",
+   "term": "11#2|Vinton",
+   "meaning": "11|the Town of Vinton",
+   "party": "p1"
+  },
+  {
+   "id": "d9",
+   "term": "11#1|localities",
+   "meaning": "11|Grantor, Roanoke and Salem"
+  },
+  {
+   "id": "d10",
+   "term": "11|locality",
+   "meaning": "11|Grantor, Roanoke and Salem"
+  },
+  {
+   "id": "d11",
+   "term": "11|base year total annual Franchise Fee",
+   "meaning": "11#1|the total annual Franchise Fee to be paid to the three localities in aggregate"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2015-11-17",
+   "role": "agreement",
+   "at": "3|17th day of November, 2015"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2015-11-17",
+   "role": "other",
+   "at": "8|November 17, 2015",
+   "note": "Date the ordinance was adopted, not part of its name."
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "20",
+   "unit": "year",
+   "role": "term",
+   "at": "9|twenty (20) years"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-01-01",
+   "role": "effective",
+   "at": "9|January 1, 2016"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2017-03-31",
+   "role": "deadline",
+   "at": "15|March 31, 2017"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": "19|March 31",
+   "note": "Recurring date, no year."
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "40",
+   "unit": "hour",
+   "role": "other",
+   "at": "20|forty (40) hours",
+   "note": "Minimum weekly opening hours."
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-01-01",
+   "role": "effective",
+   "at": "26|January 1, 2016"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": "17|12/16/2015",
+   "note": "Page footer."
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": "29|12/16/2015",
+   "note": "Page footer."
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": "36|12/16/2015",
+   "note": "Page footer."
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2015-12-14",
+   "role": "signature",
+   "at": "32|12/14/2015"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t5"
+   ],
+   "at": "15|on or before March 31, 2017"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t6"
+   ],
+   "at": "19|on or before March 31 of the succeeding calendar year"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "20|during the term of this Franchise"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "98196",
+   "currency": "USD",
+   "role": "fee",
+   "at": "11|$98,196",
+   "note": "Total for the three localities; Grantor gets a share."
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "fee",
+   "at": "12|a percentage share of the base year total annual Franchise Fee >> during the calendar year"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "share",
+   "at": "14#1|total dollar value of >> in the three localities",
+   "note": "Fraction printed in two columns that run together."
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "3",
+   "role": "increase",
+   "at": "18|three (3) percent",
+   "base": "18|the base year total annual Franchise Fee"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "fee",
+   "at": "18|the base year total annual Franchise Fee increased by three (3) percent compounded annually"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "21|except where there is a bona fide >> operation of the Grantee"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "7|hereby grants",
+   "action": "7|construct, reconstruct >> Territorial Limits",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "11#1|shall",
+   "action": "11|pay to Grantor a Franchise Fee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|paid to Grantor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "note": "The fee for every year after 2016."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "20#1|shall",
+   "action": "20|maintain at least one business office within the Territorial Limits of Grantor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20#2|shall",
+   "action": "20|be open at least forty (40) hours per week >> its customers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "21|shall not",
+   "action": "21|discriminate on the basis of >> discrimination in employment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "22#1|shall",
+   "action": "22|be in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "25#1|may",
+   "action": "25|designate such other addresses >> this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "11|this Section"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "19|this Section"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "25|this Section"
+  }
+ ]
+}

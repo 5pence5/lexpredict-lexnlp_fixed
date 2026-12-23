@@ -1,0 +1,1416 @@
+{
+ "clauses": [
+  {
+   "id": "cINTRODUCTION",
+   "label": "INTRODUCTION",
+   "at": "27|INTRODUCTION",
+   "heading": "INTRODUCTION"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "28|1. Status",
+   "parent": "cINTRODUCTION",
+   "heading": "Status of this Agreement and commencement"
+  },
+  {
+   "id": "cAMENDMENTS_TO_THE_2016_AGREEMENT",
+   "label": "AMENDMENTS TO THE 2016 AGREEMENT",
+   "at": "31|AMENDMENTS",
+   "heading": "AMENDMENTS TO THE 2016 AGREEMENT"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "32|2. Amendments",
+   "parent": "cAMENDMENTS_TO_THE_2016_AGREEMENT",
+   "heading": "Amendments"
+  },
+  {
+   "id": "cBBC_content",
+   "label": "BBC content",
+   "at": "36|BBC content",
+   "heading": "BBC content"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "37|3. Fairness",
+   "parent": "cBBC_content",
+   "heading": "Fairness, due impartiality, due accuracy, and editorial integrity"
+  },
+  {
+   "id": "c3(1)",
+   "label": "3(1)",
+   "at": "40|(1) The Board",
+   "parent": "c3"
+  },
+  {
+   "id": "c3(1)(a)",
+   "label": "3(1)(a)",
+   "at": "41|(a)",
+   "parent": "c3(1)"
+  },
+  {
+   "id": "c3(1)(b)",
+   "label": "3(1)(b)",
+   "at": "42|(b)",
+   "parent": "c3(1)"
+  },
+  {
+   "id": "c3(1)(c)",
+   "label": "3(1)(c)",
+   "at": "43|(c)",
+   "parent": "c3(1)"
+  },
+  {
+   "id": "c3(1A)",
+   "label": "3(1A)",
+   "at": "44|(1A)",
+   "parent": "c3"
+  },
+  {
+   "id": "cShifting_the_BBC’s_creative_focus",
+   "label": "Shifting the BBC’s creative focus",
+   "at": "45|Shifting",
+   "heading": "Shifting the BBC’s creative focus"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "46|4. Across",
+   "parent": "cShifting_the_BBC’s_creative_focus",
+   "heading": "Across the UK"
+  },
+  {
+   "id": "c5A",
+   "label": "5A",
+   "at": "48|5A.",
+   "parent": "c4",
+   "heading": "The BBC’s creative focus"
+  },
+  {
+   "id": "c5A(1)",
+   "label": "5A(1)",
+   "at": "49|(1)",
+   "parent": "c5A"
+  },
+  {
+   "id": "c5A(2)",
+   "label": "5A(2)",
+   "at": "50|(2)",
+   "parent": "c5A"
+  },
+  {
+   "id": "c5A(2)(a)",
+   "label": "5A(2)(a)",
+   "at": "51|(a)",
+   "parent": "c5A(2)"
+  },
+  {
+   "id": "c5A(2)(b)",
+   "label": "5A(2)(b)",
+   "at": "52|(b)",
+   "parent": "c5A(2)"
+  },
+  {
+   "id": "c5A(3)",
+   "label": "5A(3)",
+   "at": "53|(3)",
+   "parent": "c5A"
+  },
+  {
+   "id": "c5B",
+   "label": "5B",
+   "at": "54|5B.",
+   "parent": "c4",
+   "heading": "Further provision about TV network programme-making in the nations and regions"
+  },
+  {
+   "id": "c5B(1)",
+   "label": "5B(1)",
+   "at": "55|(1)",
+   "parent": "c5B"
+  },
+  {
+   "id": "c5B(2)",
+   "label": "5B(2)",
+   "at": "56|(2)",
+   "parent": "c5B"
+  },
+  {
+   "id": "c5B(2)(a)",
+   "label": "5B(2)(a)",
+   "at": "57|(a)",
+   "parent": "c5B(2)"
+  },
+  {
+   "id": "c5B(2)(b)",
+   "label": "5B(2)(b)",
+   "at": "58|(b)",
+   "parent": "c5B(2)"
+  },
+  {
+   "id": "c5B(3)",
+   "label": "5B(3)",
+   "at": "61|(3)",
+   "parent": "c5B"
+  },
+  {
+   "id": "c5C",
+   "label": "5C",
+   "at": "62|5C.",
+   "parent": "c4",
+   "heading": "Audio programme-making in the nations and regions"
+  },
+  {
+   "id": "c5C(1)",
+   "label": "5C(1)",
+   "at": "63|(1)",
+   "parent": "c5C"
+  },
+  {
+   "id": "c5C(2)",
+   "label": "5C(2)",
+   "at": "64|(2)",
+   "parent": "c5C"
+  },
+  {
+   "id": "c5C(2)(a)",
+   "label": "5C(2)(a)",
+   "at": "66|(a)",
+   "parent": "c5C(2)"
+  },
+  {
+   "id": "c5C(2)(a)(i)",
+   "label": "5C(2)(a)(i)",
+   "at": "67|(i)",
+   "parent": "c5C(2)(a)"
+  },
+  {
+   "id": "c5C(2)(a)(ii)",
+   "label": "5C(2)(a)(ii)",
+   "at": "68|(ii)",
+   "parent": "c5C(2)(a)"
+  },
+  {
+   "id": "c5C(2)(b)",
+   "label": "5C(2)(b)",
+   "at": "69|(b)",
+   "parent": "c5C(2)"
+  },
+  {
+   "id": "c5C(2)(b)(i)",
+   "label": "5C(2)(b)(i)",
+   "at": "70|(i)",
+   "parent": "c5C(2)(b)"
+  },
+  {
+   "id": "c5C(2)(b)(ii)",
+   "label": "5C(2)(b)(ii)",
+   "at": "71|(ii)",
+   "parent": "c5C(2)(b)"
+  },
+  {
+   "id": "c5C(2)(b)(iii)",
+   "label": "5C(2)(b)(iii)",
+   "at": "72|(iii)",
+   "parent": "c5C(2)(b)"
+  },
+  {
+   "id": "c5C(2)(b)(iv)",
+   "label": "5C(2)(b)(iv)",
+   "at": "73|(iv)",
+   "parent": "c5C(2)(b)"
+  },
+  {
+   "id": "c5C(3)",
+   "label": "5C(3)",
+   "at": "76|(3)",
+   "parent": "c5C"
+  },
+  {
+   "id": "cObligations_across_the_BBC_Group",
+   "label": "Obligations across the BBC Group",
+   "at": "77|Obligations",
+   "heading": "Obligations across the BBC Group"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "78|5. Further",
+   "parent": "cObligations_across_the_BBC_Group",
+   "heading": "Further provisions about Schedule 3"
+  },
+  {
+   "id": "cPART_2",
+   "label": "PART 2",
+   "at": "84|PART 2",
+   "parent": "c5",
+   "heading": "BBC GROUP OBLIGATIONS"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "85|15.",
+   "parent": "cPART_2",
+   "heading": "The “BBC Group”"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "87|16.",
+   "parent": "cPART_2",
+   "heading": "Apprentices"
+  },
+  {
+   "id": "c16(1)",
+   "label": "16(1)",
+   "at": "88|(1)",
+   "parent": "c16"
+  },
+  {
+   "id": "c16(1)(a)",
+   "label": "16(1)(a)",
+   "at": "89|(a)",
+   "parent": "c16(1)"
+  },
+  {
+   "id": "c16(1)(b)",
+   "label": "16(1)(b)",
+   "at": "90|(b)",
+   "parent": "c16(1)"
+  },
+  {
+   "id": "c16(1)(c)",
+   "label": "16(1)(c)",
+   "at": "91|(c)",
+   "parent": "c16(1)"
+  },
+  {
+   "id": "c16(2)",
+   "label": "16(2)",
+   "at": "92|(2)",
+   "parent": "c16"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "93|17.",
+   "parent": "cPART_2",
+   "heading": "Targets for the make-up of the BBC Group’s workforce"
+  },
+  {
+   "id": "c17(1)",
+   "label": "17(1)",
+   "at": "94|(1)",
+   "parent": "c17"
+  },
+  {
+   "id": "c17(2)",
+   "label": "17(2)",
+   "at": "95|(2)",
+   "parent": "c17"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "96|18.",
+   "parent": "cPART_2",
+   "heading": "Reporting on the international impact of the BBC’s commercial activities"
+  },
+  {
+   "id": "c18(a)",
+   "label": "18(a)",
+   "at": "97|(a)",
+   "parent": "c18"
+  },
+  {
+   "id": "c18(b)",
+   "label": "18(b)",
+   "at": "98|(b)",
+   "parent": "c18"
+  },
+  {
+   "id": "c5(a)",
+   "label": "5(a)",
+   "at": "100|(a)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(b)",
+   "label": "5(b)",
+   "at": "101|(b)",
+   "parent": "c5"
+  },
+  {
+   "id": "cFunding_for_S4C",
+   "label": "Funding for S4C",
+   "at": "102|Funding for S4C",
+   "heading": "Funding for S4C"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "103|6. Funding",
+   "parent": "cFunding_for_S4C",
+   "heading": "Funding for S4C"
+  },
+  {
+   "id": "c6(b)",
+   "label": "6(b)",
+   "at": "106#2|(b)",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(c)",
+   "label": "6(c)",
+   "at": "107|(c)",
+   "parent": "c6"
+  },
+  {
+   "id": "cAnnex",
+   "label": "Annex",
+   "at": "114|ANNEX",
+   "heading": "EQUALITY OF OPPORTUNITY"
+  },
+  {
+   "id": "cCommencement",
+   "label": "Commencement",
+   "at": "116|Commencement",
+   "parent": "cAnnex",
+   "heading": "Commencement"
+  },
+  {
+   "id": "cAnnex_1",
+   "label": "Annex 1",
+   "at": "117|1. These",
+   "parent": "cCommencement"
+  },
+  {
+   "id": "cInterpretation",
+   "label": "Interpretation",
+   "at": "118|Interpretation",
+   "parent": "cAnnex",
+   "heading": "Interpretation"
+  },
+  {
+   "id": "cAnnex_2",
+   "label": "Annex 2",
+   "at": "119|2.",
+   "parent": "cInterpretation"
+  },
+  {
+   "id": "cAnnex_2(1)",
+   "label": "Annex 2(1)",
+   "at": "119|(1)",
+   "parent": "cAnnex_2"
+  },
+  {
+   "id": "cAnnex_2(2)",
+   "label": "Annex 2(2)",
+   "at": "122|(2)",
+   "parent": "cAnnex_2"
+  },
+  {
+   "id": "cAmendment_to_paragraph_12(1)",
+   "label": "Amendment to paragraph 12(1)",
+   "at": "123|Amendment",
+   "parent": "cAnnex",
+   "heading": "Amendment to paragraph 12(1)"
+  },
+  {
+   "id": "cAnnex_3",
+   "label": "Annex 3",
+   "at": "124|3.",
+   "parent": "cAmendment_to_paragraph_12(1)"
+  },
+  {
+   "id": "cAnnex_3(1)",
+   "label": "Annex 3(1)",
+   "at": "125|(1)",
+   "parent": "cAnnex_3"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Digital, Culture, Media and Sport",
+   "kind": "public_body",
+   "at": "9|Secretary of State for Digital, Culture, Media and Sport",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT",
+    "Secretary of State for Culture, Media and Sport"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "British Broadcasting Corporation",
+   "kind": "company",
+   "at": "9|British Broadcasting Corporation",
+   "role": "BBC",
+   "aliases": [
+    "BBC",
+    "BRITISH BROADCASTING CORPORATION",
+    "Corporation"
+   ],
+   "not_in": [
+    "BBC Group",
+    "BBC Board",
+    "BBC Charter",
+    "BBC Framework Agreement",
+    "BBC Orchestras",
+    "BBC Radio 4 Extra",
+    "BBC Radio 5",
+    "BBC Radio 6 Music",
+    "BBC Asian Network",
+    "BBC Sounds",
+    "Royal Charter for the Continuance of the British Broadcasting Corporation"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "BBC Board",
+   "kind": "other",
+   "at": "18|BBC Board",
+   "role": "Board",
+   "aliases": [
+    "Board"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "BBC Group",
+   "kind": "class",
+   "at": "86|BBC Group",
+   "role": "BBC Group"
+  },
+  {
+   "id": "p5",
+   "name": "S4C",
+   "kind": "public_body",
+   "at": "24|S4C",
+   "note": "payee of the clause 6 sums; the paying verb is in the unamended 2016 clause"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "11|Secretary of State",
+   "meaning": "11|HER MAJESTY’S SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "12|BBC",
+   "meaning": "12|THE BRITISH BROADCASTING CORPORATION",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "13|2016 Agreement",
+   "meaning": "13|an agreement"
+  },
+  {
+   "id": "d4",
+   "term": "13#2|Charter",
+   "meaning": "13|the Royal Charter granted to the BBC"
+  },
+  {
+   "id": "d5",
+   "term": "29|2016 Agreement",
+   "meaning": "29|the Framework Agreement dated 7 November 2016"
+  },
+  {
+   "id": "d6",
+   "term": "35#1|enabling measures",
+   "meaning": "35|the making of any notification >> in order to enable their implementation"
+  },
+  {
+   "id": "d7",
+   "term": "50|across the UK objective",
+   "meaning": "50|the objective of enabling >> across the whole of the UK"
+  },
+  {
+   "id": "d8",
+   "term": "56#1|expenditure",
+   "meaning": "56|expenditure incurred in the UK which either >> to have it broadcast"
+  },
+  {
+   "id": "d9",
+   "term": "59|relevant TV programmes",
+   "meaning": "59|network programmes >> Demand Programme Services"
+  },
+  {
+   "id": "d10",
+   "term": "60|M25 area",
+   "meaning": "60|the area the outer boundary >> (M25)"
+  },
+  {
+   "id": "d11",
+   "term": "65#1|expenditure",
+   "meaning": "65|expenditure incurred in the UK which >> counted under (a)"
+  },
+  {
+   "id": "d12",
+   "term": "74|relevant radio programme",
+   "meaning": "74|a programme intended to be broadcast >> through BBC Sounds"
+  },
+  {
+   "id": "d13",
+   "term": "75|M25 area",
+   "meaning": "75|the area the outer boundary >> (M25)"
+  },
+  {
+   "id": "d14",
+   "term": "86|BBC Group",
+   "meaning": "86|the BBC and any entity >> consolidated group accounts",
+   "party": "p4"
+  },
+  {
+   "id": "d15",
+   "term": "92|apprentice",
+   "meaning": "92|any individual who enters >> apprenticeship schemes"
+  },
+  {
+   "id": "d16",
+   "term": "95|BBC’s workforce",
+   "meaning": "95|a reference to all individuals >> or elsewhere)"
+  },
+  {
+   "id": "d17",
+   "term": "120|BBC Framework Agreement",
+   "meaning": "120|the Agreement dated 7 November 2016 >> of the BBC Charter"
+  },
+  {
+   "id": "d18",
+   "term": "121|BBC Charter",
+   "meaning": "121|the Royal Charter for the Continuance >> on 8 December 2016"
+  }
+ ],
+ "conditions": [],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "1|May 2022",
+   "role": "other"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "3|May 2022",
+   "role": "other"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "9|26 May 2022",
+   "role": "agreement",
+   "value": "2022-05-26"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "13|7 November 2016",
+   "role": "other",
+   "value": "2016-11-07"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "13#1|December 2016",
+   "role": "other"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "13#2|December 2016",
+   "role": "other"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": "17|six years",
+   "role": "period",
+   "value": "6",
+   "unit": "year"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "29|7 November 2016",
+   "role": "other",
+   "value": "2016-11-07"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "29|December 2016",
+   "role": "other"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "55|31 December 2027",
+   "role": "deadline",
+   "value": "2027-12-31"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "63|31 December 2027",
+   "role": "deadline",
+   "value": "2027-12-31"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "at": "91|31 December 2023",
+   "role": "deadline",
+   "value": "2023-12-31"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "at": "117|26 May 2022",
+   "role": "effective",
+   "value": "2022-05-26"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "at": "120|7 November 2016",
+   "role": "other",
+   "value": "2016-11-07"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "at": "121|8 December 2016",
+   "role": "other",
+   "value": "2016-12-08"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "at": "128|26 May 2022",
+   "role": "signature",
+   "value": "2022-05-26"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": "49|by the end of the Charter period",
+   "anchor": "49|end of the Charter period"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": "55|by 31 December 2027",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "at": "61|by the date specified",
+   "anchor": "61|date specified"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "at": "63|by 31 December 2027",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": "76|by the date specified",
+   "anchor": "76|date specified"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": "89|by the end of 2025",
+   "anchor": "89|end of 2025"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "at": "91|by 31 December 2023",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": "94|by the end of the Charter",
+   "anchor": "94|end of the Charter"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "8|75%",
+   "value": "75",
+   "role": "minimum recycled content"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "55|60%",
+   "value": "60",
+   "role": "target share",
+   "base": "55|its expenditure on relevant TV programmes made in the United Kingdom"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "63|50%",
+   "value": "50",
+   "role": "target share",
+   "base": "63|its relevant expenditure on network radio programmes and music (taken together)"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": "90|30 per cent.",
+   "value": "30",
+   "role": "minimum share",
+   "base": "90|the external apprentice training places referred to in paragraph (a)"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "94|50%",
+   "value": "50",
+   "role": "workforce target",
+   "base": "94|its workforce"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "94|25%",
+   "value": "25",
+   "role": "workforce target",
+   "base": "94|its workforce"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "at": "94|20%",
+   "value": "20",
+   "role": "workforce target",
+   "base": "94|its workforce"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "at": "94|12%",
+   "value": "12",
+   "role": "workforce target",
+   "base": "94|its workforce"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "at": "106|£88,850,000",
+   "value": "88850000",
+   "currency": "GBP",
+   "role": "funding"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "at": "107|the amount for the previous financial year increased >> financial year in question",
+   "role": "funding"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "34|must",
+   "action": "34|include (in addition to the matters >> as amended by this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "35#1|will",
+   "action": "35|seek to secure",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "object is the enabling measures, shared with the next duty"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "35#2|will",
+   "action": "35|support the securing of, the enabling measures",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "41|oversee, set, review and publish plans >> content of the UK Public Services",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "42|ensure in particular >> content of the UK Public Services",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "43|be responsible for assessing >> plans and guidelines",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "44|must",
+   "action": "44|observe guidelines set under sub-paragraph (1)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "49|must",
+   "action": "49|use its best endeavours to deliver the “across the UK objective”",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "53|must",
+   "action": "53|include (in addition to the matters >> across the UK objective",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "55|must",
+   "action": "55|deliver plans to ensure that >> outside the M25 area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "61|must",
+   "action": "61|meet its obligations under this paragraph",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "63|must",
+   "action": "63|deliver plans to ensure that >> outside the M25 area",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "76|must",
+   "action": "76|meet its obligations under this paragraph",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "88|must",
+   "action": "89|increase the numbers participating >> 1000 apprentices per year",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "88|must",
+   "action": "90|seek to ensure that >> low socio-economic groups",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "88|must",
+   "action": "91|work in partnership with other appropriate bodies >> outside the M25 area",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "94|must",
+   "action": "94|deliver plans to make significant progress >> 12% disabled people",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "96#1|must",
+   "action": "96|report annually on the extent >> total reach outside the UK",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "106|in each of the financial years 2022/2023 and 2023/2024, £88,850,000",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "note": "replacement wording for a payment clause; no verb printed, payer per recital"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "107|in each of the financial years from 2024/2025 >> financial year in question",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "note": "as above"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "125|must",
+   "action": "125|make arrangements for promoting >> to such a group",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "25|recitals F and G"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "26|paragraph 12(3) of Schedule 3 to the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "26|Annex A",
+   "targets": [
+    "cAnnex"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "at": "33|sub-paragraph (3)"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "33|clauses 3 to 6",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "34|article 37(2) of the Charter",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "34|paragraphs 2, 5A to 5C and 16 to 18 of Schedule 3 to the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "38|Paragraph 2 of Schedule 3 to the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "44|sub-paragraph (1)",
+   "targets": [
+    "c3(1)"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "47|Schedule 3 to the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "47|paragraph 5",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "50|this paragraph",
+   "targets": [
+    "c5A"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "53|article 37(2) of the Charter",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "59|paragraph 7 of Schedule 2 to this Agreement",
+   "external": true
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "61|this paragraph",
+   "targets": [
+    "c5B"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "73#1|under (a)",
+   "targets": [
+    "c5C(2)(a)"
+   ]
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "76|this paragraph",
+   "targets": [
+    "c5C"
+   ]
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "79|Schedule 3 to the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "81#1|that Schedule",
+   "external": true
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "81|paragraphs 3 and 4 of this Agreement",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": "81#2|that Schedule",
+   "external": true
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "86|this Part of this Schedule",
+   "targets": [
+    "cPART_2"
+   ]
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "90|paragraph (a)",
+   "targets": [
+    "c16(1)(a)"
+   ]
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": "92|this paragraph",
+   "targets": [
+    "c16"
+   ]
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "at": "95|sub-paragraph (1)",
+   "targets": [
+    "c17(1)"
+   ]
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": "97|article 6(5) of the Charter",
+   "external": true
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "at": "99|clause 59(c) of the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "at": "100|Schedule 3",
+   "external": true
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": "101|paragraphs 5A (BBC’s creative focus), 5B >> nations and regions)",
+   "external": true
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "at": "104|Clause 39 of the 2016 Agreement",
+   "external": true
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "at": "105|paragraph (1)",
+   "external": true
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "at": "106|paragraph (3)(b)",
+   "external": true
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "at": "108|paragraph (4)",
+   "external": true
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "at": "115#1|paragraph 12 of Schedule 3 to the BBC Framework Agreement",
+   "external": true
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "at": "115|paragraph 12(3) of Schedule 3 to the BBC Framework Agreement",
+   "external": true
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "at": "120|article 53 of the BBC Charter",
+   "external": true
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "at": "122|paragraph 12 of Schedule 3 to the BBC Framework Agreement",
+   "external": true
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "at": "123|paragraph 12(1)",
+   "external": true
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "at": "124|paragraph 12 of Schedule 3 to the BBC Framework Agreement",
+   "external": true
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "at": "124|sub-paragraph (1)",
+   "external": true
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "at": "125|sub-paragraph (2)",
+   "external": true
+  }
+ ],
+ "consequences": [],
+ "end": "109|IN WITNESS",
+ "notes": "Quoted replacement wording inserted into the 2016 Agreement is labelled as clauses and norms of this deed."
+}

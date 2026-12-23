@@ -1,0 +1,945 @@
+{
+ "end": "29|IN WITNESS",
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cerus Corporation",
+   "kind": "company",
+   "role": "Cerus",
+   "aliases": [
+    "Cerus"
+   ],
+   "at": "2|Cerus Corporation"
+  },
+  {
+   "id": "p2",
+   "name": "Porex Corporation",
+   "kind": "company",
+   "role": "Porex",
+   "aliases": [
+    "Porex"
+   ],
+   "at": "2|Porex Corporation"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "6|1. New Exhibits"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. A new"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "13|3. The penultimate"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "14|4. A new"
+  },
+  {
+   "id": "c1.5.3",
+   "label": "1.5.3",
+   "parent": "c4",
+   "at": "15|1.5.3 Porex"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "21|5. A new"
+  },
+  {
+   "id": "c3a",
+   "label": "3a",
+   "heading": "Non-Production Related Work",
+   "parent": "c5",
+   "at": "21|3a Non-Production"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "26|6. A new"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "27|7. No other"
+  },
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "at": "34|Schedule 1"
+  },
+  {
+   "id": "aa1",
+   "label": "Exhibit AA-1",
+   "heading": "SPC 00562",
+   "parent": "s1",
+   "at": "34|Exhibit AA-1"
+  },
+  {
+   "id": "aa2",
+   "label": "Exhibit AA-2",
+   "heading": "SPC 00628",
+   "parent": "s1",
+   "at": "36|Exhibit AA-2"
+  },
+  {
+   "id": "aa3",
+   "label": "Exhibit AA-3",
+   "heading": "SPC 00628A",
+   "parent": "s1",
+   "at": "38|Exhibit AA-3"
+  },
+  {
+   "id": "aa4",
+   "label": "Exhibit AA-4",
+   "heading": "SPC 00628B",
+   "parent": "s1",
+   "at": "40|Exhibit AA-4"
+  },
+  {
+   "id": "s2",
+   "label": "Schedule 2",
+   "at": "42|Schedule 2"
+  },
+  {
+   "id": "exd1",
+   "label": "Exhibit D-1",
+   "heading": "Pricing",
+   "parent": "s2",
+   "at": "42|Exhibit D-1"
+  },
+  {
+   "id": "s3",
+   "label": "Schedule 3",
+   "heading": "FORM STATEMENT OF WORK",
+   "at": "44|SCHEDULE 3"
+  },
+  {
+   "id": "s3.1",
+   "label": "Approach",
+   "heading": "Approach",
+   "parent": "s3",
+   "at": "48|Approach"
+  },
+  {
+   "id": "s3.2",
+   "label": "Deliverables",
+   "heading": "Deliverables",
+   "parent": "s3",
+   "at": "48|Deliverables"
+  },
+  {
+   "id": "s3.3",
+   "label": "Obligations of Cerus, if any",
+   "heading": "Obligations of Cerus, if any",
+   "parent": "s3",
+   "at": "48|Obligations of Cerus, if any"
+  },
+  {
+   "id": "s3.4",
+   "label": "Specifications",
+   "heading": "Specifications",
+   "parent": "s3",
+   "at": "48|Specifications"
+  },
+  {
+   "id": "s3.5",
+   "label": "Points of Contact",
+   "heading": "Points of Contact",
+   "parent": "s3",
+   "at": "48|Points of Contact"
+  },
+  {
+   "id": "s3.6",
+   "label": "Budget",
+   "heading": "Budget",
+   "parent": "s3",
+   "at": "48|Budget"
+  },
+  {
+   "id": "s3.7",
+   "label": "Payment Schedule",
+   "heading": "Payment Schedule",
+   "parent": "s3",
+   "at": "48|Payment Schedule"
+  },
+  {
+   "id": "s3.8",
+   "label": "Term",
+   "heading": "Term",
+   "parent": "s3",
+   "at": "48|Term"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Amendment",
+   "meaning": "2|This First Amendment"
+  },
+  {
+   "id": "d2",
+   "term": "2#2|Cerus",
+   "meaning": "2|Cerus Corporation",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Porex",
+   "meaning": "2|Porex Corporation",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2#2|Agreement",
+   "meaning": "2|the Supply and Manufacturing Agreement >> Porex Corporation"
+  },
+  {
+   "id": "d5",
+   "term": "7|Revised Wafer Specifications",
+   "meaning": "7|the revised specifications for Platelet Wafers manufactured by Porex for Cerus"
+  },
+  {
+   "id": "d6",
+   "term": "11|New Pricing PO",
+   "meaning": "11|a new purchase order for Platelet Wafers"
+  },
+  {
+   "id": "d7",
+   "term": "14|Porex Capacity Limitations",
+   "meaning": "14|more than [*] units of [*] and [*] units of [*] in any [*]"
+  },
+  {
+   "id": "d8",
+   "term": "20#1|invoice errors",
+   "meaning": "20|identified errors, incomplete or inaccurate items"
+  },
+  {
+   "id": "d9",
+   "term": "21|Services",
+   "meaning": "21|development activities, engineering analysis >> under the Agreement"
+  },
+  {
+   "id": "d10",
+   "term": "23#1|Statement of Work",
+   "meaning": "23#1|such work order"
+  },
+  {
+   "id": "d11",
+   "term": "46#3|Agreement",
+   "meaning": "46|the Amended and Restated Supply >> effective April 1, 2018",
+   "note": "A second meaning, for the Statement of Work form."
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2017-04-01",
+   "role": "other",
+   "at": "2|April 1, 2017"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2018-06-22",
+   "role": "agreement",
+   "at": "2|22 day of June 2018"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2018-04-01",
+   "role": "effective",
+   "at": "10|April 1, 2018"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "period",
+   "at": "14#5|[*]"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "15|[*] days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "16|[*] days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "17#1|[*] days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "17#2|[*] days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "19|[*] days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline",
+   "at": "20|[*] days"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2017-04-01",
+   "role": "other",
+   "at": "46|April 1, 2017"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2018-04-01",
+   "role": "other",
+   "at": "46|April 1, 2018"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "effective",
+   "at": "50#1|___________"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "expiry",
+   "at": "50|____________"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "signature",
+   "at": "52|Dated"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": "54|Dated"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "price",
+   "at": "42#1|[*]",
+   "note": "Redacted price table."
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "price",
+   "at": "42#2|[*]",
+   "note": "Redacted price table."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "8|Unless otherwise agreed in writing"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "11|Upon Cerus' determination that the Protocol EPP-029- 886 can be discontinued"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "15|Unless otherwise expressly provided in the applicable Statement of Work"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "18|Upon approval by Cerus of the corrective plan"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "18|where applicable"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "20|if the aforementioned invoice errors >> original invoice date"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "23|If Porex begins to perform services >> agreed in writing"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "24|solely as necessary to perform the Services under that Statement of Work"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "anchor": "8|Cerus gives written notice >> the Revised Wafer Specifications",
+   "at": "8|until Cerus gives written notice >> the Revised Wafer Specifications"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "15|Cerus' receipt of the invoice submitted by Porex",
+   "at": "15|[*] days following Cerus' receipt of the invoice submitted by Porex"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "16|Porex's completion of the Services",
+   "at": "16|within [*] days from Porex's completion of the Services"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "at": "17|within [*] days"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "17|any notice of rejection",
+   "at": "17|Within [*] days of any notice of rejection"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": "19|within [*] days"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "times": [
+    "t10"
+   ],
+   "anchor": "20|the original invoice date",
+   "at": "20|later than [*] days from the original invoice date"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8#1|shall",
+   "action": "8|continue to manufacture and produce Platelet Wafers using the existing specifications for Platelet Wafers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "action": "8|gives written notice to Porex >> the Revised Wafer Specifications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Printed as the event that ends the duty before it."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "10|in its sole discretion",
+   "action": "10|determines, in its sole discretion, that the Protocol EPP-029-886 under which Porex is currently operating can be discontinued",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The trigger sits inside the action."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11|shall",
+   "action": "11|provide written notice thereof to Porex, along with a new purchase order for Platelet Wafers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": "14#1|shall",
+   "action": "14|require delivery of more than [*] units of [*] and [*] units of [*] in any [*]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'In no event' is printed away from 'shall'. The orders are Cerus's."
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "15#1|will",
+   "action": "15|invoice Cerus monthly for Services performed by Porex during the prior month",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|be due",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "15#2|will",
+   "action": "15|be included on each invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "16|shall have the right to",
+   "action": "16|accept or reject the Services, or any portion thereof, in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "16#2|shall",
+   "action": "16|be consistent with the criteria set forth in the Statement of Work, if any",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "17#2|shall",
+   "action": "17|present a corrective plan of action to Cerus",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|make the corrections",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "'at no additional expense to Cerus' is printed before the trigger."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "18#2|shall",
+   "action": "18|resubmit the corrected Services to Cerus",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|use reasonable efforts to provide to Porex >> a description of the disputed amounts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|negotiate in a timely, good faith manner to resolve billing queries",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": "20|will not have responsibility to",
+   "action": "20|pay for identified errors >> previously invoiced amounts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "21|submit to Porex written work orders >> under the Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|set forth the terms and conditions >> will perform the Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "What a work order from Cerus must contain."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "23#2|shall",
+   "action": "23|bear the costs of any expenses incurred prior to formal written agreement of the Statement of Work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "24|hereby consents to",
+   "action": "24|use of the Cerus Dedicated Space and Equipment, as specified in a Statement of Work",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Works like a licence to use the space."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "48|will",
+   "action": "48|be compensated as follows",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Form wording; the sums are not filled in."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "4|Section 3",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "4|Exhibit D",
+   "external": true
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "aa1",
+    "aa2",
+    "aa3",
+    "aa4"
+   ],
+   "at": "6|Exhibits AA-1, AA-2, AA-3 and AA-4"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "s1"
+   ],
+   "at": "6|Schedule 1"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "6|Exhibit A-5",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "6|Exhibit B-1",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "aa1",
+    "aa2",
+    "aa3",
+    "aa4"
+   ],
+   "at": "7|Exhibits AA-1, AA-2, AA-3 and AA-4"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": "9|Exhibit D-1"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "s2"
+   ],
+   "at": "9|Schedule 2"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": "10|Exhibit D-1"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "12|Exhibit D",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "13|Section 1.5.1",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "13#1|Exhibit D",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "exd1"
+   ],
+   "at": "13|Exhibit D-1"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "13|Section 1.3",
+   "external": true
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c1.5.3"
+   ],
+   "at": "14|Section 1.5.3"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c3a"
+   ],
+   "at": "21|Section 3a"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "s3"
+   ],
+   "at": "21|Schedule 3"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "26|Exhibit D",
+   "external": true
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "s2"
+   ],
+   "at": "26|Schedule 2"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c3a"
+   ],
+   "at": "26|Section 3a"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "27#1|Exhibit D",
+   "external": true
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "27#2|Exhibit D",
+   "external": true
+  }
+ ]
+}

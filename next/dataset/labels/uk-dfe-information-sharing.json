@@ -196,6 +196,7 @@
     "quote": "[local authority’s name]"
    },
    "note": "Template with a blank name. The bare label is sometimes used for local authorities in general.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 175,
@@ -421,6 +422,7 @@
     "quote": "[childminder agency’s name]"
    },
    "note": "Template with a blank name. The bare label is sometimes used for agencies in general.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 204,
@@ -1486,6 +1488,20 @@
    "found_by": "ab"
   },
   {
+   "relation": "during",
+   "times": [
+    "t26"
+   ],
+   "at": {
+    "start": 9566,
+    "end": 9590,
+    "quote": "every [agreed timeframe]"
+   },
+   "note": "how often the parties meet; the length is left blank",
+   "id": "lnew1",
+   "found_by": "b"
+  },
+  {
    "id": "l19",
    "relation": "within",
    "times": [
@@ -2457,6 +2473,9 @@
     "p2"
    ],
    "note": "How often to meet is not a deadline of any listed kind.",
+   "deadlines": [
+    "lnew1"
+   ],
    "found_by": "ab"
   },
   {
@@ -2553,19 +2572,5 @@
    "found_by": "a"
   }
  ],
- "consequences": [
-  {
-   "id": "q1",
-   "scope": "duty",
-   "duty": "n14",
-   "norm": "n17",
-   "at": {
-    "start": 4241,
-    "end": 4283,
-    "quote": "if the timeframes set out above are missed"
-   },
-   "note": "The help 'may include' escalation contacts if the timeframes are missed. Which timeframes is unclear; read as the time limit for background checks.",
-   "found_by": "a"
-  }
- ]
+ "consequences": []
 }

@@ -1,0 +1,35 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 124,
+ "not_shown": [
+  "a2",
+  "d1",
+  "d6",
+  "l18",
+  "n41",
+  "n6",
+  "r1",
+  "r4",
+  "x5",
+  "x6"
+ ],
+ "disputed": {
+  "x3": {
+   "why": "'At IER's discretion' says who picks the training format and does not switch the duty on or off.",
+   "should": "no condition"
+  },
+  "r5": {
+   "why": "'the training as described in this paragraph' means the training of paragraph 10, though the words sit in item 10(d).",
+   "should": "c10"
+  },
+  "n1": {
+   "why": "Later readers split on deadlines: [17] expressly times \"the monies discussed in paragraph 2\" / Batches 1-3 keep order and timing in different paragraphs as two norms LATER",
+   "should": "\"within 21 days of receiving fund transfer instructions from IER\" [17]"
+  },
+  "n32": {
+   "why": "Later readers split on deadlines: \"within 10 days\" attaches to \"send the records\", the separate second duty / Records must be compiled and sent \"within 10 days of each training session\"",
+   "should": "(none)"
+  }
+ }
+}

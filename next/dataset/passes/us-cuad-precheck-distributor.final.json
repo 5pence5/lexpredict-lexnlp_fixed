@@ -143,7 +143,8 @@
     "Principal",
     "PRINCIPAL"
    ],
-   "at": "1|Co-Diagnostics, Inc."
+   "at": "1|Co-Diagnostics, Inc.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -155,7 +156,8 @@
     "PRECHECK HEALTH SERVICES, INC."
    ],
    "at": "1|PreCheck Health Services, Inc.",
-   "note": "'DISTRIBUTOR' is left out because it also sits in the title 'DISTRIBUTOR AGREEMENT'."
+   "note": "'DISTRIBUTOR' is left out because it also sits in the title 'DISTRIBUTOR AGREEMENT'.",
+   "standing": "contracting"
   }
  ],
  "definitions": [

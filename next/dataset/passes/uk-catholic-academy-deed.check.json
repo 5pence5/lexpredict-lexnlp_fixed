@@ -1,0 +1,32 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 160,
+ "not_shown": [
+  "d11",
+  "d14",
+  "d25",
+  "l1",
+  "n16",
+  "n17",
+  "n48",
+  "n8",
+  "r9",
+  "x1",
+  "x4"
+ ],
+ "disputed": {
+  "n21": {
+   "why": "Later readers split on counterparties: Secretary of State acknowledges the right; Company carries out works under [62] and [76] / Company carries out works too, so consent right holds against both / Clause 4: Company joins solely to acknowledge commitments between Secretary of State and Trustees",
+   "should": "Secretary of State for Education + Company"
+  },
+  "n4": {
+   "why": "Later readers split on counterparties: duty arises only \"if requested ... in writing by the Diocesan Authority\" / Agreement recites Trustees' and Diocesan Authority's support; SoS agrees with both",
+   "should": "Diocesan Authority"
+  },
+  "n6": {
+   "why": "Later readers split on real: \"nothing shall interfere with the right\": only place giving it, so a right / \"Nothing shall interfere\" only reads the agreement; rights given elsewhere",
+   "should": "yes"
+  }
+ }
+}

@@ -113,6 +113,19 @@ repairs_alterations|Repairs and alterations|Maintaining, repairing or changing p
 casualty_condemnation|Casualty and condemnation|Damage to, destruction of or compulsory purchase of property
 agent_provisions|Agents and trustees|Appointment, powers, reliance, resignation and replacement of an agent or trustee
 increased_costs|Increased costs and rate changes|A lender's extra costs, illegality, unavailable rates and breakage
+grant_funding|Grant funding|Terms of a grant: its amount and purpose, eligible spending, claims, clawback and unspent funds
+staff_transfer|Staff transfer|Employees moving with the work (TUPE), their terms, pensions and related information
+freedom_of_information|Freedom of information|Public access to information laws, transparency and publishing the contract
+equality|Equality and non-discrimination|Equal treatment, discrimination, harassment and diversity
+service_levels|Service levels|Service standards and measures of performance, credits or deductions for missing them, improvement plans
+order_of_precedence|Order of precedence|Which document or provision wins when they conflict
+exit_management|Exit and handover|Planning and carrying out a handover to the customer or a new supplier
+business_continuity|Business continuity|Continuity and disaster recovery plans, backup and emergencies
+change_control|Change control|The procedure for changing services, scope or price, and changes in law
+minimum_purchase|Minimum purchase|A minimum order, volume, spend, sales or quota commitment, or its absence
+governance|Contract management|Committees, meetings, named representatives and how the parties manage the relationship
+conflicts_of_interest|Conflicts of interest|Avoiding and disclosing conflicts of interest
+health_safety|Health, safety and safeguarding|Health and safety, accidents, and protecting children or vulnerable adults
 """
 
 TYPES: Final[dict[str, tuple[str, str]]] = {

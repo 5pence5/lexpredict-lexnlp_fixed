@@ -1,0 +1,2388 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-lifeway-endorsement",
+ "language": "en",
+ "title": "LifewayFoodsInc 20160316 10-K EX-10.24 9489766 EX-10.24 Endorsement Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "endorsement",
+ "split": "dev",
+ "group": "cuad-lifewayfoodsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "7e7661f3d61df42a24e9ebd55ee2e95a11a084fa5dee11e00153a297e710f4ed",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "License",
+   "at": {
+    "start": 524,
+    "end": 1469,
+    "quote": "1. License - Individual grants Lifeway together with its affiliates, subsidiaries, parent companies and their representatives and employees have an unlimited, perpetual, non-exclusive, worldwide and, except as set forth in Section 9, royalty-free, right to use, reuse, publish, reproduce, perform, copy, create derivative works, exhibit, broadcast, and display throughout the world the name, image and likeness of Individual in Marketing Materials (as defined below) in connection with marketing, advertising or otherwise promoting the Lifeway products and/or services and for historical reference and display purposes and other internal purposes, including without limitation, internal sales meetings. Notwithstanding anything herein to the contrary, Lifeway shall be under no obligation to cause the Marketing Materials to be displayed, published or performed. Individual further waives the right to inspect or approve the Marketing Materials."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Marketing Materials",
+   "at": {
+    "start": 1470,
+    "end": 2470,
+    "quote": "2. Marketing Materials - Marketing Materials shall mean those marketing, sales, advertising, publicity and promotional materials produced by Lifeway or produced on Lifeway's behalf that contain Individual's biographical materials, name, nickname, likeness, voice, photograph, signature or facsimile thereof, reviews, endorsements, testimonials, demonstrations, depictions of the same, or other identifying personal characteristics made in any and all forms of media, that reflect the personal opinions and views of the Individual in connection with Lifeway products and/or services in whatever medium whether now known or hereafter created including, without limitation, websites, intranets, social media, radio and television commercials, video and audio tapes, digitally formatted computer media including but not limited to internet and CD-ROMs, product labels, product packaging, point-of-purchase materials, trade, direct mail, magazines, newspapers, coupons, free standing inserts, and posters."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Release",
+   "at": {
+    "start": 2471,
+    "end": 3129,
+    "quote": "3. Release - Individual hereby releases and discharges Lifeway from any and all claims, demands, or causes of action in law or equity that he or she may have or may hereafter acquire, including without limitation in connection with any prior use, reuse, publication, reproduction, performance, copy, creation of derivative works, exhibition, broadcast, and display of the name, image and likeness of Individual and any and all claims for libel, slander, invasion of privacy, copyright or trademark violation, right of publicity, or false light, that may arise out of or in connection with the use of the Marketing Materials in accordance with this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Right to Edit",
+   "at": {
+    "start": 3130,
+    "end": 3647,
+    "quote": "4. Right to Edit - Lifeway may modify and vary the Marketing Materials produced hereunder, as it may elect, and to make additional versions of such Marketing Materials in any manner without approval from Individual; provided that Individual shall not be required to render any services in connection with the production of such modifications or variations. Moreover, Individual understands and agrees that Lifeway may use the Marketing Materials with or without her name.\n\nSource: LIFEWAY FOODS, INC., 10-K, 3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Ownership",
+   "at": {
+    "start": 3653,
+    "end": 4045,
+    "quote": "5. Ownership - Individual agrees that she does not have, and shall not claim to have, either under this Agreement or otherwise, any right, title or interest of any kind or nature in and to the ideas, likenesses, images, announcements, phrases, titles, music or words used in the Marketing Materials, and that all rights therein, including the copyright, are recognized to be owned by Lifeway."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Non-Competing Services",
+   "at": {
+    "start": 4046,
+    "end": 4695,
+    "quote": "6. Non-Competing Services - Individual agrees that, during the Term hereof, she will not render similar services for, or permit the use of her name, nickname, likeness, voice, live or recorded performance, photograph, signature or facsimile thereof, and biographical materials in advertising or publicizing in any medium for any other Kefir product, yogurt product, cheese, frozen desserts and other products that compete with products manufactured or distributed by Lifeway and its affiliates, subsidiaries and parent companies other than those products manufactured or distributed by Lifeway and its affiliates, subsidiaries, and parent companies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Representation",
+   "at": {
+    "start": 4696,
+    "end": 4947,
+    "quote": "7. Representation - Individual represents and warrants that any testimonial or review provided reflects her own honest opinions, findings, beliefs, or experiences. Individual represents that she is a bona fide user of Lifeway products and/or services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Indemnification",
+   "at": {
+    "start": 4948,
+    "end": 5220,
+    "quote": "8. Indemnification - Individual agrees to indemnify, defend and hold harmless Lifeway from and against any and all claims, actions, causes or other expenses incurred arising from any misrepresentations or false statements made by the Individual in the Marketing Materials."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Compensation",
+   "at": {
+    "start": 5221,
+    "end": 6598,
+    "quote": "9. Compensation (a) In consideration of the rights granted by Individual hereunder, Lifeway agrees to pay Individual a royalty (the \"Royalty\") equal to $0.02 for each Lifeway product or individual item sold by Lifeway during each calendar month of the Term bearing Individual's first name, last name or other identifying personal characteristics; provided, however, the Royalty will cease being paid upon the death of Individual. Notwithstanding anything to the contrary herein, the Royalty will not exceed $50,000 in any month. All undisputed Royalty payments shall be made in U.S. dollars in cash or to the order of Individual and shall be due and payable within thirty (30) days after the end of each calendar month for sales during the previous month. (b) All amounts due under this Agreement are net of any applicable taxes, duties, fees or governmental charges, including without limitation, transfer tax, sales tax, use tax, consumption tax, value-added tax, excise tax, import tax, export tax, and custom duties (collectively \"Taxes\"). Accordingly, Lifeway will be solely responsible for the payment of all Taxes, together with any related liabilities (including interest and penalties), imposed upon it by law or any governmental authority for which Lifeway is primarily liable. (c) The Royalty due hereunder shall be paid to Individual at the address set forth above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": {
+    "start": 5237,
+    "end": 5976,
+    "quote": "(a) In consideration of the rights granted by Individual hereunder, Lifeway agrees to pay Individual a royalty (the \"Royalty\") equal to $0.02 for each Lifeway product or individual item sold by Lifeway during each calendar month of the Term bearing Individual's first name, last name or other identifying personal characteristics; provided, however, the Royalty will cease being paid upon the death of Individual. Notwithstanding anything to the contrary herein, the Royalty will not exceed $50,000 in any month. All undisputed Royalty payments shall be made in U.S. dollars in cash or to the order of Individual and shall be due and payable within thirty (30) days after the end of each calendar month for sales during the previous month."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": {
+    "start": 5977,
+    "end": 6508,
+    "quote": "(b) All amounts due under this Agreement are net of any applicable taxes, duties, fees or governmental charges, including without limitation, transfer tax, sales tax, use tax, consumption tax, value-added tax, excise tax, import tax, export tax, and custom duties (collectively \"Taxes\"). Accordingly, Lifeway will be solely responsible for the payment of all Taxes, together with any related liabilities (including interest and penalties), imposed upon it by law or any governmental authority for which Lifeway is primarily liable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": {
+    "start": 6509,
+    "end": 6598,
+    "quote": "(c) The Royalty due hereunder shall be paid to Individual at the address set forth above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Confidentiality",
+   "at": {
+    "start": 6599,
+    "end": 7372,
+    "quote": "10. Confidentiality - With respect to this Agreement and any information supplied in connection with this Agreement and designated by the disclosing party as confidential, the recipient agrees to: (i) protect the confidential information in a reasonable and appropriate manner; (ii) use confidential information only to perform its obligations under this Agreement; and (iii) reproduce confidential information only as required to perform its obligations under this Agreement. This section shall not apply to information that is: (i) publicly known; (ii) already known to the recipient; (iii) disclosed to a third party without restriction; (iv) independently developed; or (v) disclosed pursuant to legal requirement or order.\n\nSource: LIFEWAY FOODS, INC., 10-K, 3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10i",
+   "label": "10(i)",
+   "parent": "c10",
+   "at": {
+    "start": 6796,
+    "end": 6876,
+    "quote": "(i) protect the confidential information in a reasonable and appropriate manner;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10ii",
+   "label": "10(ii)",
+   "parent": "c10",
+   "at": {
+    "start": 6877,
+    "end": 6968,
+    "quote": "(ii) use confidential information only to perform its obligations under this Agreement; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10iii",
+   "label": "10(iii)",
+   "parent": "c10",
+   "at": {
+    "start": 6969,
+    "end": 7128,
+    "quote": "(iii) reproduce confidential information only as required to perform its obligations under this Agreement. This section shall not apply to information that is:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10xi",
+   "label": "10(i) (alternative)",
+   "parent": "c10",
+   "at": {
+    "start": 7129,
+    "end": 7148,
+    "quote": "(i) publicly known;"
+   },
+   "note": "Second list in clause 10; the numbers start again.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10xii",
+   "label": "10(ii) (alternative)",
+   "parent": "c10",
+   "at": {
+    "start": 7149,
+    "end": 7185,
+    "quote": "(ii) already known to the recipient;"
+   },
+   "note": "Second list in clause 10; the numbers start again.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10xiii",
+   "label": "10(iii) (alternative)",
+   "parent": "c10",
+   "at": {
+    "start": 7186,
+    "end": 7239,
+    "quote": "(iii) disclosed to a third party without restriction;"
+   },
+   "note": "Second list in clause 10; the numbers start again.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10xiv",
+   "label": "10(iv)",
+   "parent": "c10",
+   "at": {
+    "start": 7240,
+    "end": 7272,
+    "quote": "(iv) independently developed; or"
+   },
+   "note": "Second list in clause 10; the numbers start again.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10xv",
+   "label": "10(v)",
+   "parent": "c10",
+   "at": {
+    "start": 7273,
+    "end": 7372,
+    "quote": "(v) disclosed pursuant to legal requirement or order.\n\nSource: LIFEWAY FOODS, INC., 10-K, 3/16/2016"
+   },
+   "note": "Second list in clause 10; the numbers start again.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Mutual Representations, Warranties and Covenants",
+   "at": {
+    "start": 7378,
+    "end": 8263,
+    "quote": "11. Mutual Representations, Warranties and Covenants - Each party (the \"Warranting Party\"), to induce the other party to enter into this Agreement, represents, warrants and covenants that: (a) the Warranting Party has the full right and authority, and possesses all licenses, permits, authorizations and rights to intellectual property required to enter into this Agreement and to perform the acts required of it hereunder; (b) the performance by the Warranting Party pursuant to this Agreement and/or the rights in this Agreement granted to the other party will not conflict with or result in a breach or violation of any of the terms or provisions, or constitute a default under any agreement by which the Warranting Party is bound; and (c) with respect to the performance of its obligations hereunder, the Warranting Party will comply with all applicable laws, rules and regulation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11a",
+   "label": "11(a)",
+   "parent": "c11",
+   "at": {
+    "start": 7567,
+    "end": 7801,
+    "quote": "(a) the Warranting Party has the full right and authority, and possesses all licenses, permits, authorizations and rights to intellectual property required to enter into this Agreement and to perform the acts required of it hereunder;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11b",
+   "label": "11(b)",
+   "parent": "c11",
+   "at": {
+    "start": 7802,
+    "end": 8116,
+    "quote": "(b) the performance by the Warranting Party pursuant to this Agreement and/or the rights in this Agreement granted to the other party will not conflict with or result in a breach or violation of any of the terms or provisions, or constitute a default under any agreement by which the Warranting Party is bound; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11c",
+   "label": "11(c)",
+   "parent": "c11",
+   "at": {
+    "start": 8117,
+    "end": 8263,
+    "quote": "(c) with respect to the performance of its obligations hereunder, the Warranting Party will comply with all applicable laws, rules and regulation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Assignment",
+   "at": {
+    "start": 8264,
+    "end": 8485,
+    "quote": "12. Assignment - Neither party will assign any of its rights or obligations under this Agreement without the prior written consent of the other party, such consent not to be unreasonably, conditioned, withheld or delayed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Notice",
+   "at": {
+    "start": 8486,
+    "end": 8802,
+    "quote": "13. Notice - Notices to the parties shall be sent via overnight mail or U.S. Certified Mail or overnight express or priority mail to the addresses listed in the Agreement. Either party may change its address upon written notice to the other party. Written notices for approvals under this agreement may be via email."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 8803,
+    "end": 8831,
+    "quote": "14. [Intentionally Omitted.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Choice of Law and Forum",
+   "at": {
+    "start": 8832,
+    "end": 9008,
+    "quote": "15. Choice of Law and Forum - This Agreement will be construed and governed in accordance with the laws of the State of Illinois, without regard to conflict of laws principles."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Survival",
+   "at": {
+    "start": 9009,
+    "end": 9239,
+    "quote": "16. Survival - Unless and to the extent otherwise specified herein, all terms of this Agreement which by their nature extend beyond its termination, remain in effect until fulfilled, and apply to respective successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Force Majeure",
+   "at": {
+    "start": 9240,
+    "end": 9575,
+    "quote": "17. Force Majeure - If performance hereunder is prevented, restricted or interfered with by any act or condition whatsoever beyond the reasonable control of a party, the party so affected, upon giving prompt notice to the other party, will be excused from such performance to the extent of such prevention, restriction or interference."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Waiver",
+   "at": {
+    "start": 9576,
+    "end": 9835,
+    "quote": "18. Waiver - The waiver by either party of a breach or a default of any provision of this Agreement by the other party will not be construed as a waiver of any succeeding breach of the same or any other provision.\n\nSource: LIFEWAY FOODS, INC., 10-K, 3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Counterparts and Facsimile Signatures",
+   "at": {
+    "start": 9841,
+    "end": 10073,
+    "quote": "19. Counterparts and Facsimile Signatures - This Agreement may be executed in multiple counterparts and via facsimile, each of which will be deemed to be an original, but all of which together constitute one and the same instrument."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Entire Agreement and Amendment",
+   "at": {
+    "start": 10074,
+    "end": 10599,
+    "quote": "20. Entire Agreement and Amendment - This Agreement, together with all exhibits, schedules and attachments, constitutes the entire agreement between the parties with respect to the subject matter hereof. This Agreement supersedes, and the terms of this Agreement govern, any prior agreements with respect to the subject matter hereof with the exception of any prior confidentiality agreements between the parties. This Agreement may only be changed by mutual agreement of authorized representatives of the parties in writing."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Lifeway Foods, Inc.",
+   "kind": "company",
+   "role": "Lifeway",
+   "aliases": [
+    "Lifeway",
+    "LIFEWAY FOODS, INC."
+   ],
+   "at": {
+    "start": 150,
+    "end": 169,
+    "quote": "Lifeway Foods, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 150,
+     "end": 169,
+     "quote": "Lifeway Foods, Inc."
+    },
+    {
+     "start": 172,
+     "end": 179,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 381,
+     "end": 388,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 555,
+     "end": 562,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1060,
+     "end": 1067,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1276,
+     "end": 1283,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1611,
+     "end": 1618,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1634,
+     "end": 1641,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 2019,
+     "end": 2026,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 2526,
+     "end": 2533,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 3149,
+     "end": 3156,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 3536,
+     "end": 3543,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 3611,
+     "end": 3630,
+     "quote": "LIFEWAY FOODS, INC."
+    },
+    {
+     "start": 4037,
+     "end": 4044,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4513,
+     "end": 4520,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4632,
+     "end": 4639,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4914,
+     "end": 4921,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5026,
+     "end": 5033,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5305,
+     "end": 5312,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5388,
+     "end": 5395,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5431,
+     "end": 5438,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 6278,
+     "end": 6285,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 6480,
+     "end": 6487,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 7336,
+     "end": 7355,
+     "quote": "LIFEWAY FOODS, INC."
+    },
+    {
+     "start": 9799,
+     "end": 9818,
+     "quote": "LIFEWAY FOODS, INC."
+    },
+    {
+     "start": 10619,
+     "end": 10626,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 10784,
+     "end": 10803,
+     "quote": "Lifeway Foods, Inc."
+    },
+    {
+     "start": 10960,
+     "end": 10979,
+     "quote": "LIFEWAY FOODS, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Ludmila Smolyansky",
+   "kind": "person",
+   "role": "Individual",
+   "aliases": [
+    "Individual"
+   ],
+   "at": {
+    "start": 271,
+    "end": 289,
+    "quote": "Ludmila Smolyansky"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 271,
+     "end": 289,
+     "quote": "Ludmila Smolyansky"
+    },
+    {
+     "start": 291,
+     "end": 301,
+     "quote": "Individual"
+    },
+    {
+     "start": 393,
+     "end": 403,
+     "quote": "Individual"
+    },
+    {
+     "start": 537,
+     "end": 547,
+     "quote": "Individual"
+    },
+    {
+     "start": 938,
+     "end": 948,
+     "quote": "Individual"
+    },
+    {
+     "start": 1387,
+     "end": 1397,
+     "quote": "Individual"
+    },
+    {
+     "start": 1664,
+     "end": 1674,
+     "quote": "Individual"
+    },
+    {
+     "start": 1989,
+     "end": 1999,
+     "quote": "Individual"
+    },
+    {
+     "start": 2484,
+     "end": 2494,
+     "quote": "Individual"
+    },
+    {
+     "start": 2871,
+     "end": 2881,
+     "quote": "Individual"
+    },
+    {
+     "start": 3334,
+     "end": 3344,
+     "quote": "Individual"
+    },
+    {
+     "start": 3360,
+     "end": 3370,
+     "quote": "Individual"
+    },
+    {
+     "start": 3497,
+     "end": 3507,
+     "quote": "Individual"
+    },
+    {
+     "start": 3668,
+     "end": 3678,
+     "quote": "Individual"
+    },
+    {
+     "start": 4074,
+     "end": 4084,
+     "quote": "Individual"
+    },
+    {
+     "start": 4716,
+     "end": 4726,
+     "quote": "Individual"
+    },
+    {
+     "start": 4860,
+     "end": 4870,
+     "quote": "Individual"
+    },
+    {
+     "start": 4969,
+     "end": 4979,
+     "quote": "Individual"
+    },
+    {
+     "start": 5182,
+     "end": 5192,
+     "quote": "Individual"
+    },
+    {
+     "start": 5283,
+     "end": 5293,
+     "quote": "Individual"
+    },
+    {
+     "start": 5327,
+     "end": 5337,
+     "quote": "Individual"
+    },
+    {
+     "start": 5486,
+     "end": 5496,
+     "quote": "Individual"
+    },
+    {
+     "start": 5639,
+     "end": 5649,
+     "quote": "Individual"
+    },
+    {
+     "start": 5839,
+     "end": 5849,
+     "quote": "Individual"
+    },
+    {
+     "start": 6556,
+     "end": 6566,
+     "quote": "Individual"
+    },
+    {
+     "start": 10704,
+     "end": 10714,
+     "quote": "Individual"
+    },
+    {
+     "start": 10804,
+     "end": 10822,
+     "quote": "Ludmila Smolyansky"
+    },
+    {
+     "start": 10856,
+     "end": 10874,
+     "quote": "Ludmila Smolyansky"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 66,
+    "end": 75,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 37,
+    "end": 63,
+    "quote": "This Endorsement Agreement"
+   },
+   "uses": [
+    {
+     "start": 54,
+     "end": 63,
+     "quote": "Agreement"
+    },
+    {
+     "start": 66,
+     "end": 75,
+     "quote": "Agreement"
+    },
+    {
+     "start": 498,
+     "end": 507,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3119,
+     "end": 3128,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3757,
+     "end": 3766,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6008,
+     "end": 6017,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6642,
+     "end": 6651,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6705,
+     "end": 6714,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6954,
+     "end": 6963,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7065,
+     "end": 7074,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7515,
+     "end": 7524,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7742,
+     "end": 7751,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7863,
+     "end": 7872,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7899,
+     "end": 7908,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8351,
+     "end": 8360,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8647,
+     "end": 8656,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8867,
+     "end": 8876,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9095,
+     "end": 9104,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9666,
+     "end": 9675,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9890,
+     "end": 9899,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10085,
+     "end": 10094,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10116,
+     "end": 10125,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10283,
+     "end": 10292,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10327,
+     "end": 10336,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10493,
+     "end": 10502,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10690,
+     "end": 10699,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10730,
+     "end": 10739,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 117,
+    "end": 131,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 91,
+    "end": 114,
+    "quote": "14th day of March, 2016"
+   },
+   "uses": [
+    {
+     "start": 117,
+     "end": 131,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 10768,
+     "end": 10782,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 172,
+    "end": 179,
+    "quote": "Lifeway"
+   },
+   "meaning": {
+    "start": 150,
+    "end": 169,
+    "quote": "Lifeway Foods, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 150,
+     "end": 157,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 172,
+     "end": 179,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 381,
+     "end": 388,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 555,
+     "end": 562,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1060,
+     "end": 1067,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1276,
+     "end": 1283,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1611,
+     "end": 1618,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 1634,
+     "end": 1641,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 2019,
+     "end": 2026,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 2526,
+     "end": 2533,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 3149,
+     "end": 3156,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 3536,
+     "end": 3543,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4037,
+     "end": 4044,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4513,
+     "end": 4520,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4632,
+     "end": 4639,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 4914,
+     "end": 4921,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5026,
+     "end": 5033,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5305,
+     "end": 5312,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5388,
+     "end": 5395,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 5431,
+     "end": 5438,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 6278,
+     "end": 6285,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 6480,
+     "end": 6487,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 10619,
+     "end": 10626,
+     "quote": "Lifeway"
+    },
+    {
+     "start": 10784,
+     "end": 10791,
+     "quote": "Lifeway"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 291,
+    "end": 301,
+    "quote": "Individual"
+   },
+   "meaning": {
+    "start": 271,
+    "end": 289,
+    "quote": "Ludmila Smolyansky"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 291,
+     "end": 301,
+     "quote": "Individual"
+    },
+    {
+     "start": 393,
+     "end": 403,
+     "quote": "Individual"
+    },
+    {
+     "start": 537,
+     "end": 547,
+     "quote": "Individual"
+    },
+    {
+     "start": 938,
+     "end": 948,
+     "quote": "Individual"
+    },
+    {
+     "start": 1387,
+     "end": 1397,
+     "quote": "Individual"
+    },
+    {
+     "start": 1664,
+     "end": 1674,
+     "quote": "Individual"
+    },
+    {
+     "start": 1989,
+     "end": 1999,
+     "quote": "Individual"
+    },
+    {
+     "start": 2484,
+     "end": 2494,
+     "quote": "Individual"
+    },
+    {
+     "start": 2871,
+     "end": 2881,
+     "quote": "Individual"
+    },
+    {
+     "start": 3334,
+     "end": 3344,
+     "quote": "Individual"
+    },
+    {
+     "start": 3360,
+     "end": 3370,
+     "quote": "Individual"
+    },
+    {
+     "start": 3497,
+     "end": 3507,
+     "quote": "Individual"
+    },
+    {
+     "start": 3668,
+     "end": 3678,
+     "quote": "Individual"
+    },
+    {
+     "start": 4074,
+     "end": 4084,
+     "quote": "Individual"
+    },
+    {
+     "start": 4716,
+     "end": 4726,
+     "quote": "Individual"
+    },
+    {
+     "start": 4860,
+     "end": 4870,
+     "quote": "Individual"
+    },
+    {
+     "start": 4969,
+     "end": 4979,
+     "quote": "Individual"
+    },
+    {
+     "start": 5182,
+     "end": 5192,
+     "quote": "Individual"
+    },
+    {
+     "start": 5283,
+     "end": 5293,
+     "quote": "Individual"
+    },
+    {
+     "start": 5327,
+     "end": 5337,
+     "quote": "Individual"
+    },
+    {
+     "start": 5486,
+     "end": 5496,
+     "quote": "Individual"
+    },
+    {
+     "start": 5639,
+     "end": 5649,
+     "quote": "Individual"
+    },
+    {
+     "start": 5839,
+     "end": 5849,
+     "quote": "Individual"
+    },
+    {
+     "start": 6556,
+     "end": 6566,
+     "quote": "Individual"
+    },
+    {
+     "start": 10704,
+     "end": 10714,
+     "quote": "Individual"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 441,
+    "end": 448,
+    "quote": "parties"
+   },
+   "meaning": {
+    "start": 381,
+    "end": 403,
+    "quote": "Lifeway and Individual"
+   },
+   "uses": [
+    {
+     "start": 441,
+     "end": 448,
+     "quote": "parties"
+    },
+    {
+     "start": 8514,
+     "end": 8521,
+     "quote": "parties"
+    },
+    {
+     "start": 10227,
+     "end": 10234,
+     "quote": "parties"
+    },
+    {
+     "start": 10479,
+     "end": 10486,
+     "quote": "parties"
+    },
+    {
+     "start": 10580,
+     "end": 10587,
+     "quote": "parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 473,
+    "end": 478,
+    "quote": "party"
+   },
+   "meaning": {
+    "start": 381,
+    "end": 403,
+    "quote": "Lifeway and Individual"
+   },
+   "note": "Used for each of them individually.",
+   "uses": [
+    {
+     "start": 473,
+     "end": 478,
+     "quote": "party"
+    },
+    {
+     "start": 6748,
+     "end": 6753,
+     "quote": "party"
+    },
+    {
+     "start": 7213,
+     "end": 7218,
+     "quote": "party"
+    },
+    {
+     "start": 7438,
+     "end": 7443,
+     "quote": "party"
+    },
+    {
+     "start": 7490,
+     "end": 7495,
+     "quote": "party"
+    },
+    {
+     "start": 7930,
+     "end": 7935,
+     "quote": "party"
+    },
+    {
+     "start": 8289,
+     "end": 8294,
+     "quote": "party"
+    },
+    {
+     "start": 8408,
+     "end": 8413,
+     "quote": "party"
+    },
+    {
+     "start": 8665,
+     "end": 8670,
+     "quote": "party"
+    },
+    {
+     "start": 8727,
+     "end": 8732,
+     "quote": "party"
+    },
+    {
+     "start": 9399,
+     "end": 9404,
+     "quote": "party"
+    },
+    {
+     "start": 9410,
+     "end": 9415,
+     "quote": "party"
+    },
+    {
+     "start": 9468,
+     "end": 9473,
+     "quote": "party"
+    },
+    {
+     "start": 9610,
+     "end": 9615,
+     "quote": "party"
+    },
+    {
+     "start": 9689,
+     "end": 9694,
+     "quote": "party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1495,
+    "end": 1514,
+    "quote": "Marketing Materials"
+   },
+   "meaning": {
+    "start": 1526,
+    "end": 2469,
+    "quote": "those marketing, sales, advertising, publicity and promotional materials produced by Lifeway or produced on Lifeway's behalf that contain Individual's biographical materials, name, nickname, likeness, voice, photograph, signature or facsimile thereof, reviews, endorsements, testimonials, demonstrations, depictions of the same, or other identifying personal characteristics made in any and all forms of media, that reflect the personal opinions and views of the Individual in connection with Lifeway products and/or services in whatever medium whether now known or hereafter created including, without limitation, websites, intranets, social media, radio and television commercials, video and audio tapes, digitally formatted computer media including but not limited to internet and CD-ROMs, product labels, product packaging, point-of-purchase materials, trade, direct mail, magazines, newspapers, coupons, free standing inserts, and posters"
+   },
+   "uses": [
+    {
+     "start": 952,
+     "end": 971,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 1326,
+     "end": 1345,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 1449,
+     "end": 1468,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 1473,
+     "end": 1492,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 1495,
+     "end": 1514,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 3075,
+     "end": 3094,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 3181,
+     "end": 3200,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 3278,
+     "end": 3297,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 3556,
+     "end": 3575,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 3932,
+     "end": 3951,
+     "quote": "Marketing Materials"
+    },
+    {
+     "start": 5200,
+     "end": 5219,
+     "quote": "Marketing Materials"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 5354,
+    "end": 5361,
+    "quote": "Royalty"
+   },
+   "meaning": {
+    "start": 5338,
+    "end": 5347,
+    "quote": "a royalty"
+   },
+   "uses": [
+    {
+     "start": 5354,
+     "end": 5361,
+     "quote": "Royalty"
+    },
+    {
+     "start": 5591,
+     "end": 5598,
+     "quote": "Royalty"
+    },
+    {
+     "start": 5704,
+     "end": 5711,
+     "quote": "Royalty"
+    },
+    {
+     "start": 5765,
+     "end": 5772,
+     "quote": "Royalty"
+    },
+    {
+     "start": 6517,
+     "end": 6524,
+     "quote": "Royalty"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 6256,
+    "end": 6261,
+    "quote": "Taxes"
+   },
+   "meaning": {
+    "start": 6029,
+    "end": 6240,
+    "quote": "any applicable taxes, duties, fees or governmental charges, including without limitation, transfer tax, sales tax, use tax, consumption tax, value-added tax, excise tax, import tax, export tax, and custom duties"
+   },
+   "uses": [
+    {
+     "start": 6256,
+     "end": 6261,
+     "quote": "Taxes"
+    },
+    {
+     "start": 6336,
+     "end": 6341,
+     "quote": "Taxes"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 7450,
+    "end": 7466,
+    "quote": "Warranting Party"
+   },
+   "meaning": {
+    "start": 7433,
+    "end": 7443,
+    "quote": "Each party"
+   },
+   "uses": [
+    {
+     "start": 7450,
+     "end": 7466,
+     "quote": "Warranting Party"
+    },
+    {
+     "start": 7575,
+     "end": 7591,
+     "quote": "Warranting Party"
+    },
+    {
+     "start": 7829,
+     "end": 7845,
+     "quote": "Warranting Party"
+    },
+    {
+     "start": 8086,
+     "end": 8102,
+     "quote": "Warranting Party"
+    },
+    {
+     "start": 8187,
+     "end": 8203,
+     "quote": "Warranting Party"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 4575,
+    "end": 4694,
+    "quote": "other than those products manufactured or distributed by Lifeway and its affiliates, subsidiaries, and parent companies"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 5568,
+    "end": 5649,
+    "quote": "provided, however, the Royalty will cease being paid upon the death of Individual"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on kind: \"provided\" clauses are listed as conditions, and death switches the duty off / Proviso switches the royalty off on death: a carve-out Should be: condition"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 7089,
+    "end": 7325,
+    "quote": "shall not apply to information that is: (i) publicly known; (ii) already known to the recipient; (iii) disclosed to a third party without restriction; (iv) independently developed; or (v) disclosed pursuant to legal requirement or order"
+   },
+   "note": "Any of the five items.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 8361,
+    "end": 8413,
+    "quote": "without the prior written consent of the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 8694,
+    "end": 8732,
+    "quote": "upon written notice to the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 9260,
+    "end": 9404,
+    "quote": "If performance hereunder is prevented, restricted or interfered with by any act or condition whatsoever beyond the reasonable control of a party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 9429,
+    "end": 9473,
+    "quote": "upon giving prompt notice to the other party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "agreement",
+   "at": {
+    "start": 91,
+    "end": 114,
+    "quote": "14th day of March, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": {
+    "start": 3638,
+    "end": 3647,
+    "quote": "3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 5886,
+    "end": 5902,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": {
+    "start": 7363,
+    "end": 7372,
+    "quote": "3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": {
+    "start": 9826,
+    "end": 9835,
+    "quote": "3/16/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "signature",
+   "at": {
+    "start": 10915,
+    "end": 10929,
+    "quote": "March 14, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "signature",
+   "at": {
+    "start": 10936,
+    "end": 10950,
+    "quote": "March 14, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": {
+    "start": 10987,
+    "end": 10996,
+    "quote": "3/16/2016"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 4098,
+    "end": 4120,
+    "quote": "during the Term hereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 5909,
+    "end": 5939,
+    "quote": "the end of each calendar month"
+   },
+   "at": {
+    "start": 5879,
+    "end": 5939,
+    "quote": "within thirty (30) days after the end of each calendar month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 9441,
+    "end": 9447,
+    "quote": "prompt"
+   },
+   "found_by": "b"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.02",
+   "role": "royalty",
+   "at": {
+    "start": 5373,
+    "end": 5422,
+    "quote": "$0.02 for each Lifeway product or individual item"
+   },
+   "currency": "USD",
+   "per": "product",
+   "cap": "a2",
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "value": "50000",
+   "role": "royalty",
+   "at": {
+    "start": 5728,
+    "end": 5748,
+    "quote": "$50,000 in any month"
+   },
+   "currency": "USD",
+   "per": "month",
+   "found_by": "a"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 548,
+    "end": 554,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 781,
+    "end": 1225,
+    "quote": "use, reuse, publish, reproduce, perform, copy, create derivative works, exhibit, broadcast, and display throughout the world the name, image and likeness of Individual in Marketing Materials (as defined below) in connection with marketing, advertising or otherwise promoting the Lifeway products and/or services and for historical reference and display purposes and other internal purposes, including without limitation, internal sales meetings"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Also granted to Lifeway's affiliates, subsidiaries, parent companies and their staff.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "exemption",
+   "trigger": {
+    "start": 1284,
+    "end": 1315,
+    "quote": "shall be under no obligation to"
+   },
+   "action": {
+    "start": 1316,
+    "end": 1385,
+    "quote": "cause the Marketing Materials to be displayed, published or performed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 3157,
+    "end": 3160,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3161,
+    "end": 3236,
+    "quote": "modify and vary the Marketing Materials produced hereunder, as it may elect"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 3157,
+    "end": 3160,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3245,
+    "end": 3344,
+    "quote": "make additional versions of such Marketing Materials in any manner without approval from Individual"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": {
+    "start": 3371,
+    "end": 3395,
+    "quote": "shall not be required to"
+   },
+   "action": {
+    "start": 3396,
+    "end": 3485,
+    "quote": "render any services in connection with the production of such modifications or variations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 3544,
+    "end": 3547,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3548,
+    "end": 3600,
+    "quote": "use the Marketing Materials with or without her name"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3714,
+    "end": 3723,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3724,
+    "end": 3951,
+    "quote": "claim to have, either under this Agreement or otherwise, any right, title or interest of any kind or nature in and to the ideas, likenesses, images, announcements, phrases, titles, music or words used in the Marketing Materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4126,
+    "end": 4134,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4135,
+    "end": 4162,
+    "quote": "render similar services for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "'for ... any other Kefir product' and the list after it apply to both acts.",
+   "found_by": "a"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4126,
+    "end": 4134,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4167,
+    "end": 4574,
+    "quote": "permit the use of her name, nickname, likeness, voice, live or recorded performance, photograph, signature or facsimile thereof, and biographical materials in advertising or publicizing in any medium for any other Kefir product, yogurt product, cheese, frozen desserts and other products that compete with products manufactured or distributed by Lifeway and its affiliates, subsidiaries and parent companies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4980,
+    "end": 4989,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4990,
+    "end": 5219,
+    "quote": "indemnify, defend and hold harmless Lifeway from and against any and all claims, actions, causes or other expenses incurred arising from any misrepresentations or false statements made by the Individual in the Marketing Materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5313,
+    "end": 5322,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5323,
+    "end": 5566,
+    "quote": "pay Individual a royalty (the \"Royalty\") equal to $0.02 for each Lifeway product or individual item sold by Lifeway during each calendar month of the Term bearing Individual's first name, last name or other identifying personal characteristics"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": {
+    "start": 5712,
+    "end": 5720,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5721,
+    "end": 5748,
+    "quote": "exceed $50,000 in any month"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5782,
+    "end": 5787,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5788,
+    "end": 5849,
+    "quote": "be made in U.S. dollars in cash or to the order of Individual"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 6286,
+    "end": 6316,
+    "quote": "will be solely responsible for"
+   },
+   "action": {
+    "start": 6317,
+    "end": 6507,
+    "quote": "the payment of all Taxes, together with any related liabilities (including interest and penalties), imposed upon it by law or any governmental authority for which Lifeway is primarily liable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6539,
+    "end": 6544,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6545,
+    "end": 6597,
+    "quote": "be paid to Individual at the address set forth above"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6785,
+    "end": 6794,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6800,
+    "end": 6875,
+    "quote": "protect the confidential information in a reasonable and appropriate manner"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6785,
+    "end": 6794,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6882,
+    "end": 6963,
+    "quote": "use confidential information only to perform its obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6785,
+    "end": 6794,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6975,
+    "end": 7074,
+    "quote": "reproduce confidential information only as required to perform its obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 8204,
+    "end": 8208,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8209,
+    "end": 8262,
+    "quote": "comply with all applicable laws, rules and regulation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8281,
+    "end": 8299,
+    "quote": "Neither party will"
+   },
+   "action": {
+    "start": 8300,
+    "end": 8360,
+    "quote": "assign any of its rights or obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8428,
+    "end": 8434,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 8435,
+    "end": 8484,
+    "quote": "be unreasonably, conditioned, withheld or delayed"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8522,
+    "end": 8527,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8528,
+    "end": 8656,
+    "quote": "be sent via overnight mail or U.S. Certified Mail or overnight express or priority mail to the addresses listed in the Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 8671,
+    "end": 8674,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8675,
+    "end": 8693,
+    "quote": "change its address"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 8785,
+    "end": 8788,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8789,
+    "end": 8801,
+    "quote": "be via email"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": {
+    "start": 9475,
+    "end": 9495,
+    "quote": "will be excused from"
+   },
+   "action": {
+    "start": 9496,
+    "end": 9574,
+    "quote": "such performance to the extent of such prevention, restriction or interference"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 747,
+    "end": 756,
+    "quote": "Section 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 7076,
+    "end": 7088,
+    "quote": "This section"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n10",
+   "at": {
+    "start": 5127,
+    "end": 5219,
+    "quote": "any misrepresentations or false statements made by the Individual in the Marketing Materials"
+   },
+   "note": "The failure is a false statement; clause 7 is a representation, not a labelled duty.",
+   "found_by": "ab",
+   "disputed": "The indemnity covers 'misrepresentations or false statements ... in the Marketing Materials', and clause 7 holds only a representation with no labelled norm. Should be: drop, or keep as a consequence of the clause 7 representation"
+  }
+ ]
+}

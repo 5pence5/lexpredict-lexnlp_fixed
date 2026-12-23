@@ -1,0 +1,1712 @@
+{
+ "clauses": [
+  {
+   "id": "cArticle_I",
+   "label": "Article I",
+   "at": "4|Article I: Introduction, Purpose, and Responsible Administrative Agency",
+   "heading": "Introduction, Purpose, and Responsible Administrative Agency"
+  },
+  {
+   "id": "cArticle_II",
+   "label": "Article II",
+   "at": "13|Article II: Effective Date",
+   "heading": "Effective Date"
+  },
+  {
+   "id": "cArticle_III",
+   "label": "Article III",
+   "at": "15|Article III: Definitions",
+   "heading": "Definitions"
+  },
+  {
+   "id": "cArticle_IV",
+   "label": "Article IV",
+   "at": "18|Article IV: Applicability",
+   "heading": "Applicability"
+  },
+  {
+   "id": "cArticle_V",
+   "label": "Article V",
+   "at": "21|Article V: General Requirements",
+   "heading": "General Requirements"
+  },
+  {
+   "id": "cArticle_VI",
+   "label": "Article VI",
+   "at": "31|Article VI: Review of Permit Application Package",
+   "heading": "Review of Permit Application Package"
+  },
+  {
+   "id": "cArticle_VII",
+   "label": "Article VII",
+   "at": "48|Article VII: Inspections",
+   "heading": "Inspections"
+  },
+  {
+   "id": "cArticle_VIII",
+   "label": "Article VIII",
+   "at": "57|Article VIII: Enforcement",
+   "heading": "Enforcement"
+  },
+  {
+   "id": "cArticle_IX",
+   "label": "Article IX",
+   "at": "62|Article IX: Bonds",
+   "heading": "Bonds"
+  },
+  {
+   "id": "cArticle_X",
+   "label": "Article X",
+   "at": "67|Article X: Termination of Cooperative Agreement",
+   "heading": "Termination of Cooperative Agreement"
+  },
+  {
+   "id": "cArticle_XI",
+   "label": "Article XI",
+   "at": "69|Article XI: Reinstatement of Cooperative Agreement",
+   "heading": "Reinstatement of Cooperative Agreement"
+  },
+  {
+   "id": "cArticle_XII",
+   "label": "Article XII",
+   "at": "71|Article XII: Amendment of Cooperative Agreement",
+   "heading": "Amendment of Cooperative Agreement"
+  },
+  {
+   "id": "cArticle_XIII",
+   "label": "Article XIII",
+   "at": "73|Article XIII: Changes in State or Federal Standards",
+   "heading": "Changes in State or Federal Standards"
+  },
+  {
+   "id": "cArticle_XIV",
+   "label": "Article XIV",
+   "at": "78|Article XIV: Changes in Personnel and Organization",
+   "heading": "Changes in Personnel and Organization"
+  },
+  {
+   "id": "cArticle_XV",
+   "label": "Article XV",
+   "at": "80|Article XV: Reservation of Rights",
+   "heading": "Reservation of Rights"
+  },
+  {
+   "id": "cI.A",
+   "label": "I.A",
+   "at": "5|A. Authority",
+   "heading": "Authority",
+   "parent": "cArticle_I"
+  },
+  {
+   "id": "cI.B",
+   "label": "I.B",
+   "at": "8|B. Purpose",
+   "heading": "Purpose",
+   "parent": "cArticle_I"
+  },
+  {
+   "id": "cI.C",
+   "label": "I.C",
+   "at": "9|C. Responsible Administrative Agencies",
+   "heading": "Responsible Administrative Agencies",
+   "parent": "cArticle_I"
+  },
+  {
+   "id": "cV.A",
+   "label": "V.A",
+   "at": "23|A. Authority of State Agency",
+   "heading": "Authority of State Agency",
+   "parent": "cArticle_V"
+  },
+  {
+   "id": "cV.B",
+   "label": "V.B",
+   "at": "24|B. Funds",
+   "heading": "Funds",
+   "parent": "cArticle_V"
+  },
+  {
+   "id": "cV.C",
+   "label": "V.C",
+   "at": "27|C. Reports and Records",
+   "heading": "Reports and Records",
+   "parent": "cArticle_V"
+  },
+  {
+   "id": "cV.D",
+   "label": "V.D",
+   "at": "29|D. Personnel",
+   "heading": "Personnel",
+   "parent": "cArticle_V"
+  },
+  {
+   "id": "cV.E",
+   "label": "V.E",
+   "at": "30|E. Equipment and Laboratories",
+   "heading": "Equipment and Laboratories",
+   "parent": "cArticle_V"
+  },
+  {
+   "id": "cVI.A",
+   "label": "VI.A",
+   "at": "35|A. Submission of Permit Application Package",
+   "heading": "Submission of Permit Application Package",
+   "parent": "cArticle_VI"
+  },
+  {
+   "id": "cVI.B",
+   "label": "VI.B",
+   "at": "37|B. Coordination With Affected Agencies",
+   "heading": "Coordination With Affected Agencies",
+   "parent": "cArticle_VI"
+  },
+  {
+   "id": "cVI.C",
+   "label": "VI.C",
+   "at": "41|C. Contact With the Applicant",
+   "heading": "Contact With the Applicant",
+   "parent": "cArticle_VI"
+  },
+  {
+   "id": "cVI.D",
+   "label": "VI.D",
+   "at": "43|D. File and Records",
+   "heading": "File and Records",
+   "parent": "cArticle_VI"
+  },
+  {
+   "id": "cVI.E",
+   "label": "VI.E",
+   "at": "45|E. Permit Application Decision and Permit Issuance",
+   "heading": "Permit Application Decision and Permit Issuance",
+   "parent": "cArticle_VI"
+  },
+  {
+   "id": "cVII.A",
+   "label": "VII.A",
+   "at": "50|A. Inspection Reports",
+   "heading": "Inspection Reports",
+   "parent": "cArticle_VII"
+  },
+  {
+   "id": "cVII.B",
+   "label": "VII.B",
+   "at": "51|B. Division Authority",
+   "heading": "Division Authority",
+   "parent": "cArticle_VII"
+  },
+  {
+   "id": "cVII.C",
+   "label": "VII.C",
+   "at": "53|C. OSM Authority",
+   "heading": "OSM Authority",
+   "parent": "cArticle_VII"
+  },
+  {
+   "id": "cVII.D",
+   "label": "VII.D",
+   "at": "56|D. Witness Availability",
+   "heading": "Witness Availability",
+   "parent": "cArticle_VII"
+  },
+  {
+   "id": "cVIII.A",
+   "label": "VIII.A",
+   "at": "58|A. Division Enforcement",
+   "heading": "Division Enforcement",
+   "parent": "cArticle_VIII"
+  },
+  {
+   "id": "cVIII.B",
+   "label": "VIII.B",
+   "at": "59|B. Notification",
+   "heading": "Notification",
+   "parent": "cArticle_VIII"
+  },
+  {
+   "id": "cVIII.C",
+   "label": "VIII.C",
+   "at": "60|C. Secretary's Authority",
+   "heading": "Secretary's Authority",
+   "parent": "cArticle_VIII"
+  },
+  {
+   "id": "cIX.A",
+   "label": "IX.A",
+   "at": "63|A. Performance Bond",
+   "heading": "Performance Bond",
+   "parent": "cArticle_IX"
+  },
+  {
+   "id": "cIX.B",
+   "label": "IX.B",
+   "at": "66|B. Forfeiture",
+   "heading": "Forfeiture",
+   "parent": "cArticle_IX"
+  },
+  {
+   "id": "cXIII.A",
+   "label": "XIII.A",
+   "at": "74|A. Effect of Changes",
+   "heading": "Effect of Changes",
+   "parent": "cArticle_XIII"
+  },
+  {
+   "id": "cXIII.B",
+   "label": "XIII.B",
+   "at": "77|B. Copies of Changes",
+   "heading": "Copies of Changes",
+   "parent": "cArticle_XIII"
+  },
+  {
+   "id": "cI.B(a)",
+   "label": "I.B(a)",
+   "at": "8|(a) foster Federal-State",
+   "parent": "cI.B"
+  },
+  {
+   "id": "cI.B(b)",
+   "label": "I.B(b)",
+   "at": "8|(b) eliminate",
+   "parent": "cI.B"
+  },
+  {
+   "id": "cI.B(c)",
+   "label": "I.B(c)",
+   "at": "8|(c) provide uniform",
+   "parent": "cI.B"
+  },
+  {
+   "id": "cVII.A(1)",
+   "label": "VII.A(1)",
+   "at": "50|(1) the general",
+   "parent": "cVII.A"
+  },
+  {
+   "id": "cVII.A(2)",
+   "label": "VII.A(2)",
+   "at": "50|(2) whether",
+   "parent": "cVII.A"
+  },
+  {
+   "id": "cVII.A(3)",
+   "label": "VII.A(3)",
+   "at": "50|(3) the manner",
+   "parent": "cVII.A"
+  },
+  {
+   "id": "cVIII.C(1)",
+   "label": "VIII.C(1)",
+   "at": "60|(1) This Agreement",
+   "parent": "cVIII.C"
+  },
+  {
+   "id": "cVIII.C(2)",
+   "label": "VIII.C(2)",
+   "at": "60|(2) During an",
+   "parent": "cVIII.C"
+  },
+  {
+   "id": "cIX.A(1)",
+   "label": "IX.A(1)",
+   "at": "65|(1) the bond",
+   "parent": "cIX.A"
+  },
+  {
+   "id": "cIX.A(2)",
+   "label": "IX.A(2)",
+   "at": "65|(2) the bond",
+   "parent": "cIX.A"
+  },
+  {
+   "id": "cAppendix_A",
+   "label": "Appendix A",
+   "at": "89|Appendix A"
+  },
+  {
+   "id": "cAppendix_A.1",
+   "label": "Appendix A.1",
+   "at": "90|1. The Federal Land",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.2",
+   "label": "Appendix A.2",
+   "at": "91|2. The Mineral Leasing",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.3",
+   "label": "Appendix A.3",
+   "at": "92|3. The National Environmental",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.4",
+   "label": "Appendix A.4",
+   "at": "93|4. The Endangered",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.5",
+   "label": "Appendix A.5",
+   "at": "94|5. The Fish",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.6",
+   "label": "Appendix A.6",
+   "at": "95|6. The National Historic",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.7",
+   "label": "Appendix A.7",
+   "at": "96|7. The Clean",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.8",
+   "label": "Appendix A.8",
+   "at": "97|8. The Federal Water",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.9",
+   "label": "Appendix A.9",
+   "at": "98|9. The Resource",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.10",
+   "label": "Appendix A.10",
+   "at": "99|10. The Reservoir",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.11",
+   "label": "Appendix A.11",
+   "at": "100|11. Executive Order",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.12",
+   "label": "Appendix A.12",
+   "at": "101|12. Executive Order",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.13",
+   "label": "Appendix A.13",
+   "at": "102|13. Executive Order",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.14",
+   "label": "Appendix A.14",
+   "at": "103|14. The Mineral",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.15",
+   "label": "Appendix A.15",
+   "at": "104|15. The Stock",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.16",
+   "label": "Appendix A.16",
+   "at": "105|16. The Archaeological",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.17",
+   "label": "Appendix A.17",
+   "at": "106|17. The Constitution",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.18",
+   "label": "Appendix A.18",
+   "at": "107|18. The Surface",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.19",
+   "label": "Appendix A.19",
+   "at": "108|19. 30 CFR",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.20",
+   "label": "Appendix A.20",
+   "at": "109|20. The Constitution",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.21",
+   "label": "Appendix A.21",
+   "at": "110|21. Ohio Revised",
+   "parent": "cAppendix_A"
+  },
+  {
+   "id": "cAppendix_A.22",
+   "label": "Appendix A.22",
+   "at": "111|22. Ohio Administrative",
+   "parent": "cAppendix_A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Governor of the State of Ohio",
+   "kind": "public_body",
+   "at": "3|Governor of the State of Ohio",
+   "aliases": [
+    "Governor",
+    "Governor of Ohio"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Department of Natural Resources, Division of Reclamation",
+   "kind": "public_body",
+   "at": "3|Department of Natural Resources, Division of Reclamation",
+   "role": "Division",
+   "aliases": [
+    "Division"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of the Department of the Interior",
+   "kind": "public_body",
+   "at": "3|Secretary of the Department of the Interior",
+   "aliases": [
+    "Secretary",
+    "Secretary of the Interior"
+   ],
+   "not_in": [
+    "Assistant Secretary"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "Office of Surface Mining Reclamation and Enforcement",
+   "kind": "public_body",
+   "at": "3|Office of Surface Mining Reclamation and Enforcement",
+   "role": "OSMRE",
+   "aliases": [
+    "OSMRE",
+    "OSM"
+   ],
+   "note": "The text uses OSM and OSMRE for the same body.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p5",
+   "name": "State of Ohio",
+   "kind": "public_body",
+   "at": "3|State of Ohio",
+   "aliases": [
+    "State"
+   ],
+   "not_in": [
+    "Governor of the State of Ohio",
+    "Constitution of the State of Ohio",
+    "State-Federal",
+    "Federal-State",
+    "a State with",
+    "for State regulation",
+    "State and Federal",
+    "State or Federal",
+    "Federal or State",
+    "State law",
+    "State program",
+    "State Agency",
+    "State legislative"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p6",
+   "name": "Assistant Secretary, Land and Minerals Management",
+   "kind": "public_body",
+   "at": "9|Assistant Secretary, Land and Minerals Management",
+   "standing": "other"
+  },
+  {
+   "id": "p7",
+   "name": "Department of the Interior",
+   "kind": "public_body",
+   "at": "3|Department of the Interior",
+   "aliases": [
+    "Department"
+   ],
+   "not_in": [
+    "Department of Natural Resources",
+    "Department of Agriculture",
+    "Secretary of the Department of the Interior"
+   ],
+   "note": "'the Department' in V.B is given the duty to fund. It is read as the Department of the Interior, though the text defines no such label.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p8",
+   "name": "United States Department of Agriculture, Forest Service",
+   "kind": "public_body",
+   "at": "7|United States Department of Agriculture, Forest Service",
+   "role": "Forest Service",
+   "aliases": [
+    "Forest Service"
+   ],
+   "note": "Does not sign, but must be notified and must concur in bond release.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Division",
+   "meaning": "3|the Department of Natural Resources, Division of Reclamation",
+   "party": "p2"
+  },
+  {
+   "id": "d2",
+   "term": "3|OSMRE",
+   "meaning": "3|the Office of Surface Mining Reclamation and Enforcement",
+   "party": "p4"
+  },
+  {
+   "id": "d3",
+   "term": "3#2|Agreement",
+   "meaning": "3|a Cooperative Agreement"
+  },
+  {
+   "id": "d4",
+   "term": "5#2|Act",
+   "meaning": "5|the Surface Mining Control and Reclamation Act"
+  },
+  {
+   "id": "d5",
+   "term": "7|approved State program",
+   "meaning": "7|the Ohio State program"
+  },
+  {
+   "id": "d6",
+   "term": "10#2|Forest Service",
+   "meaning": "10|the United States Department of Agriculture, Forest Service",
+   "party": "p8"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "24|Upon application by the Division"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "24|subject to the availability of appropriations"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "25|If the State requests funds and sufficient funds have not been appropriated to OSM"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "26|If agreement cannot be reached"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "28|Upon request"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "28|except where prohibited by Federal law"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "34|When requested by the State"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "37|Upon receipt"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "44|Upon request"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "51|except as described in this Agreement and the Secretary's regulations"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "54|when OSM is responding >> 842.11(b)(1)(i)"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "54|if circumstances and time permit"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "55|If an inspection is made without Division inspectors"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "60|During an inspection made solely by OSM >> particular enforcement action"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "65|If this Agreement is terminated"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "65|if only Federal lands are covered by the bond"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "66|In the event of forfeiture >> covered by this Agreement"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "70|If this Agreement has been terminated in whole or in part"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "75|If it is determined to be necessary to keep this Agreement in force"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "19|August 10, 1982",
+   "value": "1982-08-10"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "50|15 days",
+   "value": "15",
+   "unit": "day"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "55|10 days",
+   "value": "10",
+   "unit": "day"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "signature",
+   "at": "85|April 19, 1989",
+   "value": "1989-04-19"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": "88|December 11, 1989",
+   "value": "1989-12-11"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "25|promptly"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "40|in a timely manner"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "at": "45|After consultation with the Forest Service >> applicable requirements",
+   "anchor": "45|consultation with the Forest Service >> applicable requirements"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "at": "47|After the Division issues its decision on the permit application",
+   "anchor": "47|the Division issues its decision on the permit application"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "47|promptly"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "50|within 15 days of conducting any inspection on Federal lands",
+   "times": [
+    "t2"
+   ],
+   "anchor": "50|conducting any inspection on Federal lands"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": "54|prior to the Federal inspection",
+   "anchor": "54|Federal inspection"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "55|within 10 days after inspection",
+   "times": [
+    "t3"
+   ],
+   "anchor": "55#3|inspection"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": "58|During any joint inspection by OSM and the Division",
+   "anchor": "58|any joint inspection by OSM and the Division"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "59|promptly"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": "65|prior to releasing the operator from any obligation under the performance bond",
+   "anchor": "65|releasing the operator from any obligation under the performance bond"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "75|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "26|in proportion to the amount >> covered by this Agreement",
+   "role": "funding reduction"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "9|administering this Agreement on behalf of the Governor",
+   "trigger": "9|shall be responsible for",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "9|administer this Agreement on behalf of the Secretary >> 30 CFR Chapter VII",
+   "trigger": "9#2|shall",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "22|comply with all the provisions of this Agreement",
+   "trigger": "22#1|will",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "22|continue to meet all the conditions and requirements specified in this Article",
+   "trigger": "22#2|will",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "23|continue to have the authority under State law to carry out this Agreement",
+   "trigger": "23|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "24|provide the State with the funds >> 30 CFR part 735",
+   "trigger": "24|shall",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The reduction in V.B happens by itself, so it is linked here as an amount and is not a norm."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "25|meet promptly to decide >> the approved State program",
+   "trigger": "25|shall",
+   "bearers": [
+    "p4",
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": "26|terminate the Agreement",
+   "trigger": "26|may",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "27|make annual reports to OSMRE >> 30 CFR 745.12(d)",
+   "trigger": "27|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "28|exchange information developed under this Agreement",
+   "trigger": "28#1|shall",
+   "bearers": [
+    "p2",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "28|provide the Division with a copy of >> enforcement of this Agreement",
+   "trigger": "28#2|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "29|have the necessary personnel to implement >> the approved State program",
+   "trigger": "29|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "30|assure itself access to facilities >> of the Agreement",
+   "trigger": "30|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "32|assume the primary responsibility >> covered by this Agreement",
+   "trigger": "32|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "33|coordinate the review >> approved State program",
+   "trigger": "33|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "34|assist the State in identifying >> the mining proposal",
+   "trigger": "34|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "35|require an operator >> copies to the Division",
+   "trigger": "35|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "36|be in the format required >> approved State program",
+   "trigger": "36|shall",
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The operator who submits the package must meet this; the operator is not a party."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "37|transmit a copy of >> 30 CFR 740.13(c)(4)",
+   "trigger": "37|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "38|determine whether or not >> unsuitable for mining",
+   "trigger": "38|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "39|make any necessary determinations under section 522(b) of the Act",
+   "trigger": "39|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "40|obtain, in a timely manner >> the mining proposal",
+   "trigger": "40|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "action": "41|independently initiate contacts with the applicant regarding permit application packages",
+   "trigger": "41|will not",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "action": "42|act independently of the Division >> Federal laws and regulations",
+   "trigger": "42|reserves the right to",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "42|inform the Division of the necessity of such action taken",
+   "trigger": "42|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": "42|send copies of all relevant correspondence to the Division",
+   "trigger": "42|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "43|maintain a title of all original correspondence >> on Forest Service lands",
+   "trigger": "43|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "'title' is a slip for 'file'."
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": "44|provide, for OSMRE >> on Forest Service lands",
+   "trigger": "44|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p8"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "action": "45|approve a permit application or application for permit revision or renewal",
+   "trigger": "45|may",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "action": "45|issue a permit",
+   "trigger": "45|may",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": "46|condition the initiation of >> other than the approved State program",
+   "trigger": "46|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "47|send a notice of the action to OSM and to the Forest Service",
+   "trigger": "47|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p8"
+   ],
+   "deadlines": [
+    "l13",
+    "l5"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": "49|conduct inspections on Forest Service lands covered by this Agreement",
+   "trigger": "49|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": "49|prepare and file inspection reports in accordance with the approved State program",
+   "trigger": "49|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "50|file with OSM an inspection report >> being conducted",
+   "trigger": "50|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": "51|be the point of contact >> covered by this Agreement",
+   "trigger": "51|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "action": "53|conduct inspections of surface >> notice to the Division",
+   "trigger": "53|may",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": "54|contact the Division",
+   "trigger": "54|will",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "action": "55|conduct any inspections necessary to comply with 30 CFR part 842",
+   "trigger": "55|may",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": "55|provide the Division with a copy of the inspection report",
+   "trigger": "55|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": "56|be mutually available to serve as witnesses in enforcement actions taken by either party",
+   "trigger": "56|shall",
+   "bearers": [
+    "p5",
+    "p4"
+   ],
+   "counterparties": [
+    "p5",
+    "p4"
+   ],
+   "note": "The duty is on the personnel of each side."
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "action": "58|primary enforcement authority >> and this Agreement",
+   "trigger": "58|shall have",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": "58|take appropriate enforcement action >> notices of violation",
+   "trigger": "58#2|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": "59|notify the Forest Service >> administered by the Forest Service",
+   "trigger": "59|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "action": "60|take any enforcement action necessary to comply with 30 CFR parts 843 and 845",
+   "trigger": "60|may",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": "61|be based on the Act >> approved State program",
+   "trigger": "61#1|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": "61|be taken using the procedures >> 843 and 845",
+   "trigger": "61#2|shall",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": "63|require all operators >> United States and Ohio",
+   "trigger": "63|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": "64|be of sufficient amount >> conditions of the permit",
+   "trigger": "64#1|shall",
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The operator gives the bond; the operator is not a party."
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": "64|be conditioned upon compliance with all applicable requirements",
+   "trigger": "64#2|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "65|obtain the concurrence of the Forest Service",
+   "trigger": "65|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": "65|be delivered by the Division to OSM",
+   "trigger": "65#2|will",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "action": "66|use funds received from bond forfeiture >> approved permit",
+   "trigger": "66|shall",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "action": "68|be terminated by the Governor or the Secretary under the provisions of 30 CFR 745.15",
+   "trigger": "68|may",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "action": "70|be reinstated under the provisions of 30 CFR 745.16",
+   "trigger": "70|may",
+   "conditions": [
+    "x17"
+   ],
+   "note": "The text does not say who may reinstate."
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "action": "74|promulgate new Federal or State regulations >> administration procedures",
+   "trigger": "74|may",
+   "bearers": [
+    "p3",
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p5"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "action": "75|inform each other of any final changes >> cooperative agreement",
+   "trigger": "75#1|shall",
+   "bearers": [
+    "p4",
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": "75|request necessary State legislative action",
+   "trigger": "75#2|shall",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "action": "75|revise its regulations or promulgate new regulations, as applicable",
+   "trigger": "75#3|shall",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "action": "76|be made under the procedures >> the Federal lands program",
+   "trigger": "76|shall",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "action": "77|provide each other with copies >> of this Agreement",
+   "trigger": "77|shall",
+   "bearers": [
+    "p5",
+    "p4"
+   ],
+   "counterparties": [
+    "p5",
+    "p4"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "action": "79|advise each other of substantial changes >> of this Agreement",
+   "trigger": "79|shall",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "14|Article V.B. or X",
+   "targets": [
+    "cV.B",
+    "cArticle_X"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "22|this Article",
+   "targets": [
+    "cArticle_V"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "81|appendix A",
+   "targets": [
+    "cAppendix_A"
+   ]
+  }
+ ],
+ "consequences": []
+}

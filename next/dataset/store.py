@@ -58,6 +58,9 @@ KEPT = (
 )
 
 
+GUIDE = "1.7"
+
+
 def write(name: str, source: dict[str, Any], layers: dict[str, Any]) -> None:
     """Write a label file for records that only AI has seen."""
     data = {
@@ -66,7 +69,7 @@ def write(name: str, source: dict[str, Any], layers: dict[str, Any]) -> None:
         "language": "en",
         **{field: source[field] for field in KEPT if field in source},
         "sha256": records.digest(text(name)),
-        "guide": "1.2",
+        "guide": disputes(name).get("guide", GUIDE),
         "labelled_by": "ai",
         "labellers": LABELLERS,
         "review": None,

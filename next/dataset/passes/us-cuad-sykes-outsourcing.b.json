@@ -1,0 +1,1135 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1. SERVICES",
+   "heading": "SERVICES PROVIDED; TERM AND TERMINATION"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "10|1.1",
+   "heading": "AGREEMENT TO OUTSOURCE CARE MANAGEMENT SERVICES",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "12|1.2",
+   "heading": "TERM",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "14|1.3",
+   "heading": "TERMINATION FOR CAUSE",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "17|2. PAYMENTS",
+   "heading": "PAYMENTS"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "18|2.1",
+   "heading": "FEES FOR CURRENT HPS CLIENTS",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.1(i)",
+   "label": "2.1(i)",
+   "at": "18|(i) eighty-two",
+   "parent": "c2.1"
+  },
+  {
+   "id": "c2.1(ii)",
+   "label": "2.1(ii)",
+   "at": "18|(ii) eighty percent",
+   "parent": "c2.1"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "20|2.2",
+   "heading": "CALCULATION OF CARE MANAGEMENT REVENUES",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2(i)",
+   "label": "2.2(i)",
+   "at": "21|(i) the amount",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2(ii)",
+   "label": "2.2(ii)",
+   "at": "21|(ii) if the",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "23|2.3",
+   "heading": "ALLOCATION OF COSTS",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "26|2.4",
+   "heading": "NEW CLIENTS",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": "32|2.5",
+   "heading": "REPORTS; AUDIT RIGHTS",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "35|3. INDEMNIFICATION",
+   "heading": "INDEMNIFICATION"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "37|4. MISCELLANEOUS",
+   "heading": "MISCELLANEOUS"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "38|4.1",
+   "heading": "CONFIDENTIALITY",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "39|4.2",
+   "heading": "BINDING NATURE AND ASSIGNMENT",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "40|4.3",
+   "heading": "NOTICES",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "47|4.4",
+   "heading": "COUNTERPARTS",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "48|4.5",
+   "heading": "HEADINGS",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "49|4.6",
+   "heading": "RELATIONSHIP OF PARTIES",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "50|4.7",
+   "heading": "APPROVALS AND SIMILAR ACTIONS",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "51|4.8",
+   "heading": "SEVERABILITY",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "at": "52|4.9",
+   "heading": "WAIVER",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "at": "53|4.10",
+   "heading": "AMENDMENTS",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.11",
+   "label": "4.11",
+   "at": "56|4.11",
+   "heading": "ENTIRE AGREEMENT",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.12",
+   "label": "4.12",
+   "at": "57|4.12",
+   "heading": "GOVERNING LAW",
+   "parent": "c4"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Sykes HealthPlan Services, Inc.",
+   "kind": "company",
+   "aliases": [
+    "SHPS"
+   ],
+   "at": "3|Sykes HealthPlan Services, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "HealthPlan Services, Inc.",
+   "kind": "company",
+   "aliases": [
+    "HPS",
+    "HealthPlan Services Corporation"
+   ],
+   "at": "3#2|HealthPlan Services, Inc.",
+   "not_in": [
+    "Sykes HealthPlan Services"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|This Outsourcing Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|SHPS",
+   "meaning": "3|Sykes HealthPlan Services, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "3|HPS",
+   "meaning": "3#2|HealthPlan Services, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5#1|Clients",
+   "meaning": "5|clients"
+  },
+  {
+   "id": "d5",
+   "term": "5|Client Agreements",
+   "meaning": "5|agreements with such Clients"
+  },
+  {
+   "id": "d6",
+   "term": "11#2|Care Management Services",
+   "meaning": "11|the business of providing utilization review >> applicable Client Agreement"
+  },
+  {
+   "id": "d7",
+   "term": "12|Effective Date",
+   "meaning": "12|January 1, 1998"
+  },
+  {
+   "id": "d8",
+   "term": "20|Care Management Revenues",
+   "meaning": "20|with respect to any month >> for the Care Management Services"
+  },
+  {
+   "id": "d9",
+   "term": "26#1|New Client",
+   "meaning": "26|a client which is not a Client as of the date of this Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "14|In the event that either party materially >> specifying the default",
+   "note": "Either of the two cure conditions."
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "14|with respect to those defaults >> to cure the same"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "26|In the event that HPS >> (a \"New Client\")"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "33|upon reasonable prior written notice"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "34|should any audit reveal >> for the period under audit"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "34|on demand"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "35|provided that the indemnified party >> and its counsel"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "38|without the prior written consent of the other party"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "39|without the prior written consent of the other"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "50|Where agreement, approval >> provision of this Agreement"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1998-01-01",
+   "role": "agreement",
+   "at": "3|January 1, 1998"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1998-01-01",
+   "role": "other",
+   "at": "5|January 1, 1998"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1998-01-01",
+   "role": "effective",
+   "at": "12|January 1, 1998"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1998-12-31",
+   "role": "expiry",
+   "at": "12#1|December 31, 1998"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": "12|ninety days"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1998-12-31",
+   "role": "other",
+   "at": "12#2|December 31, 1998"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1999-12-31",
+   "role": "expiry",
+   "at": "12|December 31, 1999"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": "13|one year"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "notice",
+   "at": "13|October 1"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "14#1|thirty days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "14#2|thirty days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "19|fifteen days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|fifteen days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t5",
+    "t6"
+   ],
+   "anchor": "12#2|December 31, 1998",
+   "at": "12|at least ninety days' prior written notice >> beyond December 31, 1998"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t9"
+   ],
+   "at": "13|on or before October 1 of any such year"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "14|being given written notice specifying the default",
+   "at": "14|within thirty days after being given written notice specifying the default"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "anchor": "14|being given such notice",
+   "at": "14|promptly after being given such notice"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "19|end of the applicable month",
+   "at": "19|within fifteen days following the end of the applicable month"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": "19#1|payment",
+   "at": "19|At the time of payment"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "28|end of each month",
+   "at": "28|within fifteen days following the end of each month"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "anchor": "28#1|payment",
+   "at": "28|At the time of payment"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "35|promptly"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "82.5",
+   "role": "fee",
+   "at": "18|eighty-two and one-half percent (82.5%)",
+   "base": "18|first $500,000 of Care Management Revenues",
+   "note": "slice: applies to the first $500,000 in the month."
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "500000",
+   "role": "threshold",
+   "at": "18#1|$500,000",
+   "currency": "USD"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "80",
+   "role": "fee",
+   "at": "18|eighty percent (80%)",
+   "base": "18|Care Management Revenues during such month in excess of $500,000",
+   "note": "slice: applies to the part above $500,000."
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "500000",
+   "role": "threshold",
+   "at": "18#2|$500,000",
+   "currency": "USD"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "fee",
+   "at": "18|eighty-two and one-half percent (82.5%) >> in excess of $500,000"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "value": "2.00",
+   "role": "fee",
+   "at": "21|$2.00",
+   "currency": "USD",
+   "per": "employee per month"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "fee",
+   "at": "21|a per employee per month fee equal to >> $2.00",
+   "note": "Basis for Care Management Revenues from Clients."
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "expenses",
+   "at": "23|its allocable portion >> chargeable to the business function)"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "5",
+   "role": "commission",
+   "at": "27|five percent (5%)",
+   "base": "27|such amount received by SHPS from HPS"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": "34|five percent (5%)",
+   "base": "34|amount paid to SHPS for the period under audit"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "10|agrees to",
+   "action": "10|outsource to SHPS >> to the Clients",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "11|shall",
+   "action": "11|provide the Care Management Services directly to the Clients in accordance with the terms of the Client Agreements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "action": "12|gives the other >> beyond December 31, 1998",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "action": "13|gives notice of cancellation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "16|may",
+   "action": "16|terminate this Agreement as of a date specified in such notice of termination",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Held by the party not in default; either of the two cure conditions."
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18|will",
+   "action": "18|pay to SHPS an amount equal to >> in excess of $500,000",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a7",
+    "a6"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "19#2|shall",
+   "action": "19|submit to SHPS a schedule >> Care Management Revenues by Client",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|pay to HPS its allocable portion >> Care Management Services to the Clients",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "24|shall also",
+   "action": "24|reimburse HPS for direct costs >> of HPS facilities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|deduct amounts owed by SHPS under this Section 2.3 from the fees described in Section 2.1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|reflect such deductions in the schedule prepared by HPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|provide such Care Management Services to the New Client in accordance with the terms of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "27#1|will",
+   "action": "27|pay to SHPS all Care Management Revenues collected from such New Client",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "27#2|will",
+   "action": "27|pay a commission to HPS >> pursuant to this Section 2.4",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a9"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "28#2|shall",
+   "action": "28|submit to SHPS a schedule >> Management Revenues by New Client",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|deduct amounts owed by SHPS under this Section 2.4 from the amounts owed by HPS under this Section 2.4",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|reflect such deductions in the schedule prepared by HPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|preserve adequate records of Care Management Revenues by Client",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "33|shall have the right",
+   "action": "33|examine, copy and audit such records",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "33#1|shall",
+   "action": "33|be conducted at the location where such records are maintained",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|be at the expense of SHPS",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|pay SHPS on demand for the cost of such audit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "35|agrees to",
+   "action": "35|defend, save and hold harmless >> agents, servants or employees",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "35#1|shall",
+   "action": "35|give notice promptly in writing of any suit or claim to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "On the indemnified party."
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "35|shall cooperate",
+   "action": "35|cooperate fully with the indemnifying party and its counsel",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "On the indemnified party and its agents, servants and employees."
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|pay all charges of attorneys >> incurred in connection therewith",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "On the indemnifying party."
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "36|retains the right",
+   "action": "36|handle any action hereunder by employing its own counsel",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "\"it\" read as the indemnifying party."
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "38#1|will be",
+   "action": "38|held in strict confidence",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "38#2|will be",
+   "action": "38|used only for purposes of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "38|will be disclosed",
+   "action": "38|by the recipient party, its agents or employees",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "39|may",
+   "action": "39|assign this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "39|shall not",
+   "action": "39|be unreasonably withheld",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "50|shall not",
+   "action": "50|be unreasonably delayed or withheld",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1"
+   ],
+   "at": "19|this Section 2.1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2.3"
+   ],
+   "at": "25|this Section 2.3"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2.1"
+   ],
+   "at": "25|Section 2.1"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "27|this Section 2.4"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "28|this Section 2.4"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "31#1|this Section 2.4"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "31#2|this Section 2.4"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n5",
+   "at": "14|either party materially or repeatedly defaults >> hereunder"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n22",
+   "at": "34|additional payments to SHPS are due"
+  }
+ ],
+ "end": "58|IN WITNESS"
+}

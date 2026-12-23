@@ -1,0 +1,32 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 187,
+ "not_shown": [
+  "d16",
+  "d18",
+  "d20",
+  "l12",
+  "l13",
+  "l7",
+  "l9",
+  "n33",
+  "n42",
+  "n47",
+  "p3",
+  "r11",
+  "r15",
+  "r25",
+  "x9"
+ ],
+ "disputed": {
+  "n2": {
+   "why": "Later readers split on bearers: Steering Committee sits under the Company's JV Operating Agreement; committees are the body / Steering Committee is not a party and text doesn't place it inside one",
+   "should": "Xiamen American Japan Photronics Mask Co., Ltd."
+  },
+  "n26": {
+   "why": "Later readers split on bearers: Steering Committee is the Company's committee under the JV Operating Agreement / Steering Committee is not a listed party, nor shown inside the Company",
+   "should": "Xiamen American Japan Photronics Mask Co., Ltd."
+  }
+ }
+}

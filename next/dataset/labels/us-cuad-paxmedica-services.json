@@ -1,0 +1,4719 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-paxmedica-services",
+ "language": "en",
+ "title": "PAXMEDICA,INC 07 02 2020-EX-10.12-Master Service Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "clinical services",
+ "split": "test",
+ "group": "cuad-paxmedicainc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "874eb07ae3632c67eb5eacb3f51e5927d112f8d6e7e0ba3c1a39d9614fb14f45",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1.0",
+   "heading": "Services",
+   "at": {
+    "start": 598,
+    "end": 2375,
+    "quote": "1.0 Services 1.1. Client requires CRO to carry out Clinical Research Services in South Africa (\"Services\"). CRO will carry out the tasks agreed and summarised in the Addenda to this Master Service Agreement. 1.2. This Agreement forms the basis for a working relationship between Client and CRO. This Agreement will be supplemented, in the form of Project-specific Addenda, as the need arises. The Project-specific Addenda will contain the detailed requirements of each Project for which Services are contracted to CRO by Client and all fees to be paid by Client. 1.3. Client will provide CRO with the documents and information necessary as requested by CRO for the conduct of the Services. 1.4. CRO agrees to perform the specific tasks set forth in the Project-specific Addenda in a professional manner, in strict accordance with the terms and conditions contained herein, relevant professional standards including in accordance with the Protocol and applicable amendments and ICH GCP Guidelines (ICH Harmonised Tripartite Guideline for Good Clinical Practice, May 1996) and all other relevant laws, rules, regulations and guidelines. 1.5. CRO agrees to perform these Services according to CRO's Standard Operating Procedures (SOPs) or other guidelines as provided, which are provided to Client on request. 1.6 CRO may not subcontract any parts of the Services to a third party without the prior written approval of Client, which approval shall not unreasonably be withheld. CRO will remain fully liable for the acts and omissions of its employees and approved subcontractors as if performed by CRO. 1.7 CRO will provide Client with a weekly written report summarizing the Services including all clinical study activity and any other information reasonably requested by Client."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 611,
+    "end": 805,
+    "quote": "1.1. Client requires CRO to carry out Clinical Research Services in South Africa (\"Services\"). CRO will carry out the tasks agreed and summarised in the Addenda to this Master Service Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 806,
+    "end": 1160,
+    "quote": "1.2. This Agreement forms the basis for a working relationship between Client and CRO. This Agreement will be supplemented, in the form of Project-specific Addenda, as the need arises. The Project-specific Addenda will contain the detailed requirements of each Project for which Services are contracted to CRO by Client and all fees to be paid by Client."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 1161,
+    "end": 1287,
+    "quote": "1.3. Client will provide CRO with the documents and information necessary as requested by CRO for the conduct of the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": {
+    "start": 1288,
+    "end": 1732,
+    "quote": "1.4. CRO agrees to perform the specific tasks set forth in the Project-specific Addenda in a professional manner, in strict accordance with the terms and conditions contained herein, relevant professional standards including in accordance with the Protocol and applicable amendments and ICH GCP Guidelines (ICH Harmonised Tripartite Guideline for Good Clinical Practice, May 1996) and all other relevant laws, rules, regulations and guidelines."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": {
+    "start": 1733,
+    "end": 1904,
+    "quote": "1.5. CRO agrees to perform these Services according to CRO's Standard Operating Procedures (SOPs) or other guidelines as provided, which are provided to Client on request."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": {
+    "start": 1905,
+    "end": 2197,
+    "quote": "1.6 CRO may not subcontract any parts of the Services to a third party without the prior written approval of Client, which approval shall not unreasonably be withheld. CRO will remain fully liable for the acts and omissions of its employees and approved subcontractors as if performed by CRO."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "parent": "c1",
+   "at": {
+    "start": 2198,
+    "end": 2375,
+    "quote": "1.7 CRO will provide Client with a weekly written report summarizing the Services including all clinical study activity and any other information reasonably requested by Client."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2.0",
+   "heading": "Payment",
+   "at": {
+    "start": 2376,
+    "end": 3462,
+    "quote": "2.0 Payment 2.1 Client will pay CRO for satisfactory performance of Services as agreed in each Project-specific Addendum to this Agreement. Confidential Page 1 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed. 2.2 Routine telephone calls, mobile calls, faxes and photocopying will be included in the rate provided by CRO. For clarity, there shall be no payment obligations other than as agreed in each Project-specific Addendum. 2.4 CRO will provide a detailed account of all time and tasks, as against project specific task and time addenda, and will be payable within 30 days of receipt of invoice by Client. 2.5. Changes in scope may be incorporated into this Agreement or the Project-specific Addenda upon the written consent of both parties. 2.6. In the event of a conflict between the terms of this Agreement and the Project-specific Addenda the terms of this Agreement shall prevail unless specifically stated in the Project-specific Addenda."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2388,
+    "end": 2722,
+    "quote": "2.1 Client will pay CRO for satisfactory performance of Services as agreed in each Project-specific Addendum to this Agreement. Confidential Page 1 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2723,
+    "end": 2941,
+    "quote": "2.2 Routine telephone calls, mobile calls, faxes and photocopying will be included in the rate provided by CRO. For clarity, there shall be no payment obligations other than as agreed in each Project-specific Addendum."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 2942,
+    "end": 3123,
+    "quote": "2.4 CRO will provide a detailed account of all time and tasks, as against project specific task and time addenda, and will be payable within 30 days of receipt of invoice by Client."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": {
+    "start": 3124,
+    "end": 3259,
+    "quote": "2.5. Changes in scope may be incorporated into this Agreement or the Project-specific Addenda upon the written consent of both parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "parent": "c2",
+   "at": {
+    "start": 3260,
+    "end": 3462,
+    "quote": "2.6. In the event of a conflict between the terms of this Agreement and the Project-specific Addenda the terms of this Agreement shall prevail unless specifically stated in the Project-specific Addenda."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3.0",
+   "heading": "Period of the Agreement",
+   "at": {
+    "start": 3463,
+    "end": 3799,
+    "quote": "3.0 Period of the Agreement 3.1. This Agreement shall take effect on the date of signature of the Agreement by both parties and shall terminate when all obligations required of both parties hereunder are performed unless either terminated earlier or extended by the parties pursuant to the terms of this Agreement subject to clause 4.0."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 3491,
+    "end": 3799,
+    "quote": "3.1. This Agreement shall take effect on the date of signature of the Agreement by both parties and shall terminate when all obligations required of both parties hereunder are performed unless either terminated earlier or extended by the parties pursuant to the terms of this Agreement subject to clause 4.0."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4.0",
+   "heading": "Termination",
+   "at": {
+    "start": 3800,
+    "end": 5325,
+    "quote": "4.0 Termination 4.1. Either party may terminate this Agreement on thirty (30) days written notice if the other materially breaches this Agreement; provided, however that the party in breach shall have the right to cure such breach within thirty (30) days after receipt of written notice of the other party's intention to terminate. 4.2. Client may terminate this Agreement on thirty (30) days written notice without cause. In the event of termination by Client for reasons other than default by CRO, Client shall pay all sums owing to CRO, but unpaid, for work performed to date of receipt of termination notice, and all reasonable and necessary costs associated with the termination itself or to which CRO is committed to pay. In the event of termination by Client, CRO shall use all efforts to minimize any such costs, including cancelling orders and services to the extent possible. 4.3. In the event of early termination under 4.1. above where CRO is in material breach, any credit held in favour of CRO shall be returned to Client within thirty (30) days following such termination, provided that the Client will then be liable for all outstanding third party costs lawfully incurred hereunder by CRO prior to the termination. 4.4. Either party shall be entitled forthwith to terminate this Agreement with immediate effect by written notice to the other if that other is adjudged insolvent or goes into liquidation (other than for bona fide reconstruction) or has a receiver appointed over any of its property or assets."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 3816,
+    "end": 4131,
+    "quote": "4.1. Either party may terminate this Agreement on thirty (30) days written notice if the other materially breaches this Agreement; provided, however that the party in breach shall have the right to cure such breach within thirty (30) days after receipt of written notice of the other party's intention to terminate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 4132,
+    "end": 4685,
+    "quote": "4.2. Client may terminate this Agreement on thirty (30) days written notice without cause. In the event of termination by Client for reasons other than default by CRO, Client shall pay all sums owing to CRO, but unpaid, for work performed to date of receipt of termination notice, and all reasonable and necessary costs associated with the termination itself or to which CRO is committed to pay. In the event of termination by Client, CRO shall use all efforts to minimize any such costs, including cancelling orders and services to the extent possible."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 4686,
+    "end": 5031,
+    "quote": "4.3. In the event of early termination under 4.1. above where CRO is in material breach, any credit held in favour of CRO shall be returned to Client within thirty (30) days following such termination, provided that the Client will then be liable for all outstanding third party costs lawfully incurred hereunder by CRO prior to the termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 5032,
+    "end": 5325,
+    "quote": "4.4. Either party shall be entitled forthwith to terminate this Agreement with immediate effect by written notice to the other if that other is adjudged insolvent or goes into liquidation (other than for bona fide reconstruction) or has a receiver appointed over any of its property or assets."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5.0",
+   "heading": "Warranties, Limitations of Liability and Indemnification",
+   "at": {
+    "start": 5326,
+    "end": 8497,
+    "quote": "5.0 Warranties, Limitations of Liability and Indemnification 5.1. CRO warrants to Client that the Services will be performed in a professional and workmanlike manner and on a best endeavours basis in accordance with the standard of care ordinarily and reasonably expected in the performance of such Services and that the work performed for Client will be correct in all material respects to the best of the knowledge and belief of CRO. However, Client acknowledges that the provision of the Services is dependent upon the responsiveness of the South African regulatory authorities and CRO shall not be held responsible for any acts or omissions of such authorities. Confidential Page 2 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed. 5.2. CRO reserves the right to place staff on the project, however not without initially providing a project management and resource outline to Client, including but not limited to, the current Curriculum Vitae of proposed staff. CRO will notify Client of any change in staff. Any new or replacement personnel shall be subject to Client's prior written approval, which approval shall not be unreasonably withheld. 5.3. CRO will utilize CRO business cards, letterheads and facsimile templates for the purpose of the conduct of this trial. 5.4. Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct. 5.5. Neither Party shall be liable to the other Party in respect of any indirect loses or damaged, pure economic nature, loss of profits or income howsoever arising. 5.6. CRO will defend, indemnify and hold harmless Client and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of CRO or any of its agents or employees in the course of performing CRO's obligations hereunder. 5.7. Client will defend, indemnify and hold harmless CRO and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of Client or any of its agents or employees in the course of performing Client's obligations hereunder, including but not limited to breaches of third party intellectual property rights."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 5387,
+    "end": 6198,
+    "quote": "5.1. CRO warrants to Client that the Services will be performed in a professional and workmanlike manner and on a best endeavours basis in accordance with the standard of care ordinarily and reasonably expected in the performance of such Services and that the work performed for Client will be correct in all material respects to the best of the knowledge and belief of CRO. However, Client acknowledges that the provision of the Services is dependent upon the responsiveness of the South African regulatory authorities and CRO shall not be held responsible for any acts or omissions of such authorities. Confidential Page 2 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 6199,
+    "end": 6612,
+    "quote": "5.2. CRO reserves the right to place staff on the project, however not without initially providing a project management and resource outline to Client, including but not limited to, the current Curriculum Vitae of proposed staff. CRO will notify Client of any change in staff. Any new or replacement personnel shall be subject to Client's prior written approval, which approval shall not be unreasonably withheld."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 6613,
+    "end": 6736,
+    "quote": "5.3. CRO will utilize CRO business cards, letterheads and facsimile templates for the purpose of the conduct of this trial."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": {
+    "start": 6737,
+    "end": 7256,
+    "quote": "5.4. Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "parent": "c5",
+   "at": {
+    "start": 7257,
+    "end": 7422,
+    "quote": "5.5. Neither Party shall be liable to the other Party in respect of any indirect loses or damaged, pure economic nature, loss of profits or income howsoever arising."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "parent": "c5",
+   "at": {
+    "start": 7423,
+    "end": 7915,
+    "quote": "5.6. CRO will defend, indemnify and hold harmless Client and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of CRO or any of its agents or employees in the course of performing CRO's obligations hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "parent": "c5",
+   "at": {
+    "start": 7916,
+    "end": 8497,
+    "quote": "5.7. Client will defend, indemnify and hold harmless CRO and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of Client or any of its agents or employees in the course of performing Client's obligations hereunder, including but not limited to breaches of third party intellectual property rights."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6.0",
+   "heading": "Inventions and Proprietary Information",
+   "at": {
+    "start": 8498,
+    "end": 11806,
+    "quote": "6.0 Inventions and Proprietary Information 6.1 CRO agrees that during the term of this Agreement and for a period of three years thereafter: (a) to disclose and assign to Client as its exclusive property all inventions and technical or business innovations specifically derived from the work assigned by Client to CRO which CRO develops or conceives, solely or in conjunction with others (1) that are based on or involve information of Client, (2) that relate to, constitute, result from, or include the work in which CRO will be engaged for Client, or (3) that are otherwise made through the use of any time, facilities or materials of Client; Confidential Page 3 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed. (b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein; (c) to execute all necessary documents and provide Client proper assistance (at its expense) sufficient to enable it to obtain patent, copyright or other legal protections for any such inventions or innovations as described in paragraph 7.1(a) and (b), and to make and maintain reasonably detailed accurate records of any such inventions or innovations; (d) to deliver to Client, upon termination or expiration of this Agreement, all materials which were provided to CRO under the terms of this Agreement and which relate to the business of, or belong to, Client or which were provided by Client for the use of its employees, contractors or consultants; (e) not to use, publish, or otherwise disclose (except if properly authorized as a part of the work for Client) any information which is provided to CRO under the terms of this Agreement including but not limited to any non-public, proprietary or confidential information; (f) not to disclose or utilize in the performance of Services for Client any proprietary or confidential information of others or any inventions of CRO which are not included within the scope of this Agreement; (g) not to divulge to any person, firm, or corporation any information received during the course of this service agreement with regard to the personal, financial, or other affairs of Client or its subsidiaries, and that all such information shall be kept confidential and shall not, in any manner, be revealed to anyone. h) not to divulge or make known to any person, firm, or corporation any of the methods, processes, formulae, discoveries, or inventions, and not, in any manner whatsoever, divulge, publish or otherwise reveal, either directly or indirectly, any knowledge of inventions or devices which CRO may come into knowledge of solely as a result of and during the terms of CRO agreement with Client and to retain whatever knowledge secured in trust as a fiduciary for the sole benefit of Client, its successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 8541,
+    "end": 11806,
+    "quote": "6.1 CRO agrees that during the term of this Agreement and for a period of three years thereafter: (a) to disclose and assign to Client as its exclusive property all inventions and technical or business innovations specifically derived from the work assigned by Client to CRO which CRO develops or conceives, solely or in conjunction with others (1) that are based on or involve information of Client, (2) that relate to, constitute, result from, or include the work in which CRO will be engaged for Client, or (3) that are otherwise made through the use of any time, facilities or materials of Client; Confidential Page 3 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed. (b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein; (c) to execute all necessary documents and provide Client proper assistance (at its expense) sufficient to enable it to obtain patent, copyright or other legal protections for any such inventions or innovations as described in paragraph 7.1(a) and (b), and to make and maintain reasonably detailed accurate records of any such inventions or innovations; (d) to deliver to Client, upon termination or expiration of this Agreement, all materials which were provided to CRO under the terms of this Agreement and which relate to the business of, or belong to, Client or which were provided by Client for the use of its employees, contractors or consultants; (e) not to use, publish, or otherwise disclose (except if properly authorized as a part of the work for Client) any information which is provided to CRO under the terms of this Agreement including but not limited to any non-public, proprietary or confidential information; (f) not to disclose or utilize in the performance of Services for Client any proprietary or confidential information of others or any inventions of CRO which are not included within the scope of this Agreement; (g) not to divulge to any person, firm, or corporation any information received during the course of this service agreement with regard to the personal, financial, or other affairs of Client or its subsidiaries, and that all such information shall be kept confidential and shall not, in any manner, be revealed to anyone. h) not to divulge or make known to any person, firm, or corporation any of the methods, processes, formulae, discoveries, or inventions, and not, in any manner whatsoever, divulge, publish or otherwise reveal, either directly or indirectly, any knowledge of inventions or devices which CRO may come into knowledge of solely as a result of and during the terms of CRO agreement with Client and to retain whatever knowledge secured in trust as a fiduciary for the sole benefit of Client, its successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1a",
+   "label": "6.1(a)",
+   "parent": "c6.1",
+   "at": {
+    "start": 8639,
+    "end": 9349,
+    "quote": "(a) to disclose and assign to Client as its exclusive property all inventions and technical or business innovations specifically derived from the work assigned by Client to CRO which CRO develops or conceives, solely or in conjunction with others (1) that are based on or involve information of Client, (2) that relate to, constitute, result from, or include the work in which CRO will be engaged for Client, or (3) that are otherwise made through the use of any time, facilities or materials of Client; Confidential Page 3 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1a1",
+   "label": "6.1(a)(1)",
+   "parent": "c6.1a",
+   "at": {
+    "start": 8886,
+    "end": 8941,
+    "quote": "(1) that are based on or involve information of Client,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1a2",
+   "label": "6.1(a)(2)",
+   "parent": "c6.1a",
+   "at": {
+    "start": 8942,
+    "end": 9050,
+    "quote": "(2) that relate to, constitute, result from, or include the work in which CRO will be engaged for Client, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1a3",
+   "label": "6.1(a)(3)",
+   "parent": "c6.1a",
+   "at": {
+    "start": 9051,
+    "end": 9349,
+    "quote": "(3) that are otherwise made through the use of any time, facilities or materials of Client; Confidential Page 3 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1b",
+   "label": "6.1(b)",
+   "parent": "c6.1",
+   "at": {
+    "start": 9350,
+    "end": 9832,
+    "quote": "(b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1c",
+   "label": "6.1(c)",
+   "parent": "c6.1",
+   "at": {
+    "start": 9833,
+    "end": 10186,
+    "quote": "(c) to execute all necessary documents and provide Client proper assistance (at its expense) sufficient to enable it to obtain patent, copyright or other legal protections for any such inventions or innovations as described in paragraph 7.1(a) and (b), and to make and maintain reasonably detailed accurate records of any such inventions or innovations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1d",
+   "label": "6.1(d)",
+   "parent": "c6.1",
+   "at": {
+    "start": 10187,
+    "end": 10486,
+    "quote": "(d) to deliver to Client, upon termination or expiration of this Agreement, all materials which were provided to CRO under the terms of this Agreement and which relate to the business of, or belong to, Client or which were provided by Client for the use of its employees, contractors or consultants;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1e",
+   "label": "6.1(e)",
+   "parent": "c6.1",
+   "at": {
+    "start": 10487,
+    "end": 10759,
+    "quote": "(e) not to use, publish, or otherwise disclose (except if properly authorized as a part of the work for Client) any information which is provided to CRO under the terms of this Agreement including but not limited to any non-public, proprietary or confidential information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1f",
+   "label": "6.1(f)",
+   "parent": "c6.1",
+   "at": {
+    "start": 10760,
+    "end": 10970,
+    "quote": "(f) not to disclose or utilize in the performance of Services for Client any proprietary or confidential information of others or any inventions of CRO which are not included within the scope of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1g",
+   "label": "6.1(g)",
+   "parent": "c6.1",
+   "at": {
+    "start": 10971,
+    "end": 11292,
+    "quote": "(g) not to divulge to any person, firm, or corporation any information received during the course of this service agreement with regard to the personal, financial, or other affairs of Client or its subsidiaries, and that all such information shall be kept confidential and shall not, in any manner, be revealed to anyone."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1h",
+   "label": "6.1(h)",
+   "parent": "c6.1",
+   "at": {
+    "start": 11293,
+    "end": 11806,
+    "quote": "h) not to divulge or make known to any person, firm, or corporation any of the methods, processes, formulae, discoveries, or inventions, and not, in any manner whatsoever, divulge, publish or otherwise reveal, either directly or indirectly, any knowledge of inventions or devices which CRO may come into knowledge of solely as a result of and during the terms of CRO agreement with Client and to retain whatever knowledge secured in trust as a fiduciary for the sole benefit of Client, its successors and assigns."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8.0",
+   "heading": "Medical and Regulatory",
+   "at": {
+    "start": 11807,
+    "end": 12785,
+    "quote": "8.0 Medical and Regulatory 8.1. Both parties shall promptly notify the other party of any governmental regulatory inspections of which it becomes aware and which relate to any project covered in the Addenda. Client shall have the right to be present at any such inspections and shall have primary responsibility for preparing any responses, which may be required, to the extent such responses relate to the project covered by the Addenda. 8.2. Client may designate representatives who shall, upon reasonable notice to CRO, have access to and shall be permitted to review all documents, information, data and/or materials specifically related to the conduct of the projects covered by the Addenda. 8.3. CRO will inform Client in writing immediately of any suspected fraud. Confidential Page 4 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 11834,
+    "end": 12245,
+    "quote": "8.1. Both parties shall promptly notify the other party of any governmental regulatory inspections of which it becomes aware and which relate to any project covered in the Addenda. Client shall have the right to be present at any such inspections and shall have primary responsibility for preparing any responses, which may be required, to the extent such responses relate to the project covered by the Addenda."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 12246,
+    "end": 12503,
+    "quote": "8.2. Client may designate representatives who shall, upon reasonable notice to CRO, have access to and shall be permitted to review all documents, information, data and/or materials specifically related to the conduct of the projects covered by the Addenda."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 12504,
+    "end": 12785,
+    "quote": "8.3. CRO will inform Client in writing immediately of any suspected fraud. Confidential Page 4 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9.0",
+   "heading": "Independent Contractor Status",
+   "at": {
+    "start": 12786,
+    "end": 13245,
+    "quote": "9.0 Independent Contractor Status 9.1 It is understood and agreed that CRO is an independent contractor and will not have any rights to any of Client benefits, nor for any purposes be deemed or intended to be an employee of Client. CRO agrees to make any payments or withholding required by the South African Revenue Service. 9.2 It is further understood that CRO is not an agent of Client and is not authorized to bind Client with respect to any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 12820,
+    "end": 13111,
+    "quote": "9.1 It is understood and agreed that CRO is an independent contractor and will not have any rights to any of Client benefits, nor for any purposes be deemed or intended to be an employee of Client. CRO agrees to make any payments or withholding required by the South African Revenue Service."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 13112,
+    "end": 13245,
+    "quote": "9.2 It is further understood that CRO is not an agent of Client and is not authorized to bind Client with respect to any third party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10.0",
+   "heading": "Conflicts of Interest",
+   "at": {
+    "start": 13246,
+    "end": 13699,
+    "quote": "10.0 Conflicts of Interest 10.1. CRO represents that there is no conflict of interest between performance of this Agreement and the performance of services by CRO for any other party. In the event that CRO believes that there is presently any such conflict, or any such conflict arises during the term of this Agreement, CRO will immediately notify Client which may, at its sole discretion, immediately terminate this Agreement without liability to CRO."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 13273,
+    "end": 13699,
+    "quote": "10.1. CRO represents that there is no conflict of interest between performance of this Agreement and the performance of services by CRO for any other party. In the event that CRO believes that there is presently any such conflict, or any such conflict arises during the term of this Agreement, CRO will immediately notify Client which may, at its sole discretion, immediately terminate this Agreement without liability to CRO."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11.0",
+   "heading": "Notices",
+   "at": {
+    "start": 13700,
+    "end": 14012,
+    "quote": "11.0 Notices 11.1. Any notice will be in writing and will be given by registered mail, return receipt requested, or hand delivered to the other party at the address given on this agreement or to such other address as may be substituted by notice. If sent by mail, notice will be effective on the date of receipt."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 13713,
+    "end": 14012,
+    "quote": "11.1. Any notice will be in writing and will be given by registered mail, return receipt requested, or hand delivered to the other party at the address given on this agreement or to such other address as may be substituted by notice. If sent by mail, notice will be effective on the date of receipt."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12.0",
+   "heading": "General Provisions",
+   "at": {
+    "start": 14013,
+    "end": 15638,
+    "quote": "12.0 General Provisions 12.1 CRO will not assign any right or delegate any obligation under this Agreement without the prior written consent of Client. Any attempted assignment or delegation without such consent will be void. 12.2 The headings in this Agreement are for reference purposes only; they will not affect the meaning or construction of the terms of this Agreement. 12.3 If any parts or part of this Agreement are held to be invalid, the remaining parts of the Agreement will continue to be valid and enforceable. 12.4. The provisions of this Agreement are for the sole benefit of the parties, and not for the benefit of any other persons or entities. 12.5 Any action of any kind by either party arising out of this Agreement must be commenced within five (5) years from the date the right, claim, demand, or cause of action shall first arise. 12.6 This Agreement contains the complete and exclusive understanding of the parties with respect to the subject matter hereof. No waiver, alteration or modification of any of the provisions hereof will be binding unless in writing and signed by a duly authorized representative of the party to be bound. Neither the course of conduct between the parties nor trade usage will act to modify or alter the provisions of this Agreement. 12.7 This Agreement shall be governed by the laws of the State of Connecticut, U.S.A. without regard to conflict of law principles. Confidential Page 5 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 14037,
+    "end": 14238,
+    "quote": "12.1 CRO will not assign any right or delegate any obligation under this Agreement without the prior written consent of Client. Any attempted assignment or delegation without such consent will be void."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": {
+    "start": 14239,
+    "end": 14388,
+    "quote": "12.2 The headings in this Agreement are for reference purposes only; they will not affect the meaning or construction of the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.3",
+   "label": "12.3",
+   "parent": "c12",
+   "at": {
+    "start": 14389,
+    "end": 14536,
+    "quote": "12.3 If any parts or part of this Agreement are held to be invalid, the remaining parts of the Agreement will continue to be valid and enforceable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.4",
+   "label": "12.4",
+   "parent": "c12",
+   "at": {
+    "start": 14537,
+    "end": 14674,
+    "quote": "12.4. The provisions of this Agreement are for the sole benefit of the parties, and not for the benefit of any other persons or entities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.5",
+   "label": "12.5",
+   "parent": "c12",
+   "at": {
+    "start": 14675,
+    "end": 14866,
+    "quote": "12.5 Any action of any kind by either party arising out of this Agreement must be commenced within five (5) years from the date the right, claim, demand, or cause of action shall first arise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.6",
+   "label": "12.6",
+   "parent": "c12",
+   "at": {
+    "start": 14867,
+    "end": 15299,
+    "quote": "12.6 This Agreement contains the complete and exclusive understanding of the parties with respect to the subject matter hereof. No waiver, alteration or modification of any of the provisions hereof will be binding unless in writing and signed by a duly authorized representative of the party to be bound. Neither the course of conduct between the parties nor trade usage will act to modify or alter the provisions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.7",
+   "label": "12.7",
+   "parent": "c12",
+   "at": {
+    "start": 15300,
+    "end": 15638,
+    "quote": "12.7 This Agreement shall be governed by the laws of the State of Connecticut, U.S.A. without regard to conflict of law principles. Confidential Page 5 of 7 Initials: CL MD Version Jan16_v1\n\n\n\n\n\nCertain identified information has been excluded because it is both not material and would likely cause competitive harm if publicly disclosed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Banking Details",
+   "heading": "BANKING DETAILS",
+   "at": {
+    "start": 15639,
+    "end": 15786,
+    "quote": "BANKING DETAILS [***] Fur the purposes of invoicing, invoices shall be addressed to: Purinix Pharmaceuticals LLC [***] Att: Chief Executive Officer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Addenda 1",
+   "heading": "Clinical Protocol Synopsis of Phase 2B Study using [***]to Treat Children with Autism Spectrum Disorder",
+   "at": {
+    "start": 16167,
+    "end": 16792,
+    "quote": "ADDENDA 1 Clinical Protocol Synopsis of Phase 2B Study using [***]to Treat Children with Autism Spectrum Disorder PAYMENT SCHEDULE (USD) With reference to OnQ proposal v3 13/04/2018 [***] Signature of Contract: 20% of Professional Fees OnQ costs Monitoring [***] [***] Office overhead [***] [***] Data Management [***] [***] [***] [***] Milestone Percentage USD ( amount) Signature of contract SAHPRA approval 15% [***] FPI 5% [***] 50% recruitment 20% [***] 100% recruitment 20% [***] DB lock 10% [***] CSR Draft 10% [***] Acceptance of Final CSR Final Payment [***] Confidential Page 7 of 7 Initials: CL MD Version Jan16_v1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAp",
+   "label": "Payment Schedule",
+   "heading": "PAYMENT SCHEDULE (USD)",
+   "parent": "cA",
+   "at": {
+    "start": 16281,
+    "end": 16792,
+    "quote": "PAYMENT SCHEDULE (USD) With reference to OnQ proposal v3 13/04/2018 [***] Signature of Contract: 20% of Professional Fees OnQ costs Monitoring [***] [***] Office overhead [***] [***] Data Management [***] [***] [***] [***] Milestone Percentage USD ( amount) Signature of contract SAHPRA approval 15% [***] FPI 5% [***] 50% recruitment 20% [***] 100% recruitment 20% [***] DB lock 10% [***] CSR Draft 10% [***] Acceptance of Final CSR Final Payment [***] Confidential Page 7 of 7 Initials: CL MD Version Jan16_v1"
+   },
+   "found_by": "a"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CRO Consulting (Pty) Limited",
+   "kind": "company",
+   "role": "CRO",
+   "aliases": [
+    "CRO"
+   ],
+   "at": {
+    "start": 275,
+    "end": 303,
+    "quote": "CRO Consulting (Pty) Limited"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 275,
+     "end": 303,
+     "quote": "CRO Consulting (Pty) Limited"
+    },
+    {
+     "start": 432,
+     "end": 435,
+     "quote": "CRO"
+    },
+    {
+     "start": 632,
+     "end": 635,
+     "quote": "CRO"
+    },
+    {
+     "start": 706,
+     "end": 709,
+     "quote": "CRO"
+    },
+    {
+     "start": 888,
+     "end": 891,
+     "quote": "CRO"
+    },
+    {
+     "start": 1112,
+     "end": 1115,
+     "quote": "CRO"
+    },
+    {
+     "start": 1186,
+     "end": 1189,
+     "quote": "CRO"
+    },
+    {
+     "start": 1251,
+     "end": 1254,
+     "quote": "CRO"
+    },
+    {
+     "start": 1293,
+     "end": 1296,
+     "quote": "CRO"
+    },
+    {
+     "start": 1738,
+     "end": 1741,
+     "quote": "CRO"
+    },
+    {
+     "start": 1788,
+     "end": 1791,
+     "quote": "CRO"
+    },
+    {
+     "start": 1909,
+     "end": 1912,
+     "quote": "CRO"
+    },
+    {
+     "start": 2073,
+     "end": 2076,
+     "quote": "CRO"
+    },
+    {
+     "start": 2193,
+     "end": 2196,
+     "quote": "CRO"
+    },
+    {
+     "start": 2202,
+     "end": 2205,
+     "quote": "CRO"
+    },
+    {
+     "start": 2408,
+     "end": 2411,
+     "quote": "CRO"
+    },
+    {
+     "start": 2830,
+     "end": 2833,
+     "quote": "CRO"
+    },
+    {
+     "start": 2946,
+     "end": 2949,
+     "quote": "CRO"
+    },
+    {
+     "start": 4295,
+     "end": 4298,
+     "quote": "CRO"
+    },
+    {
+     "start": 4335,
+     "end": 4338,
+     "quote": "CRO"
+    },
+    {
+     "start": 4503,
+     "end": 4506,
+     "quote": "CRO"
+    },
+    {
+     "start": 4567,
+     "end": 4570,
+     "quote": "CRO"
+    },
+    {
+     "start": 4748,
+     "end": 4751,
+     "quote": "CRO"
+    },
+    {
+     "start": 4804,
+     "end": 4807,
+     "quote": "CRO"
+    },
+    {
+     "start": 5002,
+     "end": 5005,
+     "quote": "CRO"
+    },
+    {
+     "start": 5392,
+     "end": 5395,
+     "quote": "CRO"
+    },
+    {
+     "start": 5757,
+     "end": 5760,
+     "quote": "CRO"
+    },
+    {
+     "start": 5911,
+     "end": 5914,
+     "quote": "CRO"
+    },
+    {
+     "start": 6204,
+     "end": 6207,
+     "quote": "CRO"
+    },
+    {
+     "start": 6429,
+     "end": 6432,
+     "quote": "CRO"
+    },
+    {
+     "start": 6618,
+     "end": 6621,
+     "quote": "CRO"
+    },
+    {
+     "start": 6635,
+     "end": 6638,
+     "quote": "CRO"
+    },
+    {
+     "start": 7428,
+     "end": 7431,
+     "quote": "CRO"
+    },
+    {
+     "start": 7821,
+     "end": 7824,
+     "quote": "CRO"
+    },
+    {
+     "start": 7887,
+     "end": 7890,
+     "quote": "CRO"
+    },
+    {
+     "start": 7969,
+     "end": 7972,
+     "quote": "CRO"
+    },
+    {
+     "start": 8545,
+     "end": 8548,
+     "quote": "CRO"
+    },
+    {
+     "start": 8812,
+     "end": 8815,
+     "quote": "CRO"
+    },
+    {
+     "start": 8822,
+     "end": 8825,
+     "quote": "CRO"
+    },
+    {
+     "start": 9016,
+     "end": 9019,
+     "quote": "CRO"
+    },
+    {
+     "start": 9442,
+     "end": 9445,
+     "quote": "CRO"
+    },
+    {
+     "start": 9681,
+     "end": 9684,
+     "quote": "CRO"
+    },
+    {
+     "start": 10300,
+     "end": 10303,
+     "quote": "CRO"
+    },
+    {
+     "start": 10636,
+     "end": 10639,
+     "quote": "CRO"
+    },
+    {
+     "start": 10908,
+     "end": 10911,
+     "quote": "CRO"
+    },
+    {
+     "start": 11579,
+     "end": 11582,
+     "quote": "CRO"
+    },
+    {
+     "start": 11656,
+     "end": 11659,
+     "quote": "CRO"
+    },
+    {
+     "start": 12325,
+     "end": 12328,
+     "quote": "CRO"
+    },
+    {
+     "start": 12509,
+     "end": 12512,
+     "quote": "CRO"
+    },
+    {
+     "start": 12857,
+     "end": 12860,
+     "quote": "CRO"
+    },
+    {
+     "start": 13018,
+     "end": 13021,
+     "quote": "CRO"
+    },
+    {
+     "start": 13146,
+     "end": 13149,
+     "quote": "CRO"
+    },
+    {
+     "start": 13279,
+     "end": 13282,
+     "quote": "CRO"
+    },
+    {
+     "start": 13405,
+     "end": 13408,
+     "quote": "CRO"
+    },
+    {
+     "start": 13448,
+     "end": 13451,
+     "quote": "CRO"
+    },
+    {
+     "start": 13567,
+     "end": 13570,
+     "quote": "CRO"
+    },
+    {
+     "start": 13695,
+     "end": 13698,
+     "quote": "CRO"
+    },
+    {
+     "start": 14042,
+     "end": 14045,
+     "quote": "CRO"
+    },
+    {
+     "start": 15787,
+     "end": 15790,
+     "quote": "CRO"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Purinix Pharmaceuticals LLC",
+   "kind": "company",
+   "role": "Client",
+   "aliases": [
+    "Client"
+   ],
+   "at": {
+    "start": 442,
+    "end": 469,
+    "quote": "Purinix Pharmaceuticals LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 442,
+     "end": 469,
+     "quote": "Purinix Pharmaceuticals LLC"
+    },
+    {
+     "start": 588,
+     "end": 594,
+     "quote": "Client"
+    },
+    {
+     "start": 616,
+     "end": 622,
+     "quote": "Client"
+    },
+    {
+     "start": 877,
+     "end": 883,
+     "quote": "Client"
+    },
+    {
+     "start": 1119,
+     "end": 1125,
+     "quote": "Client"
+    },
+    {
+     "start": 1153,
+     "end": 1159,
+     "quote": "Client"
+    },
+    {
+     "start": 1166,
+     "end": 1172,
+     "quote": "Client"
+    },
+    {
+     "start": 1886,
+     "end": 1892,
+     "quote": "Client"
+    },
+    {
+     "start": 2014,
+     "end": 2020,
+     "quote": "Client"
+    },
+    {
+     "start": 2219,
+     "end": 2225,
+     "quote": "Client"
+    },
+    {
+     "start": 2368,
+     "end": 2374,
+     "quote": "Client"
+    },
+    {
+     "start": 2392,
+     "end": 2398,
+     "quote": "Client"
+    },
+    {
+     "start": 3116,
+     "end": 3122,
+     "quote": "Client"
+    },
+    {
+     "start": 4137,
+     "end": 4143,
+     "quote": "Client"
+    },
+    {
+     "start": 4254,
+     "end": 4260,
+     "quote": "Client"
+    },
+    {
+     "start": 4300,
+     "end": 4306,
+     "quote": "Client"
+    },
+    {
+     "start": 4559,
+     "end": 4565,
+     "quote": "Client"
+    },
+    {
+     "start": 4829,
+     "end": 4835,
+     "quote": "Client"
+    },
+    {
+     "start": 4906,
+     "end": 4912,
+     "quote": "Client"
+    },
+    {
+     "start": 5408,
+     "end": 5414,
+     "quote": "Client"
+    },
+    {
+     "start": 5666,
+     "end": 5672,
+     "quote": "Client"
+    },
+    {
+     "start": 5771,
+     "end": 5777,
+     "quote": "Client"
+    },
+    {
+     "start": 6343,
+     "end": 6349,
+     "quote": "Client"
+    },
+    {
+     "start": 6445,
+     "end": 6451,
+     "quote": "Client"
+    },
+    {
+     "start": 6529,
+     "end": 6535,
+     "quote": "Client"
+    },
+    {
+     "start": 6956,
+     "end": 6962,
+     "quote": "Client"
+    },
+    {
+     "start": 7473,
+     "end": 7479,
+     "quote": "Client"
+    },
+    {
+     "start": 7921,
+     "end": 7927,
+     "quote": "Client"
+    },
+    {
+     "start": 8314,
+     "end": 8320,
+     "quote": "Client"
+    },
+    {
+     "start": 8383,
+     "end": 8389,
+     "quote": "Client"
+    },
+    {
+     "start": 8669,
+     "end": 8675,
+     "quote": "Client"
+    },
+    {
+     "start": 8802,
+     "end": 8808,
+     "quote": "Client"
+    },
+    {
+     "start": 8934,
+     "end": 8940,
+     "quote": "Client"
+    },
+    {
+     "start": 9040,
+     "end": 9046,
+     "quote": "Client"
+    },
+    {
+     "start": 9135,
+     "end": 9141,
+     "quote": "Client"
+    },
+    {
+     "start": 9577,
+     "end": 9583,
+     "quote": "Client"
+    },
+    {
+     "start": 9723,
+     "end": 9729,
+     "quote": "Client"
+    },
+    {
+     "start": 9884,
+     "end": 9890,
+     "quote": "Client"
+    },
+    {
+     "start": 10205,
+     "end": 10211,
+     "quote": "Client"
+    },
+    {
+     "start": 10389,
+     "end": 10395,
+     "quote": "Client"
+    },
+    {
+     "start": 10422,
+     "end": 10428,
+     "quote": "Client"
+    },
+    {
+     "start": 10591,
+     "end": 10597,
+     "quote": "Client"
+    },
+    {
+     "start": 10826,
+     "end": 10832,
+     "quote": "Client"
+    },
+    {
+     "start": 11155,
+     "end": 11161,
+     "quote": "Client"
+    },
+    {
+     "start": 11675,
+     "end": 11681,
+     "quote": "Client"
+    },
+    {
+     "start": 11771,
+     "end": 11777,
+     "quote": "Client"
+    },
+    {
+     "start": 12015,
+     "end": 12021,
+     "quote": "Client"
+    },
+    {
+     "start": 12251,
+     "end": 12257,
+     "quote": "Client"
+    },
+    {
+     "start": 12525,
+     "end": 12531,
+     "quote": "Client"
+    },
+    {
+     "start": 12929,
+     "end": 12935,
+     "quote": "Client"
+    },
+    {
+     "start": 13010,
+     "end": 13016,
+     "quote": "Client"
+    },
+    {
+     "start": 13169,
+     "end": 13175,
+     "quote": "Client"
+    },
+    {
+     "start": 13206,
+     "end": 13212,
+     "quote": "Client"
+    },
+    {
+     "start": 13595,
+     "end": 13601,
+     "quote": "Client"
+    },
+    {
+     "start": 14157,
+     "end": 14163,
+     "quote": "Client"
+    },
+    {
+     "start": 15724,
+     "end": 15751,
+     "quote": "Purinix Pharmaceuticals LLC"
+    },
+    {
+     "start": 15791,
+     "end": 15797,
+     "quote": "Client"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 216,
+    "end": 225,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 184,
+    "end": 213,
+    "quote": "This Master Service Agreement"
+   },
+   "uses": [
+    {
+     "start": 174,
+     "end": 183,
+     "quote": "Agreement"
+    },
+    {
+     "start": 204,
+     "end": 213,
+     "quote": "Agreement"
+    },
+    {
+     "start": 216,
+     "end": 225,
+     "quote": "Agreement"
+    },
+    {
+     "start": 795,
+     "end": 804,
+     "quote": "Agreement"
+    },
+    {
+     "start": 816,
+     "end": 825,
+     "quote": "Agreement"
+    },
+    {
+     "start": 898,
+     "end": 907,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2505,
+     "end": 2514,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3176,
+     "end": 3185,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3318,
+     "end": 3327,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3379,
+     "end": 3388,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3481,
+     "end": 3490,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3501,
+     "end": 3510,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3561,
+     "end": 3570,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3767,
+     "end": 3776,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3853,
+     "end": 3862,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3936,
+     "end": 3945,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4163,
+     "end": 4172,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5096,
+     "end": 5105,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6786,
+     "end": 6795,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6859,
+     "end": 6868,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6980,
+     "end": 6989,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7796,
+     "end": 7805,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8289,
+     "end": 8298,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8585,
+     "end": 8594,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9488,
+     "end": 9497,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10252,
+     "end": 10261,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10328,
+     "end": 10337,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10664,
+     "end": 10673,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10960,
+     "end": 10969,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13360,
+     "end": 13369,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13556,
+     "end": 13565,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13664,
+     "end": 13673,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14110,
+     "end": 14119,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14265,
+     "end": 14274,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14378,
+     "end": 14387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14423,
+     "end": 14432,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14484,
+     "end": 14493,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14566,
+     "end": 14575,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14739,
+     "end": 14748,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14877,
+     "end": 14886,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15289,
+     "end": 15298,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15310,
+     "end": 15319,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 432,
+    "end": 435,
+    "quote": "CRO"
+   },
+   "meaning": {
+    "start": 275,
+    "end": 303,
+    "quote": "CRO Consulting (Pty) Limited"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 275,
+     "end": 278,
+     "quote": "CRO"
+    },
+    {
+     "start": 432,
+     "end": 435,
+     "quote": "CRO"
+    },
+    {
+     "start": 632,
+     "end": 635,
+     "quote": "CRO"
+    },
+    {
+     "start": 706,
+     "end": 709,
+     "quote": "CRO"
+    },
+    {
+     "start": 888,
+     "end": 891,
+     "quote": "CRO"
+    },
+    {
+     "start": 1112,
+     "end": 1115,
+     "quote": "CRO"
+    },
+    {
+     "start": 1186,
+     "end": 1189,
+     "quote": "CRO"
+    },
+    {
+     "start": 1251,
+     "end": 1254,
+     "quote": "CRO"
+    },
+    {
+     "start": 1293,
+     "end": 1296,
+     "quote": "CRO"
+    },
+    {
+     "start": 1738,
+     "end": 1741,
+     "quote": "CRO"
+    },
+    {
+     "start": 1788,
+     "end": 1791,
+     "quote": "CRO"
+    },
+    {
+     "start": 1909,
+     "end": 1912,
+     "quote": "CRO"
+    },
+    {
+     "start": 2073,
+     "end": 2076,
+     "quote": "CRO"
+    },
+    {
+     "start": 2193,
+     "end": 2196,
+     "quote": "CRO"
+    },
+    {
+     "start": 2202,
+     "end": 2205,
+     "quote": "CRO"
+    },
+    {
+     "start": 2408,
+     "end": 2411,
+     "quote": "CRO"
+    },
+    {
+     "start": 2830,
+     "end": 2833,
+     "quote": "CRO"
+    },
+    {
+     "start": 2946,
+     "end": 2949,
+     "quote": "CRO"
+    },
+    {
+     "start": 4295,
+     "end": 4298,
+     "quote": "CRO"
+    },
+    {
+     "start": 4335,
+     "end": 4338,
+     "quote": "CRO"
+    },
+    {
+     "start": 4503,
+     "end": 4506,
+     "quote": "CRO"
+    },
+    {
+     "start": 4567,
+     "end": 4570,
+     "quote": "CRO"
+    },
+    {
+     "start": 4748,
+     "end": 4751,
+     "quote": "CRO"
+    },
+    {
+     "start": 4804,
+     "end": 4807,
+     "quote": "CRO"
+    },
+    {
+     "start": 5002,
+     "end": 5005,
+     "quote": "CRO"
+    },
+    {
+     "start": 5392,
+     "end": 5395,
+     "quote": "CRO"
+    },
+    {
+     "start": 5757,
+     "end": 5760,
+     "quote": "CRO"
+    },
+    {
+     "start": 5911,
+     "end": 5914,
+     "quote": "CRO"
+    },
+    {
+     "start": 6204,
+     "end": 6207,
+     "quote": "CRO"
+    },
+    {
+     "start": 6429,
+     "end": 6432,
+     "quote": "CRO"
+    },
+    {
+     "start": 6618,
+     "end": 6621,
+     "quote": "CRO"
+    },
+    {
+     "start": 6635,
+     "end": 6638,
+     "quote": "CRO"
+    },
+    {
+     "start": 7428,
+     "end": 7431,
+     "quote": "CRO"
+    },
+    {
+     "start": 7821,
+     "end": 7824,
+     "quote": "CRO"
+    },
+    {
+     "start": 7887,
+     "end": 7890,
+     "quote": "CRO"
+    },
+    {
+     "start": 7969,
+     "end": 7972,
+     "quote": "CRO"
+    },
+    {
+     "start": 8545,
+     "end": 8548,
+     "quote": "CRO"
+    },
+    {
+     "start": 8812,
+     "end": 8815,
+     "quote": "CRO"
+    },
+    {
+     "start": 8822,
+     "end": 8825,
+     "quote": "CRO"
+    },
+    {
+     "start": 9016,
+     "end": 9019,
+     "quote": "CRO"
+    },
+    {
+     "start": 9442,
+     "end": 9445,
+     "quote": "CRO"
+    },
+    {
+     "start": 9681,
+     "end": 9684,
+     "quote": "CRO"
+    },
+    {
+     "start": 10300,
+     "end": 10303,
+     "quote": "CRO"
+    },
+    {
+     "start": 10636,
+     "end": 10639,
+     "quote": "CRO"
+    },
+    {
+     "start": 10908,
+     "end": 10911,
+     "quote": "CRO"
+    },
+    {
+     "start": 11579,
+     "end": 11582,
+     "quote": "CRO"
+    },
+    {
+     "start": 11656,
+     "end": 11659,
+     "quote": "CRO"
+    },
+    {
+     "start": 12325,
+     "end": 12328,
+     "quote": "CRO"
+    },
+    {
+     "start": 12509,
+     "end": 12512,
+     "quote": "CRO"
+    },
+    {
+     "start": 12857,
+     "end": 12860,
+     "quote": "CRO"
+    },
+    {
+     "start": 13018,
+     "end": 13021,
+     "quote": "CRO"
+    },
+    {
+     "start": 13146,
+     "end": 13149,
+     "quote": "CRO"
+    },
+    {
+     "start": 13279,
+     "end": 13282,
+     "quote": "CRO"
+    },
+    {
+     "start": 13405,
+     "end": 13408,
+     "quote": "CRO"
+    },
+    {
+     "start": 13448,
+     "end": 13451,
+     "quote": "CRO"
+    },
+    {
+     "start": 13567,
+     "end": 13570,
+     "quote": "CRO"
+    },
+    {
+     "start": 13695,
+     "end": 13698,
+     "quote": "CRO"
+    },
+    {
+     "start": 14042,
+     "end": 14045,
+     "quote": "CRO"
+    },
+    {
+     "start": 15787,
+     "end": 15790,
+     "quote": "CRO"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 588,
+    "end": 594,
+    "quote": "Client"
+   },
+   "meaning": {
+    "start": 442,
+    "end": 469,
+    "quote": "Purinix Pharmaceuticals LLC"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 588,
+     "end": 594,
+     "quote": "Client"
+    },
+    {
+     "start": 616,
+     "end": 622,
+     "quote": "Client"
+    },
+    {
+     "start": 877,
+     "end": 883,
+     "quote": "Client"
+    },
+    {
+     "start": 1119,
+     "end": 1125,
+     "quote": "Client"
+    },
+    {
+     "start": 1153,
+     "end": 1159,
+     "quote": "Client"
+    },
+    {
+     "start": 1166,
+     "end": 1172,
+     "quote": "Client"
+    },
+    {
+     "start": 1886,
+     "end": 1892,
+     "quote": "Client"
+    },
+    {
+     "start": 2014,
+     "end": 2020,
+     "quote": "Client"
+    },
+    {
+     "start": 2219,
+     "end": 2225,
+     "quote": "Client"
+    },
+    {
+     "start": 2368,
+     "end": 2374,
+     "quote": "Client"
+    },
+    {
+     "start": 2392,
+     "end": 2398,
+     "quote": "Client"
+    },
+    {
+     "start": 3116,
+     "end": 3122,
+     "quote": "Client"
+    },
+    {
+     "start": 4137,
+     "end": 4143,
+     "quote": "Client"
+    },
+    {
+     "start": 4254,
+     "end": 4260,
+     "quote": "Client"
+    },
+    {
+     "start": 4300,
+     "end": 4306,
+     "quote": "Client"
+    },
+    {
+     "start": 4559,
+     "end": 4565,
+     "quote": "Client"
+    },
+    {
+     "start": 4829,
+     "end": 4835,
+     "quote": "Client"
+    },
+    {
+     "start": 4906,
+     "end": 4912,
+     "quote": "Client"
+    },
+    {
+     "start": 5408,
+     "end": 5414,
+     "quote": "Client"
+    },
+    {
+     "start": 5666,
+     "end": 5672,
+     "quote": "Client"
+    },
+    {
+     "start": 5771,
+     "end": 5777,
+     "quote": "Client"
+    },
+    {
+     "start": 6343,
+     "end": 6349,
+     "quote": "Client"
+    },
+    {
+     "start": 6445,
+     "end": 6451,
+     "quote": "Client"
+    },
+    {
+     "start": 6529,
+     "end": 6535,
+     "quote": "Client"
+    },
+    {
+     "start": 6956,
+     "end": 6962,
+     "quote": "Client"
+    },
+    {
+     "start": 7473,
+     "end": 7479,
+     "quote": "Client"
+    },
+    {
+     "start": 7921,
+     "end": 7927,
+     "quote": "Client"
+    },
+    {
+     "start": 8314,
+     "end": 8320,
+     "quote": "Client"
+    },
+    {
+     "start": 8383,
+     "end": 8389,
+     "quote": "Client"
+    },
+    {
+     "start": 8669,
+     "end": 8675,
+     "quote": "Client"
+    },
+    {
+     "start": 8802,
+     "end": 8808,
+     "quote": "Client"
+    },
+    {
+     "start": 8934,
+     "end": 8940,
+     "quote": "Client"
+    },
+    {
+     "start": 9040,
+     "end": 9046,
+     "quote": "Client"
+    },
+    {
+     "start": 9135,
+     "end": 9141,
+     "quote": "Client"
+    },
+    {
+     "start": 9577,
+     "end": 9583,
+     "quote": "Client"
+    },
+    {
+     "start": 9723,
+     "end": 9729,
+     "quote": "Client"
+    },
+    {
+     "start": 9884,
+     "end": 9890,
+     "quote": "Client"
+    },
+    {
+     "start": 10205,
+     "end": 10211,
+     "quote": "Client"
+    },
+    {
+     "start": 10389,
+     "end": 10395,
+     "quote": "Client"
+    },
+    {
+     "start": 10422,
+     "end": 10428,
+     "quote": "Client"
+    },
+    {
+     "start": 10591,
+     "end": 10597,
+     "quote": "Client"
+    },
+    {
+     "start": 10826,
+     "end": 10832,
+     "quote": "Client"
+    },
+    {
+     "start": 11155,
+     "end": 11161,
+     "quote": "Client"
+    },
+    {
+     "start": 11675,
+     "end": 11681,
+     "quote": "Client"
+    },
+    {
+     "start": 11771,
+     "end": 11777,
+     "quote": "Client"
+    },
+    {
+     "start": 12015,
+     "end": 12021,
+     "quote": "Client"
+    },
+    {
+     "start": 12251,
+     "end": 12257,
+     "quote": "Client"
+    },
+    {
+     "start": 12525,
+     "end": 12531,
+     "quote": "Client"
+    },
+    {
+     "start": 12929,
+     "end": 12935,
+     "quote": "Client"
+    },
+    {
+     "start": 13010,
+     "end": 13016,
+     "quote": "Client"
+    },
+    {
+     "start": 13169,
+     "end": 13175,
+     "quote": "Client"
+    },
+    {
+     "start": 13206,
+     "end": 13212,
+     "quote": "Client"
+    },
+    {
+     "start": 13595,
+     "end": 13601,
+     "quote": "Client"
+    },
+    {
+     "start": 14157,
+     "end": 14163,
+     "quote": "Client"
+    },
+    {
+     "start": 15791,
+     "end": 15797,
+     "quote": "Client"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 694,
+    "end": 702,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 649,
+    "end": 691,
+    "quote": "Clinical Research Services in South Africa"
+   },
+   "uses": [
+    {
+     "start": 602,
+     "end": 610,
+     "quote": "Services"
+    },
+    {
+     "start": 667,
+     "end": 675,
+     "quote": "Services"
+    },
+    {
+     "start": 694,
+     "end": 702,
+     "quote": "Services"
+    },
+    {
+     "start": 1085,
+     "end": 1093,
+     "quote": "Services"
+    },
+    {
+     "start": 1278,
+     "end": 1286,
+     "quote": "Services"
+    },
+    {
+     "start": 1766,
+     "end": 1774,
+     "quote": "Services"
+    },
+    {
+     "start": 1950,
+     "end": 1958,
+     "quote": "Services"
+    },
+    {
+     "start": 2271,
+     "end": 2279,
+     "quote": "Services"
+    },
+    {
+     "start": 2444,
+     "end": 2452,
+     "quote": "Services"
+    },
+    {
+     "start": 5424,
+     "end": 5432,
+     "quote": "Services"
+    },
+    {
+     "start": 5625,
+     "end": 5633,
+     "quote": "Services"
+    },
+    {
+     "start": 5817,
+     "end": 5825,
+     "quote": "Services"
+    },
+    {
+     "start": 9468,
+     "end": 9476,
+     "quote": "Services"
+    },
+    {
+     "start": 10813,
+     "end": 10821,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1575,
+    "end": 1593,
+    "quote": "ICH GCP Guidelines"
+   },
+   "meaning": {
+    "start": 1595,
+    "end": 1667,
+    "quote": "ICH Harmonised Tripartite Guideline for Good Clinical Practice, May 1996"
+   },
+   "uses": [
+    {
+     "start": 1575,
+     "end": 1593,
+     "quote": "ICH GCP Guidelines"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1825,
+    "end": 1829,
+    "quote": "SOPs"
+   },
+   "meaning": {
+    "start": 1794,
+    "end": 1823,
+    "quote": "Standard Operating Procedures"
+   },
+   "uses": [
+    {
+     "start": 1825,
+     "end": 1829,
+     "quote": "SOPs"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1235,
+    "end": 1254,
+    "quote": "as requested by CRO"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 1893,
+    "end": 1903,
+    "quote": "on request"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 1976,
+    "end": 2020,
+    "quote": "without the prior written approval of Client"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 2886,
+    "end": 2940,
+    "quote": "other than as agreed in each Project-specific Addendum"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3898,
+    "end": 3945,
+    "quote": "if the other materially breaches this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4223,
+    "end": 4298,
+    "quote": "In the event of termination by Client for reasons other than default by CRO"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4528,
+    "end": 4565,
+    "quote": "In the event of termination by Client"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4691,
+    "end": 4773,
+    "quote": "In the event of early termination under 4.1. above where CRO is in material breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 5159,
+    "end": 5194,
+    "quote": "if that other is adjudged insolvent"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x8b",
+   "kind": "condition",
+   "at": {
+    "start": 5198,
+    "end": 5219,
+    "quote": "goes into liquidation"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x8e",
+   "kind": "exception",
+   "at": {
+    "start": 5221,
+    "end": 5260,
+    "quote": "other than for bona fide reconstruction"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x8c",
+   "kind": "condition",
+   "at": {
+    "start": 5265,
+    "end": 5324,
+    "quote": "has a receiver appointed over any of its property or assets"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 6266,
+    "end": 6427,
+    "quote": "not without initially providing a project management and resource outline to Client, including but not limited to, the current Curriculum Vitae of proposed staff"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 6991,
+    "end": 7255,
+    "quote": "provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 9594,
+    "end": 9679,
+    "quote": "if by operation of law such deliverables or work products are not works made for hire"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 10213,
+    "end": 10261,
+    "quote": "upon termination or expiration of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 10535,
+    "end": 10597,
+    "quote": "except if properly authorized as a part of the work for Client"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 12171,
+    "end": 12244,
+    "quote": "to the extent such responses relate to the project covered by the Addenda"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 12299,
+    "end": 12328,
+    "quote": "upon reasonable notice to CRO"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 13430,
+    "end": 13502,
+    "quote": "In the event that CRO believes that there is presently any such conflict"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16b",
+   "kind": "condition",
+   "at": {
+    "start": 13507,
+    "end": 13565,
+    "quote": "any such conflict arises during the term of this Agreement"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 14120,
+    "end": 14163,
+    "quote": "without the prior written consent of Client"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2018-05-25",
+   "role": "agreement",
+   "at": {
+    "start": 245,
+    "end": 259,
+    "quote": "May 25th, 2018"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3083,
+    "end": 3090,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 3866,
+    "end": 3882,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4038,
+    "end": 4054,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 4176,
+    "end": 4192,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4843,
+    "end": 4859,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 8615,
+    "end": 8626,
+    "quote": "three years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 14774,
+    "end": 14788,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2008-05-25",
+   "role": "signature",
+   "at": {
+    "start": 15933,
+    "end": 15943,
+    "quote": "25/05/2008"
+   },
+   "note": "As printed; the agreement date is in 2018",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2008-05-25",
+   "role": "signature",
+   "at": {
+    "start": 15949,
+    "end": 15959,
+    "quote": "25/05/2008"
+   },
+   "note": "As printed; the agreement date is in 2018",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2018-04-13",
+   "role": "other",
+   "at": {
+    "start": 16338,
+    "end": 16348,
+    "quote": "13/04/2018"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3094,
+    "end": 3122,
+    "quote": "receipt of invoice by Client"
+   },
+   "at": {
+    "start": 3076,
+    "end": 3122,
+    "quote": "within 30 days of receipt of invoice by Client"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 3863,
+    "end": 3897,
+    "quote": "on thirty (30) days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4061,
+    "end": 4130,
+    "quote": "receipt of written notice of the other party's intention to terminate"
+   },
+   "at": {
+    "start": 4031,
+    "end": 4130,
+    "quote": "within thirty (30) days after receipt of written notice of the other party's intention to terminate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 4173,
+    "end": 4207,
+    "quote": "on thirty (30) days written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4870,
+    "end": 4886,
+    "quote": "such termination"
+   },
+   "at": {
+    "start": 4836,
+    "end": 4886,
+    "quote": "within thirty (30) days following such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 5068,
+    "end": 5077,
+    "quote": "forthwith"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 5106,
+    "end": 5127,
+    "quote": "with immediate effect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 8561,
+    "end": 8637,
+    "quote": "during the term of this Agreement and for a period of three years thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 11858,
+    "end": 11866,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 12543,
+    "end": 12554,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 13576,
+    "end": 13587,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 13637,
+    "end": 13648,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 14794,
+    "end": 14865,
+    "quote": "the date the right, claim, demand, or cause of action shall first arise"
+   },
+   "at": {
+    "start": 14767,
+    "end": 14865,
+    "quote": "within five (5) years from the date the right, claim, demand, or cause of action shall first arise"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "role": "liability cap",
+   "at": {
+    "start": 6919,
+    "end": 6989,
+    "quote": "the sum of all amounts received from Client in terms of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "20",
+   "role": "milestone payment",
+   "at": {
+    "start": 16378,
+    "end": 16381,
+    "quote": "20%"
+   },
+   "base": {
+    "start": 16385,
+    "end": 16402,
+    "quote": "Professional Fees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 16403,
+    "end": 16734,
+    "quote": "OnQ costs Monitoring [***] [***] Office overhead [***] [***] Data Management [***] [***] [***] [***] Milestone Percentage USD ( amount) Signature of contract SAHPRA approval 15% [***] FPI 5% [***] 50% recruitment 20% [***] 100% recruitment 20% [***] DB lock 10% [***] CSR Draft 10% [***] Acceptance of Final CSR Final Payment [***]"
+   },
+   "currency": "USD",
+   "note": "The whole redacted payment table as one amount; the kind is a guess",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "15",
+   "role": "milestone payment",
+   "at": {
+    "start": 16577,
+    "end": 16580,
+    "quote": "15%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "5",
+   "role": "milestone payment",
+   "at": {
+    "start": 16591,
+    "end": 16593,
+    "quote": "5%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "recruitment milestone",
+   "at": {
+    "start": 16600,
+    "end": 16603,
+    "quote": "50%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "20",
+   "role": "milestone payment",
+   "at": {
+    "start": 16616,
+    "end": 16619,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "100",
+   "role": "recruitment milestone",
+   "at": {
+    "start": 16626,
+    "end": 16630,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "20",
+   "role": "milestone payment",
+   "at": {
+    "start": 16643,
+    "end": 16646,
+    "quote": "20%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "10",
+   "role": "milestone payment",
+   "at": {
+    "start": 16661,
+    "end": 16664,
+    "quote": "10%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "10",
+   "role": "milestone payment",
+   "at": {
+    "start": 16681,
+    "end": 16684,
+    "quote": "10%"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 710,
+    "end": 714,
+    "quote": "will"
+   },
+   "action": {
+    "start": 715,
+    "end": 804,
+    "quote": "carry out the tasks agreed and summarised in the Addenda to this Master Service Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1173,
+    "end": 1177,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1178,
+    "end": 1286,
+    "quote": "provide CRO with the documents and information necessary as requested by CRO for the conduct of the Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1297,
+    "end": 1306,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1307,
+    "end": 1731,
+    "quote": "perform the specific tasks set forth in the Project-specific Addenda in a professional manner, in strict accordance with the terms and conditions contained herein, relevant professional standards including in accordance with the Protocol and applicable amendments and ICH GCP Guidelines (ICH Harmonised Tripartite Guideline for Good Clinical Practice, May 1996) and all other relevant laws, rules, regulations and guidelines"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1742,
+    "end": 1751,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1752,
+    "end": 1862,
+    "quote": "perform these Services according to CRO's Standard Operating Procedures (SOPs) or other guidelines as provided"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 1870,
+    "end": 1873,
+    "quote": "are"
+   },
+   "action": {
+    "start": 1874,
+    "end": 1892,
+    "quote": "provided to Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "note": "Judgement call: written as a statement, read as a promise to hand over the procedures on request",
+   "found_by": "b"
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1913,
+    "end": 1920,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 1921,
+    "end": 1975,
+    "quote": "subcontract any parts of the Services to a third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 2037,
+    "end": 2046,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 2047,
+    "end": 2071,
+    "quote": "unreasonably be withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Client is the one that gives the approval",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2077,
+    "end": 2081,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2082,
+    "end": 2196,
+    "quote": "remain fully liable for the acts and omissions of its employees and approved subcontractors as if performed by CRO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2206,
+    "end": 2210,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2211,
+    "end": 2374,
+    "quote": "provide Client with a weekly written report summarizing the Services including all clinical study activity and any other information reasonably requested by Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2399,
+    "end": 2403,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2404,
+    "end": 2514,
+    "quote": "pay CRO for satisfactory performance of Services as agreed in each Project-specific Addendum to this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3",
+    "a4",
+    "a6",
+    "a8",
+    "a9",
+    "a12",
+    "a10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "exemption",
+   "trigger": {
+    "start": 2854,
+    "end": 2865,
+    "quote": "shall be no"
+   },
+   "action": {
+    "start": 2866,
+    "end": 2885,
+    "quote": "payment obligations"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 2950,
+    "end": 2954,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2955,
+    "end": 3054,
+    "quote": "provide a detailed account of all time and tasks, as against project specific task and time addenda"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3060,
+    "end": 3064,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3065,
+    "end": 3075,
+    "quote": "be payable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The subject of 'will be payable' is missing; read as the invoice, paid by Client",
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 3834,
+    "end": 3837,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3838,
+    "end": 3862,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 3990,
+    "end": 4013,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 4014,
+    "end": 4030,
+    "quote": "cure such breach"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Held by the party in breach",
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 4144,
+    "end": 4147,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4148,
+    "end": 4172,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4307,
+    "end": 4312,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4313,
+    "end": 4526,
+    "quote": "pay all sums owing to CRO, but unpaid, for work performed to date of receipt of termination notice, and all reasonable and necessary costs associated with the termination itself or to which CRO is committed to pay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4571,
+    "end": 4576,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4577,
+    "end": 4684,
+    "quote": "use all efforts to minimize any such costs, including cancelling orders and services to the extent possible"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4808,
+    "end": 4813,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4814,
+    "end": 4835,
+    "quote": "be returned to Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "What is returned is any credit held in favour of CRO",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4913,
+    "end": 4917,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4923,
+    "end": 5030,
+    "quote": "be liable for all outstanding third party costs lawfully incurred hereunder by CRO prior to the termination"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 5050,
+    "end": 5080,
+    "quote": "shall be entitled forthwith to"
+   },
+   "action": {
+    "start": 5081,
+    "end": 5158,
+    "quote": "terminate this Agreement with immediate effect by written notice to the other"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x8b",
+    "x8e",
+    "x8c"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "note": "Any of these grounds is enough. The exception goes with liquidation only",
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 5433,
+    "end": 5437,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5438,
+    "end": 5633,
+    "quote": "be performed in a professional and workmanlike manner and on a best endeavours basis in accordance with the standard of care ordinarily and reasonably expected in the performance of such Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5673,
+    "end": 5677,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5678,
+    "end": 5760,
+    "quote": "be correct in all material respects to the best of the knowledge and belief of CRO"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "exemption",
+   "trigger": {
+    "start": 5915,
+    "end": 5924,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5925,
+    "end": 5990,
+    "quote": "be held responsible for any acts or omissions of such authorities"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 6208,
+    "end": 6229,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 6230,
+    "end": 6256,
+    "quote": "place staff on the project"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6433,
+    "end": 6437,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6438,
+    "end": 6474,
+    "quote": "notify Client of any change in staff"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6509,
+    "end": 6514,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6515,
+    "end": 6560,
+    "quote": "be subject to Client's prior written approval"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6577,
+    "end": 6586,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6587,
+    "end": 6611,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Client is the one that gives the approval",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 6622,
+    "end": 6626,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6627,
+    "end": 6735,
+    "quote": "utilize CRO business cards, letterheads and facsimile templates for the purpose of the conduct of this trial"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "trigger": {
+    "start": 6899,
+    "end": 6904,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6905,
+    "end": 6989,
+    "quote": "be limited to the sum of all amounts received from Client in terms of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": {
+    "start": 7276,
+    "end": 7281,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7282,
+    "end": 7421,
+    "quote": "be liable to the other Party in respect of any indirect loses or damaged, pure economic nature, loss of profits or income howsoever arising"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 7432,
+    "end": 7436,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7437,
+    "end": 7914,
+    "quote": "defend, indemnify and hold harmless Client and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of CRO or any of its agents or employees in the course of performing CRO's obligations hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 7928,
+    "end": 7932,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7933,
+    "end": 8496,
+    "quote": "defend, indemnify and hold harmless CRO and its directors, officers, employees and agents from and against all liabilities, costs and expenses (including reasonable attorneys' fees and court costs) arising from any third party claim, action or lawsuit or other proceeding which is attributable to any negligent or willful act or omission or breach of this Agreement on the part of Client or any of its agents or employees in the course of performing Client's obligations hereunder, including but not limited to breaches of third party intellectual property rights"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33a",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 8646,
+    "end": 8654,
+    "quote": "disclose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "What is disclosed is printed after 'assign to Client'",
+   "found_by": "b"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 8659,
+    "end": 9141,
+    "quote": "assign to Client as its exclusive property all inventions and technical or business innovations specifically derived from the work assigned by Client to CRO which CRO develops or conceives, solely or in conjunction with others (1) that are based on or involve information of Client, (2) that relate to, constitute, result from, or include the work in which CRO will be engaged for Client, or (3) that are otherwise made through the use of any time, facilities or materials of Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 9685,
+    "end": 9694,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9713,
+    "end": 9831,
+    "quote": "assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35a",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 9840,
+    "end": 9871,
+    "quote": "execute all necessary documents"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 9876,
+    "end": 10084,
+    "quote": "provide Client proper assistance (at its expense) sufficient to enable it to obtain patent, copyright or other legal protections for any such inventions or innovations as described in paragraph 7.1(a) and (b)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 10093,
+    "end": 10185,
+    "quote": "make and maintain reasonably detailed accurate records of any such inventions or innovations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 10194,
+    "end": 10485,
+    "quote": "deliver to Client, upon termination or expiration of this Agreement, all materials which were provided to CRO under the terms of this Agreement and which relate to the business of, or belong to, Client or which were provided by Client for the use of its employees, contractors or consultants"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10491,
+    "end": 10497,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 10498,
+    "end": 10758,
+    "quote": "use, publish, or otherwise disclose (except if properly authorized as a part of the work for Client) any information which is provided to CRO under the terms of this Agreement including but not limited to any non-public, proprietary or confidential information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10764,
+    "end": 10770,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 10771,
+    "end": 10969,
+    "quote": "disclose or utilize in the performance of Services for Client any proprietary or confidential information of others or any inventions of CRO which are not included within the scope of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10975,
+    "end": 10981,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 10982,
+    "end": 11181,
+    "quote": "divulge to any person, firm, or corporation any information received during the course of this service agreement with regard to the personal, financial, or other affairs of Client or its subsidiaries"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 11213,
+    "end": 11218,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11219,
+    "end": 11291,
+    "quote": "be kept confidential and shall not, in any manner, be revealed to anyone"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11296,
+    "end": 11302,
+    "quote": "not to"
+   },
+   "action": {
+    "start": 11303,
+    "end": 11681,
+    "quote": "divulge or make known to any person, firm, or corporation any of the methods, processes, formulae, discoveries, or inventions, and not, in any manner whatsoever, divulge, publish or otherwise reveal, either directly or indirectly, any knowledge of inventions or devices which CRO may come into knowledge of solely as a result of and during the terms of CRO agreement with Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 8549,
+    "end": 8555,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 11689,
+    "end": 11805,
+    "quote": "retain whatever knowledge secured in trust as a fiduciary for the sole benefit of Client, its successors and assigns"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 11852,
+    "end": 11857,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11867,
+    "end": 12013,
+    "quote": "notify the other party of any governmental regulatory inspections of which it becomes aware and which relate to any project covered in the Addenda"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": {
+    "start": 12022,
+    "end": 12045,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 12046,
+    "end": 12080,
+    "quote": "be present at any such inspections"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 12085,
+    "end": 12122,
+    "quote": "shall have primary responsibility for"
+   },
+   "action": {
+    "start": 12123,
+    "end": 12169,
+    "quote": "preparing any responses, which may be required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 12258,
+    "end": 12261,
+    "quote": "may"
+   },
+   "action": {
+    "start": 12262,
+    "end": 12287,
+    "quote": "designate representatives"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": {
+    "start": 12292,
+    "end": 12297,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12330,
+    "end": 12502,
+    "quote": "have access to and shall be permitted to review all documents, information, data and/or materials specifically related to the conduct of the projects covered by the Addenda"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Exercised through the representatives Client designates",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12513,
+    "end": 12517,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12518,
+    "end": 12577,
+    "quote": "inform Client in writing immediately of any suspected fraud"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": {
+    "start": 12894,
+    "end": 12902,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 12903,
+    "end": 12944,
+    "quote": "have any rights to any of Client benefits"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Like 'is not entitled to': the exemption is Client's, who would have given the benefits",
+   "found_by": "settling"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 13022,
+    "end": 13031,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 13032,
+    "end": 13110,
+    "quote": "make any payments or withholding required by the South African Revenue Service"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13180,
+    "end": 13200,
+    "quote": "is not authorized to"
+   },
+   "action": {
+    "start": 13201,
+    "end": 13244,
+    "quote": "bind Client with respect to any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 13571,
+    "end": 13575,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13588,
+    "end": 13601,
+    "quote": "notify Client"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x16b"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Either ground is enough",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": {
+    "start": 13608,
+    "end": 13611,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13649,
+    "end": 13698,
+    "quote": "terminate this Agreement without liability to CRO"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16",
+    "x16b"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Either ground is enough",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 13730,
+    "end": 13734,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13735,
+    "end": 13945,
+    "quote": "be in writing and will be given by registered mail, return receipt requested, or hand delivered to the other party at the address given on this agreement or to such other address as may be substituted by notice"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14046,
+    "end": 14054,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 14055,
+    "end": 14119,
+    "quote": "assign any right or delegate any obligation under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 14749,
+    "end": 14753,
+    "quote": "must"
+   },
+   "action": {
+    "start": 14754,
+    "end": 14766,
+    "quote": "be commenced"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 15701,
+    "end": 15706,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15707,
+    "end": 15786,
+    "quote": "be addressed to: Purinix Pharmaceuticals LLC [***] Att: Chief Executive Officer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 764,
+    "end": 771,
+    "quote": "Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 945,
+    "end": 969,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 995,
+    "end": 1019,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 1351,
+    "end": 1375,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 2471,
+    "end": 2496,
+    "quote": "Project-specific Addendum"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 2915,
+    "end": 2940,
+    "quote": "Project-specific Addendum"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 3193,
+    "end": 3217,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 3336,
+    "end": 3360,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 3437,
+    "end": 3461,
+    "quote": "Project-specific Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 3788,
+    "end": 3798,
+    "quote": "clause 4.0"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": {
+    "start": 4731,
+    "end": 4734,
+    "quote": "4.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 7104,
+    "end": 7112,
+    "quote": "clause 6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 10060,
+    "end": 10084,
+    "quote": "paragraph 7.1(a) and (b)"
+   },
+   "note": "There is no 7.1; probably means 6.1(a) and (b)",
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 12006,
+    "end": 12013,
+    "quote": "Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 12237,
+    "end": 12244,
+    "quote": "Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 12495,
+    "end": 12502,
+    "quote": "Addenda"
+   },
+   "note": "Addenda are project-specific; only Addenda 1 is attached",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n13",
+   "at": {
+    "start": 3901,
+    "end": 3945,
+    "quote": "the other materially breaches this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": {
+    "start": 4748,
+    "end": 4773,
+    "quote": "CRO is in material breach"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n31",
+   "at": {
+    "start": 7781,
+    "end": 7824,
+    "quote": "breach of this Agreement on the part of CRO"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n32",
+   "at": {
+    "start": 8274,
+    "end": 8320,
+    "quote": "breach of this Agreement on the part of Client"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

@@ -537,7 +537,8 @@
    "role": "APHA",
    "aliases": [
     "APHA"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -545,7 +546,8 @@
    "kind": "other",
    "at": "9#1|Customer",
    "role": "Customer",
-   "note": "Template: no name given; may be person(s), firm or company"
+   "note": "Template: no name given; may be person(s), firm or company",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -556,14 +558,16 @@
    "aliases": [
     "Secretary of State"
    ],
-   "note": "Contracting party, acting through APHA"
+   "note": "Contracting party, acting through APHA",
+   "standing": "contracting"
   },
   {
    "id": "p4",
    "name": "Crown",
    "kind": "public_body",
    "at": "30|Crown",
-   "note": "Not a signatory; indemnified and protected by the liability limits"
+   "note": "Not a signatory; indemnified and protected by the liability limits",
+   "standing": "other"
   },
   {
    "id": "p5",
@@ -573,14 +577,16 @@
    "note": "Not a signatory; given access rights",
    "not_in": [
     "National Audit Office Access"
-   ]
+   ],
+   "standing": "other"
   },
   {
    "id": "p6",
    "name": "European Court of Auditors",
    "kind": "public_body",
    "at": "60|European Court of Auditors",
-   "note": "Not a signatory; given access rights"
+   "note": "Not a signatory; given access rights",
+   "standing": "other"
   }
  ],
  "definitions": [
@@ -877,12 +883,10 @@
    "trigger": "1|may",
    "action": "1|be varied",
    "bearers": [
-    "p1",
     "p2"
    ],
    "counterparties": [
-    "p1",
-    "p2"
+    "p1"
    ],
    "conditions": [
     "x1"
@@ -1575,21 +1579,6 @@
    "conditions": [
     "x26"
    ]
-  },
-  {
-   "id": "n47",
-   "type": "obligation",
-   "trigger": "95|must",
-   "action": "95|be effected in writing and issued by APHA",
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ],
-   "note": "Writing binds both parties; only APHA can issue the variation"
   },
   {
    "id": "n48",

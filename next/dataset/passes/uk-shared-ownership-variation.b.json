@@ -1,0 +1,589 @@
+{
+ "clauses": [
+  {
+   "id": "cOperative_Clauses",
+   "label": "Operative Clauses",
+   "at": "23|Operative",
+   "heading": "Operative Clauses"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "24|1 Definitions",
+   "parent": "cOperative_Clauses",
+   "heading": "Definitions and interpretation"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "26|1.1",
+   "parent": "c1",
+   "heading": "Definitions"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "30|1.2",
+   "parent": "c1",
+   "heading": "Interpretation"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "at": "31|1.2.1",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "at": "32|1.2.2",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "at": "33|1.2.3",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "at": "34|1.2.4",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "at": "35|1.2.5",
+   "parent": "c1.2"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "36|2 Variation",
+   "parent": "cOperative_Clauses",
+   "heading": "Variation"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "37|2.1",
+   "parent": "c2",
+   "heading": "The provisions varied"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "39|2.2",
+   "parent": "c2",
+   "heading": "Future construction"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "at": "40|2.2.1",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "at": "41|2.2.2",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "42|3 Restrictions",
+   "parent": "cOperative_Clauses",
+   "heading": "Restrictions on Disposition"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "43|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.1.1",
+   "label": "3.1.1",
+   "at": "44|3.1.1",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.1.2",
+   "label": "3.1.2",
+   "at": "45|3.1.2",
+   "parent": "c3.1"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "46|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "47|4 Contracts",
+   "parent": "cOperative_Clauses",
+   "heading": "Contracts (Rights of Third Parties) Act 1999"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "49|5",
+   "parent": "cOperative_Clauses",
+   "heading": "Charities"
+  },
+  {
+   "id": "cSchedule_1",
+   "label": "Schedule 1",
+   "at": "58|Schedule 1",
+   "heading": "Variations"
+  },
+  {
+   "id": "cSchedule_1(1)",
+   "label": "Schedule 1(1)",
+   "at": "59|1.",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "cSchedule_1(2)",
+   "label": "Schedule 1(2)",
+   "at": "62|2.",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "cSchedule_1(4)",
+   "label": "Schedule 1(4)",
+   "at": "65|4.",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "cSchedule_1(5)",
+   "label": "Schedule 1(5)",
+   "at": "67|5.",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "cSchedule_1(5)(2)",
+   "label": "Schedule 1(5)(2)",
+   "at": "69|2 Upon",
+   "parent": "cSchedule_1(5)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(a)",
+   "label": "Schedule 1(5)(2)(a)",
+   "at": "70|(a)",
+   "parent": "cSchedule_1(5)(2)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(b)",
+   "label": "Schedule 1(5)(2)(b)",
+   "at": "71|(b)",
+   "parent": "cSchedule_1(5)(2)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)",
+   "label": "Schedule 1(5)(2)(c)",
+   "at": "72|(c)",
+   "parent": "cSchedule_1(5)(2)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(i)",
+   "label": "Schedule 1(5)(2)(c)(i)",
+   "at": "73|(i)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(ii)",
+   "label": "Schedule 1(5)(2)(c)(ii)",
+   "at": "74|(ii)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(iii)",
+   "label": "Schedule 1(5)(2)(c)(iii)",
+   "at": "75|(iii)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(iv)",
+   "label": "Schedule 1(5)(2)(c)(iv)",
+   "at": "76|(iv)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(v)",
+   "label": "Schedule 1(5)(2)(c)(v)",
+   "at": "77|(v)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(v)_(alternative)",
+   "label": "Schedule 1(5)(2)(c)(v) (alternative)",
+   "at": "78|(v)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(vi)",
+   "label": "Schedule 1(5)(2)(c)(vi)",
+   "at": "79|(vi)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(vii)",
+   "label": "Schedule 1(5)(2)(c)(vii)",
+   "at": "80|(vii)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(5)(2)(c)(viii)",
+   "label": "Schedule 1(5)(2)(c)(viii)",
+   "at": "81|(viii)",
+   "parent": "cSchedule_1(5)(2)(c)"
+  },
+  {
+   "id": "cSchedule_1(6)",
+   "label": "Schedule 1(6)",
+   "at": "82|6.",
+   "parent": "cSchedule_1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "RP",
+   "kind": "company",
+   "at": "2|RP",
+   "role": "RP",
+   "aliases": [
+    "Landlord"
+   ],
+   "note": "'Landlord' in clause 3 and the Schedule is the RP"
+  },
+  {
+   "id": "p2",
+   "name": "Leaseholder",
+   "kind": "person",
+   "at": "4|Leaseholder",
+   "role": "Leaseholder",
+   "aliases": [
+    "Tenant"
+   ],
+   "note": "'Tenant' in 3.1 is a slip for the Leaseholder"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "18#2|RP",
+   "meaning": "18#1|RP",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "19|Leaseholder",
+   "meaning": "19|[ ] of [ ]",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "27|Property",
+   "meaning": "27|[ ]"
+  },
+  {
+   "id": "d4",
+   "term": "28#1|Lease",
+   "meaning": "28|the Lease dated [ ] >> of the Property"
+  },
+  {
+   "id": "d5",
+   "term": "29|Varied lease",
+   "meaning": "29|the Lease amended pursuant to this Deed"
+  },
+  {
+   "id": "d6",
+   "term": "33#1|Lease",
+   "meaning": "33|all or any deeds and documents supplemental to the Lease"
+  },
+  {
+   "id": "d7",
+   "term": "34|RP",
+   "meaning": "34|the person for the time being entitled >> howsoever it ends",
+   "party": "p1"
+  },
+  {
+   "id": "d8",
+   "term": "35#1|Leaseholder",
+   "meaning": "35|the Leaseholder’s successors in title",
+   "party": "p2"
+  },
+  {
+   "id": "d9",
+   "term": "70|Acquired Percentage",
+   "meaning": "70|a 100% percentage interest in the Premises"
+  },
+  {
+   "id": "d10",
+   "term": "85|Pre-emption Period",
+   "meaning": "85|the period commencing >> Final Staircasing"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "61|otherwise than as permitted >> Clause ‎3.19.3"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "1|20[ ]",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "16|dated",
+   "role": "agreement"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "28|[ ]",
+   "role": "other"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "61|during the Pre-Emption Period"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "69|100%",
+   "value": "100",
+   "role": "ownership share"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "70|100%",
+   "value": "100",
+   "role": "ownership share"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": "71|the Minimum Rent",
+   "role": "rent"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "43|agrees to",
+   "action": "44|register this Deed against >> of the Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "43|agrees to",
+   "action": "45|cancel any restriction >> result of the Varied Lease",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "46|will",
+   "action": "46|provide the necessary evidence >> with their completion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": "61|shall not",
+   "action": "61|assign the whole of the Premises",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "replacement wording for clause 3.19.1 of the Lease"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "38|Schedule 1 to this Deed",
+   "targets": [
+    "cSchedule_1"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "46|Clause 3.1",
+   "targets": [
+    "c3.1"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "60|Clause 3.19.1",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "at": "61|Clause ‎3.19.5",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "61|Clause ‎3.19.2",
+   "external": true
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "61|Clause ‎3.19.3",
+   "external": true
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "63|Clause 3.19.2",
+   "external": true
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "64|Clauses 3.19.1(a) and Clause 3.19.1(b)",
+   "external": true
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "66|Clause 3.19.6",
+   "external": true
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "68|Schedule 6 (Staircasing Provisions)",
+   "external": true
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "68|paragraph 2",
+   "external": true
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "69|paragraph ‎1(d)",
+   "external": true
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "74|Clause ‎3.18.2",
+   "external": true
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "75|Clause ‎3.19",
+   "external": true
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "76|Clause 5.8",
+   "external": true
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "77|Clause ‎8 (Mortgage protection)",
+   "external": true
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "78|‎Schedule 5 (Rent Review)",
+   "external": true
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "79|this ‎Schedule 6 (Staircasing Provisions )",
+   "external": true
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "79|this paragraph 2",
+   "targets": [
+    "cSchedule_1(5)(2)"
+   ]
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "80|‎Schedule 7 (Assignment of whole to Nominated Purchasers )",
+   "external": true
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": "81|‎Schedule 8 (Surrender by Leaseholder (Pre-emption)",
+   "external": true
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "83|Schedule 9",
+   "external": true
+  }
+ ],
+ "consequences": [],
+ "end": "51|Executed",
+ "notes": "The opening 'Note to RP' is advice to the drafter and carries no norms."
+}

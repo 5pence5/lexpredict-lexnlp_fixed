@@ -1,0 +1,842 @@
+{
+ "format": "1.0",
+ "id": "uk-health-services-ni-1971",
+ "language": "en",
+ "title": "Health Service Agreement between the Treasury and the Ministry of Finance for Northern Ireland, 14 April 1971 (Schedule 13 to the Finance Act 1971)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "cost sharing",
+ "split": "dev",
+ "group": "health-services-ni-1971",
+ "publisher": "The National Archives, legislation.gov.uk (Crown copyright)",
+ "page": "https://www.legislation.gov.uk/ukpga/1971/68/schedule/13/enacted",
+ "url": "https://www.legislation.gov.uk/ukpga/1971/68/schedule/13/enacted",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "67565effec8c78274f2d9043d1fc7a2e15aeee9054f62ed9917f1e31221516f8",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 642,
+    "end": 1644,
+    "quote": "1. (1) There shall be ascertained in respect of each financial year during which this Agreement is in operation the total net cost in Great Britain and in Northern Ireland under the National Health Service Act 1946 and the National Health Service (Scotland) Act 1947, as they may be amended from time to time, and the corresponding enactments in Northern Ireland.\n\n(2) The net cost under paragraph (1) above shall be the actual cost as certified annually by the Commissioners of Her Majesty's Treasury as respects the services in Great Britain and by the Ministry of Finance for Northern Ireland as respects the services in Northern Ireland.\n\n(3) The net cost under paragraph (1) above of services in Northern Ireland shall, in relation to the net cost of the corresponding services in Great Britain, be determined subject to such adjustments, if any, as may be necessary to take account, from time to time, of any differences between methods of administration in Great Britain and in Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "parent": "c1",
+   "at": {
+    "start": 645,
+    "end": 1005,
+    "quote": "(1) There shall be ascertained in respect of each financial year during which this Agreement is in operation the total net cost in Great Britain and in Northern Ireland under the National Health Service Act 1946 and the National Health Service (Scotland) Act 1947, as they may be amended from time to time, and the corresponding enactments in Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "parent": "c1",
+   "at": {
+    "start": 1007,
+    "end": 1283,
+    "quote": "(2) The net cost under paragraph (1) above shall be the actual cost as certified annually by the Commissioners of Her Majesty's Treasury as respects the services in Great Britain and by the Ministry of Finance for Northern Ireland as respects the services in Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "parent": "c1",
+   "at": {
+    "start": 1285,
+    "end": 1644,
+    "quote": "(3) The net cost under paragraph (1) above of services in Northern Ireland shall, in relation to the net cost of the corresponding services in Great Britain, be determined subject to such adjustments, if any, as may be necessary to take account, from time to time, of any differences between methods of administration in Great Britain and in Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1646,
+    "end": 2515,
+    "quote": "2. (1) If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement is less than 2 per cent. of the total net cost in Great Britain and Northern Ireland, there shall be paid from the Exchequer of Northern Ireland to the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland is less than the said 2 per cent.\n\n(2) If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement exceeds 2 per cent. of the total net cost in Great Britain and Northern Ireland, there shall be paid to the Exchequer of Northern Ireland out of the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland exceeds the said 2 per cent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2(1)",
+   "parent": "c2",
+   "at": {
+    "start": 1649,
+    "end": 2085,
+    "quote": "(1) If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement is less than 2 per cent. of the total net cost in Great Britain and Northern Ireland, there shall be paid from the Exchequer of Northern Ireland to the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland is less than the said 2 per cent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2(2)",
+   "parent": "c2",
+   "at": {
+    "start": 2087,
+    "end": 2515,
+    "quote": "(2) If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement exceeds 2 per cent. of the total net cost in Great Britain and Northern Ireland, there shall be paid to the Exchequer of Northern Ireland out of the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland exceeds the said 2 per cent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 2517,
+    "end": 3135,
+    "quote": "3. It is hereby agreed that, subject to such differences as may from time to time exist between the methods of administration in Great Britain and in Northern Ireland of the services covered by this Agreement, the Government of Northern Ireland undertakes to keep the scale and standard of comprehensive health services in Northern Ireland in general conformity with the scale and standard of such services in Great Britain, and to ensure that the rates of remuneration of persons employed in such services in Northern Ireland correspond as nearly as may be with the rates for such services obtaining in Great Britain."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 3137,
+    "end": 3510,
+    "quote": "4. Payments on account of such contributions as may ultimately be found to be due under article 2 of this Agreement from the Exchequer of Northern Ireland or from the Consolidated Fund of the United Kingdom shall be made of such amounts and at such times as may be agreed between the Commissioners of Her Majesty's Treasury and the Ministry of Finance for Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 3512,
+    "end": 4002,
+    "quote": "5. Any question arising under this Agreement, whether as to the amount of any adjustments necessary in the determination of net costs in Great Britain and Northern Ireland for the purposes of article 1 of this Agreement, or of any contribution payable under article 2, or otherwise, shall, in default of agreement between the Commissioners of Her Majesty's Treasury and the Ministry of Finance for Northern Ireland, be determined by the Joint Exchequer Board, whose decision shall be final."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 4004,
+    "end": 4221,
+    "quote": "6. This Agreement shall not come into operation until confirmed by Acts of the Parliaments of the United Kingdom and Northern Ireland respectively, but upon being so confirmed shall have effect as from 1st April 1971."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pT",
+   "name": "Commissioners of Her Majesty's Treasury",
+   "kind": "public_body",
+   "aliases": [
+    "Treasury"
+   ],
+   "at": {
+    "start": 92,
+    "end": 131,
+    "quote": "Commissioners of Her Majesty's Treasury"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 33,
+     "end": 41,
+     "quote": "Treasury"
+    },
+    {
+     "start": 92,
+     "end": 131,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 1104,
+     "end": 1143,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 3421,
+     "end": 3460,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 3838,
+     "end": 3877,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 4283,
+     "end": 4322,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 4544,
+     "end": 4583,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    },
+    {
+     "start": 4754,
+     "end": 4793,
+     "quote": "Commissioners of Her Majesty's Treasury"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pM",
+   "name": "Ministry of Finance for Northern Ireland",
+   "kind": "public_body",
+   "aliases": [
+    "Ministry of Finance"
+   ],
+   "at": {
+    "start": 140,
+    "end": 180,
+    "quote": "Ministry of Finance for Northern Ireland"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 46,
+     "end": 86,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 140,
+     "end": 180,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 1197,
+     "end": 1237,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 3469,
+     "end": 3509,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 3886,
+     "end": 3926,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 4392,
+     "end": 4432,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 4934,
+     "end": 4974,
+     "quote": "Ministry of Finance for Northern Ireland"
+    },
+    {
+     "start": 5068,
+     "end": 5087,
+     "quote": "Ministry of Finance"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pG",
+   "name": "Government of Northern Ireland",
+   "kind": "public_body",
+   "at": {
+    "start": 2731,
+    "end": 2761,
+    "quote": "Government of Northern Ireland"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 2731,
+     "end": 2761,
+     "quote": "Government of Northern Ireland"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pJ",
+   "name": "Joint Exchequer Board",
+   "kind": "public_body",
+   "at": {
+    "start": 3949,
+    "end": 3970,
+    "quote": "Joint Exchequer Board"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3949,
+     "end": 3970,
+     "quote": "Joint Exchequer Board"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 1015,
+    "end": 1023,
+    "quote": "net cost"
+   },
+   "meaning": {
+    "start": 1059,
+    "end": 1282,
+    "quote": "the actual cost as certified annually by the Commissioners of Her Majesty's Treasury as respects the services in Great Britain and by the Ministry of Finance for Northern Ireland as respects the services in Northern Ireland"
+   },
+   "note": "\"Shall be\" fixes what net cost means, so this is a definition. It also assumes that each body certifies the cost in its own country every year.",
+   "uses": [
+    {
+     "start": 764,
+     "end": 772,
+     "quote": "net cost"
+    },
+    {
+     "start": 1015,
+     "end": 1023,
+     "quote": "net cost"
+    },
+    {
+     "start": 1293,
+     "end": 1301,
+     "quote": "net cost"
+    },
+    {
+     "start": 1386,
+     "end": 1394,
+     "quote": "net cost"
+    },
+    {
+     "start": 1699,
+     "end": 1707,
+     "quote": "net cost"
+    },
+    {
+     "start": 1800,
+     "end": 1808,
+     "quote": "net cost"
+    },
+    {
+     "start": 2023,
+     "end": 2031,
+     "quote": "net cost"
+    },
+    {
+     "start": 2137,
+     "end": 2145,
+     "quote": "net cost"
+    },
+    {
+     "start": 2233,
+     "end": 2241,
+     "quote": "net cost"
+    },
+    {
+     "start": 2458,
+     "end": 2466,
+     "quote": "net cost"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1653,
+    "end": 1846,
+    "quote": "If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement is less than 2 per cent. of the total net cost in Great Britain and Northern Ireland"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2091,
+    "end": 2279,
+    "quote": "If in respect of any financial year the total net cost in Northern Ireland under article 1 of this Agreement exceeds 2 per cent. of the total net cost in Great Britain and Northern Ireland"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2546,
+    "end": 2725,
+    "quote": "subject to such differences as may from time to time exist between the methods of administration in Great Britain and in Northern Ireland of the services covered by this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3802,
+    "end": 3926,
+    "quote": "in default of agreement between the Commissioners of Her Majesty's Treasury and the Ministry of Finance for Northern Ireland"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1971-04-01",
+   "role": "effective",
+   "at": {
+    "start": 406,
+    "end": 420,
+    "quote": "1st April 1971"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1949-02-11",
+   "role": "other",
+   "at": {
+    "start": 438,
+    "end": 456,
+    "quote": "11th February 1949"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1968-02-28",
+   "role": "other",
+   "at": {
+    "start": 574,
+    "end": 592,
+    "quote": "28th February 1968"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1971-04-01",
+   "role": "effective",
+   "at": {
+    "start": 4206,
+    "end": 4220,
+    "quote": "1st April 1971"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1971-04-14",
+   "role": "signature",
+   "at": {
+    "start": 4464,
+    "end": 4486,
+    "quote": "14th day of April 1971"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "id": "a1a",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "base": {
+    "start": 1794,
+    "end": 1846,
+    "quote": "total net cost in Great Britain and Northern Ireland"
+   },
+   "at": {
+    "start": 1775,
+    "end": 1785,
+    "quote": "2 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1b",
+   "kind": "percent",
+   "value": "90",
+   "role": "contribution",
+   "base": {
+    "start": 1998,
+    "end": 2084,
+    "quote": "amount by which the said net cost in Northern Ireland is less than the said 2 per cent"
+   },
+   "at": {
+    "start": 1978,
+    "end": 1989,
+    "quote": "90 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1c",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "at": {
+    "start": 2074,
+    "end": 2084,
+    "quote": "2 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2a",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "base": {
+    "start": 2227,
+    "end": 2279,
+    "quote": "total net cost in Great Britain and Northern Ireland"
+   },
+   "at": {
+    "start": 2208,
+    "end": 2218,
+    "quote": "2 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2b",
+   "kind": "percent",
+   "value": "90",
+   "role": "contribution",
+   "base": {
+    "start": 2433,
+    "end": 2514,
+    "quote": "amount by which the said net cost in Northern Ireland exceeds the said 2 per cent"
+   },
+   "at": {
+    "start": 2413,
+    "end": 2424,
+    "quote": "90 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2c",
+   "kind": "percent",
+   "value": "2",
+   "role": "threshold",
+   "at": {
+    "start": 2504,
+    "end": 2514,
+    "quote": "2 per cent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 655,
+    "end": 660,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 661,
+    "end": 1004,
+    "quote": "be ascertained in respect of each financial year during which this Agreement is in operation the total net cost in Great Britain and in Northern Ireland under the National Health Service Act 1946 and the National Health Service (Scotland) Act 1947, as they may be amended from time to time, and the corresponding enactments in Northern Ireland"
+   },
+   "bearers": [
+    "pT",
+    "pM"
+   ],
+   "counterparties": [
+    "pT",
+    "pM"
+   ],
+   "note": "Nobody is named; taken as both, who certify the costs under 1(2).",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1854,
+    "end": 1859,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1860,
+    "end": 2084,
+    "quote": "be paid from the Exchequer of Northern Ireland to the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland is less than the said 2 per cent"
+   },
+   "bearers": [
+    "pM"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a1a",
+    "a1b",
+    "a1c"
+   ],
+   "note": "The payer is named as a fund; the body in charge of that fund is taken as the bearer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2287,
+    "end": 2292,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2293,
+    "end": 2514,
+    "quote": "be paid to the Exchequer of Northern Ireland out of the Consolidated Fund of the United Kingdom a contribution equal to 90 per cent. of the amount by which the said net cost in Northern Ireland exceeds the said 2 per cent"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pM"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "amounts": [
+    "a2a",
+    "a2b",
+    "a2c"
+   ],
+   "note": "The payer is named as a fund; the body in charge of that fund is taken as the bearer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2762,
+    "end": 2775,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 2776,
+    "end": 2940,
+    "quote": "keep the scale and standard of comprehensive health services in Northern Ireland in general conformity with the scale and standard of such services in Great Britain"
+   },
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2762,
+    "end": 2775,
+    "quote": "undertakes to"
+   },
+   "action": {
+    "start": 2949,
+    "end": 3134,
+    "quote": "ensure that the rates of remuneration of persons employed in such services in Northern Ireland correspond as nearly as may be with the rates for such services obtaining in Great Britain"
+   },
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3344,
+    "end": 3349,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3350,
+    "end": 3509,
+    "quote": "be made of such amounts and at such times as may be agreed between the Commissioners of Her Majesty's Treasury and the Ministry of Finance for Northern Ireland"
+   },
+   "bearers": [
+    "pT",
+    "pM"
+   ],
+   "counterparties": [
+    "pT",
+    "pM"
+   ],
+   "note": "The payer is named as a fund; the body in charge of that fund is taken as the bearer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3795,
+    "end": 3800,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3928,
+    "end": 3970,
+    "quote": "be determined by the Joint Exchequer Board"
+   },
+   "bearers": [
+    "pJ"
+   ],
+   "counterparties": [
+    "pT",
+    "pM"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1.1"
+   ],
+   "at": {
+    "start": 1030,
+    "end": 1043,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c1.1"
+   ],
+   "at": {
+    "start": 1308,
+    "end": 1321,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 1734,
+    "end": 1743,
+    "quote": "article 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 2172,
+    "end": 2181,
+    "quote": "article 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3225,
+    "end": 3234,
+    "quote": "article 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 3704,
+    "end": 3713,
+    "quote": "article 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3770,
+    "end": 3779,
+    "quote": "article 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

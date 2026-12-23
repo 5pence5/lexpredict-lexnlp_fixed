@@ -1,0 +1,1984 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "6|1. Participants",
+   "heading": "Participants"
+  },
+  {
+   "id": "c1.a",
+   "label": "1.a",
+   "at": "7|a. THE",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.b",
+   "label": "1.b",
+   "at": "8|b. THE",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. Purpose",
+   "heading": "Purpose of this Memorandum of Understanding"
+  },
+  {
+   "id": "c2.a",
+   "label": "2.a",
+   "at": "10|a.",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.b",
+   "label": "2.b",
+   "at": "11|b.",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.c",
+   "label": "2.c",
+   "at": "12|c.",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "13|3. Definitions",
+   "heading": "Definitions and Interpretation"
+  },
+  {
+   "id": "c3.a",
+   "label": "3.a",
+   "at": "14|a. In",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.b",
+   "label": "3.b",
+   "at": "28|b. This",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "30|4. Commencement",
+   "heading": "Commencement"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "31|5. Provision",
+   "heading": "Provision of Gateway"
+  },
+  {
+   "id": "c5.a",
+   "label": "5.a",
+   "at": "32|a.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.b",
+   "label": "5.b",
+   "at": "33|b.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.c",
+   "label": "5.c",
+   "at": "34|c.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.d",
+   "label": "5.d",
+   "at": "35|d.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.e",
+   "label": "5.e",
+   "at": "36|e.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.f",
+   "label": "5.f",
+   "at": "37|f.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.g",
+   "label": "5.g",
+   "at": "38|g.",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.h",
+   "label": "5.h",
+   "at": "39|h.",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "40|6. Commitments",
+   "heading": "Commitments of the RPBs"
+  },
+  {
+   "id": "c6.a",
+   "label": "6.a",
+   "at": "41|a.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.b",
+   "label": "6.b",
+   "at": "42|b.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.c",
+   "label": "6.c",
+   "at": "43|c.",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.d",
+   "label": "6.d",
+   "at": "46|d.",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "47|7. Fee",
+   "heading": "Fee and Payment"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": "48|a.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": "49|b.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": "51|c.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.d",
+   "label": "7.d",
+   "at": "52|d.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.e",
+   "label": "7.e",
+   "at": "54|e.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.f",
+   "label": "7.f",
+   "at": "55|f.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.g",
+   "label": "7.g",
+   "at": "56|g.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.h",
+   "label": "7.h",
+   "at": "57|h.",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.d.i",
+   "label": "7.d.i",
+   "at": "53|i. RPB",
+   "parent": "c7.d"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "58|8. Intellectual",
+   "heading": "Intellectual Property Rights"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": "59|a. In",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": "60|b. Subject",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "61|9. Freedom",
+   "heading": "Freedom of Information"
+  },
+  {
+   "id": "c9.a",
+   "label": "9.a",
+   "at": "62|a. The",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.b",
+   "label": "9.b",
+   "at": "63|b. Whilst",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "64|10. Data",
+   "heading": "Data Protection"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "65|11. Transparency",
+   "heading": "Transparency"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "66|12. Amendment",
+   "heading": "Amendment"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "67|13. Settlement",
+   "heading": "Settlement of disputes"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "68|14. Termination",
+   "heading": "Termination"
+  },
+  {
+   "id": "c14.a",
+   "label": "14.a",
+   "at": "69|a.",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.b",
+   "label": "14.b",
+   "at": "70|b.",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.c",
+   "label": "14.c",
+   "at": "71|c.",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.d",
+   "label": "14.d",
+   "at": "72|d.",
+   "parent": "c14"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "73|15. Status",
+   "heading": "Status of this Memorandum"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "74|16. Counterparts",
+   "heading": "Counterparts"
+  },
+  {
+   "id": "cAnnex A",
+   "label": "Annex A",
+   "at": "75|Annex A",
+   "heading": "The functions of the Gateway"
+  },
+  {
+   "id": "cAnnex A.a",
+   "label": "Annex A.a",
+   "at": "77|a.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.b",
+   "label": "Annex A.b",
+   "at": "78|b.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.c",
+   "label": "Annex A.c",
+   "at": "79|c.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.d",
+   "label": "Annex A.d",
+   "at": "80|d.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.e",
+   "label": "Annex A.e",
+   "at": "81|e.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.f",
+   "label": "Annex A.f",
+   "at": "82|f.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.g",
+   "label": "Annex A.g",
+   "at": "83|g.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.h",
+   "label": "Annex A.h",
+   "at": "84|h.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.i",
+   "label": "Annex A.i",
+   "at": "85|i.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.j",
+   "label": "Annex A.j",
+   "at": "86|j.",
+   "parent": "cAnnex A"
+  },
+  {
+   "id": "cAnnex A.k",
+   "label": "Annex A.k",
+   "at": "87|k.",
+   "parent": "cAnnex A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "SECRETARY OF STATE FOR BUSINESS, ENERGY AND INDUSTRIAL STRATEGY",
+   "kind": "public_body",
+   "at": "3|SECRETARY OF STATE FOR BUSINESS, ENERGY AND INDUSTRIAL STRATEGY",
+   "aliases": [
+    "SECRETARY OF STATE FOR BUSINESS ENERGY AND INDUSTRIAL STRATEGY",
+    "Secretary of State"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "DEPARTMENT FOR THE ECONOMY",
+   "kind": "public_body",
+   "at": "3|DEPARTMENT FOR THE ECONOMY",
+   "aliases": [
+    "Department for the Economy"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES",
+   "kind": "company",
+   "at": "4|INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES"
+  },
+  {
+   "id": "p4",
+   "name": "INSOLVENCY PRACTITIONERS ASSOCIATION",
+   "kind": "company",
+   "at": "4|INSOLVENCY PRACTITIONERS ASSOCIATION"
+  },
+  {
+   "id": "p5",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND",
+   "kind": "company",
+   "at": "4|INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND"
+  },
+  {
+   "id": "p6",
+   "name": "INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND",
+   "kind": "company",
+   "at": "4|INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+  },
+  {
+   "id": "p7",
+   "name": "Insolvency Service",
+   "kind": "public_body",
+   "at": "10|Insolvency Service"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#1|Participants",
+   "meaning": "7|THE SECRETARY >> IN IRELAND"
+  },
+  {
+   "id": "d2",
+   "term": "8|Recognised Professional Body",
+   "meaning": "8#1|THE INSTITUTE OF CHARTERED >> IN IRELAND"
+  },
+  {
+   "id": "d3",
+   "term": "8|RPBs",
+   "meaning": "8#1|THE INSTITUTE OF CHARTERED >> IN IRELAND"
+  },
+  {
+   "id": "d4",
+   "term": "11#2|Gateway",
+   "meaning": "11|a Complaints Gateway"
+  },
+  {
+   "id": "d5",
+   "term": "15|Commencement Date",
+   "meaning": "15|1 January 2021"
+  },
+  {
+   "id": "d6",
+   "term": "16|Complaint",
+   "meaning": "16|a communication about >> on that person's behalf"
+  },
+  {
+   "id": "d7",
+   "term": "18|Complaints Form",
+   "meaning": "18|the form designed >> to the Gateway"
+  },
+  {
+   "id": "d8",
+   "term": "19|Due Date",
+   "meaning": "19|the date by which >> paragraph 7.f."
+  },
+  {
+   "id": "d9",
+   "term": "19|Fixed Cost",
+   "meaning": "19|the annual cost of operating the Gateway"
+  },
+  {
+   "id": "d10",
+   "term": "20|Fee",
+   "meaning": "20|the sum of £69 >> per annum"
+  },
+  {
+   "id": "d11",
+   "term": "21|Gateway",
+   "meaning": "21|the complaints gateway >> Annex A"
+  },
+  {
+   "id": "d12",
+   "term": "22|Annex A",
+   "meaning": "22|the description of the Gateway >> scheduled hereto"
+  },
+  {
+   "id": "d13",
+   "term": "23|Intellectual Property Rights",
+   "meaning": "23|has the meaning given in paragraph 8"
+  },
+  {
+   "id": "d14",
+   "term": "24|Memorandum",
+   "meaning": "24|this memorandum of understanding (including Annex A)"
+  },
+  {
+   "id": "d15",
+   "term": "25|Review Point",
+   "meaning": "25|biennially beginning 1 January 2021"
+  },
+  {
+   "id": "d16",
+   "term": "26|VAT",
+   "meaning": "26|value added tax"
+  },
+  {
+   "id": "d17",
+   "term": "27|Working Day",
+   "meaning": "27|any day which >> the United Kingdom"
+  },
+  {
+   "id": "d18",
+   "term": "29|person authorised as an insolvency practitioner",
+   "meaning": "29|a person who is permitted >> Recognised Professional Body"
+  },
+  {
+   "id": "d19",
+   "term": "29#3|person",
+   "meaning": "29|an individual"
+  },
+  {
+   "id": "d20",
+   "term": "59|Intellectual Property Rights",
+   "meaning": "59|patents, inventions >> for passing off"
+  },
+  {
+   "id": "d21",
+   "term": "52|x",
+   "meaning": "52|the Fee",
+   "note": "a letter standing for a quantity in the formula"
+  },
+  {
+   "id": "d22",
+   "term": "52|y",
+   "meaning": "52|the number of persons >> same calendar year"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "33|other than when the website is unavailable due to maintenance"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "34|where appropriate"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "49|Where the increase in the Fixed Cost is calculated >> preceding calendar year"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "50|Where the increase >> preceding calendar year"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "56|If a Recognised Professional Body fails to make a payment >> by the Due Date"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "57|except as required by law"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "71|In the event of early termination"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "72|In the event of a Recognised Professional Body withdrawing from the arrangement"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "78|where appropriate"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "81|Where the Insolvency Service considers >> further assessment"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "82|Where the Insolvency Service does not consider >> further assessment"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "83|If the Insolvency Service does not consider >> further assessment"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "85|Should the Recognised Professional Body not agree >> further assessment"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "effective",
+   "at": "5|1st day of January 2021"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "effective",
+   "at": "15|1 January 2021"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2021-01-01",
+   "role": "other",
+   "at": "25|1 January 2021"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2018-05-01",
+   "role": "other",
+   "at": "30|1 May 2018"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "38|six months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "46|five Working Days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "48|six months"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": "49|September"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "other",
+   "at": "50|September"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "other",
+   "at": "52|1 January"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2021-03-01",
+   "role": "deadline",
+   "at": "54|1 March 2021"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "55|30 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "69#1|six months"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "69#2|six months"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "70|six months"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "86|15 Working Days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "34|Before making any such changes",
+   "anchor": "34|making any such changes"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "at": "38|six months prior to the Review Point",
+   "times": [
+    "t5"
+   ],
+   "anchor": "38|Review Point"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "46|within five Working Days of receipt",
+   "times": [
+    "t6"
+   ],
+   "anchor": "46|receipt"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "at": "48|six months prior to the Review Point",
+   "times": [
+    "t7"
+   ],
+   "anchor": "48|Review Point"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": "54|by 1 March 2021 and then annually thereafter",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "55|within 30 days of the date of receiving the invoice",
+   "times": [
+    "t12"
+   ],
+   "anchor": "55|date of receiving the invoice"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "69#1|at least six months notice",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "at": "69#2|at least six months notice",
+   "times": [
+    "t14"
+   ]
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": "70|at least six months notice",
+   "times": [
+    "t15"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "86|within 15 Working Days of receipt",
+   "times": [
+    "t16"
+   ],
+   "anchor": "86|receipt"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "20|£69 (sixty-nine pounds sterling)",
+   "value": "69",
+   "currency": "GBP",
+   "per": "year",
+   "role": "fee"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "49|calculated according to >> preceding calendar year",
+   "role": "indexation"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "at": "52|multiplying the Fee >> (represented by ‘y’)",
+   "role": "price"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "53|(y X x)",
+   "role": "price"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "at": "71|portion of the fees >> applicable calendar year",
+   "role": "refund"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "86|85%",
+   "value": "85",
+   "role": "target",
+   "base": "86|Complaints received"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11#1|will",
+   "action": "11|operate a Complaints Gateway >> to this Memorandum",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "11#2|will",
+   "action": "11|assess all new complaints which it receives",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "11#3|will",
+   "action": "11|be referred to that body",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "12|will",
+   "action": "12|pay a proportion of the Fixed Cost >> of the Gateway",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "32|will",
+   "action": "32|provide the Gateway to the RPBs >> all material respects",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "33|will",
+   "action": "33|ensure that the Gateway is always operational",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "34|is permitted to",
+   "action": "34|make any changes to the Gateway >> quality of the Gateway",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "34#1|will",
+   "action": "34|consult with the RPBs",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "34#1|will",
+   "action": "34|seek their approval",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "34|will not",
+   "action": "34|unreasonably withhold such approval",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "35|commits to",
+   "action": "35|provide the Gateway using reasonable care and skill",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "35|commits to",
+   "action": "35|cooperate with the RPBs >> to the Gateway",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|assess all Complaints which >> one of the RPBs",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "37#1|will",
+   "action": "37|provide a Recognised Professional Body >> reasonably require",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "37#2|will",
+   "action": "37|ensure that such information is accurate in all material respects",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "37|will be",
+   "action": "37|notified to the relevant Recognised Professional Body",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "38#1|will",
+   "action": "38|provide the RPBs with information >> calculating the Fixed Cost",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "38#2|will",
+   "action": "38|ensure that such information is accurate in all material respects",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "39|will",
+   "action": "39|maintain a record of all complaints received",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "41|will",
+   "action": "41|co-operate with the Insolvency Service >> to the Gateway",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "42#1|will",
+   "action": "42|supply the Insolvency Service >> provide the Gateway",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "42#2|will",
+   "action": "42|ensure that such information is accurate in all material respects",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "42|will be",
+   "action": "42|notified to the Insolvency Service",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|advertise the Gateway on its website",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|include this hyperlink https://www.gov.uk/complain-about-insolvency-practitioner",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": "44|must not",
+   "action": "44|imply endorsement of its site >> Government",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": "45|does not permit",
+   "action": "45|its pages to be loaded >> entire window",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "46#1|will",
+   "action": "46|forward to the Insolvency Service any Complaint received by it",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "48|will be",
+   "action": "48|provided by the Insolvency Service >> appropriate agreement",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "49|no separate approval will be required",
+   "action": "49|from the RPBs",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "50|is required",
+   "action": "50|to seek approval from each Recognised Professional Body >> set out in 7.a",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|pay a proportion of the Fixed Cost >> (represented by ‘y’)",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "amounts": [
+    "a3",
+    "a4"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "54|will",
+   "action": "54|invoice each Recognised Professional Body >> per annum",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "55|will",
+   "action": "55|pay the invoices submitted >> by the Insolvency Service",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "56|is permitted to",
+   "action": "56|charge the body for the reasonable costs >> overdue amount",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "57#1|will",
+   "action": "57|pay all amounts due under the Memorandum in full without any deduction or withholding",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "57|will not",
+   "action": "57|assert any credit >> in whole or in part",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|assist and cooperate with >> this legislation",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "63|may",
+   "action": "63|consult a Recognised Professional Body and take its views into account",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "63|will be responsible for",
+   "action": "63|determining at its absolute discretion >> or the Courts",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "64#1|will",
+   "action": "64|take all necessary steps >> through the Gateway",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "64|will do nothing",
+   "action": "64|which causes >> DPA 2018 and GDPR",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "65|will be",
+   "action": "65|published by the Insolvency Service on GOV.UK",
+   "bearers": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "67|will be",
+   "action": "67|settled amicably through negotiation between the relevant Participants",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "trigger": "69#1|may",
+   "action": "69|terminate the arrangements in this Memorandum",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": "69#2|may",
+   "action": "69|do the same",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": "70|may",
+   "action": "70|withdraw from the arrangement in this Memorandum",
+   "bearers": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71|receive a refund >> applicable calendar year",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "72|will",
+   "action": "72|review the proportion >> applicable calendar year",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "77|will",
+   "action": "77|assess all new Complaints which it receives",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "78|will",
+   "action": "78|review any supporting documentation provided",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "78|will",
+   "action": "78|seek from the complainant >> has been made",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "81|will",
+   "action": "81|refer the Complaint to the relevant Recognised Professional Body",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "prohibition",
+   "trigger": "82|will not",
+   "action": "82|refer the Complaint >> or bodies",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "83#1|will",
+   "action": "83|send a response to the complainant informing them of the decision",
+   "bearers": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "83#2|will",
+   "action": "83|set out the reasons >> rights to an appeal",
+   "bearers": [
+    "p7"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "84|It will be for",
+   "action": "84|determine whether a Complaint >> Recognised Professional Body",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "85|will be",
+   "action": "85|resolved as set out in paragraph 13 of the Memorandum",
+   "bearers": [
+    "p7",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p7",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "86|will",
+   "action": "86|use reasonable endeavours to assess 85% >> e.- g.",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "11|Annex A",
+   "targets": [
+    "cAnnex A"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "12|paragraph 7",
+   "targets": [
+    "c7"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "19|paragraph 7.f",
+   "targets": [
+    "c7.f"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "21|Annex A",
+   "targets": [
+    "cAnnex A"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "23|paragraph 8",
+   "targets": [
+    "c8"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "24|Annex A",
+   "targets": [
+    "cAnnex A"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "32|Annex A",
+   "targets": [
+    "cAnnex A"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "48|Annex A",
+   "targets": [
+    "cAnnex A"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "50|7.a",
+   "targets": [
+    "c7.a"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "59|this paragraph",
+   "targets": [
+    "c8.a"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "80|paragraph c",
+   "targets": [
+    "cAnnex A.c"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "83|paragraphs e. and f",
+   "targets": [
+    "cAnnex A.e",
+    "cAnnex A.f"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "85|paragraph 13",
+   "targets": [
+    "c13"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "86|paragraphs e.- g",
+   "targets": [
+    "cAnnex A.e",
+    "cAnnex A.f",
+    "cAnnex A.g"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "87|paragraph j",
+   "targets": [
+    "cAnnex A.j"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n35",
+   "at": "56|fails to make a payment due >> by the Due Date"
+  }
+ ],
+ "notes": "A memorandum that says it is not legally binding (15); labelled as if it were. The Insolvency Service acts for the Secretary of State and is its own party. Duties of the RPBs are given to the four bodies."
+}

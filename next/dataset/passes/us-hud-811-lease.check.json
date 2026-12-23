@@ -1,0 +1,30 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 236,
+ "not_shown": [
+  "a7",
+  "l14",
+  "n21",
+  "n46",
+  "n61",
+  "n63",
+  "n64",
+  "n69",
+  "n77",
+  "n79",
+  "n84",
+  "n88",
+  "q13",
+  "t13",
+  "x17",
+  "x38",
+  "x40"
+ ],
+ "disputed": {
+  "n23": {
+   "why": "One norm merges the separately numbered duties \"(1) state ... (2) state the reasons ... (3) advise the TENANT\" under one \"shall\".",
+   "should": "one norm per numbered item"
+  }
+ }
+}

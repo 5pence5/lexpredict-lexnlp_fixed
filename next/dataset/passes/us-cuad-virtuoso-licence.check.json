@@ -1,0 +1,40 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 256,
+ "not_shown": [
+  "a13",
+  "l7",
+  "n21",
+  "n27",
+  "n31",
+  "n38",
+  "n40",
+  "n50",
+  "n67",
+  "n7",
+  "n73",
+  "n78",
+  "r8",
+  "t21",
+  "t50",
+  "x23",
+  "x27",
+  "x3",
+  "x8"
+ ],
+ "disputed": {
+  "n74": {
+   "why": "\"but only if COMPANY sells such LICENSED PRODUCTS at ... cost\" qualifies item (ii) only, yet it conditions the whole exemption including item (i).",
+   "should": ""
+  },
+  "n11": {
+   "why": "Later readers split on deadlines: report accompanies each royalty payment, which is due within 30 days of quarter end / \"within thirty (30) days\" times \"Such payments\"; report sentence states no time",
+   "should": "\"within thirty (30) days of the end of each calendar quarter following first commercial sale of LICENSED PRODUCT or providing LICENSED SERVICES\" [28]"
+  },
+  "n70": {
+   "why": "Later readers split on conditions: \"Such offer\" exists only if COMPANY proposes to sell equity securities / Sentence states no condition; \"such\" offer is described within the action",
+   "should": "\"If COMPANY proposes to sell any equity securities or securities that are convertible into … in any new round of financing\" [112]"
+  }
+ }
+}

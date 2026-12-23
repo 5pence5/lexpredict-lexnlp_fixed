@@ -1,0 +1,1397 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-rgc-franchise",
+ "language": "en",
+ "title": "RgcResourcesInc 20151216 8-K EX-10.3 9372751 EX-10.3 Franchise Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "franchise",
+ "split": "dev",
+ "group": "cuad-rgcresourcesinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "aa88c412a408f6d57bfabda8476b1eb04f5fab66d0c38beea7d1aba0adb54e00",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "GRANT",
+   "at": {
+    "start": 668,
+    "end": 1162,
+    "quote": "1. GRANT. Grantor hereby grants to Grantee and Grantee hereby accepts a franchise to construct, reconstruct, operate, maintain, repair, and extend a Gas Distribution System within Grantor's Territorial Limits in accordance with the terms and conditions set forth below (\"Franchise\"). The Franchise is granted pursuant to Grantor's Franchise Ordinance (Ordinance No. 967), adopted November 17, 2015, (\"Ordinance\"), which is incorporated by reference herein, including any applicable definitions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "TERM",
+   "at": {
+    "start": 1164,
+    "end": 1257,
+    "quote": "2. TERM. The term of the Franchise shall be twenty (20) years, commencing on January 1, 2016."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "FRANCHISE FEE",
+   "at": {
+    "start": 1259,
+    "end": 3111,
+    "quote": "3. FRANCHISE FEE.\n\n(a) Grantee shall pay to Grantor a Franchise Fee which shall be calculated pursuant to this Section. It is understood that Grantee has or will enter into franchise agreements with the City of Roanoke (\"Roanoke\") and the City of Salem (\"Salem\") and the Town of Vinton (\"Vinton\") (Grantor, Roanoke and Salem being hereinafter sometimes collectively referred to as the \"localities\" and singularly as a \"locality\") with fee provisions identical to this one, and that the total annual Franchise Fee to be paid to the three localities in aggregate is $98,196 for calendar year 2016 (\"base year total annual Franchise Fee\"). Grantor's Franchise Fee shall be a percentage share of the base year total annual Franchise Fee, which shall be determined on a pro rata basis according to its percentage share of the total dollar value of Grantee's gas sales occurring within the localities during the calendar year. For each calendar year of the Franchise, each locality's percentage share shall be determined by the following formula:\n\ntotal dollar value of Grantee's gas sales within Locality's percentage share = the Territorial Limits of the locality total dollar value of Grantee's gas sales in the three localities\n\nFor calendar year 2016, the Franchise Fee shall be paid to Grantor on or before March 31, 2017.\n\n1\n\nSource: RGC RESOURCES INC, 8-K, 12/16/2015\n\n\n\n\n\n(b) For each succeeding calendar year during the term of this Franchise, the total annual Franchise Fee paid by Grantee to the localities shall be the base year total annual Franchise Fee increased by three (3) percent compounded annually over the term of the Franchise.  For each calendar year during the term of this Franchise, Grantor's percentage share shall be determined pursuant to this Section, and paid to Grantor on or before March 31 of the succeeding calendar year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3_a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 1278,
+    "end": 2628,
+    "quote": "(a) Grantee shall pay to Grantor a Franchise Fee which shall be calculated pursuant to this Section. It is understood that Grantee has or will enter into franchise agreements with the City of Roanoke (\"Roanoke\") and the City of Salem (\"Salem\") and the Town of Vinton (\"Vinton\") (Grantor, Roanoke and Salem being hereinafter sometimes collectively referred to as the \"localities\" and singularly as a \"locality\") with fee provisions identical to this one, and that the total annual Franchise Fee to be paid to the three localities in aggregate is $98,196 for calendar year 2016 (\"base year total annual Franchise Fee\"). Grantor's Franchise Fee shall be a percentage share of the base year total annual Franchise Fee, which shall be determined on a pro rata basis according to its percentage share of the total dollar value of Grantee's gas sales occurring within the localities during the calendar year. For each calendar year of the Franchise, each locality's percentage share shall be determined by the following formula:\n\ntotal dollar value of Grantee's gas sales within Locality's percentage share = the Territorial Limits of the locality total dollar value of Grantee's gas sales in the three localities\n\nFor calendar year 2016, the Franchise Fee shall be paid to Grantor on or before March 31, 2017.\n\n1\n\nSource: RGC RESOURCES INC, 8-K, 12/16/2015"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3_b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 2634,
+    "end": 3111,
+    "quote": "(b) For each succeeding calendar year during the term of this Franchise, the total annual Franchise Fee paid by Grantee to the localities shall be the base year total annual Franchise Fee increased by three (3) percent compounded annually over the term of the Franchise.  For each calendar year during the term of this Franchise, Grantor's percentage share shall be determined pursuant to this Section, and paid to Grantor on or before March 31 of the succeeding calendar year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "BUSINESS OFFICE",
+   "at": {
+    "start": 3113,
+    "end": 3384,
+    "quote": "4. BUSINESS OFFICE. Grantee shall during the term of this Franchise maintain at least one business office within the Territorial Limits of Grantor. Such office shall be open at least forty (40) hours per week for the conduct of business between Grantee and its customers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "NONDISCRIMINATION",
+   "at": {
+    "start": 3386,
+    "end": 3723,
+    "quote": "5. NONDISCRIMINATION. Grantee shall not discriminate on the basis of race, religion, color, sex, national origin, age, disability, or any other basis prohibited by state law relating to discrimination in employment, except where there is a bona fide occupational qualification reasonably necessary to the normal operation of the Grantee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "NOTICE",
+   "at": {
+    "start": 3725,
+    "end": 4471,
+    "quote": "6. NOTICE. All notices required under this Agreement or the Ordinance shall be in writing and shall be deemed validly given, unless otherwise required, when sent by certified mail, return receipt requested, or by a nationally recognized overnight courier, addressed as follows (or any other address the party to be notified may have designated to the sender by like notice):\n\nGrantor: Grantee:\n\nTown of Vinton Roanoke Gas Company Attention: Town Manager Attention: President 311 S. Pollard Street 519 Kimball Avenue, N.E. Vinton, Virginia 24179 P.O. Box 13007 Roanoke, Virginia 24030\n\nThe parties may, by notice given under this Section, designate such other addresses as they may deem appropriate for the receipt of notices under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "EFFECTIVE DATE",
+   "at": {
+    "start": 4473,
+    "end": 4552,
+    "quote": "7. EFFECTIVE DATE. The effective date of the Franchise will be January 1, 2016."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Town of Vinton, Virginia",
+   "kind": "public_body",
+   "role": "Grantor",
+   "aliases": [
+    "TOWN OF VINTON, VIRGINIA",
+    "Town of Vinton",
+    "TOWN OF VINTON",
+    "Grantor",
+    "Vinton"
+   ],
+   "not_in": [
+    "Vinton, Virginia 24179"
+   ],
+   "at": {
+    "start": 143,
+    "end": 167,
+    "quote": "TOWN OF VINTON, VIRGINIA"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 143,
+     "end": 167,
+     "quote": "TOWN OF VINTON, VIRGINIA"
+    },
+    {
+     "start": 204,
+     "end": 211,
+     "quote": "Grantor"
+    },
+    {
+     "start": 286,
+     "end": 293,
+     "quote": "Grantor"
+    },
+    {
+     "start": 366,
+     "end": 373,
+     "quote": "Grantor"
+    },
+    {
+     "start": 678,
+     "end": 685,
+     "quote": "Grantor"
+    },
+    {
+     "start": 848,
+     "end": 855,
+     "quote": "Grantor"
+    },
+    {
+     "start": 989,
+     "end": 996,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1303,
+     "end": 1310,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1530,
+     "end": 1544,
+     "quote": "Town of Vinton"
+    },
+    {
+     "start": 1547,
+     "end": 1553,
+     "quote": "Vinton"
+    },
+    {
+     "start": 1557,
+     "end": 1564,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1896,
+     "end": 1903,
+     "quote": "Grantor"
+    },
+    {
+     "start": 2545,
+     "end": 2552,
+     "quote": "Grantor"
+    },
+    {
+     "start": 2964,
+     "end": 2971,
+     "quote": "Grantor"
+    },
+    {
+     "start": 3049,
+     "end": 3056,
+     "quote": "Grantor"
+    },
+    {
+     "start": 3252,
+     "end": 3259,
+     "quote": "Grantor"
+    },
+    {
+     "start": 4101,
+     "end": 4108,
+     "quote": "Grantor"
+    },
+    {
+     "start": 4120,
+     "end": 4134,
+     "quote": "Town of Vinton"
+    },
+    {
+     "start": 4947,
+     "end": 4971,
+     "quote": "TOWN OF VINTON, VIRGINIA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Roanoke Gas Company",
+   "kind": "company",
+   "role": "Grantee",
+   "aliases": [
+    "ROANOKE GAS COMPANY",
+    "Grantee"
+   ],
+   "at": {
+    "start": 219,
+    "end": 238,
+    "quote": "ROANOKE GAS COMPANY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 219,
+     "end": 238,
+     "quote": "ROANOKE GAS COMPANY"
+    },
+    {
+     "start": 265,
+     "end": 272,
+     "quote": "Grantee"
+    },
+    {
+     "start": 343,
+     "end": 350,
+     "quote": "Grantee"
+    },
+    {
+     "start": 489,
+     "end": 496,
+     "quote": "Grantee"
+    },
+    {
+     "start": 703,
+     "end": 710,
+     "quote": "Grantee"
+    },
+    {
+     "start": 715,
+     "end": 722,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1282,
+     "end": 1289,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1401,
+     "end": 1408,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2102,
+     "end": 2109,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2323,
+     "end": 2330,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2441,
+     "end": 2448,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2746,
+     "end": 2753,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3133,
+     "end": 3140,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3358,
+     "end": 3365,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3408,
+     "end": 3415,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3715,
+     "end": 3722,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4110,
+     "end": 4117,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4135,
+     "end": 4154,
+     "quote": "Roanoke Gas Company"
+    },
+    {
+     "start": 4758,
+     "end": 4777,
+     "quote": "ROANOKE GAS COMPANY"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 56,
+    "end": 65,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 39,
+    "end": 53,
+    "quote": "THIS AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 56,
+     "end": 65,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3768,
+     "end": 3777,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4461,
+     "end": 4470,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4699,
+     "end": 4708,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 204,
+    "end": 211,
+    "quote": "Grantor"
+   },
+   "meaning": {
+    "start": 143,
+    "end": 167,
+    "quote": "TOWN OF VINTON, VIRGINIA"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 204,
+     "end": 211,
+     "quote": "Grantor"
+    },
+    {
+     "start": 286,
+     "end": 293,
+     "quote": "Grantor"
+    },
+    {
+     "start": 366,
+     "end": 373,
+     "quote": "Grantor"
+    },
+    {
+     "start": 678,
+     "end": 685,
+     "quote": "Grantor"
+    },
+    {
+     "start": 848,
+     "end": 855,
+     "quote": "Grantor"
+    },
+    {
+     "start": 989,
+     "end": 996,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1303,
+     "end": 1310,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1557,
+     "end": 1564,
+     "quote": "Grantor"
+    },
+    {
+     "start": 1896,
+     "end": 1903,
+     "quote": "Grantor"
+    },
+    {
+     "start": 2545,
+     "end": 2552,
+     "quote": "Grantor"
+    },
+    {
+     "start": 2964,
+     "end": 2971,
+     "quote": "Grantor"
+    },
+    {
+     "start": 3049,
+     "end": 3056,
+     "quote": "Grantor"
+    },
+    {
+     "start": 3252,
+     "end": 3259,
+     "quote": "Grantor"
+    },
+    {
+     "start": 4101,
+     "end": 4108,
+     "quote": "Grantor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 265,
+    "end": 272,
+    "quote": "Grantee"
+   },
+   "meaning": {
+    "start": 219,
+    "end": 238,
+    "quote": "ROANOKE GAS COMPANY"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 265,
+     "end": 272,
+     "quote": "Grantee"
+    },
+    {
+     "start": 343,
+     "end": 350,
+     "quote": "Grantee"
+    },
+    {
+     "start": 489,
+     "end": 496,
+     "quote": "Grantee"
+    },
+    {
+     "start": 703,
+     "end": 710,
+     "quote": "Grantee"
+    },
+    {
+     "start": 715,
+     "end": 722,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1282,
+     "end": 1289,
+     "quote": "Grantee"
+    },
+    {
+     "start": 1401,
+     "end": 1408,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2102,
+     "end": 2109,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2323,
+     "end": 2330,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2441,
+     "end": 2448,
+     "quote": "Grantee"
+    },
+    {
+     "start": 2746,
+     "end": 2753,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3133,
+     "end": 3140,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3358,
+     "end": 3365,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3408,
+     "end": 3415,
+     "quote": "Grantee"
+    },
+    {
+     "start": 3715,
+     "end": 3722,
+     "quote": "Grantee"
+    },
+    {
+     "start": 4110,
+     "end": 4117,
+     "quote": "Grantee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 939,
+    "end": 948,
+    "quote": "Franchise"
+   },
+   "meaning": {
+    "start": 738,
+    "end": 936,
+    "quote": "a franchise to construct, reconstruct, operate, maintain, repair, and extend a Gas Distribution System within Grantor's Territorial Limits in accordance with the terms and conditions set forth below"
+   },
+   "uses": [
+    {
+     "start": 330,
+     "end": 339,
+     "quote": "Franchise"
+    },
+    {
+     "start": 476,
+     "end": 485,
+     "quote": "Franchise"
+    },
+    {
+     "start": 626,
+     "end": 635,
+     "quote": "Franchise"
+    },
+    {
+     "start": 939,
+     "end": 948,
+     "quote": "Franchise"
+    },
+    {
+     "start": 956,
+     "end": 965,
+     "quote": "Franchise"
+    },
+    {
+     "start": 999,
+     "end": 1008,
+     "quote": "Franchise"
+    },
+    {
+     "start": 1189,
+     "end": 1198,
+     "quote": "Franchise"
+    },
+    {
+     "start": 1313,
+     "end": 1322,
+     "quote": "Franchise"
+    },
+    {
+     "start": 1758,
+     "end": 1767,
+     "quote": "Franchise"
+    },
+    {
+     "start": 1906,
+     "end": 1915,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2210,
+     "end": 2219,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2514,
+     "end": 2523,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2696,
+     "end": 2705,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2724,
+     "end": 2733,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2894,
+     "end": 2903,
+     "quote": "Franchise"
+    },
+    {
+     "start": 2953,
+     "end": 2962,
+     "quote": "Franchise"
+    },
+    {
+     "start": 3171,
+     "end": 3180,
+     "quote": "Franchise"
+    },
+    {
+     "start": 4518,
+     "end": 4527,
+     "quote": "Franchise"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1069,
+    "end": 1078,
+    "quote": "Ordinance"
+   },
+   "meaning": {
+    "start": 989,
+    "end": 1065,
+    "quote": "Grantor's Franchise Ordinance (Ordinance No. 967), adopted November 17, 2015"
+   },
+   "uses": [
+    {
+     "start": 1009,
+     "end": 1018,
+     "quote": "Ordinance"
+    },
+    {
+     "start": 1020,
+     "end": 1029,
+     "quote": "Ordinance"
+    },
+    {
+     "start": 1069,
+     "end": 1078,
+     "quote": "Ordinance"
+    },
+    {
+     "start": 3785,
+     "end": 3794,
+     "quote": "Ordinance"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1480,
+    "end": 1487,
+    "quote": "Roanoke"
+   },
+   "meaning": {
+    "start": 1458,
+    "end": 1477,
+    "quote": "the City of Roanoke"
+   },
+   "uses": [
+    {
+     "start": 1470,
+     "end": 1477,
+     "quote": "Roanoke"
+    },
+    {
+     "start": 1480,
+     "end": 1487,
+     "quote": "Roanoke"
+    },
+    {
+     "start": 1566,
+     "end": 1573,
+     "quote": "Roanoke"
+    },
+    {
+     "start": 4135,
+     "end": 4142,
+     "quote": "Roanoke"
+    },
+    {
+     "start": 4285,
+     "end": 4292,
+     "quote": "Roanoke"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1514,
+    "end": 1519,
+    "quote": "Salem"
+   },
+   "meaning": {
+    "start": 1494,
+    "end": 1511,
+    "quote": "the City of Salem"
+   },
+   "uses": [
+    {
+     "start": 1506,
+     "end": 1511,
+     "quote": "Salem"
+    },
+    {
+     "start": 1514,
+     "end": 1519,
+     "quote": "Salem"
+    },
+    {
+     "start": 1578,
+     "end": 1583,
+     "quote": "Salem"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1547,
+    "end": 1553,
+    "quote": "Vinton"
+   },
+   "meaning": {
+    "start": 1526,
+    "end": 1544,
+    "quote": "the Town of Vinton"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 1538,
+     "end": 1544,
+     "quote": "Vinton"
+    },
+    {
+     "start": 1547,
+     "end": 1553,
+     "quote": "Vinton"
+    },
+    {
+     "start": 4128,
+     "end": 4134,
+     "quote": "Vinton"
+    },
+    {
+     "start": 4247,
+     "end": 4253,
+     "quote": "Vinton"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1645,
+    "end": 1655,
+    "quote": "localities"
+   },
+   "meaning": {
+    "start": 1557,
+    "end": 1583,
+    "quote": "Grantor, Roanoke and Salem"
+   },
+   "uses": [
+    {
+     "start": 1645,
+     "end": 1655,
+     "quote": "localities"
+    },
+    {
+     "start": 1796,
+     "end": 1806,
+     "quote": "localities"
+    },
+    {
+     "start": 2143,
+     "end": 2153,
+     "quote": "localities"
+    },
+    {
+     "start": 2474,
+     "end": 2484,
+     "quote": "localities"
+    },
+    {
+     "start": 2761,
+     "end": 2771,
+     "quote": "localities"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1678,
+    "end": 1686,
+    "quote": "locality"
+   },
+   "meaning": {
+    "start": 1557,
+    "end": 1583,
+    "quote": "Grantor, Roanoke and Salem"
+   },
+   "uses": [
+    {
+     "start": 1678,
+     "end": 1686,
+     "quote": "locality"
+    },
+    {
+     "start": 2226,
+     "end": 2234,
+     "quote": "locality"
+    },
+    {
+     "start": 2410,
+     "end": 2418,
+     "quote": "locality"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1856,
+    "end": 1892,
+    "quote": "base year total annual Franchise Fee"
+   },
+   "meaning": {
+    "start": 1741,
+    "end": 1819,
+    "quote": "the total annual Franchise Fee to be paid to the three localities in aggregate"
+   },
+   "uses": [
+    {
+     "start": 1856,
+     "end": 1892,
+     "quote": "base year total annual Franchise Fee"
+    },
+    {
+     "start": 1955,
+     "end": 1991,
+     "quote": "base year total annual Franchise Fee"
+    },
+    {
+     "start": 2785,
+     "end": 2821,
+     "quote": "base year total annual Franchise Fee"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 3602,
+    "end": 3722,
+    "quote": "except where there is a bona fide occupational qualification reasonably necessary to the normal operation of the Grantee"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2015-11-17",
+   "role": "agreement",
+   "at": {
+    "start": 96,
+    "end": 122,
+    "quote": "17th day of November, 2015"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2015-11-17",
+   "role": "other",
+   "at": {
+    "start": 1048,
+    "end": 1065,
+    "quote": "November 17, 2015"
+   },
+   "note": "Date the ordinance was adopted, not part of its name.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "20",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 1208,
+    "end": 1225,
+    "quote": "twenty (20) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-01-01",
+   "role": "effective",
+   "at": {
+    "start": 1241,
+    "end": 1256,
+    "quote": "January 1, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2017-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 2566,
+    "end": 2580,
+    "quote": "March 31, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": {
+    "start": 2618,
+    "end": 2628,
+    "quote": "12/16/2015"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 3070,
+    "end": 3078,
+    "quote": "March 31"
+   },
+   "note": "Recurring date, no year.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-01-01",
+   "role": "effective",
+   "at": {
+    "start": 4536,
+    "end": 4551,
+    "quote": "January 1, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": {
+    "start": 4627,
+    "end": 4637,
+    "quote": "12/16/2015"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2015-12-14",
+   "role": "signature",
+   "at": {
+    "start": 4901,
+    "end": 4911,
+    "quote": "12/14/2015"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2015-12-16",
+   "role": "other",
+   "at": {
+    "start": 5161,
+    "end": 5171,
+    "quote": "12/16/2015"
+   },
+   "note": "Page footer.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 2553,
+    "end": 2580,
+    "quote": "on or before March 31, 2017"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 3057,
+    "end": 3110,
+    "quote": "on or before March 31 of the succeeding calendar year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 3147,
+    "end": 3180,
+    "quote": "during the term of this Franchise"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "98196",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 1823,
+    "end": 1830,
+    "quote": "$98,196"
+   },
+   "note": "Total for the three localities; Grantor gets a share.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "fee",
+   "at": {
+    "start": 1929,
+    "end": 2178,
+    "quote": "a percentage share of the base year total annual Franchise Fee, which shall be determined on a pro rata basis according to its percentage share of the total dollar value of Grantee's gas sales occurring within the localities during the calendar year"
+   },
+   "note": "Grantor's share is worked out by the formula printed, with its columns run together, in unit 14.",
+   "found_by": "ab"
+  },
+  {
+   "kind": "formula",
+   "role": "share",
+   "at": {
+    "start": 2301,
+    "end": 2484,
+    "quote": "total dollar value of Grantee's gas sales within Locality's percentage share = the Territorial Limits of the locality total dollar value of Grantee's gas sales in the three localities"
+   },
+   "note": "the fraction is printed out of order: the left side of the equation sits inside the numerator",
+   "id": "anew1",
+   "found_by": "a"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "3",
+   "role": "increase",
+   "at": {
+    "start": 2835,
+    "end": 2852,
+    "quote": "three (3) percent"
+   },
+   "base": {
+    "start": 2781,
+    "end": 2821,
+    "quote": "the base year total annual Franchise Fee"
+   },
+   "note": "Compounded each year after 2016.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 686,
+    "end": 699,
+    "quote": "hereby grants"
+   },
+   "action": {
+    "start": 753,
+    "end": 876,
+    "quote": "construct, reconstruct, operate, maintain, repair, and extend a Gas Distribution System within Grantor's Territorial Limits"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1290,
+    "end": 1295,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1296,
+    "end": 1326,
+    "quote": "pay to Grantor a Franchise Fee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a4",
+    "anew1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3141,
+    "end": 3146,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3181,
+    "end": 3259,
+    "quote": "maintain at least one business office within the Territorial Limits of Grantor"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3273,
+    "end": 3278,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3279,
+    "end": 3383,
+    "quote": "be open at least forty (40) hours per week for the conduct of business between Grantee and its customers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3416,
+    "end": 3425,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3426,
+    "end": 3600,
+    "quote": "discriminate on the basis of race, religion, color, sex, national origin, age, disability, or any other basis prohibited by state law relating to discrimination in employment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3795,
+    "end": 3800,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3801,
+    "end": 3814,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 4322,
+    "end": 4325,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4363,
+    "end": 4470,
+    "quote": "designate such other addresses as they may deem appropriate for the receipt of notices under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 1365,
+    "end": 1377,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 3023,
+    "end": 3035,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": {
+    "start": 4349,
+    "end": 4361,
+    "quote": "this Section"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}
