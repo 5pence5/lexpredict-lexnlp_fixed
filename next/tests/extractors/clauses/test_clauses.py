@@ -225,7 +225,7 @@ def test_finds_a_type_that_only_one_sentence_is_about() -> None:
         "any shortage or damage to the Supplier. The Supplier shall then replace the damaged Goods "
         "within ten days. "
     )
-    text = filler * 3 + LAW + " " + filler * 3
+    text = filler * 6 + LAW + " " + filler * 6
     (law,) = lexnext.extract(text, kinds=["clause.governing_law"], locale="en")
     assert law.provenance.rule_id == "sentence"
     assert [(s.start, s.end) for s in law.evidence] == [

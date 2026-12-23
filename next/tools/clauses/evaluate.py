@@ -22,11 +22,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cuad", type=Path, required=True)
     parser.add_argument("--split", choices=("dev", "test"), default="test")
+    parser.add_argument("--set", type=int, default=3, help="which sample: 1, 2 or 3")
     options = parser.parse_args()
     gold = [json.loads(s) for s in Path(__file__).with_name("labels.jsonl").open(encoding="utf-8")]
     wanted = defaultdict(list)
     for item in gold:
-        if item["split"] == options.split:
+        if item["split"] == options.split and item["set"] == options.set:
             wanted[item["title"]].append(item)
     pairs = []
     for contract in json.loads(options.cuad.read_text("utf-8"))["data"]:
@@ -34,7 +35,7 @@ def main() -> None:
         if not items:
             continue
         text = contract["paragraphs"][0]["context"]
-        result = lexnext.extract(text, kinds=["clause"], locale="en")
+        result = lexnext.extract(text, extractors=["clauses.linear"], locale="en")
         for item in items:
             found: dict[str, float] = {}
             for e in result:

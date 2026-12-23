@@ -89,7 +89,9 @@ def clauses(path: Path, tokenizer: Tokenizer) -> Iterator[dict[str, object]]:
                     shaped[str(types)] += 1
                     if shaped[str(types)] > 4:
                         continue
-                elif clause.caption is None or (named := types_of(clause.caption)) is None:
+                elif clause.caption is None or clause.body - clause.start < len(clause.caption):
+                    continue  # no heading, or only that of the clause around it
+                elif (named := types_of(clause.caption)) is None:
                     continue
                 else:
                     types = sorted(named)
