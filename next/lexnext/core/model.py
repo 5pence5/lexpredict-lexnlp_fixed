@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
+from operator import attrgetter
 from typing import Final, Literal
 
 type Scalar = str | int | bool | None
@@ -124,6 +125,10 @@ class Extraction[V]:
     attributes: Attributes
     provenance: Provenance
 
+    def __reduce__(self) -> tuple[object, ...]:
+        # Half the time of the default. Batches send very many of these between processes.
+        return Extraction, _extraction_fields(self)
+
     @property
     def span(self) -> Span:
         """The position of the extraction."""
@@ -136,6 +141,9 @@ class Extraction[V]:
     def parts_of(self, role: str) -> tuple[Part, ...]:
         """Return the parts with this role, in the order the extractor gave them."""
         return tuple(part for part in self.parts if part.role == role)
+
+
+_extraction_fields: Final = attrgetter(*(f.name for f in fields(Extraction)))
 
 
 @dataclass(frozen=True, slots=True)

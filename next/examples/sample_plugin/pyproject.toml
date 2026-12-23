@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lexnext-sample"
+version = "1.0.0"
+description = "A sample plug-in in a package of its own"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["lexnext"]
+
+[project.entry-points."lexnext.plugins"]
+sample = "lexnext_sample:register"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lexnext_sample"]
