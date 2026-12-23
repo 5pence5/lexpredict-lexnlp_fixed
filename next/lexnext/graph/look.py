@@ -62,13 +62,13 @@ _CAPS: Final = re.compile(
 # "Failure to do so will ...", "If it does not, ...": the failure is one of the duty just stated.
 _THAT_FAILURE: Final = re.compile(
     r"^\W*(?:"
-    r"(?:any\s+|the\s+|a\s+|in\s+(?:the\s+)?(?:event|case)\s+of\s+)?"
-    r"(?:(?:such|this|that)\s+(?:failure|default|breach|refusal|omission)\b"
-    r"|(?:failure|refusal|omission)\s+(?:by\s+[^.;,]{1,60}?\s+)?to\s+do\s+(?:so|this|that)\b)"
-    r"|(?:if|should|where|in\s+the\s+event(?:\s+that)?)\s+(?:it|he|she|they|(?:the|either|a|any)\s+[^.;,]{1,40}?)"
-    r"\s+(?:(?:does|do|did|has|have|is|are)\s+not|(?:does|do|did|has|have)n['\u2019]t|fails?|refuses?)"
-    r"(?:\s+(?:to\s+)?do(?:ne)?\s+(?:so|this|that))?\s*,"
-    r"|failing\s+(?:which|this|that)\b|otherwise\b|if\s+not\b)",
+    r"(?:(?:any|the|a)\s+|in\s+(?:the\s+)?(?:event|case)\s+of\s+)?(?:such\s+)?"
+    r"(?:failure|refusal|omission)\s+(?:by\s+[^.;,]{1,60}?\s+)?to\s+(?:so\s+)?do\s*(?:so|this|that)?\b"
+    r"|in\s+(?:the\s+)?(?:event|case)\s+of\s+(?:any\s+)?such\s+(?:failure|refusal|omission)\b"
+    r"|(?:if|should|where|in\s+the\s+event(?:\s+that)?)\s+[^.;,]{1,60}?\s(?:not|n['\u2019]t|fails?|refuses?)"
+    r"\s+(?:to\s+)?(?:do\s+(?:so|this|that)|so\s+do)\b"
+    r"|if\s+(?:it|he|she|they)\s+(?:(?:does|do|did)\s+not|(?:does|do|did)n['\u2019]t|fails?|refuses?)\s*,"
+    r"|failing\s+(?:which|this|that)\b)",
     re.I,
 )
 _SHOWN: Final = 500

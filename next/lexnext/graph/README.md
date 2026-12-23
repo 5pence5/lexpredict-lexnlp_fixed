@@ -6,7 +6,7 @@ One graph per contract. It joins duties to the parties who owe them, their deadl
 
 The answer quotes the contract, and every quote has its exact position.
 
-It is plain rules, with no model, and needs only the standard library.
+It is plain rules and needs only the standard library. A language model is optional.
 
 ## Ask a question
 
@@ -86,7 +86,23 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 
-A breach link also says whether it is `certain`. When only shared words join a remedy to a duty, `certain` is usually false and the answer says "May apply if not done, check the text". On real contracts most of those guesses were wrong.
+## What follows if a duty is not performed
+
+Rules alone get this wrong about as often as right on real contracts. So an answer states a consequence only when:
+
+- a model you supply confirms it, or
+- the next sentence says so in words that can only mean this duty, such as "Failure to do so will ...". This is rare: it was found in 9 of about 1,800 contracts, and all 9 were right on an AI reading.
+
+Everything else is listed as a passage to check. `Consequence.stated` tells the two apart. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+
+```python
+from lexnext.graph import by_asking
+
+confirm = by_asking(send)  # send(system, prompt) returns the model's reply as text
+answer = ask(graph, "What happens if the Supplier delivers late?", confirm=confirm)
+```
+
+The model reads the links the rules made and up to 8 more passages for each duty, so it can also find a remedy the rules missed. Each question holds about 2,000 characters of the contract, so do not send them to a model outside your control without permission. Any function from a `BreachLink` to `True`, `False` or `None` works in place of `by_asking`.
 
 When a remedy cannot be tied to a duty it is marked `unlinked` and answers show it as such. Pass `judge=` to `build_graph` to have your own function, such as a language model, choose among the candidate duties.
 
@@ -123,7 +139,7 @@ Stated links are wrong less often, and most remedies are still missed. Counting 
 What this means in practice:
 
 - On real contracts, treat a breach link as a pointer to read, not as an answer, even when it is `certain`. Many are missed too.
-- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. Every answer that shows a consequence says so.
+- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. That is why links are no longer shown as consequences unless something confirms them.
 - "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 
