@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Find the words that carry the force of a rule, such as "shall not" or "is entitled to"."""
 
 from __future__ import annotations
@@ -264,7 +265,7 @@ class TriggerReader(TextReader):
         k = self._skip(k, b, mid)
         if k >= b:
             return None
-        if self.toks[k].text in "—–" and k + 1 < b and self.toks[k + 1].label:  # noqa: RUF001
+        if self.toks[k].text in "—–" and k + 1 < b and self.toks[k + 1].label:
             k += 1
         w = self._low(k)
         if w == "become":  # "shall become immediately due and payable"

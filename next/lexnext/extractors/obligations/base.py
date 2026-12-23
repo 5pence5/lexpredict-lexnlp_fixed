@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Small steps over tokens that every reading step uses."""
 
 from __future__ import annotations
@@ -307,7 +308,7 @@ class TextReader:
         toks = self.toks
         while (
             b - 1 > a
-            and (toks[b - 1].text in ",;:.—–-" or toks[b - 1].low in ("and", "or", "but"))  # noqa: RUF001
+            and (toks[b - 1].text in ",;:.—–-" or toks[b - 1].low in ("and", "or", "but"))
             and not (toks[b - 1].text == "." and toks[b - 2].low in lx.ABBREVIATIONS)
         ):
             b -= 1
@@ -317,7 +318,7 @@ class TextReader:
             and not any(t.text in '"“' for t in toks[a : b - 1])
         ):
             return self._span(a, b - 1)  # the quotation opened before this span
-        while a < b - 1 and toks[a].text in ",;:.—–-":  # noqa: RUF001
+        while a < b - 1 and toks[a].text in ",;:.—–-":
             a += 1
         opened = sum((t.text == "(") - (t.text == ")") for t in toks[a:b])
         if opened < 0 and toks[b - 1].text == ")":

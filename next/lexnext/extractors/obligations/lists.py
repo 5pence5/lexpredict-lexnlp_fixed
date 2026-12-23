@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Read lists whose items are sentences or more, far from the words that open the list.
 
 "The Tenant covenants with the Landlord: 1. To pay the rent. ... 2. Not to assign."
@@ -259,7 +260,7 @@ class ListReader(SubjectReader):
         t = self.toks[k]
         if t.label:
             return t.label
-        starts = "\n" in t.gap and (t.text[0].isdigit() or t.text in ("-", "–", "*", "·"))  # noqa: RUF001
+        starts = "\n" in t.gap and (t.text[0].isdigit() or t.text in ("-", "–", "*", "·"))
         return t.text if starts else None
 
     def _lead(self, colon: int) -> Lead | None:
@@ -314,7 +315,7 @@ class ListReader(SubjectReader):
         k = list_at + 1
         while k < len(toks) and not toks[k].word and self._mark(k) is None:
             k += 1
-        if k < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1 : k + 2][0].gap:  # noqa: RUF001
+        if k < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1 : k + 2][0].gap:
             k += 1  # "agree to: -" and then the first line
         actor = self._who(i)
         if actor is None and not (promise and toks[i].cap and "\n" in toks[i].gap):

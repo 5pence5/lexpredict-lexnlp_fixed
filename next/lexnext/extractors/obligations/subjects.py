@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Read the clause left of a trigger to find whose rule it is."""
 
 from __future__ import annotations
@@ -137,7 +138,7 @@ class SubjectReader(TextReader):
             if depth < 0:
                 break
             if depth == 0:
-                if p.text in ',;:—–"”' or p.label:  # noqa: RUF001
+                if p.text in ',;:—–"”' or p.label:
                     break
                 if p.text == "-" and p.gap and cs < e and toks[cs].gap:
                     break  # "Assignment - Neither party will"

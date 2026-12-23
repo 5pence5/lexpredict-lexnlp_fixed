@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Tokens, noise, sentences and list labels, all with offsets into the source."""
 
 from __future__ import annotations
@@ -12,8 +13,8 @@ from . import lexicon as lx
 _TOKEN = re.compile(
     r"\d+(?:[.,]\d+)*"  # 5.2, 1,000.00
     r"|[A-Za-z](?:\.[A-Za-z])+\b\.?"  # U.S., e.g.
-    r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com  # noqa: RUF001
-    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*|\(e?s\)|\[e?s\])?"  # words, 's, (s)  # noqa: RUF001
+    r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com
+    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*|\(e?s\)|\[e?s\])?"  # words, 's, (s)
     r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
 )
 # Page furniture left behind by filings: footers and lone page numbers.
@@ -109,7 +110,7 @@ def tokenize(text: str) -> list[Token]:
             e = bare[s]
             label = text[s:e].rstrip(".")
         tok = text[s:e]
-        low = tok.lower().replace("’", "'")  # noqa: RUF001
+        low = tok.lower().replace("’", "'")
         low = _EITHER.get(low, re.sub(r"[(\[]e?s[)\]]$", "", low))
         if label is None and (short := _SHORT.fullmatch(low)):  # "we'll", "won't"
             cut = s + short.end(1)
