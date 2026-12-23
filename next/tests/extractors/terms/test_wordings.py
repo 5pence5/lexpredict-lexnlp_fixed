@@ -178,7 +178,7 @@ def test_no_fault_here(text: str) -> None:
 
 def test_a_clause_cited_for_something_it_is_not_about() -> None:
     text = (
-        "1. Term. It lasts a year unless terminated under Section 2.\n2. Warranties. Jam is sweet.\n"
+        "1. Term. It lasts unless terminated under Section 2.\n2. Warranties. Jam is sweet.\n"
         "3. Termination. Either party may terminate this Agreement by notice."
     )
     assert faults(text) == [("reference_title_mismatch", "2")]
