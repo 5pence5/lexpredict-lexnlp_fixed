@@ -447,3 +447,11 @@ def test_an_event_just_before_a_duty_is_kept():
     b.add("obligation", "the Seller shall insure the goods", action="insure the goods")
     b.add("period.event", "Until the Closing", EventTime("until"), trigger="the Closing")
     assert only(b.facts().deadlines).relation == "during"
+
+
+def test_two_duties_may_give_the_same_date_in_longer_and_shorter_words():
+    b = Builder("The Buyer shall pay by 1 May 2026 at noon.")
+    b.add("obligation", "The Buyer shall pay by 1 May 2026", timing="by 1 May 2026")
+    b.add("obligation", "shall pay by 1 May 2026 at noon", timing="by 1 May 2026 at noon")
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    assert {d.date for d in b.facts().deadlines} == {"2026-05-01"}

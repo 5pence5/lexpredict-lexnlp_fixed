@@ -869,3 +869,31 @@ def test_the_end_mark_that_goes_is_named():
 def test_an_attached_replacement_is_not_a_deletion(body):
     (found,) = read_amendment(US.format(f"1. {body}")).instructions
     assert (found.op, found.target, found.attached) == ("replace_clause", "Exhibit F", True)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "In Section 7.2, the words “twenty (20) are deleted and replaced by “ten (10)”.",
+        "Section 7 is hereby amended: to delete the definition of “Old Rate” in its entirety.",
+        "Section 8 is hereby deleted and replaced with the following: “(c) Notices go by post.”",
+        "Section 9 shall be revised to delete the language highlighted below: Red hats are free.",
+    ],
+)
+def test_a_sign_that_only_a_part_is_meant_leaves_the_clause_alone(body):
+    found = read_amendment(US.format(f"1. {body}")).instructions
+    assert not {i.op for i in found} & {"replace_clause", "delete_clause"}
+
+
+@pytest.mark.parametrize(
+    ("body", "target"),
+    [
+        ("Section 8 is hereby deleted and replaced with the word “Reserved”.", "8"),
+        ("Section 8 is hereby deleted and replaced with the following: “(a) A cat. (b) A dog.”",
+         "8"),
+        ("Section 8(c) is hereby deleted and replaced with the following: “(c) A cat.”", "8(c)"),
+    ],
+)  # fmt: skip
+def test_a_whole_clause_is_still_replaced(body, target):
+    found = read_amendment(US.format(f"1. {body}")).instructions
+    assert [(i.op, i.target) for i in found] == [("replace_clause", target)]

@@ -2,8 +2,12 @@
 """Ask a contract graph for duties, with what follows if they are not performed.
 
 ``find`` takes an exact ``Query`` and returns every match: nothing about it is a
-guess. ``ask`` turns a plain question into a ``Query`` first, says how it read the
-question, and gives no answer when the contract does not seem to cover it.
+guess. ``ask`` turns a plain question into a ``Query`` first, and says how it read the
+question.
+
+Neither can tell that a contract is silent: a clause may have been missed or not
+linked. So they only ever say that something was not found, and ``look_at`` holds
+the passages to read before relying on that.
 """
 
 from __future__ import annotations
@@ -16,6 +20,7 @@ from math import log
 from typing import Final, cast
 
 from .facts import Unit
+from .look import Look
 from .model import ContractGraph, Edge, Node, Span
 from .timing import Length, read_length
 from .topics import NEAR
@@ -83,7 +88,7 @@ class Match:
     duty: str
     kind: str
     who: tuple[str, ...]
-    """Names of the parties bound. Empty when the contract does not say who."""
+    """Names of the parties bound. Empty when it is not clear who, which the text may still say."""
     quote: Quote
     deadlines: tuple[Quote, ...]
     amounts: tuple[Quote, ...]
@@ -92,8 +97,11 @@ class Match:
     gives_way_to: tuple[Quote, ...]
     """Clauses that say they come first."""
     consequences: tuple[Consequence, ...]
+    """What was found to follow from a failure. Empty does not mean that nothing follows."""
     confidence: float
     notes: tuple[str, ...] = ()
+    look_at: tuple[Quote, ...] = ()
+    """Where to check, when consequences were asked for and none was found for this duty."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -103,14 +111,16 @@ class Answer:
     query: Query
     matches: tuple[Match, ...]
     unnamed: tuple[Match, ...] = ()
-    """Duties that fit, but where the contract does not say who must act."""
+    """Duties that fit, but where it is not clear who must act."""
     reason: str = ""
-    """Why there is no answer."""
+    """Why there is no answer. It never means that the contract is silent."""
     check: tuple[Match, ...] = ()
     """Remedies the contract states for some failure, which could not be tied to one duty.
 
     Filled when consequences are asked for. A person should check whether they apply.
     """
+    look_at: tuple[Quote, ...] = ()
+    """Where to check, when no answer was found. Passages that use the words of the question."""
 
     def __bool__(self) -> bool:
         return bool(self.matches)
@@ -128,7 +138,7 @@ def find(graph: ContractGraph, query: Query) -> Answer:
     index = _Index(graph)
     inside = _clause_family(graph, query.clause) if query.clause else None
     if query.clause and inside is None:
-        return Answer(query, (), reason=f"There is no clause {query.clause} in this contract.")
+        return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
         if duty.attrs["kind"] not in query.kinds:
@@ -159,11 +169,36 @@ def find(graph: ContractGraph, query: Query) -> Answer:
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
-    made = [_match(graph, d, query.consequences, n) for _, d, n, _ in named]
-    loose = [_match(graph, d, query.consequences, n) for _, d, n, _ in unnamed]
-    reason = "" if made else "Nothing in this contract matches."
+    look = Look(graph)
+    made = [_match(graph, d, query.consequences, n, look) for _, d, n, _ in named]
+    loose = [_match(graph, d, query.consequences, n, look) for _, d, n, _ in unnamed]
     check = _unlinked(graph, [*made, *loose]) if query.consequences else ()
-    return Answer(query, tuple(made), tuple(loose), reason, check)
+    apart = [m.quote.span for m in check]  # these are shown by themselves
+    made, loose = ([_without(m, apart) for m in ms] for ms in (made, loose))
+    if made:
+        return Answer(query, tuple(made), tuple(loose), check=check)
+    if loose:
+        return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
+    return Answer(query, (), (), NOT_FOUND, look_at=_places(graph, query, look))
+
+
+def _without(match: Match, spans: list[Span]) -> Match:
+    left = tuple(q for q in match.look_at if not any(q.span.overlaps(s) for s in spans))
+    return match if left == match.look_at else replace(match, look_at=left)
+
+
+NOT_FOUND: Final = "No answer was found. The contract may still have one."
+
+
+def _places(graph: ContractGraph, query: Query, look: Look | None = None) -> tuple[Quote, ...]:
+    """Where a person should look for what was not found."""
+    found = (look or Look(graph)).about(
+        query.topic,
+        prohibits=query.kinds == frozenset({"prohibition"}),
+        caps=query.caps,
+        within=query.within,
+    )
+    return tuple(_quote(graph, span, clause) for span, clause in found)
 
 
 def _check_party(graph: ContractGraph, party: str | None) -> None:
@@ -289,7 +324,13 @@ def describe(graph: ContractGraph, duty_id: str, *, consequences: bool = True) -
     return _match(graph, graph.node(duty_id), consequences, ())
 
 
-def _match(graph: ContractGraph, duty: Node, breach: bool, notes: tuple[str, ...]) -> Match:
+def _match(
+    graph: ContractGraph,
+    duty: Node,
+    breach: bool,
+    notes: tuple[str, ...],
+    look: Look | None = None,
+) -> Match:
     clause = graph.clause_of(duty.id)
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
@@ -298,6 +339,10 @@ def _match(graph: ContractGraph, duty: Node, breach: bool, notes: tuple[str, ...
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     order = {"duty": 0, "clause": 1, "agreement": 2}
     remedies.sort(key=lambda c: (order.get(c.scope, 3), -c.confidence))
+    lost = breach and all(c.scope == "agreement" or not c.certain for c in remedies)
+    shown = [c.quote.span for c in remedies]
+    places = (look or Look(graph)).after_failure(duty) if lost else []
+    places = [p for p in places if not any(p[0].overlaps(s) for s in shown)]
     return Match(
         duty=duty.id,
         kind=str(duty.attrs["kind"]),
@@ -313,6 +358,7 @@ def _match(graph: ContractGraph, duty: Node, breach: bool, notes: tuple[str, ...
         consequences=tuple(remedies),
         confidence=round(min([duty.confidence, *used]), 3),
         notes=notes,
+        look_at=tuple(_quote(graph, span, label) for span, label in places),
     )
 
 
@@ -502,10 +548,14 @@ def ask(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> 
     _check_party(graph, asked_by)
     names = _party_names(graph)
     stranger = _stranger(graph, question, names)
-    if stranger:
-        query = Query()
-        return Answer(query, (), reason=f"This contract does not mention {stranger}.")
     query = read_question(graph, question, asked_by=asked_by)
+    if stranger:
+        return Answer(
+            query,
+            (),
+            reason=f'"{stranger}" was not found in this contract. It may use another name.',
+            look_at=_places(graph, query),
+        )
     odd = None if query.within else _ODD_LIMIT.search(question)
     if odd:
         return Answer(
@@ -541,13 +591,9 @@ def ask(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> 
                     for m in owed
                 ),
             )
-        if wider.matches:
+        if any(m.who for m in wider.matches) and not answer.unnamed:
             others = _and(sorted({w for m in wider.matches for w in m.who}))
-            return replace(
-                answer, reason=f"Nothing states this for {name}. The contract does for {others}."
-            )
-    if not answer.matches and not answer.unnamed:
-        return replace(answer, reason="Nothing in this contract seems to cover that.")
+            return replace(answer, reason=f"This was not found for {name}, only for {others}.")
     return answer
 
 
@@ -658,6 +704,10 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str]) -> 
         name = match[0].removesuffix("'s").removesuffix("\u2019s")
         lower = name.lower()
         if lower == "i" or lower.startswith("i'") or lower in names or lower in text:
+            continue
+        # "Client Data and Personal Data", "the Buyer's Safety Officer": each part is known.
+        parts = [p for p in re.split(r"\s+and\s+|['\u2019]s\s+", lower) if p]
+        if len(parts) > 1 and all(p in names or p in text for p in parts):
             continue
         if all(stem(w.lower()) in content(text) for w in name.split()) and " " not in name:
             continue

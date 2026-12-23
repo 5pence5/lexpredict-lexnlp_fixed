@@ -548,7 +548,7 @@ ELSEWHERE: Final = re.compile(
 NO_REMEDY: Final = re.compile(
     r"\b(?:waives?|waiver|waiving|jurisdiction|venue|impossible\s+to\s+measure"
     r"|adequate(?:ly)?\s+(?:remedy|compensated?)|irreparabl[ey]|cumulative"
-    r"|not\s+(?:excuse|relieve|affect|impair|be\s+(?:construed|deemed|affected)))\b",
+    r"|not\s+(?:excuse|relieve|affect(?:ed)?|impair|be\s+(?:construed|deemed|affected)))\b",
     re.I,
 )
 # A trigger in a list of events, read as if it were a duty: "the Tenant shall default in ...".

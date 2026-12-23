@@ -3,7 +3,7 @@ import datetime
 import re
 from dataclasses import replace
 
-from lexnext.graph import Clause, Deadline, Facts, build_family
+from lexnext.graph import Clause, Deadline, Facts, ask, build_family
 
 from .helpers import at, load, norm
 
@@ -123,3 +123,10 @@ def test_reading_afresh_does_not_mix_up_clause_ids():
     assert changed["1.1"] not in clauses
     assert clauses[changed["1.3"]] == "1.3"
     assert sorted(clauses.values()) == ["1.2", "1.3", "1.4"]
+
+
+def test_words_that_were_replaced_are_no_place_to_check():
+    family = build_family(load("supply_ld"), [amendment()])
+    answer = ask(family.graph, "Which moonlit words amend Section 3.2 of the Agreement?")
+    assert not answer
+    assert {q.span.doc for q in answer.look_at} <= {"supply_ld"}

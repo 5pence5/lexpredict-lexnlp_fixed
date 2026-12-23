@@ -1274,7 +1274,10 @@ def test_money_that_is_only_owed_is_not_late(remedy, linked):
     pay = "Pike shall pay the rent monthly"
     found = certain(
         f"{pay}. {remedy}.",
-        [duty("pay", pay, "Pike"), duty("late", remedy, "Orla", conditions=[condition])],
+        [
+            duty("pay", pay, "Pike"),
+            duty("late", remedy, "Orla", kind="permission", conditions=[condition]),
+        ],
     )
     assert found.get(("pay", "late")) is linked
 
@@ -1312,10 +1315,10 @@ def test_only_what_is_paid_is_the_amount(said, sum_, kind, linked):
 )  # fmt: skip
 def test_a_sum_near_a_definition_is_not_always_its_meaning(meaning, sum_, linked):
     name = "Fee" if "Fee" in meaning else "Goods"
-    pay = f"Pike shall pay for the {name} in cash"
+    pay = f"Pike shall pay the {name} in cash"
     facts = contract(
         f"{meaning} {pay}.",
-        [duty("n", pay, "Pike")],
+        [duty("n", pay, "Pike", action=pay[5:])],
         terms=[(name, meaning)],
         amounts=[("sum", sum_, {"kind": "fixed"})],
     )

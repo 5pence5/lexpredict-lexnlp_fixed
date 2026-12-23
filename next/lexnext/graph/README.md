@@ -53,7 +53,8 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
-- `answer.unnamed` holds duties that fit but name nobody. `answer.reason` says why there is no answer. Show both.
+- `answer.unnamed` holds duties that fit but where it is not clear who must act. `answer.reason` says why there is no answer. Show both.
+- **An empty answer never means that the contract is silent.** A clause may have been missed or not linked. `answer.look_at` holds the passages to check, found by searching the text itself. Each match has its own `look_at` when consequences were asked for and none was found for it. Show these too, and do not turn them into "none".
 - `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
 - `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
 
@@ -117,12 +118,12 @@ Stated links are wrong less often, and most remedies are still missed. Counting 
 
 **Invented contracts, held back.** Six contracts written for this test, given facts, on their first run: who is bound .96, deadline .96, amount 1.00, breach of one duty .51 (precision .94, recall .35). Plainly worded questions were fully answered three times in four; loosely worded ones about one time in sixteen. The misses were then used to improve the rules, so today's higher scores on these files prove nothing.
 
-**Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2.
+**Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2. Later, 22 other real contracts were checked by an AI: of 105 changes, 47 were fully right. New wording that ran on into the next instruction and whole sections replaced where only a part changes were the dangerous faults. Both are now fixed for the forms seen there, but have not been checked on fresh amendments. A change to a whole clause is left to a person whenever anything suggests that only a part is meant.
 
 What this means in practice:
 
 - On real contracts, treat a breach link as a pointer to read, not as an answer. Most are missed.
-- "Nothing found" does not mean that the contract is silent.
+- "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 
 Known gaps: passive duties that name nobody, remedies in another clause with no reference, a date or condition on the line that introduces a list of changes, and any language but English. Linking takes about 4 seconds for a contract with 800 duties.

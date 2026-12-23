@@ -260,7 +260,7 @@ def test_our_obligations_are_those_of_whoever_asks():
 def test_what_binds_somebody_else_is_no_answer(question):
     answer = ask(pair(), question)
     assert not answer
-    assert "Nothing states this for" in answer.reason or "the sweeper" in answer.reason
+    assert "was not found for" in answer.reason or "the sweeper" in answer.reason
 
 
 def test_what_a_party_is_owed_names_who_is_bound():
@@ -358,3 +358,86 @@ def test_a_liability_cap_is_not_shown_as_no_liability(services):
     said = to_markdown(ask(services, "What is the most the Supplier can be made to pay?"))
     assert "has limited liability" in said
     assert "not bound" not in said
+
+
+# -- not found is not the same as not there --------------------------------------
+
+
+def lawn():
+    """Return a contract with a remedy and a ban that were not extracted."""
+    text = (
+        "1 Pike shall mow the lawn. "
+        "2 The Client Data and any Personal Data must never leave the shed. "
+        "3 If the lawn is not mown, Orla is entitled to a refund of the price. "
+        "4 Pike sings at noon each day."
+    )
+    clauses = [(t[0], t.rstrip(".") + ".") for t in text.split(". ")]
+    return build_graph(
+        contract(
+            text,
+            [
+                duty("mow", "Pike shall mow the lawn", "Pike"),
+                duty("sing", "Pike sings at noon each day", None),
+            ],
+            clauses=clauses,
+        )
+    )
+
+
+def test_a_consequence_that_was_not_found_is_not_said_to_be_missing():
+    answer = ask(lawn(), "What must Pike mow, and what happens if it does not?")
+    (match,) = answer.matches
+    assert not match.consequences
+    assert match.look_at[0].clause == "3"
+    said = to_markdown(answer)
+    assert (
+        "no consequence was found for this duty. That does not mean there is none. Check:" in said
+    )
+    assert "entitled to a refund of the price" in said
+    assert "stated" not in said
+
+
+@pytest.mark.parametrize(
+    ("question", "clause"),
+    [
+        ("What refund does the price give?", "3"),
+        ("What must Pike never do with the Client Data and Personal Data?", "2"),
+        ("What must Halden Services do about the refund?", "3"),
+    ],
+)
+def test_an_answer_that_was_not_found_comes_with_places_to_check(question, clause):
+    answer = ask(lawn(), question)
+    assert not answer
+    assert "not found" in answer.reason or "No answer was found" in answer.reason
+    assert answer.look_at[0].clause == clause
+    assert answer.look_at[0].text in to_markdown(answer)
+
+
+def test_names_joined_in_a_question_are_looked_up_one_by_one():
+    answer = ask(lawn(), "What must Pike never do with the Client Data and Personal Data?")
+    assert "Client Data" not in answer.reason
+    owned = ask(lawn(), "What must Pike do about Orla's Client Data?")
+    assert "Client Data" not in owned.reason
+    assert (
+        "Barn Data" in ask(lawn(), "What must Pike do with the Barn Data and Client Data?").reason
+    )
+
+
+def test_nobody_found_is_not_nobody_named():
+    said = to_markdown(ask(lawn(), "What must Pike sing at noon?"))
+    assert "It is not clear who must do these. Check the text:" in said
+    assert "does not say" not in said
+
+
+def test_a_missing_clause_was_only_not_found():
+    assert find(lawn(), Query(clause="99")).reason == "Clause 99 was not found."
+
+
+def test_a_long_passage_is_cut_only_in_what_people_read():
+    long = "If the lawn is not mown, Orla is entitled to " + "a very " * 80 + "big refund"
+    facts = contract(
+        f"Pike shall mow the lawn. {long}.", [duty("mow", "Pike shall mow the lawn", "Pike")]
+    )
+    answer = find(build_graph(facts), Query(consequences=True))
+    assert answer.matches[0].look_at[0].text == f"{long}."
+    assert 'very a ..." (' in to_markdown(answer)

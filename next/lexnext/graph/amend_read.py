@@ -1496,7 +1496,26 @@ class _Reader:
         if not self.out:
             self._title_only()
         self.out.sort(key=lambda i: i.range)
-        return self.out
+        return [_unsure(i, "only_a_part") if self._only_part(i) else i for i in self.out]
+
+    def _only_part(self, i: Instruction) -> bool:
+        """Tell whether a change to a whole clause seems to be meant for a part of it.
+
+        A wrong guess would throw away wording that stays in force, so any sign is enough.
+        """
+        if i.op not in {"replace_clause", "delete_clause"} or i.target is None:
+            return False
+        new = self.text[slice(*i.new)] if i.new else ""
+        if _STILL_AN_ORDER.match(new):
+            return True
+        label, last = _OPENS_WITH.match(new), _LAST_PART.search(i.target)
+        if label and not (last and last[1].lower() == label[1].lower()):
+            return True  # "(c) ..." for all of Section 8
+        start, end = i.range
+        shared = [j.new[0] for j in self.out if j.new and j.range == i.range]
+        end = min([end, *shared])  # "Sections 1 and 2 are replaced with: 1. ... 2. ..."
+        lead = _WITH_WORDS.sub(" ", self.m[start:end])
+        return bool(_PART_NAMED.search(lead)) and not _ALL_OF_CLAUSE.search(lead)
 
     def _signatures(self) -> int:
         agree = _AGREE.search(self.text, self.start, self.end)
@@ -3285,6 +3304,28 @@ _USUAL = re.compile(
     r"|enter\s+into\s+force|be\s+binding|be\s+deemed|remain\s+in\s+(?:effect|force)|constitute)"
     r"|future\s+amendments|represents?\s+and\s+warrants?\s+(?:to\s+the\s+other|that\s+it)"
     r"|any\s+other\s+provision|may\s+be\s+terminated\s+at\s+any\s+time)",
+    re.IGNORECASE,
+)
+
+
+# New wording that is itself an instruction: "is amended: to delete the definition of ..."
+_STILL_AN_ORDER = re.compile(
+    r"\W*(?:to|by)\s+(?:delet|add|insert|replac|remov|strik|substitut)", re.IGNORECASE
+)
+# "(c)" and later. A clause that is replaced as a whole may well begin with "(a)" or "(i)".
+_OPENS_WITH = re.compile(r"[\s\"\u201c]*\(((?![aAiI1]\))[a-zA-Z]{1,4}|[2-9]\d?)\)\s")
+_LAST_PART = re.compile(r"\(?([a-zA-Z0-9]+)\)?$")
+_WITH_WORDS = re.compile(
+    r"\b(?:with|by)\s+the\s+(?:words?|phrases?|text|language)\b", re.IGNORECASE
+)
+_PART_NAMED = re.compile(
+    r"\bthe\s+(?:(?:first|second|third|last|final|following|existing|current)\s+)?"
+    r"(?:words?|phrases?|sentences?|definitions?|references?\s+to|provisos?(?!\s+(?:to|of|in)\b)|tables?|numbers?|figures?)\b"
+    r"|\b(?:language|text|words?)\s+(?:highlighted|shown|marked|underlined)\b",
+    re.IGNORECASE,
+)
+_ALL_OF_CLAUSE = re.compile(
+    r"\b(?:in\s+(?:its|their)\s+entiret(?:y|ies)|entirely|amended\s+and\s+restated)\b",
     re.IGNORECASE,
 )
 
