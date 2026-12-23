@@ -462,3 +462,52 @@ def test_new_wording_speaks_for_the_contract_it_goes_into() -> None:
         "2. Law. English law applies to this clause.\n"
     )
     assert [r.status for r in analyze(text).references] == [*["external"] * 3, "resolved"]
+
+
+def test_paragraphs_of_a_treaty_article() -> None:
+    text = (
+        "Article 1\n\n(1) Aims\n\nThe states work as Article 2, paragraph 2 says.\n\n"
+        "(2) Values\n\nParagraph 1 of this Article applies.\n\n"
+        "Article 2\n\n(1) Money\n\nIt is paid.\n\n(2) Time\n\nSee paragraphs 1 and 2.\n"
+    )
+    found = [starts for label, starts in linked(text) if label != "2" or starts != ["Article 2"]]
+    assert ["(2) Time\n\nSe"] in found
+    assert ["(1) Aims\n\nTh"] in found
+    assert ["(1) Money\n\nI"] in found
+
+
+def test_sections_with_letters() -> None:
+    text = (
+        "Section A - Duties of the Agency\n\n1. Pay the loan.\n\n2. Report as paragraph 1 of this "
+        "section says.\n\nSection B - Duties of the Applicant\n\n1. Work for two years.\n\n"
+        "2. Repay under Section A, paragraph 2.\n"
+    )
+    found = [starts for _, starts in linked(text)]
+    assert ["1. Pay the l"] in found
+    assert ["2. Report as"] in found
+
+
+def test_an_agreement_that_varies_another_says_so_late() -> None:
+    text = (
+        "Whereas the parties made an earlier agreement.\n\n"
+        "1. The principal Agreement is hereby varied as follows —\n\n"
+        "(1) Clause 1 — by deleting “ten” and inserting “twelve”;\n\n"
+        "(2) By inserting after Clause 1 the following clause —\n\n(3) Clause 14 — is deleted.\n"
+    )
+    assert {r.status for r in analyze(text).references} == {"external"}
+
+
+def test_a_number_that_a_word_list_prints_in_part() -> None:
+    text = (
+        "1. Overview of the plan\n\nThe parties try a product.\n\n2. Term\n\n"
+        "1. Start. It starts today.\n\n2. End. It ends as Section 2.1 says.\n"
+    )
+    assert ("2.1", ["1. Start. It"]) in linked(text)
+
+
+def test_a_schedule_cited_after_a_page_break_opens_nothing() -> None:
+    text = (
+        "1. Goods. The seller sends the goods set out at\n\nSchedule 1 (the Goods).\n\n"
+        "2. Law. English law applies.\n\nSchedule 1\n\nTen boxes of pens.\n"
+    )
+    assert linked(text) == [("Schedule 1", ["Schedule 1\n\n"])]

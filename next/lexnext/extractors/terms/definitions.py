@@ -21,13 +21,15 @@ _QUOTED = re.compile(
     r"[“„‟](?P<a>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[”\"“]"
     r"|\"(?P<b>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[\"”]"
     r"|``(?P<c>[^`'\n]{1,120}?)''"
+    # two single marks for a double one, and either the wrong way round
+    r"|(?:[‘’]{2}|“)(?P<e>[A-Za-z][^‘’'\"“”]{0,80}?(?:’s\s[^‘’'\"“”]{1,60}?)?)(?:[‘’]{2}|”)"
     r"|[‘'](?P<d>[A-Za-z][^‘’'\"“”\n]{0,80}?(?:[’'](?=s\b)[^‘’'\"“”\n]{1,60}?)?)[’'](?!\w)"
     r")"
 )
 _SPACE = r"[\s\xa0]"
 _VERB = re.compile(
     r"(?P<pointer>(?:shall|will)?\s*(?:each\s+)?(?:have|has|having|bears?|carr(?:y"
-    r"|ies))\s+(?:the|its|such|that)\s+(?:respective\s+|same\s+)?"
+    r"|ies))\s+(?:the|its|such|that|a(?=\s+corresponding))\s+(?:respective\s+|same\s+|corresponding\s+)?"
     r"(?:meanings?|definitions?)|(?:is|are|shall be|will be|has been"
     r"|have been)\s+(?:as\s+)?(?:defined|described|specified|set\s+(?:forth|out))"
     r"|(?:shall|will)\s+be\s+as\s+(?:defined|set\s+(?:forth|out))"
@@ -68,7 +70,8 @@ _LEAD_OK = re.compile(
 _CALLED = re.compile(
     r"\b(?:(?:here(?:in)?after|here(?:in)?|sometimes|also|collectively|individually|each|both"
     r"|jointly|together|be|is|are|was|were|being)[\s,]+)*"
-    r"(?:(?:referred|refer)\s+to(?:\s+[\w,]+){0,8}?\s+(?:as|by)|(?:called|known\s+as"
+    r"(?:th(?:is|at)\s+(?:amount|sum|date|period|fee|price|rate|percentage|time|total)\s+is"
+    r"|(?:referred|refer)\s+to(?:\s+[\w,]+){0,8}?\s+(?:as|by)|(?:called|known\s+as"
     r"|designated(?:\s+as)?|defined\s+as|termed|styled|abbreviated\s+as|identified\s+as)"
     r"|here(?:in)?after|shall\s+be(?:\s+deemed)?(?:\s+to\s+be)?|constitutes?|will\s+be)[\s,:]*"
     r"(?:(?:the|an?|each|either|as|individually|collectively|or|and|its|a\s+party's)[\s,]+){0,4}$",
@@ -104,7 +107,8 @@ _NOT_TERMS = {
 # Unquoted: "Applicable Law means ..." at the start of a clause or a line.
 _PLAIN_VERB = re.compile(
     r"(?<=[\s\xa0,)])(?:(?:shall |will )?means?\b|(?:shall |will )?(?:have"
-    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) defined\b|shall (?:be equal to|equal)\b)"
+    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) (?:defined\b"
+    r"|specified in\b)|shall (?:be equal to|equal)\b)"
 )
 _PLAIN = re.compile(
     r"(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in|on|by|with"
@@ -117,7 +121,7 @@ _LOWER = re.compile(
     r"(?P<aside>)[ \xa0]*$"
 )
 _ROW = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?:(?:[Tt]he"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?:[-–•▪][ \t\xa0]+)?(?:(?:[Tt]he"
     r"|[Aa]n?)[ \xa0])?[“\"‘']?(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in"
     r"|on|by|with|&)[ \xa0])*[A-Z(][\w’'&/.()-]*){0,7})[”\"’']?"
     r"[ \xa0]*(?P<sep>:[ \t\xa0]*\n?[ \t]*|\t+[ \t]*|\n[ \t]*(?=(?:means?|has the meaning|the"
@@ -127,8 +131,8 @@ _ROW = re.compile(
 _LOOSE_BRACKET = re.compile(
     r"(?P<lead>(?:(?i:the|he|an?|each|both|collectively|collective|individually|together"
     r"|jointly|hereinafter|hereafter|herein|referred\s+to\s+as|called|as|and|or)[,\s]+)*)"
-    r"(?P<open>[\"“”'‘’]?)\s*(?P<term>[A-Z][\w’'&/.-]*(?:\s(?:(?:of|and|or|the|to|for|in|on|by"
-    r"|with|&)\s)*[A-Z][\w’'&/.-]*){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:(?:,\s*|\s+or\s+)(?:you|your|us|we|our|ours)\b)*(?:;[^()]*)?"
+    r"(?P<open>[\"“”'‘’]?)\s*(?P<term>(?:(?:19|20)\d\d\s{1,4})?[A-Z][\w’'&/.-]*(?:\s{1,4}(?:(?:of|and|or|the|to|for|in"
+    r"|on|by|with|&)\s)*(?:[A-Z][\w’'&/.-]*|(?:19|20)\d\d\b)){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:(?:,\s*|\s+or\s+)(?:you|your|us|we|our|ours)\b)*(?:;[^()]*)?"
 )
 # "clause 9 (Dispute Resolution)" gives the title of the clause
 _CITED_PART = re.compile(
@@ -148,6 +152,8 @@ _DEFINITIONS_TITLE = re.compile(
     r"\b(?:definitions?|defined\s+terms|interpretation|glossary)\b", re.IGNORECASE
 )
 _DEFINITIONS_ONLY = re.compile(r"\b(?:definitions?|defined\s+terms|glossary)\b", re.IGNORECASE)
+# (see Attachment "B") cites, and names nothing
+_SEE_PART = re.compile(r"\b(?:exhibit|schedule|annex|appendix|attachment)\s+$", re.IGNORECASE)
 _SENTENCE_END = re.compile(r"[.;](?=\s+[A-Z\"“(\[\d]|\s*\n|\s*$)|\n[ \t\xa0]*\n")
 _ABBREVIATION = re.compile(
     r"(?:\b(?:Inc|Ltd|Co|Corp|No|Nos|Mr|Mrs|Ms|Dr|St|vs?|Sec|Art|U\.S|U\.K|S\.A|N\.V|B\.V|i\.e"
@@ -503,7 +509,7 @@ class Occurrences:
 def _bracket_terms(text: str, start: int, end: int, items: list[_Quote]) -> list[_Quote]:
     """Return the quoted words in ``(... "X" ...)`` that the bracket defines."""
     lead = text[start + 1 : items[0].outer_start]
-    if _NOT_DEFINED.search(lead):
+    if _NOT_DEFINED.search(lead) or _SEE_PART.search(lead):
         return []
     tail = text[items[-1].outer_end : end]
     if _VERB.match(tail.lstrip(" ,")) and len(tail) > 30:
@@ -545,7 +551,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     sure: list[Found] = []
     led: list[Found] = []
     bare: list[Found] = []
-    quoted = plain = 0
+    quoted = plain = repeated = 0
     shortened: set[str] = set()
     uses = Occurrences(text).count
     for start, end in sorted(brackets.items()):
@@ -561,7 +567,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         at = start + 1 + len(inner) - len(inner.lstrip()) + m.start("term")
         body = (sentence_start(text, start), end + 1)
         item = Found(
-            m["term"],
+            " ".join(m["term"].split()),
             at,
             at + len(m["term"]),
             "inline",
@@ -578,6 +584,9 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
             continue
         elif m["lead"]:
             led.append(item)
+        elif _repeats(text, start, m["term"]) and uses(m["term"], end) > 2:
+            sure.append(item)
+            repeated += 1
         elif _abbreviates(text, start, m["term"]) or (
             _shortens(text, start, m["term"])
             and uses(m["term"], end) > 0
@@ -594,9 +603,14 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         sure += led
         sure += [f for f in bare if uses(f.term) > 2]
         return sure
-    sure += [f for f in led if text[f.start - 4 : f.start].lower() == "the " and uses(f.term) > 1]
+    sure += [
+        f
+        for f in led
+        if re.search(r"\b(?:the|each an?)\s{1,4}$", text[f.start - 12 : f.start], re.IGNORECASE)
+        and uses(f.term) > 1
+    ]
     again = [f for f in bare if uses(f.term, f.end) > 0 and text[f.start - 2].isspace()]
-    if len(again) >= 3 and len(again) > 2 * quoted:
+    if len(again) + repeated >= 3 and len(again) + repeated > 2 * quoted:
         sure += again
     return sure
 
@@ -636,7 +650,8 @@ _IN_TITLE = re.compile(r"\s+(?:(?:[A-Z][\w’'-]+|and|of)\s+){0,4}(?:Act|Order|R
 _CALLED_PLAIN = re.compile(
     r"\b(?:here(?:in)?after\s+(?:be\s+)?(?:referred\s+to(?:\s+in\s+this\s+\w+)?,?\s+as|called"
     r"|known\s+as|the)|(?:shall|will)\s+be\s+(?:referred\s+to(?:,?\s+in\s+this\s+\w+)?,?\s+as"
-    r"|called|known\s+as)|to\s+be\s+known\s+as)[\s:]+"
+    r"|called|known\s+as)|to\s+be\s+known\s+as"
+    r"|referred\s+to\s+(?:in\s+th(?:is|ese)\s+[A-Z]\w+|here(?:in)?after)\s+as)[\s:]+"
     r"(?:(?:(?P<the>the)|an?|collectively|individually)\s+)*"
     r"(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|for|in)[ \xa0])?[A-Z][\w’'&/.-]*){0,6}"
     r"|(?<=\bthe\s)[a-z][\w-]*(?:[ ][a-z][\w-]*){0,3}(?=[.;,)]))"
@@ -667,6 +682,19 @@ def _announced_plain(text: str, taken: set[int]) -> list[Found]:
             body = (start, sentence_end(text, m.end(), len(text)))
             out.append(Found(m["term"], start, end, kind, body, "term-plain", (1 << 24) + start))
     return out
+
+
+def _repeats(text: str, pos: int, term: str) -> bool:
+    """Whether "(Commission)" picks up words that stand before it: "the Commerce Commission"."""
+    after = text[pos + len(term) + 2 : pos + len(term) + 10]
+    if not text[pos - 1 : pos].isspace() or not re.match(
+        r"[ \t]*(?:[.;\r\n]|,(?!\s*(?:Inc|L|P\.))|$)", after
+    ):
+        return False  # a name goes on: "Acme (Canada), Inc."
+    if re.search(r"\b(?:Act|Regulations?|Rules|Code|Order)\s+$", text[max(0, pos - 14) : pos]):
+        return False  # "the Securities Act (Ontario)"
+    before = set(re.findall(r"\w+", text[max(0, pos - 160) : pos].lower()))
+    return len(term) > 3 and all(w in before for w in re.findall(r"\w+", term.lower()))
 
 
 def _abbreviates(text: str, pos: int, short: str) -> bool:
@@ -958,7 +986,9 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
             continue
         group += 1
         ceiling = clause.end if clause else len(text)
-        kind: DefinitionKind = "pointer" if "meaning" in verb or "defined" in verb else "means"
+        kind: DefinitionKind = (
+            "pointer" if "meaning" in verb or "defined" in verb or "specified" in verb else "means"
+        )
         out.append(
             Found(
                 term,

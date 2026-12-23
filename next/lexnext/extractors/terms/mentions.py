@@ -60,6 +60,7 @@ _CLAUSE_LABEL = re.compile(
     r"|(?<=\.\d\d)(?=[a-z]{2,}\b))"  # "Section 3.3shall mean"
     rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
     rf"|(?P<word>(?:{_WORD}))\b"
+    rf"|(?P<coded>[A-Z]{{1,2}}\d{{1,2}}(?:\.\d{{1,3}})+{_MARK}*)(?![\w-]|\.\d)"  # "clause S2.16"
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
 )
 # "pursuant to Clause", a page break, "13.2 the date"
@@ -68,7 +69,7 @@ _OVER_BREAK = re.compile(
     r"|[IVX]{1,5}(?:\.[A-Z](?:\.\d{1,2})?))(?![\w]|\.\w|\)?[ \t]+[A-Z])"
 )
 _INTO_BREAK = re.compile(
-    r"\b(?:to|under|with|in|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
+    r"\b(?:to|under|with|in|at|per|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
     re.IGNORECASE,
 )
 _ORDINAL = re.compile(
@@ -83,7 +84,7 @@ _ONLY_TITLE = re.compile(
 )
 _NEIGHBOUR = re.compile(
     rf"\bthe{_GAP}(?:(?:last|immediately|next){_GAP})?(?P<way>foregoing|preceding|previous|following"
-    rf"|next){_GAP}(?:sub-?)?(?P<word>paragraph|clause|section)(?!\w)",
+    rf"|next){_GAP}(?:sub-?)?(?P<word>paragraph|clause|section)(?!\w|\s*[-–—:])",
     re.IGNORECASE,
 )
 _IN_ARTICLE = re.compile(r"\bArticle\s+[IVXL\d]+,\s+$")  # "Article II, section E"

@@ -47,6 +47,12 @@ _NAMED = re.compile(
     r"|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
 )
+# "Section A - Obligations of the Secretary", as in forms of the US government
+_LETTERED_SECTION = re.compile(
+    r"^[ \t\xa0]*(?P<head>(?:SECTION|Section)[ \t\xa0]+(?P<id>[A-Z]))[.:]?"
+    r"(?=[ \t\xa0]*(?:[-–—:][ \t\xa0]*|(?<=[.:])[ \t\xa0]*)[A-Z]|[ \t\xa0]*\r?$)",
+    re.MULTILINE,
+)
 _DECIMAL = re.compile(
     r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
 )
@@ -83,6 +89,11 @@ _CITED = re.compile(
     r"|see|as|this|under|in|of|to|and|or|by|with|than|from|page|for|is|are|at|per|through)\.?"
     r"|[-–—&§$£€])\s*$",
     re.IGNORECASE,
+)
+# "on the terms set out at", then a page break, "Schedule 1"
+_SENTENCE_GOES_ON = re.compile(
+    r"\b(?:set out|specified|described|contained|listed|included|recorded)"
+    r"\s+(?:at|in|under|on)\s+\Z"
 )
 _STOPS = frozenset('.;:!?)]"”’*_|')
 _FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
@@ -288,7 +299,9 @@ class _Collector:
                     "ADDENDUM",
                 }:
                     continue
-            elif self._cited(m.start()):
+            elif self._cited(m.start()) or (
+                not upper and _SENTENCE_GOES_ON.search(text, max(0, m.start() - 24), m.start())
+            ):
                 continue
             elif line:
                 if re.match(
@@ -326,6 +339,18 @@ class _Collector:
                 )
             )
 
+        # "Schedule 1 list of borrowers" is only a caption when "Schedule 1: ..." comes later.
+        titled = {
+            k.text.lower()
+            for k in self.marks
+            if re.match(r"[ \t\xa0]*(?:[:–—-]|\r?\n|$)", text[k.end : k.end + 8])
+        }
+        self.marks = [
+            k
+            for k in self.marks
+            if k.text.lower() not in titled
+            or not re.match(r"[ \t\xa0]+[a-z]{3}", text[k.end : k.end + 8])
+        ]
         for m in _ORDINAL_TITLE.finditer(text):
             if not _titles_page(text, m):
                 continue
@@ -404,6 +429,9 @@ class _Collector:
         """Find "III. License   3.00 The Company", where 3.00 shows that this is Article III."""
         if any(m.kind == "article" for m in self.marks):
             return
+        if lettered := self._lettered_sections():
+            self.marks += lettered
+            return
         found = []
         for m in _ROMAN_TITLE.finditer(self.text):
             value = number(m["id"])
@@ -416,6 +444,15 @@ class _Collector:
                     )
                 )
         self.marks += found if len(found) >= 3 else self._roman_heads()
+
+    def _lettered_sections(self) -> list[_Mark]:
+        found: list[_Mark] = []
+        for m in _LETTERED_SECTION.finditer(self.text):
+            value = ord(m["id"]) - 64
+            if value == len(found) + 1 and not self._cited(m.start("head")):
+                span = m.span("head")
+                found.append(_Mark(*span, "article", m["head"], (value,), line=True, word="letter"))
+        return found if len(found) > 1 else []
 
     def _roman_heads(self) -> list[_Mark]:
         """Find the "I.", "II.", "III." of an outline whose next level is "A.", "B."."""
@@ -1322,7 +1359,8 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
             label = mark.text
         elif node.kind == "article":
             label = full = mark.text
-            full = f"Article {mark.text.split()[-1]}"
+            word = "Section" if mark.word == "letter" else "Article"
+            full = f"{word} {mark.text.split()[-1]}"
         elif node.style == "decimal":
             label = mark.text.strip(".")
             full = label.split()[-1]

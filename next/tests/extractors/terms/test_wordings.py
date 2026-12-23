@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Definitions and findings that were once missed or wrong. All text is invented."""
 
 from __future__ import annotations
@@ -620,3 +621,33 @@ def test_a_bracket_at_the_end_of_a_statement_ends_the_meaning() -> None:
     assert found["Box"].endswith("“Box”)")
     assert found["Works"].endswith("“Works”)")
     assert found["substantial portion"].endswith("any half of it.")
+
+
+@pytest.mark.parametrize(
+    ("text", "term"),
+    [
+        ("The seller sends samples (‘‘Samples’’) to the buyer.", "Samples"),
+        ("The buyer pays the sum (‘’Deposit’’) at once.", "Deposit"),
+        ("It keeps the money (that sum being referred to in this Deed as the Surplus).", "Surplus"),
+        ("It is due on 1 May. That date is the “due date.” It is fixed.", "due date"),
+        (
+            "This binds the Port Commission (Commission). The Commission meets. "
+            "The Commission votes. The Commission pays.",
+            "Commission",
+        ),
+    ],
+)
+def test_more_ways_to_name_a_term(text: str, term: str) -> None:
+    assert [d.term for d in analyze(text).definitions] == [term]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The map is attached (see Annex “B”) and the plan too.",
+        "It is a bank in Ontario under the Securities Act (Ontario). Ontario is large. "
+        "Ontario is cold. Ontario is far.",
+    ],
+)
+def test_a_bracket_that_names_nothing(text: str) -> None:
+    assert analyze(text).definitions == ()

@@ -93,10 +93,18 @@ _LAW_BEFORE = re.compile(
 # An amendment: "Section 9.5 is hereby amended", "Section 2 of the Plan shall be restated"
 # "after paragraph 5 insert", "Omit paragraph (4)", "words deleted from Clause 3.19.2"
 _EDITED_AFTER = re.compile(
-    rf"[^.;\n]{{0,60}}?{_G}(?:insert|substitute|add|omit)\b(?!{_G}(?:to|for){_G}the)", re.IGNORECASE
+    rf"[^.;\n]{{0,60}}?{_G}(?:(?:insert|substitute|add|omit)\b(?!{_G}(?:to|for){_G}the)"
+    rf"|by{_G}(?:deleting|inserting|substituting|omitting|adding|replacing)\b)",
+    re.IGNORECASE,
+)
+_ITEM_BEFORE = re.compile(r"(?:\n|^)[ \t\xa0]*\([a-z\d]{1,4}\)[ \t\xa0]*$")  # "(2) Clause 8 -"
+# "The principal Agreement is hereby varied as follows", perhaps after long recitals
+_VARIES = re.compile(
+    rf"\b(?:[Aa]greement|[Ll]ease|[Dd]eed|[Cc]ontract){_G}(?:is|are|shall{_G}be){_G}"
+    rf"(?:hereby{_G})?(?:varied|amended|modified)(?:{_G}[^.;:\n—–]{{1,40}})?{_G}as{_G}follows\b"
 )
 _EDITED_BEFORE = re.compile(
-    rf"(?:\b(?:omit|(?:deleted|removed|omitted){_G}from|inserted{_G}(?:in|into|after|before)"
+    rf"(?:\b(?:omit|(?:deleted|removed|omitted){_G}from|insert(?:ed|ing){_G}(?:in|into|after|before)"
     rf"|existing){_G}(?:the{_G})?|\b(?:insert|substitute|before|after|for)[\s—:-]*[“\"][^”\"\n]{{0,40}})$",
     re.IGNORECASE,
 )
@@ -216,6 +224,7 @@ class Resolver:
         self.boxes: dict[str | None, dict[tuple[int, ...], list[Clause]]] = {}
         self.attachments: dict[str, list[Clause]] = {}
         self.parts: list[Clause] = []
+        self.lettered: dict[str, Clause] = {}  # "Section B"
         self.added: dict[tuple[str | None, str], Clause] = {}  # "2A", by attachment and number
         self.box_of: dict[str, str | None] = {}
         for clause in outline.clauses:
@@ -225,6 +234,8 @@ class Resolver:
                 self.attachments.setdefault(_key(clause.full), []).append(clause)
             elif clause.kind == "part":
                 self.parts.append(clause)
+            elif clause.kind == "article" and clause.full.startswith("Section "):
+                self.lettered[clause.full[-1]] = clause
             elif clause.number and not clause.marks and re.search(r"\d[A-Z]", clause.full):
                 self.added.setdefault((self.box_of[clause.id], clause.full), clause)
             elif clause.number and not clause.marks:
@@ -294,6 +305,8 @@ class Resolver:
             or (None if only else self.added.get((None, head)))
         ):
             return self._descend([added], marks)
+        if head in self.lettered and keyword == "section":
+            return self._descend([self.lettered[head]], marks)
         num = number(head)
         suffix = ""
         if num is None and (m := re.fullmatch(r"([\d.]+)([A-Z])", head)):
@@ -332,6 +345,10 @@ class Resolver:
                     result.confidence *= 0.3
                 result.confidence *= (1.0 if sure else 0.7) * (0.8 if rank else 1.0)
                 return result
+        if len(num) > 1 and (listed := self._listed(num, order[0])):
+            result = self._descend([listed], marks)
+            result.confidence *= 0.7
+            return result
         if len(num) == 1 and not marks and not only and keyword in {"article", "section", "clause"}:
             # No number stands above 4.1 to 4.4, so "Article 4" means all of them.
             inside = [
@@ -351,6 +368,18 @@ class Resolver:
             if nested:
                 return self._descend([_largest(nested)], marks)
         return Resolution("missing", [])
+
+    def _listed(self, num: tuple[int, ...], box: str | None) -> Clause | None:
+        """Find 3.2 as the item "2." of clause "3.", where Word prints only the last number."""
+        heads = self.boxes.get(box, {}).get(num[:1], [])
+        for head in heads:
+            here: Clause | None = head
+            for value in num[1:]:
+                kids = self.outline.children.get(here.id, []) if here else []
+                here = next((c for c in kids if c.number == (value,) and not c.marks), None)
+            if here is not None:
+                return here
+        return None
 
     def _titled(self, found: list[Clause], title: str) -> list[Clause]:
         want = _words(title)
@@ -430,6 +459,12 @@ class Resolver:
                 return Resolution("partial", here[:1], 0.6 if depth else 0.5)
             here = step
         return Resolution("resolved", [here[0]], 1.0 if len(here) == 1 else 0.7)
+
+    def bracket_in(self, clause: Clause, mark: str) -> Clause | None:
+        """Find the item "(5)" that stands directly in a clause."""
+        return next(
+            (c for c in self.outline.children.get(clause.id, []) if _mark_is(c, mark)), None
+        )
 
     def _below(self, clause: Clause) -> Iterable[Clause]:
         stack = list(reversed(self.outline.children.get(clause.id, [])))
@@ -589,9 +624,15 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         ]
         if inside:
             return resolver._descend(inside[:1], marks)
+        if head.isdigit() and (own := resolver.bracket_in(base, head)):
+            return resolver._descend([own], marks)  # "Article 9, paragraph 5", printed "(5)"
         return resolver.numbered(mention.keyword, item.label, at, box)
     if mention.keyword == "part":
         return resolver.part(item.label, box)
+    if mention.keyword == "paragraph" and item.label.isdigit() and not mention.main:
+        article = next((c for c in outline.chain(here) if c.kind == "article"), None)
+        if article and (own := resolver.bracket_in(article, item.label)):
+            return Resolution("resolved", [own], 0.9)  # treaties: "paragraphs 1 and 2"
     main = mention.main and box is not None and not _is_form(outline, box)
     title = outline.text[slice(*item.title)] if item.title else ""
     return resolver.numbered(mention.keyword, item.label, at, box, main=main, title=title)
@@ -692,7 +733,10 @@ def _scope(
     if _FORM_BEFORE.search(before):
         return "external", ""
     if amends and (
-        _CHANGED.match(after) or _EDITED_AFTER.match(after) or _EDITED_BEFORE.search(before)
+        _CHANGED.match(after)
+        or _EDITED_AFTER.match(after)
+        or _EDITED_BEFORE.search(before)
+        or (_ITEM_BEFORE.search(before) and re.match(r"[\s\xa0]*[-–—][\s\xa0]", after))
     ):
         return "external", ""
     if m := _OTHER_AFTER.match(after):
@@ -706,7 +750,10 @@ def _scope(
         if name.islower():
             if _ANOTHER.search(m["which"]) or _MADE_WITH.match(behind):
                 return "external", name
-        elif low in own and re.match(rf"{_G}dated\b", behind) and "the" not in m["which"]:
+        elif low in own and (
+            (re.match(rf"{_G}dated\b", behind) and "the" not in m["which"])
+            or re.match(rf"{_G}between{_G}(?!(?:the{_G})?[Pp]art|us\b|you\b|them\b)", behind)
+        ):
             return "external", name
         if low in own:
             return "internal", ""
@@ -859,6 +906,8 @@ def _fill(
     status = result.status
     if resolver.amends and status == "missing" and not mention.this:
         scope = status = "external"  # the numbers are those of the document it changes
+    if status == "missing" and re.match(r"[A-Z]{1,2}\d+\.", item.label):
+        scope = status = "external"  # "clause S2.16", when no clause here is numbered so
     targets = tuple(c.id for c in result.clauses)
     if mention.of_term is not None:
         status, targets = "partial", ()
@@ -941,7 +990,11 @@ _NEW_WORDING = re.compile(r"“[^”]{40,6000}”")
 
 def _amends(text: str) -> bool:
     """Whether this document changes another one, whose numbers it then cites."""
-    return _AMENDING.search(text, 0, 1500) is not None or len(_ORDERS.findall(text)) > 4
+    return (
+        _AMENDING.search(text, 0, 1500) is not None
+        or len(_ORDERS.findall(text)) > 4
+        or _VARIES.search(text, 0, 8000) is not None
+    )
 
 
 def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | None:
@@ -971,6 +1024,12 @@ def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | 
     if keyword == "article":
         tops = [c for c in chain if c.kind == "clause" and len(c.number) == 1 and not c.marks]
         return next((c for c in chain if c.kind == "article"), tops[0] if tops else None)
+    if keyword == "section" and (
+        lettered := next(
+            (c for c in chain if c.kind == "article" and c.full[:8] == "Section "), None
+        )
+    ):
+        return lettered
     if keyword in {"section", "clause"}:
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
         return numbered[0] if numbered else None
