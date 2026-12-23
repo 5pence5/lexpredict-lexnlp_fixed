@@ -15,7 +15,8 @@ for item in extract("See section 172(1)(a) of the Companies Act 2006.", locale="
 | Kind | What | Extractor |
 |---|---|---|
 | `citation.legislation` | Acts of every UK parliament and assembly, statutory instruments, Church Measures and retained EU law, down to the exact provision | `uk.legislation` |
-| `citation.rule` | Court rules (CPR, FPR, Criminal Procedure Rules, Rules of the Court of Session) and CPR Practice Directions | `uk.legislation` |
+| `citation.rule` | Rules of courts and tribunals made by statutory instrument: CPR, FPR, criminal, insolvency and tribunal rules, the Scottish and Northern Irish rules, and the old RSC and CCR Orders | `uk.legislation` |
+| `citation.rule` | Practice Directions, pre-action protocols, the FCA Handbook, the PRA Rulebook and the Takeover Code | `uk.rulebooks` |
 | `citation.case` | Neutral citations and about 300 series of law reports, with the case name in `title` | `uk.cases` |
 | `citation.court` | Courts and tribunals named in the text, and phrases such as "the courts of England and Wales" | `uk.courts` |
 | `identifier.*` | The numbers below | `uk.numbers` |
@@ -50,7 +51,10 @@ and UPN. It is `None` for the rest. HM Revenue and Customs does not publish the 
 | `ukrep:` | `ukrep:ac/1932/562`, `ukrep:sc/1964/hl/28` | Law report: series, year or volume, page |
 | `ukcourt:` | `ukcourt:ewhc/ch` | One court |
 | `ukcourts:` | `ukcourts:gb-eaw` | All the courts of a jurisdiction |
-| `ukpd:` | `ukpd:cpr/7a#paragraph_4.2` | Practice Direction |
+| `ukpd:` | `ukpd:cpr/7a#paragraph_4.2`, `ukpd:fpr/12j`, `ukpd:protocol/personal-injury-claims` | Practice Direction or protocol |
+| `ukfca:` | `ukfca:cobs/4.2.1/1` | FCA Handbook: sourcebook, rule, paragraph. The letter R, G or E is in `fields` as `status` |
+| `ukpra:` | `ukpra:outsourcing/2.1` | PRA Rulebook: Part and rule |
+| `uktakeover:` | `uktakeover:2.6/a` | Takeover Code rule |
 
 High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch)` and `[2012] EWHC 10` have one id.
 
@@ -67,42 +71,65 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
   like rule a match out. A court name used in many countries needs a sign of the UK nearby.
 - **Slips in a title.** "Contract (Right of Third Parties) Act 1999" finds the 1999 Act, with a lower score. Only small words
   and plurals may differ, and the year must be right.
-- **FOIA** counts as the UK Act where the document names other UK law and nothing American.
+- **The country of a document** comes from `lexnext.packs.homeland`, which the American pack uses too: the governing-law
+  clause first, then the words of the whole text. FOIA, the Freedom of Information Act and other names that both countries
+  have are read as British only in a British document. A U.S.C. citation after the name always makes it American.
+- **Laws without a year** ("the Data Protection Act") are read only in a British document. Where several Acts fit, `status` is
+  `ambiguous` and `candidates` lists them. For some well-known names, such as the Insolvency Act, the amending Acts of
+  the same name are left out.
 - **EU legislation, EU cases, ECLI, IBAN, LEI and ISIN** belong to the EU pack. This pack covers the retained versions, such as UK GDPR.
 
 ## Known gaps
 
-- Court rules are the weakest part: about a third of those in the held-back passages were missed.
 - Lower-case titles ("companies act 2006"), titles split by a hyphen at a line end, and "SI 1833 of 1998".
-- The FCA Handbook, the Takeover Code, Rules of the Supreme Court orders and institutional arbitration rules.
+- Arbitration rules, notes to the Takeover Code, and FCA Handbook annexes and transitional provisions.
+- Practice Directions, the Takeover Code and the PRA Rulebook have no link to the exact rule.
 - Foreign Acts that share title and year with a UK Act, when nothing nearby names the country.
+- Numbers with unusual captions. About three in ten of the numbers in the harder passages were missed.
 - Local Acts, and private Acts before 1801.
 - Sort codes and account numbers are checked for shape only. The industry's check needs a licensed table.
 
 ## Results
 
-Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so the first table is
-agreement with those labels, not accuracy. The held-back half was scored once, after all tuning was finished. A separate check
-is harder: on 40 excerpts of real UK contracts, labelled by an AI that did not see this pack, it found 84% of the laws and
-86% of its answers were right. Titles added after these scores are not counted in them.
+Measured on 2026-12-23. The passages were written and labelled by an AI and no person has checked them, so these tables are
+agreement with those labels, not accuracy.
 
-| 30 held-back passages | Labels | Found with the exact span | Right law, case or number | Extra results |
+**Real UK contracts nobody had tuned on**, 36 passages with 119 references to legislation, judged by an AI that did not write
+this pack. The first version found 95 of them (80%). The second found 107 (90%), and 106 of those had an id. Of 75 results
+that were new in the second version, 68 were right and 7 wrong. The wrong patterns have been fixed since, and that version has
+not been scored again on unseen contracts.
+
+On 40 other excerpts of real UK contracts, the first version found 84% of the laws, and 86% of its answers were right.
+
+**36 passages on court rules, regulators' rules, undated laws and numbers**, held back and scored once. They were written to be
+harder than the first set.
+
+| | Labels | Right, first version | Right now | Extra results now |
 |---|---|---|---|---|
-| Legislation | 103 | 96 | 95 | 3 |
-| Court rules | 14 | 7 | 9 | 0 |
+| Court and regulators' rules | 90 | 25 | 70 | 0 |
+| Legislation | 45 | 26 | 32 | 2 |
+| Identifiers | 73 | 48 | 50 | 0 |
+| Courts | 16 | 14 | 14 | 0 |
+
+**The first 30 held-back passages.** This is the second time they were scored, so they are no longer a clean test. Nothing was
+tuned on them.
+
+| | Labels | Right, first version | Right now | Extra results now |
+|---|---|---|---|---|
+| Legislation | 103 | 95 | 98 | 0 |
+| Court rules | 14 | 9 | 14 | 0 |
 | Cases | 46 | 46 | 46 | 0 |
 | Courts | 18 | 18 | 18 | 0 |
-| Identifiers | 38 | 31 | 31 | 0 |
+| Identifiers | 38 | 31 | 32 | 0 |
 
-IBAN, LEI and ISIN are left out, because the European pack finds those.
+IBAN, LEI and ISIN are left out, because the European pack finds those. "Right" means the right law, case or number. The span
+can be slightly off.
 
 | Other checks | Result |
 |---|---|
-| Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,880 of 4,916 found (99%) |
-| The same, documents held back and scored once | 891 of 966 found (92%) |
-| 600 contracts, nearly all American (16.6 million characters) | 58 results, nearly all of them real UK references |
-
-A "right" result can have a span that is slightly off, which is why court rules have more right than exact.
+| Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,879 of 4,916 found (99%) |
+| The same, documents held back, first version, scored once | 891 of 966 found (92%) |
+| 600 contracts, nearly all American (16.6 million characters) | 61 results, nearly all of them real UK references |
 
 ## Updating the titles
 
@@ -115,5 +142,5 @@ The site asks for five seconds between requests, so a full download takes about 
 
 ## Tests
 
-`tests/packs/uk/labels` holds 60 passages with labels made by an AI. `test_answer_key.py` checks that scores on the
+`tests/packs/uk/labels` holds 132 passages with labels made by an AI. `test_answer_key.py` checks that scores on the
 development half do not drop.

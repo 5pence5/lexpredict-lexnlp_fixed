@@ -24,6 +24,7 @@ from .words import GENERAL_BREACH, UNPAID, content
 MOST: Final = 5
 _FEWEST: Final = 5  # words; what is shorter is a heading
 _ENOUGH: Final = 1.5
+_SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
 _NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
 _ENDS: Final = re.compile(r"(?<=[.;])\s+(?=[\"\u201c'(\[]?[A-Z(\[\d])|\s*\n\s*\n\s*")
 _FAILS: Final = re.compile(
@@ -56,6 +57,36 @@ _CAPS: Final = re.compile(
     r"|aggregate|total)\b)|\b(?:exceed|limit|maximum|aggregate|total)\w*\b(?=[^.;]*\bliabilit(?:y|ies)\b)",
     re.I,
 )
+
+
+# "Failure to do so will ...", "If it does not, ...": the failure is one of the duty just stated.
+_THAT_FAILURE: Final = re.compile(
+    r"^\W*(?:"
+    r"(?:(?:any|the|a)\s+|in\s+(?:the\s+)?(?:event|case)\s+of\s+)?(?:such\s+)?"
+    r"(?:failure|refusal|omission)\s+(?:by\s+[^.;,]{1,60}?\s+)?to\s+(?:so\s+)?do\s*(?:so|this|that)?\b"
+    r"|in\s+(?:the\s+)?(?:event|case)\s+of\s+(?:any\s+)?such\s+(?:failure|refusal|omission)\b"
+    r"|(?:if|should|where|in\s+the\s+event(?:\s+that)?)\s+[^.;,]{1,60}?\s(?:not|n['\u2019]t|fails?|refuses?)"
+    r"\s+(?:to\s+)?(?:do\s+(?:so|this|that)|so\s+do)\b"
+    r"|if\s+(?:it|he|she|they)\s+(?:(?:does|do|did)\s+not|(?:does|do|did)n['\u2019]t|fails?|refuses?)\s*,"
+    r"|failing\s+(?:which|this|that)\b)",
+    re.I,
+)
+_SHOWN: Final = 500
+
+
+def glimpse(text: str) -> str:
+    """Return a passage on one line. A long one is cut around the failure it speaks of."""
+    text = " ".join(text.split())
+    if len(text) <= _SHOWN:
+        return text
+    fails = _FAILS.search(text)
+    start = max(0, fails.start() - _SHOWN // 4) if fails else 0
+    start = min(start, len(text) - _SHOWN)
+    start = text.rfind(" ", 0, start) + 1 if start else 0
+    cut = text[start : start + _SHOWN]
+    if start + _SHOWN < len(text):
+        cut = f"{cut.rsplit(' ', 1)[0]} ..."
+    return f"... {cut}" if start else cut
 
 
 @dataclass(slots=True)
@@ -165,7 +196,7 @@ class Look:
                 self._remedies.append((place, fails and helps, whole, unpaid))
         return self._remedies
 
-    def after_failure(self, duty: Node) -> list[tuple[Span, str | None]]:
+    def after_failure(self, duty: Node, most: int = MOST) -> list[tuple[Span, str | None]]:
         """Passages that may say what follows when a duty is not performed.
 
         First come those that name the clause of the duty, stand next to it or share its
@@ -199,9 +230,21 @@ class Look:
                 score += 2 if pays and unpaid else 0
             if score >= _ENOUGH:
                 scored.append((score, place))
-        return self._top(scored)
+        return self._top(scored, most)
+
+    def next_says(self, duty: Node) -> tuple[Span, str | None] | None:
+        """Return the sentence right after a duty that says what its failure leads to."""
+        own = duty.spans[0]
+        mine = [p for p in self.places if p.span.doc == own.doc]
+        after = next((p for p in mine if p.span.start >= own.end), None)
+        if after is None or not _THAT_FAILURE.search(after.text):
+            return None
+        between = self.graph.documents[own.doc][own.end : after.span.start]
+        if re.search(r"[.;]\s*\S", between) or len(between) > _SAME_SENTENCE:
+            return None
+        return after.span, after.clause.label if after.clause else None
 
     @staticmethod
-    def _top(scored: list[tuple[float, _Place]]) -> list[tuple[Span, str | None]]:
+    def _top(scored: list[tuple[float, _Place]], most: int = MOST) -> list[tuple[Span, str | None]]:
         scored.sort(key=lambda s: (-s[0], s[1].span.start))
-        return [(p.span, p.clause.label if p.clause else None) for _, p in scored[:MOST]]
+        return [(p.span, p.clause.label if p.clause else None) for _, p in scored[:most]]

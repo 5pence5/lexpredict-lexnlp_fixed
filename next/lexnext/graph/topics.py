@@ -62,6 +62,15 @@ visit enter attend
 data information
 breach break violate
 logins login account credential
+divide split share allocate apportion
+defence defense defend
+licence license licensing licences
+end termination terminate expiry expiration ending cease
+undertake perform carry
+meet bear cover cost
+modify modification alter alteration change amend
+sign execute signed
+permission consent approval authorisation authorization
 dispute challenge disagree contest question wrong
 """
 

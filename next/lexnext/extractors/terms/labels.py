@@ -30,6 +30,11 @@ _WORDS = [
     "nineteen",
     "twenty",
 ]
+_ORDINAL_WORDS = (
+    *("first", "second", "third", "fourth", "fifth", "sixth"),
+    *("seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"),
+)
+ORDINALS = {word: n for n, word in enumerate(_ORDINAL_WORDS, 1)}
 NUMBER_WORDS = {word: n for n, word in enumerate(_WORDS, 1)}
 NUMBER_WORDS.update({f"twenty-{word}": 20 + n for n, word in enumerate(_WORDS[:9], 1)})
 
@@ -80,8 +85,8 @@ def number(text: str) -> tuple[int, ...] | None:
     if re.fullmatch(r"\d{1,4}(?:\.\d{1,4})*", text):
         parts = [int(part) for part in text.split(".")]
         return tuple(
-            parts[:-1] if len(parts) > 1 and parts[-1] == 0 else parts
-        )  # "7.0" heads clause 7
+            parts[:-1] if len(parts) > 1 and text.endswith(".0") else parts
+        )  # "7.0" heads clause 7, but "7.00" comes before 7.01
     if text.lower() in NUMBER_WORDS:
         return (NUMBER_WORDS[text.lower()],)
     if text.isupper() and (value := roman(text)) is not None:

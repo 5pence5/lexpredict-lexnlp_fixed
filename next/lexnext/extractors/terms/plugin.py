@@ -66,6 +66,7 @@ class DraftingFault:
     severity: str
     message: str
     subject: str = ""
+    likely: bool = False  # show these first; the rest are only possible
 
 
 class TermsExtractor:
@@ -88,7 +89,9 @@ class TermsExtractor:
         """Analyse the document and return every record as a candidate."""
         analysis = analyze(context.document)
         text = context.document.text
-        yield from (_trimmed(text, c) for c in _candidates(analysis))
+        for c in _candidates(analysis):
+            if text[c.start : c.end].strip():
+                yield _trimmed(text, c)
 
 
 def _candidates(analysis: Analysis) -> Iterator[Candidate]:
@@ -108,8 +111,12 @@ def _trimmed(text: str, c: Candidate) -> Candidate:
         return (first, start + len(whole.rstrip())) if first < end else (start, end)
 
     start, end = inner(c.start, c.end)
-    parts = tuple(Part(p.role, *inner(p.start, p.end)) for p in c.parts)
-    evidence = tuple(Span(*inner(e.start, e.end)) for e in c.evidence)
+    parts = tuple(
+        Part(p.role, *inner(p.start, p.end)) for p in c.parts if text[p.start : p.end].strip()
+    )
+    evidence = tuple(
+        Span(*inner(e.start, e.end)) for e in c.evidence if text[e.start : e.end].strip()
+    )
     if (start, end, parts, evidence) == (c.start, c.end, c.parts, c.evidence):
         return c
     return replace(c, start=start, end=end, parts=parts, evidence=evidence)
@@ -140,7 +147,11 @@ def _definition(d: Definition) -> Candidate:
         value=TextValue(" ".join(d.term.split())),
         rule_id=d.rule,
         parts=(Part("meaning", *d.body),),
-        attributes={"form": d.kind, "limited": d.scope is not None},
+        attributes={
+            "form": d.kind,
+            "limited": d.scope is not None,
+            "source_document": d.instrument,
+        },
         key=d.id,
         links=tuple(links),
     )
@@ -186,7 +197,7 @@ def _findings(findings: Iterable[Finding]) -> Iterator[Candidate]:
             kind=FINDING,
             start=f.start,
             end=f.end,
-            value=DraftingFault(f.kind, f.severity, f.message, f.subject),
+            value=DraftingFault(f.kind, f.severity, f.message, f.subject, f.likely),
             rule_id=f.kind,
             evidence=tuple(_span(x) for x in f.related),
         )
