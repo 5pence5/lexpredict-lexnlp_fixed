@@ -1062,7 +1062,7 @@ def _mark_row_hits(text: str) -> Generator[Hit]:
             "us_trademark_serial", match.start(), end, f"{serial[:2]}/{serial[2:]}", NO_CHECK, "medium", "", reason
         )
         number = _digits(match["number"])
-        yield Hit("us_trademark_registration", *match.span("number"), number, NO_CHECK, "medium", "", reason)
+        yield Hit("us_trademark_registration", *match.span("number"), number, confidence="medium", reason=reason)
 
 
 def _is_cell(text: str, label: Label) -> bool:
