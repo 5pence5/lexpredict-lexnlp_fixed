@@ -6,50 +6,36 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import copy
 import os
 import string
+from bisect import bisect_right
 from collections.abc import Generator
 
-import nltk
 import regex as re
 
 from lexnlp.config.en.company_types import CompanyDescriptor
 from lexnlp.extract.common.annotations.company_annotation import CompanyAnnotation
+from lexnlp.extract.common.annotations.person_annotation import PersonAnnotation
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
 from lexnlp.extract.common.entities.entity_banlist import BanListUsage, EntityBanListItem, default_banlist_usage
 from lexnlp.extract.en.entities import nltk_re
 from lexnlp.extract.en.entities.company_np_extractor import CompanyNPExtractor
 from lexnlp.extract.en.entities.legal_form_names import compile_legal_forms, find_legal_form_names
-from lexnlp.extract.en.utils import replace_upper_words_with_titled, strip_unicode_punctuation
+from lexnlp.extract.en.entities.person_names import find_person_names
+from lexnlp.extract.en.utils import strip_unicode_punctuation
 from lexnlp.nlp.en.segments.sentences import get_sentence_list, get_sentence_span_list
 from lexnlp.nlp.en.tokens import get_token_list
-from lexnlp.utils.nltk_models import ne_chunk, pos_tag
+from lexnlp.utils.nltk_models import pos_tag
 from lexnlp.utils.pos_adjustments import TokenPosTagAdjustment
 
 VALID_PUNCTUATION = [",", ".", "&"]
 
-PERSONS_STOP_WORDS = re.compile(r"avenue|amendment|agreement|addendum|article|assignment|exhibit", re.IGNORECASE)
 
-#: A single capitalised word wrapped in quotes is a defined term, not a name:
-#: ``and GERALD GREENWALD (the "Employee")`` defines "Employee", it does not
-#: introduce a person called Employee. Contracts are full of these, and an NER
-#: model that tags them costs precision on exactly the documents this library
-#: exists to read. Multi-word candidates are left alone, because a real party
-#: name is often quoted too (``"Acme Holdings"``).
-DEFINED_TERM_QUOTES = "\"\u201c\u201d\u2018\u2019'`"
-
-
-def _is_quoted_defined_term(candidate: str, text: str) -> bool:
-    """Return True when ``candidate`` only ever appears quoted in ``text``."""
-
-    if len(re.findall(r"\w+", candidate)) != 1:
-        return False
-    quoted = rf"[{re.escape(DEFINED_TERM_QUOTES)}]\s*{re.escape(candidate)}\s*[{re.escape(DEFINED_TERM_QUOTES)}]"
-    if not re.search(quoted, text, re.IGNORECASE):
-        return False
-    bare = rf"(?<![{re.escape(DEFINED_TERM_QUOTES)}\w])\s*{re.escape(candidate)}(?![\w\s]*[{re.escape(DEFINED_TERM_QUOTES)}])"
-    return re.search(bare, text) is None
+def get_source_sentences(text: str, positions: list[int]) -> list[str]:
+    """Return the sentence that each of the ascending positions lies in."""
+    spans = get_sentence_span_list(text) if positions else []
+    starts = [span[0] for span in spans]
+    return [text[slice(*spans[max(0, bisect_right(starts, position) - 1)][:2])] for position in positions]
 
 
 def _get_source_span(phrase: str, source: str, start: int, end: int) -> tuple[int, int]:
@@ -344,77 +330,31 @@ class CompanyDetector:
     def get_persons(self, text: str, strict=False, return_source=False, window=2) -> Generator:
         """
         Get names from text.
+
+        A person who is only named by surname comes with the title: "Mr. Doe". ``strict`` and ``window`` have no effect;
+        they steered how the parts of a name were joined before names were read as a whole.
         """
-        companies = list(self.get_company_annotations(text))
-        # Iterate through sentences
-        for sentence in get_sentence_list(text):
-            # Tag sentence
-            original_sentence = copy.copy(sentence)
-            sentence = replace_upper_words_with_titled(sentence)
-            sentence_pos = pos_tag(get_token_list(sentence))
+        people = [
+            (f"{person.title} {person.text}" if person.title and " " not in person.text else person.text, person)
+            for person in find_person_names(text)
+        ]
+        if not return_source:
+            yield from (" ".join(name.split()) for name, _ in people)
+            return
+        yield from (
+            (" ".join(name.split()), source)
+            for (name, _), source in zip(people, get_source_sentences(text, [p.start for _, p in people]), strict=True)
+        )
 
-            # Iterate through chunks
-            persons = []
-            last_person_pos = None
-
-            for i, chunk in enumerate(ne_chunk(sentence_pos)):
-                if isinstance(chunk, nltk.tree.Tree):
-                    # Check label
-                    if chunk.label() == "PERSON":
-                        if not strict and last_person_pos is not None and (i - last_person_pos) < window:
-                            persons[-1] += " " + " ".join([c[0] for c in chunk])
-                        else:
-                            persons.append(" ".join([c[0] for c in chunk]))
-                        last_person_pos = i
-                elif not strict and last_person_pos is not None and (i - last_person_pos) < window:
-                    if chunk[1] in ["NNP", "NNPS"]:
-                        persons[-1] += " " + chunk[0]
-                        last_person_pos = i
-                    elif chunk[1] in ["CC"] or chunk[0] in VALID_PUNCTUATION:
-                        if chunk[0].lower() in ["or"]:
-                            continue
-                        persons[-1] += (" " if chunk[0].lower() in ["&", "and"] else "") + chunk[0]
-                        last_person_pos = i
-                    else:
-                        last_person_pos = None
-
-            # convert persons to persons from original sentence and remove UPPER persons as 1 word
-            persons = [
-                person.upper() if person.upper() in original_sentence and person.upper() not in persons else person
-                for person in persons
-                if not (person.upper() in original_sentence and len(re.findall(r"\w+", person)) < 2)
-            ]
-
-            # Cleanup and yield
-            for person in persons:
-                # Cleanup
-                person = person.strip()
-                if len(person) <= 2:
-                    continue
-
-                if PERSONS_STOP_WORDS.search(person):
-                    continue
-
-                if _is_quoted_defined_term(person, original_sentence):
-                    continue
-
-                person = strip_unicode_punctuation(person).strip(string.punctuation).strip(string.whitespace)
-
-                if self.contains_companies(person, companies):
-                    continue
-
-                if person.lower().endswith(" and"):
-                    person = person[0:-4]
-                elif person.endswith(" &"):
-                    # Unreachable: "&" is in string.punctuation, so the
-                    # .strip(string.punctuation) cleanup above always removes
-                    # a trailing "&" before this check runs.
-                    person = person[0:-2]  # pragma: no cover
-
-                if return_source:
-                    yield person, sentence
-                else:
-                    yield person
+    def get_person_annotations(self, text: str) -> Generator[PersonAnnotation]:
+        """Get people with their positions."""
+        for person in find_person_names(text):
+            yield PersonAnnotation(
+                coords=(person.start, person.end),
+                text=person.text,
+                name=" ".join(person.text.split()),
+                title=person.title or None,
+            )
 
     def get_companies_re(
         self, text: str, use_article: bool = False, use_sentence_splitter: bool = True

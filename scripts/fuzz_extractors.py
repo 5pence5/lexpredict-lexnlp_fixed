@@ -162,6 +162,8 @@ SCALING_SEEDS = [
         "A ",
         "Aa ",
         "Aa",
+        "Aa-",
+        "Aa'",
         "A.",
         "A. ",
         "ACME CORP ",

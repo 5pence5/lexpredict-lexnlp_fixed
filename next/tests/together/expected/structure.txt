@@ -1,0 +1,310 @@
+## amendment-one-line
+1:257 clause 1
+1:349 clause 2
+1:462 clause 2(a)
+1:486 clause 2(b)
+1:512 clause 3
+1:713 clause 4
+1:854 clause 5
+1:958 clause 6
+1:1 sentence 'AMENDMENT NO. 2 TO LICENCE AGREEMENT This Amendment No. ...  January 2022 (the "Licence").'
+1:260 sentence 'Defined terms.'
+1:275 sentence 'Capitalised terms not defined here have the meaning given in the Licence.'
+1:352 sentence 'Royalty'
+1:361 sentence 'Section 5.2 of the Licence is replaced with: "Licensee  ...  and (b) €15,000 per quarter."'
+1:515 sentence 'Extension'
+1:526 sentence 'The term of the Licence is extended until 31 August 2028.'
+1:584 sentence 'Licensee may extend it once more, for a further period  ... three months before that date.'
+1:716 sentence 'Audit'
+1:723 sentence "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice."
+1:814 sentence 'Licensee shall not charge for an audit.'
+1:857 sentence 'No other changes.'
+1:875 sentence 'Except as set out in this Amendment, the Licence remains in full force and effect.'
+1:961 sentence 'Counterparts'
+1:975 sentence 'This Amendment may be signed in counterparts.'
+1:1 segment 'AMENDMENT NO. 2 TO LICENCE AGREEMENT This Amendment No. ...  January 2022 (the "Licence").'
+1:260 segment 'Defined terms.'
+1:275 segment 'Capitalised terms not defined here have the meaning given in the Licence.'
+1:352 segment 'Royalty'
+1:361 segment 'Section 5.2 of the Licence is replaced with: "Licensee  ... sor a royalty of the higher of'
+1:466 segment '6% of Net Sales and'
+1:490 segment '€15,000 per quarter."'
+1:515 segment 'Extension'
+1:526 segment 'The term of the Licence is extended until 31 August 2028.'
+1:584 segment 'Licensee may extend it once more, for a further period  ... three months before that date.'
+1:716 segment 'Audit'
+1:723 segment "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice."
+1:814 segment 'Licensee shall not charge for an audit.'
+1:857 segment 'No other changes.'
+1:875 segment 'Except as set out in this Amendment, the Licence remains in full force and effect.'
+1:961 segment 'Counterparts'
+1:975 segment 'This Amendment may be signed in counterparts.'
+
+## data-terms
+10:1 clause 1
+14:1 clause 2
+24:1 clause 3
+26:1 clause 3.1
+28:1 clause 4
+30:1 clause 4.1
+32:1 clause 4.2
+34:1 attachment Annex A
+1:1 sentence 'DATA PROCESSING TERMS'
+3:1 sentence 'Contents'
+4:1 sentence '1. Scope'
+5:1 sentence '2. Duties of the processor'
+6:1 sentence '3. Transfers'
+7:1 sentence '4. Breaches'
+8:1 sentence 'Annex A'
+10:4 sentence 'Scope'
+12:1 sentence 'These terms apply where Fenwick Cloud GmbH (the “Proces ... a customer (the “Controller”).'
+12:121 sentence '“GDPR” means Regulation (EU) 2016/679.'
+14:4 sentence 'Duties of the processor'
+16:1 sentence 'The Processor must: • process personal data only on the ... ss Union law requires storage.'
+22:1 sentence 'The Processor must not engage another processor without the Controller’s authorisation.'
+22:89 sentence 'The Controller may object within 14 days.'
+24:4 sentence 'Transfers'
+26:5 sentence 'Personal data shall not be transferred outside the Euro ...  of the GDPR is complied with.'
+26:126 sentence 'See Case C-311/18 Data Protection Commissioner v Facebo ... td and Schrems, EU:C:2020:559.'
+28:4 sentence 'Breaches'
+30:5 sentence 'The Processor shall notify the Controller without undue ... are of a personal data breach.'
+32:5 sentence 'If the Processor breaches paragraph 4.1, it shall pay t ... each, up to €100,000 in total.'
+36:1 sentence 'Categories of data: names, email addresses and order history.'
+1:1 segment 'DATA PROCESSING TERMS'
+3:1 segment 'Contents'
+4:1 segment '1. Scope'
+5:1 segment '2. Duties of the processor'
+6:1 segment '3. Transfers'
+7:1 segment '4. Breaches'
+8:1 segment 'Annex A'
+10:4 segment 'Scope'
+12:1 segment 'These terms apply where Fenwick Cloud GmbH (the “Proces ... a customer (the “Controller”).'
+12:121 segment '“GDPR” means Regulation (EU) 2016/679.'
+14:4 segment 'Duties of the processor'
+16:1 segment 'The Processor must:'
+18:3 segment 'process personal data only on the Controller’s written instructions;'
+19:3 segment 'keep a record of processing under Article 30(2) of the GDPR; and'
+20:3 segment 'delete all personal data within 60 days after the servi ... ss Union law requires storage.'
+22:1 segment 'The Processor must not engage another processor without the Controller’s authorisation.'
+22:89 segment 'The Controller may object within 14 days.'
+24:4 segment 'Transfers'
+26:5 segment 'Personal data shall not be transferred outside the Euro ...  of the GDPR is complied with.'
+26:126 segment 'See Case C-311/18 Data Protection Commissioner v Facebo ... td and Schrems, EU:C:2020:559.'
+28:4 segment 'Breaches'
+30:5 segment 'The Processor shall notify the Controller without undue ... are of a personal data breach.'
+32:5 segment 'If the Processor breaches paragraph 4.1, it shall pay t ... each, up to €100,000 in total.'
+36:1 segment 'Categories of data: names, email addresses and order history.'
+
+## uk-services
+7:1 clause (1)
+8:1 clause (2)
+10:1 clause 1
+12:1 clause 1.1
+19:1 clause 2
+21:1 clause 2.1
+22:1 clause 2.1(a)
+23:1 clause 2.1(b)
+24:1 clause 2.1(c)
+26:1 clause 2.2
+28:1 clause 2.3
+30:1 clause 3
+32:1 clause 3.1
+34:1 clause 3.2
+36:1 clause 3.3
+38:1 clause 4
+40:1 clause 4.1
+42:1 clause 4.2
+44:1 clause 5
+46:1 clause 5.1
+48:1 clause 5.2
+50:1 clause 5.3
+52:1 clause 6
+56:1 clause 7
+60:1 attachment Schedule 1
+65:1 attachment Schedule 2
+1:1 sentence 'SERVICES AGREEMENT'
+3:1 sentence 'This Agreement is dated 3 March 2026.'
+5:1 sentence 'BETWEEN'
+7:5 sentence 'HARTWELL ANALYTICS LIMITED, a company registered in Eng ... ber SC999992 (the "Customer").'
+10:4 sentence 'Definitions'
+12:5 sentence 'In this Agreement:'
+14:1 sentence '"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
+15:1 sentence '"Confidential Information" means all information disclo ... onnection with this Agreement.'
+16:1 sentence '"Fees" means the fees set out in Schedule 1.'
+17:1 sentence '"Services" means the services described in Schedule 2.'
+19:4 sentence 'Services'
+21:5 sentence 'The Supplier shall: (a) provide the Services with reaso ... s after the end of each month.'
+26:5 sentence "The Supplier may appoint a sub-contractor with the Customer's prior written consent."
+28:5 sentence 'The Supplier shall not assign this Agreement unless the Customer agrees in writing.'
+30:4 sentence 'Fees and payment'
+32:5 sentence 'The Customer shall pay the Fees within 30 days of receiving a valid invoice.'
+34:5 sentence 'If the Customer fails to pay on time, the Supplier may  ... e rate of the Bank of England.'
+36:5 sentence 'The Fees must not exceed £120,000 (one hundred and twen ...  pounds) in any Contract Year.'
+38:4 sentence 'Liability'
+40:5 sentence 'Nothing in this Agreement limits liability for death or ... l injury caused by negligence.'
+42:5 sentence "Subject to clause 4.1, the Supplier's total liability s ... months before the claim arose."
+44:4 sentence 'Term and termination'
+46:5 sentence 'This Agreement starts on 1 April 2026 and continues for three years.'
+48:5 sentence "Either party may terminate this Agreement by giving at least 90 days' written notice."
+50:5 sentence 'The Customer may terminate immediately if the Supplier  ... each within 14 days of notice.'
+52:4 sentence 'Confidentiality'
+54:1 sentence "Each party shall keep the other's Confidential Informat ... disclosure is required by law."
+54:145 sentence 'See Donoghue v Stevenson [1932] AC 562.'
+56:4 sentence 'Governing law'
+58:1 sentence 'This Agreement is governed by the law of England and Wa ... d have exclusive jurisdiction.'
+58:116 sentence 'Clause 9.4 survives termination.'
+61:1 sentence 'Fees'
+63:1 sentence '£10,000 per month, payable in advance on the first Business Day of each month.'
+66:1 sentence 'Services'
+68:1 sentence 'Monthly analysis of sales data.'
+70:1 sentence 'Signed by A. Example for and on behalf of HARTWELL ANALYTICS LIMITED'
+71:1 sentence 'Signed by B. Example for and on behalf of Northmoor Foods plc'
+1:1 segment 'SERVICES AGREEMENT'
+3:1 segment 'This Agreement is dated 3 March 2026.'
+5:1 segment 'BETWEEN'
+7:5 segment 'HARTWELL ANALYTICS LIMITED, a company registered in Eng ...  LS1 1AA (the "Supplier"); and'
+8:5 segment 'Northmoor Foods plc, a company registered in Scotland w ... ber SC999992 (the "Customer").'
+10:4 segment 'Definitions'
+12:5 segment 'In this Agreement:'
+14:1 segment '"Business Day" means a day other than a Saturday, Sunday or public holiday in England.'
+15:1 segment '"Confidential Information" means all information disclo ... onnection with this Agreement.'
+16:1 segment '"Fees" means the fees set out in Schedule 1.'
+17:1 segment '"Services" means the services described in Schedule 2.'
+19:4 segment 'Services'
+21:5 segment 'The Supplier shall:'
+22:5 segment 'provide the Services with reasonable skill and care;'
+23:5 segment 'comply with the Data Protection Act 2018 and Regulation (EU) 2016/679; and'
+24:5 segment 'send the Customer a written report within 10 Business Days after the end of each month.'
+26:5 segment "The Supplier may appoint a sub-contractor with the Customer's prior written consent."
+28:5 segment 'The Supplier shall not assign this Agreement unless the Customer agrees in writing.'
+30:4 segment 'Fees and payment'
+32:5 segment 'The Customer shall pay the Fees within 30 days of receiving a valid invoice.'
+34:5 segment 'If the Customer fails to pay on time, the Supplier may  ... e rate of the Bank of England.'
+36:5 segment 'The Fees must not exceed £120,000 (one hundred and twen ...  pounds) in any Contract Year.'
+38:4 segment 'Liability'
+40:5 segment 'Nothing in this Agreement limits liability for death or ... l injury caused by negligence.'
+42:5 segment "Subject to clause 4.1, the Supplier's total liability s ... months before the claim arose."
+44:4 segment 'Term and termination'
+46:5 segment 'This Agreement starts on 1 April 2026 and continues for three years.'
+48:5 segment "Either party may terminate this Agreement by giving at least 90 days' written notice."
+50:5 segment 'The Customer may terminate immediately if the Supplier  ... each within 14 days of notice.'
+52:4 segment 'Confidentiality'
+54:1 segment "Each party shall keep the other's Confidential Informat ... disclosure is required by law."
+54:145 segment 'See Donoghue v Stevenson [1932] AC 562.'
+56:4 segment 'Governing law'
+58:1 segment 'This Agreement is governed by the law of England and Wa ... d have exclusive jurisdiction.'
+58:116 segment 'Clause 9.4 survives termination.'
+61:1 segment 'Fees'
+63:1 segment '£10,000 per month, payable in advance on the first Business Day of each month.'
+66:1 segment 'Services'
+68:1 segment 'Monthly analysis of sales data.'
+70:1 segment 'Signed by A. Example for and on behalf of HARTWELL ANALYTICS LIMITED'
+71:1 segment 'Signed by B. Example for and on behalf of Northmoor Foods plc'
+
+## us-supply
+17:32 clause.article Article I
+20:6 clause 1.01
+24:6 clause 1.02
+29:32 clause.article Article II
+32:6 clause 2.01
+33:73 clause 2.01(i)
+34:8 clause 2.01(ii)
+36:6 clause 2.02
+42:32 clause.article Article III
+45:6 clause 3.01
+48:6 clause 3.02
+53:6 clause 3.03
+56:32 clause.article Article IV
+59:6 clause 4.01
+64:6 clause 4.02
+67:6 clause 4.03
+1:29 sentence 'SUPPLY AGREEMENT'
+3:6 sentence 'THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... d liability company ("Buyer").'
+6:48 sentence 'Seller and Buyer are each a "Party" and together the "Parties".'
+9:33 sentence 'RECITALS'
+11:6 sentence 'WHEREAS, Buyer wishes to purchase certain components fr ...  sell them on the terms below.'
+15:6 sentence 'NOW, THEREFORE, the Parties agree as follows:'
+18:29 sentence 'SALE AND DELIVERY'
+20:19 sentence 'Orders'
+20:27 sentence 'Buyer shall submit purchase orders at least forty- five ... e the requested delivery date.'
+21:52 sentence 'Seller must accept or reject each order within three (3) business days after receipt.'
+24:19 sentence 'Delivery'
+24:29 sentence 'Seller shall deliver the Products F.O.B. Duluth, Minnesota.'
+25:12 sentence 'If Seller fails to deliver on time, Buyer shall be enti ... delay, up to a maximum of 10%.'
+30:29 sentence 'PRICE AND PAYMENT'
+32:19 sentence 'Price'
+32:26 sentence 'The price of each Product is US$42.50.'
+32:65 sentence 'Seller may increase the price once per calendar year by ... e in the Consumer Price Index.'
+36:19 sentence 'Minimum Purchase'
+36:37 sentence 'Buyer agrees to purchase not less than $1.2 million of  ... nths after the Effective Date.'
+43:24 sentence 'WARRANTIES AND INDEMNIFICATION'
+45:19 sentence 'Warranty'
+45:29 sentence 'Seller warrants that the Products will be free from def ... f two (2) years from delivery.'
+48:19 sentence 'Indemnification'
+48:36 sentence 'Seller shall indemnify, defend and hold harmless Buyer  ... uyer notifies Seller promptly.'
+50:53 sentence 'Buyer is not required to pay any amount before the claim is resolved.'
+53:19 sentence 'Limitation'
+53:31 sentence "EXCEPT FOR SECTION 3.02, NEITHER PARTY'S"
+54:1 sentence 'LIABILITY SHALL EXCEED $5,000,000.'
+57:34 sentence 'GENERAL'
+59:19 sentence 'Governing Law'
+59:34 sentence 'This Agreement is governed by the laws of the State of Minnesota.'
+60:21 sentence 'The Parties waive trial by jury to the extent permitted by 28 U.S.C. § 1332 and Minn.'
+61:28 sentence 'Stat. § 336.2-725.'
+61:47 sentence 'See Hadley v. Baxendale, 9 Ex.'
+62:1 sentence '341 (1854).'
+64:19 sentence 'Term'
+64:25 sentence 'This Agreement expires on December 31, 2028 unless terminated earlier under Section 4.03.'
+67:19 sentence 'Termination'
+67:32 sentence "Either Party may terminate this Agreement upon sixty (60) days' prior written notice."
+70:6 sentence 'IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date.'
+73:1 sentence 'REDWOOD VALLEY COMPONENTS, INC. LAKESHORE MEDICAL DEVICES LLC'
+75:1 sentence 'By: /s/ C. Example By: /s/ D. Example'
+76:1 sentence 'Name: C. Example Name: D. Example'
+77:1 sentence 'Title: President Title: Chief Executive Officer'
+1:29 segment 'SUPPLY AGREEMENT'
+3:6 segment 'THIS SUPPLY AGREEMENT (this "Agreement") is entered int ... d liability company ("Buyer").'
+6:48 segment 'Seller and Buyer are each a "Party" and together the "Parties".'
+9:33 segment 'RECITALS'
+11:6 segment 'WHEREAS, Buyer wishes to purchase certain components fr ...  sell them on the terms below.'
+15:6 segment 'NOW, THEREFORE, the Parties agree as follows:'
+18:29 segment 'SALE AND DELIVERY'
+20:19 segment 'Orders'
+20:27 segment 'Buyer shall submit purchase orders at least forty- five ... e the requested delivery date.'
+21:52 segment 'Seller must accept or reject each order within three (3) business days after receipt.'
+24:19 segment 'Delivery'
+24:29 segment 'Seller shall deliver the Products F.O.B. Duluth, Minnesota.'
+25:12 segment 'If Seller fails to deliver on time, Buyer shall be enti ... delay, up to a maximum of 10%.'
+30:29 segment 'PRICE AND PAYMENT'
+32:19 segment 'Price'
+32:26 segment 'The price of each Product is US$42.50.'
+32:65 segment 'Seller may increase the price once per calendar year by no more than the lesser of'
+34:1 segment '3% and'
+34:13 segment 'the change in the Consumer Price Index.'
+36:19 segment 'Minimum Purchase'
+36:37 segment 'Buyer agrees to purchase not less than $1.2 million of  ... nths after the Effective Date.'
+43:24 segment 'WARRANTIES AND INDEMNIFICATION'
+45:19 segment 'Warranty'
+45:29 segment 'Seller warrants that the Products will be free from def ... f two (2) years from delivery.'
+48:19 segment 'Indemnification'
+48:36 segment 'Seller shall indemnify, defend and hold harmless Buyer  ... uyer notifies Seller promptly.'
+50:53 segment 'Buyer is not required to pay any amount before the claim is resolved.'
+53:19 segment 'Limitation'
+53:31 segment "EXCEPT FOR SECTION 3.02, NEITHER PARTY'S"
+54:1 segment 'LIABILITY SHALL EXCEED $5,000,000.'
+57:34 segment 'GENERAL'
+59:19 segment 'Governing Law'
+59:34 segment 'This Agreement is governed by the laws of the State of Minnesota.'
+60:21 segment 'The Parties waive trial by jury to the extent permitted by 28 U.S.C. § 1332 and Minn.'
+61:28 segment 'Stat. § 336.2-725.'
+61:47 segment 'See Hadley v. Baxendale, 9 Ex.'
+62:1 segment '341 (1854).'
+64:19 segment 'Term'
+64:25 segment 'This Agreement expires on December 31, 2028 unless terminated earlier under Section 4.03.'
+67:19 segment 'Termination'
+67:32 segment "Either Party may terminate this Agreement upon sixty (60) days' prior written notice."
+70:6 segment 'IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date.'
+73:1 segment 'REDWOOD VALLEY COMPONENTS, INC. LAKESHORE MEDICAL DEVICES LLC'
+75:1 segment 'By: /s/ C. Example By: /s/ D. Example'
+76:1 segment 'Name: C. Example Name: D. Example'
+77:1 segment 'Title: President Title: Chief Executive Officer'

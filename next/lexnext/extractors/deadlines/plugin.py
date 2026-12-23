@@ -171,7 +171,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.7.0",
+        version="1.8.0",
         kinds=frozenset(
             {
                 "date",
@@ -232,7 +232,7 @@ class TimeExtractor:
                 attributes=attributes,
             )
             if item.link is not None:
-                yield _deadline(
+                yield deadline(
                     text,
                     (quantity.start, quantity.end),
                     item.link,
@@ -241,7 +241,7 @@ class TimeExtractor:
                 )
         for cue in found.cues:
             anchors = _anchors(text, cue.link, contract, found)
-            yield _deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
+            yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
         for span in find_spans(text, _reaches(found)):
             yield Candidate(
                 kind="period.event",
@@ -260,24 +260,26 @@ class TimeExtractor:
             d.date_start for d in contract.defined_dates if d.term.lower() == "effective date"
         }
         own = contract.agreement_date
+        made = own.mention.start if own is not None and own.made else None
+        starts = contract.start_date
+        if not effective and starts is not None and starts.start != made:
+            effective.add(starts.start)
         if own is not None and own.effective and not effective:
             effective.add(own.mention.start)
-        starts = contract.start_date
-        if own is None and starts is not None and not effective:
-            effective.add(starts.start)
-        made = own.mention.start if own is not None else None
         for mention in found.dates:
+            both = mention.start == made and mention.start in effective
             yield Candidate(
-                kind="date.effective"
-                if mention.start in effective
-                else "date.agreement"
+                kind="date.agreement"
                 if mention.start == made
+                else "date.effective"
+                if mention.start in effective
                 else "date",
                 start=mention.start,
                 end=mention.end,
                 value=mention.value,
                 alternatives=mention.alternatives,
                 rule_id="date",
+                attributes={"effective": True} if both else {},
                 key=_date_key(mention.start),
             )
         for repeat in found.recurring:
@@ -287,7 +289,9 @@ class TimeExtractor:
                 end=repeat.end,
                 value=RecurrenceValue(repeat.interval, repeat.unit, repeat.times),  # type: ignore[arg-type]
                 rule_id="recurring",
-                attributes=_payment(text, repeat.start, repeat.end)
+                attributes={"role": "name"}
+                if _describes(text, repeat.start, repeat.end)
+                else _payment(text, repeat.start, repeat.end)
                 if _ADVERB.fullmatch(text, repeat.start, repeat.end)
                 else {},
             )
@@ -329,6 +333,26 @@ _ADVERB: Final = re.compile(
 _NAMES_IT: Final = re.compile(
     r"\s+(?!(?:in|on|by|for|to|at|during|and|or|commencing|beginning|starting|as|upon|within|from|after|until|"
     r"through\w*|via|with|of|thereafter|if|unless|subject|based|under|when|following|over|instal\w+|intervals?|pro)\b)\w",
+    re.IGNORECASE,
+)
+
+
+def _describes(text: str, start: int, end: int) -> bool:
+    """Return whether a word such as "annual" only describes the thing after it.
+
+    "The annual funding agreement" sets no time. "Annual payments of $5" does.
+    """
+    word = text[start:end]
+    return (
+        re.fullmatch(r"[\w-]+", word) is not None
+        and _NAMES_IT.match(text, end) is not None
+        and _PAID_OR_SENT.match(text, end) is None
+    )
+
+
+_PAID_OR_SENT: Final = re.compile(
+    r"\s+(?:\w+\s+){0,2}(?:payments?|instal(?:l)?ments?|fees?|rent|premiums?|reports?|statements?|invoices?|"
+    r"returns?|deliver\w+|meetings?|reviews?|audits?|inspections?|accounts|contributions?)\b",
     re.IGNORECASE,
 )
 
@@ -396,13 +420,14 @@ def _reaches(found: TimeScan) -> Iterator[tuple[int, int]]:
             yield min(start, link.trigger[0]), max(end, link.trigger[1])
 
 
-def _deadline(
+def deadline(
     text: str,
     span: tuple[int, int],
     link: Link,
     lengths: tuple[DurationValue | None, DurationValue | None],
     anchors: tuple[ResultLink, ...],
 ) -> Candidate:
+    """Return a deadline. ``span`` is its amount or cue, ``lengths`` its offset and shorter end."""
     start, end = span
     offset, low = lengths
     parts = [Part("offset", start, end)]
@@ -452,5 +477,6 @@ __all__ = [
     "RecurrenceValue",
     "RollValue",
     "TimeExtractor",
+    "deadline",
     "register",
 ]

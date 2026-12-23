@@ -16,6 +16,7 @@ from collections.abc import Generator
 
 from lexnlp.extract.common.annotations.address_annotation import AddressAnnotation
 from lexnlp.extract.en.addresses import address_features
+from lexnlp.extract.en.addresses.postal_addresses import find_postal_addresses
 from lexnlp.extract.en.preprocessing.span_tokenizer import SpanTokenizer
 from lexnlp.utils.unpickler import renamed_load
 
@@ -145,11 +146,23 @@ def cleanup(address: str) -> str:
 
 
 def get_address_annotations(text: str) -> Generator[AddressAnnotation]:
-    for address, start, end in get_address_spans(text):
+    """
+    Find postal addresses and their parts.
+
+    :param text: the text to search
+    :return: annotations whose ``text`` has its line breaks and repeated spaces replaced by single spaces
+    """
+    for address in find_postal_addresses(text):
         yield AddressAnnotation(
-            coords=(start, end),
+            coords=(address.start, address.end),
             locale="en",
-            text=address,
+            text=cleanup(address.text),
+            street=address.street,
+            city=address.city,
+            region=address.region,
+            postcode=address.postcode,
+            country=address.country,
+            country_code=address.country_code,
         )
 
 
@@ -159,6 +172,17 @@ def get_addresses(text: str) -> Generator[str]:
 
 
 def get_address_spans(text: str) -> Generator[tuple[str, int, int]]:
+    """Yield the text, start and end of each postal address."""
+    for address in find_postal_addresses(text):
+        yield cleanup(address.text), address.start, address.end
+
+
+def get_address_spans_by_classifier(text: str) -> Generator[tuple[str, int, int]]:
+    """
+    Yield address spans as the n-gram classifier of earlier versions finds them.
+
+    It misses most addresses in contracts and reports much that is not one; ``get_address_spans`` replaces it.
+    """
     possible_address_start = None
     possible_address_end = None
     margin = 0

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import hashlib
 from bisect import bisect_left, bisect_right
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from itertools import accumulate
-from typing import Final, Literal, Protocol
+from typing import Final, Literal, Protocol, cast
 
 from lexnext.core.model import Issue, Span, is_kind
 
@@ -259,6 +259,18 @@ class Document:
             found = hashlib.sha256(self.text.encode("utf-8", "surrogatepass")).hexdigest()
             self._cache["sha256"] = found
         return found
+
+    def derived[T](self, key: str, build: Callable[[Document], T]) -> T:
+        """Return ``build(self)``, worked out once and remembered for this document.
+
+        Use a dotted key that starts with the name of your package. The result
+        must depend on nothing but the document. Two threads that ask at the
+        same moment may both build it.
+        """
+        found = self._cache.get(("derived", key), self)
+        if found is self:
+            found = self._cache[("derived", key)] = build(self)
+        return cast("T", found)
 
     # Structure
 

@@ -17,11 +17,12 @@ from typing import Final
 
 from lexnext.core.document import Document
 from lexnext.core.engine import Engine
+from lexnext.core.errors import ExtractorError
 from lexnext.core.plugins import Extractor
 from lexnext.core.registry import Registry
 from lexnext.core.result import ExtractionResult
 
-__all__ = ["check_extractor", "check_hostile", "check_scaling", "engine_for"]
+__all__ = ["check_extractor", "check_fragments", "check_hostile", "check_scaling", "engine_for"]
 
 _THREADS: Final = 8
 _HOSTILE: Final = {
@@ -101,6 +102,34 @@ def check_extractor(
             assert result == expected[index], f"sample {index}: differs when run on several threads"
 
 
+def check_fragments(
+    extractor: Extractor,
+    samples: Iterable[str],
+    *,
+    locale: str | None = None,
+    setup: Callable[[Registry], None] | None = None,
+    cuts: int = 200,
+) -> None:
+    """Raise ``AssertionError`` when an extractor fails on text that is cut off.
+
+    Real documents have headings, table cells and broken pages, so a sentence
+    can stop anywhere. This runs on the start and the end of each sample, cut
+    at up to ``cuts`` places.
+    """
+    engine = engine_for(extractor, setup)
+    where = _locale_of(extractor, locale)
+    for number, sample in enumerate(samples):
+        step = max(1, len(sample) // cuts)
+        for cut in range(0, len(sample) + 1, step):
+            for name, piece in (("before", sample[:cut]), ("after", sample[cut:])):
+                try:
+                    engine.extract(piece, locale=where, extractors=[extractor.spec.id])
+                except ExtractorError as error:
+                    raise AssertionError(
+                        f"sample {number}: fails on the text {name} position {cut}: {error}"
+                    ) from error
+
+
 def _seconds(engine: Engine, extractor: Extractor, text: str, locale: str) -> float:
     best = float("inf")
     for _ in range(3):
@@ -144,7 +173,7 @@ def check_scaling(
 
 
 _SMALL: Final = 1000  # characters that any extractor should read at once, on any machine
-_LINEAR: Final = 2.8  # twice the text should take twice the time; a square takes four times
+_LINEAR: Final = 8  # four times the text should take four times the time; a square takes 16
 
 
 def _too_slow(run: Callable[[int], float], size: int, seconds: float) -> float | None:
@@ -159,8 +188,8 @@ def _too_slow(run: Callable[[int], float], size: int, seconds: float) -> float |
     if taken < seconds:
         return None
     if size > _SMALL and taken < 10 * seconds:
-        half = min(run(size // 2), run(size // 2))
-        if taken < _LINEAR * half:
+        quarter = min(run(size // 4), run(size // 4))
+        if taken < _LINEAR * quarter:
             return None
     return taken
 
@@ -173,12 +202,15 @@ def check_hostile(
     characters: int = 20_000,
     seconds: float = 1.0,
     extra: Iterable[str] = (),
+    samples: Iterable[str] = (),
 ) -> None:
     """Raise ``AssertionError`` when repetitive text makes an extractor very slow.
 
     This finds regular expressions that backtrack without end. ``extra`` adds
-    more strings to repeat, such as words your patterns look for. The limit in
-    ``seconds`` allows for slow machines: see ``_too_slow``.
+    more strings to repeat, such as words your patterns look for. ``samples`` are short
+    texts with a match. The repeated text also follows each of them, because
+    some patterns are slow only after a real start, as in "within 30 days" and many spaces.
+    The limit in ``seconds`` allows for slow machines: see ``_too_slow``.
     """
     engine = engine_for(extractor, setup, triggers=False)
     where = _locale_of(extractor, locale)
@@ -189,8 +221,8 @@ def check_hostile(
         engine.extract(text, locale=where, extractors=[extractor.spec.id])
         return time.perf_counter() - begin
 
-    def repeated(unit: str, length: int) -> float:
-        return timed("x " + unit * (length // len(unit)) + " x")
+    def repeated(start: str, unit: str, length: int) -> float:
+        return timed(start + unit * (length // len(unit)) + " x")
 
     timed("x")  # data that loads at first use is not part of the measurement
     for name, unit in patterns.items():
@@ -198,5 +230,13 @@ def check_hostile(
         # means that it is reported within seconds and never hangs.
         sizes = [*range(10, 60), *range(60, 200, 20), characters // 100, characters // 10]
         for size in (*sorted(size for size in sizes if size < characters), characters):
-            taken = _too_slow(partial(repeated, unit), size, seconds)
+            taken = _too_slow(partial(repeated, "x ", unit), size, seconds)
             assert taken is None, f"{size} characters of {name} took {taken:.1f} s"
+    for sample in samples:
+        start = sample.rstrip()[:-1]
+        for name, unit in patterns.items():
+            for size in (100, 1000, characters // 4, characters):
+                taken = _too_slow(partial(repeated, start, unit), size, seconds)
+                assert taken is None, (
+                    f"{size} characters of {name} after {start[-40:]!r} took {taken:.1f} s"
+                )

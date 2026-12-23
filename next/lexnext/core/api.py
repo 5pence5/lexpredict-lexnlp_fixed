@@ -32,9 +32,9 @@ def bundled_plugins() -> tuple[str, ...]:
     """Return the names of the plug-ins shipped inside this package.
 
     Every sub-package of ``extractors`` and ``packs`` with a ``plugin`` module
-    is one. No list has to be edited to add another.
+    is one, and so is ``structure``. No list has to be edited to add another.
     """
-    found: list[str] = []
+    found = ["structure"]
     for group in BUNDLED_GROUPS:
         package = importlib.import_module(f"{ROOT_PACKAGE}.{group}")
         for module in pkgutil.iter_modules(package.__path__):
@@ -95,7 +95,7 @@ def default_engine(skip: Collection[str] = ()) -> Engine:
 def extract(
     text: str | Document,
     *,
-    locale: str,
+    locale: str | None = None,
     kinds: Collection[str] | None = None,
     extractors: Collection[str] | None = None,
     min_confidence: float | None = None,
@@ -108,7 +108,9 @@ def extract(
 
     Args:
         text: The document. It is never changed.
-        locale: BCP 47 tag. ``en-GB`` falls back to ``en``, then to plug-ins for any language.
+        locale: BCP 47 tag, or ``None`` to work out the language from the text. Give it
+            when you know it: only a region settles which part of 1/2/2027 is the month.
+            ``en-GB`` falls back to ``en``. Plug-ins for any language always run.
         kinds: What to look for. ``date`` includes ``date.effective``. ``None`` means
             everything the locale supports.
         extractors: Use only these plug-in ids.

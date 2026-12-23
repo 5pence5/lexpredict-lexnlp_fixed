@@ -1,0 +1,385 @@
+# ruff: noqa: RUF001
+# SPDX-License-Identifier: MIT
+"""Finding the words that cite a provision, before working out what they point at."""
+
+from __future__ import annotations
+
+import bisect
+import re
+from dataclasses import dataclass, field
+from itertools import zip_longest
+
+from .labels import NUMBER_WORDS, readings
+
+_KEYWORDS = {
+    "section": r"(?:sub-?)?sections?|secs?\.|§{1,2}",
+    "article": r"articles?|arts?\.",
+    "clause": r"(?:sub-?)?clauses?",
+    "paragraph": r"(?:sub-?)?paragraphs?|paras?\.?",
+    "part": r"parts?",
+    "item": r"items?",
+    "recital": r"recitals?",
+    "rule": r"rules?|regulations?",
+    "schedule": r"schedules?",
+    "exhibit": r"exhibits?",
+    "annex": r"annex(?:es|ures?)?",
+    "appendix": r"appendix|appendices|appendixes",
+    "attachment": r"attachments?",
+    "addendum": r"addend(?:um|a)",
+}
+ATTACHMENTS = frozenset({"schedule", "exhibit", "annex", "appendix", "attachment", "addendum"})
+_KEYWORD = re.compile(
+    r"(?<![\w-])(?:" + "|".join(f"(?P<{k}>{v})" for k, v in _KEYWORDS.items()) + r")(?![A-Za-z])",
+    re.IGNORECASE,
+)
+
+_GAP = r"[ \t\xa0]*+(?:\r?\n[ \t\xa0]*+)?+"  # spaces, and at most one line break
+_MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
+_DECIMAL = (
+    r"\d{1,4}(?:\.\d{1,4})*"
+    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
+    rf"{_MARK}*"
+)
+_WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
+NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
+_CLAUSE_LABEL = re.compile(
+    rf"(?P<marks>{_MARK}+)"
+    r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
+    rf"|(?P<decimal>{_DECIMAL})(?![\w%$£€])"
+    rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
+    rf"|(?P<word>(?:{_WORD}))\b"
+    rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
+)
+_WORD_LABEL = re.compile(rf"(?:{_WORD})\b", re.IGNORECASE)
+_ATTACHMENT_LABEL = re.compile(
+    rf"[\"“']?(?P<id>\d{{1,3}}(?:[.-]\d{{1,3}})*(?:[A-Z](?![A-Za-z]))?{_MARK}*"
+    rf"|[IVXL]{{1,6}}(?![\w])"
+    rf"|[A-Z]{{1,2}}(?:[.-]?\d{{1,3}})*(?:-[A-Z](?![a-z]))?{_MARK}*)(?![\w])[\"”']?"
+)
+_TITLE = re.compile(
+    r"[ \t\xa0]*+\r?\n?[ \t\xa0]*+[(\[]"
+    r"(?P<title>[\"“]?[A-Z][^()\[\]\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?)[)\]]"
+)
+_SEPARATOR = re.compile(
+    rf"{_GAP}(?:(?P<range>through|thru|to|[-–—])|,?{_GAP}(?:and/or|and|or|&)"
+    rf"|[,;]){_GAP}(?:(?:both|either|also|and{_GAP}including|including){_GAP})?",
+    re.IGNORECASE,
+)
+_NOT_A_LABEL = re.compile(
+    rf"{_GAP}(?:\([^()]{{1,12}}\){_GAP})?(?:calendar|business|working|consecutive|days?|weeks?"
+    rf"|months?|years?|hours?|minutes?"
+    r"|percent|per cent|times|copies|million|thousand|shares|units|monthly|weekly|daily|quarterly"
+    rf"|yearly|annual(?:ly)?|or more|others|different|(?:other|more)(?!{_GAP}than\b)"
+    r"|January|February|March|April|May|June|July|August|September|October|November|December)\b"
+)
+_BLANK = re.compile(r"[ \xa0]{0,2}(?:\[\s*(?:[•●_.…]|\s|\d?X)*\s*\]|_{2,}|●|\.{4,}|#{1,3}(?!\w))")
+# "the matters referred to in (b) and (c) above"
+_LOOSE = re.compile(
+    rf"\b(?:in|to|under|of|by|with|per|and|or|through){_GAP}(?P<list>\((?:[a-z]{{1,2}}"
+    rf"|[ivxl]{{3,5}}|\d{{1,2}}|[A-Z])\)"
+    rf"(?:{_GAP}(?:,|and|or|,{_GAP}(?:and|or)){_GAP}\((?:[a-z]{{1,2}}|[ivxl]{{3,5}}|\d{{1,2}}"
+    rf"|[A-Z])\)){{0,4}}){_GAP}(?:immediately{_GAP})?(?:above|below|hereof)\b"
+)
+_ERROR = re.compile(r"Error! (?:Reference source not found|Bookmark not defined)\.?", re.IGNORECASE)
+_LINK_OUT = re.compile(
+    rf"{_GAP},?{_GAP}(?:of|to|in|under|from|contained in|set forth in"
+    rf"|set out in){_GAP}(?P<this>this|the|such|said|that|its)?{_GAP}(?:foregoing |above )?",
+    re.IGNORECASE,
+)
+_ONLY_ONE = re.compile(
+    rf"{_GAP},?{_GAP}(?:of|to|in){_GAP}the{_GAP}(?P<word>Schedule|Annex(?:ure)?|Appendix)"
+    rf"(?![\w’'-])(?!{_GAP}[\dA-Z(])"
+)
+_DEFINITION_OF = re.compile(
+    rf"{_GAP}(?:of|in|to){_GAP}(?:the|such){_GAP}(?:foregoing )?definitions?{_GAP}(?:of|for)?{_GAP}"
+    r"(?:the )?(?:term )?(?P<term>[\"“'‘][^\"”\n]{1,80}?[\"”'’](?!\w)|[A-Z][\w’'&-]*(?: (?:of "
+    r"|and |or |the )?[A-Z][\w’'&-]*){0,6})"
+)
+
+
+@dataclass(slots=True)
+class Item:
+    """One cited label inside a mention."""
+
+    start: int
+    end: int
+    label: str
+    keyword: str
+    until: bool = False  # the end point of "3 to 7"
+    title: tuple[int, int] | None = None
+
+
+@dataclass(slots=True)
+class Mention:
+    """A keyword and the labels that follow it."""
+
+    start: int
+    end: int
+    keyword: str
+    items: list[Item] = field(default_factory=list)
+    this: bool = False
+    bare: bool = False  # "this Section", with no number
+    blank: bool = False  # "Section [●]"
+    container: Mention | None = None  # "Schedule 2" in "paragraph 3 of Schedule 2"
+    of_term: tuple[int, int] | None = None  # "Plants" in "of the definition of Plants"
+    outer: bool = False  # it is the container of another mention
+    silent: bool = False  # "the Schedule", with no number: a container and nothing more
+    main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
+
+
+def _clean(label: str) -> str:
+    return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
+
+
+def split_label(label: str) -> tuple[str, tuple[str, ...]]:
+    """Split "5.1(b)(ii)" into "5.1" and ("b", "ii")."""
+    label = _clean(label)
+    head = label.split("(", 1)[0]
+    return head, tuple(re.findall(r"\((\w+)\)", label[len(head) :]))
+
+
+def _inherit(previous: str, marks: tuple[str, ...]) -> str:
+    """Give "(i)" in "9.2(h) and (i)" the stem it leaves out: "9.2(i)"."""
+    head, old = split_label(previous)
+    if not old:
+        if all(value > 1 for _, value in readings(marks[0])):
+            return ""
+        return head + "".join(f"({m})" for m in marks)
+    new = readings(marks[0])
+    best = None
+    for depth in range(len(old) - 1, -1, -1):
+        for style, value in readings(old[depth]):
+            for new_style, new_value in new:
+                if (
+                    style == new_style
+                    and new_value - value < 20
+                    and (new_value > value or (new_value == value and len(marks) > 1))
+                ):
+                    rank = (new_value - value, len(old) - depth)
+                    if best is None or rank < best[0]:
+                        best = (rank, depth)
+    if best is None and all(value > 1 for _, value in new):
+        return ""  # "Section 4.9(g), or (iii) any costs": the next item of a running list
+    depth = best[1] if best else len(old) - 1
+    return head + "".join(f"({m})" for m in (*old[:depth], *marks))
+
+
+def _keyword_of(match: re.Match[str]) -> str:
+    return match.lastgroup or ""
+
+
+def _is_plural(word: str) -> bool:
+    low = word.lower().rstrip(".")
+    return low.endswith(("s", "ces", "da")) or low == "§§"
+
+
+def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int, str] | None:
+    gap = re.compile(_GAP).match(text, pos)
+    at = gap.end() if gap else pos
+    if at == pos and not word.endswith((".", "§")) and text[pos : pos + 1] != "(":
+        return None
+    if keyword in ATTACHMENTS:
+        m = _ATTACHMENT_LABEL.match(text, at)
+        if m is None or m["id"] in NOT_IDS:
+            return None
+        if "\n" in text[pos:at] and text[max(0, pos - len(word) - 20) : pos - len(word)].rstrip(
+            " \t\xa0"
+        )[-1:] in {"", "\n"}:
+            return None  # the title SCHEDULE, and "1." of its first paragraph
+        if not word[0].isupper() and not m["id"].isdigit():
+            return None
+        return m.start("id"), m.end("id"), m["id"]
+    m = _CLAUSE_LABEL.match(text, at)
+    if m is None:
+        m = (
+            _WORD_LABEL.match(text, at)
+            if word[0].isupper() and keyword in {"article", "section", "clause", "part"}
+            else None
+        )
+        return (m.start(), m.end(), m[0]) if m else None
+    if m["letter"] and (
+        keyword not in {"part", "recital", "section", "paragraph", "article"}
+        or not word[0].isupper()
+    ):
+        return None
+    if m["word"] and not word[0].isupper():
+        return None
+    return m.start(), m.end(), m[0]
+
+
+def _more(text: str, mention: Mention, plural: bool) -> None:
+    """Read the rest of a list: ", 5.2(a), (b) and 7 to 9"."""
+    while True:
+        last = mention.items[-1]
+        pos = last.end
+        if title := _TITLE.match(text, pos):
+            last.title = title.span("title")
+            pos = title.end()
+        mention.end = max(mention.end, pos)
+        sep = _SEPARATOR.match(text, pos)
+        if sep is None or sep[0] == "," or (not plural and (mention.this or ";" in sep[0])):
+            return
+        at = sep.end()
+        if mention.keyword in ATTACHMENTS:
+            m = _ATTACHMENT_LABEL.match(text, at) if plural or text[at : at + 1].isdigit() else None
+            if m is None or (not plural and _NOT_A_LABEL.match(text, m.end())):
+                return
+            if not plural and not re.match(
+                rf"{_GAP}(?:[.,;)]|to\b|of\b|and\b)", text[m.end() : m.end() + 12]
+            ):
+                return
+            span, label = m.span("id"), m["id"]
+        else:
+            m = _CLAUSE_LABEL.match(text, at)
+            if m is None:
+                return
+            if m["word"] or (m["letter"] and mention.keyword not in {"recital", "part"}):
+                return
+            span, label = m.span(), m[0]
+            if m["marks"]:
+                # "(b)" after a comma may open the next item of a running list instead.
+                after = text[m.end() : m.end() + 24]
+                joined = "(" in last.label or plural
+                if not joined or (
+                    sep[0].strip() in {",", ";"}
+                    and not re.match(
+                        r"\s*(?:[,.;)]|(?:and|or|of|above|below|hereof|hereto|through|to|shall"
+                        r"|are|is|will)\b)",
+                        after,
+                    )
+                ):
+                    return
+                if ";" in sep[0]:
+                    return
+                label = _inherit(last.label, split_label(label)[1])
+                if not label:
+                    return
+            elif (m["decimal"] and _NOT_A_LABEL.match(text, m.end())) or (
+                m["decimal"]
+                and not plural
+                and not re.search(r"[.(]", label)
+                and not re.match(
+                    rf"{_GAP}(?:[.;)]|,|(?:of|above|below|hereof|shall|and|or)\b)",
+                    text[m.end() : m.end() + 14],
+                )
+            ):
+                return
+        mention.items.append(Item(*span, _clean(label), mention.keyword, until=bool(sep["range"])))
+        mention.end = span[1]
+
+
+def find_mentions(text: str) -> list[Mention]:
+    """Every place that cites a provision by number, by letter or as "this Section"."""
+    out: list[Mention] = []
+    done = 0
+    for m in _KEYWORD.finditer(text):
+        if m.start() < done:
+            continue
+        keyword, word = _keyword_of(m), m[0]
+        before = text[max(0, m.start() - 24) : m.start()]
+        this = re.search(r"\bthis\s+$", before, re.IGNORECASE)
+        first = _first_label(text, m.end(), keyword, word)
+        if first is None:
+            if blank := _BLANK.match(text, m.end()):
+                if keyword in {"part", "item", "rule"}:
+                    continue
+                out.append(Mention(m.start(), blank.end(), keyword, blank=True))
+                done = blank.end()
+            elif this and keyword not in {"part", "item", "rule"} and not _is_plural(word):
+                out.append(Mention(m.start(), m.end(), keyword, this=True, bare=True))
+            continue
+        start, end, label = first
+        if keyword in {"part", "item"} and not word[0].isupper() and not re.match(r"[\d(]", label):
+            continue
+        if keyword == "recital" and word.isupper() and text[end : end + 1] == ".":
+            continue  # the title above the recitals, and the first of them
+        if (
+            keyword not in ATTACHMENTS
+            and _NOT_A_LABEL.match(text, end)
+            and "." not in label
+            and "(" not in label
+        ):
+            continue
+        mention = Mention(m.start(), end, keyword, this=bool(this))
+        mention.items.append(Item(start, end, _clean(label), keyword))
+        _more(text, mention, _is_plural(word))
+        out.append(mention)
+        done = mention.end
+    spans = [(x.start, x.end) for x in out]
+    for m in _LOOSE.finditer(text):
+        start, end = m.span("list")
+        i = bisect.bisect_right(spans, (start, len(text))) - 1
+        if i >= 0 and spans[i][1] > start:
+            continue
+        loose = Mention(start, end, "clause")
+        loose.items = [
+            Item(start + k.start(), start + k.end(), k[0], "clause")
+            for k in re.finditer(r"\(\w+\)", m["list"])
+        ]
+        out.append(loose)
+    for m in _ERROR.finditer(text):
+        out.append(Mention(m.start(), m.end(), "section", blank=True))
+    out.sort(key=lambda x: x.start)
+    _join(text, out)
+    return out
+
+
+def _join(text: str, mentions: list[Mention]) -> None:
+    """Attach "Schedule 2" to "paragraph 3", whichever of the two is written first."""
+    for here, after in zip_longest(mentions, mentions[1:]):
+        if here.blank or here.bare:
+            continue
+        if term := _DEFINITION_OF.match(text, here.end):
+            here.of_term = term.span("term")
+            here.end = term.end()
+            continue
+        if here.keyword not in ATTACHMENTS and (only := _ONLY_ONE.match(text, here.end)):
+            span = only.span("word")
+            word = only["word"].lower().removesuffix("ure")
+            here.container = Mention(*span, word, [Item(*span, "", word)], outer=True, silent=True)
+            continue
+        if after is None or after.start - here.end > 60 or after.blank or after.start < here.end:
+            continue
+        between = text[here.end : after.start]
+        link = _LINK_OUT.fullmatch(between)
+        if (link and after.keyword != here.keyword and _below(here.keyword, after.keyword)) or (
+            link
+            and after.keyword == here.keyword
+            and all(i.label.startswith("(") for i in here.items)
+        ):
+            here.container, after.outer = after, True
+        elif (
+            re.fullmatch(rf",?{_GAP}(?:at{_GAP})?(?:the{_GAP})?", between)
+            and len(here.items) == 1
+            and not here.this
+            and not after.this
+            and after.keyword != here.keyword
+            and _below(after.keyword, here.keyword)
+        ):
+            after.container, here.outer = here, True
+
+
+_RANK = {
+    "article": 3,
+    "part": 3,
+    "section": 2,
+    "clause": 1,
+    "paragraph": 1,
+    "item": 1,
+    "recital": 1,
+    "rule": 2,
+}
+
+
+def _below(inner: str, outer: str) -> bool:
+    if outer in ATTACHMENTS:
+        return True
+    if inner in ATTACHMENTS:
+        return False
+    if outer == "clause" and inner == "paragraph":
+        return True
+    return (
+        _RANK[inner] < _RANK[outer]
+        or (inner == "paragraph" and outer == "part")
+        or (inner == "part" and outer == "paragraph")
+    )

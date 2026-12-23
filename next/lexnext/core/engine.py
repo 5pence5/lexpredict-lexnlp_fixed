@@ -15,7 +15,9 @@ from lexnext.core.errors import (
     InvalidCandidateError,
     UncalibratedError,
     UngroundedSpanError,
+    UnknownLanguageError,
 )
+from lexnext.core.language import guess_language
 from lexnext.core.model import (
     Extraction,
     Issue,
@@ -37,7 +39,7 @@ from lexnext.core.plugins import (
     RelationCandidate,
 )
 from lexnext.core.registry import Registry
-from lexnext.core.result import ExtractionResult, canonical_json
+from lexnext.core.result import ExtractionResult, RunSettings, canonical_json
 from lexnext.core.values import ValueCodec
 from lexnext.core.views import TextView
 
@@ -138,6 +140,14 @@ class Engine:
                 self._plans[key] = plan
         return plan
 
+    def check_names(
+        self, kinds: Collection[str] | None = None, extractors: Collection[str] | None = None
+    ) -> None:
+        """Raise when a kind or extractor is not known at all, in any locale."""
+        if isinstance(kinds, str) or isinstance(extractors, str):
+            raise TypeError("kinds and extractors must be collections of strings")
+        self._planner.check_names(kinds or (), extractors or ())
+
     def load(self, plan: Plan | None = None) -> None:
         """Load slow resources now, by calling ``load()`` on every plug-in that has it."""
         plugins: list[object] = [*(self._layers if plan is None else plan.layers).values()]
@@ -164,7 +174,7 @@ class Engine:
         self,
         text: str | Document,
         *,
-        locale: str,
+        locale: str | None = None,
         kinds: Collection[str] | None = None,
         extractors: Collection[str] | None = None,
         min_confidence: float | None = None,
@@ -174,8 +184,19 @@ class Engine:
     ) -> ExtractionResult:
         """Find everything asked for in one document. See :func:`lexnext.extract`."""
         options = Options(min_confidence, on_uncalibrated, overlaps, on_error)
-        plan = self.plan(locale, kinds, extractors)
+        if locale is None:
+            # Find wrong arguments first: they do not depend on the text.
+            self.check_names(kinds, extractors)
         document = text if isinstance(text, Document) else Document(text)
+        if locale is None:
+            locale = guess_language(document.text)
+            if locale is None:
+                message = "the text does not settle its language; pass locale, such as 'en'"
+                if on_error == "raise":
+                    raise UnknownLanguageError(message)
+                issue = Issue("language_unknown", message)
+                return ExtractionResult(document, (), (), (issue,), codec=self.codec)
+        plan = self.plan(locale, kinds, extractors)
         return _Run(self, plan, document, locale, options).result()
 
 
@@ -542,7 +563,13 @@ class _Run:
                 )
             ),
             issues=tuple(self.issues),
+            locale=self.locale,
             codec=self.engine.codec,
+            settings=RunSettings(
+                extractors=tuple(sorted(step.spec.id for step in plan.steps)),
+                overlaps=self.options.overlaps,
+                min_confidence=self.options.min_confidence,
+            ),
         )
 
 

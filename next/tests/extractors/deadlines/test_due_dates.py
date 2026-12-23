@@ -221,8 +221,8 @@ def test_bare_brackets_and_states_of_affairs() -> None:
 @pytest.mark.parametrize(
     ("text", "kind"),
     [
-        ("This Supply Agreement is entered into as of June 2, 2009 between A and B.", "date.effective"),
-        ("CREDIT AGREEMENT dated as of June 2, 2009 among", "date.effective"),
+        ("This Supply Agreement is entered into as of June 2, 2009 between A and B.", "date.agreement"),
+        ("CREDIT AGREEMENT dated as of June 2, 2009 among", "date.agreement"),
         ("This Agreement shall become effective on June 2, 2009.", "date.effective"),
         ("Reference is made to that certain Lease dated as of June 2, 2009.", "date"),
     ],
@@ -329,7 +329,7 @@ def test_missing_codes_ignore_the_words_of_the_contract() -> None:
         ("THIS AGREEMENT is made June 10th, 2009 by", "date.agreement"),
         (
             "THIS SUPPLY AGREEMENT (this “Agreement”), dated as of June 10, 2009 is",
-            "date.effective",
+            "date.agreement",
         ),
         ("This Agreement is effective as from the 10th day of June, 2009", "date.effective"),
         ("words defined in the Base Indenture dated as of June 10, 2009", "date"),
@@ -444,3 +444,47 @@ def test_badly_scanned_dates(text: str, value: date) -> None:
 
 def test_filing_footers_are_not_contract_dates() -> None:
     assert not scan("Source: ALPHA CORP, 10-K, 3/30/2020").dates
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (
+            'This Agreement is made as of June 2, 2009 (the "Effective Date") by A.',
+            [("date.agreement", "June 2, 2009", True)],
+        ),
+        (
+            "THIS DEED is made on 2 June 2009.\n\nThis Deed shall come into effect on 1 July 2009.",
+            [("date.agreement", "2 June 2009", None), ("date.effective", "1 July 2009", None)],
+        ),
+        (
+            "This Agreement is dated 2 June 2009. The term of this Agreement shall be one (1) year, "
+            "commencing July 1, 2009 and ending on June 30, 2010.",
+            [
+                ("date.agreement", "2 June 2009", None),
+                ("date.effective", "July 1, 2009", None),
+                ("date", "June 30, 2010", None),
+            ],
+        ),
+        (
+            'This Amendment to the Supply and Service Agreement dated April 1, 2007 (the "Agreement") '
+            "is made this 2 day of June 2009.",
+            [("date", "April 1, 2007", None), ("date.agreement", "2 day of June 2009", None)],
+        ),
+        (
+            "A. Letter No 1\n\nBrussels, 17 November 2004\n\nSir,\n\nI have the honour",
+            [("date.agreement", "17 November 2004", None)],
+        ),
+        (
+            "This Agreement shall become effective on June 2, 2009.",
+            [("date.effective", "June 2, 2009", None)],
+        ),
+    ],
+)
+def test_made_and_in_effect(text: str, expected: list[tuple[str, str, bool | None]]) -> None:
+    found = [
+        (e.kind, text[e.start : e.end], dict(e.attributes).get("effective"))
+        for e in lexnext.extract(text, extractors=["deadlines.time"], locale="en").extractions
+        if e.kind.startswith("date")
+    ]
+    assert found == expected

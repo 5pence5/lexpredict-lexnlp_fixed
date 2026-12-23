@@ -1,0 +1,77 @@
+                            SUPPLY AGREEMENT
+
+     THIS SUPPLY AGREEMENT (this "Agreement") is entered into as of June 15,
+2025 (the "Effective Date"), by and between Redwood Valley Components, Inc.,
+a Delaware corporation ("Seller"), and Lakeshore Medical Devices LLC, a
+Minnesota limited liability company ("Buyer"). Seller and Buyer are each a
+"Party" and together the "Parties".
+
+                                RECITALS
+
+     WHEREAS, Buyer wishes to purchase certain components from Seller; and
+
+     WHEREAS, Seller is willing to sell them on the terms below.
+
+     NOW, THEREFORE, the Parties agree as follows:
+
+                               ARTICLE I
+                            SALE AND DELIVERY
+
+     Section 1.01 Orders. Buyer shall submit purchase orders at least forty-
+five (45) days before the requested delivery date. Seller must accept or
+reject each order within three (3) business days after receipt.
+
+     Section 1.02 Delivery. Seller shall deliver the Products F.O.B. Duluth,
+Minnesota. If Seller fails to deliver on time, Buyer shall be entitled to a
+credit of 1.5% of the price of the late Products for each week of delay, up to
+a maximum of 10%.
+
+                               ARTICLE II
+                            PRICE AND PAYMENT
+
+     Section 2.01 Price. The price of each Product is US$42.50. Seller may
+increase the price once per calendar year by no more than the lesser of (i)
+3% and (ii) the change in the Consumer Price Index.
+
+     Section 2.02 Minimum Purchase. Buyer agrees to purchase not less than
+$1.2 million of Products during the first twelve (12) months after the
+Effective Date.
+
+                                    -2-
+
+                               ARTICLE III
+                       WARRANTIES AND INDEMNIFICATION
+
+     Section 3.01 Warranty. Seller warrants that the Products will be free
+from defects for a period of two (2) years from delivery.
+
+     Section 3.02 Indemnification. Seller shall indemnify, defend and hold
+harmless Buyer from any third-party claim arising out of a breach of Section
+3.01, provided that Buyer notifies Seller promptly. Buyer is not required to
+pay any amount before the claim is resolved.
+
+     Section 3.03 Limitation. EXCEPT FOR SECTION 3.02, NEITHER PARTY'S
+LIABILITY SHALL EXCEED $5,000,000.
+
+                               ARTICLE IV
+                                 GENERAL
+
+     Section 4.01 Governing Law. This Agreement is governed by the laws of the
+State of Minnesota. The Parties waive trial by jury to the extent permitted by
+28 U.S.C. § 1332 and Minn. Stat. § 336.2-725. See Hadley v. Baxendale, 9 Ex.
+341 (1854).
+
+     Section 4.02 Term. This Agreement expires on December 31, 2028 unless
+terminated earlier under Section 4.03.
+
+     Section 4.03 Termination. Either Party may terminate this Agreement upon
+sixty (60) days' prior written notice.
+
+     IN WITNESS WHEREOF, the Parties have executed this Agreement as of the
+Effective Date.
+
+REDWOOD VALLEY COMPONENTS, INC.        LAKESHORE MEDICAL DEVICES LLC
+
+By: /s/ C. Example                     By: /s/ D. Example
+Name: C. Example                       Name: D. Example
+Title: President                       Title: Chief Executive Officer

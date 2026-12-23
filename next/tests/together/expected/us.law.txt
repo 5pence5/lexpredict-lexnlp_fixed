@@ -1,0 +1,4 @@
+version 1.0.0
+## us-supply
+61:1 citation.legislation '28 U.S.C. § 1332' {"candidates": [], "court": null, "date": null, "fields": [], "form": "full", "id": "uslm:/us/usc/t28/s1332", "jurisdiction": "us", "pinpoint": [["section", "1332"]], "status": "resolved", "title": "Diversity of citizenship; amount in controversy; costs", "type": "reference", "url": "https://uscode.house.gov/us/usc/t28/s1332/", "work_id": "uslm:/us/usc/t28"}
+61:22 citation.legislation 'Minn. Stat. § 336.2-725' {"candidates": [], "court": null, "date": null, "fields": [], "form": "full", "id": "usstate:us-mn-stat/s336.2-725", "jurisdiction": "us-mn", "pinpoint": [["section", "336.2-725"]], "status": "resolved", "title": "Minnesota Statutes", "type": "reference", "url": "https://www.revisor.mn.gov/statutes/cite/336.2-725", "work_id": "usstate:us-mn-stat"}
