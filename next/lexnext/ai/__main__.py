@@ -67,7 +67,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 
 def _show(answer: Answer) -> str:
-    lines = [f"Q: {answer.question}", f"A: {answer.text or answer.status.replace('_', ' ')}"]
+    said = answer.text or answer.status.replace("_", " ")
+    label = "A (check the text)" if answer.status == "check_the_text" else "A"
+    lines = [f"Q: {answer.question}", f"{label}: {said}"]
     lines += [f'   "{" ".join(q.text.split())}" ({q.start}-{q.end})' for q in answer.quotes]
     lines += [f"   note: {issue.message}" for issue in answer.issues]
     return "\n".join(lines)

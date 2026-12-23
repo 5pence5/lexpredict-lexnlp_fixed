@@ -23,11 +23,14 @@ else:
 | Status | Meaning |
 |---|---|
 | `answered` | There is an answer, and every quote behind it is in the document |
+| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree. Read the quotes first |
 | `not_found` | The model read all of the document and found nothing |
 | `not_found_in_part_read` | Nothing was found, but some of the document was not read |
 | `conflict` | A field has several different values. They are in `alternatives` |
 | `withheld` | The model gave an answer that failed the checks. You never see its text |
 | `failed` | The model could not be used |
+
+An answer you should check is false in `if answer:`, so it is never used by accident. Its text and quotes are there when you ask for them. For a field, `value` is then `None` and the value is in `found`.
 
 For several questions about one document, use `ask_many`. It is faster, because the model reads the text only once if its server keeps what it read last.
 
@@ -53,14 +56,25 @@ Types are `text`, `number`, `money`, `percent`, `date`, `duration`, `yes_no` and
 
 To get fields as normal extractions, build a `FieldExtractor` and add it to a `Registry`. Their kind is `answer.<field name>`, unless the field names another in `kind`.
 
+## Use what the extractors found
+
+```python
+from lexnext import extract
+
+facts = extract(text, locale="en-US").extractions
+answer = ask(text, "When does the agreement end?", model=model, facts=facts)
+```
+
+When the first reading finds nothing, or only something that fails the checks, the model takes one closer look at the few passages most likely to hold the answer. They are chosen by the words of the question. With `facts`, passages with a fact of the right kind count for more, such as dates for "when", and the model is told what those facts are. It still has to quote the contract. Such an answer has the issue `found_on_second_reading`. `look_again=False` turns this off.
+
 ## What is checked
 
-1. **The quote is in the document.** Every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ. The text you get is cut from the document, never taken from the model.
+1. **The quote is in the document.** Every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
 5. **The figures in an answer are in its quotes.**
-6. **The quote supports the answer.** Code cannot check this, so a second request shows a model only the quotes and the answer. If it does not say yes, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` by a model, or `unchecked`.
+6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
 
 A model that fails gets one more try.
 

@@ -32,6 +32,14 @@ def test_answer_with_its_quote(
     assert f'"{FEE}" (0-{len(FEE)})' in out
 
 
+def test_an_answer_in_doubt_is_marked(
+    contract: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    use(monkeypatch, Fake(says(("The fee is $5,000.", FEE)), blind="unclear"))
+    assert command.main([contract, "What is the fee?", "--ollama", "m"]) == 1
+    assert "A (check the text): The fee is $5,000." in capsys.readouterr().out
+
+
 def test_nothing_found_as_json(
     contract: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
