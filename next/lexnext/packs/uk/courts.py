@@ -6,12 +6,13 @@ from __future__ import annotations
 import json
 import re
 from bisect import bisect_right
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from importlib.resources import files
 
 from lexnext import Candidate, Context, ExtractorSpec, LazyResource, ReferenceValue, TextView
 
+from .layout import Closed
 from .legislation import BRITISH
 
 
@@ -77,6 +78,7 @@ _SEATED = frozenset(
         "Combined Court",
     }
 )
+_SITS_AT = frozenset({"Crown Court", "County Court", "Family Court"})
 _SEAT = re.compile(
     r"(?<![A-Za-z])(?P<seat>[A-Z][a-z]+(?:[-\s](?:[A-Z][a-z]+|upon|on|of|and)){0,3})\s{1,2}$"
 )
@@ -98,6 +100,13 @@ _NOT_SEATS = frozenset(
         "Each",
     }
 )
+_AT = re.compile(
+    r"\s{1,2}(?:sitting\s{1,2})?(?:at|AT)\s{1,2}(?P<seat>[A-Z][A-Za-z]+(?:(?:[ -](?:upon|under|on|le|UPON|UNDER|ON|LE))?[ -][A-Z][A-Za-z]+){0,3})"
+)
+_CHAMBER = re.compile(
+    r"\s{1,2}(?P<chamber>(?:[A-Z][A-Za-z&]+,?\s{1,2}){1,6}(?:Chamber|CHAMBER))\b(?:\s{1,2}\((?P<list>[A-Z][A-Za-z ]{2,40})\))?"
+)
+_A_JUDGE = re.compile(r"\s{1,2}(?:Judges?|JUDGES?|Rules?)\b")
 _COURTS_OF = re.compile(
     r"\b(?:(?P<adjective>English|Scottish|Welsh|Northern Irish)\s{1,3}[Cc]ourts?|"
     r"[Cc]ourts?\s{1,3}of\s{1,3}(?P<place>England(?:\s{1,3}(?:and|&)\s{1,3}Wales)?|Scotland|Northern\s{1,3}Ireland|"
@@ -227,7 +236,11 @@ class UKCourts:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each named court."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed, context))
+
+    def _find(self, closed: Closed, context: Context) -> Iterator[Candidate]:
+        text = closed.text
         names = _NAMES.get()
         laws = [
             law
@@ -235,7 +248,14 @@ class UKCourts:
             for law in context.results(kind)
             if isinstance(law.value, ReferenceValue) and law.value.status == "resolved"
         ]
-        spans = sorted((law.start, law.end) for law in laws)
+        spans = sorted((closed.inside(law.start), closed.inside(law.end)) for law in laws)
+        # Other packs report laws too. Only a British one shows that a court is British.
+        british = sorted(
+            (closed.inside(law.start), closed.inside(law.end))
+            for law in laws
+            if isinstance(law.value, ReferenceValue)
+            and (law.value.jurisdiction or "").startswith("gb")
+        )
         for match in names.pattern.finditer(text):
             place = bisect_right(spans, (match.start(), 1 << 60)) - 1
             if place >= 0 and spans[place][1] > match.start():
@@ -247,6 +267,8 @@ class UKCourts:
                 text[max(0, match.start() - 5) : match.start()]
             ):
                 continue
+            if _A_JUDGE.match(text, match.end()):
+                continue  # "First-tier Tribunal Judge Osei" is a person
             if shared:
                 word = _WORD_BEFORE.search(text, max(0, match.start() - 30), match.start())
                 if _ELSEWHERE.match(text, match.end()) or (
@@ -254,8 +276,8 @@ class UKCourts:
                 ):
                     continue
                 near = max(0, match.start() - _NEAR), match.end() + _NEAR
-                law = bisect_right(spans, (near[1], 0)) - 1
-                if not (law >= 0 and spans[law][1] > near[0]) and not BRITISH.search(text, *near):
+                law = bisect_right(british, (near[1], 0)) - 1
+                if not (law >= 0 and british[law][1] > near[0]) and not BRITISH.search(text, *near):
                     continue
             start = match.start()
             fields: dict[str, str] = {}
@@ -263,12 +285,19 @@ class UKCourts:
             if seat and seat["seat"].split()[0] not in _NOT_SEATS:
                 fields["seat"] = " ".join(seat["seat"].split())
                 start = seat.start("seat")
+            end = match.end()
+            if name.title() in _SITS_AT and (at := _AT.match(text, end)) and not seat:
+                fields["seat"] = " ".join(at["seat"].split()).title()
+                end = at.end()
+            elif name.lower() == "first-tier tribunal" and (part := _CHAMBER.match(text, end)):
+                fields["chamber"] = " ".join(part["chamber"].split()).title()
+                end = part.end()
             ids = tuple(f"ukcourt:{c.id}" for c in courts)
             only = courts[0] if len(courts) == 1 else None
             yield Candidate(
                 kind="citation.court",
                 start=start,
-                end=match.end(),
+                end=end,
                 value=ReferenceValue(
                     fields=tuple(fields.items()),
                     jurisdiction=courts[0].jurisdiction,

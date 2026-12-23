@@ -16,6 +16,10 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
+import pytest
+
+from lexnlp.extract.all_locales.languages import UnsupportedLocaleError
+
 # ---------------------------------------------------------------------------
 # copyrights dispatcher
 # ---------------------------------------------------------------------------
@@ -86,14 +90,11 @@ class TestCopyrightsGetAnnotationsRouting:
             list(mod.get_copyright_annotations("pt-BR", "some text"))
         mock_pt.assert_called_once()
 
-    def test_unknown_locale_falls_back_to_en(self) -> None:
-        """An unregistered locale code should fall back to the EN routine."""
+    def test_unknown_locale_raises(self) -> None:
         from lexnlp.extract.all_locales import copyrights as mod
 
-        mock_en = MagicMock(return_value=iter([]))
-        with patch.dict(mod.ROUTINE_BY_LOCALE, {"en": mock_en}):
+        with pytest.raises(UnsupportedLocaleError):
             list(mod.get_copyright_annotations("xx", "some text"))
-        mock_en.assert_called_once()
 
     def test_en_locale_calls_en_routine(self) -> None:
         from lexnlp.extract.all_locales import copyrights as mod
@@ -176,13 +177,11 @@ class TestDatesGetAnnotationsRouting:
             list(mod.get_date_annotations("pt-BR", "15 de março de 2024"))
         mock_pt.assert_called_once()
 
-    def test_unknown_locale_falls_back_to_en(self) -> None:
+    def test_unknown_locale_raises(self) -> None:
         from lexnlp.extract.all_locales import dates as mod
 
-        mock_en = MagicMock(return_value=iter([]))
-        with patch.dict(mod.ROUTINE_BY_LOCALE, {"en": mock_en}):
+        with pytest.raises(UnsupportedLocaleError):
             list(mod.get_date_annotations("zz", "some text"))
-        mock_en.assert_called_once()
 
     def test_de_locale_calls_de_routine(self) -> None:
         """
@@ -264,13 +263,11 @@ class TestDefinitionsGetAnnotationsRouting:
             list(mod.get_definition_annotations("pt-BR", "X significa Y"))
         mock_pt.assert_called_once()
 
-    def test_unknown_locale_falls_back_to_en(self) -> None:
+    def test_unknown_locale_raises(self) -> None:
         from lexnlp.extract.all_locales import definitions as mod
 
-        mock_en = MagicMock(return_value=iter([]))
-        with patch.dict(mod.ROUTINE_BY_LOCALE, {"en": mock_en}):
+        with pytest.raises(UnsupportedLocaleError):
             list(mod.get_definition_annotations("zz", "some text"))
-        mock_en.assert_called_once()
 
     def test_en_locale_calls_en_routine(self) -> None:
         from lexnlp.extract.all_locales import definitions as mod

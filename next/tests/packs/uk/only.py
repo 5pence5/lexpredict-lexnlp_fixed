@@ -4,4 +4,7 @@ from functools import partial
 
 from lexnext import extract as _extract
 
-extract = partial(_extract, extractors=["uk.legislation", "uk.cases", "uk.courts", "uk.numbers"])
+extract = partial(
+    _extract,
+    extractors=["uk.legislation", "uk.rulebooks", "uk.cases", "uk.courts", "uk.numbers"],
+)

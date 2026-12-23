@@ -1,0 +1,56 @@
+"""Optional: ask a language model about a document, and check every quote.
+
+Nothing here runs unless you build a model and pass it in. A model on another
+machine also needs ``allow_send_to`` with that machine's name.
+"""
+
+from lexnext.ai.asking import Asker, ask, ask_many, fill
+from lexnext.ai.claude import Claude
+from lexnext.ai.errors import (
+    AIError,
+    ContextOverflowError,
+    MaskLeakError,
+    ModelError,
+    SendingNotAllowedError,
+)
+from lexnext.ai.extractor import FieldExtractor
+from lexnext.ai.fields import Field
+from lexnext.ai.models import Destination, Model, Reply, Request
+from lexnext.ai.ollama import Ollama
+from lexnext.ai.openai_compatible import OpenAICompatible
+from lexnext.ai.quotes import QuoteFinder
+from lexnext.ai.reading import Mask
+from lexnext.ai.recording import Recorder, Replay
+from lexnext.ai.results import Answer, Call, FieldResult, Filled, Found, Quote, Statement
+
+__all__ = [
+    "AIError",
+    "Answer",
+    "Asker",
+    "Call",
+    "Claude",
+    "ContextOverflowError",
+    "Destination",
+    "Field",
+    "FieldExtractor",
+    "FieldResult",
+    "Filled",
+    "Found",
+    "Mask",
+    "MaskLeakError",
+    "Model",
+    "ModelError",
+    "Ollama",
+    "OpenAICompatible",
+    "Quote",
+    "QuoteFinder",
+    "Recorder",
+    "Replay",
+    "Reply",
+    "Request",
+    "SendingNotAllowedError",
+    "Statement",
+    "ask",
+    "ask_many",
+    "fill",
+]

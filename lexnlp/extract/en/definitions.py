@@ -6,16 +6,18 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
+from bisect import bisect_right
 from collections.abc import Generator
 
 from lexnlp.extract.common.annotation_locator_type import AnnotationLocatorType
 from lexnlp.extract.common.annotations.definition_annotation import DefinitionAnnotation
 from lexnlp.extract.en.definition_parsing_methods import (
     DefinitionCaught,
-    filter_definitions_for_self_repeating,
     get_definition_list_in_sentence,
+    get_normalized_sentence,
 )
-from lexnlp.extract.ml.en.definitions.layered_definition_detector import LayeredDefinitionDetector
+from lexnlp.extract.en.definition_structure import DefinitionSpan, find_definition_spans
+from lexnlp.extract.ml.en.definitions.definition_candidate_detector import DefinitionCandidateDetector
 from lexnlp.nlp.en.segments.sentences import get_sentence_span
 
 
@@ -28,37 +30,68 @@ def get_definitions_in_sentence(sentence: str, return_sources=False, decode_unic
             yield df.name
 
 
-def get_definition_objects_list(text, decode_unicode=True) -> list[DefinitionCaught]:
+def get_definition_objects_list(
+    text, decode_unicode=True, spans: list[DefinitionSpan] | None = None
+) -> list[DefinitionCaught]:
     """
     :param text: text to search for definitions
-    :param decode_unicode:
+    :param decode_unicode: replace typographic quotes and the like by ASCII characters in the source sentences
+    :param spans: definitions which were already found in ``text``, by default those the rules find
     :return: a list of found definitions - objects of class DefinitionCaught
     """
+    if spans is None:
+        spans = find_definition_spans(text)
+    if not spans:
+        return []
+    sentences = list(get_sentence_span(text))
+    starts = [sentence[0] for sentence in sentences]
     definitions = []
-    for sentence in get_sentence_span(text):  # type: Tuple[int, int, str]
-        definitions += get_definition_list_in_sentence(sentence, decode_unicode)
-    definitions = filter_definitions_for_self_repeating(definitions)
+    for span in spans:
+        start, end = span.term_span
+        i = bisect_right(starts, start) - 1
+        inside = i >= 0 and start < sentences[i][1]
+        source = sentences[i][2] if inside else text[start:end]
+        definitions.append(
+            DefinitionCaught(
+                get_normalized_sentence(span.term, decode_unicode),
+                get_normalized_sentence(source, decode_unicode),
+                span.term_span,
+                structure=span,
+            )
+        )
     return definitions
 
 
-parser_ml_classifier = LayeredDefinitionDetector()
+# Call parser_ml_classifier.load_compressed() before using AnnotationLocatorType.MlWordVectorBased
+parser_ml_classifier = DefinitionCandidateDetector()
+
+
+def _locate_definitions(text: str, decode_unicode: bool, locator_type: AnnotationLocatorType) -> list[DefinitionCaught]:
+    spans = None
+    if locator_type == AnnotationLocatorType.MlWordVectorBased:
+        if not parser_ml_classifier.initialized:
+            raise Exception('"parser_ml_classifier" object should be initialized (call load_compressed method)')
+        spans = parser_ml_classifier.find_definition_spans(text)
+    return get_definition_objects_list(text, decode_unicode, spans)
 
 
 def get_definition_annotations(text: str, **kwargs) -> Generator[DefinitionAnnotation]:
     decode_unicode = kwargs.get("decode_unicode", True)
     locator_type = kwargs.get("locator_type", AnnotationLocatorType.RegexpBased)
 
-    if locator_type == AnnotationLocatorType.MlWordVectorBased:
-        if not parser_ml_classifier.initialized:
-            raise Exception('"parser_ml_classifier" object should be initialized (call load_compressed method)')
-        ants = parser_ml_classifier.get_annotations(text)
-        for ant in ants:
-            yield ant
-        return
-
-    # use Regexp-based locator
-    for d in get_definition_objects_list(text, decode_unicode=decode_unicode):
-        ant = DefinitionAnnotation(coords=d.coords, text=d.text, name=d.name)
+    for d in _locate_definitions(text, decode_unicode, locator_type):
+        structure = d.structure
+        meaning = structure.meaning_span if structure else None
+        ant = DefinitionAnnotation(
+            coords=d.coords,
+            text=d.text,
+            name=d.name,
+            kind=structure.kind if structure else None,
+            definition=text[slice(*meaning)] if meaning else None,
+            definition_coords=meaning,
+            aliases=structure.aliases if structure else (),
+            scope=structure.scope if structure else None,
+        )
         yield ant
 
 
@@ -79,14 +112,7 @@ def get_definitions(
     :param locator_type: use default (Regexp-based) or ML-based locator
     :return: Generator[name] or Generator[name, text] or Generator[name, text, coords]
     """
-    if locator_type == AnnotationLocatorType.MlWordVectorBased:
-        if not parser_ml_classifier.initialized:
-            raise Exception('"parser_ml_classifier" object should be initialized (call load_compressed method)')
-        definitions = parser_ml_classifier.get_annotations(text)
-    else:
-        definitions = get_definition_objects_list(text, decode_unicode)
-
-    for df in definitions:
+    for df in _locate_definitions(text, decode_unicode, locator_type):
         if return_coords:
             yield df.name, df.text, (df.coords[0], df.coords[1])
         elif return_sources:

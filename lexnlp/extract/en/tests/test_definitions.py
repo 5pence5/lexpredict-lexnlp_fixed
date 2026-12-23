@@ -20,7 +20,6 @@ __email__ = "support@contraxsuite.com"
 
 # Project imports
 import datetime
-import os
 from unittest import TestCase
 
 from lexnlp.extract.common.annotation_locator_type import AnnotationLocatorType
@@ -32,11 +31,9 @@ from lexnlp.extract.en.definitions import (
     get_definitions_in_sentence,
     parser_ml_classifier,
 )
-from lexnlp.extract.ml.environment import ENV_EN_DATA_DIRECTORY
 from lexnlp.tests.utility_for_testing import load_resource_document
 
-TRAINED_MODEL_PATH = os.path.join(ENV_EN_DATA_DIRECTORY, "definition_model_layered.skops.zip")
-parser_ml_classifier.load_compressed(TRAINED_MODEL_PATH)
+parser_ml_classifier.load_compressed()
 
 
 class TestEnglishDefinitions(TestCase):
@@ -124,7 +121,7 @@ of Trust") dated August 29, 1997, is executed and
         """
         Verify extraction of multi-token definitions when singular and plural forms are presented together.
 
-        Asserts that three definition annotations containing "Obligation" are produced from text where the singular and plural definienda appear in a parenthetical (each an “Obligation” and collectively, the “Obligations”).
+        Asserts that two definition annotations, one for each quoted term, are produced from text where the singular and plural definienda appear in a parenthetical (each an “Obligation” and collectively, the “Obligations”).
         """
         text = """
         Obligation No. 39, the outstanding Obligations relating to other indebtedness and obligations of the
@@ -134,9 +131,7 @@ interest on the Taxable Bonds (each an “Obligation” and collectively, the �
 interests in (i) the Gross Revenues of each Member of the Obligated Group and (ii) the moneys on deposit from time
 to time in the Gross Revenue Fund established under the Master Indenture. """
         definitions = list(get_definition_annotations(text))
-        self.assertEqual(3, len(definitions))
-        for df in definitions:
-            self.assertTrue("Obligation" in df.name)
+        self.assertEqual(["Obligation", "Obligations"], [df.name for df in definitions])
 
     def test_capitalized_with_trigger(self):
         text = (
@@ -181,17 +176,17 @@ to time in the Gross Revenue Fund established under the Master Indenture. """
         defs = list(get_definition_annotations(text))
         self.assertEqual(1, len(defs))
 
-    def test_reffered_to_def_excess_words(self):
+    def test_long_quoted_term(self):
         text = (
             "“Aggregate Delayed Draw Term Loan Ending Commitment” shall mean the combined Revolving Loan "
             + "Commitments of the Revolving Lenders, which shall initially on the Closing Date be in the amount "
             + "of $99,000,000, as such amount may be increased in accordance with Section 9.92(b)."
         )
         defs = list(get_definition_annotations(text))
-        self.assertEqual(0, len(defs))
+        self.assertEqual(["Aggregate Delayed Draw Term Loan Ending Commitment"], [d.name for d in defs])
 
     def test_too_long_definition(self):
-        text = '''any such excess being referred to as a "Combined BISS Deficit Alpha Beta Gamma Cappa Zeta"'''
+        text = 'any such excess being referred to as a "' + "Combined BISS Deficit " * 10 + '"'
         defs = list(get_definition_annotations(text))
         self.assertEqual(0, len(defs))
 
@@ -352,7 +347,7 @@ to time in the Gross Revenue Fund established under the Master Indenture. """
         """
         Verifies that definition extraction tolerates unbalanced or corrupted quotation marks and excludes invalid quote contexts.
 
-        First case: a noisy string with mismatched single/double quotes should yield one definition with name "authorized". Second case: an input with an unclosed/ill-formed quote spanning lines should yield no definitions.
+        First case: a noisy string with mismatched single/double quotes should yield one definition with name "authorized". Second case: a term which opens with a double and closes with a single quote on the next line.
         """
         text = """Buthrzd d"uatc-\nmunicate the acceptance of the offer to the between
                 so-called 'authorized" and unauthre\nofferor. """
@@ -366,7 +361,7 @@ to time in the Gross Revenue Fund established under the Master Indenture. """
             + "head' shall mean the Director, the Deputy Director, or the Executive of the Agency."
         )
         definitions = list(get_definition_annotations(text))
-        self.assertEqual(len(definitions), 0)
+        self.assertEqual(["Agency head"], [d.name for d in definitions])
 
     def test_emma(self):
         text = """This website, emma.msrb.org, including the Electronic Municipal
@@ -454,7 +449,7 @@ of income of the Borrower for such period.
             + "for the Borrower, from time to time from the date"
         )
         definitions = list(get_definition_annotations(text))
-        self.assertEqual(3, len(definitions))
+        self.assertEqual(["Modify", "Modification"], [d.name for d in definitions])
 
     def test_quotes_removed(self):
         text = "(each an “Obligation” and collectively, the “Obligations”)"
@@ -469,9 +464,8 @@ of income of the Borrower for such period.
         STATEMENT (this "Deed of Trust") dated August 29, 1997, is executed and
         delivered by Trustor for good and valuable consideration, the receipt and
         adequacy of which are hereby acknowledge by Trustor."""
-        _ = list(get_definition_annotations(sentence, locator_type=AnnotationLocatorType.MlWordVectorBased))
-        # self.assertGreater(len(definitions), 0)
-        # self.assertEqual('Deed of Trust', definitions[0].name)
+        definitions = list(get_definition_annotations(sentence, locator_type=AnnotationLocatorType.MlWordVectorBased))
+        self.assertEqual(["Deed of Trust"], [d.name for d in definitions])
 
     def test_overlapping_defs(self):
         """

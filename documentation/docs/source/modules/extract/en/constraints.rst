@@ -72,6 +72,19 @@ Example ::
     [('no less than', 'the rate shall be', '')]
 
 
+The limit of a constraint
+-------------------------
+.. autofunction:: get_constraint_annotations
+
+``operator`` is one of ``>=``, ``<=``, ``>``, ``<`` and ``==``, and ``value`` is the limit. Both are ``None``
+when the phrase limits nothing, as in "within the Territory"::
+
+    >>> text = "The Buyer shall give not less than thirty (30) days notice."
+    >>> for ant in lexnlp.extract.en.constraints.get_constraint_annotations(text):
+    ...     print((ant.constraint, ant.operator, ant.value, ant.value_type))
+    ('not less than', '>=', 'thirty (30) days', 'duration')
+
+
 Customizing constraint statement extraction
 -------------------------------------------
 
