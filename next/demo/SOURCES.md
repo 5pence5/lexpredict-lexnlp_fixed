@@ -6,6 +6,11 @@ by The Atticus Project, licensed CC BY 4.0:
 `CUAD_v1/CUAD_v1.json`, fetched 2026-12-23. The contracts were filed publicly
 with the US Securities and Exchange Commission. CUAD's labels were not used.
 
+The CC BY 4.0 licence covers the dataset. CUAD's README adds: "We make no
+representations or warranties regarding the license status of the underlying
+contracts, which are publicly available and downloadable from EDGAR." So nobody
+has confirmed a licence for the contract texts themselves.
+
 | Folder | CUAD title |
 | --- | --- |
 | `terpene-supply` | FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT |

@@ -71,7 +71,7 @@
     doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
     doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
-    entry.result.sample ? `Source: ${entry.result.sample.source}, from the CUAD dataset (CC BY 4.0).` : "");
+    entry.result.sample ? `Source: ${entry.result.sample.source}, from the Contract Understanding Atticus Dataset (CUAD) v1 by The Atticus Project, whose own licence is CC BY 4.0. Changed here: signatories’ names, email addresses and phone numbers are masked.` : "");
     $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
       ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(depthOf(c) - 1) + X.titleOf(c))));
     drawChips(); drawPaper(); drawStrip(); drawPanels();

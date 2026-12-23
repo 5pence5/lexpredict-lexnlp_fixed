@@ -56,7 +56,9 @@ def test_every_fact_quotes_the_text(sample: dict[str, Any]) -> None:
 @pytest.mark.parametrize("sample", explorer.load_samples(), ids=lambda s: s["key"])
 def test_samples_say_so_and_hold_no_contact_details(sample: dict[str, Any]) -> None:
     assert "Sample written by Claude" in sample["result"]["sample"]["note"]
-    assert not re.search(r"@\w|\d{3}-\d{3}-\d{4}", sample["text"])
+    for words in (sample["text"], json.dumps(sample["result"]), json.dumps(sample["live"])):
+        assert not re.search(r"\w@\w|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b", words)
+        assert not re.search(r"/s/ (?!\[)|Name: +(?!\[|Name:|\s)\w", words)
 
 
 def test_an_ambiguous_quote_stops_the_build() -> None:
