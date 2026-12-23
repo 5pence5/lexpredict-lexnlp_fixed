@@ -24,10 +24,13 @@ from .words import (
     ANY_MONEY,
     AUTOMATIC,
     BARE_BREACH,
+    BEYOND_CONTROL,
     CAUSED_BY,
     COSTS,
+    DEFECTS,
     DENIAL,
     EACH_TIME,
+    EXCUSED,
     FAILURE,
     GENERAL_BREACH,
     GONE_WRONG,
@@ -39,6 +42,8 @@ from .words import (
     LIMIT_START,
     MISSED,
     MONEY_BACK,
+    NO_CONSENT,
+    NO_DUTY,
     NO_FAILURE,
     NOT_AGREED,
     OWING,
@@ -50,14 +55,18 @@ from .words import (
     POINTS_BACK,
     PROVISO,
     PUTS_RIGHT,
+    REFUSES,
     RUNS,
     SAME_THING,
+    SECOND_CHANCE,
+    SUCH_BREACH,
     SUMS_AT_MOST,
     TAKE_FROM,
     THAT_CASE,
     THEN,
     UNPAID,
     UNTIL_PAID,
+    WARRANTY,
     content,
 )
 
@@ -116,6 +125,10 @@ _ANY_SUM: Final = frozenset(
         " instalment make receive interest undisputed properly debt"
     )
 )
+_SHORT: Final = 60  # a passage that says little besides "for any such breach"
+_NEXT: Final = 300  # how near "such a breach" must stand to the duty it speaks of
+_CONSENT: Final = frozenset(content("prior written consent approval permission either"))
+_MADE_GOOD: Final = re.compile(r"\b(?:replac|repair|correct|remed|refund|credit|re-?perform)", re.I)
 _LEAD: Final = 90  # how far back from a reference to look for "notwithstanding"
 
 
@@ -628,6 +641,8 @@ class _Builder:
             # Named failures go first, so that a catch-all does not take their links.
             limbs.sort(key=lambda limb: bool(GENERAL_BREACH.search(self.says(limb))))
             blamed = [w for limb in limbs if (w := self.blame(duty, limb)).parties]
+            if self.excuses(duty):
+                continue
             for limb in limbs:
                 at_fault = self.blame(duty, limb)
                 if not at_fault.parties and len(limbs) > 1 and blamed:
@@ -640,11 +655,37 @@ class _Builder:
             second = THEN.search(said) and not duty.norm.conditions
             if (TAKE_FROM.search(said) or second) and not places:
                 self.follow_remedy(index, duty, second=bool(second))
+            if not places and DEFECTS.search(said) and not WARRANTY.search(said):
+                self.make_good(duty)
             if not places and PUTS_RIGHT.search(said):
                 wrong = [c for c in duty.norm.conditions if GONE_WRONG.search(self.says(c))]
                 loose += [(duty, c, UNKNOWN) for c in wrong]
         for remedy, place, at_fault in loose:
             self.leave_open(remedy, place, at_fault)
+
+    def make_good(self, remedy: _Duty) -> None:
+        """Link "any defects must be replaced" to the warranty beside it."""
+        said = self.says(remedy.norm.range)
+        if remedy.norm.kind != "obligation" or not _MADE_GOOD.search(said):
+            return
+        for duty in self.duties:
+            near = duty.clause == remedy.clause or self.siblings(duty, remedy)
+            if near and duty is not remedy and WARRANTY.search(self.says(duty.norm.range)):
+                self.breach(duty, remedy, "duty", "warranty", remedy.norm.range, 0.8)
+
+    def excuses(self, duty: _Duty) -> bool:
+        """Link "not liable for a failure beyond its control" to all it excuses."""
+        said = self.says(duty.norm.range)
+        if duty.norm.kind != "exemption" or not EXCUSED.search(said):
+            return False
+        causes = (duty.norm.range, *duty.norm.conditions)
+        if not any(BEYOND_CONTROL.search(self.says(c)) for c in causes):
+            return False
+        for other in self.duties:
+            freed = not duty.who.parties or set(other.who.parties) & set(duty.who.parties)
+            if other.norm.kind in _BINDING and other.who.parties and freed:
+                self.breach(other, duty, "agreement", "excuse", duty.norm.range, 0.8)
+        return True
 
     def leave_open(self, remedy: _Duty, place: Range, at_fault: Who) -> None:
         """Ask the judge what a failure is a failure of, or mark its remedy as unlinked."""
@@ -677,7 +718,7 @@ class _Builder:
                 if duty.norm.id in chosen:
                     self.link(
                         duty.norm.id, remedy.norm.id, "on_breach", "judge", [place], 0.6,
-                        {"scope": "duty"},
+                        {"scope": "duty", "certain": False},
                     )  # fmt: skip
             if chosen:
                 return
@@ -793,6 +834,7 @@ class _Builder:
             c for c in norm.conditions
             if (FAILURE.search(NO_FAILURE.sub(" ", self.says(c))) or self.listed_events(c))
             and not NOT_AGREED.search(self.says(c))
+            and not NO_DUTY.search(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
         if not out and OWING.search(self.says(norm.range)):
@@ -807,6 +849,21 @@ class _Builder:
             said = self.says(norm.range)
             if BARE_BREACH.search(cue[0]) or UNPAID.search(said) or CAUSED_BY.search(said):
                 return [(cue.start(), norm.end)]
+        said = self.says(norm.range)
+        broken = GENERAL_BREACH.search(NO_FAILURE.sub(lambda m: " " * len(m[0]), said))
+        tells = re.search(r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", said, re.I)
+        if broken and not tells and norm.kind != "prohibition" and not NO_DUTY.search(said):
+            return [(norm.start + broken.start(), norm.end)]
+        act = self.says(norm.action or norm.range)
+        cue = FAILURE.search(self.text, norm.start, norm.end)
+        if (
+            cue
+            and norm.kind in {"right", "permission"}
+            and REFUSES.search(act)
+            and not NO_DUTY.search(said)
+            and not NOT_AGREED.search(said)
+        ):
+            return [(cue.start(), norm.end)]
         start, _ = self.sentence(norm.start)
         lead = self.text[max(start, norm.start - 40) : norm.start]
         if re.search(r"\b(?:failing\s+which|otherwise)\W*$", lead, re.I):
@@ -823,7 +880,11 @@ class _Builder:
     ) -> None:
         said = self.says(place)
         cue = FAILURE.search(said)
-        general = bool(GENERAL_BREACH.search(said))
+        general = bool(GENERAL_BREACH.search(said)) and not (
+            SUCH_BREACH.search(said) and len(said) < _SHORT
+        )
+        if general and SECOND_CHANCE.search(self.says(remedy.norm.range)):
+            return
         if not at_fault.parties and UNPAID.search(said):
             at_fault = self.late_payer(remedy)
         if general and not at_fault.parties and len(remedy.who.parties) == 1:
@@ -858,6 +919,18 @@ class _Builder:
                 if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
                     self.breach(duty, remedy, "agreement", "general_breach", place, 0.8)
             return
+        if NO_CONSENT.search(said):
+            banned = [
+                d
+                for d in targets
+                if d.norm.kind == "prohibition"
+                and NO_CONSENT.search(self.says(d.norm.range))
+                and words & d.words - _CONSENT
+            ]
+            for duty in banned:
+                self.breach(duty, remedy, "duty", "done_without_consent", place, 0.85)
+            if banned:
+                return
         if self.is_unpaid(index, remedy, said, words):
             goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
             if ANY_MONEY.search(said):
@@ -869,7 +942,7 @@ class _Builder:
                 self.breach(duty, remedy, "duty", "unpaid", place, 0.8)
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
-        self.fail_by_topic(index, remedy, place, words, targets, weights)
+        self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
 
     @staticmethod
     def which_sum(owed: list[_Duty], goods: set[str], words: set[str]) -> list[_Duty]:
@@ -1097,9 +1170,19 @@ class _Builder:
         words: set[str],
         targets: list[_Duty],
         weights: Mapping[str, int],
+        at_fault: Who,
     ) -> None:
         said = self.says(place)
         late = bool(LATENESS.search(said))
+        last = self.duties[index - 1] if index else None
+        if (
+            last in targets
+            and last is not None
+            and SUCH_BREACH.search(said)
+            and 0 <= remedy.norm.start - last.norm.end < _NEXT
+        ):
+            self.breach(last, remedy, "duty", "previous_duty", place, 0.85)
+            return
         if SAME_THING.search(said):
             near = [
                 d for d in self.duties[:index]
@@ -1108,7 +1191,17 @@ class _Builder:
             ]  # fmt: skip
             if near:
                 duty = max(near, key=lambda d: (len(words & d.words), d.norm.start))
-                self.breach(duty, remedy, "duty", "previous_duty", place, 0.85)
+                if SUCH_BREACH.search(said):
+                    duty = near[-1]
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "previous_duty",
+                    place,
+                    0.85,
+                    certain=self.is_plain(duty, remedy, place, at_fault),
+                )
                 return
         # A word that no duty uses says little about which duty is meant.
         total = sum(1 / weights[w] if w in weights else 0.3 for w in words)
@@ -1134,7 +1227,13 @@ class _Builder:
             for score, duty in scored:
                 if score >= best * 0.8:
                     self.breach(
-                        duty, remedy, "duty", "same_subject", place, min(0.85, 0.4 + score / 3)
+                        duty,
+                        remedy,
+                        "duty",
+                        "same_subject",
+                        place,
+                        min(0.85, 0.4 + score / 3),
+                        certain=self.is_plain(duty, remedy, place, at_fault),
                     )
             return
         if back:
@@ -1144,8 +1243,28 @@ class _Builder:
                 if late and duty.norm.kind in {"permission", "right"} and duty.timed:
                     return  # an option not taken up in time, which is no breach
                 if duty in targets and (duty.timed or not late):
-                    self.breach(duty, remedy, "duty", "previous_duty", place, 0.8)
+                    self.breach(
+                        duty,
+                        remedy,
+                        "duty",
+                        "previous_duty",
+                        place,
+                        0.8,
+                        certain=self.is_plain(duty, remedy, place, at_fault),
+                    )
                     return
+
+    def is_plain(self, duty: _Duty, remedy: _Duty, place: Range, at_fault: Who) -> bool:
+        """Whether shared words are enough to say that a remedy is for this duty.
+
+        They are when the text says who failed, that party alone owes the duty, and the
+        two stand together. On real contracts, shared words alone were mostly chance.
+        """
+        if SUCH_BREACH.search(self.says(place)):
+            before = self.duties[: self.duties.index(remedy)]
+            return bool(before) and before[-1] is duty
+        near = duty.clause == remedy.clause or self.siblings(duty, remedy)
+        return near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
 
     def pays_for_breach(self, duty: _Duty) -> bool:
         """Whether a duty is the price of a breach. "Still not open" is not about the price."""
@@ -1172,10 +1291,12 @@ class _Builder:
         place: Range,
         confidence: float,
         *evidence: Range,
+        certain: bool = True,
     ) -> None:
         self.link(
             duty.norm.id, remedy.norm.id, "on_breach", rule, [place, *evidence],
-            confidence * remedy.norm.confidence, {"scope": scope},
+            confidence * remedy.norm.confidence * (1 if certain else 0.5),
+            {"scope": scope, "certain": certain},
         )  # fmt: skip
 
     # -- limits on what it can cost -------------------------------------------

@@ -38,14 +38,18 @@ def to_markdown(answer: Answer) -> str:
         for match in answer.unnamed:
             lines += _match(match, answer.query.consequences)
     general: dict[str, tuple[Quote, set[str]]] = {}
+    excuses: list[Quote] = []
     for match in (*answer.matches, *answer.unnamed):
         for item in match.consequences:
             if item.scope == "agreement":
+                if item.rule == "excuse":
+                    excuses.append(item.quote)
                 general.setdefault(item.duty, (item.quote, set()))[1].add(match.duty)
     total = len(answer.matches) + len(answer.unnamed)
     for quote, duties in general.values():
+        what = "Excuse for" if quote in excuses else "After a serious breach of"
         reach = "any of these" if len(duties) == total else f"{len(duties)} of these {total}"
-        lines.append(f"- After a serious breach of {reach}: {_cite(quote)}")
+        lines.append(f"- {what} {reach}: {_cite(quote)}")
     if answer.check:
         lines.append(
             "The contract also states these remedies, which could not be tied to one duty:"
@@ -71,10 +75,11 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
         for quote in quotes:
             yield f"  - {title}: {_cite(quote)}"
     specific = [c for c in match.consequences if c.scope != "agreement"]
-    if breach and not specific:
+    if breach and not any(c.certain for c in specific):
         yield "  - If not done: no consequence is stated for this duty itself."
     for item in specific:
-        yield f"  - If not done: {_cite(item.quote)}"
+        lead = "If not done" if item.certain else "May apply if not done, check the text"
+        yield f"  - {lead}: {_cite(item.quote)}"
         for quote in item.amounts:
             yield f"    - Amount: {_cite(quote)}"
         for quote in item.limits:

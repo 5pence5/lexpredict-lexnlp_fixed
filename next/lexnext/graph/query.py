@@ -72,6 +72,8 @@ class Consequence:
     """The words that join it to the duty."""
     rule: str
     confidence: float
+    certain: bool = True
+    """False when only shared words join the two. Show it as something to check."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -331,6 +333,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         why=tuple(_quote(graph, s, clause) for s in edge.evidence),
         rule=edge.rule,
         confidence=edge.confidence,
+        certain=bool(edge.attrs.get("certain", True)),
     )
 
 

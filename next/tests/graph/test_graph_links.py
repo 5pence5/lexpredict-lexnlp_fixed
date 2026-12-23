@@ -5,7 +5,17 @@ from dataclasses import replace
 
 import pytest
 
-from lexnext.graph import Amount, ContractGraph, Facts, Norm, Reference, Term, build_graph
+from lexnext.graph import (
+    Amount,
+    ContractGraph,
+    Facts,
+    Norm,
+    Reference,
+    Term,
+    ask,
+    build_graph,
+    to_markdown,
+)
 
 from .helpers import GOLD, at, clause, load, norm, party
 from .score_links import score
@@ -18,7 +28,8 @@ def links(graph, kind):
 # Floors a little under the scores of the day, on the contracts used for tuning.
 @pytest.mark.parametrize(
     ("kind", "floor"),
-    [("bound", 0.98), ("due", 0.95), ("amount", 0.95), ("on_breach:specific", 0.93),
+    [("bound", 0.98), ("due", 0.95), ("amount", 0.95), ("on_breach:shown", 0.93),
+     ("on_breach:specific", 0.85),
      ("overrides", 0.9), ("limits", 0.9)],
 )  # fmt: skip
 def test_tuning_contracts_stay_linked(kind, floor):
@@ -910,3 +921,157 @@ def test_a_long_gap_in_a_cap_does_not_slow_the_build():
     begun = time.perf_counter()
     build_graph(facts)
     assert time.perf_counter() - begun < 1
+
+
+def certain(text, norms, **rest):
+    graph = build_graph(contract(text, norms, **rest))
+    return {(e.source, e.target): e.attrs["certain"] for e in graph.edges("on_breach")}
+
+
+def test_shared_words_far_away_are_only_something_to_check():
+    text = (
+        "1 Pike shall paint the red barn. 2 Orla shall feed the hens. "
+        "3 If the red barn is not painted, Orla may hire a painter."
+    )
+    found = certain(
+        text,
+        [
+            duty("barn", "Pike shall paint the red barn", "Pike"),
+            duty("hens", "Orla shall feed the hens", "Orla"),
+            duty(
+                "hire",
+                "If the red barn is not painted, Orla may hire a painter",
+                "Orla",
+                kind="permission",
+                conditions=["If the red barn is not painted"],
+            ),
+        ],
+        clauses=[
+            ("1", "1 Pike shall paint the red barn."),
+            ("2", "2 Orla shall feed the hens."),
+            ("3", "3 If the red barn is not painted, Orla may hire a painter."),
+        ],
+    )
+    assert found == {("barn", "hire"): False}
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If a third party has not mown the lawn",
+        "If agreement is not reached on the lawn",
+        "Failing such settlement about the lawn",
+        "If Pike fails to pay its debts",
+        "If this ends for reasons other than default by Pike",
+    ],
+)
+def test_nobody_broke_a_duty(condition):
+    assert not two_steps(condition)
+
+
+def test_doing_it_without_consent_breaks_the_ban_wherever_it_stands():
+    text = (
+        "1 Pike shall not assign the lease without the consent of Orla. 2 Pike shall mow. "
+        "3 Orla may end the lease if Pike assigns it without consent."
+    )
+    found = certain(
+        text,
+        [
+            duty(
+                "ban",
+                "Pike shall not assign the lease without the consent of Orla",
+                "Pike",
+                kind="prohibition",
+            ),
+            duty("mow", "Pike shall mow", "Pike"),
+            duty(
+                "end",
+                "Orla may end the lease if Pike assigns it without consent",
+                "Orla",
+                kind="right",
+                conditions=["if Pike assigns it without consent"],
+            ),
+        ],
+    )
+    assert found == {("ban", "end"): True}
+
+
+def test_a_remedy_for_any_such_breach_belongs_to_the_duty_before():
+    text = "Pike shall not poach staff. Orla is entitled to an injunction for any such breach."
+    found = certain(
+        text,
+        [
+            duty("ban", "Pike shall not poach staff", "Pike", kind="prohibition"),
+            duty(
+                "stop",
+                "Orla is entitled to an injunction for any such breach",
+                "Orla",
+                kind="right",
+                conditions=["for any such breach"],
+            ),
+        ],
+    )
+    assert found == {("ban", "stop"): True}
+
+
+def test_a_storm_excuses_and_is_not_a_price():
+    text = (
+        "Pike shall mow the lawn. "
+        "Pike is not liable for any failure to perform caused by events beyond its control."
+    )
+    graph = build_graph(
+        contract(
+            text,
+            [
+                duty("mow", "Pike shall mow the lawn", "Pike"),
+                duty(
+                    "storm",
+                    "Pike is not liable for any failure to perform caused by events beyond "
+                    "its control",
+                    "Pike",
+                    kind="exemption",
+                ),
+            ],
+        )
+    )
+    assert [(e.source, e.rule) for e in graph.edges("on_breach")] == [("mow", "excuse")]
+    answer = to_markdown(ask(graph, "What must Pike do, and what happens if it does not?"))
+    assert "Excuse for" in answer
+    assert "After a serious breach" not in answer
+
+
+def test_a_second_chance_is_not_what_a_breach_costs():
+    text = (
+        "Pike shall mow the lawn. "
+        "On any breach of this Agreement, Pike has a right to cure the breach."
+    )
+    found = certain(
+        text,
+        [
+            duty("mow", "Pike shall mow the lawn", "Pike"),
+            duty(
+                "cure",
+                "On any breach of this Agreement, Pike has a right to cure the breach",
+                "Pike",
+                kind="right",
+                conditions=["On any breach of this Agreement"],
+            ),
+        ],
+    )
+    assert not found
+
+
+def test_defects_are_made_good_under_the_warranty_beside_them():
+    text = (
+        "1 Pike warrants the mower to be free from defects. "
+        "Any defects must be repaired by Pike within a week."
+    )
+    found = certain(
+        text,
+        [
+            duty("warranty", "Pike warrants the mower to be free from defects", "Pike"),
+            duty("fix", "Any defects must be repaired by Pike within a week", "Pike"),
+        ],
+        clauses=[("1", text)],
+    )
+    assert found == {("warranty", "fix"): True}
