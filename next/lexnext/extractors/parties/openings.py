@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from .introduction import _NOT_A_NAME, Draft, clean, kind_of
+from .introduction import _NOT_A_NAME, Draft, _labels, _paren_end, clean, kind_of
 from .legal_forms import FORM_RE, same_name
 from .names import PERSON_RE, has_form, looks_organisational, read_name
 from .records import Alias
@@ -98,6 +98,11 @@ def read_openings(text: str) -> list[Draft]:
             continue
         seen.add(label)
         add(span, Alias(label, match.start("label"), match.end("label"), True), 3.0)
+        # '("Alder" or the "Company")' gives two labels.
+        opened = text.rfind("(", 0, match.start("label"))
+        for other, a, b in _labels(text, opened, _paren_end(text, opened, len(text))):
+            if other != label and not _NOT_PARTY.match(other):
+                add(span, Alias(other, a, b, is_role(other)), 3.0)
     for match in _FIELD.finditer(text, 0, min(window, 4000)):
         if match["label"] in seen:
             continue
@@ -127,12 +132,14 @@ def read_openings(text: str) -> list[Draft]:
 
 
 def _person_at(text: str, start: int, end: int) -> tuple[int, int] | None:
+    line = text.find("\n", start, end)
+    end = line if line > start else end
     match = PERSON_RE.match(text, start, min(end, start + 60))
     if match is None:
         return None
     words = match[0]
     stop = _NOT_PEOPLE.search(words)
-    value = words[: stop.start()].rstrip(" ,") if stop else words
+    value = (words[: stop.start()] if stop else words).rstrip(" ,\n\t")
     if len(value.split()) < 2 or looks_organisational(value):
         return None
     return start, start + len(value)

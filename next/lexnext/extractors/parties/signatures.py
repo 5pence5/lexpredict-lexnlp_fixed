@@ -12,9 +12,11 @@ stacked and side-by-side blocks.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right, insort
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
+from itertools import accumulate
 
 from .introduction import Draft, clean
 from .legal_forms import FORM_RE, name_key, strip_form
@@ -72,9 +74,10 @@ def find_zones(text: str, drafts: list[Draft]) -> list[tuple[int, int]]:
     zones: list[tuple[int, int]] = []
     cues = [m.start() for m in _ZONE.finditer(text) if m.start() >= floor]
     for match in re.finditer(r"/[sS]/", text):
-        near = any(match.start() - 900 <= c <= match.start() for c in cues)
-        if match.start() >= floor + 250 and not near:
-            cues.append(match.start() - 250)
+        at = match.start()
+        near = bisect_left(cues, at - 900) < bisect_right(cues, at)
+        if at >= floor + 250 and not near:
+            insort(cues, at - 250)
     # The names stand above the signature line.
     cues = [max(floor, c - 160) if text[c : c + 2].lower() == "by" else c for c in cues]
     for start in sorted(cues):
@@ -171,7 +174,9 @@ def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
             after,
         ):
             continue
-        sentence = re.search(r"(?i)\bwitness\b[^.:]*$", text[start : head.start])
+        sentence = re.search(
+            r"(?i)\bwitness\b[^.:]*$", text[max(start, head.start - 600) : head.start]
+        )
         by_next = bool(
             re.match(
                 r"[\s,.:]*(?:\([^)]{0,80}\)\s*)?(?:(?:an?|a)\s[^:]{0,80}?)?(?:By|BY|Per|/[sS]/|Name|Signature|_{3,}|/s)",
@@ -256,7 +261,7 @@ def _tidy_runs(text: str, heads: list[_Head], edges: list[int]) -> list[_Head]:
             out.append(head)
 
     for head in heads:
-        if run and any(run[-1].end <= e < head.start for e in edges):
+        if run and bisect_left(edges, run[-1].end) < bisect_left(edges, head.start):
             close()
             run = []
         run.append(head)
@@ -353,8 +358,12 @@ def _read_zone(text: str, start: int, end: int, drafts: list[Draft]) -> dict[int
     labels = list(_LABEL.finditer(text, start, end))
     heads = _tidy_runs(text, heads, [m.start() for m in labels if m.lastgroup != "other"])
     events: list[tuple[int, int, str, _Head | None]] = [(h.start, h.end, "head", h) for h in heads]
+    ordered = sorted(heads, key=lambda h: h.start)
+    starts = [h.start for h in ordered]
+    reach = list(accumulate((h.end for h in ordered), max))
     for match in labels:
-        if any(h.start <= match.start() < h.end for h in heads):
+        before = bisect_right(starts, match.start())
+        if before and reach[before - 1] > match.start():
             continue
         events.append((match.start(), match.end(), match.lastgroup or "other", None))
     events.sort(key=lambda e: (e[0], e[1]))
@@ -665,7 +674,7 @@ def _fill_columns(
     """Read names and titles that stand in a row under the signature lines, without labels."""
     if not group:
         return
-    after = [e for e in events if e[0] >= group[-1].end]
+    after = events[bisect_left(events, group[-1].end, key=lambda e: e[0]) :]
     own = []
     for event in after:
         if event[3] is not None and event[3] not in group:

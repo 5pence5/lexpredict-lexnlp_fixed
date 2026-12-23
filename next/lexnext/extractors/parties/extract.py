@@ -101,6 +101,12 @@ _PRINT = {
 }
 
 
+# News, which names companies but binds nobody.
+_NO_CONTRACT = re.compile(
+    r"(?i)\bfor\s+immediate\s+release\b|(?:^|\n)\s*(?:press|news)\s+release\b"
+)
+
+
 def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     """Return one record for each party to the contract in ``text``.
 
@@ -108,6 +114,8 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     helps to work out what each party does when the contract gives no role.
     """
     text = text.translate(_PRINT)
+    if _NO_CONTRACT.search(text, 0, 700):
+        return PartyResult(())
     drafts = _merge(read_introduction(text))
     if len(drafts) < 2:
         # Of two readings, keep the one that finds more, and add what only the other has.

@@ -56,7 +56,10 @@ F1, this version:
 | Signatory | 0.85 | 0.73 | 0.66 |
 | Mention | 0.93 | 0.86 | 0.79 |
 | Capacity | 0.56 | 0.46 | 0.50 |
-| Contracts with every party right | 88% | 65% | 63% |
+| Contracts with every party right | 87% | 65% | 63% |
+
+Later fixes for faults found on other contracts (roles after "as", job titles, press releases) were
+checked on the tuning group only.
 
 The first runs gave party F1 of 0.80 (A) and 0.74 (B).
 
