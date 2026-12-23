@@ -20,12 +20,12 @@ class TestGetActs(AssertionMixin):
             [
                 {
                     "location_start": 20,
-                    "location_end": 39,
+                    "location_end": 38,
                     "section": "",
                     "year": "",
                     "ambiguous": False,
                     "act_name": "VERY Important Act",
-                    "value": "VERY Important Act ",
+                    "value": "VERY Important Act",
                 }
             ],
             res,
@@ -54,12 +54,12 @@ class TestGetActs(AssertionMixin):
             [
                 {
                     "location_start": 42,
-                    "location_end": 61,
+                    "location_end": 60,
                     "section": "",
                     "year": "",
                     "ambiguous": False,
                     "act_name": "VERY Important Act",
-                    "value": "VERY Important Act.",
+                    "value": "VERY Important Act",
                 }
             ],
         )
@@ -70,12 +70,12 @@ class TestGetActs(AssertionMixin):
             [
                 {
                     "location_start": 20,
-                    "location_end": 46,
+                    "location_end": 45,
                     "section": "",
                     "year": "",
                     "ambiguous": False,
                     "act_name": "Frozen VERY Important Act",
-                    "value": "Frozen VERY Important Act.",
+                    "value": "Frozen VERY Important Act",
                 }
             ],
         )
@@ -136,12 +136,12 @@ class TestGetActs(AssertionMixin):
             [
                 {
                     "location_start": 16,
-                    "location_end": 61,
+                    "location_end": 59,
                     "act_name": "Act",
                     "section": "751(a)(1) and 777(i)(1)",
                     "year": "",
                     "ambiguous": True,
-                    "value": "sections 751(a)(1) and 777(i)(1) of the Act, ",
+                    "value": "sections 751(a)(1) and 777(i)(1) of the Act",
                 }
             ],
         )

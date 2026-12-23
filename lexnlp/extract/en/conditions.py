@@ -14,13 +14,12 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import copy
 from collections.abc import Generator
 
 import regex as re
 
 from lexnlp.extract.common.annotations.condition_annotation import ConditionAnnotation
-from lexnlp.nlp.en.segments.sentences import get_sentence_list
+from lexnlp.extract.en.trigger_phrases import find_triggers, join_phrases
 
 CONDITION_PHRASES = [
     "if",
@@ -41,19 +40,40 @@ CONDITION_PHRASES = [
     "subject to",
     "not subject to",
     "upon the occurrence",
-    "subject to",
-    "conditioned  on",
-    "conditioned  upon",
+    "conditioned on",
+    "conditioned upon",
+    "conditional on",
+    "conditional upon",
+    "contingent on",
+    "contingent upon",
+    "in the event",
+    "in the event of",
+    "in the event that",
+    "except as",
+    "except if",
+    "except that",
+    "except to the extent",
+    "except when",
+    "except where",
+    "notwithstanding",
+    "so long as",
+    "as long as",
+    "to the extent",
+    "to the extent that",
+    "provided however",
+    "provided however that",
+    "provided further",
+    "provided further that",
+    "provided, that",
+    "provided, however",
+    "provided, however, that",
+    "provided, further",
+    "provided, further, that",
 ]
 
-# The trigger phrase is matched directly, between two boundary characters.
-# The previous template wrapped the alternation in ``(?P<pre>.*?)`` /
-# ``(?P<post>.*?)`` plus a ``{{1,}}`` repetition, so the engine retried the
-# leading wildcard from every character of a trigger-free sentence
-# (catastrophic backtracking: ~2s for a 10k-character sentence). ``pre`` is now
-# sliced from the sentence, which yields byte-identical annotations without the
-# ReDoS exposure.
-CONDITION_PATTERN_TEMPLATE = r"""[\s\.\,](?P<condition>{condition_pattern})[\s\.\,]"""
+# The pattern holds nothing but the phrases and their boundaries. Wildcards around them, which the
+# first versions had, backtrack catastrophically on trigger-free text (see find_triggers).
+CONDITION_PATTERN_TEMPLATE = r"""(?<![\w\-])(?P<condition>{condition_pattern})(?![\w\-])"""
 
 
 # ================================
@@ -66,13 +86,7 @@ def create_condition_pattern(condition_pattern_template, condition_phrases):
     :param condition_phrases:
     :return:
     """
-    # Materialize pattern form intermediate word lists
-    pattern_condition_phrases = copy.copy(condition_phrases)
-    pattern_condition_phrases.sort(key=len, reverse=True)
-
-    return condition_pattern_template.format(
-        condition_pattern="|".join([p.replace(r" ", r"\ ") for p in pattern_condition_phrases])
-    )
+    return condition_pattern_template.format(condition_pattern=join_phrases(condition_phrases))
 
 
 # Materialize pattern and create regex
@@ -126,39 +140,22 @@ def get_condition_annotations(text: str, strict: bool = True) -> Generator[Condi
             An input string to search for conditions.
 
         strict (bool=True):
-
+            Skip a trigger phrase which stands alone in its sentence.
 
     Yields:
-        ConditionAnnotation
+        ConditionAnnotation: ``pre`` and ``post`` reach to the neighbouring trigger phrases or to the
+        bounds of the sentence, ``coords`` cover ``pre`` and the trigger phrase.
     """
 
-    # Iterate through all potential matches
-    for sentence in get_sentence_list(text):
-        cursor = 0
-        for match in RE_CONDITION.finditer(sentence):
-            start = match.start("condition")
-            end = match.end("condition")
-
-            # ``pre`` is the text between the previous trigger and this one,
-            # excluding the single boundary character the pattern consumes.
-            # ``post`` was always empty under the old lazy ``(?P<post>.*?)``
-            # group, and stays empty so annotations are unchanged.
-            pre = sentence[cursor : max(cursor, start - 1)]
-            post = ""
-
-            # ``strict`` is accepted for backwards compatibility but has no
-            # effect: under the old pattern both wildcard groups always
-            # captured exactly once, so the "empty pre/post" guard could never
-            # fire. Preserving that means preserving the emitted annotations.
-
-            ant = ConditionAnnotation(
-                coords=(cursor, min(end + 1, len(sentence))),
-                condition=match.group("condition").lower(),
-                pre=pre,
-                post=post,
-            )
-            cursor = min(end + 1, len(sentence))
-            yield ant
+    for trigger in find_triggers(text, RE_CONDITION, "condition"):
+        if strict and not trigger.pre and not trigger.post:
+            continue
+        yield ConditionAnnotation(
+            coords=trigger.coords,
+            condition=trigger.phrase,
+            pre=trigger.pre,
+            post=trigger.post,
+        )
 
 
 def get_condition_annotation_list(text: str, strict: bool = True) -> list[ConditionAnnotation]:

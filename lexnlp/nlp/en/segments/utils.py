@@ -17,6 +17,14 @@ import string
 from lexnlp.utils.decorators import handle_invalid_text
 
 
+def normalize_line_endings(text: str) -> str:
+    """
+    Replace Windows line endings, which the segmentation models haven't seen: a document has to give the same
+    character distribution whichever line endings it is saved with. The result must not be used for offsets.
+    """
+    return text.replace("\r\n", "\n")
+
+
 def feature_lines_count(lines_count: int, line_window_pre: int, line_window_post: int) -> int:
     """
     Return the line count to derive a segmenter's feature columns from.

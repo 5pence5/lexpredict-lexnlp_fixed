@@ -26,7 +26,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
-from lexnlp.extract.pt.amounts import round_amount
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity, round_amount
 
 # Brazilian Real and common foreign currencies seen in Brazilian contracts.
 _CURRENCY_SYMBOL_TO_CODE: dict[str, str] = {
@@ -60,29 +60,20 @@ _CURRENCY_CODE_RE_PART = "|".join(sorted({"BRL", "USD", "EUR", "GBP", "JPY", "CN
 _CURRENCY_NAME_RE_PART = "|".join(sorted(_CURRENCY_NAME_TO_CODE.keys(), key=len, reverse=True))
 _CURRENCY_SYMBOL_RE_PART = "R\\$|US\\$|\\$|€|£|¥"
 
-# Brazilian numeric pattern: optional thousands "." groups, optional decimal ","
-# fraction (e.g. "1.234,56" / "12,5" / "100").
-_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
-
 # Symbol/code prefix: "R$ 100,00", "USD 1.234,56". The leading
 # ``(?<!\w)`` lookbehind prevents matches inside larger tokens like
 # ``XBRL100`` (which would otherwise yield a spurious ``BRL100`` match).
 _MONEY_PREFIX_RE = re.compile(
     rf"(?<!\w)(?P<text>(?P<currency>{_CURRENCY_SYMBOL_RE_PART}|{_CURRENCY_CODE_RE_PART})\s*"
-    rf"(?P<num>{_PT_NUMBER_PTN}))(?!\d)",
+    rf"(?P<num>{QUANTITY_PTN}))(?!\d)",
     re.IGNORECASE | re.UNICODE,
 )
 # Suffix form: "100,00 reais", "1.234,56 BRL".
 _MONEY_SUFFIX_RE = re.compile(
-    rf"(?<!\w)(?P<text>(?P<num>{_PT_NUMBER_PTN})\s+"
-    rf"(?P<currency>{_CURRENCY_NAME_RE_PART}|{_CURRENCY_CODE_RE_PART}))",
+    rf"(?<!\w)(?P<text>(?P<num>{QUANTITY_PTN})\s+(?:de\s+)?"
+    rf"(?P<currency>{_CURRENCY_NAME_RE_PART}|{_CURRENCY_CODE_RE_PART}))(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
-
-
-def _parse_pt_number(raw: str) -> Decimal:
-    """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
-    return Decimal(raw.replace(".", "").replace(",", "."))
 
 
 def _normalize_currency(token: str) -> str:
@@ -103,20 +94,25 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
     surface text including the currency token.
     """
     seen_spans: set[tuple[int, int]] = set()
+    prefixed_sums: dict[int, tuple[Decimal, str]] = {}
     for match in _MONEY_PREFIX_RE.finditer(text):
         span = match.span("text")
         if span in seen_spans:
             # finditer yields distinct non-overlapping spans, so a repeat is impossible.
             continue  # pragma: no cover
         seen_spans.add(span)
-        amount = _parse_pt_number(match.group("num"))
+        amount = parse_quantity(match.group("num"))
+        if amount is None:
+            continue
         if float_digits is not None:
             amount = round_amount(amount, float_digits)
+        currency = _normalize_currency(match.group("currency"))
+        prefixed_sums[span[1]] = (amount, currency)
         yield MoneyAnnotation(
             coords=span,
             text=match.group("text"),
             amount=amount,
-            currency=_normalize_currency(match.group("currency")),
+            currency=currency,
             locale="pt",
         )
     for match in _MONEY_SUFFIX_RE.finditer(text):
@@ -127,14 +123,23 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
         # — overlapping but neither contains the other.
         if any(not (span[1] <= s or e <= span[0]) for s, e in seen_spans):
             continue
-        amount = _parse_pt_number(match.group("num"))
+        amount = parse_quantity(match.group("num"))
+        if amount is None:
+            continue
         if float_digits is not None:
             amount = round_amount(amount, float_digits)
+        currency = _normalize_currency(match.group("currency"))
+        # "R$ 1.000,00 (mil reais)" is one sum, written twice
+        if any(
+            text[end : span[0]].strip() == "(" and (amount, currency) == written
+            for end, written in prefixed_sums.items()
+        ):
+            continue
         yield MoneyAnnotation(
             coords=span,
             text=match.group("text"),
             amount=amount,
-            currency=_normalize_currency(match.group("currency")),
+            currency=currency,
             locale="pt",
         )
 

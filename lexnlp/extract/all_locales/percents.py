@@ -8,15 +8,17 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
-from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_PT, Locale
+from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_ES, LANG_PT, Locale
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
 from lexnlp.extract.de.percents import get_percent_annotations as get_percent_annotations_de
 from lexnlp.extract.en.percents import get_percent_annotations as get_percent_annotations_en
+from lexnlp.extract.es.numbers import get_percent_annotations as get_percent_annotations_es
 from lexnlp.extract.pt.percents import get_percent_annotations as get_percent_annotations_pt
 
 ROUTINE_BY_LOCALE = {
     LANG_EN.code: get_percent_annotations_en,
     LANG_DE.code: get_percent_annotations_de,
+    LANG_ES.code: get_percent_annotations_es,
     LANG_PT.code: get_percent_annotations_pt,
 }
 
@@ -26,5 +28,10 @@ def get_percent_annotations(
     text: str,
     float_digits: int = 4,
 ) -> Generator[PercentAnnotation]:
-    routine = ROUTINE_BY_LOCALE.get(Locale(locale).language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
-    yield from routine(text, float_digits)
+    parsed_locale = Locale(locale)
+    routine = ROUTINE_BY_LOCALE.get(parsed_locale.language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
+    if parsed_locale.language == LANG_ES.code:
+        # the separators of numbers depend on the country
+        yield from routine(text, float_digits, region=parsed_locale.locale_code)
+    else:
+        yield from routine(text, float_digits)

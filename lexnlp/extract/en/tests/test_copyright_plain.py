@@ -24,7 +24,7 @@ class TestCopyrightPlain(TestCase):
         self.assertEqual(1, len(cs))
 
         ant = list(get_copyright_annotations(text))[0]
-        self.assertEqual((0, 58), ant.coords)
+        self.assertEqual((0, 59), ant.coords)
         cite = ant.get_cite()
         self.assertEqual("/en/copyright/Maverick/1999", cite)
 

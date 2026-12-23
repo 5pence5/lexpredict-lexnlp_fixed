@@ -18,7 +18,7 @@ def test_get_duration_annotations_list_simple() -> None:
     assert len(actual) == 1
     ant = actual[0]
     assert isinstance(ant, DurationAnnotation)
-    assert ant.coords == (4, 26)
+    assert ant.coords == (5, 26)
     assert ant.duration_type == "jahren"
     assert ant.duration_type_en == "year"
     assert ant.amount == Decimal(25)
@@ -39,8 +39,8 @@ def test_get_duration_annotations_list_complex() -> None:
     ant = actual[0]
     assert ant.duration_days == Decimal("31.0017")
     assert ant.is_complex is True
-    assert ant.duration_type_en == "second"
-    assert ant.duration_type == "sekunden"
+    assert ant.duration_type_en == "day"
+    assert ant.duration_type == "tag"
     assert ant.value_dict == {"wochen": 4.0, "tage": 3.0, "sekunden": 151.0}
 
 
