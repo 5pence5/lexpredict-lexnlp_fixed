@@ -40,7 +40,7 @@ DATE_MERGE_WINDOW = 10
 
 # Scores of English dates by the parts which the text leaves out. They rank the kinds of mentions, and are
 # not probabilities: raise ``threshold`` above 0.7 to leave out the dates whose year is a guess.
-MENTION_SCORES = {(): 1.0, ("day",): 0.9, ("year",): 0.7, ("day", "year"): 0.5}
+MENTION_SCORES: dict[tuple[str, ...], float] = {(): 1.0, ("day",): 0.9, ("year",): 0.7, ("day", "year"): 0.5}
 
 # Later years are parts of numbers
 MAX_YEAR = 2300

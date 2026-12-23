@@ -22,6 +22,7 @@ from collections.abc import Generator
 from importlib import import_module
 from typing import Any
 
+import dateparser
 from dateparser.search import search_dates
 
 from lexnlp.extract.all_locales.languages import Locale
@@ -112,7 +113,16 @@ class DateParser:
             text = _LONG_DIGIT_RUN_RE.sub(lambda run: "x" * len(run.group()), text)
         with _DATEPARSER_SEARCH_LOCK:
             dates = search_dates(text, languages=[self.locale.language], settings=settings)
-        return dates or []
+        return [(source, date) for source, date in dates or [] if not self._is_relative(source, date)]
+
+    def _is_relative(self, source: str, date: datetime.datetime) -> bool:
+        """
+        dateparser counts "5 dias", "13d-3" and "10:30" from the current day or from the previous date
+        """
+        if date.microsecond:  # only the clock gives these
+            return True
+        settings = {"PARSERS": ["relative-time"]}
+        return dateparser.parse(source, languages=[self.locale.language], settings=settings) is not None
 
     def _new_session(self, text: str | None, locale: Locale | None) -> "DateParser":
         """

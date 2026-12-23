@@ -53,9 +53,19 @@ Security
   seconds in each.  It is now 0.0006 seconds and linear.  This was a
   denial-of-service exposure on attacker-supplied document text.
 
+Changed
+~~~~~~~
+
+* English dates are read by a grammar (``lexnlp.extract.en.date_grammar``) instead
+  of ``DateFinder`` and its classifier.  ``DateAnnotation.implied_parts`` names the
+  day or year which the text does not state, scores are fixed for each kind of
+  mention, a bare "12/21" is no longer a date, and times carry no time zone.
+
 Fixed
 ~~~~~
 
+* Spanish and Portuguese periods and clock times ("5 dias", "13d-3", "10:30") are no
+  longer reported as dates counted from the current day.
 * The multi-locale date dispatcher was unusable outside English.  It passed
   five positional arguments to parsers that accept three, so German, Spanish
   and Portuguese raised ``TypeError`` on every call.

@@ -162,7 +162,7 @@ def _get_year(match: re.Match) -> int:
 
 def _get_day(match: re.Match) -> int:
     day_word = match.group("day_word")
-    return ORDINAL_DAYS["-".join(re.split(r"[\s\-]+", day_word.lower()))] if day_word else int(match.group("day"))
+    return ORDINAL_DAYS[re.sub(r"[\s\-]+", "-", day_word.lower())] if day_word else int(match.group("day"))
 
 
 def _get_month(match: re.Match) -> int:
@@ -208,11 +208,14 @@ def _add_time(text: str, mention: DateMention) -> DateMention:
     if not after and COMPACT_DATE_RE.fullmatch(text, start, end):
         after = COMPACT_TIME_RE.match(text, end)
     before = None if after else TIME_BEFORE_RE.search(text[offset:start])
-    match = after or before
-    time = _get_time(match) if match else None
+    if after:
+        time, coords = _get_time(after), (start, after.end())
+    elif before:
+        time, coords = _get_time(before), (offset + before.start(), end)
+    else:
+        return mention
     if not time:
         return mention
-    coords = (start, after.end()) if after else (offset + before.start(), end)
     # Midnight is no different from a date without a time
     date = datetime.datetime.combine(mention.date, time) if time != datetime.time() else mention.date
     return DateMention(date, coords, mention.implied_parts)
