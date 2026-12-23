@@ -10,11 +10,11 @@ of amounts from text for "DE" locale.  Sample amounts that are covered by this m
  * sechseinhalb
  * zwei Millionen vierhundertzweiundzwanzigtausendsiebenhundertdreieinhalb
  * 2.035 millionen
- * 20,000,000
- * 10K
+ * 20.000.000
+ * 1.000,50
 
 The full list of current unit test cases can be found here:
-https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_amounts
+https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_amounts.py
 
 .. currentmodule:: lexnlp.extract.de.amounts
 
@@ -27,15 +27,15 @@ Example ::
     >>> import lexnlp.extract.de.amounts
     >>> text = "tausendzweihundertvierunddreißig"
     >>> print(lexnlp.extract.de.amounts.get_amount_list(text))
-    [1234]
+    [Decimal('1234.0')]
 
     >>> text = "eine halbe Million Dollar"
     >>> print(lexnlp.extract.de.amounts.get_amount_list(text))
-    [500000.0]
+    [Decimal('500000.0')]
 
     >>> text = "drei viertel"
     >>> print(lexnlp.extract.de.amounts.get_amount_list(text))
-    [0.75]
+    [Decimal('0.75')]
 
 
 
@@ -45,4 +45,4 @@ Example ::
 
     >>> import lexnlp.extract.de.amounts
     >>> print(list(lexnlp.extract.de.amounts.get_amounts("eine")))
-    [1]
+    [Decimal('1.0')]

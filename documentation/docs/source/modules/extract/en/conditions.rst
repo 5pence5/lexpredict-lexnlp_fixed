@@ -25,10 +25,35 @@ of conditional statements from text.  Statements that are covered by default in 
  * subject to
  * not subject to
  * upon the occurrence
- * subject to
- * conditioned  on
- * conditioned  upon
-
+ * conditioned on
+ * conditioned upon
+ * conditional on
+ * conditional upon
+ * contingent on
+ * contingent upon
+ * in the event
+ * in the event of
+ * in the event that
+ * except as
+ * except if
+ * except that
+ * except to the extent
+ * except when
+ * except where
+ * notwithstanding
+ * so long as
+ * as long as
+ * to the extent
+ * to the extent that
+ * provided however
+ * provided however that
+ * provided further
+ * provided further that
+ * provided, that
+ * provided, however
+ * provided, however, that
+ * provided, further
+ * provided, further, that
 
 The full list of current unit test cases can be found here:
 https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/extract/en/tests/test_conditions
@@ -46,12 +71,16 @@ Example ::
     >>> import lexnlp.extract.en.conditions
     >>> text = "This will occur unless something else happens."
     >>> print(list(lexnlp.extract.en.conditions.get_conditions(text)))
-    [('unless and until', 'This will occur', '')]
+    [('unless', 'This will occur', 'something else happens.')]
 
     >>> import lexnlp.extract.en.conditions
     >>> text = "Immediately upon the occurrence of a Change in Control of the Company or the Bank, the Employee shall be paid $125,000.00."
     >>> print(list(lexnlp.extract.en.conditions.get_conditions(text)))
-    [('upon the occurrence', 'Immediately', '')]
+    [('upon the occurrence', 'Immediately', 'of a Change in Control of the Company or the Bank, the Employee shall be paid $125,000.00.')]
+
+Each result holds the phrase, the text before it and the text after it, up to the next phrase or the
+end of the sentence. The position that :func:`get_condition_annotations` gives covers the text before
+and the phrase, not the text after it.
 
 
 The parts of a condition
@@ -90,18 +119,17 @@ demonstrates a simple addition of a new phrase::
 
     >>> # Out of the box behavior
     >>> import lexnlp.extract.en.conditions
-    >>> text = "This will occur predicated upon something else."
+    >>> text = "This will occur albeit something else."
     >>> print(list(lexnlp.extract.en.conditions.get_conditions(text)))
     []
 
     >>> # Customize the `RE_CONDITION` variable by adding a new phrase
     >>> import regex as re
     >>> my_condition_phrases = lexnlp.extract.en.conditions.CONDITION_PHRASES
-    >>> my_condition_phrases.append("predicated upon")
+    >>> my_condition_phrases.append("albeit")
     >>> CONDITION_PATTERN = lexnlp.extract.en.conditions.create_condition_pattern(lexnlp.extract.en.conditions.CONDITION_PATTERN_TEMPLATE, my_condition_phrases)
     >>> lexnlp.extract.en.conditions.RE_CONDITION = re.compile(CONDITION_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.MULTILINE | re.VERBOSE)
 
     >>> # Run the `get_conditions` method again to test
     >>> print(list(lexnlp.extract.en.conditions.get_conditions(text)))
-    [('predicated upon', 'This will occur', '')]
-
+    [('albeit', 'This will occur', 'something else.')]

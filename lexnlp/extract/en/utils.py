@@ -52,6 +52,14 @@ def replace_upper_words_with_titled(text: str):
     return text
 
 
+class _PhraseTokenizer(nltk.tokenize.TreebankWordTokenizer):
+    """The Treebank tokenizer, except that it leaves a full stop at the end of the text on its word."""
+
+    # A copy, because changing the list of the parent class would change NLTK for the whole program.
+    PUNCTUATION = list(nltk.tokenize.TreebankWordTokenizer.PUNCTUATION)
+    PUNCTUATION[4] = (re.compile(r"[;@#$%]"), " \\g<0> ")
+
+
 default_grammar = r"""
     NBAR:
         {<DT>?<NNP.*|JJ|POS|\(|\)|,>*<NNP.*>}  # DeTerminer, Proper Noun, Adjective, brackets, terminated by Proper Noun
@@ -75,9 +83,7 @@ class NPExtractor:
         self.chunker = nltk.RegexpParser(grammar)
 
     def get_tokenizer(self):
-        tokenizer = nltk.tokenize.TreebankWordTokenizer
-        tokenizer.PUNCTUATION[4] = (re.compile(r"[;@#$%]", re.UNICODE), " \\g<0> ")
-        return tokenizer().tokenize
+        return _PhraseTokenizer().tokenize
 
     def cleanup_leaves(self, leaves):
         leaves = [

@@ -12,6 +12,7 @@ import lexnlp
 from lexnlp.extract.de.dates import get_date_list as get_german_dates
 from lexnlp.extract.en.citations import get_citation_list
 from lexnlp.extract.en.conditions import get_condition_list
+from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorIsContract
 from lexnlp.extract.en.dates import get_dates_list
 from lexnlp.extract.en.entities.person_names import find_person_names
 from lexnlp.extract.en.places import find_places
@@ -50,6 +51,7 @@ def main() -> None:
     assert [p.country for p in find_places("The plant is in Goshen, Indiana.")] == ["US", "US"]
     assert len(get_condition_list(TEXT)) == 1
     assert len(get_sentence_list(TEXT)) >= 4
+    assert ProbabilityPredictorIsContract().is_contract(TEXT * 3) in {True, False}
     # These run the bundled tree models. ``list`` surfaces a model that cannot be read.
     assert list(get_paragraphs(TEXT))
     assert list(get_titles(TEXT)) == ["CREDIT AGREEMENT"]
