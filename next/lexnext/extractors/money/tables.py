@@ -27,6 +27,7 @@ _CODES |= {"chf": "CHF", "rmb": "CNY", "inr": "INR", "₹": "INR", "hk$": "HKD",
 _CODES |= {"dollars": None, "pounds": "GBP", "euros": "EUR", "euro": "EUR"}
 _UNIT = r"US\$|C\$|A\$|HK\$|S\$|[$£€¥₹]|\b(?:USD|GBP|EUR|JPY|CAD|AUD|CHF|RMB|INR)\b"
 _WORDS = r"\b(?:dollars|pounds|euros?)\b"
+_SPACED = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+"  # "127 197 491", where a bar marks the columns
 _NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+"
 _NOTHING = r"(?:N/A|NA|nil|none|TBD|TBC|not[ \t]+applicable)\b"
 _CELL = re.compile(
@@ -36,11 +37,12 @@ _CELL = re.compile(
     r"[*\u2020\u2021]*(?=\s|\||$)",
     re.IGNORECASE,
 )
+_SPACED_CELL = re.compile(rf"(?P<number>{_SPACED})(?=[ \t]*(?:\||$))")
 _LAST_CELL_END = re.compile(
     rf"(?:[\d)%\-\u2013\u2014*\u2020\u2021|]|{_NOTHING})[ \t|]*$", re.IGNORECASE
 )
 _YEAR = re.compile(r"(?:19|20)\d\d$")
-_GROUPED = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
+_GROUPED = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
 _SCALE = {"thousand": 3, "million": 6, "billion": 9}
 _NOUGHTS = r"['\u2019]?000s?\b"  # "£'000"
 _SHORT_SCALE = rf"(?:{_NOUGHTS}|(?:thousand|million|billion)s?\b|mm?\b|k\b)"
@@ -162,6 +164,12 @@ def _row(line: str, begin: int) -> _Row | None:
     while at < len(line):
         if line[at] in " \t|":
             at += 1
+            continue
+        spaced = _SPACED_CELL.match(line, at) if line[:at].rstrip(" ").endswith("|") else None
+        if spaced:
+            start, end = begin + at, begin + spaced.end()
+            figures.append(_Figure(start, end, spaced["number"], None, False, start))
+            at = spaced.end()
             continue
         found = _CELL.match(line, at)
         if found and found.end() > at:
@@ -300,7 +308,7 @@ def _unit(mark: re.Match[str]) -> str:
 def _cell(figure: _Figure, code: str | None, scale: int, form: str = "money") -> Cell | None:
     if figure.percent or len(figure.text) == 1:  # "Year 1", or a dash
         return None
-    value = Decimal(figure.text.replace(",", ""))
+    value = Decimal(re.sub(r"[,\s]", "", figure.text))
     if form == "percent":
         return Cell(figure.after_sign, figure.end, value, None, 0, form)
     return Cell(figure.after_sign, figure.end, value.scaleb(scale), code, scale)

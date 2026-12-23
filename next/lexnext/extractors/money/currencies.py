@@ -244,6 +244,7 @@ ALIASES = MappingProxyType(
         "UKP": "GBP",
         "NTD": "TWD",
         "CDN": "CAD",
+        "CND": "CAD",
         "Rs": "INR",
         "Rs.": "INR",
         "DM": "DEM",

@@ -20,6 +20,7 @@ from lexnext import (
 )
 
 from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, analyse
+from .dollars import dollar_for
 from .expr import (
     Quantity,
     from_dict,
@@ -43,7 +44,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.5.0",
+        version="1.6.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -52,9 +53,9 @@ class MoneyExtractor:
         relations=frozenset({"payment.based_on"}),
     )
 
-    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every quantity, then every term, then every schedule."""
-        found = analyse(view.text)
+        found = analyse(view.text, dollar=dollar_for(context.locale, view.text))
         for mention in found.mentions:
             yield _quantity(mention)
         yield from _terms(found)

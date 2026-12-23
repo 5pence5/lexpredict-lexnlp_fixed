@@ -100,3 +100,8 @@ def test_percent_columns() -> None:
 def test_a_figure_that_starts_with_its_point() -> None:
     text = "Current price | $3.38\nAdd adjustment | + .29\nNew price | $3.67\n"
     assert [Decimal(v) for v, _ in money(text)] == [Decimal(v) for v in ("3.38", ".29", "3.67")]
+
+
+def test_figures_grouped_with_spaces_between_bars() -> None:
+    text = "State | Funds (EUR)\nAlder | 127 197 491\nBirch | 8 613 472\n"
+    assert money(text) == [("127197491", "EUR"), ("8613472", "EUR")]

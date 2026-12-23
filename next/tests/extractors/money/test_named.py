@@ -216,3 +216,8 @@ def test_notes_to_the_drafter(text: str, is_note: bool) -> None:
 def test_a_note_does_not_reach_the_clause_after_it() -> None:
     terms = analyse("[Note: 8% is usual.] Interest is due at 3% above base rate.").terms
     assert [t.is_note for t in terms] == [True, False]
+
+
+def test_a_limit_covers_the_list_that_follows() -> None:
+    text = "Cover shall be not less than the following: (a) each claim, $5; (b) in total, $9."
+    assert [t.term.bound for t in analyse(text).terms] == ["at_least", "at_least"]

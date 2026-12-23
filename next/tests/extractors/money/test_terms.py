@@ -180,6 +180,8 @@ def test_different_bases_are_not_joined_into_tiers() -> None:
         ("Losses including but not limited to £5 of fees.", "exact"),
         ("The fee is about $5.", "approximately"),
         ("The fee is $5.", "exact"),
+        ("The Lender will not charge a Buyer an Establishment Fee exceeding $5.", "at_most"),
+        ("This clause shall not apply to a debt or a loan in excess of $5.", "more_than"),
     ],
 )
 def test_bounds(text: str, bound: str) -> None:

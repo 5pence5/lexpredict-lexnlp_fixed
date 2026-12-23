@@ -135,3 +135,38 @@ def test_blanks_are_found_without_a_value() -> None:
     (mention,) = analyse("The fee is $[***].").mentions
     assert mention.quantity is None
     assert mention.currency == "USD"
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("The fee is $250,000,00.", "250000.00"),
+        ("It remits _1_% of the Fees.", "0.01"),
+        ("A levy of Two Thousand Pounds (L2,000) is due.", "2000"),
+        ("The rent is two thousand pounds a year.", "2000"),
+        ("It pays $0.07 CND a copy.", "0.07"),
+    ],
+)
+def test_odd_spellings(text: str, value: str) -> None:
+    (found,) = analyse(text).mentions
+    assert found.quantity is not None
+    assert found.quantity.value == Decimal(value)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The width of each half of the marking is fixed.",
+        "The file is a £ list with 1080p video.",
+        "Results are rounded to the nearest 1/100th of a share.",
+        "The load weighs two thousand pounds.",
+    ],
+)
+def test_not_amounts(text: str) -> None:
+    assert not analyse(text).mentions
+
+
+def test_a_fraction_of_a_percent_in_a_rounding_rule() -> None:
+    (found,) = analyse("The rate is rounded to the nearest 1/100 of 1%.").mentions
+    assert found.quantity is not None
+    assert found.quantity.value == Decimal("0.0001")

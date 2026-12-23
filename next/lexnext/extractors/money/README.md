@@ -56,6 +56,10 @@ These rules were written while reading contracts, so their accuracy on unseen on
 
 In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". Rows must be on lines of their own.
 
+## Which dollar
+
+A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. `currency_basis` is `assumed` unless the document says it. When calling `analyse` directly, pass `dollar="AUD"`.
+
 ## When there is no formula
 
 A wrong formula is worse than none. Nothing is returned when the left side is only the end of a longer phrase ("the royalty payable to Acme less 5%"), when one member of a sum or a choice cannot be read, or when a sum of money is compared with a bare percentage. The amounts inside are still reported.

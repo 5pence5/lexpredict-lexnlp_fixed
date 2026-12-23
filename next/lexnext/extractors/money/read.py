@@ -49,7 +49,7 @@ class Mention:
     ``quantity`` is ``None`` when the number is redacted or left blank. ``currency_basis`` says
     how the currency is
     known: "stated" next to the amount, "document" from a statement elsewhere, "table" from the
-    rest of the table the figure is in, or "assumed" from the default.
+    rest of the table the figure is in, or "assumed" from the locale or the default.
     ``alternatives`` holds other valid readings, best first.
     """
 
@@ -242,6 +242,7 @@ _ORDINAL_ENDINGS = frozenset({"st", "nd", "rd", "th"})
 
 _WESTERN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?")
 _INDIAN = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?")
+_CENTS_AFTER_COMMA = re.compile(r"\d{1,3}(?:,\d{3})+,\d{2}")
 _CONTINENTAL = re.compile(r"\d{1,3}(?:\.\d{3})+,\d{1,2}|\d{1,3}(?:\.\d{3}){2,}")
 _SWISS = re.compile(r"\d{1,3}(?:['’]\d{3})+(?:\.\d+)?")
 _POINT = re.compile(r"\d*\.\d+|\d+")
@@ -293,6 +294,9 @@ def read_digits(
     if _POINTS_ONLY.fullmatch(text):  # "$80.000.00"
         whole, _, cents = text.rpartition(".")
         return Decimal(f"{whole.replace('.', '')}.{cents}"), (), ("irregular_digit_grouping",)
+    if _CENTS_AFTER_COMMA.fullmatch(text):  # "$250,000,00"
+        whole, _, cents = text.rpartition(",")
+        return Decimal(f"{whole.replace(',', '')}.{cents}"), (), ("irregular_digit_grouping",)
     plain = text.replace(",", "")
     if _POINT.fullmatch(plain):
         return Decimal(plain), (), ("irregular_digit_grouping",)
@@ -320,7 +324,7 @@ _CHANGE_STEMS = (
     *("increas", "decreas", "reduc", "chang", "rais", "lower", "amend", "adjust", "replac"),
     *("deleting", "revis", "grow", "grew", "rose", "ris", "step"),
 )
-_BEFORE_HALF = word_set("first second last latter former other better next")
+_BEFORE_HALF = word_set("first second last latter former other better next each")
 
 
 @dataclass(frozen=True, slots=True)
@@ -332,6 +336,13 @@ class _Currency:
     factor: Decimal = Decimal(1)
 
 
+_WRITTEN_POUNDS = re.compile(
+    r"\b(?:hundred|thousand|million)\s+pounds\b(?!\s+(?:of|per|weight)\b)", re.IGNORECASE
+)
+_WEIGHTS = re.compile(r"\b(?:lbs?|weigh\w*|kilogram\w*|kgs?|tons?|tonnes?)\b", re.IGNORECASE)
+_OLD_POUNDS = re.compile(r"\bpounds\s*\(\s*L\s*\d", re.IGNORECASE)  # "Pounds (L2,500)"
+_SCREEN_SIZES = frozenset({"480", "576", "720", "1080", "1440", "2160"})  # "1080p"
+_ROUNDING = word_set("nearest next higher highest")
 _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
 
 
@@ -343,6 +354,10 @@ class Reader:
         self.tokens = tokenize(text)
         self.dollar, self.dollar_basis = dollar, "assumed"
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
+        if not self.has_pounds and "$" not in text:
+            # "two thousand pounds" is money unless the document weighs something
+            self.has_pounds = bool(_WRITTEN_POUNDS.search(text) and not _WEIGHTS.search(text))
+        self.has_pounds = self.has_pounds or bool(_OLD_POUNDS.search(text))
         self.comma_decimal = bool(
             re.search(r"\d\.\d{3},\d\d(?!\d)|\d\.\d{3}\.\d{3}(?![\d.])", text)
         )
@@ -542,6 +557,7 @@ class Reader:
             if not below or not text.isdecimal() or years:
                 return None  # "2019/2020" is a financial year
             value, end, fraction = value / below, end + 2, True
+            end += self._adjacent(end) and self.low(end) in {"th", "ths"}  # "1/12th"
         elif end < len(self.tokens) and self.tokens[end].kind == "frac":
             value, end = value + _ratio(_FRACTIONS[self.tokens[end].text]), end + 1
         else:
@@ -897,6 +913,12 @@ class Reader:
     ) -> tuple[str, int, _Currency | None] | None:
         if i >= len(self.tokens):
             return None
+        if (
+            self.low(i) == "_"
+            and self.low(first - 1) == "_"
+            and self.low(i + 1) in {"%", "percent"}
+        ):
+            return "percent", i + 2, None  # "_1_%", a form filled in
         word, following = self.low(i), self.low(i + 1)
         if word in {"%", "percent", "pct", "percentum", "％"}:
             return "percent", i + 1, None
@@ -911,6 +933,7 @@ class Reader:
         if word in {"bps", "bp"}:
             return "bps", i + 1, None
         pence = word == "p" and self._adjacent(i) and number and not number.words
+        pence = pence and self.tokens[i - 1].text not in _SCREEN_SIZES
         if pence and (self.has_pounds or following in {"per", "a", "/"}):
             pounds = _Currency("GBP", i + 1, "stated" if self.has_pounds else "assumed")
             return "money", i + 1, replace(pounds, factor=Decimal("0.01"))
@@ -989,6 +1012,8 @@ class Reader:
                 whole.form,
                 replace(number, value=number.value * whole.quantity.value * 100),
             )
+        if self.low(i - 1) in _ROUNDING:
+            return None  # "rounded to the nearest 1/100th of a share"
         return self._make(i, end, "percent", replace(number, value=number.value * 100))
 
     def _words_then_money(self, i: int, number: _Number | None) -> Mention | None:

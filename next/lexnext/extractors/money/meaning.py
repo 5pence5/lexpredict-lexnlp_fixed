@@ -131,6 +131,10 @@ _TRIGGERS = word_set("if when whenever unless until")
 _TRIGGER_ENDS = word_set("shall will must may then , ; .")
 _LIST_ENDS = word_set("shall will must may is are . if unless provided")
 _ANY_DISTANCE = word_set("no neither nor never none")
+_DUTIES = word_set("shall will must may")
+_NOT_FORBIDDING = word_set(
+    "apply prohibit include be prevent limit restrict affect constitute mean require extend have"
+)
 _LETTING = word_set("permit allow cause let suffer")
 
 # -------------------------------------------------------------------------------------- purposes
@@ -272,7 +276,8 @@ class MeaningReader:
         for k in range(first - 1, max(-1, first - 150), -1):
             word = self.low(k)
             if word == ":":
-                return self._before(k)
+                named = self.low(k - 1) == "following" and self.low(k - 2) == "the"
+                return self._before(k - 2 if named else k)
             if word in _LIST_ENDS:
                 return None
         return None
@@ -352,10 +357,14 @@ class MeaningReader:
                 continue
             if beyond:
                 return any("liab" in self.low(k) for k in range(j, j + 4))
-            if word in _ANY_DISTANCE or begin - j <= 6:
+            if word in _ANY_DISTANCE or begin - j <= (10 if self._forbids(j) else 6):
                 return True
             return self.low(j + 1) in _LETTING or self.low(j + 1) == "in"
         return False
+
+    def _forbids(self, j: int) -> bool:
+        """Tell "shall not charge ...", which limits what follows, from "shall not apply to ..."."""
+        return self.low(j - 1) in _DUTIES and self.low(j + 1) not in _NOT_FORBIDDING
 
     def _after(self, last: int) -> Cue | None:
         for phrase, label in _AFTER.items():
