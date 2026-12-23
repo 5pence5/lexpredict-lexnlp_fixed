@@ -184,3 +184,36 @@ new ones. The other tuning scores stayed the same or changed by one party.
 
 A second set of 24 contracts, new to both sides, gave a truer picture: every party was right in 11,
 against 8 with the version before these fixes. Its mistakes were then fixed too, so it is spent as well.
+
+A sixth set of public contracts showed most plainly how little such fixes carry over. Half of it was
+used to fix causes and half set aside. On the first half the rules went from 60 to 80 of 89 parties; on
+the half set aside, from 50 to 51 of 76. Over 110 public contracts that were never used for tuning,
+the rules find 172 of 304 parties (57%), and 86% of what they return is right. All labels are AI-made.
+
+## Letting a small model list the parties
+
+Optional. For contracts in shapes the rules do not know, a language model on your own machine reads the
+list of parties far better. `read_parties` asks it, finds every name it gives in the text, drops those
+that are not there, and lets the rules add addresses, legal forms, signatories and mentions.
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.parties import read_parties
+
+found = read_parties(text, model=Ollama("gemma4:e4b"))
+```
+
+In `extract()`, add `ModelPartyExtractor(model)` to a registry in the place of the usual extractor. Its
+results say `parties.model`. Nothing is sent to another machine unless the model names that machine in
+`allow_send_to`. The model sees the first 14,000 and the last 4,000 characters.
+
+Gemma 4 E4B (Apache-2.0, 5 GB, 4-bit), with no training, on 36 public contracts:
+
+| | Parties found | Right of those returned | Every party right |
+| --- | --: | --: | --: |
+| Rules that had not seen them (1.0.0) | 42 of 89 | 98% | 12 of 36 |
+| The model's own list | 86 of 89 | 95% | 32 of 36 |
+
+These 36 are the half that the rules of this version were tuned on, so the older rules are the fair
+comparison. The question was written before the scores were seen and was not changed after. It took 53
+seconds a contract on four processor cores.
