@@ -18,7 +18,8 @@ from collections.abc import Generator
 from lexnlp.extract.common.annotations.trademark_annotation import TrademarkAnnotation
 from lexnlp.extract.en.utils import NPExtractor
 
-TRADEMARK_PTN = r"[A-Z0-9][^\)™Ⓡ®]*?(?:[a-z]TM(?!\w)|\(TM\)|[ \(]TM(?!\w)|™|\s*\(R\)|Ⓡ|®)"
+# The length is limited, or text without a sign is read to its end from each capital letter.
+TRADEMARK_PTN = r"[A-Z0-9][^\)™Ⓡ®]{0,300}?(?:[a-z]TM(?!\w)|\(TM\)|[ \(]TM(?!\w)|™|\s*\(R\)|Ⓡ|®)"
 TRADEMARK_PTN_RE = re.compile(TRADEMARK_PTN)
 
 grammar = r"""

@@ -13,7 +13,7 @@ __email__ = "support@contraxsuite.com"
 
 
 from collections.abc import Generator
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 import regex as re
 
@@ -93,7 +93,10 @@ def _get_patterns(region: str) -> _Patterns:
 
 
 def _round(value: Decimal, float_digits: int | None) -> Decimal:
-    return round(value, float_digits) if float_digits else value
+    try:
+        return round(value, float_digits) if float_digits else value
+    except InvalidOperation:  # more digits than the decimal context holds
+        return value
 
 
 def get_amount_annotations(text: str, float_digits: int = 4, region: str = "ES") -> Generator[AmountAnnotation]:

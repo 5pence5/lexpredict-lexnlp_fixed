@@ -28,6 +28,7 @@ from decimal import Decimal, InvalidOperation
 import regex as re
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.pattern_limits import MAX_NUMBER_WORDS
 
 # ---------------------------------------------------------------------------
 # pt-BR cardinal vocabulary (up to ``trilhão`` / ``trilhões``)
@@ -154,7 +155,7 @@ _WORD_TOKENS = sorted(
 _WORD_PTN = "|".join(re.escape(t) for t in _WORD_TOKENS)
 # Recognises a contiguous run of pt-BR number words with optional ``e``
 # connectors and inter-token whitespace / hyphens (``vinte-e-um``).
-_WORD_NUMBER_PTN = rf"(?<!\w)(?:{_WORD_PTN})(?!\w)(?:[\s-]+(?:e[\s-]+)?(?:{_WORD_PTN})(?!\w))*"
+_WORD_NUMBER_PTN = rf"(?<!\w)(?:{_WORD_PTN})(?!\w)(?:[\s-]+(?:e[\s-]+)?(?:{_WORD_PTN})(?!\w)){{0,{MAX_NUMBER_WORDS}}}"
 _WORD_NUMBER_RE = re.compile(
     _WORD_NUMBER_PTN,
     re.UNICODE | re.IGNORECASE,

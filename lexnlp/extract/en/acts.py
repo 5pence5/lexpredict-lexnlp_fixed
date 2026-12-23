@@ -25,7 +25,7 @@ ACT_PARTS_RE = re.compile(
     (?P<act_name>
         (?:
             (?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3})
-            (?:,?[^\S\n]*\n?[^\S\n]*(?<=\s)(?:(?:of|for|on|to|and|&)\s+)?(?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3}))*?
+            (?:,?[^\S\n]*+(?:\n[^\S\n]*+)?(?<=\s)(?:(?:of|for|on|to|and|&)\s+)?(?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3})){0,40}?  # limited, or each word of a long title in capitals is a new start
             ,?\s+Act
             |
             (?<=\s)Act

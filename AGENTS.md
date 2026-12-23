@@ -165,6 +165,14 @@ LEXNLP_USE_STANFORD=true \
   lexnlp/extract/en/entities/tests/test_stanford_ner.py
 ```
 
+3. Fuzzing, after changing an extractor, a segmenter or a pattern (about eight minutes on four cores):
+```bash
+./.venv/bin/python scripts/fuzz_extractors.py                      # everything, as in CI
+./.venv/bin/python scripts/fuzz_extractors.py --match en.amounts   # one module
+```
+
+New public functions that take a text are fuzzed without being registered anywhere.
+
 When Stanford assets are installed and enabled, both phases must pass (0 failures) for a **100% pass** result.
 
 Note: a single monolithic `LEXNLP_USE_STANFORD=true` run can occasionally hang in non-Stanford modules on this machine, so prefer the two-phase approach.

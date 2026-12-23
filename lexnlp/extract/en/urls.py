@@ -31,7 +31,7 @@ URL_PTN = r"""
     |                       #   or
     www\d{0,3}[.]           # "www.", "www1.", "www2." … "www999."
     |                           #   or
-    [a-z0-9.\-]+[.][a-z]{2,4}/  # looks like domain name followed by a slash
+    [a-z0-9.\-]{1,253}[.][a-z]{2,4}/  # looks like domain name (253 is the limit) followed by a slash
   )
   (?:                       # One or more:
     [^\s()<>]                   # A non-space, non-()<> character

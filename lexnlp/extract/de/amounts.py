@@ -21,20 +21,21 @@ import string
 from collections.abc import Generator
 from decimal import Decimal
 
-import nltk
 import regex as re
 from num2words import CONVERTER_CLASSES, num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.pattern_limits import MAX_NUMBER_WORDS
 from lexnlp.extract.en.amounts import (
+    find_unit,
     following_text,
     fraction_smb_to_string,
     fraction_symbols,
+    last_token,
     preceding_text,
     quantize_by_float_digit,
 )
 from lexnlp.utils.amount_delimiting import infer_delimiters
-from lexnlp.utils.nltk_models import pos_tag
 
 LOGGER = logging.getLogger(__name__)
 
@@ -57,24 +58,6 @@ CURRENCY_PREFIX_MAP = {
     "rmb": "CNY",
 }
 allowed_prev_units = list(CURRENCY_SYMBOL_MAP) + list(CURRENCY_PREFIX_MAP)
-
-grammar = r"""
-    NBAR:
-        {<NN.*|JJ>*<NN.*>}  # Nouns and Adjectives, terminated with Nouns
-    NP:
-        {<NBAR>}
-        {<NBAR><IN><NBAR>}  # Above, connected with in/of/etc...
-"""
-chunker = nltk.RegexpParser(grammar)
-
-
-def get_np(text) -> Generator:
-    tokens = nltk.word_tokenize(text)
-    pos_tokens = pos_tag(tokens)
-    chunks = chunker.parse(pos_tokens)
-    for subtree in chunks.subtrees(filter=lambda t: t.label() == "NP"):
-        np = " ".join([i[0] for i in subtree.leaves()])
-        yield np
 
 
 class AmountParserDE:
@@ -183,9 +166,9 @@ class AmountParserDE:
         self.NUM_PTN = rf"""
         (?<!\w)(?<!\d[.,'])
         (?:
-            {digits}(?:\s*(?:tsd|mio|mrd)(?!\w)\.?|\s+(?:{words})(?:{separator}(?:{words}))*(?!\w))?
+            {digits}(?:\s*(?:tsd|mio|mrd)(?!\w)\.?|\s+(?:{words})(?:{separator}(?:{words})){{0,{MAX_NUMBER_WORDS}}}(?!\w))?
         |
-            (?:{words})(?:{separator}(?:{words}))*(?!\w)
+            (?:{words})(?:{separator}(?:{words})){{0,{MAX_NUMBER_WORDS}}}(?!\w)
         )
         """
         self.NUM_PTN_RE = re.compile(self.NUM_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
@@ -331,21 +314,14 @@ class AmountParserDE:
             ant = AmountAnnotation(coords=match.span(), value=amount, locale=self.language)
 
             if return_sources:
-                unit = ""
-                next_text = following_text(text, match.end() + 1)  # skip the character which delimits the number
-                if next_text:
-                    for np in get_np(next_text):
-                        if next_text.startswith(np):
-                            unit = np
-                            break
-                    if unit:
-                        found_item = " ".join([found_item.strip(), unit])
-                if not unit:
-                    prev_text = preceding_text(text, match.start())
-                    prev_text_tags = nltk.word_tokenize(prev_text)
-                    if prev_text_tags and prev_text_tags[-1].lower() in allowed_prev_units:
-                        sep = " " if text[match.span()[0] - 1] == " " else ""
-                        found_item = sep.join([prev_text_tags[-1], found_item.rstrip()])
+                unit = find_unit(following_text(text, match.end() + 1))  # skip the character which delimits the number
+                if unit:
+                    found_item = f"{found_item.strip()} {unit}"
+                else:
+                    prefix = last_token(preceding_text(text, match.start()))
+                    if prefix.lower() in allowed_prev_units:
+                        sep = " " if text[match.start() - 1] == " " else ""
+                        found_item = sep.join([prefix, found_item.rstrip()])
 
                 ant.text = found_item.strip()
             yield ant
