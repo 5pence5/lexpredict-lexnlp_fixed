@@ -89,7 +89,8 @@ class DecisionServer:
             with self._opener.open(request, timeout=self.timeout) as response:
                 shares = json.load(response)["answers"]["q"]["probabilities"]
         except HTTPError as e:
-            said = e.read().decode(errors="replace")
+            with e:
+                said = e.read().decode(errors="replace")
             if "too large to process" in said or "exceed" in said:
                 return None
             e.add_note(f"The server said: {said[:500]}")

@@ -320,7 +320,6 @@ def test_other_server_errors_are_raised_with_their_text(failing):
     says["text"] = "model is on fire"
     with pytest.raises(HTTPError) as caught:
         server.read([("p", "s")])
-    caught.value.close()
     assert "on fire" in caught.value.__notes__[0]
 
 
