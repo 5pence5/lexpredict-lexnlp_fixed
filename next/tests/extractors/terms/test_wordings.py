@@ -455,3 +455,50 @@ def test_a_slip_that_is_repeated_is_shown_once() -> None:
 def test_other_languages_get_no_likely_faults() -> None:
     text = "".join(f"{i}. Titre. Le contrat est régi par la loi du pays.\n" for i in range(1, 30))
     assert not analyze(f"{text}30. Fin. Voir Annexe 4 et article 31.\n{SIGNED}").likely_findings
+
+
+_BODY = "The buyer pays ten dollars for each box that it takes from the store. " * 6
+
+
+def _shown(text: str) -> list[str]:
+    return [f.kind for f in analyze(text).findings if f.likely]
+
+
+def test_an_attachment_with_an_unusual_heading_is_not_missing() -> None:
+    start = "1. Price. It is in {}.\n2. Law. English law applies.\n\n"
+    assert _shown(start.format("Exhibit A")) == ["missing_attachment"]
+    for cited, title in (
+        ("Attachment 2", "ATTACHMENT #2"),
+        ("Exhibit A", "EXHBIT A"),
+        ("Exhibit A (Price List)", "PRICE LIST"),
+        ("the Price List attached as Exhibit A", "Price List"),
+    ):
+        assert _shown(f"{start.format(cited)}{title}\n\n{_BODY}\n") == []
+
+
+def test_forms_and_officers_of_american_law_are_not_faults() -> None:
+    text = (
+        "1. Tax. Partners are taxed as set out in Schedule K-1.\n2. Staff. The company tells its "
+        "Section 16 officers.\n3. Law. Any law.\n4. End. It ends.\n5. Costs. None.\n"
+        "6. Notices. By post.\n7. Whole. This is all.\n8. Copies. Two.\n9. Names. As signed.\n"
+    )
+    assert _shown(text) == []
+
+
+def test_obligations_that_survive_are_not_a_wrong_citation() -> None:
+    text = (
+        "1. Pay. The buyer pays.\n2. Secrets. Each side keeps secrets.\n3. Termination. Either "
+        "side may stop.\n4. After. On termination of the obligations under Section 2, which "
+        "survive, all is done.\n"
+    )
+    assert _shown(text) == []
+
+
+def test_another_name_and_an_example_are_not_second_definitions() -> None:
+    text = (
+        "1. Terms. “Goods” means boxes. “Products” means anything sold by the seller in a shop.\n"
+        "2. More. Goods are also referred to as “Products”. See definition of Products above.\n"
+        "3. Leave. “Retirement” means leaving at 65.\n4. End. It ends on leaving (including "
+        "“Retirement”), and Retirement is final.\n"
+    )
+    assert _shown(text) == []

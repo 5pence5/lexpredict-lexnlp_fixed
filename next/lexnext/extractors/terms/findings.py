@@ -13,6 +13,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator, Sequence
 from dataclasses import replace
+from difflib import SequenceMatcher
 from functools import cache
 from itertools import pairwise
 
@@ -497,6 +498,7 @@ _LEADS_IN = re.compile(
 )
 _REFERS_BACK = re.compile(
     r"\bavoidance\s+of\s+doubt\b|\bas\s+defined\b|\breferences?\s+(?:herein\s+)?to\b"
+    r"|\balso\s+(?:referred|known|called)\b|\bsee\s+(?:the\s+)?definition\b|\bincluding\s*[“\"]"
     r"|\bsubject\s+to\s+(?:section|clause|article)\b|\bshall\s+(?:also\s+)?(?:include|refer)\b",
     re.IGNORECASE,
 )
@@ -555,6 +557,21 @@ _TO_FILL = re.compile(
 )
 
 
+# "ATTACHMENT #2" or "EXHBIT A" on a line of its own
+_LABEL_LINE = re.compile(
+    r"^[ \t]*(?P<word>[A-Za-z]{5,11})[ \t]*(?:#|[Nn][Oo]\.)?[ \t]*"
+    r"(?P<name>[A-Za-z\d.-]{1,6})[ \t]*$",
+    re.MULTILINE,
+)
+_TITLE_AFTER = re.compile(r"\s*[(–—-]\s*[“\"]?([A-Z][^()“”\"\n]{4,80}?)[”\"]?\s*\)")
+_TITLE_BEFORE = re.compile(
+    r"\b((?:[A-Z][\w’'-]+\s+(?:(?:of|and|for)\s+)?){1,6}[A-Z][\w’'-]+)[,\s]+(?:is\s+)?"
+    r"(?:attached|annexed|appended)\s+(?:hereto\s+)?(?:as|in|at)\s+(?:\w+\s+)?$"
+)
+# Forms filed with the American tax office and the SEC, not schedules of a contract
+_FILED_FORM = re.compile(r"schedule (?:k-1|1[34][a-g](?:-\d+)?)")
+
+
 class _Support:
     """Decides which findings the text supports well enough to show without being asked.
 
@@ -581,6 +598,7 @@ class _Support:
         self.numbers = {c.number for c in outline.clauses if c.number}
         self.last = max((c.number[0] for c in outline.clauses if c.number), default=0)
         self.form = len(_TO_FILL.findall(text)) > 5
+        self.lines = {" ".join(line.lower().split()).strip(" .:") for line in text.splitlines()}
         self.labels = {
             c.full.lower() for c in outline.clauses if c.kind == "attachment" and c.parent is None
         }
@@ -611,6 +629,20 @@ class _Support:
             is not None
         )
 
+    def _titled(self, f: Finding) -> bool:
+        """Whether a line has its title alone, or its label misspelt or with a "#"."""
+        word, _, name = f.subject.partition(" ")
+        for m in _LABEL_LINE.finditer(self.text):
+            if (
+                m["name"].lower() == name.lower()
+                and SequenceMatcher(None, m["word"].lower(), word.lower()).ratio() > 0.75
+            ):
+                return True
+        title = _TITLE_AFTER.match(self.text, f.end) or _TITLE_BEFORE.search(
+            self.text[max(0, f.start - 120) : f.start]
+        )
+        return title is not None and " ".join(title[1].lower().split()) in self.lines
+
     def _of_another(self, f: Finding, *, papers: bool) -> bool:
         """Whether a law or another agreement was named just before, which has such a number."""
         before = self.text[max(0, f.start - 500) : f.start]
@@ -620,6 +652,8 @@ class _Support:
 
     def _missing_attachment(self, f: Finding) -> bool:
         name = f.subject.lower()
+        if _FILED_FORM.fullmatch(name) or self._titled(f):
+            return False
         if any(re.fullmatch(rf"{re.escape(name)}[-. ]?[a-z\d]", x) for x in self.labels):
             return False  # Schedule 3 is here in parts, 3a and 3b
         if re.fullmatch(r"\w+ \d{2,}", name) and name[:-1] in self.labels:
@@ -700,6 +734,9 @@ class _Support:
         target = self.outline.at(f.related[0][0])
         if ". " in f.subject or target is None or target.marks or target.confidence < 0.8:
             return False
+        named = re.search(r"(\w+)\W+defined\s+in\s+\w*\s*$", self.text[: f.start][-60:])
+        if named and not named[1].isupper() and named[1].lower() not in f.subject.lower():
+            return False  # "the delinquency date defined in Section 5" is another term
         return "does not appear there" in f.message and not re.search(
             r"\bdefined\s+as\b|\bas\s+(?:such\s+term\s+is\s+)?defined\s+(?:in|under)\b"
             r"|\bexcept\b|\bappears?\s+in\b",
@@ -736,6 +773,7 @@ class _Support:
             )
             is not None  # its heading is there, and was not read as one
             or re.match(r"\.\s*[A-Z][\w ]+\.\s*[A-Z]|\s+[A-Z][a-z]+\b|\.\d", after) is not None
+            or re.match(r"\s+(?:officers?|insiders?|filers?|reporting)\b", after) is not None
             or re.search(r"\bthis\s+\w+\s*$", self.text[: f.start][-24:]) is not None
             or head[0] > 2 * self.last
             or re.search(
@@ -764,6 +802,10 @@ class _Support:
         if f.severity == "error":
             return True
         before = self.text[max(0, f.start - 110) : f.start]
+        if re.search(r"\bobligations?\b|\brights\b|\bsurviv", before, re.I) or re.search(
+            r"\bsurviv", self.text[f.end : f.end + 120].split(".")[0], re.I
+        ):
+            return False  # what outlives the end is in the cited clause, not the end itself
         return "cited for termination" in f.message and not re.search(
             r"\b(?:notice|date|time|day|effective|prior|before|after|upon|following)\b",
             before,
