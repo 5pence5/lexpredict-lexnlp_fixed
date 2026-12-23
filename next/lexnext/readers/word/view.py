@@ -100,6 +100,7 @@ class Grid:
 
     rows: list[tuple[Row, list[GridCell] | None]]
     """The cells are ``None`` for a row that is not in this view."""
+    indent: int = 0
 
 
 def is_gone(changes: tuple[Change, ...], revisions: Revisions) -> bool:
@@ -230,7 +231,7 @@ class View:
                     open_cells[cell.column] = shown
                 cells.append(shown)
             rows.append((row, cells))
-        return Grid(rows)
+        return Grid(rows, table.indent)
 
     def _number(self, shown: list[Shown], counters: StoryCounters) -> None:
         previous: Line | None = None
@@ -284,6 +285,8 @@ class StoryCounters:
         bare_break = line.source.section_end and line.is_empty()  # Takes no number.
         if num_id and definition is not None and not bare_break:
             line.number = self._lists.advance(num_id, level)
+            if self._lists.met_unknown_format:
+                self._report("word.unknown_format")
         for item in line.items:
             if isinstance(item, Mark) and item.kind == "list_number":
                 line.inline_numbers[id(item)] = self._field_number(item, outline)

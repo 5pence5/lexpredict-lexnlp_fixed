@@ -52,8 +52,10 @@ _CUSTOM: Final = {
     "0001, 0002, 0003, ...": 4,
     "00001, 00002, 00003, ...": 5,
 }
-_ORDINAL_SUFFIX: Final = {"de": ".", "da": ".", "nb": ".", "nn": ".", "no": ".", "pl": ".",
-    "cs": ".", "sk": ".", "fi": ".", "hu": ".", "es": "º", "pt": "º", "it": "°", "nl": "e"}  # fmt: skip
+_ORDINAL_SUFFIX: Final = {
+    "de": ".", "da": ".", "nb": ".", "nn": ".", "no": ".", "pl": ".", "cs": ".", "sk": ".",
+    "fi": ".", "hu": ".", "es": "º", "pt": "º", "it": "°", "nl": "e",
+}  # fmt: skip
 
 
 def _repeat(letters: str) -> Callable[[int], str]:

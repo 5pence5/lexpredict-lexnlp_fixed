@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from typing import Final
 from xml.etree import ElementTree as ET
 
-from lexnext.readers.word.numformat import format_number
+from lexnext.readers.word.numformat import format_number, is_supported
 from lexnext.readers.word.properties import (
     EMPTY,
     PLAIN,
@@ -245,8 +245,11 @@ class Counters:
         self._numbering = numbering
         self._language = language
         self._values: dict[int, dict[int, int]] = {}
-        self._used: set[tuple[int, int]] = set()
+        self._seen: set[int] = set()
+        self._waiting: dict[tuple[int, int], int] = {}
+        """Start values that wait for the first paragraph of a deeper level."""
         self._context: dict[int, dict[int, str]] = {}
+        self.met_unknown_format = False
 
     def advance(self, num_id: int, index: int, *, force: int | None = None) -> ListItem | None:
         """Count one paragraph and return its number."""
@@ -257,14 +260,26 @@ class Counters:
             return None
         base = numbering.base_level(num_id, index) or level
         values = self._values.setdefault(list_id, {})
-        override = numbering.start_override(num_id, index)
+        restarts = False
+        if num_id not in self._seen:
+            # The start overrides of a num act once, when the num is first met. Word does not
+            # save them for later: a level above the first one used just goes on counting.
+            self._seen.add(num_id)
+            restarts = numbering.start_override(num_id, index) is not None
+            for deeper in range(index + 1, LEVELS):
+                override = numbering.start_override(num_id, deeper)
+                if override is not None:
+                    values.pop(deeper, None)
+                    self._waiting[num_id, deeper] = override
+        waiting = self._waiting.pop((num_id, index), None)
         if force is not None:
             values[index] = force
-        elif override is not None and (num_id, index) not in self._used:
-            self._used.add((num_id, index))
-            values[index] = override
+        elif restarts:
+            values[index] = numbering.start_override(num_id, index) or 0
         elif index in values:
             values[index] += 1
+        elif waiting is not None:
+            values[index] = waiting
         else:
             values[index] = base.start
         for deeper in [i for i in values if i > index]:
@@ -331,6 +346,7 @@ class Counters:
             if level.legal and name != "decimalZero":
                 name = "decimal"
             shown.add(wanted)
+            self.met_unknown_format |= not is_supported(name, self._language)
             return format_number(values.get(wanted, 0), name, self._language)
 
         text = _PLACEHOLDER.sub(fill, level.text)

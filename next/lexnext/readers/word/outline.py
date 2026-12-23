@@ -66,6 +66,8 @@ class Outline:
     """The clauses that are open at one point of a story."""
 
     stack: list[Open] = field(default_factory=list)
+    context: Open | None = None
+    """The clause around this story, for a table cell inside a numbered row."""
     _homes: dict[int, tuple[int, int]] = field(default_factory=dict)
     """For each list and its level, the node its last clause was put under."""
 
@@ -89,7 +91,7 @@ class Outline:
         """Work out the parent of a numbered paragraph. Changes nothing."""
         reading = self._read(entry)
         keep = self._find(entry, reading)
-        parent = self.stack[keep - 1] if keep else None
+        parent = self.stack[keep - 1] if keep else self.context
         own = entry.text.strip()
         if (
             parent is None
@@ -259,6 +261,18 @@ class Outline:
                 return index + 1
         # Text at the margin continues the main clause, whose number merely hangs further in.
         return min(floor + 1, len(self.stack))
+
+    def keep_for_table(self, left: int, *, introduced: bool) -> int:
+        """Return how many clauses stay open for a table.
+
+        A table that nothing leads up to does not belong to the clause just above it.
+        """
+        everything = len(self.stack)
+        if introduced or not everything or self.stack[-1].bare:
+            return everything
+        keep = self.keep_for_text(left)
+        beside = self.stack[-1].text_left > left + _SLACK
+        return keep - 1 if keep == everything and beside and keep > self._floor() else keep
 
     def add_text(self, left: int) -> None:
         """Note that the innermost clause now has text, and where that text begins."""

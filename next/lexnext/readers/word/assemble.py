@@ -22,7 +22,7 @@ from lexnext.readers.word.labels import (
     read_typed,
 )
 from lexnext.readers.word.numbering import ListItem
-from lexnext.readers.word.outline import Entry, Outline
+from lexnext.readers.word.outline import Entry, Open, Outline
 from lexnext.readers.word.properties import Look
 from lexnext.readers.word.story import (
     BlockItem,
@@ -50,6 +50,7 @@ _SENTENCE_END: Final = re.compile(r"[.;:,]\s*$")
 _ATTACHMENT_LABEL: Final = re.compile(rf"\s*(?:{ATTACHMENT_WORDS})\b", re.IGNORECASE)
 _BREAK_AFTER_TITLE: Final = re.compile(r"\s*(?:$|\n|\t|[:–—(\[-]|\s{2,})")
 _NOWHERE: Final = Place("", -1, -1, 0)
+_DOTTED: Final = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4})+")
 _EMPHASIS: Final = ("bold", "italic", "underline")
 _CROSS_REFERENCES: Final = frozenset({"REF", "PAGEREF", "NOTEREF", "HYPERLINK"})
 
@@ -163,28 +164,26 @@ class Assembler:
     # Stories
 
     def story(
-        self, shown: list[Shown], container: int | None = None, *, in_cell: bool = False
+        self,
+        shown: list[Shown],
+        container: int | None = None,
+        *,
+        in_cell: bool = False,
+        context: Open | None = None,
     ) -> None:
-        """Write paragraphs and tables, with their own tree of clauses."""
-        outline = Outline()
-        plans: list[Plan | Grid] = []
-        index = 0
-        while index < len(shown):
-            item = shown[index]
-            index += 1
-            if isinstance(item, Grid):
-                plans.append(item)
-                continue
-            plans.append(self._plan(item, in_cell))
-            while item.joined and index < len(shown):
-                following = shown[index]
-                if not isinstance(following, Line):
-                    break
-                plans.append(self._plan(following, in_cell))
-                item = following
-                index += 1
+        """Write paragraphs and tables, with their own tree of clauses.
+
+        ``context`` is the clause around a cell, whose number belongs before those in the cell.
+        """
+        outline = Outline(context=context)
+        plans = [i if isinstance(i, Grid) else self._plan(i, in_cell) for i in shown]
+        if in_cell and len(plans) == 1 and isinstance(only := plans[0], Plan):
+            _drop_lone_number(only)
         for position, plan in enumerate(plans):
             if isinstance(plan, Grid):
+                before = plans[position - 1] if position else None
+                led = isinstance(before, Plan) and before.text.endswith(":")
+                outline.cut(outline.keep_for_table(plan.indent, introduced=led))
                 parent = outline.parent()
                 self._table(plan, container if parent is None else parent)
             else:
@@ -203,7 +202,8 @@ class Assembler:
         if plan.contents:
             return plan
         number = line.number
-        if number is not None and not number.hidden and number.text.strip():
+        unseen = line.mark_hidden and not line.has_visible_text()  # Its number counts all the same.
+        if number is not None and not number.hidden and not unseen and number.text.strip():
             if number.bullet or not any(c.isalnum() for c in number.text):
                 plan.bullet = number.text.strip()
             else:
@@ -309,7 +309,7 @@ class Assembler:
         shown = plan.number.text.strip() if plan.number else plan.text[: title.end]
         origin: LabelOrigin = "automatic" if plan.number else "typed"
         shown = " ".join(shown.split())
-        self.nodes[node].label = Label(shown, shown.rstrip(" .:–-"), title.value, origin)
+        self.nodes[node].label = Label(shown, _tidy(shown), title.value, origin)
         self._write_number(plan, node)
         outline.attach(title.word, title.value, node, keep)
         return node
@@ -487,12 +487,13 @@ class Assembler:
             if isinstance(box, list) and _has_text(box):
                 node = self.open("textbox", parent)
                 self.story(box, node)
-                self._drop_line_end()
+                self._drop_line_end(node)
                 self.close(node)
                 self._end_line()
 
-    def _drop_line_end(self) -> None:
-        if self._parts and self._parts[-1] == "\n":
+    def _drop_line_end(self, node: int) -> None:
+        """Take back the line end that the last paragraph of a block wrote."""
+        if self.position > self.nodes[node].start and self._parts[-1] == "\n":
             self._parts.pop()
             self.position -= 1
 
@@ -500,12 +501,30 @@ class Assembler:
 
     def _table(self, grid: Grid, parent: int | None) -> None:
         table = self.open("table", parent)
+        numbers = self._numbered_rows(grid)
+        outline = Outline()
         for number, (row, cells) in enumerate(grid.rows):
             if cells is None:
                 for change, text in _removed_cells(row):
                     self._removed(text, (change,))
                 continue
-            line = self.open("table.row", table)
+            plan = numbers.get(number)
+            if plan is not None and plan.entry is not None:
+                placement = outline.place(plan.entry)
+                outline.cut(placement.keep)
+                above = outline.parent()
+                node = self.open("clause", table if above is None else above)
+                self.nodes[node].label = Label(
+                    plan.entry.text.strip(),
+                    placement.full,
+                    placement.value,
+                    "typed" if plan.number is None else "automatic",
+                )
+                outline.push(plan.entry, placement, node)
+            elif cells and cells[0].rows and _has_text(cells[0].lines):
+                outline.cut(0)
+            above = outline.parent()
+            line = self.open("table.row", table if above is None else above)
             if row.header:
                 self.nodes[line].attributes["header"] = True
             for index, cell in enumerate(cells):
@@ -522,15 +541,50 @@ class Assembler:
                 if cell.rows > 1:
                     attributes["rows"] = cell.rows
                 before = self.position
-                self.story(cell.lines, node, in_cell=True)
-                if self.position > before:
-                    self._drop_line_end()
+                if plan is not None and not index:
+                    self._number_cell(plan, node)
+                else:
+                    context = outline.stack[-1] if outline.stack else None
+                    self.story(cell.lines, node, in_cell=True, context=context)
+                self._drop_line_end(node)
                 for change in (*row.changes, *cell.source.changes):
                     if self.position > before:
                         self._change(change, before, self.position)
                 self.close(node)
             self.close(line)
             self._end_line()
+
+    def _numbered_rows(self, grid: Grid) -> dict[int, Plan]:
+        """Find the clause numbers of a contract laid out as a table.
+
+        Such a table has the numbers alone in its first column and the words beside them. An
+        ordinary table can begin with numbers too, so most rows must hold real sentences.
+        """
+        found: dict[int, Plan] = {}
+        for number, (_, cells) in enumerate(grid.rows):
+            if not cells or len(cells) < 2:
+                continue
+            lines = [line for line in cells[0].lines if isinstance(line, Line)]
+            lines = [line for line in lines if line.has_visible_text() or line.number is not None]
+            if len(lines) != 1 or len(cells[0].lines) - len(lines) > 2:
+                continue
+            plan = self._plan(lines[0], in_cell=True)
+            if plan.entry is None or plan.text[plan.typed_end :].strip():
+                continue
+            if plan.number is None and plan.entry.text.strip().isdecimal():
+                continue
+            found[number] = plan
+        return found if len(found) >= 2 and _is_prose(grid, found) else {}
+
+    def _number_cell(self, plan: Plan, cell: int) -> None:
+        """Write a cell that holds nothing but the number of its row."""
+        node = self.open("paragraph", cell)
+        self._bookmarks(plan, node)
+        if plan.number is not None:
+            self._write_number(plan, node)
+        self._pieces(plan.pieces)
+        self.close(node)
+        self._end_line()
 
     def note(self, call: NoteCall, number: str | None, shown: list[Shown]) -> None:
         """Write a footnote or endnote, and link its mark to it."""
@@ -543,7 +597,7 @@ class Assembler:
             self.origins.append(Origin(start, self.position, where, (("generated", "number"),)))
             self._write("\t")
         self.story(shown, node)
-        self._drop_line_end()
+        self._drop_line_end(node)
         self.close(node)
         self._end_line()
         self.annotations.append(
@@ -555,7 +609,7 @@ class Assembler:
         node = self.open(kind, None)
         self.nodes[node].attributes.update(attributes)
         self.story(shown, node)
-        self._drop_line_end()
+        self._drop_line_end(node)
         self.close(node)
         self._end_line()
 
@@ -755,6 +809,22 @@ def _has_text(shown: list[Shown]) -> bool:
     return False
 
 
+def _tidy(label: str) -> str:
+    """Write ``SCHEDULE 1:`` as ``Schedule 1``, so that references find it in any capitals."""
+    word, space, number = label.rstrip(" .:–-").partition(" ")
+    return word.capitalize() + space + number
+
+
+def _is_prose(grid: Grid, numbered: dict[int, Plan]) -> bool:
+    """Return whether the cell after each number usually holds a sentence or a title."""
+    lengths = sorted(
+        len(plain_text(cells[1].lines))
+        for number, (_, cells) in enumerate(grid.rows)
+        if number in numbered and cells
+    )
+    return lengths[len(lengths) // 2] >= 60 and lengths[0] > 0
+
+
 def _removed_cells(row: Row) -> list[tuple[Change, str]]:
     """Return the text of a deleted row."""
     if not row.changes:
@@ -773,6 +843,13 @@ def _raw_text(items: list[BlockItem]) -> list[str]:
         else:
             out.append("".join(i.text for i in item.items if isinstance(i, Text)))
     return out
+
+
+def _drop_lone_number(plan: Plan) -> None:
+    """Take a typed number with nothing after it as the plain content of its cell."""
+    if plan.number is None and plan.entry and not plan.text[plan.typed_end :].strip():
+        plan.entry = None
+        plan.typed_end = 0
 
 
 def _visible(line: Line) -> list[Text | Mark]:
@@ -846,13 +923,18 @@ def _entry_from_list(plan: Plan) -> Entry:
     numeral: Numeral = _NUMERALS.get(number.format, "decimal")
     if len(shown) > 1:
         numeral = "decimal"
-    shape = Shape(numeral, dress_of(label), max(1, len(shown)), division_rank(label))
+    printed = _DOTTED.search(label)
+    if printed is not None and numeral == "decimal":
+        # Some lists type the parent's number into the level instead of asking for it.
+        values = tuple(int(part) for part in printed[0].split("."))
+    depth = max(1, len(values))
+    shape = Shape(numeral, dress_of(label), depth, division_rank(label))
     return Entry(
         label,
         (Reading(shape, values),),
         number.list_id,
         number.level,
-        complete=len(shown) > 1 or (number.level not in number.shown and bool(shown)),
+        complete=depth > 1 or (number.level not in number.shown and bool(shown)),
         number_left=plan.line.left + plan.line.first,
         text_left=plan.line.left,
         outline=plan.outline,

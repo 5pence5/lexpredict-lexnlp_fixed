@@ -24,6 +24,7 @@ from lexnext.readers.word.properties import (
     is_on,
     read_look,
     read_paragraph_properties,
+    to_int,
 )
 
 type ChangeKind = Literal["insert", "delete", "move_from", "move_to"]
@@ -50,7 +51,8 @@ _SYMBOL_FONTS: Final = {
         0xDE: "⇒"},
 }  # fmt: skip
 _FIELD_WORDS: Final = re.compile(r'"((?:[^"\\]|\\.)*)"?|(\\[^\s"])|([^\s"\\]\S*)|(\\)')
-MAX_NESTING: Final = 60
+_CONTENTS: Final = frozenset({"TOC", "TOA", "INDEX"})
+MAX_NESTING: Final = 120
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,6 +184,29 @@ class Table:
     """A table."""
 
     rows: list[Row]
+    indent: int = 0
+
+
+def _control_properties(element: ET.Element) -> tuple[str | None, bool]:
+    """Return the name of a content control, and whether it still asks to be filled in."""
+    properties = element.find("w_sdtPr")
+    if properties is None:
+        return None, False
+    names = [
+        found.get("w_val") for tag in ("w_alias", "w_tag") for found in properties.findall(tag)
+    ]
+    return next(filter(None, names), None), bool(is_on(properties.find("w_showingPlcHdr")))
+
+
+def _mark_control(element: ET.Element, items: list[BlockItem]) -> None:
+    """Mark where a control around whole paragraphs begins and ends."""
+    if not items or not isinstance(first := items[0], Paragraph):
+        return
+    if not isinstance(last := items[-1], Paragraph):
+        return
+    key = object()
+    first.items.insert(0, Mark("control_start", (key, *_control_properties(element))))
+    last.items.append(Mark("control_end", key))
 
 
 def _pick(element: ET.Element) -> ET.Element | None:
@@ -231,13 +256,18 @@ class StoryReader:
         self._blocks(container, out, ())
         return out
 
+    def _enter(self) -> bool:
+        """Go one level deeper, unless the file nests deeper than any real one does."""
+        if self._depth >= MAX_NESTING:
+            self._report("word.too_deep")
+            return False
+        self._depth += 1
+        return True
+
     def _blocks(
         self, container: ET.Element, out: list[BlockItem], changes: tuple[Change, ...]
     ) -> None:
-        self._depth += 1
-        if self._depth > MAX_NESTING:
-            self._report("word.too_deep")
-            self._depth -= 1
+        if not self._enter():
             return
         for child in container:
             tag = child.tag
@@ -250,7 +280,9 @@ class StoryReader:
             elif tag == "w_sdt":
                 content = child.find("w_sdtContent")
                 if content is not None:
+                    begin = len(out)
                     self._blocks(content, out, changes)
+                    _mark_control(child, out[begin:])
             elif tag in _CHANGES:
                 self._blocks(child, out, (*changes, _change(child)))
             elif tag in _THROUGH:
@@ -285,19 +317,29 @@ class StoryReader:
             paragraph.mark_look = self._look(None)
             paragraph.mark_changes = changes
         self._inline(element, paragraph.items, changes)
-        paragraph.in_contents = in_contents or self._in_contents()
+        paragraph.in_contents = (
+            in_contents
+            or self._in_contents()
+            or any(
+                isinstance(i, Mark) and isinstance(i.value, Field) and i.value.name in _CONTENTS
+                for i in paragraph.items
+            )
+        )
         self._style, self._paragraph = outer
         return paragraph
 
     def _in_contents(self) -> bool:
-        return any(f.result and f.name in {"TOC", "TOA", "INDEX"} for f in self._fields)
+        return any(f.result and f.name in _CONTENTS for f in self._fields)
 
     def _read_table(self, element: ET.Element) -> Table:
         rows: list[Row] = []
         self._rows(element, rows, ())
-        return Table(rows)
+        indent = element.find("w_tblPr/w_tblInd")
+        return Table(rows, 0 if indent is None else to_int(indent.get("w_w")) or 0)
 
     def _rows(self, element: ET.Element, rows: list[Row], changes: tuple[Change, ...]) -> None:
+        if not self._enter():
+            return
         for child in element:
             if child.tag == "w_tr":
                 properties = child.find("w_trPr")
@@ -316,8 +358,11 @@ class StoryReader:
                     self._rows(content, rows, changes)
             elif child.tag in _THROUGH:
                 self._rows(child, rows, changes)
+        self._depth -= 1
 
     def _cells(self, element: ET.Element, row: Row, column: int) -> int:
+        if not self._enter():
+            return column
         for child in element:
             if child.tag == "w_tc":
                 properties = child.find("w_tcPr")
@@ -345,18 +390,18 @@ class StoryReader:
             elif child.tag == "w_sdt":
                 content = child.find("w_sdtContent")
                 if content is not None:
+                    begin = len(row.cells)
                     column = self._cells(content, row, column)
+                    _mark_control(child, [i for cell in row.cells[begin:] for i in cell.items])
             elif child.tag in _THROUGH:
                 column = self._cells(child, row, column)
+        self._depth -= 1
         return column
 
     # Inline content
 
     def _inline(self, parent: ET.Element, out: list[Item], changes: tuple[Change, ...]) -> None:
-        self._depth += 1
-        if self._depth > MAX_NESTING:
-            self._report("word.too_deep")
-            self._depth -= 1
+        if not self._enter():
             return
         for child in parent:
             tag = child.tag
@@ -395,16 +440,9 @@ class StoryReader:
         content = element.find("w_sdtContent")
         if content is None:
             return
-        properties = element.find("w_sdtPr")
-        name = placeholder = None
-        if properties is not None:
-            for tag in ("w_alias", "w_tag"):
-                found = properties.find(tag)
-                if found is not None and found.get("w_val") and name is None:
-                    name = found.get("w_val")
-            placeholder = is_on(properties.find("w_showingPlcHdr"))
+        name, placeholder = _control_properties(element)
         key = object()
-        out.append(Mark("control_start", (key, name, bool(placeholder)), changes))
+        out.append(Mark("control_start", (key, name, placeholder), changes))
         self._inline(content, out, changes)
         out.append(Mark("control_end", key, changes))
 

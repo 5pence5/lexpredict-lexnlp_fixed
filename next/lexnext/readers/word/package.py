@@ -23,7 +23,6 @@ type Source = str | os.PathLike[str] | bytes | bytearray | memoryview | BinaryIO
 
 MAX_PART_BYTES: Final = 256 * 1024 * 1024
 MAX_TOTAL_BYTES: Final = 512 * 1024 * 1024
-MAX_DEPTH: Final = 400
 _CHUNK: Final = 1 << 20
 _OLE_MAGIC: Final = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _RELS: Final = "{http://schemas.openxmlformats.org/package/2006/relationships}"
@@ -144,29 +143,28 @@ def parse_xml(data: bytes) -> ET.Element:
     return root
 
 
+class _RootReachedError(Exception):
+    """Stops the first look at a part."""
+
+
 def _refuse_doctype(data: bytes) -> None:
-    """Refuse document type declarations, and nesting deep enough to exhaust the stack."""
+    """Refuse document type declarations. They can only stand before the first element."""
     parser = expat.ParserCreate()
-    depth = 0
 
     def doctype(*_: object) -> None:
         raise WordReadError("word.doctype", "the file declares its own XML entities")
 
     def start(*_: object) -> None:
-        nonlocal depth
-        depth += 1
-        if depth > MAX_DEPTH:
-            raise WordReadError("word.too_deep", "the file is nested too deeply")
-
-    def end(_: str) -> None:
-        nonlocal depth
-        depth -= 1
+        raise _RootReachedError
 
     parser.StartDoctypeDeclHandler = doctype
     parser.StartElementHandler = start
-    parser.EndElementHandler = end
     try:
         parser.Parse(data, True)
+    except _RootReachedError:
+        return
+    except WordReadError:
+        raise
     except (expat.ExpatError, ValueError, LookupError) as error:
         raise WordReadError("word.bad_xml", "a part of the file is not valid XML") from error
 
