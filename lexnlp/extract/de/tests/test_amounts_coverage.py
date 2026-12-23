@@ -34,21 +34,8 @@ def test_parse_without_sources_returns_values_only():
     assert list(parser.parse("dreißig", return_sources=False)) == [Decimal("30")]
 
 
-def test_parse_annotations_skips_unparseable_match_and_logs_error(caplog):
-    # "1.2.3" matches the numeric pattern but Decimal() rejects it, so the
-    # annotation is skipped after logging the conversion error.
-    parser = AmountParserDE()
-    with caplog.at_level("DEBUG"):
-        assert list(parser.parse_annotations("1.2.3")) == []
-    assert "ConversionSyntax" in caplog.text
-
-
-def test_parse_annotations_skips_none_amount(monkeypatch):
-    # Defensive guard: text2num never returns None in practice (it returns a
-    # Decimal or raises), so force None to exercise the skip branch.
-    parser = AmountParserDE()
-    monkeypatch.setattr(AmountParserDE, "text2num", lambda self, s: None)
-    assert list(parser.parse_annotations("dreißig")) == []
+def test_section_numbers_are_no_amounts():
+    assert list(AmountParserDE().parse_annotations("1.2.3")) == []
 
 
 def test_parse_annotations_picks_up_preceding_currency_symbol_with_space():

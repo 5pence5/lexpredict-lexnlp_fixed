@@ -66,7 +66,8 @@ signatures, to be effective as of the date set forth above.
         for part in text.split("\n\n"):
             for ant in get_copyright_annotations(part):
                 cs.append(ant)
-        self.assertEqual(3, len(cs))
+        # every (c) in this contract is the third item of a list
+        self.assertEqual(0, len(cs))
 
 
 def get_copyright_verbose_annotations(text: str) -> Generator[CopyrightAnnotation]:

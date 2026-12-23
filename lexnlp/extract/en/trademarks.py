@@ -1,7 +1,6 @@
-"""Trademark extraction for English using NLTK and NLTK pre-trained maximum entropy classifier.
+"""Trademark extraction for English.
 
-This module implements basic Trademark extraction functionality in English relying on the pre-trained
-NLTK functionality, including POS tagger and NE (fuzzy) chunkers.
+A trademark is found by its sign (™, ®, ℠, "(TM)", "(R)", "(SM)"); the name is the capitalised words before it.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -12,24 +11,73 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import re
 from collections.abc import Generator
 
+import regex as re
+
 from lexnlp.extract.common.annotations.trademark_annotation import TrademarkAnnotation
-from lexnlp.extract.en.utils import NPExtractor
 
-TRADEMARK_PTN = r"[A-Z0-9][^\)™Ⓡ®]*?(?:[a-z]TM(?!\w)|\(TM\)|[ \(]TM(?!\w)|™|\s*\(R\)|Ⓡ|®)"
-TRADEMARK_PTN_RE = re.compile(TRADEMARK_PTN)
+_SIGN_RE = re.compile(
+    r"\s?(?P<symbol>[™®Ⓡ℠])|\s*(?P<bracket>\((?:TM|SM|R)\))|(?<=[a-z])(?:TM|SM)(?!\w)|(?<=\w)\sTM(?![\w/])"
+)
+_WORD = r"[\w&.'’!+/\-]"
+# read backwards from the sign: the last word of the name, then the words before it
+_LAST_WORD_RE = re.compile(rf"(?r)(?<!{_WORD}){_WORD}+")
+_WORD_BEFORE_RE = re.compile(rf"(?r)(?<!{_WORD})(?P<word>{_WORD}+)(?:[^\S\n]+|[^\S\n]*\n[^\S\n]*)")
+_NAME_WORD_RE = re.compile(r"\p{Lu}[^\n]*|\d[\w.\-]*|\p{Ll}{1,2}\p{Lu}.*")
+# "Default. ISDA®": the full stop ends a sentence, but it doesn't in "St. Regis®" or "J.D. Power®"
+_ABBREVIATION_RE = re.compile(r"(?:(?:\p{Lu}\.)+|St\.|Mt\.|Dr\.|Mr\.|Mrs\.|Ms\.|Jr\.)")
+_JOINING_WORDS = {"&", "of"}
+_NOT_NAME_WORDS = {
+    *("A", "All", "Although", "An", "And", "Any", "As", "At", "Because", "Both", "By", "Certain", "Each", "Every"),
+    *("For", "From", "His", "Her", "If", "In", "Its", "No", "Of", "On", "Or", "Our", "Such", "That", "The", "Their"),
+    *("These", "This", "Those", "To", "Under", "Upon", "When", "While", "With", "Your", "THE", "AND", "OR", "OF"),
+}
+_MAX_NAME_WORDS = 8
+_LIST_LENGTH = 8000
 
-grammar = r"""
-    NBAR:
-        {<NNP.*|JJ|\(|,>*<NNP.*|\)>}  # Nouns, Adj-s, brackets, terminated with Nouns or brackets
-    IN:
-        {<CC|IN>}   # &, and, of
-    NP:
-        {(<NBAR><IN>)*<NBAR>}
-"""
-np_extractor = NPExtractor(grammar=grammar)
+
+def _find_name_start(text: str, end: int) -> int | None:
+    """
+    :return: where the name that ends at the given position starts, or None if there is no name
+    """
+    last = _LAST_WORD_RE.match(text, 0, end)
+    if last is None:
+        return None
+    word = last.group()
+    # one or two letters with a sign are mostly a misread character ("n®" for "n°", "2™" for "2nd")
+    letters = [c for c in word if c.isalpha()]
+    if len(letters) < 2 or not (any(c.isupper() for c in letters) or re.search(r"\w[!+\d]", word)):
+        return None
+    if word in _NOT_NAME_WORDS:
+        return None
+    start = last.start()
+    position = start
+    for _ in range(_MAX_NAME_WORDS):
+        before = _WORD_BEFORE_RE.match(text, 0, position)
+        if before is None:
+            break
+        word = before.group("word")
+        position = before.start()
+        if word in _JOINING_WORDS:
+            continue
+        if word in _NOT_NAME_WORDS or not _NAME_WORD_RE.fullmatch(word):
+            break
+        if word.endswith((".", "'", "’", "'s", "’s")) and not _ABBREVIATION_RE.fullmatch(word):
+            break
+        if any(c.isalpha() for c in word):
+            start = position
+    return start + len(text[start:end]) - len(text[start:end].lstrip("&.'’!+/-"))
+
+
+def _is_list_item(text: str, sign: re.Match) -> bool:
+    """ "(R)" may be an item after "(Q)" or a part of a reference: "Section 15(R)(III)"."""
+    if sign.group("bracket") != "(R)":
+        return False
+    if text.startswith("(", sign.end()):
+        return True
+    is_apart = sign.start("bracket") > sign.start()
+    return is_apart and text.rfind("(Q)", max(0, sign.start() - _LIST_LENGTH), sign.start()) >= 0
 
 
 def get_trademarks(text: str) -> Generator[str]:
@@ -49,24 +97,17 @@ def get_trademark_annotations(text: str) -> Generator[TrademarkAnnotation]:
     """
     Find trademarks in text.
     """
-    # Iterate through sentences
-    if not TRADEMARK_PTN_RE.search(text):
-        return
-
-    # for scd in get_sentence_span(text):
-    # sentence = scd[2]
-    tagged_phrases = list(np_extractor.get_np_with_coords(text))
     last_end = 0
-    for phrase in tagged_phrases:
-        for tm in TRADEMARK_PTN_RE.finditer(phrase[0]):
-            # a phrase is put together from words, so its spacing may differ from the text
-            written = re.compile(r"\s*".join(re.escape(c) for c in tm.group() if not c.isspace()))
-            source = written.search(text, max(phrase[1], last_end)) or written.search(text, last_end)
-            if source is None:
-                continue
-            last_end = source.end()
-            ant = TrademarkAnnotation(coords=source.span(), trademark=tm.group())
-            yield ant
+    for sign in _SIGN_RE.finditer(text):
+        start = _find_name_start(text, sign.start())
+        if start is None or start < last_end or _is_list_item(text, sign):
+            continue
+        last_end = sign.end()
+        name = " ".join(text[start : sign.start()].split())
+        written_sign = sign.group("bracket")
+        # brackets are always set apart: "OASyS (R)"
+        name += f" {written_sign}" if written_sign else sign.group()
+        yield TrademarkAnnotation(coords=(start, sign.end()), trademark=name)
 
 
 def get_trademark_annotation_list(text: str) -> list[TrademarkAnnotation]:

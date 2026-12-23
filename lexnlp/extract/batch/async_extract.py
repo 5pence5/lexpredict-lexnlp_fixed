@@ -1,11 +1,10 @@
 """Async batch extraction built on ``asyncio.TaskGroup``.
 
-The rule-based extractors in :mod:`lexnlp.extract` are synchronous and
-CPU-light; the natural way to process many documents is to dispatch each
-document to a worker thread.  Python 3.13's ``asyncio.TaskGroup`` provides
-structured concurrency and proper exception aggregation (``ExceptionGroup``),
-which makes it a good fit for "extract N documents, collect all results, surface
-every failure" workloads.
+The extractors in :mod:`lexnlp.extract` are synchronous Python code, so
+threads take turns on one CPU core. Pass ``executor="process"`` to use every
+core. Starting the processes takes a few seconds, so this pays off once the
+batch itself takes longer than that. ``asyncio.TaskGroup`` provides structured
+concurrency and exception aggregation (``ExceptionGroup``) on top.
 
 The public surface is intentionally small:
 
@@ -34,10 +33,60 @@ __email__ = "support@contraxsuite.com"
 
 import asyncio
 import logging
+import multiprocessing
+import pickle
 from collections.abc import Callable, Iterable, Sequence
+from concurrent.futures import Executor, ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, field
+from typing import Literal
 
 LOGGER = logging.getLogger(__name__)
+
+#: Where extractors run. Extraction is pure Python and holds the interpreter
+#: lock, so only ``"process"`` uses more than one CPU core. It needs an extractor
+#: that can be pickled, such as a module-level function, and a script that starts
+#: work under ``if __name__ == "__main__":``.
+type ExecutorKind = Literal["thread", "process"]
+
+
+def default_max_workers(kind: ExecutorKind) -> int:
+    """Return the worker count to use when the caller does not choose one.
+
+    One for threads: they cannot run LexNLP's own extractors at the same time,
+    and the switching between them makes a batch several times slower. More
+    threads only help an extractor that waits, for example on a network service.
+    """
+    return adaptive_max_workers() if kind == "process" else 1
+
+
+def create_executor(kind: ExecutorKind, max_workers: int) -> Executor:
+    """Return a pool with exactly ``max_workers`` workers of the given ``kind``."""
+    if kind == "thread":
+        return ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="lexnlp-batch")
+    if kind == "process":
+        # ``fork`` can deadlock in a program that already has threads.
+        return ProcessPoolExecutor(max_workers=max_workers, mp_context=multiprocessing.get_context("spawn"))
+    raise ValueError(f"executor must be 'thread' or 'process', got {kind!r}")
+
+
+def run_extractor[T](
+    extractor: Callable[[str], Iterable[T]], text: str, portable: bool = False
+) -> tuple[list[T], Exception | None]:
+    """Run ``extractor`` on ``text`` and return its results or its exception.
+
+    Runs inside the worker. With ``portable``, an exception that could not travel
+    between processes, and would break the whole pool, is replaced by one that can.
+    """
+    try:
+        return list(extractor(text)), None
+    except Exception as exc:
+        if not portable:
+            return [], exc
+        try:
+            pickle.loads(pickle.dumps(exc))
+        except Exception:
+            return [], RuntimeError(f"{type(exc).__name__}: {exc}")
+        return [], exc
 
 
 def adaptive_max_workers() -> int:
@@ -105,6 +154,7 @@ async def _run_one[T](
     extractor: Callable[[str], Iterable[T]],
     semaphore: asyncio.Semaphore,
     raise_on_error: bool,
+    pool: Executor | None = None,
 ) -> BatchExtractionResult[T]:
     """
     Run the provided extractor for a single text while respecting the concurrency semaphore.
@@ -115,6 +165,7 @@ async def _run_one[T](
         extractor (Callable[[str], Iterable[T]]): Synchronous callable that yields extracted items from `text`; executed in a worker thread.
         semaphore (asyncio.Semaphore): Concurrency limiter that must be acquired before running the extractor.
         raise_on_error (bool): If True, propagate exceptions raised by the extractor; if False, capture the exception in the result.
+        pool (Executor | None): Where the extractor runs. None uses the event loop's own threads.
 
     Returns:
         BatchExtractionResult[T]: A result for `index` containing the extracted `annotations` on success (with `error` set to `None`), or an empty `annotations` list and the caught exception in `error` on failure.
@@ -122,7 +173,10 @@ async def _run_one[T](
     async with semaphore:
         loop = asyncio.get_running_loop()
         try:
-            annotations = await loop.run_in_executor(None, lambda: list(extractor(text)))
+            portable = isinstance(pool, ProcessPoolExecutor)
+            annotations, error = await loop.run_in_executor(pool, run_extractor, extractor, text, portable)
+            if error is not None:
+                raise error
         except asyncio.CancelledError:
             # Propagate cancellation so asyncio.TaskGroup can orchestrate
             # structured concurrency properly; otherwise sibling tasks would
@@ -140,8 +194,9 @@ async def extract_batch_async[T](
     extractor: Callable[[str], Iterable[T]],
     texts: Sequence[str],
     *,
-    max_workers: int = 8,
+    max_workers: int | None = None,
     raise_on_error: bool = False,
+    executor: ExecutorKind = "thread",
 ) -> list[BatchExtractionResult[T]]:
     """Run ``extractor`` concurrently over ``texts``.
 
@@ -159,16 +214,19 @@ async def extract_batch_async[T](
         texts: Input documents. Accepts any :class:`Sequence` so callers can
             pass lists, tuples, or their own lightweight wrappers.
         max_workers: Maximum number of extractors to run concurrently.
-            Defaults to 8, which matches the default worker count of
-            :class:`concurrent.futures.ThreadPoolExecutor`.
+            See :func:`default_max_workers` for the default.
         raise_on_error: If True, re-raise the first exception once the
             task group closes. If False (default), surface exceptions via
             the ``error`` attribute of each result.
+        executor: ``"thread"`` (default) or ``"process"``. Use processes to
+            spread extraction over CPU cores; see :data:`ExecutorKind`.
 
     Returns:
         A list of :class:`BatchExtractionResult`, aligned by index with
         the input ``texts`` sequence.
     """
+    if max_workers is None:
+        max_workers = default_max_workers(executor)
     if max_workers < 1:
         raise ValueError(f"max_workers must be >= 1, got {max_workers}")
     if not texts:
@@ -177,19 +235,24 @@ async def extract_batch_async[T](
     semaphore = asyncio.Semaphore(max_workers)
     results: list[BatchExtractionResult[T] | None] = [None] * len(texts)
 
-    async with asyncio.TaskGroup() as tg:
-        for idx, text in enumerate(texts):
-            tg.create_task(
-                _collect(
-                    idx,
-                    text,
-                    extractor,
-                    semaphore,
-                    raise_on_error,
-                    results,
-                ),
-                name=f"lexnlp-batch-extract-{idx}",
-            )
+    pool = create_executor(executor, min(max_workers, len(texts)))
+    try:
+        async with asyncio.TaskGroup() as tg:
+            for idx, text in enumerate(texts):
+                tg.create_task(
+                    _collect(
+                        idx,
+                        text,
+                        extractor,
+                        semaphore,
+                        pool,
+                        raise_on_error,
+                        results,
+                    ),
+                    name=f"lexnlp-batch-extract-{idx}",
+                )
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 
     # results are guaranteed to all be set because TaskGroup only exits
     # after every child task completes (success or cancel).
@@ -201,6 +264,7 @@ async def _collect[T](
     text: str,
     extractor: Callable[[str], Iterable[T]],
     semaphore: asyncio.Semaphore,
+    pool: Executor,
     raise_on_error: bool,
     sink: list[BatchExtractionResult[T] | None],
 ) -> None:
@@ -212,23 +276,25 @@ async def _collect[T](
         text (str): The input text to process.
         extractor (Callable[[str], Iterable[T]]): Synchronous callable that yields annotations for the text.
         semaphore (asyncio.Semaphore): Semaphore used to bound concurrent executor workers.
+        pool (Executor): Where the extractor runs.
         raise_on_error (bool): If True, propagate exceptions from extraction; otherwise capture them in the result.
         sink (list[BatchExtractionResult[T] | None]): Pre-sized list serving as an indexed sink; this function assigns the result to sink[index].
     """
-    sink[index] = await _run_one(index, text, extractor, semaphore, raise_on_error)
+    sink[index] = await _run_one(index, text, extractor, semaphore, raise_on_error, pool)
 
 
 def extract_batch[T](
     extractor: Callable[[str], Iterable[T]],
     texts: Sequence[str],
     *,
-    max_workers: int = 8,
+    max_workers: int | None = None,
     raise_on_error: bool = False,
+    executor: ExecutorKind = "thread",
 ) -> list[BatchExtractionResult[T]]:
     """
     Run the extractor over the provided texts using a fresh event loop and return per-text BatchExtractionResult objects.
 
-    This helper drives the async implementation using asyncio.run so it is suitable for use from scripts and synchronous test code. It returns results in the same order as the input texts; each result contains either the extracted annotations or the exception that occurred for that text.
+    This helper drives the async implementation using asyncio.run so it is suitable for use from scripts and synchronous test code. It returns results in the same order as the input texts; each result contains either the extracted annotations or the exception that occurred for that text. Pass ``executor="process"`` to spread the work over CPU cores; see :data:`ExecutorKind` for what that requires.
 
     Returns:
         list[BatchExtractionResult[T]]: Results aligned to the input order; each entry contains `annotations` on success or `error` on failure.
@@ -249,6 +315,7 @@ def extract_batch[T](
             texts,
             max_workers=max_workers,
             raise_on_error=raise_on_error,
+            executor=executor,
         )
 
     return asyncio.run(_run())
@@ -291,6 +358,7 @@ def flatten[T](results: Iterable[BatchExtractionResult[T]]) -> list[T]:
 
 __all__ = [
     "BatchExtractionResult",
+    "ExecutorKind",
     "adaptive_max_workers",
     "extract_batch",
     "extract_batch_async",
