@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: MIT
+"""What the graph needs from each extractor.
+
+``Facts`` is the whole input for one document. Every record carries half-open
+code point offsets into ``Facts.text`` as ``(start, end)`` pairs, an ``id``
+unique within the document, and a confidence from 0 to 1. Records never point
+at each other by anything but id or overlapping offsets, so an extractor can be
+written, run and tested without the others.
+
+Anything an extractor does not know stays ``None`` or empty. The graph keeps
+"not known" visible in its answers and does not fill it with a guess.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+type Range = tuple[int, int]
+
+type NormKind = Literal["obligation", "prohibition", "permission", "right", "exemption"]
+type Unit = Literal["hour", "day", "business_day", "week", "month", "year"]
+type Relation = Literal["within", "before", "after", "by", "on", "at_least_before", "during"]
+type AmountKind = Literal["fixed", "percent", "rate", "cap", "floor", "formula"]
+type RefRelation = Literal["refers_to", "subject_to", "notwithstanding", "breach_of"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Fact:
+    id: str
+    start: int
+    end: int
+    confidence: float = 1.0
+    rule: str = ""
+
+    @property
+    def range(self) -> Range:
+        return (self.start, self.end)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Clause(Fact):
+    """A numbered or titled unit. The range covers its sub-clauses too."""
+
+    label: str  # full label as cited, such as "5.1(b)" or "Schedule 2"
+    heading: str = ""
+    parent: str | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Party(Fact):
+    """One party. The range is where the contract introduces it."""
+
+    name: str
+    aliases: tuple[str, ...] = ()  # role names such as "Supplier"
+    mentions: tuple[Range, ...] = ()
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Term(Fact):
+    """A defined term. The range covers the defining text, meaning included."""
+
+    term: str
+    uses: tuple[Range, ...] = ()
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Reference(Fact):
+    """A cross-reference. ``targets`` holds clause ids, empty if unresolved."""
+
+    targets: tuple[str, ...] = ()
+    relation: RefRelation = "refers_to"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Norm(Fact):
+    """One obligation, prohibition, permission, right or exemption."""
+
+    kind: NormKind
+    bearer: Range | None = None
+    counterparties: tuple[Range, ...] = ()
+    action: Range | None = None
+    conditions: tuple[Range, ...] = ()
+    exceptions: tuple[Range, ...] = ()
+    timing: tuple[Range, ...] = ()
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Deadline(Fact):
+    """A time limit: a length of time, a calendar date, or both."""
+
+    relation: Relation
+    value: float | None = None
+    unit: Unit | None = None
+    trigger: Range | None = None  # the event the time runs from or to
+    date: str | None = None  # ISO 8601
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Amount(Fact):
+    """Money, a percentage, or a rate. Numbers are decimal strings, never floats."""
+
+    kind: AmountKind
+    value: str | None = None  # "250000", or "1.5" for 1.5%
+    currency: str | None = None  # ISO 4217
+    per: Unit | None = None  # "1% per day" has per="day"
+    base: Range | None = None  # what a percentage is of
+    cap: str | None = None  # the most a rate can reach
+    cap_unit: Literal["percent", "currency"] | None = None
+
+
+_TYPES: dict[str, type[Fact]] = {
+    "clauses": Clause,
+    "parties": Party,
+    "terms": Term,
+    "references": Reference,
+    "norms": Norm,
+    "deadlines": Deadline,
+    "amounts": Amount,
+}
+_RANGE_FIELDS = {"bearer", "action", "trigger", "base"}
+_RANGE_LIST_FIELDS = {"mentions", "uses", "counterparties", "conditions", "exceptions", "timing"}
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Facts:
+    """Everything known about one document, ready to be linked."""
+
+    doc: str
+    text: str
+    title: str = ""
+    date: str | None = None  # ISO 8601 date the document takes effect
+    clauses: tuple[Clause, ...] = ()
+    parties: tuple[Party, ...] = ()
+    terms: tuple[Term, ...] = ()
+    references: tuple[Reference, ...] = ()
+    norms: tuple[Norm, ...] = ()
+    deadlines: tuple[Deadline, ...] = ()
+    amounts: tuple[Amount, ...] = ()
+    metadata: Mapping[str, str] = field(default_factory=dict)
+
+    def all(self) -> Iterator[Fact]:
+        for name in _TYPES:
+            yield from getattr(self, name)
+
+    def check(self) -> None:
+        """Raise ``ValueError`` on the first record the graph could not trust."""
+        seen: set[str] = set()
+        clause_ids = {c.id for c in self.clauses}
+        for fact in self.all():
+            where = f"{type(fact).__name__} {fact.id!r}"
+            if fact.id in seen:
+                raise ValueError(f"{where}: id is used twice")
+            seen.add(fact.id)
+            if not 0.0 <= fact.confidence <= 1.0:
+                raise ValueError(f"{where}: confidence {fact.confidence} is not between 0 and 1")
+            for start, end in ranges_of(fact):
+                if not 0 <= start < end <= len(self.text):
+                    raise ValueError(f"{where}: range {start}:{end} is not inside the text")
+            if isinstance(fact, Reference) and not clause_ids.issuperset(fact.targets):
+                raise ValueError(f"{where}: points at a clause that does not exist")
+            if isinstance(fact, Clause) and fact.parent is not None and fact.parent not in clause_ids:
+                raise ValueError(f"{where}: parent {fact.parent!r} does not exist")
+        parents = {c.id: c.parent for c in self.clauses}
+        for clause_id in parents:
+            path = {clause_id}
+            step = parents[clause_id]
+            while step is not None:
+                if step in path:
+                    raise ValueError(f"Clause {clause_id!r}: is its own ancestor")
+                path.add(step)
+                step = parents[step]
+
+    def to_dict(self) -> dict[str, Any]:
+        data = dataclasses.asdict(self)
+        data["metadata"] = dict(self.metadata)
+        return data
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Facts:
+        values = dict(data)
+        for name, kind in _TYPES.items():
+            values[name] = tuple(kind(**_tupled(raw)) for raw in values.get(name, ()))
+        facts = cls(**values)
+        facts.check()
+        return facts
+
+    def to_json(self, **kwargs: Any) -> str:
+        return json.dumps(self.to_dict(), ensure_ascii=False, **kwargs)
+
+    @classmethod
+    def from_json(cls, text: str) -> Facts:
+        return cls.from_dict(json.loads(text))
+
+
+def _tupled(raw: Mapping[str, Any]) -> dict[str, Any]:
+    out = dict(raw)
+    for key, value in raw.items():
+        if key in _RANGE_FIELDS and value is not None:
+            out[key] = tuple(value)
+        elif key in _RANGE_LIST_FIELDS:
+            out[key] = tuple(tuple(item) for item in value)
+        elif isinstance(value, list):
+            out[key] = tuple(value)
+    return out
+
+
+def ranges_of(fact: Fact) -> Iterator[Range]:
+    """Every range a record holds, its own first."""
+    yield fact.range
+    for item in dataclasses.fields(fact):
+        value = getattr(fact, item.name)
+        if item.name in _RANGE_FIELDS and value is not None:
+            yield value
+        elif item.name in _RANGE_LIST_FIELDS:
+            yield from value
