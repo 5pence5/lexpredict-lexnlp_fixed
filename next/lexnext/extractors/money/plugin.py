@@ -43,7 +43,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.4.1",
+        version="1.5.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -106,7 +106,7 @@ def _kind(found: FoundTerm) -> str:
     only_rates = all(m.form != "money" for m in found.mentions)
     if only_rates and term.purpose in _NOT_MONEY:
         return "measure.term"
-    if found.is_trigger:
+    if found.is_trigger or found.is_note:
         return "payment.term"
     return {"at_most": "payment.cap", "at_least": "payment.floor"}.get(term.bound, "payment.term")
 
@@ -127,6 +127,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
             ("purpose", item.purpose_words),
             ("name", item.name_words),
             ("liable", item.liable),
+            ("scope", item.scope),
         ):
             if place:
                 parts.append(Part(role, *place))
@@ -142,6 +143,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
                 "bound": term.bound,
                 "purpose": term.purpose,
                 "is_trigger": item.is_trigger,
+                "is_note": item.is_note,
                 "purpose_probability_percent": round(100 * item.purpose_probability),
             },
             key=key,

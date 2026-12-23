@@ -159,3 +159,60 @@ def test_bracketed_share() -> None:
 def test_a_calculation_inside_a_note_is_kept() -> None:
     text = "The fee is $[insert amount equal to 25% of the Price]."
     assert str(found(text).term).endswith("25% × [Price]")
+
+
+def test_each_part_of_a_list_is_a_cap_with_its_own_scope() -> None:
+    text = (
+        "The Supplier's total liability shall be limited to: (i) for property damage, £10; and "
+        "(ii) for all other defaults, the greater of £20 or 150% of the Price."
+    )
+    terms = analyse(text).terms
+    assert [str(t.term) for t in terms] == [
+        "liability: ≤ GBP 10",
+        "liability: ≤ max(GBP 20, 150% × [Price])",
+    ]
+    assert [text[slice(*(t.scope or (0, 0)))] for t in terms] == [
+        "property damage",
+        "all other defaults",
+    ]
+
+
+def test_scope_after_the_amount() -> None:
+    text = "Liability shall not exceed: (a) £10 for damage to property; (b) £20 in all other cases."
+    scopes = [text[slice(*(t.scope or (0, 0)))] for t in analyse(text).terms]
+    assert scopes == ["damage to property", "all other cases"]
+
+
+@pytest.mark.parametrize(
+    ("text", "cap"),
+    [
+        ("Its liability is limited to the total Grant distributed.", "[Grant distributed]"),
+        (
+            "Its liability is limited to the lower of its insurance level and the Grant.",
+            "min([insurance level], [Grant])",
+        ),
+        ("The claim shall not exceed the total cost of the Contract.", "[cost of the Contract]"),
+        ("Its liability is limited to the [greater][lesser] of [£●] or the Fees.", "[blank 1]"),
+    ],
+)
+def test_caps_named_in_other_ways(text: str, cap: str) -> None:
+    assert str(found(text).term) == f"liability: ≤ {cap}"
+
+
+@pytest.mark.parametrize(
+    ("text", "is_note"),
+    [
+        ("[Note: the usual rate of interest is 8% above the base rate.]", True),
+        ("[Explanatory Note: a cap of £5 is usual.]", True),
+        ("Drafting note: a cap of £5 is usual.\n", True),
+        ("The Borrower shall repay the Note of £5.", False),
+        ("The fee is £[NOTE - figure to be inserted].", False),
+    ],
+)
+def test_notes_to_the_drafter(text: str, is_note: bool) -> None:
+    assert found(text).is_note is is_note
+
+
+def test_a_note_does_not_reach_the_clause_after_it() -> None:
+    terms = analyse("[Note: 8% is usual.] Interest is due at 3% above base rate.").terms
+    assert [t.is_note for t in terms] == [True, False]

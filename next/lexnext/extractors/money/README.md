@@ -22,6 +22,7 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
 - `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
 - `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
+- `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]". It is not reported as a cap or a floor either.
 - `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
@@ -42,6 +43,8 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 ## Caps on liability, and interest set by law
 
 "The Supplier's liability shall not exceed the Fees" is a cap although it prints no figure. The reader starts from "liability" or "liable", finds the words that limit it, and returns what follows: an amount, a formula, a name (`[Fees]`), a blank (`£[figure]`, `[***]`) or "12 months' Fees" (`12 × [monthly Fees]`). Such a term has the purpose `liability` and the bound `at_most`, whatever the word model thinks, and `liable` on the found term gives the words that say whose liability it is, when they are plain. Limits such as "limited to repair or replacement" name no sum and are not reported, and neither are the exceptions to a cap.
+
+A list of caps gives one term for each part, and `scope` on the found term says what that part covers: "damage to property", "all other defaults".
 
 Where a draft offers options in square brackets, one of them is read and the term has the issue `part_not_read`.
 

@@ -97,3 +97,9 @@ def test_table_figures_and_liability_caps_can_be_told_apart() -> None:
     assert {i.provenance.rule_id for i in items if i.kind == "money"} == {"table"}
     (cap,) = (i for i in items if i.kind == "payment.cap")
     assert [text[p.start : p.end] for p in cap.parts if p.role == "liable"] == ["The Supplier's"]
+
+
+def test_a_cap_in_a_note_is_not_a_cap_of_the_contract() -> None:
+    text = "[Note: liability shall not exceed £5 in most contracts.]"
+    items = list(engine_for(MoneyExtractor(), _values).extract(text, locale="en"))
+    assert [i.kind for i in items if i.kind.startswith("payment")] == ["payment.term"]

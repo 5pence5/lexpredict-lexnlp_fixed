@@ -23,7 +23,7 @@ from .expr import (
 )
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
-from .named import LiabilityReader, statutory_interest
+from .named import LiabilityReader, note_places, statutory_interest
 from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
@@ -98,6 +98,10 @@ class FoundTerm:
     """How sure the model is of the purpose, from 0 to 1. Not yet checked against real outcomes."""
     liable: tuple[int, int] | None = None
     """Where the text says whose liability a cap limits: "the Supplier's"."""
+    scope: tuple[int, int] | None = None
+    """What a cap covers, when a list gives a cap for each kind of loss."""
+    is_note: bool = False
+    """The amount stands in a note to the drafter, not in the terms of the contract."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -180,6 +184,7 @@ def _analyse(text: str, dollar: str) -> MoneyAnalysis:
         term = MoneyTerm(rate, "exact", "late_charge")
         terms.append(FoundTerm(start, end, term, (), purpose_probability=_BY_RULE))
     terms.sort(key=lambda t: t.start)
+    _mark_notes(note_places(reader), terms)
     schedules = tuple(
         FoundSchedule(reader.tokens[f.first].start, reader.tokens[f.last - 1].end, f.schedule)
         for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
@@ -216,7 +221,18 @@ def _add_caps(reader: Reader, caps: LiabilityReader, terms: list[FoundTerm]) -> 
                 if old.term.purpose == "liability"
                 else _BY_RULE,
                 liable=liable,
+                scope=(tokens[cap.scope[0]].start, tokens[cap.scope[1] - 1].end)
+                if cap.scope
+                else None,
             )
+
+
+def _mark_notes(places: list[tuple[int, int]], terms: list[FoundTerm]) -> None:
+    for start, end in places:
+        k = bisect_left(terms, start, key=lambda t: t.start)
+        while k < len(terms) and terms[k].start < end:
+            terms[k] = replace(terms[k], is_note=True)
+            k += 1
 
 
 def _plain(reader: Reader, grammar: FormulaReader, m: Mention) -> Formula:
@@ -243,6 +259,9 @@ def _term(
     first, last = (lead.first, lead.last) if lead else (formula.first, formula.first + 1)
     value = lead.quantity.value if lead and lead.quantity else None
     purpose = meaning.purpose(Amount(first, last, formula.last, form, value))
+    is_rate = form in {"percent", "bps"} and any(v.hint == "rate" for v in variables(formula.expr))
+    if purpose.label == "price" and is_rate:
+        purpose = replace(purpose, label="interest")  # "4% a month or the highest lawful rate"
     name = _defined_after(reader, formula.last) or _defined_before(reader, formula.first)
     tokens = reader.tokens
 

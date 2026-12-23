@@ -14,7 +14,7 @@ from bisect import bisect_left
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from .expr import Const, Mul, Quantity, Var
+from .expr import Const, Max, Min, Mul, Quantity, Var
 from .phrases import ARTICLES
 from .words import word_set
 
@@ -25,12 +25,15 @@ if TYPE_CHECKING:
     from .formulas import Formula, FormulaReader
     from .read import Mention, Reader
 
-__all__ = ["LiabilityCap", "LiabilityReader", "statutory_interest"]
+__all__ = ["LiabilityCap", "LiabilityReader", "note_places", "statutory_interest"]
 
 _SUBJECTS = word_set("liability liabilities liable")
 # "tax liability" and "liability insurance" are not about what a party can be made to pay.
 _OTHER_LIABILITY = word_set("tax taxes withholding contingent product public employer employers")
 _NOT_THE_SUBJECT = word_set("insurance company companies partnership partnerships policy cover")
+_CLAIMS = word_set("claim")  # "Unsecured Claims" are what an insolvent company owes
+_OTHER_CLAIMS = word_set("insurance expense expenses")
+_SCOPE_EDGES = word_set("for in respect of with regard relation to : , ; . and or as the case")
 _NEGATIVES = word_set("not no neither nor never cannot")
 _FACTS = word_set("did does do has have had")  # "did not exceed" reports something
 _BE = word_set("be is are being")
@@ -87,6 +90,7 @@ _TAILS: tuple[tuple[str, ...], ...] = (
     ("that",),
     ("as",),
 )
+_NOTE_KINDS = word_set("explanatory drafting guidance drafter's")
 _LAWS = word_set("act directive regulations legislation")
 _NOT_A_CHARGE = word_set(
     "remedy purposes purpose exclude excluded excludes excluding not no without"
@@ -107,6 +111,29 @@ class LiabilityCap:
     party: tuple[int, int] | None
     is_draft: bool = False
     """The text offers a choice in square brackets, and only one of the options was read."""
+    scope: tuple[int, int] | None = None
+    """What the cap covers, when a list gives several caps: "damage to property"."""
+
+
+def note_places(reader: Reader) -> list[tuple[int, int]]:
+    """Return where notes to the drafter stand: "[Explanatory Note: the usual cap is £5]"."""
+    low, tokens = reader.low, reader.tokens
+    places: list[tuple[int, int]] = []
+    for i, token in enumerate(tokens):
+        if token.low not in {"note", "notes"} or (places and token.start < places[-1][1]):
+            continue
+        first = i - (low(i - 1) in _NOTE_KINDS)
+        if low(first - 1) == "[" and (first < 2 or tokens[first - 2].kind != "sym"):
+            depth, k = 1, i + 1
+            while k < min(len(tokens), i + 600) and depth:
+                depth += (low(k) == "[") - (low(k) == "]")
+                k += 1
+            if not depth:
+                places.append((tokens[first - 1].start, tokens[k - 1].end))
+        elif first < i and low(i + 1) in {":", "-", "\u2013"}:
+            end = reader.text.find("\n", token.end)
+            places.append((tokens[first].start, len(reader.text) if end < 0 else end))
+    return places
 
 
 def statutory_interest(reader: Reader) -> Iterator[tuple[int, int, Var]]:
@@ -163,17 +190,73 @@ class LiabilityReader:
         """Yield every cap, in order and without repeats."""
         done = 0
         for i, token in enumerate(self.tokens):
-            if token.low not in _SUBJECTS or i < done or not self._is_subject(i):
+            if token.low not in _SUBJECTS | _CLAIMS or i < done or not self._is_subject(i):
                 continue
             limit = self._limit_after(i)
             if limit is None:
                 continue
-            cap = self._read(i, *limit)
+            cue, k = limit
+            limbs = self._limbs(k)
+            for begin, end in limbs:
+                cap = self._read_limb(i, cue, begin, end)
+                if cap:
+                    done = cap.last
+                    yield cap
+            cap = None if limbs else self._read(i, cue, k)
             if cap:
                 done = cap.last
                 yield cap
 
+    def _limbs(self, k: int) -> list[tuple[int, int]]:
+        """Return the parts of "limited to: (i) for damage to property, £5; (ii) otherwise, £9"."""
+        k = self._skip_leads(k)
+        if self._after_marker(k) == k:
+            return []
+        begins, j, sentence = [k], k + 1, self.tokens[k].sentence
+        while j < min(len(self.tokens), k + 200) and self.tokens[j].sentence == sentence:
+            inside = self._known_over(j)
+            if inside:
+                j = inside
+                continue
+            if self.low(j - 1) in {";", ",", "and", "or"} and self._after_marker(j) > j:
+                begins.append(j)
+            j += 1
+        if len(begins) == 1:
+            return []
+        return [(self._after_marker(a), b) for a, b in zip(begins, [*begins[1:], j], strict=True)]
+
+    def _after_marker(self, k: int) -> int:
+        """Return the token after a list number such as "(i)" or "a)", or ``k`` without one."""
+        j = k + (self.low(k) == "(")
+        word = self.low(j)
+        numbered = (len(word) == 1 and word.isalnum()) or (word and set(word) <= set("ivx"))
+        return j + 2 if numbered and self.low(j + 1) == ")" else k
+
+    def _known_over(self, k: int) -> int | None:
+        """Return the end of the amount or formula that token ``k`` is in."""
+        n = bisect_left(self.starts, k + 1) - 1
+        return self.known[n][1] if n >= 0 and k < self.known[n][1] else None
+
+    def _read_limb(self, i: int, cue: int, begin: int, end: int) -> LiabilityCap | None:
+        """Read one part of a list of caps, and what that part covers."""
+        n = bisect_left(self.starts, begin)
+        if n == len(self.starts) or self.starts[n] >= end:
+            return self._read(i, cue, begin)
+        first, last = self.known[n]
+        a, b = begin, first
+        if b - a < 2:  # "(i) £5 for damage to property"
+            a, b = last, end
+        while a < b and self.low(a) in _SCOPE_EDGES:
+            a += 1
+        while a < b and self.low(b - 1) in _SCOPE_EDGES:
+            b -= 1
+        scope = (a, b) if a < b else None
+        return LiabilityCap(first, last, None, (cue, cue + 1), self._party(i), scope=scope)
+
     def _is_subject(self, i: int) -> bool:
+        if self.low(i) in _CLAIMS:  # "the claim shall not exceed the Price"
+            near = [self.low(k) for k in range(i + 1, i + 14)]
+            return "exceed" in near and self.low(i - 1) not in _OTHER_CLAIMS
         if self.low(i - 1) in _OTHER_LIABILITY or self.low(i + 1) in _NOT_THE_SUBJECT:
             return False
         return not (self.low(i - 1) == "limited" and self.low(i) == "liability")
@@ -250,12 +333,14 @@ class LiabilityReader:
         for first, last in near:
             between = {self.low(j) for j in range(k, min(first, k + 6))}
             near_enough = k <= first <= k + 5 and between <= _FILLERS
-            if draft and k <= first <= k + 20:
+            if k <= first <= k + 20 and "[" in {self.low(j) for j in range(cue, first)}:
                 between = {self.low(j) for j in range(k, first)}
-                near_enough = between <= _FILLERS | _CHOICES
+                near_enough = near_enough or between <= _FILLERS | _CHOICES
+                draft = draft or near_enough
             if first <= k < last or near_enough:
                 return LiabilityCap(first, last, None, (cue, k), party, draft)
-        read = self._blank(k) or self._some_months(k) or self._named(k, stop)
+        read = self._blank(k) or self._some_months(k) or self._choice(k, stop)
+        read = read or self._named(k, stop)
         if read is None:
             return None
         expr, last = read
@@ -303,6 +388,16 @@ class LiabilityReader:
         text = noun.expr.text
         monthly = Var(name, text, noun.expr.start, noun.expr.end, period=period)
         return Mul((Const(Quantity(number.value)), monthly)), noun.end
+
+    def _choice(self, k: int, stop: int) -> tuple[Expr, int] | None:
+        """Read "the lower of its insurance cover and the Grant", where nothing has a figure."""
+        first = k + (self.low(k) in ARTICLES)
+        if self.low(first) not in {"greater", "higher", "lesser", "lower"}:
+            return None
+        found = self.grammar.term_at(k, stop)
+        if found is None or not isinstance(found.expr, Max | Min):
+            return None
+        return found.expr, found.end
 
     def _named(self, k: int, stop: int) -> tuple[Expr, int] | None:
         noun = self.grammar.noun_at(k, self._stop_before_figures(k, stop), listed=False)
