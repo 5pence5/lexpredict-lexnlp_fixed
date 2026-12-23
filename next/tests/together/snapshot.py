@@ -51,6 +51,12 @@ def snapshots(engine: Engine) -> dict[str, str]:
     return {plugin: "\n".join(found) for plugin, found in lines.items()}
 
 
+def has_new_version(before: str, after: str) -> bool:
+    """Tell whether two result files come from different versions of an extractor."""
+    old, new = before.split("\n", 1)[0], after.split("\n", 1)[0]
+    return old.startswith("version ") and new.startswith("version ") and old != new
+
+
 def kept_its_version(before: str, after: str) -> bool:
     """Tell whether an extractor's results changed while its version stayed the same.
 
