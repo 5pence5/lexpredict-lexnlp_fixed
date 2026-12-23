@@ -53,6 +53,7 @@ dependencies = [
   "nltk>=3.10.4,<4",
   "num2words>=0.5.13,<1",
   "numpy>=2.3,<3",
+  "nupunkt>=0.8,<0.9",
   "pandas>=2.2.0,<3",
   "phonenumbers>=9.0,<10",
   "psutil>=6,<8",

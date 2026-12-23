@@ -11,7 +11,7 @@ from lexnlp.nlp.en.segments.backends import (
     legacy_sentence_segmenter,
     parts_to_spans,
 )
-from lexnlp.nlp.en.segments.sentences import get_sentence_span
+from lexnlp.nlp.en.segments.sentences import get_punkt_sentence_span
 
 
 class _FakeSplitModel:
@@ -62,7 +62,7 @@ def test_segmenter_rejects_string_split_result() -> None:
 def test_legacy_sentence_segmenter_delegates_to_punkt() -> None:
     text = "Hello world. This is a test."
     spans = list(legacy_sentence_segmenter(text))
-    assert spans == list(get_sentence_span(text))
+    assert spans == list(get_punkt_sentence_span(text))
     assert len(spans) >= 2
     for start, end, part in spans:
         assert 0 <= start <= end <= len(text)

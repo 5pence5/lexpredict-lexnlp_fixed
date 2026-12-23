@@ -898,12 +898,12 @@ class CorrectiveCoreRegressionTests(unittest.TestCase):
 
         defaults = segment_document(
             "",
-            sentence_backend_id="lexnlp.sentences.get_sentence_span:v1",
+            sentence_backend_id="lexnlp.sentences.get_sentence_span:v2",
             paragraph_backend_id="builtin.blank_lines.v1",
         )
         self.assertEqual(
             defaults.manifest.sentence_backend_id,
-            "lexnlp.sentences.get_sentence_span:v1",
+            "lexnlp.sentences.get_sentence_span:v2",
         )
         self.assertEqual(
             defaults.manifest.paragraph_backend_id,

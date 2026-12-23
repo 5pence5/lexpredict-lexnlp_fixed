@@ -81,9 +81,19 @@ Changed
   ``is_contract`` first.
 * The contract-type predictor no longer trains a model on first use when the
   released one cannot be loaded.
+* ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
+  dependencies of its own) for full stops and LexNLP rules for layout.  Clause
+  numbers such as ``8.`` stay with their heading, a sentence continues over a
+  page break, and Windows line endings work.  The earlier splitter remains as
+  ``get_punkt_sentence_span``.  The default sentence backend identity of the
+  hierarchy is now ``lexnlp.sentences.get_sentence_span:v2``, so manifests and
+  chunk identities change.
 
 Security
 ~~~~~~~~
+
+* Sentence splitting takes linear time.  32 KB of widely spaced text took
+  several seconds.
 
 * Model downloads are verified against a reviewed manifest of SHA256 digests
   shipped in the package.  Previously the only integrity check was an optional
