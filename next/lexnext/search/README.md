@@ -38,4 +38,23 @@ The model is a 32-million-weight Ettin re-ranker, trained further for this. It i
 
 ## How well it works
 
-RESULTS
+Scored once, on 2026-12-23, on 20 contracts (180 questions) that were kept back until the end: the share of questions where **every** needed clause is in what search returns. In brackets, the range that 95% of resamples by contract fall in.
+
+| | Best 10 clauses | Best 6,000 characters (about 1,500 tokens) | Best 12,000 characters |
+|---|---|---|---|
+| Plain word search (BM25) | 24% (19 to 29) | 30% (24 to 36) | 48% (39 to 57) |
+| This package, no model | 32% (26 to 38) | 41% (33 to 48) | 59% (51 to 68) |
+| This package, with the model | 50% (41 to 59) | 59% (52 to 67) | 77% (69 to 84) |
+
+At least one needed clause is in the best 6,000 characters for 79%, 87% and 99% of the questions.
+
+By kind of question, with the model, at 6,000 characters: one clause answers it 92% (60 questions), it leans on other clauses 47% (60), the answer is scattered 45% (40), what happens on a breach 25% (20). **Breach questions are still weak**, and the count is small.
+
+A question takes about 0.9 seconds with the model on four processor cores, and about 0.01 without.
+
+Read these numbers with care:
+
+- The questions and the needed clauses were written by AI (Claude) and no person has checked them. So this is agreement with AI labels, not accuracy. Two AI readers working apart agreed on 84% (F1) of the needed passages before a third settled the rest.
+- Questions were written to be hard: three in four need more than one clause, and they need 3.3 on average.
+- Eight of the 20 contracts are commercial contracts from US filings (CUAD), the rest mostly public contracts and open agreements. All are in English.
+- On the 20 tuning contracts the model version found all in 62% at 6,000 characters. Twelve open search and re-ranking models used as they come reached 43% to 58% there. Models that need their own downloaded code were not run, and neither were ColBERT-type models, so better ones may exist.
