@@ -266,10 +266,12 @@ FAILURE: Final = re.compile(
       | (?:still|remain(?:s|ed|ing)?|left)\b
             (?=[^.;,]{0,60}?\bafter\s+(?:that|this)\s+(?:time|date|day|period))
       | cannot\s*(?=,|$) | none\s+(?:is|are|has|have)
-      | does\s+neither
+      | does\s+neither | no\s+longer\s+(?:being\s+)?(?:\w+ed|meets?|compl(?:y|ies))
       | not\s+(?:\w+\s+){0,3}?(?:when|within|by|on\s+(?:time|its|their|the\s+due)|before)
       | unless\s+(?:\w+\s+){1,4}(?:is|are|has|have|does)
       | until\s+(?:\w+\s+){1,3}(?:has\s+done|have\s+done|does|do)\s+so
+      | without\s+(?:the\s+)?(?:prior\s+)?(?:written\s+)?(?:consent|approval|permission)
+      | (?:other|otherwise)\s+than\s+(?:in\s+accordance\s+with|as\s+(?:permitted|provided))
       | without\s+its | otherwise\s*(?=,|$) | in\s+default\s+of
     )\b""",
     re.I | re.X,
@@ -284,7 +286,56 @@ NO_FAILURE: Final = re.compile(
     re.I,
 )
 # Parties who have not agreed something have not broken anything.
-NOT_AGREED: Final = re.compile(r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)", re.I)
+NOT_AGREED: Final = re.compile(
+    r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)"
+    r"|\b(?:agreement|settlement|consensus|resolution)\s+(?:is|has|was|can|could)\s*(?:not|n['\u2019]t)"
+    r"|\bfail\w*\s+(?:to\s+(?:agree|settle)|(?:such|an?|any)\s+(?:\w+\s+)?(?:agreement|settlement))\b",
+    re.I,
+)
+# What an outsider has not done, insolvency, and a rule that turns out void: nobody broke a duty.
+NO_DUTY: Final = re.compile(
+    r"\bthird\s+part(?:y|ies)\s+(?:\([^)]*\)\s*)?(?:has|have|is|are|does|do|did|fails?)\b"
+    r"|\bpay\s+(?:its|their|his|her)\s+debts\b"
+    r"|\bnot\s+(?:be\s+)?(?:enforceable|valid|permitted\s+by\s+law)\b"
+    r"|\b(?:other\s+than|except)\s+(?:for\s+|by\s+reason\s+of\s+)?(?:a\s+|any\s+)?"
+    r"(?:default|breach)\b",
+    re.I,
+)
+# What a right does when somebody falls short, with no "if": "may refuse any goods that do not".
+REFUSES: Final = re.compile(
+    r"\b(?:refuse|reject|delete|remove|return|suspend|terminate|cancel|withhold|decline"
+    r"|injuncti\w+|specific\s+performance|equitable\s+relief|remed(?:y|ies))\b",
+    re.I,
+)
+# "Not liable for a failure caused by a storm": an excuse for any breach.
+EXCUSED: Final = re.compile(
+    r"\b(?:not|neither\b[^.;]{0,80}?\b(?:is|shall|will))\s+(?:be\s+)?(?:held\s+)?(?:liable|responsible|in\s+(?:default|breach))\b"
+    r".{0,160}?\b(?:fail\w*|delay\w*|breach|non-?performance)\b"
+    r"|\bnot\s+(?:be\s+)?(?:deemed\s+)?(?:a|in)\s+(?:default|breach)\b",
+    re.I | re.S,
+)
+# "For any such breach": the breach just spoken of, and not any breach at all.
+SUCH_BREACH: Final = re.compile(
+    r"\bsuch\s+(?:an?\s+)?(?:unauthori[sz]ed\s+)?(?:breach|violation|failure|default|use|disclosure)\b"
+    r"(?!\s+of\s+this\s+(?:agreement|contract))"
+    r"|\bdo(?:es|ing)?\s+so\b",
+    re.I,
+)
+NO_CONSENT: Final = re.compile(
+    r"\bwithout\s+(?:\w+(?:['\u2019]s)?\s+){0,5}?(?:consent|approval|permission)\b", re.I
+)
+# A second chance is not what a breach costs.
+SECOND_CHANCE: Final = re.compile(
+    r"\b(?:opportunity|chance|right|period)\b[^.;]{0,60}?\b(?:cure|remedy|correct|rectify)\b", re.I
+)
+WARRANTY: Final = re.compile(
+    r"\bwarrant\w*\b[^.;]{0,120}?\bdefects?\b|\bfree\s+(?:of|from)\s+(?:\w+\s+){0,2}?defects?\b",
+    re.I,
+)
+DEFECTS: Final = re.compile(r"\bdefect(?:s|ive)?\b", re.I)
+BEYOND_CONTROL: Final = re.compile(
+    r"\bforce\s+majeure\b|\bbeyond\s+(?:\w+\s+){0,5}?control\b|\bacts?\s+of\s+god\b", re.I
+)
 # "Each time that happens" and "for every day after that": a price per breach, not named as one.
 EACH_TIME: Final = re.compile(
     r"^\W*(?:(?:on\s+)?(?:each|every|any)\s+(?:time|occasion)|for\s+(?:each|every))\b", re.I
@@ -337,6 +388,9 @@ GENERAL_BREACH: Final = re.compile(
             (?:agreement|contract|lease|licen[cs]e)
       | this\s+(?:agreement|contract|lease|licen[cs]e)\b[^.;,]{0,60}?
             \b(?:has|have|is|are|was|were)\s+(?:been\s+)?(?:violated|breached|broken)
+      | (?:each|every)\s+(?:and\s+(?:any|every)\s+)?breach\b[^.;]{0,60}?\b(?:of|under)\s+this\s+
+            (?:agreement|contract|lease|licen[cs]e)
+      | default\s+(?:under|of)\s+(?:this|the)\s+(?:agreement|contract|lease|licen[cs]e)
       | in\s+default\s+(?:hereunder|under\s+(?:this|the)\s+
             (?:agreement|contract|lease|licen[cs]e))
       | fail\w*\s+to\s+(?:perform|comply\s+with|observe|meet)\s+any\s+of\s+the\s+
@@ -358,6 +412,7 @@ SAME_THING: Final = re.compile(
       | \bnone\s+(?:is|are|has|have)\b
       | \bdone\s+so\b | \bafter\s+that\b | \bon\s+time\b | \bif\s+not\b
       | \bthis\s+(?:clause|section|paragraph)\b
+      | ^\W*for\s+(?:any\s+)?such\s+(?:an?\s+)?(?:breach|violation|failure|default)\b
       | \bevent\s+of\s+(?:any\s+)?such\s+(?:an?\s+)?(?:breach|violation|failure|default)\b
       | \bfail\w*\s+to\s+\w+\s+(?:it|them)\b | \b(?:the|a|any)\s+failure\s+to\b""",
     re.I | re.X,
@@ -468,5 +523,101 @@ SUMS_AT_MOST: Final = re.compile(
 )
 PAY_GOODS: Final = re.compile(
     r"\b(invoice|fee|charge|price|rent|instal?ment|premium|royalt|deposit\b|interest|principal)",
+    re.I,
+)
+
+# "Accrued but unpaid salary" and "the unpaid balance" name a sum. Nobody has failed to pay it.
+ONLY_OWED: Final = re.compile(
+    r"\b(?:accrued\s*,?\s*(?:and|but|or)\s+unpaid|unpaid\s+and\s+accrued"
+    r"|(?:remaining\s+|then\s+)?(?:unpaid|outstanding)(?:\s+and\s+(?:unpaid|outstanding))?\s+"
+    r"(?:(?:aggregate|principal|accrued)\s+)*"
+    r"(?:principal|interest|balance|portion|obligations?|compensation|advances?|loans?|notes?"
+    r"|indebtedness|salary|wages|bonus|shares|stock)"
+    r"|risks?\s+of\s+(?:non-?payment|default)|unpaid\s+debt"
+    r"|(?:sum|amounts?|principal|interest|balance)\s+(?:then\s+)?(?:unpaid|outstanding))\b",
+    re.I,
+)
+# "In default under the Master Lease": another contract. "The Agreement" alone is this one.
+ELSEWHERE: Final = re.compile(
+    r"\b(?i:default(?:s|ed)?|breach(?:es|ed)?|violat\w+|fail\w*|obligations?)\b[^.;]{0,60}?"
+    r"\b(?:under|of|in|by)\s+(?:the|that|any|such|its|a)\s+"
+    r"((?:[A-Z][\w'\u2019-]*\s+){1,4}(?:Agreement|Contract|Lease|Loan|Indenture|Note|Notes|Deed|Plan)"
+    r"|[A-Z]{3,5}\b)"
+)
+# What a passage about a breach says without giving anybody a remedy.
+NO_REMEDY: Final = re.compile(
+    r"\b(?:waives?|waiver|waiving|surviv\w+|regardless\s+of\s+any|be\s+in\s+writing|(?:may|to)\s+disclose"
+    r"|authority\s+(?:will|shall|is|to)|responsible\s+for\s+any\s+breach|jurisdiction|venue|impossible\s+to\s+measure"
+    r"|adequate(?:ly)?\s+(?:remedy|compensated?)|irreparabl[ey]|cumulative"
+    r"|not\s+(?:excuse|relieve|affect(?:ed)?|impair|be\s+(?:construed|deemed|affected)))\b",
+    re.I,
+)
+# A trigger in a list of events, read as if it were a duty: "the Tenant shall default in ...".
+IS_A_BREACH: Final = re.compile(
+    r"^\W*(?:(?:materially|have|has|be|not\s+have|otherwise)\s+)*"
+    r"(?:breach\w*|default\w*|fail\w*|violat\w*|in\s+(?:default|breach))\b",
+    re.I,
+)
+# Effects and meanings, which nobody can break: "shall be governed by", "shall not include".
+STATES_FACT: Final = re.compile(
+    r"^\W*(?:(?:shall|will|must|may|not|also|only|hereby|automatically|thereafter)\s+)*(?:"
+    r"(?:be|is|are)\s+(?:deemed|governed|binding|construed|interpreted|entitled|effective|null|void"
+    r"|divided|allocated|agreed|harmed|enjoined|excused|considered|subject|determined|computed|calculated|in\s+(?:full\s+force|addition))"
+    r"|includes?|means?|constitutes?|survives?|remains?|inures?|binds?|ceases?|becomes?|supersedes?"
+    r"|have\s+(?:the\s+(?:meaning|right)|no|any|full)|terminates?\s*$|expires?|prevails?"
+    r"|bears?\s+interest|accrues?|commences?|applies|apply\s+to)\b",
+    re.I,
+)
+# What stands before the number of a clause that has been broken: "fails to comply with clause 5".
+BROKE_CLAUSE: Final = re.compile(
+    r"\b(?:breach\w*|violat\w*|contraven\w*|default\w*|compl\w+|perform\w*|observ\w*|fail\w*|miss\w*"
+    r"|obligations?|covenants?|restrictions?|requirements?|dut(?:y|ies)|required|requires|due|payable"
+    r"|agreed|unpaid|late|(?:not|n['\u2019]t)\s+(?!conflict|exceed|limit|apply)\w+)\b[^.;]{0,80}$",
+    re.I,
+)
+ONLY_NAMED: Final = re.compile(
+    r"\bpursuant\s+to\s+(?:the\s+)?(?:\w+\s+)?$|\b(?:described|listed|defined|specified|referred\s+to|identified|mentioned|contemplated)\s+"
+    r"(?:in|by|under)\s+(?:the\s+)?(?:\w+\s+)?$",
+    re.I,
+)
+IS_BROKEN: Final = re.compile(
+    r"\s*(?:is|are|was|were|has\s+been|have\s+been)\s+"
+    r"(?:broken|breached|violated|contravened|not\s+(?:met|complied|observed|performed))\b",
+    re.I,
+)
+# "Any amount not paid when due" means every payment in the contract.
+ANY_SUM: Final = re.compile(
+    r"\b(?:any|each|every|all|an?)\s+(?:\w+\s+){0,2}?"
+    r"(?:amounts?|sums?|invoices?|payments?|money|monies|charges?|fees?)\b",
+    re.I,
+)
+# "Any Guarantor shall fail to pay its debts", one of the events a clause lists.
+IS_AN_EVENT: Final = re.compile(
+    r"\s*(?!(?i:if|when|where|upon|should|in\s+the\s+event|to\s+the\s+extent)\b)(?:\S+\s+){1,8}?"
+    r"shall\s+(?:have\s+)?(?:materially\s+)?(?:fail|default|breach)(?:ed)?\b"
+)
+WHEN_LATE: Final = re.compile(
+    r"\b(?:not|n['\u2019]t)\s+(?:\w+\s+){0,2}?(?:paid|received|made|settled)\s+"
+    r"(?:\w+\s+){0,2}?(?:when|within|by|on|before|in\s+full)\b"
+    r"|\b(?:overdue|past[\s-]due|late|in\s+arrears|after\s+(?:its|their|the)\s+due\s+date)\b",
+    re.I,
+)
+
+# A breach of some promises only: "any of said covenants", "its obligations in respect of".
+SOME_DUTIES: Final = re.compile(
+    r"\b(?:said|such|foregoing|these|those|following|above|aforesaid)\s+(?:\w+\s+)?"
+    r"(?:covenants?|obligations?|provisions?|restrictions?|undertakings?|promises?)\b"
+    r"|\bobligations?\s+(?:in\s+respect\s+of|relating\s+to|to\s+(?:pay|make))\b"
+    r"|\bsubsequent\s+(?:default|breach)\b",
+    re.I,
+)
+# What a party gets or loses after a breach. A general rule without any of these is only a lead.
+ACTS_ON_BREACH: Final = re.compile(
+    r"\b(?:terminat\w*|cancel\w*|rescind\w*|end\s+th(?:is|e)|suspend\w*|withh[eo]ld\w*|revoke\w*"
+    r"|forfeit\w*|indemnif\w*|damages|compensat\w*|reimburs\w*|refund\w*|repay\w*|liable|interest"
+    r"|penalt\w*|injuncti\w*|specific\w*|relief|remed\w*|laps\w*|lose[sd]?|accelerat\w*|deduct\w*"
+    r"|set[\s-]off|offset|step\s+in|enforce\w*|cease|stop|decline|refuse|due\s+and\s+payable|recover\w*"
+    r"|evict\w*|re-?enter\w*|repossess\w*|sue|leave|credits?|pay\w*|charge\w*|costs?|cure\w*|remov\w*"
+    r"|replace\w*|collect\w*|take\s+over|sell)\b",
     re.I,
 )

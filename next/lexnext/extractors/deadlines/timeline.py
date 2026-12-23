@@ -26,13 +26,31 @@ from lexnext.core.values import DurationValue
 
 from .calendars import BusinessCalendar, get_calendar
 from .compute import DueDate, add_months, count_from, roll_date, unknown_years
-from .contract import ContractTime, Roll, plain_date, read_contract_time
+from .contract import (
+    ContractTime,
+    Roll,
+    names_term,
+    names_this_date,
+    plain_date,
+    read_contract_time,
+)
 from .dates import DateMention
 from .events import event_type, role_of
 from .gaps import shorten
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, scan
+from .term import TermRule, choose_terms, find_terms, term_named
 
+type MissingCode = Literal[
+    "event_date",  # give the day of ``trigger`` in ``events``
+    "event_time",  # give a ``datetime``, because the period is in hours
+    "event_unnamed",  # the text does not say what starts the period
+    "window",  # it repeats: give ``window``
+    "choice",  # the earlier or later of several events
+    "blank",  # a number or date is left open in the text
+    "conflict",  # the contract gives more than one answer
+    "uncountable",  # the period cannot be counted
+]
 type Meaning = Literal["latest", "earliest", "on"]
 
 
@@ -52,7 +70,39 @@ class TimelineEntry:
     missing: str | None = None
     """Why there is no date."""
 
+    @property
+    def missing_code(self) -> MissingCode | None:
+        """``missing`` as a fixed code. The wording of ``missing`` may change."""
+        if self.missing is None:
+            return None
+        ours = re.sub(r'".*"', "", self.missing)  # without the contract's own words
+        return next((code for words, code in _CODES if words in ours), "uncountable")
 
+    @property
+    def certain(self) -> bool:
+        """Whether there is a date and the contract's own words settle it.
+
+        The given events are taken as true. When this is ``False``, ``missing``
+        or ``due.doubts`` says why.
+        """
+        return self.due is not None and not self.due.doubts
+
+
+# Matched in order against the text of ``missing``.
+_CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
+    ("need a datetime", "event_time"),
+    ("does not name the event", "event_unnamed"),
+    ("window", "window"),
+    ("several events", "choice"),
+    ("more than once", "conflict"),
+    ("more than one end", "conflict"),
+    ("is blank", "blank"),
+    ("is incomplete", "blank"),
+    ("is not known", "event_date"),
+    ("give a day for the full words", "event_date"),
+    ("does not say when the term begins", "event_date"),
+)
+_NOT_IN_WINDOW: Final = "does not occur in the window"
 _MEANING: Final[dict[tuple[str, str], Meaning]] = {
     ("after", "max"): "latest",
     ("after", "min"): "earliest",
@@ -98,6 +148,29 @@ _AFTER_NAME: Final = re.compile(
     r"(?!\s+occur|.*\band\b))",
     re.IGNORECASE,
 )
+# Words that add detail to an event without making it another one.
+_DETAIL: Final = re.compile(
+    r"\s*,?\s+(?:for|that|which|who|where|whether|at|on|in|into|as|under|until|via|through|within|without|unless|if|"
+    r"properly|addressed|specified|described|set|given|made|referred|shall|will|(?!during\b)[a-z]{3,}ing)\b"
+    r"(?!\s+(?:to\s+)?(?:occur|happen))",
+)
+_WHICHEVER: Final = re.compile(
+    r"\s*,?\s*which(?:ever)?\s+(?:is|occurs|comes|happens)\s+(?:the\s+)?(?:later|earlier|first|last|sooner|latest|earliest)$"
+)
+# "the last day of the month in which the fifth anniversary of X falls"
+_ENDS_PERIOD: Final = re.compile(
+    r"\b(?:end|close|last\s+day)\s+of\s+the\s+(?:calendar\s+)?(?P<unit>month|quarter|year)\s+"
+    r"(?:in|during|within)\s+which\s+(?:the\s+)?(?:date\s+(?:that\s+is\s+)?)?$",
+    re.IGNORECASE,
+)
+_NEXT_OPEN_DAY: Final = re.compile(
+    r"\b(?:first|next)\s+(?:business|working|banking|trading)\s+day\s+(?:that|which)\s+is\s+"
+    r"(?:at\s+least|no(?:t)?\s+(?:less|fewer|earlier)\s+than)\s+$",
+    re.IGNORECASE,
+)
+_OPENS: Final = re.compile(
+    r"(?:the\s+)?(?:commencement|start|beginning|first\s+day)\b", re.IGNORECASE
+)
 _MAX_DEPTH: Final = 4
 
 
@@ -114,6 +187,9 @@ class _Day:
     date: date
     steps: tuple[str, ...] = ()
     notes: tuple[str, ...] = ()
+    doubts: tuple[str, ...] = ()
+    told: bool = False
+    """Whether the caller gave this day."""
 
 
 type _Days = tuple[list[_Day], str | None]
@@ -128,6 +204,7 @@ class _Resolver:
     events: tuple[tuple[str, date], ...]
     calendar: BusinessCalendar | None
     roll: Roll | None
+    terms: tuple[TermRule, ...] = ()
 
     def event_dates(
         self, start: int, end: int, window: tuple[date, date] | None, depth: int = 0
@@ -137,7 +214,8 @@ class _Resolver:
             return [], _UNKNOWN
         words = " ".join(self.text[start:end].split())
         for name, day in self.events:
-            if words.lower().removeprefix("the ") == name.removeprefix("the "):
+            bare = _WHICHEVER.sub("", name).removeprefix("the ")
+            if words.lower().removeprefix("the ") == bare or self._written_out(start, end, bare):
                 return [_given(name, day)], None
         if event_type(words) == "choice":
             return [], "depends on which of several events comes first or last"
@@ -152,17 +230,37 @@ class _Resolver:
                 ):
                     return [_given(name, day)], None
                 partly = partly or name
-        if (days := self._written(start, end) or self._defined(words, window, depth)) is not None:
-            return days
+        for look_up in (self._written, self._defined, self._term):
+            if (days := look_up(start, end, window, depth)) is not None:
+                return days
+        if (more := self._goes_on(words)) is not None:
+            return [more], None
         cycle = _CYCLE.fullmatch(words)
         if cycle and not _NOT_CALENDAR.search(words):
             if window is None:
                 return [], "repeats; give a window of dates to list each one"
             ends = [_Day(day) for day in _period_ends(cycle["unit"].lower(), *window)]
-            return ends, None if ends else "does not occur in the window"
+            return ends, None if ends else _NOT_IN_WINDOW
         if partly:
             return [], f'the event is more than "{partly}"; give a day for the full words'
         return [], _UNKNOWN
+
+    def _written_out(self, start: int, end: int, name: str) -> bool:
+        """Return whether the contract goes on, after the event, with the rest of a longer name."""
+        if len(name) <= end - start:
+            return False
+        ahead = " ".join(self.text[start : end + 2 * len(name)].split()).lower()
+        return re.match(re.escape(name) + r"(?!\w)", ahead.removeprefix("the ")) is not None
+
+    def _goes_on(self, words: str) -> _Day | None:
+        """Accept a given event when the contract only adds detail: "... for any reason"."""
+        for name, day in self.events:
+            at = words.lower().find(name)
+            tail = words[at + len(name) :]
+            if at >= 0 and _BEFORE_NAME.fullmatch(words[:at]) and _DETAIL.match(tail):
+                doubt = f'the contract adds "{tail.strip()[:120]}" to the event that was given'
+                return replace(_given(name, day), doubts=(doubt,))
+        return None
 
     def _counted(
         self, start: int, end: int, window: tuple[date, date] | None, depth: int
@@ -177,7 +275,9 @@ class _Resolver:
 
     def _from_period(self, item: PeriodItem, window: tuple[date, date] | None, depth: int) -> _Days:
         inner = self.period(item, window, depth + 1)
-        days = [_Day(e.due.date, e.due.steps, e.due.assumptions) for e in inner if e.due]
+        days = [
+            _Day(e.due.date, e.due.steps, e.due.assumptions, e.due.doubts) for e in inner if e.due
+        ]
         return days, None if days else (inner[0].missing if inner else _UNKNOWN)
 
     def _beside(
@@ -209,7 +309,9 @@ class _Resolver:
             moved.append(replace(day, date=result, steps=(*day.steps, step)))
         return moved, reason
 
-    def _written(self, start: int, end: int) -> _Days | None:
+    def _written(
+        self, start: int, end: int, _window: tuple[date, date] | None, _depth: int
+    ) -> _Days | None:
         """Read a calendar date that is the whole event."""
         for mention in self.found.dates:
             before, after = self.text[start : mention.start], self.text[mention.end : end]
@@ -222,34 +324,104 @@ class _Resolver:
                 day = plain_date(mention.value) if mention.value else None
                 if day is None:
                     return [], "the date is incomplete"
-                return [_Day(day, (), _other_reading(mention, self.text))], None
+                return [_Day(day, (), (), _other_reading(mention, self.text))], None
         return None
 
-    def _defined(self, words: str, window: tuple[date, date] | None, depth: int) -> _Days | None:
+    def _defined(
+        self, start: int, end: int, window: tuple[date, date] | None, depth: int
+    ) -> _Days | None:
         """Look up a term that the contract sets to a date."""
-
-        def named(term: str) -> bool:
-            return (
-                re.fullmatch(
-                    rf"(?:the\s+)?(?:date\s+of\s+the\s+)?{re.escape(term)}(?:\s+(?:hereof|of\s+this\s+\w+))?",
-                    words,
-                    re.IGNORECASE,
-                )
-                is not None
-            )
-
-        dates = [d for d in self.contract.defined_dates if named(d.term)]
-        periods = [p for p in self.contract.defined_periods if named(p.term)]
+        words = " ".join(self.text[start:end].split())
+        dates = [d for d in self.contract.defined_dates if names_term(d.term, words)]
+        periods = [p for p in self.contract.defined_periods if names_term(p.term, words)]
         values = {plain_date(d.date) for d in dates}
         if len(values) + len(periods) > 1:
             return [], "the contract defines the term more than once"
         if periods:
             return self._from_period(periods[0].item, window, depth)
-        if not dates or (day := plain_date(dates[0].date)) is None:
+        if not dates:
+            return self._this_date(words)
+        if (day := plain_date(dates[0].date)) is None:
             return None
         step = f'the contract sets "{dates[0].term}" as {day.isoformat()}'
         mention = next((m for m in self.found.dates if m.start == dates[0].date_start), None)
-        return [_Day(day, (step,), _other_reading(mention, self.text) if mention else ())], None
+        doubts = _other_reading(mention, self.text) if mention else ()
+        return [_Day(day, (step,), (), doubts)], None
+
+    def _this_date(self, words: str) -> _Days | None:
+        """Read "the date hereof" as the date the contract is made as of."""
+        own = self.contract.agreement_date
+        if own is None or not (names_this_date(words) or _SIGNED.fullmatch(words)):
+            return None
+        day = plain_date(own.mention.value) if own.mention.value else None
+        if day is None:
+            return None
+        doubts = _other_reading(own.mention, self.text)
+        if _SIGNED.match(words):
+            doubts = (*doubts, "the contract is taken to be signed on its date")
+        if words.lower().removeprefix("the ").startswith("effective date"):
+            doubts = (*doubts, "the effective date is taken to be the date of the contract")
+        return [_Day(day, (f"the contract is dated {day.isoformat()}",), (), doubts)], None
+
+    def _term(
+        self, start: int, end: int, window: tuple[date, date] | None, depth: int
+    ) -> _Days | None:
+        """Work out the end of the contract's own term."""
+        name = term_named(" ".join(self.text[start:end].split()))
+        if name is None or not (rules := choose_terms(self.terms, name)):
+            return None
+        ends: dict[date, _Day] = {}
+        reason: str | None = None
+        for rule in rules:
+            days, why = self._term_end(rule, window, depth)
+            reason = reason or why
+            for day in days:
+                ends.setdefault(day.date, day)
+        if len(ends) > 1:
+            return [], "the contract gives more than one end for the term"
+        return list(ends.values()), None if ends else (reason or _UNKNOWN)
+
+    def _term_end(self, rule: TermRule, window: tuple[date, date] | None, depth: int) -> _Days:
+        quote = " ".join(self.text[rule.start : rule.end].split())[:200]
+        said = f'the contract sets the term: "{quote}"'
+        no_change = "the term was not renewed, extended or ended early"
+        if rule.ends_on is not None and rule.ends_on.value is not None:
+            fixed = plain_date(rule.ends_on.value)
+            if fixed is None:
+                return [], "the date on which the term ends is incomplete"
+            doubts = (*_other_reading(rule.ends_on, self.text), no_change)
+            return [_Day(fixed, (said, f"the term ends on {fixed.isoformat()}"), (), doubts)], None
+        length = duration(rule.period) if rule.period else None
+        if length is None:
+            return [], "the length of the term is blank"
+        guessed: tuple[str, ...] = ()
+        if rule.begins is None:
+            starts = {plain_date(d.date) for d in self.contract.defined_dates if _is_start(d.term)}
+            if not starts and (made := self.contract.agreement_date) and made.mention.value:
+                starts = {plain_date(made.mention.value)}
+            if len(starts) != 1 or (first := starts.pop()) is None:
+                return [], "the contract does not say when the term begins"
+            days, reason = [_Day(first)], None
+            guessed = (f"the term is taken to begin on the effective date, {first.isoformat()}",)
+        else:
+            days, reason = self.event_dates(*rule.begins, window, depth + 1)
+            if not days:
+                words = " ".join(self.text[slice(*rule.begins)].split())[:120]
+                reason = f'the term begins on "{words}", and that date is not known'
+        found = []
+        for day in days:
+            try:
+                last = count_from(day.date, length).date
+            except (ValueError, OverflowError) as error:
+                return [], str(error)
+            doubts = (*day.doubts, *_quantity_notes(rule.period), *guessed, no_change)
+            if not rule.to_anniversary:
+                doubts = (*doubts, f"the term could also be read as ending on {last.isoformat()}")
+            if rule.day_before or not rule.to_anniversary:
+                last -= timedelta(days=1)
+            step = f"the term begins on {day.date.isoformat()} and ends on {last.isoformat()}"
+            found.append(_Day(last, (*day.steps, said, step), day.notes, _unique(*doubts)))
+        return found, reason
 
     def _roll_for(self, span: tuple[int, int], link: Link) -> tuple[Roll | None, tuple[str, ...]]:
         """Return the rule for days that are not business days, and where it comes from."""
@@ -258,6 +430,8 @@ class _Resolver:
         trigger_end = link.trigger[1] if link.trigger else 0
         role = role_of(self.text, span, trigger_end, link.relation, link.limit)
         for rule in self.contract.rolls:
+            if role == "survival" and rule.scope == "any":
+                continue  # nothing has to be done on the last day
             if rule.subject is None and rule.scope in ("any", role):
                 quote = " ".join(self.text[rule.start : rule.end].split())
                 return rule.roll, (f'the contract moves it: "{quote[:160]}"',)
@@ -285,16 +459,36 @@ class _Resolver:
         days, reason = self.event_dates(*link.trigger, window, depth)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
+        return self._dated(item, link, length, days, blank)
+
+    def _dated(
+        self,
+        item: PeriodItem,
+        link: Link,
+        length: DurationValue,
+        days: list[_Day],
+        blank: TimelineEntry,
+    ) -> list[TimelineEntry]:
+        """Count the period from each day of its event."""
+        quantity, meaning = item.quantity, blank.meaning
         roll, quoted = self._roll_for((quantity.start, quantity.end), link)
         if link.relation == "before" or meaning == "earliest" or length.business:
             roll, quoted = None, ()  # moving these would shorten a notice period, or does nothing
-        calendar, notes = self._calendar(quantity.term, needed=length.business or roll is not None)
-        notes = (*_quantity_notes(quantity), *notes)
+        head = self.text[max(0, quantity.start - 110) : quantity.start]
+        if (upward := _NEXT_OPEN_DAY.search(head)) and self.roll is None:
+            roll, quoted = "next", (f'the contract asks for the "{" ".join(upward[0].split())}"',)
+        calendar, doubts = self._calendar(quantity.term, needed=length.business or roll is not None)
+        doubts = (*_quantity_notes(quantity), *doubts)
+        notes: tuple[str, ...] = ()
+        if upward and calendar is None:
+            doubts = (*doubts, _ONLY_WEEKENDS)
         if quantity.clear and (link.relation, meaning) in _GAPS and quantity.count is not None:
             length = replace(length, count=quantity.count + 1)
             notes = (*notes, "clear days leave out both end days, so one day is added")
+        ends = _ENDS_PERIOD.search(head)
         entries = []
-        for day in days:
+        for given in days:
+            day = self._deemed(given, link)
             try:
                 due = self._count(day.date, length, item, calendar, roll)
                 other = None
@@ -307,13 +501,58 @@ class _Resolver:
                 entries.append(replace(blank, missing=str(error)))
                 continue
             moved = quoted if any("so move to" in step for step in due.steps) else ()
+            unsure = [*day.doubts, *doubts, *due.doubts]
+            if _ends_early(self.text, link, length) and other is None:
+                sooner = (due.date - timedelta(days=1)).isoformat()
+                unsure.append(f"if the first day counts, the period ends on {sooner}")
             due = replace(
                 due,
                 steps=(*day.steps, *due.steps, *moved),
-                assumptions=_unique(*day.notes, *notes, *due.assumptions),
+                assumptions=_unique(*unsure, *day.notes, *notes, *due.assumptions),
+                doubts=_unique(*unsure),
             )
+            if ends:
+                last = _period_end(ends["unit"].lower(), due.date)
+                step = f"the end of that {ends['unit'].lower()} is {last.isoformat()}"
+                due = replace(due, date=last, steps=(*due.steps, step))
             entries.append(replace(blank, due=due, window_start=other))
         return entries
+
+    def _deemed(self, day: _Day, link: Link) -> _Day:
+        """Move a notice that arrived on a closed day, when the contract says so."""
+        if link.trigger is None or link.relation != "after" or not day.told:
+            return day
+        trigger = self.text[slice(*link.trigger)]
+        arrives = _NOTIFIES.search(trigger) or (
+            event_type(trigger) in ("receipt", "notice") and _NOTICE_WORD.search(trigger)
+        )
+        if arrives and not _RECEIVED.search(trigger) and self.contract.deemed_receipts:
+            clause = self.contract.deemed_receipts[0]
+            quote = " ".join(self.text[clause.start : clause.end].split())[:160]
+            unsure = (
+                f'a notice that was sent counts as given later (such as "{quote}"); give that day'
+            )
+            day = replace(day, doubts=(*day.doubts, unsure))
+        if self.roll is not None:
+            return day
+        rule = next((r for r in self.contract.rolls if r.scope == "notice"), None)
+        if not arrives or rule is None or rule.subject is not None:
+            return day
+        calendar, notes = self._calendar(None, needed=True)
+        used = calendar or get_calendar("WEEKENDS")
+        when = day.date
+        if used.is_business_day(when):
+            return day
+        moved = roll_date(when, rule.roll, used)
+        quote = " ".join(self.text[rule.start : rule.end].split())[:160]
+        step = (
+            f"{when.isoformat()} is not a business day, so the notice counts as given on "
+            f'{moved.isoformat()}: "{quote}"'
+        )
+        doubt = "the contract's rule for notices that arrive on a closed day is taken to apply"
+        return replace(
+            day, date=moved, steps=(*day.steps, step), doubts=(*day.doubts, *notes, doubt)
+        )
 
     def _count(
         self,
@@ -359,12 +598,14 @@ class _Resolver:
         days, reason = self.event_dates(*item.link.trigger, window)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
+        if item.link.rule == "before-date":
+            days = [_day_before(day) for day in days]
         roll, quoted = self._roll_for((item.start, item.end), item.link)
         calendar, notes = self._calendar(None, needed=roll is not None)
         used = calendar or get_calendar("WEEKENDS")
         entries = []
         for day in days:
-            due, steps, extra = day.date, day.steps, day.notes
+            due, steps, extra, unsure = day.date, day.steps, day.notes, day.doubts
             if not used.is_business_day(due):
                 if roll is None:
                     note = f"{due.isoformat()} is not a business day, and no rule moves it"
@@ -374,11 +615,39 @@ class _Resolver:
                     step = (
                         f"{due.isoformat()} is not a business day, so move to {moved.isoformat()}"
                     )
-                    steps, extra, due = (*steps, step, *quoted), (*extra, *notes), moved
-                    extra = (*extra, *unknown_years(used, due))
+                    steps, due = (*steps, step, *quoted), moved
+                    unsure = (*unsure, *notes, *unknown_years(used, due))
             steps = (*steps, f"due by {due.isoformat()}")
-            entries.append(replace(blank, due=DueDate(due, steps, _unique(*extra))))
+            entries.append(
+                replace(blank, due=DueDate(due, steps, _unique(*unsure, *extra), _unique(*unsure)))
+            )
         return entries
+
+
+_ONLY_WEEKENDS: Final = "no holiday calendar was given, so only weekends are skipped"
+_RECEIVED: Final = re.compile(r"\brecei(?:pt|v)", re.IGNORECASE)
+_SIGNED: Final = re.compile(
+    r"(?:the\s+)?(?:date\s+of\s+)?(?:the\s+)?(?:execution|signing|signature)(?:\s+date)?\s+(?:hereof|of\s+this\s+\w+)",
+    re.IGNORECASE,
+)
+_NOTIFIES: Final = re.compile(r"\bnotif(?:y|ies|ied|ying)\b", re.IGNORECASE)
+_NOTICE_WORD: Final = re.compile(r"\bnoti(?:ce|f)", re.IGNORECASE)
+
+
+def _ends_early(text: str, link: Link, length: DurationValue) -> bool:
+    """Return whether "the 12 months following the commencement" may include the first day."""
+    return (
+        link.trigger is not None
+        and link.relation == "after"
+        and link.limit == "exact"
+        and not link.inclusive
+        and length.unit in ("month", "quarter", "year")
+        and _OPENS.match(text, link.trigger[0]) is not None
+    )
+
+
+def _is_start(term: str) -> bool:
+    return term.lower() in ("effective date", "commencement date", "start date")
 
 
 # Periods that must lie fully between two events, by relation and meaning.
@@ -386,15 +655,20 @@ _GAPS: Final = frozenset([("before", "latest"), ("before", "on"), ("after", "ear
 
 
 def _given(name: str, day: date) -> _Day:
-    return _Day(day, (f'"{name}" was given as {day.isoformat()}',))
+    return _Day(day, (f'"{name}" was given as {day.isoformat()}',), told=True)
+
+
+def _day_before(day: _Day) -> _Day:
+    last = day.date - timedelta(days=1)
+    return replace(day, date=last, steps=(*day.steps, f"the day before is {last.isoformat()}"))
 
 
 def _unique(*notes: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(notes))
 
 
-def _quantity_notes(quantity: Quantity) -> tuple[str, ...]:
-    if quantity.conflict is None:
+def _quantity_notes(quantity: Quantity | None) -> tuple[str, ...]:
+    if quantity is None or quantity.conflict is None:
         return ()
     return (f"the digits say {quantity.count} and the words {quantity.conflict}; the digits count",)
 
@@ -463,7 +737,9 @@ def timeline(
             is used when this is left out, and weekends only when it has none.
         roll: What happens to due dates that are not business days. The
             contract's own clause is used when this is left out.
-        window: First and last day for deadlines that repeat.
+        window: First and last due date to list for deadlines that repeat. The
+            event may lie outside: "10 days after the end of each month" is due
+            on 10 February in a window that starts on 1 February.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date
             in the contract shows the order.
 
@@ -483,16 +759,47 @@ def timeline(
     if any(not name for name, _ in given):
         raise ValueError("an event needs a name")
     contract = read_contract_time(text, found.dates, found.periods)
-    resolver = _Resolver(text, found, contract, tuple(given), calendar, roll)
+    resolver = _Resolver(
+        text,
+        found,
+        contract,
+        tuple(given),
+        calendar,
+        roll,
+        find_terms(text, found.periods, found.dates),
+    )
     entries = [
         entry
         for item in found.periods
         if not contract.in_roll(item.quantity.start)
-        for entry in resolver.period(item, window)
+        for entry in _in_window(window, partial(resolver.period, item))
     ]
-    entries += [entry for item in found.cues for entry in resolver.cue(item, window)]
+    entries += [
+        entry for item in found.cues for entry in _in_window(window, partial(resolver.cue, item))
+    ]
     entries = [replace(e, start=short.start(e.start), end=short.end(e.end)) for e in entries]
     return tuple(sorted(entries, key=lambda e: (e.start, _day(e))))
+
+
+_MARGIN: Final = timedelta(days=800)
+"""How far an event may lie from the due date that follows from it."""
+
+
+def _in_window(
+    window: tuple[date, date] | None,
+    resolve: Callable[[tuple[date, date] | None], list[TimelineEntry]],
+) -> list[TimelineEntry]:
+    """Return the entries of one deadline. Of one that repeats, those due in the window."""
+    entries = resolve(None)
+    if window is None or not any(entry.missing_code == "window" for entry in entries):
+        return entries
+    first = window[0] - min(_MARGIN, window[0] - date.min)
+    last = window[1] + min(_MARGIN, date.max - window[1])
+    found = resolve((first, last))
+    due = [e for e in found if e.due and window[0].isoformat() <= _day(e) <= window[1].isoformat()]
+    if due or any(entry.due is None for entry in found):
+        return due or found
+    return [replace(entries[0], missing=_NOT_IN_WINDOW)]
 
 
 def _day(entry: TimelineEntry) -> str:

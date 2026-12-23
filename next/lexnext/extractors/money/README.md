@@ -1,0 +1,91 @@
+# Money terms
+
+Finds amounts, percentages, multiples and ratios, says what each one is for, and turns the calculation around it into a formula that can be worked out.
+
+```python
+from lexnext.extractors.money import analyse, money
+
+text = """Licensee shall pay a royalty of 5% of Net Sales up to $1,000,000 and 3% of Net Sales
+thereafter. Liability shall not exceed the greater of $500,000 and 10% of the Fees."""
+
+found = analyse(text)
+for item in found.terms:
+    print(item.term)
+# royalty: tiered([Net Sales], slice by slice: 5% above 0 up to USD 1,000,000; 3% above USD 1,000,000)
+# liability: ≤ max(USD 500,000, 10% × [Fees])
+
+print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # USD 110,000.00
+```
+
+## What a term holds
+
+- `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
+- `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
+- `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
+- `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]". It is not reported as a cap or a floor either.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
+- `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
+- `issues`: what to check by hand.
+
+| Issue | Meaning |
+|---|---|
+| `words_and_figures_differ`, `currencies_differ` | The document contradicts itself. The first reading is used, and the other is in `alternatives` |
+| `point_read_as_thousands` | "€1.500" was read as 1,500 |
+| `minus_sign_before` | A minus sign stands before the amount. The value is still positive |
+| `scale_from_heading` | "In thousands" or "£m" stands over the table, not beside the figure |
+| `irregular_digit_grouping` | Commas or points in odd places, such as "$80.000.00" |
+| `part_not_read`, `too_deeply_nested` | The formula leaves something out |
+| `left_side_may_be_longer` | The first part may be the end of a longer list |
+| `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
+| `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
+| `total_differs` | Instalments do not add up to the stated total |
+
+## Caps on liability, and interest set by law
+
+"The Supplier's liability shall not exceed the Fees" is a cap although it prints no figure. The reader starts from "liability" or "liable", finds the words that limit it, and returns what follows: an amount, a formula, a name (`[Fees]`), a blank (`£[figure]`, `[***]`) or "12 months' Fees" (`12 × [monthly Fees]`). Such a term has the purpose `liability` and the bound `at_most`, whatever the word model thinks, and `liable` on the found term gives the words that say whose liability it is, when they are plain. Limits such as "limited to repair or replacement" name no sum and are not reported, and neither are the exceptions to a cap.
+
+A list of caps gives one term for each part, and `scope` on the found term says what that part covers: "damage to property", "all other defaults".
+
+Where a draft offers options in square brackets, one of them is read and the term has the issue `part_not_read`.
+
+Interest "under the Late Payment of Commercial Debts (Interest) Act 1998" is returned as a named rate. The figure is not filled in, because the law sets it and it changes.
+
+These rules were written while reading contracts, so their accuracy on unseen ones has not been measured.
+
+## Tables
+
+In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". Rows must be on lines of their own.
+
+## Which dollar
+
+A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. `currency_basis` is `assumed` unless the document says it. When calling `analyse` directly, pass `dollar="AUD"`.
+
+## When there is no formula
+
+A wrong formula is worse than none. Nothing is returned when the left side is only the end of a longer phrase ("the royalty payable to Acme less 5%"), when one member of a sum or a choice cannot be read, or when a sum of money is compared with a bare percentage. The amounts inside are still reported.
+
+## Working things out
+
+Values are `Decimal`. Unlike things are refused rather than guessed: two currencies without an exchange rate (`fx=`), a sum per month against a one-off sum, or a bare number where a rate is needed (use `percent("5.3")`).
+
+## Known limits
+
+- English only.
+- Calculations that run over several sentences, or are set out in tables, are not joined into one.
+- Outside a liability cap, formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
+- The purpose is right about three times in four on US company filings, and only about 56% of the time on more varied contracts (147 of 264 amounts from 57 contracts in six countries, where two AI readers agreed). Check it before relying on it. The probability given with it was measured on the filings, so it is too sure elsewhere.
+
+## How well it works
+
+Agreement with labels made by AI readers, on 140 passages from contracts that were not used for tuning, scored once. No lawyer has checked the labels. The ranges are 95% intervals.
+
+| Part | Found and right | Of those returned, right | F1 |
+| --- | --- | --- | --- |
+| Amount, with the right value | 223 of 233 | 96% | 96 (90 to 99) |
+| Limit (cap, floor, range and so on) | 218 of 233 | 94% | 94 (90 to 97) |
+| Purpose | 172 of 233 | 74% | 74 (65 to 82) |
+| Formula, matching in full | 77 of 98 | 79% | 79 (71 to 87) |
+
+Two AI readers gave the same purpose 90.5% of the time, so about 90 is the most to expect there.
+
+On 76 whole contracts kept unseen and scored once, amounts printed with a figure reached 98% precision and 86% recall (F1 91, 81 to 99). The table reading described above changed nothing there: it was built on a few layouts, and tables set out in other ways are still missed.

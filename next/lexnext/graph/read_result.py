@@ -85,6 +85,15 @@ _SOON: Final = re.compile(
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
+_JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
+_LONGER_NAME: Final = re.compile(r"[ \t]+[A-Z][a-z]+")
+_EVENT_RELATION: Final[dict[str, Relation]] = {
+    "during": "during",
+    "until": "during",
+    "from": "after",
+    "after": "after",
+    "upon": "on",
+}
 _LABEL: Final = re.compile(r"\s*,?\s*\((?:the\s+|an?\s+)?[\"\u201c'\u2018]", re.I)
 _NAME: Final = re.compile(
     r"[A-Z0-9][\w&.'\u2019-]*(?:,?\s+(?:of|and|the|for|de|&|[A-Z0-9][\w&.'\u2019-]*))*"
@@ -342,11 +351,13 @@ class _Reader:
             limit = self.deadline(found)
             if limit is None:
                 continue
-            if limit.value is None and limit.date is None and _touches(limit.range, uses):
+            named = [limit.trigger] if limit.trigger else [limit.range]
+            if limit.value is None and limit.date is None and self.names_time(named[0], uses):
                 continue  # "by the Delivery Date": the definition holds the time
             if limit.relation == "within" and _touches(limit.range, periods):
                 limit = replace(limit, relation="during")
             made.append(limit)
+        made += self.event_periods(norms, [d.range for d in made])
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -389,6 +400,33 @@ class _Reader:
                     done.add(read.range)
                     yield read
 
+    def names_time(self, place: Range, uses: list[Range]) -> bool:
+        """Whether a defined time stands here, and not as part of a longer name.
+
+        "Lease" in "the Lease Commencement Date" is no use of a term "Lease".
+        """
+        return any(
+            s < place[1] and place[0] < e and not _LONGER_NAME.match(self.text, e) for s, e in uses
+        )
+
+    def event_periods(self, norms: tuple[Norm, ...], taken: list[Range]) -> Iterator[Deadline]:
+        """Return times in duties that an event alone sets: "until the Closing"."""
+        homes = [n.range for n in norms]
+        for found in self.of("period.event"):
+            relation = _EVENT_RELATION.get(str(getattr(found.value, "relation", "")))
+            inside = any(
+                (s <= found.start and found.end <= e) or 0 <= s - found.end <= _JUST_BEFORE
+                for s, e in homes
+            )
+            if relation is None or not inside or _touches((found.start, found.end), taken):
+                continue
+            trigger = self.parts(found, "trigger")
+            yield Deadline(
+                **self.common(found),
+                relation=relation,
+                trigger=trigger[0] if trigger else None,
+            )
+
     def deadline(self, found: Found) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""
         rule = found.value
@@ -421,6 +459,8 @@ class _Reader:
                 if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
                     day, common["end"] = _iso(date.value), max(found.end, date.end)
                     trigger = ()
+            if day is None and (read := read_date(found.text)):
+                day = read[0].isoformat()  # no date extractor is installed
         return Deadline(
             **common,
             relation=relation,

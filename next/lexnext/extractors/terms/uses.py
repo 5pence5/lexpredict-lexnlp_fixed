@@ -194,7 +194,7 @@ def find_uses(
                     tuple(w.capitalize() if w.lower() not in _SMALL else w.lower() for w in form), d
                 )
             longest = max(longest, len(form))
-    first = {form[0] for form in table}
+    first = {form[0] for form in table if form}  # "$" has no words
     taken = {d.start for d in definitions}
     governing = Governing(outline)
     out: list[Hit] = []

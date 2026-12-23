@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
+from collections import Counter
 
 from ._cases import Cases, is_nested, nest_start
 from ._courts import find_courts
@@ -15,6 +16,9 @@ from ._ref import Ref, read_sections, section_pinpoint
 _GAP = 64
 _LONG_GAP = re.compile(rf"\s{{{_GAP + 1},}}")
 _ID = re.compile(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
+_PARTY = re.compile(
+    r"\b(?:[Pp]laintiff|[Dd]efendant|[Pp]etitioner|[Rr]espondent|[Aa]ppellant|[Aa]ppellee)\b"
+)
 _SUPRA = re.compile(r"\b[Ss]upra\b")
 _ID_PIN = re.compile(
     r"\s*,?\s*(?:at\s+)(?:pp?\.\s*)?(?P<page>\*?\d{1,5})(?P<more>\s?[-–]\s?\d{1,5})?"
@@ -23,7 +27,7 @@ _ID_SECTION = re.compile(r"\s*,?\s*(?:at\s+)?§§?\s*(?=\d)")
 _ID_SUB = re.compile(r"\s*,?\s*(?:at\s+)?(?P<subs>(?:\([A-Za-z0-9]{1,4}\))+)")
 _RECORD = re.compile(
     r"\((?:[Ss]ee\s+(?:also\s+|id\.;\s+)?)?(?:R|Tr|App|Ex|Dkt|Doc|Compl|Def|Pl|Resp|Pet|JA|J\.A|Aff|Dep|Decl|Br|Mot|ECF|D\.I|Record)[a-z'’]*\.?(?:['’]s\s)?\s?[^()]{0,60}\d"
-    r"|\b(?:Tr|App|Compl|Dep|Dkt|Doc|Br)\.\s(?:at\s|¶\s?|No\.\s)?\d|\bDeposition\b|\b(?:Restatement|Webster)"
+    r"|\b(?:Tr|App|Compl|Dep|Dkt|Doc|Br)\.\s(?:at\s|¶\s?|No\.\s)?\d|\bDeposition\b|\bECF\s+No|\bSta?te?me?n?t\.\s¶|\b(?:Restatement|Webster)"
 )
 
 
@@ -59,9 +63,19 @@ def _find(text: str) -> list[Ref]:
     opinion = (
         strong >= 2
         or (strong == 1 and "Agreement" not in text)
-        or ("Court" in text and "Agreement" not in text and bool(_ID.search(text)))
+        or (
+            "Agreement" not in text
+            and (("Court" in text and bool(_ID.search(text))) or len(_PARTY.findall(text)) > 1)
+        )
+        or len(_PARTY.findall(text)) > max(3, text.count("Agreement"))
     )
-    laws = Laws(text, opinion=opinion)
+    places = Counter(
+        r.jurisdiction
+        for r in cases.refs
+        if re.fullmatch(r"us-[a-z]{2}", r.jurisdiction) and not r.history
+    )
+    home = max(places, key=lambda p: (places[p], p)) if places else ""
+    laws = Laws(text, opinion=opinion, home=home)
     supras = []
     for m in _SUPRA.finditer(text):
         ref = Ref(m.start(), m.end(), "case", "supra", form="supra", raw_score=0.9)

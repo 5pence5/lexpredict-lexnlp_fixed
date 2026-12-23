@@ -35,7 +35,7 @@ def test_nothing_is_lost(lang: str) -> None:
     places = Places(text)
     reader = references(lang)
     finders = [p.finder for part in (reader._acts, reader._cases, reader._others) for p in part]
-    finders += [finder for finder, _, _ in reader._local]
+    finders += [local.finder for local in reader._local]
     finders += [*values(lang)._written, reader._eu._act, reader._eu._opinion]
     for finder in finders:
         assert spans(finder.finditer(places)) == spans(finder.pattern.finditer(text))

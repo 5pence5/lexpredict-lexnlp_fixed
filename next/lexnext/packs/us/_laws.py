@@ -7,24 +7,30 @@ import re
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 
+from ..homeland import home
 from ._data import (
+    STATE_NAMES,
     Law,
     NamedRule,
     act_sections,
     cfr,
+    home_forms,
     laws,
+    laws_at,
     name_key,
     named_rules,
     squash,
+    state_code,
     state_codes,
     state_forms,
     ucc_section,
     usc,
 )
 from ._ref import Item, Ref, read_sections, section_pinpoint
+from ._rules import NUMBER, NUMBER_NEXT, RuleForm, rule_forms
 
 _S = r"[\s\xa0]"
-_MARKS = rf"(?:(?:§{{1,2}}|[Ss]ec(?:tion|tions|s)?\b\.?|SECTIONS?|SEC\.|[Pp]arts?\b|[Pp]t\.|¶){_S}*){{0,2}}"
+_MARKS = rf"(?:(?:§{{1,2}}|[Ss]ec(?:tion|tions|s)?\b\.?|SECTIONS?|SEC\.|[Pp]arts?\b|[Pp]t\.|¶|\(S\)){_S}*){{0,2}}"
 
 _CODE = re.compile(
     rf"(?<![\w.$§-])(?:[Tt]itle\s+)?(?P<title>\d{{1,2}}(?:\s?[Aa](?:pp?\.)?)?),?{_S}{{1,3}}(?:of\s+the\s+)?(?:"
@@ -49,6 +55,14 @@ _ORDER = re.compile(
     r"\b(?:Executive\s+Order|Exec\.\s+Order|E\.\s?O\.)\s*(?:Nos?\.\s*)?(?P<number>1?\d,?\d{3}(?:-[A-Z])?)\b"
 )
 
+_GUIDELINES = re.compile(
+    r"\b(?:U\.?\s?S\.?\s?S\.?\s?G\.?|(?:U(?:nited\s+States|\.\s?S\.)\s+)?Sentencing\s+Guidelines(?:\s+Manual)?)\s*(?:§§?|[Ss]ections?)\s*"
+    r"(?P<number>\d[A-Z]\d{1,2}\.\d{1,2})(?P<subs>(?:\([A-Za-z0-9]{1,3}\))*)"
+)
+_SESSION = re.compile(
+    r"(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
+    r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b"
+)
 _ROMAN = "X{0,2}(?:IX|IV|V?I{0,3})"
 _ORDINALS = [
     "First",
@@ -111,25 +125,43 @@ _FEDERAL_SET = re.compile(
 _SET_NAME = re.compile(
     r"\s*,?\s*(?:of\s+the\s+|of\s+)?(?P<name>(?P<where>Federal|F(?:ed|\.)\.?|[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)?\s*(?:Rules|R\.)\s*(?:of\s+)?(?P<short>Civ(?:il|\.)|Crim(?:inal|\.)|Evid(?:ence|\.)|App(?:ellate|\.)|Bankr(?:uptcy|\.))\s*(?:P(?:rocedure|roc\.|\.))?)"
 )
-_STATE_RULE = re.compile(
-    r"\bR(?:ules?|\.)\s*(?:of\s+)?(?P<short>Civ(?:il|\.)|Crim(?:inal|\.)|Evid(?:ence|\.)|App(?:ellate|\.))?\s*(?:P(?:rocedure|roc\.|\.))?\s*(?=\d)"
-)
-_STATE_BEFORE = re.compile(
-    r"\b(?P<where>(?:(?:[A-Z][a-z]{1,8}\.?|[A-Z]\.)\s?){1,3}?)(?P<trial>Trial\s+)?$"
-)
-_TRIAL_RULE = re.compile(r"\bT\.\s?R\.\s*(?=\d)")
-_RULE = re.compile(r"\b(?:Rules?|RULES?)[\s\xa0]+(?=\d)")
+_FILING = re.compile(r"\s*\.?(?:\d\s*)?\.?(?:Stat|Stmt)(?:s|ements?)?\b")
+_KIND_BEFORE = re.compile(r"\b(Trial|Civil|Criminal|Evidence|Evidentiary|Appellate|Bankruptcy)\s+$")
+_BEFORE_SET = re.compile(r"\s*,?\s*(?:\(\s*|of\s+(?:the\s+)?)?")
+_RULE = re.compile(r"\b(?:Rules?|RULES?)[\s\xa0]*(?=\d|[A-Z]\d{2})")
 _COURT_RULE_NUMBER = re.compile(r"\d{1,2}(?:\.\d{1,2})?|[1-9]\d{3}|\d{3}|1\d{3}-\d")
 
 _REGULATION = re.compile(
-    r"\bREG(?:ULATION)?\s+[A-Z][A-Z-]{0,3}\b|\bReg(?:ulation|\.)\s+(?P<letter>[A-Z](?:[-‑–]?(?:[A-Z]{1,3}|[0-9]))?)\b(?![.']\w)"
+    r"\bREG(?:ULATION)?\s+[A-Z][A-Z-]{0,3}\b|\bReg(?:ulations?|\.)\s+(?P<letter>[A-Z](?:[-‑–]?(?:[A-Z]{1,3}|[0-9]))?)\b(?![.']\w)"
 )
+_MORE_LETTERS = re.compile(
+    r"\s*,?\s*(?:,|and|or)\s*(?P<letter>[B-HJ-Z]{1,2})\b(?![.'’&-]?\w|\.\w|\s[A-Z])"
+)
+_OF_REGULATION = re.compile(
+    r"\s+(?:of|under)\s+(?:the\s+SEC['’]s\s+)?(?P<name>Regulation\s+[A-Z]{1,2}(?:[-‑–][A-Z])?)\b"
+)
+_BARE_CFR = re.compile(r"(?<![\w.§$/-])(?:§\s?)?(?=2[3-7]\d\.\d{1,3}[a-z]{1,2}\d?-\d)")
+_SCHEDULE_ITEM = re.compile(
+    r"\bItems?\s+(?P<item>\d{1,2})(?P<subs>(?:\([a-z0-9]{1,3}\))*)\s+(?:of|to|in)\s+(?:the\s+)?Schedule\s+(?P<name>14A|14C|13D|13G|TO|13E-3|14D-9)\b"
+)
+_SCHEDULES = {
+    "14A": "14a-101",
+    "14C": "14c-101",
+    "13D": "13d-101",
+    "13G": "13d-102",
+    "TO": "14d-100",
+    "13E-3": "13e-100",
+    "14D-9": "14d-101",
+}
 _ITEM = re.compile(r"\bItems?\s+(?=\d{3,4})")
 _TREASURY = re.compile(
     r"\b(?:(?:Final|Temporary|Proposed|Temp\.|Prop\.)\s+)?(?:United\s+States\s+|U\.S\.\s+)?Treas(?:ury|\.)\s*(?:Department\s+)?Reg(?:ulations?|s?\.)?\s*,?\s*(?:§§?\s*|[Ss]ec(?:tions?|\.)\s*)?(?=\d)"
 )
 _FAR = re.compile(
     r"\b(?P<which>DFARS?|FAR|GSAR|HHSAR|NFS)\s+(?:(?:[Cc]lauses?|[Ss]ubparts?|[Pp]arts?|§)\s*)?(?=\d{1,4}\.\d)"
+)
+_FAR_ALONE = re.compile(
+    r"\b(?:FAR|DFARS)\b(?=\s+(?:and|or|clauses?|provisions?|requirements?|regulations?|[Ss]upplement|flow)\b|[.,;)])"
 )
 _RULE_END = re.compile(
     r"\b(?:Rules?|Regulations?|Guides?|Standards|Programs?|Manual|Supplement|List)\b(?!\s+[A-Z0-9][A-Z0-9-]*\b)"
@@ -144,24 +176,28 @@ _FAR_START = {
 }
 
 _ANCHOR = re.compile(
-    r"§§?[\s\xa0]*|\b(?:[Ss]ections?|[Ss]ecs?\.|SECTIONS?|SEC\.)[\s\xa0]+(?=\d)|\b(?:[Aa]rt(?:icles?|s?\.))\s+(?=\d)"
+    r"§§?[\s\xa0]*|\b(?:[Ss]ections?|[Ss]ecs?\.|SECTIONS?|SEC\.)[\s\xa0]+(?=\d)|\b[Ss]ections?(?=\d{1,5}[A-Za-z]{0,3}\()|\b(?:[Aa]rt(?:icles?|s?\.))\s+(?=\d)"
 )
 _OF = re.compile(
-    r"\s*(?:,?\s*as\s+amended,?|,?\s*respectively,?)?\s*(?:,\s*)?(?:of\s+(?:[Tt]itle|[Ss]ubtitle|[Pp]art|[Cc]hapter)\s+(?:[IVXLC]+|[A-Z]|\d{1,3})\s+)?(?:(?:of|under|to|in|promulgated\s+under|or\s+any\s+successor\s+provision\s+of)\s+)?(?:the\s+|said\s+|such\s+|that\s+)?(?P<extra>(?:United\s+States|U\.S\.|[Ff]ederal|amended|applicable|current)\s+)?"
+    r"\s*(?:,?\s*as\s+amended,?|,?\s*respectively,?)?\s*(?:,\s*)?(?:of\s+(?:[Tt]itle|[Ss]ubtitle|[Pp]art|[Cc]hapter)\s+(?:[IVXLC]+|[A-Z]|\d{1,3})\s+)?(?:(?:of|under|to|in|promulgated\s+under|or\s+any\s+successor\s+provision\s+of)\s+)?(?:the\s+|said\s+|such\s+|that\s+)?(?P<extra>(?:United\s+States|U\.S\.|[Ff]ederal|amended|applicable|current)\s+)?",
+    re.IGNORECASE,
 )
 _UNDER = re.compile(
-    r"\s*,?\s*(?:(?:promulgated|issued|adopted|as\s+promulgated)\s+)?(?:by\s+the\s+(?:SEC|Commission)\s+)?(?:under|of|pursuant\s+to)\s+(?:the\s+|such\s+)?(?P<extra>(?:United\s+States|U\.S\.|[Ff]ederal)\s+)?"
+    r"\s*,?\s*(?:(?:promulgated|issued|adopted|as\s+promulgated)\s+)?(?:by\s+the\s+(?:SEC|Commission)\s+)?(?:under|of|pursuant\s+to)\s+(?:the\s+|such\s+)?(?P<extra>(?:United\s+States|U\.S\.|[Ff]ederal)\s+)?",
+    re.IGNORECASE,
 )
 _INNER = re.compile(
     r"(?P<whole>\b(?:[Ss]ub(?:section|division|paragraph)|[Ss]ubd\.|[Pp]ara(?:graph|\.)|[Cc]lause)s?\s+(?P<label>\(?[A-Za-z0-9]{1,3}\)?(?:\([A-Za-z0-9]{1,3}\))*)\s+of\s+(?:the\s+)?)$"
 )
 _WORDS = re.compile(
-    r"(?:\b(?P<unit>[Tt]itle|[Ss]ubtitle|[Cc]hapter|[Aa]rticle|[Pp]art|[Ss]ubchapter)\s+(?P<number>[IVXLC]+|\d{1,3}[A-Z]?)\b(?:\s+of\s+[Tt]itle\s+(?P<title>\d{1,3}[A-Z]?)\b)?)"
+    r"(?:\b(?P<unit>[Tt]itle|[Ss]ubtitle|[Cc]hapter|[Aa]rticle|[Pp]art|[Ss]ubchapter)\s+(?P<number>[IVXLC]+|[A-Z](?=\sof)|\d{1,3}[A-Z]?)\b(?:\s+of\s+[Tt]itle\s+(?P<title>\d{1,3}[A-Z]?)\b)?)"
 )
 
 _LAW_END = re.compile(
-    r"\b(?:Acts?|ACTS?|Codes?|CODES?|Laws?|LAWS?|Amendments|AMENDMENTS|Statutes|STATUTES|Restatement)\b(?:\s+of\s+(?:1[789]|20)\d\d\b|,?\s+for\s+Fiscal\s+Years?\s+\d{4}(?:\s+and\s+\d{4})?|,\s+(?:19|20)\d\d\b)?(?:\s+of\s+(?:the\s+State\s+of\s+)?[A-Z][a-z]+\b)?"
+    r"\b(?:Acts?|ACTS?|Codes?|CODES?|Laws?|LAWS?|Amendments|AMENDMENTS|Statutes|STATUTES|Restatement)\b(?:\s+(?:of|OF)\s+(?:1[789]|20)\d\d\b|,?\s+for\s+Fiscal\s+Years?\s+\d{4}(?:\s+and\s+\d{4})?|,\s+(?:19|20)\d\d\b)?(?:\s+of\s+(?:the\s+State\s+of\s+)?[A-Z][a-z]+\b)?"
 )
+_POSTAL = re.compile(r"[A-Z]{2}(?=\s)")
+_FULL_NAMES = {code: name for name, code in STATE_NAMES.items()}
 _LAW_START = re.compile(r"[^\s,;()\[\]“”\"—'‘’][^\s,;()\[\]“”\"—]*")
 _ACRONYM = re.compile(
     r"\b(?:[A-Z]{3,6}|Sarbanes-Oxley|Dodd-Frank|Gramm-Leach-Bliley|Hart-Scott-Rodino)\b"
@@ -262,8 +298,6 @@ _UNSURE = frozenset(
         "SSA",
     ]
 )
-_BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
-_AMERICAN = re.compile(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
 _DEFINED_AFTER = re.compile(
     r"[^();]{0,90}?\(\s*(?:[^()“”\"']{0,40}?)(?:the|The|such|as)?\s*[“\"'‘]+\s*(?P<alias>[A-Z0-9][^“”\"'’‘()]{1,48}?)\s*[”\"'’]+"
 )
@@ -282,11 +316,49 @@ _NAME_THEN_CITE = re.compile(
 _OFFERING = re.compile(
     r"\b(?:[Rr]egistration\s+[Ss]tatement|Rule\s+(?:144A?|158|424|430A)\s+under\s+the\s+Act|Securities\s+Exchange\s+Act)\b"
 )
+#: Names of acts that both the United States and the United Kingdom have.
+_SHARED = frozenset(
+    [
+        "foia",
+        "freedom of information act",
+        "copyright act",
+        "bankruptcy act",
+        "clean air act",
+        "patent act",
+        "patents act",
+    ]
+)
+_US_CODE_NEXT = re.compile(r"[^.;]{0,30}?\d+\s*U\.?\s?S\.?\s?C")
+_BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
+_AMERICAN = re.compile(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
+_CHAIN = re.compile(
+    r"(?:\s*,?\s*(?:and/or|and|or|,)\s*(?:[Ss]ections?|SECTIONS?|§§?|[Tt]itle|TITLE|[Pp]art|[Ss]ubtitle|[Cc]hapter)\s*"
+    r"(?:\d[\w.-]*|[IVXLC]+\b)(?:\([A-Za-z0-9]{1,4}\))*)+"
+)
+_BACK = re.compile(
+    r"\s*(?P<said>of\s+(?:said|such|that)\s+(?:Act|Code|Law|Statute)\b)|\s*,?\s*(?:thereof|thereunder)\b"
+)
+_CONTRACT = re.compile(r"\b(?:Agreement|Lease|Indenture|Plan|Note|Contract|Guaranty)\b")
+_WHOLE_TITLE = re.compile(
+    r"\b[Tt]itle\s+(?P<title>\d{1,2}),?\s+(?:of\s+)?(?:the\s+)?(?:United\s+States\s+Code|U\.\s?S\.\s?C(?:ode\b|\.))"
+)
+_LAND = re.compile(
+    r"\s*,?\s*(?:(?:in|of)\s+)?(?:Township\b|Twp\b|TIN\b|T\.?\s?\d+\s?[NS]?\b|Block\s+\d|Range\b)"
+)
 _IN_EFFECT = re.compile(
-    r"\s*,?\s*(?:as\s+)?(?:adopted\s+and\s+)?(?:in\s+effect(?:\s+from\s+time\s+to\s+time)?|as\s+enacted|as\s+adopted)\s+in\s+the\s+(?:State|Commonwealth)\s+of\s+(?P<state>[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)"
+    r"\s*,?\s*(?:as\s+)?(?:the\s+same\s+(?:may\s*,?\s*)?|may\s*,?\s*)?(?:(?:from\s+time\s+to\s+time|at\s+any\s+time)\s*,?\s*)?(?:be\s+)?(?:enacted\s+and\s+|amended\s+and\s+|then\s+)?(?:adopted\s+and\s+)?(?:in\s+(?:full\s+force\s+and\s+)?effect(?:\s+from\s+time\s+to\s+time)?|as\s+enacted|as\s+adopted)\s+in\s+the\s+(?:State|Commonwealth)\s+of\s+(?P<state>[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)"
 )
 _SAME = re.compile(r"\b(?:the|such|said|The|Such|THE)\s+$")
 _NEAR = 24
+_HOME_AFTER = re.compile(r"(?P<name>[A-Z][\w.]*(?:\s(?:(?:of|and|&)\s)?[A-Z][\w.]*){0,5})")
+_HOME_BEFORE = re.compile(
+    r"(?P<name>\b[A-Z][\w.]*(?:,?\s(?:(?:of|and|&)\s)?[A-Z][\w.]*){0,5}),?[\s\xa0]*$"
+)
+_NEXT_SECTION = re.compile(r"\s*,?\s*(?:§|(?:[Ss]ections?|[Aa]rt(?:icles?|s?\.))\s\d)")
+_CODE_SECTION = re.compile(r"\s+(?:[Ss]ections?\s|§§?\s?)\s*\d{2,4}[A-Z]?\b(?!\.\d)")
+_PART_OF_NAME = re.compile(
+    r"\b(?!(?:Under|See|The|Any|With|Pursuant|Of|To|In|By|And|Or|Per)\s)[A-Z][\w.&’']*\s+$"
+)
 
 _BARE = re.compile(r"[^\w]")
 _NATIONAL = {
@@ -295,6 +367,18 @@ _NATIONAL = {
     "15:80a-1": "270",
     "15:80b-1": "275",
     "15:77aaa": "260",
+}
+_OLD_BANKRUPTCY = "/us/act/1898-07-01/ch541"
+#: Where the subchapters that contracts name begin.
+_SUBCHAPTERS = {
+    "C": "301",
+    "F": "501",
+    "J": "641",
+    "K": "701",
+    "L": "801",
+    "M": "851",
+    "N": "861",
+    "S": "1361",
 }
 _FAMOUS = {
     "1981": "42",
@@ -313,33 +397,6 @@ _FAMOUS = {
     "1447": "28",
 }
 
-_STATES = {
-    "alabama": "al", "alaska": "ak", "arizona": "az", "arkansas": "ar", "california": "ca", "colorado": "co",
-    "connecticut": "ct", "delaware": "de", "florida": "fl", "georgia": "ga", "hawaii": "hi", "idaho": "id",
-    "illinois": "il", "indiana": "in", "iowa": "ia", "kansas": "ks", "kentucky": "ky", "louisiana": "la",
-    "maine": "me", "maryland": "md", "massachusetts": "ma", "michigan": "mi", "minnesota": "mn",
-    "mississippi": "ms", "missouri": "mo", "montana": "mt", "nebraska": "ne", "nevada": "nv",
-    "new hampshire": "nh", "new jersey": "nj", "new mexico": "nm", "new york": "ny", "north carolina": "nc",
-    "north dakota": "nd", "ohio": "oh", "oklahoma": "ok", "oregon": "or", "pennsylvania": "pa",
-    "rhode island": "ri", "south carolina": "sc", "south dakota": "sd", "tennessee": "tn", "texas": "tx",
-    "utah": "ut", "vermont": "vt", "virginia": "va", "washington": "wa", "west virginia": "wv",
-    "wisconsin": "wi", "wyoming": "wy", "district of columbia": "dc",
-}  # fmt: skip
-_SHORT_STATES = {
-    "ala": "al", "ariz": "az", "ark": "ar", "cal": "ca", "colo": "co", "conn": "ct", "del": "de", "fla": "fl",
-    "ga": "ga", "haw": "hi", "ill": "il", "ind": "in", "kan": "ks", "ky": "ky", "la": "la", "me": "me", "md": "md",
-    "mass": "ma", "mich": "mi", "minn": "mn", "miss": "ms", "mo": "mo", "mont": "mt", "neb": "ne", "nev": "nv",
-    "nh": "nh", "nj": "nj", "nm": "nm", "ny": "ny", "nc": "nc", "nd": "nd", "okla": "ok", "or": "or", "ore": "or",
-    "pa": "pa", "ri": "ri", "sc": "sc", "sd": "sd", "tenn": "tn", "tex": "tx", "vt": "vt", "va": "va",
-    "wash": "wa", "wva": "wv", "wis": "wi", "wyo": "wy", "dc": "dc", "oh": "oh", "ohio": "oh", "iowa": "ia",
-}  # fmt: skip
-
-
-def _state(text: str) -> str | None:
-    key = name_key(text)
-    code = _STATES.get(key) or _SHORT_STATES.get(key.replace(" ", ""))
-    return f"us-{code}" if code else None
-
 
 @dataclass(slots=True, eq=False)
 class LawMention:
@@ -356,8 +413,8 @@ class LawMention:
 def _names_state(words: str) -> bool:
     """Whether the name of a state code says which state."""
     key = name_key(words)
-    return any(re.search(rf"\b{s}\b", key) for s in _STATES) or bool(
-        _state(words.split(maxsplit=1)[0])
+    return any(re.search(rf"\b{s}\b", key) for s in STATE_NAMES) or bool(
+        state_code(words.split(maxsplit=1)[0])
     )
 
 
@@ -391,14 +448,21 @@ def _is_label(text: str, mention: LawMention) -> bool:
         and after[:1] in ("”", '"', "’", "'", ")")
     ):
         return True
-    follows = re.match(r" ([A-Z][a-z]+)", after)
+    follows = re.match(r" ([A-Z][a-z]+(?!\w| Act\b))", after)
+    if (
+        follows
+        and mention.rule == "act.name"
+        and follows[1] in ("Notification", "Notice", "Statement")
+    ):
+        return False
     return bool(follows and follows[1] not in _PLAIN_NEXT)
 
 
 class Laws:
     """All references to written law in one text."""
 
-    def __init__(self, text: str, *, opinion: bool) -> None:
+    def __init__(self, text: str, *, opinion: bool, home: str = "") -> None:
+        self.home = home
         self.text = text
         self.opinion = opinion
         self.refs: list[Ref] = []
@@ -407,6 +471,7 @@ class Laws:
         self.spans: list[tuple[int, int]] = []
         self.mentions: list[LawMention] = []
         self.foreign: set[str] = set()
+        self.unclear: set[int] = set()
         self.defined: dict[str, tuple[Law, ...]] = {}
         self._codes()
         self._numbered()
@@ -440,6 +505,12 @@ class Laws:
     def _put(self, ref: Ref) -> bool:
         while ref.end > ref.start and self.text[ref.end - 1].isspace():
             ref.end -= 1
+        if (
+            (ref.work_id or "").endswith("us-ucc")
+            and len(ref.jurisdiction) > 2
+            and "enacted_in" not in ref.fields
+        ):
+            self._enacted(ref, ref.jurisdiction)
         if not self._free(ref.start, ref.end):
             return False
         self.taken.insert(bisect_left(self.taken, (ref.start, ref.end)), (ref.start, ref.end))
@@ -531,6 +602,36 @@ class Laws:
             ref.url = f"https://www.govinfo.gov/link/fr/{m['volume']}/{page}"
             self._put(ref)
         for m in (
+            _GUIDELINES.finditer(text)
+            if "Guidelines" in text or "S.G" in text or "S. G" in text
+            else ()
+        ):
+            ref = Ref(m.start(), m.end(), "rule", "sentencing_guideline")
+            subs = tuple(re.findall(r"\(([^()]+)\)", m["subs"]))
+            ref.work_id = "uslm:/us/ussg"
+            ref.id = f"{ref.work_id}/s{m['number']}" + "".join(f"/{s}" for s in subs)
+            ref.pinpoint = section_pinpoint(m["number"], subs)
+            ref.title = "United States Sentencing Guidelines"
+            self._put(ref)
+        for m in _SESSION.finditer(text):
+            year = m["year"] or m["year2"]
+            chapter = m["chapter"] or m["chapter2"]
+            words = (m["words"] or m["words2"] or "").split()
+            place = next(
+                (p for i in range(len(words)) if (p := state_code(" ".join(words[i:])))), None
+            )
+            if words and not place and words[-1] not in ("Session", "Public", "The", "See"):
+                continue  # "Revenue Act of 1926, c. 27"
+            place = place or self.home or None
+            ref = Ref(m.start(), m.end(), "legislation", "session_law", jurisdiction=place or "us")
+            ref.pinpoint = (("chapter", chapter),)
+            ref.date = year
+            if place:
+                ref.work_id = ref.id = f"usstate:{place}-laws/{year}/ch{chapter}"
+            else:
+                ref.status, ref.raw_score = "unresolved", 0.7
+            self._put(ref)
+        for m in (
             _ORDER.finditer(text) if "Order" in text or "E.O" in text or "E. O" in text else ()
         ):
             ref = Ref(m.start(), m.end(), "legislation", "executive_order")
@@ -544,7 +645,7 @@ class Laws:
         for m in _CONSTITUTION.finditer(text):
             before = _WHO.search(text, max(0, m.start() - 16), m.start())
             who = before[0].strip() if before else ""
-            place = "us" if not who or squash(who) in ("us", "unitedstates") else _state(who)
+            place = "us" if not who or squash(who) in ("us", "unitedstates") else state_code(who)
             number = _roman(m["number"])
             if not place or not number:
                 continue
@@ -605,12 +706,19 @@ class Laws:
             if found and self._foreign_name(found, m.end()):
                 continue
             if found:
-                self._mention(*found, "act.name", 0.97)
+                start, end, hits = found
+                if not self.opinion and hits[0].id == _OLD_BANKRUPTCY:
+                    number = re.search(
+                        r"\b(\d{1,4})[\w()]*\s+of\s+(?:the\s+)?$", text[:start][-40:]
+                    )
+                    if not number or number[1] in usc().get("11", {}):
+                        hits = laws()["bankruptcy code"]  # the act of 1898 ended in 1979
+                self._mention(start, end, hits, "act.name", 0.97)
         for m in _ACRONYM.finditer(text):
-            if m[0] not in _ACRONYMS:
+            if m[0] not in _ACRONYMS or (m[0] == "UCC" and text[m.end() : m.end() + 1] in "-–‑"):
                 continue
-            hits = table.get(name_key(m[0]))
-            if hits:
+            if named := table.get(name_key(m[0])):
+                hits = named
                 self._mention(
                     m.start(),
                     m.end(),
@@ -619,6 +727,14 @@ class Laws:
                     0.95,
                 )
         self._cited_names()
+        self._numbered_names()
+        shared = [x for x in self.mentions if name_key(text[x.start : x.end]) in _SHARED]
+        if shared and not self.opinion and (where := home(text)) != "us":
+            unclear = [x for x in shared if not _US_CODE_NEXT.match(text, x.end)]
+            if where == "gb":
+                self.mentions = [x for x in self.mentions if x not in unclear]
+            else:
+                self.unclear = {x.start for x in unclear if x.laws[0].id.endswith("/s552")}
         if self.foreign:
             british = not _AMERICAN.search(text)
             self.mentions = [
@@ -648,6 +764,18 @@ class Laws:
             self.foreign.add(alias["alias"])
         return True
 
+    def _numbered_names(self) -> None:
+        """``Intellectual Property Bankruptcy Protection Act, Public Law 100-506``."""
+        for ref in self.refs:
+            if ref.rule_id != "public_law" or not ref.work_id:
+                continue
+            m = _NAME_THEN_CITE.search(self.text, max(0, ref.start - 140), ref.start)
+            if m and not any(
+                x.start < m.end("name") and x.end > m.start("name") for x in self.mentions
+            ):
+                law = Law(m["name"], ref.work_id.removeprefix("uslm:"), "us", "", "", "")
+                self._mention(m.start("name"), m.end("name"), (law,), "act.cited", 0.9)
+
     def _cited_names(self) -> None:
         """Take the word of the text for ``Stark Law (42 U.S.C. § 1395nn)``."""
         for ref in self.refs:
@@ -671,10 +799,11 @@ class Laws:
                     mention.laws = (law._replace(base=place),)
                 continue
             name = re.sub(r"\s+", " ", m["name"])
+            same = laws_at().get(place)
             self._mention(
                 m.start("name"),
                 m.end("name"),
-                (Law(name, f"/us/usc/t{title}", "us", place, "", ""),),
+                (same or Law(name, f"/us/usc/t{title}", "us", place, "", ""),),
                 "act.cited",
                 0.9,
             )
@@ -708,6 +837,13 @@ class Laws:
                 head = text[start]
                 tail = name_key(text[start : _word_end(text, start)]) + " " + tail
                 tail = tail.strip()
+                if postal := _POSTAL.match(text, start):
+                    full = _FULL_NAMES.get(postal[0].lower(), "")
+                    rest = tail.partition(" ")[2]
+                    swap = re.sub(r"law$", "act", rest) if rest.endswith("law") else rest
+                    for key in (f"{full} {rest}", f"{full} {swap}") if full else ():
+                        if key in table:
+                            best = start, end, table[key]
                 if (head.isupper() or head.isdigit()) and tail in table:
                     best = start, end, table[tail]
             if best and not _cut_off(text, best[0], low):
@@ -791,7 +927,17 @@ class Laws:
                 continue
             if re.search(r"[“\"'‘]\s?$", text[max(0, m.start() - 2) : m.start()]):
                 continue
-            generic = alias in ("Act", "Code", "Law", "Statute", "Rules", "Regulations")
+            coded = alias == "Code" and _CODE_SECTION.match(text, m.end())
+            if coded and _PART_OF_NAME.search(text, max(0, m.start() - 30), m.start()):
+                continue
+            generic = not coded and alias in (
+                "Act",
+                "Code",
+                "Law",
+                "Statute",
+                "Rules",
+                "Regulations",
+            )
             if generic and not _SAME.search(text, max(0, m.start() - _NEAR), m.start()):
                 continue
             if generic and re.match(
@@ -882,10 +1028,35 @@ class Laws:
                                 "rule.item",
                             )
                         )
+        for m in _FAR_ALONE.finditer(text) if not self.opinion else ():
+            ref = Ref(m.start(), m.end(), "legislation", "rule.far", form="named")
+            chapter = "1" if m[0] == "FAR" else "2"
+            ref.work_id = "uslm:/us/cfr/t48"
+            ref.id = f"{ref.work_id}/ch{chapter}"
+            ref.pinpoint = (("chapter", chapter),)
+            ref.title = {
+                "1": "Federal Acquisition Regulation",
+                "2": "Defense Federal Acquisition Regulation Supplement",
+            }[chapter]
+            self._put(ref)
+        for m in _SCHEDULE_ITEM.finditer(text):
+            subs = tuple(re.findall(r"\(([^()]+)\)", m["subs"]))
+            place = Item(m.start(), m.end(), f"240.{_SCHEDULES[m['name']]}", (), "")
+            ref = self._cfr_ref(m.start(), m.end(), "17", place, "rule.schedule")
+            ref.pinpoint = (*ref.pinpoint, ("item", m["item"] + "".join(f"({s})" for s in subs)))
+            ref.fields["item"] = m["item"] + "".join(f"({s})" for s in subs)
+            self._put(ref)
         for m in _RULE.finditer(text):
             self._agency_rule(m)
+        for m in _BARE_CFR.finditer(text):
+            self._cfr_list(m.start(), m.end(), "17", "cfr.bare")
         for m in _REGULATION.finditer(text):
-            name = re.sub(r"^Reg\.", "Regulation", m[0])
+            if text[m.start() - 1 : m.start()] in ("“", '"') and text[m.end() : m.end() + 1] in (
+                "”",
+                '"',
+            ):
+                continue
+            name = re.sub(r"^Reg(?:\.|ulations)", "Regulation", m[0])
             rule = named.get(name_key(name))
             if not rule or (len(name) < 13 and not self._bank_or_sec(m)):
                 continue
@@ -894,6 +1065,15 @@ class Laws:
             )
             fill_cfr_place(ref, rule.title, rule.place, rule.name)
             self._put(ref)
+            end = m.end()
+            while more := _MORE_LETTERS.match(text, end):
+                end = more.end()
+                other = named.get(name_key(f"Regulation {more['letter']}"))
+                if other is None:
+                    break
+                ref = Ref(more.start("letter"), end, "legislation", "rule.regulation", form="named")
+                fill_cfr_place(ref, other.title, other.place, other.name)
+                self._put(ref)
         for start, end, rule in self._named_regulations():
             ref = Ref(start, end, "legislation", "rule.named", form="named")
             fill_cfr_place(ref, rule.title, rule.place, rule.name)
@@ -957,8 +1137,14 @@ class Laws:
             return
         part = None
         end = items[-1].end
+        if (within := _OF_REGULATION.match(text, end)) and (
+            rule := named_rules().get(name_key(within["name"]))
+        ):
+            home = rule.place.partition(".")[0].removeprefix("p")
+            if f"{home}.{items[0].number}" in cfr()["17"]:
+                part, end = home, within.end()
         if mention := self._named_after(end, _UNDER):
-            part = next(
+            part = part or next(
                 (_NATIONAL[law.base] for law in mention.laws if law.base in _NATIONAL), None
             )
             if part:
@@ -973,7 +1159,8 @@ class Laws:
                 re.search(r"\d[a-z]{1,2}\d?-\d|^144A$|^1[04]b-5", item.number)
             )
             if not sure:
-                around = text[max(0, m.start() - 300) : items[-1].end + 300]
+                reach = 300 if self.opinion else 3000
+                around = text[max(0, m.start() - reach) : items[-1].end + reach]
                 sure = (
                     bool(
                         re.fullmatch(
@@ -1019,35 +1206,83 @@ class Laws:
             before = re.search(r"\bRules?\s+$", text[max(0, m.start() - 7) : m.start()])
             if number and not before:
                 self._rule_list(m.start(), number.end(), "us", which, None, "court_rule.cite")
-        for m in _TRIAL_RULE.finditer(text):
-            self._rule_list(m.start(), m.end(), "us-in", "Trial", None, "court_rule.state")
-        for m in _STATE_RULE.finditer(text):
-            before = _STATE_BEFORE.search(text, max(0, m.start() - 32), m.start())
-            if not before:
-                continue
-            words = before["where"].split()
-            for i in range(len(words)):
-                place = _state(" ".join(words[i:]))
-                if place and (before["trial"] or m["short"]):
-                    start = before.start() + before["where"].index(words[i])
-                    self._rule_list(
-                        start,
-                        m.end(),
-                        place,
-                        "Trial" if before["trial"] else _rule_set(m["short"]),
-                        None,
-                        "court_rule.state",
+        local: list[tuple[int, str, str]] = []  # position, state, set
+        endings: dict[int, RuleForm] = {}
+        for form in rule_forms(text, state_code, opinion=self.opinion):
+            place = self._rule_state(form.places)
+            endings[form.start] = form
+            if place:
+                local.append((form.start, place, form.which))
+            if form.before and (gap := NUMBER_NEXT.match(text, form.end)):
+                self._state_rules(form.start, gap.end(), form.places, form.which, None)
+        self._bare_rules(sets, local, endings)
+        for start, end, which in loose:
+            ref = Ref(start, end, "rule", "court_rule.set", form="named")
+            ref.work_id = ref.id = f"uslm:/us/usc/t{_RULE_TITLES[which]}/courtRules/{which}"
+            self._put(ref)
+
+    def _rule_state(self, places: tuple[str, ...]) -> str | None:
+        """Return the state meant by letters that several states use."""
+        if len(places) == 1:
+            return f"us-{places[0]}"
+        if self.home in [f"us-{p}" for p in places]:
+            return self.home
+        names = {v: k for k, v in STATE_NAMES.items()}
+        named = [p for p in places if re.search(rf"\b{names[p]}\b", self.text, re.I)]
+        return f"us-{named[0]}" if len(named) == 1 else None
+
+    def _state_rules(
+        self, start: int, pos: int, places: tuple[str, ...], which: str, end: int | None
+    ) -> None:
+        place = self._rule_state(places)
+        items = read_sections(self.text, pos)
+        if not items and (m := NUMBER.match(self.text, pos)):
+            subs = tuple(re.findall(r"\(([^()]+)\)", m["subs"]))
+            items = [Item(m.start(), m.end(), m["num"], subs, "")]
+        rule = "court_rule.state"
+        self._put_rules(start, items, place or "us", which if place else "", end, rule)
+        if place is None:
+            for ref in self.refs[-len(items) :]:
+                if ref.rule_id == rule and ref.id is None:
+                    ref.status = "ambiguous"
+                    tail = "/".join(dict(ref.pinpoint).values())
+                    ref.candidates = tuple(
+                        f"usrules:us-{p}/{which.lower()}/rule{tail}" for p in places
                     )
-                    break
+
+    def _bare_rules(
+        self,
+        sets: list[tuple[int, str]],
+        local: list[tuple[int, str, str]],
+        endings: dict[int, RuleForm],
+    ) -> None:
+        """``Rule 56(c)``, with the set named after it, or somewhere else, or nowhere."""
+        text = self.text
+        cited = {
+            (dict(r.pinpoint).get("rule"), r.jurisdiction): (r.work_id or "").rsplit("/", 1)[-1]
+            for r in self.refs
+            if r.kind == "rule" and r.jurisdiction != "us" and r.work_id
+        }
         for m in _RULE.finditer(text):
             items = read_sections(text, m.end())
+            if not items and self.opinion and (odd := NUMBER.match(text, m.end())):
+                subs = tuple(re.findall(r"\(([^()]+)\)", odd["subs"]))
+                items = [Item(odd.start(), odd.end(), odd["num"], subs, "")]
             if not items or not self._free(m.start(), items[0].end):
+                continue
+            if _FILING.match(text, items[-1].end):
+                continue
+            gap = _BEFORE_SET.match(text, items[-1].end)
+            if gap and (form := endings.get(gap.end())):
+                self._state_rules(m.start(), m.end(), form.places, form.which, form.end)
                 continue
             named = _SET_NAME.match(text, items[-1].end)
             if named:
                 where = named["where"] or "Federal"
                 place = (
-                    "us" if where.startswith("F") and not where.startswith("Fl") else _state(where)
+                    "us"
+                    if where.startswith("F") and not where.startswith("Fl")
+                    else state_code(where)
                 )
                 if place:
                     which = _rule_set(named["short"])
@@ -1062,6 +1297,23 @@ class Laws:
                 self._rule_list(m.start(), m.end(), "us", "Court", own.end(), "court_rule.of")
                 continue
             if self.opinion:
+                number = items[0].number
+                if kind := _KIND_BEFORE.search(text, max(0, m.start() - 14), m.start()):
+                    which = "Trial" if kind[1] == "Trial" else _rule_set(kind[1])
+                    place = next((p for (_, p) in cited), None) or (local[0][1] if local else "")
+                    place = self.home or place or ("" if which == "Trial" else "us")
+                    if place:
+                        self._put_rules(kind.start(), items, place, which, None, "court_rule.kind")
+                        continue
+                again = next(((p, w) for (n, p), w in cited.items() if n == number), None)
+                if again is None and local and not sets:
+                    near = [x for x in local if x[0] < m.start()] or local
+                    again = near[-1][1:]
+                if again is None and not sets and self.home:
+                    again = (self.home, "")
+                if again:
+                    self._put_rules(m.start(), items, again[0], again[1], None, "court_rule.bare")
+                    continue
                 known = sorted({s for _, s in sets})
                 if (
                     re.match(
@@ -1077,11 +1329,6 @@ class Laws:
                 which = earlier[-1] if earlier else fits[0] if len(fits) == 1 else ""
                 self._rule_list(m.start(), m.end(), "us", which, None, "court_rule.bare")
 
-        for start, end, which in loose:
-            ref = Ref(start, end, "rule", "court_rule.set", form="named")
-            ref.work_id = ref.id = f"uslm:/us/usc/t{_RULE_TITLES[which]}/courtRules/{which}"
-            self._put(ref)
-
     def _rule_list(
         self, start: int, pos: int, place: str, which: str, end: int | None, rule: str
     ) -> None:
@@ -1090,6 +1337,15 @@ class Laws:
             for i in read_sections(self.text, pos)
             if i.relative or _COURT_RULE_NUMBER.fullmatch(i.number)
         ]
+        self._put_rules(start, items, place, which, end, rule)
+
+    def _put_rules(
+        self, start: int, items: list[Item], place: str, which: str, end: int | None, rule: str
+    ) -> None:
+        again = (
+            i for i in range(1, len(items)) if "ule" in self.text[items[i - 1].end : items[i].start]
+        )
+        items = items[: next(again, None)]  # "Rule 56" after "Fed. R. Evid. 403 and" is read alone
         for i, item in enumerate(items):
             last = i == len(items) - 1
             ref = Ref(
@@ -1129,6 +1385,8 @@ class Laws:
             items = read_sections(text, m.end())
             if not items or not self._free(m.start(), items[0].end):
                 continue
+            if _LAND.match(text, items[-1].end):
+                continue
             start = m.start()
             if inner := _INNER.search(text, max(0, start - 50), start):
                 subs = tuple(re.findall(r"[A-Za-z0-9]+", inner["label"]))
@@ -1138,6 +1396,9 @@ class Laws:
                 )
                 start = inner.start()
             article = text[m.start()] in "Aa"
+            cut = next((i for i, item in enumerate(items) if item.joined[:1] == ";"), 0)
+            if cut and self._before(start, items[:cut]):  # "Penal Code, § 1; section 2 of ..."
+                continue
             if self._after(start, items, article=article) or self._before(start, items):
                 continue
         for m in _WORDS.finditer(text):
@@ -1179,6 +1440,8 @@ class Laws:
                 if places := act_sections().find(law.id, first, ()):
                     ref.fields["starts_at"] = places[0].split("/")[0]
                     break
+        if law.id == "/us/usc/t26" and unit == "subchapter" and number in _SUBCHAPTERS:
+            ref.fields["starts_at"] = f"26:{_SUBCHAPTERS[number]}"
         self._effect(ref)
         mention.used = True
         self._put(ref)
@@ -1204,6 +1467,18 @@ class Laws:
                             "usc.of_title",
                         )
                     )
+                return True
+        if back := _BACK.match(text, end):
+            i = bisect_left(self.mentions, start, key=lambda x: x.start)
+            for earlier in reversed(self.mentions[max(0, i - 1) : i]):
+                gap = text[earlier.end : start]
+                if len(gap) < 400 and not _CONTRACT.search(gap):
+                    stop = back.end() if back["said"] else end
+                    return self._put_sections(start, items, stop, earlier)
+            return False
+        if chain := _CHAIN.match(text, end):
+            chained = self._named_after(chain.end(), _OF)
+            if chained and not article and self._put_sections(start, items, end, chained):
                 return True
         of = _OF.match(text, _et_seq(text, end))
         if not of or of.end() == end:
@@ -1233,9 +1508,40 @@ class Laws:
                         return True
             return self._put_sections(start, items, mention.end, mention, force=True)
         form = self._state_form_at(of.end())
+        if form and not re.search(r"\w", of[0]) and _NEXT_SECTION.match(text, form[0]):
+            return False  # "Evid. Code, § 352, Code Civ. Proc., § 1021.5"
         if form and not (article and form[1] == ("us-ucc",)):
             return self._put_state(start, items, form[0], None, form[1])
+        if re.search(r"\w", of[0]) and (
+            found := self._home_form(items, _HOME_AFTER.match(text, of.end()))
+        ):
+            return self._put_state(start, items, found[1], None, found[2])
         return False
+
+    def _home_form(
+        self, items: list[Item], m: re.Match[str] | None
+    ) -> tuple[int, int, tuple[str, ...]] | None:
+        """``Penal Code`` in an opinion that cites the reports of California: start, end, codes."""
+        if not m or not self.opinion or not self.home:
+            return None
+        table = home_forms(self.home)
+        words = list(re.finditer(r"[^\s,]+", m["name"]))
+        first = range(len(words)) if m.re is _HOME_BEFORE else range(1)
+        for i in first:
+            for j in range(len(words), i, -1):
+                if m.re is _HOME_BEFORE and j < len(words):
+                    break
+                key = squash("".join(w[0] for w in words[i:j]))
+                codes = tuple(
+                    c
+                    for c in table.get(key, ())
+                    if state_codes()[c].pattern.fullmatch(items[0].number)
+                )
+                plain = key in ("code", "codeann")
+                if codes and not (plain and not re.search(r"\d[-.:]\d", items[0].number)):
+                    start = m.start("name")
+                    return start + words[i].start(), start + words[j - 1].end(), codes
+        return None
 
     def _before(self, start: int, items: list[Item]) -> bool:
         """``ERISA § 406``, ``Cal. Civ. Code § 1542``, ``8 Del. C. § 262``."""
@@ -1245,6 +1551,11 @@ class Laws:
         mention = self._mention_ending(start)
         if mention:
             return self._put_sections(mention.start, items, items[-1].end, mention, force=True)
+        if self.home and self.opinion:
+            low = max(0, start - 60)
+            before = _HOME_BEFORE.search(self.text[low:start])
+            if found := self._home_form(items, before):
+                return self._put_state(low + found[0], items, items[-1].end, None, found[2])
         return False
 
     def _put_sections(
@@ -1295,6 +1606,8 @@ class Laws:
             for place in act_sections().find(option.id, item.number, item.subs):
                 places.setdefault(place, option)
         ref.fields["act_section"] = item.number + "".join(f"({s})" for s in item.subs)
+        if not places and law.id == "/us/pl/95/598" and item.number in usc()["11"]:
+            places[f"11:{item.number}" + "".join(f"/{s}" for s in item.subs)] = law
         if not places and law.id.startswith("/us/usc/"):
             code_title = law.id.split("/")[3][1:]
             if item.number in usc().get(code_title, {}):  # "section 1964 of RICO"
@@ -1320,6 +1633,15 @@ class Laws:
                 notes = {p: v for p, v in places.items() if not p.endswith("/note")}
                 live = {p: v for p, v in notes.items() if not _status(p)}
                 places = live or notes or places
+        if len(places) > 2 and len({o.id for o in options}) == 1:
+            first = next(iter(places))
+            ref.title = law.name
+            ref.work_id = f"uslm:{law.id}"
+            ref.id = f"uslm:{law.id}/s{item.number}" + "".join(f"/{s}" for s in item.subs)
+            ref.pinpoint = section_pinpoint(item.number, item.subs)
+            ref.fields["starts_at"] = first.split("/")[0]
+            ref.raw_score = 0.85
+            return True
         if len(places) > 1:
             ref.status = "ambiguous"
             ref.candidates = tuple(usc_id(p) for p in places)
@@ -1363,7 +1685,7 @@ class Laws:
     def _effect(self, ref: Ref) -> None:
         """``UCC as in effect in the State of New York``."""
         if (ref.work_id or "").endswith("us-ucc") and (m := _IN_EFFECT.match(self.text, ref.end)):
-            place = _state(m["state"])
+            place = state_code(m["state"])
             if place:
                 ref.end = m.end()
                 self._enacted(ref, place)
@@ -1423,8 +1745,9 @@ class Laws:
         for i, word in enumerate(re.finditer(r"[^\s,;()]+,?", self.text[pos : pos + 110])):
             if i > 12:
                 break
-            key += squash(word[0])
-            if key in table:
+            added = squash(word[0])
+            key += added
+            if added and key in table:
                 best = pos + word.end() - (word[0][-1] == ","), table[key]
         if (
             best
@@ -1467,6 +1790,9 @@ class Laws:
                 jurisdiction=table[fits[0]].place,
             )
             number, own = item.number, title
+            if i and item.joined in ("to", "-", "through") and number.isdigit():
+                lead = re.match(r".*[:.-]", items[0].number)
+                number = (lead[0] if lead else "") + number
             if own is None and ":" in number and "{title}" in table[fits[0]].cite:
                 own, _, number = number.partition(":")
             fill_state(ref, fits[0], own, number, item.subs)
@@ -1481,7 +1807,7 @@ class Laws:
 
     def _home(self, codes: list[str]) -> list[str]:
         """Return the codes of the state this text is about, when one stands out."""
-        names = {v: k for k, v in _STATES.items()}
+        names = {v: k for k, v in STATE_NAMES.items()}
         counts = {c: len(re.findall(names.get(c[3:5], "\0"), self.text, re.I)) for c in codes}
         top = max(counts.values())
         best = [c for c in codes if counts[c] == top]
@@ -1525,7 +1851,8 @@ class Laws:
         ref.jurisdiction = law.place
         prefix = "uslm:" if law.id[0] == "/" else "usstate:"
         roots = {
-            o.id.split("/t")[0] if o.id.startswith(("/us/pl", "/us/act")) else o.id for o in options
+            "/".join(o.id.split("/")[:5]) if o.id.startswith(("/us/pl", "/us/act")) else o.id
+            for o in options
         }
         if len(roots) > 1:
             ref.status = "ambiguous"
@@ -1547,6 +1874,12 @@ class Laws:
 
     def _whole_acts(self) -> None:
         text = self.text
+        for m in _WHOLE_TITLE.finditer(text):
+            if m["title"] in usc():
+                ref = Ref(m.start(), m.end(), "legislation", "usc.title")
+                ref.work_id = ref.id = f"uslm:/us/usc/t{m['title']}"
+                ref.pinpoint = (("title", m["title"]),)
+                self._put(ref)
         for mention in self.mentions:
             if mention.used or (
                 mention.rule == "act.unsure"
@@ -1577,6 +1910,10 @@ class Laws:
             )
             self._whole(ref, mention)
             self._effect(ref)
+            if mention.start in self.unclear and ref.id:
+                ref.status, ref.raw_score = "ambiguous", 0.6
+                ref.candidates = (ref.id, "ukleg:ukpga/2000/36")
+                ref.id = ref.work_id = None
             self._put(ref)
 
     # -- sections without a law
@@ -1603,6 +1940,15 @@ class Laws:
                 continue
             items = read_sections(text, m.end())
             if not items or not self._free(m.start(), items[0].end):
+                continue
+            if _LAND.match(text, items[-1].end):
+                foreign.add(items[-1].number)
+                continue
+            if (
+                items[0].number not in known
+                and "Restatement" in text[max(0, m.start() - 160) : m.start()]
+            ):
+                foreign.update(i.number for i in items)
                 continue
             if text[m.start()] == "§" and _secondary(text, m.start()):
                 foreign.update(i.number for i in items)
@@ -1653,6 +1999,17 @@ class Laws:
                     )
                 )
 
+        for m in _SUBCHAPTER.finditer(self.text):
+            ref = Ref(m.start(), m.end(), "legislation", "section.tax", form="relative")
+            ref.work_id = "uslm:/us/usc/t26"
+            ref.id = f"{ref.work_id}/sch{m[1]}"
+            ref.pinpoint = (("subchapter", m[1]),)
+            ref.fields["starts_at"] = f"26:{_SUBCHAPTERS[m[1]]}"
+            self._put(ref)
+        for m in _BARE_TAX.finditer(self.text):
+            item = Item(m.start(), m.end(), m[0], (), "")
+            self._put(self._usc_ref(m.start(), m.end(), "26", item, "section.tax", "relative"))
+
     def _recent(self, ref: Ref, item: Item, of_act: bool) -> bool:
         """Return the last act named before, if it has such a section."""
         if not of_act:
@@ -1670,7 +2027,11 @@ class Laws:
 
 
 _TAX_SECTION = re.compile(
-    r"\b[Ss]ections?\s+(?=(?:409A|280G|4980[BDH]|457A|162\(m\)|83\(b\)|401\(k\)|501\(c\)\(3\)|338\(h\)\(10\)|1445|7872)(?!\w))"
+    r"\b[Ss]ections?\s+(?=(?:409A|280G|4999|4980[BDH]|457A|162\(m\)|83\(b\)|401\(k\)|501\(c\)\(3\)|338\(h\)\(10\)|1445|7872)(?!\w))"
+)
+_BARE_TAX = re.compile(r"(?<![\w.§$-])(?:409A|280G|162\(m\))(?![\w-])")
+_SUBCHAPTER = re.compile(
+    r"\b[Ss]ubchapter\s+([MSK])\b(?=\)|\s+(?:or|of\s+the\s+Code|status|corporation|election)|[,;.])"
 )
 _SOURCE = re.compile(r"(?P<word>[A-Z][\w.'’-]*|\d{4}|\))[,.]?\s*(?:\([^()]{1,30}\)\s*)?$")
 _LEADS = frozenset(
@@ -1718,7 +2079,7 @@ _MIDDLE = re.compile(
     r",?\s*(?:[Tt]it(?:le|\.)|[Cc]h(?:apter|ap\.|\.)|[Cc]\.|[Aa]rt(?:icle|\.))\s*(?P<title>\d{1,3}[A-Z]{0,2}(?:\.\d+)?|[IVXLC]+),?\s*$"
 )
 _INNER_NUMBER = re.compile(
-    r"(?<=[A-Za-z.\s])(?<!\$)\b\d{1,4}[A-Z]?(?:\.\d{1,2})?[-.:/]\d[\w.:/-]*\w"
+    r"(?<=[A-Za-z.\s])(?<!\$)\b(?:(?:(?<=CPLR\s)|(?<=C\.P\.L\.R\.\s)|(?<=SCPA\s))\d{3,4}\b(?!-)|\d{1,4}[A-Z]?(?:\.\d{1,2})?[-.:/]\d[\w.:/-]*\w)"
 )
 
 
@@ -1780,6 +2141,8 @@ def _cut_off(text: str, start: int, low: int) -> bool:
     m = re.search(r"([^\s]+) $", text[max(low, start - 30) : start])
     if not m or (m[1][-1] in ',;:.)”"' and m[1].lower() not in ("u.s.",)):
         return False
+    if m[1].lower() in STATE_NAMES:
+        return True
     return m[1][0].isupper() and m[1].lower() not in _MAY_PRECEDE and not m[1].isupper()
 
 

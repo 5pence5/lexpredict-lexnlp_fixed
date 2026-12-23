@@ -1,0 +1,1348 @@
+# ruff: noqa: RUF001 - contracts use curly quotes and long dashes, so the word lists do too
+"""Find every amount, percentage, multiple and ratio in a text, with its exact value.
+
+The text is cut into tokens once and then read left to right by small hand-written readers. There
+is no backtracking regular expression, so cost grows in step with length.
+"""
+
+from __future__ import annotations
+
+import re
+from bisect import bisect_left
+from collections.abc import Iterator
+from dataclasses import dataclass, replace
+from decimal import Decimal
+
+from .currencies import (
+    AMBIGUOUS_NAMES,
+    CURRENCIES,
+    DOLLAR_PREFIXES,
+    SUBUNITS,
+    SYMBOL_READINGS,
+    WORD_LIKE_CODES,
+    names_index,
+    symbols_index,
+)
+from .expr import Quantity
+from .tables import Cell, table_cells
+from .words import word_set
+
+__all__ = ["Mention", "Reader", "Token", "tokenize"]
+
+
+@dataclass(frozen=True, slots=True)
+class Token:
+    """A word, number, sign or blank, and the sentence it is in."""
+
+    kind: str  # word | num | frac | sym | blank | punct
+    text: str
+    low: str
+    start: int
+    end: int
+    sentence: int
+
+
+@dataclass(frozen=True, slots=True)
+class Mention:
+    """One quantity in the text. ``text[start:end]`` covers words and figures together.
+
+    ``quantity`` is ``None`` when the number is redacted or left blank. ``currency_basis`` says
+    how the currency is
+    known: "stated" next to the amount, "document" from a statement elsewhere, "table" from the
+    rest of the table the figure is in, or "assumed" from the locale or the default.
+    ``alternatives`` holds other valid readings, best first.
+    """
+
+    start: int
+    end: int
+    form: str
+    quantity: Quantity | None
+    currency: str | None = None
+    currency_basis: str | None = None
+    alternatives: tuple[Quantity, ...] = ()
+    issues: tuple[str, ...] = ()
+    first: int = 0  # token positions, for the other modules
+    last: int = 0
+    range_end: str | None = None  # "low" or "high" when it is one end of a range
+
+
+# ------------------------------------------------------------------------------------------------
+# ------------- tokens
+
+_FRACTIONS = {
+    "½": "1/2",
+    "¼": "1/4",
+    "¾": "3/4",
+    "⅓": "1/3",
+    "⅔": "2/3",
+    "⅛": "1/8",
+    "⅜": "3/8",
+    "⅝": "5/8",
+    "⅞": "7/8",
+    "⅕": "1/5",
+    "⅖": "2/5",
+    "⅗": "3/5",
+    "⅘": "4/5",
+    "⅙": "1/6",
+    "⅚": "5/6",
+}
+_TOKEN = re.compile(
+    r"""
+      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\])
+    | (?P<abbr>(?:[^\W\d_]\.){2,})
+    | (?P<num>\d+(?:[.,'’]\d+)*|\.\d+)
+    | (?P<frac>[½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])
+    | (?P<word>[^\W\d_]+(?:['’][^\W\d_]+)*)
+    | (?P<sym>[$＄€£￡¥￥₹₨₩₽₺₪₫฿₦₱₴₡₲₵₸₭₮₼₾֏₣₤₧¢%‰])
+    | (?P<punct>\S)
+    """,
+    re.VERBOSE,
+)
+_ABBREVIATIONS = word_set(
+    "no nos inc ltd co corp llc sec secs art arts para paras cl mr mrs ms dr st vs v approx "
+    "est e.g i.e viz fig figs vol ed cf al jan feb mar apr jun jul aug sep sept oct nov dec "
+    "max min rs"
+)
+_OPENERS = frozenset("\"'“‘([•-–—")
+
+
+def tokenize(text: str) -> list[Token]:
+    """Cut a text into tokens and number its sentences."""
+    tokens: list[Token] = []
+    sentence, end = 0, 0
+    for m in _TOKEN.finditer(text):
+        kind = m.lastgroup or "punct"
+        word = m.group()
+        if tokens and _breaks(text, tokens, end, m.start(), word):
+            sentence += 1
+        tokens.append(
+            Token(
+                "word" if kind == "abbr" else kind,
+                word,
+                word.casefold(),
+                m.start(),
+                m.end(),
+                sentence,
+            )
+        )
+        end = m.end()
+    return tokens
+
+
+def _breaks(text: str, tokens: list[Token], end: int, start: int, word: str) -> bool:
+    if start == end:
+        return False
+    last = tokens[-1]
+    opens = word[0].isupper() or word[0].isdecimal() or word[0] in _OPENERS or word[0] in "$€£"
+    if last.low in {".", "?", "!"}:
+        if not opens:
+            return False
+        before = tokens[-2] if len(tokens) > 1 else None
+        if last.low == "." and before is not None and before.end == last.start:
+            # "Inc. The" may or may not end a sentence. Joining is the safer mistake: spans never
+            # cross a real clause.
+            if before.low in _ABBREVIATIONS or (len(before.text) == 1 and before.text.isalpha()):
+                return False
+            # "2. Fees" is a heading number, not the end of a sentence.
+            if before.kind == "num" and (len(tokens) < 3 or tokens[-3].sentence != before.sentence):
+                return False
+        return True
+    gap = text.count("\n", end, start)
+    return gap >= 2 and (opens or last.low in {":", ";"}) and last.low != ","
+
+
+# ------------------------------------------------------------------------------------------------
+# ------------ numbers
+
+_UNITS = {
+    w: n
+    for n, w in enumerate(
+        [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+        ]
+    )
+}
+_TENS = {
+    w: n
+    for n, w in enumerate(
+        ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"], 2
+    )
+}
+_TENS = {w: n * 10 for w, n in _TENS.items()} | {"fourty": 40, "ninty": 90}
+_SCALES = {
+    "thousand": 10**3,
+    "lakh": 10**5,
+    "lakhs": 10**5,
+    "lac": 10**5,
+    "lacs": 10**5,
+    "million": 10**6,
+    "millions": 10**6,
+    "crore": 10**7,
+    "crores": 10**7,
+    "billion": 10**9,
+    "billions": 10**9,
+    "trillion": 10**12,
+}
+# Read as scales only next to a currency: "5m" on its own is five metres.
+_SHORT_SCALES = {
+    "k": 10**3,
+    "m": 10**6,
+    "mm": 10**6,
+    "mn": 10**6,
+    "mln": 10**6,
+    "mio": 10**6,
+    "mrd": 10**9,
+    "mld": 10**9,
+    "mil": 10**6,
+    "bn": 10**9,
+    "b": 10**9,
+    "bln": 10**9,
+    "tn": 10**12,
+    "cr": 10**7,
+}
+_DENOMINATORS = {
+    "half": 2,
+    "halves": 2,
+    "third": 3,
+    "thirds": 3,
+    "quarter": 4,
+    "quarters": 4,
+    "fourth": 4,
+    "fourths": 4,
+    "fifth": 5,
+    "fifths": 5,
+    "sixth": 6,
+    "eighth": 8,
+    "eighths": 8,
+    "tenth": 10,
+    "tenths": 10,
+    "twelfth": 12,
+}
+_HYPHENS = frozenset("-‐‑–—")
+_ORDINAL_ENDINGS = frozenset({"st", "nd", "rd", "th"})
+
+_WESTERN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?")
+_INDIAN = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?")
+_CENTS_AFTER_COMMA = re.compile(r"\d{1,3}(?:,\d{3})+,\d{2}")
+_CONTINENTAL = re.compile(r"\d{1,3}(?:\.\d{3})+,\d{1,2}|\d{1,3}(?:\.\d{3}){2,}")
+_SWISS = re.compile(r"\d{1,3}(?:['’]\d{3})+(?:\.\d+)?")
+_POINT = re.compile(r"\d*\.\d+|\d+")
+_POINTS_ONLY = re.compile(r"\d{1,3}(?:\.\d{3})+\.\d{2}")
+_COMMA_DECIMAL = re.compile(r"\d+,\d{1,2}")
+
+
+@dataclass(frozen=True, slots=True)
+class _Number:
+    value: Decimal
+    end: int  # token position after the number
+    words: bool = False
+    fraction: bool = False
+    scaled: bool = False
+    issues: tuple[str, ...] = ()
+    alternatives: tuple[Decimal, ...] = ()
+
+
+_LONGEST_NUMBER = 40  # characters. Longer runs of digits are identifiers or damaged text.
+_LARGEST = Decimal(10) ** 30
+_LARGEST_X = 1000  # "1000x". Anything above is an identifier.
+
+
+def read_digits(
+    text: str, comma_decimal: bool
+) -> tuple[Decimal, tuple[Decimal, ...], tuple[str, ...]] | None:
+    """Return the value of a digit string, other readings, and anything odd about it."""
+    if len(text) > _LONGEST_NUMBER:
+        return None
+    if _POINT.fullmatch(text):
+        value = Decimal(text)
+        whole, _, tail = text.partition(".")
+        if len(tail) == 3 and whole not in {"", "0"} and len(whole) <= 3 and comma_decimal:
+            return Decimal(whole + tail), (value,), ()
+        return value, (), ()
+    if _WESTERN.fullmatch(text):
+        value = Decimal(text.replace(",", ""))
+        if comma_decimal and text.count(",") == 1 and "." not in text:
+            return value, (Decimal(text.replace(",", ".")),), ()
+        return value, (), ()
+    if _INDIAN.fullmatch(text):
+        return Decimal(text.replace(",", "")), (), ()
+    if _CONTINENTAL.fullmatch(text):
+        return Decimal(text.replace(".", "").replace(",", ".")), (), ()
+    if _SWISS.fullmatch(text):
+        return Decimal(text.replace("'", "").replace("’", "")), (), ()
+    if _COMMA_DECIMAL.fullmatch(text):
+        return Decimal(text.replace(",", ".")), (), ()
+    if _POINTS_ONLY.fullmatch(text):  # "$80.000.00"
+        whole, _, cents = text.rpartition(".")
+        return Decimal(f"{whole.replace('.', '')}.{cents}"), (), ("irregular_digit_grouping",)
+    if _CENTS_AFTER_COMMA.fullmatch(text):  # "$250,000,00"
+        whole, _, cents = text.rpartition(",")
+        return Decimal(f"{whole.replace(',', '')}.{cents}"), (), ("irregular_digit_grouping",)
+    plain = text.replace(",", "")
+    if _POINT.fullmatch(plain):
+        return Decimal(plain), (), ("irregular_digit_grouping",)
+    return None
+
+
+# ------------------------------------------------------------------------------------------------
+# ------------- reader
+
+_NAMES = names_index()
+_NAME_STARTS = frozenset(name[0] for name in _NAMES)
+_LONGEST_NAME = max(map(len, _NAMES))
+_SYMBOLS = symbols_index()
+# These are trusted only straight after a number, and only with a clear sign that money is meant.
+_RISKY_NAMES = word_set("pound pounds rand real sol")
+# Currencies of countries that mostly write 1.500 for one thousand five hundred.
+_POINT_GROUPS = word_set("EUR DKK BRL TRY IDR VND ARS CLP COP")
+_HEADINGS = word_set(
+    "section sections clause clauses article paragraph schedule exhibit item annex"
+)
+_NOT_MULTIPLES = word_set(
+    "square per a an each every daily weekly monthly annually yearly during within in when"
+)
+_CHANGE_STEMS = (
+    *("increas", "decreas", "reduc", "chang", "rais", "lower", "amend", "adjust", "replac"),
+    *("deleting", "revis", "grow", "grew", "rose", "ris", "step"),
+)
+_BEFORE_HALF = word_set("first second last latter former other better next each")
+
+
+@dataclass(frozen=True, slots=True)
+class _Currency:
+    code: str | None
+    end: int
+    basis: str
+    readings: tuple[str, ...] = ()
+    factor: Decimal = Decimal(1)
+
+
+_WRITTEN_POUNDS = re.compile(
+    r"\b(?:hundred|thousand|million)\s+pounds\b(?!\s+(?:of|per|weight)\b)", re.IGNORECASE
+)
+_WEIGHTS = re.compile(r"\b(?:lbs?|weigh\w*|kilogram\w*|kgs?|tons?|tonnes?)\b", re.IGNORECASE)
+_OLD_POUNDS = re.compile(r"\bpounds\s*\(\s*L\s*\d", re.IGNORECASE)  # "Pounds (L2,500)"
+_SCREEN_SIZES = frozenset({"480", "576", "720", "1080", "1440", "2160"})  # "1080p"
+_ROUNDING = word_set("nearest next higher highest")
+_TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
+
+
+class Reader:
+    """Reads the quantities of one document."""
+
+    def __init__(self, text: str, *, dollar: str = "USD") -> None:
+        self.text = text
+        self.tokens = tokenize(text)
+        self.dollar, self.dollar_basis = dollar, "assumed"
+        self.has_pounds = "£" in text or "GBP" in text or "terling" in text
+        if not self.has_pounds and "$" not in text:
+            # "two thousand pounds" is money unless the document weighs something
+            self.has_pounds = bool(_WRITTEN_POUNDS.search(text) and not _WEIGHTS.search(text))
+        self.has_pounds = self.has_pounds or bool(_OLD_POUNDS.search(text))
+        self.comma_decimal = bool(
+            re.search(r"\d\.\d{3},\d\d(?!\d)|\d\.\d{3}\.\d{3}(?![\d.])", text)
+        )
+        self.comma_groups = bool(re.search(r"\d,\d{3}\.\d\d(?!\d)|\d,\d{3},\d{3}", text))
+        self.yuan = bool(re.search(r"\b(?:RMB|CNY|renminbi|yuan)\b", text, re.IGNORECASE))
+        found = self._document_dollar()
+        if found:
+            self.dollar, self.dollar_basis = found, "document"
+
+    # ---- small helpers
+
+    def low(self, i: int) -> str:
+        """Return token ``i`` in lower case, or nothing when there is no such token."""
+        return self.tokens[i].low if 0 <= i < len(self.tokens) else ""
+
+    def _says(self, i: int, *words: str) -> bool:
+        return all(self.low(i + k) == w for k, w in enumerate(words))
+
+    def _adjacent(self, i: int) -> bool:
+        """Tell whether token ``i`` is written directly after the one before it."""
+        return 0 < i < len(self.tokens) and self.tokens[i - 1].end == self.tokens[i].start
+
+    def _same_sentence(self, i: int, j: int) -> bool:
+        return (
+            0 <= i < len(self.tokens)
+            and 0 <= j < len(self.tokens)
+            and (self.tokens[i].sentence == self.tokens[j].sentence)
+        )
+
+    # ---- currencies
+
+    def _document_dollar(self) -> str | None:
+        """Return what the document says "$" stands for, if it says so."""
+        cues = {"references", "reference", "amounts", "amount", "sums", "currency", "payments", "$"}
+        verbs = {"mean", "means", "refer", "refers", "are", "in", "is"}
+        found: set[str] = set()
+        start = 0
+        while start < len(self.tokens):
+            stop = start
+            while (
+                stop < len(self.tokens)
+                and self.tokens[stop].sentence == self.tokens[start].sentence
+            ):
+                stop += 1
+            words = {t.low for t in self.tokens[start:stop]}
+            if words & cues and words & verbs and words & {"dollars", "$", "dollar"}:
+                kinds = {t.kind for t in self.tokens[start:stop]}
+                if "all" in words or "$" in words or "references" in words or "reference" in words:
+                    for i in range(start, stop):
+                        named = self._currency_name(i)
+                        if (
+                            named
+                            and named.basis == "stated"
+                            and named.code in SYMBOL_READINGS["$"]
+                            and ("num" not in kinds or "references" in words or "all" in words)
+                        ):
+                            found.add(named.code)
+            start = stop
+        return found.pop() if len(found) == 1 else None
+
+    def _settle(self, key: str, end: int) -> _Currency:
+        """Resolve a shared symbol or name."""
+        if key in {"$", "dollar"}:
+            others = tuple(c for c in SYMBOL_READINGS["$"] if c != self.dollar)
+            return _Currency(
+                self.dollar,
+                end,
+                self.dollar_basis,
+                () if self.dollar_basis == "document" else others,
+            )
+        readings = SYMBOL_READINGS.get(key) or AMBIGUOUS_NAMES[key]
+        if key == "¥" and self.yuan:
+            readings = ("CNY", "JPY")
+        return _Currency(
+            readings[0], end, "assumed" if len(readings) > 1 else "stated", readings[1:]
+        )
+
+    def _currency_name(self, i: int) -> _Currency | None:
+        if i >= len(self.tokens) or self.low(i) not in _NAME_STARTS:
+            return None
+        words = tuple(t.low for t in self.tokens[i : i + _LONGEST_NAME])
+        for size in range(len(words), 0, -1):
+            code = _NAMES.get(words[:size])
+            if code is None:
+                continue
+            if words[size - 1] in _RISKY_NAMES and not self.has_pounds and size == 1:
+                return None
+            end = i + size
+            if code.startswith("?"):
+                if words[0] == "pounds" and self.low(end) == "sterling":
+                    end += 1
+                return self._settle(code[1:], end)
+            return _Currency(code, end, "stated")
+        return None
+
+    def currency_at(self, i: int, *, before_number: bool) -> _Currency | None:
+        """Return a currency sign, code or name starting at token ``i``."""
+        if i >= len(self.tokens):
+            return None
+        token = self.tokens[i]
+        if token.kind == "word":
+            if self.low(i + 1) in {"$", "＄"} and (
+                self._adjacent(i + 1)
+                or token.text in {"US", "U.S."}
+                or (token.text in CURRENCIES and token.text not in WORD_LIKE_CODES)
+            ):
+                own = token.text if token.text in CURRENCIES else None
+                code = DOLLAR_PREFIXES.get(token.text, own)
+                if code:
+                    return _Currency(code, i + 2, "stated")
+            if token.text in CURRENCIES and not (before_number and token.text in WORD_LIKE_CODES):
+                end = i + 1
+                if self.low(end) in {"€", "£"} and before_number:
+                    end += 1
+                return _Currency(token.text, end, "stated")
+            if token.text in _SYMBOLS:
+                end = i + 1 + (self.low(i + 1) == "." and self._adjacent(i + 1) and before_number)
+                code = _SYMBOLS[token.text]
+                return (
+                    self._settle(code[1:], end)
+                    if code.startswith("?")
+                    else _Currency(code, end, "stated")
+                )
+            return self._currency_name(i)
+        if token.kind == "sym" and token.low in _SYMBOLS:
+            code = _SYMBOLS[token.low]
+            # "US $" and "$US" put the country on the other side of the sign.
+            if code == "?$" and self._adjacent(i + 1) and before_number:
+                after = DOLLAR_PREFIXES.get(self.tokens[i + 1].text)
+                if after:
+                    return _Currency(after, i + 2, "stated")
+            return (
+                self._settle(code[1:], i + 1)
+                if code.startswith("?")
+                else _Currency(code, i + 1, "stated")
+            )
+        return None
+
+    # ---- numbers
+
+    def number_at(self, i: int, *, with_currency: bool = False, spaced: int = 1) -> _Number | None:
+        """Return a number in digits or words, with any scale word and fraction.
+
+        ``spaced`` is how many groups must follow before "10 000" is read as one number.
+        """
+        if i >= len(self.tokens):
+            return None
+        token = self.tokens[i]
+        if token.kind == "num":
+            return self._digits(i, with_currency, spaced)
+        if token.kind == "frac":
+            return _Number(_ratio(_FRACTIONS[token.text]), i + 1, fraction=True)
+        return self._words(i) if token.kind == "word" else None
+
+    def _digits(self, i: int, with_currency: bool, spaced: int) -> _Number | None:
+        text, end = self.tokens[i].text, i + 1
+        # Scanned contracts split groups: "$30, 000". French style uses spaces: "1 000 000".
+        if with_currency or self.low(i + 1) == ",":
+            while (
+                self.low(end) == ","
+                and self._adjacent(end)
+                and end + 1 < len(self.tokens)
+                and re.fullmatch(r"\d{3}(?:\.\d+)?", self.tokens[end + 1].text)
+                and not self._adjacent(end + 1)
+                and with_currency
+            ):
+                text, end = f"{text},{self.tokens[end + 1].text}", end + 2
+        if text.isdecimal() and len(text) <= 3 and end == i + 1:
+            joined = text
+            while (
+                end < min(len(self.tokens), i + 9)
+                and re.fullmatch(r"\d{3}", self.tokens[end].text)
+                and (
+                    self.text[self.tokens[end - 1].end : self.tokens[end].start]
+                    in {" ", "\u00a0", "\u202f"}
+                )
+            ):
+                joined, end = joined + self.tokens[end].text, end + 1
+            if end - i > spaced:
+                text = joined
+            else:
+                end = i + 1
+        read = read_digits(text, self.comma_decimal)
+        if read is None:
+            return None
+        value, others, issues = read
+        if self._adjacent(end) and self.low(end) in _ORDINAL_ENDINGS:
+            return None
+        fraction = False
+        if (
+            self.low(end) == "/"
+            and end + 1 < len(self.tokens)
+            and self.tokens[end + 1].text.isdecimal()
+        ):
+            below = Decimal(self.tokens[end + 1].text)
+            years = 1900 <= value <= 2100 and below == value + 1
+            if not below or not text.isdecimal() or years:
+                return None  # "2019/2020" is a financial year
+            value, end, fraction = value / below, end + 2, True
+            end += self._adjacent(end) and self.low(end) in {"th", "ths"}  # "1/12th"
+        elif end < len(self.tokens) and self.tokens[end].kind == "frac":
+            value, end = value + _ratio(_FRACTIONS[self.tokens[end].text]), end + 1
+        else:
+            # "1 1/2" and "1-1/2"
+            j = end + (self.low(end) in _HYPHENS)
+            part = self._simple_fraction(j)
+            if part is not None and text.isdecimal():
+                value, end = value + part, j + 3
+            elif self.low(end) == "and" and (part := self._simple_fraction(end + 1)) is not None:
+                value, end = value + part, end + 4
+        scale = self._scale(end, with_currency)
+        if scale:
+            value, end = value * scale, end + 1
+            if self.low(end) == "." and self.low(end - 1) in {"mio", "mrd", "mld"}:
+                end += 1  # "3,5 Mio. EUR"
+            others = tuple(o * scale for o in others)
+        return _Number(
+            value, end, fraction=fraction, scaled=bool(scale), issues=issues, alternatives=others
+        )
+
+    def _simple_fraction(self, i: int) -> Decimal | None:
+        if (
+            i + 2 < len(self.tokens)
+            and self.low(i + 1) == "/"
+            and self._adjacent(i + 1)
+            and self._adjacent(i + 2)
+        ):
+            top, below = self.tokens[i].text, self.tokens[i + 2].text
+            if top.isdecimal() and below.isdecimal() and 0 < int(top) < int(below):
+                return Decimal(top) / Decimal(below)
+        return None
+
+    def _scale(self, i: int, with_currency: bool) -> int | None:
+        word = self.low(i)
+        if word in _SCALES:
+            return _SCALES[word]
+        if word not in _SHORT_SCALES:
+            return None
+        if word == "b" and not self._adjacent(i) and self.low(i + 1) == ")":
+            return None  # "a) $5 b) $6"
+        after = i + 1 + (self.low(i + 1) == "." and word in {"mio", "mrd", "mld"})
+        if with_currency or self.currency_at(after, before_number=False):
+            return _SHORT_SCALES[word]
+        return None
+
+    def _words(self, i: int) -> _Number | None:  # noqa: PLR0915
+        """Return a number in words: "two million five hundred thousand", "two-thirds"."""
+        fraction = self._word_fraction(i)
+        if fraction:
+            return fraction
+        start = i
+        if self.low(i) in {"a", "an"} and self.low(i + 1) in {"hundred", *_SCALES}:
+            i += 1
+        total, current = Decimal(0), Decimal(0)
+        last, end, scaled = "", i, False
+        while i < len(self.tokens) and self._same_sentence(start, i):
+            word = self.low(i)
+            if word in _HYPHENS and last and i + 1 < len(self.tokens):
+                # "Twenty-Five", but not "five - ten"
+                following = self.low(i + 1)
+                joins = (last == "tens" and _UNITS.get(following, 0) in range(1, 10)) or (
+                    self._adjacent(i)
+                    and self._adjacent(i + 1)
+                    and (following == "hundred" or following in _SCALES)
+                )
+                if not joins:
+                    break
+                i += 1
+                continue
+            if word in _UNITS:
+                if last == "unit" or (last == "tens" and not 1 <= _UNITS[word] <= 9):
+                    break
+                current, last = current + _UNITS[word], "unit"
+            elif word in _TENS:
+                if last in {"unit", "tens"}:
+                    break
+                current, last = current + _TENS[word], "tens"
+            elif word == "point" and last in {"unit", "tens"} and self._decimals(i + 1):
+                digits = self._decimals(i + 1)
+                shift = Decimal(1).scaleb(-len(digits))
+                current, end = current + int(digits) * shift, i + 1 + len(digits)
+                if self.low(end) in _SCALES and not total:  # "one point five million"
+                    current, end, scaled = current * _SCALES[self.low(end)], end + 1, True
+                break
+            elif word == "hundred":
+                if last == "" and start == i:
+                    break
+                current, last = (current or Decimal(1)) * 100, "scale"
+            elif word in _SCALES:
+                if last == "" and start == i:
+                    break
+                if not current and total:
+                    total = total * _SCALES[word]
+                else:
+                    total += (current or Decimal(1)) * _SCALES[word]
+                current, last, scaled = Decimal(0), "scale", True
+                if total > _LARGEST:
+                    return None
+            elif word == "," and last == "scale" and self._smaller_follows(i + 1, total, current):
+                i += 1  # "one hundred thousand, seven hundred"
+                continue
+            elif word == "and" and last:
+                extra = self._word_fraction(i + 1) or (
+                    self.number_at(i + 1)
+                    if self.tokens[i + 1 : i + 2] and self.low(i + 2) == "/"
+                    else None
+                )
+                extra = extra or self._hundredths(i + 1)
+                if extra and extra.fraction and extra.value < 1:
+                    current, end = current + extra.value, extra.end
+                    end += self.low(end) in {"th", "ths"} and self._adjacent(end)
+                    if self.low(end) in _SCALES and not total:  # "two and a half million"
+                        current, end = current * _SCALES[self.low(end)], end + 1
+                        scaled = True
+                    break
+                if self.low(i + 1) == "no" and self.low(i + 2) == "/":
+                    end = i + 4 + 2 * (self.low(i + 4) in {"'", "’"} and self.low(i + 5) == "s")
+                    break
+                if last != "scale" or not (self.low(i + 1) in _UNITS or self.low(i + 1) in _TENS):
+                    break
+                i += 1
+                continue
+            else:
+                break
+            i += 1
+            end = i
+        if not last:
+            return None
+        return _Number(total + current, end, words=True, scaled=scaled)
+
+    def _decimals(self, i: int) -> str:
+        """Return the digits spoken one by one after "point": "two five" is "25"."""
+        digits = ""
+        while len(digits) < 6 and _UNITS.get(self.low(i + len(digits)), 10) < 10:
+            digits += str(_UNITS[self.low(i + len(digits))])
+        return digits
+
+    def _smaller_follows(self, i: int, total: Decimal, current: Decimal) -> bool:
+        """Tell whether the number goes on after a comma: "two thousand, five hundred"."""
+        if self.low(i) not in _UNITS.keys() | _TENS.keys() or not total or current:
+            return False
+        words = [self.low(k) for k in range(i, i + 5)]
+        return bool({"hundred", *_SCALES} & set(words)) and "(" not in words[:2]
+
+    def _hundredths(self, i: int) -> _Number | None:
+        """Read "seventy-three one-hundredths"."""
+        for size in (1, 3):  # "five", "seventy-three"
+            words = [self.low(k) for k in range(i, i + size)]
+            tens, units = _TENS.get(words[0], 0), _UNITS.get(words[-1], 0)
+            value = tens + units if size == 3 and words[1] in _HYPHENS and tens else tens or units
+            k = i + size
+            k += 2 * (self.low(k) == "one" and self.low(k + 1) in _HYPHENS)
+            if value and self.low(k) in {"hundredth", "hundredths"}:
+                return _Number(Decimal(value) / 100, k + 1, words=True, fraction=True)
+        return None
+
+    def _word_fraction(self, i: int) -> _Number | None:
+        if i >= len(self.tokens):
+            return None
+        word = self.low(i)
+        if word == "half" and self.low(i - 1) not in _BEFORE_HALF:
+            return _Number(Decimal("0.5"), i + 1, words=True, fraction=True)
+        if word in _UNITS or word in {"a", "an"}:
+            j = i + 1 + (self.low(i + 1) in _HYPHENS)
+            below = _DENOMINATORS.get(self.low(j))
+            top = _UNITS.get(word, 1)
+            if below and 0 < top < below:
+                return _Number(Decimal(top) / below, j + 1, words=True, fraction=True)
+        return None
+
+    # ---- whole quantities
+
+    def quantity_at(self, i: int, *, nested: bool = False) -> Mention | None:
+        """Return the quantity starting exactly at token ``i``."""
+        token = self.tokens[i]
+        if token.low == "[" and not nested:
+            return self._bracketed_percent(i)
+        if token.kind == "punct" or (token.kind == "sym" and token.low in {"%", "¢", "‰"}):
+            return None
+        found = self._money_from_sign(i) or self._from_number(i, nested=nested)
+        if found is None or nested:
+            return found
+        return self._join_bracketed(found)
+
+    def _bracketed_percent(self, i: int) -> Mention | None:
+        """Read "[0.50]%" and "[four] per cent", figures that are still to be agreed."""
+        number = self.number_at(i + 1)
+        if number is None or self.low(number.end) != "]":
+            return None
+        k = number.end + 1
+        if self.low(k) in {"%", "percent"}:
+            return self._make(i, k + 1, "percent", number)
+        if self.low(k) == "per" and self.low(k + 1) == "cent":
+            return self._make(i, k + 2, "percent", number)
+        return None
+
+    def _make(
+        self,
+        first: int,
+        last: int,
+        form: str,
+        number: _Number | None,
+        currency: _Currency | None = None,
+        issues: tuple[str, ...] = (),
+    ) -> Mention:
+        code = currency.code if currency else None
+        quantity: Quantity | None = None
+        others: tuple[Quantity, ...] = ()
+        if number is not None:
+            factor = {"percent": Decimal("0.01"), "bps": Decimal("0.0001")}.get(form, Decimal(1))
+            if currency:
+                factor = currency.factor
+            number = self._maybe_thousands(first, last, code, number)
+            quantity = Quantity(number.value * factor, code, None, form)
+            others = tuple(replace(quantity, value=v * factor) for v in number.alternatives)
+            others += tuple(
+                replace(quantity, currency=c) for c in (currency.readings if currency else ())
+            )
+            issues = (*number.issues, *issues)
+        return Mention(
+            self.tokens[first].start,
+            self.tokens[last - 1].end,
+            form,
+            quantity,
+            code,
+            currency.basis if currency else None,
+            others,
+            issues,
+            first,
+            last,
+        )
+
+    def _maybe_thousands(self, first: int, last: int, code: str | None, n: _Number) -> _Number:
+        """Read "€1.500" as 1,500, which is what it means in most countries that use the euro."""
+        if code not in _POINT_GROUPS or n.scaled or n.words or self.comma_groups:
+            return n
+        texts = [t.text for t in self.tokens[first:last] if t.kind == "num"]
+        if len(texts) != 1 or not re.fullmatch(r"[1-9]\d{0,2}\.\d{3}", texts[0]):
+            return n
+        if n.value != Decimal(texts[0]):
+            return n
+        return replace(
+            n,
+            value=n.value * 1000,
+            alternatives=(n.value,),
+            issues=(*n.issues, "point_read_as_thousands"),
+        )
+
+    def _money_from_sign(self, i: int) -> Mention | None:
+        currency = self.currency_at(i, before_number=True)
+        if currency is None or currency.end >= len(self.tokens):
+            return None
+        j = currency.end
+        if (
+            self.tokens[i].kind == "word"
+            and self.tokens[i].text not in CURRENCIES
+            and j == i + 1
+            and self.tokens[i].text not in _SYMBOLS
+        ):
+            # A currency name before a number is rare, and "dollars 5" is usually a table row.
+            return None
+        if self.low(j) == "[" and self._adjacent(j):
+            drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
+            if drafted and not drafted.words and self.low(drafted.end) == "]":
+                return self._make(i, drafted.end + 1, "money", drafted, currency)
+            closing = self._placeholder_end(j)  # "£[insert amount]"
+            return self._make(i, closing, "money", None, currency) if closing else None
+        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and self._adjacent(j):
+            closing = self._placeholder_end(i - 1)  # "[£insert figure]"
+            return self._make(i, closing - 1, "money", None, currency) if closing else None
+        blank = self.tokens[j].kind == "blank"
+        spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"
+        number = None if blank else self.number_at(j, with_currency=True, spaced=spaced)
+        if not blank and (number is None or number.words):
+            return None
+        end = j + 1 if number is None else number.end
+        if blank and self._scale(end, True):
+            end += 1
+        after = self.currency_at(end, before_number=False)
+        if after and (after.basis == "stated" or after.code == currency.code):
+            clash = currency.basis == "stated" and after.code != currency.code
+            following = self.number_at(after.end) if after.end < len(self.tokens) else None
+            if not clash and not (following and after.end == end + 1 and not self._adjacent(end)):
+                currency, end = replace(after, basis=after.basis), after.end
+        return self._make(i, end, "money", number, currency)
+
+    def _placeholder_end(self, i: int) -> int | None:
+        """Return the end of a note such as "[insert amount]" that stands for a figure."""
+        noted, plain = False, True
+        for k in range(i + 1, min(i + 60, len(self.tokens))):
+            word = self.low(k)
+            if word == "]":
+                return k + 1 if noted or (plain and i + 1 < k < i + 10) else None
+            if word in {"[", "%", "percent"} or (k > i + 1 and word in _SYMBOLS):
+                return None  # "$[insert $ amount equal to 25% of the Price]"
+            noted = noted or word in _TO_FILL_IN
+            plain = plain and self.tokens[k].kind == "word"
+        return None
+
+    def _from_number(self, i: int, *, nested: bool = False) -> Mention | None:
+        blank = self.tokens[i].kind == "blank"
+        number = None if blank else self.number_at(i)
+        if not blank and number is None:
+            return None
+        end = i + 1 if number is None else number.end
+        first_end = end
+        # "five hundred (500) dollars"
+        inner = self.bracketed_number(end)
+        issues: tuple[str, ...] = ()
+        if inner is not None:
+            second, end = inner
+            if number is not None and second is not None and second.value != number.value:
+                issues = ("words_and_figures_differ",)
+        unit = self._unit_at(i, end, number)
+        if unit is None and end != first_end:
+            unit, end, issues = self._unit_at(i, first_end, number), first_end, ()
+        if unit is None and nested:
+            return None
+        if unit is None:
+            return self._part_of_rate(i, number) or self._words_then_money(i, number)
+        form, last, currency = unit
+        if currency and number and self.low(last) == "and":
+            # "one hundred dollars and eighty-nine cents"
+            small = self.number_at(last + 1)
+            if small and small.value < 100 and self.low(small.end) in SUBUNITS:
+                cents = small.value * Decimal("0.01")
+                number, last = replace(number, value=number.value + cents), small.end + 1
+        return self._make(i, last, form, number, currency, issues)
+
+    def bracketed_number(self, i: int) -> tuple[_Number | None, int] | None:
+        """Return the number in brackets at ``i`` and the position after the bracket."""
+        if self.low(i) != "(" or i + 1 >= len(self.tokens):
+            return None
+        if self.tokens[i + 1].kind == "blank" and self.low(i + 2) == ")":
+            return None, i + 3
+        number = self.number_at(i + 1)
+        if number is None:
+            return None
+        end = number.end + (self.low(number.end) == "%")  # "eight (8%) percent"
+        return (number, end + 1) if self.low(end) == ")" else None
+
+    def _unit_at(
+        self, first: int, i: int, number: _Number | None
+    ) -> tuple[str, int, _Currency | None] | None:
+        """Return the unit that follows a number, if there is one."""
+        if number and self.low(first - 1) == "by" and self.low(first - 2) == "multiplied":
+            named = self._written_unit(first, i, number)
+            return named or ("multiple", i, None)
+        return self._written_unit(first, i, number)
+
+    def _written_unit(
+        self, first: int, i: int, number: _Number | None
+    ) -> tuple[str, int, _Currency | None] | None:
+        if i >= len(self.tokens):
+            return None
+        if (
+            self.low(i) == "_"
+            and self.low(first - 1) == "_"
+            and self.low(i + 1) in {"%", "percent"}
+        ):
+            return "percent", i + 2, None  # "_1_%", a form filled in
+        word, following = self.low(i), self.low(i + 1)
+        if word in {"%", "percent", "pct", "percentum", "％"}:
+            return "percent", i + 1, None
+        if word == "per" and following in {"cent", "centum"}:
+            # "90 per cent. (90%)": the older British style keeps a full stop
+            stop = self.low(i + 2) == "." and self.low(i + 3) == "("
+            return "percent", i + 2 + stop, None
+        if word in {"percentage", "percent"} and following in {"point", "points"}:
+            return "percent", i + 2, None
+        if word in {"basis", "basis-point"} and following in {"point", "points"}:
+            return "bps", i + 2, None
+        if word in {"bps", "bp"}:
+            return "bps", i + 1, None
+        pence = word == "p" and self._adjacent(i) and number and not number.words
+        pence = pence and self.tokens[i - 1].text not in _SCREEN_SIZES
+        if pence and (self.has_pounds or following in {"per", "a", "/"}):
+            pounds = _Currency("GBP", i + 1, "stated" if self.has_pounds else "assumed")
+            return "money", i + 1, replace(pounds, factor=Decimal("0.01"))
+        if word in {"mill", "mills"} and following in {"per", "/"} and number:
+            # a tenth of a cent, used in electricity rates
+            return "money", i + 1, replace(self._settle("$", i + 1), factor=Decimal("0.001"))
+        if word in SUBUNITS:
+            base = SUBUNITS[word]
+            currency = (
+                _Currency("EUR", i + 1, "stated") if base == "euro" else self._settle(base, i + 1)
+            )
+            return "money", i + 1, replace(currency, factor=Decimal("0.01"))
+        if number is None:
+            named = self.currency_at(i, before_number=False)
+            if named and self.tokens[i].kind == "sym" and word != "€":
+                return None  # a sign belongs to the amount after it
+            return ("money", named.end, named) if named else None
+        j = i + 1 if word == "of" and number.scaled else i
+        currency_ = self.currency_at(j, before_number=False)
+        if currency_ and not self._starts_next_amount(currency_):
+            return "money", currency_.end, currency_
+        if word == "times" and following not in _NOT_MULTIPLES:
+            return "multiple", i + 1, None
+        if word == "x" and self._adjacent(i) and not number.words:
+            # not "16677X 105" (an identifier), "10-2x1x1.jpg" or "TMS320C54x"
+            inside = self._adjacent(first) and self.tokens[first - 1].text[-1].isalnum()
+            joined = self._adjacent(i + 1) and self.tokens[i + 1].kind != "punct"
+            return (
+                None if inside or joined or number.value > _LARGEST_X else ("multiple", i + 1, None)
+            )
+        split = self.number_at(i + 3) if self._says(i, "-", "for", "-") else None
+        if split and split.value and not split.words:  # "a 2-for-1 split"
+            return "ratio", split.end, None
+        if word in {":", "to"} and number.value > 0:
+            below = self.number_at(i + 1)
+            if (
+                below
+                and below.value == 1
+                and below.end == i + 2
+                and self._reads_as_ratio(first, i + 1)
+            ):
+                return "ratio", below.end, None
+        return None
+
+    def _starts_next_amount(self, currency: _Currency) -> bool:
+        """In "5 USD 20", the code belongs to the 20."""
+        i = currency.end
+        return i < len(self.tokens) and self.tokens[i].kind == "num" and self._adjacent(i)
+
+    def _reads_as_ratio(self, first: int, below: int) -> bool:
+        if "." in self.tokens[first].text or "." in self.tokens[below].text:
+            return True
+        near = self.tokens[max(0, first - 25) : below + 12]
+        return any(t.low in {"ratio", "coverage", "leverage"} for t in near)
+
+    def _part_of_rate(self, i: int, number: _Number | None) -> Mention | None:
+        """Read "one half of one percent" as 0.5%, and "one-third of" as a share of 33.33%."""
+        if number is None or not number.fraction or number.value >= 1:
+            return None
+        end = number.end
+        inner = self.bracketed_number(end)
+        if inner:
+            end = inner[1]
+        if self.low(end) != "of":
+            return None
+        whole = self.quantity_at(end + 1, nested=True) if end + 1 < len(self.tokens) else None
+        if (
+            whole
+            and whole.quantity
+            and whole.form in {"percent", "bps"}
+            and whole.quantity.value <= Decimal("0.01")
+        ):
+            return self._make(
+                i,
+                whole.last,
+                whole.form,
+                replace(number, value=number.value * whole.quantity.value * 100),
+            )
+        if self.low(i - 1) in _ROUNDING:
+            return None  # "rounded to the nearest 1/100th of a share"
+        return self._make(i, end, "percent", replace(number, value=number.value * 100))
+
+    def _words_then_money(self, i: int, number: _Number | None) -> Mention | None:
+        """Read "Two Thousand Five Hundred ($2,500.00)": the unit appears only in the figures."""
+        if (
+            number is None
+            or not number.words
+            or self.low(number.end) != "("
+            or number.end + 1 >= len(self.tokens)
+        ):
+            return None
+        inner = self._money_from_sign(number.end + 1)
+        if inner is None or inner.quantity is None or self.low(inner.last) != ")":
+            return None
+        same = inner.quantity.value == number.value
+        if same or number.value >= 100:  # "Section Two ($500)" is not a repeat
+            stated = replace(inner.quantity, value=number.value)
+            last = inner.last + 1
+            again = self.currency_at(last, before_number=False)  # "Fifty ($50) Dollars"
+            if again and again.code == inner.currency and self.tokens[last].kind == "word":
+                last = again.end
+            return replace(
+                inner,
+                quantity=stated,
+                alternatives=inner.alternatives if same else (inner.quantity,),
+                issues=inner.issues if same else (*inner.issues, "words_and_figures_differ"),
+                start=self.tokens[i].start,
+                end=self.tokens[last - 1].end,
+                first=i,
+                last=last,
+            )
+        return None
+
+    def _join_bracketed(self, found: Mention) -> Mention:
+        """Join "ten percent" and the "(10%)" that repeats it."""
+        i = found.last
+        if self.low(i) != "(" or i + 1 >= len(self.tokens):
+            return found
+        j = i + 1
+        while found.form == "percent" and self.low(j) in {"+", "/", "-", "±"}:
+            j += 1  # "five percent (+/-5%)"
+        named = self.currency_at(j, before_number=False)
+        if (
+            found.form == "money"
+            and named
+            and self.low(named.end) == ")"
+            and named.basis == "stated"
+        ):
+            quantity = replace(found.quantity, currency=named.code) if found.quantity else None
+            return self._extend(
+                replace(found, currency=named.code, currency_basis="stated"),
+                quantity,
+                (),
+                named.end + 1,
+            )
+        if (
+            found.form == "percent"
+            and self.low(j) in {"i", "l"}
+            and self.low(j + 1) == "%"
+            and self.low(j + 2) == ")"
+        ):
+            return self._extend(found, found.quantity, (), j + 3)  # a scanned "(1%)"
+        second = self.quantity_at(j, nested=True)
+        if second is None:
+            number = self.number_at(j)
+            if number and self.low(number.end) == ")" and found.quantity and found.form != "bps":
+                shown = found.quantity.value * (100 if found.form == "percent" else 1)
+                scanned = found.form == "percent" and number.value == shown * 100 + 16
+                if number.value == shown or scanned:  # a scanner reads "30%" as "3016"
+                    return self._extend(found, found.quantity, (), number.end + 1)
+            return found
+        if second.form != found.form or self.low(second.last) != ")":
+            return found
+        a, b = found.quantity, second.quantity
+        keeper = second if second.currency_basis == "stated" else found
+        issues: tuple[str, ...] = ()
+        others = found.alternatives
+        if a and b:
+            ours = {found.currency, *(q.currency for q in found.alternatives)}
+            theirs = {second.currency, *(q.currency for q in second.alternatives)}
+            if not ours & theirs:
+                if a.value == b.value:
+                    return self._extend(found, a, ("currencies_differ",), second.last + 1)
+                return found  # "$100 (EUR 90)" is a conversion, not a repeat
+            if a.value != b.value:
+                kinds = {self.tokens[m.first].kind for m in (found, second)}
+                in_words = "word" in kinds or found.form == "percent"
+                if min(a.value, b.value) == 0 or not in_words:
+                    return found  # figures then figures: two separate amounts
+                issues, others = ("words_and_figures_differ",), (b, *others)
+            a = replace(a, currency=keeper.currency)
+        joined = replace(
+            found,
+            currency=keeper.currency,
+            currency_basis=keeper.currency_basis,
+            alternatives=others,
+        )
+        return self._extend(joined, a or b, issues, second.last + 1)
+
+    def _extend(
+        self, found: Mention, quantity: Quantity | None, issues: tuple[str, ...], last: int
+    ) -> Mention:
+        settled = found.currency_basis == "stated"
+        others = tuple(q for q in found.alternatives if not settled or q.currency == found.currency)
+        return replace(
+            found,
+            quantity=quantity,
+            alternatives=others,
+            issues=(*found.issues, *issues),
+            end=self.tokens[last - 1].end,
+            last=last,
+        )
+
+    # ---- the whole document
+
+    def mentions(self) -> Iterator[Mention]:
+        """Return every quantity, in order and without overlaps."""
+        cells = list(table_cells(self.text))
+        if not cells:
+            yield from self._written()
+            return
+        found = list(self._written())
+        starts = [m.start for m in found]
+        for cell in cells:
+            k = bisect_left(starts, cell.end) - 1
+            near = found[k] if k >= 0 and found[k].end > cell.start else None
+            if near is None:
+                own = self._from_table(cell)
+                if own:
+                    found.insert(k + 1, own)
+                    starts.insert(k + 1, own.start)
+            elif cell.value is None and near.form == "money" and near.quantity:
+                found[k] = _rescaled(near, cell.scale)
+        yield from found
+
+    def _from_table(self, cell: Cell) -> Mention | None:
+        """Turn a bare figure that its table shows to be money into a mention."""
+        first = bisect_left(self.tokens, cell.start, key=lambda t: t.start)
+        last = bisect_left(self.tokens, cell.end, key=lambda t: t.start)
+        if last <= first or self.tokens[first].start != cell.start or cell.value is None:
+            return None
+        if self.tokens[last - 1].end != cell.end:
+            return None
+        if cell.form == "percent":
+            return self._make(first, last, "percent", _Number(cell.value, last))
+        currency = (
+            _Currency(cell.code, last, "table")
+            if cell.code
+            else replace(self._settle("$", last), basis="table")
+        )
+        issues = ("scale_from_heading",) if cell.scale else ()
+        return self._make(first, last, "money", _Number(cell.value, last), currency, issues)
+
+    def _written(self) -> Iterator[Mention]:
+        """Return the quantities that say what they are beside the number."""
+        i, count = 0, len(self.tokens)
+        while i < count:
+            pair = self._range_at(i)
+            if pair:
+                yield from pair
+                i = pair[1].last
+                continue
+            found = self._twice_at(i) or self.quantity_at(i)
+            if found:
+                if self._minus_before(i):
+                    found = replace(found, issues=(*found.issues, "minus_sign_before"))
+                yield found
+                i = found.last
+                continue
+            # Step over a plain number whole, so its tail is not read again as something else.
+            number = self.number_at(i) if self.tokens[i].kind != "punct" else None
+            i = number.end if number else i + 1
+
+    def _minus_before(self, i: int) -> bool:
+        """Tell whether a minus sign is written straight before token ``i``: "-$500"."""
+        if self.low(i - 1) == "negative":
+            return True
+        if self.low(i - 1) not in {"-", "−"} or not self._adjacent(i):
+            return False
+        return i == 1 or not self._adjacent(i - 1)
+
+    def _changes_before(self, i: int) -> bool:
+        """Tell "increased from $5 to $6", an old and a new amount, from a range."""
+        if self.low(i - 1) != "from":
+            return False
+        near = [self.low(k) for k in range(max(0, i - 12), i) if self._same_sentence(k, i)]
+        return any(w.startswith(_CHANGE_STEMS) for w in near)
+
+    def _twice_at(self, i: int) -> Mention | None:
+        factor = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}.get(self.low(i))
+        nouns = {"the", "its", "his", "her", "their", "such", "that", "your", "our", "any"}
+        if factor and self.low(i + 1) in nouns:
+            return self._make(i, i + 1, "multiple", _Number(Decimal(factor), i + 1))
+        return None
+
+    def _range_at(self, i: int) -> tuple[Mention, Mention] | None:
+        """Read "$5-10 million", "between 5 and 10 percent", "$1,000 to $2,000"."""
+        if self.tokens[i].kind == "punct":
+            return None
+        low = self.quantity_at(i)
+        number = None if low else self.number_at(i)
+        end = low.last if low else number.end if number else i
+        joiner = self.low(end)
+        if end == i or not (
+            joiner in {"to", "through", *_HYPHENS} or (joiner == "and" and self._between_before(i))
+        ):
+            return None
+        j = end + 1
+        if (
+            j >= len(self.tokens)
+            or not self._same_sentence(i, j)
+            or (low and low.form in {"multiple", "ratio"})
+        ):
+            return None
+        if self._changes_before(i):
+            return None
+        high = self.quantity_at(j)
+        if low and high:
+            if low.form != high.form or low.quantity is None or high.quantity is None:
+                return None
+            possible = {low.currency, *(q.currency for q in low.alternatives)}
+            if low.form == "money" and high.currency not in possible:
+                return None
+            if low.form == "money" and joiner != "and":
+                low = self._borrow_scale(low, high)
+            if low.quantity is None or high.quantity is None:
+                return None
+            if (
+                low.form == "money"
+                and high.currency_basis == "stated"
+                and low.currency != high.currency
+            ):
+                low = replace(low, currency=high.currency, currency_basis="stated", alternatives=())
+                low = (
+                    replace(low, quantity=replace(low.quantity, currency=high.currency))
+                    if low.quantity
+                    else low
+                )
+            if low.quantity and high.quantity and low.quantity.value > high.quantity.value:
+                return None
+            return replace(low, range_end="low"), replace(high, range_end="high")
+        if number and self.low(i - 1) in _HEADINGS:
+            return None  # "Section 4 - 5%"
+        if number and high and high.quantity and high.form in {"percent", "bps", "money"}:
+            return self._lend_unit(i, number, high)
+        if low and low.quantity and low.form == "money" and low.currency:
+            top = self.number_at(j, with_currency=True)
+            if top and (top.scaled or joiner in _HYPHENS) and not top.words:
+                return self._lend_scale(low, j, top)
+        return None
+
+    def _between_before(self, i: int) -> bool:
+        return any(self.low(k) in {"between", "from"} for k in range(max(0, i - 3), i))
+
+    def _lend_unit(self, i: int, number: _Number, high: Mention) -> tuple[Mention, Mention] | None:
+        if high.quantity is None:
+            return None
+        factor = {"percent": Decimal("0.01"), "bps": Decimal("0.0001")}.get(high.form, Decimal(1))
+        value = number.value * factor
+        if value > high.quantity.value or number.fraction:
+            return None
+        if self.tokens[high.first].kind == "sym":
+            return None  # "10 to $20": the first number is something else
+        low = Mention(
+            self.tokens[i].start,
+            self.tokens[number.end - 1].end,
+            high.form,
+            replace(high.quantity, value=value),
+            high.currency,
+            high.currency_basis,
+            first=i,
+            last=number.end,
+        )
+        return replace(low, range_end="low"), replace(high, range_end="high")
+
+    def _borrow_scale(self, low: Mention, high: Mention) -> Mention:
+        """Read "$1.5 to $2 million" as 1.5 million, and keep the literal reading too."""
+        if low.quantity is None or low.quantity.value >= 1000:
+            return low
+        if any(self._scale(k, True) for k in range(low.first, low.last)):
+            return low
+        for k in range(high.first, high.last):
+            scale = self._scale(k, True)
+            if scale and scale >= 1000:
+                value = low.quantity.value * scale
+                literal = (low.quantity, *low.alternatives)
+                return replace(
+                    low, quantity=replace(low.quantity, value=value), alternatives=literal
+                )
+        return low
+
+    def _lend_scale(self, low: Mention, j: int, top: _Number) -> tuple[Mention, Mention] | None:
+        if low.quantity is None:
+            return None
+        value, before = low.quantity.value, low.alternatives
+        if top.scaled and value < 1000:
+            written = read_digits(self.tokens[j].text, self.comma_decimal)
+            scale = top.value / written[0] if written and written[0] else Decimal(1)
+            before = (low.quantity, *before)
+            value *= scale if scale >= 1000 else 1
+        if value > top.value:
+            return None
+        shown = replace(low.quantity, value=value)
+        high = Mention(
+            self.tokens[j].start,
+            self.tokens[top.end - 1].end,
+            "money",
+            replace(low.quantity, value=top.value),
+            low.currency,
+            low.currency_basis,
+            first=j,
+            last=top.end,
+        )
+        low = replace(low, quantity=shown, alternatives=before)
+        return replace(low, range_end="low"), replace(high, range_end="high")
+
+
+def _ratio(text: str) -> Decimal:
+    top, below = text.split("/")
+    return Decimal(top) / Decimal(below)
+
+
+def _rescaled(mention: Mention, scale: int) -> Mention:
+    """Apply "in thousands", said over a table, to a figure in it."""
+    if mention.quantity is None:
+        return mention
+    return replace(
+        mention,
+        quantity=replace(mention.quantity, value=mention.quantity.value.scaleb(scale)),
+        alternatives=tuple(replace(q, value=q.value.scaleb(scale)) for q in mention.alternatives),
+        issues=(*mention.issues, "scale_from_heading"),
+    )
