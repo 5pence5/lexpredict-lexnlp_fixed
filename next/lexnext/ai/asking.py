@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -612,8 +613,12 @@ class Asker:
             return ()
         except ValueError:
             return ()
-        old = {s.said for s in found}
-        more = [s for s in outcome.good if s.said not in old and not is_empty_field(s.said)]
+        more: list[Verified[Statement]] = []
+        for statement in outcome.good:
+            if not is_empty_field(statement.said) and not any(
+                _repeats(statement.said, s.said) for s in (*found, *more)
+            ):
+                more.append(statement)
         return tuple(more[:_MOST_ADDED])
 
     def _sound(
@@ -1119,6 +1124,28 @@ _LEAD_WEIGHT: Final = 0.5
 
 def _kinds_in(span: Span, useful: Sequence[Lead]) -> int:
     return min(2, len({f.kind.split(".")[0] for f in useful if span.overlaps(f.span)}))
+
+
+_FILLER: Final = frozenset(["a", "an", "and", "it", "is", "of", "that", "the", "this", "to"])
+
+
+def _repeats(new: str, old: str) -> bool:
+    """Return whether a statement only says again, in the same order, a stretch of another one.
+
+    One word can turn the meaning round ("may assign", "may not assign"), so only filler
+    words may differ.
+    """
+    said, known = (
+        [
+            word
+            for word in re.findall(r"\w+(?:[.,]\d+)*|[^\w\s.,;:]", text.casefold())
+            if word not in _FILLER
+        ]
+        for text in (new, old)
+    )
+    return any(
+        known[start : start + len(said)] == said for start in range(len(known) - len(said) + 1)
+    )
 
 
 def _with_heading(text: str, span: Span) -> str:

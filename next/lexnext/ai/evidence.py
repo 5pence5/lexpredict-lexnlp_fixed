@@ -144,7 +144,7 @@ class Checker:
         if not all(1 <= number <= len(pieces) for number in item.pieces):
             return [Problem("no_such_piece")]
         spans = sorted({pieces[number - 1] for number in item.pieces}, key=lambda s: s.start)
-        proofs = tuple(self._prove(Match(span, exact=True), 1) for span in spans)
+        proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
         said = " ".join(item.said.split())
         text = self.view.text
         # The number of the clause may be in the answer, and stands above the quote.
@@ -228,6 +228,16 @@ class Checker:
         first = self._prove(chosen, len(places[number]))
         rest = (self._prove(m[0], len(m)) for i, m in enumerate(places) if i != number)
         return (first, *rest)
+
+
+_LONGEST_SHOWN: Final = 1200
+
+
+def _kept_short(proof: Proof) -> Proof:
+    """Leave out most of a list of definitions or items that runs on as one sentence."""
+    if len(proof.sentence) <= _LONGEST_SHOWN:
+        return proof
+    return replace(proof, sentence=proof.shown)
 
 
 _CLAUSE_ROOM: Final = 900

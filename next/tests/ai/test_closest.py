@@ -21,6 +21,7 @@ from lexnext.ai import (
     fill,
     prompts,
 )
+from lexnext.ai.asking import _repeats
 from lexnext.ai.evidence import is_empty_field
 from lexnext.ai.quotes import sentences
 from lexnext.ai.reading import split_passages
@@ -198,6 +199,31 @@ def test_another_check_can_take_the_place_of_the_model(support: str, status: str
     assert found["fee_due"].status == status
 
 
+def test_the_check_does_not_get_a_whole_list_of_definitions() -> None:
+    terms = [f'"Term {n}" means the thing numbered {n} in the list of things;' for n in range(90)]
+    text = "In this Agreement: " + " ".join(terms)
+    model = Fake(points(("It is thing 40.", terms[40])))
+    assert ask(text, 'What does "Term 40" mean?', model=model)
+    assert terms[40] in model.judged[0].document
+    assert len(model.judged[0].document) < 1000
+
+
+@pytest.mark.parametrize(
+    ("new", "old", "same"),
+    [
+        ("It is English law that governs.", "English law governs this Agreement.", True),
+        ("The fee is $5,000", "The fee is $5,000, due on signing.", True),
+        ("The fee is $6,000.", "The fee is $5,000.", False),
+        ("It may not assign.", "It may assign.", False),
+        ("It may assign.", "It may not assign.", False),
+        ("The Seller pays the Buyer.", "The Buyer pays the Seller.", False),
+        ("The fee is $5,000, due on signing.", "The fee is $5,000.", False),
+    ],
+)
+def test_only_a_true_repeat_is_dropped(new: str, old: str, same: bool) -> None:
+    assert _repeats(new, old) is same
+
+
 # What was left out
 
 BOTH = "Which law governs it, and what is the fee?"
@@ -220,6 +246,7 @@ def test_what_was_left_out_is_added_after_its_own_check() -> None:
         LAW_ONLY,
         points(("The fee is $6,000.", FEE)),
         points(("[date]", FEE)),
+        points(("It is the English law that governs it.", LAW)),
         "Hm.",
         ModelError("timeout", ""),
         Reply("{", "fake-1", "length"),
