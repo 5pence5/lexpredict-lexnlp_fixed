@@ -3,6 +3,8 @@
 
 import pytest
 
+from lexnext import extract as every_pack
+
 from .only import extract
 
 ENGLISH = "This Agreement is governed by the laws of England and Wales. "
@@ -95,3 +97,9 @@ def test_rules_as_they_stood_at_the_date_of_the_document() -> None:
     assert list(ids(new + rules).values()) == ["ukleg:uksi/2025/909"]
     assert list(ids(f"{old}the Listing Rules").values()) == ["ukfca:lr"]
     assert list(ids(f"{new}the Listing Rules").values()) == ["ukfca:uklr"]
+
+
+def test_an_american_law_does_not_make_a_court_british() -> None:
+    text = "Under the Bankruptcy Code, 11 U.S.C. § 365, each party accepts the Court of Chancery."
+    found = every_pack(text, locale="en", kinds=["citation"])
+    assert not [i for i in found if i.provenance.extractor_id == "uk.courts"]

@@ -249,6 +249,13 @@ class UKCourts:
             if isinstance(law.value, ReferenceValue) and law.value.status == "resolved"
         ]
         spans = sorted((closed.inside(law.start), closed.inside(law.end)) for law in laws)
+        # Other packs report laws too. Only a British one shows that a court is British.
+        british = sorted(
+            (closed.inside(law.start), closed.inside(law.end))
+            for law in laws
+            if isinstance(law.value, ReferenceValue)
+            and (law.value.jurisdiction or "").startswith("gb")
+        )
         for match in names.pattern.finditer(text):
             place = bisect_right(spans, (match.start(), 1 << 60)) - 1
             if place >= 0 and spans[place][1] > match.start():
@@ -269,8 +276,8 @@ class UKCourts:
                 ):
                     continue
                 near = max(0, match.start() - _NEAR), match.end() + _NEAR
-                law = bisect_right(spans, (near[1], 0)) - 1
-                if not (law >= 0 and spans[law][1] > near[0]) and not BRITISH.search(text, *near):
+                law = bisect_right(british, (near[1], 0)) - 1
+                if not (law >= 0 and british[law][1] > near[0]) and not BRITISH.search(text, *near):
                     continue
             start = match.start()
             fields: dict[str, str] = {}
