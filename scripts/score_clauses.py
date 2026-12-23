@@ -175,7 +175,7 @@ def main() -> None:
         "--labels",
         type=Path,
         default=LABELS,
-        help="folder of the label files; only the English ones are in this repository",
+        help="folder of the label files",
     )
     parser.add_argument("--model", action="store_true", help="find definitions with the trained model")
     parser.add_argument("--show", action="store_true", help="list the mistakes (dev only)")
