@@ -56,10 +56,13 @@ class ExtractorSpec:
     view: str = SOURCE
     layers: frozenset[str] = frozenset()
     """Shared structure it needs, such as ``sentences``."""
+    optional_layers: frozenset[str] = frozenset()
+    """Layers that help. ``context.layer()`` returns nothing when they are missing."""
     depends_on: frozenset[str] = frozenset()
-    """Kinds it cannot work without."""
+    """Kinds it cannot work without. Sub-kinds count, unless it emits one of them itself."""
     uses: frozenset[str] = frozenset()
-    """Kinds it reads when some extractor provides them."""
+    """Kinds it reads when some extractor provides them. They run first, so two
+    extractors cannot use each other's results."""
     relations: frozenset[str] = frozenset()
     """Every relation kind its links may have."""
     nested: bool = False
@@ -69,7 +72,15 @@ class ExtractorSpec:
     priority: int = 0
 
     def __post_init__(self) -> None:
-        for name in ("kinds", "locales", "layers", "depends_on", "uses", "relations"):
+        for name in (
+            "kinds",
+            "locales",
+            "layers",
+            "optional_layers",
+            "depends_on",
+            "uses",
+            "relations",
+        ):
             value = getattr(self, name)
             if isinstance(value, str):
                 raise TypeError(f"{name} must be a set of strings, not one string")
@@ -195,10 +206,19 @@ class Context(Protocol):
         """Convert a source span to the current view."""
         ...
 
+    def part(self, role: str, extraction: Extraction[object]) -> Part | None:
+        """Return another extractor's result as a part, in view positions, with its value."""
+        ...
+
 
 @runtime_checkable
 class Extractor(Protocol):
-    """Finds things in a text view."""
+    """Finds things in a text view.
+
+    A plug-in with slow resources may also have a ``load()`` method without
+    arguments. Batch workers call it before they take documents, so that
+    loading does not count towards a document's time limit.
+    """
 
     @property
     def spec(self) -> ExtractorSpec:

@@ -6,7 +6,8 @@ import hashlib
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import Final, Literal
+from itertools import accumulate
+from typing import Final, Literal, Protocol
 
 from lexnext.core.model import Issue, Span, is_kind
 
@@ -89,6 +90,45 @@ class Origin:
         object.__setattr__(self, "attributes", _freeze(self.attributes))
 
 
+class _Placed(Protocol):
+    @property
+    def start(self) -> int: ...
+    @property
+    def end(self) -> int: ...
+
+
+class _Intervals[T: _Placed]:
+    """Finds the items that touch a range without looking at all of them."""
+
+    __slots__ = ("_items", "_reach", "_starts")
+
+    def __init__(self, items: Iterable[T]) -> None:
+        self._items = sorted(items, key=lambda item: item.start)
+        self._starts = [item.start for item in self._items]
+        self._reach: list[int] = list(accumulate((item.end for item in self._items), max))
+
+    def containing(self, start: int, end: int) -> list[T]:
+        """Return the items that contain the whole range."""
+        found: list[T] = []
+        index = bisect_right(self._starts, start) - 1
+        while index >= 0 and self._reach[index] >= end:
+            if self._items[index].end >= end:
+                found.append(self._items[index])
+            index -= 1
+        return found
+
+    def overlapping(self, start: int, end: int) -> list[T]:
+        """Return the items that share a position with the range, in order."""
+        found: list[T] = []
+        index = bisect_left(self._starts, end) - 1
+        while index >= 0 and self._reach[index] > start:
+            item = self._items[index]
+            if item.end > start and item.end > item.start:
+                found.append(item)
+            index -= 1
+        return found[::-1]
+
+
 class _OffsetMap:
     """Converts between code points and the units of one encoding."""
 
@@ -144,7 +184,7 @@ class Document:
     origins: tuple[Origin, ...] = field(default=(), kw_only=True)
     issues: tuple[Issue, ...] = field(default=(), kw_only=True)
     metadata: DocAttributes = field(default=(), kw_only=True)
-    _cache: dict[str, object] = field(
+    _cache: dict[object, object] = field(
         default_factory=dict, init=False, repr=False, compare=False, hash=False
     )
 
@@ -254,19 +294,33 @@ class Document:
     def block_at(self, start: int, end: int | None = None) -> Block | None:
         """Return the smallest block that contains a position or a span."""
         stop = start + 1 if end is None else end
-        best: Block | None = None
-        for block in self.blocks:
-            if (
-                block.start <= start
-                and stop <= block.end
-                and (best is None or block.end - block.start <= best.end - best.start)
-            ):
-                best = block
-        return best
+        best: tuple[int, int] | None = None
+        answer: Block | None = None
+        # Blocks lie inside their parents, so only matching branches are followed.
+        branches: list[tuple[str | None, int]] = [(None, 0)]
+        while branches:
+            parent, depth = branches.pop()
+            for block in self._index(parent).containing(start, stop):
+                rank = (block.end - block.start, -depth)
+                if best is None or rank < best:
+                    best, answer = rank, block
+                branches.append((block.id, depth + 1))
+        return answer
+
+    def _index(self, parent: str | None) -> _Intervals[Block]:
+        found = self._cache.get(("index", parent))
+        if not isinstance(found, _Intervals):
+            found = _Intervals(self.children(parent))
+            self._cache[("index", parent)] = found
+        return found
 
     def origins_of(self, start: int, end: int) -> tuple[Origin, ...]:
         """Return where a span came from in the original file."""
-        return tuple(o for o in self.origins if o.start < end and start < o.end)
+        found = self._cache.get("origins")
+        if not isinstance(found, _Intervals):
+            found = _Intervals(self.origins)
+            self._cache["origins"] = found
+        return tuple(found.overlapping(start, end))
 
     # Offsets for callers that do not count code points
 
