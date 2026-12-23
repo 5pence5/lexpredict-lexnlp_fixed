@@ -92,6 +92,22 @@ A small open tagging model (Ettin, 32M parameters) was tried as a helper. On the
 reached a party F1 of 0.64 alone, and no way of combining it with the rules beat the rules. It is not
 included.
 
+### Forms, templates and public contracts
+
+33 government forms, templates and other contracts from this project's linked dataset, 23 for tuning
+and 10 kept back. The kept-back group was scored once with and once without the rules for forms
+(`forms.py`) and public bodies. The labels also count bodies that only have duties or rights in
+passing, such as an architect or a regulator, which this extractor mostly leaves out.
+
+| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Parties found | 27 of 83 | 38 of 83 | 7 of 35 | 10 of 35 |
+| Party precision | 0.87 | 0.95 | 0.78 | 0.83 |
+| Mention F1 | 0.63 | 0.83 | 0.54 | 0.69 |
+
+This is the weakest kind of document. A form that never names a party gives a record with a role and
+no name.
+
 ### Newer SEC exhibits (letters, notes, awards, employment and loan agreements)
 
 A public set names up to two parties for each document, using a model. 603 documents were used for
