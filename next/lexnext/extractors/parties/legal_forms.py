@@ -169,8 +169,9 @@ def name_key(name: str) -> tuple[str, str]:
 
     ``Acme LLC`` and ``Acme Limited`` share a core but are two companies.
     """
+    name = re.sub(r"(?i)^the\s+", "", name.strip())
     core = strip_form(name)
-    ending = name.strip()[len(core) :].lower()
+    ending = name[len(core) :].lower()
     form = "".join(_FORM_WORDS.get(w, w) for w in re.findall(r"[a-z]+", ending.replace(".", "")))
     return re.sub(r"\W", "", core).lower(), _FORM_WORDS.get(form, form)
 

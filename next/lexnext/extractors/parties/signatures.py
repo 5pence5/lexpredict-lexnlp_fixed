@@ -172,14 +172,14 @@ def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
         ):
             continue
         sentence = re.search(r"(?i)\bwitness\b[^.:]*$", text[start : head.start])
-        if sentence and not (label.isupper() and full):
-            continue
         by_next = bool(
             re.match(
                 r"[\s,.:]*(?:\([^)]{0,80}\)\s*)?(?:(?:an?|a)\s[^:]{0,80}?)?(?:By|BY|Per|/[sS]/|Name|Signature|_{3,}|/s)",
                 after + text[head.end + 60 : head.end + 120],
             )
         )
+        if sentence and not (label.isupper() and full) and not (behalf and by_next):
+            continue
         if full or line_start or colon or behalf or by_next or person or label.isupper():
             head.full = full
             kept.append(head)
@@ -510,8 +510,12 @@ def _read_zone(text: str, start: int, end: int, drafts: list[Draft]) -> dict[int
                     people.append(Signatory(chosen[0], chosen[1], chosen[2], item.title))
             if people and head.party not in result:
                 result[head.party] = people
-    if not groups or not any(result.values()):
+    marks = [m.start() for m in labels if m.lastgroup == "sign"]
+    named = [h.start for h in heads if h.party >= 0]
+    if not any(result.values()) or (marks and named and max(marks) < max(named)):
         result.update(_names_above(text, end, heads, labels))
+    if not any(result.values()):
+        result.update(_names_with_titles(text, end, heads, drafts))
     _find_titles(text, start, end, result, drafts)
     for i, draft in enumerate(drafts):
         if draft.kind == "individual" and draft.name and not result.get(i):
@@ -605,6 +609,31 @@ def _names_above(
         if before and head.start - before[-1][1] < 220 and head.party not in out:
             out[head.party] = [Signatory(*before[-1])]
     return out
+
+
+def _names_with_titles(
+    text: str, end: int, heads: list[_Head], drafts: list[Draft]
+) -> dict[int, list[Signatory]]:
+    """Read blocks without any labels: the companies, then "Ann Lee  President" for each."""
+    named = [h for h in heads if h.party >= 0 and drafts[h.party].kind != "individual"]
+    if not named:
+        return {}
+    people: list[Signatory] = []
+    for match in re.finditer(r"(?:^|(?<=\n)|(?<=\s{3}))(?=[A-Z])", text[named[0].end : end]):
+        at = named[0].end + match.start()
+        person = _person(text, at, min(end, at + 60))
+        title = _TITLE.search(text, person[2], min(end, person[2] + 90)) if person else None
+        if (
+            person
+            and title
+            and re.fullmatch(r"[\s,_\-]*", text[person[2] : title.start()])
+            and not looks_organisational(person[0])
+        ):
+            people.append(Signatory(*person, _titled(clean(title[0]))))
+    order = list(dict.fromkeys(h.party for h in named))
+    if len(order) != len(people):
+        return {}
+    return {party: [person] for party, person in zip(order, people, strict=True)}
 
 
 def _find_titles(

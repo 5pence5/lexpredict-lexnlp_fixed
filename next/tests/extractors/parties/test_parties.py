@@ -199,3 +199,34 @@ def test_plugin_survives_hostile_text():
         'Co., ("',
     ]
     check_hostile(PartyExtractor(), setup=register, extra=extra)
+
+
+def test_title_page_names_the_parties_when_no_sentence_does():
+    state, hire = extract_parties(S.TITLE_PAGE).parties
+    assert (state.name, state.kind) == ("THE UNITED STATES OF AMERICA", "government")
+    assert hire.name == "HARBOR CAR HIRE SYSTEMS, INC."
+    assert [a.text for a in hire.aliases if a.stated] == ["Harbor"]
+
+
+def test_companies_that_differ_only_in_their_ending_stay_apart():
+    result = extract_parties(S.SISTER_COMPANIES)
+    assert [p.name for p in result.parties] == [
+        "Quill Biotech LLC",
+        "Quill Biotech Limited",
+        "Tern Clinics, Inc.",
+    ]
+    assert [p.signatories[0].name for p in result.parties] == [
+        "Mara Lindqvist",
+        "Owen Achterberg",
+        "Priya Castellanos",
+    ]
+    assert ["Sponsor" in {a.text for a in p.aliases} for p in result.parties] == [True, True, False]
+
+
+def test_company_printed_under_the_signature():
+    quill, tern = extract_parties(S.SIGNED_ABOVE).parties
+    assert (quill.signatories[0].name, quill.signatories[0].title) == (
+        "Owen Achterberg",
+        "Director",
+    )
+    assert (tern.signatories[0].name, tern.signatories[0].title) == ("Mara Lindqvist", "President")

@@ -8,7 +8,7 @@ import re
 from bisect import bisect_left
 from dataclasses import dataclass, field
 
-from .legal_forms import ENTITY_TYPE_RE, FORM_RE, GOVERNMENT_RE
+from .legal_forms import ENTITY_TYPE_RE, FORM_RE, GOVERNMENT_RE, strip_form
 from .names import BLANK_RE, PERSON_RE, has_form, looks_organisational, read_name
 from .places import PLACE, place_code
 from .records import Alias, PartyKind, Value
@@ -456,7 +456,7 @@ def kind_of(name: str | None, described: bool) -> PartyKind:
     """Classify a party from its name and whether a legal form was described."""
     if name is None:
         return "company" if described else "other"
-    if GOVERNMENT_RE.match(name):
+    if GOVERNMENT_RE.match(name) or re.search(r"(?i)\bcounty$|\bdepartment\s+of\b", name):
         return "government"
     if re.match(r"(?i)the\s", name):
         return "company"
@@ -475,8 +475,10 @@ def read_introduction(text: str) -> list[Draft]:
     if len(labelled) >= 2:
         return labelled
     region = find_region(text)
-    if region is None:
-        return _read_statement(text)
+    if region is None or region[0] > 2500:
+        drafts = _read_statement(text)
+        if len(drafts) >= 2 or region is None:
+            return drafts if len(drafts) >= 2 else _read_cover(text) or drafts
     start, end = region
     greeting = _SALUTATION.search(text, 0, min(start, 6000))
     if greeting:
@@ -484,7 +486,47 @@ def read_introduction(text: str) -> list[Draft]:
         if len(drafts) >= 2:
             return drafts
     end = _sentence_end_of_list(text, start, end)
-    return _read_passage(text, start, end, 3)
+    drafts = _read_passage(text, start, end, 3)
+    return drafts if len(drafts) >= 2 else _read_cover(text) or drafts
+
+
+_COVER = re.compile(
+    r"\b(?:BETWEEN|Between|between|AMONG|Among)\s{0,20}:?\s{0,20}(?P<a>[A-Z][^\n]{2,90})\n\s{0,20}(?:AND|And|and|&)\s{0,20}\n?\s{0,20}(?P<b>[A-Z][^\n]{2,90})\n"
+)
+
+
+def _read_cover(text: str) -> list[Draft]:
+    """Read a title page that prints "BETWEEN / one party / AND / the other", each on its line."""
+    match = _COVER.search(text, 0, min(len(text), 4000))
+    if match is None:
+        return []
+    drafts = []
+    for group in ("a", "b"):
+        span = read_name(text, match.start(group), match.end(group))
+        if span is None:
+            return []
+        rest = text[span[1] : match.end(group)]
+        if rest.strip(" .,") and not re.match(r"\s*(?:,|\()", rest):
+            return []  # part of a sentence, not a line of its own
+        name = clean(text[slice(*span)])
+        drafts.append(Draft(name, *span, kind=kind_of(name, described=False), score=3.0))
+    return drafts
+
+
+def _find_label(text: str, draft: Draft, start: int) -> None:
+    """Find the first place in the body that gives a party's name and then its label."""
+    core = re.sub(r"(?i)^the\s+(?:borough|city|town|county|village)\s+of\s+", "", draft.name or "")
+    core = strip_form(core.split(",")[0])
+    if len(core) < 4:
+        return
+    words = r"\s+".join(re.escape(w) for w in core.split())
+    body = re.compile(rf"(?i:(?<!\w){words})[^\n()\"“;]{{0,30}}\s?\((?=[^()]{{0,40}}[\"“])")
+    found = body.search(text, start)
+    if found is None:
+        return
+    for label in _labels(text, found.end() - 1, _paren_end(text, found.end() - 1, len(text)))[:1]:
+        if not _COLLECTIVE.match(label[0]):
+            draft.aliases.append(Alias(*label, is_role(label[0])))
 
 
 _FORM_FIELD = re.compile(
@@ -582,6 +624,9 @@ def add_shared_labels(text: str, drafts: list[Draft]) -> None:
     if not drafts:
         return
     last = max(d.end for d in drafts)
+    for draft in drafts:
+        if draft.name and not draft.aliases:
+            _find_label(text, draft, last)
     for match in _SHARED.finditer(text, min(d.start for d in drafts), min(len(text), last + 3000)):
         label = next(iter(_labels(text, match.end(), min(len(text), match.end() + 60))), None)
         if label is None or _COLLECTIVE.match(label[0]):
@@ -656,7 +701,7 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
             else 0
         )
     if re.match(
-        r"(?i)(?:effective|date|suite|floor|p\.?\s?o\.?\s+box|room|building|unit|attention|page|source|exhibit|section|tel|fax|phone|united\s+states|u\.?s\.?a\.?$|its|registration|company\s+number|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d|company\s+and)\b",
+        r"(?i)(?:effective|date|suite|floor|p\.?\s?o\.?\s+box|room|building|unit|attention|page|source|exhibit|section|tel|fax|phone|united\s+states|u\.?s\.?a\.?$|its|registration|company\s+number|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d|company\s+and|in$|department\s+of\s+justice\s+complaint)\b",
         name,
     ) or re.search(r",\s+Co\.$", name):
         return 0

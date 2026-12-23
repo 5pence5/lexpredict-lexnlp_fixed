@@ -92,3 +92,46 @@ JOINT = """This Agreement is made by and among Alder Foods, Inc. ("Alder"), Birc
 """
 
 ALL = (US, UK, LETTER, FORM, STACKED, BLANK, JOINT)
+
+TITLE_PAGE = """SETTLEMENT AGREEMENT
+
+BETWEEN
+
+THE UNITED STATES OF AMERICA
+
+AND
+
+HARBOR CAR HIRE SYSTEMS, INC.
+
+Background
+
+1. This matter began with a complaint against Harbor Car Hire Systems, Inc. ("Harbor"). Harbor runs shuttle buses.
+"""
+
+SISTER_COMPANIES = """This Agreement is entered into by and between Quill Biotech LLC, with a place of business at 12 Mill Road,
+Dayton, OH 45402 ("Quill"), Quill Biotech Limited, with a place of business at 9 Harbour Row, Leith ("Quill UK"),
+and Tern Clinics, Inc., a Delaware corporation ("Tern"). Each of Quill and Quill UK is referred to as a "Sponsor".
+
+IN WITNESS WHEREOF, the parties have signed.
+
+QUILL BIOTECH LLC
+
+By: /s/ Mara Lindqvist Name: Mara Lindqvist Title: President
+
+QUILL BIOTECH LIMITED
+
+By: /s/ Owen Achterberg Name: Owen Achterberg Title: Director
+
+TERN CLINICS, INC.
+
+By: /s/ Priya Castellanos
+"""
+
+SIGNED_ABOVE = """This Agreement is between Quill Foods Inc. ("Quill") and Tern Bakery Ltd. ("Tern").
+
+IN WITNESS WHEREOF, the parties have signed.
+
+Signed in agreement:   /s/ Mara Lindqvist   Mara Lindqvist   President   Tern Bakery Ltd.   Date: June 1, 2020
+
+Signed in agreement:   /s/ Owen Achterberg   Owen Achterberg   Director   Quill Foods Inc.   Date: June 2, 2020
+"""
