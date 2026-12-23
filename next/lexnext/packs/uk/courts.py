@@ -12,6 +12,8 @@ from importlib.resources import files
 
 from lexnext import Candidate, Context, ExtractorSpec, LazyResource, ReferenceValue, TextView
 
+from .legislation import BRITISH
+
 
 @dataclass(frozen=True, slots=True)
 class Court:
@@ -105,10 +107,6 @@ _PLACES = {
     "english": "gb-eaw", "welsh": "gb-eaw", "england": "gb-eaw", "wales": "gb-eaw",
     "scottish": "gb-sct", "scotland": "gb-sct", "northern": "gb-nir", "the": "gb",
 }  # fmt: skip
-_UK_SIGNS = re.compile(
-    r"\b(?:(?i:England|Scotland|Wales|Northern Ireland|United Kingdom)|UK|English|Scottish|EWHC|EWCA|UKSC|UKHL|CSOH|CSIH|"
-    r"NIQB|NIKB|Senior Courts|UKEAT|ICR|IRLR|WLR|All ER)\b"
-)
 _NEAR = 1500
 _WORD_BEFORE = re.compile(r"(?P<word>U\.\s?S\.|[A-Z][A-Za-z]+(?:['\u2019]s)?)\s{1,3}$")
 _HARMLESS = frozenset(
@@ -257,7 +255,7 @@ class UKCourts:
                     continue
                 near = max(0, match.start() - _NEAR), match.end() + _NEAR
                 law = bisect_right(spans, (near[1], 0)) - 1
-                if not (law >= 0 and spans[law][1] > near[0]) and not _UK_SIGNS.search(text, *near):
+                if not (law >= 0 and spans[law][1] > near[0]) and not BRITISH.search(text, *near):
                     continue
             start = match.start()
             fields: dict[str, str] = {}

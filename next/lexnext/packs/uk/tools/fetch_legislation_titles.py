@@ -44,7 +44,6 @@ TYPES = [
     "wsi",
     "uksi",
     "nisr",
-    "ukla",
     "ukci",
     "nisro",
     "uksro",

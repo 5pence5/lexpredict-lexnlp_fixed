@@ -55,6 +55,7 @@ _NEXT_INSTRUMENT = re.compile(
     r"\s{0,2}(?:,(?:\s{1,2}and)?|and|or)\s{1,2}(?:(?P<year>(?:19|20)[0-9]{2})/(?P<number>[0-9]{1,4})(?![0-9/])"
     r"|(?P<bare>[0-9]{3,4})(?=[,;.)]|\s{1,2}and\b|\s*$))"
 )
+_STOCK = re.compile(r"\b(?i:batch|lot|item|model|ref|box|part|unit)\b\.?\s{1,2}$")
 _MEASURE = re.compile(
     r"(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
 )
@@ -281,7 +282,44 @@ class _Nicknames:
     fixed: dict[str, tuple[str, str]]
 
 
-_RESUSCITATION = re.compile(r"(?i:cardiopulmonary|resuscitat|first\s{1,2}aid|defibrillat)")
+BRITISH = re.compile(
+    r"\b(?:(?i:England|Scotland|Wales|Northern Ireland|United Kingdom)|UK|English|Scottish|EWHC|EWCA|UKSC|UKHL|"
+    r"CSOH|CSIH|NIQB|NIKB|Senior Courts|UKEAT|ICR|IRLR|WLR|All ER|HMRC)\b"
+)
+"""Words that show that a document has to do with the United Kingdom."""
+_RULE_AFTER = re.compile(
+    r",?\s{1,2}(?:(?:rr?|[Rr]ules?|Parts?|Pt|PD|ss?|[Ss]ections?|regs?|[Rr]egulations?|Sch|Schedule)\b\.?\s{0,2}[0-9]"
+    r"|[0-9]{1,2}\.[0-9])"
+)
+_RULE_BEFORE = re.compile(
+    r"\b(?:rr?|[Rr]ules?|PD|[Pp]ractice\s{1,2}[Dd]irections?|Parts?|ss?|[Ss]ections?|regs?|[Rr]egulations?)\b\.?\s{0,2}[0-9][0-9.()a-zA-Z]{0,14}\s{1,2}"
+    r"(?:(?:of|to)\s{1,2}(?:the\s{1,2})?)?$"
+)
+_NO_RIVAL = frozenset(
+    [
+        "TUPE",
+        "TULRCA",
+        "TULR(C)A",
+        "UCTA",
+        "ICTA",
+        "ITEPA",
+        "RIDDOR",
+        "ITTOIA",
+        "TOLATA",
+        "TLATA",
+        "HGCRA",
+        "FOISA",
+        "LASPO",
+        "PECR",
+    ]
+)
+"""Short names that mean nothing else, in any country."""
+_NOT_COURT_RULES = re.compile(
+    r"\s?[0-9]{2,4}/[0-9]|\s{1,2}(?!Parts?\b|Practice\b|Rules?\b|PD)[A-Z][a-z]"
+)
+_RESUSCITATION = re.compile(
+    r"(?i:cardiopulmonary|conflict\s{1,2}prevention|resuscitat|first\s{1,2}aid|defibrillat)"
+)
 
 
 def _load_nicknames() -> _Nicknames:
@@ -421,6 +459,8 @@ def _numbers(text: str, table: TitleTable) -> Iterator[_Mention]:
         path = f"ukcm/{match['year']}/{match['number']}"
         yield _Mention(match.start(), match.end(), "number", (path,), year=match["year"])
     for match in _CHAPTER.finditer(text):
+        if _STOCK.search(text, max(0, match.start() - 12), match.start()):
+            continue
         paths = _chapter_paths(
             match["kind"], match["year"], match["number"], bool(match["ni"]), table
         )
@@ -535,13 +575,19 @@ def _is_foreign(text: str, start: int, year: re.Match[str]) -> bool:
 def _nicknames(text: str, table: TitleTable, defined: set[str]) -> Iterator[_Mention]:
     """Find well-known short names, except those that the document defines itself."""
     names = _NICKNAMES.get()
+    british = BRITISH.search(text) is not None
     for match in names.pattern.finditer(text):
         name = match["free"]
         written = " ".join(match[0].split())
         if written in defined or name in defined:
             continue
+        if name and name.isupper() and name not in _NO_RIVAL and not (match["year"] or british):
+            # "FSMA" is an American Act too, and "CPR" is many things.
+            low, end = max(0, match.start() - 45), match.end()
+            if not (_RULE_AFTER.match(text, end) or _RULE_BEFORE.search(text, low, match.start())):
+                continue
         if name == "CPR" and (
-            re.match(r"\s?[0-9]{2,4}/[0-9]", text[match.end() : match.end() + 7])
+            _NOT_COURT_RULES.match(text, match.end())
             or _RESUSCITATION.search(text, max(0, match.start() - 2000), match.end() + 2000)
         ):
             continue
@@ -1071,11 +1117,13 @@ class UKLegislation:
         table: TitleTable,
     ) -> Iterator[Candidate]:
         """Attach "section 175" on its own to the law named shortly before it."""
-        if _OWN_SECTIONS.search(text):
-            return
+        # A contract has sections of its own, but hardly ever regulations.
+        own = _OWN_SECTIONS.search(text) is not None
         starts = [m.start for m in mentions]
         for provision in provisions:
             if provision.unit not in _RELATIVE_UNITS or not provision.items:
+                continue
+            if own and provision.unit != "regulation":
                 continue
             place = bisect_right(spans, (provision.start, 1 << 60)) - 1
             if place >= 0 and spans[place][1] > provision.start:

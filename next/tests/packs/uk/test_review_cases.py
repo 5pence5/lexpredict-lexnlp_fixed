@@ -63,6 +63,19 @@ def found(text: str) -> list[str]:
         ),
         ("FOIA exemption 4, 5 U.S.C. 552, and the Procurement Act 2023", ["ukleg:ukpga/2023/54"]),
         ("a FOIA request", []),
+        ("the CPR Agreement and the CPR Administrator, Delaware", []),
+        ("the CPR Agreement, London, England", []),
+        ("subject to FSMA food rules in Ohio", []),
+        ("TUPE applies", ["ukleg:uksi/2006/246"]),
+        ("Practice Direction 57AC to the CPR", ["ukpd:cpr/57ac", "ukleg:uksi/1998/3132"]),
+        (
+            "Rules of the Court of Judicature (Northern Ireland) 1980",
+            ["ukleg:nisr/1980/346"],
+        ),
+        (
+            "This contract: Working Time Regulations 1998. See regulation 5 and section 9.",
+            ["ukleg:uksi/1998/1833", "ukleg:uksi/1998/1833/regulation/5"],
+        ),
         ("Supreme Court Act 1981, s 37", ["ukleg:ukpga/1981/54/section/37"]),
     ],
 )
