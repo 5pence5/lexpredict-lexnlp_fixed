@@ -1,0 +1,100 @@
+# Countries that share a language with one of the pack, but whose law the pack does not hold.
+# A text that names one of them more than its language's own country gets no law of the own country.
+# README.md explains the fields. The names are common knowledge, written by hand; codes are ISO 3166 and ISO 4217.
+
+# ---------------------------------------------------------------- French
+[fr]
+link = '(?:du|de la|de l|de|d)[\x27’\x20]{1,2}'
+home_beside = '(?:français(?:e|es)?|de la République française)(?!\w)'
+home = '(?<!\w)(?:Fran[cç]ais(?:e?s?)|française?s?|FRAN[CÇ]AISE?S?|France|FRANCE|Paris|Légifrance|C\.? ?N\.? ?I\.? ?L|SIREN|SIRET|R\.?C\.?S\.?)(?!\w)'
+home_strong = '(?<!\w)(?:(?i:République française|cours? administratives? d[\x27’]appel|(?:nouveau )?code de procédure civile|cour d[\x27’]appel d(?:e |[\x27’])(?:Aix|Agen|Amiens|Angers|Bastia|Besançon|Bordeaux|Bourges|Caen|Chambéry|Colmar|Dijon|Douai|Grenoble|Limoges|Lyon|Metz|Montpellier|Nancy|Nîmes|Orléans|Paris|Pau|Poitiers|Reims|Rennes|Riom|Rouen|Toulouse|Versailles)|Cour de cassation|Conseil d[\x27’][EÉ]tat|code de justice administrative|code de l[\x27’]entrée et du séjour|code de la commande publique|préfet de (?:police|la Seine|la région)|garde des sceaux|tribunal judiciaire|Conseil constitutionnel, décision|journal officiel de la République française)|CESEDA|JORF|Bull\. civ|Légifrance|ECLI:FR:|CAA)(?!\w)'
+
+[fr.countries]
+be = { names = ["Belgique", "belge(|s)", "Moniteur belge", "wallon(|ne|s|nes)"], strong = ["Royaume de Belgique", "Moniteur belge", "Cour constitutionnelle de Belgique"], money = { FRF = "BEF" } }
+lu = { names = ["luxembourgeois(|e|es)"], strong = ["Grand-Duché de Luxembourg", "Grand-Duché", "Mémorial A"], money = { FRF = "LUF" } }
+ch = { names = ["Suisse", "suisse(|s)", "helvétique(|s)", "Genève", "Lausanne"], strong = ["Confédération suisse", "Tribunal fédéral", "Code des obligations"], money = { FRF = "CHF" } }
+mc = { names = ["Monaco", "monégasque(|s)"], strong = ["Principauté de Monaco"] }
+ca = { names = ["Canada", "canadien(|ne|s|nes)", "Québec", "québécois(|e|es)", "Montréal"], strong = ["Cour supérieure du Québec", "Province de Québec", "L.R.Q.", "RLRQ", "L.R.C."], money = { "$" = "CAD" } }
+tn = { names = ["Tunisie", "tunisien(|ne|s|nes)", "Tunis"], strong = ["République tunisienne", "État tunisien", "Entreprise Tunisienne d'Activités Pétrolières", "Dinar tunisien"] }
+ma = { names = ["Maroc", "marocain(|e|s|es)", "Rabat", "Casablanca"], strong = ["Royaume du Maroc", "Dahir"] }
+dz = { names = ["Algérie", "algérien(|ne|s|nes)", "Alger"], strong = ["République algérienne", "République algérienne démocratique et populaire", "Sonatrach"] }
+mr = { names = ["Mauritanie", "mauritanien(|ne|s|nes)", "Nouakchott"], strong = ["République islamique de Mauritanie"] }
+lb = { names = ["Liban", "libanais(|e|es)", "Beyrouth"], strong = ["République libanaise"] }
+cg = { names = ["Congo", "congolais(|e|es)", "Brazzaville", "Pointe-Noire"], strong = ["République du Congo", "Unité * Travail * Progrès", "Unité - Travail - Progrès"], money = { FRF = "XAF" } }
+cd = { names = ["RDC", "R.D.C.", "Kinshasa", "Lubumbashi", "Katanga", "République démocratique du Congo", "Gécamines"], strong = ["République démocratique du Congo", "Démocratique du Congo"], over = "cg", money = { FRF = "CDF" } }
+gn = { names = ["Guinée", "guinéen(|ne|s|nes)", "Conakry"], strong = ["République de Guinée"], money = { FRF = "GNF" } }
+gq = { names = ["Guinée équatoriale", "Malabo"], strong = ["République de Guinée équatoriale"], money = { FRF = "XAF" } }
+bf = { names = ["Burkina Faso", "Burkina", "burkinabè", "burkinabé", "Ouagadougou"], strong = ["Unité - Progrès - Justice"], money = { FRF = "XOF" } }
+cm = { names = ["Cameroun", "camerounais(|e|es)", "Yaoundé", "Douala"], strong = ["République du Cameroun", "Paix - Travail - Patrie", "Paix-Travail-Patrie", "Paix Travail Patrie"], money = { FRF = "XAF" } }
+ga = { names = ["Gabon", "gabonais(|e|es)", "Libreville"], strong = ["République gabonaise"], money = { FRF = "XAF" } }
+td = { names = ["Tchad", "tchadien(|ne|s|nes)", "N'Djamena", "Ndjamena"], strong = ["République du Tchad"], money = { FRF = "XAF" } }
+cf = { names = ["Centrafrique", "centrafricain(|e|s|es)", "Bangui"], strong = ["République centrafricaine"], money = { FRF = "XAF" } }
+ml = { names = ["Mali", "malien(|ne|s|nes)", "Bamako"], strong = ["République du Mali", "Un Peuple - Un But - Une Foi"], money = { FRF = "XOF" } }
+ne = { names = ["Niger", "nigérien(|ne|s|nes)", "Niamey"], strong = ["République du Niger"], money = { FRF = "XOF" } }
+sn = { names = ["Sénégal", "sénégalais(|e|es)", "Dakar"], strong = ["République du Sénégal"], money = { FRF = "XOF" } }
+ci = { names = ["Côte d'Ivoire", "ivoirien(|ne|s|nes)", "Abidjan", "Yamoussoukro"], strong = ["République de Côte d'Ivoire"], money = { FRF = "XOF" } }
+bj = { names = ["Bénin", "béninois(|e|es)", "Cotonou"], strong = ["République du Bénin"], money = { FRF = "XOF" } }
+tg = { names = ["Togo", "togolais(|e|es)", "Lomé"], strong = ["République togolaise"], money = { FRF = "XOF" } }
+mg = { names = ["Madagascar", "malgache(|s)", "Antananarivo"], strong = ["République de Madagascar"] }
+dj = { names = ["Djibouti", "djiboutien(|ne|s|nes)"], strong = ["République de Djibouti"], money = { FRF = "DJF" } }
+km = { names = ["Comores", "comorien(|ne|s|nes)", "Moroni"], strong = ["Union des Comores"], money = { FRF = "KMF" } }
+rw = { names = ["Rwanda", "rwandais(|e|es)", "Kigali"], strong = ["République du Rwanda"], money = { FRF = "RWF" } }
+bi = { names = ["Burundi", "burundais(|e|es)", "Bujumbura"], strong = ["République du Burundi"], money = { FRF = "BIF" } }
+ht = { names = ["Haïti", "haïtien(|ne|s|nes)", "Port-au-Prince"], strong = ["République d'Haïti"] }
+
+# ---------------------------------------------------------------- Spanish
+[es]
+link = '(?:de la|del|de) '
+home_beside = '(?:español(?:a|es|as)?|de España)(?!\w)'
+home = '(?<!\w)(?:Españ(?:a|ol|ola|oles|olas)|ESPAÑ(?:A|OL|OLA|OLES|OLAS)|Madrid|Barcelona|BOE|BORME)(?!\w)'
+home_strong = '(?<!\w)(?:(?i:Reino de España|Boletín Oficial del Estado|Audiencia Provincial|Audiencia Nacional|Comunidad Autónoma|Generalitat|Junta de Andalucía|Registro Mercantil de)|LOPJ|ECLI:ES:|STS|STC|Cortes Generales)(?!\w)'
+
+[es.countries]
+pe = { names = ["Perú", "peruan(o|a|os|as)", "Lima", "SUNARP", "SUNAT", "PERUPETRO"], strong = ["República del Perú", "Estado Peruano", "El Peruano", "Kardex", "Nuevos Soles"] }
+co = { names = ["Colombia", "colombian(o|a|os|as)", "Bogotá", "Ecopetrol"], strong = ["República de Colombia", "Agencia Nacional de Hidrocarburos", "Consejo de Estado de Colombia"], money = { "$" = "COP", PESO = "COP" } }
+bo = { names = ["Bolivia", "bolivian(o|a|os|as)", "La Paz", "YPFB"], strong = ["República de Bolivia", "Estado Plurinacional de Bolivia", "Yacimientos Petrolíferos Fiscales Bolivianos"] }
+ec = { names = ["Ecuador", "ecuatorian(o|a|os|as)", "Quito", "Guayaquil", "Petroecuador"], strong = ["República del Ecuador"] }
+ve = { names = ["Venezuela", "venezolan(o|a|os|as)", "Caracas", "PDVSA"], strong = ["República Bolivariana de Venezuela", "República de Venezuela"] }
+mx = { names = ["México", "mexican(o|a|os|as)", "Pemex", "D.F."], strong = ["Estados Unidos Mexicanos", "Diario Oficial de la Federación", "Petróleos Mexicanos", "Comisión Nacional de Hidrocarburos"], money = { "$" = "MXN", PESO = "MXN" } }
+cl = { names = ["Chile", "chilen(o|a|os|as)", "Santiago de Chile"], strong = ["República de Chile"], money = { "$" = "CLP", PESO = "CLP" } }
+ar = { names = ["Argentina", "argentin(o|a|os|as)", "Buenos Aires"], strong = ["República Argentina", "Nación Argentina"], money = { "$" = "ARS", PESO = "ARS" } }
+uy = { names = ["Uruguay", "uruguay(o|a|os|as)", "Montevideo"], strong = ["República Oriental del Uruguay"], money = { "$" = "UYU", PESO = "UYU" } }
+py = { names = ["Paraguay", "paraguay(o|a|os|as)", "Asunción"], strong = ["República del Paraguay"] }
+gt = { names = ["Guatemala", "guatemaltec(o|a|os|as)"], strong = ["República de Guatemala"] }
+hn = { names = ["Honduras", "hondureñ(o|a|os|as)", "Tegucigalpa"], strong = ["República de Honduras"] }
+sv = { names = ["El Salvador", "salvadoreñ(o|a|os|as)"], strong = ["República de El Salvador"] }
+ni = { names = ["Nicaragua", "nicaragüense(|s)", "Managua"], strong = ["República de Nicaragua"] }
+cr = { names = ["Costa Rica", "costarricense(|s)"], strong = ["República de Costa Rica"] }
+pa = { names = ["Panamá", "panameñ(o|a|os|as)"], strong = ["República de Panamá"] }
+do = { names = ["República Dominicana", "dominican(o|a|os|as)"], strong = ["República Dominicana"], money = { "$" = "DOP", PESO = "DOP" } }
+cu = { names = ["Cuba", "cuban(o|a|os|as)", "La Habana"], strong = ["República de Cuba"], money = { "$" = "CUP", PESO = "CUP" } }
+pr = { names = ["Puerto Rico", "puertorriqueñ(o|a|os|as)"], strong = ["Estado Libre Asociado de Puerto Rico"] }
+gq = { names = ["Guinea Ecuatorial", "ecuatoguinean(o|a|os|as)", "Malabo"], strong = ["República de Guinea Ecuatorial"] }
+
+# ---------------------------------------------------------------- Portuguese
+[pt]
+link = '(?:d[aeo]|de) '
+home_beside = '(?:portugu(?:ês|esa|eses|esas)|de Portugal)(?!\w)'
+home = '(?<!\w)(?:Portugal|PORTUGAL|[Pp]ortugu(?:ês|esa|eses|esas)|PORTUGU(?:ÊS|ESA)|Lisboa|Porto)(?!\w)'
+home_strong = '(?<!\w)(?:(?i:República Portuguesa|Diário da República, ?[12]|Direção-Geral|Direcção-Geral|Tribunal da Relação|Supremo Tribunal Administrativo|comarca de Lisboa)|ECLI:PT:|NIPC|DGEG|TRL|TRP)(?!\w)'
+
+[pt.countries]
+br = { names = ["Brasil", "brasileir(o|a|os|as)", "Brasília", "CNPJ", "CPF", "IBAMA"], strong = ["República Federativa do Brasil", "Diário Oficial da União", "Serviço Florestal Brasileiro", "Superior Tribunal de Justiça", "Supremo Tribunal Federal"], money = { CENTS = "BRL" } }
+mz = { names = ["Moçambique", "moçambican(o|a|os|as)", "Maputo"], strong = ["República de Moçambique", "Boletim da República"], money = { CENTS = "MZN" } }
+ao = { names = ["Angola", "angolan(o|a|os|as)", "Luanda", "Sonangol"], strong = ["República de Angola", "República Popular de Angola"], money = { CENTS = "AOA" } }
+cv = { names = ["Cabo Verde", "cabo-verdian(o|a|os|as)", "cabo-verdean(o|a|os|as)"], strong = ["República de Cabo Verde"], money = { CENTS = "CVE" } }
+gw = { names = ["Guiné-Bissau", "guineense(|s)", "Bissau"], strong = ["República da Guiné-Bissau"] }
+st = { names = ["São Tomé e Príncipe", "são-tomense(|s)", "santomense(|s)"], strong = ["República Democrática de São Tomé e Príncipe"] }
+tl = { names = ["Timor-Leste", "timorense(|s)", "Díli"], strong = ["República Democrática de Timor-Leste"] }
+mo = { names = ["Macau", "macaense(|s)"], strong = ["Região Administrativa Especial de Macau", "RAEM"], money = { CENTS = "MOP" } }
+
+# ---------------------------------------------------------------- Italian
+[it]
+link = '(?:della|del|di) '
+home_beside = '(?:italian[aeio])(?!\w)'
+home = '(?<!\w)(?:Italia|ITALIA|[Ii]talian[aeio]|ITALIAN[AEIO]|Roma|Milano)(?!\w)'
+home_strong = '(?<!\w)(?:(?i:Repubblica italiana|Gazzetta Ufficiale|Corte di cassazione|Consiglio di Stato|Corte costituzionale)|ECLI:IT:|TAR|D\. ?Lgs\.)(?!\w)'
+
+[it.countries]
+ch = { names = ["Svizzera", "svizzer(o|a|i|e)", "ticines(e|i)"], strong = ["Confederazione Svizzera", "Tribunale federale", "Codice delle obbligazioni", "Cantone Ticino"] }
+sm = { names = ["San Marino", "sammarines(e|i)"], strong = ["Repubblica di San Marino"] }

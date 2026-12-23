@@ -1,0 +1,868 @@
+{
+ "end": "56|MMI",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "9|1. PURPOSE",
+   "heading": "PURPOSE OF AGREEMENT"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. SERVICES",
+   "heading": "SERVICES"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "19|3. DELIVERY",
+   "heading": "DELIVERY"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "22|4. ACCEPTANCE",
+   "heading": "ACCEPTANCE OF SERVICES"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "24|5. PAYMENT",
+   "heading": "PAYMENT AND PRICING"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "30|6. WARRANTY",
+   "heading": "WARRANTY"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "33|7. INDEMNITY",
+   "heading": "INDEMNITY"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "35|8. LIABILITY",
+   "heading": "LIABILITY"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "37|9. CONFIDENTIALITY",
+   "heading": "CONFIDENTIALITY"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "40|10. PATENTS",
+   "heading": "PATENTS AND COPYRIGHT"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "43|11. COPYRIGHT",
+   "heading": "COPYRIGHT AND COPYRIGHT LICENSE"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "45|12. TERM",
+   "heading": "TERM AND TERMINATION"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "52|13. GOVERNING",
+   "heading": "GOVERNING LAW"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "54|14. INSURANCE",
+   "heading": "INSURANCE"
+  },
+  {
+   "id": "c10i",
+   "label": "10(i)",
+   "at": "41|(i) promptly",
+   "parent": "c10"
+  },
+  {
+   "id": "c10ii",
+   "label": "10(ii)",
+   "at": "41|(ii) gives",
+   "parent": "c10"
+  },
+  {
+   "id": "cs1",
+   "label": "NaturallySpeaking",
+   "at": "60|NaturallySpeaking",
+   "heading": "NaturallySpeaking",
+   "note": "Price sheet after the signatures."
+  },
+  {
+   "id": "cs2",
+   "label": "Dictate Power",
+   "at": "63|Dictate Power",
+   "heading": "Dictate Power"
+  },
+  {
+   "id": "cs3",
+   "label": "Dictate Classic",
+   "at": "66|Dictate Classic",
+   "heading": "Dictate Classic"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "MODUS MEDIA INTERNATIONAL",
+   "kind": "company",
+   "role": "MMI",
+   "aliases": [
+    "MMI"
+   ],
+   "at": "5|MODUS MEDIA INTERNATIONAL"
+  },
+  {
+   "id": "p2",
+   "name": "DRAGON SYSTEMS, INC.",
+   "kind": "company",
+   "role": "Dragon Systems",
+   "aliases": [
+    "Dragon Systems",
+    "DRAGON SYSTEMS",
+    "Dragon"
+   ],
+   "at": "7|DRAGON SYSTEMS, INC."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|MMI",
+   "meaning": "5|MODUS MEDIA INTERNATIONAL",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "7#2|DRAGON SYSTEMS",
+   "meaning": "7|DRAGON SYSTEMS, INC.",
+   "party": "p2"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "23|if they do not comply with the specification set out by Dragon"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "32|Should MMI not supply >> delivery to Dragon Systems"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "36|except for reasons beyond such party's reasonable control"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "36|unless caused by intention or gross negligence"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "39|except following prior consent of the other party"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "41|provided that Dragon Systems >> settlement negotiations"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "48|of either party breaches a material term of the Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "49|in case of a merger or change of key management or control"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "50|in case of bankruptcy or similar"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "effective",
+   "at": "8|EFFECTIVE DATE",
+   "note": "Blank placeholder."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": "23|60 days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "period",
+   "at": "26|90 days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|30 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "32|6 months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": "51|sixty (60) days"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1998-01-19",
+   "role": "signature",
+   "at": "57|19 Jan. 1998"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1998-01-12",
+   "role": "signature",
+   "at": "59|12 Jan. 1998"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "23|within 60 days after delivery to Dragon Systems or its customers",
+   "times": [
+    "t2"
+   ],
+   "anchor": "23|delivery to Dragon Systems or its customers"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "28|within 30 days after delivery >> which ever is later",
+   "times": [
+    "t4"
+   ],
+   "anchor": "28#1|delivery"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "32|within a reasonable period of time"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "47|with immediate effect"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "51|sixty (60) days written notice",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "55|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "carriage charge",
+   "per": "month",
+   "base": "26|its value",
+   "at": "26|[**] of its value per month"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "price",
+   "at": "25|rates specified in the Annex \"Prices"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "credit",
+   "at": "42|credit equal to the price paid by Dragon Systems"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "price",
+   "at": "62|[**]",
+   "note": "Omitted price table."
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "price",
+   "at": "65|[**]",
+   "note": "Omitted price table."
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "price",
+   "at": "68|[**]",
+   "note": "Omitted price table."
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "10#1|will",
+   "action": "10|produce products for Dragon Systems on a Turnkey basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|deliver the Services >> to Dragon Systems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "23|may",
+   "action": "23|reject the Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|compensate MMI for all Services >> Annex \"Prices",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "The due-date sentence in unit 28 is taken as the deadline of this duty."
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "26|will",
+   "action": "26|charge Dragon Systems >> per month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "27|will",
+   "action": "27|invoice Dragon Systems based on actual shipments that have been performed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|invoice Dragon Systems indicating >> to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "29|shall be entitled to",
+   "action": "29|deduct from or set off >> successors in interest",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "31|warrants",
+   "action": "31|providing the Services >> set by Dragon Systems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|require MMI to complete or re-perform the Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|rescind the contract",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|refuse payment of the compensation in part or in total",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|reimburse Dragon Systems >> under this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "36#1|shall",
+   "action": "36|be liable for failure or delay in performance of its duties under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "exemption",
+   "trigger": "36|shall not be",
+   "action": "36|liable for indirect or consequential damages",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|take reasonable precautions >> trade secrets",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|include exercising precautionary measures >> own confidential information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "41|warrants",
+   "action": "41|that the Services supplied to Dragon Systems will not infringe any third parties' intellectual property rights",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "41#2|will",
+   "action": "41|defend and indemnity Dragon Systems >> patent or copyright",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "41#3|will",
+   "action": "41|pay resulting costs and damages",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "42|will",
+   "action": "42|either procure the right >> paid by Dragon Systems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "44|grants MMI the rights to",
+   "action": "44|copy in printed >> by Dragon Systems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|terminate the Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "51|terminate this agreement without cause",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "53|may",
+   "action": "53|be initiated in >> over the matter",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "55#1|shall",
+   "action": "55|at its own expense obtain >> control of MMI",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "55#2|shall",
+   "action": "55|notify Dragon Systems in writing >> Dragon Systems property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "55#3|shall",
+   "action": "55|indemnify Dragon Systems in respect of the same",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cs1",
+    "cs2",
+    "cs3"
+   ],
+   "at": "10|attached price sheets"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cs1",
+    "cs2",
+    "cs3"
+   ],
+   "at": "25|Annex \"Prices"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n3",
+   "at": "23|they do not comply with the specification"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n11",
+   "at": "32|Should MMI not supply the Services as agreed"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n11",
+   "at": "32|should the Services become defective >> to Dragon Systems"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n12",
+   "at": "32|Should MMI not supply the Services as agreed"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n12",
+   "at": "32|should the Services become defective >> to Dragon Systems"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n13",
+   "at": "32|Should MMI not supply the Services as agreed"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n13",
+   "at": "32|should the Services become defective >> to Dragon Systems"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": "36|failure or delay in performance of its duties under this Agreement"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n19",
+   "norm": "n20",
+   "at": "41|Services supplied hereunder infringe a patent or copyright"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n19",
+   "norm": "n21",
+   "at": "41|Services supplied hereunder infringe a patent or copyright"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "duty": "n19",
+   "norm": "n22",
+   "at": "41|Services supplied hereunder infringe a patent or copyright"
+  },
+  {
+   "id": "q12",
+   "scope": "agreement",
+   "norm": "n24",
+   "at": "48|either party breaches a material term of the Agreement"
+  }
+ ]
+}

@@ -1,0 +1,1282 @@
+[
+ {
+  "contract": "services_uk",
+  "question": "How long have we got to settle an invoice from Halden, and what happens if we're late?",
+  "answerable": true,
+  "duties": ["n-4.2-1"],
+  "consequences": ["n-4.3-1", "n-11.3-1"],
+  "general_consequences": ["n-11.1-1"],
+  "implied": [],
+  "note": "\"We\" is the Client; time comes from Payment Period"
+ },
+ {
+  "contract": "services_uk",
+  "question": "If the contractor doesn't turn up to an emergency in time, do we get any money back?",
+  "answerable": true,
+  "duties": ["n-5.1(a)-1"],
+  "consequences": ["n-5.2-1"],
+  "general_consequences": ["n-11.1-1"],
+  "implied": [],
+  "note": "Credit of £400, removed where access was refused (5.3)"
+ },
+ {
+  "contract": "services_uk",
+  "question": "List everything the Supplier has to do inside a month",
+  "answerable": true,
+  "duties": ["n-3.2(c)-1", "n-3.3-1", "n-5.1(a)-1", "n-5.1(b)-1", "n-8.1-2", "n-11.4-1"],
+  "consequences": ["n-3.3-3", "n-5.2-1", "n-11.1-1", "n-11.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "20 Business Days counts as 28 days"
+ },
+ {
+  "contract": "services_uk",
+  "question": "What does the Supplier have to do within a week?",
+  "answerable": true,
+  "duties": ["n-3.3-1", "n-5.1(a)-1", "n-8.1-2"],
+  "consequences": ["n-3.3-3", "n-5.2-1", "n-11.2-1"],
+  "general_consequences": ["n-11.1-1"],
+  "implied": [],
+  "note": "5 Business Days counts as 7 days"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Is there any penalty when the monthly report turns up late?",
+  "answerable": true,
+  "duties": ["n-3.3-1"],
+  "consequences": ["n-3.3-3"],
+  "general_consequences": ["n-11.1-1"],
+  "implied": [],
+  "note": "Only the report, not the review meeting, has a specific consequence"
+ },
+ {
+  "contract": "services_uk",
+  "question": "What if they won't come to a review meeting when we ask?",
+  "answerable": true,
+  "duties": ["n-3.3-2"],
+  "consequences": ["n-11.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Nothing specific, only the general material breach right"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Can the Supplier stop working because it hasn't been paid?",
+  "answerable": true,
+  "duties": ["n-11.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Right to suspend after 45 days"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Which company picks up the bill if Halden Facilities can't pay us, and how quickly?",
+  "answerable": true,
+  "duties": ["n-12.1-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The Guarantor, not the Supplier, despite the similar name"
+ },
+ {
+  "contract": "services_uk",
+  "question": "What's the most the Supplier could ever be made to pay in a year?",
+  "answerable": true,
+  "duties": ["n-10.2-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Subject to 10.1, so the clause 9 indemnity is uncapped"
+ },
+ {
+  "contract": "services_uk",
+  "question": "What cover does the cleaning firm need to carry and what can we do if it lapses?",
+  "answerable": true,
+  "duties": ["n-8.1-1"],
+  "consequences": ["n-11.2-1"],
+  "general_consequences": ["n-11.1-1"],
+  "implied": [],
+  "note": "Insurance and the clause 8 right to end"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Are we allowed to challenge a bill we think is wrong?",
+  "answerable": true,
+  "duties": ["n-4.4-1", "n-4.4-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The undisputed part must still be paid"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Do keys have to come back when the contract finishes?",
+  "answerable": true,
+  "duties": ["n-11.4-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Within 14 days of the end"
+ },
+ {
+  "contract": "services_uk",
+  "question": "Does the Supplier have to use low-emission vehicles?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Topic not in the contract"
+ },
+ {
+  "contract": "services_uk",
+  "question": "How much notice must the Client give to walk away early for no reason?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "There is no right to end without cause"
+ },
+ {
+  "contract": "services_uk",
+  "question": "What must Halden Property Services do about broken lifts?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No such party; similar name only"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "What happens if Tolland ships our hubs late?",
+  "answerable": true,
+  "duties": ["n-3.1-1"],
+  "consequences": ["n-8.1-1", "n-8.2-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Damages, cancellation after 30 days; time from Delivery Date"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "How much time does the foundry get to deliver once an order is accepted?",
+  "answerable": true,
+  "duties": ["n-3.1-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "60 days, reached through Delivery Date"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "What does Seller need to get done within 30 days?",
+  "answerable": true,
+  "duties": ["n-2.1-2", "n-3.2-1", "n-5.3-1", "n-10.3-1"],
+  "consequences": ["n-2.1-3", "n-5.3-2", "n-10.2-1", "n-10.3-2"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Includes the 30-day return of patterns; delivery at 60 days is out"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Anything Buyer must do inside of 15 days?",
+  "answerable": true,
+  "duties": ["n-2.2-1", "n-5.1-1"],
+  "consequences": ["n-5.1-2", "n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Forecast by day 10 and inspection"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Does forgetting the mill cert cost them anything? What about poor packing?",
+  "answerable": true,
+  "duties": ["n-3.3-1", "n-3.3-2"],
+  "consequences": ["n-3.3-3", "n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Refusal applies to the certificate only"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "When is our payment due and what interest runs if it slips?",
+  "answerable": true,
+  "duties": ["n-4.1-1"],
+  "consequences": ["n-4.2-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "45 days; 1.5% a month through Late Charge"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "A hub cracked after a year. Who has to sort it out and how fast?",
+  "answerable": true,
+  "duties": ["n-5.2-1", "n-5.3-1"],
+  "consequences": ["n-5.3-1", "n-5.3-2", "n-7.1-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Within the 18-month warranty; refund if no repair"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Can Tolland put its prices up this winter?",
+  "answerable": true,
+  "duties": ["n-4.4-1", "n-4.4-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not before 1 September 2026, then 3% a year at most"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "What if they just never answer our purchase order?",
+  "answerable": true,
+  "duties": ["n-2.1-2"],
+  "consequences": ["n-2.1-3"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Order counts as accepted"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Could we lose the right to complain by not checking a shipment quickly?",
+  "answerable": true,
+  "duties": ["n-5.1-1"],
+  "consequences": ["n-5.1-2"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Goods deemed accepted, except hidden defects"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Is there a ceiling on what either company can claim?",
+  "answerable": true,
+  "duties": ["n-8.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "200% cap, with Article VII and 9.1 carved out"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "How long must casting records be kept, and is there a stated penalty for binning them early?",
+  "answerable": true,
+  "duties": ["n-6.2-1"],
+  "consequences": ["n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "No specific consequence, only the general breach right"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "What if somebody leaks our drawings?",
+  "answerable": true,
+  "duties": ["n-9.1-1"],
+  "consequences": ["n-9.2-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Injunction, plus general termination; uncapped"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Who pays the import duties on the castings?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "What volume rebate does Corvane get for ordering more than 500 hubs?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No rebate in the contract"
+ },
+ {
+  "contract": "supply_ld",
+  "question": "Is Tolland Holdings on the hook if the foundry goes under?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No such party"
+ },
+ {
+  "contract": "software_licence",
+  "question": "How soon do we need to pay an Ostrava invoice, and what does it cost us to be late?",
+  "answerable": true,
+  "duties": ["n-4.2-1"],
+  "consequences": ["n-4.2-2", "n-9.1-1"],
+  "general_consequences": [],
+  "implied": ["n-4.2-1"],
+  "note": "Agentless: \"Invoices shall be paid\"; payer implied"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What do they owe the Trust if Curio isn't installed by the end of August?",
+  "answerable": true,
+  "duties": ["n-3.1-1"],
+  "consequences": ["n-3.1-2"],
+  "general_consequences": ["n-9.3-1"],
+  "implied": [],
+  "note": "2% of Annual Fee for each full week"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What is Ostrava on the hook to do within 14 days?",
+  "answerable": true,
+  "duties": ["n-5.1-1", "n-5.2-1", "n-6.1-2", "n-7.2-1"],
+  "consequences": ["n-5.3-1", "n-7.3-1", "n-9.3-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Ten working days counts as 14 days; acknowledgement comes from Response Time"
+ },
+ {
+  "contract": "software_licence",
+  "question": "We reported a bug this morning. When should we hear back and when should it be fixed?",
+  "answerable": true,
+  "duties": ["n-5.1-1", "n-5.2-1"],
+  "consequences": ["n-5.3-1", "n-9.3-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Only the fix, not the acknowledgement, has a specific consequence"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Someone on our team shared a login with an outside researcher. Could we lose the licence?",
+  "answerable": true,
+  "duties": ["n-2.3(b)-1"],
+  "consequences": ["n-9.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Right to end at once for breach of 2.3"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Where does the source code live, and when can we get our hands on it?",
+  "answerable": true,
+  "duties": ["n-6.2-1", "n-6.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Escrow Agent; insolvency or end of support"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What has to happen to a volunteer's account after they leave?",
+  "answerable": true,
+  "duties": ["n-2.4-1"],
+  "consequences": [],
+  "general_consequences": [],
+  "implied": ["n-2.4-1"],
+  "note": "Agentless; no stated consequence, and the Trust's right in 9.3 is only against Ostrava"
+ },
+ {
+  "contract": "software_licence",
+  "question": "If donor data leaks, how fast must we be told and who bears the loss?",
+  "answerable": true,
+  "duties": ["n-7.2-1"],
+  "consequences": ["n-7.3-1"],
+  "general_consequences": ["n-9.3-1"],
+  "implied": [],
+  "note": "24 hours; section 7.3, uncapped by 8.2"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What's the most Keystone could have to pay out?",
+  "answerable": true,
+  "duties": ["n-8.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "£50,000, not the Licensor's 125% cap"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Is the price going up next year?",
+  "answerable": true,
+  "duties": ["n-4.3-1", "n-4.3-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-4.3-1"],
+  "note": "Fixed for two years"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What must the Licensee do in the ten days after the agreement ends?",
+  "answerable": true,
+  "duties": ["n-9.4-1", "n-9.4-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-9.4-1"],
+  "note": "Removal is agentless; written confirmation has no time limit of its own"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Are updates included or do we pay extra?",
+  "answerable": true,
+  "duties": ["n-5.4-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-5.4-1"],
+  "note": "Free"
+ },
+ {
+  "contract": "software_licence",
+  "question": "How much training will Ostrava give to our curators?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No training duty"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Can the museum resell Curio to other charities for a commission?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No resale scheme; do not guess from 2.3"
+ },
+ {
+  "contract": "software_licence",
+  "question": "What must Penhallow Trading Ltd do about its logins?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not a party"
+ },
+ {
+  "contract": "software_licence",
+  "question": "Does the Licensor promise 99.9% uptime?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "If one of the companies works out who a patient is, what does it owe the Institute?",
+  "answerable": true,
+  "duties": ["n-5(b)-1"],
+  "consequences": ["n-5(d)-1"],
+  "general_consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "implied": [],
+  "note": "$50,000 a patient, outside the $2m limit"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "How long do we have to give everything back once they ask?",
+  "answerable": true,
+  "duties": ["n-6(a)-1"],
+  "consequences": ["n-6(c)-1", "n-6(c)-2"],
+  "general_consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "implied": [],
+  "note": "20 business days, through Return Period"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "What does Lasker have to do before it hands over patient files?",
+  "answerable": true,
+  "duties": ["n-5(a)-1"],
+  "consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "No specific consequence, only general ones"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Can Meridia poach Meridian's scientists?",
+  "answerable": true,
+  "duties": ["n-7(b)-1", "n-7(b)-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-7(b)-2"],
+  "note": "One way only; adverts are fine"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Is Meridian barred from hiring people away from Meridia?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The restriction binds Meridia only"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Which jobs land on Meridian with a time limit of ten days or less?",
+  "answerable": true,
+  "duties": ["n-4(b)-1", "n-5(c)-1", "n-5(c)-2"],
+  "consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Any party can be the Receiving Party; 3 business days counts as 5 days"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "A judge has ordered us to hand over a rival's test data. What now?",
+  "answerable": true,
+  "duties": ["n-4(a)-1", "n-4(b)-1", "n-4(b)-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "We are the Receiving Party"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Do we break the deal by showing the documents to our accountants?",
+  "answerable": true,
+  "duties": ["n-2(c)-1", "n-2(c)-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Advisers are Representatives"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "What can the owner of the secrets do if the other side uses them for something else?",
+  "answerable": true,
+  "duties": ["n-2(b)-1"],
+  "consequences": ["n-8(a)-1"],
+  "general_consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "implied": [],
+  "note": "Injunction for Section 2, plus general consequences"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "How do we get out of these talks early?",
+  "answerable": true,
+  "duties": ["n-9(a)-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "30 days' notice"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Is it a problem that we forgot to stamp \"confidential\" on the slides?",
+  "answerable": true,
+  "duties": ["n-2(d)-1"],
+  "consequences": ["n-2(d)-2"],
+  "general_consequences": ["n-8(b)-1", "n-9(c)-1"],
+  "implied": [],
+  "note": "Still protected"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "What's the upper limit on what anyone pays out under this?",
+  "answerable": true,
+  "duties": ["n-8(c)-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "$2,000,000, not for willful breach or 5(d)"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Do we have to destroy the lawyers' file copy as well?",
+  "answerable": true,
+  "duties": ["n-6(a)-1", "n-6(b)-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "6(b) wins over 6(a)"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "Who will own patents that come out of the joint study?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "How much is Meridian paying Lasker for the samples?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No payment for samples"
+ },
+ {
+  "contract": "mutual_nda",
+  "question": "What must the Lasker Foundation keep secret?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not a party"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "The dispatch system keeps going down. What are we owed?",
+  "answerable": true,
+  "duties": ["n-3.1-1"],
+  "consequences": ["n-3.4-1", "n-3.5-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Credits, and exit after two bad months"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "If Tamarack is behind on the subscription, can they cut us off, and is there a late fee?",
+  "answerable": true,
+  "duties": ["n-4.2-1"],
+  "consequences": ["n-4.3-1", "n-4.4-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "30 days through Net Terms; 1% a month; suspension after reminder"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "What does Larkspur need to do inside of 7 days?",
+  "answerable": true,
+  "duties": ["n-3.3-1", "n-3.3-2", "n-5.2-1"],
+  "consequences": ["n-5.2-3", "n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Support replies (2 business days counts as 3 days) and incident notice"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "What are we on the clock for within a month, as the Customer?",
+  "answerable": true,
+  "duties": ["n-2.3-2", "n-3.4-2", "n-4.2-1"],
+  "consequences": ["n-3.4-3", "n-4.3-1", "n-4.4-1", "n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Payment, credit requests and credential notice"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Hackers got into our load data. How soon must they tell us and what if they sit on it?",
+  "answerable": true,
+  "duties": ["n-5.2-1"],
+  "consequences": ["n-5.2-3"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "$2,500 a day applies to the notice, not the report"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "And how quickly do we get the explanation of how it happened?",
+  "answerable": true,
+  "duties": ["n-5.2-2"],
+  "consequences": ["n-10.2-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Root-cause report has no specific consequence"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Does the brokerage company have to chip in for the subscription?",
+  "answerable": true,
+  "duties": ["n-4.6-1"],
+  "consequences": ["n-4.6-2"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Affiliate User, a different company from Customer"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Our IT lead ran a vulnerability scan without asking. Where does that leave us?",
+  "answerable": true,
+  "duties": ["n-2.2(b)-1"],
+  "consequences": ["n-8.2-1"],
+  "general_consequences": ["n-10.2-1"],
+  "implied": [],
+  "note": "Indemnity covers 2.2; instant termination covers only 2.2(a)"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Can our records be kept on servers in Ireland?",
+  "answerable": true,
+  "duties": ["n-5.4-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-5.4-1"],
+  "note": "Agentless prohibition"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "What's the ceiling on Larkspur's exposure if it failed to encrypt our data?",
+  "answerable": true,
+  "duties": ["n-9.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The $1.5m figure, not the 12-month cap"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "How do I stop this thing auto-renewing?",
+  "answerable": true,
+  "duties": ["n-10.1-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "90 days' notice"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "If we end it because they broke the deal, do we get prepaid money back?",
+  "answerable": true,
+  "duties": ["n-10.4-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Within 20 days"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Is there a discount for paying a year upfront?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "How many user seats are included?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not stated"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "What are Tamarack Freight Holdings' obligations here?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not a party"
+ },
+ {
+  "contract": "saas_msa",
+  "question": "Will the Vendor migrate data from our old system?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No migration duty"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "When does the bakery have to pay its rent, and what can the Landlord do if it's missed?",
+  "answerable": true,
+  "duties": ["n-3.1-1"],
+  "consequences": ["n-3.3-1", "n-3.4-2", "n-9-1", "n-10-2", "n-12.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Interest, deposit, surety, forfeiture and loss of the break right"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "A window got smashed last night. How long do we have?",
+  "answerable": true,
+  "duties": ["n-5.1(c)-1"],
+  "consequences": ["n-3.4-2", "n-5.2-1", "n-5.2-2"],
+  "general_consequences": ["n-9-1"],
+  "implied": [],
+  "note": "48 hours; repair consequences apply"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "What does the Tenant need to do within three weeks?",
+  "answerable": true,
+  "duties": ["n-3.2-1", "n-3.4-3", "n-5.1(c)-1", "n-5.2-2"],
+  "consequences": ["n-3.3-1", "n-3.4-2", "n-5.2-1", "n-5.2-2"],
+  "general_consequences": ["n-9-1"],
+  "implied": [],
+  "note": "Agrees with every Tenant limit of 21 days or less"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Does running the mixers at 3 in the morning cost us anything?",
+  "answerable": true,
+  "duties": ["n-6.2-1"],
+  "consequences": ["n-6.2-3"],
+  "general_consequences": ["n-9-1"],
+  "implied": [],
+  "note": "£200 each time; not for the yard duty in the same clause"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "And if we leave rubbish in the yard?",
+  "answerable": true,
+  "duties": ["n-6.2-2"],
+  "consequences": ["n-9-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Only the general re-entry right"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Which Fenwick company has to cover the rent if the shop can't?",
+  "answerable": true,
+  "duties": ["n-12.1-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The Surety, not the Tenant"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "The roof is leaking onto our flour. Who fixes it and what do we get?",
+  "answerable": true,
+  "duties": ["n-8.1-1"],
+  "consequences": ["n-8.5-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Compensation, capped at £100,000"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Can we put our own ovens in?",
+  "answerable": true,
+  "duties": ["n-6.3-1", "n-6.3-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Allowed if removable without damage"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Is it possible to leave before the ten years are over?",
+  "answerable": true,
+  "duties": ["n-10-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "25 March 2030 on six months' notice, if rent is paid up"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "How soon do we get our deposit back after moving out?",
+  "answerable": true,
+  "duties": ["n-3.4-4"],
+  "consequences": [],
+  "general_consequences": [],
+  "implied": [],
+  "note": "28 days, no stated consequence and no Tenant right to end for breach"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "What if we overstay by a week?",
+  "answerable": true,
+  "duties": ["n-11.1-1"],
+  "consequences": ["n-11.2-1"],
+  "general_consequences": ["n-9-1"],
+  "implied": [],
+  "note": "£330 a day"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Do we still owe rent if the place floods?",
+  "answerable": true,
+  "duties": ["n-8.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-8.3-1"],
+  "note": "8.3 wins over 3.1"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "What must the Landlord do within a week of being asked?",
+  "answerable": true,
+  "duties": ["n-8.2-2"],
+  "consequences": [],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Copy of the insurance policy"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "Are we guaranteed parking spaces?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "What's our option to buy the freehold?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No option"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "What does the managing agent have to do about cleaning the stairs?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No managing agent in the lease"
+ },
+ {
+  "contract": "lease_commercial",
+  "question": "How much are the business rates?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not stated"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What does it cost Calderwick Wind Farms if an interest payment is late?",
+  "answerable": true,
+  "duties": ["n-4.2-1"],
+  "consequences": ["n-4.3-1", "n-9.2(a)-1", "n-9.2(b)-1", "n-10.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Default interest, guarantee and acceleration after the Grace Period"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "How long after asking do we get the money?",
+  "answerable": true,
+  "duties": ["n-2.1-1"],
+  "consequences": [],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Five Business Days once the conditions are met; no stated consequence"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What must the Borrower send or do within 30 days?",
+  "answerable": true,
+  "duties": ["n-6.1(b)-1", "n-6.3-1", "n-11.4-1"],
+  "consequences": ["n-4.3-1", "n-6.2-1", "n-9.2(a)-1", "n-9.2(b)-1", "n-10.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Accounts at 120 days are out; one Business Day notice is in"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Is there a charge for sending the quarterly certificate late, and does it apply to the annual accounts too?",
+  "answerable": true,
+  "duties": ["n-6.1(a)-1", "n-6.1(b)-1"],
+  "consequences": ["n-6.2-1", "n-9.2(a)-1", "n-9.2(b)-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "£750 for the certificate only"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Can we pay the loan off early, and is there a fee?",
+  "answerable": true,
+  "duties": ["n-5.2-1", "n-5.2-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "1% before 10 July 2027"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What happens if cash flow falls below target?",
+  "answerable": true,
+  "duties": ["n-7.1-1"],
+  "consequences": ["n-7.2-1", "n-7.3-1", "n-9.2(a)-1", "n-9.2(b)-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Parent may cure, no dividends, default"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Who steps in if the wind farm company can't pay, and up to how much?",
+  "answerable": true,
+  "duties": ["n-10.1-1", "n-10.2-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "The Parent, up to £13.5m"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Has the bank promised to check we're spending the money properly?",
+  "answerable": true,
+  "duties": ["n-2.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "It is excused from checking"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "If nobody insures the turbines what can Northmoor do about it?",
+  "answerable": true,
+  "duties": ["n-8.3-1"],
+  "consequences": ["n-8.3-2", "n-8.3-3", "n-9.2(a)-1", "n-9.2(b)-1"],
+  "general_consequences": [],
+  "implied": ["n-8.3-1"],
+  "note": "Agentless duty; the Agent may insure and charge the Borrower"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Could the group sell its stake in the wind farm company?",
+  "answerable": true,
+  "duties": ["n-8.4-1"],
+  "consequences": ["n-9.2(a)-1", "n-9.2(b)-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Parent, breach of Clause 8"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What does the Agent have to do within a week?",
+  "answerable": true,
+  "duties": ["n-6.4-1"],
+  "consequences": [],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Two Business Days; \"promptly\" has no number"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "When is the last of the loan due?",
+  "answerable": true,
+  "duties": ["n-5.1-2"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-5.1-2"],
+  "note": "30 June 2032 through Repayment Date"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Can we draw the money again once we have paid some back?",
+  "answerable": true,
+  "duties": ["n-5.3-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-5.3-1"],
+  "note": "Agentless prohibition"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "Is the interest rate capped?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No cap on the rate"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What is the arrangement fee?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No arrangement fee; do not return the agency fee as if it were one"
+ },
+ {
+  "contract": "loan_facility",
+  "question": "What must Calderwick Solar Limited report each month?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not a party"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What's the damage if Pell & Marsh run past the end of February?",
+  "answerable": true,
+  "duties": ["n-2.1(b)-1"],
+  "consequences": ["n-5.1-1", "n-5.3-1", "n-11.2-1"],
+  "general_consequences": ["n-13.1-1"],
+  "implied": [],
+  "note": "£4,200 a week, capped at 7.5%; date from Completion Date"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What must the Subcontractor turn round within a week?",
+  "answerable": true,
+  "duties": ["n-2.1(a)-1", "n-2.2-2", "n-4.2-1", "n-6.1-1", "n-7.2-1", "n-13.3-1"],
+  "consequences": ["n-2.2-3", "n-4.3-1", "n-4.3-2", "n-6.3-1", "n-11.2-1", "n-13.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "5 Working Days counts as 7 days"
+ },
+ {
+  "contract": "subcontract",
+  "question": "How long do we have to flag a delay, and what do we lose if we forget?",
+  "answerable": true,
+  "duties": ["n-6.1-1"],
+  "consequences": ["n-6.3-1"],
+  "general_consequences": ["n-13.1-1"],
+  "implied": [],
+  "note": "No extra time"
+ },
+ {
+  "contract": "subcontract",
+  "question": "The main contractor hasn't paid last month's application. What are our options?",
+  "answerable": true,
+  "duties": ["n-8.3-1"],
+  "consequences": ["n-9.1-1", "n-9.2-1", "n-13.2-1"],
+  "general_consequences": [],
+  "implied": ["n-8.3-1"],
+  "note": "Agentless payment duty; interest, stopping work, termination"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What if they don't send a payment notice?",
+  "answerable": true,
+  "duties": ["n-8.2-1"],
+  "consequences": ["n-8.2-2"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "The sum applied for becomes due"
+ },
+ {
+  "contract": "subcontract",
+  "question": "Someone was hurt on the dig. How fast does it need reporting?",
+  "answerable": true,
+  "duties": ["n-4.2-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "2 hours"
+ },
+ {
+  "contract": "subcontract",
+  "question": "A manhole is leaking six months after we finished. What do we have to do, and what if we don't?",
+  "answerable": true,
+  "duties": ["n-10.1-1"],
+  "consequences": ["n-10.2-1", "n-10.2-2"],
+  "general_consequences": ["n-13.1-1"],
+  "implied": [],
+  "note": "Ten Working Days from the Correction Notice; Contractor may use others"
+ },
+ {
+  "contract": "subcontract",
+  "question": "Is there any comeback for not having a supervisor on site?",
+  "answerable": true,
+  "duties": ["n-2.2-1"],
+  "consequences": ["n-13.1-1"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Refusing entry relates to the worker list only"
+ },
+ {
+  "contract": "subcontract",
+  "question": "When will the retention come back?",
+  "answerable": true,
+  "duties": ["n-8.4-2", "n-8.4-3"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Half after 14 days, the rest at the end of the Defects Period"
+ },
+ {
+  "contract": "subcontract",
+  "question": "Can the hospital trust pay us directly?",
+  "answerable": true,
+  "duties": ["n-14.1-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Only if the Contractor is insolvent"
+ },
+ {
+  "contract": "subcontract",
+  "question": "Are we allowed to bring in a haulage firm without asking?",
+  "answerable": true,
+  "duties": ["n-12.2-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "12.2 wins over 12.1"
+ },
+ {
+  "contract": "subcontract",
+  "question": "By when must drawings reach us?",
+  "answerable": true,
+  "duties": ["n-3.2-1"],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": ["n-3.2-1"],
+  "note": "10 Working Days before the work; agentless"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What does the Contractor have to do within ten days?",
+  "answerable": true,
+  "duties": ["n-8.2-1"],
+  "consequences": ["n-8.2-2"],
+  "general_consequences": [],
+  "implied": [],
+  "note": "Payment notice in 5 days"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What bonus do we earn for finishing early?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "No bonus"
+ },
+ {
+  "contract": "subcontract",
+  "question": "Who supplies the concrete testing laboratory?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not covered"
+ },
+ {
+  "contract": "subcontract",
+  "question": "What is Ashgrove Developments required to do?",
+  "answerable": false,
+  "duties": [],
+  "consequences": null,
+  "general_consequences": [],
+  "implied": [],
+  "note": "Not a party, though two parties share the name Ashgrove"
+ }
+]

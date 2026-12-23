@@ -1,0 +1,1207 @@
+{
+ "end": "53|IN WITNESS",
+ "notes": "The same person signs for both sides, so mentions of George D. Green include the signature for UDC.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": "8|1. Definitions"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Services",
+   "at": "9|2. Services"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": "10|(a) to its employees"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": "10|(b) as directed"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Responsibilities of the Parties",
+   "at": "12|3. Responsibilities"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": "13|a. Use"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": "15|b. Report"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": "16|c. Use"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": "17|d. Require"
+  },
+  {
+   "id": "c3e",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": "18|e. Make available"
+  },
+  {
+   "id": "c3f",
+   "label": "3(f)",
+   "parent": "c3",
+   "at": "19|f. Within"
+  },
+  {
+   "id": "c3g",
+   "label": "3(g)",
+   "parent": "c3",
+   "at": "20|g. Return"
+  },
+  {
+   "id": "c3h",
+   "label": "3(h)",
+   "parent": "c3",
+   "at": "21|h. Parties"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": "22|i. To inform"
+  },
+  {
+   "id": "c3j",
+   "label": "3(j)",
+   "parent": "c3",
+   "at": "23|j. To inform"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Mutual Representation and Warranty",
+   "at": "26|4. Mutual"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Term and Termination",
+   "at": "27|5. Term"
+  },
+  {
+   "id": "c5a",
+   "label": "5(a)",
+   "heading": "Term",
+   "parent": "c5",
+   "at": "28|a. Term"
+  },
+  {
+   "id": "c5b",
+   "label": "5(b)",
+   "heading": "Termination",
+   "parent": "c5",
+   "at": "29|b. Termination"
+  },
+  {
+   "id": "c5b1",
+   "label": "5(b)(i)",
+   "parent": "c5b",
+   "at": "30|(i) provide"
+  },
+  {
+   "id": "c5b2",
+   "label": "5(b)(ii)",
+   "parent": "c5b",
+   "at": "30|(ii) afford"
+  },
+  {
+   "id": "c5c",
+   "label": "5(c)",
+   "heading": "Effect of Termination",
+   "parent": "c5",
+   "at": "32|c. Effect"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Indemnification",
+   "at": "34|6. Indemnification"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Miscellaneous",
+   "at": "36|7. Miscellaneous"
+  },
+  {
+   "id": "c7a",
+   "label": "7(a)",
+   "heading": "Survival",
+   "parent": "c7",
+   "at": "37|a. Survival"
+  },
+  {
+   "id": "c7b",
+   "label": "7(b)",
+   "heading": "Amendment",
+   "parent": "c7",
+   "at": "39|b. Amendment"
+  },
+  {
+   "id": "c7c",
+   "label": "7(c)",
+   "heading": "No Third Party Beneficiaries",
+   "parent": "c7",
+   "at": "40|c. No Third Party Beneficiaries"
+  },
+  {
+   "id": "c7d",
+   "label": "7(d)",
+   "heading": "Notices",
+   "parent": "c7",
+   "at": "41|d. Notices"
+  },
+  {
+   "id": "c7e",
+   "label": "7(e)",
+   "heading": "Relationship of the Parties",
+   "parent": "c7",
+   "at": "43|e. Relationship of the Parties"
+  },
+  {
+   "id": "c7f",
+   "label": "7(f)",
+   "parent": "c7",
+   "at": "52|f. Business Affiliate acknowledges"
+  },
+  {
+   "id": "c7e1",
+   "label": "7(e)(i)",
+   "parent": "c7e",
+   "at": "43|(i) in the performance",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  },
+  {
+   "id": "c7e2",
+   "label": "7(e)(ii)",
+   "parent": "c7e",
+   "at": "43|(ii) nothing contained",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  },
+  {
+   "id": "c7e3",
+   "label": "7(e)(i)",
+   "parent": "c7e",
+   "at": "47|(i) Business Affiliate will",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  },
+  {
+   "id": "c7e4",
+   "label": "7(e)(ii)",
+   "parent": "c7e",
+   "at": "47|(ii) UNION DENTAL",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  },
+  {
+   "id": "c7e5",
+   "label": "7(e)(iii)",
+   "parent": "c7e",
+   "at": "47|(iii) all of such",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  },
+  {
+   "id": "c7e6",
+   "label": "7(e)(iv)",
+   "parent": "c7e",
+   "at": "47|(iv) Business Affiliate will",
+   "note": "7(e) prints two separate (i) series, so labels repeat."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Dr. George D. Green",
+   "kind": "person",
+   "role": "Business Affiliate",
+   "aliases": [
+    "Business Affiliate",
+    "George D. Green"
+   ],
+   "at": "3|Dr. George D. Green",
+   "note": "The alias also matches inside \"Business Affiliate Agreement\" and \"Business Affiliate manual\", and the name matches the signature given for UDC."
+  },
+  {
+   "id": "p2",
+   "name": "UNION DENTAL CORP.",
+   "kind": "company",
+   "role": "UDC",
+   "aliases": [
+    "UDC"
+   ],
+   "at": "3|UNION DENTAL CORP."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|Business Affiliate Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|Effective Date",
+   "meaning": "3|October 15, 2004"
+  },
+  {
+   "id": "d3",
+   "term": "3#2|Business Affiliate",
+   "meaning": "3|Dr. George D. Green",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "3#1|UDC",
+   "meaning": "3|UNION DENTAL CORP.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "3|Parties",
+   "meaning": "3|Business Affiliate and UDC"
+  },
+  {
+   "id": "d6",
+   "term": "3|Party",
+   "meaning": "3|Business Affiliate and UDC"
+  },
+  {
+   "id": "d7",
+   "term": "8|Confidential Information",
+   "meaning": "8|any and all information that a Party >> protected by law"
+  },
+  {
+   "id": "d8",
+   "term": "9#2|Services",
+   "meaning": "9|services both for clients >> disclosure of Confidential Information"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "10|Except as otherwise specified herein"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "20|as requested by a Party",
+   "note": "May only settle the choice between returning and destroying, not whether the duty arises."
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "29|if it determines that >> provision of this Agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "29|if the activities >> federal or state law"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "29|if such Services would, in the opinion of UDC and its counsel",
+   "note": "The sentence is unfinished in the source"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "31|Failure to cure in the manner set forth in this paragraph"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "32|Upon termination of this Agreement, for any reason"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "33|except as may be required by law"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "39|except in writing as agreed to by each Party"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "45|except as otherwise specifically provided in this Agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "48|In the event the Internal Revenue >> independent contractor status"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2005-01-28",
+   "role": "agreement",
+   "at": "3|January 28, 2005"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2004-10-15",
+   "role": "effective",
+   "at": "3|October 15, 2004"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "15|five (5) days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "18|ten (10) days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "19|fifteen (15) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "20|fifteen (15) days"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": "25|2/4/2005",
+   "note": "Filing date in the page footer"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": "49|2/4/2005",
+   "note": "Filing date in the page footer"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2005-02-04",
+   "role": "other",
+   "at": "63|2/4/2005",
+   "note": "Filing date in the page footer"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "28|thirty (30) day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "notice",
+   "at": "30|ten (10) days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "41|next business day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "other",
+   "at": "42|third business day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "other",
+   "at": "42|first business day"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "15|a Party=s discovery of such unauthorized use and/or disclosure",
+   "at": "15|within five (5) days of a Party=s discovery of such unauthorized use and/or disclosure"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "18|a Party's written request",
+   "at": "18|within ten (10) days of a Party's written request"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "18|during normal business hours"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "19|receiving a written request from a Party",
+   "at": "19|Within fifteen (15) days of receiving a written request from a Party"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "20|termination of this Agreement",
+   "at": "20|within fifteen (15) days of the termination of this Agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t8"
+   ],
+   "at": "28|thirty (30) day prior written notice"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "29|immediately"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "at": "30|ten (10) days written notice"
+  },
+  {
+   "id": "l9",
+   "relation": "on",
+   "times": [
+    "t10"
+   ],
+   "at": "41|on the next business day"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "31|immediate"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "10#1|may",
+   "action": "10|make any and all >> perform the Services",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "10#2|may",
+   "action": "10|disclose Confidential Information >> directed by the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "11|will",
+   "action": "11|be done in accordance with >> state laws and regulations",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "13|Use and/or disclose >> required by law",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "15|Report to the other Party >> a Party becomes aware",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "16|Use appropriate safeguards >> such Confidential Information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "17|Require all of its employees >> of this Section 3",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "18|Make available, during >> terms of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "19|provide to the other Party >> Confidential Information",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "20|Return to a Party or destroy >> in its possession",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "12|agrees to",
+   "action": "20|retain no copies or back-up tapes",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The negative is in the action: 'agrees to ... retain no copies'",
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "21|agrees to",
+   "action": "21|mitigate, to the extent >> requirements of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "22|inform a Party of any >> provides to individuals",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "22|provide the Party a copy of the notice currently in use",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "23|inform the Party of >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be appropriately informed of the terms of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Mostly a warranty of fact, but 'or shall be' promises future conduct"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "action": "28|informs the other Party >> termination of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "A right to end the contract on notice, stated through the term, with no 'may'"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "29|may",
+   "action": "29|terminate this Agreement without notice and any related agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "30|may choose to",
+   "action": "30|provide the Business Affiliate >> alleged material breach",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "30|may choose to",
+   "action": "30|afford the Business Affiliate >> mutually agreeable terms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "31|is grounds for",
+   "action": "31|immediate termination of the Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "The holder is not named here; UDC runs the cure process"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|return to the other Party >> possession of the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "trigger": "33#2|shall",
+   "action": "33|retain no copies of the Confidential Information of the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "34|agree to",
+   "action": "34|indemnify and hold harmless >> rendered by Business Affiliate",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Each Party indemnifies the other, even for loss from services only Business Affiliate renders."
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "39|may not",
+   "action": "39|be modified or amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "41#1|will",
+   "action": "41|be in writing and will >> next business day",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The deadline is only for the hard copy after a fax"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "41|may",
+   "action": "41|specify by similar notice to the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "43#1|shall",
+   "action": "43|act as an independent contractor >> agent of UDC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": "44|shall neither",
+   "action": "44|have nor exercise any >> required by this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "45|In no event shall",
+   "action": "45|be liable for the debts or obligations of the other",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "46|Neither Party shall",
+   "action": "46|have any claim under >> benefits of any kind",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Could be read as an exemption for the other Party; follows the \"neither Party shall\" rule."
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "47#1|will not",
+   "action": "47|be treated as an employee of UDC for Federal tax purposes",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive; UDC is the one who would treat him as an employee"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "47#2|will not",
+   "action": "47|withhold on behalf of >> any government body",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "47#2|will not",
+   "action": "47|make available any of the benefits afforded to employees of UDC",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "47|are Business Affiliate=s sole responsibility",
+   "action": "47|all of such payments, withholdings or benefits due any governmental agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "47#3|will",
+   "action": "47|indemnify and hold harmless UDC >> withholds and benefits",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "48|shall have the right to",
+   "action": "48|participate in any discussions >> negotiations are initiated",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "A page footer falls inside the action"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3g"
+   ],
+   "at": "17|paragraph g of this Section 3"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5b"
+   ],
+   "at": "31|this paragraph"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5c"
+   ],
+   "at": "33|This provision"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "35|Paragraph 6"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3g",
+    "c3h",
+    "c6"
+   ],
+   "at": "37|Sections 3(g) >> and 6"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": "29|the Business Affiliate has breached a material provision of this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n21",
+   "at": "31|Failure to cure in the manner set forth in this paragraph",
+   "note": "The failure is an uncured material breach"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n24",
+   "at": "34|any use or disclosure of Confidential Information not specifically permitted by this Agreement"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n36",
+   "at": "47|his failure to make such payments, withholds and benefits"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n5",
+   "at": "15|any use and/or disclosure of the Confidential Information that is not permitted or required by this Agreement"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n4",
+   "norm": "n12",
+   "at": "21|a use or disclosure of Confidential Information by a Party in violation of the requirements of this Agreement"
+  }
+ ]
+}

@@ -9,11 +9,6 @@ permissions:
 
 env:
   PYTHON_VERSION: "3.13"
-  CONTRACT_MODEL_BASELINE_TAG: "pipeline/is-contract/0.1"
-  CONTRACT_MODEL_CANDIDATE_TAG: "pipeline/is-contract/0.1"
-  CONTRACT_MODEL_BASELINE_METRICS: "test_data/model_quality/is_contract_baseline_metrics.json"
-  LEXNLP_CONTRACT_TYPE_MODEL_TAG: "pipeline/contract-type/0.2-runtime"
-  CONTRACT_TYPE_MODEL_BASELINE_METRICS: "test_data/model_quality/contract_type_baseline_metrics.json"
 
 jobs:
   lint:
@@ -83,7 +78,7 @@ jobs:
       - name: Bootstrap required assets
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
+        run: .venv/bin/python scripts/bootstrap_assets.py --nltk
 
       - name: Enforce skip-audit policy
         run: .venv/bin/python ci/skip_audit.py
@@ -129,7 +124,7 @@ jobs:
       - name: Bootstrap required assets
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
+        run: .venv/bin/python scripts/bootstrap_assets.py --nltk
 
       - name: Run base suite (advisory, 3.14)
         # gensim has no Python 3.14 build, so it is not installed here (see
@@ -189,6 +184,86 @@ jobs:
             artifacts/segmentation/benchmark-characters.json
             artifacts/segmentation/benchmark-tokens.json
           if-no-files-found: error
+
+  scoreboard-tests:
+    name: Accuracy Scoreboard Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Test the scoreboard on its oldest and newest Python
+        working-directory: benchmarks/lexscore
+        run: |
+          uv run --no-project --python 3.10 --with pytest python -m pytest -q
+          uv run --no-project --python "${PYTHON_VERSION}" --with pytest python -m pytest -q
+
+  accuracy:
+    # Advisory: some changes trade one score for another on purpose. Read the
+    # table in the job summary before merging.
+    name: Accuracy Compared With Target Branch (advisory)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - name: Check out this change
+        uses: actions/checkout@v4
+
+      - name: Check out the target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Cache NLTK data
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/nltk_data
+          key: nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Cache public datasets
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lexscore
+          key: lexscore-${{ hashFiles('benchmarks/lexscore/src/lexscore/datasets.py') }}
+          restore-keys: |
+            lexscore-
+
+      - name: Install LexNLP's dependencies
+        run: |
+          uv venv .venv --python "${PYTHON_VERSION}"
+          uv sync --frozen --no-install-project --python .venv/bin/python --group dev
+          .venv/bin/python scripts/bootstrap_assets.py --nltk
+
+      - name: Score both versions on the tuning half
+        env:
+          PYTHONPATH: benchmarks/lexscore/src
+        run: |
+          for version in before after; do
+            source="."
+            if [ "$version" = before ]; then source="before"; fi
+            .venv/bin/python -m lexscore.cli run lexnlp --label "$version" --source "$source" --workers 4
+          done
+
+      - name: Compare
+        env:
+          PYTHONPATH: benchmarks/lexscore/src
+        run: |
+          status=0
+          .venv/bin/python -m lexscore.cli compare before after > comparison.txt || status=$?
+          { echo '```'; cat comparison.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
   documentation:
     name: Documentation (Warnings Fatal)
@@ -351,7 +426,7 @@ jobs:
       - name: Bootstrap required assets (including Stanford)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model --stanford
+        run: .venv/bin/python scripts/bootstrap_assets.py --nltk --stanford
 
       - name: Run Stanford suite
         env:
@@ -361,8 +436,10 @@ jobs:
             lexnlp/nlp/en/tests/test_stanford.py \
             lexnlp/extract/en/entities/tests/test_stanford_ner.py
 
-  model-quality:
-    name: Model Quality Gate
+  contract-models:
+    # Scores the models that ship in the package on whole documents they were not
+    # trained on, and fails if a score drops below its floor.
+    name: Contract Model Accuracy
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -377,108 +454,36 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
 
-      - name: Cache NLTK data
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/nltk_data
-          key: nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
-          restore-keys: |
-            nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
-
       - name: Install dependencies
         run: |
           uv venv .venv --python "${PYTHON_VERSION}"
           uv sync --frozen --python .venv/bin/python --group test
 
-      - name: Bootstrap contract-model asset
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
+      - name: Install the PDF reader for the UK documents
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils
 
-      - name: Run contract model quality gate
-        run: |
-          .venv/bin/python scripts/model_quality_gate.py \
-            --baseline-tag "${CONTRACT_MODEL_BASELINE_TAG}" \
-            --candidate-tag "${CONTRACT_MODEL_CANDIDATE_TAG}" \
-            --baseline-metrics-json "${CONTRACT_MODEL_BASELINE_METRICS}" \
-            --output-json artifacts/model_quality_gate.json \
-            --max-f1-regression 0.0 \
-            --max-accuracy-regression 0.0
-
-      - name: Upload quality-gate result
-        uses: actions/upload-artifact@v4
-        with:
-          name: model-quality-gate
-          path: artifacts/model_quality_gate.json
-          if-no-files-found: error
-
-  contract-type-smoke:
-    name: Contract Type Smoke
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v6
-
-      - name: Cache NLTK data
+      # The repository holds links and checksums, not the documents themselves.
+      - name: Cache benchmark documents
         uses: actions/cache@v4
         with:
-          path: |
-            ~/nltk_data
-          key: nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
-          restore-keys: |
-            nltk-data-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+          path: ~/.cache/lexnlp-benchmark
+          key: lexnlp-benchmark-${{ hashFiles('test_data/model_quality/held_out/*.csv') }}
 
-      - name: Install dependencies
-        run: |
-          uv venv .venv --python "${PYTHON_VERSION}"
-          uv sync --frozen --python .venv/bin/python --group test
-
-      - name: Bootstrap runtime contract-type model
+      - name: Score the contract models on held-out documents
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/bootstrap_assets.py --contract-type-model
-
-      - name: Run contract-type predictor smoke
         run: |
-          .venv/bin/python - <<'PY'
-          from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorContractType
-          predictor = ProbabilityPredictorContractType()
-          predictions = predictor.make_predictions(
-              "This Employment Agreement is entered into on January 1, 2024.",
-              top_n=3,
-          )
-          assert len(predictions) > 0
-          print(predictions.to_dict())
-          PY
+          .venv/bin/python scripts/contract_benchmark.py \
+            --split test \
+            --floors test_data/model_quality/held_out/floors.json \
+            --output-json artifacts/contract_models.json
 
-      - name: Run contract-type quality gate
-        run: |
-          .venv/bin/python scripts/contract_type_quality_gate.py \
-            --baseline-tag "${LEXNLP_CONTRACT_TYPE_MODEL_TAG}" \
-            --candidate-tag "${LEXNLP_CONTRACT_TYPE_MODEL_TAG}" \
-            --baseline-metrics-json "${CONTRACT_TYPE_MODEL_BASELINE_METRICS}" \
-            --output-json artifacts/contract_type_quality_gate.json \
-            --max-accuracy-top1-regression 0.0 \
-            --max-accuracy-topn-regression 0.0 \
-            --max-f1-macro-regression 0.0 \
-            --max-f1-weighted-regression 0.0
-
-      - name: Upload contract-type quality-gate result
+      - name: Upload scores
         uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: contract-type-quality-gate
-          path: artifacts/contract_type_quality_gate.json
-          if-no-files-found: error
+          name: contract-model-scores
+          path: artifacts/contract_models.json
 
   packaging-smoke:
     name: Packaging Smoke
@@ -507,7 +512,37 @@ jobs:
         run: |
           uv venv .venv-smoke --python "${PYTHON_VERSION}"
           uv pip install --python .venv-smoke/bin/python dist/*.whl
-          .venv-smoke/bin/python - <<'PY'
-          import lexnlp
-          print(getattr(lexnlp, "__version__", "unknown"))
-          PY
+
+      # Outside the repository, so that the wheel is tested and not the checkout.
+      - name: Extract real text with the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          "${GITHUB_WORKSPACE}/.venv-smoke/bin/python" -P "${GITHUB_WORKSPACE}/ci/smoke_test_wheel.py"
+
+  clean-install:
+    name: Clean Install (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.13", "3.14"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build the wheel
+        run: uv build --wheel --python ${{ matrix.python }}
+
+      # The newest releases that the version ranges allow, as a new user gets them.
+      - name: Install the wheel and extract real text
+        shell: bash
+        run: |
+          wheel="$(echo "${PWD}"/dist/*.whl)"
+          smoke_test="${PWD}/ci/smoke_test_wheel.py"
+          cd "${RUNNER_TEMP}"
+          uv run --no-project --python ${{ matrix.python }} --with "${wheel}" python -P "${smoke_test}"

@@ -1,0 +1,136 @@
+"""Word files come from strangers, so a bad one must fail clearly and quickly."""
+
+from __future__ import annotations
+
+import io
+import zipfile
+
+import pytest
+
+from lexnext.readers.word import WordReadError, package, read_docx
+from tests.readers.word.build import SPACES, docx, para, run, table
+
+OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def main(xml: str | bytes) -> bytes:
+    """A file with this main part."""
+    return docx(raw={"word/document.xml": xml if isinstance(xml, bytes) else xml.encode()})
+
+
+def body(content: str) -> str:
+    """A main part with this body."""
+    return f"<w:document {SPACES}><w:body>{content}</w:body></w:document>"
+
+
+def refused(data: bytes) -> str:
+    """Return the code with which a file is refused."""
+    with pytest.raises(WordReadError) as caught:
+        read_docx(data)
+    return caught.value.code
+
+
+def test_what_is_not_a_docx_file() -> None:
+    assert refused(b"") == "word.not_a_zip"
+    assert refused(b"plain text") == "word.not_a_zip"
+    assert refused(OLE + bytes(600)) == "word.old_format"
+    assert refused(OLE + bytes(600) + "EncryptedPackage".encode("utf-16-le")) == "word.encrypted"
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.writestr("xl/workbook.xml", "<workbook/>")
+    assert refused(stream.getvalue()) == "word.no_document"
+
+
+def test_broken_xml() -> None:
+    assert refused(main("<w:document")) == "word.bad_xml"
+    assert refused(main("")) == "word.bad_xml"
+    assert refused(main(f"<w:document {SPACES}/>")) == "word.no_document"
+    assert refused(main(b'<?xml version="1.0" encoding="no-such"?><a/>')) == "word.bad_xml"
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16"])
+def test_entities_are_refused(encoding: str) -> None:
+    attack = '<!DOCTYPE d [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;"><!ENTITY f SYSTEM "file:///etc/passwd">]>'
+    text = f'<?xml version="1.0" encoding="{encoding}"?>{attack}{body(para("&b;&f;"))}'
+    assert refused(main(text.encode(encoding))) == "word.doctype"
+
+
+def test_file_that_unpacks_to_too_much(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(package, "MAX_PART_BYTES", 10_000)
+    assert refused(docx(para("a" * 20_000))) == "word.too_large"
+
+
+def test_damaged_zip() -> None:
+    data = bytearray(docx(para("Text " * 500)))
+    start = data.index(b"word/document.xml") + 40
+    data[start : start + 20] = bytes(20)
+    assert refused(bytes(data)) == "word.damaged"
+
+
+@pytest.mark.parametrize(
+    ("opening", "closing"),
+    [
+        ("<w:sdt><w:sdtContent>", "</w:sdtContent></w:sdt>"),
+        ("<w:tbl><w:tr><w:tc>", "</w:tc></w:tr></w:tbl>"),
+        ('<w:ins w:id="1">', "</w:ins>"),
+        ("<w:tbl><w:sdt><w:sdtContent>", "</w:sdtContent></w:sdt></w:tbl>"),
+        ("<w:p><w:r><w:pict><w:txbxContent>", "</w:txbxContent></w:pict></w:r></w:p>"),
+        ('<w:p><w:smartTag w:element="a">', "</w:smartTag></w:p>"),
+    ],
+)
+def test_deep_nesting(opening: str, closing: str) -> None:
+    deep = para("Before") + opening * 20_000 + para("x") + closing * 20_000 + para("After")
+    document = read_docx(docx(deep))
+    assert document.text.startswith("Before\n")
+    assert document.text.endswith("After\n")
+
+
+def test_ordinary_nesting_is_read() -> None:
+    inner = para("Deep")
+    for _ in range(10):
+        inner = table([inner])
+    document = read_docx(docx(inner))
+    assert document.text == "Deep\n"
+    assert not document.issues
+
+
+def test_damaged_side_parts_only_cost_what_they_hold() -> None:
+    data = docx(
+        para(run("Text") + '<w:r><w:footnoteReference w:id="1"/></w:r>', num=4, level=0),
+        parts={"numbering.xml": ("numbering", "<broken"), "footnotes.xml": ("footnotes", "<bad")},
+    )
+    document = read_docx(data)
+    assert document.text == "Text\n"
+    assert {i.code for i in document.issues} == {"word.missing_part", "word.missing_list"}
+
+
+def test_outside_addresses_are_not_followed() -> None:
+    links = (
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="a" Type="x/styles" Target="http://127.0.0.1:9/x" TargetMode="External"/>'
+        '<Relationship Id="b" Type="x/numbering" Target="../../../../etc/passwd"/></Relationships>'
+    )
+    document = read_docx(docx(para("Text"), raw={"word/_rels/document.xml.rels": links.encode()}))
+    assert document.text == "Text\n"
+
+
+@pytest.mark.parametrize("value", ["99999999999999999999", "-3", "x", ""])
+def test_strange_values(value: str) -> None:
+    wild = (
+        f'<w:p><w:pPr><w:numPr><w:ilvl w:val="{value}"/><w:numId w:val="{value}"/></w:numPr>'
+        f'<w:outlineLvl w:val="{value}"/><w:ind w:left="{value}"/></w:pPr>{run("Text")}</w:p>'
+    )
+    cell = f'<w:tc><w:tcPr><w:gridSpan w:val="{value}"/></w:tcPr>{para("Cell")}</w:tc>'
+    row = f'<w:tr><w:trPr><w:gridBefore w:val="{value}"/></w:trPr>{cell}</w:tr>'
+    level = f'<w:lvl w:ilvl="{value}"><w:start w:val="{value}"/><w:lvlText w:val="%1"/></w:lvl>'
+    numbering = (
+        f'<w:abstractNum w:abstractNumId="{value}">{level}</w:abstractNum>'
+        f'<w:num w:numId="{value}"><w:abstractNumId w:val="{value}"/></w:num>'
+    )
+    data = docx(wild, f"<w:tbl>{row}</w:tbl>", numbering=numbering)
+    assert "Text\nCell\n" in read_docx(data).text
+
+
+def test_an_empty_document() -> None:
+    assert read_docx(docx()).text == ""
+    assert read_docx(docx(para())).text in {"", "\n"}

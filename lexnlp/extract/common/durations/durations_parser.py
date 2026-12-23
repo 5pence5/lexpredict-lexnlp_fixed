@@ -72,13 +72,10 @@ class DurationParser:
         # the amount is a number of days, whichever units it was written in
         rst.duration_type = cls.DAY_UNIT
         rst.duration_type_en = ant_group[-1].duration_type_en and "day"
+        rst.value_dict = {}
         for ant in ant_group:
-            if rst.value_dict is None:
-                rst.value_dict = {ant.duration_type: float(ant.amount)}
-            elif ant.duration_type in rst.value_dict:
-                rst.value_dict[ant.duration_type] += float(ant.amount)
-            else:
-                rst.value_dict[ant.duration_type] = float(ant.amount)
+            unit = "business day" if ant.has_business_days else ant.duration_type
+            rst.value_dict[unit] = rst.value_dict.get(unit, 0.0) + float(ant.amount)
         return rst
 
     @classmethod
@@ -91,6 +88,12 @@ class DurationParser:
         # the following dur should have shorter timeframe than the preceding one
         a: DurationAnnotation = ant_group[-1]
         b: DurationAnnotation = ant
+        # "10 business days, 5 days" are two periods: neither kind of day is a part of the other
+        if a.has_business_days and (b.duration_type_en or b.duration_type) == "day":
+            return False
+        # "the first anniversary, 30 days" is a point in time and a period
+        if a.is_position or b.is_position:
+            return False
         adr = cls.DURATION_MAP.get(a.duration_type_en or a.duration_type) or 1
         bdr = cls.DURATION_MAP.get(b.duration_type_en or b.duration_type) or 1
         if bdr >= adr:

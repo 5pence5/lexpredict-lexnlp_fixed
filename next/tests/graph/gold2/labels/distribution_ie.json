@@ -1,0 +1,1392 @@
+{
+ "contract": "distribution_ie",
+ "title": "Exclusive Distribution Agreement",
+ "date": "2026-02-03",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "INTERPRETATION",
+   "parent": null,
+   "starts": "1. INTERPRETATION",
+   "ends": "marks CLONFERT and TURLACH."
+  },
+  {
+   "id": "c-1.1",
+   "label": "1.1",
+   "heading": "",
+   "parent": "c-1",
+   "starts": "1.1 In this Agreement",
+   "ends": "marks CLONFERT and TURLACH."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "APPOINTMENT",
+   "parent": null,
+   "starts": "2. APPOINTMENT",
+   "ends": "customers outside the Territory."
+  },
+  {
+   "id": "c-2.1",
+   "label": "2.1",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.1 The Manufacturer",
+   "ends": "years from the Start Date."
+  },
+  {
+   "id": "c-2.2",
+   "label": "2.2",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.2 During that",
+   "ends": "customers in Copenhagen."
+  },
+  {
+   "id": "c-2.3",
+   "label": "2.3",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "2.3 The Distributor",
+   "ends": "customers outside the Territory."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "DUTIES OF THE DISTRIBUTOR",
+   "parent": null,
+   "starts": "3. DUTIES OF THE DISTRIBUTOR",
+   "ends": "defaults of every Dealer."
+  },
+  {
+   "id": "c-3.1",
+   "label": "3.1",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.1 The Distributor",
+   "ends": "consignment is despatched."
+  },
+  {
+   "id": "c-3.1(a)",
+   "label": "3.1(a)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(a) use its best",
+   "ends": "throughout the Territory;"
+  },
+  {
+   "id": "c-3.1(b)",
+   "label": "3.1(b)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(b) keep in stock",
+   "ends": "reasonable range of spare parts;"
+  },
+  {
+   "id": "c-3.1(c)",
+   "label": "3.1(c)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(c) furnish the",
+   "ends": "its sales and stock; and"
+  },
+  {
+   "id": "c-3.1(d)",
+   "label": "3.1(d)",
+   "heading": "",
+   "parent": "c-3.1",
+   "starts": "(d) send two technicians",
+   "ends": "consignment is despatched."
+  },
+  {
+   "id": "c-3.2",
+   "label": "3.2",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.2 Should any",
+   "ends": "the Distributor's expense."
+  },
+  {
+   "id": "c-3.3",
+   "label": "3.3",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.3 In each Contract",
+   "ends": "into a non-exclusive one."
+  },
+  {
+   "id": "c-3.4",
+   "label": "3.4",
+   "heading": "",
+   "parent": "c-3",
+   "starts": "3.4 The Distributor",
+   "ends": "defaults of every Dealer."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "ORDERS AND DELIVERY",
+   "parent": null,
+   "starts": "4. ORDERS AND DELIVERY",
+   "ends": "liability for that damage."
+  },
+  {
+   "id": "c-4.1",
+   "label": "4.1",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.1 The Manufacturer",
+   "ends": "taken to have been declined."
+  },
+  {
+   "id": "c-4.2",
+   "label": "4.2",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.2 The Manufacturer",
+   "ends": " weeks of confirming it."
+  },
+  {
+   "id": "c-4.3",
+   "label": "4.3",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.3 In the event",
+   "ends": "maximum reduction of 12%."
+  },
+  {
+   "id": "c-4.4",
+   "label": "4.4",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.4 Where the ",
+   "ends": "addition, cancel the order."
+  },
+  {
+   "id": "c-4.5",
+   "label": "4.5",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "4.5 The Distributor",
+   "ends": "liability for that damage."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "PRICE AND PAYMENT",
+   "parent": null,
+   "starts": "5. PRICE AND PAYMENT",
+   "ends": "increase in its published list."
+  },
+  {
+   "id": "c-5.1",
+   "label": "5.1",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.1 The prices",
+   "ends": " less a discount of 28%."
+  },
+  {
+   "id": "c-5.2",
+   "label": "5.2",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.2 The Distributor",
+   "ends": "thirty days of its date."
+  },
+  {
+   "id": "c-5.3",
+   "label": "5.3",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.3 Sums overdue",
+   "ends": " date of actual payment."
+  },
+  {
+   "id": "c-5.4",
+   "label": "5.4",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.4 If any invoice",
+   "ends": " it has been discharged."
+  },
+  {
+   "id": "c-5.5",
+   "label": "5.5",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "5.5 The Manufacturer",
+   "ends": "increase in its published list."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "TRADE MARKS",
+   "parent": null,
+   "starts": "6. TRADE MARKS",
+   "ends": "by way of agreed damages."
+  },
+  {
+   "id": "c-6.1",
+   "label": "6.1",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.1 The Distributor",
+   "ends": "Products in the Territory."
+  },
+  {
+   "id": "c-6.2",
+   "label": "6.2",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.2 The Distributor",
+   "ends": "resembling the Trade Marks."
+  },
+  {
+   "id": "c-6.3",
+   "label": "6.3",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.3 The Distributor",
+   "ends": "infringement of the Trade Marks."
+  },
+  {
+   "id": "c-6.4",
+   "label": "6.4",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "6.4 Should the",
+   "ends": "by way of agreed damages."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "CONFIDENTIALITY AND COMPETITION",
+   "parent": null,
+   "starts": "7. CONFIDENTIALITY AND COMPETITION",
+   "ends": "termination of this Agreement."
+  },
+  {
+   "id": "c-7.1",
+   "label": "7.1",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.1 Neither party",
+   "ends": "customer lists of the other."
+  },
+  {
+   "id": "c-7.2",
+   "label": "7.2",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.2 The Distributor",
+   "ends": "competes with the Products."
+  },
+  {
+   "id": "c-7.3",
+   "label": "7.3",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "7.3 Clause 7.1",
+   "ends": "termination of this Agreement."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "SAFETY OF THE PRODUCTS",
+   "parent": null,
+   "starts": "8. SAFETY OF THE PRODUCTS",
+   "ends": "affected Products were sold."
+  },
+  {
+   "id": "c-8.1",
+   "label": "8.1",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.1 The Manufacturer",
+   "ends": " force in the Territory."
+  },
+  {
+   "id": "c-8.2",
+   "label": "8.2",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.2 The Manufacturer",
+   "ends": "complied with clause 8.1."
+  },
+  {
+   "id": "c-8.3",
+   "label": "8.3",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.3 The Manufacturer",
+   "ends": " a breach of clause 8.1."
+  },
+  {
+   "id": "c-8.4",
+   "label": "8.4",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "8.4 If the Manufacturer",
+   "ends": "affected Products were sold."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "LIMIT OF LIABILITY",
+   "parent": null,
+   "starts": "9. LIMIT OF LIABILITY",
+   "ends": "clause 8.3; or (iii) fraud."
+  },
+  {
+   "id": "c-9.1",
+   "label": "9.1",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.1 Save as provided",
+   "ends": "shall not exceed €750,000."
+  },
+  {
+   "id": "c-9.2",
+   "label": "9.2",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "9.2 The limit ",
+   "ends": "clause 8.3; or (iii) fraud."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "TERMINATION",
+   "parent": null,
+   "starts": "10. TERMINATION",
+   "ends": "Distributor paid for it."
+  },
+  {
+   "id": "c-10.1",
+   "label": "10.1",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.1 Either party",
+   "ends": " debts as they fall due."
+  },
+  {
+   "id": "c-10.2",
+   "label": "10.2",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.2 The Manufacturer",
+   "ends": "is in breach of clause 7."
+  },
+  {
+   "id": "c-10.3",
+   "label": "10.3",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.3 On the termination",
+   "ends": "within twenty-eight days."
+  },
+  {
+   "id": "c-10.4",
+   "label": "10.4",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "10.4 The Manufacturer",
+   "ends": "Distributor paid for it."
+  },
+  {
+   "id": "c-11",
+   "label": "11",
+   "heading": "GENERAL",
+   "parent": null,
+   "starts": "11. GENERAL\n11",
+   "ends": "-exclusive jurisdiction."
+  },
+  {
+   "id": "c-11.1",
+   "label": "11.1",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.1 The Distributor",
+   "ends": "consent of the Manufacturer."
+  },
+  {
+   "id": "c-11.2",
+   "label": "11.2",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.2 Any notice",
+   "ends": "office of the recipient."
+  },
+  {
+   "id": "c-11.3",
+   "label": "11.3",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "11.3 This Agreement",
+   "ends": "-exclusive jurisdiction."
+  },
+  {
+   "id": "c-FIRST-SCHEDULE",
+   "label": "FIRST SCHEDULE",
+   "heading": "The Products",
+   "parent": null,
+   "starts": "FIRST SCHEDULE",
+   "ends": "front box and a rain cover."
+  },
+  {
+   "id": "c-FIRST-SCHEDULE.1",
+   "label": "FIRST SCHEDULE.1",
+   "heading": "",
+   "parent": "c-FIRST-SCHEDULE",
+   "starts": "1. The Turlach",
+   "ends": "carrier rated at 80 kilograms."
+  },
+  {
+   "id": "c-FIRST-SCHEDULE.2",
+   "label": "FIRST SCHEDULE.2",
+   "heading": "",
+   "parent": "c-FIRST-SCHEDULE",
+   "starts": "2. The Turlach",
+   "ends": "front box and a rain cover."
+  },
+  {
+   "id": "c-SECOND-SCHEDULE",
+   "label": "SECOND SCHEDULE",
+   "heading": "Minimum purchase",
+   "parent": null,
+   "starts": "SECOND SCHEDULE",
+   "ends": "Contract Year: 600 Products"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Clonfert Cycle Works DAC",
+   "aliases": ["Manufacturer"],
+   "forms": ["CLONFERT CYCLE WORKS DAC", "Manufacturer"],
+   "count": 28,
+   "at": {
+    "clause": null,
+    "quote": "CLONFERT CYCLE WORKS DAC, a company incorporated in Ireland and having its registered office at Loughrea, County Galway (\"the Manufacturer\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Siljan Sport AB",
+   "aliases": ["Distributor"],
+   "forms": ["SILJAN SPORT AB", "Distributor"],
+   "count": 28,
+   "at": {
+    "clause": null,
+    "quote": "SILJAN SPORT AB, a company incorporated in Sweden and having its registered office at Mora (\"the Distributor\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Manufacturer",
+   "forms": ["Manufacturer"],
+   "count": 26,
+   "at": {
+    "clause": null,
+    "quote": "CLONFERT CYCLE WORKS DAC, a company incorporated in Ireland and having its registered office at Loughrea, County Galway (\"the Manufacturer\")"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Distributor",
+   "forms": ["Distributor"],
+   "count": 26,
+   "at": {
+    "clause": null,
+    "quote": "SILJAN SPORT AB, a company incorporated in Sweden and having its registered office at Mora (\"the Distributor\")"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Contract Year",
+   "forms": ["Contract Year"],
+   "count": 6,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Contract Year\" means each period of twelve months beginning on the Start Date or on an anniversary of it"
+   }
+  },
+  {
+   "id": "t4",
+   "term": "Dealer",
+   "forms": ["Dealer"],
+   "count": 2,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Dealer\" means a retailer appointed by the Distributor under clause 3.4"
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Minimum Purchase",
+   "forms": ["Minimum Purchase"],
+   "count": 1,
+   "at": {
+    "clause": "1.1",
+    "quote": "\"Minimum Purchase\" means, in respect of a Contract Year, the number of Products set against that year in the Second Schedule"
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Products",
+   "forms": ["Products"],
+   "count": 19,
+   "at": {"clause": "1.1", "quote": "\"Products\" means the bicycles described in the First Schedule"}
+  },
+  {
+   "id": "t7",
+   "term": "Start Date",
+   "forms": ["Start Date"],
+   "count": 2,
+   "at": {"clause": "1.1", "quote": "\"Start Date\" means 1 March 2026"}
+  },
+  {
+   "id": "t8",
+   "term": "Territory",
+   "forms": ["Territory"],
+   "count": 6,
+   "at": {"clause": "1.1", "quote": "\"Territory\" means Sweden, Norway and Denmark"}
+  },
+  {
+   "id": "t9",
+   "term": "Trade Marks",
+   "forms": ["Trade Marks"],
+   "count": 4,
+   "at": {"clause": "1.1", "quote": "\"Trade Marks\" means the marks CLONFERT and TURLACH."}
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["3.4"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "clause 3.4"}
+  },
+  {
+   "id": "r2",
+   "targets": ["SECOND SCHEDULE"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "Second Schedule"}
+  },
+  {
+   "id": "r3",
+   "targets": ["FIRST SCHEDULE"],
+   "relation": "refers_to",
+   "at": {"clause": "1.1", "quote": "First Schedule"}
+  },
+  {
+   "id": "r4",
+   "targets": ["3.1(c)"],
+   "relation": "breach_of",
+   "at": {"clause": "3.2", "quote": "clause 3.1(c)"}
+  },
+  {
+   "id": "r5",
+   "targets": ["2.1"],
+   "relation": "refers_to",
+   "at": {"clause": "3.3", "quote": "clause 2.1"}
+  },
+  {
+   "id": "r6",
+   "targets": ["7"],
+   "relation": "refers_to",
+   "at": {"clause": "3.4", "quote": "clause 7"}
+  },
+  {
+   "id": "r7",
+   "targets": ["6.2"],
+   "relation": "breach_of",
+   "at": {"clause": "6.4", "quote": "clause 6.2"}
+  },
+  {
+   "id": "r8",
+   "targets": ["7.1"],
+   "relation": "refers_to",
+   "at": {"clause": "7.3", "quote": "Clause 7.1"}
+  },
+  {
+   "id": "r9",
+   "targets": ["8.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.2", "quote": "clause 8.1"}
+  },
+  {
+   "id": "r10",
+   "targets": ["8.1"],
+   "relation": "breach_of",
+   "at": {"clause": "8.3", "quote": "clause 8.1"}
+  },
+  {
+   "id": "r11",
+   "targets": ["9.2"],
+   "relation": "subject_to",
+   "at": {"clause": "9.1", "quote": "Save as provided in clause 9.2"}
+  },
+  {
+   "id": "r12",
+   "targets": ["9.1"],
+   "relation": "refers_to",
+   "at": {"clause": "9.2", "quote": "clause 9.1"}
+  },
+  {
+   "id": "r13",
+   "targets": ["8.3"],
+   "relation": "refers_to",
+   "at": {"clause": "9.2", "quote": "clause 8.3"}
+  },
+  {
+   "id": "r14",
+   "targets": ["7"],
+   "relation": "breach_of",
+   "at": {"clause": "10.2", "quote": "clause 7"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.2",
+    "quote": "During that period the Manufacturer shall not supply the Products to any other person in the Territory"
+   },
+   "bearer": {"clause": "2.2", "quote": "Manufacturer"},
+   "action": {"clause": "2.2", "quote": "supply the Products to any other person in the Territory"},
+   "timing": [{"clause": "2.2", "quote": "During that period"}]
+  },
+  {
+   "id": "n-2.2-2",
+   "kind": "permission",
+   "at": {
+    "clause": "2.2",
+    "quote": "it may continue to supply its existing rental customers in Copenhagen"
+   },
+   "bearer": {"clause": "2.2", "quote": "it", "in": "it may"},
+   "action": {"clause": "2.2", "quote": "continue to supply its existing rental customers in Copenhagen"}
+  },
+  {
+   "id": "n-2.3-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2.3",
+    "quote": "The Distributor shall not actively solicit orders for the Products from customers outside the Territory."
+   },
+   "bearer": {"clause": "2.3", "quote": "Distributor"},
+   "action": {
+    "clause": "2.3",
+    "quote": "actively solicit orders for the Products from customers outside the Territory"
+   }
+  },
+  {
+   "id": "n-3.1(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1(a)",
+    "quote": "use its best endeavours to promote the sale of the Products throughout the Territory"
+   },
+   "bearer": {"clause": "3.1", "quote": "Distributor"},
+   "action": {
+    "clause": "3.1(a)",
+    "quote": "use its best endeavours to promote the sale of the Products throughout the Territory"
+   }
+  },
+  {
+   "id": "n-3.1(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1(b)",
+    "quote": "keep in stock at all times not fewer than forty of the Products together with a reasonable range of spare parts"
+   },
+   "bearer": {"clause": "3.1", "quote": "Distributor"},
+   "action": {
+    "clause": "3.1(b)",
+    "quote": "keep in stock at all times not fewer than forty of the Products together with a reasonable range of spare parts"
+   },
+   "timing": [{"clause": "3.1(b)", "quote": "at all times"}]
+  },
+  {
+   "id": "n-3.1(c)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1(c)",
+    "quote": "furnish the Manufacturer, within fourteen days of the end of each calendar quarter, with a statement of its sales and stock"
+   },
+   "bearer": {"clause": "3.1", "quote": "Distributor"},
+   "action": {
+    "clause": "3.1(c)",
+    "quote": "furnish the Manufacturer, within fourteen days of the end of each calendar quarter, with a statement of its sales and stock"
+   },
+   "counterparties": [{"clause": "3.1(c)", "quote": "Manufacturer"}],
+   "timing": [{"clause": "3.1(c)", "quote": "within fourteen days of the end of each calendar quarter"}]
+  },
+  {
+   "id": "n-3.1(d)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.1(d)",
+    "quote": "send two technicians to the Manufacturer's training course before the first consignment is despatched"
+   },
+   "bearer": {"clause": "3.1", "quote": "Distributor"},
+   "action": {"clause": "3.1(d)", "quote": "send two technicians to the Manufacturer's training course"},
+   "timing": [{"clause": "3.1(d)", "quote": "before the first consignment is despatched"}]
+  },
+  {
+   "id": "n-3.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "3.2",
+    "quote": "Should any statement under clause 3.1(c) not be received within the time allowed, the Manufacturer shall be at liberty to inspect the Distributor's books of account at the Distributor's expense."
+   },
+   "bearer": {"clause": "3.2", "quote": "Manufacturer"},
+   "action": {
+    "clause": "3.2",
+    "quote": "inspect the Distributor's books of account at the Distributor's expense"
+   },
+   "conditions": [
+    {
+     "clause": "3.2",
+     "quote": "Should any statement under clause 3.1(c) not be received within the time allowed"
+    }
+   ]
+  },
+  {
+   "id": "n-3.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.3",
+    "quote": "In each Contract Year the Distributor shall purchase from the Manufacturer not less than the Minimum Purchase"
+   },
+   "bearer": {"clause": "3.3", "quote": "Distributor"},
+   "action": {"clause": "3.3", "quote": "purchase from the Manufacturer not less than the Minimum Purchase"},
+   "counterparties": [{"clause": "3.3", "quote": "Manufacturer", "in": "Manufacturer not"}],
+   "timing": [{"clause": "3.3", "quote": "In each Contract Year"}]
+  },
+  {
+   "id": "n-3.3-2",
+   "kind": "permission",
+   "at": {
+    "clause": "3.3",
+    "quote": "failing which the Manufacturer may, by three months' notice in writing, convert the appointment made by clause 2.1 into a non-exclusive one"
+   },
+   "bearer": {"clause": "3.3", "quote": "Manufacturer", "in": "Manufacturer may"},
+   "action": {
+    "clause": "3.3",
+    "quote": "convert the appointment made by clause 2.1 into a non-exclusive one"
+   },
+   "conditions": [{"clause": "3.3", "quote": "failing which"}],
+   "timing": [{"clause": "3.3", "quote": "three months' notice in writing"}]
+  },
+  {
+   "id": "n-3.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Distributor may appoint retailers to resell the Products, provided that each of them has first agreed in writing to be bound by terms no less strict than those of clause 7"
+   },
+   "bearer": {"clause": "3.4", "quote": "Distributor", "in": "Distributor may"},
+   "action": {"clause": "3.4", "quote": "appoint retailers to resell the Products"},
+   "conditions": [
+    {
+     "clause": "3.4",
+     "quote": "provided that each of them has first agreed in writing to be bound by terms no less strict than those of clause 7"
+    }
+   ]
+  },
+  {
+   "id": "n-3.4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "3.4",
+    "quote": "The Distributor shall be answerable to the Manufacturer for the acts and defaults of every Dealer."
+   },
+   "bearer": {"clause": "3.4", "quote": "Distributor", "in": "Distributor shall"},
+   "action": {
+    "clause": "3.4",
+    "quote": "answerable to the Manufacturer for the acts and defaults of every Dealer"
+   },
+   "counterparties": [{"clause": "3.4", "quote": "Manufacturer"}]
+  },
+  {
+   "id": "n-4.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "The Manufacturer shall confirm or decline each order within five working days of its receipt."
+   },
+   "bearer": {"clause": "4.1", "quote": "Manufacturer"},
+   "action": {"clause": "4.1", "quote": "confirm or decline each order"},
+   "timing": [{"clause": "4.1", "quote": "within five working days of its receipt"}]
+  },
+  {
+   "id": "n-4.1-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.1",
+    "quote": "An order to which no reply is given in that time shall be taken to have been declined."
+   },
+   "action": {"clause": "4.1", "quote": "taken to have been declined"},
+   "conditions": [{"clause": "4.1", "quote": "to which no reply is given in that time"}]
+  },
+  {
+   "id": "n-4.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.2",
+    "quote": "The Manufacturer shall despatch the Products comprised in a confirmed order within eight weeks of confirming it."
+   },
+   "bearer": {"clause": "4.2", "quote": "Manufacturer"},
+   "action": {"clause": "4.2", "quote": "despatch the Products comprised in a confirmed order"},
+   "timing": [{"clause": "4.2", "quote": "within eight weeks of confirming it"}]
+  },
+  {
+   "id": "n-4.3-1",
+   "kind": "right",
+   "at": {
+    "clause": "4.3",
+    "quote": "In the event that despatch is delayed beyond the said eight weeks, the Distributor shall be entitled to a reduction of 2% in the price of the delayed Products for each complete week of delay, subject to a maximum reduction of 12%."
+   },
+   "bearer": {"clause": "4.3", "quote": "Distributor"},
+   "action": {
+    "clause": "4.3",
+    "quote": "a reduction of 2% in the price of the delayed Products for each complete week of delay, subject to a maximum reduction of 12%"
+   },
+   "conditions": [
+    {
+     "clause": "4.3",
+     "quote": "In the event that despatch is delayed beyond the said eight weeks"
+    }
+   ]
+  },
+  {
+   "id": "n-4.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4.4",
+    "quote": "Where the delay exceeds fourteen weeks the Distributor may, in addition, cancel the order."
+   },
+   "bearer": {"clause": "4.4", "quote": "Distributor"},
+   "action": {"clause": "4.4", "quote": "cancel the order"},
+   "conditions": [{"clause": "4.4", "quote": "Where the delay exceeds fourteen weeks"}]
+  },
+  {
+   "id": "n-4.5-1",
+   "kind": "obligation",
+   "at": {"clause": "4.5", "quote": "The Distributor shall examine each consignment on its arrival"},
+   "bearer": {"clause": "4.5", "quote": "Distributor"},
+   "action": {"clause": "4.5", "quote": "examine each consignment"},
+   "timing": [{"clause": "4.5", "quote": "on its arrival"}]
+  },
+  {
+   "id": "n-4.5-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "4.5",
+    "quote": "shall notify the Manufacturer of any visible damage within 48 hours thereafter"
+   },
+   "bearer": {"clause": "4.5", "quote": "Distributor"},
+   "action": {"clause": "4.5", "quote": "notify the Manufacturer of any visible damage"},
+   "counterparties": [{"clause": "4.5", "quote": "Manufacturer", "in": "Manufacturer of"}],
+   "timing": [{"clause": "4.5", "quote": "within 48 hours thereafter"}]
+  },
+  {
+   "id": "n-4.5-3",
+   "kind": "exemption",
+   "at": {
+    "clause": "4.5",
+    "quote": "in default of which the Manufacturer shall have no liability for that damage"
+   },
+   "bearer": {"clause": "4.5", "quote": "Manufacturer", "in": "Manufacturer shall"},
+   "action": {"clause": "4.5", "quote": "have no liability for that damage"},
+   "conditions": [{"clause": "4.5", "quote": "in default of which"}]
+  },
+  {
+   "id": "n-5.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.2",
+    "quote": "The Distributor shall pay each invoice in full within thirty days of its date."
+   },
+   "bearer": {"clause": "5.2", "quote": "Distributor"},
+   "action": {"clause": "5.2", "quote": "pay each invoice in full"},
+   "timing": [{"clause": "5.2", "quote": "within thirty days of its date"}]
+  },
+  {
+   "id": "n-5.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.3",
+    "quote": "Sums overdue from either party shall carry interest at 1% per month from the due date until the date of actual payment."
+   },
+   "action": {"clause": "5.3", "quote": "carry interest at 1% per month"},
+   "conditions": [{"clause": "5.3", "quote": "Sums overdue from either party"}],
+   "timing": [{"clause": "5.3", "quote": "from the due date until the date of actual payment"}]
+  },
+  {
+   "id": "n-5.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "5.4",
+    "quote": "If any invoice remains unpaid for more than thirty days after its due date, the Manufacturer may withhold further deliveries until it has been discharged."
+   },
+   "bearer": {"clause": "5.4", "quote": "Manufacturer"},
+   "action": {"clause": "5.4", "quote": "withhold further deliveries"},
+   "conditions": [
+    {
+     "clause": "5.4",
+     "quote": "If any invoice remains unpaid for more than thirty days after its due date"
+    }
+   ],
+   "timing": [{"clause": "5.4", "quote": "until it has been discharged"}]
+  },
+  {
+   "id": "n-5.5-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5.5",
+    "quote": "The Manufacturer shall give the Distributor not less than sixty days' notice of any increase in its published list."
+   },
+   "bearer": {"clause": "5.5", "quote": "Manufacturer"},
+   "action": {
+    "clause": "5.5",
+    "quote": "give the Distributor not less than sixty days' notice of any increase in its published list"
+   },
+   "counterparties": [{"clause": "5.5", "quote": "Distributor"}],
+   "timing": [{"clause": "5.5", "quote": "not less than sixty days' notice"}]
+  },
+  {
+   "id": "n-6.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6.1",
+    "quote": "The Distributor is authorised to use the Trade Marks solely for the purpose of selling the Products in the Territory."
+   },
+   "bearer": {"clause": "6.1", "quote": "Distributor"},
+   "action": {
+    "clause": "6.1",
+    "quote": "use the Trade Marks solely for the purpose of selling the Products in the Territory"
+   }
+  },
+  {
+   "id": "n-6.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "6.2",
+    "quote": "The Distributor shall not register, or cause to be registered, any name or mark resembling the Trade Marks."
+   },
+   "bearer": {"clause": "6.2", "quote": "Distributor"},
+   "action": {
+    "clause": "6.2",
+    "quote": "register, or cause to be registered, any name or mark resembling the Trade Marks"
+   }
+  },
+  {
+   "id": "n-6.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.3",
+    "quote": "The Distributor shall inform the Manufacturer forthwith on learning of any infringement of the Trade Marks."
+   },
+   "bearer": {"clause": "6.3", "quote": "Distributor"},
+   "action": {"clause": "6.3", "quote": "inform the Manufacturer"},
+   "counterparties": [{"clause": "6.3", "quote": "Manufacturer"}],
+   "conditions": [{"clause": "6.3", "quote": "on learning of any infringement of the Trade Marks"}],
+   "timing": [{"clause": "6.3", "quote": "forthwith"}]
+  },
+  {
+   "id": "n-6.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.4",
+    "quote": "Should the Distributor act in contravention of clause 6.2, it shall at its own cost transfer the registration to the Manufacturer within ten days of being called upon to do so"
+   },
+   "bearer": {"clause": "6.4", "quote": "it", "in": "it shall"},
+   "action": {"clause": "6.4", "quote": "transfer the registration to the Manufacturer"},
+   "counterparties": [{"clause": "6.4", "quote": "Manufacturer", "in": "Manufacturer within"}],
+   "conditions": [{"clause": "6.4", "quote": "Should the Distributor act in contravention of clause 6.2"}],
+   "timing": [{"clause": "6.4", "quote": "within ten days of being called upon to do so"}]
+  },
+  {
+   "id": "n-6.4-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "6.4",
+    "quote": "shall pay to the Manufacturer the sum of €40,000 by way of agreed damages"
+   },
+   "bearer": {"clause": "6.4", "quote": "it", "in": "it shall"},
+   "action": {
+    "clause": "6.4",
+    "quote": "pay to the Manufacturer the sum of €40,000 by way of agreed damages"
+   },
+   "counterparties": [{"clause": "6.4", "quote": "Manufacturer", "in": "Manufacturer the"}],
+   "conditions": [{"clause": "6.4", "quote": "Should the Distributor act in contravention of clause 6.2"}]
+  },
+  {
+   "id": "n-7.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7.1",
+    "quote": "Neither party shall divulge to any third party the trade secrets or the customer lists of the other."
+   },
+   "bearer": {"clause": "7.1", "quote": "Neither party"},
+   "action": {
+    "clause": "7.1",
+    "quote": "divulge to any third party the trade secrets or the customer lists of the other"
+   }
+  },
+  {
+   "id": "n-7.2-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7.2",
+    "quote": "The Distributor shall not, during the currency of this Agreement, sell any cargo bicycle which competes with the Products."
+   },
+   "bearer": {"clause": "7.2", "quote": "Distributor"},
+   "action": {"clause": "7.2", "quote": "sell any cargo bicycle which competes with the Products"},
+   "timing": [{"clause": "7.2", "quote": "during the currency of this Agreement"}]
+  },
+  {
+   "id": "n-8.1-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.1",
+    "quote": "The Manufacturer warrants that each of the Products will, on the date of its despatch, comply with the safety standards then in force in the Territory."
+   },
+   "bearer": {"clause": "8.1", "quote": "Manufacturer"},
+   "action": {
+    "clause": "8.1",
+    "quote": "warrants that each of the Products will, on the date of its despatch, comply with the safety standards then in force in the Territory"
+   }
+  },
+  {
+   "id": "n-8.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.2",
+    "quote": "The Manufacturer shall replace free of charge any of the Products found, within two years of its sale to a customer, not to have complied with clause 8.1."
+   },
+   "bearer": {"clause": "8.2", "quote": "Manufacturer"},
+   "action": {"clause": "8.2", "quote": "replace free of charge any of the Products"},
+   "conditions": [
+    {
+     "clause": "8.2",
+     "quote": "found, within two years of its sale to a customer, not to have complied with clause 8.1"
+    }
+   ]
+  },
+  {
+   "id": "n-8.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.3",
+    "quote": "The Manufacturer shall keep the Distributor indemnified against all claims by third parties arising out of a breach of clause 8.1."
+   },
+   "bearer": {"clause": "8.3", "quote": "Manufacturer"},
+   "action": {
+    "clause": "8.3",
+    "quote": "keep the Distributor indemnified against all claims by third parties"
+   },
+   "counterparties": [{"clause": "8.3", "quote": "Distributor"}],
+   "conditions": [{"clause": "8.3", "quote": "arising out of a breach of clause 8.1"}]
+  },
+  {
+   "id": "n-8.4-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8.4",
+    "quote": "If the Manufacturer announces a recall, the Distributor shall within seven days notify every Dealer to whom the affected Products were sold."
+   },
+   "bearer": {"clause": "8.4", "quote": "Distributor"},
+   "action": {"clause": "8.4", "quote": "notify every Dealer to whom the affected Products were sold"},
+   "conditions": [{"clause": "8.4", "quote": "If the Manufacturer announces a recall"}],
+   "timing": [{"clause": "8.4", "quote": "within seven days"}]
+  },
+  {
+   "id": "n-9.1-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "9.1",
+    "quote": "the aggregate liability of either party to the other in any Contract Year shall not exceed €750,000"
+   },
+   "bearer": {"clause": "9.1", "quote": "either party"},
+   "action": {"clause": "9.1", "quote": "not exceed €750,000"}
+  },
+  {
+   "id": "n-10.1-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.1",
+    "quote": "Either party may determine this Agreement forthwith by notice in writing if the other: (i) is in material breach of any of its provisions and, the breach being one which can be remedied, has not remedied it within twenty-one days of being required to do so; or (ii) is unable to pay its debts as they fall due."
+   },
+   "bearer": {"clause": "10.1", "quote": "Either party"},
+   "action": {"clause": "10.1", "quote": "determine this Agreement forthwith by notice in writing"},
+   "conditions": [
+    {
+     "clause": "10.1",
+     "quote": "if the other: (i) is in material breach of any of its provisions and, the breach being one which can be remedied, has not remedied it within twenty-one days of being required to do so; or (ii) is unable to pay its debts as they fall due"
+    }
+   ]
+  },
+  {
+   "id": "n-10.2-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.2",
+    "quote": "The Manufacturer may also determine this Agreement, by notice taking immediate effect, if the Distributor is in breach of clause 7."
+   },
+   "bearer": {"clause": "10.2", "quote": "Manufacturer"},
+   "action": {"clause": "10.2", "quote": "determine this Agreement, by notice taking immediate effect"},
+   "conditions": [{"clause": "10.2", "quote": "if the Distributor is in breach of clause 7"}]
+  },
+  {
+   "id": "n-10.3-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.3",
+    "quote": "On the termination of this Agreement, howsoever arising, the Distributor shall cease to use the Trade Marks"
+   },
+   "bearer": {"clause": "10.3", "quote": "Distributor"},
+   "action": {"clause": "10.3", "quote": "cease to use the Trade Marks"},
+   "timing": [{"clause": "10.3", "quote": "On the termination of this Agreement, howsoever arising"}]
+  },
+  {
+   "id": "n-10.3-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "10.3",
+    "quote": "shall return all samples and sales literature within twenty-eight days"
+   },
+   "bearer": {"clause": "10.3", "quote": "Distributor"},
+   "action": {"clause": "10.3", "quote": "return all samples and sales literature"},
+   "timing": [{"clause": "10.3", "quote": "within twenty-eight days"}]
+  },
+  {
+   "id": "n-10.4-1",
+   "kind": "permission",
+   "at": {
+    "clause": "10.4",
+    "quote": "The Manufacturer may, within the same period, buy back any unsold stock at the price which the Distributor paid for it."
+   },
+   "bearer": {"clause": "10.4", "quote": "Manufacturer"},
+   "action": {
+    "clause": "10.4",
+    "quote": "buy back any unsold stock at the price which the Distributor paid for it"
+   },
+   "timing": [{"clause": "10.4", "quote": "within the same period"}]
+  },
+  {
+   "id": "n-11.1-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "11.1",
+    "quote": "The Distributor shall not assign or charge the benefit of this Agreement without the prior written consent of the Manufacturer."
+   },
+   "bearer": {"clause": "11.1", "quote": "Distributor"},
+   "action": {"clause": "11.1", "quote": "assign or charge the benefit of this Agreement"},
+   "exceptions": [{"clause": "11.1", "quote": "without the prior written consent of the Manufacturer"}]
+  },
+  {
+   "id": "n-11.2-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11.2",
+    "quote": "Any notice under this Agreement shall be in writing and delivered by courier to the registered office of the recipient."
+   },
+   "action": {
+    "clause": "11.2",
+    "quote": "in writing and delivered by courier to the registered office of the recipient"
+   }
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1.1-1",
+   "relation": "during",
+   "value": 12.0,
+   "unit": "month",
+   "at": {
+    "clause": "1.1",
+    "quote": "twelve months beginning on the Start Date or on an anniversary of it"
+   },
+   "trigger": {"clause": "1.1", "quote": "the Start Date"}
+  },
+  {
+   "id": "d-1.1-2",
+   "relation": "on",
+   "date": "2026-03-01",
+   "at": {"clause": "1.1", "quote": "1 March 2026"}
+  },
+  {
+   "id": "d-2.1-1",
+   "relation": "during",
+   "value": 5.0,
+   "unit": "year",
+   "at": {"clause": "2.1", "quote": "for a period of five years from the Start Date"},
+   "trigger": {"clause": "2.1", "quote": "the Start Date"}
+  },
+  {
+   "id": "d-3.1(c)-1",
+   "relation": "within",
+   "value": 14.0,
+   "unit": "day",
+   "at": {"clause": "3.1(c)", "quote": "within fourteen days of the end of each calendar quarter"},
+   "trigger": {"clause": "3.1(c)", "quote": "the end of each calendar quarter"}
+  },
+  {
+   "id": "d-3.1(d)-1",
+   "relation": "before",
+   "at": {"clause": "3.1(d)", "quote": "before the first consignment is despatched"},
+   "trigger": {"clause": "3.1(d)", "quote": "the first consignment is despatched"}
+  },
+  {
+   "id": "d-3.3-1",
+   "relation": "at_least_before",
+   "value": 3.0,
+   "unit": "month",
+   "at": {"clause": "3.3", "quote": "three months' notice in writing"}
+  },
+  {
+   "id": "d-4.1-1",
+   "relation": "within",
+   "value": 5.0,
+   "unit": "business_day",
+   "at": {"clause": "4.1", "quote": "within five working days of its receipt"},
+   "trigger": {"clause": "4.1", "quote": "its receipt"}
+  },
+  {
+   "id": "d-4.2-1",
+   "relation": "within",
+   "value": 8.0,
+   "unit": "week",
+   "at": {"clause": "4.2", "quote": "within eight weeks of confirming it"},
+   "trigger": {"clause": "4.2", "quote": "confirming it"}
+  },
+  {
+   "id": "d-4.4-1",
+   "relation": "after",
+   "value": 14.0,
+   "unit": "week",
+   "at": {"clause": "4.4", "quote": "exceeds fourteen weeks"}
+  },
+  {
+   "id": "d-4.5-1",
+   "relation": "within",
+   "value": 48.0,
+   "unit": "hour",
+   "at": {"clause": "4.5", "quote": "within 48 hours thereafter"}
+  },
+  {
+   "id": "d-5.2-1",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "5.2", "quote": "within thirty days of its date"},
+   "trigger": {"clause": "5.2", "quote": "its date"}
+  },
+  {
+   "id": "d-5.4-1",
+   "relation": "after",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "5.4", "quote": "more than thirty days after its due date"},
+   "trigger": {"clause": "5.4", "quote": "its due date"}
+  },
+  {
+   "id": "d-5.5-1",
+   "relation": "at_least_before",
+   "value": 60.0,
+   "unit": "day",
+   "at": {"clause": "5.5", "quote": "not less than sixty days' notice"}
+  },
+  {
+   "id": "d-6.4-1",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "6.4", "quote": "within ten days of being called upon to do so"},
+   "trigger": {"clause": "6.4", "quote": "being called upon to do so"}
+  },
+  {
+   "id": "d-7.3-1",
+   "relation": "during",
+   "value": 3.0,
+   "unit": "year",
+   "at": {"clause": "7.3", "quote": "for three years after the termination of this Agreement"},
+   "trigger": {"clause": "7.3", "quote": "the termination of this Agreement"}
+  },
+  {
+   "id": "d-8.2-1",
+   "relation": "within",
+   "value": 2.0,
+   "unit": "year",
+   "at": {"clause": "8.2", "quote": "within two years of its sale to a customer"},
+   "trigger": {"clause": "8.2", "quote": "its sale to a customer"}
+  },
+  {
+   "id": "d-8.4-1",
+   "relation": "within",
+   "value": 7.0,
+   "unit": "day",
+   "at": {"clause": "8.4", "quote": "within seven days"}
+  },
+  {
+   "id": "d-10.1-1",
+   "relation": "within",
+   "value": 21.0,
+   "unit": "day",
+   "at": {"clause": "10.1", "quote": "within twenty-one days of being required to do so"},
+   "trigger": {"clause": "10.1", "quote": "being required to do so"}
+  },
+  {
+   "id": "d-10.3-1",
+   "relation": "within",
+   "value": 28.0,
+   "unit": "day",
+   "at": {"clause": "10.3", "quote": "within twenty-eight days"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-4.3-1",
+   "kind": "rate",
+   "value": "2",
+   "per": "week",
+   "cap": "12",
+   "cap_unit": "percent",
+   "at": {
+    "clause": "4.3",
+    "quote": "2% in the price of the delayed Products for each complete week of delay, subject to a maximum reduction of 12%"
+   },
+   "base": {"clause": "4.3", "quote": "the price of the delayed Products"}
+  },
+  {"id": "a-5.1-1", "kind": "percent", "value": "28", "at": {"clause": "5.1", "quote": "28%"}},
+  {
+   "id": "a-5.3-1",
+   "kind": "rate",
+   "value": "1",
+   "per": "month",
+   "at": {"clause": "5.3", "quote": "1% per month"}
+  },
+  {
+   "id": "a-6.4-1",
+   "kind": "fixed",
+   "value": "40000",
+   "currency": "EUR",
+   "at": {"clause": "6.4", "quote": "€40,000"}
+  },
+  {
+   "id": "a-9.1-1",
+   "kind": "cap",
+   "value": "750000",
+   "currency": "EUR",
+   "at": {"clause": "9.1", "quote": "€750,000"}
+  }
+ ]
+}

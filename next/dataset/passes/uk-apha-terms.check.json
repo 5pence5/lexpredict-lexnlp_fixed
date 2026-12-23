@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 135,
+ "not_shown": [
+  "d3",
+  "l12",
+  "n15",
+  "n33",
+  "n45",
+  "q4",
+  "x19",
+  "x22",
+  "x23"
+ ],
+ "disputed": {
+  "n30": {
+   "why": "'the Customer who shall ... jointly with APHA, do such things' puts the duty on both.",
+   "should": "p1, p2"
+  },
+  "n53": {
+   "why": "'APHA cannot undertake to provide services of this type for the Customer alone' reads as a statement that no exclusivity is promised, not clearly a norm."
+  }
+ }
+}

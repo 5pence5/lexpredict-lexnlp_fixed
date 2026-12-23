@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: MIT
+"""Definitions and findings that were once missed or wrong. All text is invented."""
+
+from __future__ import annotations
+
+import pytest
+
+from lexnext import extract
+from lexnext.extractors.terms import analyze
+
+BASE = (
+    '1. Definitions\n1.1 In this Agreement:\n"Goods" means jams.\n'
+    '"Order" means a request by the Buyer for Goods.\n"Buyer" means Bramble Ltd.\n'
+    "1.2 The Buyer sends each Order for Goods.\n"
+)
+
+
+def faults(text: str) -> list[tuple[str, str]]:
+    return [(f.kind, f.subject) for f in analyze(text).findings]
+
+
+def defined_at(text: str) -> list[tuple[str, str]]:
+    """The clause of every use of a term, with the clause of the definition it links to."""
+    a = analyze(text)
+    clauses = {c.id: c.full for c in a.clauses}
+    definitions = {d.id: d for d in a.definitions}
+    return [
+        (clauses[u.clause or ""], clauses[definitions[u.definition].clause or ""]) for u in a.uses
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '1.1 "Losses" means \n\nany loss, damage or cost.\n',
+        '"Fees" means \n\n(a) the monthly fee; and\n\n(b) the set-up fee.\n',
+        "Losses means \n\nany loss.\n",
+        "“Buyer\u2003” means Bramble.",
+        '1. Ann ("Buyer\x0b") buys.',
+        "1. Ann (“Buyer\u2028”) buys.",
+    ],
+)
+def test_white_space_around_a_definition(text: str) -> None:
+    assert extract(text, locale="en")
+
+
+def test_a_meaning_that_starts_below_its_term() -> None:
+    a = analyze('1. Losses\n"Losses" means\n\nany loss, damage or cost.\n2. Law. English.')
+    assert a.text[slice(*a.definitions[0].body)] == '"Losses" means\n\nany loss, damage or cost.'
+
+
+@pytest.mark.parametrize("lead", ["the ", ""])
+def test_parties_named_in_plain_brackets(lead: str) -> None:
+    text = (
+        f"(1) OAKMERE FOODS LIMITED, a company registered in England ({lead}Supplier); and\n"
+        f"(2) BRAMBLE RETAIL LIMITED, a company registered in England ({lead}Customer).\n"
+        '1. Terms\n"Goods" means jams.\n"Order" means a request by the Customer for Goods.\n'
+        "2. Supply. The Supplier supplies the Goods. The Supplier meets each Order.\n"
+        "3. Pay. The Customer pays the Supplier."
+    )
+    assert {d.term for d in analyze(text).definitions} == {"Supplier", "Customer", "Goods", "Order"}
+    assert faults(text) == []
+
+
+def test_an_article_inside_the_quotation_marks() -> None:
+    text = (
+        f"{BASE}2.1 Oak Ltd (“the Seller”) sells. The Seller shall deliver. Any claim against the "
+        "Seller is limited.\n2.2 “the Works” means building. The Works start. All Works end."
+    )
+    a = analyze(text)
+    assert [d.term for d in a.definitions][-2:] == ["Seller", "Works"]
+    assert faults(text) == []
+
+
+def test_a_definition_for_a_whole_clause() -> None:
+    text = (
+        f'{BASE}2.1 In this clause 2, "Staff" means employees.\n2.2 The Buyer may tell its Staff.\n'
+        '3.1 In this clause 3, "Staff" means lawyers.\n3.2 The Buyer may tell its Staff.'
+    )
+    links = defined_at(text)
+    assert ("2.2", "2.1") in links
+    assert ("3.2", "3.1") in links
+
+
+def test_a_limit_that_leads_into_a_list() -> None:
+    text = (
+        f'{BASE}2.1 For purposes of this Section 2:\n(a) "Taxes" means all income taxes, levies, '
+        "imposts and duties of every kind imposed by a taxing authority on the Buyer.\n"
+        '(b) "Return" means any report about Taxes.\n2.2 The Buyer shall file each Return.\n'
+        '3. Freight\n3.1 For purposes of this Section 3:\n(a) "Carrier" means the haulage company '
+        "that the Buyer appoints from time to time to carry the Goods to the warehouse.\n"
+        '(b) "Return" means a sending back of Goods.\n3.2 The Carrier shall collect each Return.'
+    )
+    assert faults(text) == []
+    links = defined_at(text)
+    assert ("2.2", "2.1(b)") in links
+    assert ("3.2", "3.1(b)") in links
+
+
+def test_a_limit_in_the_next_clause_is_not_ours() -> None:
+    a = analyze(
+        f'{BASE}2.1 The Buyer shall pay a deposit (the "Deposit").\n'
+        "2.2 In this clause 2.2, the parties agree to act in good faith.\n"
+        "3.1 The Buyer may recover the Deposit."
+    )
+    assert [d.scope for d in a.definitions] == [None] * 4
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        'provided that none of the following shall be a "Harmful Effect": changes in law',
+        'and no change in law shall be deemed to constitute a "Harmful Effect"',
+    ],
+)
+def test_an_exception_is_not_a_second_definition(words: str) -> None:
+    text = f'{BASE}2. Harm. "Harmful Effect" means any effect that harms Goods, {words}.'
+    assert ("duplicate_definition", "Harmful Effect") not in faults(text)
+
+
+def test_construed_accordingly() -> None:
+    text = (
+        f"{BASE}2.1 “Year” means a calendar year, and “Quarter” shall be construed accordingly. "
+        "The Buyer pays each Quarter of the Year. The Quarter ends on a Friday. Any Quarter may be "
+        "short."
+    )
+    assert "Quarter" in {d.term for d in analyze(text).definitions}
+    assert faults(text) == []
+
+
+def test_other_forms_of_a_term_count_as_use() -> None:
+    text = (
+        f"{BASE}2.1 “Process” means to work on data. “Control” means the power to direct a company."
+        " “Child” means a minor. “Third-Party Goods” means the jams of others.\n"
+        "2.2 Data is Processed by a company Controlled by the Buyer, not by Children.\n"
+        "2.3 The Buyer returns Third Party Goods."
+    )
+    assert faults(text) == []
+
+
+def test_an_undefined_term_that_starts_with_a_defined_one() -> None:
+    text = (
+        f'{BASE}2.1 "Net Sales" means money. The Net Sales are paid. The Buyer shall send the Net '
+        "Sales Report monthly. The Net Sales Report shall be true. The Buyer signs each Net Sales "
+        "Report. The Buyer Goods are jams and the Buyer Goods are sweet."
+    )
+    assert faults(text) == [("undefined_term", "Net Sales Report")]
+
+
+def test_definitions_without_quotation_marks() -> None:
+    text = (
+        "1. Interpretation\n1.1 The definitions in this clause apply in this agreement.\n"
+        "Business Day: a day other than a Saturday or Sunday.\nCommencement Date: 1 April 2024.\n"
+        "Term: the period from the Commencement Date.\nVAT: value added tax.\n"
+        "1.2 Clause headings do not matter."
+    )
+    assert [d.term for d in analyze(text).definitions] == [
+        *("Business Day", "Commencement Date", "Term", "VAT"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "2. Fee. As set out in Section [***] or Clause [ * ].",
+        "2. Fee. The services in this section • Support is given.",
+        "2. Fee. The costs in Section 1.1, or (iii) any other costs.",
+        '2. Fee. Give the fee (if none, write "none") and tax (if none, write "none").',
+        "2. Fee. See this Amendment 2. Under this Amendment 2, or by this Amendment 2, it ends.",
+        '2. Fee. Each Order has a kit, an IVK ("Installed Volume Kit"). The IVK is sold.',
+        '2. Fee. The "Term" shall begin today. The Term ends. After the Term, all Terms end.',
+        "2. Lists\nA. One\n1. Pay. Now.\nB. Two\n1. Quit. Later.",
+    ],
+)
+def test_no_fault_here(text: str) -> None:
+    assert faults(f"{BASE}{text}") == []
+
+
+@pytest.mark.parametrize(
+    "words",
+    ["terminated under Section 2", "subject to termination pursuant to the terms of Section 2"],
+)
+def test_a_clause_cited_for_something_it_is_not_about(words: str) -> None:
+    text = (
+        f"1. Term. It lasts a year, {words}.\n2. Warranties. Jam is sweet.\n"
+        "3. Termination. Either party may terminate this Agreement by notice."
+    )
+    assert faults(text) == [("reference_title_mismatch", "2")]
+
+
+def test_findings_at_one_place_come_in_the_order_of_the_text() -> None:
+    names = ("First Plan", "Second Plan", "Third Plan", "Fourth Plan", "Fifth Plan")
+    text = f'"Detail" means each {", ".join(names)}.\n'
+    text += "".join(f'"{name}" means a Detail for one year.\n' for name in names)
+    found = [f for f in analyze(text).findings if f.kind == "circular_definition"]
+    assert [text[slice(*f.related[0])] for f in found] == list(names)

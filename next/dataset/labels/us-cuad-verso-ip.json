@@ -1,0 +1,726 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-verso-ip",
+ "language": "en",
+ "title": "VERSOTECHNOLOGIESINC 12 28 2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "intellectual property",
+ "split": "dev",
+ "group": "cuad-versotechnologiesinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "6e8bb4c94c61b71c7b1583aabc6bfce2214f398a43577e48bac526a46a9b5f1f",
+ "guide": "1.2",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "ASSIGNMENT",
+   "at": {
+    "start": 1167,
+    "end": 3388,
+    "quote": "ASSIGNMENT:\n\nNOW, THEREFORE, for good and valuable consideration, the receipt and adequacy of which are hereby acknowledged, Seller does hereby transfer, sell, assign, convey and deliver to Backhaul all right, title and interest in, to and under the Assigned Intellectual Property, including, without limitation, the Trademarks and Patents set forth on Schedules A and B hereof, respectively, and all goodwill of the Purchased Business associated therewith. Seller hereby covenants and agrees, that from time to time forthwith upon the reasonable written request of Backhaul or Buyer, that Seller will, at Backhaul's cost and expense, do, execute, acknowledge and deliver or cause to be done, executed, acknowledged and delivered, each and all of such further acts, deeds, assignments, transfers, conveyances and assurances as may reasonably be required by Backhaul or Buyer in order to transfer, assign, convey and deliver unto and vest in Backhaul title to all right, title and interest of Seller in, to and under the Assigned Intellectual Property.\n\nThis Intellectual Property Agreement is subject in all respects to the terms and conditions of the Asset Purchase Agreement and is intended only to document the assignment of the Assigned Intellectual Property. Nothing contained in this Intellectual Property Agreement shall be deemed to supersede any of the obligations, agreements, representations, covenants or warranties of Seller and Buyer contained in the Asset Purchase Agreement.\n\nThis Intellectual Property Agreement shall be construed and interpreted according to the laws of the State of Georgia, applicable contracts to be wholly performed within the State of Georgia.\n\n\n\n\n\n\n\nThis Intellectual Property Agreement may be executed in one or more counterparts, and by the different parties hereto in separate counterparts, each of which when executed shall be deemed to be an original, but all of which taken together shall constitute one and the same agreement. Delivery of an executed counterpart of a signature page to this Intellectual Property Agreement by facsimile shall be effective as delivery of a manually executed counterpart of this Intellectual Property Agreement.\n\n[Signature Page to Follow]\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "sA",
+   "label": "Schedule A",
+   "at": {
+    "start": 4964,
+    "end": 5001,
+    "quote": "SCHEDULE A\n\n\n\n[INTENTIONALLY OMITTED]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "sB",
+   "label": "Schedule B",
+   "at": {
+    "start": 5009,
+    "end": 5046,
+    "quote": "SCHEDULE B\n\n\n\n[INTENTIONALLY OMITTED]"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "NMS COMMUNICATIONS CORP.",
+   "kind": "company",
+   "role": "Seller",
+   "aliases": [
+    "Seller",
+    "NMS Communications Corporation"
+   ],
+   "at": {
+    "start": 196,
+    "end": 220,
+    "quote": "NMS COMMUNICATIONS CORP."
+   },
+   "mentions": [
+    {
+     "start": 196,
+     "end": 220,
+     "quote": "NMS COMMUNICATIONS CORP."
+    },
+    {
+     "start": 247,
+     "end": 253,
+     "quote": "Seller"
+    },
+    {
+     "start": 350,
+     "end": 356,
+     "quote": "Seller"
+    },
+    {
+     "start": 614,
+     "end": 620,
+     "quote": "Seller"
+    },
+    {
+     "start": 1292,
+     "end": 1298,
+     "quote": "Seller"
+    },
+    {
+     "start": 1625,
+     "end": 1631,
+     "quote": "Seller"
+    },
+    {
+     "start": 1757,
+     "end": 1763,
+     "quote": "Seller"
+    },
+    {
+     "start": 2159,
+     "end": 2165,
+     "quote": "Seller"
+    },
+    {
+     "start": 2598,
+     "end": 2604,
+     "quote": "Seller"
+    },
+    {
+     "start": 3541,
+     "end": 3565,
+     "quote": "NMS COMMUNICATIONS CORP."
+    },
+    {
+     "start": 4035,
+     "end": 4065,
+     "quote": "NMS Communications Corporation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "VERSO BACKHAUL SOLUTIONS, INC.",
+   "kind": "company",
+   "role": "Backhaul",
+   "aliases": [
+    "Backhaul"
+   ],
+   "at": {
+    "start": 261,
+    "end": 291,
+    "quote": "VERSO BACKHAUL SOLUTIONS, INC."
+   },
+   "mentions": [
+    {
+     "start": 261,
+     "end": 291,
+     "quote": "VERSO BACKHAUL SOLUTIONS, INC."
+    },
+    {
+     "start": 317,
+     "end": 325,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 894,
+     "end": 902,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 995,
+     "end": 1003,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1128,
+     "end": 1136,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1357,
+     "end": 1365,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1733,
+     "end": 1741,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1773,
+     "end": 1781,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 2024,
+     "end": 2032,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 2108,
+     "end": 2116,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 3665,
+     "end": 3695,
+     "quote": "VERSO BACKHAUL SOLUTIONS, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Verso Technologies, Inc.",
+   "kind": "company",
+   "role": "Buyer",
+   "aliases": [
+    "Buyer",
+    "Verso Technologies"
+   ],
+   "at": {
+    "start": 361,
+    "end": 385,
+    "quote": "Verso Technologies, Inc."
+   },
+   "not_in": [
+    "Buyer Designee"
+   ],
+   "note": "Does not sign, but may ask for further assurances.",
+   "mentions": [
+    {
+     "start": 361,
+     "end": 385,
+     "quote": "Verso Technologies, Inc."
+    },
+    {
+     "start": 413,
+     "end": 418,
+     "quote": "Buyer"
+    },
+    {
+     "start": 559,
+     "end": 564,
+     "quote": "Buyer"
+    },
+    {
+     "start": 873,
+     "end": 878,
+     "quote": "Buyer"
+    },
+    {
+     "start": 973,
+     "end": 978,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1118,
+     "end": 1123,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1745,
+     "end": 1750,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2036,
+     "end": 2041,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2609,
+     "end": 2614,
+     "quote": "Buyer"
+    },
+    {
+     "start": 4621,
+     "end": 4639,
+     "quote": "Verso Technologies"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 107,
+    "end": 138,
+    "quote": "Intellectual Property Agreement"
+   },
+   "meaning": {
+    "start": 63,
+    "end": 99,
+    "quote": "THIS INTELLECTUAL PROPERTY AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 107,
+     "end": 138,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 2225,
+     "end": 2256,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 2457,
+     "end": 2488,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 2664,
+     "end": 2695,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 2863,
+     "end": 2894,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 3206,
+     "end": 3237,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 3325,
+     "end": 3356,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 3468,
+     "end": 3499,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 4195,
+     "end": 4226,
+     "quote": "Intellectual Property Agreement"
+    },
+    {
+     "start": 4769,
+     "end": 4800,
+     "quote": "Intellectual Property Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 247,
+    "end": 253,
+    "quote": "Seller"
+   },
+   "meaning": {
+    "start": 196,
+    "end": 220,
+    "quote": "NMS COMMUNICATIONS CORP."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 247,
+     "end": 253,
+     "quote": "Seller"
+    },
+    {
+     "start": 350,
+     "end": 356,
+     "quote": "Seller"
+    },
+    {
+     "start": 614,
+     "end": 620,
+     "quote": "Seller"
+    },
+    {
+     "start": 1292,
+     "end": 1298,
+     "quote": "Seller"
+    },
+    {
+     "start": 1625,
+     "end": 1631,
+     "quote": "Seller"
+    },
+    {
+     "start": 1757,
+     "end": 1763,
+     "quote": "Seller"
+    },
+    {
+     "start": 2159,
+     "end": 2165,
+     "quote": "Seller"
+    },
+    {
+     "start": 2598,
+     "end": 2604,
+     "quote": "Seller"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 317,
+    "end": 325,
+    "quote": "Backhaul"
+   },
+   "meaning": {
+    "start": 261,
+    "end": 291,
+    "quote": "VERSO BACKHAUL SOLUTIONS, INC."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 317,
+     "end": 325,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 894,
+     "end": 902,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 995,
+     "end": 1003,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1128,
+     "end": 1136,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1357,
+     "end": 1365,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1733,
+     "end": 1741,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 1773,
+     "end": 1781,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 2024,
+     "end": 2032,
+     "quote": "Backhaul"
+    },
+    {
+     "start": 2108,
+     "end": 2116,
+     "quote": "Backhaul"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 413,
+    "end": 418,
+    "quote": "Buyer"
+   },
+   "meaning": {
+    "start": 361,
+    "end": 385,
+    "quote": "Verso Technologies, Inc."
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 413,
+     "end": 418,
+     "quote": "Buyer"
+    },
+    {
+     "start": 559,
+     "end": 564,
+     "quote": "Buyer"
+    },
+    {
+     "start": 873,
+     "end": 878,
+     "quote": "Buyer"
+    },
+    {
+     "start": 908,
+     "end": 913,
+     "quote": "Buyer"
+    },
+    {
+     "start": 973,
+     "end": 978,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1118,
+     "end": 1123,
+     "quote": "Buyer"
+    },
+    {
+     "start": 1745,
+     "end": 1750,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2036,
+     "end": 2041,
+     "quote": "Buyer"
+    },
+    {
+     "start": 2609,
+     "end": 2614,
+     "quote": "Buyer"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 513,
+    "end": 537,
+    "quote": "Asset Purchase Agreement"
+   },
+   "meaning": {
+    "start": 440,
+    "end": 506,
+    "quote": "that certain Asset Purchase Agreement, dated as of the date hereof"
+   },
+   "uses": [
+    {
+     "start": 453,
+     "end": 477,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 513,
+     "end": 537,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 681,
+     "end": 705,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 832,
+     "end": 856,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 943,
+     "end": 967,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 1085,
+     "end": 1109,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 2319,
+     "end": 2343,
+     "quote": "Asset Purchase Agreement"
+    },
+    {
+     "start": 2632,
+     "end": 2656,
+     "quote": "Asset Purchase Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1694,
+    "end": 1750,
+    "quote": "upon the reasonable written request of Backhaul or Buyer"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "agreement",
+   "at": {
+    "start": 154,
+    "end": 171,
+    "quote": "December 20, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "signature",
+   "at": {
+    "start": 3840,
+    "end": 3866,
+    "quote": "20th day of December, 2007"
+   },
+   "note": "Date of the notary acknowledgment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2013-11-01",
+   "role": "other",
+   "at": {
+    "start": 4376,
+    "end": 4392,
+    "quote": "November 1, 2013"
+   },
+   "note": "Expiry of the notary commission, not of the contract.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2007-12-20",
+   "role": "signature",
+   "at": {
+    "start": 4439,
+    "end": 4465,
+    "quote": "20th day of December, 2007"
+   },
+   "note": "Date of the notary acknowledgment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2010-08-10",
+   "role": "other",
+   "at": {
+    "start": 4941,
+    "end": 4954,
+    "quote": "Aug. 10, 2010"
+   },
+   "note": "Expiry of the notary commission, not of the contract.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "anchor": {
+    "start": 1699,
+    "end": 1750,
+    "quote": "the reasonable written request of Backhaul or Buyer"
+   },
+   "at": {
+    "start": 1684,
+    "end": 1750,
+    "quote": "forthwith upon the reasonable written request of Backhaul or Buyer"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1764,
+    "end": 1768,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1802,
+    "end": 2217,
+    "quote": "do, execute, acknowledge and deliver or cause to be done, executed, acknowledged and delivered, each and all of such further acts, deeds, assignments, transfers, conveyances and assurances as may reasonably be required by Backhaul or Buyer in order to transfer, assign, convey and deliver unto and vest in Backhaul title to all right, title and interest of Seller in, to and under the Assigned Intellectual Property"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "At Backhaul's cost and expense.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "sA",
+    "sB"
+   ],
+   "at": {
+    "start": 1520,
+    "end": 1537,
+    "quote": "Schedules A and B"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

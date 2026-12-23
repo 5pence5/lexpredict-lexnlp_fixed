@@ -21,7 +21,7 @@ LexNLP provides functionality such as:
 
 -  Pre-trained word embedding and topic models, broadly and for specific
    practice areas
--  Pre-trained classifiers for document type and clause type
+-  Pre-trained classifiers that tell whether a document is a contract, and which type
 -  Broad range of fact extraction, such as:
 
    -  Monetary amounts, non-monetary amounts, percentages, ratios
@@ -418,7 +418,7 @@ Quick Setup (uv + pyproject)
    uv python install 3.13
    uv venv --python 3.13 .venv
    uv pip install --python .venv/bin/python -e ".[dev,test]"
-   ./.venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model
+   ./.venv/bin/python scripts/bootstrap_assets.py --nltk
 
 Optional dependency extras
 --------------------------

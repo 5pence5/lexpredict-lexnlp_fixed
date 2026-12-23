@@ -1,0 +1,2308 @@
+{
+ "title": "Medical drawings content license",
+ "summary": "WebMD licenses its anatomical line drawings to Emdeon for use in software, for $5,000 a year, until August 31, 2006.",
+ "source": "WebMD Health Corp., Form S-1/A, filed September 8, 2005, Exhibit 10.7",
+ "clauses": [
+  {
+   "number": "Signature",
+   "title": "Signature block",
+   "quote": "AGREED TO AND ACCEPTED:"
+  },
+  {
+   "number": "Exhibit A",
+   "title": "Content to be provided",
+   "quote": "EXHIBIT A\n\nCONTENT TO BE PROVIDED"
+  },
+  {
+   "number": "Exhibit B",
+   "title": "Fees",
+   "quote": "EXHIBIT B\n\nFEES"
+  },
+  {
+   "number": "Terms and Conditions",
+   "title": "Terms and conditions",
+   "quote": "TERMS AND CONDITIONS"
+  },
+  {
+   "number": "1",
+   "title": "Content",
+   "quote": "1. Content."
+  },
+  {
+   "number": "1(a)",
+   "title": "Description",
+   "quote": "(a) Description."
+  },
+  {
+   "number": "1(b)",
+   "title": "License",
+   "quote": "(b) License."
+  },
+  {
+   "number": "1(c)",
+   "title": "Updates",
+   "quote": "(c) Updates."
+  },
+  {
+   "number": "1(d)",
+   "title": "Format",
+   "quote": "(d) Format."
+  },
+  {
+   "number": "1(e)",
+   "title": "Editorial control",
+   "quote": "(e)",
+   "within": "(e) WebMD retains"
+  },
+  {
+   "number": "1(f)",
+   "title": "Replacement content",
+   "quote": "(f)",
+   "within": "(f) From time to time"
+  },
+  {
+   "number": "1(g)",
+   "title": "No medical advice",
+   "quote": "(g)",
+   "within": "(g) WebMD does not"
+  },
+  {
+   "number": "2",
+   "title": "Intellectual property",
+   "quote": "2. Intellectual Property."
+  },
+  {
+   "number": "3",
+   "title": "Term and termination",
+   "quote": "3. Term and Termination."
+  },
+  {
+   "number": "3(a)",
+   "title": "Term",
+   "quote": "(a) Term."
+  },
+  {
+   "number": "3(b)",
+   "title": "Termination",
+   "quote": "(b) Termination."
+  },
+  {
+   "number": "3(c)",
+   "title": "Survival",
+   "quote": "(c) Survival."
+  },
+  {
+   "number": "4",
+   "title": "Fees and payment",
+   "quote": "4. Fees and Payment."
+  },
+  {
+   "number": "4(a)",
+   "title": "Payments",
+   "quote": "(a) Payments."
+  },
+  {
+   "number": "4(b)",
+   "title": "Taxes",
+   "quote": "(b) Taxes."
+  },
+  {
+   "number": "4(c)",
+   "title": "Interest on late payments",
+   "quote": "(c)",
+   "within": "(c) Late payments"
+  },
+  {
+   "number": "5",
+   "title": "Trademark license",
+   "quote": "5. Trademark License."
+  },
+  {
+   "number": "5(a)",
+   "title": "Use of WebMD marks",
+   "quote": "(a)",
+   "within": "(a) Emdeon is hereby granted"
+  },
+  {
+   "number": "6",
+   "title": "Disclaimer",
+   "quote": "6. Disclaimer."
+  },
+  {
+   "number": "6 (second)",
+   "title": "Confidentiality",
+   "quote": "6. Confidentiality."
+  },
+  {
+   "number": "6(a)",
+   "title": "Confidential information",
+   "quote": "(a) Confidential Information."
+  },
+  {
+   "number": "6(b)",
+   "title": "Trade secrets",
+   "quote": "(b) Trade Secrets."
+  },
+  {
+   "number": "6(c)",
+   "title": "Requirements",
+   "quote": "(c) Requirements."
+  },
+  {
+   "number": "6(d)",
+   "title": "Return of information",
+   "quote": "(d) Return of Information."
+  },
+  {
+   "number": "7",
+   "title": "Assignment",
+   "quote": "7. Assignment."
+  },
+  {
+   "number": "8",
+   "title": "General",
+   "quote": "8. General."
+  },
+  {
+   "number": "8(a)",
+   "title": "Notices",
+   "quote": "(a) Notices."
+  },
+  {
+   "number": "8(b)",
+   "title": "Governing law, venue and jurisdiction",
+   "quote": "(b) Governing Law, Venue and Jurisdiction."
+  },
+  {
+   "number": "8(c)",
+   "title": "Force majeure",
+   "quote": "(c) Force Majeure."
+  },
+  {
+   "number": "8(d)",
+   "title": "Relationship",
+   "quote": "(d) Relationship."
+  },
+  {
+   "number": "8(e)",
+   "title": "Severability and non-waiver",
+   "quote": "(e) Severability and Non-Waiver."
+  },
+  {
+   "number": "8(f)",
+   "title": "Counterparts",
+   "quote": "(f) Counterparts."
+  },
+  {
+   "number": "8(g)",
+   "title": "Complete agreement",
+   "quote": "(g) Complete Agreement."
+  }
+ ],
+ "facts": [
+  {
+   "key": "emdeon",
+   "kind": "party",
+   "quote": "Emdeon Corporation",
+   "within": "Emdeon Corporation a Delaware",
+   "value": {
+    "type": "text",
+    "normalized": "Emdeon Corporation"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "short": "Emdeon",
+    "role": "licensee",
+    "entity_type": "corporation",
+    "jurisdiction": "Delaware"
+   }
+  },
+  {
+   "key": "webmd",
+   "kind": "party",
+   "quote": "WebMD, Inc.",
+   "within": "WebMD, Inc. a Georgia",
+   "value": {
+    "type": "text",
+    "normalized": "WebMD, Inc."
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "short": "WebMD",
+    "role": "licensor",
+    "entity_type": "corporation",
+    "jurisdiction": "Georgia"
+   }
+  },
+  {
+   "key": "d_agr",
+   "kind": "term.definition",
+   "quote": "This Content License Agreement (this \"Agreement\")",
+   "value": {
+    "type": "text",
+    "normalized": "Agreement"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "term": "Agreement",
+    "meaning": "This content license agreement."
+   }
+  },
+  {
+   "key": "d_eff",
+   "kind": "term.definition",
+   "quote": "October 1, 2005 (the \"Effective Date\")",
+   "value": {
+    "type": "text",
+    "normalized": "Effective Date"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "term": "Effective Date",
+    "meaning": "October 1, 2005, the day the agreement starts."
+   }
+  },
+  {
+   "key": "d_soft",
+   "kind": "term.definition",
+   "quote": "various software products it has all right title and interest to (the \"Software\")",
+   "value": {
+    "type": "text",
+    "normalized": "Software"
+   },
+   "confidence": 0.85,
+   "attributes": {
+    "term": "Software",
+    "meaning": "The software products the content may be used in. None is named."
+   }
+  },
+  {
+   "key": "d_cont",
+   "kind": "term.definition",
+   "quote": "Content to be provided under this Agreement is specified on Exhibit A (the \"Content\").",
+   "value": {
+    "type": "text",
+    "normalized": "Content"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "term": "Content",
+    "meaning": "The material listed in Exhibit A: the entire set of Anatomical Line Drawings."
+   }
+  },
+  {
+   "key": "d_exp",
+   "kind": "term.definition",
+   "quote": "Expiration Date: August 31, 2006",
+   "value": {
+    "type": "text",
+    "normalized": "Expiration Date"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Expiration Date",
+    "meaning": "August 31, 2006, the day the agreement ends unless terminated earlier or renewed."
+   }
+  },
+  {
+   "key": "eff",
+   "kind": "date",
+   "quote": "October 1, 2005",
+   "value": {
+    "type": "date",
+    "year": 2005,
+    "month": 10,
+    "day": 1
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Effective date"
+   }
+  },
+  {
+   "key": "exp",
+   "kind": "date",
+   "quote": "August 31, 2006",
+   "value": {
+    "type": "date",
+    "year": 2006,
+    "month": 8,
+    "day": 31
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Expiration date"
+   }
+  },
+  {
+   "key": "d_upd",
+   "kind": "term.definition",
+   "quote": "reprint, issue a new edition, change or modify the edition, or otherwise enhance or edit the Content Emdeon has licensed (collectively, \"Updates\")",
+   "value": {
+    "type": "text",
+    "normalized": "Updates"
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "term": "Updates",
+    "meaning": "Any reprint, new edition, change or enhancement of the licensed content."
+   }
+  },
+  {
+   "key": "d_fmt",
+   "kind": "term.definition",
+   "quote": "a mutually agreeable format (the \"Format\")",
+   "value": {
+    "type": "text",
+    "normalized": "Format"
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "term": "Format",
+    "meaning": "The delivery format both parties agree on."
+   }
+  },
+  {
+   "key": "d_init",
+   "kind": "term.definition",
+   "quote": "effective as of the Effective Date and shall expire on the Expiration Date set forth above (the \"Initial Term\")",
+   "value": {
+    "type": "text",
+    "normalized": "Initial Term"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Initial Term",
+    "meaning": "The first term: October 1, 2005 to August 31, 2006."
+   }
+  },
+  {
+   "key": "d_marks",
+   "kind": "term.definition",
+   "quote": "WebMD's trademarks and logos (\"Marks\")",
+   "value": {
+    "type": "text",
+    "normalized": "Marks"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "term": "Marks",
+    "meaning": "WebMD's trademarks and logos."
+   }
+  },
+  {
+   "key": "d_ci",
+   "kind": "term.definition",
+   "quote": "\"Confidential Information\" means any data, materials or information that is disclosed by either party to the other party during the term hereof, in oral or written form, and which is marked or otherwise reasonably identified as \"confidential\" or \"proprietary\".",
+   "value": {
+    "type": "text",
+    "normalized": "Confidential Information"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "term": "Confidential Information",
+    "meaning": "Information one party discloses during the term and identifies as confidential, subject to five listed exclusions."
+   }
+  },
+  {
+   "key": "d_ts",
+   "kind": "term.definition",
+   "quote": "\"Trade Secrets\" shall mean Confidential Information, including but not limited to technical or non-technical data, a formula, a pattern, a compilation, a program, a device, a method, a technique, a drawing, a process, financial data, financial plans, product plans, or a list of actual or potential customers or suppliers, in any form or format, which is not commonly known by or available to the public and which: (i) derives economic value, actual or potential, from not being generally known to and not being readily ascertainable by proper means by other persons who can obtain economic value from its disclosure or use, and (ii) is the subject of efforts that are reasonable under the circumstances to maintain its secrecy.",
+   "value": {
+    "type": "text",
+    "normalized": "Trade Secrets"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "term": "Trade Secrets",
+    "meaning": "Confidential information that has value because it is secret and is reasonably protected."
+   }
+  },
+  {
+   "key": "d_assign",
+   "kind": "term.definition",
+   "quote": "sell, assign, transfer or hypothecate (all hereinafter referred to as \"assign\" or \"assignment\")",
+   "value": {
+    "type": "text",
+    "normalized": "assignment"
+   },
+   "confidence": 0.95,
+   "attributes": {
+    "term": "assignment",
+    "meaning": "Any sale, assignment, transfer or pledge of the agreement."
+   }
+  },
+  {
+   "key": "grant",
+   "kind": "obligation",
+   "quote": "WebMD agrees to grant, and Emdeon agrees to accept, a license to use the Content",
+   "value": null,
+   "confidence": 0.9,
+   "attributes": {
+    "action": "Grant Emdeon a license to use the content"
+   }
+  },
+  {
+   "key": "exa",
+   "kind": "obligation",
+   "quote": "WebMD shall provide Content as follows:\n\nThe entire set of Anatomical Line Drawings.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Provide the entire set of Anatomical Line Drawings"
+   }
+  },
+  {
+   "key": "m5000",
+   "kind": "money",
+   "quote": "$5,000",
+   "value": {
+    "type": "money",
+    "amount": "5000",
+    "currency": "USD"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Content fee per year"
+   }
+  },
+  {
+   "key": "m150",
+   "kind": "money",
+   "quote": "$150",
+   "value": {
+    "type": "money",
+    "amount": "150",
+    "currency": "USD"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Charge per additional drawing"
+   }
+  },
+  {
+   "key": "extra",
+   "kind": "obligation",
+   "quote": "Additional anatomical line drawings shall be licensed to Emdeon at an incremental charge of $150 per drawing.",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "License additional line drawings for $150 each"
+   }
+  },
+  {
+   "key": "provide",
+   "kind": "obligation",
+   "quote": "WebMD hereby agrees to provide Emdeon the Content described on Exhibit A",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Provide the drawings described in Exhibit A"
+   }
+  },
+  {
+   "key": "lic",
+   "kind": "permission",
+   "quote": "Emdeon is hereby authorized and licensed to use the Content by making such Content available to third parties verbatim or as source material via the Software",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Make the content available to third parties through the software",
+    "condition": "Emdeon complies with the agreement"
+   }
+  },
+  {
+   "key": "lic2",
+   "kind": "permission",
+   "quote": "the right to use, reproduce, copy and publish the Content solely in connection with the Software",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Copy and publish the content, only with the software",
+    "condition": "Emdeon complies with the agreement"
+   }
+  },
+  {
+   "key": "place",
+   "kind": "permission",
+   "quote": "Emdeon may determine the placement and formatting of the Content in the Software",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Choose where and how content appears in the software"
+   }
+  },
+  {
+   "key": "notrans",
+   "kind": "prohibition",
+   "quote": "Such license is a non-exclusive, non-transferrable and worldwide license",
+   "value": null,
+   "confidence": 0.82,
+   "attributes": {
+    "action": "Transfer the content license to anyone else"
+   }
+  },
+  {
+   "key": "subst",
+   "kind": "prohibition",
+   "quote": "may not change the substance of the Content to any extent whatsoever without WebMD's written approval of the change",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Change the substance of the content",
+    "condition": "Unless WebMD approves the change in writing"
+   }
+  },
+  {
+   "key": "optupd",
+   "kind": "permission",
+   "quote": "Emdeon has the option, at no additional cost, to receive the most recent Update",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Receive the most recent update at no extra cost",
+    "condition": "WebMD updates the licensed content"
+   }
+  },
+  {
+   "key": "notupd",
+   "kind": "obligation",
+   "quote": "WebMD shall promptly notify Emdeon when a new Update is available.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Tell Emdeon when a new update is available"
+   }
+  },
+  {
+   "key": "dl_upd",
+   "kind": "deadline",
+   "quote": "promptly",
+   "within": "WebMD shall promptly notify",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Tell Emdeon about a new update",
+    "direction": "within",
+    "anchor": "new update becoming available"
+   }
+  },
+  {
+   "key": "fmt",
+   "kind": "obligation",
+   "quote": "WebMD agrees to provide Emdeon the Content, including any Updates, in a mutually agreeable format",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Provide content and updates in an agreed format"
+   }
+  },
+  {
+   "key": "refmt",
+   "kind": "obligation",
+   "quote": "WebMD shall bear the cost of any reformatting necessary to provide the Content in the Format.",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Pay for reformatting content into the agreed format"
+   }
+  },
+  {
+   "key": "integ",
+   "kind": "obligation",
+   "quote": "Emdeon shall bear all the cost associated with the integration of the Content into the Software.",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Pay all costs of integrating content into the software"
+   }
+  },
+  {
+   "key": "edit",
+   "kind": "permission",
+   "quote": "WebMD retains absolute editorial control over the Content.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Keep complete editorial control over the content"
+   }
+  },
+  {
+   "key": "othmarks",
+   "kind": "permission",
+   "quote": "WebMD's right to place other marks (such as third party marks) within the Content",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Place other marks, including third-party marks, in the content"
+   }
+  },
+  {
+   "key": "super",
+   "kind": "obligation",
+   "quote": "WebMD will provide Content that supersedes and replaces Content previously provided",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Provide replacement content from time to time"
+   }
+  },
+  {
+   "key": "repl",
+   "kind": "obligation",
+   "quote": "Emdeon will either (a) remove the superseded Content and replace it with the replacement Content or (b) note at the top of the superseded Content that it has been replaced and give a hypertext link to the replacement Content.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Replace outdated content, or label it and link the replacement",
+    "condition": "WebMD has sent replacement content"
+   }
+  },
+  {
+   "key": "dl_repl",
+   "kind": "deadline",
+   "quote": "Promptly after receipt of replacement Content",
+   "value": null,
+   "confidence": 0.92,
+   "attributes": {
+    "action": "Replace or label outdated content",
+    "direction": "within",
+    "anchor": "receipt of replacement content"
+   }
+  },
+  {
+   "key": "info",
+   "kind": "obligation",
+   "quote": "Emdeon agrees that the Content is to be used for informational and educational purposes only.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Use the content only for information and education"
+   }
+  },
+  {
+   "key": "rely",
+   "kind": "prohibition",
+   "quote": "it shall not rely, or promote reliance, on the Content as a substitute for the professional judgment of a health care professional in diagnosing and treating patients",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Rely on content, or promote it, instead of professional medical judgment"
+   }
+  },
+  {
+   "key": "own",
+   "kind": "permission",
+   "quote": "WebMD or its suppliers retain all worldwide right, title, and interest in and to the Content",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Keep all ownership of the content, with its suppliers"
+   }
+  },
+  {
+   "key": "reserve",
+   "kind": "permission",
+   "quote": "All rights in the Content not expressly granted by WebMD to Emdeon are reserved to WebMD.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Keep every content right not expressly granted"
+   }
+  },
+  {
+   "key": "renew",
+   "kind": "permission",
+   "quote": "Upon mutual agreement, this Agreement may be renewed for one (1) additional one (1) year term upon the expiration of the Initial Term.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Renew once for one more year",
+    "condition": "Both parties agree"
+   }
+  },
+  {
+   "key": "renewdur",
+   "kind": "duration",
+   "quote": "one (1) year",
+   "within": "additional one (1) year term",
+   "value": {
+    "type": "duration",
+    "count": "1",
+    "unit": "year",
+    "business": false
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Renewal term"
+   }
+  },
+  {
+   "key": "term",
+   "kind": "permission",
+   "quote": "the other party may terminate this Agreement at its election after thirty (30) days written notice to the party of such breach, if such breach is not cured by the party within such thirty (30) day period",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "End the agreement for an uncured material breach",
+    "condition": "The other party fails a material obligation and does not cure it"
+   }
+  },
+  {
+   "key": "dl_term",
+   "kind": "deadline",
+   "quote": "thirty (30) days",
+   "within": "after thirty (30) days written notice",
+   "value": {
+    "type": "duration",
+    "count": "30",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "action": "End the agreement for breach",
+    "direction": "after",
+    "anchor": "written notice of breach"
+   }
+  },
+  {
+   "key": "dl_cure",
+   "kind": "deadline",
+   "quote": "within such thirty (30) day period",
+   "value": {
+    "type": "duration",
+    "count": "30",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Cure the breach",
+    "direction": "within",
+    "anchor": "written notice of breach"
+   }
+  },
+  {
+   "key": "wind",
+   "kind": "permission",
+   "quote": "Emdeon shall have a reasonable period of time to remove the Content from the Software",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Take a reasonable time to remove the content",
+    "condition": "The agreement has expired or been terminated"
+   }
+  },
+  {
+   "key": "dl_wind",
+   "kind": "deadline",
+   "quote": "a reasonable period of time",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Remove the content from the software",
+    "direction": "within",
+    "anchor": "expiration or termination of the agreement"
+   }
+  },
+  {
+   "key": "pay",
+   "kind": "obligation",
+   "quote": "Emdeon hereby agreed to pay WebMD the amounts set forth on Exhibit B of this Agreement",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Pay WebMD the fees in Exhibit B"
+   }
+  },
+  {
+   "key": "dl_pay",
+   "kind": "deadline",
+   "quote": "thirty (30) days after the receipt of WebMD's invoice",
+   "value": {
+    "type": "duration",
+    "count": "30",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Pay the invoiced amount",
+    "direction": "within",
+    "anchor": "receipt of WebMD's invoice"
+   }
+  },
+  {
+   "key": "tax",
+   "kind": "obligation",
+   "quote": "Emdeon agrees to bear and be responsible for the payment of all such taxes, levies and assessments imposed on WebMD arising out of this Agreement, excluding any tax based on WebMD's net income.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Pay taxes imposed on WebMD, except its net income tax"
+   }
+  },
+  {
+   "key": "int",
+   "kind": "obligation",
+   "quote": "Late payments are subject to an interest charge",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Pay interest on late payments",
+    "condition": "A payment is late"
+   }
+  },
+  {
+   "key": "pct",
+   "kind": "percent",
+   "quote": "one and one-half percent (1.5%)",
+   "value": {
+    "type": "percent",
+    "percent": "1.5"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Late-payment interest per month"
+   }
+  },
+  {
+   "key": "intf",
+   "kind": "formula",
+   "quote": "the lower rate of (i) one and one-half percent (1.5%) per month, or (ii) the maximum legal rate",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "label": "Late-payment interest rate",
+    "expression": "Lower of 1.5% per month and the maximum legal rate"
+   }
+  },
+  {
+   "key": "marks",
+   "kind": "permission",
+   "quote": "Emdeon is hereby granted a non-exclusive and worldwide right to use WebMD's trademarks and logos (\"Marks\") for the purpose of identifying the origin of the Content during the term of this Agreement.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Use WebMD's marks to show where content came from",
+    "condition": "During the term of the agreement"
+   }
+  },
+  {
+   "key": "marks2",
+   "kind": "permission",
+   "quote": "These Marks may be used by Emdeon, in its sole discretion, in connection with the Content in the Software, and in any form, format, forum, media, medium, means or method by which the Content is delivered.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Use the marks with content in any delivery medium"
+   }
+  },
+  {
+   "key": "showmark",
+   "kind": "obligation",
+   "quote": "portions of the Software that contain Content shall include a WebMD Mark in appearance and format mutually agreed to by the parties",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Show an agreed WebMD mark wherever content appears"
+   }
+  },
+  {
+   "key": "noindirect",
+   "kind": "permission",
+   "quote": "IN NO EVENT WILL WEBMD OR ITS SUPPLIERS OR LICENSORS BE LIABLE UNDER ANY THEORY OF LIABILITY, HOWEVER ARISING, FOR ANY COSTS OF COVER OR FOR INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY KIND",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "action": "Avoid liability for cover costs and indirect or consequential damages"
+   }
+  },
+  {
+   "key": "disclaim",
+   "kind": "permission",
+   "quote": "WebMD MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, WITH RESPECT TO THE CONTENT OR THE ACCURACY OF THE CONTENT.",
+   "value": null,
+   "confidence": 0.75,
+   "attributes": {
+    "action": "Supply the content without any warranty, including of accuracy"
+   }
+  },
+  {
+   "key": "cap",
+   "kind": "permission",
+   "quote": "WEBMD'S AGGREGATE LIABILITY FOR ALL DAMAGES, LOSSES AND CAUSES OF ACTION IN ANY WAY RELATED TO THIS AGREEMENT OR THE CONTENT, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE) OR OTHERWISE, EITHER JOINTLY OR SEVERALLY, SHALL NOT EXCEED FIFTY DOLLARS ($50).",
+   "value": null,
+   "confidence": 0.82,
+   "attributes": {
+    "action": "Limit its total liability to $50"
+   }
+  },
+  {
+   "key": "m50",
+   "kind": "money",
+   "quote": "FIFTY DOLLARS ($50)",
+   "value": {
+    "type": "money",
+    "amount": "50",
+    "currency": "USD"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Cap on WebMD's total liability"
+   }
+  },
+  {
+   "key": "compel",
+   "kind": "obligation",
+   "quote": "the disclosing party is given prompt written notice of such requirement",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "action": "Give prompt written notice of any legally required disclosure",
+    "condition": "Law, a regulator or a court requires disclosure"
+   }
+  },
+  {
+   "key": "dl_compel",
+   "kind": "deadline",
+   "quote": "prompt",
+   "within": "is given prompt written notice",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "action": "Give notice of legally required disclosure",
+    "direction": "within",
+    "anchor": "disclosure requirement"
+   }
+  },
+  {
+   "key": "compel2",
+   "kind": "obligation",
+   "quote": "the scope of such disclosure is limited to the extent possible",
+   "value": null,
+   "confidence": 0.78,
+   "attributes": {
+    "action": "Limit any legally required disclosure as far as possible",
+    "condition": "Law, a regulator or a court requires disclosure"
+   }
+  },
+  {
+   "key": "ts",
+   "kind": "prohibition",
+   "quote": "use, copy, or disclose, or permit any unauthorized person access to, any of the other party's Trade Secrets, except as expressly permitted herein and necessary for accomplishment of activities required hereby",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Use, copy or disclose the other party's trade secrets",
+    "condition": "During the term and while the information remains a trade secret, unless permitted"
+   }
+  },
+  {
+   "key": "ci",
+   "kind": "prohibition",
+   "quote": "neither party will use, copy, or disclose, or permit any unauthorized person access to, any of the other party's Confidential Information, except as expressly directed by such party or as permitted herein",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Use, copy or disclose the other party's confidential information",
+    "condition": "During the term and two years after termination, unless permitted"
+   }
+  },
+  {
+   "key": "tail",
+   "kind": "duration",
+   "quote": "two (2) years",
+   "value": {
+    "type": "duration",
+    "count": "2",
+    "unit": "year",
+    "business": false
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Confidentiality period after termination"
+   }
+  },
+  {
+   "key": "care",
+   "kind": "obligation",
+   "quote": "The receiving party agrees to take reasonable precautions (no less rigorous than the receiving party takes with respect to its own comparable Confidential Information and Trade Secrets) to prevent unauthorized or inadvertent disclosure of the Confidential Information and Trade Secrets of the disclosing party.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Take reasonable precautions to protect the other party's confidential information"
+   }
+  },
+  {
+   "key": "ret",
+   "kind": "obligation",
+   "quote": "promptly return all Confidential Information and Trade Secrets held or used by the receiving party in whatever form",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Return the other party's confidential information and trade secrets",
+    "condition": "The disclosing party asks"
+   }
+  },
+  {
+   "key": "destroy",
+   "kind": "obligation",
+   "quote": "promptly destroy all such Confidential Information and Trade Secrets, including all copies thereof, and those portions of all documents that incorporate such Confidential Information and/or Trade Secrets",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Destroy the confidential information and all copies",
+    "condition": "The disclosing party chooses destruction instead of return"
+   }
+  },
+  {
+   "key": "dl_ret",
+   "kind": "deadline",
+   "quote": "promptly",
+   "within": "promptly return",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Return confidential information",
+    "direction": "within",
+    "anchor": "disclosing party's request"
+   }
+  },
+  {
+   "key": "dl_des",
+   "kind": "deadline",
+   "quote": "promptly",
+   "within": "promptly destroy",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Destroy confidential information",
+    "direction": "within",
+    "anchor": "disclosing party's request"
+   }
+  },
+  {
+   "key": "assign",
+   "kind": "prohibition",
+   "quote": "Neither party shall have the right to sell, assign, transfer or hypothecate (all hereinafter referred to as \"assign\" or \"assignment\") this Agreement, or delegate any of its obligations hereunder, voluntarily or by operation of law, without the prior written consent of the other party.",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Assign the agreement or delegate duties",
+    "condition": "Unless the other party consents in writing first"
+   }
+  },
+  {
+   "key": "notice",
+   "kind": "obligation",
+   "quote": "All material notices and other communications required or permitted under this Agreement shall be in writing",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Give all material notices in writing"
+   }
+  },
+  {
+   "key": "n3",
+   "kind": "duration",
+   "quote": "three (3) days",
+   "value": {
+    "type": "duration",
+    "count": "3",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "label": "Mailed notice counts as given after"
+   }
+  },
+  {
+   "key": "n1",
+   "kind": "duration",
+   "quote": "one (1) day",
+   "value": {
+    "type": "duration",
+    "count": "1",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.96,
+   "attributes": {
+    "label": "Couriered notice counts as given after"
+   }
+  },
+  {
+   "key": "addr",
+   "kind": "permission",
+   "quote": "such other address that the receiving party may have provided in writing to the other party for purposes of receiving notices",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Name a different address for notices in writing"
+   }
+  },
+  {
+   "key": "law",
+   "kind": "governing_law",
+   "quote": "State of New York",
+   "value": {
+    "type": "text",
+    "normalized": "New York"
+   },
+   "confidence": 0.99,
+   "attributes": {}
+  },
+  {
+   "key": "fm",
+   "kind": "permission",
+   "quote": "Neither party shall be held responsible for any inability to perform occasioned by labor strife, war, riot, fires, embargoes, floods, government requirements, or other similar events beyond the control of such party.",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Be excused when events beyond its control prevent performance"
+   }
+  },
+  {
+   "key": "agent",
+   "kind": "prohibition",
+   "quote": "WebMD shall have no authority whatsoever to make any representations or commitments to or enter into any agreements with any third party on behalf of Emdeon",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Make commitments or agreements on Emdeon's behalf"
+   }
+  },
+  {
+   "key": "remedy",
+   "kind": "permission",
+   "quote": "Resort to any remedies referred to herein shall not be construed as a waiver of any other rights and remedies to which either party is entitled under this Agreement or otherwise",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "action": "Use one remedy without giving up the others"
+   }
+  },
+  {
+   "key": "cpart",
+   "kind": "permission",
+   "quote": "This Agreement may be executed in one or more counterparts",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Sign the agreement in separate counterparts"
+   }
+  },
+  {
+   "key": "amend",
+   "kind": "prohibition",
+   "quote": "This Agreement may not be altered or modified except in writing signed by both parties hereto.",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Alter or modify the agreement",
+    "condition": "Unless both parties sign the change in writing"
+   }
+  },
+  {
+   "key": "r_tc",
+   "kind": "reference.clause",
+   "quote": "the Terms and Conditions attached hereto",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Terms and Conditions"
+   }
+  },
+  {
+   "key": "r_below",
+   "kind": "reference.clause",
+   "quote": "as defined below",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "label": "Definition of Content"
+   }
+  },
+  {
+   "key": "r_a1",
+   "kind": "reference.clause",
+   "quote": "Exhibit A",
+   "within": "specified on Exhibit A",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Exhibit A"
+   }
+  },
+  {
+   "key": "r_a2",
+   "kind": "reference.clause",
+   "quote": "Exhibit A",
+   "within": "described on Exhibit A",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Exhibit A"
+   }
+  },
+  {
+   "key": "r_above",
+   "kind": "reference.clause",
+   "quote": "set forth above",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "label": "Expiration Date above"
+   }
+  },
+  {
+   "key": "r_3b",
+   "kind": "reference.clause",
+   "quote": "Section 3(b)",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Section 3(b)"
+   }
+  },
+  {
+   "key": "r_3a",
+   "kind": "reference.clause",
+   "quote": "Section 3(a)",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Section 3(a)"
+   }
+  },
+  {
+   "key": "r_b",
+   "kind": "reference.clause",
+   "quote": "Exhibit B",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Exhibit B"
+   }
+  },
+  {
+   "key": "r_6x",
+   "kind": "reference.clause",
+   "quote": "THIS SECTION",
+   "within": "THIS SECTION REFLECTS",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "label": "Section 6 (Disclaimer)"
+   }
+  },
+  {
+   "key": "r_6y",
+   "kind": "reference.clause",
+   "quote": "THIS SECTION",
+   "within": "THIS SECTION SHALL",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "label": "Section 6 (Disclaimer)"
+   }
+  },
+  {
+   "key": "r_6c",
+   "kind": "reference.clause",
+   "quote": "this Section",
+   "within": "described in this Section",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "label": "Section 6 (Confidentiality)"
+   }
+  },
+  {
+   "key": "r_para",
+   "kind": "reference.clause",
+   "quote": "the first paragraph above",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "label": "Opening paragraph (party addresses)"
+   }
+  },
+  {
+   "key": "r_8a",
+   "kind": "reference.clause",
+   "quote": "this Section",
+   "within": "as provided in this Section",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "label": "Section 8(a)"
+   }
+  },
+  {
+   "key": "r_exs",
+   "kind": "reference.clause",
+   "quote": "the attached Exhibits",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Exhibits A and B"
+   }
+  },
+  {
+   "key": "k_6",
+   "kind": "finding.numbering",
+   "quote": "6.",
+   "within": "6. Confidentiality.",
+   "value": null,
+   "confidence": 0.99,
+   "attributes": {
+    "message": "Two sections are numbered 6: Disclaimer, then Confidentiality. A reference to \"Section 6\" would be ambiguous."
+   }
+  },
+  {
+   "key": "k_at",
+   "kind": "finding.inconsistent",
+   "quote": "at at",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "message": "The word \"at\" is repeated before Emdeon's address."
+   }
+  },
+  {
+   "key": "k_due",
+   "kind": "finding.inconsistent",
+   "quote": "shall be due be due",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "message": "The words \"be due\" are repeated in the payment sentence. The meaning is still clear."
+   }
+  },
+  {
+   "key": "k_surv",
+   "kind": "finding.inconsistent",
+   "quote": "representations, warranties and indemnities",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "message": "The agreement contains no indemnities, and WebMD disclaims all representations and warranties in section 6. This survival clause has little or nothing to act on."
+   }
+  },
+  {
+   "key": "k_tail",
+   "kind": "finding.inconsistent",
+   "quote": "after termination hereof",
+   "value": null,
+   "confidence": 0.62,
+   "attributes": {
+    "message": "The two-year period runs only from \"termination\", but section 3(c) treats expiration and termination separately. It is unclear whether it applies if the agreement simply expires."
+   }
+  },
+  {
+   "key": "k_marks",
+   "kind": "finding.inconsistent",
+   "quote": "during the term of this Agreement",
+   "within": "origin of the Content during the term of this Agreement",
+   "value": null,
+   "confidence": 0.65,
+   "attributes": {
+    "message": "The right to use the marks ends with the term, but section 3(c) lets content stay for a reasonable time afterwards. Software showing content must still carry a WebMD mark."
+   }
+  }
+ ],
+ "relations": [
+  [
+   "grant",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "grant",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "exa",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "exa",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "extra",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "extra",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "extra",
+   "has_amount",
+   "m150"
+  ],
+  [
+   "provide",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "provide",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "lic",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "lic",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "lic2",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "lic2",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "place",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "place",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "notrans",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "notrans",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "subst",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "subst",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "optupd",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "optupd",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "notupd",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "notupd",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "notupd",
+   "has_deadline",
+   "dl_upd"
+  ],
+  [
+   "fmt",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "fmt",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "refmt",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "refmt",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "integ",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "integ",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "edit",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "edit",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "othmarks",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "othmarks",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "super",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "super",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "repl",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "repl",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "repl",
+   "has_deadline",
+   "dl_repl"
+  ],
+  [
+   "dl_repl",
+   "anchored_to",
+   "super"
+  ],
+  [
+   "repl",
+   "depends_on",
+   "super"
+  ],
+  [
+   "info",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "info",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "rely",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "rely",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "own",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "own",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "reserve",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "reserve",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "renew",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "renew",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "renew",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "renew",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "renewdur",
+   "anchored_to",
+   "exp"
+  ],
+  [
+   "term",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "term",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "term",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "term",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "term",
+   "has_deadline",
+   "dl_term"
+  ],
+  [
+   "term",
+   "depends_on",
+   "dl_cure"
+  ],
+  [
+   "wind",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "wind",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "wind",
+   "has_deadline",
+   "dl_wind"
+  ],
+  [
+   "pay",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "pay",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "pay",
+   "has_amount",
+   "m5000"
+  ],
+  [
+   "pay",
+   "has_amount",
+   "m150"
+  ],
+  [
+   "pay",
+   "has_deadline",
+   "dl_pay"
+  ],
+  [
+   "tax",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "tax",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "int",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "int",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "int",
+   "has_amount",
+   "pct"
+  ],
+  [
+   "int",
+   "has_amount",
+   "intf"
+  ],
+  [
+   "int",
+   "depends_on",
+   "dl_pay"
+  ],
+  [
+   "marks",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "marks",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "marks2",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "marks2",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "showmark",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "showmark",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "noindirect",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "noindirect",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "disclaim",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "disclaim",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "cap",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "cap",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "cap",
+   "has_amount",
+   "m50"
+  ],
+  [
+   "compel",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "compel",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "compel",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "compel",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "compel",
+   "has_deadline",
+   "dl_compel"
+  ],
+  [
+   "compel2",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "compel2",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "compel2",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "compel2",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "ts",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "ts",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "ts",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "ts",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "ci",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "ci",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "ci",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "ci",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "care",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "care",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "care",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "care",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "ret",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "ret",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "ret",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "ret",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "destroy",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "destroy",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "destroy",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "destroy",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "ret",
+   "has_deadline",
+   "dl_ret"
+  ],
+  [
+   "destroy",
+   "has_deadline",
+   "dl_des"
+  ],
+  [
+   "assign",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "assign",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "assign",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "assign",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "notice",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "notice",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "notice",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "notice",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "n3",
+   "anchored_to",
+   "notice"
+  ],
+  [
+   "n1",
+   "anchored_to",
+   "notice"
+  ],
+  [
+   "addr",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "addr",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "addr",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "addr",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "fm",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "fm",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "fm",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "fm",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "agent",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "agent",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "remedy",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "remedy",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "remedy",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "remedy",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "cpart",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "cpart",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "cpart",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "cpart",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "amend",
+   "obligation.bearer",
+   "emdeon"
+  ],
+  [
+   "amend",
+   "obligation.bearer",
+   "webmd"
+  ],
+  [
+   "amend",
+   "obligation.counterparty",
+   "emdeon"
+  ],
+  [
+   "amend",
+   "obligation.counterparty",
+   "webmd"
+  ],
+  [
+   "r_tc",
+   "reference.points_to",
+   "clause:Terms and Conditions"
+  ],
+  [
+   "r_below",
+   "reference.points_to",
+   "d_cont"
+  ],
+  [
+   "r_a1",
+   "reference.points_to",
+   "clause:Exhibit A"
+  ],
+  [
+   "r_a2",
+   "reference.points_to",
+   "clause:Exhibit A"
+  ],
+  [
+   "r_above",
+   "reference.points_to",
+   "d_exp"
+  ],
+  [
+   "r_3b",
+   "reference.points_to",
+   "clause:3(b)"
+  ],
+  [
+   "r_3a",
+   "reference.points_to",
+   "clause:3(a)"
+  ],
+  [
+   "r_b",
+   "reference.points_to",
+   "clause:Exhibit B"
+  ],
+  [
+   "r_6x",
+   "reference.points_to",
+   "clause:6"
+  ],
+  [
+   "r_6y",
+   "reference.points_to",
+   "clause:6"
+  ],
+  [
+   "r_6c",
+   "reference.points_to",
+   "clause:6 (second)"
+  ],
+  [
+   "r_para",
+   "reference.points_to",
+   "d_agr"
+  ],
+  [
+   "r_8a",
+   "reference.points_to",
+   "clause:8(a)"
+  ],
+  [
+   "r_exs",
+   "reference.points_to",
+   "clause:Exhibit A"
+  ],
+  [
+   "r_exs",
+   "reference.points_to",
+   "clause:Exhibit B"
+  ],
+  [
+   "k_6",
+   "finding.about",
+   "clause:6 (second)"
+  ],
+  [
+   "k_6",
+   "finding.about",
+   "clause:6"
+  ],
+  [
+   "k_at",
+   "finding.about",
+   "emdeon"
+  ],
+  [
+   "k_due",
+   "finding.about",
+   "dl_pay"
+  ],
+  [
+   "k_surv",
+   "finding.about",
+   "clause:3(c)"
+  ],
+  [
+   "k_surv",
+   "finding.about",
+   "disclaim"
+  ],
+  [
+   "k_tail",
+   "finding.about",
+   "tail"
+  ],
+  [
+   "k_tail",
+   "finding.about",
+   "ci"
+  ],
+  [
+   "k_marks",
+   "finding.about",
+   "marks"
+  ],
+  [
+   "k_marks",
+   "finding.about",
+   "wind"
+  ],
+  [
+   "k_marks",
+   "finding.about",
+   "showmark"
+  ]
+ ],
+ "not_uses": [
+  "Content License Agreement"
+ ]
+}
