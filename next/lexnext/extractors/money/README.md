@@ -22,7 +22,7 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
 - `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
 - `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
-- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
 
@@ -38,6 +38,14 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 | `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
 | `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
 | `total_differs` | Instalments do not add up to the stated total |
+
+## Caps on liability, and interest set by law
+
+"The Supplier's liability shall not exceed the Fees" is a cap although it prints no figure. The reader starts from "liability" or "liable", finds the words that limit it, and returns what follows: an amount, a formula, a name (`[Fees]`), a blank (`£[figure]`, `[***]`) or "12 months' Fees" (`12 × [monthly Fees]`). Such a term has the purpose `liability` and the bound `at_most`, whatever the word model thinks, and `liable` on the found term gives the words that say whose liability it is, when they are plain. Limits such as "limited to repair or replacement" name no sum and are not reported, and neither are the exceptions to a cap.
+
+Interest "under the Late Payment of Commercial Debts (Interest) Act 1998" is returned as a named rate. The figure is not filled in, because the law sets it and it changes.
+
+These rules were written while reading contracts, so their accuracy on unseen ones has not been measured.
 
 ## Tables
 
@@ -55,7 +63,7 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 
 - English only.
 - Calculations that run over several sentences, or are set out in tables, are not joined into one.
-- Formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
+- Outside a liability cap, formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
 - The purpose is right about three times in four. Check it before relying on it. The probability given with it tracks agreement with AI labels to within about 6 points on average, but it is too sure between 80% and 90%.
 
 ## How well it works

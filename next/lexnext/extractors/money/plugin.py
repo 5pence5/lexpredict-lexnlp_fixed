@@ -43,7 +43,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.3.0",
+        version="1.4.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -81,13 +81,14 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["issues"] = " ".join(mention.issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
+    rule = "table" if mention.currency_basis == "table" else mention.form
     return Candidate(
         kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
         start=mention.start,
         end=mention.end,
         value=_core_value(mention.quantity) if mention.quantity else None,
         alternatives=tuple(_core_value(q) for q in mention.alternatives),
-        rule_id="blank" if mention.quantity is None else mention.form,
+        rule_id="blank" if mention.quantity is None else rule,
         attributes=attributes,
     )
 
@@ -125,6 +126,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
             ("bound", item.bound_words),
             ("purpose", item.purpose_words),
             ("name", item.name_words),
+            ("liable", item.liable),
         ):
             if place:
                 parts.append(Part(role, *place))

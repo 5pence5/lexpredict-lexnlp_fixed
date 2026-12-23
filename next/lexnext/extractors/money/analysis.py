@@ -23,6 +23,7 @@ from .expr import (
 )
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
+from .named import LiabilityReader, statutory_interest
 from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
@@ -95,6 +96,8 @@ class FoundTerm:
     """The amount sets something off, as in "if 10% or more are returned". It limits no payment."""
     purpose_probability: float = 1.0
     """How sure the model is of the purpose, from 0 to 1. Not yet checked against real outcomes."""
+    liable: tuple[int, int] | None = None
+    """Where the text says whose liability a cap limits: "the Supplier's"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,6 +154,9 @@ def analyse(text: str, *, dollar: str = "USD") -> MoneyAnalysis:
         return _analyse(text, dollar)
 
 
+_BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
+
+
 def _analyse(text: str, dollar: str) -> MoneyAnalysis:
     reader = Reader(text, dollar=dollar)
     mentions = tuple(reader.mentions())
@@ -168,12 +174,43 @@ def _analyse(text: str, dollar: str) -> MoneyAnalysis:
     for m in mentions:
         if m.first not in used:
             terms.append(_term(reader, meaning, _plain(reader, grammar, m), (m,)))
+    _add_caps(reader, LiabilityReader(reader, mentions, grammar, formulas), terms)
+    for first, last, rate in statutory_interest(reader):
+        start, end = reader.tokens[first].start, reader.tokens[last - 1].end
+        term = MoneyTerm(rate, "exact", "late_charge")
+        terms.append(FoundTerm(start, end, term, (), purpose_probability=_BY_RULE))
     terms.sort(key=lambda t: t.start)
     schedules = tuple(
         FoundSchedule(reader.tokens[f.first].start, reader.tokens[f.last - 1].end, f.schedule)
         for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
     )
     return MoneyAnalysis(text, mentions, tuple(terms), schedules)
+
+
+def _add_caps(reader: Reader, caps: LiabilityReader, terms: list[FoundTerm]) -> None:
+    """Mark the amounts that cap a liability, and add the caps that have no figure."""
+    tokens = reader.tokens
+    at = {term.start: n for n, term in enumerate(terms)}
+    for cap in caps.caps():
+        start, end = tokens[cap.first].start, tokens[cap.last - 1].end
+        words = (tokens[cap.words[0]].start, tokens[cap.words[1] - 1].end)
+        liable = (tokens[cap.party[0]].start, tokens[cap.party[1] - 1].end) if cap.party else None
+        if cap.expr is not None:
+            term = MoneyTerm(cap.expr, "at_most", "liability")
+            found = FoundTerm(start, end, term, (), words, purpose_probability=_BY_RULE)
+            terms.append(replace(found, liable=liable))
+        elif start in at:
+            old = terms[at[start]]
+            terms[at[start]] = replace(
+                old,
+                term=replace(old.term, bound="at_most", purpose="liability"),
+                bound_words=words,
+                purpose_words=None if old.term.purpose != "liability" else old.purpose_words,
+                purpose_probability=max(old.purpose_probability, _BY_RULE)
+                if old.term.purpose == "liability"
+                else _BY_RULE,
+                liable=liable,
+            )
 
 
 def _plain(reader: Reader, grammar: FormulaReader, m: Mention) -> Formula:

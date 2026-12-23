@@ -616,6 +616,13 @@ class Reader:
                 if last in {"unit", "tens"}:
                     break
                 current, last = current + _TENS[word], "tens"
+            elif word == "point" and last in {"unit", "tens"} and self._decimals(i + 1):
+                digits = self._decimals(i + 1)
+                shift = Decimal(1).scaleb(-len(digits))
+                current, end = current + int(digits) * shift, i + 1 + len(digits)
+                if self.low(end) in _SCALES and not total:  # "one point five million"
+                    current, end, scaled = current * _SCALES[self.low(end)], end + 1, True
+                break
             elif word == "hundred":
                 if last == "" and start == i:
                     break
@@ -661,6 +668,13 @@ class Reader:
         if not last:
             return None
         return _Number(total + current, end, words=True, scaled=scaled)
+
+    def _decimals(self, i: int) -> str:
+        """Return the digits spoken one by one after "point": "two five" is "25"."""
+        digits = ""
+        while len(digits) < 6 and _UNITS.get(self.low(i + len(digits)), 10) < 10:
+            digits += str(_UNITS[self.low(i + len(digits))])
+        return digits
 
     def _smaller_follows(self, i: int, total: Decimal, current: Decimal) -> bool:
         """Tell whether the number goes on after a comma: "two thousand, five hundred"."""
@@ -787,7 +801,8 @@ class Reader:
             drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
             if drafted and not drafted.words and self.low(drafted.end) == "]":
                 return self._make(i, drafted.end + 1, "money", drafted, currency)
-            return None
+            closing = self._placeholder_end(j)  # "£[insert amount]"
+            return self._make(i, closing, "money", None, currency) if closing else None
         blank = self.tokens[j].kind == "blank"
         spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"
         number = None if blank else self.number_at(j, with_currency=True, spaced=spaced)
@@ -803,6 +818,15 @@ class Reader:
             if not clash and not (following and after.end == end + 1 and not self._adjacent(end)):
                 currency, end = replace(after, basis=after.basis), after.end
         return self._make(i, end, "money", number, currency)
+
+    def _placeholder_end(self, i: int) -> int | None:
+        """Return the end of a note such as "[insert amount]" that stands for a figure."""
+        for k in range(i + 1, min(i + 10, len(self.tokens))):
+            if self.low(k) == "]":
+                return k + 1 if k > i + 1 else None
+            if self.tokens[k].kind != "word" or self.tokens[k].sentence != self.tokens[i].sentence:
+                return None
+        return None
 
     def _from_number(self, i: int, *, nested: bool = False) -> Mention | None:
         blank = self.tokens[i].kind == "blank"

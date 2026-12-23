@@ -739,6 +739,7 @@ class FormulaReader:
 
     def _margin(self, expr: Expr, i: int, stop: int, *, listed: bool) -> Parsed | None:
         """Read "4% above the base rate" and "2% below the base rate"."""
+        i += self.low(i) == "]"  # "[4%] above the base rate"
         word = self.low(i)
         k = i + 1 + 2 * self.says(i, "in", "excess", "of")
         k += self.says(i, "less", "than") or self.says(i, "more", "than")

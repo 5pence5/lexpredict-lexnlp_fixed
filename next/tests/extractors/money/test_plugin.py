@@ -88,3 +88,12 @@ def test_a_trigger_is_not_reported_as_a_floor() -> None:
     floor = "Licensee shall pay at least $10 per month."
     assert "payment.floor" not in {e.kind for e in engine.extract(trigger, locale="en")}
     assert "payment.floor" in {e.kind for e in engine.extract(floor, locale="en")}
+
+
+def test_table_figures_and_liability_caps_can_be_told_apart() -> None:
+    text = "The Supplier's liability shall not exceed the Fees.\n"
+    text += "Payment ($)\nFirst year\t1,000\nSecond year\t2,000\n"
+    items = list(engine_for(MoneyExtractor(), _values).extract(text, locale="en"))
+    assert {i.provenance.rule_id for i in items if i.kind == "money"} == {"table"}
+    (cap,) = (i for i in items if i.kind == "payment.cap")
+    assert [text[p.start : p.end] for p in cap.parts if p.role == "liable"] == ["The Supplier's"]

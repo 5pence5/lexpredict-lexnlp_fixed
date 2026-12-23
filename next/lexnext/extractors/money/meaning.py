@@ -221,6 +221,9 @@ def _load_purposes() -> tuple[dict[str, list[tuple[tuple[str, ...], str, float]]
 
 _PHRASES, PURPOSES = _load_purposes()
 _REACH = 80
+_ASSUMING = word_set(
+    "rate rates of is are assumed assumes to be being at a an the annual estimated forecast , : ("
+)
 # How much a word inside the calculation counts. These describe its inputs more than its purpose.
 _INSIDE = {
     "financial_test": 0.35,
@@ -405,10 +408,22 @@ class MeaningReader:
 
     def purpose(self, amount: Amount) -> Cue:
         """Return what an amount is for."""
+        if amount.form != "money" and self._is_inflation(amount.first):
+            return Cue("other")
         opinions = self.opinions(amount.first, amount.last, amount.end, amount.form)
         bound = self.bound(amount.first, amount.last).label
         found = features(self.tokens, self.inside, amount, opinions, bound)
         return Cue(*load_model().predict(found))
+
+    def _is_inflation(self, i: int) -> bool:
+        """Tell "inflation is assumed to be 3.4%", which nobody pays, from a rate that is due."""
+        k = i - 1
+        while k > i - 9 and self.low(k) in _ASSUMING:
+            k -= 1
+        return self.low(k) in {"inflation", "rpi", "cpi", "rpix", "cpih"} and self._same(k, i)
+
+    def _same(self, a: int, b: int) -> bool:
+        return self.tokens[a].sentence == self.tokens[b].sentence
 
     def opinions(self, first: int, last: int, base_end: int | None, form: str) -> dict[str, float]:
         """Return how strongly the word lists speak for each purpose."""
