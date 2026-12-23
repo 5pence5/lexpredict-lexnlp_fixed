@@ -22,19 +22,31 @@ from lexnlp.extract.common.annotations.phone_annotation import PhoneAnnotation
 from lexnlp.extract.common.annotations.ssn_annotation import SsnAnnotation
 from lexnlp.extract.common.annotations.text_annotation import TextAnnotation
 
+# The areas 000, 666 and 9xx are never assigned.
 SSN_PATTERN = r"""
-(?P<block1>[0-9]{3})[\-]?(?P<block2>[0-9]{2})[\-]?(?P<block3>[0-9]{4})
+(?<![\w\-–]|\d[.,])
+(?P<block1>(?!000|666|9)[0-9]{3})(?P<separator>[\-–\ ]?)(?P<block2>[0-9]{2})(?P=separator)(?P<block3>[0-9]{4})
+(?![\w\-–]|[.,]\d)
 """
 RE_SSN = re.compile(SSN_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.VERBOSE)
+# Without dashes nine digits are an SSN only if the text says so.
+RE_SSN_CONTEXT = re.compile(
+    r"\b(?:SSNs?|soc(?:ial|\.)\s+sec(?:urity|\.)|taxpayer\s+id\w*)\b[^;\n]{0,40}$", re.IGNORECASE
+)
+SSN_CONTEXT_LENGTH = 80
 
 US_PHONE_PATTERN = r"""
-[\(]?(?P<area_code>[0-9]{3})[\)]?
-[\-\s]+
-(?P<exchange>[0-9]{3})
-[\-\s]+
+(?<![\w\-.(]|\d[\s)])
+(?:\+?1[\-.\s]{1,2}\K)?
+(?:\((?P<area_code>[2-9][0-9]{2})\)[\-\s]*|(?P<area_code>[2-9][0-9]{2})(?:\s*[\-–.]\s*|\s))
+(?P<exchange>[2-9][0-9]{2})
+(?:\s*[\-–.]\s*|\s)
 (?P<last4>[0-9]{4})
+(?![\w]|[\-–.,]\d)
 """
 RE_US_PHONE = re.compile(US_PHONE_PATTERN, re.IGNORECASE | re.UNICODE | re.DOTALL | re.VERBOSE)
+# A British NHS number is written like a phone number: 943 476 5919.
+RE_NHS_CONTEXT = re.compile(r"\bNHS\b[^;\n]{0,30}$", re.IGNORECASE)
 
 
 def get_ssns(
@@ -63,6 +75,11 @@ def get_ssn_list(
 
 def get_ssn_annotations(text: str) -> Generator[SsnAnnotation]:
     for match in RE_SSN.finditer(text):  # type: re.Match
+        if match.group("separator") in ("", " "):
+            context = text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]
+            if RE_SSN_CONTEXT.search(context) is None:
+                continue
+
         # Get individual group matches
         captures = match.capturesdict()
         blocks = [int(captures[f"block{i + 1}"].pop()) for i in range(3)]
@@ -108,6 +125,8 @@ def get_us_phone_annotations(text: str) -> Generator[PhoneAnnotation]:
 
     # Iterate through all potential matches
     for match in RE_US_PHONE.finditer(text):
+        if RE_NHS_CONTEXT.search(text[max(0, match.start() - SSN_CONTEXT_LENGTH) : match.start()]):
+            continue
         # Get individual group matches
         captures = match.capturesdict()
         phone = "({area_code}) {exchange}-{last4}".format(

@@ -40,7 +40,7 @@ def test_get_distance_annotation_list_fields() -> None:
     assert len(actual) == 1
     ant = actual[0]
     assert isinstance(ant, DistanceAnnotation)
-    assert ant.coords == (12, 17)
+    assert ant.coords == (12, 16)
     assert ant.amount == Decimal("5.0")
     assert ant.distance_type == "kilometer"
     assert ant.text == "5 km"

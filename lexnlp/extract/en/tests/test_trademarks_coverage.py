@@ -48,36 +48,35 @@ class TestTrademarkListWrappers(TestCase):
         self.assertEqual([], get_trademark_annotation_list(""))
 
 
-class TestTrademarkEndOfTextClipping(TestCase):
-    def test_trailing_trademark_is_clipped_to_text_end(self):
+class TestTrademarkEndOfTextPosition(TestCase):
+    def test_trailing_trademark_ends_at_text_end(self):
         # NPExtractor normalizes "OASyS(R)" to "OASyS (R)" (with a space),
-        # so the in-phrase match end overshoots the source text length and
-        # the coords are clipped to len(text) - 1.
+        # but the coords are those of the mark as it is written in the text.
         text = "Licensee's OASyS(R)"
         ants = list(get_trademark_annotations(text))
         self.assertEqual(1, len(ants))
         self.assertEqual("OASyS (R)", ants[0].trademark)
-        self.assertEqual((11, len(text) - 1), ants[0].coords)
+        self.assertEqual((11, len(text)), ants[0].coords)
 
-    def test_single_token_trailing_trademark_is_clipped(self):
+    def test_single_token_trailing_trademark_is_whole(self):
         text = "BetLUCK(TM)"
         ants = list(get_trademark_annotations(text))
         self.assertEqual(1, len(ants))
         self.assertEqual("BetLUCK (TM)", ants[0].trademark)
-        self.assertEqual((0, len(text) - 1), ants[0].coords)
+        self.assertEqual((0, len(text)), ants[0].coords)
 
-    def test_unicode_trailing_trademark_is_clipped(self):
+    def test_unicode_trailing_trademark_is_whole(self):
         text = "Buy Acme™"
         ants = list(get_trademark_annotations(text))
         self.assertEqual(1, len(ants))
         self.assertEqual("Buy Acme™", ants[0].trademark)
-        self.assertEqual((0, len(text) - 1), ants[0].coords)
+        self.assertEqual((0, len(text)), ants[0].coords)
 
-    def test_mid_text_trademark_is_not_clipped(self):
+    def test_mid_text_trademark_has_tight_position(self):
         text = "Licensee's OASyS(R) product."
         ants = list(get_trademark_annotations(text))
         self.assertEqual(1, len(ants))
-        self.assertEqual((11, 20), ants[0].coords)
+        self.assertEqual((11, 19), ants[0].coords)
         self.assertLess(ants[0].coords[1], len(text))
 
     def test_clipped_lists_agree(self):
@@ -85,4 +84,4 @@ class TestTrademarkEndOfTextClipping(TestCase):
         self.assertEqual(["OASyS (R)"], get_trademark_list(text))
         ants = get_trademark_annotation_list(text)
         self.assertEqual(1, len(ants))
-        self.assertEqual((11, len(text) - 1), ants[0].coords)
+        self.assertEqual((11, len(text)), ants[0].coords)

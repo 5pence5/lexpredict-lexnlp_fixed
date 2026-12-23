@@ -640,7 +640,8 @@ def find_dict_entities(
         norm_end = search_result.end - 1 if text_fragment.endswith(" ") else search_result.end
 
         search_result.start = rev_map[norm_start]
-        search_result.end = rev_map[norm_end]
+        # the end follows the last found character, also when nothing follows it in the text
+        search_result.end = rev_map[norm_end - 1] + 1
         search_results[i] = (search_result.start, search_result)
 
     for _index, next_pos in search_results:
