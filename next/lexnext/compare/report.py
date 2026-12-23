@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
 from html import escape
 
 from lexnext import Span
@@ -16,6 +16,7 @@ _TITLES = {
     "date": "Date",
     "modality": "Duty or right",
     "party": "Who",
+    "identifier": "Address, position or reference number",
     "scope": "Scope",
     "condition": "Condition",
     "exception": "Exception",
@@ -51,18 +52,32 @@ def _where(change: Change) -> str:
     return new or old or "Whole document"
 
 
-def to_markdown(comparison: Comparison) -> str:
-    """Return a short report: what changed, then what only looks different."""
+def _effect(change: Change) -> str:
+    """Say who is better or worse off, or nothing."""
+    return ", ".join(f"{effect} for {name}" for name, effect in change.effects)
+
+
+def _said(change: Change) -> str:
+    effect = _effect(change)
+    return f"{change.summary} ({effect[0].upper()}{effect[1:]}.)" if effect else change.summary
+
+
+def to_markdown(comparison: Comparison, party: str | None = None) -> str:
+    """Return a short report: what changed, then what only looks different.
+
+    What matters most comes first, seen from ``party`` if one is named.
+    """
+    ranked = comparison.ranked(party)
     lines = ["# What changed", ""]
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
-    known = [c for c in comparison.substantive if c.explained]
-    lines += [f"- **{_where(c)}** · {title(c.kind)}. {c.summary}" for c in known]
+    known = [c for c in ranked if c.explained]
+    lines += [f"- **{_where(c)}** · {title(c.kind)}. {_said(c)}" for c in known]
     if comparison.unexplained:
         lines += ["", "## Different wording to check", ""]
         lines.append("No rule could tell whether these alter the meaning.")
         lines.append("")
-        lines += [f"- **{_where(c)}** · {c.summary}" for c in comparison.unexplained]
+        lines += [f"- **{_where(c)}** · {_said(c)}" for c in ranked if not c.explained]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
@@ -77,6 +92,7 @@ def to_markdown(comparison: Comparison) -> str:
     return "\n".join(lines) + "\n"
 
 
+_MANY = 5
 _STYLE = """
 :root{--ink:#1d2126;--soft:#5d6570;--line:#dfe2e6;--page:#fff;--band:#f5f6f8;
 --gone:#fbdcd8;--came:#d3eedb;--calm:#e8ebf0;--link:#1f4e9c}
@@ -155,8 +171,25 @@ def _row(comparison: Comparison, match: ClauseMatch, number: int) -> str:
     )
 
 
-def to_html(comparison: Comparison, title_text: str = "Contract comparison") -> str:
-    """Return a web page with the changes listed and both versions side by side."""
+def _folded(changes: Sequence[Change], item: Callable[[Change], str]) -> list[str]:
+    """List changes by kind, and hide long lists of one kind behind their number."""
+    kinds: dict[str, list[Change]] = {}
+    for change in changes:
+        kinds.setdefault(change.kind, []).append(change)
+    parts = []
+    for kind, found in sorted(kinds.items(), key=lambda k: len(k[1])):
+        inside = ['<ol class="changes">', *map(item, found), "</ol>"]
+        if len(found) > _MANY:
+            name = f"{escape(title(kind))} ({len(found)})"
+            inside = [f"<details><summary>{name}</summary>", *inside, "</details>"]
+        parts += inside
+    return parts
+
+
+def to_html(
+    comparison: Comparison, title_text: str = "Contract comparison", party: str | None = None
+) -> str:
+    """Return a web page with the changes listed, most important first, and both versions."""
     rows = [_row(comparison, m, n) for n, m in enumerate(comparison.matches)]
 
     def link(change: Change) -> str:
@@ -169,12 +202,13 @@ def to_html(comparison: Comparison, title_text: str = "Contract comparison") -> 
     def item(change: Change) -> str:
         return (
             f'<li><span class="kind">{escape(title(change.kind))}.</span> '
-            f"{escape(change.summary)}<br>"
+            f"{escape(_said(change))}<br>"
             f'<a class="where" href="{link(change)}">{escape(_where(change))}</a></li>'
         )
 
-    real = [c for c in comparison.substantive if c.explained]
-    check, calm = comparison.unexplained, comparison.neutral
+    ranked = comparison.ranked(party)
+    real = [c for c in ranked if c.explained]
+    check, calm = [c for c in ranked if not c.explained], comparison.neutral
     parts = [
         "<!DOCTYPE html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -204,9 +238,8 @@ def to_html(comparison: Comparison, title_text: str = "Contract comparison") -> 
         parts += [
             f"<details><summary><h2 style='display:inline'>Same meaning ({len(calm)})</h2>"
             "</summary>",
-            '<ol class="changes">',
-            *map(item, calm),
-            "</ol></details>",
+            *_folded(calm, item),
+            "</details>",
         ]
     parts += [
         '<h2 id="text">Both versions</h2>',

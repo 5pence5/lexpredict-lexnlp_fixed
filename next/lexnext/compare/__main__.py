@@ -22,6 +22,7 @@ def main(arguments: list[str] | None = None) -> int:
     parser.add_argument(
         "--template", action="store_true", default=None, help="the first file has blanks to fill in"
     )
+    parser.add_argument("--party", help="put what is worse for this party first, such as Supplier")
     options = parser.parse_args(arguments)
     texts = []
     for path in (options.old, options.new):
@@ -34,9 +35,9 @@ def main(arguments: list[str] | None = None) -> int:
     if options.format == "json":
         output = json.dumps(result.to_dict(), ensure_ascii=False, indent=2) + "\n"
     elif options.format == "html":
-        output = to_html(result, f"{options.old.name} and {options.new.name}")
+        output = to_html(result, f"{options.old.name} and {options.new.name}", options.party)
     else:
-        output = to_markdown(result)
+        output = to_markdown(result, options.party)
     sys.stdout.write(output)
     return 1 if result.substantive else 0
 

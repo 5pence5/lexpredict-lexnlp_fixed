@@ -60,7 +60,7 @@ _COSTLY = 2_000_000
 """Pairs of equal tokens above which a passage is compared by sentence first."""
 
 
-def _changed(
+def changed_ranges(
     old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str
 ) -> Iterator[list[int]]:
     """Yield the ranges that differ as ``[i1, i2, j1, j2]``.
@@ -122,11 +122,37 @@ def _sentences(tokens: Sequence[Token], text: str, start: int, end: int) -> list
     return found
 
 
+def _between(
+    old: Sequence[Token],
+    new: Sequence[Token],
+    old_text: str,
+    new_text: str,
+    pinned: Sequence[tuple[int, int]],
+) -> Iterator[list[int]]:
+    """Yield the ranges that differ between words that are known to be the same."""
+    i = j = 0
+    for a, b in (*pinned, (len(old), len(new))):
+        if a > i or b > j:
+            for i1, i2, j1, j2 in changed_ranges(old[i:a], new[j:b], old_text, new_text):
+                yield [i + i1, i + i2, j + j1, j + j2]
+        i, j = a + 1, b + 1
+
+
 def diff(
-    old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str, *, slide: bool = True
+    old: Sequence[Token],
+    new: Sequence[Token],
+    old_text: str,
+    new_text: str,
+    *,
+    slide: bool = True,
+    pinned: Sequence[tuple[int, int]] = (),
 ) -> list[Hunk]:
-    """Return the differing passages, joining those split by chance matches."""
-    raw = _changed(old, new, old_text, new_text)
+    """Return the differing passages, joining those split by chance matches.
+
+    ``pinned`` holds the positions of words that are known to be the same.
+    """
+    raw = _between(old, new, old_text, new_text, pinned)
+    slide = slide and not pinned
     joined: list[list[int]] = []
     for item in raw:
         if joined:
@@ -154,6 +180,15 @@ def diff(
             item[:] = [n - shift for n in item]
             low_old, low_new = i2, j2
     return [Hunk(old, new, *item) for item in joined]
+
+
+def in_order(a: Sequence[Token], b: Sequence[Token]) -> float:
+    """Return the share of the smaller passage found in the other in runs of three or more words."""
+    x, y = ([t.key for t in side if not t.light] for side in (a, b))
+    if not x or not y or _cost(x, y) > _COSTLY:
+        return overlap(a, b)
+    blocks = SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks()
+    return sum(m.size for m in blocks if m.size >= 3) / min(len(x), len(y))
 
 
 def overlap(a: Sequence[Token], b: Sequence[Token]) -> float:
