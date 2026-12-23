@@ -143,6 +143,14 @@ def _compare(old: Value, new: Value) -> Direction:
     return "changed"
 
 
+_NOT_FOR = {
+    "amount": re.compile(r"period|^term$|^renewal term$|^interest rate$"),
+    "duration": re.compile(
+        r"^(?:fee|royalty|commission|discount|insurance cover|interest rate|liability cap)$"
+    ),
+}
+
+
 def role(tokens: Sequence[Token], text: str, unit: Unit | None) -> str:
     """Say what a value is for, from the words nearest to it in its sentence."""
     start, end = tokens[0].start, tokens[-1].end
@@ -150,12 +158,17 @@ def role(tokens: Sequence[Token], text: str, unit: Unit | None) -> str:
     high = min(unit.end if unit else len(text), end + 110)
     before = re.split(r"[.;](?=\s)", text[low:start])[-1].lower()
     after = re.split(r"[.;](?=\s)", text[end:high])[0].lower()
-    if re.search(r"\blimit\w*\b|\bcap\b|exceed|\bmaximum\b|up to", before) and re.search(
-        r"liabilit|liable", before
+    capped = tokens[0].kind != "duration"
+    if (
+        capped
+        and re.search(r"\blimit\w*\b|\bcap\b|exceed|\bmaximum\b|up to", before)
+        and re.search(r"liabilit|liable", before)
     ):
         return "liability cap"
+    unfit = _NOT_FOR.get(tokens[0].kind)
+    roles = [r for r in ROLES if not (unfit and unfit.search(r[0]))]
     best: tuple[int, str] | None = None
-    for name, cues in ROLES:
+    for name, cues in roles:
         for cue in cues:
             left = [len(before) - m.end() for m in re.finditer(rf"\b{cue}\b", before)]
             right = [m.start() for m in re.finditer(rf"\b{cue}\b", after)]
@@ -166,10 +179,16 @@ def role(tokens: Sequence[Token], text: str, unit: Unit | None) -> str:
         return best[1]
     if unit and unit.heading:
         heading = text[slice(*unit.heading)].lower()
-        for name, cues in ROLES:
+        for name, cues in roles:
             if any(re.search(rf"\b{cue}\b", heading) for cue in cues):
                 return name
     return ""
+
+
+def _counted(shown: str, token: Token, text: str) -> str:
+    """Add what is counted: "8 equal payments"."""
+    after = re.match(r"\s+((?:[a-z]+\s+){0,2}?[a-z]{2,}s)\b", text[token.end : token.end + 50])
+    return f"{shown} {' '.join(after[1].split())}" if after else shown
 
 
 def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], list[Token]]:
@@ -186,6 +205,11 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
             if a.value is None or b.value is None:
                 continue
             shown = [show_value(a.value), show_value(b.value)]
+            if kind == "number":
+                shown = [
+                    _counted(shown[0], a, setting.old_text),
+                    _counted(shown[1], b, setting.new_text),
+                ]
             alike = shown[0] == shown[1]
             if alike:
                 # "sixty (30) days" or "30 consecutive days": the words around the value differ.
@@ -200,7 +224,9 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
                     [b],
                     shown[0],
                     shown[1],
-                    about=role([a], setting.old_text, setting.old_unit)
+                    about=""
+                    if kind == "number" and shown[0][-1:].isalpha()
+                    else role([a], setting.old_text, setting.old_unit)
                     or role([b], setting.new_text, setting.new_unit),
                 )
             )
@@ -429,7 +455,7 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
             return None
         if (
             keys == {"two"}
-            or (way != "changed" and keys in _IDLE)
+            or (way != "changed" and keys in _IDLE and not _done(old, new))
             or (out and into and keys <= _FORM and _in_writing(words_out) and _in_writing(words_in))
         ):
             return None
@@ -584,11 +610,21 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
         elif bool(words_out & _NARROW) != bool(words_in & _NARROW):
             direction = "broadened" if words_out & _NARROW else "narrowed"
         return make("scope", direction, "scope.breadth")
+    before = {id(t) for t in old}
+    if valued and len({id(t) in before for t in valued}) == 1:
+        told: Direction = "removed" if id(valued[0]) in before else "added"
+        return _lone_value(valued[0], old, new, told, setting)
     if way != "changed":
         return make("scope", "broadened" if way == "added" else "narrowed", "scope.words")
     if who and small:
         return make("party", "changed", "party.phrase")
     return make("other", "changed", "words.changed")
+
+
+def _done(old: Sequence[Token], new: Sequence[Token]) -> bool:
+    """Return whether "will issue" became "has issued", or the other way round."""
+    past = {"has", "have", "had", "did"}
+    return bool({t.key for t in old} & past) != bool({t.key for t in new} & past)
 
 
 def _in_writing(words: set[str]) -> bool:

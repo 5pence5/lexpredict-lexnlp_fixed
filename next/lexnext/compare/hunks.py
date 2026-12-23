@@ -60,7 +60,7 @@ _COSTLY = 2_000_000
 """Pairs of equal tokens above which a passage is compared by sentence first."""
 
 
-def _changed(
+def changed_ranges(
     old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str
 ) -> Iterator[list[int]]:
     """Yield the ranges that differ as ``[i1, i2, j1, j2]``.
@@ -126,7 +126,7 @@ def diff(
     old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str, *, slide: bool = True
 ) -> list[Hunk]:
     """Return the differing passages, joining those split by chance matches."""
-    raw = _changed(old, new, old_text, new_text)
+    raw = changed_ranges(old, new, old_text, new_text)
     joined: list[list[int]] = []
     for item in raw:
         if joined:

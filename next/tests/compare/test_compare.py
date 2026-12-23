@@ -443,3 +443,98 @@ def test_repetitive_text_stays_fast(sentence: str) -> None:
     start = time.perf_counter()
     compare("1. " + text, "1. " + text + "The Supplier may pay.")
     assert time.perf_counter() - start < 10
+
+
+def test_a_line_break_elsewhere_is_no_change() -> None:
+    old = (
+        "1. Records\n\nThe Supplier shall keep records of all deliveries and shall send\n\n"
+        "a copy of those records to the Customer at the end of every quarter.\n\n2. Price"
+    )
+    new = (
+        "1. Records\n\nThe Supplier shall keep records of all\n\n"
+        "deliveries and shall send a copy of "
+        "those records to the Customer at the end of every quarter.\n\n2. Price"
+    )
+    assert compare(old, new).substantive == ()
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Services Agreement", "Amended and Restated Services Agreement"),
+        ("1. The Supplier shall not interfere.", "1. The Supplier shall not interere."),
+        ("Last updated: 3 May 2023", "Last updated: 9 June 2024"),
+        ("1. The Supplier shall pay.", "1. The Supplier shall pay.\n\n(Signature page follows)"),
+        ("WHEREAS, the Supplier makes bolts.", "A. The Supplier makes bolts."),
+    ],
+)
+def test_tidying_is_no_change(old: str, new: str) -> None:
+    assert compare(HEAD + old, HEAD + new).substantive == ()
+
+
+def test_a_change_repeated_everywhere_is_reported_once() -> None:
+    lines = [f"{n}. The {w} shall reach acme.example daily." for n, w in enumerate("abcd", 1)]
+    old = "\n\n".join(lines)
+    result = compare(old, old.replace("daily", "often"))
+    assert len(result.substantive) == 1
+    assert "3 more places" in result.substantive[0].summary
+
+
+def test_words_with_the_same_meaning_are_listed() -> None:
+    result = compare(
+        "1. The Supplier shall answer no later than ten days after notice.",
+        "1. The Supplier must answer within ten days after notice.",
+    )
+    assert result.substantive == ()
+    assert [c.old_text for c in result.neutral] == ["shall", "no later than"]
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "worse"),
+    [
+        ("The liability of the Supplier is limited to $5.", "$50", "Supplier"),
+        ("The Customer shall pay each invoice within 5 days.", "50 days", "Supplier"),
+        ("The Supplier may terminate on 5 days notice.", "50 days", "Supplier"),
+        ("The Customer shall pay a fee of $5.", "$50", "Customer"),
+    ],
+)
+def test_the_party_that_loses_is_named(old: str, new: str, worse: str) -> None:
+    changed = old.replace("$5", "$50").replace(" 5 days", " 50 days")
+    (change,) = compare(HEAD + "1. " + old, HEAD + "1. " + changed).substantive
+    assert (change.new_value or "").replace(" ", "").startswith(new.replace(" ", ""))
+    assert dict(change.effects)[worse] == "worse"
+
+
+def test_ranking_puts_what_hurts_a_party_first() -> None:
+    old = HEAD + (
+        "1. The Customer shall pay a fee of $500.\n\n2. The Supplier shall insure the goods.\n\n"
+        "3. The Supplier shall keep records of all bolts."
+    )
+    new = old.replace("$500", "$900").replace("shall insure", "may insure")
+    result = compare(old, new)
+    assert result.ranked("Customer")[0].kind in {"amount", "modality"}
+    assert dict(result.ranked("Customer")[0].effects)["Customer"] == "worse"
+    assert to_markdown(result, "Customer").count("orse for Customer") == 2
+
+
+def test_obligation_facts_name_who_is_bound() -> None:
+    result = compare(HEAD + "1. The Supplier shall act.", HEAD + "1. The Supplier may act.")
+    assert result.to_dict()["changes"][0]["effects"] == {"Supplier": "better", "Customer": "worse"}
+
+
+def test_an_item_takes_the_number_of_the_clause_above() -> None:
+    def document(period: str) -> Document:
+        body = f"The Customer shall pay within {period}."
+        text = f"Fees\n{body}"
+        return Document(
+            text,
+            blocks=(
+                Block("a", "clause", 0, len(text), label=Label("1", full="1", value=(1,))),
+                Block("b", "heading", 0, 4, parent="a"),
+                Block("c", "paragraph", 5, len(text), parent="a"),
+            ),
+        )
+
+    (change,) = compare(document("30 days"), document("60 days")).substantive
+    assert change.new_clause is not None
+    assert change.new_clause.label == "1"

@@ -22,6 +22,15 @@ for change in result.substantive:
 
 Every change has positions in both texts, in code points. `old` or `new` is `None` when that side has nothing.
 
+## What matters most, and to whom
+
+```python
+for change in result.ranked("Supplier"):  # what makes the Supplier worse off comes first
+    print(change.importance, change.effects, change.summary)
+```
+
+`importance` runs from 0 to 1. `effects` names a party as `better` or `worse` off only where the words make it plain, such as a longer time to pay. It is empty for most changes. Both are estimates to sort by, not legal advice. On the command line, use `--party Supplier`.
+
 ## Three groups, so that nothing is hidden
 
 | Property | Meaning |
@@ -35,22 +44,24 @@ Every change has positions in both texts, in code points. `old` or `new` is `Non
 ## Plugging in
 
 - **Readers:** clauses and labels are taken from `Document.blocks`. Plain text is split by numbering and layout.
-- **Extractors:** pass `extract()` results as `old_facts` and `new_facts` to use their values for money, percentages, dates, durations and numbers.
+- **Extractors:** pass `extract()` results as `old_facts` and `new_facts` to use their values for money, percentages, dates, durations and numbers. Obligations say who is bound, and money terms and deadlines say what a value is for.
 
 ## Measured
 
-All labels were written by an AI and not checked by a lawyer. "Right" means that a report is a labelled change of substance.
+All labels were written by an AI and not checked by a lawyer. The 22 pairs are real: 12 signed contracts with their restated versions and 10 published terms. Half were used to cut false alarms. The other half was only scored, before and after, and nobody looked at its text.
 
-| Test pairs | | This package | Word-by-word diff |
-|---|---|---|---|
-| 22 real pairs, first run, nothing tuned on them: 12 signed contracts with their restated versions, 10 published terms | Changes reported | 97.5% | 99.0% |
-| | Reports that are right | 25% | 23% |
-| 11 older pairs, 8 of them with edits made to imitate negotiation | Changes reported | 97.6% | 95.3% |
-| | Reports that are right | 52% | 25% |
+| 11 pairs not used for tuning, 123 changes | This package | Word-by-word diff |
+|---|---|---|
+| Changes reported | 97.6% | 98.4% |
+| Reports that are changes of substance | 45% | 30% |
+| False alarms | 208 | 475 |
 
-**On real contracts this version raises about as many false alarms as a word diff.** Many come from files that break their lines in different places. Changes that a rule named were right 34% of the time there. The rules were never compared with a commercial product.
+- Changes that a rule named were right 62% of the time, and those left in `unexplained` 34%.
+- `ranked()` puts real changes higher: of the first N reports, where N is the number of real changes, 65% were right.
+- On the half used for tuning, 53% of reports were right.
+- Who a change helps was read through by an AI on about 60 cases and then narrowed to plain ones. It has not been measured.
 
-300,000 characters of very repetitive text take about 3 seconds.
+The rules were never compared with a commercial product. 300,000 characters of very repetitive text take about 4 seconds.
 
 ## Limits
 

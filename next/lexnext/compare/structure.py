@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from statistics import median
 
-from lexnext import Document
+from lexnext import Block, Document
 from lexnext.compare.layout import page_numbers
 
 ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
@@ -106,6 +106,9 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
         if found and resume and text[a].islower():
             fresh = False
         resume = False
+        if not fresh and found and not wrapped and _runs_on(text[slice(*found[-1])], text[a:b]):
+            found[-1] = (found[-1][0], b)
+            continue
         if not fresh and wrapped and found:
             before = text[found[-1][0] : found[-1][1]]
             last_line = before.rsplit("\n", 1)[-1]
@@ -120,6 +123,18 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
         found.append((a, b))
         fresh = False
     return found
+
+
+_HANGING = re.compile(
+    r"(?:,|\b(?:the|a|an|this|that|such|any|of|to|in|by|for|with|and|or|is|are|be|shall|may|its))$"
+)
+
+
+def _runs_on(before: str, line: str) -> bool:
+    """Return whether a line break falls in the middle of a sentence."""
+    if _LABEL.match(line):
+        return False
+    return bool(_HANGING.search(before)) or (line[0].islower() and before[-1] not in ".;:")
 
 
 def _is_title(text: str) -> bool:
@@ -313,13 +328,14 @@ def _full_label(style: str, shown: str, stack: list[tuple[str, int, Unit]]) -> s
     return shown
 
 
-def from_blocks(document: Document) -> list[Unit]:
+def from_blocks(document: Document) -> list[Unit]:  # noqa: PLR0915
     """Use the clauses, headings and paragraphs that a reader found."""
     text = document.text
     usable = [b for b in document.blocks if b.end > b.start and not b.kind.startswith("page")]
     usable.sort(key=lambda b: (b.start, -b.end))
     units: list[Unit] = []
     by_id: dict[str, Unit] = {}
+    empty: list[Block] = []
     for position, block in enumerate(usable):
         # A block's own text stops where its first child starts.
         end = block.end
@@ -336,9 +352,18 @@ def from_blocks(document: Document) -> list[Unit]:
             parent = by_id.get(parent_id)
             parent_id = document.block(parent_id).parent
         if start == end:
+            # The words are all in the blocks below. The first of them stands for this one.
+            empty.append(block)
             continue
         unit = Unit(len(units), start, end, start, parent=parent)
         label = block.label
+        for above in empty:
+            if above.start <= start and end <= above.end:
+                by_id[above.id] = unit
+                if above.label and label is None:
+                    unit.label = above.label.text
+                    unit.full = (above.label.full or above.label.text).rstrip(".")
+        empty.clear()
         if label and text.startswith(label.text, start):
             unit.body = start + len(label.text)
             while unit.body < end and text[unit.body] in " \t\n.":
