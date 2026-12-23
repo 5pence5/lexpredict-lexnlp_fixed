@@ -20,8 +20,9 @@ import pytest
 from lexnlp.ml.doc2vec import MAX_DOCUMENT_WORDS, Doc2VecInference, SavedObject, load_pickle
 from lexnlp.ml.model_io import load_model
 
-# Written by data/make_doc2vec_models.py, which explains the cases.
-CASES = pickle.loads(Path(__file__).parent.joinpath("data", "doc2vec_models.pickle").read_bytes())
+# Written by make_doc2vec_models.py in the same directory, which explains the cases.
+DATA = Path(__file__).parents[3] / "test_data" / "lexnlp" / "ml" / "doc2vec"
+CASES = pickle.loads((DATA / "doc2vec_models.pickle").read_bytes())
 
 
 def _model(name: str = "published") -> Doc2VecInference:

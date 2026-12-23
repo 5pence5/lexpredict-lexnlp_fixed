@@ -3,7 +3,7 @@
 Needs Python 3.13 or earlier and ``pip install "lexpredict-lexnlp[doc2vec-training]"``. The tests
 read the file on every Python version, so that they compare with gensim where gensim does not exist::
 
-    python lexnlp/ml/tests/data/make_doc2vec_models.py
+    python test_data/lexnlp/ml/doc2vec/make_doc2vec_models.py
 """
 
 from __future__ import annotations
