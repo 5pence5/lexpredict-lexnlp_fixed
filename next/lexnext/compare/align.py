@@ -6,7 +6,7 @@ import heapq
 import math
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
 
@@ -21,6 +21,7 @@ _ROUNDS = 3
 _GOOD = 0.42
 _POSSIBLE = 0.18
 _SHARED = 0.25
+_CERTAIN = 0.3
 
 
 @dataclass(slots=True)
@@ -196,8 +197,12 @@ def _shared_children(a: Unit, b: Unit, pairs: dict[int, int]) -> float:
     return sum(pairs.get(u.index) in inside for u in a.children) / size if size else 0.0
 
 
-def align(old: Side, new: Side) -> Alignment:
-    """Match the clauses of two versions."""
+def align(old: Side, new: Side, known: Mapping[tuple[int, int], float] | None = None) -> Alignment:
+    """Match the clauses of two versions.
+
+    ``known`` says which part of two clauses is certainly the same text.
+    """
+    known = known or {}
     bags_old = [_features(old.content(n)) for n in range(len(old.units))]
     bags_new = [_features(new.content(n)) for n in range(len(new.units))]
     spread: Counter[str] = Counter()
@@ -208,6 +213,10 @@ def align(old: Side, new: Side) -> Alignment:
     similar = _candidates(_vectors(bags_old, weight), _vectors(bags_new, weight))
     for i, j in _label_pairs(old, new):
         similar.setdefault((i, j), 0.0)
+
+    for pair, share in known.items():
+        if share >= _CERTAIN:
+            similar[pair] = max(similar.get(pair, 0.0), share)
 
     pairs: dict[int, int] = {}
     for _ in range(_ROUNDS):
@@ -248,6 +257,7 @@ def align(old: Side, new: Side) -> Alignment:
                 + 0.04 * (a.full is not None and a.full == b.full)
                 + 0.2 * near
                 + 0.3 * below
+                + 2.0 * known.get((i, j), 0.0)
             )
         pairs = _assign(scores)
     _fill_gaps(old, new, bags_old, bags_new, pairs)

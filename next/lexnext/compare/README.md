@@ -31,6 +31,15 @@ for change in result.ranked("Supplier"):  # what makes the Supplier worse off co
 
 `importance` runs from 0 to 1. `effects` names a party as `better` or `worse` off only where the words make it plain, such as a longer time to pay. It is empty for most changes. Both are estimates to sort by, not legal advice. On the command line, use `--party Supplier`.
 
+## Redlined Word files
+
+A redline already says which words nobody touched. Pass them as `same`, and they are never taken for a change, except where a reference now leads to another clause. Each stretch needs `old`, `new` and `length`, as the Word reader gives them:
+
+```python
+versions = read_versions("redline.docx")
+result = compare(versions.old, versions.new, same=versions.same)
+```
+
 ## Three groups, so that nothing is hidden
 
 | Property | Meaning |

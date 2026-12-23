@@ -16,6 +16,7 @@ from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.effects import Reader, assess
 from lexnext.compare.hunks import Hunk, diff, in_order, overlap
+from lexnext.compare.known import Known, Stretch
 from lexnext.compare.lexicon import NEGATIONS
 from lexnext.compare.model import (
     Change,
@@ -70,6 +71,7 @@ def compare(
     template: bool | None = None,
     old_facts: Iterable[Extraction[object]] = (),
     new_facts: Iterable[Extraction[object]] = (),
+    same: Iterable[Stretch] = (),
     judge: Callable[[Change], bool | None] | None = None,
 ) -> Comparison:
     """Compare two versions of a contract by meaning.
@@ -87,13 +89,16 @@ def compare(
             percentage, date, duration and number values replace the built-in
             reading of the same words.
         new_facts: The same for the new text.
+        same: Words known to be unchanged, each with ``old``, ``new`` and
+            ``length``. A redlined Word file has them. They are then never
+            taken for a change, except where a reference now leads elsewhere.
         judge: Asked about each difference that no rule could explain, for
             example by a language model. ``True`` means it alters meaning,
             ``False`` that it does not, and ``None`` leaves it unexplained.
     """
     first = old if isinstance(old, Document) else Document(old)
     second = new if isinstance(new, Document) else Document(new)
-    result = _Comparer(first, second, template, list(old_facts), list(new_facts)).run()
+    result = _Comparer(first, second, template, list(old_facts), list(new_facts), same).run()
     return _judged(result, judge) if judge else result
 
 
@@ -182,7 +187,9 @@ class _Comparer:
         template: bool | None,
         old_facts: list[Extraction[object]],
         new_facts: list[Extraction[object]],
+        same: Iterable[Stretch] = (),
     ) -> None:
+        self.known = Known(same, old.text, new.text)
         self.old_text, self.new_text = old.text, new.text
         self.old_facts, self.new_facts = old_facts, new_facts
         old_units, new_units = split(old), split(new)
@@ -215,9 +222,9 @@ class _Comparer:
 
     def run(self) -> Comparison:
         """Do the comparison."""
-        self.match = align(self.old, self.new)
+        self.match = align(self.old, self.new, self._shares())
         if self._rename():
-            self.match = align(self.old, self.new)
+            self.match = align(self.old, self.new, self._shares())
         self._drop_unlike()
         self.backward = {j: i for i, j in self.match.pairs.items()}
         for i, pieces in self.match.splits.items():
@@ -256,6 +263,9 @@ class _Comparer:
             tuple(self.renamed),
             self._impacts(),
         )
+
+    def _shares(self) -> dict[tuple[int, int], float]:
+        return self.known.shares(self.old.tokens, self.new.tokens) if self.known else {}
 
     def _drop_unlike(self) -> None:
         """Take apart clauses that were matched by place but say different things."""
@@ -433,7 +443,8 @@ class _Comparer:
         old = [t for n in olds for t in self._body(self.old, n, whole)]
         new = [t for n in news for t in self._body(self.new, n, whole)]
         self._note_references(old, new)
-        hunks = diff(old, new, self.old_text, self.new_text)
+        pinned = self.known.pairs(old, new) if self.known else ()
+        hunks = diff(old, new, self.old_text, self.new_text, pinned=pinned)
         self._note_synonyms(old, new, hunks)
         if hunks:
             self.differences.append((hunks, self.old.units[i], self.new.units[j]))
@@ -656,6 +667,13 @@ class _Comparer:
             return
         full = (self._with_labels(self.old), self._with_labels(self.new))
         pairs = unmoved(full[0], full[1], self.old_text, self.new_text)
+        if self.known:
+            places = {(t.start, t.end) for unit in full[1] for t in unit}
+            twins = ((t, self.known.twin(t)) for unit in full[0] for t in unit if not t.refs)
+            certain = {t.start: at[0] for t, at in twins if at in places and at}
+            ends = set(certain.values())
+            pairs = {a: b for a, b in pairs.items() if a not in certain and b not in ends}
+            pairs |= certain
         # Numbers and headings are compared elsewhere. A line break can put them into the text.
         apart = [self._apart(side) for side in (self.old, self.new)]
         same = {

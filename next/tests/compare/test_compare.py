@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 import pytest
@@ -734,3 +734,46 @@ def test_a_heading_on_a_line_before_its_clause_is_not_listed() -> None:
     old = f"1. Fees. The fees are due each month.\n2. License. {body}"
     new = f"1. Fees. The fees are due each month.\nLicense\n2. {body}"
     assert not [c for c in compare(old, new).changes if c.rule == "layout.heading"]
+
+
+@dataclass(frozen=True)
+class _Same:
+    old: int
+    new: int
+    length: int
+
+
+def test_words_known_to_be_the_same_are_not_reported() -> None:
+    kept = "The fees of tier 1 apply to all goods. "
+    old = f"1. {kept}{kept}The Buyer pays."
+    new = f"1. {kept}The Buyer pays."
+    # The first sentence is the one that went.
+    start = 3 + len(kept)
+    same = [_Same(0, 0, 3), _Same(start, 3, len(old) - start)]
+    [change] = compare(old, new, same=same).changes
+    assert change.old is not None
+    assert (change.old.start, change.old.end) == (3, start - 2)
+
+
+def test_same_text_that_is_not_the_same_is_refused() -> None:
+    with pytest.raises(ValueError, match="differ"):
+        compare("1. The Buyer pays.", "1. The Seller pays.", same=[_Same(0, 0, 10)])
+
+
+def test_known_words_do_not_hide_a_reference_that_leads_elsewhere() -> None:
+    old = "1. Fees are due.\n2. Taxes are due.\n3. Section 1 applies to the Buyer at all times."
+    new = "1. Taxes are due.\n2. Section 1 applies to the Buyer at all times."
+    tail = "Section 1 applies to the Buyer at all times."
+    same = [_Same(old.index(tail), new.index(tail), len(tail)), _Same(old.index("Taxes"), 3, 14)]
+    assert "reference" in {c.kind for c in compare(old, new, same=same).substantive}
+
+
+def test_long_lists_of_harmless_differences_are_folded() -> None:
+    things = ("rent", "tax", "gas", "water", "repairs", "parking", "insurance", "heat", "waste")
+    old, new = (
+        "\n".join(
+            f"{n}. The Tenant pays for {what} each month." for n, what in enumerate(things, at)
+        )
+        for at in (1, 2)
+    )
+    assert "<summary>Renumbered (9)</summary>" in to_html(compare(old, new))

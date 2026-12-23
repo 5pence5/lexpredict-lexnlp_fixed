@@ -122,11 +122,37 @@ def _sentences(tokens: Sequence[Token], text: str, start: int, end: int) -> list
     return found
 
 
+def _between(
+    old: Sequence[Token],
+    new: Sequence[Token],
+    old_text: str,
+    new_text: str,
+    pinned: Sequence[tuple[int, int]],
+) -> Iterator[list[int]]:
+    """Yield the ranges that differ between words that are known to be the same."""
+    i = j = 0
+    for a, b in (*pinned, (len(old), len(new))):
+        if a > i or b > j:
+            for i1, i2, j1, j2 in changed_ranges(old[i:a], new[j:b], old_text, new_text):
+                yield [i + i1, i + i2, j + j1, j + j2]
+        i, j = a + 1, b + 1
+
+
 def diff(
-    old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str, *, slide: bool = True
+    old: Sequence[Token],
+    new: Sequence[Token],
+    old_text: str,
+    new_text: str,
+    *,
+    slide: bool = True,
+    pinned: Sequence[tuple[int, int]] = (),
 ) -> list[Hunk]:
-    """Return the differing passages, joining those split by chance matches."""
-    raw = changed_ranges(old, new, old_text, new_text)
+    """Return the differing passages, joining those split by chance matches.
+
+    ``pinned`` holds the positions of words that are known to be the same.
+    """
+    raw = _between(old, new, old_text, new_text, pinned)
+    slide = slide and not pinned
     joined: list[list[int]] = []
     for item in raw:
         if joined:
