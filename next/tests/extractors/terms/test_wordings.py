@@ -272,3 +272,54 @@ def test_one_term_in_brackets_after_the() -> None:
 def test_a_term_with_words_in_small_letters() -> None:
     text = "1. Terms\n\nVaried lease means the lease as changed.\n\nThe Varied lease binds both.\n"
     assert [d.term for d in analyze(text).definitions] == ["Varied lease"]
+
+
+@pytest.mark.parametrize(
+    ("words", "term", "source"),
+    [
+        ('"Loan" has the meaning given in the Facility Agreement.', "Loan", "Facility Agreement"),
+        (
+            '"Loan" has the meaning given to that term in clause 1.1 of the Facility Agreement.',
+            "Loan",
+            "Facility Agreement",
+        ),
+        (
+            "The Loans (as defined in the Facility Agreement) are due.",
+            "Loans",
+            "Facility Agreement",
+        ),
+        (
+            "The Share Limit (as such term is defined in the 2016 Plan) applies.",
+            "Share Limit",
+            "2016 Plan",
+        ),
+        ('"Loan" has the meaning given in the Recitals.', "Loan", ""),
+        ('"Loan" has the meaning given in Section 3 of this Agreement.', "Loan", ""),
+    ],
+)
+def test_the_document_a_meaning_comes_from(words: str, term: str, source: str) -> None:
+    [d] = analyze(f"1. Terms. {words}\n").definitions
+    assert (d.term, d.kind, d.instrument) == (term, "pointer", source)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Capitalised terms used but not defined here have the meanings given in the Fee Letter.",
+        "Terms defined in the Fee Letter have the same meaning in this Deed.",
+        "Words and expressions defined in the Fee Letter have the same meanings here.",
+    ],
+)
+def test_one_sentence_that_takes_every_term_from_another_document(words: str) -> None:
+    text = f"1. Terms. {words}\n2. Pay. The buyer pays.\n"
+    [found] = analyze(text).imports
+    assert (text[found.start : found.end], found.instrument) == (words[:-1], "Fee Letter")
+
+
+def test_a_term_used_outside_the_clause_it_was_defined_for() -> None:
+    text = (
+        '1. Cover\n1.1 For the purposes of this clause 1, "Storm" means wind of force ten.\n'
+        "1.2 A Storm is covered.\n2. Claims\n2.1 The buyer shall report each Storm in ten days.\n"
+    )
+    assert faults(text) == [("used_outside_scope", "Storm")]
+    assert faults(text.replace("clause 1,", "clause 1 and elsewhere in this Deed,")) == []

@@ -10,7 +10,7 @@ r"""Defined terms, cross-references and the drafting faults they reveal.
 """
 
 from .analysis import analyze
-from .model import Analysis, Clause, Definition, Finding, Reference, Use
+from .model import Analysis, Clause, Definition, Finding, Import, Reference, Use
 from .references import resolve_label
 
 __all__ = [
@@ -18,6 +18,7 @@ __all__ = [
     "Clause",
     "Definition",
     "Finding",
+    "Import",
     "Reference",
     "Use",
     "analyze",

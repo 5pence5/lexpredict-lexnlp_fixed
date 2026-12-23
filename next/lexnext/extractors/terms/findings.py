@@ -19,7 +19,7 @@ from itertools import pairwise
 from .definitions import Occurrences
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
-from .model import Clause, Definition, Finding, FindingKind, Range, Reference, Severity, Use
+from .model import Clause, Definition, Finding, FindingKind, Import, Range, Reference, Severity, Use
 from .outline import Outline
 from .uses import Token, headings, in_ranges, key, singular, variants
 
@@ -467,11 +467,13 @@ def find_faults(
     definitions: Sequence[Definition],
     uses: Sequence[Use],
     references: Sequence[Reference],
+    imports: Sequence[Import] = (),
 ) -> list[Finding]:
     """Run every check and return the findings in document order."""
     report = _Report()
     _definitions(report, text, outline, definitions, uses, references)
-    _undefined(report, text, outline, words, definitions, uses, references)
+    _undefined(report, text, outline, words, definitions, uses, references, imports)
+    _outside_scope(report, text, outline, definitions, uses)
     _references(report, text, outline, references, definitions)
     _attachments(report, outline, references)
     _numbers(report, outline)
@@ -555,6 +557,10 @@ class _Support:
             and "list of attachments" not in f.message
             and not self._opens_line(f.subject)
         )
+
+    def _used_outside_scope(self, _: Finding) -> bool:
+        """Not until enough of them have been read."""
+        return False
 
     def _undefined_term(self, _: Finding) -> bool:
         """Never: of some 40 that were read, most were names or were defined in an unusual way."""
@@ -709,6 +715,7 @@ def _definitions(
             or any(used[definitions[int(x[1:]) - 1].term] for x in d.aliases)
             or _SELF_NAMES.search(d.term)
             or not d.term[:1].isupper()
+            or d.rule == "borrowed"
         ):
             continue
         if d.kind == "inline" and _NAME_BEFORE.search(text[d.body[0] : d.start]) and d.start < 6000:
@@ -938,6 +945,64 @@ def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[To
         i = j + 1
 
 
+# "IPRs (as defined below)", or a line of the contents
+_ELSEWHERE = re.compile(
+    r"[\"”]?\s*\((?:each\s+)?(?:as\s+)?defined\b|[^\n.;]{0,40}?\s\d{1,3}\s+\d{1,2}\.\d",
+    re.IGNORECASE,
+)
+
+
+def _outside_scope(
+    report: _Report,
+    text: str,
+    outline: Outline,
+    definitions: Sequence[Definition],
+    uses: Sequence[Use],
+) -> None:
+    """Report a term defined "for the purposes of this Section" and used in another section."""
+    titles = headings(outline.clauses)
+    by_term: dict[tuple[str, ...], list[Definition]] = defaultdict(list)
+    for d in definitions:
+        by_term[key(d.term)].append(d)
+    limited = {
+        d.id: {x.scope for x in group}
+        for group in by_term.values()
+        for d in group
+        if all(x.scope is not None for x in group) and d.term[:1].isupper()
+    }
+    whole = {c.number for c in outline.clauses if len(c.number) == 1 and not c.marks} | {()}
+    places: dict[str, list[Use]] = defaultdict(list)
+    for u in uses:
+        if (
+            u.definition in limited
+            and u.clause is not None
+            and not u.embedded
+            and not in_ranges(titles, u.start)
+            and not _loud(text, (u.start, u.end))
+            and not _ELSEWHERE.match(text, u.end)
+        ):
+            chain = outline.chain(outline.at(u.start))
+            # "In this Section 2" where nothing is numbered 2, only 2.1 and 2.2.
+            tops = {outline.by_id[x].number[:1] for x in limited[u.definition] if x} - whole
+            if not {c.id for c in chain} & limited[u.definition] and not any(
+                c.number[:1] in tops for c in chain if c.number
+            ):
+                places[u.definition].append(u)
+    where = {d.id: d for d in definitions}
+    for id_, found in places.items():
+        d = where[id_]
+        limit = outline.by_id[d.scope or ""]
+        report.add(
+            "used_outside_scope",
+            "warning",
+            (found[0].start, found[0].end),
+            f'"{d.term}" is defined only for {limit.full} but is also used'
+            f" in {_where(outline, found[0].start)}.",
+            [(d.start, d.end), *((u.start, u.end) for u in found[1:])],
+            d.term,
+        )
+
+
 def _undefined(
     report: _Report,
     text: str,
@@ -946,6 +1011,7 @@ def _undefined(
     definitions: Sequence[Definition],
     uses: Sequence[Use],
     references: Sequence[Reference],
+    imports: Sequence[Import],
 ) -> None:
     if len(definitions) < 3:
         return  # this contract does not work with defined terms
@@ -1003,7 +1069,8 @@ def _undefined(
         base = (*phrase[:-1], singular(phrase[-1]))
         seen[base].append(at)
     # Definitions kept in a schedule that is not here explain every undefined term.
-    imported = bool(_IMPORTS.search(text)) or any(
+    other = f"the {imports[0].instrument}" if imports else "the other document"
+    imported = bool(imports or _IMPORTS.search(text)) or any(
         r.status in {"missing", "listed"}
         and r.title
         and re.search(r"definition|interpretation", text[slice(*r.title)], re.I)
@@ -1028,7 +1095,7 @@ def _undefined(
             f'"{" ".join(name.split())}" is used {len(places)} times like a defined term'
             f" but is not defined here.{extra}"
             + (
-                " It may come from the other document this one takes definitions from."
+                f" It may come from {other}, which this one takes definitions from."
                 if imported
                 else ""
             ),

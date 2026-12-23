@@ -9,14 +9,15 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
+from .borrowed import asides, blankets, source_in
 from .definitions import Found, find_definitions, sentence_end, sentence_start
 from .findings import find_faults
 from .labels import number
 from .mentions import find_mentions
-from .model import Analysis, Clause, Definition, Range, Reference, Use
+from .model import Analysis, Clause, Definition, Import, Range, Reference, Use
 from .outline import Outline, outline_document, outline_text
 from .references import resolve_mentions
-from .uses import find_uses, tokens
+from .uses import find_uses, key, tokens
 
 _DOCUMENT = re.compile(
     r"\b(?:agreement|contract|lease|licen[cs]e|deed|indenture|plan|policy|note|warrant"
@@ -54,6 +55,7 @@ def analyze(source: Any) -> Analysis:
     emphasis = [] if isinstance(source, str) else _emphasis(source)
     found = find_definitions(text, outline, emphasis)
     own, foreign = _documents(text, found)
+    found = _with_asides(text, found, own)
     definitions = _number(text, found, outline)
 
     names = {d.term.lower(): d for d in reversed(definitions)}
@@ -88,7 +90,8 @@ def analyze(source: Any) -> Analysis:
                 confidence=r.confidence,
             )
         )
-    definitions = _sources(definitions, references)
+    definitions = _sources(text, definitions, references, own)
+    imports = _imports(text, outline, own)
     words = tokens(text)
     uses: list[Use] = []
     for hit in find_uses(text, words, definitions, outline):
@@ -103,7 +106,7 @@ def analyze(source: Any) -> Analysis:
                 embedded=hit.embedded,
             )
         )
-    faults = find_faults(text, outline, words, definitions, uses, references)
+    faults = find_faults(text, outline, words, definitions, uses, references, imports)
     return Analysis(
         text=text,
         clauses=tuple(outline.clauses),
@@ -111,7 +114,40 @@ def analyze(source: Any) -> Analysis:
         uses=tuple(uses),
         references=tuple(references),
         findings=tuple(dataclasses.replace(f, id=f"f{i}") for i, f in enumerate(faults, 1)),
+        imports=tuple(imports),
     )
+
+
+def _with_asides(text: str, found: list[Found], own: frozenset[str]) -> list[Found]:
+    """Add "the Loans (as defined in the Facility Agreement)", if nothing here defines Loans."""
+    known = {key(d.term) for d in found}
+    out = list(found)
+    for (start, end), _, stop in asides(text, own):
+        term = text[start:end]
+        if key(term) not in known:
+            known.add(key(term))
+            group = (1 << 24) + start
+            out.append(Found(term, start, end, "pointer", (start, stop), "borrowed", group))
+    out.sort(key=lambda d: (d.start, d.end))
+    return out
+
+
+def _imports(text: str, outline: Outline, own: frozenset[str]) -> list[Import]:
+    out = []
+    for i, ((start, end), source) in enumerate(blankets(text, own), 1):
+        here = outline.at(start)
+        box = outline.container(here)
+        out.append(
+            Import(
+                id=f"i{i}",
+                start=start,
+                end=end,
+                instrument=source.name,
+                clause=here.id if here else None,
+                within=box.id if box else None,
+            )
+        )
+    return out
 
 
 def _emphasis(document: Any) -> list[Range]:
@@ -161,16 +197,26 @@ def _documents(text: str, found: Iterable[Found]) -> tuple[frozenset[str], froze
 
 
 _LIMIT = re.compile(
-    r"\b(?P<how>for\s+(?:the\s+)?purposes?\s+of|(?:as|when)\s+used\s+in|used\s+in|in)\s+this\s+"
+    r"\b(?P<how>for\s+(?:the\s+)?purposes?\s+of|(?:as|when)\s+used\s+in|used\s+in|in)\s+"
+    r"(?:(?P<this>this)\s+)?"
     r"(?:sub-?)?(?P<word>section|clause|article|paragraph|schedule|exhibit|annex|appendix|part)\b"
-    r"(?:\s+(?P<label>\d+(?:\.\d+)*(?:\([a-z0-9]+\))*))?",
+    r"(?:\s+(?P<label>\d+(?:\.\d+)*(?:\([a-z0-9]+\))*))?(?(this)|(?<=[\d)]))",
     re.IGNORECASE,
+)
+
+
+_NO_LIMIT = re.compile(
+    r"[^.:;]{0,12}\b(?:and|or)\s+(?:elsewhere|throughout|otherwise)\b", re.IGNORECASE
 )
 
 
 def _limit(text: str, start: int, end: int, *, opening: bool) -> re.Match[str] | None:
     """Find "for the purposes of this Section". A mere "in this Section" must open the sentence."""
     for m in _LIMIT.finditer(text, start, end):
+        if m["this"] is None and not m["how"].lower().startswith("for"):
+            continue  # "as used in Section 5" may be a pointer to that section
+        if _NO_LIMIT.match(text, m.end()):
+            continue
         if m["how"].lower() != "in" or (opening and not text[start : m.start()].strip(" \t\xa0(")):
             return m
     return None
@@ -183,6 +229,9 @@ class _Scopes:
         self.text = text
         self.outline = outline
         self._leads: dict[str, tuple[int, str | None]] = {}
+        self._by_name: dict[str, list[Clause]] = {}
+        for clause in outline.clauses:
+            self._by_name.setdefault(clause.full.lower(), []).append(clause)
 
     def of(self, d: Found) -> str | None:
         """Return the id of the clause that limits ``d``, or ``None``."""
@@ -210,6 +259,8 @@ class _Scopes:
             m = _limit(self.text, clause.label_end, colon, opening=False) if colon > 0 else None
             if m is None and colon > 0:
                 m = _LIMIT.search(self.text, clause.label_end, colon)
+                if m and (m["this"] is None or _NO_LIMIT.match(self.text, m.end())):
+                    m = None
                 if m and not re.search(
                     r"\b(?:follow|mean|defin|terms?)", self.text[clause.label_end : colon], re.I
                 ):
@@ -222,10 +273,17 @@ class _Scopes:
 
     def _named(self, m: re.Match[str], chain: list[Clause]) -> str | None:
         word, label = m["word"].lower(), m["label"]
+        if m["this"] is None:
+            boxed = word in {"schedule", "exhibit", "annex", "appendix"}
+            named = self._by_name.get(f"{word} {label}" if boxed else label, [])
+            return named[0].id if len(named) == 1 else None
         if word in {"schedule", "exhibit", "annex", "appendix"}:
             return next((c.id for c in chain if c.kind == "attachment"), None)
         if word in {"article", "part"}:
-            return next((c.id for c in chain if c.kind == word), None)
+            if typed := next((c.id for c in chain if c.kind == word), None):
+                return typed
+            if word == "part" or not label:
+                return None
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
         if label:
             head = number(label.split("(")[0])
@@ -264,8 +322,10 @@ def _number(text: str, found: list[Found], outline: Outline) -> list[Definition]
     return out
 
 
-def _sources(definitions: list[Definition], references: list[Reference]) -> list[Definition]:
-    """Tie "has the meaning set out in Section 3" to that reference."""
+def _sources(
+    text: str, definitions: list[Definition], references: list[Reference], own: frozenset[str]
+) -> list[Definition]:
+    """Tie "has the meaning set out in Section 3" to that reference, or name the other document."""
     out = []
     k = 0
     for d in definitions:
@@ -282,5 +342,9 @@ def _sources(definitions: list[Definition], references: list[Reference]) -> list
             ),
             None,
         )
-        out.append(dataclasses.replace(d, source=ref.id) if ref else d)
+        other = ref.instrument if ref and ref.scope == "external" else ""
+        if not other and (ref is None or ref.scope == "external"):
+            found = source_in(text, d.end, d.body[1], own)
+            other = found.name if found else ""
+        out.append(dataclasses.replace(d, source=ref.id if ref else None, instrument=other))
     return out

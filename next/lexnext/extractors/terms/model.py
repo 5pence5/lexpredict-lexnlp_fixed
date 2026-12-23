@@ -30,6 +30,7 @@ type FindingKind = Literal[
     "duplicate_definition",
     "misplaced_definition",
     "circular_definition",
+    "used_outside_scope",
     "broken_reference",
     "blank_reference",
     "wrong_self_reference",
@@ -73,7 +74,20 @@ class Definition:
     scope: str | None = None  # the clause it is limited to; None means the whole document
     aliases: tuple[str, ...] = ()  # ids of other terms defined by the same passage
     source: str | None = None  # id of the Reference that a pointer definition relies on
+    instrument: str = ""  # the other document that gives the meaning, "Facility Agreement"
     rule: str = ""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Import:
+    """A sentence that takes the meaning of every term not defined here from another document."""
+
+    id: str
+    start: int
+    end: int
+    instrument: str  # the other document, by the name used here
+    clause: str | None = None
+    within: str | None = None  # the schedule or exhibit it speaks for; None means the contract
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -138,6 +152,7 @@ class Analysis:
     uses: tuple[Use, ...] = ()
     references: tuple[Reference, ...] = ()
     findings: tuple[Finding, ...] = ()
+    imports: tuple[Import, ...] = ()
 
     def get(self, id_: str) -> Clause | Definition | Use | Reference | Finding:
         """Return the record with this id, or raise ``KeyError``."""

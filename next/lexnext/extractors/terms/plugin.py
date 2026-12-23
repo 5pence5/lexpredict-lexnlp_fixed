@@ -120,7 +120,11 @@ def _definition(d: Definition) -> Candidate:
         value=TextValue(" ".join(d.term.split())),
         rule_id=d.rule,
         parts=(Part("meaning", *d.body),),
-        attributes={"form": d.kind, "limited": d.scope is not None},
+        attributes={
+            "form": d.kind,
+            "limited": d.scope is not None,
+            "source_document": d.instrument,
+        },
         key=d.id,
         links=tuple(links),
     )
