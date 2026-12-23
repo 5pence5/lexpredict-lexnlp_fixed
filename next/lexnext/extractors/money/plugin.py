@@ -8,6 +8,7 @@ from typing import Any
 from lexnext import (
     Candidate,
     Context,
+    Extractor,
     ExtractorSpec,
     Link,
     MoneyValue,
@@ -213,7 +214,11 @@ def _schedule_from_json(data: dict[str, Any]) -> PaymentSchedule:
 
 def register(registry: Registry) -> None:
     """Add the extractor and its value types."""
-    registry.add(MoneyExtractor())
+    _register(registry, MoneyExtractor())
+
+
+def _register(registry: Registry, extractor: Extractor) -> None:
+    registry.add(extractor)
     registry.add_value_type(
         ValueType("payment.term_value", MoneyTerm, _term_to_json, _term_from_json)
     )
