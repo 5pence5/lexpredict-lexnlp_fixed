@@ -17,8 +17,14 @@ class JudgeReader(TextReader):
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
     ) -> tuple[NormKind, tuple[int, int] | None, float] | None:
         """Is this a rule about conduct? If so: its kind, who is bound, and how sure."""
+        if s.b <= s.a:
+            return None
         kind = t.kind
         verb = self._low(t.verb)
+        if verb in ("include", "mean", "refer") and any(
+            self._low(q) in lx.READING_NOUNS for q in range(s.a, s.b)
+        ):
+            return None  # "Any reference to the Buyer shall include its successors"
         neg = s.negative
         if not s.person and not s.relative and self._name_like(s.a, s.b):
             s.person = True

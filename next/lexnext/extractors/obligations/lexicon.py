@@ -122,6 +122,10 @@ EFFECT_VERBS = _w(
     "prevent prohibit reduce increase have pass revert fall attach act last deem waive "
     "satisfy discharge evidence represent excuse alter supplement form imply amend make"
 )
+READING_NOUNS = _w(
+    "gender genders masculine feminine neuter singular plural reference references word words "
+    "term terms expression expressions headings pronoun pronouns"
+)
 # Verbs a thing can only satisfy through somebody's effort.
 COMPLIANCE_VERBS = _w(
     "comply contain include specify describe conform meet state identify indicate bear appear "
@@ -197,7 +201,7 @@ ACTION_VERBS = _w(
     "update deploy integrate link recruit rent lease sublease occupy"
 )
 
-BE_RIGHT = _w("entitled permitted allowed authorized authorised free licensed empowered")
+BE_RIGHT = _w("eligible entitled permitted allowed authorized authorised free licensed empowered")
 BE_DUTY = _w("required obligated obliged responsible liable bound accountable obligation")
 BE_BAN = _w("prohibited precluded restricted barred forbidden enjoined")
 BE_RELIEF = _w("relieved released discharged excused exempt")

@@ -432,6 +432,11 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
         label: str | None,
     ) -> Norm:
         toks = self.toks
+        k = act - 1
+        while k > d.trig.a and is_adverb(toks[k]):
+            k -= 1
+        if k > d.trig.a and toks[k].low == "be":
+            act = k  # "may not | be sold"
         found = list(d.fronted) + [Phrase("timing", x, y, "") for x, y in d.trig.times]
         for a, b in d.trig.mid:
             found += phrases(toks, a, b, True)
@@ -457,7 +462,7 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
                     groups[p.kind].append(sp)
         trigger = self._span(d.trig.a, max(d.trig.b, d.trig.a + 1))
         bearer = self._span(*d.bearer) if d.bearer else None
-        about = self._span(d.subj.a, d.subj.b) if d.subj and d.subj.b > d.subj.a else None
+        about = self._about(d.subj) if d.subj and d.subj.b > d.subj.a else None
         counter = (
             [self._span(*c) for c in d.counter]
             if d.counter
@@ -489,6 +494,16 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
             rule=d.trig.rule,
             confidence=round(d.score, 2),
         )
+
+    def _about(self, s: Subject) -> Span:
+        """Return the subject without an earlier verb: "The Note has not been registered and"."""
+        for k in range(s.a + 1, s.b):
+            low = self._low(k)
+            if low in lx.RELATIVES or low in lx.DETERMINERS:
+                break
+            if low in ("has", "have", "had", "is", "are", "was", "were"):
+                return self._span(s.a, k)
+        return self._span(s.a, s.b)
 
     def _counterparties(self, verb: int, end: int, bearer: Span | None) -> list[Span]:
         toks = self.toks
@@ -621,10 +636,12 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
         if cond is None and not self._failure(max(a, cue - 40), cue):
             return None
         if any(
-            self._low(q) in ("waiver", "waive", "represents", "means", "mean", "warrants")
-            for q in range(a, min(b, verb + 12))
+            self._low(q)
+            in ("waiver", "waive", "represents", "means", "mean", "warrants", "conflict")
+            or (self._low(q) == "lapse" and self._low(q + 1) == "of")
+            for q in range(a, b)
         ):
-            return None
+            return None  # above all "will not conflict with ... or, with lapse of time, ..."
         start = a
         if cond is not None and cond.a <= a + 3:
             start = cond.b + (self._low(cond.b) == ",")

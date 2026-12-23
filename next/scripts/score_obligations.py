@@ -62,11 +62,13 @@ def _plain(text: str, r: Range) -> str:
 
 
 def _found(n: Norm) -> dict[str, Any]:
+    passive = n.action.text[:3].lower().strip() == "be"
     row: dict[str, Any] = {
         "kind": KINDS[n.kind],
         "trigger": (n.trigger.start, n.trigger.end),
         "verb": (n.verb.start, n.verb.end),
-        "action": (n.action.start, n.action.end),
+        # The labels start at the main verb, and leave out "be".
+        "action": (max(n.action.start, n.verb.start) if passive else n.action.start, n.action.end),
         "actor": (n.bearer.start, n.bearer.end) if n.bearer else None,
     }
     for name in LISTS:

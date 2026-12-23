@@ -49,8 +49,8 @@ def texts(spans: tuple[object, ...]) -> list[str]:
         ("The Buyer is entitled to inspect the Goods.", "right", "is entitled to", "The Buyer", "inspect the Goods"),
         ("The Bank is not obliged to make any Advance.", "exemption", "is not obliged to", "The Bank", "make any Advance"),
         ("Neither party shall be liable for any delay.", "exemption", "shall be liable for", "Neither party", "any delay"),
-        ("The Fees shall be paid by the Client.", "obligation", "shall", "the Client", "paid by the Client"),
-        ("All invoices shall be paid in euro.", "obligation", "shall", None, "paid in euro"),
+        ("The Fees shall be paid by the Client.", "obligation", "shall", "the Client", "be paid by the Client"),
+        ("All invoices shall be paid in euro.", "obligation", "shall", None, "be paid in euro"),
         ("The Agent undertakes to keep the records.", "obligation", "undertakes to", "The Agent", "keep the records"),
         ("The Agent agrees not to solicit any employee.", "prohibition", "agrees not to", "The Agent", "solicit any employee"),
         ("The Seller is responsible for all shipping costs.", "obligation", "is responsible for", "The Seller", "all shipping costs"),
@@ -205,6 +205,25 @@ def test_public_bodies_and_plain_english(text: str, kind: str, actor: str) -> No
 def test_capitals_that_wrap_inside_the_subject() -> None:
     norm = one("EXCEPT FOR SECTION 3.02, NEITHER PARTY'S\nLIABILITY SHALL EXCEED $5,000,000.")
     assert norm.kind == "exemption"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The masculine gender shall include the feminine.",
+        "Any reference to the Buyer shall include a reference to its successors.",
+        "The Buyer has had the opportunity to ask questions.",
+        "IS AND IS LY\nRESPONSIBLE FOR L",
+    ],
+)
+def test_reading_rules_facts_and_debris_are_no_norms(text: str) -> None:
+    assert extract(text).norms == ()
+
+
+def test_subject_stops_before_an_earlier_verb() -> None:
+    norm = one("The Note has not been registered and may not be sold.")
+    assert norm.subject is not None
+    assert (norm.subject.text, norm.action.text) == ("The Note", "be sold")
 
 
 def test_numbered_list_is_not_a_title() -> None:

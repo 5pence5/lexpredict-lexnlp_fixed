@@ -420,6 +420,8 @@ class TriggerReader(TextReader):
     def _have(self, a: int, k: int, b: int, modal: str, neg: bool) -> Trigger | None:
         have = k - 1
         mid: list[tuple[int, int]] = []
+        if self._low(k) == "had":
+            return None  # "has had the opportunity to", a fact
         k = self._skip(k, b, mid)
         no = False
         for j in range(k, min(b, k + 11)):
