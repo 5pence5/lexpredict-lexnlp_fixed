@@ -256,7 +256,7 @@
   function drawCard(fact) {
     const card = $("card");
     const a = fact.attributes;
-    const target = X.isMention(fact) && fact.out[0] ? fact.out[0].fact : null;
+    const target = X.isMention(fact) && fact.out.length === 1 ? fact.out[0].fact : null;
     const rows = [];
     const add = (name, value) => { if (value !== undefined && value !== null && value !== "" && value !== false) rows.push(h("dt", {}, name), h("dd", {}, value)); };
     const about = target ? target.attributes : a;
@@ -343,14 +343,16 @@
       const { who, toward } = f;
       const both = pair.length > 0 && pair.every((p) => who.includes(p));
       const side = both ? "both" : pair[1] && who.includes(pair[1]) ? "right" : "";
-      const verb = X.isKind(f.kind, "prohibition") ? ["must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : ["may", "may"];
-      const names = both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:";
+      /* "Neither party must not" would say the opposite of the contract. */
+      const denied = f.wording && /\b(no|neither|none)\b/i.test(f.wording.subject);
+      const verb = X.isKind(f.kind, "prohibition") ? [denied ? "may" : "must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : X.isKind(f.kind, "exemption") ? ["need not", "may"] : X.isKind(f.kind, "consequence") ? ["will", ""] : ["may", "may"];
+      const names = (f.wording && f.wording.subject) || (both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:");
       const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
       const when = f.attributes.condition || X.part(f, "condition");
-      const tags = [...linked(f, "has_deadline"), ...linked(f, "has_amount")];
+      const tags = [...linked(f, "has_deadline"), ...linked(f, "has_amount"), ...f.parts.filter((p) => p.role === "timing").map((p) => ({ group: "time", text: p.text }))];
       const tagText = (t) => (t.group === "time" ? X.clip(X.clean(t.text), 60) : X.titleOf(t) + (t.kind === "formula" ? ": " + (t.attributes.expression || "") : ""));
       return h("button", { type: "button", class: `step ${side} ${!toward.length && !both ? "one" : ""}`, onclick: () => { state.trail = []; pick(f); } },
-        h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a ? a.charAt(0).toLowerCase() + a.slice(1) : "… “" + X.clip(X.clean(f.text), 120) + "”"),
+        h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a ? (f.attributes.action ? a.charAt(0).toLowerCase() + a.slice(1) : a) : "… “" + X.clip(X.clean(f.text), 120) + "”"),
         pair.length > 0 && h("span", { class: "arrow", "aria-hidden": "true" }),
         h("small", {}, place(f), " ", tags.map((t) => h("span", { class: "tag", "data-g": t.group }, tagText(t))), when ? h("span", { style: "display:block" }, "When: " + X.clip(when, 120)) : null));
     };

@@ -153,3 +153,27 @@ test("real output is compared by place, and only for the kinds that ran", () => 
   const found = X.compare(real, sample, ["money", "money.term"]);
   assert.deepEqual([found.total, found.missed.map((f) => f.kind), found.extra.length], [2, ["formula"], 0]);
 });
+
+test("who must act follows a mention such as \"the parties\"", () => {
+  const text = "Acme and Beta. The parties shall meet. Staff shall wait.";
+  const party = (start, name) => fact("party", start, name, { value: { type: "party.record", name, aliases: [], capacity: "supplier" } });
+  const duty = (start, words, actor) => fact("obligation", start, words, { parts: [{ role: "actor", start, end: start + actor.length }] });
+  const mention = fact("mention.reference", 15, "The parties");
+  const doc = X.load(text, wrap([party(0, "Acme"), party(9, "Beta"), mention, duty(15, "The parties shall meet", "The parties"), duty(39, "Staff shall wait", "Staff")], [
+    { kind: "mention.refers_to", source_id: mention.id, target_id: "party0" }, { kind: "mention.refers_to", source_id: mention.id, target_id: "party9" }]));
+  const [meet, wait] = doc.facts.filter((f) => f.group === "duty");
+  assert.deepEqual(meet.who.map((p) => p.name), ["Acme", "Beta"]);
+  assert.deepEqual(wait.who, []);
+  assert.equal(doc.parties[0].role, "Supplier");
+});
+
+test("a passive duty keeps its own subject and verb", () => {
+  const text = "All costs shall be borne by HDI. HDI shall pay. Notices must be sent.";
+  const at = (role, words, from = 0) => ({ role, start: text.indexOf(words, from), end: text.indexOf(words, from) + words.length });
+  const doc = X.load(text, wrap([
+    fact("obligation", 0, "All costs shall be borne by HDI", { parts: [at("trigger", "shall"), at("action", "borne by HDI"), at("actor", "HDI")] }),
+    fact("obligation", 33, "HDI shall pay", { parts: [at("actor", "HDI", 33), at("trigger", "shall", 33), at("action", "pay", 33)] }),
+    fact("obligation", 56, "must be sent", { parts: [at("trigger", "must"), at("action", "sent")] })], []));
+  assert.deepEqual(doc.facts.map((f) => f.wording), [{ subject: "All costs", action: "be borne by HDI" }, { subject: "", action: "pay" }, { subject: "Notices", action: "be sent" }]);
+  assert.equal(X.titleOf(doc.facts[0]), "be borne by HDI");
+});

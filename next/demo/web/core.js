@@ -2,10 +2,10 @@
 /* Everything the explorer works out without touching the page. Runs in Node too, for the tests. */
 {
   const GROUPS = [
-    { id: "duty", name: "Duties and rights", kinds: ["obligation", "prohibition", "right", "permission"] },
+    { id: "duty", name: "Duties and rights", kinds: ["obligation", "prohibition", "right", "permission", "exemption", "consequence"] },
     { id: "time", name: "Deadlines and dates", kinds: ["deadline", "date", "duration"] },
     { id: "money", name: "Money", kinds: ["money", "percent", "formula", "number", "ratio", "distance"] },
-    { id: "party", name: "Parties and law", kinds: ["party", "organization", "person", "address", "place", "governing_law", "jurisdiction"] },
+    { id: "party", name: "Parties and law", kinds: ["party", "mention", "organization", "person", "address", "place", "governing_law", "jurisdiction"] },
     { id: "term", name: "Defined terms", kinds: ["term", "definition"] },
     { id: "ref", name: "References", kinds: ["reference", "citation", "identifier"] },
     { id: "check", name: "Drafting checks", kinds: ["finding", "check"] },
@@ -23,6 +23,7 @@
     depends_on: ["Depends on", "Needed for"],
     "reference.points_to": ["Points to", "Referred to by"],
     "finding.about": ["Affects", "Drafting check"],
+    "mention.refers_to": ["Party", "Mentioned"],
     "party.refers_to": ["Party", "Mentioned"],
     "term.refers_to": ["Defined at", "Used"],
   };
@@ -30,7 +31,7 @@
   const words = (s) => { const t = String(s).replace(/[._]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
   const isKind = (kind, parent) => kind === parent || kind.startsWith(parent + ".");
   const isClause = (fact) => isKind(fact.kind, "clause");
-  const isMention = (fact) => fact.kind === "term.use" || fact.kind === "party.mention";
+  const isMention = (fact) => fact.kind === "term.use" || fact.kind === "party.mention" || isKind(fact.kind, "mention");
   const groupOf = (kind) => (GROUPS.find((g) => g.kinds.some((k) => isKind(kind, k))) || GROUPS[GROUPS.length - 1]).id;
   const linkName = (kind, outward) => {
     if (Object.hasOwn(LINKS, kind)) return LINKS[kind][outward ? 0 : 1];
@@ -107,6 +108,7 @@
         return [low, high].filter(Boolean).join(" to ");
       }
       case "money.term_value": return (BOUNDS[value.bound] || "") + showFormula(value.formula);
+      case "party.record": return String(value.name ?? "");
       case "identifier": return String(value.value ?? "") + (value.valid === false ? " (check digit does not match)" : "");
       case "reference": return String(value.title ?? "");
       default: {
@@ -135,19 +137,50 @@
       party.facts.push(fact);
       for (const n of names) if (!byName.has(n)) byName.set(n, party);
     }
-    return { parties, byName };
+    const mentions = new Map();
+    for (const fact of facts) {
+      if (!isMention(fact)) continue;
+      const targets = parties.filter((p) => fact.out.some((l) => p.facts.includes(l.fact)));
+      if (targets.length) mentions.set(plain(fact.text) + "@" + fact.to, targets);
+    }
+    return { parties, byName, mentions };
+  }
+
+  /* A duty in the contract's own words. "All costs shall be borne by HDI" has its subject before the verb
+     and the party after it, so joining party, verb and action would read "HDI must borne by HDI". */
+  function wording(text, fact) {
+    const find = (role) => (fact.parts || []).find((p) => p.role === role);
+    const trigger = find("trigger"), action = find("action"), actor = find("actor");
+    if (!trigger || !action || action.from < trigger.to) return null;
+    const passive = /\bbe\b/i.test(text.slice(trigger.to, action.from)) && !/^be\b/i.test(action.text);
+    let before = clean(text.slice(fact.from, Math.max(fact.from, trigger.from)));
+    /* An extractor may start such a fact at its verb. The subject is then earlier in the same sentence. */
+    if (!before) before = clean(text.slice(Math.max(0, trigger.from - 400), trigger.from).split(/[.;:]\s+|\n\s*\n/).pop());
+    return { subject: actor && actor.to <= trigger.from ? "" : before.length > 80 ? "…" + before.slice(-79) : before, action: (passive ? "be " : "") + action.text };
   }
 
   /* The parties on one side of a duty: linked ones first, otherwise words that are exactly a party's name.
      "Customers of Acme" is not Acme. */
-  function side({ parties, byName }, fact, link, role) {
+  function side({ parties, byName, mentions }, fact, link, role) {
     const linked = new Set(fact.out.filter((l) => l.kind === link).map((l) => l.fact));
     if (linked.size) return parties.filter((p) => p.facts.some((f) => linked.has(f)));
-    const text = part(fact, role);
-    if (!text) return [];
-    const whole = byName.get(plain(text));
+    const found = new Set();
+    for (const piece of (fact.parts || []).filter((p) => p.role === role)) {
+      const here = named(piece, byName, mentions);
+      /* Half an answer about who must act would mislead, so the words are shown instead. */
+      if (!here.length && role === "actor") return [];
+      for (const p of here) found.add(p);
+    }
+    return [...found];
+  }
+
+  function named(piece, byName, mentions) {
+    const whole = byName.get(plain(piece.text));
     if (whole) return [whole];
-    const found = text.split(/\s*(?:,|;|\band\b|\bor\b)\s*/i).filter(Boolean).map((t) => byName.get(plain(t)));
+    /* "The parties" or "Supplier": an extractor may have said whom the words refer to. */
+    const linked = mentions.get(plain(piece.text) + "@" + piece.to);
+    if (linked) return linked;
+    const found = piece.text.split(/\s*(?:,|;|\band\b|\bor\b)\s*/i).filter(Boolean).map((t) => byName.get(plain(t)));
     return found.length && found.every(Boolean) ? [...new Set(found)] : [];
   }
 
@@ -157,7 +190,7 @@
     if (a.redacted && !fact.value) return "Amount removed from the public copy";
     if (isKind(fact.kind, "finding")) return { "finding.undefined_term": `“${clip(clean(fact.text), 50)}” is not defined`, "finding.wrong_reference": "Points to the wrong section", "finding.numbering": "Numbering problem", "finding.inconsistent": "Unclear or inconsistent wording" }[fact.kind] || words(fact.kind);
     if (a.action) return a.action;
-    const act = part(fact, "action");
+    const act = fact.wording ? fact.wording.action : part(fact, "action");
     if (act) return clip([act, part(fact, "object")].filter(Boolean).join(" "), 90);
     if (fact.value && fact.value.type === "money.term_value") {
       const { purpose, defined_as: name } = fact.value;
@@ -171,9 +204,14 @@
 
   const kindName = (kind) => ({
     obligation: "Must", prohibition: "Must not", permission: "May", right: "May", "term.definition": "Defined term",
-    "term.use": "Use of a defined term", "party.mention": "Mention of a party", governing_law: "Governing law",
+    "term.use": "Use of a defined term", "party.mention": "Mention of a party", "mention.party": "Mention of a party", "mention.reference": "Mention of a party", exemption: "Need not", consequence: "Consequence", governing_law: "Governing law",
     percent: "Percentage", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
   }[kind] || (isKind(kind, "finding") ? "Drafting check" : words(kind)));
+
+  function partyDetails(v) {
+    const list = (x) => (Array.isArray(x) ? x.filter((n) => typeof n === "string") : []);
+    return { short: list(v.aliases)[0] || null, role: v.role || (v.capacity ? words(v.capacity) : null), entity_type: v.entity_type, jurisdiction: v.jurisdiction, address: v.address, registration_number: v.registration_number, former_names: list(v.former_names).join(", ") || null };
+  }
 
   /* Join a result to its text. A fact whose quote does not match the text is refused, not repaired. */
   function load(text, result) {
@@ -190,7 +228,9 @@
       const fact = { ...raw, n: 0, attributes: raw.attributes || {}, from: units.at(raw.start), to: units.at(raw.end), group: groupOf(raw.kind), out: [], in: [] };
       /* Named pieces, such as who acts and when. They may lie outside the fact itself. */
       fact.parts = (Array.isArray(raw.parts) ? raw.parts : []).filter((p) => p && Number.isInteger(p.start) && Number.isInteger(p.end) && p.start >= 0 && p.start < p.end && p.end <= units.length)
-        .map((p) => ({ role: String(p.role), text: clean(text.slice(units.at(p.start), units.at(p.end))) }));
+        .map((p) => ({ role: String(p.role), from: units.at(p.start), to: units.at(p.end), text: clean(text.slice(units.at(p.start), units.at(p.end))) }));
+      if (fact.group === "duty") fact.wording = wording(text, fact);
+      if (raw.value && raw.value.type === "party.record") fact.attributes = { ...partyDetails(raw.value), ...fact.attributes };
       facts.push(fact);
       byId.set(fact.id, fact);
     }
