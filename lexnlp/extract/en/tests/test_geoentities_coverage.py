@@ -54,3 +54,11 @@ def test_get_geoentity_annotation_list_returns_annotations():
 
 def test_get_geoentity_annotation_list_empty_without_match():
     assert get_geoentity_annotation_list("no geo xyzqqq", geo_config_list=_CONFIG) == []
+
+
+def test_annotations_keep_their_position_after_straight_quotes():
+    text = 'The "Seller" and the "Buyer" are in France, not in Japan'
+    found = get_geoentity_annotation_list(text, geo_config_list=_CONFIG)
+    assert [text[slice(*annotation.coords)] for annotation in found] == ["France", "Japan"]
+    assert [annotation.text for annotation in found] == ["France", "Japan"]
+    assert [annotation.entity_category for annotation in found] == ["Countries", "Countries"]

@@ -206,6 +206,27 @@ The default NLTK backend needs four corpora downloaded once via
 `maxent_ne_chunker_tab`, `words`. See `MODERNIZATION_ROADMAP.md` §2.0.2
 for why NLTK is the default and how the spaCy substitution shipped.
 
+### People, addresses and places
+
+These need no model and no download. The name and place lists (0.6 MB, from
+Wikidata and GeoNames) come with the package.
+
+```python
+from lexnlp.extract.en.addresses.addresses import get_address_annotations
+from lexnlp.extract.en.entities.nltk_maxent import get_person_annotations, get_place_annotations
+
+for person in get_person_annotations(text):
+    print(person.coords, person.title, person.name)
+for address in get_address_annotations(text):  # US, Canada, UK, Ireland, Australia and Europe
+    print(address.coords, address.street, address.city, address.region, address.postcode, address.country_code)
+for place in get_place_annotations(text):
+    print(place.coords, place.name, place.kind, place.country, place.role)
+```
+
+`role` tells what the contract uses a place for: `governing_law`,
+`incorporation`, `address`, `court` or `other`. `get_persons`, `get_addresses`
+and `get_geopolitical` return the same finds as plain text.
+
 ### Names of any party with GLiNER
 
 The company rules need a legal form ("Inc.", "GmbH"). With the `[gliner]`
