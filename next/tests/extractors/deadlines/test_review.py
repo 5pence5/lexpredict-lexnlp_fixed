@@ -320,8 +320,11 @@ def test_doubts_are_stated(text: str, note: str) -> None:
 
 def test_windows() -> None:
     text = "Report within 5 days after the end of each quarter."
-    (entry,) = timeline(text, window=(date(2026, 1, 1), date(2026, 2, 1)))
+    (entry,) = timeline(text, window=(date(2026, 2, 1), date(2026, 3, 1)))
     assert entry.missing == "does not occur in the window"
+    (entry,) = timeline(text, window=(date(2026, 1, 1), date(2026, 2, 1)))
+    assert entry.due is not None
+    assert entry.due.date == date(2026, 1, 5)
     with pytest.raises(ValueError, match="ends before"):
         timeline(text, window=(date(2026, 2, 1), date(2026, 1, 1)))
 

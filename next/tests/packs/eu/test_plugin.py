@@ -100,7 +100,9 @@ def test_a_sentence_gives_everything(code: str) -> None:
 
 def test_antecedent_becomes_a_relation() -> None:
     result = extract(SAMPLES["en"], locale="en")
-    assert [r.kind for r in result.relations] == ["citation.antecedent"]
+    # "(the Regulation)" is also a defined term, which the terms plug-in links on its own.
+    kinds = [r.kind for r in result.relations if r.kind.startswith("citation.")]
+    assert kinds == ["citation.antecedent"]
 
 
 def test_direct_functions() -> None:

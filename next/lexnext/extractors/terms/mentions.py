@@ -10,12 +10,12 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from itertools import zip_longest
 
-from .labels import NUMBER_WORDS, readings
+from .labels import NUMBER_WORDS, ORDINALS, readings
 
 _KEYWORDS = {
     "section": r"(?:sub-?)?sections?|secs?\.|§{1,2}",
     "article": r"articles?|arts?\.",
-    "clause": r"(?:sub-?)?clauses?",
+    "clause": r"(?:sub-?)?clauses?|conditions?",
     "paragraph": r"(?:sub-?)?paragraphs?|paras?\.?",
     "part": r"parts?",
     "item": r"items?",
@@ -34,22 +34,71 @@ _KEYWORD = re.compile(
     re.IGNORECASE,
 )
 
-_GAP = r"[ \t\xa0]*+(?:\r?\n[ \t\xa0]*+)?+"  # spaces, and at most one line break
-_MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
+# Spaces, at most one line break, and the marks for reading direction that Word leaves behind.
+_S = r"[ \t\xa0\u200b-\u200f\ufeff]"
+_GAP = rf"{_S}*+(?:\r?\n{_S}*+)?+"
+_ANY_GAP = re.compile(_GAP)
+_MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
-    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
+    r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|(?!(?:is|in|of|to|or|as|by|if"
+    r"|at)\b)[a-z]{1,2}(?:[-\xad\u2011]\d{1,3})?(?![\w]))?"
     rf"{_MARK}*"
 )
 _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
 _CLAUSE_LABEL = re.compile(
-    rf"(?P<marks>{_MARK}+)"
+    # "7.f", "4.1.a" and "II.B.1.b", with full stops where others write brackets
+    r"(?P<dotted>(?:\d{1,2}(?:\.\d{1,2})*\.(?:[a-z]|[A-Z](?=\W))|[A-Z]\.\d{1,2}|[IVX]{1,5}\.[A-Z])"
+    r"(?:\.(?:\d{1,2}|[a-z]|[ivx]{2,4}|[A-Z]))*)(?![\w(]|\.\w)"
+    # "4(1)a" and "4(1) a", where the last letter has no brackets
+    rf"|(?P<trailing>\d{{1,3}}(?:\.\d{{1,3}})*{_MARK}+(?:[a-z](?!\w)"
+    r"|[ \xa0][a-z](?=[,;.]|[ \xa0]?\(|\s+(?:and|or|of)\b)))"
+    rf"|(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
-    rf"|(?P<decimal>{_DECIMAL})(?![\w%$£€])"
+    rf"|(?P<decimal>{_DECIMAL})(?:(?![\w%$£€])|(?<=\.\d)(?=[a-z]{{2,}}\b)"
+    r"|(?<=\.\d\d)(?=[a-z]{2,}\b))"  # "Section 3.3shall mean"
     rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
     rf"|(?P<word>(?:{_WORD}))\b"
+    rf"|(?P<coded>[A-Z]{{1,2}}\d{{1,2}}(?:\.\d{{1,3}})+{_MARK}*)(?![\w-]|\.\d)"  # "clause S2.16"
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
+)
+# "pursuant to Clause", a page break, "13.2 the date"
+_OVER_BREAK = re.compile(
+    r"\s{2,8}(?P<label>\d{1,2}(?:\.\d{1,2})*"
+    r"|[IVX]{1,5}(?:\.[A-Z](?:\.\d{1,2})?))(?![\w]|\.\w|\)?[ \t]+[A-Z])"
+)
+_INTO_BREAK = re.compile(
+    r"\b(?:to|under|with|in|at|per|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
+    re.IGNORECASE,
+)
+_ORDINAL = re.compile(
+    rf"\b(?P<id>{'|'.join(w.capitalize() for w in ORDINALS)})[ \t\xa0]+"
+    r"(?P<word>Schedule|Appendix|Annex(?:ure)?)(?![\w’'-])"
+)
+# "the rights set out in the Schedule", when a title says THE SCHEDULE and nothing else
+_ONLY_TITLE = re.compile(
+    r"^[ \t]*(?:(?:THE[ \t]+)?(?:SCHEDULE|APPENDIX|ANNEX(?:URE)?)[ \t]*(?:$|:)"
+    r"|THE[ \t]+SCHEDULE\b)",
+    re.MULTILINE,
+)
+_NEIGHBOUR = re.compile(
+    rf"\bthe{_GAP}(?:(?:last|immediately|next){_GAP})?(?P<way>foregoing|preceding|previous|following"
+    rf"|next){_GAP}(?:sub-?)?(?P<word>paragraph|clause|section)(?!\w|\s*[-–—:])",
+    re.IGNORECASE,
+)
+_IN_ARTICLE = re.compile(r"\bArticle\s+[IVXL\d]+,\s+$")  # "Article II, section E"
+_THE_ONLY = re.compile(
+    r"\b(?:in|to|of|under|by|with|at|on)\s+(?:the|its|the\s+attached)\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
+    r"(?![\w’'-])(?!\s+(?:[\dA-Z(]|(?:to|of)\s+(?:the|that|such|an?)\b))"
+)
+_PLAIN = r"(?:\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*|\d{1,2}\.[a-z](?!\w))"
+# "as specified in 7.1.1", "in accordance with 8.2 or 8.3"
+_NUMBER_ALONE = re.compile(
+    rf"\b(?:in|with|under|to|by|where|per)[ \t\xa0]+(?P<list>{_PLAIN}"
+    rf"(?:(?:,[ \t\xa0]*|,?[ \t\xa0]+(?:and|or)[ \t\xa0]+){_PLAIN})*)"
+    r"(?![\w%.]?[\w%]|[ \t\xa0]*(?:%|per[ \t]?cent|million|billion|times|[a-z]{0,2}m\b|hours|days"
+    r"|months|years|acres|miles|metres|feet|x\b))"
 )
 _WORD_LABEL = re.compile(rf"(?:{_WORD})\b", re.IGNORECASE)
 _ATTACHMENT_LABEL = re.compile(
@@ -66,6 +115,8 @@ _SEPARATOR = re.compile(
     rf"|[,;]){_GAP}(?:(?:both|either|also|and{_GAP}including|including){_GAP})?",
     re.IGNORECASE,
 )
+# "Sections 4, 5 (as to amounts accrued), 7 and 8"
+_LIST_ASIDE = re.compile(rf"{_GAP}\([a-z]\w+ [^()\n]{{3,80}}\)(?={_GAP}(?:,|and\b|or\b))")
 _NOT_A_LABEL = re.compile(
     rf"{_GAP}(?:\([^()]{{1,12}}\){_GAP})?(?:calendar|business|working|consecutive|days?|weeks?"
     rf"|months?|years?|hours?|minutes?"
@@ -125,7 +176,22 @@ class Mention:
     of_term: tuple[int, int] | None = None  # "Plants" in "of the definition of Plants"
     outer: bool = False  # it is the container of another mention
     silent: bool = False  # "the Schedule", with no number: a container and nothing more
+    step: int = 0  # -1 for "the foregoing paragraph", 1 for "the following paragraph"
     main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
+
+
+# "paragraphs e. and f.", for items that are printed as "e." and "f."
+_LOW_LETTER = re.compile(r"[a-z](?:(?=\.(?:[\s,;)–-]|$))|\.$)")
+_LOW_NEXT = re.compile(
+    r"\.(?P<sep>[ \t\xa0]*(?:,|-|–|\band\b|\bor\b|\bto\b)[ \t\xa0]*)"
+    r"(?P<next>[a-z])(?=\.(?:[\s,;)–-]|$))"
+)
+_DOTTED = re.compile(
+    r"(?P<head>\d+(?:\.\d+)*(?=\.[A-Za-z])|[IVX]+(?=\.[A-Z])|[A-Z](?=\.\d))(?P<rest>(?:\.\w+)+)"
+)
+
+
+_DOT_IN_LIST = re.compile(r"(?<=\d)\.(?=[ \t]?[–—-][ \t]?\d+\.\d)")
 
 
 def _clean(label: str) -> str:
@@ -136,6 +202,9 @@ def _clean(label: str) -> str:
 def split_label(label: str) -> tuple[str, tuple[str, ...]]:
     """Split "5.1(b)(ii)" into "5.1" and ("b", "ii")."""
     label = _clean(label)
+    if m := _DOTTED.fullmatch(label):
+        return m["head"], tuple(m["rest"].strip(".").split("."))
+    label = re.sub(r"\)([a-z])$", r")(\1)", label)  # "4(1)a"
     head = label.split("(", 1)[0]
     return head, tuple(re.findall(r"\((\w+)\)", label[len(head) :]))
 
@@ -176,7 +245,7 @@ def _is_plural(word: str) -> bool:
 
 
 def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int, str] | None:
-    gap = re.compile(_GAP).match(text, pos)
+    gap = _ANY_GAP.match(text, pos)
     at = gap.end() if gap else pos
     if at == pos and not word.endswith((".", "§")) and text[pos : pos + 1] != "(":
         return None
@@ -188,10 +257,20 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
             " \t\xa0"
         )[-1:] in {"", "\n"}:
             return None  # the title SCHEDULE, and "1." of its first paragraph
-        if not word[0].isupper() and not m["id"].isdigit():
+        if not (word[0].isupper() or m["id"].isdigit() or re.fullmatch("[A-HJ-Z]", m["id"])):
             return None
         return m.start("id"), m.end("id"), m["id"]
+    if keyword == "paragraph" and (low := _LOW_LETTER.match(text, at)):
+        return low.start(), low.end(), f"({low[0]})"
     m = _CLAUSE_LABEL.match(text, at)
+    if (
+        m is None
+        and (far := _OVER_BREAK.match(text, pos))
+        and _INTO_BREAK.search(text[max(0, pos - 30) : pos])
+    ):
+        return *far.span("label"), far["label"]
+    if word[:1] in "cC" and word[1:2] == "o":  # a condition is a clause only with a number
+        return (*m.span(), m[0]) if m and m["decimal"] else None
     if m is None:
         m = (
             _WORD_LABEL.match(text, at)
@@ -201,7 +280,11 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
         return (m.start(), m.end(), m[0]) if m else None
     if m["letter"] and (
         keyword not in {"part", "recital", "section", "paragraph", "article"}
-        or not word[0].isupper()
+        or not (
+            word[0].isupper()
+            or (keyword == "paragraph" and not _is_plural(word))
+            or _IN_ARTICLE.search(text[max(0, pos - len(word) - 20) : pos - len(word)])
+        )
     ):
         return None
     if m["word"] and not word[0].isupper():
@@ -211,15 +294,34 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
 
 def _more(text: str, mention: Mention, plural: bool) -> None:
     """Read the rest of a list: ", 5.2(a), (b) and 7 to 9"."""
+    while _LOW_LETTER.fullmatch(text, mention.items[-1].start, mention.items[-1].end + 1):
+        last = mention.items[-1]
+        m = _LOW_NEXT.match(text, last.end)
+        if m is None:
+            return
+        label = f"({m['next']})"
+        until = m["sep"].strip() in {"-", "–", "to"}
+        mention.items.append(Item(*m.span("next"), label, mention.keyword, until=until))
+        mention.end = m.end("next")
     while True:
         last = mention.items[-1]
         pos = last.end
+        if text.startswith(".", pos) and _DOTTED.fullmatch(text, last.start, pos):
+            pos += 1  # "paragraphs I.C. (Plan amendment) and I.D."
+        elif _DOT_IN_LIST.match(text, pos):
+            pos += 1  # "paras 5.2.1.-5.2.2."
         if title := _TITLE.match(text, pos):
             last.title = title.span("title")
             pos = title.end()
         mention.end = max(mention.end, pos)
         sep = _SEPARATOR.match(text, pos)
-        if sep is None or sep[0] == "," or (not plural and (mention.this or ";" in sep[0])):
+        if sep is None and plural and (aside := _LIST_ASIDE.match(text, pos)):
+            sep = _SEPARATOR.match(text, aside.end())
+        if sep is None:
+            return
+        if sep[0] == "," and not (plural and re.match(r"\d{1,2}(?!\d)", text[pos + 1 : pos + 4])):
+            return
+        if not plural and (mention.this or ";" in sep[0]):
             return
         at = sep.end()
         if mention.keyword in ATTACHMENTS:
@@ -235,7 +337,11 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
             m = _CLAUSE_LABEL.match(text, at)
             if m is None:
                 return
-            if m["word"] or (m["letter"] and mention.keyword not in {"recital", "part"}):
+            if m["word"] or (
+                m["letter"]
+                and mention.keyword not in {"recital", "part"}
+                and not (plural and last.label.isalpha())
+            ):
                 return
             span, label = m.span(), m[0]
             if m["marks"]:
@@ -259,6 +365,7 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
             elif (m["decimal"] and _NOT_A_LABEL.match(text, m.end())) or (
                 m["decimal"]
                 and not plural
+                and len(mention.items) < 2
                 and not re.search(r"[.(]", label)
                 and not re.match(
                     rf"{_GAP}(?:[.;)]|,|(?:of|above|below|hereof|shall|and|or)\b)",
@@ -270,16 +377,55 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
         mention.end = span[1]
 
 
+_FOOTER = re.compile(
+    r"\b(?:exhibit|schedule|annex|appendix)[ \t]+(?P<name>[A-Z0-9]{1,3})-(?P<page>\d{1,3})\b"
+    r"(?P<alone>[ \t\r]*(?:\n|$))?",
+    re.IGNORECASE,
+)
+
+
+def page_footers(text: str) -> frozenset[int]:
+    """Return where page numbers such as "Exhibit A-6", page 6 of Exhibit A, start.
+
+    They count up from page to page and always end their line, while a real
+    Exhibit A-6 is also named inside a sentence.
+    """
+    groups: dict[str, list[re.Match[str]]] = {}
+    for m in _FOOTER.finditer(text):
+        groups.setdefault(m["name"].upper(), []).append(m)
+    out: set[int] = set()
+    for group in groups.values():
+        pages = [int(m["page"]) for m in group]
+        if (
+            len(pages) > 2
+            and pages == sorted(set(pages))
+            and all(m["alone"] is not None for m in group)
+        ):
+            out.update(m.start() for m in group)
+    return frozenset(out)
+
+
+_NUMBERED_LINE = re.compile(r"^[ \t\xa0]*(\d{1,2}(?:\.\d{1,2})+)\.?(?=\s)", re.MULTILINE)
+
+
+def numbered_lines(text: str) -> frozenset[str]:
+    """Return the numbers such as "7.1.1" that open a line."""
+    return frozenset(m[1] for m in _NUMBERED_LINE.finditer(text))
+
+
 def find_mentions(text: str) -> list[Mention]:
     """Every place that cites a provision by number, by letter or as "this Section"."""
     out: list[Mention] = []
+    footers = page_footers(text)
     done = 0
     for m in _KEYWORD.finditer(text):
         if m.start() < done:
             continue
+        if text.startswith("§", m.end()):
+            continue
         keyword, word = _keyword_of(m), m[0]
         before = text[max(0, m.start() - 24) : m.start()]
-        this = re.search(r"\bthis\s+$", before, re.IGNORECASE)
+        this = before[-1:].isspace() and before.lower().split()[-1:] == ["this"]
         first = _first_label(text, m.end(), keyword, word)
         if first is None:
             if blank := _BLANK.match(text, m.end()):
@@ -287,10 +433,14 @@ def find_mentions(text: str) -> list[Mention]:
                     continue
                 out.append(Mention(m.start(), blank.end(), keyword, blank=True))
                 done = blank.end()
+            elif word[1:2] == "o" and word[0] in "cC":
+                continue
             elif this and keyword not in {"part", "item", "rule"} and not _is_plural(word):
                 out.append(Mention(m.start(), m.end(), keyword, this=True, bare=True))
             continue
         start, end, label = first
+        if m.start() in footers:
+            continue
         if keyword in {"part", "item"} and not word[0].isupper() and not re.match(r"[\d(]", label):
             continue
         if keyword == "recital" and word.isupper() and text[end : end + 1] == ".":
@@ -319,10 +469,51 @@ def find_mentions(text: str) -> list[Mention]:
             for k in re.finditer(r"\(\w+\)", m["list"])
         ]
         out.append(loose)
+    out += _unusual(text, spans)
     for m in _ERROR.finditer(text):
         out.append(Mention(m.start(), m.end(), "section", blank=True))
     out.sort(key=lambda x: x.start)
     _join(text, out)
+    return out
+
+
+def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
+    """Citations with no keyword, "in accordance with 8.2", and "the First Schedule"."""
+    out: list[Mention] = []
+    known = numbered_lines(text) if _NUMBER_ALONE.search(text) else frozenset()
+    for m in _NUMBER_ALONE.finditer(text):
+        start = m.start("list")
+        items = [
+            Item(start + k.start(), start + k.end(), k[0], "clause")
+            for k in re.finditer(r"[\d.]*\d(?:\.[a-z]\b|(?:\(\w+\))*)", m["list"])
+        ]
+        i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+        covered = i >= 0 and spans[i][1] > start
+        if not covered and all(
+            item.label.split("(")[0] in known
+            or (
+                item.label[-1].isalpha()
+                and (text.startswith(f"{item.label[:-1]} ") or f"\n{item.label[:-1]} " in text)
+            )
+            for item in items
+        ):
+            out.append(Mention(start, m.end("list"), "clause", items))
+    for m in _NEIGHBOUR.finditer(text):
+        i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+        if i < 0 or spans[i][1] <= m.start("word"):
+            step = 1 if m["way"].lower() in {"following", "next"} else -1
+            word = m["word"].lower()
+            out.append(Mention(m.start("way"), m.end(), word, bare=True, step=step))
+    if _ONLY_TITLE.search(text):
+        for m in _THE_ONLY.finditer(text):
+            word = m["word"].lower().removesuffix("ure")
+            i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+            if i < 0 or spans[i][1] < m.start() - 2:  # not "paragraph 2 of the Schedule"
+                out.append(Mention(*m.span("word"), word, [Item(*m.span("word"), "", word)]))
+    for m in _ORDINAL.finditer(text):
+        word = m["word"].lower().removesuffix("ure")
+        item = Item(*m.span(), str(ORDINALS[m["id"].lower()]), word)
+        out.append(Mention(*m.span(), word, [item]))
     return out
 
 

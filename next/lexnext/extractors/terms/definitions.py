@@ -5,9 +5,11 @@
 from __future__ import annotations
 
 import re
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import pairwise, zip_longest
 
 from .model import DefinitionKind, Range
@@ -15,28 +17,32 @@ from .outline import Outline
 
 _OPEN = "\"“”„‟«'‘`"
 _QUOTED = re.compile(
-    r"(?<![\w.])(?:"
+    r"(?:(?<![\w.])|(?<=\.\d)|(?<=\.\d\d))(?:"  # also 1.6"Facilities"
     r"[“„‟](?P<a>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[”\"“]"
     r"|\"(?P<b>[^“”\"\n]{1,120}?(?:\n[^“”\"\n]{1,80}?)?)[\"”]"
     r"|``(?P<c>[^`'\n]{1,120}?)''"
+    # two single marks for a double one, and either the wrong way round
+    r"|(?:[‘’]{2}|“)(?P<e>[A-Za-z][^‘’'\"“”]{0,80}?(?:’s\s[^‘’'\"“”]{1,60}?)?)(?:[‘’]{2}|”)"
     r"|[‘'](?P<d>[A-Za-z][^‘’'\"“”\n]{0,80}?(?:[’'](?=s\b)[^‘’'\"“”\n]{1,60}?)?)[’'](?!\w)"
     r")"
 )
 _SPACE = r"[\s\xa0]"
 _VERB = re.compile(
     r"(?P<pointer>(?:shall|will)?\s*(?:each\s+)?(?:have|has|having|bears?|carr(?:y"
-    r"|ies))\s+(?:the|its|such|that)\s+(?:respective\s+|same\s+)?"
+    r"|ies))\s+(?:the|its|such|that|a(?=\s+corresponding))\s+(?:respective\s+|same\s+|corresponding\s+)?"
     r"(?:meanings?|definitions?)|(?:is|are|shall be|will be|has been"
     r"|have been)\s+(?:as\s+)?(?:defined|described|specified|set\s+(?:forth|out))"
     r"|(?:shall|will)\s+be\s+as\s+(?:defined|set\s+(?:forth|out))"
     r"|(?:shall|will|is\s+to|are\s+to)\s+be\s+(?:construed|interpreted|read)\s+accordingly)"
     r"|(?P<includes>(?:shall|will)?\s*(?:mean\s+and\s+)?includes?\b(?!\s+(?:the\s+)?words)"
     r"|including\s+means)"
-    r"|(?P<means>(?:shall|will|is\s+used\s+to|is\s+intended\s+to|may)?\s*(?:only\s+|also\s+"
-    r"|each\s+|collectively\s+|individually\s+)?(?:means?|refers?\s+to|denotes?)\b"
+    r"|(?P<excludes>excludes?\b|does\s+not\s+include\b)"
+    r"|(?P<means>(?:(?:shall|will)\s+be\s+and\s+|shall|will|is\s+used\s+to|is\s+intended\s+to|may)?\s*(?:only\s+|also\s+"
+    r"|each\s+|collectively\s+|individually\s+)?(?:means?|refers?\s+to|denotes?|comprises?)\b"
     r"|(?:shall|will)\s+(?:for\s+[^,;.]{3,60}\s+)?be\s+(?:deemed|construed|interpreted"
     r"|understood)\s+(?:to\s+|as\s+)"
-    r"|(?:shall|will)\s+(?=(?:begin|commence|start|run|extend|continue)\b)"
+    r"|(?:shall|will)\s+(?=(?:begin|commence|start|run|extend|continue|consist"
+    r"|exist\s+if|occur\s+(?:if|when|where|with))\b)"
     r"|(?:is|are|shall\s+be|will\s+be)\s+(?:used\s+)?(?:defined\s+)?(?:as|to\s+mean)\b|(?:shall"
     r"|will)\s+be\s+(?=(?:the|a|an|all|any|each|determined|calculated)\s)|(?:is"
     r"|are)\s+(?=(?:the|an?|any|all|each|those|\(\w\))\s))",
@@ -64,7 +70,8 @@ _LEAD_OK = re.compile(
 _CALLED = re.compile(
     r"\b(?:(?:here(?:in)?after|here(?:in)?|sometimes|also|collectively|individually|each|both"
     r"|jointly|together|be|is|are|was|were|being)[\s,]+)*"
-    r"(?:(?:referred|refer)\s+to(?:\s+[\w,]+){0,8}?\s+(?:as|by)|(?:called|known\s+as"
+    r"(?:th(?:is|at)\s+(?:amount|sum|date|period|fee|price|rate|percentage|time|total)\s+is"
+    r"|(?:referred|refer)\s+to(?:\s+[\w,]+){0,8}?\s+(?:as|by)|(?:called|known\s+as"
     r"|designated(?:\s+as)?|defined\s+as|termed|styled|abbreviated\s+as|identified\s+as)"
     r"|here(?:in)?after|shall\s+be(?:\s+deemed)?(?:\s+to\s+be)?|constitutes?|will\s+be)[\s,:]*"
     r"(?:(?:the|an?|each|either|as|individually|collectively|or|and|its|a\s+party's)[\s,]+){0,4}$",
@@ -100,15 +107,21 @@ _NOT_TERMS = {
 # Unquoted: "Applicable Law means ..." at the start of a clause or a line.
 _PLAIN_VERB = re.compile(
     r"(?<=[\s\xa0,)])(?:(?:shall |will )?means?\b|(?:shall |will )?(?:have"
-    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) defined\b)"
+    r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) (?:defined\b"
+    r"|specified in\b)|shall (?:be equal to|equal)\b)"
 )
 _PLAIN = re.compile(
     r"(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in|on|by|with"
     r"|&)[ \xa0])*(?:[A-Z(][\w’'&/.()-]*|\d[\w.-]*)){0,8})"
     r"(?P<aside>[ \xa0]*[:,]?[ \xa0]*(?:\([^()\n]{1,60}\))?[ \xa0]*)$"
 )
+# "Varied lease means", at the start of a line
+_LOWER = re.compile(
+    r"(?:^|\n)[ \t]*(?P<term>[A-Z][a-z]+(?: (?!this|that|which|by|any)[a-z]+){1,3})"
+    r"(?P<aside>)[ \xa0]*$"
+)
 _ROW = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?:(?:[Tt]he"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?:[-–•▪][ \t\xa0]+)?(?:(?:[Tt]he"
     r"|[Aa]n?)[ \xa0])?[“\"‘']?(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in"
     r"|on|by|with|&)[ \xa0])*[A-Z(][\w’'&/.()-]*){0,7})[”\"’']?"
     r"[ \xa0]*(?P<sep>:[ \t\xa0]*\n?[ \t]*|\t+[ \t]*|\n[ \t]*(?=(?:means?|has the meaning|the"
@@ -118,8 +131,14 @@ _ROW = re.compile(
 _LOOSE_BRACKET = re.compile(
     r"(?P<lead>(?:(?i:the|he|an?|each|both|collectively|collective|individually|together"
     r"|jointly|hereinafter|hereafter|herein|referred\s+to\s+as|called|as|and|or)[,\s]+)*)"
-    r"(?P<open>[\"“”'‘’]?)\s*(?P<term>[A-Z][\w’'&/.-]*(?:\s(?:(?:of|and|or|the|to|for|in|on|by"
-    r"|with|&)\s)*[A-Z][\w’'&/.-]*){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:;[^()]*)?"
+    r"(?P<open>[\"“”'‘’]?)\s*(?P<term>(?:(?:19|20)\d\d\s{1,4})?[A-Z][\w’'&/.-]*(?:\s{1,4}(?:(?:of|and|or|the|to|for|in"
+    r"|on|by|with|&)\s)*(?:[A-Z][\w’'&/.-]*|(?:19|20)\d\d\b)){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:(?:,\s*|\s+or\s+)(?:you|your|us|we|our|ours)\b)*(?:;[^()]*)?"
+)
+# "clause 9 (Dispute Resolution)" gives the title of the clause
+_CITED_PART = re.compile(
+    r"\b(?:clauses?|sections?|articles?|paragraphs?|parts?|schedules?|exhibits?|annex|appendix"
+    r"|conditions?|rules?|items?)[\s\xa0]+[\w.()\u200e-]+[\s\xa0]*$",
+    re.IGNORECASE,
 )
 _BORROWED = re.compile(
     r"[\s,]*\(?(?:as|which)\s+(?:such|that|this|the)?\s*(?:terms?|phrase|expression)\s+(?:is"
@@ -133,6 +152,8 @@ _DEFINITIONS_TITLE = re.compile(
     r"\b(?:definitions?|defined\s+terms|interpretation|glossary)\b", re.IGNORECASE
 )
 _DEFINITIONS_ONLY = re.compile(r"\b(?:definitions?|defined\s+terms|glossary)\b", re.IGNORECASE)
+# (see Attachment "B") cites, and names nothing
+_SEE_PART = re.compile(r"\b(?:exhibit|schedule|annex|appendix|attachment)\s+$", re.IGNORECASE)
 _SENTENCE_END = re.compile(r"[.;](?=\s+[A-Z\"“(\[\d]|\s*\n|\s*$)|\n[ \t\xa0]*\n")
 _ABBREVIATION = re.compile(
     r"(?:\b(?:Inc|Ltd|Co|Corp|No|Nos|Mr|Mrs|Ms|Dr|St|vs?|Sec|Art|U\.S|U\.K|S\.A|N\.V|B\.V|i\.e"
@@ -183,7 +204,11 @@ def _quotes(text: str) -> list[_Quote]:
         while tail > lead and (inner[tail - 1].isspace() or inner[tail - 1] in ",;:_*"):
             tail -= 1
         if tail > lead:
-            if inner[lead:tail].endswith(".") and inner[lead:tail].count(".") == 1:
+            if (
+                inner[lead:tail].endswith(".")
+                and inner[lead:tail].count(".") == 1
+                and not _ABBREVIATION.search(inner[lead : tail - 1])
+            ):
                 tail -= 1
             out.append(_Quote(start + lead, start + tail, m.start(), m.end()))
     return out
@@ -191,7 +216,11 @@ def _quotes(text: str) -> list[_Quote]:
 
 def _is_term(term: str) -> bool:
     low = " ".join(term.lower().split())
-    if low in _NOT_TERMS or not any(c.isalnum() for c in term) or len(term.split()) > 12:
+    if (
+        low in _NOT_TERMS
+        or not any(c.isalnum() or c in "$£€" for c in term)
+        or len(term.split()) > 12
+    ):
         return False
     return not re.search(
         r"[.!?;]\s+\w",
@@ -203,16 +232,23 @@ def _is_term(term: str) -> bool:
     )
 
 
+@lru_cache(maxsize=2)
+def _breaks(text: str) -> list[int]:
+    """Return every place where a sentence ends."""
+    return [
+        m.end()
+        for m in _SENTENCE_END.finditer(text)
+        if text[m.start()] != "."
+        or not _ABBREVIATION.search(text, max(0, m.start() - 6), m.start())
+    ]
+
+
 def sentence_start(text: str, pos: int, floor: int = 0) -> int:
     """Where the sentence that contains ``pos`` begins, but not before ``floor``."""
     low = max(floor, pos - 1500)
-    found = low
-    for m in _SENTENCE_END.finditer(text, low, pos):
-        if text[m.start()] == "." and _ABBREVIATION.search(
-            text, max(low, m.start() - 6), m.start()
-        ):
-            continue
-        found = m.end()
+    ends = _breaks(text)
+    i = bisect_right(ends, pos) - 1
+    found = max(low, ends[i]) if i >= 0 else low
     while found < pos and text[found].isspace():
         found += 1
     return found
@@ -303,7 +339,10 @@ class _Finder:
                 self._add(
                     items,
                     "inline",
-                    (sentence_start(text, start), self.brackets[start] + 1),
+                    (
+                        sentence_start(text, start),
+                        _bracket_end(text, start, self.brackets[start] + 1),
+                    ),
                     "bracket",
                 )
 
@@ -338,7 +377,11 @@ class _Finder:
         before = text[max(0, first.outer_start - 90) : first.outer_start]
         if verb and _accept_verb(text, verb, named, opening, first):
             kind: DefinitionKind = (
-                "pointer" if verb["pointer"] else "includes" if verb["includes"] else "means"
+                "pointer"
+                if verb["pointer"]
+                else "includes"
+                if verb["includes"] or verb["excludes"]
+                else "means"
             )
             end = _body_end(text, verb.end(), last.outer_end, ceiling, outline)
             self._add(items, kind, (first.outer_start, end), "means")
@@ -377,6 +420,18 @@ class _Finder:
                 )
 
 
+def _names_a_part(text: str, pos: int) -> bool:
+    """Whether the words before a bracket cite an attachment or a clause."""
+    return bool(
+        re.search(
+            r"\b(?:exhibit|schedule|annex|appendix|attachment|section|clause|article|paragraph)"
+            r"\s+[\w.()-]{1,14}\s*\(\s*[\"“'‘]\s*$",
+            text[max(0, pos - 50) : pos],
+            re.I,
+        )
+    )
+
+
 def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()) -> list[Found]:
     """Return every definition in the text, in order.
 
@@ -388,11 +443,19 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
     found, taken = finder.found, finder.taken
     found += _unquoted_brackets(text, finder.brackets, taken)
     found += _plain(text, outline, taken)
+    found += _announced_plain(text, taken | {f.start for f in found})
     found += _key_terms(text, taken)
     found += _emphasised(text, outline, emphasis, taken)
     found.sort(key=lambda f: (f.start, f.end))
     out: list[Found] = []
     bodies = {f.term: f.body for f in found if f.kind == "means"}
+    known = Counter(f.term for f in found)
+    # Exhibit 3 ("Price List") gives the title of the exhibit, if the term is defined elsewhere.
+    found = [
+        f
+        for f in found
+        if not (f.rule == "bracket" and known[f.term] > 1 and _names_a_part(text, f.start))
+    ]
     for item in found:
         low, high = bodies.get(item.term, (0, 0))
         if item.rule == "called" and low <= item.start < high:
@@ -446,7 +509,7 @@ class Occurrences:
 def _bracket_terms(text: str, start: int, end: int, items: list[_Quote]) -> list[_Quote]:
     """Return the quoted words in ``(... "X" ...)`` that the bracket defines."""
     lead = text[start + 1 : items[0].outer_start]
-    if _NOT_DEFINED.search(lead):
+    if _NOT_DEFINED.search(lead) or _SEE_PART.search(lead):
         return []
     tail = text[items[-1].outer_end : end]
     if _VERB.match(tail.lstrip(" ,")) and len(tail) > 30:
@@ -488,11 +551,12 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     sure: list[Found] = []
     led: list[Found] = []
     bare: list[Found] = []
-    quoted = plain = 0
+    quoted = plain = repeated = 0
+    shortened: set[str] = set()
     uses = Occurrences(text).count
     for start, end in sorted(brackets.items()):
         inner = text[start + 1 : end]
-        if len(inner) > 160:
+        if len(inner) > 160 or _IN_TITLE.match(text, end + 1):
             continue
         if any(t in taken for t in range(start, end)):
             quoted += 1
@@ -503,7 +567,7 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         at = start + 1 + len(inner) - len(inner.lstrip()) + m.start("term")
         body = (sentence_start(text, start), end + 1)
         item = Found(
-            m["term"],
+            " ".join(m["term"].split()),
             at,
             at + len(m["term"]),
             "inline",
@@ -516,10 +580,21 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         elif _after_party(text, start) and uses(m["term"]) > 1:
             sure.append(item)  # "Acme Limited, a company registered in England (Supplier)"
             plain += bool(m["lead"])
+        elif _CITED_PART.search(text[max(0, start - 40) : start]):
+            continue
         elif m["lead"]:
             led.append(item)
-        elif _abbreviates(text, start, m["term"]):
-            sure += [item] if uses(m["term"]) > 1 else []
+        elif _repeats(text, start, m["term"]) and uses(m["term"], end) > 2:
+            sure.append(item)
+            repeated += 1
+        elif _abbreviates(text, start, m["term"]) or (
+            _shortens(text, start, m["term"])
+            and uses(m["term"], end) > 0
+            and m["term"] not in shortened
+            and not (_PARTY.match(text, end + 2) and uses(m["term"], end) < 3)
+        ):
+            sure.append(item)
+            shortened.add(m["term"])
         else:
             bare.append(item)
     if (
@@ -527,13 +602,23 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     ):  # this contract defines its terms so
         sure += led
         sure += [f for f in bare if uses(f.term) > 2]
+        return sure
+    sure += [
+        f
+        for f in led
+        if re.search(r"\b(?:the|each an?)\s{1,4}$", text[f.start - 12 : f.start], re.IGNORECASE)
+        and uses(f.term) > 1
+    ]
+    again = [f for f in bare if uses(f.term, f.end) > 0 and text[f.start - 2].isspace()]
+    if len(again) + repeated >= 3 and len(again) + repeated > 2 * quoted:
+        sure += again
     return sure
 
 
 _BRACKET_NOISE = re.compile(
     r"(?:[A-Z]|[IVXL]+|Seal|SEAL|Signature|Print(?:ed)?|Name|Title|Date|Address|City|State"
     r"|Section|Article|Clause|Schedule|Exhibit|Annex|Appendix|Page|See|Note|If|In|For|Including"
-    r"|USD?|GMT|EST|PST"
+    r"|USD?|EU|EC|EEC|GMT|EST|PST"
     r"|Inc|Rev|Continued|January|February|March|April|May|June|July|August|September|October"
     r"|November|December)\b",
     re.IGNORECASE,
@@ -559,14 +644,87 @@ def _after_party(text: str, pos: int) -> bool:
     )
 
 
+# "the Employment Protection (Consolidation) Act 1978"
+_IN_TITLE = re.compile(r"\s+(?:(?:[A-Z][\w’'-]+|and|of)\s+){0,4}(?:Act|Order|Regulations|Rules)\b")
+# A term with no quotation marks, but words that can only introduce one
+_CALLED_PLAIN = re.compile(
+    r"\b(?:here(?:in)?after\s+(?:be\s+)?(?:referred\s+to(?:\s+in\s+this\s+\w+)?,?\s+as|called"
+    r"|known\s+as|the)|(?:shall|will)\s+be\s+(?:referred\s+to(?:,?\s+in\s+this\s+\w+)?,?\s+as"
+    r"|called|known\s+as)|to\s+be\s+known\s+as"
+    r"|referred\s+to\s+(?:in\s+th(?:is|ese)\s+[A-Z]\w+|here(?:in)?after)\s+as)[\s:]+"
+    r"(?:(?:(?P<the>the)|an?|collectively|individually)\s+)*"
+    r"(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|for|in)[ \xa0])?[A-Z][\w’'&/.-]*){0,6}"
+    r"|(?<=\bthe\s)[a-z][\w-]*(?:[ ][a-z][\w-]*){0,3}(?=[.;,)]))"
+)
+# "the term duty includes any taxes"
+_TERM_PLAIN = re.compile(
+    r"\bthe\s+(?:term|expression)\s+(?P<term>[A-Za-z][\w-]*(?:[ ][\w-]+){0,3}?)\s+"
+    r"(?P<verb>means?|includes?|refers\s+to|shall\s+(?:mean|include))\b"
+)
+
+
+def _announced_plain(text: str, taken: set[int]) -> list[Found]:
+    """Find "hereinafter called the Customer" and "the term duty includes", with no quotes."""
+    out: list[Found] = []
+    for m in _CALLED_PLAIN.finditer(text):
+        start = m.start("term")
+        term = m["term"]
+        if term.count(".") == 1:
+            term = term.rstrip(".")
+        if start not in taken and _is_term(term) and not _BRACKET_NOISE.fullmatch(term):
+            body = (sentence_start(text, m.start()), start + len(term))
+            group = (1 << 24) + start
+            out.append(Found(term, start, start + len(term), "inline", body, "called-plain", group))
+    for m in _TERM_PLAIN.finditer(text):
+        start, end = m.span("term")
+        if start not in taken:
+            kind: DefinitionKind = "includes" if "include" in m["verb"] else "means"
+            body = (start, sentence_end(text, m.end(), len(text)))
+            out.append(Found(m["term"], start, end, kind, body, "term-plain", (1 << 24) + start))
+    return out
+
+
+def _repeats(text: str, pos: int, term: str) -> bool:
+    """Whether "(Commission)" picks up words that stand before it: "the Commerce Commission"."""
+    after = text[pos + len(term) + 2 : pos + len(term) + 10]
+    if not text[pos - 1 : pos].isspace() or not re.match(
+        r"[ \t]*(?:[.;\r\n]|,(?!\s*(?:Inc|L|P\.))|$)", after
+    ):
+        return False  # a name goes on: "Acme (Canada), Inc."
+    if re.search(r"\b(?:Act|Regulations?|Rules|Code|Order)\s+$", text[max(0, pos - 14) : pos]):
+        return False  # "the Securities Act (Ontario)"
+    before = set(re.findall(r"\w+", text[max(0, pos - 160) : pos].lower()))
+    return len(term) > 3 and all(w in before for w in re.findall(r"\w+", term.lower()))
+
+
 def _abbreviates(text: str, pos: int, short: str) -> bool:
     """Whether "NCS" stands behind "Northgate Cedar Supply"."""
+    if act := re.fullmatch(r"([A-Z]{2,5}) Act", short):  # Occupational Safety and Health Act
+        pos -= 4 if re.search(r"\bAct\s*$", text[max(0, pos - 6) : pos]) else 0
+        short = act[1]
+    elif re.fullmatch(r"[A-Z][of][A-Z]{1,2}", short):  # Department for Transport (DfT)
+        short = short.upper()
     if not (2 <= len(short) <= 6 and short.isalpha() and short.isupper()):
         return False
     initials = "".join(
         w[0] for w in re.findall(r"[A-Za-z][\w’']*", text[max(0, pos - 90) : pos]) if w[0].isupper()
     )
-    return short in initials[-len(short) - 3 :]
+    words = re.findall(r"[A-Za-z]+", text[max(0, pos - 90) : pos])
+    every = "".join(w[0] for w in words[-len(short) :]).upper()
+    return short in initials[-len(short) - 3 :] or short == every
+
+
+def _shortens(text: str, pos: int, short: str) -> bool:
+    """Whether "HS2" or "WAFB" picks letters, in order, from "High Speed Two" or "Warbucks AFB"."""
+    if not re.fullmatch(r"(?=(?:.*[A-Z]){2})[A-Z][A-Za-z\d]{1,7}", short):
+        return False
+    before = text[max(sentence_start(text, pos), pos - 90) : pos]
+    letters = re.sub(r"\d", "", short).lower()
+    for m in re.finditer(rf"\b{short[0]}", before):
+        rest = iter(before[m.start() :].lower())
+        if all(c in rest for c in letters):
+            return re.search(rf"\b{re.escape(short)}\b", before) is None
+    return False
 
 
 def _denied(text: str, pos: int) -> bool:
@@ -597,8 +755,29 @@ def _continues_list(text: str, quotes: list[_Quote], i: int, taken: set[int]) ->
     )
 
 
+# The "Trigger Date" of this Agreement as used herein shall be ...
+_OF_THIS = re.compile(
+    r"\s+(?:of|under|for)\s+(?:this|the)\s+(?:Agreement|Contract|Lease|Deed|Licen[cs]e|Plan)(?:,?\s+as\s+used\s+(?:herein|in\s+this\s+\w+),?)?"
+    r"\s+(?=(?:shall|will|is|are|means?)\b)"
+)
+# The rest of a sentence that goes on after (the "Price"): "shall be ten dollars"
+_GOES_ON = re.compile(
+    r"\s*,?\s*(?:(?:(?:shall|will)\s+)?(?:means?|equals?)|(?:shall|will)\s+be"
+    r"(?=\s+(?:(?:the|an?)\b|equal|calculated|determined|US|USD|EUR|GBP|[$£€\d]"
+    r"|(?:one|two|three|four|five|six"
+    r"|seven|eight|nine|ten|twenty|thirty|fifty)\b)))\b",
+    re.IGNORECASE,
+)
+_NEXT_ITEM = re.compile(
+    r"\s*(?:\([a-z\d]{1,4}\)|[a-z\d]{1,3}[.)])\s(?!\s*[“\"])"  # not (b) “Company” means
+    r"|[ \t]*\r?\n\s*(?=[a-z]{2})(?!references\b|the\s+term|and\s+[“\"])"  # items with no label
+)
+
+
 def _verb_after_aside(text: str, pos: int) -> re.Match[str] | None:
     """Find the verb after a long aside: "Losses", in relation to any claim ..., means."""
+    if m := _OF_THIS.match(text, pos):
+        return _VERB.match(text, m.end())
     window_end = min(len(text), pos + 260)
     if not re.compile(r"\s*[,(]|\s+(?:as|when|with|for|in|of|used|or)\b").match(text, pos):
         return None
@@ -630,7 +809,7 @@ def _opens(text: str, pos: int, outline: Outline) -> bool:
 def _accept_verb(text: str, verb: re.Match[str], named: bool, opening: bool, first: _Quote) -> bool:
     word = " ".join(verb[0].lower().split())
     if verb["means"] and not re.search(
-        r"\b(?:means?|refers? to|denotes?|to mean|defined as)\b", word
+        r"\b(?:means?|refers? to|denotes?|comprises?|to mean|defined as)\b", word
     ):
         # "shall be" and "is" are weak on their own: "The "Term" shall be the period ..."
         article = re.search(
@@ -638,17 +817,38 @@ def _accept_verb(text: str, verb: re.Match[str], named: bool, opening: bool, fir
             text[max(0, first.outer_start - 40) : first.outer_start],
             re.I,
         )
+        if first.end - first.start == 1 and text[first.start].isalpha():
+            return True  # “t” is the number of months, in a formula
         return named or ((opening or article is not None) and text[first.start].isupper())
-    if verb["includes"]:
+    if verb["includes"] or verb["excludes"]:
         return named or opening or text[first.start : first.end][:1].isupper()
     if verb["pointer"] and not re.search(r"meaning|definition|defined|accordingly", word):
         return named or opening
     return True
 
 
+def _bracket_end(text: str, start: int, pos: int) -> int:
+    """End of a definition in brackets, which may go on: (the "Price") shall be ten dollars."""
+    if _GATHERS.search(text, start, pos) or not _GOES_ON.match(text, pos):
+        return pos
+    return sentence_end(text, pos, len(text))
+
+
+def _through_list(text: str, pos: int, end: int, ceiling: int) -> int:
+    """Go on to the end of a list whose items stand on lines of their own."""
+    while (
+        end - pos < 4000
+        and re.search(r"[;:]$|[;,]\s*(?:and|or)$", text[max(pos, end - 6) : end])
+        and (m := _NEXT_ITEM.match(text, end, min(ceiling, end + 40)))
+        and (after := sentence_end(text, m.end(), ceiling)) > end
+    ):
+        end = after
+    return end
+
+
 def _body_end(text: str, pos: int, floor: int, ceiling: int, outline: Outline) -> int:
     """End of a definition: its sentence, or its clause when the meaning is a list."""
-    end = sentence_end(text, pos, ceiling)
+    end = _through_list(text, pos, sentence_end(text, pos, ceiling), ceiling)
     here = outline.at(floor)
     if here is not None:
         kids = [
@@ -705,9 +905,51 @@ def _neighbours_are_rows(text: str, items: list[_Quote], quotes: list[_Quote], a
     )
 
 
-_COMMON_OPENERS = re.compile(
-    r"(?:Source|This|That|The|It|In|If|Any|No|By|Such|Nothing|Each|All|For|Which|What|Neither)\b"
+# "Grant is the amount payable each year", in a clause of definitions
+_IS_THE = re.compile(
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<term>[A-Z][\w’'&/-]*"
+    r"(?:[ ](?:(?:of|and|in|for)[ ])?[A-Z][\w’'&/-]*){0,5})"
+    r"[ ]is[ ](?:the|an?|any|all|each|those)[ ]"
 )
+_COMMON_OPENERS = re.compile(
+    r"(?:Source|This|That|There|The|It|In|If|Any|No|By|Such|Said|Nothing|Each|All|For|Which|What|Neither)\b"
+)
+
+
+def _begins(text: str, pos: int, outline: Outline) -> bool:
+    """Whether a sentence begins here, and not just a line."""
+    if re.search(r"(?:^|[.;:])\s*$", text[max(0, pos - 20) : pos]):
+        return True
+    clause = outline.at(pos)
+    return clause is not None and not text[clause.label_end : pos].strip(" \t\n\r\xa0.:-–—")
+
+
+def _starts_entry(text: str, outline: Outline, pos: int) -> bool:
+    """Whether a line opens an entry in a list of definitions, and is no broken line or item."""
+    clause = outline.at(pos)
+    if clause is None or clause.marks:
+        return False
+    before = text[:pos].rstrip(" \t\r\n\xa0")
+    title = clause.heading is not None and len(before) == clause.heading[1]
+    return title or before[-1:] == "."
+
+
+def _entries_with_is(text: str, outline: Outline, taken: set[int]) -> list[Found]:
+    """Find "Grant is the amount payable each year" among other definitions."""
+    out: list[Found] = []
+    for m in _IS_THE.finditer(text):
+        start, end = m.span("term")
+        if (
+            start not in taken
+            and not _COMMON_OPENERS.match(m["term"])
+            and _in_definitions(text, outline, start, strict=True)
+            and _starts_entry(text, outline, start)
+        ):
+            clause = outline.at(start)
+            ceiling = clause.end if clause else len(text)
+            body = (start, _body_end(text, m.end(), start, ceiling, outline))
+            out.append(Found(m["term"], start, end, "means", body, "plain", (1 << 25) + start))
+    return out
 
 
 def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
@@ -719,24 +961,34 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
         clause = outline.at(v.start())
         if clause is not None and low < clause.label_end < v.start():
             low = clause.label_end
-        m = _PLAIN.search(text[low : v.start()])
+        m = _PLAIN.search(text[low : v.start()]) or (
+            _LOWER.search(text[low : v.start()]) if v[0].startswith("means") else None
+        )
         if m is None:
             continue
-        verb, start = v[0], low + m.start()
+        verb, start = v[0], low + m.start("term")
         term = m["term"].strip()
+        if title := re.match(r".*[a-z]{3}\.[ \xa0]+(?=[A-Z])", term):
+            start += title.end()  # "7. Price. The Option Price shall equal"
+            term = term[title.end() :]
         if start in taken or start + 1 in taken:
             continue
+        opening = start
         article = re.match(r"(?:The|A|An)[ \xa0](?=[A-Z])", term)
         if article:
             start += article.end()
             term = term[article.end() :]
-        if _COMMON_OPENERS.match(term) or not _opens(text, low + m.start(), outline):
+        if _COMMON_OPENERS.match(term) or not _opens(text, opening, outline):
+            continue
+        if "equal" in verb and not _begins(text, opening, outline):
             continue
         if verb.endswith("mean") and " " not in verb and not term.endswith("s"):
             continue
         group += 1
         ceiling = clause.end if clause else len(text)
-        kind: DefinitionKind = "pointer" if "meaning" in verb or "defined" in verb else "means"
+        kind: DefinitionKind = (
+            "pointer" if "meaning" in verb or "defined" in verb or "specified" in verb else "means"
+        )
         out.append(
             Found(
                 term,
@@ -748,6 +1000,7 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
                 group,
             )
         )
+    out += _entries_with_is(text, outline, taken)
     done = {f.start for f in out}
     for m in _ROW.finditer(text):
         start, end = m.span("term")
@@ -867,6 +1120,14 @@ _KEY_NOISE = re.compile(
 )
 
 
+# "Schedule 17 (" and the "4 (" of "Clauses 3 (Warranties), 4 (Term)"
+_CITED_TITLE = re.compile(
+    r"(?:\b(?:clause|section|article|paragraph|part|schedule|exhibit|annex|appendix|condition)s?\s+"
+    r"[\w.]+|(?<![\w,.])\d{1,3}(?:\.\d{1,3})*|\([a-z\d]{1,4}\))\s*\(\s*[“\"‘]?$",
+    re.IGNORECASE,
+)
+
+
 def _emphasised(
     text: str, outline: Outline, emphasis: Iterable[Range], taken: set[int]
 ) -> list[Found]:
@@ -882,6 +1143,8 @@ def _emphasised(
         term = text[start:end]
         if start in taken or not term or len(term) > 100 or not _is_term(term):
             continue
+        if text[max(0, low - 1) : low] == "[" or _CITED_TITLE.search(text, max(0, low - 60), low):
+            continue  # a drafting note, or "Schedule 17 (**Governance**)"
         clause = outline.at(start)
         ceiling = clause.end if clause else len(text)
         after = _ASIDE.match(text, end, min(len(text), end + 200))
@@ -894,7 +1157,11 @@ def _emphasised(
         )
         if verb and _opens(text, start, outline) and re.search(r"mean|includ|defin", verb[0]):
             kind: DefinitionKind = (
-                "pointer" if verb["pointer"] else "includes" if verb["includes"] else "means"
+                "pointer"
+                if verb["pointer"]
+                else "includes"
+                if verb["includes"] or verb["excludes"]
+                else "means"
             )
             out.append(
                 Found(

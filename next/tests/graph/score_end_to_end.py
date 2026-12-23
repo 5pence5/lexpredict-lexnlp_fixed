@@ -158,7 +158,7 @@ def measure(gold, links, facts, want=PARTS, pair=None):  # noqa: PLR0915
         got = {
             (back.get(e.source, e.source), back.get(e.target, e.target))
             for e in graph.edges("on_breach")
-            if e.attrs.get("scope") != "agreement"
+            if e.attrs.get("scope") != "agreement" and e.attrs.get("certain", True)
         }
         count["on_breach want"], count["on_breach made"] = len(expected), len(got)
         count["on_breach right"] = len(expected & got)

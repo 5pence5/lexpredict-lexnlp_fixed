@@ -6,7 +6,7 @@ One graph per contract. It joins duties to the parties who owe them, their deadl
 
 The answer quotes the contract, and every quote has its exact position.
 
-It is plain rules, with no model, and needs only the standard library.
+It is plain rules and needs only the standard library. A language model is optional.
 
 ## Ask a question
 
@@ -86,6 +86,24 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 
+## What follows if a duty is not performed
+
+Rules alone get this wrong about as often as right on real contracts. So an answer states a consequence only when:
+
+- a model you supply confirms it, or
+- the next sentence says so in words that can only mean this duty, such as "Failure to do so will ...". This is rare: it was found in 9 of about 1,800 contracts, and all 9 were right on an AI reading.
+
+Everything else is listed as a passage to check. `Consequence.stated` tells the two apart. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+
+```python
+from lexnext.graph import by_asking
+
+confirm = by_asking(send)  # send(system, prompt) returns the model's reply as text
+answer = ask(graph, "What happens if the Supplier delivers late?", confirm=confirm)
+```
+
+The model reads the links the rules made and up to 8 more passages for each duty, so it can also find a remedy the rules missed. Each question holds about 2,000 characters of the contract, so do not send them to a model outside your control without permission. Any function from a `BreachLink` to `True`, `False` or `None` works in place of `by_asking`.
+
 When a remedy cannot be tied to a duty it is marked `unlinked` and answers show it as such. Pass `judge=` to `build_graph` to have your own function, such as a language model, choose among the candidate duties.
 
 ## How good it is
@@ -103,14 +121,25 @@ All labels were made by an AI and no lawyer has checked them. F1 combines how mu
 
 The rules were changed a little after the first run on this set, using other contracts. The first run gave .76, .85, .62 and .18.
 
+**Breach links on 14 more real contracts, held back and run once.** They were picked at random from CUAD and labelled by AI for this test, with duties and parties given.
+
+| | Before `certain` | Now, stated links only |
+|---|---|---|
+| Links to one duty that are right | 65% | 79% (65 of 82) |
+| Remedies tied to a right duty | 11 of 22 | 8 of 22 |
+| Remedies tied to a wrong duty | 17 | 6 |
+| Remedies for any breach found | 8 of 25 | 8 of 25 |
+
+Stated links are wrong less often, and most remedies are still missed. Counting the links marked for checking, 11 of 22 are tied to a right duty. On the 14 contracts used to write these rules 98% of stated links were right, so expect new wording to do worse. The other scores on this page were measured before this change.
+
 **Invented contracts, held back.** Six contracts written for this test, given facts, on their first run: who is bound .96, deadline .96, amount 1.00, breach of one duty .51 (precision .94, recall .35). Plainly worded questions were fully answered three times in four; loosely worded ones about one time in sixteen. The misses were then used to improve the rules, so today's higher scores on these files prove nothing.
 
 **Amendments, held back.** 20 real amendments with 149 instructions, on their first run: 77% found, with precision 77%. Operation and target were both right with F1 .59. After the review fixes it is .57, because more unclear instructions are reported and not applied. On 437 ordinary contracts, which amend nothing, it wrongly read a change it would apply in 2. Later, 22 other real contracts were checked by an AI: of 105 changes, 47 were fully right. New wording that ran on into the next instruction and whole sections replaced where only a part changes were the dangerous faults. Both are now fixed for the forms seen there, but have not been checked on fresh amendments. A change to a whole clause is left to a person whenever anything suggests that only a part is meant.
 
 What this means in practice:
 
-- On real contracts, treat a breach link as a pointer to read, not as an answer. Most are missed.
-- A later, more careful draft of these rules was run from raw text on 200 real contracts. AI judges read a sample of its breach links: about 27% were right and another 17% arguable. Expect no better here. The answer therefore asks the reader to check each consequence in the text.
+- On real contracts, treat a breach link as a pointer to read, not as an answer, even when it is `certain`. Many are missed too.
+- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. That is why links are no longer shown as consequences unless something confirms them.
 - "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 

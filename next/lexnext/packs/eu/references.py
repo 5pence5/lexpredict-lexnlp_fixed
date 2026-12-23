@@ -8,7 +8,7 @@ import unicodedata
 from bisect import bisect_right
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, replace
-from functools import cache, lru_cache
+from functools import cache, cached_property, lru_cache, partial
 from importlib.resources import files
 from typing import Any, Final
 
@@ -68,6 +68,25 @@ class _Pattern:
     finder: Finder
     more: re.Pattern[str] | None
     options: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class _Local:
+    """A kind of court that has a seat in many places. Its pattern is made when a text names one."""
+
+    words: frozenset[str]
+    make: Callable[[], Finder]
+    id: str
+    name: str
+
+    @cached_property
+    def finder(self) -> Finder:
+        return self.make()
+
+
+def _first_words(names: list[str]) -> frozenset[str]:
+    """Return the start of each name, as folded text has it."""
+    return frozenset(re.split(r"\W", name.casefold())[0] for name in names)
 
 
 class ReferenceReader:
@@ -262,7 +281,8 @@ class ReferenceReader:
         )
         self._chamber_after = compile_(chambers.get("after", "(?!)(?P<chamber>)"), ignore_case=True)
         self._no_number = compile_(r"\S* ?\{number\}")
-        self._local: list[tuple[Finder, str, str]] = []
+        self._local: list[_Local] = []
+        with_place: dict[str, list[str]] = {}
         every: list[str] = []
         starts: list[str] = []
         place = self._language.macros["place"]
@@ -285,25 +305,33 @@ class ReferenceReader:
             if item.get("place"):
                 link = item.get("link", "")
                 where = item.get("places", place)
-                named = rf"(?i:{any_of(item.get('names', []))})|{any_of(short)}"
-                pattern = rf"(?:{named})(?:,? (?i:{link}))? ?(?P<place>{where})"
+                names = item.get("names", [])
+                head = rf"(?:(?i:{any_of(names)})|{any_of(short)})(?:,? (?i:{link}))?"
+                pattern = rf"{head} ?(?P<place>{where})"
                 self._local.append(
-                    (
-                        Finder(
-                            self._language.compile(rf"(?<!\w)(?:{pattern})"),
+                    _Local(
+                        _first_words(spellings),
+                        partial(
+                            self._local_finder,
+                            pattern,
                             rf"(?<!\w){outline(filter(None, spellings))}",
                         ),
                         item["id"],
                         item["name"],
                     )
                 )
-                every.append(re.sub(r"\(\?P<\w+>", "(?:", self._language.fill(pattern)))
+                # Courts with one list of places share it here: the pattern is ten times shorter so.
+                with_place.setdefault(where, []).append(head)
             else:
                 for name in item.get("names", []):
                     self._courts.add(name, (item["id"], item["name"]))
                 for name in item.get("abbr", []):
                     self._courts.add(name, (item["id"], item["name"]), exact=True)
                 every += [f"(?i:{any_of([s])})" if len(s) > 6 else any_of([s]) for s in spellings]
+        for where, heads in with_place.items():
+            heads.sort(key=lambda h: len(self._language.fill(h)), reverse=True)
+            placed = self._language.fill(f"(?:{'|'.join(heads)}) ?(?:{where})")
+            every.append(re.sub(r"\(\?P<\w+>", "(?:", placed))
         every.sort(key=len, reverse=True)
         # The look ahead at the first letters spares the long list at most places of a text.
         self._language.macros["court"] = (
@@ -311,6 +339,9 @@ class ReferenceReader:
         )
         court = self._language.macros["court"]
         self._court_outline = (court, outline(starts, court) if every else court)
+
+    def _local_finder(self, pattern: str, short: str) -> Finder:
+        return Finder(self._language.compile(rf"(?<!\w)(?:{pattern})"), short)
 
     def _patterns(self, items: list[dict[str, Any]]) -> list[_Pattern]:
         out = []
@@ -351,8 +382,12 @@ class ReferenceReader:
             at_home = [(s, e, c) for s, e, entries in shared for c in entries if c[2] == home]
             found = [Court(s, e, c[0], c[1]) for s, e, c in at_home] + found
         places = Places(text) if self._local else None
-        for finder, court, name in self._local:
-            for match in finder.finditer(places) if places else ():
+        folded = text.casefold() if self._local else ""
+        for local in self._local:
+            if not any(word in folded for word in local.words):
+                continue
+            court, name = local.id, local.name
+            for match in local.finder.finditer(places) if places else ():
                 place = " ".join(match["place"].split())
                 number = match.groupdict().get("number")
                 key = f"{court}-{self._slug(self._places.get(fold(place), place))}" + (
