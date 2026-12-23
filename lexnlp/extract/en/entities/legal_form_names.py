@@ -20,12 +20,17 @@ from dataclasses import dataclass
 import regex as re
 import us
 
+
+def _words(text: str) -> frozenset[str]:
+    return frozenset(text.split())
+
+
 #: Undotted forms which are also ordinary words, initials or US states. They count only in the given spelling.
 CASE_SENSITIVE_FORMS = {
     **{
         form: (form.upper(),)
-        for form in (
-            "ab ag asa bv ca gk gp ka kg kk na nt&sa nv pc sa sab sad sapa sas sc sca scp se sl sll slne yk".split()
+        for form in _words(
+            "ab ag asa bv ca gk gp ka kg kk na nt&sa nv pc sa sab sad sapa sas sc sca scp se sl sll slne yk"
         )
     },
     "aps": ("ApS", "APS"),
@@ -38,17 +43,16 @@ CASE_SENSITIVE_FORMS = {
 }
 
 #: Forms which are accepted in lower case. "limited" is not: "the Acme limited warranty".
-LOWER_CASE_FORMS = frozenset("corp corporation gmbh inc incorporated llc llp ltd plc s.a s.r.l s.r.o".split())
+LOWER_CASE_FORMS = _words("corp corporation gmbh inc incorporated llc llp ltd plc s.a s.r.l s.r.o")
 
 #: Undotted forms which are written with a final dot.
-ABBREVIATED_FORMS = frozenset("bhd co corp inc ltd ltda".split())
+ABBREVIATED_FORMS = _words("bhd co corp inc ltd ltda")
 
 #: Words that may stand inside a name although they are not capitalised.
-CONNECTORS = frozenset("of and & the for de del la las los y e et und der des du di da do dos van von zu".split())
+CONNECTORS = _words("of and & the for de del la las los y e et und der des du di da do dos van von zu")
 
 #: Words that end the search: whatever stands to the left of them belongs to the sentence, not to the name.
-STOP_WORDS = frozenset(
-    """
+STOP_WORDS = _words("""
     a an this that these those each any all such every no if when where whereas wherein upon under in on at as to from
     with by between among amongst dated witnesseth hereinafter is are was were be been has have shall will may or nor
     but not agreement amendment addendum exhibit schedule annex appendix contract lease attn attention
@@ -57,26 +61,21 @@ STOP_WORDS = frozenset(
     licensee lessor lessee issuer guarantor customer supplier vendor employer employee executive contractor
     administrative collateral subsidiary subsidiaries affiliate affiliates successor successors administrator
     trustee trustees board representative representatives telephone facsimile email section article behalf called entered made our your their his her
-    """.split()
-)
+    """)
 
 #: Stop words that are common in names when another capitalised word stands before them ("Party City", "Title Source").
-WEAK_STOP_WORDS = frozenset(
-    """
+WEAK_STOP_WORDS = _words("""
     title name signature party buyer executive contractor manager lease licensee licensor lessee lessor tenant contract all effective
     customer vendor administrative borrower lender supplier will may board
-    """.split()
-)
+    """)
 
 #: Words that describe any company. A "name" with nothing else in it is a reference such as "Delaware Limited Company".
-GENERIC_WORDS = frozenset(
-    """
+GENERIC_WORDS = _words("""
     company corporation limited liability partnership general professional public private national association bank
     trust holding holdings group new successor surviving parent operating domestic foreign business joint venture
     management services finance investment stock exempted exempt statutory registered nonprofit non profit designated
     partner of and the & delaware's
-    """.split()
-) | frozenset(word for state in us.states.STATES_AND_TERRITORIES for word in state.name.lower().split())
+    """) | frozenset(word for state in us.states.STATES_AND_TERRITORIES for word in state.name.lower().split())
 
 STATE_CODES = frozenset(state.abbr for state in us.states.STATES_AND_TERRITORIES) | {"DC"}
 
