@@ -156,19 +156,19 @@ class DeDateParser(DateParser):
         yield from session._extract_annotations(strict)
 
     def _extract_annotations(self, strict: bool) -> Generator[DateAnnotation]:
-        self.text = re.sub(CUSTOM_DATES_SEPARATOR, "\n", self.text)
-        text_parts = self.text.split("\n")
-        for text_part in text_parts:
-            # ``split("\n")`` can yield empty segments around the custom
-            # separator. Skip them rather than raising — an empty fragment
-            # simply has no dates to contribute.
-            if not text_part:
+        # The parts keep their positions in the text
+        separators = [m.span() for m in CUSTOM_DATES_SEPARATOR.finditer(self.text)]
+        part_starts = [0, *(end for _, end in separators)]
+        part_ends = [*(start for start, _ in separators), len(self.text)]
+        for part_start, part_end in zip(part_starts, part_ends, strict=True):
+            text_part = self.text[part_start:part_end]
+            if not text_part.strip():
                 continue
             if not self.locale.language:
                 raise RuntimeError("Define text and language.")
 
+            self.dates = []  # not the ones of the previous part, in case the search fails
             # First try dateparser searcher
-            self.dates = []
             try:
                 self.dates = self.get_dateparser_dates(text_part, strict)
             except Exception:
@@ -184,21 +184,23 @@ class DeDateParser(DateParser):
                     continue
 
                 for match in re.finditer(re.escape(date_str), text_part):
-                    location_start, location_end = match.span()
+                    location_start, location_end = part_start + match.start(), part_start + match.end()
 
                     # skip overlapping entities
                     if any(1 for i, j in positions if location_start >= i and location_end <= j):
                         continue
-                    positions.append(match.span())
+                    positions.append((location_start, location_end))
 
                     # filter out possible dates using classifier
                     if self.enable_classifier_check and not self.passed_classifier_check(location_start, location_end):
                         continue
 
+                    location_end = self.trim_end(location_start, location_end)
+                    location_start = self.trim_start(location_start, location_end)
                     ant = DateAnnotation(
                         coords=(location_start, location_end),
                         date=date,
-                        text=text_part[location_start:location_end],
+                        text=self.text[location_start:location_end],
                         locale=self.locale.language,
                     )
                     yield ant

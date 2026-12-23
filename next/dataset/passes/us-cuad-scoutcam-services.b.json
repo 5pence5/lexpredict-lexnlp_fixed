@@ -1,0 +1,707 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "4|1. Services",
+   "heading": "Services"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "5|2. Duties",
+   "heading": "Duties"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "6|3. Term",
+   "heading": "Term"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "7|4. Compensation",
+   "heading": "Compensation"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "8|5. Termination",
+   "heading": "Termination"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "10|6. Reimbursement",
+   "heading": "Reimbursement"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "11|7. Confidential",
+   "heading": "Confidential Information"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "17|8. Conflicts",
+   "heading": "Conflicts of Interest, Non-Competition, Non-Solicitation"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "20|9. Waiver",
+   "heading": "Waiver of Breach"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "21|10. Binding",
+   "heading": "Binding Effect; Benefits"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "23|11. Entire",
+   "heading": "Entire Agreement; Amendments"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "25|12. Severability",
+   "heading": "Severability"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "26|13. Governing",
+   "heading": "Governing Law; Consent to Jurisdiction"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "29|14. Headings",
+   "heading": "Headings"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "30|15. Counterparts",
+   "heading": "Counterparts"
+  },
+  {
+   "id": "c8(a)",
+   "label": "8(a)",
+   "at": "19|(a)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(b)",
+   "label": "8(b)",
+   "at": "19|(b)",
+   "parent": "c8"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Idan Maimon",
+   "kind": "person",
+   "aliases": [
+    "Maimon"
+   ],
+   "at": "1|Idan Maimon"
+  },
+  {
+   "id": "p2",
+   "name": "Intellisense Solutions, Inc.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "INTELLISENSE SOLUTIONS, INC."
+   ],
+   "at": "1|Intellisense Solutions, Inc."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Agreement",
+   "meaning": "1#2|SERVICES AGREEMENT"
+  },
+  {
+   "id": "d2",
+   "term": "1#2|Maimon",
+   "meaning": "1|Idan Maimon",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1|Company",
+   "meaning": "1|Intellisense Solutions, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2#1|CEO",
+   "meaning": "2|Chief Executive Officer"
+  },
+  {
+   "id": "d5",
+   "term": "6|Effective Date",
+   "meaning": "6|date hereof"
+  },
+  {
+   "id": "d6",
+   "term": "6|Minimum Period",
+   "meaning": "6|minimum period of 12 months"
+  },
+  {
+   "id": "d7",
+   "term": "6|Service Term",
+   "meaning": "6|term of this Agreement >> mutual agreement of the Company and Maimon"
+  },
+  {
+   "id": "d8",
+   "term": "11#2|Confidential Information",
+   "meaning": "11|certain confidential and proprietary information >> computer programs and software and financial information"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "8|If Maimon should become unable >> judgment and decision of the Company"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "12|unless expressly authorized in writing by the Company"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "12|except in connection with the performance >> policies regarding Confidential Information"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "13|unless such information is in the public domain through no fault of his"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "13|except when required to do so by applicable law"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "15|Except as required in the performance of Maimon's duties for the Company"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "15|unless expressly authorized in writing by the Company"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "15|except in connection with the performance >> policies regarding Confidential Information"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "16|Upon termination of this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "21|without the prior written consent of the other party hereto"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "1|April 1, 2019",
+   "value": "2019-04-01",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "6|12 months",
+   "value": "12",
+   "unit": "month",
+   "role": "term"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "8|five days",
+   "value": "5",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "9|30 days",
+   "value": "30",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "9|five days",
+   "value": "5",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": "18|two (2) years",
+   "value": "2",
+   "unit": "year",
+   "role": "period"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "5|During the Service Term"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "7|during the Minimum Period"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": "7|beginning on the Effective Date",
+   "anchor": "7|Effective Date"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "at": "8|on five days prior written notice",
+   "times": [
+    "t3"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "at": "9|upon 30 days prior written notice",
+   "times": [
+    "t4"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "at": "9|after the Minimum Period",
+   "anchor": "9|Minimum Period"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "at": "9|upon five days prior written notice",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": "13|at any time after the termination of this Agreement",
+   "anchor": "13|termination of this Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "16|immediately",
+   "anchor": "16|termination of this Agreement"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": "17|during the term of this Agreement"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": "18|During the term of this Agreement and for a period of two (2) years after expiration or termination for any reason of this Agreement",
+   "times": [
+    "t6"
+   ],
+   "anchor": "18|expiration or termination for any reason of this Agreement"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "at": "7|$1,000",
+   "value": "1000",
+   "currency": "USD",
+   "per": "month",
+   "role": "fee"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "10|all reasonable pre- approved out-of-pocket expenses incurred in connection with this Agreement",
+   "role": "expenses"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "4|agrees to",
+   "action": "4|make himself available as the Company's CEO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "5#1|shall",
+   "action": "5|serve as the Company's CEO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "5#2|shall",
+   "action": "5|perform all the duties that are ordinarily and customarily performed by a CEO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "7|will",
+   "action": "7|pay Maimon a monthly fee of $1,000",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2",
+    "l3"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "8|shall have the right to",
+   "action": "8|terminate this agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "9|shall have the right to",
+   "action": "9|resign",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "9|may",
+   "action": "9|terminate this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "10|will",
+   "action": "10|reimburse Maimon >> in connection with this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "12|will not",
+   "action": "12|use any Confidential Information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "12|will not",
+   "action": "12|divulge or disclose any Confidential Information to any person, firm or corporation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "13|will not",
+   "action": "13|use any Confidential Information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "13|will not",
+   "action": "13|divulge or disclose any Confidential Information to any person, firm or corporation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": "15|shall not",
+   "action": "15|remove any written Confidential Information from the Company's premises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "16|agrees to",
+   "action": "16|return immediately to the Company all written Confidential Information >> in his possession",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "17|not to",
+   "action": "17|accept work or enter into a contract >> services to be rendered for the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "18|agrees not to",
+   "action": "19|compete with the business of the Company, whether individually or through any entity",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "18|agrees not to",
+   "action": "19|use (or permit the use of) any Confidential Information >> competing with the business of the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "18|agrees not to",
+   "action": "19|suggest to, induce or persuade >> relationship with the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "21|may",
+   "action": "21|assign its or his rights hereunder",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "The 'not' is in 'Neither'."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "28|hereby submits",
+   "action": "28|to the exclusive jurisdiction of the state courts in the State of New York",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "6|provisions for termination hereinafter provided",
+   "targets": [
+    "c5"
+   ],
+   "relation": "subject_to"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n5",
+   "at": "8|should fail to perform any of the obligations hereunder"
+  }
+ ],
+ "end": "31|IN WITNESS"
+}

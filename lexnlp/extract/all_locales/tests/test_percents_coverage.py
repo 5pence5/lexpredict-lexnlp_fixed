@@ -10,7 +10,7 @@ import collections.abc
 from decimal import Decimal
 
 from lexnlp.extract.all_locales import percents
-from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_PT
+from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, LANG_ES, LANG_PT
 from lexnlp.extract.all_locales.percents import ROUTINE_BY_LOCALE, get_percent_annotations
 from lexnlp.extract.de.percents import get_percent_annotations as get_percent_annotations_de
 from lexnlp.extract.en.percents import get_percent_annotations as get_percent_annotations_en
@@ -29,7 +29,7 @@ def test_routine_by_locale_mapping():
     # Portuguese joined the dispatcher: lexnlp.extract.pt ships a native
     # routine, and routing pt through the English one reported Brazilian
     # reais as USD.
-    assert set(ROUTINE_BY_LOCALE) == {LANG_EN.code, LANG_DE.code, LANG_PT.code}
+    assert set(ROUTINE_BY_LOCALE) == {LANG_EN.code, LANG_DE.code, LANG_ES.code, LANG_PT.code}
     assert ROUTINE_BY_LOCALE["en"] is get_percent_annotations_en
     assert ROUTINE_BY_LOCALE["de"] is get_percent_annotations_de
     assert ROUTINE_BY_LOCALE["pt"] is get_percent_annotations_pt
@@ -61,7 +61,7 @@ def test_german_locale_routes_to_german():
 
 def test_unknown_locale_falls_back_to_default_english():
     assert ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code] is get_percent_annotations_en
-    for locale in ("fr-FR", "es-ES"):
+    for locale in ("fr-FR", "it-IT"):
         found = list(get_percent_annotations(locale, EN_TEXT))
         expected = list(get_percent_annotations_en(EN_TEXT))
         assert len(found) == 1

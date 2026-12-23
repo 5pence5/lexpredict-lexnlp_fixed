@@ -1,0 +1,310 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "3|1. Subject to"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "4|2. During the initial"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "8|3. The terms and conditions",
+   "note": "First amendment; its signature block and the second amendment's opening follow it."
+  },
+  {
+   "id": "c2nd.1",
+   "label": "1",
+   "at": "20|1. Section 2",
+   "note": "Second amendment"
+  },
+  {
+   "id": "c2nd.2",
+   "label": "2",
+   "at": "21|2. This Amendment",
+   "note": "Second amendment"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "NETGEAR, Inc.",
+   "kind": "company",
+   "role": "NETGEAR",
+   "aliases": [
+    "NETGEAR",
+    "NETGEAR, INC.",
+    "Netgear, Inc.",
+    "Vendor"
+   ],
+   "at": "1|NETGEAR, Inc.",
+   "note": "Called Vendor in the second amendment"
+  },
+  {
+   "id": "p2",
+   "name": "Ingram Micro",
+   "kind": "company",
+   "role": "Distributor",
+   "aliases": [
+    "Distributor",
+    "DISTRIBUTOR",
+    "INGRAM MICRO INC.",
+    "INGRAM MICRO",
+    "Ingram"
+   ],
+   "at": "1|Ingram Micro",
+   "note": "Called Ingram in the second amendment"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|Amendment Date",
+   "meaning": "1|October 1,1996"
+  },
+  {
+   "id": "d2",
+   "term": "1#2|NETGEAR",
+   "meaning": "1|NETGEAR, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "1|Distributor",
+   "meaning": "1|Ingram Micro",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "2#2|Agreement",
+   "meaning": "2|Distributor Agreement"
+  },
+  {
+   "id": "d5",
+   "term": "5|distributor",
+   "meaning": "5|a company acquiring products >> end use customers"
+  },
+  {
+   "id": "d6",
+   "term": "18|Amendment",
+   "meaning": "18|THIS AMENDMENT"
+  },
+  {
+   "id": "d7",
+   "term": "18|Ingram",
+   "meaning": "18|INGRAM MICRO INC.",
+   "party": "p2"
+  },
+  {
+   "id": "d8",
+   "term": "18|Vendor",
+   "meaning": "18|NETGEAR, INC.",
+   "party": "p1"
+  },
+  {
+   "id": "d9",
+   "term": "19#2|Agreement",
+   "meaning": "19|Distribution Agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "4|subject to Distributor conducting >> Marketing Plan for [*]"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1996-10-01",
+   "role": "effective",
+   "at": "1|October 1,1996"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1996-03-01",
+   "role": "effective",
+   "at": "2|March 1,1996",
+   "note": "Effective Date of the original agreement"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": "4|one year"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1997-04-30",
+   "role": "signature",
+   "at": "12|4/30/97"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1997-02-21",
+   "role": "signature",
+   "at": "12|2/21/97"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1998-07-15",
+   "role": "agreement",
+   "at": "18|15th day of July 1998"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1996-10-01",
+   "role": "agreement",
+   "at": "19|October 1,1996",
+   "note": "Date of the original agreement"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": "25|2/97",
+   "note": "Form revision date, no day given"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1998-07-15",
+   "role": "other",
+   "at": "25|7/15/98",
+   "note": "Page footer"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "anchor": "4|Amendment Date",
+   "at": "4|During the initial one year period beginning on the Amendment Date"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "6|during the [*] and any subsequent period"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "anchor": "7#1|[*]",
+   "at": "7|Following the [*], for any extension or renewal term"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "4#1|shall",
+   "action": "4|be the only distributor appointed by NETGEAR in [*]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Exclusivity: the duty not to appoint others falls on NETGEAR"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "4#2|shall",
+   "action": "4|be attached to and made a part of this Agreement as Exhibit 4a",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Passive; the plan is to be developed and agreed by both parties"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "6|reserves the right to",
+   "action": "6|sell or license Products in [*] >> store-front and catalog",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "7|may",
+   "action": "7|appoint other distributors in [*] at its sole discretion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "3|Section 2",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "4|Exhibit 4a",
+   "note": "Not attached to this text"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "5|this provision"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "20|Section 2",
+   "external": true
+  }
+ ],
+ "consequences": [],
+ "end": "23|INGRAM MICRO INC.",
+ "notes": "Two amendments in one file, each with its own signature block. The end mark is the second one's. [*] marks redacted text."
+}

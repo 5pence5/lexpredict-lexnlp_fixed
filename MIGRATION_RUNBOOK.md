@@ -48,8 +48,8 @@ uv pip install --python .venv/bin/python -e ".[dev,test]"
 ## 3) Bootstrap Required Assets
 
 ```bash
-# NLTK + required model artifacts
-./.venv/bin/python scripts/bootstrap_assets.py --nltk --contract-model --contract-type-model
+# NLTK data. The contract models ship inside the package.
+./.venv/bin/python scripts/bootstrap_assets.py --nltk
 
 # Optional: Stanford assets for Stanford-gated tests
 ./.venv/bin/python scripts/bootstrap_assets.py --stanford
@@ -101,7 +101,29 @@ uv pip install --python .venv-smoke/bin/python dist/*.whl
 .venv-smoke/bin/python -c "import lexnlp; print(lexnlp.__version__)"
 ```
 
-## 7) Model Upgrade Quality Gate
+## 7) Contract models
+
+Both contract models now ship inside the package (`pipeline/is-contract/0.3` and
+`pipeline/contract-type/0.3`). Nothing has to be downloaded or trained first.
+See `lexnlp/extract/en/contracts/README.md` for use, accuracy and retraining.
+
+What changes for callers:
+
+- `detect_contract_type` and `infer_classification` need a probability of 0.4 by
+  default, up from 0.15. Probabilities now mean what they say, so 0.15 would let
+  through guesses. Code that passes its own `min_probability` should review it.
+- Both models read the opening of the document. Pass
+  `is_contract(..., scan_whole_document=True)` to look further in.
+- Blank text is not a contract and has no type.
+- `detect_contract_type` and `infer_classification` can answer "OTHER CONTRACT",
+  for a contract that fits none of the known types. Code that treats every
+  non-empty answer as a known type should check for it.
+- The list of types changed. See `data/training_report.json` next to the models.
+- The contract-type model no longer has a "NOT A CONTRACT" type. Use `is_contract`.
+- The automatic fallback that trained a contract-type model on first use is gone.
+
+The rest of this section covers the older, separately distributed models. Set the
+tags below to keep using them.
 
 Use the quality gate script before adopting a new contract-model artifact.
 
@@ -188,10 +210,10 @@ export LEXNLP_MODELS_REPO="https://api.github.com/repos/<owner>/<repo>/releases/
 export LEXNLP_MODELS_REPO_SLUG="<owner>/<repo>"
 ```
 
-### Contract-type runtime fallback model
+### Older contract-type model
 
 The legacy `pipeline/contract-type/0.1` artifact may fail to unpickle on modern
-Python runtimes. LexNLP now supports a deterministic runtime-compatible fallback
+Python runtimes. LexNLP can build a runtime-compatible replacement
 artifact (`pipeline/contract-type/0.2-runtime`) trained from
 `corpus/contract-types/0.1`.
 
@@ -226,10 +248,6 @@ Or run full training with report output:
   --target-tag pipeline/contract-type/0.2-runtime \
   --output-json artifacts/model_training/contract_type_model_training_report.json
 ```
-
-On first use of `ProbabilityPredictorContractType`, if legacy default loading
-fails and no env override is set, LexNLP automatically builds/loads this runtime
-fallback tag.
 
 If baseline-tag model behavior is intentionally changed, regenerate and review
 the baseline metrics file in the same PR:
@@ -277,8 +295,8 @@ strips stray `pandas.Index` attributes (which carry an unreducible
   - Re-run `scripts/bootstrap_assets.py --nltk`
   - For `lexnlp.extract.ner`'s default NLTK backend, also run the four
     corpora downloads listed in §3.
-- Contract tests failing with missing model tag:
-  - Re-run `scripts/bootstrap_assets.py --contract-model`
+- An older contract model selected by environment variable is missing:
+  - Run `scripts/bootstrap_assets.py --contract-model`, or unset the variable
 - Stanford tests failing due missing jars/models:
   - Re-run `scripts/bootstrap_assets.py --stanford`
 - `OSError: [E050] Can't find model 'en_core_web_sm'`:

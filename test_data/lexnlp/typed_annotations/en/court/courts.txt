@@ -3,11 +3,11 @@ IN THE UNITED STATES DISTRICT COURT
 FOR THE NORTHERN DISTRICT OF CALIFORNIA
 -------------------------------------------------------------------------------
 total=1
-0)jurisdiction=Colorado
-0)name=District Court
-0)court_type=District Court
-0)get_cite()=/en/court/District Court/Colorado/District Court
-0)coords=(13, 48)
+0)jurisdiction=California
+0)name=Northern District of California
+0)court_type=Federal District Court
+0)get_cite()=/en/court/Northern District of California/California/Federal District Court
+0)coords=(20, 88)
 0)locale=en
 
 
@@ -29,27 +29,27 @@ over the Chapter 11 Case.",Southern District of New York
 I will argue before E.D. Ark. next week.
 -------------------------------------------------------------------------------
 
-total=5
+total=7
 
 ..)locale=en
 ..)coords.0>1
 ..)coords.1>5
 
-0)jurisdiction=Arkansas
-0)name=Eastern District of Arkansas
-1)jurisdiction=Texas
-1)name=Northern District of Texas
-2)jurisdiction=Alabama
-2)name=Bankruptcy Court
+0)jurisdiction=Texas
+0)name=Northern District of Texas
+1)jurisdiction=
+1)name=Bankruptcy Court
+2)jurisdiction=Texas
+2)name=Northern District of Texas
 3)jurisdiction=
 3)name=Bankruptcy Court
-4)jurisdiction=Missouri
-4)name=Southern District
+4)jurisdiction=New York
+4)name=Southern District of New York
+5)jurisdiction=New York
+5)name=Southern District of New York
+6)jurisdiction=Arkansas
+6)name=Eastern District of Arkansas
 
-0)get_cite()=/en/court/Eastern District of Arkansas/Arkansas/Federal District Court
-1)get_cite()=/en/court/Northern District of Texas/Texas/Federal District Court
-2)get_cite()=/en/court/Bankruptcy Court/Alabama/Bankruptcy Court
-3)get_cite()=/en/court/Bankruptcy Court/Bankruptcy Court
-4)get_cite()=/en/court/Southern District/Missouri/Appellate Court
-
-
+0)get_cite()=/en/court/Northern District of Texas/Texas/Bankruptcy Court
+4)get_cite()=/en/court/Southern District of New York/New York/Bankruptcy Court
+6)get_cite()=/en/court/Eastern District of Arkansas/Arkansas/Federal District Court

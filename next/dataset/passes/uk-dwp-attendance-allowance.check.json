@@ -1,0 +1,29 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.2",
+ "shown": 189,
+ "not_shown": [
+  "d5",
+  "d8",
+  "l13",
+  "l19",
+  "n1",
+  "n10",
+  "n25",
+  "n6",
+  "n74",
+  "r11",
+  "r2",
+  "t6"
+ ],
+ "disputed": {
+  "p1": {
+   "why": "'Secretary of State for Work and Pensions (SSWP)' and 'SM/SSWP' use SSWP for this party, but it is not listed.",
+   "should": "add SSWP"
+  },
+  "p2": {
+   "why": "'between Scottish Ministers (SM)' uses SM for this party, but it is not listed.",
+   "should": "add SM"
+  }
+ }
+}

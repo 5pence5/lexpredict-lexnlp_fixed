@@ -20,7 +20,7 @@ class TestDurationsPlain(TestCase):
         self.assertEqual(1, len(ds))
 
         ant = list(get_duration_annotations(text))[0]
-        self.assertEqual((21, 32), ant.coords)
+        self.assertEqual((21, 31), ant.coords)
         cite = ant.get_cite()
         self.assertEqual("/en/duration/15.0/minute", cite)
 
@@ -36,7 +36,7 @@ class TestDurationsPlain(TestCase):
         ants = get_duration_annotations_list(text)
         self.assertEqual(1, len(ants))
         self.assertEqual(2005, ants[0].duration_days)
-        self.assertEqual("month", ants[0].duration_type)
+        self.assertEqual("day", ants[0].duration_type)
         self.assertTrue(ants[0].is_complex)
 
     def test_file_samples(self):

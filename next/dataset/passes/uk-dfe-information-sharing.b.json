@@ -1,0 +1,1232 @@
+{
+ "clauses": [
+  {
+   "id": "cIP",
+   "label": "Information packs",
+   "at": "4|Information packs",
+   "heading": "Information packs"
+  },
+  {
+   "id": "cSI",
+   "label": "Safeguarding Information",
+   "at": "9|Safeguarding Information",
+   "heading": "Safeguarding Information"
+  },
+  {
+   "id": "cSIa",
+   "label": "Safeguarding Information(a)",
+   "at": "11|a)",
+   "parent": "cSI"
+  },
+  {
+   "id": "cSIb",
+   "label": "Safeguarding Information(b)",
+   "at": "11|b)",
+   "parent": "cSI"
+  },
+  {
+   "id": "cSIc",
+   "label": "Safeguarding Information(c)",
+   "at": "11|c)",
+   "parent": "cSI"
+  },
+  {
+   "id": "cDP",
+   "label": "Data Protection",
+   "at": "12|Data Protection",
+   "heading": "Data Protection"
+  },
+  {
+   "id": "cRE",
+   "label": "Registration, suspensions, cancellations, entitlements and funding",
+   "at": "14|Registration, suspensions, cancellations, entitlements and funding",
+   "heading": "Registration, suspensions, cancellations, entitlements and funding"
+  },
+  {
+   "id": "cSU",
+   "label": "Signing up to deliver the entitlements and other related tasks",
+   "at": "25|Signing up to deliver the entitlements and other related tasks",
+   "heading": "Signing up to deliver the entitlements and other related tasks"
+  },
+  {
+   "id": "cCS",
+   "label": "Cancellation or suspension of a registration",
+   "at": "31|Cancellation or suspension of a registration",
+   "heading": "Cancellation or suspension of a registration"
+  },
+  {
+   "id": "cRR",
+   "label": "Resignation of a registration",
+   "at": "36|Resignation of a registration",
+   "heading": "Resignation of a registration"
+  },
+  {
+   "id": "cCO",
+   "label": "Concerns over a childminder authority’s provider in the area",
+   "at": "55|Concerns over a childminder authority’s provider in the area",
+   "heading": "Concerns over a childminder authority’s provider in the area"
+  },
+  {
+   "id": "cVM",
+   "label": "Visits, monitoring and quality assurance process",
+   "at": "60|Visits, monitoring and quality assurance process",
+   "heading": "Visits, monitoring and quality assurance process"
+  },
+  {
+   "id": "cCS2",
+   "label": "Communication and SEND provision",
+   "at": "67|Communication and SEND provision",
+   "heading": "Communication and SEND provision"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "local authority",
+   "kind": "public_body",
+   "at": "3|local authority’s name",
+   "aliases": [
+    "[local authority’s name]",
+    "[Local authority’s name]"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "childminder agency",
+   "kind": "company",
+   "at": "3|childminder agency’s name",
+   "aliases": [
+    "[childminder agency’s name]",
+    "[Childminder agency’s name]",
+    "[childminder agency’ name]",
+    "childminder agency"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "13|UK GDPR",
+   "meaning": "13|UK General Data Protection Regulations"
+  },
+  {
+   "id": "d2",
+   "term": "11|LSCP",
+   "meaning": "11|Local Safeguarding Children Partnership"
+  },
+  {
+   "id": "d3",
+   "term": "19|CODPs",
+   "meaning": "19|providers of childcare on domestic premises"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "at": "7|Where a local authority uses a template for gathering this information",
+   "kind": "condition"
+  },
+  {
+   "id": "x2",
+   "at": "10|as and when changes to the safeguarding processes and key contacts occur",
+   "kind": "condition"
+  },
+  {
+   "id": "x3",
+   "at": "11|where offered",
+   "kind": "condition"
+  },
+  {
+   "id": "x4",
+   "at": "15|where appropriate",
+   "kind": "condition"
+  },
+  {
+   "id": "x5",
+   "at": "16|where one is used",
+   "kind": "condition"
+  },
+  {
+   "id": "x6",
+   "at": "22|Where local authority checks are carried out outside the team agreeing this information sharing agreement",
+   "kind": "condition"
+  },
+  {
+   "id": "x7",
+   "at": "22|when they take longer than that to complete",
+   "kind": "condition"
+  },
+  {
+   "id": "x8",
+   "at": "23|where appropriate",
+   "kind": "condition"
+  },
+  {
+   "id": "x9",
+   "at": "29|if required",
+   "kind": "condition"
+  },
+  {
+   "id": "x10",
+   "at": "54|when a provider in the area resigns their registration and ceases to operate",
+   "kind": "condition"
+  },
+  {
+   "id": "x11",
+   "at": "62|If [local authority’s name] prefers",
+   "kind": "condition"
+  },
+  {
+   "id": "x12",
+   "at": "62|when notification of a planned visit is given",
+   "kind": "condition"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": "5|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t2",
+   "at": "6|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t3",
+   "at": "10|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t4",
+   "at": "20|5 years",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t5",
+   "at": "21#1|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t6",
+   "at": "21|XX weeks",
+   "kind": "duration",
+   "unit": "week",
+   "role": "deadline"
+  },
+  {
+   "id": "t7",
+   "at": "21|week",
+   "kind": "duration",
+   "value": "1",
+   "unit": "week",
+   "role": "period",
+   "note": "'every week' given as an example interval"
+  },
+  {
+   "id": "t8",
+   "at": "21#2|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "period"
+  },
+  {
+   "id": "t9",
+   "at": "24|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t10",
+   "at": "30|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t11",
+   "at": "32|XX hours",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline"
+  },
+  {
+   "id": "t12",
+   "at": "33|24",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other"
+  },
+  {
+   "id": "t13",
+   "at": "33|48 hours",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "other"
+  },
+  {
+   "id": "t14",
+   "at": "34|XX hours",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline"
+  },
+  {
+   "id": "t15",
+   "at": "34|24",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other"
+  },
+  {
+   "id": "t16",
+   "at": "34|48 hours",
+   "kind": "duration",
+   "value": "48",
+   "unit": "hour",
+   "role": "other"
+  },
+  {
+   "id": "t17",
+   "at": "35|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t18",
+   "at": "54|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t19",
+   "at": "56|XX hours",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline"
+  },
+  {
+   "id": "t20",
+   "at": "56|24 hours",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other"
+  },
+  {
+   "id": "t21",
+   "at": "57|XX days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t22",
+   "at": "58|[XX] working days",
+   "kind": "duration",
+   "unit": "business_day",
+   "role": "deadline"
+  },
+  {
+   "id": "t23",
+   "at": "59|XX hours",
+   "kind": "duration",
+   "unit": "hour",
+   "role": "deadline"
+  },
+  {
+   "id": "t24",
+   "at": "61|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "notice"
+  },
+  {
+   "id": "t25",
+   "at": "64|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t26",
+   "at": "68|[XX] working days",
+   "kind": "duration",
+   "unit": "business_day",
+   "role": "deadline"
+  },
+  {
+   "id": "t27",
+   "at": "69|[agreed timeframe]",
+   "kind": "duration",
+   "role": "period",
+   "note": "blank interval with no unit"
+  },
+  {
+   "id": "t28",
+   "at": "70|[XX] days",
+   "kind": "duration",
+   "unit": "day",
+   "role": "deadline"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "at": "5|within [XX] days of starting work with [childminder agency’s name]",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": "5|starting work with [childminder agency’s name]"
+  },
+  {
+   "id": "l2",
+   "at": "6|within [XX] days of starting work with [local authority’s name]",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "6|starting work with [local authority’s name]"
+  },
+  {
+   "id": "l3",
+   "at": "10|within [XX] days of a childminder agency and local authority starting to work together",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "10|a childminder agency and local authority starting to work together"
+  },
+  {
+   "id": "l4",
+   "at": "21|within [XX days or XX weeks – delete as appropriate]",
+   "relation": "within",
+   "times": [
+    "t5",
+    "t6"
+   ]
+  },
+  {
+   "id": "l5",
+   "at": "21|at specific points within this period",
+   "relation": "during"
+  },
+  {
+   "id": "l6",
+   "at": "24|at the point of registration or starting >> within XX days of registration",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "24#1|registration"
+  },
+  {
+   "id": "l7",
+   "at": "30|promptly",
+   "relation": "within"
+  },
+  {
+   "id": "l8",
+   "at": "30|within [XX days – agreed timeframe]",
+   "relation": "within",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l9",
+   "at": "32|within [XX hours – timeframe agreed with the local authority]",
+   "relation": "within",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l10",
+   "at": "34|within [XX hours – timeframe agreed with the local authority]",
+   "relation": "within",
+   "times": [
+    "t14"
+   ]
+  },
+  {
+   "id": "l11",
+   "at": "35|within [XX] days of receipt of the notification from [childminder agency’s name]",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "anchor": "35|receipt of the notification"
+  },
+  {
+   "id": "l12",
+   "at": "54|within [XX days – timeframe agreed with the local authority]",
+   "relation": "within",
+   "times": [
+    "t18"
+   ]
+  },
+  {
+   "id": "l13",
+   "at": "56|within [XX hours – timeframe agreed with the childminder agency] of becoming aware of them",
+   "relation": "within",
+   "times": [
+    "t19"
+   ],
+   "anchor": "56|becoming aware of them"
+  },
+  {
+   "id": "l14",
+   "at": "57|within [XX days – timeframe agreed with the childminder agency] of becoming aware of them",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "anchor": "57|becoming aware of them"
+  },
+  {
+   "id": "l15",
+   "at": "58|within [XX] working days of a change occurring",
+   "relation": "within",
+   "times": [
+    "t22"
+   ],
+   "anchor": "58|a change occurring"
+  },
+  {
+   "id": "l16",
+   "at": "59|within [XX hours – timeframe agreed with the local authority] of becoming aware of them",
+   "relation": "within",
+   "times": [
+    "t23"
+   ],
+   "anchor": "59|becoming aware of them"
+  },
+  {
+   "id": "l17",
+   "at": "61|at least [XX] days’ notice",
+   "relation": "at_least_before",
+   "times": [
+    "t24"
+   ]
+  },
+  {
+   "id": "l18",
+   "at": "64|within [XX] days of making the assessment",
+   "relation": "within",
+   "times": [
+    "t25"
+   ],
+   "anchor": "64|making the assessment"
+  },
+  {
+   "id": "l19",
+   "at": "68|within [XX] working days of a change to the designated contact occurring",
+   "relation": "within",
+   "times": [
+    "t26"
+   ],
+   "anchor": "68|a change to the designated contact occurring"
+  },
+  {
+   "id": "l20",
+   "at": "69|every [agreed timeframe]",
+   "relation": "within",
+   "times": [
+    "t27"
+   ]
+  },
+  {
+   "id": "l21",
+   "at": "70|within [XX] days of the information becoming available",
+   "relation": "within",
+   "times": [
+    "t28"
+   ],
+   "anchor": "70|the information becoming available"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "at": "27|hourly funding rates",
+   "kind": "rate",
+   "role": "funding rate",
+   "per": "hour"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "5|agrees to",
+   "action": "5|provide a basic information pack >> (for example to carry out background checks)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "6|agrees to",
+   "action": "6|provide a basic information pack >> in order to register childminders as soon as possible",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "7|will",
+   "action": "7|be proportionate to the amount of information being provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "10|agrees to",
+   "action": "10|share safeguarding processes and key contacts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "10|will",
+   "action": "10|provide updates to [childminder agency’s name]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "11|agrees to",
+   "action": "11|give their registered providers in the area details >> local safeguarding focuses and needs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "11|agrees to",
+   "action": "11|recommend that the provider signs up >> (LSCP)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "16|provide guidance for using their submission portal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "17|do its best to ensure >> deem reasonably sized)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "18|provide rolling deadline dates for headcount submissions",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "19|must",
+   "action": "19|assure themselves of the applicant >> requirements of the EYFS1",
+   "bearers": [
+    "p2"
+   ],
+   "note": "may restate the EYFS legal requirement"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "20|must",
+   "action": "20|have arrangements in place >> with Ofsted2",
+   "bearers": [
+    "p2"
+   ],
+   "note": "may restate a legal requirement"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "21|will endeavour to",
+   "action": "21|carry out background checks on prospective providers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "21|will endeavour to",
+   "action": "21|keep [childminder agency’s name] informed on progress or delays >> XX days)]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|obtain likely timescales from the 3rd party team",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|help [childminder agency’s name] to complete checks",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "23|agrees to",
+   "action": "23|provide both adult and child social care contacts to [childminder agency’s name]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "24|agrees to",
+   "action": "24|provide newly registered providers’ information3",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "26|agrees to",
+   "action": "26|provide [childminder agency’s name] a contact email address >> (including any potential restrictions)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "26|agrees to",
+   "action": "29|providing itemised invoices >> (if required)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "26|agrees to",
+   "action": "30|sharing remittance details",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7",
+    "l8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "32|must",
+   "action": "32|inform [local authority’s name] of any suspension or cancellation of any provider’s registration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "32|may",
+   "action": "32|agree that the childminder agency will take this action >> agreed with the local authority]",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "34|agrees to",
+   "action": "34|inform [local authority’s name] of any relevant changes to a provider’s details",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "35|agrees to",
+   "action": "35|update its system with this information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "54|must",
+   "action": "54|inform [local authority’s name] when a provider >> ceases to operate",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|agree that the childminder agency will do this >> agreed with the local authority]",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "56|agrees to",
+   "action": "56|raise any safeguarding concerns with the relevant childminder agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "57|agrees to",
+   "action": "57|raise any less urgent concerns with the relevant childminder agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "58|agrees to",
+   "action": "58|provide a designated contact >> to [childminder agency’s name]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "58|agrees to",
+   "action": "58|provide any updates to these contact details",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "59|agrees to",
+   "action": "59|inform [local authority’s name] of any safeguarding concerns or incidents involving any of their providers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "61|agrees to",
+   "action": "61|inform [childminder agency’s name] of any planned visits >> days’ notice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|inform the childminder agency of a proposed visit",
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "duty falls on the provider to be visited, who is not a party"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "62|agrees to",
+   "action": "62|remind the provider to inform their childminder agency",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "63|agrees to",
+   "action": "63|clarify the purpose and timing of any visits",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "64|agrees to",
+   "action": "64|share their quality assurance visit outcomes with [local authority’s name]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "65|agrees to",
+   "action": "65|share their quality assurance frameworks >> not directly involved in it",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "66|agrees to",
+   "action": "66|discuss the purpose of any EYFS compliance visits >> [childminder agency’s name] does",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "68|agrees to",
+   "action": "68|provide a designated contact on SEND issues >> to [childminder agency’s name]",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "68|agrees to",
+   "action": "68|provide any updates to these contact details",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "69|agree to",
+   "action": "69|meet every [agreed timeframe] to discuss updates, emerging priorities and to resolve issues",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "70|agrees to",
+   "action": "70|highlight any providers specialising in SEND to [local authority’s name]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "70|agrees to",
+   "action": "70|provide updates",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "72|agree to aim to",
+   "action": "72|maintain the terms set out within it to the best of your ability",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "addressed to 'you'"
+  }
+ ],
+ "references": [],
+ "consequences": [],
+ "end": "71|Signatures",
+ "notes": [
+  "Addresses the signers as 'you' in the signature section.",
+  "The bare numbers 1 to 17 under 'Resignation of a registration' have no text and are not labelled as clauses.",
+  "No consequences: 'if the timeframes set out above are missed' only elaborates the help duty."
+ ]
+}

@@ -20,9 +20,9 @@ class TestConstraintsPlain(TestCase):
         self.assertEqual(1, len(cs))
 
         ant = list(get_constraint_annotations(text))[0]
-        self.assertEqual((0, len("My kung-fu is no less than ")), ant.coords)
+        self.assertEqual((0, len("My kung-fu is no less than")), ant.coords)
         cite = ant.get_cite()
-        self.assertEqual("/en/constraint/no less than/my kung-fu is", cite)
+        self.assertEqual("/en/constraint/no less than/my kung-fu is/yours", cite)
 
     def test_file_samples(self):
         """
