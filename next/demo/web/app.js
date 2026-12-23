@@ -469,8 +469,8 @@
 
   function drawChecks() {
     const list = state.doc.facts.filter((f) => f.group === "check").sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
-    fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "drafting problem")} to look at` : "Drafting checks"),
-      h("p", { class: "soft" }, list.length ? (list.some(score) ? "Surest first. " : "") + "Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
+    fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "thing")} to look at` : "Drafting checks"),
+      h("p", { class: "soft" }, list.length ? (list.some(score) ? "Surest first. " : "") + (state.doc.run ? "Some of these will be false alarms. " : "") + "Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
       h("div", { id: "check-list" }));
     pages($("check-list"), list, factRow);
     if (state.doc.run) $("checks").append(...drawComparison());
