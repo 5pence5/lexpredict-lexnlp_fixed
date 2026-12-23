@@ -27,15 +27,15 @@ decision.
 
 | Kind | Schemes |
 |---|---|
-| `identifier.company` | `gb.company`, `lei`, `duns` |
+| `identifier.company` | `gb.company`, `duns` |
 | `identifier.tax` | `gb.vat`, `gb.utr`, `gb.paye`, `gb.accounts_office`, `gb.eori` |
-| `identifier.bank` | `gb.sort_code`, `gb.bank_account`, `gb.iban` |
-| `identifier.security` | `gb.sedol`, `isin` |
+| `identifier.bank` | `gb.sort_code`, `gb.bank_account` |
+| `identifier.security` | `gb.sedol` |
 | `identifier.person` | `gb.nino`, `gb.nhs`, `gb.chi` (Scotland), `gb.hsc` (Northern Ireland), `gb.driver`, `gb.upn` |
 | `identifier.other` | `gb.charity`, `gb.fca_frn`, `gb.ico`, `gb.sra`, `gb.title_number`, `gb.uprn`, `gb.sic`, `gb.patent`, `gb.trade_mark`, `gb.postcode` |
 
-`valid` is `True` or `False` only where a check digit exists and its method is known: VAT, UTR, NHS, CHI, H&C, IBAN, LEI,
-ISIN, SEDOL and UPN. It is `None` for the rest. HM Revenue and Customs does not publish the VAT and UTR methods, so for those
+`valid` is `True` or `False` only where a check digit exists and its method is known: VAT, UTR, NHS, CHI, H&C, SEDOL
+and UPN. It is `None` for the rest. HM Revenue and Customs does not publish the VAT and UTR methods, so for those
 `False` is a strong warning, not proof. `gb.company` values carry the kind of entity and a Companies House link in `fields`.
 
 `companies.company_types("Acme Ltd")` returns the types a name ending can show, with the law behind each.
@@ -65,7 +65,7 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
   several ways.
 - **Foreign law stays out.** Titles shared with other countries need the exact UK year, and "of Bermuda", "(Cth)" and the
   like rule a match out. A court name used in many countries needs a sign of the UK nearby.
-- **EU legislation, EU cases and ECLI** belong to the EU pack. This pack covers the retained versions, such as UK GDPR.
+- **EU legislation, EU cases, ECLI, IBAN, LEI and ISIN** belong to the EU pack. This pack covers the retained versions, such as UK GDPR.
 
 ## Known gaps
 

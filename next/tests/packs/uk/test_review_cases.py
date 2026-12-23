@@ -3,7 +3,7 @@
 
 import pytest
 
-from lexnext import extract
+from .only import extract
 
 
 def found(text: str) -> list[str]:

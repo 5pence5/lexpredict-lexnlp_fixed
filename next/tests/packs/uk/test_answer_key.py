@@ -7,16 +7,17 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from lexnext import extract
+from .only import extract
 
 LABELS = Path(__file__).parent / "labels" / "uk_dev.jsonl"
 # kind: (labels found with the exact span and the right value, at least; other results, at most)
+INTERNATIONAL = {"gb.iban", "lei", "isin"}  # left to the European pack
 FLOORS = {
     "citation.legislation": (104, 2),
     "citation.rule": (1, 0),
     "citation.case": (47, 0),
     "citation.court": (13, 1),
-    "identifier": (41, 1),
+    "identifier": (35, 1),
 }
 
 
@@ -50,7 +51,8 @@ def test_scores_do_not_drop() -> None:
     for line in LABELS.read_text(encoding="utf-8").splitlines():
         passage = json.loads(line)
         text = passage["text"]
-        labels = {(s["type"], *_edges(text, s["start"], s["end"])): s for s in passage["spans"]}
+        spans = [s for s in passage["spans"] if s.get("scheme") not in INTERNATIONAL]
+        labels = {(s["type"], *_edges(text, s["start"], s["end"])): s for s in spans}
         for item in extract(text, locale="en", kinds=["citation", "identifier"]):
             kind = "identifier" if item.kind.startswith("identifier") else item.kind
             if (

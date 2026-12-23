@@ -958,6 +958,11 @@ class UKLegislation:
         relations=frozenset({"citation.antecedent"}),
     )
 
+    def load(self) -> None:
+        """Read the data files now, so that the first document is not slow."""
+        TITLES.get()
+        _NICKNAMES.get()
+
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each provision, or for each law named without one."""
         text = view.text

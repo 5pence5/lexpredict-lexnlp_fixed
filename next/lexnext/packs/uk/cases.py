@@ -559,6 +559,11 @@ class UKCases:
         triggers=None,
     )
 
+    def load(self) -> None:
+        """Read the data files now, so that the first document is not slow."""
+        _NEUTRAL.get()
+        _REPORTS.get()
+
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each citation. Parallel citations link to the first."""
         text = view.text

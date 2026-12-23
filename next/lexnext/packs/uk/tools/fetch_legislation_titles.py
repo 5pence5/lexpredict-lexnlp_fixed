@@ -17,12 +17,14 @@ import io
 import sys
 import time
 import urllib.request
+from collections import deque
 from http import HTTPStatus
 from pathlib import Path
 
 BASE = "https://www.legislation.gov.uk"
 PAGE_SIZE = 300
 DELAY_SECONDS = 5
+MOST_TRIES = 8
 TYPES = [
     "ukpga",
     "asp",
@@ -50,23 +52,20 @@ TYPES = [
 ]
 
 
-def fetch(url: str) -> str:
-    """Return the body of ``url``, trying five times before giving up."""
-    for attempt in range(5):
-        try:
-            request = urllib.request.Request(url, headers={"User-Agent": "uk-law-pack-builder/1.0"})
-            with urllib.request.urlopen(request, timeout=120) as response:
-                body: bytes = response.read()
-                # A busy site answers 202 with an empty page, which is not the end of the list.
-                if response.status == HTTPStatus.OK and body.lstrip(b"\xef\xbb\xbf").startswith(
-                    b"ID,"
-                ):
-                    return body.decode("utf-8-sig")
-                print(f"  retry {attempt + 1}: status {response.status}", file=sys.stderr)
-        except OSError as error:
-            print(f"  retry {attempt + 1}: {error}", file=sys.stderr)
-        time.sleep(DELAY_SECONDS * 4 ** (attempt + 1))
-    raise RuntimeError(f"could not download {url}")
+def fetch(url: str) -> str | None:
+    """Return the body of ``url``, or ``None`` when the site is not ready to give it."""
+    request = urllib.request.Request(url, headers={"User-Agent": "uk-law-pack-builder/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            body: bytes = response.read()
+            # While it prepares a list, the site answers 202 with an empty page. That is not the
+            # end of the list.
+            if response.status == HTTPStatus.OK and body.lstrip(b"\xef\xbb\xbf").startswith(b"ID,"):
+                return body.decode("utf-8-sig")
+            print(f"  not ready: status {response.status}", file=sys.stderr)
+    except OSError as error:
+        print(f"  not ready: {error}", file=sys.stderr)
+    return None
 
 
 # Long lists are asked for year by year: the site stops answering deep pages of a long list.
@@ -82,34 +81,47 @@ def lists(kind: str) -> list[tuple[str, str]]:
     return [(f"{kind}-y{year}", f"{kind}/{year}") for year in range(this_year, first - 1, -1)]
 
 
+def save(target: Path, body: str) -> None:
+    """Keep the five columns that the pack needs."""
+    slim = io.StringIO()
+    writer = csv.writer(slim, lineterminator="\n")
+    writer.writerow(["ID", "TITLE", "YEAR", "NUMBER", "UPDATED"])
+    for row in csv.DictReader(io.StringIO(body)):
+        writer.writerow([row["ID"], row["TITLE"], row["YEAR"], row["NUMBER"], row["UPDATED"]])
+    partial = target.with_suffix(".part")
+    partial.write_text(slim.getvalue(), encoding="utf-8")
+    partial.rename(target)
+
+
 def main() -> None:
     """Download every page of every requested type into the cache."""
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    wanted = [item for kind in sys.argv[2:] or TYPES for item in lists(kind)]
-    for kind, path in wanted:
-        page = 1
-        while True:
-            target = cache / f"{kind}-{page:04d}.csv"
-            if not target.exists():
-                body = fetch(f"{BASE}/{path}/data.csv?results-count={PAGE_SIZE}&page={page}")
-                slim = io.StringIO()
-                writer = csv.writer(slim, lineterminator="\n")
-                writer.writerow(["ID", "TITLE", "YEAR", "NUMBER", "UPDATED"])
-                for row in csv.DictReader(io.StringIO(body)):
-                    writer.writerow(
-                        [row["ID"], row["TITLE"], row["YEAR"], row["NUMBER"], row["UPDATED"]]
-                    )
-                partial = target.with_suffix(".part")
-                partial.write_text(slim.getvalue(), encoding="utf-8")
-                partial.rename(target)
-                time.sleep(DELAY_SECONDS)
-            with target.open(encoding="utf-8", newline="") as handle:
-                rows = sum(1 for _ in csv.reader(handle)) - 1
-            print(f"{kind} page {page}: {rows}", flush=True)
-            if rows < PAGE_SIZE:
-                break
-            page += 1
+    kinds = sys.argv[2:] or TYPES
+    # A list that is not ready goes to the back of the queue.
+    queue = deque((name, path, 1, 0) for kind in kinds for name, path in lists(kind))
+    failed = []
+    while queue:
+        name, path, page, tries = queue.popleft()
+        target = cache / f"{name}-{page:04d}.csv"
+        if not target.exists():
+            time.sleep(DELAY_SECONDS * (1 + 4 * tries))
+            body = fetch(f"{BASE}/{path}/data.csv?results-count={PAGE_SIZE}&page={page}")
+            if body is None:
+                print(f"{name} page {page}: later", flush=True)
+                if tries < MOST_TRIES:
+                    queue.append((name, path, page, tries + 1))
+                else:
+                    failed.append(f"{name} page {page}")
+                continue
+            save(target, body)
+        with target.open(encoding="utf-8", newline="") as handle:
+            rows = sum(1 for _ in csv.reader(handle)) - 1
+        print(f"{name} page {page}: {rows}", flush=True)
+        if rows == PAGE_SIZE:
+            queue.appendleft((name, path, page + 1, 0))
+    if failed:
+        sys.exit("not complete, run again later: " + ", ".join(failed))
 
 
 if __name__ == "__main__":

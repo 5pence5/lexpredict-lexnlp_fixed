@@ -135,13 +135,10 @@ _RULES = (
     _Rule("gb.trade_mark", "other", _captioned(r"(?i:trade\s?-?marks?)(?:\s{1,3}(?i:application|registration))?", r"UK\s?[0-9]{7,11}[A-Z]?"), ids.trade_mark_number),
     _Rule("gb.trade_mark", "other", re.compile(rf"(?<![0-9A-Za-z])(?P<value>UK00[0-9]{{9}}){_END}"), ids.trade_mark_number, "shape", 0.9),
     _Rule("duns", "company", _captioned(r"D-?U-?N-?S", r"[0-9]{2}-?[0-9]{3}-?[0-9]{4}"), ids.duns_number, jurisdiction="int"),
-    _Rule("gb.iban", "bank", re.compile(rf"(?<![0-9A-Za-z])(?P<value>GB[0-9]{{2}}\s?[A-Z]{{4}}(?:\s?[0-9]{{4}}){{3}}\s?[0-9]{{2}}){_END}"), ids.iban, "shape", 1.0),
     _Rule("gb.sort_code", "bank", _captioned(r"(?i:sort\s{0,3}-?\s{0,3}code)|S/C", r"[0-9]{2}[-\s\u2013]?[0-9]{2}[-\s\u2013]?[0-9]{2}"), ids.sort_code),
     _Rule("gb.bank_account", "bank", _captioned(r"(?i:(?:bank\s{1,3})?account(?!s\s{1,3}office))|(?i:a/c)|(?i:acc(?:t)?\b\.?)", r"[0-9]{8}|[0-9]{4}\s[0-9]{4}"), ids.bank_account_number),
-    _Rule("lei", "company", _captioned(r"LEI|(?i:legal\s{1,3}entity\s{1,3}identifier)", r"[0-9A-Z]{18}[0-9]{2}"), ids.lei, jurisdiction="int"),
-    _Rule("isin", "security", re.compile(rf"(?<![0-9A-Za-z])(?P<value>GB[0-9A-Z]{{9}}[0-9]){_END}"), ids.isin, "shape", 0.7, need_valid=True),
-    _Rule("isin", "security", _captioned("ISIN", r"GB[0-9A-Z]{9}[0-9]"), ids.isin),
     _Rule("gb.sedol", "security", _captioned("SEDOL", r"[0-9B-DF-HJ-NP-TV-Z]{6}[0-9]"), ids.sedol),
+    # IBAN, LEI and ISIN are the same in every country. The European pack finds them.
 )  # fmt: skip
 
 _AREAS = (

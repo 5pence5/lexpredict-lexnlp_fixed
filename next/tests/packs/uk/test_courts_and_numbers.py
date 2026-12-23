@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from lexnext import extract
 from lexnext.packs.uk.companies import company_types
 from lexnext.packs.uk.courts import UKCourts
 from lexnext.packs.uk.numbers import UKNumbers
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+
+from .only import extract
 
 
 def courts(text: str) -> list[tuple[str, str | None]]:
@@ -50,7 +51,6 @@ def test_a_court_inside_an_act_is_not_a_court() -> None:
         ("VAT Reg. No. 731 5520 05", ("gb.vat", "GB731552005", True)),
         ("VAT number GB 123 4567 89", ("gb.vat", "GB123456789", False)),
         ("registered charity number SC049913", ("gb.charity", "SC049913", None)),
-        ("IBAN GB29 NWBK 6016 1331 9268 19", ("gb.iban", "GB29NWBK60161331926819", True)),
         ("sort code 20-00-00", ("gb.sort_code", "20-00-00", None)),
         ("London SW1Y 4PD", ("gb.postcode", "SW1Y 4PD", None)),
         ("title number TGL482913", ("gb.title_number", "TGL482913", None)),
@@ -99,7 +99,7 @@ def test_company_types(name: str, kind: str | None) -> None:
 
 SAMPLES = [
     "The High Court of Justice, Inverness Sheriff Court and the courts of Scotland. £5",
-    "Registered in England No. 5927461. VAT 731 5520 05, IBAN GB29NWBK60161331926819, SW1Y 4PD",
+    "Registered in England No. 5927461. VAT 731 5520 05, SW1Y 4PD",
     "",
 ]
 

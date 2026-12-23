@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from lexnext import extract
 from lexnext.packs.uk.cases import UKCases
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+
+from .only import extract
 
 
 def found(text: str) -> list[tuple[str, str | None]]:

@@ -223,6 +223,10 @@ class UKCourts:
         locales=frozenset({"en"}),
     )
 
+    def load(self) -> None:
+        """Read the data files now, so that the first document is not slow."""
+        _NAMES.get()
+
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each named court."""
         text = view.text
