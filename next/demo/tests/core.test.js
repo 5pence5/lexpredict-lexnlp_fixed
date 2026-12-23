@@ -197,3 +197,29 @@ test("a duty about a thing keeps the contract's own verb", () => {
     fact("obligation", 63, "FCC shall pay", { parts: [at("actor", "FCC", 63), at("trigger", "shall", 63), at("action", "pay", 63)] })], []));
   assert.deepEqual(doc.facts.map((f) => f.wording.verb), ["shall be responsible for", "must not have", ""]);
 });
+
+test("the values of the clause, terms, deadline and payment extractors are shown in plain words", () => {
+  const text = "1. Term. Acme shall pay the \"Fee\" of $5 on or before May 2, 2030 on 30 days prior notice under Section 9.";
+  const f = (kind, words, value, parts = [], attributes = {}) => fact(kind, text.indexOf(words), words, { value, attributes, parts: parts.map(([role, w]) => ({ role, start: text.indexOf(w), end: text.indexOf(w) + w.length })) });
+  const doc = X.load(text, wrap([
+    fact("clause.numbered", 0, text, { value: { type: "terms.clause", label: "1", number: [1], marks: [] }, parts: [{ role: "heading", start: 3, end: 7 }] }),
+    f("obligation", text.slice(9), { type: "obligation.norm" }, [["actor", "Acme"], ["trigger", "shall"], ["action", "pay"]]),
+    f("term.definition", "Fee", { type: "text", normalized: "Fee" }, [["meaning", "the \"Fee\" of $5"]]),
+    f("payment.term", "$5", { type: "payment.term_value", purpose: "fee", bound: "exact", formula: { op: "const", form: "money", value: "5", currency: "USD" } }, [], { purpose: "fee", bound: "exact" }),
+    f("deadline", "on or before May 2, 2030", { type: "deadline.rule", relation: "by", limit: "max", offset: null }),
+    f("date", "May 2, 2030", { type: "date", year: 2030, month: 5, day: 2 }),
+    f("deadline", "30 days prior notice", { type: "deadline.rule", relation: "notice", limit: "min", offset: { type: "duration", count: "30", unit: "day", business: false } }),
+    f("reference.clause", "9", { type: "terms.reference", keyword: "section", label: "9", status: "missing" }),
+    f("finding.drafting", "9", { type: "terms.fault", fault: "missing_clause", subject: "Section 9", message: "Section 9 is not there." })], []));
+  const get = (kind, n = 0) => doc.facts.filter((x) => x.kind === kind)[n];
+  assert.equal(X.titleOf(get("clause.numbered")), "1 Term");
+  assert.equal(get("term.definition").attributes.meaning, "the \"Fee\" of $5");
+  assert.equal(X.titleOf(get("payment.term")), "$5");
+  assert.equal(get("payment.term").attributes.purpose, "Fee");
+  assert.equal(X.isoDay(X.due(get("deadline"), null).date), "2030-05-02");
+  assert.equal(get("deadline").duty.kind, "obligation");
+  /* A notice period does not count back from the notice itself. */
+  assert.match(X.due(get("deadline", 1), new Date(2030, 0, 1)).why, /notice/);
+  assert.equal(X.titleOf(get("reference.clause")), "Section 9");
+  assert.equal(X.titleOf(get("finding.drafting")), "Section 9 is missing");
+});

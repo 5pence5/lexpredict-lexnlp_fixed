@@ -3,8 +3,8 @@
 {
   const GROUPS = [
     { id: "duty", name: "Duties and rights", kinds: ["obligation", "prohibition", "right", "permission", "exemption", "consequence"] },
-    { id: "time", name: "Deadlines and dates", kinds: ["deadline", "date", "duration"] },
-    { id: "money", name: "Money", kinds: ["money", "percent", "formula", "number", "ratio", "distance"] },
+    { id: "time", name: "Deadlines and dates", kinds: ["deadline", "date", "duration", "recurrence", "calendar"] },
+    { id: "money", name: "Money", kinds: ["money", "payment", "measure", "percent", "formula", "number", "ratio", "distance"] },
     { id: "party", name: "Parties and law", kinds: ["party", "mention", "organization", "person", "address", "place", "governing_law", "jurisdiction"] },
     { id: "term", name: "Defined terms", kinds: ["term", "definition"] },
     { id: "ref", name: "References", kinds: ["reference", "citation", "identifier"] },
@@ -17,6 +17,8 @@
   const LINKS = {
     "obligation.bearer": ["Applies to", "Duties and rights"],
     "obligation.counterparty": ["Other party", "Duties and rights of the other side"],
+    "clause.part_of": ["Part of", "Contains"],
+    "payment.based_on": ["Worked out from", "Used in"],
     has_deadline: ["Deadline", "Deadline for"],
     has_amount: ["Amount", "Amount for"],
     anchored_to: ["Clock starts from", "Starts the clock for"],
@@ -107,7 +109,9 @@
         const high = value.high && (value.high_inclusive === false ? "less than " : value.low ? "" : "at most ") + showValue(value.high);
         return [low, high].filter(Boolean).join(" to ");
       }
+      case "payment.term_value":
       case "money.term_value": return (BOUNDS[value.bound] || "") + showFormula(value.formula);
+      case "deadline.rule": return [{ min: "at least ", max: "at most ", prompt: "promptly " }[value.limit] || "", value.offset ? showValue(value.offset) : "", value.relation === "notice" ? "notice" : ""].filter(Boolean).join(" ").replace(/ +/g, " ").trim();
       case "party.record": return String(value.name ?? "");
       case "identifier": return String(value.value ?? "") + (value.valid === false ? " (check digit does not match)" : "");
       case "reference": return String(value.title ?? "");
@@ -198,15 +202,14 @@
   function titleOf(fact) {
     const a = fact.attributes || {};
     if (isClause(fact)) return [a.number, a.title].filter(Boolean).join(" ") || clip(clean(fact.text), 60);
+    if (a.blank && !(fact.value && fact.value.formula)) return "Amount left blank";
     if (a.redacted && !fact.value) return "Amount removed from the public copy";
-    if (isKind(fact.kind, "finding")) return { "finding.undefined_term": `“${clip(clean(fact.text), 50)}” is not defined`, "finding.wrong_reference": "Points to the wrong section", "finding.numbering": "Numbering problem", "finding.inconsistent": "Unclear or inconsistent wording" }[fact.kind] || words(fact.kind);
+    if (isKind(fact.kind, "finding")) return { "finding.undefined_term": `“${clip(clean(fact.text), 50)}” is not defined`, "finding.wrong_reference": "Points to the wrong section", "finding.numbering": "Numbering problem", "finding.inconsistent": "Unclear or inconsistent wording" }[fact.kind] || a.title || words(fact.kind);
     if (a.action) return a.action;
     const act = fact.wording ? fact.wording.action : part(fact, "action");
     if (act) return clip([act, part(fact, "object")].filter(Boolean).join(" "), 90);
-    if (fact.value && fact.value.type === "money.term_value") {
-      const { purpose, defined_as: name } = fact.value;
-      const what = name || (purpose && purpose !== "other" ? words(purpose) : "");
-      return clip([what, showValue(fact.value)].filter(Boolean).join(": "), 120);
+    if (fact.value && ["money.term_value", "payment.term_value"].includes(fact.value.type)) {
+      return clip([fact.value.defined_as, showValue(fact.value)].filter(Boolean).join(": "), 120);
     }
     /* The words themselves say more than the fields of a plug-in's own type. */
     const own = fact.value && String(fact.value.type).includes(".");
@@ -216,12 +219,33 @@
   const kindName = (kind) => ({
     obligation: "Must", prohibition: "Must not", permission: "May", right: "May", "term.definition": "Defined term",
     "term.use": "Use of a defined term", "party.mention": "Mention of a party", "mention.party": "Mention of a party", "mention.reference": "Mention of a party", exemption: "Need not", consequence: "Consequence", governing_law: "Governing law",
-    percent: "Percentage", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
+    percent: "Percentage", "date.effective": "Effective date", recurrence: "How often", "payment.term": "Payment term", "payment.cap": "Cap", "payment.floor": "Minimum", "payment.schedule": "Payment plan", "measure.term": "Measure", "clause.numbered": "Section", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
   }[kind] || (isKind(kind, "finding") ? "Drafting check" : words(kind)));
 
   function partyDetails(v) {
     const list = (x) => (Array.isArray(x) ? x.filter((n) => typeof n === "string") : []);
     return { short: list(v.aliases)[0] || null, role: v.role || (v.capacity ? words(v.capacity) : null), entity_type: v.entity_type, jurisdiction: v.jurisdiction, address: v.address, registration_number: v.registration_number, former_names: list(v.former_names).join(", ") || null };
+  }
+
+  const FAULTS = { undefined_term: ["“", "” is not defined"], unused_term: ["“", "” is defined but never used"], missing_attachment: ["", " is missing"], missing_clause: ["", " is missing"], duplicate_number: ["Number ", " is used twice"] };
+
+  /* The clause, reference, finding, definition and payment extractors each have a value of their own.
+     What the page shows from them goes into attributes, under the names it already knows. */
+  function details(fact) {
+    const v = fact.value || {};
+    const take = (role) => { const text = part(fact, role); fact.parts = fact.parts.filter((p) => p.role !== role); return text; };
+    switch (v.type) {
+      case "party.record": return partyDetails(v);
+      case "terms.clause": return { number: v.label, title: take("heading"), depth: (v.number || []).length + (v.marks || []).length };
+      case "terms.reference": return { term: v.label ? (/^\d/.test(v.label) ? words(v.keyword) + " " : "") + v.label : null, message: v.status === "missing" ? "This document does not contain it." : null, mention: take("mention") };
+      case "terms.fault": {
+        const around = Object.hasOwn(FAULTS, v.fault) ? FAULTS[v.fault] : null;
+        return { title: around && v.subject ? around[0] + v.subject + around[1] : words(v.fault), message: v.message };
+      }
+      case "deadline.rule": return { direction: v.relation === "notice" ? "notice" : v.relation === "before" ? "before" : "after" };
+      case "payment.term_value": { take("purpose"); return { purpose: v.purpose === "other" ? null : words(v.purpose || ""), bound: null, anchor: null }; }
+      default: return fact.kind === "term.definition" && part(fact, "meaning") ? { meaning: clip(take("meaning"), 400) } : {};
+    }
   }
 
   /* Join a result to its text. A fact whose quote does not match the text is refused, not repaired. */
@@ -241,7 +265,8 @@
       fact.parts = (Array.isArray(raw.parts) ? raw.parts : []).filter((p) => p && Number.isInteger(p.start) && Number.isInteger(p.end) && p.start >= 0 && p.start < p.end && p.end <= units.length)
         .map((p) => ({ role: String(p.role), from: units.at(p.start), to: units.at(p.end), text: clean(text.slice(units.at(p.start), units.at(p.end))) }));
       if (fact.group === "duty") fact.wording = wording(text, fact);
-      if (raw.value && raw.value.type === "party.record") fact.attributes = { ...partyDetails(raw.value), ...fact.attributes };
+      const more = details(fact);
+      fact.attributes = String((raw.value || {}).type).startsWith("payment.") ? { ...fact.attributes, ...more } : { ...more, ...fact.attributes };
       facts.push(fact);
       byId.set(fact.id, fact);
     }
@@ -282,7 +307,21 @@
       fact.who = side(people, fact, "obligation.bearer", "actor");
       fact.toward = side(people, fact, "obligation.counterparty", "counterparty").filter((p) => !fact.who.includes(p));
     }
+    placeDeadlines(facts);
     return { text, facts, byId, clauses, headings, paragraphs: blocks, parties: people.parties, refused, brokenLinks, blockLinks, sample: result.sample || null, issues: Array.isArray(result.issues) ? result.issues : [] };
+  }
+
+  /* A deadline that gives no name for itself is shown as the duty it sits in, and with the date it holds. */
+  function placeDeadlines(facts) {
+    const duties = facts.filter((f) => f.group === "duty");
+    let next = 0, open = [];
+    for (const fact of facts) {
+      while (next < duties.length && duties[next].from <= fact.from) { open.push(duties[next]); next += 1; }
+      open = open.filter((d) => d.to > fact.from);
+      if (!isKind(fact.kind, "deadline")) continue;
+      fact.duty = open.filter((d) => d.to >= fact.to).reduce((best, d) => (!best || d.to - d.from < best.to - best.from ? d : best), null);
+      for (let i = fact.n + 1; i < facts.length && facts[i].from < fact.to; i += 1) if (isKind(facts[i].kind, "date") && facts[i].to <= fact.to && fullDate(facts[i].value)) { fact.date = facts[i]; break; }
+    }
   }
 
   /* Cut [from, to) wherever a fact starts or ends. Facts may nest or cross. */
@@ -334,6 +373,7 @@
 
   /* Where a deadline's clock starts: a date in the contract, or an event the reader has to date. */
   function anchorOf(fact) {
+    if (fact.date) return { fixed: fullDate(fact.date.value), name: showDate(fact.date.value) };
     const linked = fact.out.find((l) => l.kind === "anchored_to" && fullDate(l.fact.value));
     if (linked) return { fixed: fullDate(linked.fact.value), name: showDate(linked.fact.value) };
     const event = fact.out.find((l) => l.kind === "anchored_to");
@@ -342,6 +382,7 @@
 
   /* -1 counts back from the event, 1 counts forward, 0 is not stated. */
   function direction(fact) {
+    if (fact.attributes.direction === "notice") return 0;
     if (fact.attributes.direction) return fact.attributes.direction === "before" ? -1 : 1;
     const back = /\b(before|prior|in advance|preceding)\b/i.test(fact.text), on = /\b(after|within|from|following|of)\b/i.test(fact.text);
     return back ? (/\b(after|following)\b/i.test(fact.text) ? 0 : -1) : on ? 1 : 0;
@@ -356,11 +397,12 @@
   /* Returns {date} when the contract gives enough to work one out, otherwise {why}. */
   function due(fact, eventDate) {
     const value = timeOf(fact.value);
-    const own = fullDate(value);
+    const own = fullDate(value) || (fact.date && (!value || value.type !== "duration") ? fullDate(fact.date.value) : null);
     if (own) return { date: own, fixed: true };
     if (value && value.type === "date") return { why: "Only part of a date is given" };
     if (!value || value.type !== "duration") return { why: "No fixed number of days" };
     if (["second", "minute", "hour"].includes(value.unit)) return { why: "Counted in " + value.unit + "s" };
+    if (fact.attributes.direction === "notice") return { why: "A notice period, so it depends on when notice is given" };
     const sign = direction(fact);
     if (!sign) return { why: "Not clear whether it runs before or after the event" };
     const start = anchorOf(fact).fixed || eventDate;
@@ -378,7 +420,8 @@
     const size = (f) => f.to - f.from;
     return {
       total: theirs.length,
-      missed: theirs.filter((s) => !ours.some((r) => shared(r, s) * 2 >= size(s))),
+      /* A term, a reference or a check may be marked by its name alone on one side and by its sentence on the other. */
+      missed: theirs.filter((s) => !ours.some((r) => shared(r, s) * 2 >= (["term", "ref", "check"].includes(s.group) ? Math.min(size(r), size(s)) : size(s)))),
       extra: ours.filter((r) => !theirs.some((s) => shared(r, s) * 2 >= Math.min(size(r), size(s)))),
     };
   }

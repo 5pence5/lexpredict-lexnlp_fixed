@@ -26,11 +26,12 @@
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
   const count = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const score = (fact) => (typeof fact.confidence === "number" ? Math.round(fact.confidence * 100) + "%" : null);
+  const section = (number) => (/^[A-Z][a-z]/.test(number) ? String(number) : `Section ${number}`);
   const place = (fact) => {
     const { clause } = fact;
     if (!clause) return !state.doc.clauses.length ? "" : state.doc.clauses[0].from > fact.from ? "Opening paragraphs" : "Outside the numbered sections";
     const { number } = clause.attributes;
-    return number ? (/^[A-Z][a-z]/.test(number) ? String(number) : `Section ${number}`) : X.titleOf(clause);
+    return number ? section(number) : X.titleOf(clause);
   };
   const dots = (...parts) => parts.filter(Boolean).join(" · ");
   const depthOf = (clause) => Math.min(6, Math.max(1, Math.trunc(Number(clause && clause.attributes.depth)) || 1));
@@ -62,12 +63,12 @@
     $("tabs").inert = false;
     $("contract").value = entry.key;
     $("summary").textContent = entry.result.sample ? entry.result.sample.summary : "";
-    const tally = doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f)).length;
+    const tally = doc.facts.filter((f) => !X.isClause(f) && !X.isMention(f)).length;
     const verdict = doc.refused.length
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
-    fill($("label"), doc.run ? h("b", { class: "real" }, `Real extractor output: ${doc.run.covers} so far`) : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
-    fill($("origin"), doc.run ? `Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
+    fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
+    fill($("origin"), doc.run ? `Covers ${doc.run.covers} so far. Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
     doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
     doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
@@ -262,10 +263,10 @@
     const about = target ? target.attributes : a;
     const title = X.titleOf(fact);
     const value = X.showValue(fact.value);
-    if (value && value !== title && !target && !X.isClause(fact)) add("Value", value);
-    const known = { meaning: "Meaning", label: "What it is", condition: "When", role: "Role", entity_type: "Type", jurisdiction: "Formed in", expression: "Worked out as", anchor: "Clock starts" };
+    if (value && value !== title && !target && !X.isClause(fact) && !fact.value.type.startsWith("terms.")) add("Value", value);
+    const known = { meaning: "Meaning", label: "What it is", condition: "When", role: "Role", entity_type: "Type", jurisdiction: "Formed in", expression: "Worked out as", anchor: "Clock starts", purpose: "Probably about (a guess)" };
     for (const [key, name] of Object.entries(known)) if (about[key] !== title) add(name, about[key]);
-    const quiet = new Set([...Object.keys(known), "message", "short", "term", "action", "title", "number", "depth", "direction", "redacted"]);
+    const quiet = new Set([...Object.keys(known), "message", "short", "term", "action", "title", "number", "depth", "direction", "redacted", "form", "limited", "currency_basis", "blank", "mention"]);
     for (const [key, v] of Object.entries(about)) if (!quiet.has(key) && v !== null) add(X.words(key), String(v));
     for (const p of target ? [] : fact.parts) add(X.words(p.role), X.clip(p.text, 200));
     if (X.isKind(fact.kind, "deadline")) {
@@ -334,6 +335,20 @@
 
   const trouble = () => (state.doc.issues.length ? " Some extractors reported problems, so facts may be missing." : "");
 
+  /* Who, the verb and the act, for one duty. */
+  function dutyWords(f, both) {
+    const { who } = f;
+    /* "Neither party must not" would say the opposite of the contract. */
+    const denied = f.wording && /\b(no|neither|none)\b/i.test(f.wording.subject);
+    const verb = X.isKind(f.kind, "prohibition") ? [denied ? "may" : "must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : X.isKind(f.kind, "exemption") ? ["need not", "may"] : X.isKind(f.kind, "consequence") ? ["will", ""] : ["may", "may"];
+    if (f.wording && f.wording.verb) verb[0] = denied ? f.wording.verb.replace("must not", "may") : f.wording.verb;
+    const names = (f.wording && f.wording.subject) || (both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:");
+    const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
+    return { names, verb, a: a ? (f.attributes.action ? a.charAt(0).toLowerCase() + a.slice(1) : a) : "… “" + X.clip(X.clean(f.text), 120) + "”" };
+  }
+
+  const dutyLine = (f) => { const { names, verb, a } = dutyWords(f, f.who.length > 1 && f.who.length === state.doc.parties.length); return `${names} ${verb[0]} ${a}`; };
+
   function drawDuties() {
     const { parties } = state.doc;
     const duties = state.doc.facts.filter((f) => f.group === "duty");
@@ -343,17 +358,12 @@
       const { who, toward } = f;
       const both = pair.length > 0 && pair.every((p) => who.includes(p));
       const side = both ? "both" : pair[1] && who.includes(pair[1]) ? "right" : "";
-      /* "Neither party must not" would say the opposite of the contract. */
-      const denied = f.wording && /\b(no|neither|none)\b/i.test(f.wording.subject);
-      const verb = X.isKind(f.kind, "prohibition") ? [denied ? "may" : "must not", "no"] : X.isKind(f.kind, "obligation") ? ["must", ""] : X.isKind(f.kind, "exemption") ? ["need not", "may"] : X.isKind(f.kind, "consequence") ? ["will", ""] : ["may", "may"];
-      if (f.wording && f.wording.verb) verb[0] = denied ? f.wording.verb.replace("must not", "may") : f.wording.verb;
-      const names = (f.wording && f.wording.subject) || (both ? "Both" : who.map((p) => p.name).join(", ") || X.clip(X.part(f, "actor"), 50) || "No party named:");
-      const a = f.attributes.action || (X.part(f, "action") && X.titleOf(f));
+      const { names, verb, a } = dutyWords(f, both);
       const when = f.attributes.condition || X.part(f, "condition");
       const tags = [...linked(f, "has_deadline"), ...linked(f, "has_amount"), ...f.parts.filter((p) => p.role === "timing").map((p) => ({ group: "time", text: p.text }))];
       const tagText = (t) => (t.group === "time" ? X.clip(X.clean(t.text), 60) : X.titleOf(t) + (t.kind === "formula" ? ": " + (t.attributes.expression || "") : ""));
       return h("button", { type: "button", class: `step ${side} ${!toward.length && !both ? "one" : ""}`, onclick: () => { state.trail = []; pick(f); } },
-        h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a ? (f.attributes.action ? a.charAt(0).toLowerCase() + a.slice(1) : a) : "… “" + X.clip(X.clean(f.text), 120) + "”"),
+        h("span", { class: "do" }, names, " ", h("em", { class: verb[1] }, verb[0]), " ", a),
         pair.length > 0 && h("span", { class: "arrow", "aria-hidden": "true" }),
         h("small", {}, place(f), " ", tags.map((t) => h("span", { class: "tag", "data-g": t.group }, tagText(t))), when ? h("span", { style: "display:block" }, "When: " + X.clip(when, 120)) : null));
     };
@@ -371,8 +381,16 @@
 
   /* ---- Dates ---- */
 
+  /* A bare date says little by itself, so show the words around it. */
+  function around(f) {
+    const { text } = state.doc;
+    const before = X.clean(text.slice(Math.max(0, f.from - 60), f.from).replace(/^\S*\s/, "").split(/[.;]\s|\n\s*\n/).pop());
+    return `${before} ${X.clean(f.text)}`.trim();
+  }
+
   function drawDates() {
-    const timed = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline") || (X.isKind(f.kind, "date") && f.value));
+    const held = new Set(state.doc.facts.map((f) => f.date).filter(Boolean));
+    const timed = state.doc.facts.filter((f) => X.isKind(f.kind, "deadline") || (X.isKind(f.kind, "date") && f.value && !held.has(f)));
     const isDeadline = (f) => X.isKind(f.kind, "deadline");
     const events = [...new Set(timed.filter((f) => isDeadline(f) && X.due(f, null).why === "Needs a start date").map((f) => X.anchorOf(f).name))];
     const eventDate = (name) => X.parseDay(state.events.has(name) ? state.events.get(name) : state.start);
@@ -385,7 +403,7 @@
       const rows = [], loose = [];
       for (const f of timed) {
         const start = X.anchorOf(f), result = X.due(f, start.fixed ? null : eventDate(start.name));
-        const text = f.attributes.action || (isDeadline(f) ? "" : f.attributes.label || X.titleOf(f)) || X.clip(X.clean(f.text), 90);
+        const text = f.attributes.action || (f.duty && dutyLine(f.duty)) || (isDeadline(f) ? "" : f.attributes.label || around(f)) || X.clip(X.clean(f.text), 90);
         if (result.date) rows.push({ date: result.date, fact: f, text, note: result.rule ? result.rule + start.name : isDeadline(f) ? "Fixed in the contract" : "Date in the contract" });
         else loose.push({ fact: f, text, why: result.why });
       }
@@ -407,19 +425,19 @@
   /* ---- All facts, and checks ---- */
 
   function factRow(f) {
-    const extra = f.attributes.message || (f.attributes.label && f.attributes.label !== X.titleOf(f) ? f.attributes.label : null) || f.attributes.meaning || X.clip(X.clean(f.text), 110);
+    const extra = f.attributes.message || (f.attributes.label && f.attributes.label !== X.titleOf(f) ? f.attributes.label : null) || f.attributes.meaning || (X.isKind(f.kind, "reference") && f.out.length ? "Goes to " + f.out.map((l) => X.titleOf(l.fact)).join(", ") : null) || X.clip(X.clean(f.text), 110);
     return h("button", { type: "button", class: "item", "data-g": f.group, onclick: () => { state.trail = []; pick(f); } },
       h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, dots(String(extra), place(f), score(f) ? score(f) + " confident" : "Confidence not measured")));
   }
 
   function drawFactList() {
-    const list = state.doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f) && (!state.group || f.group === state.group) && (typeof f.confidence !== "number" || f.confidence * 100 >= state.floor) && X.matches(f, state.query));
+    const list = state.doc.facts.filter((f) => !X.isClause(f) && !X.isMention(f) && (!state.group || f.group === state.group) && (typeof f.confidence !== "number" || f.confidence * 100 >= state.floor) && X.matches(f, state.query));
     $("fact-count").textContent = count(list.length, "fact") + (state.floor > 0 ? `, ${state.floor}% confident or more, plus any not measured` : "");
     if (list.length) pages($("fact-list"), list, factRow); else fill($("fact-list"), h("p", {}, "Nothing matches. Try fewer words or a lower confidence."));
   }
 
   function drawFacts() {
-    const have = new Set(state.doc.facts.filter((f) => f.kind !== "clause").map((f) => f.group));
+    const have = new Set(state.doc.facts.filter((f) => !X.isClause(f)).map((f) => f.group));
     if (!have.has(state.group)) state.group = "";
     fill($("facts"),
       h("h2", {}, "Every fact"),
@@ -437,23 +455,25 @@
     const sample = X.load(entry.text, entry.result);
     const { total, missed, extra } = X.compare(state.doc, sample, run.kinds);
     const missedRow = (f) => h("button", { type: "button", class: "item", "data-g": f.group, onclick: () => { show(entry); pick(state.doc.byId.get(f.id)); } },
-      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, dots(`“${X.clip(X.clean(f.text), 110)}”`, f.clause ? `Section ${f.clause.attributes.number}` : "")));
+      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, dots(`“${X.clip(X.clean(f.text), 110)}”`, f.clause ? section(f.clause.attributes.number) : "")));
     const lost = h("div"), found = h("div");
     pages(lost, missed, missedRow);
     pages(found, extra, factRow);
-    fill($("checks"), h("h2", {}, "Real output against the sample"),
+    const box = h("div");
+    fill(box, h("h2", {}, "Real output against the sample"),
       h("p", {}, `The extractor found ${total - missed.length} of the ${count(total, "sample fact")} about ${run.covers}. This compares places in the text, not values. Claude wrote the sample by reading the contract, so either side can be wrong.`),
       h("h3", {}, missed.length ? "Not found" : "Nothing was missed"), lost,
       extra.length ? [h("h3", {}, "Found, but not in the sample"), found] : null);
+    return box.childNodes;
   }
 
   function drawChecks() {
     const list = state.doc.facts.filter((f) => f.group === "check").sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
     fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "drafting problem")} to look at` : "Drafting checks"),
-      h("p", { class: "soft" }, list.length ? "Surest first. Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
+      h("p", { class: "soft" }, list.length ? (list.some(score) ? "Surest first. " : "") + "Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
       h("div", { id: "check-list" }));
     pages($("check-list"), list, factRow);
-    if (state.doc.run) drawComparison();
+    if (state.doc.run) $("checks").append(...drawComparison());
   }
 
   function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); }
