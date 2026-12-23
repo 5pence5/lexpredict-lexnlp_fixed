@@ -441,3 +441,55 @@ def test_a_long_passage_is_cut_only_in_what_people_read():
     answer = find(build_graph(facts), Query(consequences=True))
     assert answer.matches[0].look_at[0].text == f"{long}."
     assert 'very a ..." (' in to_markdown(answer)
+
+
+# -- asking in other words --------------------------------------------------------
+
+
+def house():
+    """Return a contract about a house, to ask about in words it does not use."""
+    said = [
+        ("sub", "Pike", "prohibition", "Pike shall not sublet the house"),
+        ("pets", "Pike", "prohibition", "Pike shall not keep pets in the house"),
+        ("leave", "Pike", "obligation", "Pike shall obtain consent before it paints the house"),
+        ("cost", "Orla", "obligation", "Orla shall allocate the cost of the defense"),
+        ("report", "Pike", "obligation",
+         "Pike shall send a report at least 3 weeks before the fair"),
+        ("publish", "Pike", "obligation", "Pike shall publish the report"),
+        ("stop", "Orla", "right", "If Pike has not signed the copy, Orla may suspend funding"),
+    ]  # fmt: skip
+    facts = contract(
+        ". ".join(row[3] for row in said) + ".",
+        [
+            duty(
+                name, words, who, kind=kind,
+                **({"conditions": ["If Pike has not signed the copy"]} if name == "stop" else {}),
+                **({"timing": ["at least 3 weeks before the fair"]} if name == "report" else {}),
+            )
+            for name, who, kind, words in said
+        ],
+    )  # fmt: skip
+    start, end = at(facts.text, "at least 3 weeks before the fair")
+    limit = Deadline(id="d", start=start, end=end, relation="at_least_before", value=3, unit="week")
+    return build_graph(replace(facts, deadlines=(limit,)))
+
+
+@pytest.mark.parametrize(
+    ("question", "duties"),
+    [
+        ("What must Pike not do with the house?", {"sub", "pets", "leave"}),
+        ("Who must divide the cost of the defence?", {"cost"}),
+        ("What must Pike do at least three weeks before the report?", {"report"}),
+        ("What must Pike do at least two weeks before the report?", set()),
+        ("What happens if Pike fails to sign the copy within 9 days?", {"stop"}),
+    ],
+)
+def test_a_question_may_use_other_words_than_the_contract(question, duties):
+    assert {m.duty for m in ask(house(), question).matches} == duties
+
+
+def test_a_remedy_found_only_by_the_failure_it_describes_says_so():
+    (match,) = ask(house(), "What happens if Pike fails to sign the copy?").matches
+    assert match.who == ("Orla Ltd",)
+    assert match.notes[0].startswith("Its own words describe the failure.")
+    assert not ask(house(), "What happens if Orla fails to sign the bill?").matches

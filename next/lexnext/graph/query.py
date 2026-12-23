@@ -24,10 +24,11 @@ from .look import Look
 from .model import ContractGraph, Edge, Node, Span
 from .timing import Length, read_length
 from .topics import NEAR
-from .words import STOP, content, stem
+from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
+_MUST_NOT: Final = frozenset({"prohibition"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
 
 
@@ -40,6 +41,8 @@ class Query:
     kinds: frozenset[str] = ALL_KINDS
     within: Length | None = None
     """Only duties whose time limit is no longer than this."""
+    ahead: Length | None = None
+    """Only duties to act at least this long before something else."""
     topic: frozenset[str] = frozenset()
     """Stems of the words the duty should be about."""
     clause: str | None = None
@@ -141,7 +144,9 @@ def find(graph: ContractGraph, query: Query) -> Answer:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
-        if duty.attrs["kind"] not in query.kinds:
+        if duty.attrs["kind"] not in query.kinds and not (
+            query.kinds == _MUST_NOT and _needs_leave(graph, duty)
+        ):
             continue
         if inside is not None:
             home = graph.clause_of(duty.id)
@@ -153,6 +158,8 @@ def find(graph: ContractGraph, query: Query) -> Answer:
         if query.caps and not _is_cap(graph, duty):
             continue
         notes: tuple[str, ...] = ()
+        if query.ahead and not _is_ahead(graph, duty, query.ahead):
+            continue
         if query.within:
             fit = _fits(graph, duty, query.within)
             if fit is None:
@@ -163,7 +170,8 @@ def find(graph: ContractGraph, query: Query) -> Answer:
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
         best = max(f[0] for f in fits)
-        fits = [f for f in fits if f[0] >= 0.8 * best]
+        near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
+        fits = [f for f in fits if f[0] >= near * best]
         if query.consequences:
             fits = _causes(graph, fits, query)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
@@ -171,6 +179,10 @@ def find(graph: ContractGraph, query: Query) -> Answer:
     unnamed = [f for f in fits if not f[3] and query.party]
     look = Look(graph)
     made = [_match(graph, d, query.consequences, n, look) for _, d, n, _ in named]
+    if query.consequences and query.topic:
+        known = {f[1].id for f in fits} | {c.duty for m in made for c in m.consequences}
+        other = _follows(graph, index, query, known)
+        made += [_match(graph, d, False, (_BY_ITS_WORDS,)) for d in other]
     loose = [_match(graph, d, query.consequences, n, look) for _, d, n, _ in unnamed]
     check = _unlinked(graph, [*made, *loose]) if query.consequences else ()
     apart = [m.quote.span for m in check]  # these are shown by themselves
@@ -180,6 +192,33 @@ def find(graph: ContractGraph, query: Query) -> Answer:
     if loose:
         return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
     return Answer(query, (), (), NOT_FOUND, look_at=_places(graph, query, look))
+
+
+_BY_ITS_WORDS: Final = "Its own words describe the failure. The duty behind it was not found."
+
+
+def _follows(graph: ContractGraph, index: _Index, query: Query, known: set[str]) -> list[Node]:
+    """Return what follows from a failure that is described in the words of the question.
+
+    "If the Provider does not sign, the Council may stop paying" answers a question
+    about the Provider, although the right is the Council's.
+    """
+    scored = []
+    for duty in graph.nodes("duty"):
+        if duty.id in known or graph.into(duty.id, "on_breach"):
+            continue
+        failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
+        at_fault = duty.attrs.get("at_fault")
+        if not failed or (query.party and at_fault and query.party not in at_fault):
+            continue
+        score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
+        if score >= _SAME_FAILURE:
+            scored.append((score, duty))
+    best = max((s for s, _ in scored), default=0.0)
+    return [d for s, d in scored if s >= 0.8 * best]
+
+
+_SAME_FAILURE: Final = 0.5
 
 
 def _without(match: Match, spans: list[Span]) -> Match:
@@ -292,6 +331,26 @@ def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | 
         if fit == "depends":
             return (f"Whether {length} is within {limit} depends on the calendar.",)
     return None
+
+
+_LEAVE: Final = re.compile(
+    r"\b(?:obtain|seek|get|secure|have)\s+(?:\w+['\u2019]?s?\s+){0,5}?(?:consent|approval|permission"
+    r"|agreement|authori[sz]ation)\b[^.;]*?\b(?:before|prior\s+to|to\s+any)\b",
+    re.I,
+)
+
+
+def _needs_leave(graph: ContractGraph, duty: Node) -> bool:
+    """Whether a duty is a ban in other words: "shall obtain consent before it lets the flat"."""
+    return duty.attrs["kind"] == "obligation" and bool(_LEAVE.search(graph.quote(duty.spans[0])))
+
+
+def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
+    """Whether a duty must be done as long before an event as the question says."""
+    return any(
+        node.attrs.get("relation") == "at_least_before" and _length(node) == wanted
+        for node in graph.targets(duty.id, "due")
+    )
 
 
 def _quote(graph: ContractGraph, span: Span, clause: str | None = None) -> Quote:
@@ -429,7 +488,10 @@ class _Index:
         return log(1 + self.total / (seen + 0.5))
 
     def score(self, duty_id: str, topic: frozenset[str]) -> float:
-        words = self.words[duty_id]
+        return self.cover(self.words[duty_id], topic)
+
+    def cover(self, words: Mapping[str, float], topic: frozenset[str]) -> float:
+        """How much of a topic some words cover."""
         got = total = 0.0
         for word in topic:
             weight = self.weight(word)
@@ -450,6 +512,10 @@ _LIMIT: Final = re.compile(
     r"(?:(?:first|next)\s+)?",
     re.I,
 )
+_AHEAD: Final = re.compile(
+    r"\b(?:at\s+least|no(?:t)?\s+(?:less|fewer|later)\s+than)\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
+    re.I,
+)
 _ONE_UNIT: Final = re.compile(r"(hour|day|week|month|year)\b", re.I)
 # A time limit that is there but could not be read, or that runs the other way.
 _ODD_LIMIT: Final = re.compile(
@@ -468,6 +534,11 @@ _BREACH: Final = re.compile(
       | cost\s+(?:us|them|it|\w+)\b
       | late\b | on\s+time | on\s+the\s+hook\s+if | could\s+we\s+lose | money\s+back )""",
     re.I | re.X,
+)
+_FAILS_IN: Final = re.compile(
+    r"^\W*what\b[^?]*?\b(?:if|when)\b[^?]*?(?:\bfail|\bnot\b|n['\u2019]t\b|\bmiss|\brefuse)[^?]*?"
+    r"\b(?:within|in|before|after|by)\b",
+    re.I,
 )
 _CAP_ASK: Final = re.compile(
     r"\b(?:(?:the\s+)?most\s+(?:\w+\s+){1,9}?(?:pay|owe|claim|cost|liable)|(?:cap|ceiling|maximum|upper\s+limit|limit)\s+on"
@@ -556,24 +627,36 @@ def ask(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> 
             reason=f'"{stranger}" was not found in this contract. It may use another name.',
             look_at=_places(graph, query),
         )
-    odd = None if query.within else _ODD_LIMIT.search(question)
+    told = query.within or query.ahead or _FAILS_IN.search(question)
+    odd = None if told else _ODD_LIMIT.search(question)
     if odd:
         return Answer(
             query, (), reason=f'The time limit "{odd[0]}" could not be used to search the contract.'
         )
     if query.caps:
         return find(graph, query)
-    if not query.topic and not query.within and not query.clause and not query.party:
+    if (
+        not query.topic
+        and not (query.within or query.ahead)
+        and not query.clause
+        and not query.party
+    ):
         return Answer(
             query, (), reason="The question names no party, time limit or topic to look for."
         )
-    if not query.topic and not query.within and not query.clause and not _MUST_ASK.search(question):
+    if (
+        not query.topic
+        and not (query.within or query.ahead)
+        and not query.clause
+        and not _MUST_ASK.search(question)
+    ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
     answer = find(graph, query)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
-        dated = tuple(m for m in answer.matches if m.deadlines)
+        dated = tuple(m for m in answer.matches if m.deadlines and _BY_ITS_WORDS not in m.notes)
         answer = replace(answer, matches=dated or answer.matches)
-    if not answer.matches and query.party and query.topic and not _MUST_DO.search(question):
+    direct = [m for m in answer.matches if _BY_ITS_WORDS not in m.notes]
+    if not direct and query.party and query.topic and not _MUST_DO.search(question):
         # The party may be the other side of the duty: "What do we owe the Supplier?"
         wider = find(graph, replace(query, party=None))
         owed = tuple(
@@ -591,7 +674,7 @@ def ask(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> 
                     for m in owed
                 ),
             )
-        if any(m.who for m in wider.matches) and not answer.unnamed:
+        if any(m.who for m in wider.matches) and not answer.unnamed and not answer.matches:
             others = _and(sorted({w for m in wider.matches for w in m.who}))
             return replace(answer, reason=f"This was not found for {name}, only for {others}.")
     return answer
@@ -604,7 +687,8 @@ def _and(names: Iterable[str]) -> str:
 def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
     """How ``ask`` understands a question."""
     names = _party_names(graph)
-    limit, rest = _time_limit(question)
+    ahead, rest = _time_ahead(question)
+    limit, rest = (None, rest) if ahead else _time_limit(question)
     party = _actor(question, names) or (
         asked_by
         if asked_by and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
@@ -615,6 +699,8 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
     if clause:
         rest = rest[: clause.start()] + rest[clause.end() :]
     breach = bool(_BREACH.search(question))
+    if breach and limit and _FAILS_IN.search(question):
+        limit = None  # "if it does not pay within 60 days" says what fails, not what to find
     second = _AND_IF_NOT.search(rest)
     if second and _MUST_ASK.search(rest[: second.start()]):
         breach = True
@@ -634,6 +720,7 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         party=party,
         kinds=kinds,
         within=limit,
+        ahead=ahead,
         topic=frozenset(topic),
         clause=clause[1] if clause else None,
         consequences=breach,
@@ -676,6 +763,15 @@ def _actor(question: str, names: Mapping[str, str]) -> str | None:
     owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})\b", question, re.I)
     others = set(names.values()) - {names[owed[1].lower()]} if owed else set()
     return others.pop() if len(others) == 1 else None
+
+
+def _time_ahead(question: str) -> tuple[Length | None, str]:
+    """Return how long before something a question asks about, and the question without it."""
+    lead = _AHEAD.search(question)
+    found = read_length(question[lead.end() :]) if lead else None
+    if not lead or not found or found[1][0] != 0:
+        return None, question
+    return found[0], f"{question[: lead.start()]} {question[lead.end() + found[1][1] :]}"
 
 
 def _time_limit(question: str) -> tuple[Length | None, str]:
