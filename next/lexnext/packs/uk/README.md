@@ -127,7 +127,7 @@ can be slightly off.
 
 | Other checks | Result |
 |---|---|
-| Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,880 of 4,916 found (99%) |
+| Citations marked up by the editors of legislation.gov.uk, documents used for tuning | 4,879 of 4,916 found (99%) |
 | The same, documents held back, first version, scored once | 891 of 966 found (92%) |
 | 600 contracts, nearly all American (16.6 million characters) | 61 results, nearly all of them real UK references |
 
