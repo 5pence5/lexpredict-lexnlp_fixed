@@ -39,6 +39,9 @@ jobs:
         run: |
           .venv/bin/python scripts/asset_drift_check.py --force-download
 
+      - name: Install the PDF reader for the UK documents
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils
+
       - name: Score the contract models on held-out documents
         env:
           GITHUB_TOKEN: ${{ github.token }}

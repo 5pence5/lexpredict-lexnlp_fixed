@@ -40,7 +40,11 @@ Added
 * ``scripts/contract_benchmark.py`` scores the contract models on contracts,
   court opinions and government notices they were not trained on.  CI fails when
   a score drops below its limit.  Only labels, links and checksums are stored.
-* ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models.
+* ``detect_contract_type`` answers "OTHER CONTRACT" when a contract fits none of
+  the types the model knows.  The model also knows more types, including UK
+  tenancies, grants, frameworks and data sharing agreements.
+* ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
+  openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
 
 Changed
 ~~~~~~~

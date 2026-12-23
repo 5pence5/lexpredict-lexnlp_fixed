@@ -49,7 +49,7 @@ class TextBlock:
             max_features=self.max_features,
             min_df=self.min_df,
         )
-        return Pipeline([("head", HeadText(self.characters)), ("words", words)])
+        return Pipeline([("head", HeadText(self.characters, words_only=True)), ("words", words)])
 
 
 def build_features(blocks: Sequence[TextBlock]) -> FeatureUnion:

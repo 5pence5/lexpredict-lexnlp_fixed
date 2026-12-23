@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from lexnlp.extract.en.contracts.predictors import (
+    OTHER_CONTRACT,
     ProbabilityPredictorContractType,
     ProbabilityPredictorIsContract,
 )
@@ -69,17 +70,44 @@ class TestIsContract:
 class TestContractType:
     @pytest.mark.parametrize(
         ("title", "expected"),
-        [("EMPLOYMENT AGREEMENT", "EMPLOYMENT AGREEMENT"), ("FRANCHISE AGREEMENT", "FRANCHISE AGREEMENT")],
+        [
+            ("EMPLOYMENT AGREEMENT", "EMPLOYMENT AGREEMENT"),
+            ("FRANCHISE AGREEMENT", "FRANCHISE AGREEMENT"),
+            ("GRANT FUNDING AGREEMENT", "GRANT AGREEMENT"),
+        ],
     )
     def test_uses_the_title(self, title: str, expected: str) -> None:
         text = f"{title}\n\nThis {title.title()} is entered into by the parties named below."
         assert ProbabilityPredictorContractType().detect_contract_type(text) == expected
 
+    def test_knows_a_uk_tenancy(self) -> None:
+        text = (
+            "ASSURED SHORTHOLD TENANCY AGREEMENT\n\nThis agreement is made between the Landlord and the Tenant. The Term "
+            "is 12 months from 1 May 2024. The Tenant shall pay the Rent of £900 per calendar month in advance. The "
+            "Landlord may end the tenancy by notice under section 21 of the Housing Act 1988."
+        )
+        assert ProbabilityPredictorContractType().detect_contract_type(text) == "LEASE AGREEMENT"
+
+    def test_says_when_no_type_fits(self) -> None:
+        text = (
+            "SURROGACY AGREEMENT\n\nThis Surrogacy Agreement is made between the Intended Parents and the Surrogate. "
+            "1. The Surrogate agrees to carry the child. 2. The Intended Parents shall apply for a parental order. "
+            "3. The Surrogate shall attend every midwife appointment and scan."
+        )
+        predictor = ProbabilityPredictorContractType()
+        assert predictor.detect_contract_type(text) == OTHER_CONTRACT
+        assert OTHER_CONTRACT in predictor.make_predictions(text, top_n=1).index
+
+    def test_blank_lines_before_the_title_change_nothing(self) -> None:
+        predictor = ProbabilityPredictorContractType()
+        padded = predictor.make_predictions("\n" * 500 + "=" * 80 + "\n" + LEASE, top_n=3)
+        assert padded.to_dict() == predictor.make_predictions(LEASE, top_n=3).to_dict()
+
     def test_long_documents_get_the_same_answer_as_their_opening(self) -> None:
         predictor = ProbabilityPredictorContractType()
-        text = LEASE + " " * 4000 + "employment salary employee " * 5000
+        text = LEASE * 12 + "employment salary employee " * 5000
         whole = predictor.make_predictions(text, top_n=3)
-        opening = predictor.make_predictions(text[:4000], top_n=3)
+        opening = predictor.make_predictions(LEASE * 12, top_n=3)
         assert whole.to_dict() == opening.to_dict()
 
     def test_blank_text_is_unknown(self) -> None:

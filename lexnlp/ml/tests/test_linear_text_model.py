@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
-from lexnlp.ml.calibration import expected_calibration_error, fit_score_scale, scale_scores
+from lexnlp.ml.calibration import expected_calibration_error, fit_scale_and_none_score, scale_scores
 from lexnlp.ml.document_windows import HeadText, text_windows
 from lexnlp.ml.linear_text_model import TextBlock, build_features, load_linear_text_model, save_linear_text_model
 
@@ -65,26 +65,44 @@ class TestStoredModel:
 
 
 class TestCalibration:
-    def test_scale_fixes_confidence_without_changing_answers(self) -> None:
+    def test_scale_fixes_confidence_and_none_wins_where_it_should(self) -> None:
         rng = np.random.default_rng(0)
-        labels = rng.integers(0, 3, 600)
-        scores = rng.normal(0, 0.05, (600, 3))
-        scores[np.arange(600), labels] += 0.1
-        scale = fit_score_scale(scores, labels)
+        labels = rng.integers(-1, 3, 800)
+        scores = rng.normal(-0.1, 0.05, (800, 3))
+        known = np.flatnonzero(labels >= 0)
+        scores[known, labels[known]] += 0.15
+        scale, none_score = fit_scale_and_none_score(scores, labels, np.ones(800))
         assert scale > 5
 
-        def error(matrix: np.ndarray) -> float:
-            odds = np.exp(matrix)
-            return expected_calibration_error(
-                (odds / odds.sum(axis=1, keepdims=True)).max(axis=1), matrix.argmax(axis=1) == labels
-            )
+        def with_none(factor: float, constant: float) -> np.ndarray:
+            odds = np.exp(np.column_stack([scores * factor, np.full(800, constant)]))
+            return odds / odds.sum(axis=1, keepdims=True)
 
-        assert error(scores * scale) < 0.06 < error(scores)
+        fitted = with_none(scale, none_score)
+        right = fitted.argmax(axis=1) == np.where(labels < 0, 3, labels)
+        assert right[labels < 0].mean() > 0.75
+        assert right[known].mean() > 0.75
+        assert expected_calibration_error(fitted.max(axis=1), right) < 0.06
+        assert (fitted[:, :3].argmax(axis=1) == scores.argmax(axis=1)).all()
 
-    @pytest.mark.parametrize(("scores", "labels"), [([], []), ([[1.0, 2.0]], [0, 1]), ([1.0], [0])])
-    def test_bad_input_is_refused(self, scores, labels) -> None:
-        with pytest.raises(ValueError, match="one label per row"):
-            fit_score_scale(np.asarray(scores), labels)
+    def test_heavier_unknown_documents_make_none_likelier(self) -> None:
+        scores, labels = np.array([[1.0, 0.0], [0.0, 1.0], [0.4, 0.3], [0.5, 0.6]]), [0, 1, -1, 0]
+        light = fit_scale_and_none_score(scores, labels, [1, 1, 0.5, 1])
+        heavy = fit_scale_and_none_score(scores, labels, [1, 1, 3.0, 1])
+
+        def none_share(scale: float, none_score: float) -> float:
+            odds = np.exp(scores[2] * scale)
+            return float(np.exp(none_score) / (odds.sum() + np.exp(none_score)))
+
+        assert none_share(*heavy) > none_share(*light)
+
+    @pytest.mark.parametrize(
+        ("scores", "labels", "weights"),
+        [([], [], []), ([[1.0, 2.0]], [0, 1], [1, 1]), ([[1.0, 2.0]], [0], [1, 1]), ([1.0], [0], [1])],
+    )
+    def test_bad_input_is_refused(self, scores, labels, weights) -> None:
+        with pytest.raises(ValueError, match="one row, one label and one weight"):
+            fit_scale_and_none_score(np.asarray(scores), labels, weights)
 
     def test_scale_scores_leaves_the_original_alone(self) -> None:
         pipeline = fit(LogisticRegression())
@@ -120,3 +138,8 @@ class TestWindows:
         step = HeadText(3)
         assert step.__sklearn_is_fitted__()
         assert step.fit(["abcdef"]).transform(["abcdef", "a"]) == ["abc", "a"]
+
+    def test_padding_does_not_use_up_the_title(self) -> None:
+        padded = "\n" * 60 + "=====\n\nLEASE -- AGREEMENT\n____\nmore"
+        assert HeadText(15, words_only=True).transform([padded, "one"]) == ["LEASE AGREEMENT", "one"]
+        assert HeadText(5, words_only=True).transform(["\n" * 60 + "LEASE"]) == [""]

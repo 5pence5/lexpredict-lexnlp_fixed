@@ -24,7 +24,7 @@ quote or describe contracts.
 from lexnlp.extract.en.contracts.predictors import ProbabilityPredictorContractType
 
 predictor = ProbabilityPredictorContractType()
-predictor.detect_contract_type(text)       # "LEASE AGREEMENT", or "" when unsure
+predictor.detect_contract_type(text)       # "LEASE AGREEMENT", "OTHER CONTRACT", or "" when unsure
 predictor.make_predictions(text, top_n=3)  # the three likeliest types, with probabilities
 ```
 
@@ -32,9 +32,22 @@ The model reads the title area and the first 4,000 characters.
 `detect_contract_type` answers when the best type has a probability of at least
 0.4 (`min_probability`) and the runner-up is not close (`max_closest_probability`).
 
-The model always picks from the types it was trained on. For a type it has never
-seen, such as a construction contract, it often names the nearest type it knows.
-It also assumes the text is a contract, so ask `is_contract` first.
+There are three kinds of answer:
+
+- a type, such as `"LEASE AGREEMENT"`;
+- `"OTHER CONTRACT"` (`predictors.OTHER_CONTRACT`) when the text fits none of the
+  types the model knows;
+- `""`, or your `unknown_classification`, when the model cannot decide.
+
+When whole types were hidden from training, about 20% of their contracts were
+still given a wrong type.
+
+The model assumes the text is a contract, so ask `is_contract` first.
+
+`data/training_report.json` lists the types with the number of examples of each.
+Most training contracts are US filings. The UK ones are model agreements and
+published contracts from GOV.UK. On those the model is usually right when it names a
+type but answers less often, and `is_contract` misses about 3 in 10 of them.
 
 ## Accuracy
 
@@ -47,7 +60,8 @@ python scripts/contract_benchmark.py --split dev
 ```
 
 The repository holds labels, links and checksums only. The script downloads the
-documents from their publishers. Tune on `dev` and use `test` only to confirm a
+documents from their publishers and needs `pdftotext` (Debian and Ubuntu:
+`poppler-utils`) for the UK ones. Tune on `dev` and use `test` only to confirm a
 finished change.
 
 ## Training
@@ -56,7 +70,10 @@ finished change.
 python scripts/train_bundled_contract_models.py
 ```
 
-This rewrites the files in `data/`.
+This rewrites the files in `data/`. It downloads about 5 GB the first time.
+Contract types are read from each document's own title with the table in
+`scripts/contract_titles.py`; add a row there to teach the model a new type.
+`data/CREDITS.md` lists the sources and their licences.
 
 ## Using another model
 

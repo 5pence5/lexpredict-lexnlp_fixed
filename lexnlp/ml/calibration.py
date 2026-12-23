@@ -12,29 +12,41 @@ from collections.abc import Sequence
 from copy import copy
 
 import numpy as np
-from scipy.optimize import minimize_scalar
-from scipy.special import log_softmax
+from scipy.optimize import minimize
+from scipy.special import logsumexp
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 
-def fit_score_scale(scores: np.ndarray, labels: Sequence[int]) -> float:
-    """Return the multiplier that makes softmax(scores) best fit the labels.
+def fit_scale_and_none_score(
+    scores: np.ndarray, labels: Sequence[int], weights: Sequence[float]
+) -> tuple[float, float]:
+    """Find the scale of the class scores and the fixed score of "none of the classes".
+
+    A document that belongs to no class gets low scores everywhere. Giving "none"
+    a constant score lets it win in that case, and keeps the result a set of
+    probabilities that sum to one.
 
     Args:
-        scores: Held-out scores, one row per document and one column per class.
-        labels: The right column for each row.
+        scores: One row per held-out document, one column per class.
+        labels: The right column for each row, or -1 if the right class has none.
+        weights: How much each row counts.
+
+    Returns:
+        The number to multiply ``scores`` by, and the score of "none".
     """
-    scores = np.asarray(scores, dtype=float)
-    rows = np.arange(len(scores))
-    columns = np.asarray(labels, dtype=int)
-    if scores.ndim != 2 or len(scores) == 0 or len(columns) != len(scores):
-        raise ValueError("scores must be a non-empty matrix with one label per row")
+    matrix, truth, weight = np.asarray(scores, dtype=float), np.asarray(labels), np.asarray(weights, dtype=float)
+    if matrix.ndim != 2 or not len(truth) or not len(matrix) == len(truth) == len(weight):
+        raise ValueError("scores needs one row, one label and one weight per document")
+    rows = np.arange(len(truth))
+    columns = np.where(truth < 0, matrix.shape[1], truth)
 
-    def loss(log_scale: float) -> float:
-        return -float(log_softmax(scores * np.exp(log_scale), axis=1)[rows, columns].mean())
+    def loss(parameters: np.ndarray) -> float:
+        extended = np.column_stack([np.exp(parameters[0]) * matrix, np.full(len(matrix), parameters[1])])
+        return float(np.average(logsumexp(extended, axis=1) - extended[rows, columns], weights=weight))
 
-    return float(np.exp(minimize_scalar(loss, bounds=(-4.0, 6.0), method="bounded").x))
+    fitted = minimize(loss, x0=[np.log(5.0), 0.0], method="Nelder-Mead").x
+    return float(np.exp(fitted[0])), float(fitted[1])
 
 
 def scale_scores(pipeline: Pipeline, scale: float) -> Pipeline:

@@ -115,6 +115,10 @@ What changes for callers:
 - Both models read the opening of the document. Pass
   `is_contract(..., scan_whole_document=True)` to look further in.
 - Blank text is not a contract and has no type.
+- `detect_contract_type` and `infer_classification` can answer "OTHER CONTRACT",
+  for a contract that fits none of the known types. Code that treats every
+  non-empty answer as a known type should check for it.
+- The list of types changed. See `data/training_report.json` next to the models.
 - The contract-type model no longer has a "NOT A CONTRACT" type. Use `is_contract`.
 - The automatic fallback that trained a contract-type model on first use is gone.
 

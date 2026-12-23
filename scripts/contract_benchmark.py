@@ -10,6 +10,8 @@ Sources:
     * LexPredict's ContraxSuite samples (CC BY-SA 4.0).
     * US court opinions from the Caselaw Access Project (public domain).
     * US Federal Register documents from GovInfo (public domain).
+    * Contracts, templates and other documents from GOV.UK (Open Government
+      Licence v3.0). Reading its PDF files needs the ``pdftotext`` program.
 
 Documents of one company share a ``group`` and never straddle the ``dev`` and
 ``test`` halves. Tune on ``dev``. Run ``test`` to confirm a finished change.
@@ -23,22 +25,33 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 import tarfile
-from collections.abc import Callable, Iterable, Sequence
+import zipfile
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 import numpy as np
 
 HELD_OUT = Path(__file__).resolve().parent.parent / "test_data" / "model_quality" / "held_out"
-CUAD_TAG = "corpus/atticus-cuad-v1-plaintext/0.1"
+CUAD_URL = "https://zenodo.org/records/4595826/files/CUAD_v1.zip?download=1"
 SAMPLES_COMMIT = "2e01728e21e2ba8181e6cdb25c180dc29d311449"
 SAMPLES_URL = f"https://codeload.github.com/LexPredict/lexpredict-contraxsuite-samples/tar.gz/{SAMPLES_COMMIT}"
-#: Retirement plans are neither clearly contracts nor clearly not.
+#: Benefit plans are neither clearly contracts nor clearly not.
 UNCLEAR_TYPES = frozenset({"retirement-plan"})
+#: ContraxSuite sorts its samples into wide folders. These narrower types are
+#: right answers too: its employment folder holds many severance agreements, and
+#: its construction folder many construction loans.
+ALSO_RIGHT = {
+    "EMPLOYMENT AGREEMENT": frozenset({"SEVERANCE AGREEMENT", "SEPARATION AGREEMENT"}),
+    "construction": frozenset({"CONSTRUCTION CONTRACT", "LOAN AGREEMENT"}),
+    "retirement-plan": frozenset({"BENEFIT PLAN"}),
+}
 NOT_CONTRACT_CHARACTERS = 8000
 
 #: Metric name to value. ``accuracy_interval`` is a pair, everything else a number.
@@ -72,20 +85,30 @@ def _read_rows(name: str, split: str) -> list[dict[str, str]]:
         return [row for row in csv.DictReader(file) if row["split"] == split]
 
 
-def _read_archive(path: Path, key: Callable[[str], str], wanted: set[str]) -> dict[str, str]:
-    """Read the wanted text files, in archive order because seeking back is slow."""
-    texts: dict[str, str] = {}
+def _open_archive(path: Path) -> Iterator[tuple[str, Callable[[], bytes]]]:
+    """Yield the name of every file with a function that reads it.
+
+    Archive order matters, because seeking back in a compressed tar is slow.
+    """
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            for name in archive.namelist():
+                yield name, partial(archive.read, name)
+        return
     with tarfile.open(path, mode="r:*") as archive:
         for member in archive:
-            if not member.isfile() or not member.name.lower().endswith(".txt"):
-                continue
-            name = key(member.name)
-            if name not in wanted:
-                continue
-            file = archive.extractfile(member)
+            file = archive.extractfile(member) if member.isfile() else None
             if file is not None:
-                texts[name] = file.read().decode("utf-8", errors="ignore").strip()
-    return texts
+                yield member.name, file.read
+
+
+def _read_archive(path: Path, key: Callable[[str], str], wanted: set[str]) -> dict[str, str]:
+    """Read the wanted text files."""
+    return {
+        key(name): read().decode("utf-8", errors="ignore").strip()
+        for name, read in _open_archive(path)
+        if name.lower().endswith(".txt") and key(name) in wanted
+    }
 
 
 def _download(url: str, destination: Path) -> Path:
@@ -97,16 +120,14 @@ def _download(url: str, destination: Path) -> Path:
     response = build_retry_session().get(url, timeout=120, headers={"User-Agent": "lexnlp-benchmark"})
     response.raise_for_status()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    partial = destination.with_name(destination.name + ".part")
-    partial.write_bytes(response.content)
-    partial.replace(destination)
+    unfinished = destination.with_name(destination.name + ".part")
+    unfinished.write_bytes(response.content)
+    unfinished.replace(destination)
     return destination
 
 
 def load_contracts(split: str, cache: Path) -> list[Document]:
     """Load the labelled contracts of one half."""
-    from lexnlp.extract.en.contracts.runtime_model import ensure_tag_downloaded
-
     rows = _read_rows("contracts.csv", split)
     keys = {
         "cuad": {_name_key(row["name"]) for row in rows if row["source"] == "cuad"},
@@ -114,7 +135,9 @@ def load_contracts(split: str, cache: Path) -> list[Document]:
     }
     texts = {
         "cuad": _read_archive(
-            ensure_tag_downloaded(CUAD_TAG), lambda name: _name_key(PurePosixPath(name).name), keys["cuad"]
+            _download(CUAD_URL, cache / "cuad-v1.zip"),
+            lambda name: _name_key(PurePosixPath(name).name),
+            keys["cuad"],
         ),
         "contraxsuite-samples": _read_archive(
             _download(SAMPLES_URL, cache / f"contraxsuite-samples-{SAMPLES_COMMIT}.tar.gz"),
@@ -167,6 +190,50 @@ def load_not_contracts(split: str, cache: Path) -> list[Document]:
     return documents
 
 
+def read_office_file(path: Path) -> str:
+    """Return the text of a PDF, Word or OpenDocument file. Long PDFs are cut."""
+    if path.read_bytes()[:5] == b"%PDF-":
+        result = subprocess.run(["pdftotext", "-l", "12", str(path), "-"], capture_output=True, check=True, timeout=120)
+        return result.stdout.decode("utf-8", errors="ignore").strip()
+    with zipfile.ZipFile(path) as archive:
+        name = "content.xml" if "content.xml" in archive.namelist() else "word/document.xml"
+        xml = archive.read(name).decode("utf-8", errors="ignore")
+    xml = re.sub(r"</(?:w:p|text:p|text:h)>", "\n", xml)
+    xml = re.sub(r"<(?:w:tab|text:tab|text:s)\b[^>]*/>", " ", xml)
+    return html.unescape(re.sub(r"<[^>]+>", "", xml)).strip()
+
+
+def load_uk_documents(split: str, cache: Path) -> list[Document]:
+    """Load GOV.UK documents. ``label`` is empty for those that are not contracts."""
+    rows = _read_rows("uk_documents.csv", split)
+
+    def load(row: dict[str, str]) -> Document | None:
+        try:
+            path = _download(row["url"], cache / row["source"] / row["sha256"])
+        except OSError as error:
+            print(f"Could not download {row['url']}: {error}", file=sys.stderr)
+            return None
+        if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+            print(f"Changed since it was labelled, skipped: {row['url']}", file=sys.stderr)
+            return None
+        return Document(
+            row["source"], row["url"], row["contract_type"], row["group"], row["split"], read_office_file(path)
+        )
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        documents = [document for document in pool.map(load, rows) if document is not None]
+    _require_most(documents, rows, "UK documents")
+    return documents
+
+
+def is_right(answers: Sequence[str], labels: Sequence[str]) -> np.ndarray:
+    """Tell which answers match their label or one of the narrower types it covers."""
+    return np.array(
+        [answer == label or answer in ALSO_RIGHT.get(label, ()) for answer, label in zip(answers, labels, strict=True)],
+        dtype=bool,
+    )
+
+
 def _require_most(documents: Sequence[Document], rows: Sequence[object], what: str) -> None:
     """Refuse to report a score when many documents are missing."""
     if len(documents) < 0.95 * len(rows):
@@ -181,25 +248,27 @@ def score_contract_type(
     Args:
         probabilities: One row per document, one column per class.
         classes: Class name of each column.
-        answers: What ``detect_contract_type`` returned, empty for "unsure".
+        answers: What ``detect_contract_type`` returned: a type, "OTHER CONTRACT"
+            for none of them, or empty for "unsure".
         labels: The right contract types.
     """
-    from sklearn.metrics import f1_score
-
+    from lexnlp.extract.en.contracts.predictors import OTHER_CONTRACT
     from lexnlp.ml.calibration import expected_calibration_error
 
-    names, truth, given = np.asarray(classes), np.asarray(labels), np.asarray(answers)
-    ranked = names[np.argsort(-probabilities, axis=1)]
-    correct = ranked[:, 0] == truth
-    answered = given != ""
+    given = np.asarray(answers)
+    known = np.asarray(classes) != OTHER_CONTRACT
+    names, chances = np.asarray(classes)[known], probabilities[:, known]
+    order = np.argsort(-chances, axis=1)
+    ranked = np.column_stack([is_right(names[order[:, place]], labels) for place in range(min(3, len(names)))])
+    named = (given != "") & (given != OTHER_CONTRACT)
     return {
-        "documents": len(truth),
-        "accuracy_top1": float(correct.mean()),
-        "accuracy_top3": float((ranked[:, :3] == truth[:, None]).any(axis=1).mean()),
-        "f1_macro": float(f1_score(truth, ranked[:, 0], average="macro", labels=np.unique(truth), zero_division=0)),
-        "calibration_error": expected_calibration_error(probabilities.max(axis=1), correct),
-        "answered": float(answered.mean()),
-        "accuracy_when_answered": float((given == truth)[answered].mean()) if answered.any() else 0.0,
+        "documents": len(given),
+        "accuracy_top1": float(ranked[:, 0].mean()),
+        "accuracy_top3": float(ranked.any(axis=1).mean()),
+        "calibration_error": expected_calibration_error(chances.max(axis=1), ranked[:, 0]),
+        "answered": float(named.mean()),
+        "accuracy_when_answered": float(is_right(given, labels)[named].mean()) if named.any() else 0.0,
+        "said_other": float((given == OTHER_CONTRACT).mean()),
     }
 
 
@@ -259,11 +328,13 @@ def run(split: str, cache: Path, tasks: Iterable[str]) -> tuple[dict[str, Scores
         those of the ``test`` half to improve a model.
     """
     from lexnlp.extract.en.contracts.predictors import (
+        OTHER_CONTRACT,
         ProbabilityPredictorContractType,
         ProbabilityPredictorIsContract,
     )
 
     contracts = load_contracts(split, cache)
+    uk_documents = load_uk_documents(split, cache)
     scores: dict[str, Scores] = {}
     outcomes: list[dict[str, object]] = []
 
@@ -276,8 +347,8 @@ def run(split: str, cache: Path, tasks: Iterable[str]) -> tuple[dict[str, Scores
 
     if "contract-type" in tasks:
         predictor = ProbabilityPredictorContractType()
-        for source in ("cuad", "contraxsuite-samples"):
-            typed = [d for d in contracts if d.source == source and d.label and not d.label.islower()]
+        for source in ("cuad", "contraxsuite-samples", "gov.uk"):
+            typed = [d for d in (*contracts, *uk_documents) if d.source == source and d.label]
             texts = [document.text for document in typed]
             labels = [document.label for document in typed]
             probabilities = predictor.pipeline.predict_proba(texts)
@@ -285,16 +356,23 @@ def run(split: str, cache: Path, tasks: Iterable[str]) -> tuple[dict[str, Scores
             task = f"contract-type/{source}"
             answers = [predictor.detect_contract_type(text) for text in texts]
             scores[task] = score_contract_type(probabilities, classes, answers, labels)
-            record(task, typed, classes[probabilities.argmax(axis=1)] == np.asarray(labels))
+            known = classes != OTHER_CONTRACT
+            record(task, typed, is_right(classes[known][probabilities[:, known].argmax(axis=1)], labels))
     if "is-contract" in tasks:
         is_contract = ProbabilityPredictorIsContract()
         positives = [document for document in contracts if document.label not in UNCLEAR_TYPES]
         negatives = load_not_contracts(split, cache)
-        documents = [*positives, *negatives]
-        truth = [True] * len(positives) + [False] * len(negatives)
-        given = [is_contract.is_contract(document.text, return_probability=True)[1] for document in documents]
-        scores["is-contract"] = score_is_contract(given, truth)
-        record("is-contract", documents, (np.asarray(given) >= 0.5) == np.asarray(truth))
+        uk_contracts = [document for document in uk_documents if document.label]
+        uk_others = [document for document in uk_documents if not document.label]
+        for task, yes, no in (
+            ("is-contract", positives, negatives),
+            ("is-contract/gov.uk", uk_contracts, uk_others),
+        ):
+            documents = [*yes, *no]
+            truth = [True] * len(yes) + [False] * len(no)
+            given = [is_contract.is_contract(document.text, return_probability=True)[1] for document in documents]
+            scores[task] = score_is_contract(given, truth)
+            record(task, documents, (np.asarray(given) >= 0.5) == np.asarray(truth))
     return scores, outcomes
 
 

@@ -7,22 +7,38 @@ prediction cannot disagree about it.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 
 from sklearn.base import BaseEstimator, TransformerMixin
 
+_PADDING = re.compile(r"[\W_]+")
+#: How far past the wanted length to look for words in a padded document.
+_PADDING_ALLOWANCE = 10
+
 
 class HeadText(TransformerMixin, BaseEstimator):
-    """Keep the first ``characters`` characters of each document."""
+    """Keep the first ``characters`` characters of each document.
 
-    def __init__(self, characters: int = 4000) -> None:
+    Args:
+        characters: How much to keep.
+        words_only: First turn blank lines, rules and punctuation into single
+            spaces. Many filings open with hundreds of blank lines, which would
+            otherwise use up the space meant for the title.
+    """
+
+    def __init__(self, characters: int = 4000, words_only: bool = False) -> None:
         self.characters = characters
+        self.words_only = words_only
 
     def fit(self, X: Iterable[str], y: object = None) -> HeadText:
         return self
 
     def transform(self, X: Iterable[str]) -> list[str]:
-        return [text[: self.characters] for text in X]
+        if not self.words_only:
+            return [text[: self.characters] for text in X]
+        reach = self.characters * _PADDING_ALLOWANCE
+        return [_PADDING.sub(" ", text[:reach]).strip()[: self.characters] for text in X]
 
     def __sklearn_is_fitted__(self) -> bool:
         return True

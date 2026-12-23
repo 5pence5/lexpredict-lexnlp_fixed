@@ -29,6 +29,8 @@ LOGGER = logging.getLogger(__name__)
 #: Chosen on development documents: below this, most answers for types the model
 #: was never taught are wrong. Raise it for fewer, surer answers.
 MIN_CONTRACT_TYPE_PROBABILITY = 0.4
+#: What the contract-type model answers when a contract fits none of its types.
+OTHER_CONTRACT = "OTHER CONTRACT"
 
 BUNDLED_MODELS = Path(__file__).with_name("data")
 
@@ -141,6 +143,9 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
     The default model ships inside the package. Its probabilities are
     calibrated: of the answers given with a probability near 0.8, about 80% are
     right. It reads the start of the document only, however long the text is.
+
+    "OTHER CONTRACT" means that the text fits none of the types the model knows.
+    That differs from an empty answer, which means the model cannot decide.
     """
 
     _DEFAULT_PIPELINE: str = "pipeline/contract-type/0.3"
@@ -242,6 +247,9 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
     ) -> str:
         """
         Assigns text a contract type classification.
+
+        The answer is "OTHER CONTRACT" for a contract that fits none of the types
+        the model knows, and `unknown_classification` when the model is unsure.
 
         Args:
             text (str):
