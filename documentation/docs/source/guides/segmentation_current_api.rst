@@ -50,8 +50,14 @@ Capability matrix
    * - Title
      - `get_titles`
      - Text only
-     - Bundled line-window classifier
+     - Rules for the name of the document, then the bundled line-window classifier
      - Returns detected title text rather than its source span.
+   * - Contract outline
+     - `get_outline`, `get_clauses`
+     - `Outline`, `Clause` with exact source offsets
+     - Rules which read the numbering as a sequence
+     - English contracts. Each clause has its heading, its path such as
+       ``("II", "2.1", "(a)")`` and its end.
 
 Sentence spans
 --------------

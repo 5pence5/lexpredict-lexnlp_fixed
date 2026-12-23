@@ -14,6 +14,8 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum, StrEnum
 
+from lexnlp.nlp.en.segments.outline import get_outline
+
 HIERARCHY_SCHEMA_VERSION = 1
 MAX_HIERARCHY_DEPTH = 128
 
@@ -38,6 +40,8 @@ class StructuralMode(StrEnum):
 class StructureProfile(StrEnum):
     CONSERVATIVE = "conservative"
     STATUTE = "statute"
+    #: Clauses as get_outline finds them: nesting from the numbering, also without line breaks
+    CONTRACT = "contract"
 
 
 type SegmentAttribute = tuple[str, str]
@@ -964,11 +968,32 @@ def _table_spans(
     return result
 
 
+def _contract_spans(text: str) -> list[StructuralSpan]:
+    spans = []
+    outline = get_outline(text)
+    attached = {(region.start, region.end) for region in outline.attachments}
+    # Items inside a sentence stay part of it
+    clauses = [clause for clause in outline.clauses if not clause.inline or clause.heading]
+    for clause in clauses:
+        if clause.marker is None or (clause.start, clause.end) in attached:
+            kind = SegmentKind.SECTION
+        else:
+            kind = SegmentKind.LIST_ITEM if clause.marker.endswith(")") else SegmentKind.CLAUSE
+        attributes = [("heading_end", str(clause.heading_end)), ("path", " > ".join(clause.path))]
+        if clause.marker is not None:
+            attributes.append(("number", clause.marker))
+        label = " ".join(text[clause.start : clause.heading_end].split())
+        spans.append(StructuralSpan(kind, clause.start, clause.end, label, clause.level, tuple(attributes)))
+    return spans
+
+
 def _builtin_structural_spans(
     text: str,
     profile: StructureProfile,
 ) -> tuple[StructuralSpan, ...]:
     lines = _split_lines(text)
+    if profile is StructureProfile.CONTRACT:
+        return tuple(sorted(_contract_spans(text), key=lambda span: (span.start, -span.end, span.kind.value)))
     table_blocks, table_lines = _delimited_blocks(lines)
     sections, heading_lines = _section_spans(
         text,
