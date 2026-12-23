@@ -46,6 +46,7 @@ class DateParser:
 
     BAD_FULL_RE = re.compile(r"\d+\W?|(?:\d+\.? )?die|so|\d+ und \d+|die in einem", re.I)
     BAD_PARTIAL_RE = re.compile("[%s]" % re.escape(re.sub("[.,-:]", "", string.punctuation)))
+    TRAILING_WORD_RE = re.compile(r"(?<=\d)[\s,]+(?:am|an|ab|im|in|zu|so|die|y|o|a|e|de|en|em)$", re.I)
     DEFAULT_DATEPARSER_SETTINGS = {"PREFER_DAY_OF_MONTH": "first", "STRICT_PARSING": False}
 
     def __init__(
@@ -87,14 +88,12 @@ class DateParser:
         text = text or self.text
         # INFO: 'DATE_ORDER': 'DMY' prevents parsing date like 2004-12-13T00:00:00Z,
         #  use SKIP_TOKENS setting if needed along with DATE_ORDER
-        old_strict_mode = self.dateparser_settings["STRICT_PARSING"]
-        self.dateparser_settings["STRICT_PARSING"] = strict
-        old_date_order = self.dateparser_settings["PREFER_DAY_OF_MONTH"]
-        self.dateparser_settings["DATE_ORDER"] = LocaleInfoImport(self.locale).date_order
-        dates = search_dates(text, languages=[self.locale.language], settings=self.dateparser_settings)
-        self.dateparser_settings["STRICT_PARSING"] = old_strict_mode
-        self.dateparser_settings["DATE_ORDER"] = old_date_order
-        return dates or []
+        settings = {
+            **self.dateparser_settings,
+            "STRICT_PARSING": strict,
+            "DATE_ORDER": LocaleInfoImport(self.locale).date_order,
+        }
+        return search_dates(text, languages=[self.locale.language], settings=settings) or []
 
     def get_extra_dates(self, strict: bool):
         """
@@ -102,6 +101,14 @@ class DateParser:
         :return: None
         """
         # self.DATES += (custom logic)
+
+    def trim_end(self, start: int, end: int) -> int:
+        """
+        dateparser takes the preposition or conjunction behind a date for a part of it
+        :return: end of the date without that word
+        """
+        match = self.TRAILING_WORD_RE.search(self.text, start, end)
+        return match.start() if match else end
 
     def passed_general_check(self, date_str: str, _date):
         """
@@ -184,6 +191,7 @@ class DateParser:
         if not self.text or not self.locale.language:
             raise RuntimeError("Define text and language.")
 
+        self.dates = []  # not the ones of the previous text, in case the search fails
         # First try dateparser searcher. Pass the newline-normalised text so
         # dateparser does not split coordinated phrases like
         # "28 de abril e 17 de\nnovembro de 1995".
@@ -214,6 +222,7 @@ class DateParser:
                 if self.enable_classifier_check and not self.passed_classifier_check(location_start, location_end):
                     continue
 
+                location_end = self.trim_end(location_start, location_end)
                 ant = DateAnnotation(
                     coords=(location_start, location_end),
                     date=date,

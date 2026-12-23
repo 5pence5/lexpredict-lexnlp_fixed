@@ -402,8 +402,8 @@ MAX_WRITTEN_DECIMALS = 10
 
 def quantize_by_float_digit(amount: Decimal, float_digits: int) -> Decimal:
     """
-    Round the result of a division, such as 1/3, to ``float_digits`` decimals. A number which was written
-    out is left as it is: a par value of $0.00001 must not become zero.
+    Round the result of a division, such as 1/3, to ``float_digits`` decimals. A number below one which was
+    written out is left as it is: a par value of $0.00001 must not become zero.
     """
     amount_as_tuple: DecimalTuple = amount.as_tuple()
     exponent: int = amount_as_tuple.exponent
@@ -411,7 +411,7 @@ def quantize_by_float_digit(amount: Decimal, float_digits: int) -> Decimal:
     try:
         if abs_exponent == 0:
             return amount.quantize(Decimal("0.0"))
-        if float_digits < abs_exponent <= MAX_WRITTEN_DECIMALS:
+        if abs(amount) < 1 and float_digits < abs_exponent <= MAX_WRITTEN_DECIMALS:
             return amount
         if abs_exponent > float_digits:
             if any(amount_as_tuple.digits[exponent:]):

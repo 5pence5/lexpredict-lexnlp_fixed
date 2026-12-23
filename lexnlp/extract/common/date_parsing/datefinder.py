@@ -58,7 +58,7 @@ class DateFinder:
     """
 
     DIGITS_MODIFIER_PATTERN = (
-        r"\d+st|\d+th|\d+rd|first|second|third|fourth|fifth|sixth|seventh|eighth|nineth|tenth|next|last"
+        r"\d+st|\d+nd|\d+th|\d+rd|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|next|last"
     )
     DIGITS_PATTERN = r"\d{1,4}"
     DAYS_PATTERN = "monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thur|thurs|fri|sat|sun"

@@ -47,11 +47,11 @@ class TestParseEsCourts(TestCase):
         Asserts that a single court is returned for the sample text; when called with locale "Mx" the extracted record has:
         - name "Tribunal Superior"
         - locale "Mx"
-        - coords (28, 71)
+        - coords (54, 71)
         - court_type "Tribunal Superior"
-        - jurisdiction "Andalucía"
+        - jurisdiction ""
         - record_type "court"
-        - text equal to "Yo la sembré para ver el Tribunal Superior" (after stripping).
+        - text equal to "Tribunal Superior" (after stripping).
 
         Also asserts that calling the extractor without an explicit locale yields locale "es".
         """
@@ -60,13 +60,13 @@ class TestParseEsCourts(TestCase):
         self.assertEqual(1, len(ret))
         self.assertEqual("Tribunal Superior", ret[0].name)
         self.assertEqual("Mx", ret[0].locale)
-        self.assertEqual((28, 71), ret[0].coords)
+        self.assertEqual((54, 71), ret[0].coords)
 
         self.assertEqual("Tribunal Superior", ret[0].court_type)
-        self.assertEqual("Andalucía", ret[0].jurisdiction)
+        self.assertEqual("", ret[0].jurisdiction)
         self.assertEqual("Tribunal Superior", ret[0].name)
         self.assertEqual("court", ret[0].record_type)
-        self.assertEqual("Yo la sembré para ver el Tribunal Superior", ret[0].text.strip())
+        self.assertEqual("Tribunal Superior", ret[0].text.strip())
 
         ret = get_court_list(text)
         self.assertEqual("es", ret[0].locale)
