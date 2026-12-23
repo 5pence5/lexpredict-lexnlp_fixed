@@ -476,3 +476,26 @@ def test_employer_without_a_company_ending():
         'President and Chief Executive Officer of Alder (the "Company"). You start in June.'
     )
     assert roles(text) == [("Ann Reed", []), ("Alder", ["Company"])]
+
+
+def test_third_party_named_in_passing_keeps_its_own_label():
+    assert roles(
+        'This subcontract is made between Ashgrove Construction Limited (the "Contractor") and '
+        'Pell & Marsh Groundworks Limited (the "Subcontractor"), for work at the new building of '
+        'Harbor Hospitals NHS Trust (the "Employer").\n\n1 Definitions'
+    ) == [
+        ("Ashgrove Construction Limited", ["Contractor"]),
+        ("Pell & Marsh Groundworks Limited", ["Subcontractor"]),
+        ("Harbor Hospitals NHS Trust", ["Employer"]),
+    ]
+
+
+def test_postcode_before_a_company():
+    text = (
+        "This Agreement is by and between INSTITUTE OF GRASSLAND AND ENVIRONMENTAL RESEARCH, of "
+        'Mill Road, Leith, EH6 7AB, United Kingdom ("IGER") and TERN, INC. ("TERN").\n\nWHEREAS'
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "INSTITUTE OF GRASSLAND AND ENVIRONMENTAL RESEARCH",
+        "TERN, INC.",
+    ]

@@ -718,6 +718,12 @@ def _nameless(
     return out
 
 
+# "at the hospital of Harbor Health Trust (the "Employer")"
+_OTHER_ROLE = re.compile(
+    r"\)[^()]{0,120}\s(?:of|for|at)\s+(?:the\s+)?(?=[A-Z][\w&.'’\-]*(?:\s[A-Z&][\w&.'’\-]*){1,7}\s\((?:the\s)?[\"“](?:Employer|Client|Customer|Owner|Principal|Guarantor|Landlord)[\"”]\))"
+)
+
+
 def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
     picks: list[tuple[int, int, float]] = []
     starts = _candidate_starts(text, start, end)
@@ -726,6 +732,7 @@ def _read_passage(text: str, start: int, end: int, least: float) -> list[Draft]:
     ).search(text, start, end)
     if partner:
         starts = sorted({*starts, partner.end()})
+    starts = sorted({*starts, *(m.end() for m in _OTHER_ROLE.finditer(text, start, end))})
     for order, pos in enumerate(starts):
         if picks and pos < picks[-1][1]:
             continue

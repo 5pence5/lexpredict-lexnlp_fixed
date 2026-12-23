@@ -218,7 +218,7 @@ _CAP = r"[A-Z][\w'’\-]*"
 _LIST = rf"{_CAP}(?:\s{_CAP}){{0,3}}"
 _POLICY = (
     r"(?:Agriculture|Business|Borders|Budget|Care|Climate|Communit(?:y|ies)|Culture|Customs|Development|Drugs?|Education|Employment|"
-    r"Energy|Environment|Exchange|Families|Firearms|Fisheries|Food|Forestry|Health|Homes|Housing|Human|Immigrant|Immigration|"
+    r"Energy|Environment(?:al)?|Exchange|Families|Firearms|Fisheries|Food|Forestry|Health|Homes|Housing|Human|Immigrant|Immigration|"
     r"Industr(?:y|ial)|Infrastructure|Innovation|Labou?r|Levelling|Local|Media|Mobility|Natural|Net|Pensions|Records|Revenue|"
     r"Rural|Science|Security|Skills|Social|Space|Sport|Standards|Technology|Trade|Transport|Urban|Welfare|Wildlife|Work)"
 )
