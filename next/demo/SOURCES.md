@@ -18,5 +18,5 @@ were replaced with bracketed words. Nothing else was changed.
 All three are in the `dev` part of the project's CUAD split, so showing them does
 not spoil the held-out test contracts.
 
-The facts in `facts.json` were written for this demo and are under this
+The facts in `facts.json` were written for this demo by Claude, an AI model, and are under this
 package's MIT licence.

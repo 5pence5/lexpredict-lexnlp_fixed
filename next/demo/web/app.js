@@ -43,8 +43,12 @@
 
   function all() { return [...samples, ...opened]; }
 
-  function show(entry) {
-    const doc = X.load(entry.text, entry.result);
+  function show(entry, real = false) {
+    const doc = X.load(entry.text, real ? entry.live : entry.result);
+    doc.entry = entry;
+    doc.run = real ? entry.live.run : null;
+    $("mode").hidden = !entry.live;
+    for (const b of $("mode").children) b.setAttribute("aria-pressed", String((b.dataset.mode === "real") === real));
     state.doc = doc;
     doc.key = entry.key;
     state.picked = null;
@@ -57,16 +61,17 @@
     $("panel").inert = false;
     $("tabs").inert = false;
     $("contract").value = entry.key;
-    $("summary").textContent = doc.sample ? doc.sample.summary : "";
-    const real = doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f)).length;
+    $("summary").textContent = entry.result.sample ? entry.result.sample.summary : "";
+    const tally = doc.facts.filter((f) => f.kind !== "clause" && !X.isMention(f)).length;
     const verdict = doc.refused.length
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
-    fill($("label"), doc.sample ? h("b", {}, "Hand-made sample, not real output") : `${count(real, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
-    fill($("origin"), doc.sample ? "A person wrote these facts by hand and the confidence numbers are only illustrative. " : null, verdict,
+    fill($("label"), doc.run ? h("b", { class: "real" }, `Real extractor output: ${doc.run.covers} so far`) : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} from your extraction result`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null);
+    fill($("origin"), doc.run ? `Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
+    doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
     doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
-    doc.sample ? `Source: ${doc.sample.source}, from the CUAD dataset (CC BY 4.0).` : "");
+    entry.result.sample ? `Source: ${entry.result.sample.source}, from the CUAD dataset (CC BY 4.0).` : "");
     $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
       ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(depthOf(c) - 1) + X.titleOf(c))));
     drawChips(); drawPaper(); drawStrip(); drawPanels();
@@ -305,7 +310,7 @@
       h("dl", {}, rows),
       map.length > 0 && h("div", { class: "map" }, map),
       h("details", {}, h("summary", {}, "Where this came from"),
-        h("dl", {}, [["Produced by", p.extractor_id === "sample.hand" ? "A person, for this sample" : p.extractor_id === "sample.links" ? "A simple name match, for this sample" : [p.extractor_id, p.extractor_version].filter(Boolean).join(" ")], ["Rule", p.rule_id], ["Kind", fact.kind], ["Position", `${fact.start} to ${fact.end}`], ["Id", fact.id]].filter((r) => r[1]).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
+        h("dl", {}, [["Produced by", p.extractor_id === "sample.hand" ? "Claude, for this sample" : p.extractor_id === "sample.links" ? "A simple name match, for this sample" : [p.extractor_id, p.extractor_version].filter(Boolean).join(" ")], ["Rule", p.rule_id], ["Kind", fact.kind], ["Position", `${fact.start} to ${fact.end}`], ["Id", fact.id]].filter((r) => r[1]).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
     );
     card.hidden = false;
   }
@@ -419,9 +424,24 @@
       h("input", { type: "search", id: "search", placeholder: "Search, such as “invoice” or “30 days”", value: state.query, oninput: (e) => { state.query = e.currentTarget.value; drawFactList(); } }),
       h("label", { for: "group", class: "hide" }, "Kind of fact"),
       h("select", { id: "group", onchange: (e) => { state.group = e.currentTarget.value; drawFactList(); } }, h("option", { value: "" }, "All kinds"), X.GROUPS.filter((g) => have.has(g.id)).map((g) => h("option", { value: g.id, selected: g.id === state.group }, g.name))),
-      h("div", {}, h("label", { for: "floor" }, "Lowest confidence to show"), h("input", { type: "range", id: "floor", min: "0", max: "99", value: String(state.floor), oninput: (e) => { state.floor = Number(e.currentTarget.value); drawFactList(); } })),
+      state.doc.facts.some((f) => typeof f.confidence === "number") && h("div", {}, h("label", { for: "floor" }, "Lowest confidence to show"), h("input", { type: "range", id: "floor", min: "0", max: "99", value: String(state.floor), oninput: (e) => { state.floor = Number(e.currentTarget.value); drawFactList(); } })),
       h("p", { class: "soft", id: "fact-count", role: "status" }), h("div", { id: "fact-list" }));
     drawFactList();
+  }
+
+  function drawComparison() {
+    const { entry, run } = state.doc;
+    const sample = X.load(entry.text, entry.result);
+    const { total, missed, extra } = X.compare(state.doc, sample, run.kinds);
+    const missedRow = (f) => h("button", { type: "button", class: "item", "data-g": f.group, onclick: () => { show(entry); pick(state.doc.byId.get(f.id)); } },
+      h("em", {}, X.kindName(f.kind)), " ", h("strong", {}, X.titleOf(f)), h("small", {}, dots(`“${X.clip(X.clean(f.text), 110)}”`, f.clause ? `Section ${f.clause.attributes.number}` : "")));
+    const lost = h("div"), found = h("div");
+    pages(lost, missed, missedRow);
+    pages(found, extra, factRow);
+    fill($("checks"), h("h2", {}, "Real output against the sample"),
+      h("p", {}, `The extractor found ${total - missed.length} of the ${count(total, "sample fact")} about ${run.covers}. This compares places in the text, not values. Claude wrote the sample by reading the contract, so either side can be wrong.`),
+      h("h3", {}, missed.length ? "Not found" : "Nothing was missed"), lost,
+      extra.length ? [h("h3", {}, "Found, but not in the sample"), found] : null);
   }
 
   function drawChecks() {
@@ -430,6 +450,7 @@
       h("p", { class: "soft" }, list.length ? "Surest first. Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
       h("div", { id: "check-list" }));
     pages($("check-list"), list, factRow);
+    if (state.doc.run) drawComparison();
   }
 
   function drawPanels() { drawDuties(); drawDates(); drawFacts(); drawChecks(); }
@@ -489,6 +510,15 @@
   /* ---- Start ---- */
 
   $("contract").addEventListener("change", (e) => { history.replaceState(null, "", location.pathname + location.search); show(all().find((s) => s.key === e.currentTarget.value)); layout(); });
+  $("mode").addEventListener("click", (e) => {
+    const { mode } = e.target.dataset;
+    if (!mode) return;
+    if (state.picked) unpick();
+    const y = $("text").scrollTop;
+    show(state.doc.entry, mode === "real");
+    $("text").scrollTop = y;
+    layout();
+  });
   $("jump").addEventListener("change", (e) => { const f = state.doc.byId.get(e.currentTarget.value); if (f) scrollToFact(f); e.currentTarget.value = ""; });
   $("scores").addEventListener("change", () => keepPlace(drawPaper));
   $("tabs").addEventListener("click", (e) => { const to = e.target.dataset.to; if (!to) return; if (state.picked) unpick(); view(to); if (to !== "text") { $("panel").scrollTop = 0; $("panel").focus({ preventScroll: true }); } });
@@ -516,8 +546,8 @@
     let id;
     try { id = decodeURIComponent(location.hash.replace(/^#(f-)?/, "")); } catch { return; }
     if (!id) { if (state.picked) unpick(); return; }
-    const entry = state.doc && state.doc.byId.has(id) ? null : all().find((s) => s.result.extractions.some((f) => f.id === id));
-    if (entry) show(entry);
+    const entry = state.doc && state.doc.byId.has(id) ? null : all().find((s) => [s.result, s.live].some((r) => r && r.extractions.some((f) => f.id === id)));
+    if (entry) show(entry, !entry.result.extractions.some((f) => f.id === id));
     const fact = state.doc.byId.get(id);
     if (fact && fact !== state.picked) { if (state.trail.at(-1) === fact) state.trail.pop(); else state.trail = []; pick(fact); }
   };

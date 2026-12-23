@@ -51,6 +51,43 @@
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function showDate(v) { return [v.month && MONTHS[v.month - 1], v.day && (v.year ? v.day + "," : v.day), v.year].filter(Boolean).join(" "); }
 
+  /* A formula arrives as a tree of operations. Brackets go in only where the order would be unclear. */
+  function showFormula(node, inside = 0) {
+    if (!node || typeof node !== "object") return "?";
+    const kids = Array.isArray(node.items) ? node.items : [node.left, node.right].filter(Boolean);
+    const join = (sign, level) => { const s = kids.map((k, i) => showFormula(k, level + (i && (sign === " − " || sign === " ÷ ") ? 0.5 : 0))).join(sign); return level < inside ? `(${s})` : s; };
+    switch (node.op) {
+      case "const": return showQuantity(node);
+      case "var": return node.hint === "blank" ? "an amount left blank" : String(node.name || node.text || "?");
+      case "add": return join(" + ", 1);
+      case "sub": return join(" − ", 1);
+      case "mul": return join(" × ", 2);
+      case "div": return join(" ÷ ", 2);
+      case "max": return `the greater of ${kids.map((k) => showFormula(k)).join(" and ")}`;
+      case "min": return `the lower of ${kids.map((k) => showFormula(k)).join(" and ")}`;
+      case "avg": return `the average of ${kids.map((k) => showFormula(k)).join(" and ")}`;
+      case "tiered": return `${showFormula(node.base)} at rates that change with its size`;
+      default: return words(node.op || "a formula");
+    }
+  }
+
+  /* 0.015 as a percentage is 1.5: move the point in the digits, so nothing is rounded. */
+  function hundredfold(digits) {
+    const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(digits);
+    if (!m) return digits + " × 100";
+    const part = (m[3] || "").padEnd(2, "0");
+    const whole = (m[2] + part.slice(0, 2)).replace(/^0+(?=\d)/, ""), rest = part.slice(2).replace(/0+$/, "");
+    return m[1] + whole + (rest ? "." + rest : "");
+  }
+
+  function showQuantity(q) {
+    const value = String(q.value);
+    const amount = q.form === "money" ? showValue({ type: "money", amount: value, currency: q.currency }) : ["percent", "bps"].includes(q.form) ? hundredfold(value) + "%" : groupDigits(value);
+    return amount + (q.per ? ` per ${q.per}` : "") + (q.counts ? ` ${q.counts}` : "");
+  }
+
+  const BOUNDS = { at_most: "at most ", at_least: "at least ", more_than: "more than ", less_than: "less than " };
+
   function showValue(value) {
     if (!value) return "";
     switch (value.type) {
@@ -69,6 +106,7 @@
         const high = value.high && (value.high_inclusive === false ? "less than " : value.low ? "" : "at most ") + showValue(value.high);
         return [low, high].filter(Boolean).join(" to ");
       }
+      case "money.term_value": return (BOUNDS[value.bound] || "") + showFormula(value.formula);
       case "identifier": return String(value.value ?? "") + (value.valid === false ? " (check digit does not match)" : "");
       case "reference": return String(value.title ?? "");
       default: {
@@ -121,6 +159,11 @@
     if (a.action) return a.action;
     const act = part(fact, "action");
     if (act) return clip([act, part(fact, "object")].filter(Boolean).join(" "), 90);
+    if (fact.value && fact.value.type === "money.term_value") {
+      const { purpose, defined_as: name } = fact.value;
+      const what = name || (purpose && purpose !== "other" ? words(purpose) : "");
+      return clip([what, showValue(fact.value)].filter(Boolean).join(": "), 120);
+    }
     /* The words themselves say more than the fields of a plug-in's own type. */
     const own = fact.value && String(fact.value.type).includes(".");
     return a.term || (!own && showValue(fact.value)) || a.label || clip(clean(fact.text), 90);
@@ -129,7 +172,7 @@
   const kindName = (kind) => ({
     obligation: "Must", prohibition: "Must not", permission: "May", right: "May", "term.definition": "Defined term",
     "term.use": "Use of a defined term", "party.mention": "Mention of a party", governing_law: "Governing law",
-    percent: "Percentage", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
+    percent: "Percentage", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
   }[kind] || (isKind(kind, "finding") ? "Drafting check" : words(kind)));
 
   /* Join a result to its text. A fact whose quote does not match the text is refused, not repaired. */
@@ -275,13 +318,27 @@
     return date ? { date, fixed: Boolean(anchorOf(fact).fixed), rule: `${showValue(value)} ${sign < 0 ? "before" : "after"} ` } : { why: "Cannot be counted" };
   }
 
+  /* Set real output beside the sample facts, for the kinds that were run. */
+  function compare(real, sample, kinds) {
+    const covered = new Set(kinds.map(groupOf));
+    const usable = (doc) => doc.facts.filter((f) => covered.has(f.group) && !isClause(f) && !isMention(f));
+    const ours = usable(real), theirs = usable(sample);
+    const shared = (a, b) => (a.group === b.group ? Math.max(0, Math.min(a.to, b.to) - Math.max(a.from, b.from)) : 0);
+    const size = (f) => f.to - f.from;
+    return {
+      total: theirs.length,
+      missed: theirs.filter((s) => !ours.some((r) => shared(r, s) * 2 >= size(s))),
+      extra: ours.filter((r) => !theirs.some((s) => shared(r, s) * 2 >= Math.min(size(r), size(s)))),
+    };
+  }
+
   function matches(fact, query) {
     if (!query) return true;
     const hay = [fact.text, titleOf(fact), kindName(fact.kind), showValue(fact.value), ...Object.values(fact.attributes)].join(" ").toLowerCase().replace(/\s+/g, " ");
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, matches };
+  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

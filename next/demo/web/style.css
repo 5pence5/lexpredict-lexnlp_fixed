@@ -49,6 +49,9 @@ h1 label { position: absolute; clip-path: inset(50%) }
 h1 select { font: 600 clamp(20px, 2.6vw, 30px)/1.15 var(--serif); border-color: transparent; padding-left: 0; margin-left: -4px; text-overflow: ellipsis }
 #open { flex: none }
 #summary { max-width: 75ch }
+#mode { margin: 6px 0 2px }
+#mode button { min-height: 44px }
+#about b.real { color: var(--money) }
 #about summary { font-size: 14px; padding: 3px 0; color: var(--ink) }
 #about b { color: var(--check); font-weight: 600 }
 #origin { color: var(--soft); font-size: 14px; max-width: 110ch }
@@ -173,11 +176,11 @@ dialog form { display: grid; gap: 10px }
   #tabs button { flex: 1; padding: 6px 2px; border-bottom: 0; border-top: 3px solid transparent; min-height: 50px; font-size: 15px }
   #card { position: fixed; left: 0; right: 0; bottom: 0; max-height: 58%; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 30px #0005; z-index: 5 }
   #card.tall { max-height: 92% }
-  body.picked #tools { display: none }
+  body.picked #tools, body.picked #mode { display: none }
   body.picked main { border-top: 1px solid var(--rule); margin-top: 6px }
   #strip { height: 32px } #strip i { height: 6px }
   #summary { font-size: 14px; line-height: 1.4 }
-  #summary:not(:has(+ #about[open])), body:not([data-view=text]) #strip { display: none }
+  #summary:not(:has(~ #about[open])), body:not([data-view=text]) #strip { display: none }
   #jump { max-width: none } .check { font-size: 13px; line-height: 1.2; flex: 0 1 150px }
 }
 @media (max-width: 380px) { .when { grid-template-columns: 1fr } .due { grid-template-columns: 88px minmax(0, 1fr) } }

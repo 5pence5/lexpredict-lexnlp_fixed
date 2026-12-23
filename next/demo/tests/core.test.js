@@ -135,3 +135,21 @@ test("the samples mark headings, so every fact after one belongs to it", () => {
     assert.equal(doc.parties.length, 2);
   }
 });
+
+test("formulas read as a person would write them", () => {
+  const n = (value) => ({ op: "const", value, form: "money", currency: "USD" });
+  const v = (name) => ({ op: "var", name });
+  const pay = { op: "div", left: { op: "sub", items: [v("Net Sales"), n("800000")] }, right: { op: "const", value: "2", form: "number" } };
+  assert.equal(X.showFormula(pay), "(Net Sales − $800,000) ÷ 2");
+  assert.equal(X.showFormula({ op: "mul", items: [{ op: "const", value: "0.015", form: "percent" }, v("Fees")] }), "1.5% × Fees");
+  assert.equal(X.showFormula({ op: "sub", items: [v("a"), { op: "sub", items: [v("b"), v("c")] }] }), "a − (b − c)");
+  assert.equal(X.showFormula({ op: "surprise" }), "Surprise");
+});
+
+test("real output is compared by place, and only for the kinds that ran", () => {
+  const text = "Pay $5 or the total of all fees by May 1, 2027";
+  const sample = X.load(text, wrap([fact("money", 4, "$5"), fact("formula", 10, "the total of all fees"), fact("date", 35, "May 1, 2027")]));
+  const real = X.load(text, wrap([fact("money.term", 4, "$5"), fact("money.cap", 14, "total")]));
+  const found = X.compare(real, sample, ["money", "money.term"]);
+  assert.deepEqual([found.total, found.missed.map((f) => f.kind), found.extra.length], [2, ["formula"], 0]);
+});

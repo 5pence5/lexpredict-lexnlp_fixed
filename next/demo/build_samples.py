@@ -1,4 +1,4 @@
-"""Turn hand-written facts.json files into results in the extraction/1 format.
+"""Turn facts.json files into results in the extraction/1 format.
 
 Every fact is located by an exact quote. The build stops on a quote that is
 missing or ambiguous, so a sample can never point at the wrong words.
@@ -322,7 +322,7 @@ def build(folder: Path) -> dict[str, Any]:
         },
         "sample": {
             "note": (
-                "Hand-made sample. No extractor produced these facts "
+                "Sample written by Claude, an AI model. No extractor produced these facts "
                 "and the confidence numbers are illustrative."
             ),
             "title": source["title"],

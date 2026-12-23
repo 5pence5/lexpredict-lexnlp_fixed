@@ -9,8 +9,12 @@ it came from, how confident the extractor is, and everything it links to.
 That opens the explorer in your browser with three public contracts. It needs
 Python 3.13 and nothing else, works offline, and listens only on your computer.
 
-**The three contracts carry hand-made sample facts, not extractor output.** The
-explorer says so on screen. It reads the 3.0 core's `extraction/1` format, so
+**The three contracts open with sample facts that Claude, an AI model, wrote by
+reading them.** They are not extractor output and no lawyer has checked them. "Real
+output" switches to what the 3.0 extractors really found, mistakes included, and
+the Checks view lists the differences. So far that covers money and percentages.
+
+The explorer reads the 3.0 core's `extraction/1` format, so
 real results open the same way:
 
 | To | Run |
@@ -40,8 +44,9 @@ appear, under "Other facts" and by their own name.
 ## Files
 
 - `web/`: the page. `core.js` holds the logic and `app.js` the screen.
-- `samples/`: the contracts and their hand-made facts. See `samples/README.md`.
-- `build_samples.py`: turns the hand-made facts into results.
+- `samples/`: the contracts and their sample facts. See `samples/README.md`.
+- `build_samples.py`: turns the sample facts into results.
+- `record_live.py`: runs the real extractors on the samples and keeps what they return.
 - `SOURCES.md`: where the contracts come from.
 
 ## Tests

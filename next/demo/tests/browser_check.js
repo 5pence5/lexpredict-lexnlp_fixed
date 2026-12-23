@@ -15,6 +15,7 @@ const url = "file://" + path.resolve(page_file);
   await Promise.all([["phone", 390, 844, "light"], ["small", 360, 640, "dark"], ["desktop", 1360, 850, "dark"], ["tablet", 900, 700, "light"]].map(async ([name, width, height, colorScheme]) => {
     const context = await browser.newContext({ viewport: { width, height }, colorScheme });
     const page = await context.newPage();
+    page.setDefaultTimeout(5000);
     const errors = [], requests = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("request", (r) => { if (!r.url().startsWith("file:")) requests.push(r.url()); });
@@ -76,6 +77,16 @@ const url = "file://" + path.resolve(page_file);
       await shot("source");
     }
     await page.keyboard.press("Escape");
+
+    /* Real output is never shown as a sample, nor the other way round. */
+    await page.click("[data-mode=real]");
+    assert.match(await page.innerText("#label"), /^Real extractor output/);
+    await page.click("#tabs [data-to=checks]");
+    assert.match(await page.innerText("#checks"), /sample facts? about/);
+    assert.ok(!/undefined|\bnull\b|\[object|NaN/.test(await page.innerText("#checks")));
+    await shot("real");
+    await page.click("[data-mode=sample]");
+    assert.match(await page.innerText("#label"), /^Sample written by Claude/);
 
     /* A new event date moves the due date. */
     await page.click("#tabs [data-to=dates]");

@@ -42,12 +42,15 @@ def load_samples() -> list[dict[str, Any]]:
     for name in ORDER:
         folder = HERE / "samples" / name
         result = json.loads(read_text(folder / "result.json"))
+        live = folder / "live.json"
         samples.append(
             {
                 "key": name,
                 "title": result["sample"]["title"],
                 "text": read_text(folder / "contract.txt"),
                 "result": result,
+                # Real extractor output, when some has been recorded.
+                "live": json.loads(read_text(live)) if live.is_file() else None,
             }
         )
     return samples
