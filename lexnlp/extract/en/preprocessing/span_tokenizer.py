@@ -8,9 +8,10 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
-from nltk import pos_tag, word_tokenize
+from nltk import word_tokenize
 
 from lexnlp.extract.common.text_beautifier import TextBeautifier
+from lexnlp.utils.nltk_models import pos_tag
 
 
 class SpanTokenizer:

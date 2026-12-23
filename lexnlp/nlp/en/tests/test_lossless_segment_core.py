@@ -1864,7 +1864,7 @@ class OverlapStructureRegressionTests(unittest.TestCase):
 
     def test_prebuilt_clause_and_table_drop_overlap_when_they_fit(self):
         for kind in (SegmentKind.CLAUSE, SegmentKind.TABLE):
-            with self.subTest(kind=kind):
+            with self.subTest(kind=kind.value):
                 hierarchy = self.protected_hierarchy(kind)
                 chunks = chunk_document(
                     hierarchy,
@@ -2114,7 +2114,7 @@ class OverlapStructureRegressionTests(unittest.TestCase):
         hierarchy = self.same_start_heading_hierarchy()
         for policy in ContainerPolicy:
             for name, kwargs in self.zero_overlap_modes():
-                with self.subTest(policy=policy, mode=name):
+                with self.subTest(policy=policy.value, mode=name):
                     chunks = chunk_document(
                         hierarchy,
                         container_policy=policy,
@@ -2159,7 +2159,7 @@ class OverlapStructureRegressionTests(unittest.TestCase):
         for policy in ContainerPolicy:
             for name, kwargs in self.zero_overlap_modes():
                 with self.subTest(
-                    policy=policy,
+                    policy=policy.value,
                     mode=name,
                     case="raw opt-out",
                 ):
@@ -2173,7 +2173,7 @@ class OverlapStructureRegressionTests(unittest.TestCase):
                     self.assert_integrity(chunks, fitting.source, 15)
 
                 with self.subTest(
-                    policy=policy,
+                    policy=policy.value,
                     mode=name,
                     case="oversized heading",
                 ):
@@ -2186,7 +2186,7 @@ class OverlapStructureRegressionTests(unittest.TestCase):
                     self.assert_integrity(chunks, oversized.source, 15)
 
                 with self.subTest(
-                    policy=policy,
+                    policy=policy.value,
                     mode=name,
                     case="later crossing fence",
                 ):

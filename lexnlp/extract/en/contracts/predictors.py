@@ -227,11 +227,11 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
         if predictions.empty:
             return unknown_classification
 
-        if predictions[0] < min_probability:
+        if predictions.iloc[0] < min_probability:
             return unknown_classification
 
-        next_closest_probability: float = 0.0 if len(predictions) < 2 else predictions[1]
-        if next_closest_probability > (predictions[0] * max_closest_probability):
+        next_closest_probability: float = 0.0 if len(predictions) < 2 else predictions.iloc[1]
+        if next_closest_probability > (predictions.iloc[0] * max_closest_probability):
             return unknown_classification
 
         return predictions.index[0]

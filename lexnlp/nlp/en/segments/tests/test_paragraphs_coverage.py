@@ -18,9 +18,31 @@ def test_splitlines_with_spans_pins_offsets() -> None:
     assert spans == [(0, 3), (3, 5)]
 
 
-def test_empty_text_reraises_value_error() -> None:
-    with pytest.raises(ValueError, match="0 sample"):
-        list(get_paragraph_spans(""))
+def test_empty_text_has_no_paragraphs() -> None:
+    assert list(get_paragraph_spans("")) == []
+
+
+class _UnusableModel:
+    def predict_proba(self, features):  # noqa: ANN001, ANN202
+        raise AssertionError("the model must not be asked")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Only one line.", ["Only one line."]),
+        ("One line.\nAnother line.", ["One line.\nAnother line."]),
+        ("First.\n\nSecond.", ["First.\n\n", "Second."]),
+        ("\n\nAfter blank lines.", ["\n\nAfter blank lines."]),
+        ("Договор аренды", ["Договор аренды"]),
+        ("\n", []),
+    ],
+)
+def test_texts_shorter_than_the_window_never_reach_the_model(
+    monkeypatch: pytest.MonkeyPatch, text: str, expected: list[str]
+) -> None:
+    monkeypatch.setattr(paragraphs, "PARAGRAPH_SEGMENTER_MODEL", _UnusableModel())
+    assert [paragraph for _, _, paragraph in get_paragraph_spans(text)] == expected
 
 
 class _FeatureMismatchModel:
@@ -42,4 +64,14 @@ class _OtherErrorModel:
 def test_other_value_error_reraises(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(paragraphs, "PARAGRAPH_SEGMENTER_MODEL", _OtherErrorModel())
     with pytest.raises(ValueError, match="unrelated model failure"):
-        list(get_paragraph_spans("Some text here.\n"))
+        list(get_paragraph_spans("Some text here.\n" * 5))
+
+
+def test_text_without_predicted_breaks_is_one_paragraph(monkeypatch: pytest.MonkeyPatch) -> None:
+    class _NoBreaks:
+        def predict_proba(self, features):  # noqa: ANN001, ANN202
+            return [[1.0, 0.0]] * len(features)
+
+    monkeypatch.setattr(paragraphs, "PARAGRAPH_SEGMENTER_MODEL", _NoBreaks())
+    text = "Some text here.\n" * 5
+    assert list(get_paragraph_spans(text)) == [(0, len(text), text)]

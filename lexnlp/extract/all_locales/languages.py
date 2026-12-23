@@ -7,7 +7,6 @@ __email__ = "support@contraxsuite.com"
 
 
 import locale
-from collections.abc import Sequence
 
 
 class LocaleContextManager:
@@ -19,7 +18,9 @@ class LocaleContextManager:
             category (int): The LC_* category to modify (e.g., locale.LC_TIME).
             _locale (str | tuple[str, str] | None): The desired locale (a locale string, a two-item (language, encoding) tuple, or None).
         """
-        self._original_locale: Sequence = locale.getlocale()
+        # Query the category being changed. ``locale.getlocale()`` reports
+        # LC_CTYPE, so restoring from it rewrote LC_NUMERIC on exit.
+        self._original_locale: str = locale.setlocale(category)
         self.category: int = category
         self.locale: str = _locale
 

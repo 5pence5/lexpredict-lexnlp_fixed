@@ -9,6 +9,7 @@ __email__ = "support@contraxsuite.com"
 import codecs
 import os
 import shutil
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pandas
@@ -41,16 +42,9 @@ class LayeredDefinitionDetector:
         Loads archive with two model pickle files (model_definition,
         model_term)
         """
-        file_folder = os.path.dirname(file_path)
-        temp_folder = os.path.join(file_folder, "unpack_def_model_temp")
-        try:
-            shutil.rmtree(temp_folder)
-        # pylint: disable=bare-except
-        except:
-            pass
-        os.mkdir(temp_folder)
-
-        try:
+        # A private directory: this runs at import, and processes that started
+        # together used to delete each other's half-unpacked models.
+        with TemporaryDirectory(prefix="lexnlp_definition_model_") as temp_folder:
             with ZipFile(file_path) as z:
                 z.extractall(temp_folder)
 
@@ -66,8 +60,6 @@ class LayeredDefinitionDetector:
                     self.model_term.load(member_path)
                 else:
                     raise RuntimeError(f'Found unknown file "{file_name}" in packed model')
-        finally:
-            shutil.rmtree(temp_folder, ignore_errors=True)
         self.initialized = True
 
     def get_annotations(self, sentence: str) -> list[DefinitionAnnotation]:

@@ -90,6 +90,14 @@ DEFAULT_TRUSTED_ALLOWLIST: frozenset[str] = frozenset(
     }
 )
 
+#: Tree internals used by the models LexNLP ships or trains itself. skops
+#: trusted this type implicitly up to 0.13; later releases report it, because a
+#: crafted file can hold node indices that scikit-learn follows out of bounds.
+#: Our own artifacts are not crafted, so the loaders for them opt in through
+#: ``extra_trusted``. It stays out of :data:`DEFAULT_TRUSTED_ALLOWLIST` so that
+#: loading somebody else's file remains an explicit decision.
+OWN_ARTIFACT_EXTRA_TRUSTED: tuple[str, ...] = ("sklearn.tree._tree.Tree",)
+
 
 def is_skops_path(path: Path) -> bool:
     """Return ``True`` when ``path`` is a skops artifact (by suffix)."""
@@ -114,7 +122,8 @@ def load_bundled_model(legacy_path: str | Path, **load_kwargs: Any) -> Any:
     legacy = Path(legacy_path)
     skops_sibling = legacy.with_suffix(CANONICAL_SUFFIX)
     if skops_sibling.exists():
-        return load_model(skops_sibling, trusted=True, **load_kwargs)
+        extra_trusted = (*OWN_ARTIFACT_EXTRA_TRUSTED, *load_kwargs.pop("extra_trusted", ()))
+        return load_model(skops_sibling, trusted=True, extra_trusted=extra_trusted, **load_kwargs)
     return load_model(legacy, **load_kwargs)
 
 

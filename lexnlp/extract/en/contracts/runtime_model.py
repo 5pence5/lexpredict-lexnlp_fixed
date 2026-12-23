@@ -22,7 +22,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
-from lexnlp.ml.model_io import dump_model, load_model
+from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, dump_model, load_model
 
 LOGGER = logging.getLogger(__name__)
 
@@ -51,7 +51,7 @@ def load_pipeline_for_tag(tag: str) -> Pipeline:
     path = ensure_tag_downloaded(tag)
     # ``trusted=True`` because this path loads artifacts this project
     # produced itself (training pipelines pinned to sklearn estimators).
-    return load_model(path, trusted=True)
+    return load_model(path, trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)
 
 
 def _extract_label(member_name: str) -> str:

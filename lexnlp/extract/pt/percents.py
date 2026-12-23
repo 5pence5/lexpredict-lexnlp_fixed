@@ -20,7 +20,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
-from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity, round_amount
 
 # Surface forms: "12,5%", "12.5 %", "doze por cento",
 # "12,5 por cento". We also accept the abbreviation "p.c." commonly used in
@@ -46,7 +46,7 @@ def get_percent_annotations(text: str, float_digits: int = 4) -> Iterator[Percen
         sign = "%" if unit == "%" else "por cento"
         fraction = amount * Decimal("0.01")
         if float_digits is not None:
-            fraction = round(fraction, float_digits)
+            fraction = round_amount(fraction, float_digits)
         yield PercentAnnotation(
             coords=match.span("text"),
             text=match.group("text"),

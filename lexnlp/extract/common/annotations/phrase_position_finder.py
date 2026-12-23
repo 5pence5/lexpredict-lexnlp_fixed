@@ -73,8 +73,10 @@ class PhrasePositionFinder:
                 start = ctos[con_word_start + len(word) - 1] + 1
                 phrases[i] = (phrase[0], ctos[con_word_start], start)
                 continue
-            con_word_start = min(cstart, len(ctos) - 1)
-            if con_word_start < 0:
+            con_word_start = cstart
+            if con_word_start >= len(ctos):
+                # Only spaces are left, so neither this phrase nor any later one
+                # can be located.
                 break
             src_index = ctos[con_word_start]
             w_end = src_index + len(src_word)

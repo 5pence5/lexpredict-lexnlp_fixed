@@ -7,6 +7,7 @@ __email__ = "support@contraxsuite.com"
 
 
 import datetime
+import logging
 from collections.abc import Generator
 
 import regex as re
@@ -17,6 +18,8 @@ from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
 from lexnlp.extract.common.dates import DateParser
 from lexnlp.extract.common.dates_classifier_model import REG_NUMBER, split_date_words
 from lexnlp.extract.de.date_model import DE_ALPHA_CHAR_SET, MONTH_NAMES
+
+LOGGER = logging.getLogger(__name__)
 
 MONTH_NAMES_LOWER = set([m.lower() for m in MONTH_NAMES])
 MONTH_NAMES_SHORT = set([m[:3].lower() for m in MONTH_NAMES])
@@ -145,12 +148,14 @@ class DeDateParser(DateParser):
         Raises:
             RuntimeError: If a text segment is empty or no language is defined for parsing.
         """
-        if text is not None:
-            self.text = text.replace("\n", " ")
+        session = self._new_session(text, locale)
         # Guard against callers that constructed the parser without seeding
         # ``self.text``; treat that as an empty input rather than raising.
-        if not self.text:
+        if not session.text:
             return
+        yield from session._extract_annotations(strict)
+
+    def _extract_annotations(self, strict: bool) -> Generator[DateAnnotation]:
         # The parts keep their positions in the text
         separators = [m.span() for m in CUSTOM_DATES_SEPARATOR.finditer(self.text)]
         part_starts = [0, *(end for _, end in separators)]
@@ -159,8 +164,6 @@ class DeDateParser(DateParser):
             text_part = self.text[part_start:part_end]
             if not text_part.strip():
                 continue
-            self.locale.language = (locale.language if locale else "") or self.locale.language
-
             if not self.locale.language:
                 raise RuntimeError("Define text and language.")
 
@@ -168,8 +171,8 @@ class DeDateParser(DateParser):
             # First try dateparser searcher
             try:
                 self.dates = self.get_dateparser_dates(text_part, strict)
-            except Exception as e:
-                print(str(e))
+            except Exception:
+                LOGGER.warning("dateparser failed to search the text", exc_info=True)
 
             # Next try custom search logic
             self.get_extra_dates(strict)

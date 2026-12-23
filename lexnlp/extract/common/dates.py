@@ -12,9 +12,12 @@ __email__ = "support@contraxsuite.com"
 
 
 # pylint: disable=bare-except,broad-except,unused-argument
+import copy
 import datetime
+import logging
 import re
 import string
+import threading
 from collections.abc import Generator
 from importlib import import_module
 from typing import Any
@@ -24,6 +27,18 @@ from dateparser.search import search_dates
 from lexnlp.extract.all_locales.languages import Locale
 from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
 from lexnlp.extract.common.dates_classifier_model import get_date_features
+
+LOGGER = logging.getLogger(__name__)
+
+#: ``dateparser.search`` keeps the language of the call in progress on a
+#: module-level singleton, so two threads searching in different languages
+#: overwrite each other. It is pure Python and holds the GIL throughout, so
+#: serialising it costs no parallelism.
+_DATEPARSER_SEARCH_LOCK = threading.RLock()
+
+#: No date is written as this many digits in a row, but dateparser's patterns
+#: take quadratic time on such runs (seconds for a thousand digits).
+_LONG_DIGIT_RUN_RE = re.compile(r"\d{25,}")
 
 
 class LocaleInfoImport:
@@ -93,7 +108,29 @@ class DateParser:
             "STRICT_PARSING": strict,
             "DATE_ORDER": LocaleInfoImport(self.locale).date_order,
         }
-        return search_dates(text, languages=[self.locale.language], settings=settings) or []
+        if text:
+            text = _LONG_DIGIT_RUN_RE.sub(lambda run: "x" * len(run.group()), text)
+        with _DATEPARSER_SEARCH_LOCK:
+            dates = search_dates(text, languages=[self.locale.language], settings=settings)
+        return dates or []
+
+    def _new_session(self, text: str | None, locale: Locale | None) -> "DateParser":
+        """
+        Return a copy of this parser that owns the state of a single extraction.
+
+        The locale modules publish one shared parser instance, and extraction
+        keeps its text, candidate dates and language on ``self``. Working on a
+        copy stops concurrent (or merely interleaved) calls from reading each
+        other's documents.
+        """
+        session = copy.copy(self)
+        session.locale = copy.copy(self.locale)
+        session.dates = []
+        if text is not None:
+            session.text = text.replace("\n", " ")
+        if locale and locale.language:
+            session.locale.language = locale.language
+        return session
 
     def get_extra_dates(self, strict: bool):
         """
@@ -184,12 +221,15 @@ class DateParser:
         Raises:
             RuntimeError: If neither `text` nor the parser's locale language is defined.
         """
-        if text is not None:
-            self.text = text.replace("\n", " ")
-        self.locale.language = (locale.language if locale else "") or self.locale.language
-
-        if not self.text or not self.locale.language:
+        session = self._new_session(text, locale)
+        if session.text is None or not session.locale.language:
             raise RuntimeError("Define text and language.")
+        # An empty document has no dates; only a missing one is a caller error.
+        if session.text:
+            yield from session._extract_annotations(strict)
+
+    def _extract_annotations(self, strict: bool) -> Generator[DateAnnotation]:
+        """Run the extraction; call only on a parser returned by ``_new_session``."""
 
         self.dates = []  # not the ones of the previous text, in case the search fails
         # First try dateparser searcher. Pass the newline-normalised text so
@@ -197,9 +237,8 @@ class DateParser:
         # "28 de abril e 17 de\nnovembro de 1995".
         try:
             self.dates = self.get_dateparser_dates(self.text, strict)
-        except Exception as e:
-            # TODO: add logging
-            print(str(e))
+        except Exception:
+            LOGGER.warning("dateparser failed to search the text", exc_info=True)
 
         # Next try custom search logic
         self.get_extra_dates(strict)

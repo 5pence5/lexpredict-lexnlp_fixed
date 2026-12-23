@@ -26,7 +26,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
-from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity, round_amount
 
 # Brazilian Real and common foreign currencies seen in Brazilian contracts.
 _CURRENCY_SYMBOL_TO_CODE: dict[str, str] = {
@@ -105,7 +105,7 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
         if amount is None:
             continue
         if float_digits is not None:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         currency = _normalize_currency(match.group("currency"))
         prefixed_sums[span[1]] = (amount, currency)
         yield MoneyAnnotation(
@@ -127,7 +127,7 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
         if amount is None:
             continue
         if float_digits is not None:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         currency = _normalize_currency(match.group("currency"))
         # "R$ 1.000,00 (mil reais)" is one sum, written twice
         if any(
