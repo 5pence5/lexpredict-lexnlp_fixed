@@ -479,7 +479,9 @@ def _with_following(text: str, found: list[_Citation]) -> list[_Citation]:
 
 
 def _slug(report: Report) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", report.abbr.lower().replace("&", "and")).strip("-")
+    return re.sub(
+        r"[^a-z0-9]+", "-", report.abbr.lower().replace("&", "and").replace("'", "")
+    ).strip("-")
 
 
 def _in_years(report: Report, year: int) -> bool:

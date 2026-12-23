@@ -45,6 +45,17 @@ _SI = re.compile(
     r"\s{0,2}(?P<year>(?:19|20)[0-9]{2})\s{0,2}" + _NO + r"\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
     r"(?P<series>(?:\s{0,2}\((?:W|C|N\.?\s?I|L|S|Cy)\.?\s?[0-9]{1,4}\)){0,3})"
 )
+_NEXT_INSTRUMENT = re.compile(
+    r"\s{0,2}(?:,(?:\s{1,2}and)?|and|or)\s{1,2}(?:(?P<year>(?:19|20)[0-9]{2})/(?P<number>[0-9]{1,4})(?![0-9/])"
+    r"|(?P<bare>[0-9]{2,4})(?=[,;.)]|\s{1,2}and\b|\s*$))"
+)
+_MEASURE = re.compile(
+    r"(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
+)
+_LATER_NUMBER = re.compile(
+    r"\s{0,2}[(\[]?\s?[Nn]o\.?\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
+    r"(?:\s{0,2}\((?:N\.?\s?I|W|C)\.?\s?[0-9]{1,3}\))?[)\]]?"
+)
 _CHAPTER = re.compile(
     r"(?<![0-9/])(?P<year>1[2-9][0-9]{2}|20[0-9]{2})\s{1,2}(?P<kind>c(?:h|ap)?\.?|asp|anaw|asc|nawm|dsc|dccc)"
     r"\s{0,2}(?P<number>[0-9]{1,3})(?![0-9])(?P<ni>\s{0,2}\(N\.?\s?I\.?\))?"
@@ -313,8 +324,10 @@ def _chapter_paths(
             else table.by_number("apni", year, number)
         )
     if int(year) >= 1963:
-        return (f"ukpga/{year}/{number}",)
-    for code in ("ukpga", "apgb", "aep"):
+        path = f"ukpga/{year}/{number}"
+        # A Northern Ireland Act cited without "(N.I.)" shows when Westminster has no such chapter.
+        return (path,) if table.get(path) else table.by_number("apni", year, number) or (path,)
+    for code in ("ukpga", "apgb", "aep", "apni"):
         found = table.by_number(code, year, number)
         if found:
             return found
@@ -338,10 +351,34 @@ def _regnal_paths(match: re.Match[str], table: TitleTable) -> tuple[str, ...]:
     return tuple(p for p in paths if table.get(p))
 
 
+def _more_instruments(text: str, first: re.Match[str], table: TitleTable) -> Iterator[_Mention]:
+    """Read the rest of "S.I. 2008/2848, 2011/1043, 2053 and 2012/1659"."""
+    if first["series"] or "/" not in first[0]:
+        return
+    series = _si_paths(first, table)[0].partition("/")[0]
+    year, end = first["year"], first.end()
+    while match := _NEXT_INSTRUMENT.match(text, end):
+        year = match["year"] or year
+        number = match["number"] or match["bare"]
+        path = f"{series}/{year}/{number}"
+        if series in {"uksi", "wsi", "nisi"}:
+            path = next(
+                (p for p in (f"{k}/{year}/{number}" for k in ("wsi", "nisi")) if table.get(p)),
+                f"uksi/{year}/{number}",
+            )
+        start = match.start("year") if match["year"] else match.start("bare")
+        yield _Mention(start, match.end(), "number", (path,), year=year)
+        end = match.end()
+
+
 def _numbers(text: str, table: TitleTable) -> Iterator[_Mention]:
     for match in _SI.finditer(text):
         paths = _si_paths(match, table)
         yield _Mention(match.start(), match.end(), "number", paths, year=match["year"])
+        yield from _more_instruments(text, match, table)
+    for match in _MEASURE.finditer(text):
+        path = f"ukcm/{match['year']}/{match['number']}"
+        yield _Mention(match.start(), match.end(), "number", (path,), year=match["year"])
     for match in _CHAPTER.finditer(text):
         paths = _chapter_paths(
             match["kind"], match["year"], match["number"], bool(match["ni"]), table
@@ -526,9 +563,21 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
                 paths = _chapter_paths(
                     chapter["kind"], mention.year, chapter["number"], bool(chapter["ni"]), table
                 )
-                works = tuple(w for w in mention.works if w in paths) or mention.works or paths
+                works = tuple(w for w in mention.works if w in paths)
+                if not works:
+                    # "Finance Act 2003 (c. 40)": one of the two is a slip, so offer both.
+                    works = tuple(dict.fromkeys((*mention.works, *paths)))
                 mention = replace(  # noqa: PLW2901
                     mention, end=chapter.end(), rule="title-and-number", works=works
+                )
+        later = _LATER_NUMBER.match(text, mention.end)
+        if later and mention.rule.startswith("title") and mention.works:
+            works = tuple(
+                w for w in mention.works if w.endswith(f"/{mention.year}/{later['number']}")
+            )
+            if works:
+                mention = replace(  # noqa: PLW2901
+                    mention, end=later.end(), rule="title-and-number", works=works
                 )
         # "Purchase Order 2019" is not an instrument unless a number says so.
         if mention.rule == "title-unknown":

@@ -3,15 +3,13 @@
 
 import json
 import re
-import sys
 from pathlib import Path
 
 import pytest
 
-PACK = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PACK))
+from lexnext.packs.uk import identifiers as ids
 
-import identifiers as ids  # noqa: E402
+PACK = Path(ids.__file__).parent
 
 # function name, raw text, normalised value, valid
 ACCEPTED: list[tuple[str, str, str, bool | None]] = [
@@ -30,7 +28,12 @@ ACCEPTED: list[tuple[str, str, str, bool | None]] = [
     ("vat_number", "XI339072747", "XI339072747", True),
     ("vat_number", "339072747001", "GB339072747001", True),
     ("vat_number", "GB 100 0000 34", "GB100000034", True),  # made up: 8 + 34 + 55 = 97
-    ("vat_number", "GB 100 0000 89", "GB100000089", True),  # the same digits in the older scheme: 8 + 89 = 97
+    (
+        "vat_number",
+        "GB 100 0000 89",
+        "GB100000089",
+        True,
+    ),  # the same digits in the older scheme: 8 + 89 = 97
     ("vat_number", "GB339072748", "GB339072748", False),
     ("vat_number", "GB339072748001", "GB339072748001", False),
     ("vat_number", "000000000", "GB000000000", False),
@@ -217,7 +220,14 @@ def test_every_function(name: str) -> None:
     """Every function has both kinds of example, and copes with empty, unrelated and non-ASCII text."""
     assert name in {row[0] for row in ACCEPTED}
     assert name in {row[0] for row in REJECTED}
-    for raw in ("", " ", "-", "not an identifier", "\u0661\u0662\u0663\u0664\u0665\u0666", "\u017f" * 8):
+    for raw in (
+        "",
+        " ",
+        "-",
+        "not an identifier",
+        "\u0661\u0662\u0663\u0664\u0665\u0666",
+        "\u017f" * 8,
+    ):
         assert getattr(ids, name)(raw) is None
 
 
@@ -247,7 +257,14 @@ def test_company_types_data() -> None:
     data = json.loads((PACK / "data" / "company_types.json").read_text(encoding="utf-8"))
     assert len({entry["id"] for entry in data}) == len(data)
     for entry in data:
-        assert set(entry) == {"id", "name", "abbreviations", "jurisdictions", "legal_basis", "register"}
+        assert set(entry) == {
+            "id",
+            "name",
+            "abbreviations",
+            "jurisdictions",
+            "legal_basis",
+            "register",
+        }
         assert re.fullmatch(r"[a-z-]+", entry["id"])
         assert set(entry["jurisdictions"]) <= {"gb", "gb-eaw", "gb-sct", "gb-nir"}
         assert entry["legal_basis"]

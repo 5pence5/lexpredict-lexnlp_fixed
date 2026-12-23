@@ -19,7 +19,8 @@ def normalise(token: str) -> str:
     """Reduce a word to the form used for comparing titles."""
     if token == "&":  # noqa: S105
         return "and"
-    return "".join(c for c in token.lower() if c.isalnum())
+    word = "".join(c for c in token.lower() if c.isalnum())
+    return "northern ireland" if word == "ni" else word
 
 
 def normalise_title(title: str) -> str:
