@@ -15,7 +15,8 @@ for item in extract("See section 172(1)(a) of the Companies Act 2006.", locale="
 | Kind | What | Extractor |
 |---|---|---|
 | `citation.legislation` | Acts of every UK parliament and assembly, statutory instruments, Church Measures and retained EU law, down to the exact provision | `uk.legislation` |
-| `citation.rule` | Court rules (CPR, FPR, Criminal Procedure Rules, Rules of the Court of Session) and CPR Practice Directions | `uk.legislation` |
+| `citation.rule` | Rules of courts and tribunals made by statutory instrument: CPR, FPR, criminal, insolvency and tribunal rules, the Scottish and Northern Irish rules, and the old RSC and CCR Orders | `uk.legislation` |
+| `citation.rule` | Practice Directions, pre-action protocols, the FCA Handbook, the PRA Rulebook and the Takeover Code | `uk.rulebooks` |
 | `citation.case` | Neutral citations and about 300 series of law reports, with the case name in `title` | `uk.cases` |
 | `citation.court` | Courts and tribunals named in the text, and phrases such as "the courts of England and Wales" | `uk.courts` |
 | `identifier.*` | The numbers below | `uk.numbers` |
@@ -50,7 +51,10 @@ and UPN. It is `None` for the rest. HM Revenue and Customs does not publish the 
 | `ukrep:` | `ukrep:ac/1932/562`, `ukrep:sc/1964/hl/28` | Law report: series, year or volume, page |
 | `ukcourt:` | `ukcourt:ewhc/ch` | One court |
 | `ukcourts:` | `ukcourts:gb-eaw` | All the courts of a jurisdiction |
-| `ukpd:` | `ukpd:cpr/7a#paragraph_4.2` | Practice Direction |
+| `ukpd:` | `ukpd:cpr/7a#paragraph_4.2`, `ukpd:fpr/12j`, `ukpd:protocol/personal-injury-claims` | Practice Direction or protocol |
+| `ukfca:` | `ukfca:cobs/4.2.1/1` | FCA Handbook: sourcebook, rule, paragraph. The letter R, G or E is in `fields` as `status` |
+| `ukpra:` | `ukpra:outsourcing/2.1` | PRA Rulebook: Part and rule |
+| `uktakeover:` | `uktakeover:2.6/a` | Takeover Code rule |
 
 High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch)` and `[2012] EWHC 10` have one id.
 
@@ -67,14 +71,19 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
   like rule a match out. A court name used in many countries needs a sign of the UK nearby.
 - **Slips in a title.** "Contract (Right of Third Parties) Act 1999" finds the 1999 Act, with a lower score. Only small words
   and plurals may differ, and the year must be right.
-- **FOIA** counts as the UK Act where the document names other UK law and nothing American.
+- **The country of a document** comes from `lexnext.packs.homeland`, which the American pack uses too: the governing-law
+  clause first, then the words of the whole text. FOIA, the Freedom of Information Act and other names that both countries
+  have are read as British only in a British document. A U.S.C. citation after the name always makes it American.
+- **Laws without a year** ("the Data Protection Act") are read only in a British document. Where several Acts fit, `status` is
+  `ambiguous` and `candidates` lists them. For some well-known names, such as the Insolvency Act, the amending Acts of
+  the same name are left out.
 - **EU legislation, EU cases, ECLI, IBAN, LEI and ISIN** belong to the EU pack. This pack covers the retained versions, such as UK GDPR.
 
 ## Known gaps
 
-- Court rules are the weakest part: about a third of those in the held-back passages were missed.
 - Lower-case titles ("companies act 2006"), titles split by a hyphen at a line end, and "SI 1833 of 1998".
-- The FCA Handbook, the Takeover Code, Rules of the Supreme Court orders and institutional arbitration rules.
+- Arbitration rules, notes to the Takeover Code, and FCA Handbook annexes and transitional provisions.
+- Practice Directions, the Takeover Code and the PRA Rulebook have no link to the exact rule.
 - Foreign Acts that share title and year with a UK Act, when nothing nearby names the country.
 - Local Acts, and private Acts before 1801.
 - Sort codes and account numbers are checked for shape only. The industry's check needs a licensed table.
