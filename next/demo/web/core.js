@@ -460,9 +460,18 @@
     for (const raw of result.changes) {
       const before = side("old", raw.old), after = side("new", raw.new);
       if (before === undefined || after === undefined) { refused.push(raw); continue; }
-      changes.push({ kind: String(raw.kind), direction: raw.direction, summary: String(raw.summary || words(raw.kind)), before, after, level: raw.substantive === false ? "same" : raw.explained === false ? "check" : "change" });
+      changes.push({ kind: String(raw.kind), direction: raw.direction, summary: String(raw.summary || words(raw.kind)), before, after, about: typeof raw.about === "string" ? raw.about : null, importance: typeof raw.importance === "number" ? raw.importance : null, effects: Object.entries(raw.effects || {}).filter(([, e]) => e === "better" || e === "worse"), level: raw.substantive === false ? "same" : raw.explained === false ? "check" : "change" });
     }
     return { changes, refused };
+  }
+
+  /* What matters most comes first. For a party, what makes it worse off goes up, then what helps it. */
+  function rankChanges(changes, party = "") {
+    const weight = (c) => {
+      const effect = (c.effects.find(([name]) => name === party) || [])[1];
+      return (c.level === "same" ? -1 : 0) + (c.importance ?? 0) + (effect === "worse" ? 0.3 : effect === "better" ? 0.1 : 0);
+    };
+    return [...changes].sort((a, b) => weight(b) - weight(a));
   }
 
   function matches(fact, query) {
@@ -471,7 +480,7 @@
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges };
+  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges, rankChanges };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

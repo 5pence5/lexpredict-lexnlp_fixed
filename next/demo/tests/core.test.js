@@ -259,3 +259,15 @@ test("the core's own due dates come before a simple count", () => {
   assert.equal(X.anchorOf(waiting).name, "receipt");
   assert.equal(X.isoDay(X.due(waiting, new Date(2030, 0, 1, 12)).date), "2030-01-06");
 });
+
+test("changes are ranked, and a party's losses go first", () => {
+  const change = (summary, more) => ({ kind: "amount", summary, substantive: true, explained: true, old: null, new: null, ...more });
+  const { changes } = X.loadChanges("a", "b", { changes: [
+    change("wording", { substantive: false, importance: 0 }), change("small", { importance: 0.6, effects: { Buyer: "worse" } }),
+    change("big", { importance: 0.8, about: "fee" }), change("plain"),
+  ] });
+  const order = (party) => X.rankChanges(changes, party).map((c) => c.summary);
+  assert.deepEqual(order(), ["big", "small", "plain", "wording"]);
+  assert.deepEqual(order("Buyer"), ["small", "big", "plain", "wording"]);
+  assert.deepEqual(changes[1].effects, [["Buyer", "worse"]]);
+});

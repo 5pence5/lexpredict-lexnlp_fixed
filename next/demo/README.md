@@ -50,6 +50,7 @@ are read in the browser and stay on your computer.
 - **Facts:** search everything, by kind and confidence.
 - **Checks:** undefined terms, wrong cross-references and other drafting problems.
 - **Changes:** what differs between two versions, with the words before and after.
+  What matters most comes first, or what is worse for the party you pick.
   "Check this" marks wording that no rule could explain. The hosting agreement has
   an example, whose newer version holds changes that Claude made for the demo.
 

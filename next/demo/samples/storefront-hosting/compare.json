@@ -28,7 +28,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 34,
      "end": 72
@@ -36,7 +36,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 34,
      "end": 72
@@ -50,7 +50,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 92,
      "end": 497
@@ -58,7 +58,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 92,
      "end": 497
@@ -72,7 +72,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 517,
      "end": 625
@@ -80,7 +80,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "SITE DEVELOPMENT AND HOSTING AGREEMENT",
      "start": 517,
      "end": 625
@@ -152,7 +152,7 @@
      "end": 1404
     }
    ],
-   "similarity": 0.9877,
+   "similarity": 0.9879,
    "moved": false,
    "renumbered": false
   },
@@ -262,7 +262,7 @@
      "end": 2810
     }
    ],
-   "similarity": 0.8255,
+   "similarity": 0.8816,
    "moved": false,
    "renumbered": false
   },
@@ -273,28 +273,6 @@
      "label": "1.8",
      "heading": null,
      "start": 3001,
-     "end": 3109
-    }
-   ],
-   "new": [
-    {
-     "label": "1.7",
-     "heading": null,
-     "start": 2830,
-     "end": 2938
-    }
-   ],
-   "similarity": 1.0,
-   "moved": false,
-   "renumbered": true
-  },
-  {
-   "status": "matched",
-   "old": [
-    {
-     "label": "1.8",
-     "heading": null,
-     "start": 3155,
      "end": 3470
     }
    ],
@@ -302,13 +280,13 @@
     {
      "label": "1.7",
      "heading": null,
-     "start": 2984,
+     "start": 2830,
      "end": 3299
     }
    ],
    "similarity": 1.0,
    "moved": false,
-   "renumbered": false
+   "renumbered": true
   },
   {
    "status": "matched",
@@ -636,7 +614,7 @@
      "end": 6430
     }
    ],
-   "similarity": 0.8148,
+   "similarity": 1.0,
    "moved": false,
    "renumbered": false
   },
@@ -702,7 +680,7 @@
      "end": 7238
     }
    ],
-   "similarity": 0.9549,
+   "similarity": 0.9548,
    "moved": false,
    "renumbered": false
   },
@@ -867,28 +845,6 @@
      "label": "6.2",
      "heading": null,
      "start": 9183,
-     "end": 9293
-    }
-   ],
-   "new": [
-    {
-     "label": "6.2",
-     "heading": null,
-     "start": 9052,
-     "end": 9162
-    }
-   ],
-   "similarity": 1.0,
-   "moved": false,
-   "renumbered": false
-  },
-  {
-   "status": "matched",
-   "old": [
-    {
-     "label": "6.2",
-     "heading": null,
-     "start": 9340,
      "end": 9428
     }
    ],
@@ -896,7 +852,7 @@
     {
      "label": "6.2",
      "heading": null,
-     "start": 9209,
+     "start": 9052,
      "end": 9297
     }
    ],
@@ -977,28 +933,6 @@
      "label": "7.2",
      "heading": "Mutual Covenants as to Advertisements",
      "start": 10611,
-     "end": 10849
-    }
-   ],
-   "new": [
-    {
-     "label": "7.2",
-     "heading": "Mutual Covenants as to Advertisements",
-     "start": 10479,
-     "end": 10717
-    }
-   ],
-   "similarity": 1.0,
-   "moved": false,
-   "renumbered": false
-  },
-  {
-   "status": "matched",
-   "old": [
-    {
-     "label": "7.2",
-     "heading": "Mutual Covenants as to Advertisements",
-     "start": 10895,
      "end": 11163
     }
    ],
@@ -1006,7 +940,7 @@
     {
      "label": "7.2",
      "heading": "Mutual Covenants as to Advertisements",
-     "start": 10763,
+     "start": 10479,
      "end": 11031
     }
    ],
@@ -1098,7 +1032,7 @@
      "end": 12837
     }
    ],
-   "similarity": 0.9205,
+   "similarity": 0.9199,
    "moved": false,
    "renumbered": false
   },
@@ -1373,28 +1307,6 @@
      "label": "10.6",
      "heading": "Severability",
      "start": 17561,
-     "end": 17678
-    }
-   ],
-   "new": [
-    {
-     "label": "10.6",
-     "heading": "Severability",
-     "start": 17403,
-     "end": 17520
-    }
-   ],
-   "similarity": 1.0,
-   "moved": false,
-   "renumbered": false
-  },
-  {
-   "status": "matched",
-   "old": [
-    {
-     "label": "10.6",
-     "heading": "Severability",
-     "start": 17724,
      "end": 17890
     }
    ],
@@ -1402,7 +1314,7 @@
     {
      "label": "10.6",
      "heading": "Severability",
-     "start": 17566,
+     "start": 17403,
      "end": 17732
     }
    ],
@@ -1502,7 +1414,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "THE DEERSKIN COMPANIES, INC. HANOVER DIRECT, INC",
      "start": 18988,
      "end": 19052
@@ -1510,7 +1422,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "THE DEERSKIN COMPANIES, INC. HANOVER DIRECT, INC",
      "start": 18830,
      "end": 18894
@@ -1524,7 +1436,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "By By ------------------------------ --------------------------",
      "start": 19054,
      "end": 19173
@@ -1532,7 +1444,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "By By ------------------------------ --------------------------",
      "start": 18896,
      "end": 19015
@@ -1546,7 +1458,7 @@
    "status": "matched",
    "old": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "By By ------------------------------ --------------------------",
      "start": 19181,
      "end": 19298
@@ -1554,7 +1466,7 @@
    ],
    "new": [
     {
-     "label": null,
+     "label": "10.2",
      "heading": "By By ------------------------------ --------------------------",
      "start": 19023,
      "end": 19140
@@ -1586,7 +1498,7 @@
    "direction": "changed",
    "substantive": true,
    "explained": true,
-   "summary": "Party changed: “HDI” became “The Company”.",
+   "summary": "This duty moved from “HDI” to “The Company”.",
    "old": {
     "start": 1211,
     "end": 1214,
@@ -1611,14 +1523,54 @@
      "end": 1404
     }
    },
-   "rule": "party.replaced"
+   "rule": "party.replaced",
+   "about": null,
+   "importance": 0.85,
+   "effects": {
+    "Company": "worse"
+   }
   },
   {
-   "kind": "other",
+   "kind": "wording",
    "direction": "changed",
-   "substantive": true,
-   "explained": false,
-   "summary": "Wording changed: “no later than” became “within”.",
+   "substantive": false,
+   "explained": true,
+   "summary": "Same meaning: “shall” and “must”.",
+   "old": {
+    "start": 1424,
+    "end": 1429,
+    "text": "shall",
+    "value": null,
+    "clause": {
+     "label": "1.3",
+     "heading": null,
+     "start": 1416,
+     "end": 1485
+    }
+   },
+   "new": {
+    "start": 1432,
+    "end": 1436,
+    "text": "must",
+    "value": null,
+    "clause": {
+     "label": "1.3",
+     "heading": null,
+     "start": 1424,
+     "end": 1492
+    }
+   },
+   "rule": "words.synonym",
+   "about": null,
+   "importance": 0.0,
+   "effects": {}
+  },
+  {
+   "kind": "wording",
+   "direction": "changed",
+   "substantive": false,
+   "explained": true,
+   "summary": "Same meaning: “no later than” and “within”.",
    "old": {
     "start": 2501,
     "end": 2514,
@@ -1643,14 +1595,17 @@
      "end": 2810
     }
    },
-   "rule": "words.changed"
+   "rule": "words.synonym",
+   "about": null,
+   "importance": 0.0,
+   "effects": {}
   },
   {
-   "kind": "other",
-   "direction": "changed",
+   "kind": "amount",
+   "direction": "added",
    "substantive": true,
-   "explained": false,
-   "summary": "Wording changed: “without penalty” became “upon payment of a fee of $25,000”.",
+   "explained": true,
+   "summary": "Fee of $25,000 added: “upon payment of a fee of $25,000”.",
    "old": {
     "start": 2777,
     "end": 2792,
@@ -1667,7 +1622,7 @@
     "start": 2777,
     "end": 2809,
     "text": "upon payment of a fee of $25,000",
-    "value": null,
+    "value": "$25,000",
     "clause": {
      "label": "1.6",
      "heading": null,
@@ -1675,7 +1630,10 @@
      "end": 2810
     }
    },
-   "rule": "words.changed"
+   "rule": "value.one_sided",
+   "about": "fee",
+   "importance": 0.8,
+   "effects": {}
   },
   {
    "kind": "clause_removed",
@@ -1702,7 +1660,12 @@
     "value": null,
     "clause": null
    },
-   "rule": "clause.unmatched"
+   "rule": "clause.unmatched",
+   "about": null,
+   "importance": 0.75,
+   "effects": {
+    "HDI": "better"
+   }
   },
   {
    "kind": "renumbered",
@@ -1719,7 +1682,7 @@
      "label": "1.8",
      "heading": null,
      "start": 3001,
-     "end": 3109
+     "end": 3470
     }
    },
    "new": {
@@ -1731,10 +1694,13 @@
      "label": "1.7",
      "heading": null,
      "start": 2830,
-     "end": 2938
+     "end": 3299
     }
    },
-   "rule": "layout.renumbered"
+   "rule": "layout.renumbered",
+   "about": null,
+   "importance": 0.0,
+   "effects": {}
   },
   {
    "kind": "duration",
@@ -1766,7 +1732,10 @@
      "end": 3518
     }
    },
-   "rule": "value.duration"
+   "rule": "value.duration",
+   "about": null,
+   "importance": 0.68,
+   "effects": {}
   },
   {
    "kind": "duration",
@@ -1798,7 +1767,10 @@
      "end": 5474
     }
    },
-   "rule": "value.duration"
+   "rule": "value.duration",
+   "about": "notice period",
+   "importance": 0.72,
+   "effects": {}
   },
   {
    "kind": "amount",
@@ -1830,19 +1802,24 @@
      "end": 5864
     }
    },
-   "rule": "value.amount"
+   "rule": "value.amount",
+   "about": null,
+   "importance": 0.81,
+   "effects": {
+    "HDI": "better"
+   }
   },
   {
-   "kind": "other",
-   "direction": "changed",
+   "kind": "number",
+   "direction": "decreased",
    "substantive": true,
-   "explained": false,
-   "summary": "Wording changed: “eight” became “four”.",
+   "explained": true,
+   "summary": "Number lowered from 8 equal payments to 4 equal payments.",
    "old": {
     "start": 6501,
-    "end": 6506,
-    "text": "eight",
-    "value": null,
+    "end": 6510,
+    "text": "eight (8)",
+    "value": "8 equal payments",
     "clause": {
      "label": "4.2(c)",
      "heading": null,
@@ -1852,9 +1829,9 @@
    },
    "new": {
     "start": 6329,
-    "end": 6333,
-    "text": "four",
-    "value": null,
+    "end": 6337,
+    "text": "four (4)",
+    "value": "4 equal payments",
     "clause": {
      "label": "4.2(c)",
      "heading": null,
@@ -1862,7 +1839,10 @@
      "end": 6430
     }
    },
-   "rule": "words.changed"
+   "rule": "value.number",
+   "about": null,
+   "importance": 0.53,
+   "effects": {}
   },
   {
    "kind": "standard",
@@ -1894,7 +1874,10 @@
      "end": 7238
     }
    },
-   "rule": "standard.word"
+   "rule": "standard.word",
+   "about": null,
+   "importance": 0.6,
+   "effects": {}
   },
   {
    "kind": "duration",
@@ -1926,7 +1909,10 @@
      "end": 9772
     }
    },
-   "rule": "value.duration"
+   "rule": "value.duration",
+   "about": "term",
+   "importance": 0.68,
+   "effects": {}
   },
   {
    "kind": "standard",
@@ -1958,13 +1944,18 @@
      "end": 12837
     }
    },
-   "rule": "standard.efforts"
+   "rule": "standard.efforts",
+   "about": null,
+   "importance": 0.6,
+   "effects": {
+    "HDI": "worse"
+   }
   }
  ],
  "renamed_terms": [],
  "impacts": [],
  "run": {
-  "source": "commits 6fb93be e5438e9 81b8e97 78b473c 56d7596 with the due-dates patch e260ccd b4f4567",
+  "source": "commits 6fb93be e5438e9 81b8e97 78b473c 56d7596 with the due-dates patch e260ccd d971162 with the next comparison version",
   "date": "2026-12-23"
  }
 }

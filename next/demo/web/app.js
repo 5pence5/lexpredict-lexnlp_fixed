@@ -20,7 +20,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = JSON.parse($("samples").textContent);
   const opened = [];
-  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, dater: false, reads: [], install: {}, level: "", trail: [] };
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, dater: false, reads: [], install: {}, level: "", order: "rank", trail: [] };
 
   const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
@@ -61,7 +61,7 @@
     state.picked = null;
     state.trail = [];
     state.who = "";
-    state.level = "";
+    state.level = ""; state.order = "rank";
     state.query = ""; state.group = ""; state.floor = 0;
     state.events.clear();
     $("card").hidden = true;
@@ -515,6 +515,7 @@
     const words = (side, tag, name) => side && side.words && h("p", {}, h("span", {}, name), side.before, h(tag, {}, side.words), side.after);
     return h("article", { class: "change", "data-level": c.level },
       h("em", {}, LEVELS[c.level]), " ", h("strong", {}, c.summary),
+      c.effects.map(([name, effect]) => h("span", { class: "tag", "data-effect": effect }, `${effect === "worse" ? "Worse" : "Better"} for ${name}`)),
       h("small", {}, from && to && from !== to ? `${from}, now ${to}` : from || to),
       words(c.before, "del", "Before"), words(c.after, "ins", "After"),
       c.before && c.before.words && h("button", { type: "button", onclick: () => { if (!wide.matches) view("text"); scrollToFact({ n: -1, from: c.before.from }); } }, "See it in the contract"));
@@ -533,7 +534,9 @@
     const { changes, refused } = X.loadChanges(entry.text, data.text, data.result);
     const { run } = data.result;
     const box = h("div");
-    const list = () => pages(box, changes.filter((c) => !state.level || c.level === state.level), changeRow);
+    const ranked = changes.some((c) => c.importance !== null), names = [...new Set(changes.flatMap((c) => c.effects.map(([name]) => name)))];
+    const inOrder = () => (!ranked || state.order === "text" ? changes : X.rankChanges(changes, state.order.startsWith("for:") ? state.order.slice(4) : ""));
+    const list = () => pages(box, inOrder().filter((c) => !state.level || c.level === state.level), changeRow);
     const some = (level) => changes.filter((c) => c.level === level).length;
     fill($("changes"),
       h("h2", {}, changes.length ? `${count(changes.length, "difference")} in the newer version` : "No differences found"),
@@ -543,6 +546,9 @@
         type: "button", "aria-pressed": String(state.level === id),
         onclick: (e) => { state.level = id; for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); list(); },
       }, name))) : null,
+      ranked && changes.length > 1 ? [h("label", { for: "order" }, "Show first"), h("select", { id: "order", onchange: (e) => { state.order = e.currentTarget.value; list(); } },
+        [["rank", "What matters most"], ...names.map((name) => ["for:" + name, `What is worse for ${name}`]), ["text", "The order of the contract"]].map(([value, name]) => h("option", { value, selected: value === state.order }, name)))] : null,
+      names.length ? h("p", { class: "soft" }, "“Worse” and “Better” come from simple rules about each change on its own. Most changes have no such mark, and it is not legal advice.") : null,
       box, choose);
     list();
   }
