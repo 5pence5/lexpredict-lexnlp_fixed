@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import NamedTuple
 
@@ -20,6 +20,15 @@ class Source(NamedTuple):
     extractor_version: str
     kind: str
     locale: str
+
+
+class Opinion(NamedTuple):
+    """What a second model said about a claim after reading it beside the text."""
+
+    model: str
+    """Its name and version. Scores of different models never mix."""
+    score: float
+    """From 0, surely wrong, to 1, surely right. It need not be a probability."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +48,12 @@ class Observation:
     """Document, start and end. Lets overlapping claims count as one."""
     key: str = ""
     """Settles ties between claims that are alike in everything else."""
+    opinion: Opinion | None = None
+
+    def __post_init__(self) -> None:
+        """Refuse a score that is not between 0 and 1."""
+        if self.opinion is not None and not 0 <= self.opinion.score <= 1:
+            raise ValueError("a second opinion must be between 0 and 1")
 
 
 def observe(
@@ -47,12 +62,14 @@ def observe(
     unit: str,
     contract_type: str | None = None,
     correct: Collection[str] | None = None,
+    opinions: Mapping[str, Opinion] | None = None,
 ) -> list[Observation]:
     """Turn a result into observations, in the order of its extractions.
 
     Extract with ``overlaps="all"``; otherwise agreement between extractors is
     lost before it can be counted. ``correct`` holds the ids of the right
-    extractions. Leave it out for documents nobody has checked.
+    extractions. Leave it out for documents nobody has checked. ``opinions`` holds
+    what a second model said, by the id of the extraction.
     """
     support = _support(result.extractions)
     document = result.document.source_id or result.document.sha256
@@ -72,6 +89,7 @@ def observe(
             correct=None if correct is None else e.id in correct,
             place=(document, e.start, e.end),
             key=e.id,
+            opinion=None if opinions is None else opinions.get(e.id),
         )
         for e in result.extractions
     ]
