@@ -21,7 +21,7 @@ from lexnlp.extract.common.annotations.copyright_annotation import CopyrightAnno
 
 
 class CopyrightEnStyleParser:
-    reg_company_name = re.compile(r"[\p{Lu}]+[\p{L}\s]*", re.UNICODE)
+    reg_company_name = re.compile(r"[\p{Lu}]+[\p{L}\s]*(?:(?<=(?<!\p{L})\p{Lu})(?:\.\p{Lu})+\.?)?", re.UNICODE)
 
     reg_valid_company_name = re.compile(r"\p{L}[\p{L}\s,]+", re.UNICODE)
 
@@ -30,6 +30,11 @@ class CopyrightEnStyleParser:
 
     copyright_ptn = rf"((Copyright\W\s*|\(\s*[Cc]\s*\)\s*|©)+\s*{year_ptn}?\s*(.+))"
     copyright_ptn_re = re.compile(copyright_ptn)
+
+    # "Foo Corp. All rights reserved.": the first word of the next sentence is not a part of the name
+    all_rights_re = re.compile(r"[\s.,;]*\bAll(?:\s+rights(?:\s+reserved)?)?\W*$", re.IGNORECASE)
+    rights_reserved_re = re.compile(r"\s*(?:rights\b|reserved\b|$|\W+$)", re.IGNORECASE)
+    dotted_initials_re = re.compile(r"(?<!\p{L})\p{L}(?:\.\s?\p{L})+$")
 
     copyright_dates_re = re.compile(r"\d{2,}")
 
@@ -71,6 +76,15 @@ class CopyrightEnStyleParser:
                         cp_name = re.sub(rf"{cp_date}$", "", cp_name)
 
                 start, end = match.span()
+                all_rights = cls.all_rights_re.search(cp_name)
+                if all_rights and cls.rights_reserved_re.match(text, min(phrase_end, phrase_start + end)):
+                    removed = len(cp_name) - all_rights.start()
+                    # keep the full stop of "Corp." within the found text
+                    if cp_name[all_rights.start()] == ".":
+                        removed -= 1
+                    cp_name = cp_name[: len(cp_name) - removed]
+                    cp_text = cp_text[: len(cp_text) - removed]
+                    end -= removed
                 if end > (phrase_end - phrase_start):
                     end = phrase_end - phrase_start
                 start += phrase_start
@@ -79,7 +93,7 @@ class CopyrightEnStyleParser:
                     coords=(start, end),
                     sign=cp_sign.strip(),
                     date=cp_date,
-                    name=cp_name.strip(string.punctuation + string.whitespace),
+                    name=cls.clean_name(cp_name),
                 )
 
                 if return_sources:
@@ -87,6 +101,14 @@ class CopyrightEnStyleParser:
                 cls.split_copyright_date(ant)
                 cls.derive_company_name(ant, phrase)
                 yield ant
+
+    @classmethod
+    def clean_name(cls, name: str) -> str:
+        """Strip the punctuation around a name, but not the last full stop of "Acme S.A."."""
+        cleaned = name.strip(string.punctuation + string.whitespace)
+        if cls.dotted_initials_re.search(cleaned) and f"{cleaned}." in name:
+            cleaned += "."
+        return cleaned
 
     @classmethod
     def derive_company_name(cls, ant: CopyrightAnnotation, phrase: str) -> None:

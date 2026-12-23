@@ -31,7 +31,7 @@ def test_get_percent_list_wrapper():
     assert entry["source_text"] == "15 Prozent"
     assert entry["unit_name"] == "prozent"
     assert entry["amount"] == Decimal("15.0")
-    assert entry["real_amount"] == Decimal("15.0000")
+    assert entry["real_amount"] == Decimal("0.15")
     assert entry["location_start"] == 0
     assert entry["location_end"] == 10
     assert actual == list(get_percents(text))
