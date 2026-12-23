@@ -41,6 +41,9 @@ class CopyrightDeParser(CopyrightEnStyleParser):
 
 CopyrightDeParser.init_parser()
 
+# These are a notice without a year too
+_NOTICE_RE = re.compile(r"©|[Cc]opyright|COPYRIGHT|(?:Urheber|Eigentums)\w+\s?:")
+
 
 def get_copyright_annotations(text: str, return_sources=False) -> Generator[CopyrightAnnotation]:
     """
@@ -57,6 +60,9 @@ def get_copyright_annotations(text: str, return_sources=False) -> Generator[Copy
         CopyrightAnnotation
     """
     for ant in CopyrightDeParser.get_copyright_annotations(text, return_sources):
+        # "(c) der Vertrag" is an item of a list and "die Urheberrechte liegen bei ..." a sentence about rights
+        if not ant.year_start and not _NOTICE_RE.search(text, *ant.coords):
+            continue
         ant.locale = "de"
         yield ant
 

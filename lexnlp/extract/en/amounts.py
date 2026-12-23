@@ -44,6 +44,11 @@ import regex as re
 from num2words import num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.numbers.fraction_symbols import (  # noqa: F401 (other modules import them from here)
+    fraction_smb_to_string,
+    fraction_smb_to_value,
+    fraction_symbols,
+)
 from lexnlp.extract.common.numbers.reader import read_numbers
 from lexnlp.extract.common.numbers.rounding import quantize_by_float_digit
 from lexnlp.utils.amount_delimiting import infer_delimiters
@@ -116,29 +121,6 @@ CURRENCY_PREFIX_MAP = {
 }
 allowed_prev_units = list(CURRENCY_SYMBOL_MAP) + list(CURRENCY_PREFIX_MAP)
 
-fraction_smb_to_value = {
-    "½": 1.0 / 2,
-    "⅓": 1.0 / 3,
-    "⅔": 2.0 / 3,
-    "¼": 1.0 / 4,
-    "¾": 3.0 / 4,
-    "⅕": 1.0 / 5,
-    "⅖": 2.0 / 5,
-    "⅗": 3.0 / 5,
-    "⅘": 4.0 / 5,
-    "⅙": 1.0 / 6,
-    "⅚": 5.0 / 6,
-    "⅐": 1.0 / 7,
-    "⅛": 1.0 / 8,
-    "⅜": 3.0 / 8,
-    "⅝": 5.0 / 8,
-    "⅞": 7.0 / 8,
-    "⅑": 1.0 / 9,
-    "⅒": 1.0 / 10,
-}
-fraction_smb_to_string = {k: str(fraction_smb_to_value[k])[1:] for k in fraction_smb_to_value}
-
-fraction_symbols = "".join(fraction_smb_to_value)
 FRACTION_TAIL = rf"\s{{0,2}}[{fraction_symbols}]"
 
 _CARDINALS = "|".join(sorted((num2words(n) for n in SMALL_NUMBERS), key=len, reverse=True))
