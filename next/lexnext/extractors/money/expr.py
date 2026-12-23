@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
-from decimal import Context, Decimal, localcontext
+from decimal import Context, Decimal, DecimalException, localcontext
 from functools import reduce
 from typing import Any
 
@@ -46,7 +46,7 @@ __all__ = [
     "variables",
 ]
 
-CONTEXT = Context(prec=34)
+CONTEXT = Context(prec=60)
 _PER_YEAR = {
     "year": Decimal(1),
     "half-year": Decimal(2),
@@ -103,19 +103,28 @@ class Quantity:
     @property
     def percent(self) -> Decimal:
         """Return the value in percent: 5 for 5%."""
-        return self.value * 100
+        return self.value.scaleb(2, CONTEXT)
 
     def __str__(self) -> str:
         if self.form in _RATE_FORMS:
-            shown = f"{_plain(self.percent)}%"
+            shown = f"{_plain(round(self.percent, 8))}%"
         elif self.form == "ratio":
             shown = f"{_plain(self.value)} to 1"
         elif self.form == "multiple":
             shown = f"{_plain(self.value)}x"
         else:
-            shown = f"{self.value:,f}"
+            shown = _amount(self.value)
         shown = f"{self.currency} {shown}" if self.currency else shown
         return f"{shown} per {self.per}" if self.per else shown
+
+
+def _amount(value: Decimal) -> str:
+    """Write money as people do: whole, or with at least two decimals."""
+    whole, _, tail = f"{value:,f}".partition(".")
+    if len(tail) != 2:
+        tail = tail.rstrip("0")
+        tail = tail.ljust(2, "0") if tail else ""
+    return f"{whole}.{tail}" if tail else whole
 
 
 def _plain(value: Decimal) -> str:
@@ -136,7 +145,7 @@ def money(amount: Decimal | int | str, currency: str, per: str | None = None) ->
 
 def percent(value: Decimal | int | str, per: str | None = None) -> Quantity:
     """Return shorthand for a percentage input: ``percent("5.3")`` is 5.3%."""
-    return Quantity(_decimal(value) / 100, None, per, "percent")
+    return Quantity(_decimal(value).scaleb(-2, CONTEXT), None, per, "percent")
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,11 +160,17 @@ class Var:
     """Something the text names but does not give a number for.
 
     ``name`` is the short name used to look the input up and ``text`` the full wording, with
-    ``start``/``end`` pointing
-    at it. ``hint`` is "rate" for reference rates, "blank" for redacted or unfilled amounts and
-    "anaphor" for wording
-    such as "such amount" that points elsewhere. ``counts`` is set when the input counts things,
-    such as days.
+    ``start``/``end`` pointing at it.
+
+    ``hint`` is one of:
+
+    - "rate": a yearly reference or legal rate, such as LIBOR. Supply it with :func:`percent`.
+    - "percentage": another percentage, such as the rise in an index. Same rule.
+    - "blank": a redacted or unfilled figure. ``unit`` then holds "%" or the currency.
+    - "anaphor": wording such as "such amount" that points elsewhere.
+
+    ``counts`` is set when the input counts things, such as days. ``period`` is set for names such
+    as "monthly Charges", which mean the amount for one month.
     """
 
     name: str
@@ -164,6 +179,8 @@ class Var:
     end: int = field(default=0, compare=False)
     hint: str | None = None
     counts: str | None = None
+    unit: str | None = None
+    period: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -274,6 +291,22 @@ def walk(expr: Expr) -> Iterator[Expr]:
         yield from walk(child)
 
 
+def swap(expr: Expr, old: Expr, new: Expr) -> Expr:
+    """Return the formula with every ``old`` part replaced by ``new``."""
+    if expr == old:
+        return new
+    match expr:
+        case Add(items) | Mul(items) | Max(items) | Min(items) | Avg(items):
+            return type(expr)(tuple(swap(i, old, new) for i in items))
+        case Sub(left, right) | Div(left, right):
+            return type(expr)(swap(left, old, new), swap(right, old, new))
+        case Tiered(base, brackets):
+            rates = tuple(replace(b, rate=swap(b.rate, old, new)) for b in brackets)
+            return replace(expr, base=swap(base, old, new), brackets=rates)
+        case _:
+            return expr
+
+
 def variables(expr: Expr) -> tuple[Var, ...]:
     """Return the inputs a formula needs, in reading order and without repeats."""
     return tuple(dict.fromkeys(node for node in walk(expr) if isinstance(node, Var)))
@@ -290,6 +323,18 @@ def normal_name(name: str) -> str:
     return " ".join(re.findall(r"\w+", _ARTICLES.sub("", name.strip()).casefold()))
 
 
+def _by_name[T](table: Mapping[str, T]) -> dict[str, T]:
+    out: dict[str, T] = {}
+    for name, value in table.items():
+        key = normal_name(name)
+        if not key:
+            raise ValueError("an input name needs at least one letter or digit")
+        if key in out and out[key] != value:
+            raise ValueError("two inputs have the same name once case and articles are ignored")
+        out[key] = value
+    return out
+
+
 def evaluate(
     expr: Expr,
     inputs: Mapping[str, Input] | None = None,
@@ -299,23 +344,25 @@ def evaluate(
 ) -> Quantity:
     """Work out a formula.
 
-    ``inputs`` maps names to values. A plain number takes on whatever unit the formula needs.
-    ``definitions`` holds
-    amounts the document itself defines, and is used for names missing from ``inputs``.
-    ``fx(quantity, currency)``
-    returns how many units of ``currency`` one unit of the quantity's currency buys.
+    ``inputs`` maps names to values. A plain number takes on whatever unit of money the formula
+    needs. Rates are the exception: 5 could mean 5% or 500%, so they must be given with
+    :func:`percent`. ``definitions`` holds amounts the document itself defines, and is used for
+    names missing from ``inputs``. ``fx(quantity, currency)`` returns how many units of
+    ``currency`` one unit of the quantity's currency buys.
 
     Rates quoted over different periods are compared by simple scaling (1.5% per month is 18% per
-    year), without
-    compounding.
+    year), without compounding. A reference rate given without a period is taken as yearly.
     """
-    known = {normal_name(k): _as_quantity(v) for k, v in (inputs or {}).items()}
-    defined = {normal_name(k): v for k, v in (definitions or {}).items()}
-    missing = _missing(expr, known, defined, ())
+    known = _by_name({k: _as_quantity(v) for k, v in (inputs or {}).items()})
+    defined = _by_name(definitions or {})
+    missing = _missing(expr, known, defined, (), set())
     if missing:
         raise MissingInputError(tuple(dict.fromkeys(missing)))
-    with localcontext(CONTEXT):
-        return _Evaluator(known, defined, fx).run(expr)
+    try:
+        with localcontext(CONTEXT):
+            return _Evaluator(known, defined, fx).run(expr)
+    except DecimalException as error:
+        raise FormulaError("the numbers are too large or too small to work with") from error
 
 
 def _as_quantity(value: Input) -> Quantity:
@@ -324,26 +371,31 @@ def _as_quantity(value: Input) -> Quantity:
 
 def _lookup[T](var: Var, table: Mapping[str, T]) -> T | None:
     for key in (normal_name(var.name), normal_name(var.text)):
-        if key in table:
+        if key and key in table:
             return table[key]
     return None
 
 
 def _missing(
-    expr: Expr, known: Mapping[str, Quantity], defined: Mapping[str, Expr], active: tuple[str, ...]
+    expr: Expr,
+    known: Mapping[str, Quantity],
+    defined: Mapping[str, Expr],
+    active: tuple[str, ...],
+    checked: set[str],
 ) -> list[str]:
     out: list[str] = []
     for var in variables(expr):
-        if _lookup(var, known) is not None:
-            continue
         key = normal_name(var.name)
+        if _lookup(var, known) is not None or (key in checked and key not in active):
+            continue
         inner = _lookup(var, defined)
         if inner is None:
             out.append(var.name)
         elif key in active:
             raise FormulaError("a definition refers back to itself")
         else:
-            out.extend(_missing(inner, known, defined, (*active, key)))
+            out.extend(_missing(inner, known, defined, (*active, key), checked))
+            checked.add(key)
     return out
 
 
@@ -352,6 +404,7 @@ class _Evaluator:
         self, known: Mapping[str, Quantity], defined: Mapping[str, Expr], fx: Fx | None
     ) -> None:
         self.known, self.defined, self.fx = known, defined, fx
+        self.worked_out: dict[str, Quantity] = {}
 
     def run(self, expr: Expr) -> Quantity:
         match expr:
@@ -360,7 +413,7 @@ class _Evaluator:
             case Var():
                 return self._var(expr)
             case Add(items):
-                return reduce(self.add, map(self.run, items))
+                return self._total([self.run(i) for i in items])
             case Sub(left, right):
                 return self.add(self.run(left), _scale(self.run(right), Decimal(-1)))
             case Mul(items):
@@ -372,7 +425,8 @@ class _Evaluator:
             case Min(items):
                 return reduce(lambda a, b: self._pick(a, b, largest=False), map(self.run, items))
             case Avg(items):
-                return _scale(reduce(self.add, map(self.run, items)), Decimal(1) / len(items))
+                total = reduce(self.add, map(self.run, items))
+                return replace(total, value=total.value / len(items))
             case Tiered():
                 return self._tiered(expr)
 
@@ -382,10 +436,35 @@ class _Evaluator:
             inner = _lookup(var, self.defined)
             if inner is None:
                 raise MissingInputError((var.name,))
-            found = self.run(inner)
-        if var.hint == "rate" and found.form == "number" and not found.currency:
-            found = replace(found, form="percent")
-        return replace(found, counts=var.counts) if var.counts and not found.currency else found
+            key = normal_name(var.name)
+            if key not in self.worked_out:
+                self.worked_out[key] = self.run(inner)
+            found = self.worked_out[key]
+        if var.hint in {"rate", "percentage"} or var.unit == "%":
+            if found.currency or found.form not in {*_RATE_FORMS, "money"}:
+                raise UnitMismatchError("give rates with percent(), so that 5 cannot mean 500%")
+            if var.hint == "rate" and not found.per:
+                found = replace(found, per="year")
+        elif var.unit and found.form == "number":
+            found = replace(found, currency=var.unit, form="money")
+        if var.period and found.per:
+            found = _over(found, var.period, None)
+        if var.counts and not found.currency:
+            if found.counts and found.counts != var.counts:
+                found = _over(replace(found, per=var.counts), found.counts, None)
+            found = replace(found, counts=var.counts)
+        return found
+
+    def _total(self, items: list[Quantity]) -> Quantity:
+        """Add up. In "cost plus 10% plus 5%" both percentages are of the cost."""
+        total, pending = items[0], Decimal(0)
+        for item in items[1:]:
+            if item.form in _RATE_FORMS and total.form not in _RATE_FORMS:
+                pending += item.value
+                continue
+            total = self.add(_scale(total, 1 + pending), item)
+            pending = Decimal(0)
+        return _scale(total, 1 + pending) if pending else total
 
     def align(self, a: Quantity, b: Quantity) -> tuple[Quantity, Quantity]:
         """Bring two quantities to one unit, or refuse."""
@@ -409,6 +488,10 @@ class _Evaluator:
                 if a.per not in _PER_YEAR or b.per not in _PER_YEAR:
                     raise UnitMismatchError(f"per {a.per} and per {b.per} cannot be combined")
                 b = replace(b, value=b.value * _PER_YEAR[b.per] / _PER_YEAR[a.per], per=a.per)
+            elif (a.form == b.form == "money") and a.value and b.value:
+                raise UnitMismatchError(
+                    f"an amount per {a.per or b.per} cannot be compared with a single amount"
+                )
             elif a.per:
                 b = replace(b, per=a.per)
             else:
@@ -438,6 +521,9 @@ class _Evaluator:
 
     def _tiered(self, expr: Tiered) -> Quantity:
         base = self.run(expr.base)
+        last = expr.brackets[-1].up_to if expr.brackets else None
+        if base.value < 0 or (last is not None and self.align(base, last)[0].value > last.value):
+            raise FormulaError("the tiers do not say what happens for this value")
         total: Quantity | None = None
         for bracket in expr.brackets:
             base_, above = self.align(base, bracket.above)
@@ -459,6 +545,15 @@ class _Evaluator:
         return total
 
 
+def _over(q: Quantity, period: str, per: str | None) -> Quantity:
+    """Turn a rate per one period into a rate per another, by simple scaling."""
+    if q.per == period:
+        return replace(q, per=per)
+    if q.per not in _PER_YEAR or period not in _PER_YEAR:
+        raise UnitMismatchError(f"per {q.per} cannot be turned into per {period}")
+    return replace(q, value=q.value * _PER_YEAR[q.per] / _PER_YEAR[period], per=per)
+
+
 def _scale(q: Quantity, factor: Decimal) -> Quantity:
     return replace(q, value=q.value * factor)
 
@@ -467,6 +562,12 @@ def _multiply(a: Quantity, b: Quantity) -> Quantity:
     if a.currency and b.currency:
         raise UnitMismatchError("cannot multiply money by money")
     per: str | None
+    for rate, count in ((a, b), (b, a)):
+        if rate.per and count.counts and rate.per != count.counts:
+            if rate.per in _PER_YEAR and count.counts in _PER_YEAR:
+                return _multiply(_over(rate, count.counts, count.counts), count)
+            if rate.per not in _PER_YEAR and count.counts not in _PER_YEAR:
+                raise UnitMismatchError(f"per {rate.per} does not go with a number of others")
     counts = a.counts or b.counts
     if a.per and a.per == b.counts:
         per, counts = b.per, a.counts
@@ -519,7 +620,13 @@ def to_dict(expr: Expr) -> dict[str, Any]:
         case Var():
             data: dict[str, Any] = {"op": "var", "name": expr.name, "text": expr.text}
             data.update({"start": expr.start, "end": expr.end})
-            data.update({k: v for k in ("hint", "counts") if (v := getattr(expr, k)) is not None})
+            data.update(
+                {
+                    k: v
+                    for k in ("hint", "counts", "unit", "period")
+                    if (v := getattr(expr, k)) is not None
+                }
+            )
             return data
         case Tiered(base, brackets, marginal):
             rows = [
@@ -551,6 +658,8 @@ def from_dict(data: Mapping[str, Any]) -> Expr:
             data.get("end", 0),
             data.get("hint"),
             data.get("counts"),
+            data.get("unit"),
+            data.get("period"),
         )
     if op == "tiered":
         brackets = tuple(

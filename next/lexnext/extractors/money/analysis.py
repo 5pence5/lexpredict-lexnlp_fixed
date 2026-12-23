@@ -3,10 +3,24 @@
 
 from __future__ import annotations
 
+from bisect import bisect_left
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from decimal import localcontext
 
-from .expr import Const, Expr, Fx, Input, Quantity, Var, evaluate, normal_name, to_text, variables
+from .expr import (
+    CONTEXT,
+    Const,
+    Expr,
+    Fx,
+    Input,
+    Quantity,
+    Var,
+    evaluate,
+    normal_name,
+    to_text,
+    variables,
+)
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
 from .read import Mention, Reader
@@ -59,6 +73,7 @@ class MoneyTerm:
 
     def __str__(self) -> str:
         sign = {"at_most": "≤ ", "at_least": "≥ ", "more_than": "> ", "less_than": "< "}
+        sign["not_a_limit"] = "not limited to "
         return f"{self.purpose}: {sign.get(self.bound, '')}{to_text(self.formula)}"
 
 
@@ -125,36 +140,41 @@ _QUOTES = frozenset({'"', "“", "”", "‘", "’", "'"})
 
 def analyse(text: str, *, dollar: str = "USD") -> MoneyAnalysis:
     """Read one document. ``dollar`` is what a bare "$" means unless the text says otherwise."""
+    with localcontext(CONTEXT):
+        return _analyse(text, dollar)
+
+
+def _analyse(text: str, dollar: str) -> MoneyAnalysis:
     reader = Reader(text, dollar=dollar)
     mentions = tuple(reader.mentions())
-    formulas = FormulaReader(reader, mentions)
+    grammar = FormulaReader(reader, mentions)
+    formulas = grammar.formulas()
     meaning = MeaningReader(reader, mentions)
     terms: list[FoundTerm] = []
     used: set[int] = set()
-    for formula in formulas.formulas():
-        members = tuple(m for m in mentions if formula.first <= m.first < formula.last)
+    firsts = [m.first for m in mentions]
+    for formula in formulas:
+        begin, end = bisect_left(firsts, formula.first), bisect_left(firsts, formula.last)
+        members = mentions[begin:end]
         used.update(m.first for m in members)
         terms.append(_term(reader, meaning, formula, members))
-    skip = frozenset(used)
     for m in mentions:
-        if m.first not in skip:
-            terms.append(_term(reader, meaning, _plain(reader, formulas, m), (m,)))
+        if m.first not in used:
+            terms.append(_term(reader, meaning, _plain(reader, grammar, m), (m,)))
     terms.sort(key=lambda t: t.start)
     schedules = tuple(
         FoundSchedule(reader.tokens[f.first].start, reader.tokens[f.last - 1].end, f.schedule)
-        for f in ScheduleReader(reader, mentions, skip).schedules()
+        for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
     )
     return MoneyAnalysis(text, mentions, tuple(terms), schedules)
 
 
-def _plain(reader: Reader, formulas: FormulaReader, m: Mention) -> Formula:
+def _plain(reader: Reader, grammar: FormulaReader, m: Mention) -> Formula:
     """Return a figure on its own, with its "per annum" or "per share"."""
     if m.quantity is None:
-        shown = reader.text[m.start : m.end]
-        expr: Expr = Var(shown, shown, m.start, m.end, "blank")
-        return Formula(m.start, m.end, expr, m.first, m.last)
-    last, per = formulas.period_at(m.last)
-    expr = Const(replace(m.quantity, per=per) if per else m.quantity)
+        return Formula(m.start, m.end, grammar.blank(m), m.first, m.last)
+    last, per = grammar.period_at(m.last)
+    expr: Expr = Const(replace(m.quantity, per=per) if per else m.quantity)
     return Formula(m.start, reader.tokens[last - 1].end, expr, m.first, last)
 
 
@@ -163,7 +183,7 @@ def _term(
 ) -> FoundTerm:
     bound = meaning.bound(formula.first, formula.last)
     lead = members[0] if members else None
-    if len(members) == 1 and lead and bound.last == 0:
+    if len(members) == 1 and lead and bound.last == 0 and lead.first - formula.first <= 1:
         bound = meaning.bound(lead.first, lead.last)
     if lead and lead.range_end and len(members) == 1:
         bound = Cue("at_least" if lead.range_end == "low" else "at_most", bound.first, bound.last)

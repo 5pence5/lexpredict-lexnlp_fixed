@@ -1,13 +1,12 @@
-# ruff: noqa: RUF001 - contracts use curly quotes and long dashes, so the word lists do too
 """Read the calculations a contract describes in words and turn them into :mod:`expr` trees.
 
 The grammar is small and looks only forwards within one sentence. Wording it cannot read stays a
-named input, so a
-formula is never silently simplified: what is not understood is asked for.
+named input, or adds an issue, so a formula is never silently simplified.
 """
 
 from __future__ import annotations
 
+from bisect import bisect_left
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -15,7 +14,6 @@ from decimal import Decimal
 from .expr import (
     Add,
     Avg,
-    Bracket,
     Const,
     Div,
     Expr,
@@ -24,15 +22,67 @@ from .expr import (
     Mul,
     Quantity,
     Sub,
-    Tiered,
     Var,
     normal_name,
+    swap,
     walk,
 )
+from .phrases import (
+    ADVERBS,
+    AFTER_PERIOD,
+    ARTICLES,
+    BACK_STOPS,
+    CAP_LEADS,
+    CAP_NOUNS,
+    CHANGES,
+    CLAUSE_WORDS,
+    COMPOUND_HEADS,
+    CONDITIONS,
+    FIGURE_WORDS,
+    FLOOR_LEADS,
+    FLOOR_NOUNS,
+    INNER_MARKS,
+    JOINING,
+    JOINING_AFTER_PARTICIPLE,
+    LATENESS,
+    LEADING,
+    LEGAL_LIMITS,
+    LIMIT_FILLERS,
+    LIMIT_LEADS,
+    LIMIT_OPENERS,
+    MAX_WORDS,
+    MONEY_WORDS,
+    NAME_ENDS,
+    NAME_KEEPS,
+    NOUN_MARKS,
+    OWNERS,
+    PARTICIPLES,
+    PERCENTAGE_NAMES,
+    PERIOD_ADJECTIVES,
+    PERIOD_FILLERS,
+    PERIODS,
+    POINTERS,
+    QUOTES,
+    RATE_NAMES,
+    RISES,
+    SIDES,
+    TAX_NAMES,
+    THRESHOLD_FILLERS,
+    TIME_STOPS,
+    TIME_UNITS,
+    UNIT_ENDINGS,
+    VERBS_BEFORE_CHANGE,
+)
 from .read import Mention, Reader, Token
-from .words import word_set
 
 __all__ = ["Formula", "FormulaReader"]
+
+_ROMAN = "i ii iii iv v vi vii viii ix x xi xii"
+_NUMERALS = tuple(_ROMAN.split())
+_DEPTH = 24
+_CHAIN = 24
+_TERMS = 1500
+ZERO = Quantity(Decimal(0))
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,83 +97,17 @@ class Formula:
     issues: tuple[str, ...] = ()
 
 
-_MAX_WORDS = word_set("greater higher larger greatest highest largest maximum")
-_MIN_WORDS = word_set("lesser lower smaller least lowest smallest minimum less")
-_MANY = word_set("greatest highest largest least lowest smallest")
-_ARTICLES = frozenset({"the", "a", "an"})
-_LEADING = _ARTICLES | word_set(
-    "any all each such every its their your our his her said that those these this of total "
-    "then-current"
-)
-_POINTERS = word_set("such that said those these this foregoing thereof aforesaid")
-_CLAUSE_WORDS = word_set(
-    "shall will is are was were be been being must may should can could would has have had "
-    "does do exceed exceeds exceeded provided but if unless whichever until whereas "
-    "notwithstanding then plus minus multiplied divided times including excluding subject "
-    "except payable"
-)
-_NAME_ENDS = word_set(
-    "for during in that which who whom whose by from to as at on with under pursuant prior "
-    "preceding immediately attributable over below above upon after before within through "
-    "accrued without based calculated determined generated actually indicated incurred "
-    "published available outstanding allowed permitted relating associated"
-)
-_NAME_KEEPS = word_set("allowed permitted outstanding available payable")
-_PARTICIPLES = word_set(
-    "paid payable due received receivable owed owing collected charged billed invoiced "
-    "accrued incurred earned allowed permitted"
-)
-_RATE_NAMES = word_set(
-    "libor sofr euribor sonia tibor hibor cdor rate rates prime cpi inflation percentage "
-    "yield esbor estr bbsw"
-)
-_TIME_UNITS = {
-    "annum": "year",
-    "year": "year",
-    "yearly": "year",
-    "annually": "year",
-    "annual": "year",
-    "month": "month",
-    "monthly": "month",
-    "quarter": "quarter",
-    "quarterly": "quarter",
-    "week": "week",
-    "weekly": "week",
-    "day": "day",
-    "daily": "day",
-    "hour": "hour",
-    "hourly": "hour",
-}
-_LATENESS = word_set("delay late lateness default breach overrun delinquency non")
-_ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"]
-_BACK_STOPS = _CLAUSE_WORDS | word_set(
-    "of at to equal equals from by for in on with and or as pay pays paid charge bear bears "
-    "means mean than exceeding over under plus minus under"
-)
-_COMPOUND_HEADS = word_set(
-    "price amount average number cost value rate sum total product rent balance"
-)
+@dataclass(frozen=True, slots=True)
+class Parsed:
+    """A formula and the token position after it."""
 
-
-_MONEY_WORDS = word_set(
-    "amount amounts price prices cost costs revenue revenues fee fees sales value rate "
-    "payment payments proceeds profit profits charges charge income liabilities assets "
-    "gross net balance royalty royalties expenses credits refunds loss losses damages "
-    "salary rent commission commissions deposit sum total budget premium principal "
-    "discounts deductions minimum maximum capital debt earnings ebitda billings receipts "
-    "purchases"
-)
+    expr: Expr
+    end: int
 
 
 def is_computed(expr: Expr) -> bool:
     """Tell whether this needs any working out."""
     return not isinstance(expr, Const | Var)
-
-
-@dataclass(frozen=True, slots=True)
-class _Parsed:
-    expr: Expr
-    end: int  # token position after it
 
 
 class FormulaReader:
@@ -133,9 +117,19 @@ class FormulaReader:
         self.reader = reader
         self.tokens: list[Token] = reader.tokens
         self.mentions = mentions
+        self.firsts = [m.first for m in mentions]
         self.by_first = {m.first: m for m in mentions}
+        self.inside = {k for m in mentions for k in range(m.first + 1, m.last)}
         self.low = reader.low
         self._stops = self._sentence_ends()
+        self._depth = 0
+        self._terms_read = 0
+        self._gave_up = False
+        self._notes: list[tuple[int, str]] = []
+        self._read_already: dict[tuple[str, int, int, bool], Parsed | None] = {}
+        self._blank_numbers = {
+            m.first: n for n, m in enumerate((m for m in mentions if m.quantity is None), 1)
+        }
 
     def _sentence_ends(self) -> list[int]:
         ends, stop = [0] * len(self.tokens), len(self.tokens)
@@ -145,140 +139,182 @@ class FormulaReader:
             ends[i] = stop
         return ends
 
-    def _words(self, i: int, *words: str) -> bool:
+    def says(self, i: int, *words: str) -> bool:
+        """Tell whether these words stand at token ``i``."""
         return all(self.low(i + k) == w for k, w in enumerate(words))
+
+    def _note(self, i: int, code: str) -> None:
+        self._notes.append((i, code))
 
     # ---- finding formulas
 
     def formulas(self) -> list[Formula]:
         """Return every calculation, outermost only, in order."""
+        # Here, not at the top: the tier reader needs this module.
+        from .tiers import TierReader  # noqa: PLC0415
+
+        tiers = TierReader(self)
         found: list[Formula] = []
         i = 0
         while i < len(self.tokens):
-            start = self._start_for(i, found[-1].last if found else 0)
-            formula = self._read(start) if start is not None else None
+            floor = found[-1].last if found else 0
+            start = self._start_for(i, floor)
+            formula = None
+            if start is not None:
+                formula = tiers.read(start, self._stops[start]) or self._read(start)
+                if formula and self.low(start - 1) == "(" and start - 1 >= floor:
+                    whole = self._read(start - 1)  # "(Rent plus Fees) multiplied by 50%"
+                    if whole and whole.last > formula.last + 1:
+                        formula = whole
             if formula and formula.last > i:
                 found.append(formula)
                 i = formula.last
             else:
-                i += 1
+                # No contract nests this deeply, and trying again from every word would be slow.
+                i += _DEPTH if self._gave_up else 1
+                self._gave_up = False
         return found
 
     def _read(self, i: int) -> Formula | None:
         stop = self._stops[i]
-        tiers = self._tiers(i, stop)
-        if tiers:
-            return tiers
-        parsed = self._sum(i, stop)
+        self._notes.clear()
+        self._read_already.clear()
+        self._terms_read, self._gave_up = 0, False
+        parsed = self.sum_at(i, stop)
         if parsed is None:
             return None
         parsed = self._whichever(parsed, stop)
-        parsed = self._limits(parsed, stop)
+        if self.low(i - 1) != "than" or self.low(parsed.end) not in {"nor", "and", "but"}:
+            # "not less than 5% nor more than 10%" is two limits, not a limit on the 5%
+            parsed = self._limits(parsed, stop)
+        parsed = self._named_rate_floor(parsed, stop)
         if not is_computed(parsed.expr) or not _is_about_money(parsed.expr):
             return None
-        return self._formula(i, parsed.end, parsed.expr)
+        if self.low(parsed.end) == "for" and self.low(parsed.end + 1) in {"each", "every"}:
+            near = range(parsed.end + 2, parsed.end + 6)
+            if any(k in self.by_first for k in near):
+                self._note(i, "steps_not_modelled")  # "2% for each 0.1% below 99.9%"
+        for k in range(i, parsed.end - 2):
+            if self.says(k, "as", "well", "as"):
+                self._note(k, "part_not_read")
+        issues = tuple(dict.fromkeys(code for at, code in self._notes if i <= at < parsed.end))
+        return self.make(i, parsed.end, parsed.expr, issues)
 
-    def _formula(self, first: int, last: int, expr: Expr, issues: tuple[str, ...] = ()) -> Formula:
+    def make(self, first: int, last: int, expr: Expr, issues: tuple[str, ...] = ()) -> Formula:
+        """Build the result for a token range, without trailing punctuation."""
         while last - 1 > first and self.low(last - 1) in {",", ";", ".", "and", "or"}:
             last -= 1
-        return Formula(
-            self.tokens[first].start, self.tokens[last - 1].end, expr, first, last, issues
-        )
+        start, end = self.tokens[first].start, self.tokens[last - 1].end
+        return Formula(start, end, expr, first, last, issues)
 
     def _start_for(self, i: int, floor: int) -> int | None:
         """Return where a formula triggered by token ``i`` begins, or ``None``."""
-        word = self.low(i)
         if i in self.by_first:
-            return i
+            return self._alternative_before(i, floor)
         if self._comparison(i) or self._combination(i):
-            return i - 1 if i > floor and self.low(i - 1) in _ARTICLES else i
-        if self._operator(i) is not None and word != "less":
+            return i - 1 if i > floor and self.low(i - 1) in ARTICLES else i
+        if self._operator(i) is None:
+            return None
+        if self.low(i) != "less":
             return self._noun_before(i, floor)
-        if (
-            word == "less"
-            and self.low(i - 1) == ","
-            and self.low(i + 1) in _LEADING | {"applicable"}
-        ):
+        if self.low(i - 1) in {",", "and"} and self.low(i + 1) in LEADING | {"applicable"}:
             return self._noun_before(i - 1, floor)
-        return None
+        if self._amount_soon(i + 1):
+            return self._noun_before(i, floor)
+        money = self.low(i - 1) in MONEY_WORDS and self.low(i + 1) in LEADING
+        return self._noun_before(i, floor) if money else None
+
+    def _alternative_before(self, i: int, floor: int) -> int:
+        """Go back to the noun in "the total Charges paid, or $100,000 if greater"."""
+        k = self.by_first[i].last
+        k += self.low(k) == ","
+        chooses = self.low(k) == "whichever" or (self.low(k) == "if" and self.low(k + 1) in SIDES)
+        if self.low(i - 1) != "or" or not chooses:
+            return i
+        for k in range(i - 3, max(floor, i - 28), -1):
+            if self.low(k) in {"to", "exceed", "is", "be", "pay"}:
+                if self.low(k + 1) in ARTICLES | OWNERS:
+                    return k + 1
+                break
+        start = self._noun_before(i - 1, floor)
+        return i if start is None else start
+
+    def _amount_soon(self, i: int) -> bool:
+        """Tell whether an amount starts here, perhaps after "a discount of"."""
+        for k in range(i, i + 5):
+            if k in self.by_first:
+                return True
+            if self.low(k) not in ARTICLES | {"discount", "deduction", "margin", "of"}:
+                return False
+        return False
 
     def _noun_before(self, i: int, floor: int) -> int | None:
         """Return the start of the noun phrase that ends just before token ``i``."""
         k = i - 1
-        if self.low(i) in {"increased", "reduced", "decreased"}:
-            while k > floor and self.low(k) in {
-                "shall",
-                "will",
-                "may",
-                "be",
-                "is",
-                "are",
-                "automatically",
-            }:
+        if self.low(i) in CHANGES:
+            while k > floor and self.low(k) in VERBS_BEFORE_CHANGE:
                 k -= 1  # "the Fees shall be increased by 3%"
         if k >= floor and self.low(k) == ",":
             k -= 1
         end = k
         low = max(floor, i - 40)
         sentence = self.tokens[i].sentence
-        while k >= low and self.tokens[k].sentence == sentence:
+        while k >= low and self.tokens[k].sentence == sentence and k not in self.inside:
             token = self.tokens[k]
             if token.low == ")":
                 while k > low and self.low(k) != "(":
                     k -= 1
                 k -= 1
-                continue
-            if token.low in _ARTICLES | {"such", "each", "its", "their", "your", "our"}:
-                # "the average of the monthly billings"
-                joined = self.low(k - 1) == "of" and self.low(k - 2) in _COMPOUND_HEADS
-                joined = joined or (
-                    self.low(k - 1) in {"in", "for", "by"} and self._article_near(k - 1, low)
-                )
-                if joined and k - 3 >= low:
+            elif token.low in ARTICLES | OWNERS:
+                if self._goes_on_before(k, low):
                     k -= 2
-                    continue
-                return k
-            if token.low == "-" and self.tokens[k - 1].end != token.start:
+                else:
+                    return k
+            elif token.low == "-" and self.tokens[k - 1].end != token.start:
                 break  # a dash between words, as in "YEAR 3 - Annual minimum payment"
-            if token.kind not in {"word", "num"} and token.low not in {
-                "-",
-                "/",
-                "&",
-                "'",
-                "’",
-                "%",
-            }:
-                break
-            if token.low in _BACK_STOPS and not (
-                token.low == "of" and self.low(k - 1) in _COMPOUND_HEADS | {"rate"}
+            elif token.low in {"increase", "charge"} and self.low(k - 1) in ARTICLES:
+                k -= 1  # a noun here: "the increase in CPI"
+            elif (token.kind not in {"word", "num"} and token.low not in INNER_MARKS) or (
+                token.low in BACK_STOPS and not self._joins(k, low)
             ):
-                if token.low in {
-                    "in",
-                    "for",
-                    "by",
-                    "to",
-                    "on",
-                    "from",
-                    "as",
-                    "of",
-                    "paid",
-                } and self._article_near(k, low):
-                    k -= 1
-                    continue
                 break
-            k -= 1
-        return k + 1 if k < end else None
+            else:
+                k -= 1
+        if k + 1 > end:
+            return None
+        if self.low(k) in {",", "and"} and k > low:
+            self._note(k + 1, "left_side_may_be_longer")
+            return k + 1
+        return k + 1
+
+    def _goes_on_before(self, k: int, low: int) -> bool:
+        """Tell whether the noun phrase reaches back past "the", as in "the average of the fees"."""
+        if k - 3 < low:
+            return False
+        before = self.low(k - 1)
+        if before == "of" and self.low(k - 2) in COMPOUND_HEADS:
+            return True
+        return before in JOINING - {"of"} and self._article_near(k - 1, low)
+
+    def _joins(self, k: int, low: int) -> bool:
+        """Tell whether this preposition is inside a longer noun phrase."""
+        word, before = self.low(k), self.low(k - 1)
+        if word == "of" and before in COMPOUND_HEADS | {"rate"}:
+            return True
+        if word == "paid" or (word in JOINING_AFTER_PARTICIPLE and _participle(before)):
+            return self._article_near(k, low)
+        return word in JOINING and self._article_near(k, low)
 
     def _article_near(self, k: int, low: int) -> bool:
         """Tell whether an article shortly before ties this word into a noun phrase."""
         for j in range(k - 1, max(low, k - 8) - 1, -1):
-            if self.low(j) in _ARTICLES:
+            if self.low(j) in ARTICLES:
                 return True
-            if self.tokens[j].kind == "punct" or self.low(j) in _CLAUSE_WORDS:
+            if self.tokens[j].kind == "punct" or self.low(j) in CLAUSE_WORDS:
                 return False
         return False
 
-    # ---- grammar
+    # ---- arithmetic
 
     def _operator(self, i: int) -> tuple[str, int] | None:
         """Return the arithmetic word at ``i`` and the position after it."""
@@ -287,108 +323,156 @@ class FormulaReader:
             self.tokens[i - 1].end == self.tokens[i].start or i + 1 not in self.by_first
         ):
             return None  # "$110M+" and "1.5% + 5 Hz"
-        if word in {"plus", "+"} or (word in {"increased"} and following == "by"):
-            return "+", i + 1 + (following == "by")
-        if word in {"minus", "−"} or (word in {"reduced", "decreased"} and following == "by"):
-            return "-", i + 1 + (following == "by")
+        if word in {"plus", "+"}:
+            return "+", i + 1
+        if word in CHANGES and following == "by":
+            return "+" if word == "increased" else "-", i + 2
+        if word in {"minus", "−"}:  # noqa: RUF001
+            return "-", i + 1
         if word == "less" and following not in {"than", "or", ")", ""}:
             return "-", i + 1
         if word == "net" and following == "of":
             return "-", i + 2
-        if word == "multiplied" and following == "by":
-            return "*", i + 2
-        if (
-            word in {"times", "×", "x"}
-            and i > 0
-            and i - 1 not in self.by_first
-            and self.tokens[i - 1].kind != "punct"
-        ) and (
-            following in _ARTICLES | {"such", "number", "each"}
-            or i + 1 in self.by_first
-            or word == "×"
-        ):
-            return "*", i + 1
-        if word == "divided" and following == "by":
-            return "/", i + 2
-        return None
+        if word in {"multiplied", "divided"} and following == "by":
+            return "*" if word == "multiplied" else "/", i + 2
+        if word not in {"times", "×", "x"} or i == 0 or i - 1 in self.by_first:  # noqa: RUF001
+            return None
+        starts = following in ARTICLES | {"such", "number", "each"} or i + 1 in self.by_first
+        return ("*", i + 1) if starts and self.tokens[i - 1].kind != "punct" else None
 
-    def _sum(self, i: int, stop: int, *, listed: bool = False) -> _Parsed | None:
+    def sum_at(self, i: int, stop: int, *, listed: bool = False) -> Parsed | None:
+        """Read terms joined by plus and minus. ``listed`` means that ``stop`` ends the member."""
+        key = ("sum", i, stop, listed)
+        if key not in self._read_already:
+            self._read_already[key] = self._sum(i, stop, listed=listed)
+        return self._read_already[key]
+
+    def _sum(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
         left = self._product(i, stop, listed=listed)
         if left is None:
             return None
-        while left.end < stop:
-            j = left.end + (self.low(left.end) in {",", "and"})
-            verb = j
-            while self.low(verb) in {"shall", "will", "may", "be", "is", "are", "automatically"}:
-                verb += 1
-            if self.low(verb) in {"increased", "reduced", "decreased"}:
-                j = verb
-            operator = self._operator(j) if j < stop else None
-            if operator is None:
+        if isinstance(left.expr, Var) and left.expr.hint == "rate":
+            left = self._limits(left, stop)  # "SOFR (subject to a 1.00% floor) plus 5%"
+        for _ in range(_CHAIN):
+            step = self._step_after(left.end, stop)
+            if step is None:
                 break
-            sign, after = operator
-            if self.low(after) == ":" and after + 1 < stop:
-                after += 1
-            right = self._product(after, stop, listed=listed)
+            sign, after = step
+            right = self._factor(after, stop, listed=listed)
             if right is None:
                 break
-            expr: Expr
-            if sign == "+":
-                items = left.expr.items if isinstance(left.expr, Add) else (left.expr,)
-                expr = Add((*items, right.expr))
-            elif sign == "-":
-                expr = Sub(left.expr, right.expr)
-            elif (
-                sign == "*"
-            ):  # after a comma it covers everything so far: "A minus B, multiplied by C"
-                expr = _times(left.expr, right.expr)
-            else:
-                expr = Div(left.expr, right.expr)
-            left = _Parsed(expr, right.end)
+            if self.low(after - 1) == "by" and _is_actor(right.expr):
+                break  # "the reserve may be increased by the Servicer"
+            if self.low(right.end) in CONDITIONS and self.low(right.end - 1) != ",":
+                self._note(i, "conditional_change_not_applied")  # "reduced by 50% if ..."
+                break
+            left = Parsed(_join(sign, left.expr, right.expr), right.end)
         return left
 
-    def _product(self, i: int, stop: int, *, listed: bool) -> _Parsed | None:
-        left = self._term(i, stop, listed=listed)
-        while left is not None and left.end < stop:
-            operator = self._operator(left.end)
-            if operator is None or operator[0] not in "*/":
+    def _step_after(self, i: int, stop: int) -> tuple[str, int] | None:
+        """Find the next operator, across a comma, "and" or "shall be"."""
+        j = i + (self.low(i) == ",")
+        j += self.low(j) == "and"
+        verb = j
+        while self.low(verb) in VERBS_BEFORE_CHANGE:
+            verb += 1
+        if self.low(verb) in CHANGES:
+            j = verb
+        if self.says(j, "the", "balance", "of", "which") or self.says(j, "the", "result"):
+            for k in range(j + 2, min(stop, j + 8)):
+                if self.low(k) in {"multiplied", "divided"}:
+                    j = k
+                    break
+        operator = self._operator(j) if j < stop else None
+        if operator is None:
+            return None
+        sign, after = operator
+        after += self.low(after) == ":"
+        return (sign, after) if after < stop else None
+
+    def _factor(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
+        """Read what follows an operator. "divided by two" takes a plain number."""
+        if i not in self.by_first and self.tokens[i].kind in {"num", "word", "frac"}:
+            number = self.reader.number_at(i)
+            if number and self.tokens[number.end - 1].end <= self.tokens[stop - 1].end:
+                after = self.low(number.end)
+                if after not in {"(", "-"} and self.tokens[number.end - 1].kind != "blank":
+                    ends = number.end >= stop or self.tokens[number.end].kind == "punct"
+                    if ends or after in CLAUSE_WORDS | {"and", "or", "for", "in"}:
+                        return Parsed(Const(Quantity(number.value)), number.end)
+        return self._product(i, stop, listed=listed)
+
+    def _product(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
+        left = self.term_at(i, stop, listed=listed)
+        for _ in range(_CHAIN):
+            operator = self._operator(left.end) if left and left.end < stop else None
+            if left is None or operator is None or operator[0] not in "*/":
                 break
-            right = self._term(operator[1], stop, listed=listed)
+            if operator[1] >= stop:
+                break
+            right = self._plain_or_term(operator[1], stop, listed=listed)
             if right is None:
                 break
-            expr = (
-                _times(left.expr, right.expr) if operator[0] == "*" else Div(left.expr, right.expr)
-            )
-            left = _Parsed(expr, right.end)
+            left = Parsed(_join(operator[0], left.expr, right.expr), right.end)
         return left
+
+    def _plain_or_term(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
+        if i not in self.by_first and not self._is_period(i):
+            number = self.reader.number_at(i)
+            if number and number.end <= stop and self.low(number.end) != "(":
+                follows = self.tokens[number.end].kind if number.end < stop else "punct"
+                if follows == "punct" or self.low(number.end) in CLAUSE_WORDS | {"and", "or"}:
+                    return Parsed(Const(Quantity(number.value)), number.end)
+        return self.term_at(i, stop, listed=listed)
 
     def _skip_lead(self, i: int, stop: int) -> int:
         """Step over "(i)", "an amount equal to", "either" and the like."""
-        moved = True
-        while moved and i < stop:
-            moved = False
+        for _ in range(6):
+            begin = i
             mark = self._enumerator(i)
-            if mark:
-                i, moved = mark[1], True
-            for j in range(i, min(i + 7, stop)):
-                if self.low(j) == "equal" and self.low(j + 1) == "to":
-                    i, moved = j + 2, True
+            if mark and mark[1] < stop:
+                i = mark[1]
+            for j in range(i, min(i + 7, stop - 2)):
+                if self.says(j, "equal", "to"):
+                    i = j + 2
                     break
-                if (
-                    j in self.by_first
-                    or self.tokens[j].kind == "punct"
-                    or self.low(j) in _CLAUSE_WORDS | {"of"}
-                ):
+                word = self.low(j)
+                if j in self.by_first or self.tokens[j].kind == "punct" or word == "of":
+                    break
+                if word in CLAUSE_WORDS:
                     break
             if self.low(i) in {"either", "to", "at", "up", "least"} and i + 1 < stop:
-                i, moved = i + 1, True
+                i += 1
+            further = i + (self.low(i) in ARTICLES)
+            if self.low(further) in {"additional", "further"} and further + 1 in self.by_first:
+                i = further + 1
+            if i == begin:
+                break
         return i
 
-    def _term(self, i: int, stop: int, *, listed: bool = False) -> _Parsed | None:
+    def term_at(self, i: int, stop: int, *, listed: bool = False) -> Parsed | None:
+        """Read one term: an amount, a share of something, a comparison or a named input."""
+        key = ("term", i, stop, listed)
+        if key in self._read_already:
+            return self._read_already[key]
+        self._terms_read += 1
+        if self._depth >= _DEPTH or self._terms_read > _TERMS:
+            self._note(i, "too_deeply_nested")
+            self._gave_up = True
+            return None
+        self._depth += 1
+        try:
+            parsed = self._term(i, stop, listed=listed)
+        finally:
+            self._depth -= 1
+        self._read_already[key] = parsed
+        return parsed
+
+    def _term(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
         i = self._skip_lead(i, stop)
         if i >= stop:
             return None
-        j = i + 1 if self.low(i) in _ARTICLES | {"such"} and i + 1 < stop else i
+        j = i + 1 if self.low(i) in ARTICLES | {"such"} and i + 1 < stop else i
         comparison = self._comparison(j)
         if comparison:
             return self._compare(*comparison, stop)
@@ -397,178 +481,253 @@ class FormulaReader:
             parsed = self._combine(*combination, stop)
             if parsed:
                 return parsed
-        if i in self.by_first or j in self.by_first:
-            return self._quantity(self.by_first.get(i) or self.by_first[j], stop, listed=listed)
+        mention = self.by_first.get(i) or self.by_first.get(j)
+        if mention:
+            return self._quantity(mention, stop, listed=listed)
         if self.low(i) == "(" and i + 1 < stop:
-            inner = self._sum(i + 1, stop, listed=listed)
+            inner = self.sum_at(i + 1, stop, listed=listed)
             if inner and is_computed(inner.expr) and self.low(inner.end) == ")":
-                return _Parsed(inner.expr, inner.end + 1)
-        return self._noun(i, stop, listed=listed)
+                return Parsed(inner.expr, inner.end + 1)
+        return self.noun_at(i, stop, listed=listed)
 
-    def _quantity(self, mention: Mention, stop: int, *, listed: bool) -> _Parsed:
+    # ---- amounts and shares
+
+    def _quantity(self, mention: Mention, stop: int, *, listed: bool) -> Parsed:
         i = mention.last
-        if mention.quantity is None:
-            expr: Expr = self._blank(mention)
-        else:
-            expr = Const(mention.quantity)
-        i, per = self._per(i, stop)
+        expr = Const(mention.quantity) if mention.quantity else self.blank(mention)
+        i, per = self.per_at(i, stop)
         if per and isinstance(expr, Const):
             expr = Const(replace(expr.quantity, per=per))
-        if mention.form == "money" or i >= stop:
-            return _Parsed(expr, i)
-        if self.low(i) in {"over", "above"} and mention.form in {"percent", "bps"}:
-            reference = self._noun(i + 1, stop, listed=listed)  # "4% above the base rate"
-            if reference and isinstance(reference.expr, Var) and reference.expr.hint == "rate":
-                return _Parsed(Add((reference.expr, expr)), reference.end)
+        if i >= stop:
+            return Parsed(expr, i)
+        if mention.form == "money":
+            return Parsed(expr, i) if per else self._over_time(Parsed(expr, i), stop)
+        against = self._margin(expr, i, stop, listed=listed)
+        if against:
+            return against
         i = self._step_aside(i, stop)
-        if mention.form == "multiple" or self.low(i) in {"of", "off", "on"}:
-            j = i + 1 if self.low(i) in {"of", "off", "on"} else i
-            if self.low(i) == "off" and self.low(j) == "of":
-                j += 1
-            if self._words(j, "each", "of") or self._words(j, "all", "of"):
-                j += 2
-            if j < stop and not (
-                self.low(i) == "on" and (per or self.low(j) in {"or", "each", "every"})
-            ):
-                base = self._term(j, stop, listed=listed)
-                if base is not None:
-                    return self._over_time(_Parsed(_times(expr, base.expr), base.end), stop)
-        return _Parsed(expr, i)
+        base = self._base(mention, i, stop, per, listed=listed)
+        if base:
+            return self._over_time(Parsed(_times(expr, base.expr), base.end), stop)
+        shared = self._base_of_partner(i, stop)
+        if shared:
+            return Parsed(_times(expr, shared), i)
+        return Parsed(expr, i)
+
+    def _margin(self, expr: Expr, i: int, stop: int, *, listed: bool) -> Parsed | None:
+        """Read "4% above the base rate" and "2% below the base rate"."""
+        word = self.low(i)
+        if word not in {"over", "above", "below", "under"} or i + 1 >= stop:
+            return None
+        reference = self.noun_at(i + 1, stop, listed=listed)
+        if not reference or not isinstance(reference.expr, Var) or reference.expr.hint != "rate":
+            return None
+        if word in {"over", "above"}:
+            return Parsed(Add((reference.expr, expr)), reference.end)
+        return Parsed(Sub(reference.expr, expr), reference.end)
+
+    def _base(
+        self, mention: Mention, i: int, stop: int, per: str | None, *, listed: bool
+    ) -> Parsed | None:
+        """Read what a percentage or multiple is taken of."""
+        link = self.low(i)
+        if mention.form not in {"percent", "bps", "multiple"}:
+            return None
+        if link not in {"of", "off", "on"} and mention.form != "multiple":
+            return None
+        j = i + (link in {"of", "off", "on"})
+        if link == "off" and self.low(j) == "of":
+            j += 1
+        if self.low(j) in {"each", "all"} and self.low(j + 1) == "of":
+            j += 2
+        if j >= stop or (link == "on" and per):
+            return None
+        first = self._first_slice(j, stop)
+        if first:
+            return first
+        base = self.term_at(j, stop, listed=listed)
+        if base is None:
+            return None
+        if link == "on" and not (is_computed(base.expr) or self._names_money(base.expr)):
+            return None  # "30% on signature" says when, not of what
+        return self._above_threshold(base, stop)
+
+    def _names_money(self, expr: Expr) -> bool:
+        if not isinstance(expr, Var):
+            return True
+        return bool(MONEY_WORDS & set(normal_name(expr.name).split()))
+
+    def _first_slice(self, i: int, stop: int) -> Parsed | None:
+        """Read "the first $1,000,000 of Net Sales"."""
+        i += self.low(i) == "the"
+        mention = self.by_first.get(i + 1)
+        if self.low(i) != "first" or not mention or mention.form != "money":
+            return None
+        if mention.quantity is None or self.low(mention.last) != "of":
+            return None
+        base = self.noun_at(mention.last + 1, stop, listed=False)
+        if base is None:
+            return None
+        return Parsed(Min((base.expr, Const(mention.quantity))), base.end)
+
+    def _above_threshold(self, base: Parsed, stop: int) -> Parsed:
+        """Read "Net Sales in excess of $1,000,000, up to $5,000,000": only that slice counts."""
+        i = base.end
+        if self.says(i, "in", "excess", "of"):
+            i += 3
+        elif self.low(i) in {"over", "above", "exceeding"}:
+            i += 1
+        elif self.low(i) in {"greater", "more"} and self.low(i + 1) == "than":
+            i += 2
+        else:
+            return base
+        low = self.by_first.get(i)
+        if low is None or low.form != "money" or low.quantity is None or i >= stop:
+            return base
+        k, top = low.last, None
+        while self.low(k) in {",", "and", "but"}:
+            k += 1
+        if (
+            self.says(k, "up", "to")
+            or self.says(k, "not", "exceeding")
+            or self.says(k, "less", "than")
+        ):
+            top = self.by_first.get(k + 2)
+        if top and top.form == "money" and top.quantity:
+            capped = Min((base.expr, Const(top.quantity)))
+            return Parsed(_excess(capped, Const(low.quantity)), top.last)
+        return Parsed(_excess(base.expr, Const(low.quantity)), low.last)
+
+    def _base_of_partner(self, i: int, stop: int) -> Expr | None:
+        """In "not less than 5% nor more than 10% of the Price", the 5% is of the Price too."""
+        if self.low(i) not in {"to", "nor", "and", "-", "–"}:  # noqa: RUF001
+            return None
+        for k in range(i + 1, min(stop, i + 5)):
+            partner = self.by_first.get(k)
+            if partner:
+                if partner.form != "percent" or self.low(partner.last) != "of":
+                    return None
+                base = self.term_at(partner.last + 1, stop)
+                return base.expr if base else None
+            if self.low(k) not in {"not", "no", "more", "less", "than", "up", "to"}:
+                return None
+        return None
 
     def _step_aside(self, i: int, stop: int) -> int:
         """Skip what may stand between a share and its base: "20% or more of", "31% [27,012] of"."""
         j = i
-        if self.low(j) == "or" and self.low(j + 1) in {
-            "more",
-            "greater",
-            "less",
-            "higher",
-            "lower",
-        }:
+        if self.low(j) == "or" and self.low(j + 1) in SIDES | {"more"}:
             j += 2
         elif self.low(j) in {"[", "("}:
             while j < min(stop, i + 8) and self.low(j) not in {"]", ")"}:
                 j += 1
             j += 1
+        elif self.low(j) == ",":
+            j += 1
         return j if j < stop and self.low(j) == "of" else i
 
-    def _blank(self, mention: Mention) -> Var:
+    def blank(self, mention: Mention) -> Var:
+        """Return the input that stands for a redacted or unfilled figure."""
         shown = self.reader.text[mention.start : mention.end]
-        return Var(shown, shown, mention.start, mention.end, "blank")
+        unit = "%" if mention.form in {"percent", "bps"} else mention.currency
+        name = f"blank {self._blank_numbers[mention.first]}"
+        return Var(name, shown, mention.start, mention.end, "blank", None, unit)
 
-    def _per(self, i: int, stop: int) -> tuple[int, str | None]:
-        """Return a rate's own period or unit: "per annum", "a year", "per share", "/unit"."""
+    # ---- periods and units
+
+    def per_at(self, i: int, stop: int) -> tuple[int, str | None]:
+        """Return a rate's own period or unit: "per annum", "a year", "per user per month"."""
+        end, unit = self._one_per(i, stop)
+        if unit is None:
+            return i, None
+        if unit not in PERIODS and self.low(end) in UNIT_ENDINGS and end < stop:
+            end += 1  # "per unit sold"
+        after, second = self._one_per(end, stop)
+        if second and self.low(end) in {"per", "/", *ADVERBS} and second != unit:
+            return after, f"{unit} per {second}"
+        return end, unit
+
+    def _one_per(self, i: int, stop: int) -> tuple[int, str | None]:
+        if i >= stop:
+            return i, None
+        if self.low(i) == "." and self.low(i + 1) == "per" and i + 2 < stop:
+            i += 1  # "3.15 per cent. per annum"
         word = self.low(i)
-        if i + 1 >= stop:
-            return (
-                (i + 1, _TIME_UNITS[word])
-                if i < stop and word in {"annually", "monthly", "yearly"}
-                else (i, None)
-            )
-        if word in {"annually", "monthly", "quarterly", "weekly", "daily", "yearly"}:
-            return i + 1, _TIME_UNITS[word]
-        if word in {"per", "a", "an", "each", "every", "/"}:
-            j = i + 1
-            if (
-                self.low(j)
-                in {"calendar", "contract", "fiscal", "lease", "full", "each", "business"}
-                and j + 1 < stop
-            ):
-                j += 1
-            unit = self.low(j)
-            if self.low(j + 1) == "of" and self.low(j + 2) in _LATENESS:
-                return i, None  # "per day of delay" counts days of delay; it is not a daily rate
-            if unit in _TIME_UNITS:
-                return j + 1, _TIME_UNITS[unit]
-            if word in {"per", "/"} and self.tokens[j].kind == "word":
-                return j + 1, _singular(unit)
-        return i, None
+        if word in ADVERBS:
+            return i + 1, TIME_UNITS[word]
+        if word not in {"per", "a", "an", "each", "every", "/"} or i + 1 >= stop:
+            return i, None
+        j = i + 1
+        if self.low(j) in PERIOD_FILLERS and j + 1 < stop:
+            j += 1
+        unit = self.low(j)
+        if self.low(j + 1) in {"of", "or"} and (
+            self.low(j + 2) in LATENESS or self.says(j + 1, "or", "part")
+        ):
+            return i, None  # "per day of delay" counts days of delay; it is not a daily rate
+        if unit in TIME_UNITS:
+            return j + 1, TIME_UNITS[unit]
+        if word not in {"per", "/"} or self.tokens[j].kind != "word" or j in self.inside:
+            return i, None
+        if unit in {"square", "cubic", "metric", "kilowatt", "megawatt"} and j + 1 < stop:
+            return j + 2, f"{unit} {_singular(self.low(j + 1))}"
+        two = j + 1 < stop and self._is_capital(j) and self.tokens[j + 1].kind == "word"
+        if two and self._is_capital(j + 1):
+            return j + 2, f"{unit} {_singular(self.low(j + 1))}"  # "per Ordinary Share"
+        return j + 1, _singular(unit)
 
     def period_at(self, i: int) -> tuple[int, str | None]:
-        """Return the "per annum" or "per share" at token ``i``, and the position after it."""
-        return self._per(i, self._stops[i - 1])
+        """Return the unit of a figure that ends just before token ``i``."""
+        return self.per_at(i, self._stops[i - 1])
 
-    def _over_time(self, parsed: _Parsed, stop: int) -> _Parsed:
-        """Read "1% of the Fees per day of delay" multiplies by the days of delay."""
+    def _over_time(self, parsed: Parsed, stop: int) -> Parsed:
+        """Read "1% of the Fees per day of delay" as a multiple of the days of delay."""
         i = parsed.end
-        if self._words(i, ",") and self.low(i + 1) in {"per", "for"}:
+        if self.low(i) == "," and self.low(i + 1) in {"per", "for"}:
             i += 1
         word = self.low(i)
-        if word == "per":
-            j = i + 1
-        elif word == "for" and self.low(i + 1) in {"each", "every"}:
+        if word == "for" and self.low(i + 1) in {"each", "every"}:
             j = i + 2
-        elif word in {"each", "every"}:
+        elif word in {"per", "each", "every"}:
             j = i + 1
         else:
             return parsed
         first = j
-        while self.low(j) in {
-            "full",
-            "calendar",
-            "business",
-            "working",
-            "complete",
-            "additional",
-            "whole",
-            "such",
-        }:
+        while self.low(j) in PERIOD_FILLERS | {"such"}:
             j += 1
         unit = self.low(j)
-        if j >= stop or unit not in {"day", "week", "month", "quarter", "year", "annum"}:
+        if j >= stop or unit not in {"hour", "day", "week", "month", "quarter", "year", "annum"}:
             return parsed
+        period = TIME_UNITS[unit]
         j += 1
-        if self.low(j) not in {
-            "of",
-            "that",
-            "by",
-            "in",
-            "during",
-            "or",
-            "beyond",
-            "late",
-            "after",
-            "past",
-        }:
-            period = _TIME_UNITS[unit]
-            return _Parsed(_with_period(parsed.expr, period), j) if word == "per" else parsed
+        if self.low(j) not in AFTER_PERIOD:
+            return Parsed(_with_period(parsed.expr, period), j)
         end = j
-        while (
-            end < stop
-            and self.tokens[end].kind == "word"
-            and self.low(end) not in _CLAUSE_WORDS
-            and end - j < 12
-        ):
+        while end < min(stop, j + 12) and self.tokens[end].kind == "word":
+            if self.low(end) in TIME_STOPS:
+                break
             end += 1
-        name = (
-            f"{unit}s {self.reader.text[self.tokens[j].start : self.tokens[end - 1].end]}"
-            if end > j
-            else f"{unit}s"
-        )
-        name = name.split(" or part", maxsplit=1)[0].split(" or portion", maxsplit=1)[0]
-        text = self.reader.text[self.tokens[first].start : self.tokens[end - 1].end]
-        var = Var(
-            " ".join(name.split()),
-            text,
-            self.tokens[first].start,
-            self.tokens[end - 1].end,
-            None,
-            unit,
-        )
-        return _Parsed(_times(parsed.expr, var), end)
+        start, finish = self.tokens[first].start, self.tokens[end - 1].end
+        rest = self.reader.text[self.tokens[j].start : finish] if end > j else ""
+        rest = rest.split("or part", maxsplit=1)[0].split("or portion", maxsplit=1)[0]
+        name = " ".join(f"{period}s {rest}".split())
+        text = self.reader.text[start:finish]
+        return Parsed(_times(parsed.expr, Var(name, text, start, finish, None, period)), end)
 
     # ---- greater of, sum of, excess of
 
-    def _comparison(self, i: int) -> tuple[str, int, bool] | None:
+    def _comparison(self, i: int) -> tuple[str, int] | None:
+        """Read "greater of", "lower rate of": the kind and the position of the first member."""
         word = self.low(i)
-        if word not in _MAX_WORDS and word not in _MIN_WORDS:
+        if word not in SIDES:
             return None
-        if self._words(i + 1, "of") or self._words(i + 1, "of", ":"):
-            if word in {"maximum", "minimum", "less"} and not self._list_follows(i + 2):
-                return None
-            after = i + 2 + (self.low(i + 2) == ":")
-            return ("max" if word in _MAX_WORDS else "min"), after, word in _MANY
-        return None
+        k = i + 1 + (self.low(i + 1) in FIGURE_WORDS)
+        if self.low(k) != "of":
+            return None
+        k += 1
+        if (word in {"maximum", "minimum", "less"} or k > i + 2) and not self._list_follows(k):
+            return None
+        return ("max" if word in MAX_WORDS else "min"), k + (self.low(k) == ":")
 
     def _list_follows(self, i: int) -> bool:
         return self._enumerator(i + (self.low(i) == ":")) is not None
@@ -577,6 +736,10 @@ class FormulaReader:
         word, following = self.low(i), self.low(i + 1)
         if following == "of" and word in {"sum", "product", "excess", "quotient", "average"}:
             return word, i + 2
+        if word == "aggregate" and following == "of" and self._adds_up(i + 2):
+            return "sum", i + 2
+        if word == "excess" and self.says(i + 1, ",", "if", "any", ",", "of"):
+            return "excess", i + 6
         if word == "difference" and following in {"between", "of"}:
             return "difference", i + 2
         if word in {"amount", "extent"}:
@@ -587,63 +750,82 @@ class FormulaReader:
                     break
         return None
 
-    def _compare(self, kind: str, i: int, many: bool, stop: int) -> _Parsed | None:
-        items, end = self._items(i, stop, many=many)
+    def _adds_up(self, i: int) -> bool:
+        """Tell "the aggregate of SONIA and 3%" from "the aggregate of all fees"."""
+        if self._list_follows(i):
+            return True
+        for k in range(i, min(i + 12, len(self.tokens) - 1)):
+            if self.low(k) == "and":
+                rated = any(self.low(n) in RATE_NAMES for n in range(i, k + 5))
+                return rated or k + 1 in self.by_first
+            if self.tokens[k].kind == "punct":
+                return False
+        return False
+
+    def _compare(self, kind: str, i: int, stop: int) -> Parsed | None:
+        items, end = self._items(i, stop)
         if len(items) < 2:
             return None
-        items = _share_base(items)
-        return _Parsed(Max(items) if kind == "max" else Min(items), end)
+        items = _one_measure(_share_base(items))
+        return Parsed(Max(items) if kind == "max" else Min(items), end)
 
-    def _combine(self, kind: str, i: int, stop: int) -> _Parsed | None:
+    def _combine(self, kind: str, i: int, stop: int) -> Parsed | None:
+        if i >= stop:
+            return None
         if kind == "exceeds":
             return self._exceeds(i, stop)
         if kind == "excess":
             j = self._find(i, stop, {"over"})
-            left = self._sum(i, j, listed=True) if j else None
-            right = self._term(j + 1, stop) if j and left else None
-            return _Parsed(_excess(left.expr, right.expr), right.end) if left and right else None
-        if kind == "average" and not self._list_follows(i):
+            left = self.sum_at(i, j, listed=True) if j else None
+            right = self.term_at(j + 1, stop) if j and left else None
+            return Parsed(_excess(left.expr, right.expr), right.end) if left and right else None
+        numbered = self._list_follows(i)
+        if kind == "average" and not numbered:
             return None  # "the average of the monthly billings" is one input, not a sum to do
         if kind == "quotient":
-            return self._sum(i, stop)
-        if kind == "sum" and not self._list_follows(i) and i in self.by_first:
-            single = self._sum(i, stop)
-            if single and isinstance(single.expr, Const):
-                return single  # "the sum of $5,000" is only an amount
-        if kind == "sum" and not self._list_follows(i):
-            whole = self._sum(i, stop)
-            if whole and isinstance(whole.expr, Add):
-                return whole  # "the sum of A plus B"
-        items, end = self._items(i, stop, many=False)
+            return self.sum_at(i, stop)
+        if kind == "sum" and not numbered:
+            whole = self.sum_at(i, stop)
+            if whole and (isinstance(whole.expr, Add) or self._single_amount(whole)):
+                return whole  # "the sum of A plus B", "the sum of $5,000"
+        items, end = self._items(i, stop)
         if len(items) < 2:
             if kind == "average" or not items or not is_computed(items[0]):
                 return None
-            return _Parsed(items[0], end)
-        match kind:
-            case "sum":
-                return _Parsed(Add(items), end)
-            case "product":
-                return _Parsed(Mul(items), end)
-            case "average":
-                return _Parsed(Avg(items), end)
-            case _:
-                return _Parsed(Sub(items[0], items[1]), end)
+            return Parsed(items[0], end)
+        made: dict[str, Expr] = {"sum": Add(items), "product": Mul(items), "average": Avg(items)}
+        return Parsed(made.get(kind) or Sub(items[0], items[1]), end)
 
-    def _exceeds(self, i: int, stop: int) -> _Parsed | None:
-        for j in range(i + 1, min(stop, i + 60)):
-            if self.low(j) in {"exceed", "exceeds", "exceeded"}:
-                left = self._sum(i, j, listed=True)
-                right = self._term(j + 1, stop)
-                return (
-                    _Parsed(_excess(left.expr, right.expr), right.end) if left and right else None
-                )
+    def _single_amount(self, parsed: Parsed) -> bool:
+        """Tell whether this is one figure with no second member after it."""
+        return isinstance(parsed.expr, Const) and self.low(parsed.end) not in {"and", ","}
+
+    def _exceeds(self, i: int, stop: int) -> Parsed | None:
+        """Read "the amount by which A exceeds B" and "... A is less than B"."""
+        for j in range(i + 1, min(stop - 1, i + 60)):
+            word = self.low(j)
+            over = word in {"exceed", "exceeds", "exceeded"}
+            falls = word in {"below", "under"} or self.says(j, "less", "than")
+            if not over and not falls:
+                continue
+            k = j
+            while self.low(k - 1) in {"is", "are", "falls", "fall", "was"} and k - 1 > i:
+                k -= 1
+            left = self.sum_at(i, k, listed=True)
+            right = self.term_at(j + 1 + self.says(j, "less", "than"), stop)
+            if not left or not right:
+                return None
+            pair = (left.expr, right.expr) if over else (right.expr, left.expr)
+            return Parsed(_excess(*pair), right.end)
         return None
 
     def _find(self, i: int, stop: int, words: set[str]) -> int | None:
         for j in range(i, min(stop, i + 80)):
             if self.low(j) in words:
-                return j
+                return j if j > i else None
         return None
+
+    # ---- lists
 
     def _enumerator(self, i: int) -> tuple[str, int] | None:
         """Return a list mark such as "(i)", "(a)", "1)": its label and the position after it."""
@@ -651,30 +833,36 @@ class FormulaReader:
             return None
         if self.low(i) == "(" and self.low(i + 2) == ")":
             label = self.low(i + 1)
-            if label in _ROMAN or (len(label) == 1 and label.isalnum()):
+            if label in _NUMERALS or (len(label) == 1 and label.isalnum()):
                 return label, i + 3
         if self.low(i + 1) == ")" and len(self.low(i)) <= 3 and self.low(i - 1) != "(":
             label = self.low(i)
-            if label in _ROMAN or label in {"a", "b", "c", "1", "2", "3", "x", "y"}:
+            if label in _NUMERALS or label in {"a", "b", "c", "1", "2", "3", "x", "y"}:
                 return label, i + 2
         return None
 
-    def _items(self, i: int, stop: int, *, many: bool) -> tuple[tuple[Expr, ...], int]:
-        """Return the members of a list, numbered or joined by "and"/"or"."""
+    def _items(self, i: int, stop: int) -> tuple[tuple[Expr, ...], int]:
+        """Return the members of a list, numbered or joined by commas and "and"/"or"."""
         first = self._enumerator(i)
         if first:
             return self._numbered(first, stop)
         items: list[Expr] = []
-        end = i
-        while i < stop:
-            split = self._split(i, stop, commas=many) if len(items) == 0 or many else None
-            parsed = self._sum(i, split, listed=True) if split else self._sum(i, stop)
+        end, more = i, True
+        while i < stop and len(items) < _CHAIN:
+            split = self._split(i, stop) if more else None
+            parsed = self.sum_at(i, split or stop, listed=split is not None)
             if parsed is None:
+                if items:
+                    self._note(end - 1, "part_not_read")
                 break
+            if split:
+                parsed = self._limits(parsed, split)
+                self._check_unread(parsed.end, split)
             items.append(parsed.expr)
             end = parsed.end
             if split is None:
                 break
+            more = self.low(split) == "," and self.low(split + 1) not in {"and", "or"}
             i = split + 1
             while self.low(i) in {"and", "or", ","}:
                 i += 1
@@ -682,20 +870,31 @@ class FormulaReader:
             i = mark[1] if mark else i
         return tuple(items), end
 
+    def _check_unread(self, i: int, stop: int) -> None:
+        """Say so when a member contains a figure that no rule used."""
+        at = bisect_left(self.firsts, i)
+        if at < len(self.firsts) and self.firsts[at] < stop:
+            self._note(i - 1, "part_not_read")
+
     def _numbered(self, first: tuple[str, int], stop: int) -> tuple[tuple[Expr, ...], int]:
         items: list[Expr] = []
         label, i = first
         end = i
-        while True:
+        while i < stop:
             following = self._next_mark(label, i, stop)
             limit = stop
             if following:
                 limit = following[0]
                 while limit - 1 > i and self.low(limit - 1) in {"and", "or", ",", ";", "plus"}:
                     limit -= 1
-            parsed = self._sum(i, limit, listed=following is not None)
+            parsed = self.sum_at(i, limit, listed=following is not None)
             if parsed is None:
+                if items:
+                    self._note(end - 1, "part_not_read")
                 break
+            if following:
+                parsed = self._limits(parsed, limit)
+                self._check_unread(parsed.end, limit)
             items.append(parsed.expr)
             end = parsed.end
             if not following:
@@ -705,8 +904,8 @@ class FormulaReader:
 
     def _next_mark(self, label: str, i: int, stop: int) -> tuple[int, str, int] | None:
         wanted = set()
-        if label in _ROMAN and label != _ROMAN[-1]:
-            wanted.add(_ROMAN[_ROMAN.index(label) + 1])
+        if label in _NUMERALS and label != _NUMERALS[-1]:
+            wanted.add(_NUMERALS[_NUMERALS.index(label) + 1])
         if len(label) == 1 and label not in {"9", "z"} and label != "i":
             wanted.add(chr(ord(label) + 1))
         for j in range(i, min(stop, i + 220)):
@@ -715,62 +914,103 @@ class FormulaReader:
                 return j, mark[0], mark[1]
         return None
 
-    def _split(self, i: int, stop: int, *, commas: bool) -> int | None:
-        """Return the "and" that separates two members, rather than one inside a member."""
+    def _split(self, i: int, stop: int) -> int | None:
+        """Return the comma or "and" that separates two members, not one inside a member."""
         depth, best, rank = 0, None, 9
-        for j in range(i, min(stop, i + 120)):
+        for j in range(i + 1, min(stop, i + 120)):
             word = self.low(j)
             depth += (word == "(") - (word == ")")
             if depth < 0 or (word == ";" and best is not None):
                 break
-            if depth or j == i:
+            if depth or word not in {"and", "or", ","}:
                 continue
-            if commas and word == "," and best is None:
-                return j
-            if word not in {"and", "or"} or (self.low(i - 2) == "between" and word == "or"):
+            here = self._starts_member(j)
+            if word == ",":
+                if here <= 1 and best is None:
+                    return j
                 continue
-            k = j + 1
-            while self.low(k) == "," or self.low(k) in _ARTICLES:
-                k += 1
-            if (
-                k in self.by_first
-                or self._comparison(k)
-                or self._combination(k)
-                or self._enumerator(j + 1)
-            ):
-                here = 0
-            elif self.low(j + 1) in _ARTICLES | {"such", "any", "all", "that", "its"}:
-                here = 1
-            elif self.low(j + 1) in _PARTICIPLES:
-                here = 3
-            else:
-                here = 2
+            if self.low(i - 2) == "between" and word == "or":
+                continue
             if here < rank:
                 best, rank = j, here
             if here == 0:
                 break
         return best
 
+    def _starts_member(self, j: int) -> int:
+        """Say how surely a new member starts after token ``j``. 0 is certain."""
+        k = j + 1
+        while self.low(k) == "," or self.low(k) in ARTICLES:
+            k += 1
+        if k in self.by_first or self._comparison(k) or self._combination(k):
+            return 0
+        if self._enumerator(j + 1):
+            return 0
+        if self.low(j + 1) in ARTICLES | {"such", "all", "that", "its"}:
+            return 1
+        if self.low(j + 1) in PARTICIPLES:
+            return 3
+        after = {self.low(n) for n in range(j + 2, j + 7)}
+        name = j + 1 < len(self.tokens) and self._is_capital(j + 1)
+        return 1 if name and after & {",", "and", "or"} else 2
+
     # ---- noun phrases
 
-    def _noun(self, i: int, stop: int, *, listed: bool) -> _Parsed | None:
+    def noun_at(self, i: int, stop: int, *, listed: bool) -> Parsed | None:
         """Return a named input.
 
         ``listed`` means the end is already known, so "and" and verbs may belong to it.
         """
         begin = i
-        while i < stop and self.low(i) in _LEADING:
+        while i < stop and (self.low(i) in LEADING or (i > begin and self.low(i) == "then")):
+            if self.tokens[i].text == "Total" and i + 1 < stop and self._is_capital(i + 1):
+                break  # "Total Assets" is a name
+            if self.tokens[i].text == "A" and self.low(i + 1) in {",", "and", "or", "exceeds"}:
+                break  # a name too: "the lesser of A and B"
             i += 1
-        if self._words(i, "rate", "of") and i + 2 < stop:
+        if self.says(i, "rate", "of") and i + 2 < stop:
             i += 2  # "the rate of LIBOR"
-        if self._is_period(i):
+        if self._is_period(i) or self.low(i) in CLAUSE_WORDS or i in self.by_first:
             return None  # "sixty (60) days" is a period, not an input
+        end, name_end = self._noun_end(i, stop, listed=listed)
+        stated = self._stated_value(i, end, stop)
+        if stated:
+            return stated
+        while end > i + 1 and self.low(end - 1) in ARTICLES | {
+            "and",
+            "or",
+            ",",
+            ".",
+            "to",
+            "of",
+            "at",
+        }:
+            end -= 1
+        if name_end and self.low(name_end) == "in" and self.low(name_end - 1) in RISES:
+            name_end = None  # "increase in CPI" says little without its second half
+        name_end = min(name_end or end, end, i + 14)
+        if name_end <= i:
+            if begin == i or self.low(i - 1) not in POINTERS:
+                return None
+            i, name_end = begin, i
+            end = max(end, name_end)
+        if self.low(i) in {"following", "sum", "further", "first", "fraction"}:
+            return None
+        if self.low(i) == "excess" and self.low(i + 1) in {"of", "over", "", ",", "."}:
+            return None
+        var = self._var(begin, i, name_end, end)
+        return Parsed(var, end) if var else None
+
+    def _noun_end(self, i: int, stop: int, *, listed: bool) -> tuple[int, int | None]:
+        """Return where the phrase ends, and where its short name ends if that is earlier."""
         name_end: int | None = None
         j, depth = i, 0
         while j < min(stop, i + 90):
-            token = self.tokens[j]
-            word = token.low
+            word = self.low(j)
             if word == "(":
+                limits = self._limit_at(j, j + 12) or self._zero_floor(j, stop)
+                if self._is_definition(j) or limits:
+                    break
                 depth += 1
                 if name_end is None and j > i:
                     name_end = j
@@ -778,51 +1018,77 @@ class FormulaReader:
                 depth -= 1
                 if depth < 0:
                     break
-            elif depth == 0 and self._ends_noun(j, i, listed=listed):
-                break
-            elif (
-                depth == 0
-                and name_end is None
-                and j > i
-                and ((word in _NAME_ENDS and self.low(j - 1) not in {"-", "‑"}) or word == ",")
-            ) and word not in _NAME_KEEPS:
-                name_end = j
+            elif depth == 0:
+                if self._ends_noun(j, i, listed=listed):
+                    break
+                cuts = word == "," or (word in NAME_ENDS and self.low(j - 1) not in INNER_MARKS)
+                if cuts and name_end is None and j > i and word not in NAME_KEEPS:
+                    name_end = j
             j += 1
-        while j > i and self.low(j - 1) in {"and", "or", ",", ".", "an", "a", "the", "to"}:
-            j -= 1
-        name_end = min(name_end or j, j, i + 14)
-        if name_end <= i:
-            pointer = begin < i and self.low(i - 1) in _POINTERS
-            if not pointer:
+        return j, name_end
+
+    def _is_capital(self, i: int) -> bool:
+        return self.tokens[i].text[0].isupper()
+
+    def _is_definition(self, j: int) -> bool:
+        """Tell whether this bracket starts a definition: ``(the "Basket")``."""
+        return any(self.low(k) in QUOTES for k in range(j + 1, j + 4))
+
+    def _stated_value(self, i: int, end: int, stop: int) -> Parsed | None:
+        """Read "the Applicable Margin of 325 basis points" and "VAT at the rate of 20%"."""
+        k = end
+        if self.low(k) == "at" or self.low(k - 1) == "at":
+            k += self.low(k) == "at"
+            k += 3 * self.says(k, "the", "rate", "of") + 2 * self.says(k, "a", "rate")
+            names = {self.low(n) for n in range(i, end)}
+            k += self.low(k) == "of"
+            if not names & TAX_NAMES:
                 return None
-            i, name_end = begin, i
-            j = max(j, name_end)
+        elif self.low(k - 1) != "of" or self.low(k - 2) in {"excess", "share", "percentage"}:
+            return None
+        mention = self.by_first.get(k)
+        if mention is None or k >= stop or mention.form not in {"percent", "bps", "money"}:
+            return None
+        phrase = {self.low(n) for n in range(i, end)}
+        if end - i > 10 or phrase & {"and", "as", "(", ",", "or"}:
+            return None  # too much stands between for the figure to be the value of all of it
+        if phrase & {"annual", "yearly", "annum"} and mention.form != "money" and mention.quantity:
+            yearly = Const(replace(mention.quantity, per="year"))
+            return Parsed(yearly, self.per_at(mention.last, stop)[0])
+        if mention.range_end or (mention.quantity and not mention.quantity.value):
+            return None  # "Net Sales of $0 to $1,000,000" is a band
+        return self._quantity(mention, stop, listed=False)
+
+    def _var(self, begin: int, i: int, name_end: int, end: int) -> Var | None:
         words = [t for t in self.tokens[i:name_end] if t.kind in {"word", "num"}]
-        if (
-            self.low(i) in {"following", "sum", "further"}
-            or not words
-            or all(t.kind == "num" for t in words)
-        ):
+        if not words or all(t.kind == "num" for t in words):
+            return None
+        if self.low(i) in NAME_ENDS - {"net"} or self.low(i) in CLAUSE_WORDS:
+            return None
+        if self.tokens[i].kind == "punct" and self.low(i) not in QUOTES | {"["}:
             return None
         text = self.reader.text
         name = " ".join(text[self.tokens[i].start : self.tokens[name_end - 1].end].split())
-        pointed = any(self.low(k) in _POINTERS for k in range(begin, i)) or self.low(i) in _POINTERS
-        hint = "anaphor" if pointed else None
         lows = {t.low for t in words}
-        if lows & _RATE_NAMES or (
-            "interest" in lows and lows & {"maximum", "lawful", "legal", "allowable"}
-        ):
+        hint = None
+        if any(self.low(k) in POINTERS for k in range(begin, i + 1)):
+            hint = "anaphor"
+        if lows & RATE_NAMES or ("interest" in lows and lows & LEGAL_LIMITS):
             hint = "rate"
-        counts = _counted(words)
-        var = Var(
+        elif lows & PERCENTAGE_NAMES:
+            hint = "percentage"
+        first = self.low(i)
+        start, finish = self.tokens[begin].start, self.tokens[end - 1].end
+        return Var(
             name,
-            text[self.tokens[begin].start : self.tokens[j - 1].end],
-            self.tokens[begin].start,
-            0,
+            text[start:finish],
+            start,
+            finish,
             hint,
-            counts,
+            _counted(words),
+            None,
+            TIME_UNITS[first] if first in PERIOD_ADJECTIVES else None,
         )
-        return _Parsed(replace(var, end=self.tokens[j - 1].end), j)
 
     def _is_period(self, i: int) -> bool:
         number = self.reader.number_at(i) if i not in self.by_first else None
@@ -838,40 +1104,45 @@ class FormulaReader:
     def _ends_noun(self, j: int, i: int, *, listed: bool) -> bool:
         token = self.tokens[j]
         word, following = token.low, self.low(j + 1)
-        if self._operator(j) is not None or word in {";", ":"}:
+        if word in {";", ":"} or (j in self.by_first and self.low(j - 1) != "["):
+            return True
+        if self._operator(j) is not None or self._limit_at(j, j + 12):
+            return True
+        if word == "in" and following == "excess":
+            return True
+        if word in {"over", "above", "exceeding", "below"} and j + 1 in self.by_first:
+            return True
+        if word in {"for", "per"} and following in {"each", "every", *TIME_UNITS}:
+            return True
+        if word == "per" and following in PERIOD_FILLERS and self.low(j + 2) in TIME_UNITS:
+            return True
+        if word in {"each", "every"} and following in TIME_UNITS:
             return True
         if listed:
             return False
         if word == ",":
             return True
+        if word in {"and", "or", "but"} and following in {"unpaid", *PARTICIPLES}:
+            return False
         if word in {"and", "or"}:
-            return following not in _PARTICIPLES
-        if token.kind == "punct" and word not in {"-", "/", "&", "'", "’", "‑", '"', "“", "”", "."}:
             return True
-        if word == "." and (
-            j + 1 >= len(self.tokens)
-            or token.end != self.tokens[j + 1].start
-            or self.tokens[j + 1].sentence != token.sentence
-        ):
+        if token.kind == "punct" and word not in NOUN_MARKS:
             return True
-        if (
-            j > i
-            and word in _CLAUSE_WORDS
-            and not (word == "payable" and self.low(j - 1) in {"or", "and", "amounts"})
-        ):
+        if word == "." and self._closes_sentence(j):
+            return True
+        if j > i and word in CLAUSE_WORDS:
+            if word == "payable" and (
+                self.low(j - 1) in {"or", "and", "amounts"}
+                or following in {"in", "during", "under", "by", "for", "to", ",", "."}
+            ):
+                return False
             return not (word in {"is", "are", "was", "were"} and self._relative_before(j, i))
-        if word in {"up", "in"} and following in {"to", "excess"}:
+        return word == "up" and following == "to"
+
+    def _closes_sentence(self, j: int) -> bool:
+        if j + 1 >= len(self.tokens) or self.tokens[j].end != self.tokens[j + 1].start:
             return True
-        if word in {"for", "per"} and following in {
-            "each",
-            "every",
-            "day",
-            "week",
-            "month",
-            "annum",
-        }:
-            return True
-        return j in self.by_first and self.by_first[j].form == "money"
+        return self.tokens[j + 1].sentence != self.tokens[j].sentence
 
     def _relative_before(self, j: int, i: int) -> bool:
         """Read "the shares that are outstanding": the verb belongs to the noun phrase."""
@@ -879,277 +1150,213 @@ class FormulaReader:
 
     # ---- wording after a formula
 
-    def _whichever(self, parsed: _Parsed, stop: int) -> _Parsed:
-        """Read "1% per month or the maximum lawful rate, whichever is less"."""
+    def _whichever(self, parsed: Parsed, stop: int) -> Parsed:
+        """Read "A or B, whichever is less", "A or, if greater, B" and "A or B if higher"."""
         i = parsed.end
-        if self.low(i) == "on" and (applied := self._noun(i + 1, stop, listed=False)):
+        if self.low(i) == "on" and (applied := self.noun_at(i + 1, stop, listed=False)):
             i = applied.end  # "1% per month on the amount due, or ..."
-        if self._words(i, "in", "the", "aggregate"):
+        if self.says(i, "in", "the", "aggregate"):
             i += 3
         i += self.low(i) == ","
-        if self.low(i) == "," or self.low(i) not in {"or", "and"} or i + 1 >= stop:
+        if self.low(i) not in {"or", "and"} or i + 1 >= stop:
             return parsed
-        if self._words(i + 1, ",", "if") and self.low(i + 4) in _MAX_WORDS | _MIN_WORDS:
-            other = self._term(i + 5 + (self.low(i + 5) == ","), stop)
-            if other:
-                items = _share_base((parsed.expr, other.expr))
-                return _Parsed(
-                    Max(items) if self.low(i + 4) in _MAX_WORDS else Min(items), other.end
-                )
-            return parsed
-        other = self._sum(i + 1, stop)
+        k = i + 1 + (self.low(i + 1) == ",")
+        if self.low(k) == "if" and self.low(k + 1) in SIDES:
+            other = self.sum_at(k + 2 + (self.low(k + 2) == ","), stop)
+            return self._pick(parsed, other, k + 1, other.end) if other else parsed
+        other = self.sum_at(i + 1, stop)
         if other is None:
             return parsed
         j = other.end + (self.low(other.end) == ",")
-        if self.low(j) != "whichever":
-            return parsed
-        for k in range(j + 1, min(stop, j + 6)):
-            if self.low(k) in _MAX_WORDS | _MIN_WORDS:
-                items = _share_base((parsed.expr, other.expr))
-                return _Parsed(Max(items) if self.low(k) in _MAX_WORDS else Min(items), k + 1)
+        if self.low(j) == "if" and self.low(j + 1) in SIDES:
+            return self._pick(parsed, other, j + 1, j + 2)
+        if self.low(j) == "whichever":
+            for k in range(j + 1, min(stop, j + 6)):
+                if self.low(k) in SIDES:
+                    return self._pick(parsed, other, k, k + 1)
         return parsed
 
-    def _limits(self, parsed: _Parsed, stop: int) -> _Parsed:
-        """Return a cap or floor on the result: ", up to 10%", "but not less than $500"."""
-        if not is_computed(parsed.expr) and not (
-            isinstance(parsed.expr, Const) and parsed.expr.quantity.per
-        ):
+    def _pick(self, a: Parsed, b: Parsed, side: int, end: int) -> Parsed:
+        items = _one_measure(_share_base((a.expr, b.expr)))
+        return Parsed(Max(items) if self.low(side) in MAX_WORDS else Min(items), end)
+
+    def _limits(self, parsed: Parsed, stop: int) -> Parsed:
+        """Apply caps and floors that follow: ", up to 10%", "but not less than $500"."""
+        rate = isinstance(parsed.expr, Var) and parsed.expr.hint == "rate"
+        flat = isinstance(parsed.expr, Const) and parsed.expr.quantity.per is None
+        if flat or (isinstance(parsed.expr, Var) and not rate):
             return parsed
-        for _ in range(2):
+        for _ in range(3):
+            zero = self._zero_floor(parsed.end, stop) if rate else None
+            if zero:
+                parsed = Parsed(Max((parsed.expr, Const(replace(ZERO, form="percent")))), zero)
+                continue
             limit = self._limit_at(parsed.end, stop)
             if limit is None:
                 break
-            kind, i = limit
-            bound = self._term(i, stop)
+            bound = self.term_at(limit[1], stop)
             if bound is None or (isinstance(bound.expr, Var) and bound.expr.hint != "blank"):
                 break
+            end = bound.end
+            if self.says(end, "in", "the", "aggregate"):
+                end += 3
+            if self.low(end) in FLOOR_NOUNS | CAP_NOUNS:
+                end += 1
+            if self.low(parsed.end) == "(":
+                if self.low(end) != ")":
+                    break
+                end += 1
             pair = _share_base((parsed.expr, bound.expr))
-            if _kind(pair[0]) != _kind(pair[1]) and "?" not in {_kind(pair[0]), _kind(pair[1])}:
+            if _clash(*pair):
                 break
-            parsed = _Parsed(Min(pair) if kind == "cap" else Max(pair), bound.end)
+            pair = _one_measure((_count_periods(pair[0], pair[1]), pair[1]))
+            parsed = Parsed(Min(pair) if limit[0] == "cap" else Max(pair), end)
         return parsed
 
-    def _limit_at(self, i: int, stop: int) -> tuple[str, int] | None:
-        comma = self.low(i) == ","
-        i += comma
-        while self.low(i) in {
-            "but",
-            "and",
-            "provided",
-            "that",
-            "in",
-            "no",
-            "any",
-            "event",
-            "case",
-            "always",
-            "however",
-        }:
-            if self.low(i) == "no" and self.low(i + 1) in {"more", "less", "greater"}:
-                break
-            i += 1
-            if self.low(i) == ",":
-                i += 1
-        phrases = (
-            ("cap", ("not", "to", "exceed")),
-            ("cap", ("not", "exceeding")),
-            ("cap", ("not", "more", "than")),
-            ("cap", ("no", "more", "than")),
-            ("cap", ("not", "greater", "than")),
-            ("cap", ("capped", "at")),
-            ("cap", ("up", "to", "a", "maximum", "of")),
-            ("cap", ("up", "to", "a", "maximum", "amount", "of")),
-            ("cap", ("subject", "to", "a", "maximum", "of")),
-            ("cap", ("subject", "to", "a", "cap", "of")),
-            ("cap", ("with", "a", "maximum", "of")),
-            ("cap", ("to", "a", "maximum", "of")),
-            ("floor", ("not", "less", "than")),
-            ("floor", ("no", "less", "than")),
-            ("floor", ("less", "than")),
-            ("floor", ("subject", "to", "a", "minimum", "of")),
-            ("floor", ("subject", "to", "a", "floor", "of")),
-            ("floor", ("with", "a", "minimum", "of")),
-        )
-        for kind, words in phrases:
-            if self._words(i, *words):
-                if words == ("less", "than") and self.low(i - 1) != "event":
-                    continue
-                end = i + len(words)
-                return (kind, end) if end < stop else None
-        if comma and self._words(i, "up", "to") and i + 2 < stop:
-            return "cap", i + 2
+    def _named_rate_floor(self, parsed: Parsed, stop: int) -> Parsed:
+        """Apply "..., provided that EURIBOR shall not be less than zero" to that rate alone."""
+        i = parsed.end + (self.low(parsed.end) == ",")
+        if not self.says(i, "provided", "that"):
+            return parsed
+        rates = [n for n in walk(parsed.expr) if isinstance(n, Var) and n.hint == "rate"]
+        names = {normal_name(n.name): n for n in rates}
+        subject = self.noun_at(i + 2, stop, listed=False)
+        if subject is None or not isinstance(subject.expr, Var):
+            return parsed
+        rate = names.get(normal_name(subject.expr.name))
+        if rate is None:
+            return parsed
+        found = self._floor_after(subject.end, min(stop, subject.end + 14))
+        if found is None:
+            return parsed
+        return Parsed(swap(parsed.expr, rate, Max((rate, Const(found[0])))), found[1])
+
+    def _floor_after(self, i: int, stop: int) -> tuple[Quantity, int] | None:
+        """Read "shall not be less than 1%" and "shall be deemed to be zero if negative"."""
+        words = [self.low(k) for k in range(i, stop)]
+        if "zero" in words and {"less", "negative", "below"} & set(words):
+            end = i + words.index("zero") + 1
+            return replace(ZERO, form="percent"), end + 2 * (self.low(end) == "if")
+        for k in range(i, stop):
+            mention = self.by_first.get(k)
+            if mention:
+                negative = {"not", "no"} & set(words[: k - i])
+                ok = negative and self.says(k - 2, "less", "than") and mention.form == "percent"
+                return (mention.quantity, mention.last) if ok and mention.quantity else None
         return None
 
-    # ---- tiers
-
-    def _tiers(self, i: int, stop: int) -> Formula | None:
-        """Read "5% of Net Sales up to $1m, 3% of Net Sales above that" and per-unit equivalents."""
-        opening = self.by_first.get(i)
-        if opening is None or opening.quantity is None:
+    def _zero_floor(self, i: int, stop: int) -> int | None:
+        """Read "EURIBOR (which shall be deemed to be zero if negative)"."""
+        if self.low(i) != "(":
             return None
-        if opening.form == "money":
-            _, unit = self._per(opening.last, stop)
-            if unit is None or unit in _TIME_UNITS.values():
-                return None
-        elif opening.form != "percent":
-            return None
-        rates = self._rates(opening, stop)
-        if len(rates) < 2:
-            return None
-        brackets: list[Bracket] = []
-        previous: Quantity | None = None
-        end = i
-        signs: set[str] = set()
-        for n, rate in enumerate(rates):
-            limit = rates[n + 1].first if n + 1 < len(rates) else stop
-            zone = self._zone(rate.last, limit, previous)
-            if zone is None:
-                zone = self._after_that(rate, previous)
-            if zone is None:
-                break
-            low, high, last, sign = zone
-            if previous is not None and abs(low.value - previous.value) > 1:
-                break
-            if rate.quantity is None:
-                break
-            quantity = replace(rate.quantity, per=self._per(rate.last, stop)[1])
-            brackets.append(Bracket(Const(quantity), previous or low, high))
-            signs.add(sign)
-            previous, end = high, last
-            if high is None:
-                break
-        if len(brackets) < 2:
-            return None
-        base = self._tier_base(opening, stop)
-        issues = () if signs & {"slice"} else ("tier_method_not_stated",)
-        return self._formula(i, end, Tiered(base, tuple(brackets), marginal=True), issues)
+        words: set[str] = set()
+        for k in range(i + 1, min(stop, i + 25)):
+            if self.low(k) == ")":
+                found = "zero" in words and words & {"negative", "less", "below"}
+                return k + 1 if found else None
+            words.add(self.low(k))
+        return None
 
-    def _rates(self, opening: Mention, stop: int) -> list[Mention]:
-        out = []
-        for m in self._mentions_between(opening.first, stop):
-            if (
-                m.form == opening.form
-                and m.quantity
-                and (
-                    m.form == "percent"
-                    or self._per(m.last, stop)[1] == self._per(opening.last, stop)[1]
-                )
-            ):
-                out.append(m)
-        return out
+    def _limit_at(self, i: int, stop: int) -> tuple[str, int] | None:
+        """Return the kind of limit that starts at ``i`` and where its amount begins."""
+        comma = self.low(i) in {",", "("}
+        k = i + comma
+        for _ in range(8):
+            if self.low(k) == "no" and self.low(k + 1) in {"event", "case"}:
+                if self.says(k + 2, "less", "than"):
+                    return "floor", k + 4
+                if self.says(k + 2, "more", "than"):
+                    return "cap", k + 4
+                k += 2
+            elif self.low(k) in LIMIT_LEADS or (self.low(k) == "," and k > i):
+                k += 1
+            else:
+                break
+        for kind, leads in (("cap", CAP_LEADS), ("floor", FLOOR_LEADS)):
+            for words in leads:
+                if self.says(k, *words):
+                    end = self._skip_limit_noun(k + len(words))
+                    return (kind, end) if end < min(stop, len(self.tokens)) else None
+        for words in LIMIT_OPENERS:
+            begin = k - 1 if words == ("and",) and self.low(k - 1) == "and" else k
+            if self.says(begin, *words):
+                named = self._named_limit(begin + len(words), stop)
+                if named:
+                    return named
+        if comma and self.says(k, "up", "to") and k + 2 in self.by_first:
+            return "cap", k + 2
+        return None
 
-    def _mentions_between(self, i: int, stop: int) -> list[Mention]:
-        return [self.by_first[k] for k in range(i, stop) if k in self.by_first]
+    def _skip_limit_noun(self, i: int) -> int:
+        """Step over "a maximum of" in "not to exceed a maximum of $5,000"."""
+        k = i
+        while self.low(k) in ARTICLES | CAP_NOUNS | FLOOR_NOUNS | LIMIT_FILLERS:
+            k += 1
+        return k + 1 if k > i and self.low(k) == "of" else i
 
-    def _threshold(self, i: int) -> tuple[Quantity, int] | None:
+    def _named_limit(self, i: int, stop: int) -> tuple[str, int] | None:
+        """Read "a maximum aggregate amount of $5" and "a 1.00% floor"."""
+        k, kind = i, None
+        while k < min(stop, i + 7):
+            word = self.low(k)
+            if word in CAP_NOUNS:
+                kind = "cap"
+            elif word in FLOOR_NOUNS:
+                kind = "floor"
+            elif word not in ARTICLES | LIMIT_FILLERS:
+                break
+            k += 1
+        if kind:
+            k += self.low(k) in {"of", "equal"}
+            k += self.low(k) == "to"
+            return (kind, k) if k < stop else None
+        mention = self.by_first.get(k)
+        after = self.low(mention.last) if mention else ""
+        if after in FLOOR_NOUNS | CAP_NOUNS:
+            return ("floor" if after in FLOOR_NOUNS else "cap"), k
+        return None
+
+    def threshold_at(self, i: int, unit: str | None = None) -> tuple[Quantity, int] | None:
         """Return a tier limit: money for a percentage, or a count such as "400,000 accesses"."""
-        while self.low(i) in {
-            "and",
-            "including",
-            "to",
-            "the",
-            "first",
-            "an",
-            "additional",
-            "a",
-            "total",
-            "of",
-        }:
+        while self.low(i) in THRESHOLD_FILLERS:
             i += 1
         mention = self.by_first.get(i)
         if mention:
-            return (
-                (mention.quantity, mention.last)
-                if mention.form == "money" and mention.quantity
-                else None
-            )
+            ok = mention.form == "money" and mention.quantity
+            return (mention.quantity, mention.last) if ok and mention.quantity else None
         number = self.reader.number_at(i)
-        if (
-            number is None
-            or number.end >= len(self.tokens)
-            or self.tokens[number.end].kind != "word"
-        ):
+        if number is None or number.end >= len(self.tokens):
             return None
-        return (Quantity(number.value), number.end + 1) if number.value >= 10 else None
-
-    def _zone(
-        self, i: int, stop: int, previous: Quantity | None
-    ) -> tuple[Quantity, Quantity | None, int, str] | None:
-        zero = Quantity(Decimal(0))
-        for j in range(i, min(stop, i + 45)):
-            word, following = self.low(j), self.low(j + 1)
-            if word in {"thereafter", "remaining", "remainder"} or (word == "balance" and previous):
-                return (previous, None, j + 1, "slice") if previous else None
-            if (
-                (word == "up" and following == "to")
-                or (word == "first")
-                or (word == "less" and following == "than")
-            ):
-                top = self._threshold(j + 1 + (word != "first"))
-                if top:
-                    return previous or zero, top[0], top[1], "slice" if word == "first" else "open"
-            if word == "next":
-                top = self._threshold(j + 1)
-                if top and previous:
-                    return (
-                        previous,
-                        replace(top[0], value=top[0].value + previous.value),
-                        top[1],
-                        "slice",
-                    )
-            if word in {"between", "from"}:
-                low = self._threshold(j + 1)
-                high = (
-                    self._threshold(low[1] + 1)
-                    if low and self.low(low[1]) in {"and", "to", "-", "–"}
-                    else None
-                )
-                if low and high:
-                    return low[0], high[0], high[1], "open"
-            if word in {"over", "above", "exceeding"} or (
-                (word == "excess" and following == "of")
-                or (word in {"greater", "more"} and following == "than")
-            ):
-                low = self._threshold(j + 1 + (word in {"excess", "greater", "more"}))
-                if low:
-                    k = low[1]
-                    while self.low(k) in {"and", "but", ",", "not"}:
-                        k += 1
-                    if self.low(k) in {"up", "less", "exceeding", "below", "under"} and k < stop:
-                        high = self._threshold(k + 1 + (self.low(k) in {"up", "less"}))
-                        if high:
-                            return low[0], high[0], high[1], "open"
-                    return low[0], None, low[1], "slice" if word == "excess" else "open"
-                if previous and following in {"that", "such"}:
-                    return previous, None, j + 2, "slice"
-        return None
-
-    def _after_that(
-        self, rate: Mention, previous: Quantity | None
-    ) -> tuple[Quantity, Quantity | None, int, str] | None:
-        """Read "... thereafter payment shall be $0.005": the cue stands before the rate."""
-        if previous is None:
+        end = number.end
+        if self.low(end) == "(" and self.low(end + 2) == ")":
+            end += 3
+        if end >= len(self.tokens) or self.tokens[end].kind != "word":
             return None
-        for k in range(rate.first - 1, max(rate.first - 10, 0), -1):
-            if self.low(k) == "thereafter":
-                return previous, None, self._per(rate.last, len(self.tokens))[0], "slice"
-        return None
-
-    def _tier_base(self, opening: Mention, stop: int) -> Expr:
-        if opening.form == "money":
-            end, unit = self._per(opening.last, stop)
-            token = self.tokens[end - 1]
-            plural = f"{unit}es" if unit and unit.endswith("s") else f"{unit or 'unit'}s"
-            return Var(f"number of {plural}", token.text, token.start, token.end, None, unit)
-        i = opening.last
-        base = self._term(i + 1, stop) if self.low(i) in {"of", "on"} else None
-        if base is None:
-            return Var("amount", "", 0, 0)
-        return base.expr
+        same = unit is not None and _singular(self.low(end)) == unit
+        return (Quantity(number.value), end + 1) if same or number.value >= 10 else None
 
 
-# ------------------------------------------------------------------------------------------------
-# ------------ helpers
+# ---------------------------------------------------------------------------------------- helpers
+
+
+def _is_actor(expr: Expr) -> bool:
+    """Tell whether "increased by X" names who does it rather than how much."""
+    if not isinstance(expr, Var) or expr.hint or expr.counts:
+        return False
+    words = set(normal_name(expr.name).split())
+    return not words & (MONEY_WORDS | COMPOUND_HEADS | {"excess", "difference", "shortfall"})
+
+
+def _participle(word: str) -> bool:
+    return word in PARTICIPLES or (word.endswith("ed") and len(word) > 4)
+
+
+def _join(sign: str, left: Expr, right: Expr) -> Expr:
+    if sign == "+":
+        return Add((*(left.items if isinstance(left, Add) else (left,)), right))
+    if sign == "-":
+        return Sub(left, right)
+    return _times(left, right) if sign == "*" else Div(left, right)
 
 
 def _times(left: Expr, right: Expr) -> Expr:
@@ -1158,64 +1365,110 @@ def _times(left: Expr, right: Expr) -> Expr:
     return Mul(items)
 
 
+def _excess(left: Expr, right: Expr) -> Expr:
+    return Max((Const(ZERO), Sub(left, right)))
+
+
 def _is_about_money(expr: Expr) -> bool:
     """Keep "gross revenue less credits", drop "the Product, less the following deductions"."""
-    if any(isinstance(n, Const) and n.quantity.value for n in walk(expr)):
+    nodes = list(walk(expr))
+    if any(isinstance(n, Const) and n.quantity.value for n in nodes):
         return True
-    if any(isinstance(n, Var) and n.hint == "blank" for n in walk(expr)):
+    named = [n for n in nodes if isinstance(n, Var)]
+    if any(n.hint == "blank" for n in named):
         return True
     if isinstance(expr, Add):
-        # "the audit plus applicable interest" lists what is owed without fixing any of it.
-        return any(not isinstance(i, Var) or i.hint == "rate" for i in expr.items)
-    named = [n for n in walk(expr) if isinstance(n, Var)]
+        # "the audit plus applicable interest" lists what is owed without fixing any of it, but
+        # "the Terpene Cost plus the Margin" adds two defined amounts.
+        money = all(
+            n.name[:1].isupper() or MONEY_WORDS & set(normal_name(n.name).split()) for n in named
+        )
+        return money or any(n.hint in {"rate", "percentage"} for n in named)
     enough = any if isinstance(expr, Mul | Max | Min) else all
     return enough(
-        n.hint in {"rate", "blank"} or n.counts or _MONEY_WORDS & set(normal_name(n.name).split())
+        n.hint in {"rate", "percentage"}
+        or n.counts is not None
+        or bool(MONEY_WORDS & set(normal_name(n.name).split()))
         for n in named
     )
 
 
-def _excess(left: Expr, right: Expr) -> Expr:
-    return Max((Const(Quantity(Decimal(0))), Sub(left, right)))
-
-
-def _bare_percent(expr: Expr) -> bool:
-    return isinstance(expr, Const) and expr.quantity.form == "percent" and expr.quantity.per is None
-
-
 def _share_base(items: tuple[Expr, ...]) -> tuple[Expr, ...]:
     """In "1% of the Fees, up to 10%", the 10% is of the Fees too."""
-    base = next(
-        (
-            i.items[1]
-            for i in items
-            if isinstance(i, Mul) and len(i.items) > 1 and _is_share(i.items[0])
-        ),
-        None,
-    )
-    if base is None:
-        return items
-    return tuple(Mul((i, base)) if _bare_percent(i) else i for i in items)
+    for item in items:
+        if isinstance(item, Mul) and _is_share(item.items[0]) and len(item.items) > 1:
+            base = item.items[1]
+            return tuple(
+                Mul((i, base))
+                if isinstance(i, Const) and _is_share(i) and not i.quantity.per
+                else i
+                for i in items
+            )
+    return items
 
 
 def _is_share(expr: Expr) -> bool:
     return isinstance(expr, Const) and expr.quantity.form == "percent"
 
 
+def _unit_priced(expr: Expr) -> bool:
+    """Tell whether this is a price for one of something, such as $0.35 per unit."""
+    if not isinstance(expr, Const) or not expr.quantity.currency or not expr.quantity.per:
+        return False
+    return expr.quantity.per not in PERIODS and " per " not in expr.quantity.per
+
+
+def _one_measure(items: tuple[Expr, ...]) -> tuple[Expr, ...]:
+    """In "the greater of 6% of Net Sales and $0.35 per unit", count the units."""
+    if all(_unit_priced(i) or isinstance(i, Var) for i in items):
+        return items
+    inputs = [n for i in items for n in walk(i) if isinstance(n, Var)]
+    if any({"per", "price", "cost", "value"} & set(normal_name(n.name).split()) for n in inputs):
+        return items  # the others may well be per unit too: "80% of the price per share"
+    return tuple(_times(i, _number_of(i)) if _unit_priced(i) else i for i in items)
+
+
+def _number_of(expr: Expr) -> Var:
+    per = expr.quantity.per if isinstance(expr, Const) else None
+    return Var(f"number of {_plural(per or 'unit')}", counts=per)
+
+
+def _count_periods(expr: Expr, limit: Expr) -> Expr:
+    """In "$500 per day up to a maximum of $10,000", count the days so that the cap can bite."""
+    if any(isinstance(n, Const) and n.quantity.per for n in walk(limit)):
+        return expr
+    lead = expr.items[0] if isinstance(expr, Mul) else expr
+    if not isinstance(lead, Const) or lead.quantity.per not in PERIODS:
+        return expr
+    if not lead.quantity.currency and not isinstance(expr, Mul):
+        return expr  # a plain interest rate with a plain ceiling
+    if any(isinstance(n, Var) and n.counts for n in walk(expr)):
+        return expr
+    return _times(expr, _number_of(lead))
+
+
+def _clash(a: Expr, b: Expr) -> bool:
+    """Tell whether this would compare a rate with a sum of money."""
+    kinds = {_kind(a), _kind(b)}
+    return len(kinds) == 2 and "?" not in kinds
+
+
 def _kind(expr: Expr) -> str:
     """Money, a rate, or unknown because an input decides it."""
-    if any(isinstance(n, Const) and n.quantity.currency for n in walk(expr)):
+    nodes = list(walk(expr))
+    if any(isinstance(n, Const) and n.quantity.currency for n in nodes):
         return "money"
-    if any(isinstance(n, Var) and n.hint != "rate" for n in walk(expr)):
+    if any(isinstance(n, Var) and n.hint not in {"rate", "percentage"} for n in nodes):
         return "?"
     return "rate"
 
 
 def _with_period(expr: Expr, per: str) -> Expr:
-    if isinstance(expr, Mul) and isinstance(expr.items[0], Const):
-        first = expr.items[0]
-        return Mul((Const(replace(first.quantity, per=per)), *expr.items[1:]))
-    return expr
+    lead = expr.items[0] if isinstance(expr, Mul) else expr
+    if not isinstance(lead, Const) or lead.quantity.per:
+        return expr
+    dated = Const(replace(lead.quantity, per=per))
+    return Mul((dated, *expr.items[1:])) if isinstance(expr, Mul) else dated
 
 
 def _singular(word: str) -> str:
@@ -1224,11 +1477,14 @@ def _singular(word: str) -> str:
     return word[:-1] if word.endswith("s") and not word.endswith(("ss", "us")) else word
 
 
+def _plural(word: str) -> str:
+    return f"{word}es" if word.endswith(("s", "x", "ch", "sh")) else f"{word}s"
+
+
 def _counted(words: Sequence[Token]) -> str | None:
     """Return what "the remaining number of months" counts."""
     for k, token in enumerate(words[:-1]):
         if token.low == "number" and words[k + 1].low == "of":
-            rest = [w for w in words[k + 2 :] if w.low not in _LEADING]
-            nouns = [w for w in rest if w.low not in {"full", "calendar", "business", "call"}]
+            nouns = [w for w in words[k + 2 :] if w.low not in LEADING | PERIOD_FILLERS | {"call"}]
             return _singular(nouns[0].low) if nouns else None
     return None

@@ -1,0 +1,82 @@
+"""The plug-in through the engine, and input made to break it."""
+
+from __future__ import annotations
+
+import time
+
+import pytest
+
+from lexnext import Registry
+from lexnext.extractors.money import MoneyTerm, analyse, from_dict, to_dict
+from lexnext.extractors.money.plugin import MoneyExtractor, register
+from lexnext.testing import check_extractor, check_hostile, check_scaling, engine_for
+
+SAMPLES = [
+    'The Buyer shall pay $5,000,000 (the "Price"). Liability is capped at 10% of the Price.',
+    "Royalty is 5% of Net Sales up to $1,000,000 and 3% of Net Sales thereafter.",
+    "Pay €10.000 on signing, €[***] on delivery and €5.000 on acceptance.",
+    "The Leverage Ratio shall not exceed 3.50 to 1.00. At least 75% of the voting shares.",
+]
+
+
+def _values(registry: Registry) -> None:
+    register(registry)
+
+
+def test_the_core_checks_pass() -> None:
+    check_extractor(MoneyExtractor(), SAMPLES, "en", setup=_values)
+    check_scaling(MoneyExtractor(), SAMPLES[0], setup=_values)
+    check_hostile(MoneyExtractor(), setup=_values)
+
+
+def test_kinds_and_links() -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    result = engine.extract(SAMPLES[0], locale="en")
+    kinds = [e.kind for e in result]
+    assert kinds.count("money") == 1  # the term about it has a kind of its own
+    assert {"percent", "payment.term", "payment.cap"} <= set(kinds)
+    assert [r.kind for r in result.relations] == ["payment.based_on"]
+    cap = next(e for e in result if e.kind == "payment.cap")
+    assert isinstance(cap.value, MoneyTerm)
+    assert cap.value.is_cap
+
+
+def test_shares_of_votes_are_not_payments() -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    kinds = {e.kind for e in engine.extract(SAMPLES[3], locale="en")}
+    assert "measure.term" in kinds
+    assert "payment.floor" not in kinds
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "the sum of " * 400 + "$5",
+        "the greater of " * 400 + "$5 and 3",
+        "$5 plus " * 1500 + "$5",
+        "5% of " * 1500 + "X",
+        "half of " * 2000,
+        "(" * 5000 + "$5",
+        "not less than $1 and " * 1500,
+        "000 " * 8000,
+        "two hundred thousand million " * 800,
+        "5% of Net Sales up to $1, " * 1000,
+        "$" + "9" * 50_000,
+        "the amount by which " * 800,
+        "10 / ² ½ € ) (",
+        "",
+    ],
+    ids=lambda text: repr(text[:20]),
+)
+def test_hostile_text(text: str) -> None:
+    began = time.perf_counter()
+    for found in analyse(text).terms:
+        assert text[found.start : found.end].strip() == text[found.start : found.end]
+        assert from_dict(to_dict(found.term.formula)) == found.term.formula
+    assert time.perf_counter() - began < 5  # each takes well under a second
+
+
+def test_terms_never_overlap() -> None:
+    found = analyse(" ".join(SAMPLES) + " $5lateat x $5 month, or $6 if greater, less 5%.")
+    for a, b in zip(found.terms, found.terms[1:], strict=False):
+        assert a.end <= b.start

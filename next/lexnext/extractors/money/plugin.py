@@ -45,11 +45,11 @@ class MoneyExtractor:
         id="money.en",
         version="1.0.0",
         kinds=word_set(
-            "money percent ratio number.multiple money.term money.cap money.floor money.schedule "
-            "percent.term"
+            "money percent ratio number.multiple payment.term payment.cap payment.floor "
+            "payment.schedule measure.term"
         ),
         locales=frozenset({"en"}),
-        relations=frozenset({"money.based_on"}),
+        relations=frozenset({"payment.based_on"}),
     )
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
@@ -60,7 +60,7 @@ class MoneyExtractor:
         yield from _terms(found)
         for schedule in found.schedules:
             yield Candidate(
-                kind="money.schedule",
+                kind="payment.schedule",
                 start=schedule.start,
                 end=schedule.end,
                 value=schedule.schedule,
@@ -104,8 +104,8 @@ def _kind(found: FoundTerm) -> str:
     term = found.term
     only_rates = all(m.form != "money" for m in found.mentions)
     if only_rates and term.purpose in _NOT_MONEY:
-        return "percent.term"
-    return {"at_most": "money.cap", "at_least": "money.floor"}.get(term.bound, "money.term")
+        return "measure.term"
+    return {"at_most": "payment.cap", "at_least": "payment.floor"}.get(term.bound, "payment.term")
 
 
 def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
@@ -136,7 +136,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
             parts=tuple(parts),
             attributes={"bound": term.bound, "purpose": term.purpose},
             key=key,
-            links=tuple(Link(kind="money.based_on", key=name) for name in sorted(names)),
+            links=tuple(Link(kind="payment.based_on", key=name) for name in sorted(names)),
         )
 
 
@@ -145,6 +145,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
 
 def _term_to_json(term: MoneyTerm) -> dict[str, Any]:
     return {
+        "reading": str(term),
         "formula": to_dict(term.formula),
         "bound": term.bound,
         "purpose": term.purpose,
@@ -202,8 +203,8 @@ def register(registry: Registry) -> None:
     """Add the extractor and its value types."""
     registry.add(MoneyExtractor())
     registry.add_value_type(
-        ValueType("money.term_value", MoneyTerm, _term_to_json, _term_from_json)
+        ValueType("payment.term_value", MoneyTerm, _term_to_json, _term_from_json)
     )
     registry.add_value_type(
-        ValueType("money.schedule_value", PaymentSchedule, _schedule_to_json, _schedule_from_json)
+        ValueType("payment.schedule_value", PaymentSchedule, _schedule_to_json, _schedule_from_json)
     )

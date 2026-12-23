@@ -17,7 +17,15 @@ from .words import word_set
 
 __all__ = ["BOUNDS", "PURPOSES", "Cue", "MeaningReader"]
 
-BOUNDS = ("exact", "at_most", "at_least", "more_than", "less_than", "approximately")
+BOUNDS = (
+    "exact",
+    "at_most",
+    "at_least",
+    "more_than",
+    "less_than",
+    "approximately",
+    "not_a_limit",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,10 +75,16 @@ _BEFORE: dict[tuple[str, ...], tuple[str, str | None]] = {
     ("at", "most"): ("at_most", None),
     ("maximum",): ("at_most", None),
     ("maximum", "of"): ("at_most", None),
-    ("cap", "of"): ("at_most", None),
-    ("capped", "at"): ("at_most", None),
+    ("cap", "of"): ("at_most", "not_a_limit"),
+    ("capped", "at"): ("at_most", "not_a_limit"),
     ("ceiling", "of"): ("at_most", None),
-    ("limited", "to"): ("at_most", "exact"),
+    ("limited", "to"): ("at_most", "not_a_limit"),
+    ("collar", "of"): ("at_least", None),
+    ("collared", "at"): ("at_least", None),
+    ("at", "or", "above"): ("at_least", None),
+    ("at", "or", "over"): ("at_least", None),
+    ("at", "or", "below"): ("at_most", None),
+    ("at", "or", "under"): ("at_most", None),
     ("equal", "to", "or", "greater", "than"): ("at_least", None),
     ("greater", "than", "or", "equal", "to"): ("at_least", None),
     ("equals", "or", "exceeds"): ("at_least", None),
@@ -107,14 +121,18 @@ _CAP_NOUNS = {
     "floor": "at_least",
 }
 _CLAUSE_BREAKS = frozenset({";", "."})
+# After one of these a new condition starts, so a "not" before it does not reach the amount.
+_CONDITIONS = word_set("unless until if when where once after which whose")
+_ANY_DISTANCE = word_set("no neither nor never none")
+_LETTING = word_set("permit allow cause let suffer")
 
 # -------------------------------------------------------------------------------------- purposes
 
 # Phrases that show what money is for. The number is how telling the phrase is.
 _PURPOSE_WORDS = """
-liability 3: aggregate liability, total liability, liability of, liability, liable,
-    indemnification, indemnify, indemnified losses, indemnity, basket
-insurance 4: insurance, limits of liability, product liability, policies, insured, coverage, per
+liability 5: aggregate liability, total liability, liability of, liability, liable
+liability 3: indemnification, indemnify, indemnified losses, indemnity, basket
+insurance 6: insurance, limits of liability, product liability, policies, insured, coverage, per
     occurrence, each occurrence, policy limits, insurer, policy of, bodily injury, umbrella,
     self-insured
 royalty 5: royalty, royalties, royalty rate, running royalty
@@ -124,8 +142,8 @@ revenue_share 3: revenue share, share of revenue, net revenue, net revenues, gro
     gross profit, net profits, net receipts, advertising revenue, revenues received, gross
     receipts, revenue
 rent 4: rent, rental, lease payment, base rent
-compensation 4: salary, base salary, wages, bonus, severance, compensation of, annual
-    compensation, employee, per hour, hourly rate, executive
+compensation 4: rsus, restricted stock, prize, win bonus, salary, base salary, wages, bonus,
+    severance, compensation of, annual compensation, employee, per hour, hourly rate, executive
 late_charge 5: late fee, late charge, late payment, late payments, past due, overdue, not paid
     when due, later than the due date, unpaid balance, unpaid amounts, not paid within, late
 interest 4: interest, interest rate, interest at, rate of interest, prime rate, libor, sofr,
@@ -134,8 +152,8 @@ damages 5: liquidated damages, termination fee, cancellation fee, penalty, penal
     termination charge, break-up fee, buy-out, early termination
 deposit 5: deposit, security deposit, escrow, escrow amount, holdback, retainage, letter of
     credit
-milestone 5: milestone, milestones, milestone payment, milestone payments, first commercial
-    sale, regulatory approval, upon completion
+milestone 5: upon net sales first exceeding, first exceeding, milestone, milestones, milestone
+    payment, milestone payments, first commercial sale, regulatory approval, upon completion
 minimum_commitment 4: minimum purchase, minimum commitment, minimum guarantee, guarantee,
     minimum annual, minimum royalty, minimum fee, minimum revenue, minimum order, purchase
     commitment, guaranteed minimum, minimum quantity, recoupable guarantee, minimum aggregate,
@@ -144,6 +162,7 @@ principal 4: principal amount, principal, loan, loans, promissory note, credit f
     indebtedness, borrowing, borrowed, notes, line of credit, advance
 investment 3: capital contribution, contribution, purchase shares, subscription, gross proceeds,
     per share, invest, investment, capital, financing, offering
+expense 4: development costs, administrative costs, capital expenditures, wind-down
 expense 3: expenses, expense, out-of-pocket, reimburse, reimbursement, advertising, marketing,
     expenditures, expenditure, spend, promotion, fund, travel, third-party costs, costs
     incurred, cost of
@@ -158,9 +177,10 @@ ownership 6: voting, voting securities, owned, % interest, voting power, voting 
     stock, owns, owning, shares
 audit 6: audit, underpayment, underpaid, understated, understatement, discrepancy, inspection,
     shortfall, audited, examination, underreported, underreporting, cost of the audit
-performance 4: uptime, availability, service level, service levels, capacity, specifications,
-    accuracy, defect, impressions, quality, tolerance, yield, purity, response time, traffic,
-    defective, efficiency, content, germplasm
+performance 4: in volume, by volume, is detected, presentation time, uptime, availability,
+    service level, service levels, capacity, specifications, accuracy, defect, impressions,
+    quality, tolerance, yield, purity, response time, traffic, defective, efficiency, content,
+    germplasm
 financial_test 4: net worth, total assets, ebitda, leverage ratio, coverage ratio, working
     capital, shareholders' equity, consolidated, tangible net worth, combined capital, capital
     and surplus, total assets of, cash equivalents, sales exceed, annual sales
@@ -170,7 +190,7 @@ fee 5: fee, fees, sponsorship and advertising fees
 fee 5: license fee, service fee, subscription fee, franchise fee, sponsorship fee, annual fee,
     initial fee, monthly fee, development fee, management fee, cash fee, agents' fee,
     exclusivity fee, setup fee
-fee 2: services, payable for, payment, payments, pay, installments, consideration, charge,
+fee 1.6: services, payable for, payment, payments, pay, installments, consideration, charge,
     charged
 """
 
@@ -194,6 +214,14 @@ def _load_purposes() -> tuple[dict[str, list[tuple[tuple[str, ...], str, float]]
 
 _PHRASES, PURPOSES = _load_purposes()
 _REACH = 80
+# How much a word inside the calculation counts. These describe its inputs more than its purpose.
+_INSIDE = {
+    "financial_test": 0.35,
+    "fee": 0.45,
+    "ownership": 0.6,
+    "deposit": 0.45,
+    "revenue_share": 0.6,
+}
 # Some purposes only fit one sort of figure: a sum of money is not a shareholding.
 _PERCENT_ONLY = frozenset({"ownership", "performance"})
 
@@ -208,6 +236,7 @@ class MeaningReader:
         for m in mentions:
             for k in range(m.first, m.last):
                 self.inside[k] = m.first
+        self.forms = {m.first: m.form for m in mentions}
         self.cues = self._purpose_cues()
 
     # ---- bounds
@@ -219,13 +248,27 @@ class MeaningReader:
 
     def _shared(self, first: int) -> Cue | None:
         """Read one cue for two amounts: "not less than $1m per claim and $2m in the aggregate"."""
+        form = self.forms.get(first)
+        begin = first
+        for _ in range(6):
+            partner = self._partner(begin, form)
+            if partner is None:
+                return None
+            begin = partner
+            cue = self._before(begin)
+            if cue:
+                return cue
+        return None
+
+    def _partner(self, first: int, form: str | None) -> int | None:
+        """Return the amount of the same form that "and" joins to this one."""
         k, joined = first - 1, False
         while k > first - 9 and k >= 0 and self.tokens[k].sentence == self.tokens[first].sentence:
             if k in self.inside:
                 begin = self.inside[k]
-                return (self._before(begin) or self._shared(begin)) if joined else None
+                return begin if joined and self.forms[begin] == form else None
             joined = joined or self.low(k) in {"and", "/", "or"}
-            if self.low(k) in _BEFORE_LAST | {";", ".", "is", "shall", "will"} or (
+            if self.low(k) in _BEFORE_LAST | {";", ".", "is", "shall", "will", "if"} or (
                 self.low(k) == "of" and joined is False
             ):
                 return None
@@ -247,9 +290,15 @@ class MeaningReader:
                         steps > 1 and size == 1 and word in {"over", "under", "above", "about"}
                     ):
                         plain, negated = hit
-                        if self._negated(begin):
-                            if word == "to" and self.low(begin) == "limited":
-                                return None
+                        reach = 40
+                        if negated == "not_a_limit":
+                            reach = 2 if word == "of" else 6
+                        if self._negated(begin, reach):
+                            if negated == "not_a_limit" and self.low(begin - 2) in {
+                                "but",
+                                "without",
+                            }:
+                                return None  # "including but not limited to"
                             return Cue(negated or plain, begin, k + 1)
                         return Cue(plain, begin, k + 1)
             if word not in _FILLERS:
@@ -258,24 +307,29 @@ class MeaningReader:
             steps += 1
         return None
 
-    def _negated(self, begin: int) -> bool:
+    def _negated(self, begin: int, reach: int) -> bool:
         """Read "shall not in any event exceed", "in no event shall the Fee be more than"."""
-        for j in range(begin - 1, max(-1, begin - 28), -1):
+        beyond = False  # past "to the extent", only "not liable" still counts
+        for j in range(begin - 1, max(-1, begin - 1 - reach), -1):
             word = self.low(j)
-            if word in _NEGATIVE:
-                near = begin - j <= 6
-                return near or (
-                    word == "no" and self.low(j + 1) in {"event", "case", "circumstances"}
-                )
-            if word in _CLAUSE_BREAKS or self.tokens[j].sentence != self.tokens[begin].sentence:
+            if self.tokens[j].sentence != self.tokens[begin].sentence or word in _CLAUSE_BREAKS:
                 return False
+            if word in _CONDITIONS:
+                return False
+            beyond = beyond or word == "extent"
+            if word not in _NEGATIVE:
+                continue
+            if beyond:
+                return any("liab" in self.low(k) for k in range(j, j + 4))
+            if word in _ANY_DISTANCE or begin - j <= 6:
+                return True
+            return self.low(j + 1) in _LETTING or self.low(j + 1) == "in"
         return False
 
     def _after(self, last: int) -> Cue | None:
-        for start in range(last, last + 1):
-            for phrase, label in _AFTER.items():
-                if all(self.low(start + n) == w for n, w in enumerate(phrase)):
-                    return Cue(label, start, start + len(phrase))
+        for phrase, label in _AFTER.items():
+            if all(self.low(last + n) == w for n, w in enumerate(phrase)):
+                return Cue(label, last, last + len(phrase))
         return None
 
     def _named_limit(self, first: int) -> Cue | None:
@@ -351,7 +405,8 @@ class MeaningReader:
                 crossed = sum(1 for k in range(end, first) if self.low(k) == ";")
                 score = strength * 1.15 * 0.95**gap * 0.4**crossed
             elif begin < stop:
-                score = strength * 0.75 * 0.97 ** max(0, begin - last)
+                # "the greater of $5m and 10% of the Fees" is a cap on liability, not a fee
+                score = strength * _INSIDE.get(name, 0.75) * 0.97 ** max(0, begin - last)
             else:
                 gap = begin - stop
                 crossed = sum(1 for k in range(stop, begin) if self.low(k) in {";"})

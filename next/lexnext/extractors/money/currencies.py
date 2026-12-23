@@ -253,6 +253,8 @@ ALIASES = MappingProxyType(
         "zł": "PLN",
         "Kč": "CZK",
         "RM": "MYR",
+        "Dhs": "AED",
+        "Dh": "AED",
         "Rp": "IDR",
         "SDR": "XDR",
         "SDRs": "XDR",
@@ -369,6 +371,7 @@ SUBUNITS = MappingProxyType(
         "cents": "dollar",
         "¢": "dollar",
         "pence": "pound",
+        "penny": "pound",
         "eurocent": "euro",
         "eurocents": "euro",
     }

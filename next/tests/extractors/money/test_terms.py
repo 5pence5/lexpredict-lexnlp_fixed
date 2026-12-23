@@ -1,0 +1,182 @@
+# ruff: noqa: RUF001 - formulas are shown with real multiplication and minus signs
+"""Clauses to formulas, limits, purposes and schedules. All clauses are invented."""
+
+from __future__ import annotations
+
+import pytest
+
+from lexnext.extractors.money import MoneyTerm, analyse, money, percent, to_text
+
+
+def only(text: str) -> MoneyTerm:
+    (found,) = analyse(text).terms
+    return found.term
+
+
+FORMULAS = {
+    "The fee is the greater of (a) $5,000,000 and (b) 10% of the Fees.": (
+        "max(USD 5,000,000, 10% × [Fees])"
+    ),
+    "The amount is the greater of $5,000,000, 10% of EBITDA and 3% of Total Assets.": (
+        "max(USD 5,000,000, 10% × [EBITDA], 3% × [Total Assets])"
+    ),
+    "It is the lesser of (a) $5,000,000 and (b) the greater of (i) 15% of the Price and (ii) $2.": (
+        "min(USD 5,000,000, max(15% × [Price], USD 2))"
+    ),
+    "The late charge is 5% of the overdue payment or $50, whichever is greater.": (
+        "max(5% × [overdue payment], USD 50)"
+    ),
+    "The limit is £1m or, if greater, 125% of the Charges.": "max(GBP 1,000,000, 125% × [Charges])",
+    "The limit is the total Charges paid before the claim, or £100,000 if greater.": (
+        "max([Charges paid], GBP 100,000)"
+    ),
+    "Interest accrues at Term SOFR plus 2.75%.": "[Term SOFR] + 2.75%",
+    "Interest accrues at 4% a year above the Bank of England base rate.": (
+        "[Bank of England base rate] + 4% per year"
+    ),
+    "Interest accrues at 2% below the base rate.": "[base rate] − 2%",
+    "Interest accrues at EURIBOR plus the Applicable Margin of 325 basis points.": (
+        "[EURIBOR] + 3.25%"
+    ),
+    "Interest is Term SOFR (subject to a 1.00% floor) plus 5.00%.": "max([Term SOFR], 1%) + 5%",
+    "Interest is EURIBOR plus 4%, provided that EURIBOR shall not be less than zero.": (
+        "max([EURIBOR], 0%) + 4%"
+    ),
+    "The Charges shall increase by RPI + 3%.": "[RPI] + 3%",
+    "Damages are 1% of the Fees for each day of delay up to a maximum of 10%.": (
+        "min(1% × [Fees] × [days of delay], 10% × [Fees])"
+    ),
+    "Damages are $1,000 per day, not to exceed $50,000 in the aggregate.": (
+        "min(USD 1,000 per day × [number of days], USD 50,000)"
+    ),
+    "The fee is 25% of EBITDA in excess of $10,000,000, not to exceed $5,000,000.": (
+        "min(25% × max(0, [EBITDA] − USD 10,000,000), USD 5,000,000)"
+    ),
+    "The Earn-Out is 20% of the amount by which EBITDA exceeds $8,000,000.": (
+        "20% × max(0, [EBITDA] − USD 8,000,000)"
+    ),
+    "The royalty is the greater of 6% of Net Sales and $0.35 per unit sold.": (
+        "max(6% × [Net Sales], USD 0.35 per unit × [number of units])"
+    ),
+    "The Price is $10,000,000 less the sum of Indebtedness and Transaction Expenses.": (
+        "USD 10,000,000 − ([Indebtedness] + [Transaction Expenses])"
+    ),
+    "The Earnout is 10% of (Gross Profit less $500,000).": "10% × ([Gross Profit] − USD 500,000)",
+    "The penalty is 10 000 € per breach.": "EUR 10,000 per breach",
+    "The fee is £25 per user per month.": "GBP 25 per user per month",
+}
+
+
+@pytest.mark.parametrize("text", FORMULAS)
+def test_formulas(text: str) -> None:
+    term = only(text)
+    assert to_text(term.formula) == FORMULAS[text]
+    assert not term.issues
+
+
+TIERS = {
+    "Royalty is 5% of Net Sales up to $1,000,000 and 3% of Net Sales thereafter.": 110_000,
+    "Royalty is 5% on the first $1,000,000 of Net Sales, 4% on the next $1,000,000 and 3% on all "
+    "Net Sales above $2,000,000.": 120_000,
+    "Royalty is 6% of the first $500,000 of the Net Sales and 3% of the balance.": 105_000,
+}
+
+
+@pytest.mark.parametrize("text", TIERS)
+def test_tiers(text: str) -> None:
+    assert only(text).evaluate({"Net Sales": money(3_000_000, "USD")}).value == TIERS[text]
+
+
+def test_unit_price_tiers() -> None:
+    term = only("The fee is $2.00 per unit for the first 100 units and $1.50 per unit thereafter.")
+    assert term.evaluate({"number of units": 150}).value == 275
+
+
+def test_different_bases_are_not_joined_into_tiers() -> None:
+    found = analyse("Pay 5% of Net Sales up to $1,000 and 3% of Service Fees above $1,000.")
+    assert "tiered" not in " ".join(to_text(t.term.formula) for t in found.terms)
+
+
+@pytest.mark.parametrize(
+    ("text", "bound"),
+    [
+        ("Liability shall not exceed £5.", "at_most"),
+        (
+            "Neither party's total aggregate liability under this agreement shall exceed £5.",
+            "at_most",
+        ),
+        ("The Borrower shall not permit the total of all its debts to exceed $5.", "at_most"),
+        ("Seller is not liable for losses in excess of $5.", "at_most"),
+        ("Seller is not liable unless the losses exceed $5.", "more_than"),
+        ("Seller has no liability until losses exceed $5.", "more_than"),
+        ("The insurance shall be not less than $5.", "at_least"),
+        ("The fee shall be at least $5.", "at_least"),
+        ("A minimum fee of $5 is due.", "at_least"),
+        ("The rent is subject to a collar of £5.", "at_least"),
+        ("Liability shall not be limited to £5.", "not_a_limit"),
+        ("There is no cap of £5 on liability.", "not_a_limit"),
+        ("Losses including but not limited to £5 of fees.", "exact"),
+        ("The fee is about $5.", "approximately"),
+        ("The fee is $5.", "exact"),
+    ],
+)
+def test_bounds(text: str, bound: str) -> None:
+    assert only(text).bound == bound
+
+
+def test_two_limits_on_one_base() -> None:
+    low, high = analyse("The holdback is not less than 5% nor more than 10% of the Price.").terms
+    assert str(low.term) == "deposit: ≥ 5% × [Price]"
+    assert str(high.term) == "deposit: ≤ 10% × [Price]"
+
+
+@pytest.mark.parametrize(
+    ("text", "purpose"),
+    [
+        ("Supplier's liability shall not exceed two times the annual Fees or £1m.", "liability"),
+        ("Tenant shall pay rent of £5 per month.", "rent"),
+        ("Licensee shall pay a royalty of 5% of Net Sales.", "royalty"),
+        ("Supplier shall maintain insurance of £5.", "insurance"),
+        ("The salary is £45,000 per annum.", "compensation"),
+        ("It is $5.", "other"),
+    ],
+)
+def test_purposes(text: str, purpose: str) -> None:
+    assert analyse(text).terms[0].term.purpose == purpose
+
+
+def test_what_was_not_modelled_is_said() -> None:
+    found = analyse("Royalty: 3% of Net Sales, reduced by 50% if no Valid Claim exists.")
+    assert "conditional_change_not_applied" in found.terms[0].term.issues
+    found = analyse("The credit is 2% of the Charges for each 0.1% below 99.9%.")
+    assert "steps_not_modelled" in found.terms[0].term.issues
+
+
+def test_defined_amounts_feed_later_formulas() -> None:
+    text = 'Pay £80,000 (the "Price"). Liability shall not exceed 150% of the Price.'
+    found = analyse(text)
+    assert [str(q) for q in found.definitions] == ["Price"]
+    assert found.evaluate(found.terms[-1]) == money(120_000, "GBP")
+
+
+def test_schedules() -> None:
+    (lines,) = analyse(
+        "Pay $5,000 at Closing, $3,000 on 1 May 2027 and $2,000 on 1 June 2027."
+    ).schedules
+    assert [p.due for p in lines.schedule.payments] == [
+        "at Closing",
+        "on 1 May 2027",
+        "on 1 June 2027",
+    ]
+    assert str(lines.schedule.total()) == "USD 10,000"
+    (shares,) = analyse("The Price is payable 30% on signature and 70% on delivery.").schedules
+    assert [p.due for p in shares.schedule.payments] == ["on signature", "on delivery"]
+    (parts,) = analyse("Pay $40,000 in eight equal semi-annual instalments of $6,000.").schedules
+    assert parts.schedule.payments[0].frequency == "half-year"
+    assert parts.schedule.number_of_payments == 8
+    assert parts.schedule.issues == ("total_differs",)
+
+
+def test_rates_need_a_rate() -> None:
+    term = only("Interest accrues at SOFR plus 2%.")
+    assert term.evaluate({"SOFR": percent("5.3")}).percent == percent("7.3").percent
