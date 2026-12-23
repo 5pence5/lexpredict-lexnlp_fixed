@@ -279,10 +279,12 @@ class Resolver:
         *,
         only: bool = False,
         main: bool = False,
+        title: str = "",
     ) -> Resolution:
         """Find "5.1(b)" as seen from position ``at``; look in ``box`` first.
 
         ``main`` says that it belongs to the body, whatever attachment cites it.
+        ``title`` is what the citation calls it, in "clause 9 (Confidentiality)".
         """
         head, marks = split_label(label)
         if not head:
@@ -321,6 +323,8 @@ class Resolver:
             if box is not None and box.kind == "part" and only:
                 found = [c for c in found if box in self.outline.chain(c)]
             if found:
+                if len(found) > 1:
+                    found = self._titled(found, title) or self._full(found)
                 pick, sure = self._choose(found, keyword, at)
                 result = self._descend(pick, marks)
                 if result.status == "resolved" and result.clauses[0].id in self.hollow:
@@ -347,6 +351,19 @@ class Resolver:
             if nested:
                 return self._descend([_largest(nested)], marks)
         return Resolution("missing", [])
+
+    def _titled(self, found: list[Clause], title: str) -> list[Clause]:
+        want = _words(title)
+        text = self.outline.text
+        return [c for c in found if want and c.heading and want & _words(text[slice(*c.heading)])]
+
+    def _full(self, found: list[Clause]) -> list[Clause]:
+        """Leave out the lines of a list of titles when a clause with that number has a text."""
+        kids = self.outline.children
+        full = [c for c in found if kids.get(c.id) or c.end - c.start > 200]
+        rest = [c for c in found if c not in full]
+        alike = {c.kind for c in full} == {c.kind for c in rest} and all(c.heading for c in rest)
+        return full if alike else found
 
     def _choose(self, found: list[Clause], keyword: str, at: int) -> tuple[list[Clause], bool]:
         if len(found) > 1:
@@ -467,6 +484,10 @@ def _hollow(clauses: Sequence[Clause]) -> frozenset[str]:
     return frozenset(out)
 
 
+def _words(title: str) -> set[str]:
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", title.lower())} - {"with", "from", "other"}
+
+
 def _key(name: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w. ()-]", "", name)).strip().lower()
 
@@ -572,7 +593,8 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
     if mention.keyword == "part":
         return resolver.part(item.label, box)
     main = mention.main and box is not None and not _is_form(outline, box)
-    return resolver.numbered(mention.keyword, item.label, at, box, main=main)
+    title = outline.text[slice(*item.title)] if item.title else ""
+    return resolver.numbered(mention.keyword, item.label, at, box, main=main, title=title)
 
 
 def _is_form(outline: Outline, box: Clause) -> bool:

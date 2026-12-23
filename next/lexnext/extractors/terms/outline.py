@@ -1448,7 +1448,30 @@ def outline_document(document: Any) -> Outline | None:
                 confidence=float(getattr(block, "confidence", None) or 1.0),
             )
         )
-    return Outline(clauses, titles=[(c.start, c.label_end) for c in clauses], text=text)
+    titles = [(c.start, c.label_end) for c in clauses]
+    entries = _entries(clauses)
+    return Outline(
+        [c for c in clauses if c.id not in entries],
+        [(c.full, (c.start, c.label_end)) for c in clauses if c.id in entries],
+        titles=titles,
+        text=text,
+    )
+
+
+def _entries(clauses: Sequence[Clause]) -> set[str]:
+    """Lines of a list of schedules: a title alone, and the same title comes again later."""
+    parents = {c.parent for c in clauses}
+    same: dict[str, list[Clause]] = {}
+    for c in clauses:
+        if c.kind == "attachment" and c.parent is None:
+            same.setdefault(c.full.lower(), []).append(c)
+    out: set[str] = set()
+    for group in same.values():
+        kept = max(group, key=lambda c: (c.end - c.start > 1000, c.start))
+        for c in group:
+            if c is not kept and c.id not in parents and c.end - c.start < 250:
+                out.add(c.id)
+    return out
 
 
 def _strip(text: str, start: int, end: int) -> Range | None:

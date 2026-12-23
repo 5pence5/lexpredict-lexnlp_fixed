@@ -1585,6 +1585,8 @@ def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
         and _stems(text[slice(*c.heading)]) == want
         and c.kind in {"clause", "article", "attachment"}
     ]
+    if any(c.number == target.number and c.marks == target.marks for c in better):
+        return  # there are two clauses with this number, and the other one was meant
     hint = f" {better[0].full} has that heading." if len(better) == 1 else ""
     report.add(
         "reference_title_mismatch",
