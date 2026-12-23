@@ -86,6 +86,7 @@ STRONG_TRIGGER_LIST = [
     r"shall (?:not\s+)?include",
     "shall for purposes",
     "have meaning",
+    r"ha(?:s|ve) the (?:respective )?meanings?",
     "referred to",
     "known as",
     "refers to",

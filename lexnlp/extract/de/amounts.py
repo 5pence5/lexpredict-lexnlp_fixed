@@ -25,7 +25,7 @@ import regex as re
 from num2words import CONVERTER_CLASSES, num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
-from lexnlp.extract.en.amounts import quantize_by_float_digit
+from lexnlp.extract.en.amounts import fraction_smb_to_string, fraction_symbols, quantize_by_float_digit
 from lexnlp.utils.amount_delimiting import infer_delimiters
 
 CURRENCY_SYMBOL_MAP = {
@@ -68,8 +68,6 @@ def get_np(text) -> Generator:
 
 
 class AmountParserDE:
-    QUARTER = "viertel"
-
     def __init__(self):
 
         self.language = "de"
@@ -107,6 +105,9 @@ class AmountParserDE:
                 "eine": 1,
                 "einen": 1,
                 "einhalb": Decimal(0.5),
+                "eineinhalb": Decimal(1.5),
+                "anderthalb": Decimal(1.5),
+                "billionen": 1000000000000,
                 "millionen": 1000000,
                 "millionenste": 1000000,
                 "milliarden": 1000000000,
@@ -126,6 +127,10 @@ class AmountParserDE:
                 "millionenste": 1000000,
                 "milliarden": 1000000000,
                 "milliardenste": 1000000000,
+                "billionen": 1000000000000,
+                "tsd": 1000,
+                "mio": 1000000,
+                "mrd": 1000000000,
                 "halbe": Decimal(0.5),
                 "k": 1000,
                 "m": 1000000,
@@ -135,25 +140,51 @@ class AmountParserDE:
 
         unique_number_list: list[str] = list(self.UNIQUE_NUMBERS_MAP.keys())
         unique_number_list.sort(key=len, reverse=True)
-        self.UNIQUE_NUMBER_SPLIT_RE = re.compile(r"({}|\s+)".format("|".join(unique_number_list)))
+        abbreviations = ["tsd", "mio", "mrd"]
+        self.UNIQUE_NUMBER_SPLIT_RE = re.compile(r"({}|\s+)".format("|".join([*unique_number_list, *abbreviations])))
 
-        self.NUM_PTN = r"""
-        (?:
-            (?:\d+(?:[,.]\d+)*\s+|\W|^)?
-            \b(?:(?:(?:in)?viertel|halbe|{written_unique_numbers}|und)\s?)+(?:\W|$)
-        |
-            (?:[\.\d][\d\.,'\s]*)
+        # two thirds: "zwei Drittel", "zweidrittel"
+        self.DENOMINATORS = {
+            "drittel": 3,
+            "viertel": 4,
+            "fünftel": 5,
+            "sechstel": 6,
+            "siebtel": 7,
+            "achtel": 8,
+            "neuntel": 9,
+            "zehntel": 10,
+            "hundertstel": 100,
+        }
+        denominators = "|".join(self.DENOMINATORS)
+        numerators = "eine|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun"
+        words = "|".join(sorted([*unique_number_list, *self.DENOMINATORS, "inviertel", "halbe"], key=len, reverse=True))
+        magnitudes = r"(?:hundert|tausend|million(?:en)?|milliarden?|billion(?:en)?)"
+        # "und" is a part of a number inside of a compound word, after a magnitude or before a fraction.
+        # Otherwise it separates two numbers: "€ 1.000 und € 2.000".
+        separator = (
+            rf"(?:und(?=\w)|(?<={magnitudes})\s+und\s+|"
+            rf"\s+und\s+(?=(?:{numerators})\s?(?:{denominators}|halb))|\s+)?"
         )
-        """.format(written_unique_numbers="|".join(unique_number_list))
+        self.SYMBOL_RE = re.compile(rf"\s?([{fraction_symbols}])")
+        digits = (
+            rf"(?>(?:\d{{1,3}}(?:[\ \u00a0\u202f]\d{{3}})+(?!\d)(?:,\d+)?|\.?\d+(?:[.,']\d+)*)"
+            rf"(?:\s?[{fraction_symbols}]|,[-–—]+)?|[{fraction_symbols}])"  # "1.000,- EUR"
+        )
+        self.NUM_PTN = rf"""
+        (?<!\w)(?<!\d[.,'])
+        (?:
+            {digits}(?:\s*(?:tsd|mio|mrd)(?!\w)\.?|\s+(?:{words})(?:{separator}(?:{words}))*(?!\w))?
+        |
+            (?:{words})(?:{separator}(?:{words}))*(?!\w)
+        )
+        """
         self.NUM_PTN_RE = re.compile(self.NUM_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
         self.NON_WRIT_RE = re.compile(r"[\d\.,\s]+")
 
-        self.MIXED_WRIT_RE = re.compile(r"(^[\d\.,]*)(.+)", re.DOTALL)
+        self.MIXED_WRIT_RE = re.compile(r"^([\d.,'\s]*)(.*)$", re.DOTALL)
 
-        self.QUARTER_RE = re.compile(r"(?:\s*und\s+)?(ein|eine|zwei|drei)\s*viertel")
-
-        self.WRONG_FULLMATCH_RE = re.compile(r"\W*und\W*|\W+", re.IGNORECASE | re.MULTILINE | re.DOTALL)
+        self.FRACTION_RE = re.compile(rf"(?:\s*und\s+)?({numerators})\s*({denominators})")
 
     @staticmethod
     def cleanup(text) -> str:
@@ -190,25 +221,32 @@ class AmountParserDE:
         """
         n: Decimal = Decimal(0)
         g: Decimal = Decimal(0)
-        s = self.cleanup(s)
-
-        # if only number or float in string
-        if self.NON_WRIT_RE.fullmatch(s):
-            return Decimal(s.replace(" ", ""))
-
-        # if written number has integer/float prefix: "25 million", "2.035 thousand tons"
-        if self.MIXED_WRIT_RE.search(s):
-            p, s = self.MIXED_WRIT_RE.search(s).groups()
-            g: Decimal = Decimal(p.rstrip(string.punctuation + string.whitespace)) if p else Decimal(0)
-
         d: Decimal = Decimal(0)
-        # TODO: extract fractions, half, quarter
+        s = re.sub(r"(?<=\d),[-–—]+", "", s.lower()).strip()
 
-        # convert quarters
-        if self.QUARTER_RE and self.QUARTER_RE.search(s):
-            nu = self.QUARTER_RE.search(s).groups()[0]
-            d = self.text2num(nu) / 4
-            s = self.QUARTER_RE.sub("", s)
+        # "4½", "½"
+        symbol = self.SYMBOL_RE.search(s)
+        if symbol:
+            d = Decimal(fraction_smb_to_string[symbol.group(1)])
+            s = f"{s[: symbol.start()]} {s[symbol.end() :]}".strip()
+            if not s:
+                return d
+
+        # if written number has integer/float prefix: "25 millionen", "2,035 tausend"
+        p, s = self.MIXED_WRIT_RE.search(s).groups()
+        if p.strip():
+            g = Decimal(self.cleanup(p).replace(" ", "").replace("\u00a0", "").replace("\u202f", ""))
+            g, d = g + d, Decimal(0)
+        s = self.cleanup(s)
+        if not s:
+            return g + d
+
+        # convert quarters and other fractions
+        fraction = self.FRACTION_RE.search(s)
+        if fraction:
+            numerator, denominator = fraction.groups()
+            d += Decimal(self.UNIQUE_NUMBERS_MAP[numerator]) / self.DENOMINATORS[denominator]
+            s = self.FRACTION_RE.sub("", s)
 
         # process
         a: list = self.split(s)
@@ -270,8 +308,6 @@ class AmountParserDE:
         """
         for match in self.NUM_PTN_RE.finditer(text):
             found_item = match.group()
-            if self.WRONG_FULLMATCH_RE.fullmatch(found_item):
-                continue
             try:
                 amount = self.text2num(found_item)
             except Exception as e:
@@ -286,7 +322,7 @@ class AmountParserDE:
 
             if return_sources:
                 unit = ""
-                next_text = text[match.span()[1] :]
+                next_text = text[match.end() + 1 :]  # skip the character which delimits the number
                 if next_text:
                     for np in get_np(next_text):
                         if next_text.startswith(np):

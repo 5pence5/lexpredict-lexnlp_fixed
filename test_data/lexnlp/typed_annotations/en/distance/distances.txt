@@ -3,7 +3,7 @@ That is at least 10 miles away.
 total=1
 0)amount=10
 0)distance_type=mile
-0)coords=(17, 26)
+0)coords=(17, 25)
 0)locale=en
 0)get_cite()=/en/distance/10.0/mile
 
@@ -15,7 +15,7 @@ That is at least 10mi away
 total=1
 0)amount=10
 0)distance_type=mile
-0)coords=(17, 22)
+0)coords=(17, 21)
 
 
 -------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ That is at least 10 kilometers away.
 total=1
 0)amount=10
 0)distance_type=kilometer
-0)coords=(17, 31)
+0)coords=(17, 30)
 
 
 
@@ -34,7 +34,7 @@ That is at least 10km away.
 total=1
 0)amount=10
 0)distance_type=kilometer
-0)coords=(17, 22)
+0)coords=(17, 21)
 
 
 

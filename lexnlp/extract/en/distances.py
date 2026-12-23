@@ -12,12 +12,13 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-import re
 from collections.abc import Generator
 from decimal import Decimal
 
+import regex as re
+
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
-from lexnlp.extract.en.amounts import NUM_PTN, get_amounts
+from lexnlp.extract.en.amounts import NUM_CORE_PTN, get_amounts
 
 DISTANCE_SYMBOL_MAP = {
     "km": "kilometer",
@@ -27,18 +28,19 @@ DISTANCE_SYMBOL_MAP = {
 DISTANCE_TOKEN_MAP = {
     "kilometers": "kilometer",
     "kilometer": "kilometer",
+    "kilometres": "kilometer",
+    "kilometre": "kilometer",
     "miles": "mile",
     "mile": "mile",
 }
 
-DISTANCE_PTN = r"""
-(({num_ptn})\s*
-({distance_tokens}|{distance_symbols}))(?:\W|$)
-""".format(
-    num_ptn=NUM_PTN.replace("(?:\\W|$)", "").replace("(?<=\\W|^)", ""),
-    distance_symbols="|".join(DISTANCE_SYMBOL_MAP),
-    distance_tokens="|".join(DISTANCE_TOKEN_MAP),
-)
+DISTANCE_PTN = rf"""
+(?P<text>
+    (?P<number>{NUM_CORE_PTN})
+    (?:\s*\(\s*(?P<number_in_digits>{NUM_CORE_PTN})\s*\)|\s*\))?          # twenty-five (25) miles
+    [\s-]*(?P<unit>{"|".join([*DISTANCE_TOKEN_MAP, *DISTANCE_SYMBOL_MAP])})
+)(?!\w)
+"""
 DISTANCE_PTN_RE = re.compile(DISTANCE_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
 
@@ -62,14 +64,18 @@ def get_distance_list(
 
 
 def get_distance_annotations(text: str, float_digits: int = 4) -> Generator[DistanceAnnotation]:
-    for match in DISTANCE_PTN_RE.finditer(text.lower()):
-        source_text, number_text, distance_item = match.groups()
-        amount = list(get_amounts(number_text, float_digits=float_digits))
+    for match in DISTANCE_PTN_RE.finditer(text):
+        number_text = match.group("number_in_digits") or match.group("number")
+        amount = list(get_amounts(number_text, extended_sources=False, float_digits=float_digits))
         if len(amount) != 1:
             continue
+        distance_item = match.group("unit").lower()
         distance_type = DISTANCE_SYMBOL_MAP.get(distance_item) or DISTANCE_TOKEN_MAP.get(distance_item)
         yield DistanceAnnotation(
-            coords=match.span(), amount=amount[0], distance_type=distance_type, text=source_text.strip()
+            coords=match.span("text"),
+            amount=amount[0],
+            distance_type=distance_type,
+            text=match.group("text").lower(),
         )
 
 

@@ -12,7 +12,7 @@ from lexnlp.extract.en.conditions import (
 def test_get_condition_list_single_trigger() -> None:
     text = "Hello if you come, we will go."
     actual = get_condition_list(text)
-    assert actual == [("if", "Hello", "")]
+    assert actual == [("if", "Hello", "you come, we will go.")]
     assert actual == list(get_conditions(text))
 
 
@@ -32,8 +32,8 @@ def test_get_condition_annotation_list_fields() -> None:
     assert isinstance(ant, ConditionAnnotation)
     assert ant.condition == "if"
     assert ant.pre == "Hello"
-    assert ant.post == ""
-    assert ant.coords == (0, 9)
+    assert ant.post == "you come, we will go."
+    assert ant.coords == (0, 8)
     assert ant.locale == "en"
     expected = list(get_condition_annotations(text))
     assert len(expected) == 1
@@ -44,12 +44,12 @@ def test_get_condition_annotation_list_fields() -> None:
 
 def test_get_condition_list_variants_and_strict() -> None:
     text = "Payment is due unless and until delivery occurs."
-    assert get_condition_list(text) == [("unless and until", "Payment is due", "")]
+    assert get_condition_list(text) == [("unless and until", "Payment is due", "delivery occurs.")]
     assert get_condition_list(text, strict=False) == get_condition_list(text, strict=True)
     text2 = "The agreement is subject to approval."
-    assert get_condition_list(text2) == [("subject to", "The agreement is", "")]
+    assert get_condition_list(text2) == [("subject to", "The agreement is", "approval.")]
     ants = get_condition_annotation_list(text2)
     assert len(ants) == 1
     assert ants[0].condition == "subject to"
     assert ants[0].pre == "The agreement is"
-    assert ants[0].post == ""
+    assert ants[0].post == "approval."

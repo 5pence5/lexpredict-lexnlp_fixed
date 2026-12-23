@@ -158,8 +158,9 @@ def _sum_group(group: list[DurationAnnotation], text: str) -> DurationAnnotation
     merged = DurationAnnotation(coords=coords, locale="pt", is_complex=True)
     merged.duration_days = sum((d.duration_days for d in group), start=Decimal(0))
     merged.amount = merged.duration_days
-    merged.duration_type = group[-1].duration_type
-    merged.duration_type_en = group[-1].duration_type_en
+    # the amount is a number of days, whichever units it was written in
+    merged.duration_type = "dia"
+    merged.duration_type_en = "day"
     merged.text = text[coords[0] : coords[1]]
     value_dict: dict[str, float] = {}
     for ant in group:

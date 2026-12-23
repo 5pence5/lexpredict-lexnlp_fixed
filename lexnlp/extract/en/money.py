@@ -18,18 +18,42 @@ from collections.abc import Generator
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
 from lexnlp.extract.common.money_detector import MoneyDetector
-from lexnlp.extract.en.amounts import CURRENCY_PREFIX_MAP, CURRENCY_SYMBOL_MAP, NUM_PTN, get_amounts
+from lexnlp.extract.en.amounts import (
+    CURRENCY_PREFIX_MAP,
+    CURRENCY_SYMBOL_MAP,
+    NUM_CORE_PREFIXED_PTN,
+    NUM_CORE_PTN,
+    get_amounts,
+)
 
 CURRENCY_TOKEN_MAP = OrderedDict(
     [
         ("chinese yuans", "CNY"),
         ("chinese yuan", "CNY"),
+        ("us dollars", "USD"),
+        ("us dollar", "USD"),
+        ("u.s. dollars", "USD"),
+        ("u.s. dollar", "USD"),
+        ("united states dollars", "USD"),
+        ("australian dollars", "AUD"),
+        ("canadian dollars", "CAD"),
+        ("hong kong dollars", "HKD"),
+        ("new zealand dollars", "NZD"),
+        ("singapore dollars", "SGD"),
         ("dollars", "USD"),
         ("dollar", "USD"),
         ("euros", "EUR"),
         ("euro", "EUR"),
+        ("pounds sterling", "GBP"),
+        ("british pounds", "GBP"),
         ("pounds", "GBP"),
         ("pound", "GBP"),
+        ("swiss francs", "CHF"),
+        ("swiss franc", "CHF"),
+        ("indian rupees", "INR"),
+        ("indian rupee", "INR"),
+        ("rupees", "INR"),
+        ("rupee", "INR"),
         ("renminbi", "CNY"),
         ("yens", "JPY"),
         ("yen", "JPY"),
@@ -40,8 +64,31 @@ CURRENCY_TOKEN_MAP = OrderedDict(
 
 TRIGGER_WORDS = ["price", "cost"]
 
+# ISO codes without a symbol of their own in CURRENCY_SYMBOL_MAP
+CURRENCY_CODES = ("AUD", "BRL", "CAD", "DKK", "HKD", "MXN", "NOK", "NZD", "SEK", "SGD", "ZAR")
+
+# After "price" and "cost" a bare number is money, unless it is a reference or has a unit:
+# "the cost set forth in Section 5", "the price shall be paid within 30 days"
+NOT_MONEY_BEFORE = r"sections?|articles?|clauses?|paragraphs?|exhibits?|schedules?|annex|appendix|no\.|§"
+NOT_MONEY_AFTER = (
+    r"%|per\s?cent|basis\s+points?|bps|"
+    r"(?:(?:calendar|business|working|trading|banking|consecutive)\s+)?"
+    r"(?:seconds?|minutes?|hours?|days?|weeks?|months?|quarters?|years?)(?!\w)"
+)
+
 money_detector = MoneyDetector(
-    "en", "USD", CURRENCY_TOKEN_MAP, CURRENCY_SYMBOL_MAP, CURRENCY_PREFIX_MAP, NUM_PTN, TRIGGER_WORDS, get_amounts
+    "en",
+    "USD",
+    CURRENCY_TOKEN_MAP,
+    CURRENCY_SYMBOL_MAP,
+    CURRENCY_PREFIX_MAP,
+    NUM_CORE_PTN,
+    TRIGGER_WORDS,
+    get_amounts,
+    prefixed_num_ptn=NUM_CORE_PREFIXED_PTN,
+    currency_codes=CURRENCY_CODES,
+    not_money_before=NOT_MONEY_BEFORE,
+    not_money_after=NOT_MONEY_AFTER,
 )
 
 
