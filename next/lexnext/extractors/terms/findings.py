@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator, Sequence
+from dataclasses import replace
 from functools import cache
 from itertools import pairwise
 
@@ -459,6 +460,14 @@ class _Report:
         )
 
 
+def _visible(text: str, at: Range) -> Range:
+    """Give a clause that Word numbers, so that its label is not in the text, its first line."""
+    if at[0] < at[1]:
+        return at
+    line = re.compile(r"\s*(\S[^\r\n]*)").match(text, at[0])
+    return line.span(1) if line else at
+
+
 def find_faults(
     text: str,
     outline: Outline,
@@ -475,7 +484,15 @@ def find_faults(
     _attachments(report, outline, references)
     _numbers(report, outline)
     report.items.sort(key=lambda f: (f.start, f.end, f.kind))
-    return report.items
+    return [
+        replace(
+            f,
+            start=_visible(text, (f.start, f.end))[0],
+            end=_visible(text, (f.start, f.end))[1],
+            related=tuple(_visible(text, at) for at in f.related),
+        )
+        for f in report.items
+    ]
 
 
 def _where(outline: Outline, pos: int) -> str:

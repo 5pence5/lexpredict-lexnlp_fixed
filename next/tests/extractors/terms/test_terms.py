@@ -4,7 +4,7 @@ import doctest
 
 import pytest
 
-from lexnext import Annotation, Block, Document, Label
+from lexnext import Annotation, Block, Document, Label, extract
 from lexnext.extractors import terms
 from lexnext.extractors.terms import Analysis, analyze, resolve_label
 
@@ -364,3 +364,23 @@ def test_a_document_from_a_reader() -> None:
     result = analyze(document)
     assert [c.id for c in result.clauses] == ["one", "one-a", "one-b"]
     assert [r.targets for r in result.references] == [("one-a",)]
+
+
+def test_faults_in_a_document_that_word_numbers() -> None:
+    lines = (
+        "“Revenue Share” has the meaning given in clause 2.",
+        "English law applies to all of this contract and no other law.",
+        "The price is paid.",
+        "The rest is free.",
+    )
+    text = "\n".join(lines)
+    starts = [text.index(line) for line in lines]
+    blocks = tuple(
+        Block(f"b{i}", "clause", at, at + len(line), label=Label("", str(n), (n,), "automatic"))
+        for i, (at, line, n) in enumerate(zip(starts, lines, (1, 2, 3, 3), strict=True))
+    )
+    found = extract(Document(text, blocks=blocks), locale="en", kinds=["finding"])
+    assert [(x.value.fault, x.text) for x in found][1:] == [
+        ("misplaced_definition", "2"),
+        ("duplicate_number", "The rest is free."),
+    ]
