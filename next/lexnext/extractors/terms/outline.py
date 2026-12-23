@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """The numbered structure of a contract, from plain text or from a reader's document.
 
 Plain text says nothing about structure except the numbers themselves, and many

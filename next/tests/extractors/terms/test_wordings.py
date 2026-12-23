@@ -186,3 +186,11 @@ def test_a_clause_cited_for_something_it_is_not_about(words: str) -> None:
         "3. Termination. Either party may terminate this Agreement by notice."
     )
     assert faults(text) == [("reference_title_mismatch", "2")]
+
+
+def test_findings_at_one_place_come_in_the_order_of_the_text() -> None:
+    names = ("First Plan", "Second Plan", "Third Plan", "Fourth Plan", "Fifth Plan")
+    text = f'"Detail" means each {", ".join(names)}.\n'
+    text += "".join(f'"{name}" means a Detail for one year.\n' for name in names)
+    found = [f for f in analyze(text).findings if f.kind == "circular_definition"]
+    assert [text[slice(*f.related[0])] for f in found] == list(names)

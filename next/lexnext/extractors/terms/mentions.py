@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Finding the words that cite a provision, before working out what they point at."""
 
 from __future__ import annotations
@@ -6,6 +7,7 @@ from __future__ import annotations
 import bisect
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import zip_longest
 
 from .labels import NUMBER_WORDS, readings
@@ -130,6 +132,7 @@ def _clean(label: str) -> str:
     return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
 
 
+@lru_cache(maxsize=4096)
 def split_label(label: str) -> tuple[str, tuple[str, ...]]:
     """Split "5.1(b)(ii)" into "5.1" and ("b", "ii")."""
     label = _clean(label)

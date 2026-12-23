@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Drafting faults that follow from the links.
 
 A finding is a prompt for a person, not a verdict. Each check stays quiet when
@@ -731,7 +732,7 @@ def _circles(report: _Report, definitions: Sequence[Definition], uses: Sequence[
             k += 1
     where = {d.id: d for d in definitions}
     for a, targets in inner.items():
-        for b in targets:
+        for b in sorted(targets, key=lambda x: where[x].start):
             if a < b and a in inner.get(b, set()) and where[a].term != where[b].term:
                 one, two = where[a], where[b]
                 if not one.term[:1].isupper() or one.id in two.aliases:

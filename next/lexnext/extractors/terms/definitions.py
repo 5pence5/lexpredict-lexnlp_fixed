@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Finding where a contract gives a term its meaning."""
 
 from __future__ import annotations

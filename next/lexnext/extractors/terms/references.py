@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Working out what each citation points at."""
 
 from __future__ import annotations
@@ -130,6 +131,13 @@ _RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
 )
 
 
+# One of these is in everything the patterns above can match.
+_HINTS = (
+    *("withstand", "despite", "spite", "respect", "regard", "subject", "except", "save", "without"),
+    *("breach", "violat", "default", "fail", "contraven", "complian", "defin", "meaning"),
+)
+
+
 @dataclass(slots=True)
 class Resolution:
     """What a label turned out to name."""
@@ -168,6 +176,8 @@ class Resolver:
 
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
+        # What a number means to one clause does not change from line to line.
+        self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
         self.articles = any(c.kind == "article" for c in outline.clauses)
@@ -743,7 +753,12 @@ def _fill(
     if scope == "external":
         result = Resolution("external", [])
     else:
-        result = _resolve(resolver, mention, item, mention.start)
+        plain = mention.container is None and item.label[:1] != "("
+        at = (mention.keyword, item.label, blank.clause, mention.main)
+        found = resolver.known.get(at) if plain else None
+        result = found or _resolve(resolver, mention, item, mention.start)
+        if plain:
+            resolver.known[at] = result
     status = result.status
     targets = tuple(c.id for c in result.clauses)
     if mention.of_term is not None:
@@ -813,6 +828,9 @@ def _between(outline: Outline, first: tuple[str, ...], last: tuple[str, ...]) ->
 
 def _relation(text: str, pos: int) -> ReferenceRelation:
     before = text[max(0, pos - 110) : pos]
+    low = before.lower()
+    if not any(hint in low for hint in _HINTS):
+        return "refers_to"
     for name, pattern in _RELATIONS:
         if pattern.search(before):
             return name
