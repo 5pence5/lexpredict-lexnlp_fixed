@@ -44,7 +44,7 @@ ALIASES: Final[dict[str, str]] = {
     "exclusivity": r"(?:exclusivity|exclusive (?:dealing|rights|appointment|supplier|arrangement)|non ?exclusivity|nonexclusivity|no ?shop)(?: .*)?",
     "non_disparagement": r"(?:mutual )?(?:non ?disparagement|nondisparagement|no disparagement|disparagement)",
     "first_refusal": r"(?:rights? of first (?:refusal|offer|negotiation)|first refusal(?: right)?)(?: .*)?|preemptive rights",
-    "payment": r"(?:payments?|payment (?:terms|of .*fees?|schedule|procedures?|method)|terms of payment|(?:method|manner|time|form) (?:and time )?of payment|repayments?|payment of (?:the )?grant|grant payments?|invoic(?:es?|ing)(?: and payment)?|billing|late (?:charges?|fees?)|fees and payments?|general payment terms|place of payment|payments generally)",
+    "payment": r"(?:payments?|payment (?:terms|of .*fees?|schedule|procedures?|method)|terms of payment|(?:method|manner|time|form) (?:and time )?of payment|repayments?|invoic(?:es?|ing)(?: and payment)?|billing|late (?:charges?|fees?)|fees and payments?|general payment terms|place of payment|payments generally)",
     "interest": r"(?:interest(?: rates?)?|computation of interest|default (?:rate|interest))(?: .*)?",
     "fees": r"(?:fees?|service fees?|management fees?|compensation|consideration|royalt(?:y|ies)(?: .*)?|commissions?|pricing|prices?|charges|purchase price|consulting fees?|commitment fees?|administrative fees?|milestone payments?|license fees?)",
     "expenses": r"(?:(?:reimbursement|payment) of )?(?:(?:business|reasonable|transaction) )?(?:fees and |costs and )?(?:expenses?|costs)(?: (?:reimbursement|of .*))?|costs and expenses|fees and expenses|expense reimbursement|costs expenses(?: .*)?|(?:attorneys?|attorney s|attorneys|legal) fees(?: .*)?|undertaking for costs",
@@ -123,6 +123,19 @@ ALIASES: Final[dict[str, str]] = {
     "casualty_condemnation": r"(?:casualty|condemnation|eminent domain|damage (?:or|and) destruction|destruction(?: (?!of confidential|of information|of records|of documents).*)?|fire or other casualty|takings?)(?: .*)?",
     "agent_provisions": r"(?:(?:successor|resignation of|removal of|appointment of|reliance by|duties of|rights of|exculpation of|indemnification of|replacement of|non ?reliance on)(?: \w+)* (?:agents?|trustees?|lenders?|servicer|custodian)(?: .*)?|(?:the )?(?:administrative |collateral |paying |escrow |warrant |rights |depositary )*(?:agent|trustee)(?: .*)?|rights as a lender(?: .*)?|exculpatory provisions|defaulting lenders?|appointment and authority)",
     "increased_costs": r"(?:increased costs|yield protection|capital (?:adequacy|requirements)|illegality|inability to determine .*rates?|breakage|funding losses|compensation for losses)(?: .*)?",
+    "grant_funding": r"(?:grant (?:funding|payments?|terms|conditions|period|claims?|recovery)|(?:payment|recovery|withholding|use|amount) of (?:the )?(?:grant|grant funding|funding)|eligible (?:expenditure|costs)|(?:un ?spent) (?:grant|funds|funding)|match(?:ed)? funding)(?: (?!date|price|of).*)?",
+    "staff_transfer": r"(?:tupe|transfer of (?:undertakings|employees|staff)|(?:staff|employee|staffing) transfers?|transferring employees|employees and pensions|staffing information)(?: .*)?",
+    "freedom_of_information": r"(?:freedom of information|foia?|environmental information regulations|transparency|public records)(?: .*)?",
+    "equality": r"(?:equality|equal (?:opportunit(?:y|ies)|employment opportunity)|(?:non ?|no |anti ?)discrimination|diversity|affirmative action|harassment)(?: .*)?",
+    "service_levels": r"(?:service (?:levels?|credits?|standards?)|performance (?:standards?|indicators?|metrics|monitoring|management|deductions)|key performance indicators|kpis?|slas?|uptime|quality standards?|standards? of performance|improvement plans?|rectification plan)(?: .*)?",
+    "order_of_precedence": r"(?:order of (?:precedence|priority)|precedence|priority of documents|conflicting (?:provisions|terms)|inconsistenc(?:y|ies)|conflicts? (?:with|between|among) (?:other )?(?:the )?(?:agreements?|documents?|terms|provisions|plan).*|controlling (?:agreement|document|provisions|terms))(?: .*)?",
+    "exit_management": r"(?:exit (?:management|plan(?:ning)?|assistance|strategy|arrangements|administration)|exit|hand ?over|transition (?:services|assistance|plan)|transition|transitional (?:services|assistance))(?: .*)?",
+    "business_continuity": r"(?:business continuity|disaster (?:recovery|plan)|contingency plan(?:ning)?)(?: .*)?",
+    "change_control": r"(?:change (?:control|requests?|orders?|management|procedures?|in scope)|changes? in (?:laws?|scope|services|the services|legislation)|changes to (?:the )?(?:services|scope|specifications?|requirements)|variation procedure|contract change(?: .*)?)(?: .*)?",
+    "minimum_purchase": r"(?:minimum (?:purchases?|orders?|volumes?|commitments?|quantit(?:y|ies)|sales|spend|royalt(?:y|ies)|guarantees?|annual .*|purchase .*)|purchase (?:commitments?|requirements)|(?:sales )?quotas?|take or pay|volume commitments?)(?: .*)?",
+    "governance": r"(?:governance|(?:joint )?(?:steering|project|advisory|development|commerciali[sz]ation|coordination|operating) committees?|contract (?:management|managers?)|(?:project|contract|designated|party) representatives?|project managers?|key (?:personnel|staff)|account managers?|relationship managers?)(?: .*)?",
+    "conflicts_of_interest": r"(?:no |potential |avoidance of )?conflicts? of interests?(?: .*)?",
+    "health_safety": r"(?:health and safety|safety|occupational health|safeguarding|child protection|accidents?|safety (?:and .*|requirements|regulations))(?: .*)?",
 }
 
 _COMPILED: Final = {kind: re.compile(pattern) for kind, pattern in ALIASES.items()}
