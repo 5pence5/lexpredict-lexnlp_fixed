@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, RUF001
 """US legal references, through the pack and through the engine."""
 
 from __future__ import annotations
@@ -200,6 +200,11 @@ def test_hostile() -> None:
         "Id. ",
         "(citing ",
         "1 U.S.C. ",
+        "§ 1, 2, 3; ",
+        "CPLR 3211 ",
+        "Penal Code, ",
+        "Section 1 or Title IV or ",
+        "Rule 7.1 Stat",
     ],
 )
 def test_repeated_pieces_stay_quick(piece: str) -> None:
@@ -212,3 +217,111 @@ def test_tables() -> None:
     assert act_sections().find("/us/act/1934-06-06/ch404", "10", ("b",)) == ["15:78j/b"]
     assert scotus().find("us", "347", 483)[0].name == "Brown v. Board of Education"
     assert len(state_codes()) > 300
+
+
+COURT = "The Court ruled for the plaintiff. The defendant appealed. "
+INDIANA = "Doe v. Roe, 200 Ind. 100 (1928). "
+CALIFORNIA = "People v. Roe, 12 Cal.3d 100 (1974); Doe v. Roe, 5 Cal.App.4th 6 (1992). "
+
+
+@pytest.mark.parametrize(
+    ("text", "quote", "found"),
+    [
+        (COURT + "Under Civ.R. 56(C)", "Civ.R. 56(C)", "usrules:us-oh/civil/rule56/C"),
+        (
+            COURT + "Under MCR 2.116(C)(10)",
+            "MCR 2.116(C)(10)",
+            "usrules:us-mi/court/rule2.116/C/10",
+        ),
+        ("see Fla.R.Civ.P. 1.420(e)", "Fla.R.Civ.P. 1.420(e)", "usrules:us-fl/civil/rule1.420/e"),
+        (COURT + "See C.R.C.P. 28", "C.R.C.P. 28", "usrules:us-co/civil/rule28"),
+        (INDIANA + "Under Trial Rule 59.", "Trial Rule 59", "usrules:us-in/trial/rule59"),
+        (INDIANA + "Evidence Rule 403.", "Evidence Rule 403", "usrules:us-in/evid/rule403"),
+        (CALIFORNIA + "Penal Code section 187", "Penal Code section 187", "usstate:us-ca-pen/s187"),
+        (CALIFORNIA + "Evid. Code, § 352", "Evid. Code, § 352", "usstate:us-ca-evid/s352"),
+        (
+            CALIFORNIA + "Code Civ. Proc., § 1021.5; section 1942 of the Civil Code",
+            "section 1942 of the Civil Code",
+            "usstate:us-ca-civ/s1942",
+        ),
+        ("Doe, 200 Va. 100. Code § 18.2-95", "Code § 18.2-95", "usstate:us-va-code/s18.2-95"),
+        ("Doe, 88 Ga. App. 12. Code, § 110-310", "Code, § 110-310", "usstate:us-ga-1933/s110-310"),
+        ("CPLR 3211 (a) (7)", "CPLR 3211 (a) (7)", "usstate:us-ny-cvp/s3211/a/7"),
+        ("N.Y. Laws 1990, ch. 12", "N.Y. Laws 1990, ch. 12", "usstate:us-ny-laws/1990/ch12"),
+        ("U.S.S.G. § 2D1.1(b)(1)", "U.S.S.G. § 2D1.1(b)(1)", "uslm:/us/ussg/s2D1.1/b/1"),
+        (
+            "Article 5069-1.04 Texas Rev. Civ. Stat.",
+            "Article 5069-1.04 Texas Rev. Civ. Stat.",
+            "usstate:us-tx-rcs/s5069-1.04",
+        ),
+    ],
+)
+def test_state_rules_and_codes(text: str, quote: str, found: str) -> None:
+    assert ids(text)[quote] == found
+
+
+def test_state_codes_need_a_state_court() -> None:
+    assert "Code § 18.2-95" not in ids("The tenant shall comply with Code § 18.2-95 at all times.")
+
+
+def test_rule_filings_are_not_rules() -> None:
+    text = "Doe v. Roe, 12 F.3d 1 (2d Cir. 1994). Fed. R. Civ. P. 56. Pl.’s Rule 7.1 Stat. ¶ 10."
+    assert not any("7.1" in quote for quote in ids(text))
+
+
+@pytest.mark.parametrize(
+    ("text", "quote", "found"),
+    [
+        (
+            "exempt under Section856(c) of the Code",
+            "Section856(c) of the Code",
+            "uslm:/us/usc/t26/s856/c",
+        ),
+        ("comply with Code Section 409A", "Code Section 409A", "uslm:/us/usc/t26/s409A"),
+        ("Section 302 or Title IV of ERISA", "Section 302", "uslm:/us/usc/t29/s1082"),
+        (
+            "the Latham Act (15 U.S.C. 1051), and Section 1(c) of said Act",
+            "Section 1(c) of said Act",
+            "uslm:/us/usc/t15/s1051/c",
+        ),
+        ("Item 6(e) of Schedule 14A", "Item 6(e) of Schedule 14A", "uslm:/us/cfr/t17/s240.14a-101"),
+        (
+            "Rule 501(a) of Regulation D",
+            "Rule 501(a) of Regulation D",
+            "uslm:/us/cfr/t17/s230.501/a",
+        ),
+        (
+            "Section 365(n) of the Federal Bankruptcy Act",
+            "Section 365(n) of the Federal Bankruptcy Act",
+            "uslm:/us/usc/t11/s365/n",
+        ),
+        (
+            "Section 34 of the Bankruptcy Act",
+            "Section 34 of the Bankruptcy Act",
+            "uslm:/us/act/1898-07-01/ch541/s34",
+        ),
+        ("the DFARS clauses", "DFARS", "uslm:/us/cfr/t48/ch2"),
+    ],
+)
+def test_naming_the_law_in_contracts(text: str, quote: str, found: str) -> None:
+    assert ids(text)[quote] == found
+
+
+def test_british_acts_are_left_alone() -> None:
+    assert (
+        ids("The Freedom of Information Act 2000 (“FOIA”) applies. Requests under the FOIA.") == {}
+    )
+    assert one("disclosed under the Freedom of Information Act") == "uslm:/us/usc/t5/s552"
+
+
+def test_span_never_ends_in_a_space() -> None:
+    text = "under FederalRuleof Evidence "
+    assert all(not text[start:end].endswith(" ") for start, end, *_ in find_references(text))
+
+
+def test_defined_code_can_be_a_state_code() -> None:
+    text = (
+        "“Code” means the Uniform Commercial Code of California. Section 9102 of the Code applies."
+    )
+    value = meanings(text)["Section 9102 of the Code"]
+    assert (value.id or "").startswith("usstate:")

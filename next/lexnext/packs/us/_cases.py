@@ -7,6 +7,7 @@ import re
 from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from ._data import (
     Court,
@@ -17,13 +18,14 @@ from ._data import (
     reporter_courts,
     reporter_key,
     scotus,
+    state_code,
 )
 from ._data import reporters as reporter_table
 from ._ref import Ref
 
 _VOLUME = re.compile(r"(?<![\w$.\-/§])(?P<volume>\d{1,4}(?:-\d{1,2})?)(?:,?[\s\xa0]{1,3})(?=[A-Z])")
 _PAGE = re.compile(
-    r"(?P<sep>,?\s*\bat\s*(?:pp?\.\s*)?|,?\s*(?:¶¶?\s*|(?:par|para)\.\s*|No\.\s*)?)"
+    r"(?P<sep>,?\s*\bat\s*(?:pages?\s+|pp?\.\s*)?|,?\s*(?:¶¶?\s*|(?:par|para)\.\s*|No\.\s*)?)"
     r"(?P<page>\*?\d{1,3},\d{3}(?!\d)|\*?\d{1,7}|_{1,}|[—–]{1,3}|-{2,3})(?![\w]|\s?(?:d|th|nd|rd)\b)"
 )
 _WINDOW = 64
@@ -171,7 +173,16 @@ def _mend(key: str) -> str:
     """Undo common slips: ``F.2nd``, ``F.3D``, ``S.CT.``, ``F.Zd``."""
     key = re.sub(r"(\d)(?:nd|rd|D)$", r"\1d", key)
     key = re.sub(r"(?<=[A-Za-z])Zd$", "2d", key)
-    return {"SCT": "SCt", "FSUPP": "FSupp", "LEd2D": "LEd2d", "US": "US", "Us": ""}.get(key, key)
+    key = re.sub(r"^Fed(?=[234]d$)", "F", key)
+    key = re.sub(r"^Led", "LEd", key)
+    return {
+        "Mise": "Misc",
+        "SCT": "SCt",
+        "FSUPP": "FSupp",
+        "LEd2D": "LEd2d",
+        "US": "US",
+        "Us": "",
+    }.get(key, key)
 
 
 def _risky(editions: tuple[Edition, ...], key: str) -> bool:
@@ -239,7 +250,10 @@ class Cases:
                 i + len(members) < len(hits)
                 and hits[i + len(members)].start - reach < 8
                 and hits[i + len(members)].start >= reach
-                and _BETWEEN.match(text, reach, hits[i + len(members)].start)
+                and (
+                    _BETWEEN.match(text, reach, hits[i + len(members)].start)
+                    or (first.plain and text[reach : hits[i + len(members)].start].strip() == ";")
+                )
                 and hits[i + len(members)].short == first.short
             ):
                 members.append(hits[i + len(members)])
@@ -306,6 +320,10 @@ class Cases:
         ref = Ref(hit.start, hit.end, kind, rule, form="short" if hit.short else "full")
         page = str(hit.page) if hit.page is not None else None
         ref.fields = {"volume": hit.volume, "reporter": edition.name}
+        if court and court.place != "us":
+            ref.jurisdiction = court.place
+        elif not others and (place := _reporter_state(edition)):
+            ref.jurisdiction = place
         if page:
             ref.fields["pin" if hit.short else "page"] = page
         if hit.short:
@@ -636,6 +654,20 @@ def choose(hit: Hit, year: str | None, court: Court | None) -> tuple[Edition, tu
 
 
 # --- courts -----------------------------------------------------------------
+
+
+@lru_cache(maxsize=2048)
+def _reporter_state(edition: Edition) -> str | None:
+    """Return the one state a reporter covers, from its name where the table lists strays as well."""
+    if len(edition.places) == 1:
+        return f"us-{next(iter(edition.places))}"
+    if edition.type != "state":
+        return None
+    if re.match(r"(?:A\.D\.|N\.Y\.S\.|Misc\.)", edition.name):
+        return "us-ny"
+    words = edition.name.split()
+    named = (state_code(" ".join(words[:n])) for n in (2, 1))
+    return next((p for p in named if p and p[3:] in edition.places), None)
 
 
 def find_court(body: str, year: str | None, places: frozenset[str]) -> Court | None:

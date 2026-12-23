@@ -210,6 +210,29 @@ def cfr() -> dict[str, dict[str, str]]:
     return dict(found)
 
 
+#: Name, in the form of ``name_key``, to postal code.
+STATE_NAMES = {
+    "alabama": "al", "alaska": "ak", "arizona": "az", "arkansas": "ar", "california": "ca", "colorado": "co",
+    "connecticut": "ct", "delaware": "de", "florida": "fl", "georgia": "ga", "hawaii": "hi", "idaho": "id",
+    "illinois": "il", "indiana": "in", "iowa": "ia", "kansas": "ks", "kentucky": "ky", "louisiana": "la",
+    "maine": "me", "maryland": "md", "massachusetts": "ma", "michigan": "mi", "minnesota": "mn",
+    "mississippi": "ms", "missouri": "mo", "montana": "mt", "nebraska": "ne", "nevada": "nv",
+    "new hampshire": "nh", "new jersey": "nj", "new mexico": "nm", "new york": "ny", "north carolina": "nc",
+    "north dakota": "nd", "ohio": "oh", "oklahoma": "ok", "oregon": "or", "pennsylvania": "pa",
+    "rhode island": "ri", "south carolina": "sc", "south dakota": "sd", "tennessee": "tn", "texas": "tx",
+    "utah": "ut", "vermont": "vt", "virginia": "va", "washington": "wa", "west virginia": "wv",
+    "wisconsin": "wi", "wyoming": "wy", "district of columbia": "dc",
+}  # fmt: skip
+_SHORT_STATES = {
+    "ala": "al", "ariz": "az", "ark": "ar", "cal": "ca", "colo": "co", "conn": "ct", "del": "de", "fla": "fl",
+    "ga": "ga", "haw": "hi", "ill": "il", "ind": "in", "kan": "ks", "ky": "ky", "la": "la", "me": "me", "md": "md",
+    "mass": "ma", "mich": "mi", "minn": "mn", "miss": "ms", "mo": "mo", "mont": "mt", "neb": "ne", "nev": "nv",
+    "nh": "nh", "nj": "nj", "nm": "nm", "ny": "ny", "nc": "nc", "nd": "nd", "okla": "ok", "or": "or", "ore": "or",
+    "pa": "pa", "ri": "ri", "sc": "sc", "sd": "sd", "tenn": "tn", "tex": "tx", "vt": "vt", "va": "va",
+    "wash": "wa", "wva": "wv", "wis": "wi", "wyo": "wy", "dc": "dc", "oh": "oh", "ohio": "oh", "iowa": "ia",
+}  # fmt: skip
+
+
 class NamedRule(NamedTuple):
     """A regulation people cite by name."""
 
@@ -256,6 +279,13 @@ def laws() -> dict[str, tuple[Law, ...]]:
         key = name_key(form)
         if len(squash(form)) > 4 and not any(law.base for law in found.get(key, {}).values()):
             found[key][code, ""] = Law(form, code, place, "", "{n}", "", True)
+    for name, code in STATE_NAMES.items():
+        title = name.title().replace(" Of ", " of ")
+        for form in (f"{title} Uniform Commercial Code", f"Uniform Commercial Code of {title}"):
+            key = name_key(form)
+            if key not in found:
+                place = f"us-{code}"
+                found[key] = {("us-ucc", place): Law(form, "us-ucc", place, "", "{n}", "", True)}
     for key, readings in dated.items():
         if (
             key not in found
@@ -264,13 +294,31 @@ def laws() -> dict[str, tuple[Law, ...]]:
         ):
             found[key] = readings
     for name, act in _MORE_LAWS.items():
-        if act in found:
+        if act in found and name not in found:
             found[name] = found[act]
     for name, act, place in _BY_HAND:
         key = name_key(name)
         old = next(iter(found.get(key, {}).values()), None)
         found[key] = {(act, ""): Law(name, old.id if old and not act else act, "us", place, "", "")}
     return {key: tuple(value.values()) for key, value in found.items()}
+
+
+def state_code(text: str) -> str | None:
+    """``us-ca`` for ``California`` and ``Cal.``."""
+    key = name_key(text)
+    code = STATE_NAMES.get(key) or _SHORT_STATES.get(key.replace(" ", ""))
+    return f"us-{code}" if code else None
+
+
+@lru_cache(maxsize=1)
+def laws_at() -> dict[str, Law]:
+    """Section of the US Code to the oldest act that begins there."""
+    found: dict[str, dict[str, Law]] = defaultdict(dict)
+    for readings in laws().values():
+        for law in readings:
+            if law.base and law.year and law.id.startswith(("/us/act/", "/us/pl/")):
+                found[law.base].setdefault("/".join(law.id.split("/")[:5]), law)
+    return {base: min(acts.values(), key=lambda x: x.year) for base, acts in found.items()}
 
 
 _DATED = re.compile(r"(.+?)(?: of)? \d{4}")
@@ -283,6 +331,8 @@ _BY_HAND = (
     ("Anti-Kickback Statute", "/us/usc/t42", "42:1320a-7b/b"),
     ("False Claims Act", "/us/usc/t31", "31:3729"),
     ("Hart-Scott-Rodino Antitrust Improvements Act of 1976", "", "15:18a"),
+    ("Stark Laws", "/us/usc/t42", "42:1395nn"),
+    ("Bank Merger Act", "/us/usc/t12", "12:1828/c"),
     ("HSR Act", "/us/pl/94/435", "15:18a"),
     ("Hart-Scott-Rodino Act", "/us/pl/94/435", "15:18a"),
 )
@@ -302,6 +352,10 @@ _MORE_LAWS = {
     "families first act": "families first coronavirus response act",
     "general corporation law of the state of delaware": "delaware general corporation law",
     "ffdca": "fdca",
+    "ucc": "uniform commercial code",
+    "fdi act": "federal deposit insurance act",
+    "medicare modernization act of 2003": "medicare prescription drug improvement and modernization act of 2003",
+    "medicare modernization act": "medicare prescription drug improvement and modernization act of 2003",
 }
 
 
@@ -405,7 +459,39 @@ def state_forms() -> dict[str, tuple[str, ...]]:
                 key = key[: -len(ending)]
         if key not in acts:
             found[key][code] = None
+        if m := re.fullmatch(r"Md\. Code Ann\., (.+)", form):
+            for other in (f"Md. {m[1]} Code Ann.", f"Md. {m[1]} Code", f"Md. Ann. Code {m[1]}"):
+                found[squash(other)].setdefault(code, None)
+    names = {f"us-{code}": name for name, code in STATE_NAMES.items()}
+    for form, place, code in _rows("state_code_forms.tsv"):
+        if rest := _without_state(form, place):  # "Texas Rev. Civ. Stat."
+            found[squash(names[place] + rest)].setdefault(code, None)
     found["rs"] = dict.fromkeys(("us-la-rs", "us-nj-stat"))
+    return {key: tuple(codes) for key, codes in found.items()}
+
+
+def _without_state(form: str, place: str) -> str:
+    """``Penal Code`` for ``Cal. Penal Code``; empty when the form does not begin with a state."""
+    words = form.split()
+    for n in (3, 2, 1):
+        if len(words) > n and state_code(" ".join(words[:n])) == place:
+            return " ".join(words[n:])
+    return ""
+
+
+@lru_cache(maxsize=64)
+def home_forms(place: str) -> dict[str, tuple[str, ...]]:
+    """How the courts of a state write its own codes: ``Penal Code``, ``Code Ann.``."""
+    found: dict[str, dict[str, None]] = defaultdict(dict)
+    for form, where, code in _rows("state_code_forms.tsv"):
+        if where == place and (rest := _without_state(form, place)) and rest[0].isupper():
+            key = squash(rest)
+            if key.startswith("code") or (("code" in key or "law" in key) and len(key) > 6):
+                found[key][code] = None
+                if m := re.fullmatch(r"Code (.+?)(?: Ann\.)?", rest):  # "Civ. Proc. Code"
+                    found[squash(m[1] + " Code")].setdefault(code, None)
+    if not any(key == "code" for key in found) and "codeann" in found:
+        found["code"] = found["codeann"]
     return {key: tuple(codes) for key, codes in found.items()}
 
 
@@ -427,7 +513,7 @@ def ucc_section(place: str, section: str) -> tuple[str, str] | None:
 def load_all() -> None:
     """Read every table."""
     for table in (
-        reporters, reporter_courts, scotus, courts, usc, cfr, named_rules, laws, act_sections,
+        reporters, reporter_courts, scotus, courts, usc, cfr, named_rules, laws, laws_at, act_sections,
         state_codes, state_forms, _ucc,
     ):  # fmt: skip
         table()
