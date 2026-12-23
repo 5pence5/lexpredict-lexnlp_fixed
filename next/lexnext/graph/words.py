@@ -525,3 +525,79 @@ PAY_GOODS: Final = re.compile(
     r"\b(invoice|fee|charge|price|rent|instal?ment|premium|royalt|deposit\b|interest|principal)",
     re.I,
 )
+
+# "Accrued but unpaid salary" and "the unpaid balance" name a sum. Nobody has failed to pay it.
+ONLY_OWED: Final = re.compile(
+    r"\b(?:accrued\s*,?\s*(?:and|but|or)\s+unpaid|unpaid\s+and\s+accrued"
+    r"|(?:remaining\s+|then\s+)?(?:unpaid|outstanding)(?:\s+and\s+(?:unpaid|outstanding))?\s+"
+    r"(?:(?:aggregate|principal|accrued)\s+)*"
+    r"(?:principal|interest|balance|portion|obligations?|compensation|advances?|loans?|notes?"
+    r"|indebtedness|salary|wages|bonus|shares|stock)"
+    r"|risks?\s+of\s+(?:non-?payment|default)|unpaid\s+debt"
+    r"|(?:sum|amounts?|principal|interest|balance)\s+(?:then\s+)?(?:unpaid|outstanding))\b",
+    re.I,
+)
+# "In default under the Master Lease": another contract. "The Agreement" alone is this one.
+ELSEWHERE: Final = re.compile(
+    r"\b(?i:default(?:s|ed)?|breach(?:es|ed)?|violat\w+|fail\w*|obligations?)\b[^.;]{0,60}?"
+    r"\b(?:under|of|in|by)\s+(?:the|that|any|such|its|a)\s+"
+    r"((?:[A-Z][\w'\u2019-]*\s+){1,4}(?:Agreement|Contract|Lease|Loan|Indenture|Note|Notes|Deed|Plan)"
+    r"|[A-Z]{3,5}\b)"
+)
+# What a passage about a breach says without giving anybody a remedy.
+NO_REMEDY: Final = re.compile(
+    r"\b(?:waives?|waiver|waiving|jurisdiction|venue|impossible\s+to\s+measure"
+    r"|adequate(?:ly)?\s+(?:remedy|compensated?)|irreparabl[ey]|cumulative"
+    r"|not\s+(?:excuse|relieve|affect|impair|be\s+(?:construed|deemed|affected)))\b",
+    re.I,
+)
+# A trigger in a list of events, read as if it were a duty: "the Tenant shall default in ...".
+IS_A_BREACH: Final = re.compile(
+    r"^\W*(?:(?:materially|have|has|be|not\s+have|otherwise)\s+)*"
+    r"(?:breach\w*|default\w*|fail\w*|violat\w*|in\s+(?:default|breach))\b",
+    re.I,
+)
+# Effects and meanings, which nobody can break: "shall be governed by", "shall not include".
+STATES_FACT: Final = re.compile(
+    r"^\W*(?:(?:shall|will|must|may|not|also|only|hereby|automatically|thereafter)\s+)*(?:"
+    r"(?:be|is|are)\s+(?:deemed|governed|binding|construed|interpreted|entitled|effective|null|void"
+    r"|considered|subject|determined|computed|calculated|in\s+(?:full\s+force|addition))"
+    r"|includes?|means?|constitutes?|survives?|remains?|inures?|binds?|ceases?|becomes?|supersedes?"
+    r"|have\s+(?:the\s+(?:meaning|right)|no|any|full)|terminates?\s*$|expires?|prevails?"
+    r"|bears?\s+interest|accrues?|commences?|applies|apply\s+to)\b",
+    re.I,
+)
+# What stands before the number of a clause that has been broken: "fails to comply with clause 5".
+BROKE_CLAUSE: Final = re.compile(
+    r"\b(?:breach\w*|violat\w*|contraven\w*|default\w*|compl\w+|perform\w*|observ\w*|fail\w*|miss\w*"
+    r"|obligations?|covenants?|restrictions?|requirements?|dut(?:y|ies)|required|requires|due|payable"
+    r"|agreed|unpaid|late|(?:not|n['\u2019]t)\s+(?!conflict|exceed|limit|apply)\w+)\b[^.;]{0,80}$",
+    re.I,
+)
+ONLY_NAMED: Final = re.compile(
+    r"\bpursuant\s+to\s+(?:the\s+)?(?:\w+\s+)?$|\b(?:described|listed|defined|specified|referred\s+to|identified|mentioned|contemplated)\s+"
+    r"(?:in|by|under)\s+(?:the\s+)?(?:\w+\s+)?$",
+    re.I,
+)
+IS_BROKEN: Final = re.compile(
+    r"\s*(?:is|are|was|were|has\s+been|have\s+been)\s+"
+    r"(?:broken|breached|violated|contravened|not\s+(?:met|complied|observed|performed))\b",
+    re.I,
+)
+# "Any amount not paid when due" means every payment in the contract.
+ANY_SUM: Final = re.compile(
+    r"\b(?:any|each|every|all|an?)\s+(?:\w+\s+){0,2}?"
+    r"(?:amounts?|sums?|invoices?|payments?|money|monies|charges?|fees?)\b",
+    re.I,
+)
+# "Any Guarantor shall fail to pay its debts", one of the events a clause lists.
+IS_AN_EVENT: Final = re.compile(
+    r"\s*(?!(?i:if|when|where|upon|should|in\s+the\s+event|to\s+the\s+extent)\b)(?:\S+\s+){1,8}?"
+    r"shall\s+(?:have\s+)?(?:materially\s+)?(?:fail|default|breach)(?:ed)?\b"
+)
+WHEN_LATE: Final = re.compile(
+    r"\b(?:not|n['\u2019]t)\s+(?:\w+\s+){0,2}?(?:paid|received|made|settled)\s+"
+    r"(?:\w+\s+){0,2}?(?:when|within|by|on|before|in\s+full)\b"
+    r"|\b(?:overdue|past[\s-]due|late|in\s+arrears|after\s+(?:its|their|the)\s+due\s+date)\b",
+    re.I,
+)

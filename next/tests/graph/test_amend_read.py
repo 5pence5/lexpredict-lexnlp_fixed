@@ -687,3 +687,185 @@ def test_repeated_text_takes_linear_time(unit):
 def test_an_addition_that_names_no_number_does_not_crash() -> None:
     found = read_amendment("This Amendment hereby add section in r entitled \u201cSe\u201d")
     assert [i.op for i in found.instructions] == ["other"]
+
+
+@pytest.mark.parametrize(
+    ("body", "wanted"),
+    [
+        (  # the next instruction stands on the same line
+            "1.01 The following definition is added to Section 1: \u201cNet Debt\u201d means all "
+            "debt less cash. 2.02 Section 9 is hereby deleted and replaced with: "
+            "\u201c9. Fees. None.\u201d",
+            [
+                ("add_definition", "1", None, "\u201cNet Debt\u201d means all debt less cash."),
+                ("replace_clause", "9", None, "9. Fees. None."),
+            ],
+        ),
+        (  # the amendment's own headings and closing parts
+            "A. The following definitions are hereby added to Section 1:\n"
+            "\u201cNet Debt\u201d means all debt less cash.\n"
+            "     2.02 Amendment to Section 9. Fees.\n"
+            "     Effective today, Section 9 of the Agreement is hereby deleted in its entirety "
+            "and replaced with the following:\n"
+            "     \u201c9. Fees. None.\u201d\n"
+            "ARTICLE III\nConditions Precedent\n"
+            "     The effectiveness of this Amendment is subject to payment.",
+            [
+                ("add_definition", "1", None, "\u201cNet Debt\u201d means all debt less cash."),
+                ("replace_clause", "9", None, "9. Fees. None."),
+            ],
+        ),
+        (  # a number that has run into the word after it
+            "Section 1 is hereby amended by:\n\n1.1deleting the definition of "
+            "\u201cOld Rate\u201d;\n\n"
+            "1.2adding the following definition: \u201cNew Rate\u201d means five percent.\n\n"
+            "1.3deleting the definition of \u201cCap\u201d in its entirety and replacing it with "
+            "the following:\n\n\u201cCap\u201d means ten.",
+            [
+                ("delete_text", "1", None, None),
+                ("add_definition", "1", None, "\u201cNew Rate\u201d means five percent."),
+                ("replace_definition", "1", None, "\u201cCap\u201d means ten."),
+            ],
+        ),
+    ],
+)
+def test_new_wording_stops_where_the_next_instruction_starts(body, wanted):
+    assert read(US, body) == wanted
+
+
+def test_a_line_that_is_repeated_can_still_be_part_of_the_new_wording():
+    terms = ("Late Fee", "Loan Paper", "Loan Side", "Owed Sums")
+    lines = "\n\n".join(
+        f"\u201c{t}\u201d means such term as defined in each of the Loan\n"
+        "Agreement and the Side Letter."
+        for t in terms
+    )
+    found = read(US, f"1. The following defined terms are added to Section 1:\n\n{lines}")
+    assert [new for *_, new in found] == lines.split("\n\n")
+
+
+@pytest.mark.parametrize(
+    ("body", "wanted"),
+    [
+        (
+            'Section 8 is amended by deleting Section 8(c) in its entirety and substituting: "(c) '
+            'Pay now."',
+            [("replace_clause", "8(c)", None, "(c) Pay now.")],
+        ),
+        (
+            "Section 8 is hereby amended by deleting Section 8(c) and Section 8(d).",
+            [("delete_clause", "8(c)", None, None), ("delete_clause", "8(d)", None, None)],
+        ),
+        (
+            'Section 8 is hereby amended by adding the words "or fax" at the end of Section 8(c).',
+            [("append_text", "8(c)", None, "or fax")],
+        ),
+        (
+            'Exhibit C is hereby amended by (i) replacing "10" with "20" in Item 2 and (ii) '
+            'replacing Item 4 with the following: "4. None."',
+            [
+                ("replace_text", "Exhibit C > 2", "10", "20"),
+                ("replace_clause", "Exhibit C > 4", None, "4. None."),
+            ],
+        ),
+        (  # another section, or only what is said about one, is not the section itself
+            "Section 8 is hereby amended by deleting Section 9(c) in its entirety.",
+            [("other", "8", None, None)],
+        ),
+        (
+            "Section 8 is hereby amended by deleting all references to Section 8(c).",
+            [("other", "8", None, None)],
+        ),
+    ],
+)
+def test_the_deepest_part_that_is_named_is_the_target(body, wanted):
+    assert read(US, f"1. {body}") == wanted
+
+
+@pytest.mark.parametrize(
+    ("body", "op"),
+    [
+        (
+            "Section 7(b) is hereby amended by deleting the fee grid contained therein and "
+            "inserting the following in lieu thereof:\n\nYear 1: 5%",
+            "replace_text",
+        ),
+        (
+            'Clause (b) of the definition of "Rate" in Section 1.1 is hereby amended and restated '
+            'as follows: "(b) five percent;"',
+            "other",
+        ),
+        (
+            'The first sentence of the definition of "Rate" in Section 1.1 is hereby replaced with '
+            'the following: "Rate means five."',
+            "other",
+        ),
+        (
+            'The provisions of Section 2 under the heading "Rate Reset" are hereby deleted in '
+            "their entirety.",
+            "other",
+        ),
+    ],
+)
+def test_a_part_is_not_taken_for_the_whole(body, op):
+    text = US.format(f"1. {body}")
+    (found,) = read_amendment(text).instructions
+    assert found.op == op
+    assert op == "other" or found.unit  # the applier refuses a part it cannot find
+
+
+@pytest.mark.parametrize(
+    ("body", "wanted"),
+    [
+        (
+            'Section 4 is hereby amended by inserting "or email" after the words "by fax" and '
+            'before the words "to the Seller".',
+            [("insert_text", "4", None, "or email")],
+        ),
+        (
+            'Section 4(c) is hereby amended by replacing the period at the end thereof with "; '
+            'and".',
+            [("replace_text", "4(c)", None, "; and")],
+        ),
+        (
+            'Section 4 is hereby amended by (i) deleting the word "and" at the end of Section '
+            '4(b), (ii) deleting the period at the end of 4(c) and substituting "; and" and '
+            '(iii) adding the following new Section 4(d): "(d) by email."',
+            [
+                ("delete_text", "4(b)", "and", None),
+                ("replace_text", "4(c)", None, "; and"),
+                ("insert_clause", "4(d)", None, "(d) by email."),
+            ],
+        ),
+        (
+            'Section 4 is hereby amended to insert "May 1, 2031" in lieu of "June 1, 2030".',
+            [("replace_text", "4", "June 1, 2030", "May 1, 2031")],
+        ),
+        (
+            'Section 4 is amended, effective as of the "Start Date" as defined in the Merger Plan, '
+            'to read as follows: "4. Pay by email."',
+            [("replace_clause", "4", None, "4. Pay by email.")],
+        ),
+    ],
+)
+def test_a_clear_change_of_words_is_read(body, wanted):
+    assert read(US, f"1. {body}") == wanted
+
+
+def test_the_end_mark_that_goes_is_named():
+    text = US.format('1. Section 4(c) is amended by replacing the period at the end with "; and".')
+    (found,) = read_amendment(text).instructions
+    assert (found.op, found.old, found.unit) == ("replace_text", None, "period at the end")
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Exhibit F is deleted and the attached Exhibit F substituted.",
+        "Exhibit F is hereby deleted in its entirety and Exhibit F attached hereto substituted in "
+        "lieu thereof.",
+    ],
+)
+def test_an_attached_replacement_is_not_a_deletion(body):
+    (found,) = read_amendment(US.format(f"1. {body}")).instructions
+    assert (found.op, found.target, found.attached) == ("replace_clause", "Exhibit F", True)

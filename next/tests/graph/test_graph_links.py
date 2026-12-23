@@ -30,7 +30,8 @@ def links(graph, kind):
 @pytest.mark.parametrize(
     ("kind", "floor"),
     [("bound", 0.98), ("due", 0.95), ("amount", 0.95), ("on_breach:shown", 0.93),
-     ("on_breach:specific", 0.85),
+     # .85 until doubtful links stopped counting as certain. They are still in "shown".
+     ("on_breach:specific", 0.8),
      ("overrides", 0.9), ("limits", 0.9)],
 )  # fmt: skip
 def test_tuning_contracts_stay_linked(kind, floor):
@@ -1181,3 +1182,207 @@ def test_a_chance_to_cure_in_the_timing_does_not_hide_a_remedy():
         for timing in ({"timing": (wait,)}, {})
     ]
     assert found == [{("mow", "sue")}, set()]
+
+
+IF_BROKEN = "If Pike breaches this Agreement"
+
+
+def after_breach(remedy, *, condition=IF_BROKEN, act="mow the lawn", **rest):
+    """Return whether a remedy is tied to one duty of Pike: True, False for unsure, or None."""
+    first, second = f"Pike shall {act}", f"{condition}, {remedy}"
+    found = certain(
+        f"{first}. {second}.",
+        [
+            duty("act", first, "Pike", action=act),
+            duty("remedy", second, None, conditions=[condition], **rest),
+        ],
+    )
+    return found.get(("act", "remedy"))
+
+
+def test_a_plain_breach_is_a_certain_link():
+    assert after_breach("Orla may leave", kind="right", action="leave") is True
+
+
+@pytest.mark.parametrize(
+    "remedy",
+    [
+        "Orla waives its claims",
+        "Orla submits to the jurisdiction of Rowe",
+        "money is no adequate remedy",
+        "the rest of the deal is not affected",
+    ],
+)
+def test_words_that_give_nobody_a_remedy(remedy):
+    assert after_breach(remedy) is None
+
+
+@pytest.mark.parametrize("act", ["be governed by old law", "be deemed a tenant", "survive"])
+def test_nobody_can_break_a_statement(act):
+    assert after_breach("Orla may leave", act=act, kind="right", action="leave") is None
+
+
+def test_an_event_of_default_may_be_something_else_than_a_broken_duty():
+    condition = "If an Event of Default occurs"
+    assert after_breach("Orla may leave", condition=condition, kind="right") is False
+
+
+@pytest.mark.parametrize(
+    ("condition", "linked"),
+    [
+        ("If Pike is in default under the Barn Lease", None),
+        ("If Pike is in default under this Agreement", True),
+    ],
+)
+def test_a_default_under_another_contract_is_not_ours(condition, linked):
+    assert after_breach("Orla may leave", condition=condition, kind="right") is linked
+
+
+@pytest.mark.parametrize(
+    ("condition", "sure"),
+    [
+        ("If Pike fails to comply with clause 1", True),
+        ("If clause 1 is breached by Pike", True),
+        ("If Pike fails to return the tools listed in clause 1", False),
+    ],
+)
+def test_a_clause_that_is_only_named_may_not_be_the_one_broken(condition, sure):
+    remedy = f"{condition}, Orla may leave"
+    text = f"1 Pike shall mow the lawn. 2 {remedy}."
+    found = certain(
+        text,
+        [
+            duty("mow", "Pike shall mow the lawn", "Pike"),
+            duty("leave", remedy, "Orla", kind="right", conditions=[condition]),
+        ],
+        clauses=[("1", "1 Pike shall mow the lawn."), ("2", f"2 {remedy}.")],
+        refs=[("clause 1", "c1")],
+    )
+    assert found == {("mow", "leave"): sure}
+
+
+@pytest.mark.parametrize(
+    ("remedy", "linked"),
+    [
+        ("If any sum is not paid when due, Orla may charge interest", True),
+        ("If Pike leaves, Orla shall pay any accrued but unpaid salary with interest", None),
+        ("If Pike leaves, Orla may set off the unpaid balance", None),
+    ],
+)
+def test_money_that_is_only_owed_is_not_late(remedy, linked):
+    condition = remedy.split(",")[0]
+    pay = "Pike shall pay the rent monthly"
+    found = certain(
+        f"{pay}. {remedy}.",
+        [duty("pay", pay, "Pike"), duty("late", remedy, "Orla", conditions=[condition])],
+    )
+    assert found.get(("pay", "late")) is linked
+
+
+@pytest.mark.parametrize(
+    ("said", "sum_", "kind", "linked"),
+    [
+        ("Pike may buy 3% of the barn for £900", "3%", "percent", False),
+        ("Pike may buy 3% of the barn for £900", "£900", "fixed", True),
+        ("Pike shall pay 3% of the takings", "3%", "percent", True),
+        ("Pike shall pay £2 in shares of par value £1 each", "£1", "fixed", False),
+        ("Pike shall pay £2 instead of the current £1", "£1", "fixed", False),
+        ("Pike shall pay £2 instead of the current £1", "£2", "fixed", True),
+        ("Pike shall repay the 5% Senior Notes", "5%", "percent", False),
+        ("Pike may act with at least 60% of the outstanding shares", "60%", "percent", False),
+        ("Pike shall live within the greater of 5 miles or a walk", "the greater of 5 miles",
+         "formula", False),
+        ("Pike shall pay twelve months of base salary", "twelve months of base salary",
+         "formula", True),
+    ],
+)  # fmt: skip
+def test_only_what_is_paid_is_the_amount(said, sum_, kind, linked):
+    facts = contract(f"{said}.", [duty("n", said, "Pike")], amounts=[("sum", sum_, {"kind": kind})])
+    assert (("n", "sum") in links(build_graph(facts), "amount")) is linked
+
+
+@pytest.mark.parametrize(
+    ("meaning", "sum_", "linked"),
+    [
+        ('The "Fee" is £90.', "£90", True),
+        ('"Goods" are hats, par value £1.', "£1", False),
+        ('"Goods" are the hats that Pike bought last spring from a dealer in Rowe who had them '
+         "for £7.", "£7", False),
+    ],
+)  # fmt: skip
+def test_a_sum_near_a_definition_is_not_always_its_meaning(meaning, sum_, linked):
+    name = "Fee" if "Fee" in meaning else "Goods"
+    pay = f"Pike shall pay for the {name} in cash"
+    facts = contract(
+        f"{meaning} {pay}.",
+        [duty("n", pay, "Pike")],
+        terms=[(name, meaning)],
+        amounts=[("sum", sum_, {"kind": "fixed"})],
+    )
+    assert (("n", "sum") in links(build_graph(facts), "amount")) is linked
+
+
+@pytest.mark.parametrize(
+    ("said", "time_", "linked"),
+    [
+        ("Pike shall mow the lawn by 1 May 2026", "by 1 May 2026", True),
+        ("Pike shall mow for each guest who was there in the prior week", "in the prior week",
+         False),
+        ("costs which are owed shall be paid by 1 May 2026", "by 1 May 2026", True),
+        ("Pike shall keep the plan as in effect on 1 May 2026", "on 1 May 2026", False),
+        ("Pike shall mow the lawns (as defined below) by 1 May 2026", "by 1 May 2026", True),
+        ("Pike shall be appointed, effective as of 1 May 2026", "effective as of 1 May 2026",
+         False),
+        ("Effective as of 1 May 2026, Pike shall mow", "Effective as of 1 May 2026", True),
+        ("Pike shall pay the wage paid immediately prior to the sale", "immediately", False),
+        ("Pike shall mow the lawn immediately", "immediately", True),
+    ],
+)  # fmt: skip
+@pytest.mark.parametrize("told", [True, False])
+def test_a_time_that_limits_something_else_is_no_deadline(said, time_, linked, told):
+    timing = {"timing": [time_]} if told else {}
+    facts = contract(f"{said}.", [duty("n", said, None, **timing)])
+    start, end = at(facts.text, time_)
+    limit = Deadline(id="limit", start=start, end=end, relation="by")
+    found = links(build_graph(replace(facts, deadlines=(limit,))), "due")
+    assert (("n", "limit") in found) is linked
+
+
+@pytest.mark.parametrize(
+    ("meaning", "name", "times", "linked"),
+    [
+        ('This guarantee (the "Guarantee") is dated 1 May 2026.', "Guarantee",
+         ["1 May 2026"], []),
+        ('The deal of 1 May 2026, in force from 6 June 2026 (the "Start Date").', "Start Date",
+         ["1 May 2026", "6 June 2026"], ["6 June 2026"]),
+        ('The "Trial Period" is the time commencing on 1 May 2026.', "Trial Period",
+         ["1 May 2026"], []),
+        ('The "Due Date" is 1 May 2026.', "Due Date", ["1 May 2026"], ["1 May 2026"]),
+    ],
+)  # fmt: skip
+def test_a_date_near_a_definition_is_not_always_its_meaning(meaning, name, times, linked):
+    said = f"Pike shall mow the lawn by the {name}"
+    facts = contract(
+        f"{meaning} {said}.",
+        [duty("n", said, "Pike", timing=[f"by the {name}"])],
+        terms=[(name, meaning)],
+    )
+    limits = [
+        Deadline(id=t, start=at(facts.text, t)[0], end=at(facts.text, t)[1], relation="on")
+        for t in times
+    ]
+    found = links(build_graph(replace(facts, deadlines=tuple(limits))), "due")
+    assert found == {("n", t) for t in linked}
+
+
+@pytest.mark.parametrize(
+    ("said", "kind", "linked"),
+    [
+        ("Orla may recover the cost from Pike", "right", False),
+        ("Orla may give the keys to Pike", "permission", True),
+        ("Orla shall buy hats from Pike", "obligation", True),
+    ],
+)
+def test_a_right_used_against_a_party_is_not_owed_to_it(said, kind, linked):
+    facts = contract(f"{said}.", [duty("n", said, "Orla", kind=kind, counterparties=["Pike"])])
+    assert (("n", "p") in links(build_graph(facts), "owed_to")) is linked
