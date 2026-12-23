@@ -1,0 +1,18 @@
+{
+  "about": "The newer version has changes that Claude made for this demo. They were never part of the real contract.",
+  "edits": [
+    ["HDI shall bear all costs associated with the design,", "The Company shall bear all costs associated with the design,"],
+    ["HDI shall host and maintain the Site on a server provided by HDI.", "HDI must host and maintain the Site on a server provided by HDI."],
+    ["no later than sixty (60) days from the date", "within sixty (60) days from the date"],
+    ["the Company shall have the right to terminate this Agreement without penalty.", "the Company shall have the right to terminate this Agreement upon payment of a fee of $25,000."],
+    ["                  1.7 HDI shall distribute the Site through the world wide protocol of the Internet using distribution channels used by HDI sites and other similar distribution channels.\n\n", ""],
+    ["1.8 HDI agrees that it shall promote", "1.7 HDI agrees that it shall promote"],
+    ["no later than ten (10) days from the date", "no later than five (5) days from the date"],
+    ["upon ninety (90) days written notice", "upon sixty (60) days written notice"],
+    ["less $800,000,", "less $600,000,"],
+    ["in eight (8) equal payments", "in four (4) equal payments"],
+    ["No portion of the Site shall be made available on the Internet without the consent of the Company.", "No portion of the Site shall be made available on the Internet without the consent of the Company, which shall not be unreasonably withheld."],
+    ["for a period of two years after the expiration date", "for a period of one year after the expiration date"],
+    ["HDI shall use reasonable measures and reasonable efforts to provide protection for Confidential Information,", "HDI shall use its best efforts to provide protection for Confidential Information,"]
+  ]
+}
