@@ -897,3 +897,29 @@ def test_a_sign_that_only_a_part_is_meant_leaves_the_clause_alone(body):
 def test_a_whole_clause_is_still_replaced(body, target):
     found = read_amendment(US.format(f"1. {body}")).instructions
     assert [(i.op, i.target) for i in found] == [("replace_clause", target)]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Section 5.1 is amended to replace all references to “Blue” with “Red”.",
+        "Section 5.1 is amended by replacing each reference to “Blue” with “Red”.",
+        "All references to “Blue” in Section 5.1 are replaced with references to “Red”.",
+    ],
+)
+def test_replacing_every_reference_keeps_old_and_new_apart(words):
+    text = US.format(f"1. {words}")
+    (item,) = read_amendment(text).instructions
+    assert (item.op, item.target) == ("replace_text", "5.1")
+    assert item.old
+    assert text[slice(*item.old)] == "Blue"
+    assert item.new
+    assert text[slice(*item.new)] == "Red"
+
+
+def test_two_sections_that_each_name_the_contract_both_go():
+    words = (
+        "1. Section 7 of the Supply Agreement and Section 8 of the Supply Agreement are deleted."
+    )
+    items = read_amendment(US.format(words)).instructions
+    assert [(i.op, i.target) for i in items] == [("delete_clause", "7"), ("delete_clause", "8")]
