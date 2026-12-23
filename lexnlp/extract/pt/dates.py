@@ -1,13 +1,13 @@
-"""Date extraction for Portuguese (pt-BR).
+"""Dates in Portuguese, read with a grammar of their own: whatever isn't written as a date isn't returned.
 
-Built on top of dateparser's Portuguese locale, with additional heuristics for
-Brazilian legal prose:
+- ``12 de março de 2024``, ``1º de janeiro de 1999``, ``25-mar-2024``;
+- ``15 de fevereiro, 28 de abril e 17 de novembro de 1995``: the year holds for all of them;
+- ``5 dias do mês de março de 2024``, ``primeiro de março do ano de dois mil e vinte e quatro``;
+- ``01/03/2024``, ``1º.3.2024``, ``15-02-20``: day before month; ``2024-03-01``;
+- ``Lei n.º 58/2019, de 8 de agosto``: the year is the one of the act.
 
-- Inherits years from a trailing anchor in a coordinated sequence
-  ("15 de fevereiro, 28 de abril e 17 de novembro de 1995" → three dates in 1995).
-- Normalises ordinal day markers ("1º de janeiro", "1.º de janeiro").
-- Recognises the numeric Brazilian short form ``dd/mm/aaaa`` and the legal long
-  form ``Brasília, 12 de março de 2024``.
+A day without a year ("4 de julho") and a month ("maio de 2019") are only returned with ``strict=False``: the first in
+the current year, the second as its first day. Periods ("30 dias"), version and article numbers are never dates.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -19,344 +19,217 @@ __email__ = "support@contraxsuite.com"
 
 
 import datetime
-import string
-from typing import Any
+from collections.abc import Generator
+from typing import Any, Final
 
 import regex as re
 
-# noinspection PyUnresolvedReferences
-from dateparser.data.date_translation_data.pt import info
-
 from lexnlp.extract.all_locales.languages import Locale
 from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
-from lexnlp.extract.common.dates import DateParser
+from lexnlp.extract.pt.number_words import WORD_NUMBER_PTN, compile_with_numbers, text_to_number
 
-_MONTHS_EN = (
-    "january",
-    "february",
-    "march",
-    "april",
-    "may",
-    "june",
-    "july",
-    "august",
-    "september",
-    "october",
-    "november",
-    "december",
+_MONTH_NUMBER: Final[dict[str, int]] = {
+    **{"janeiro": 1, "fevereiro": 2, "março": 3, "marco": 3, "abril": 4, "maio": 5, "junho": 6},
+    **{"julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12},
+}
+_MONTH_NUMBER_SHORT: Final[dict[str, int]] = {
+    **{"jan": 1, "fev": 2, "mar": 3, "abr": 4, "mai": 5, "jun": 6},
+    **{"jul": 7, "ago": 8, "set": 9, "out": 10, "nov": 11, "dez": 12},
+}
+#: Month names and abbreviations, longest first.
+PT_MONTHS: Final[list[str]] = sorted([*_MONTH_NUMBER, *_MONTH_NUMBER_SHORT], key=lambda name: (-len(name), name))
+
+MONTH_PTN: Final = rf"(?:{'|'.join(_MONTH_NUMBER)})(?!\w)"
+_MONTH_SHORT_PTN: Final = rf"(?:{'|'.join(_MONTH_NUMBER_SHORT)})(?:\.|(?!\w))"
+_DAY_PTN: Final = r"(?<![\d.,/-])\d{1,2}(?:\s?(?:[ºª°]\.?|\.[ºª°]|o(?!\w)))?"
+_YEAR_PTN: Final = r"(?:\d{4}(?!\d)|[12]\.\d{3}(?!\d|[.,]\d))"
+_FLAGS = re.IGNORECASE | re.UNICODE
+
+# The year may be common to several days: the words between them are looked at afterwards.
+_LONG_DATE_RE = compile_with_numbers(
+    rf"""
+    (?:(?P<day>{_DAY_PTN})(?:\s*\(\s*{WORD_NUMBER_PTN}\s*\))?|(?P<day_words>(?<!\w)primeiro(?!\w)|{WORD_NUMBER_PTN}))
+    (?:\s+dias?)?\s*(?:(?:de|do\s+m[êe]s\s+de)\s+)?(?P<month>{MONTH_PTN})
+    (?:(?:\s*,)?\s*(?:(?:de|do(?:\s+ano(?:\s+de)?)?)\s+)?
+        (?:(?P<year>{_YEAR_PTN})|(?P<year_words>(?=dois\s+mil|mil\s+(?:nove|oito)cent){WORD_NUMBER_PTN})(?!\s+(?:reais|euros))))?
+    """,
+    re.VERBOSE,
 )
-
-PT_MONTHS: list[str] = sorted(
-    [y.lower() for k, v in info.items() if k in _MONTHS_EN for y in v],
-    key=lambda i: (-len(i), i),
+_SHORT_DATE_RE = re.compile(
+    rf"(?P<day>{_DAY_PTN})(?P<gap>\s+de\s+|[\s./-])(?P<month>{_MONTH_SHORT_PTN})(?:\s+de\s+|\s*[\s./-]\s*)(?P<year>\d{{4}}|\d{{2}})(?![\d/])",
+    _FLAGS,
 )
+_NUMERIC_DATE_RE = re.compile(
+    r"(?<![\d.,/-])(?:(?P<day>\d{1,2})[ºª°]?(?P<separator>\s?[./-]\s?)(?P<month>\d{1,2})(?P=separator)(?P<year>\d{4}|\d{2})"
+    r"|(?P<year>\d{4})(?P<separator>[/-])(?P<month>\d{2})(?P=separator)(?P<day>\d{2}))"
+    r"(?!\d|[./-]\d|,\d|[ºª°%])"
+)
+_MONTH_OF_YEAR_RE = re.compile(rf"(?<!\w)(?P<month>{MONTH_PTN})(?:\s+de\s+|/|\s+)(?P<year>\d{{4}})(?![\d/])", _FLAGS)
 
-# Canonical month-name → month-number map used by the ordinal/Brasília
-# shortcuts. We rebuild it from ``info`` so the two ordering variants
-# (long/abbreviated) stay in sync.
-_MONTH_NUMBER: dict[str, int] = {}
-for english_month, idx in zip(_MONTHS_EN, range(1, 13), strict=True):
-    for alias in info.get(english_month, []):
-        _MONTH_NUMBER[alias.lower()] = idx
+_SHARED_YEAR_GAP_RE = re.compile(r"\s*(?:,|e|a|ou|,\s*e|até|/)\s*(?:(?:de|a|em|o\s+dia|dia)\s+)?", _FLAGS)
+# "Lei n.º 58/2019, de 8 de agosto", "Decreto-Lei n.º 74-B/2023, de 28 de agosto"
+_ACT_BEFORE_RE = re.compile(r"\d(?:-\p{Lu}{1,2})?/(?P<year>\d{4}|\d{2})(?:/\p{Lu})?\s*,\s*de\s+$")
+_NOT_A_DATE_BEFORE_RE = re.compile(
+    r"(?:vers[ãa]o|v\.|item|itens|subitem|cl[áa]usulas?|arts?\.?|artigos?|n\.?\s?[º°o]\.?|se[çc][ãa]o|anexo|cap[íi]tulo)\s*$",
+    _FLAGS,
+)
+# Two digits of a year behind full stops are usual in citations of the official journals only: "DJ de 10.3.98"
+_JOURNAL_BEFORE_RE = re.compile(
+    r"(?:DJ[eU]?|DOU|DOE|julgad[oa]|publicad[oa]|j\.|data)[\s,]*(?:(?:de|em|no\s+dia)\s+)?$", _FLAGS
+)
+_EARLIEST_YEAR: Final = 1000
 
-PT_ALPHABET = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ"
-DATE_MODEL_CHARS: list[str] = []
-DATE_MODEL_CHARS.extend(PT_ALPHABET + string.ascii_letters)
-DATE_MODEL_CHARS.extend(string.digits)
-DATE_MODEL_CHARS.extend(["-", "/", " ", "%", "#", "$", "º", "ª"])
 
+class PtDateParser:
+    """Reads the dates of Portuguese texts. It keeps no state between calls."""
 
-class PtDateParser(DateParser):
-    """Portuguese date parser with Brazilian legal conventions."""
-
-    DEFAULT_DATEPARSER_SETTINGS = {
-        "PREFER_DAY_OF_MONTH": "first",
-        "STRICT_PARSING": False,
-        "DATE_ORDER": "DMY",
-    }
-
-    # Sequential phrases like "15 de fevereiro, 28 de abril e 17 de novembro de 1995"
-    SEQUENTIAL_DATES_RE = re.compile(
-        r"(?P<text>(?P<day>\d{{1,2}})(?:[ºª°]\s*|\s+)"
-        r"de\s+(?P<month>{pt_months})(?:,\s|\s+e\s+|\s+de\s+(?P<year>\d{{4}})))".format(
-            pt_months="|".join(PT_MONTHS),
-        ),
-        re.I | re.M,
-    )
-
-    # Ordinal date: "1º de janeiro", "1.º de janeiro de 2020", "01.° de junho".
-    ORDINAL_DATES_RE = re.compile(
-        r"(?P<day>\d{{1,2}})\s*(?:[ºª°]\.?|\.?[ºª°])\s*"
-        r"de\s+(?P<month>{pt_months})"
-        r"(?:\s+de\s+(?P<year>\d{{4}}))?".format(pt_months="|".join(PT_MONTHS)),
-        re.I | re.M,
-    )
-
-    # "Brasília, 12 de março de 2024" / "Rio de Janeiro, 12 mar 2024"
-    # Canonical Brazilian legal-gazette date.
-    LOCALITY_DATE_RE = re.compile(
-        r"(?:Brasília|Rio\s+de\s+Janeiro|São\s+Paulo|Belo\s+Horizonte|"
-        r"Porto\s+Alegre|Salvador|Recife|Fortaleza|Manaus|Curitiba|Belém|"
-        r"Goiânia|Florianópolis|Vitória),?\s+"
-        r"(?P<day>\d{{1,2}})\s+de\s+(?P<month>{pt_months})\s+de\s+(?P<year>\d{{4}})".format(
-            pt_months="|".join(PT_MONTHS),
-        ),
-        re.I | re.M,
-    )
-
-    # "15.02.2020" / "15-02-2020" / "15/02/2020" — Brazilian DMY numeric.
-    NUMERIC_DMY_RE = re.compile(
-        r"(?<!\d)(?P<day>\d{1,2})[./-](?P<month>\d{1,2})[./-](?P<year>\d{2,4})(?!\d)",
-        re.I | re.M,
-    )
-
-    WEIRD_DATES_NORM = [
-        (
-            re.compile(
-                r"(\d+[ºª°]\.?\s?de\s+(?:{pt_months})(?:\s+de\s+\d{{4}})?)".format(
-                    pt_months="|".join(PT_MONTHS),
-                ),
-                re.I | re.M,
-            ),
-            lambda i: re.sub(r"\s*[ºª°]\.?\s*", " ", i),
-        )
-    ]
-
-    # Surface-form rejects: dateparser on Portuguese text aggressively matches
-    # abbreviated weekdays ("ter", "qui"), short prepositions or stray two-digit
-    # numbers as dates. We require at least one digit AND some substance before
-    # accepting the candidate.
-    _SHORT_REJECT_RE = re.compile(r"^\s*(?:[a-zà-ÿ]{1,4}|\d{1,2}\s*[,;]?\s*[a-zà-ÿ]?)\s*$", re.I)
-    _WEEKDAY_PREFIXES = frozenset(
-        {
-            "seg",
-            "ter",
-            "qua",
-            "qui",
-            "sex",
-            "sab",
-            "dom",
-            "segunda",
-            "terca",
-            "terça",
-            "quarta",
-            "quinta",
-            "sexta",
-            "sabado",
-            "sábado",
-            "domingo",
-        }
-    )
-
-    def __init__(
-        self,
-        text: str | None = None,
-        locale: Locale = Locale("pt-BR"),
-        dateparser_settings: dict[str, Any] | None = None,
-        enable_classifier_check: bool = False,
-        classifier_model: Any | None = None,
-        classifier_threshold: float = 0.5,
-    ):
+    def __init__(self, text: str | None = None, locale: Locale | None = None):
         """
-        Configure a PtDateParser for Brazilian Portuguese text with optional classifier validation.
-
         Parameters:
-            text: Optional input text to parse; if omitted the parser is not preloaded with text.
-            locale: Locale to use for parsing; defaults to Portuguese (pt-BR).
-            dateparser_settings: Optional settings passed through to the underlying dateparser.
-            enable_classifier_check: If True, enable post-extraction classifier validation.
-            classifier_model: Optional classifier to use when classifier validation is enabled.
-            classifier_threshold: Acceptance threshold for the classifier between 0.0 and 1.0.
+            text: read by the methods which are called without a text
+            locale: its language is put on the annotations
         """
-        super().__init__(
-            DATE_MODEL_CHARS,
-            text,
-            locale,
-            dateparser_settings,
-            enable_classifier_check,
-            classifier_model,
-            classifier_threshold,
-        )
-
-    # ---------- helpers ----------
-
-    def passed_general_check(self, date_str: str, _date) -> bool:
-        """
-        Decide whether a parsed date surface should be accepted by applying additional Portuguese-specific surface checks.
-
-        Parameters:
-            date_str (str): Candidate surface text for the date.
-            _date: Parsed date value from the underlying parser (may be unused by this check).
-
-        Returns:
-            `true` if the candidate passes additional length, content, and weekday-prefix checks and should be kept, `false` otherwise.
-        """
-        token = date_str.strip()
-        # Full numeric Brazilian DMY tokens ("15/02/2020", "15.02.2020",
-        # "15-02-2020") are rejected by the base ``DateParser.BAD_PARTIAL_RE``
-        # because ``/`` counts as "partial" punctuation there. Accept them
-        # up-front so the numeric format advertised in the module docstring
-        # actually reaches the emitted annotations.
-        if self.NUMERIC_DMY_RE.fullmatch(token):
-            return True
-        if not super().passed_general_check(date_str, _date):
-            return False
-        if not token or len(token) < 3:
-            return False
-        if self._SHORT_REJECT_RE.match(token):
-            # Still allow numeric-only surfaces that look like a DMY candidate.
-            if not re.search(r"\d{1,2}[./-]\d{1,2}", token):
-                return False
-        # Reject raw weekday abbreviations.
-        first_word = re.split(r"[\s,.;]", token.lower(), maxsplit=1)[0]
-        if first_word in self._WEEKDAY_PREFIXES and not re.search(r"\d{4}", token):
-            return False
-        return True
+        self.text = text
+        self.locale = locale or Locale("pt-BR")
 
     @staticmethod
     def _coerce_year(raw: str) -> int | None:
-        """
-        Normalize a numeric year string into a four-digit calendar year.
-
-        Parameters:
-            raw (str): Year text, typically two or four digits.
-
-        Returns:
-            int | None: Four-digit year where `00`–`49` map to `2000`–`2049`, `50`–`99` map to `1950`–`1999`, and any empty or non-integer input yields `None`.
-        """
-        if not raw:
+        """Read a year in digits; 00 to 49 are 2000 to 2049, and 50 to 99 are 1950 to 1999."""
+        digits = raw.replace(".", "")
+        if not digits.isdecimal():
             return None
+        year = int(digits)
+        if len(digits) > 2:
+            return year
+        return 2000 + year if year < 50 else 1900 + year
+
+    @staticmethod
+    def _build_date(day: int, month: int, year: int | None) -> datetime.datetime | None:
+        """Return the date, or None if the calendar has no such day. Without a year it is one of the current year."""
+        year = datetime.datetime.now().year if year is None else year
         try:
-            val = int(raw)
-        except (TypeError, ValueError):
-            return None
-        if val < 100:
-            return 2000 + val if val < 50 else 1900 + val
-        return val
-
-    def _build_date(self, day: int, month: int, year: int | None) -> datetime.datetime | None:
-        """
-        Construct a validated datetime from day, month, and year, or return None if the components do not form a valid calendar date.
-
-        Parameters:
-            day (int): Day of month; must be between 1 and 31.
-            month (int): Month number; must be between 1 and 12.
-            year (int | None): Four-digit year to use; if falsy (`None` or `0`), the current calendar year is used.
-
-        Returns:
-            datetime.datetime | None: The constructed datetime for the supplied date, or `None` if the inputs are out of range or represent an impossible date (e.g., April 31).
-        """
-        if not (1 <= day <= 31 and 1 <= month <= 12):
-            return None
-        y = year or datetime.datetime.now().year
-        try:
-            return datetime.datetime(y, month, day)
+            return datetime.datetime(year, month, day)
         except ValueError:
             return None
 
-    # ---------- extra pattern extraction ----------
+    def _find_long_dates(self, text: str, strict: bool) -> list[tuple[int, int, datetime.datetime]]:
+        """ "12 de março de 2024", in words too, with a year which is shared or taken from an act."""
+        found = []
+        following: tuple[int, int | None] = (-1, None)  # start and year of the date behind the current one
+        for match in reversed(list(_LONG_DATE_RE.finditer(text))):
+            day = _read_day(match)
+            if day is None:
+                continue
+            year = None
+            if match["year"]:
+                year = self._coerce_year(match["year"])
+            elif match["year_words"]:
+                year = int(text_to_number(match["year_words"]) or 0)
+            elif following[1] and _SHARED_YEAR_GAP_RE.fullmatch(text, match.end(), following[0]):
+                year = following[1]
+            elif act := _ACT_BEFORE_RE.search(text, max(0, match.start() - 30), match.start()):
+                year = self._coerce_year(act["year"])
+            following = (match.start(), year)
+            if strict and year is None:
+                continue
+            date = self._build_date(day, _MONTH_NUMBER[match["month"].lower()], year)
+            if date and (year is None or year >= _EARLIEST_YEAR):
+                found.append((match.start(), match.end(), date))
+        return found
 
-    def get_extra_dates(self, strict: bool) -> None:
+    def _find_short_dates(self, text: str) -> list[tuple[int, int, datetime.datetime]]:
+        """ "25-mar-2024" and "25 mar. 24\""""
+        found = []
+        for match in _SHORT_DATE_RE.finditer(text):
+            day = _read_day(match)
+            month = _MONTH_NUMBER_SHORT[match["month"].lower().rstrip(".")]
+            if len(match["year"]) == 2 and match["gap"] not in {"/", "-"}:
+                continue
+            date = self._build_date(day, month, self._coerce_year(match["year"])) if day else None
+            if date:
+                found.append((match.start(), match.end(), date))
+        return found
+
+    def _find_numeric_dates(self, text: str) -> list[tuple[int, int, datetime.datetime]]:
+        """ "01/03/2024", "1º.3.2024", "2024-03-01\""""
+        found = []
+        for match in _NUMERIC_DATE_RE.finditer(text):
+            before = text[max(0, match.start() - 25) : match.start()]
+            if _NOT_A_DATE_BEFORE_RE.search(before):
+                continue
+            short_year = len(match["year"]) == 2
+            if short_year and match["separator"].strip() == "." and not _JOURNAL_BEFORE_RE.search(before):
+                continue  # a section or a version: 1.2.10
+            if short_year and match["separator"].strip() == "-" and len(match["day"] + match["month"]) < 4:
+                continue
+            date = self._build_date(int(match["day"]), int(match["month"]), self._coerce_year(match["year"]))
+            if date and date.year >= _EARLIEST_YEAR:
+                found.append((match.start(), match.end(), date))
+        return found
+
+    def _find_months(self, text: str) -> list[tuple[int, int, datetime.datetime]]:
+        found = []
+        for match in _MONTH_OF_YEAR_RE.finditer(text):
+            date = self._build_date(1, _MONTH_NUMBER[match["month"].lower()], int(match["year"]))
+            if date and date.year >= _EARLIEST_YEAR:
+                found.append((match.start(), match.end(), date))
+        return found
+
+    def get_date_annotations(
+        self, text: str | None = None, locale: Locale | None = None, strict: bool = True
+    ) -> Generator[DateAnnotation]:
         """
-        Extend the parser's `dates` list with additional Brazilian Portuguese date forms and inferred years.
-
-        This adds dates found by: inheriting trailing years in coordinated sequences (e.g., "15 de fevereiro, 28 de abril e 17 de novembro de 1995"), normalizing ordinal day glyphs before parsing (e.g., "1º de janeiro"), extracting locality-prefixed legal-gazette dates (e.g., "Brasília, 12 de março de 2024") and numeric DMY forms including two-digit years and dot-separated variants; results are de-duplicated and stored back to `self.dates`.
+        Yield the dates in ``text`` in reading order.
 
         Parameters:
-            strict (bool): If True, require strict parsing when re-parsing normalized or derived date substrings; passed through to the underlying dateparser-based parsing helpers.
+            text: defaults to the text given to the parser
+            locale: its language is put on the annotations
+            strict: leave out dates without a year and months without a day
         """
-        dateparser_dates_dict = {i[0]: i for i in self.dates}
+        text = self.text if text is None else text
+        if text is None:
+            raise RuntimeError("Define text and language.")
+        language = (locale.language if locale else "") or self.locale.language
+        found = [*self._find_long_dates(text, strict), *self._find_short_dates(text), *self._find_numeric_dates(text)]
+        if not strict:
+            found += self._find_months(text)
+        position = 0
+        for start, end, date in sorted(found, key=lambda item: (item[0], -item[1])):
+            if start >= position:
+                position = end
+                yield DateAnnotation(coords=(start, end), date=date, text=text[start:end], locale=language)
 
-        # 1. Year inheritance across "A, B e C de YYYY" sequences.
-        last_match_start: int | None = None
-        last_match_year: int | None = None
-        dates_rev = reversed(list(self.SEQUENTIAL_DATES_RE.finditer(self.text)))
-        for match in dates_rev:
-            capture = match.capturesdict()
-            capture_text = "".join(capture["text"]).strip(",e ")
-            match_start, match_end = match.span()
-            if capture["year"]:
-                last_match_year = int("".join(capture["year"]))
-                if capture_text not in dateparser_dates_dict:
-                    parsed = self.get_dateparser_dates(capture_text, strict)
-                    if parsed:
-                        dateparser_dates_dict[parsed[0][0]] = parsed[0]
-            elif last_match_year and last_match_start is not None and last_match_start == match_end:
-                if capture_text not in dateparser_dates_dict:
-                    parsed = self.get_dateparser_dates(capture_text, strict)
-                    if parsed:
-                        date_str, a_date = parsed[0]
-                        a_date = a_date.replace(year=last_match_year)
-                        dateparser_dates_dict[date_str] = (capture_text, a_date)
-                else:
-                    a_date = dateparser_dates_dict[capture_text][1].replace(year=last_match_year)
-                    dateparser_dates_dict[capture_text] = (
-                        dateparser_dates_dict[capture_text][0],
-                        a_date,
-                    )
-            last_match_start = match_start
+    def get_dates(self, text: str | None = None, locale: Locale | None = None) -> Generator[dict[str, Any]]:
+        """Yield the dates as dictionaries, with those which lack a day or a year (see the module's description)."""
+        for ant in self.get_date_annotations(text, locale, strict=False):
+            yield {
+                "location_start": ant.coords[0],
+                "location_end": ant.coords[1],
+                "value": ant.date,
+                "source": ant.text,
+            }
 
-        dates = list(dateparser_dates_dict.values())
+    def get_date_list(self, text: str | None = None, locale: Locale | None = None) -> list[dict[str, Any]]:
+        """Return the results of :meth:`get_dates` as a list."""
+        return list(self.get_dates(text, locale))
 
-        # 2. Ordinal form ("1º de janeiro [de YYYY]") — strip the ordinal glyph
-        #    and re-feed the normalised form to dateparser.
-        for w_date_re, w_date_norm in self.WEIRD_DATES_NORM:
-            for w_date_str in w_date_re.findall(self.text):
-                date_str = w_date_norm(w_date_str)
-                parsed = self.get_dateparser_dates(date_str, strict)
-                if parsed:
-                    dates.append((w_date_str, parsed[0][1]))
-
-        # 3. Locality-prefixed Brazilian legal dates ("Brasília, 12 de março de 2024").
-        for m in self.LOCALITY_DATE_RE.finditer(self.text):
-            try:
-                day = int(m.group("day"))
-                month = _MONTH_NUMBER.get(m.group("month").lower())
-                year = int(m.group("year"))
-            except (TypeError, ValueError):
-                continue
-            if not month:
-                continue
-            dt = self._build_date(day, month, year)
-            if dt:
-                # Only keep the date portion, not the locality prefix, so the
-                # annotation coords land on the actual date span.
-                date_portion_start = m.start("day")
-                dates.append((self.text[date_portion_start : m.end()], dt))
-
-        # 4. Brazilian numeric DMY. dateparser already handles a lot of this but
-        #    we explicitly cover 2-digit years and `.`-separated variants which
-        #    are common in legal e-filing.
-        for m in self.NUMERIC_DMY_RE.finditer(self.text):
-            day = int(m.group("day"))
-            month = int(m.group("month"))
-            year = self._coerce_year(m.group("year"))
-            dt = self._build_date(day, month, year)
-            if dt:
-                dates.append((m.group(0), dt))
-
-        # De-duplicate by (surface, date) pair while preserving order.
-        seen: set[tuple[str, datetime.datetime]] = set()
-        unique: list[tuple[str, datetime.datetime]] = []
-        for surface, dt in dates:
-            key = (surface, dt)
-            if key in seen:
-                continue
-            seen.add(key)
-            unique.append((surface, dt))
-        self.dates = unique
+    def get_date_annotation_list(
+        self, text: str | None = None, locale: Locale | None = None, strict: bool = True
+    ) -> list[DateAnnotation]:
+        """Return the results of :meth:`get_date_annotations` as a list."""
+        return list(self.get_date_annotations(text, locale, strict))
 
 
-parser = PtDateParser(
-    enable_classifier_check=False,
-    locale=Locale("pt-BR"),
-    dateparser_settings={
-        "PREFER_DAY_OF_MONTH": "first",
-        "STRICT_PARSING": False,
-        "DATE_ORDER": "DMY",
-    },
-)
+def _read_day(match: re.Match[str]) -> int | None:
+    if match["day"]:
+        return int(re.match(r"\d+", match["day"]).group())
+    if match["day_words"].lower() == "primeiro":
+        return 1
+    day = text_to_number(match["day_words"])
+    return int(day) if day is not None and day == int(day) and 1 <= day <= 31 else None
 
+
+parser = PtDateParser()
 
 get_dates = parser.get_dates
 get_date_list = parser.get_date_list
@@ -365,7 +238,7 @@ get_date_annotation_list = parser.get_date_annotation_list
 
 
 __all__ = [
-    "DATE_MODEL_CHARS",
+    "MONTH_PTN",
     "PT_MONTHS",
     "DateAnnotation",
     "PtDateParser",

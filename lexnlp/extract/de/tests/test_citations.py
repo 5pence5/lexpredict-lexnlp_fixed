@@ -38,9 +38,9 @@ class TestGetCitations(CustomAssertionMixin):
             res,
             [
                 {
-                    "location_start": 101,
+                    "location_start": 102,
                     "location_end": 136,
-                    "text": " vom 1. April 2015 (BGBl. I S. 434)",
+                    "text": "vom 1. April 2015 (BGBl. I S. 434)",
                     "article": "",
                     "number": "",
                     "paragraph": "",
@@ -88,9 +88,9 @@ class TestGetCitations(CustomAssertionMixin):
             res,
             [
                 {
-                    "location_start": 0,
+                    "location_start": 1,
                     "location_end": 40,
-                    "text": " vom 2. Januar 2002 (BGBl. I S. 42, 2909",
+                    "text": "vom 2. Januar 2002 (BGBl. I S. 42, 2909",
                     "article": "",
                     "number": "",
                     "paragraph": "",
@@ -103,9 +103,9 @@ class TestGetCitations(CustomAssertionMixin):
                     "year": "",
                 },
                 {
-                    "location_start": 21,
+                    "location_start": 42,
                     "location_end": 55,
-                    "text": "BGBl. I S. 42, 2909; 2003 I S. 738",
+                    "text": "2003 I S. 738",
                     "article": "",
                     "number": "",
                     "paragraph": "",
@@ -128,8 +128,8 @@ class TestGetCitations(CustomAssertionMixin):
             [
                 {
                     "location_start": 0,
-                    "location_end": 105,
-                    "text": "Artikel 2 Absatz 1 Satz 1 Nr. 1 bis 3 Buchstabe b und c des Gesetzes v. 2. Januar 2002, BGBl. I S. 2477, ",
+                    "location_end": 103,
+                    "text": "Artikel 2 Absatz 1 Satz 1 Nr. 1 bis 3 Buchstabe b und c des Gesetzes v. 2. Januar 2002, BGBl. I S. 2477",
                     "article": "2",
                     "number": "1 bis 3",
                     "paragraph": "1",

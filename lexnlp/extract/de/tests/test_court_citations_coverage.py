@@ -44,7 +44,9 @@ class TestCourtCitationsCoverage(TestCase):
             "einen Anspruch auf eine Billigkeitsmassnahme verneint."
         )
         items = get_court_citation_annotation_list(text)
-        self.assertGreater(len(items), 0)
         self.assertTrue(all(item.locale == "de" for item in items))
         names = [item.name for item in items]
-        self.assertIn("Deutschland, Rechtswesen: Bundesfinanzhof", names)
+        # "BFH" alone is a court and no reference to a decision
+        self.assertEqual(
+            ["Sammlung der Entscheidungen des BFH", "Bundessteuerblatt (sonstige gebräuchliche Verwendung)"], names
+        )

@@ -1,18 +1,86 @@
 Term Locale,Term Category,Court ID,Level,Jurisdiction,Court Type,Court Name,Alias
 es-ES,Spanish Courts,1,Tribunal Superior,Andalucía,Tribunal Superior,Tribunal Superior de Justicia de Andalucía,
 es-ES,Spanish Courts,2,Tribunal Superior,Aragón,Tribunal Superior,Tribunal Superior de Justicia de Aragón,
-es-ES,Spanish Courts,3,Tribunal Superior,Canarias,Tribunal Superior,Tribunal Superior de Justicia de Canarias,
+es-ES,Spanish Courts,3,Tribunal Superior,Canarias,Tribunal Superior,Tribunal Superior de Justicia de Canarias,Tribunal Superior de Justicia de las Islas Canarias
 es-ES,Spanish Courts,4,Tribunal Superior,Cantabria,Tribunal Superior,Tribunal Superior de Justicia de Cantabria,
 es-ES,Spanish Courts,5,Tribunal Superior,Castilla y León,Tribunal Superior,Tribunal Superior de Justicia de Castilla y León,
 es-ES,Spanish Courts,6,Tribunal Superior,Castilla-La Mancha,Tribunal Superior,Tribunal Superior de Justicia de Castilla-La Mancha,
-es-ES,Spanish Courts,7,Tribunal Superior,Cataluña,Tribunal Superior,Tribunal Superior de Justicia de Cataluña,
-es-ES,Spanish Courts,8,Tribunal Superior,Comunidad de Madrid,Tribunal Superior,Tribunal Superior de Justicia de Madrid,
-es-ES,Spanish Courts,9,Tribunal Superior,Comunidad Valenciana,Tribunal Superior,Tribunal Superior de Justicia de la Comunidad Valenciana,
+es-ES,Spanish Courts,7,Tribunal Superior,Cataluña,Tribunal Superior,Tribunal Superior de Justicia de Cataluña,Tribunal Superior de Justicia de Catalunya;TSJ de Cataluña;TSJC
+es-ES,Spanish Courts,8,Tribunal Superior,Comunidad de Madrid,Tribunal Superior,Tribunal Superior de Justicia de Madrid,Tribunal Superior de Justicia de la Comunidad de Madrid;TSJ de Madrid;TSJM
+es-ES,Spanish Courts,9,Tribunal Superior,Comunidad Valenciana,Tribunal Superior,Tribunal Superior de Justicia de la Comunidad Valenciana,Tribunal Superior de Justicia de la Comunitat Valenciana;Tribunal Superior de Justicia de Valencia
 es-ES,Spanish Courts,10,Tribunal Superior,Extremadura,Tribunal Superior,Tribunal Superior de Justicia de Extremadura,
 es-ES,Spanish Courts,11,Tribunal Superior,Galicia,Tribunal Superior,Tribunal Superior de Justicia de Galicia,
-es-ES,Spanish Courts,12,Tribunal Superior,Islas Baleares,Tribunal Superior,Tribunal Superior de Justicia de las Islas Baleares,
+es-ES,Spanish Courts,12,Tribunal Superior,Islas Baleares,Tribunal Superior,Tribunal Superior de Justicia de las Islas Baleares,Tribunal Superior de Justicia de Baleares;Tribunal Superior de Justicia de les Illes Balears;Tribunal Superior de Justicia de Illes Balears
 es-ES,Spanish Courts,13,Tribunal Superior,La Rioja,Tribunal Superior,Tribunal Superior de Justicia de La Rioja,
-es-ES,Spanish Courts,14,Tribunal Superior,Navarra,Tribunal Superior,Tribunal Superior de Justicia de Navarra,
-es-ES,Spanish Courts,15,Tribunal Superior,País Vasco,Tribunal Superior,Tribunal Superior de Justicia del País Vasco,
-es-ES,Spanish Courts,16,Tribunal Superior,Principado de Asturias,Tribunal Superior,Tribunal Superior de Justicia del Principado de Asturias,
-es-ES,Spanish Courts,17,Tribunal Superior,Región de Murcia,Tribunal Superior,Tribunal Superior de Justicia de la Región de Murcia,
+es-ES,Spanish Courts,14,Tribunal Superior,Navarra,Tribunal Superior,Tribunal Superior de Justicia de Navarra,Tribunal Superior de Justicia de la Comunidad Foral de Navarra
+es-ES,Spanish Courts,15,Tribunal Superior,País Vasco,Tribunal Superior,Tribunal Superior de Justicia del País Vasco,TSJPV
+es-ES,Spanish Courts,16,Tribunal Superior,Principado de Asturias,Tribunal Superior,Tribunal Superior de Justicia del Principado de Asturias,Tribunal Superior de Justicia de Asturias
+es-ES,Spanish Courts,17,Tribunal Superior,Región de Murcia,Tribunal Superior,Tribunal Superior de Justicia de la Región de Murcia,Tribunal Superior de Justicia de Murcia
+es-ES,Spanish Courts,18,Tribunal Supremo,España,Tribunal Supremo,Tribunal Supremo,Tribunal Supremo de España
+es-ES,Spanish Courts,19,Tribunal Constitucional,España,Tribunal Constitucional,Tribunal Constitucional,Tribunal Constitucional de España;Tribunal Constitucional español
+es-ES,Spanish Courts,20,Audiencia Nacional,España,Audiencia Nacional,Audiencia Nacional,
+es-ES,Spanish Courts,21,Audiencia Provincial,,Audiencia Provincial,Audiencia Provincial,
+es-ES,Spanish Courts,22,Tribunal de Cuentas,España,Tribunal de Cuentas,Tribunal de Cuentas,
+es-ES,Spanish Courts,23,Tribunal Administrativo,España,Tribunal Económico-Administrativo,Tribunal Económico-Administrativo Central,Tribunal Económico Administrativo Central;TEAC
+es-ES,Spanish Courts,24,Tribunal Administrativo,España,Tribunal Administrativo,Tribunal Administrativo Central de Recursos Contractuales,TACRC
+es-ES,Spanish Courts,25,Tribunal Militar,España,Tribunal Militar,Tribunal Militar Central,
+es-ES,Spanish Courts,26,Tribunal de Instancia,España,Tribunal Central de Instancia,Tribunal Central de Instancia,
+es-ES,Spanish Courts,27,Tribunal de arbitraje,España,Corte de Arbitraje,Corte Española de Arbitraje,
+es-ES,Spanish Courts,28,Tribunal de arbitraje,España,Corte de Arbitraje,Corte Civil y Mercantil de Arbitraje,CIMA
+es-ES,Spanish Courts,29,Tribunal de arbitraje,España,Corte de Arbitraje,Centro Internacional de Arbitraje de Madrid,CIAM
+es-ES,Spanish Courts,30,Tribunal de arbitraje,España,Tribunal Arbitral,Tribunal Arbitral de Barcelona,
+es-MX,Mexican Courts,31,Suprema Corte,México,Suprema Corte,Suprema Corte de Justicia de la Nación,SCJN
+es-MX,Mexican Courts,32,Tribunal Federal,México,Tribunal Administrativo,Tribunal Federal de Justicia Administrativa,TFJA
+es-MX,Mexican Courts,33,Tribunal Federal,México,Tribunal Administrativo,Tribunal Federal de Justicia Fiscal y Administrativa,TFJFA
+es-MX,Mexican Courts,34,Tribunal Federal,México,Tribunal Electoral,Tribunal Electoral del Poder Judicial de la Federación,TEPJF
+es-MX,Mexican Courts,35,Tribunal Federal,México,Tribunal Laboral,Tribunal Federal de Conciliación y Arbitraje,
+es-MX,Mexican Courts,36,Tribunal Federal,México,Tribunal Laboral,Junta Federal de Conciliación y Arbitraje,
+es-MX,Mexican Courts,37,Tribunal Federal,México,Tribunal Agrario,Tribunal Superior Agrario,
+es-MX,Mexican Courts,38,Tribunal Federal,México,Tribunal de Disciplina,Tribunal de Disciplina Judicial,
+es-MX,Mexican Courts,39,Tribunal Superior,Ciudad de México,Tribunal Superior,Tribunal Superior de Justicia de la Ciudad de México,TSJCDMX;Poder Judicial de la Ciudad de México
+es-MX,Mexican Courts,40,Tribunal Superior,Ciudad de México,Tribunal Superior,Tribunal Superior de Justicia del Distrito Federal,TSJDF
+es-AR,Argentine Courts,41,Corte Suprema,Argentina,Corte Suprema,Corte Suprema de Justicia de la Nación,CSJN;Corte Suprema de Justicia de la Nación Argentina
+es-AR,Argentine Courts,42,Cámara Federal,Argentina,Cámara Federal,Cámara Federal de Casación Penal,
+es-AR,Argentine Courts,43,Cámara Federal,Argentina,Cámara Federal,Cámara Federal de la Seguridad Social,
+es-AR,Argentine Courts,44,Cámara Nacional,Argentina,Cámara Nacional,Cámara Nacional Electoral,
+es-AR,Argentine Courts,45,Cámara Nacional,Argentina,Cámara Nacional,Cámara Nacional de Casación Penal,
+es-AR,Argentine Courts,46,Suprema Corte,Provincia de Buenos Aires,Suprema Corte,Suprema Corte de Justicia de la Provincia de Buenos Aires,Suprema Corte de la Provincia de Buenos Aires;Suprema Corte de Buenos Aires;SCBA
+es-CL,Chilean Courts,47,Corte Suprema,Chile,Corte Suprema,Corte Suprema,Corte Suprema de Chile;Excelentísima Corte Suprema;Excma. Corte Suprema
+es-CL,Chilean Courts,48,Tribunal Constitucional,Chile,Tribunal Constitucional,Tribunal Constitucional,Tribunal Constitucional de Chile
+es-CL,Chilean Courts,49,Tribunal Especial,Chile,Tribunal de Defensa de la Libre Competencia,Tribunal de Defensa de la Libre Competencia,TDLC
+es-CL,Chilean Courts,50,Tribunal Especial,Chile,Tribunal de Contratación Pública,Tribunal de Contratación Pública,
+es-CO,Colombian Courts,51,Corte Constitucional,Colombia,Corte Constitucional,Corte Constitucional,Corte Constitucional de Colombia
+es-CO,Colombian Courts,52,Corte Suprema,Colombia,Corte Suprema,Corte Suprema de Justicia,Corte Suprema de Justicia de Colombia
+es-CO,Colombian Courts,53,Consejo Superior,Colombia,Consejo Superior,Consejo Superior de la Judicatura,
+es-CO,Colombian Courts,54,Jurisdicción Especial,Colombia,Jurisdicción Especial,Jurisdicción Especial para la Paz,
+es-PE,Peruvian Courts,55,Corte Suprema,Perú,Corte Suprema,Corte Suprema de Justicia de la República,Corte Suprema de la República;Corte Suprema de Justicia del Perú
+es-PE,Peruvian Courts,56,Corte Suprema,Perú,Corte Suprema,Corte Suprema,
+es-PE,Peruvian Courts,57,Tribunal Constitucional,Perú,Tribunal Constitucional,Tribunal Constitucional,Tribunal Constitucional del Perú;Tribunal Constitucional peruano
+es-PE,Peruvian Courts,58,Tribunal Administrativo,Perú,Tribunal de Contrataciones,Tribunal de Contrataciones del Estado,
+es-EC,Ecuadorian Courts,59,Corte Constitucional,Ecuador,Corte Constitucional,Corte Constitucional,Corte Constitucional del Ecuador
+es-EC,Ecuadorian Courts,60,Corte Nacional,Ecuador,Corte Nacional,Corte Nacional de Justicia,Corte Nacional de Justicia del Ecuador
+es-GT,Guatemalan Courts,61,Corte Constitucional,Guatemala,Corte Constitucional,Corte de Constitucionalidad,
+es-GT,Guatemalan Courts,62,Corte Suprema,Guatemala,Corte Suprema,Corte Suprema de Justicia,Corte Suprema de Justicia de Guatemala
+es-VE,Venezuelan Courts,63,Tribunal Supremo,Venezuela,Tribunal Supremo,Tribunal Supremo de Justicia,Tribunal Supremo de Justicia de Venezuela
+es-BO,Bolivian Courts,64,Tribunal Constitucional,Bolivia,Tribunal Constitucional,Tribunal Constitucional Plurinacional,
+es-BO,Bolivian Courts,65,Tribunal Supremo,Bolivia,Tribunal Supremo,Tribunal Supremo de Justicia,Tribunal Supremo de Justicia de Bolivia
+es-DO,Dominican Courts,66,Tribunal Constitucional,República Dominicana,Tribunal Constitucional,Tribunal Constitucional,Tribunal Constitucional de la República Dominicana;Tribunal Constitucional dominicano
+es-UY,Uruguayan Courts,67,Suprema Corte,Uruguay,Suprema Corte,Suprema Corte de Justicia,Suprema Corte de Justicia del Uruguay
+es-DO,Dominican Courts,68,Suprema Corte,República Dominicana,Suprema Corte,Suprema Corte de Justicia,Suprema Corte de Justicia de la República Dominicana
+es-UY,Uruguayan Courts,69,Tribunal Administrativo,Uruguay,Tribunal Administrativo,Tribunal de lo Contencioso Administrativo,TCA
+es-PY,Paraguayan Courts,70,Corte Suprema,Paraguay,Corte Suprema,Corte Suprema de Justicia,Corte Suprema de Justicia del Paraguay
+es-CR,Costa Rican Courts,71,Corte Suprema,Costa Rica,Corte Suprema,Corte Suprema de Justicia,Corte Suprema de Justicia de Costa Rica
+es-PR,Puerto Rican Courts,72,Tribunal Supremo,Puerto Rico,Tribunal Supremo,Tribunal Supremo de Puerto Rico,
+es-CU,Cuban Courts,73,Tribunal Supremo,Cuba,Tribunal Supremo,Tribunal Supremo Popular,
+es-PR,Puerto Rican Courts,74,Tribunal de Apelaciones,Puerto Rico,Tribunal de Apelaciones,Tribunal de Apelaciones de Puerto Rico,
+es,International Courts,75,Tribunal internacional,Unión Europea,Tribunal de Justicia,Tribunal de Justicia de la Unión Europea,TJUE;Tribunal de Justicia de la UE
+es,International Courts,76,Tribunal internacional,Unión Europea,Tribunal de Justicia,Tribunal de Justicia de las Comunidades Europeas,TJCE;Tribunal de Justicia de la Comunidad Europea
+es,International Courts,77,Tribunal internacional,Unión Europea,Tribunal General,Tribunal General de la Unión Europea,TGUE;Tribunal General de la UE
+es,International Courts,78,Tribunal internacional,Consejo de Europa,Tribunal internacional,Tribunal Europeo de Derechos Humanos,TEDH;Tribunal de Estrasburgo;Corte Europea de Derechos Humanos
+es,International Courts,79,Tribunal internacional,Organización de los Estados Americanos,Tribunal internacional,Corte Interamericana de Derechos Humanos,Corte IDH;CorteIDH;Corte I.D.H.
+es,International Courts,80,Tribunal internacional,Naciones Unidas,Tribunal internacional,Corte Internacional de Justicia,Tribunal Internacional de Justicia
+es,International Courts,81,Tribunal internacional,,Tribunal internacional,Corte Penal Internacional,Tribunal Penal Internacional
+es,International Courts,82,Tribunal internacional,Comunidad Andina,Tribunal internacional,Tribunal de Justicia de la Comunidad Andina,
+es,International Courts,83,Tribunal de arbitraje,,Corte de Arbitraje,Corte Internacional de Arbitraje,Corte Internacional de Arbitraje de la Cámara de Comercio Internacional;Corte Internacional de Arbitraje de la CCI
+es,International Courts,84,Tribunal de arbitraje,,Centro de Arbitraje,Centro Internacional de Arreglo de Diferencias Relativas a Inversiones,CIADI
+es,International Courts,85,Tribunal de arbitraje,,Tribunal Arbitral,Tribunal Arbitral del Deporte,Tribunal de Arbitraje Deportivo
