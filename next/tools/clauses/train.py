@@ -3,8 +3,9 @@
     python train.py --clauses clauses.jsonl --experts experts.jsonl --out clauses.model.xz
 
 ``clauses.jsonl`` comes from collect.py and ``experts.jsonl`` from cuad.py.
-``--leave-out 0`` or ``1`` leaves out half of the expert contracts, to get
-scores for calibration from a model that has not seen them.
+Two more models are written next to it, ``clauses.0.xz`` and ``clauses.1.xz``.
+Each leaves out half of the expert contracts, to get scores for calibration
+from a model that has not seen them.
 
 One squared-hinge classifier per type, trained together with Adam. The steps:
 choose phrases, train, drop headings that the model shows to be misleading,
@@ -20,7 +21,8 @@ import math
 import zlib
 from collections import Counter
 from collections.abc import Sequence
-from multiprocessing import Pool
+from concurrent.futures import ThreadPoolExecutor
+from multiprocessing import Pool, cpu_count
 from pathlib import Path
 
 import numpy as np
@@ -82,8 +84,19 @@ class Vocabulary:
 def rows_in_parallel(vocabulary: Vocabulary, texts: Sequence[str]) -> sp.csr_matrix:
     """Do ``vocabulary.rows`` on every core."""
     pieces = [texts[i : i + 5000] for i in range(0, len(texts), 5000)]
+    values, columns, sizes = [], [], [np.zeros(1, "i8")]
     with Pool() as pool:
-        return sp.vstack(pool.map(vocabulary.rows, pieces, chunksize=1)).tocsr()
+        for part in pool.imap(vocabulary.rows, pieces):
+            values.append(part.data)
+            columns.append(part.indices.astype("i4"))
+            sizes.append(np.diff(part.indptr))
+    # One array at a time, because each is more than a gigabyte.
+    data = np.concatenate(values)
+    values.clear()
+    indices = np.concatenate(columns)
+    columns.clear()
+    shape = (len(texts), len(vocabulary.phrases))
+    return sp.csr_matrix((data, indices, np.cumsum(np.concatenate(sizes))), shape=shape)
 
 
 def train(
@@ -96,7 +109,38 @@ def train(
     start: tuple[np.ndarray, np.ndarray] | None = None,
     allowed: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Return weights and biases. ``known`` is 0 where a label is not known."""
+    """Return weights and biases. ``known`` is 0 where a label is not known.
+
+    The types do not depend on each other, so each core trains some of them.
+    """
+
+    def some(part: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        return _train(
+            x,
+            y[:, part],
+            known[:, part],
+            rounds=rounds,
+            rate=rate,
+            start=None if start is None else (start[0][:, part], start[1][part]),
+            allowed=None if allowed is None else allowed[:, part],
+        )
+
+    parts = np.array_split(np.arange(y.shape[1]), cpu_count())
+    with ThreadPoolExecutor() as pool:
+        done = list(pool.map(some, parts))
+    return np.hstack([w for w, _ in done]), np.concatenate([b for _, b in done])
+
+
+def _train(
+    x: sp.csr_matrix,
+    y: np.ndarray,
+    known: np.ndarray,
+    *,
+    rounds: int,
+    rate: float,
+    start: tuple[np.ndarray, np.ndarray] | None,
+    allowed: np.ndarray | None,
+) -> tuple[np.ndarray, np.ndarray]:
     n, width = x.shape
     if start is None:
         w, b = np.zeros((width, y.shape[1]), "f4"), np.full(y.shape[1], -1.0, "f4")
@@ -109,7 +153,7 @@ def train(
         shuffled = order.permutation(n)
         for i in range(n // BATCH):
             j = shuffled[i * BATCH : (i + 1) * BATCH]
-            sign = 2 * y[j] - 1
+            sign = 2 * y[j].astype("f4") - 1
             pull = -2 * sign * np.maximum(0, 1 - sign * (x[j] @ w + b)) * known[j] / BATCH
             g, gb = x[j].T @ pull.astype("f4") + L2 * w, pull.sum(0)
             if allowed is not None:
@@ -127,8 +171,8 @@ def choose(x: sp.csr_matrix, y: np.ndarray, limit: int) -> np.ndarray:
     """Return the features that depend most on some type (highest chi-squared)."""
     present = x.copy()
     present.data[:] = 1
-    seen = (present.T @ y).T
-    expected = np.outer(y.sum(0), np.asarray(present.sum(0)).ravel()) / len(y)
+    seen = (present.T @ y.astype("f4")).T
+    expected = np.outer(y.sum(0, dtype="f8"), np.asarray(present.sum(0)).ravel()) / len(y)
     score = (np.clip(np.abs(seen - expected) - 0.5, 0, None) ** 2 / (expected + 1)).max(0)
     return np.argsort(-score)[:limit]
 
@@ -166,7 +210,7 @@ def write(path: Path, words: Vocabulary, w: np.ndarray, b: np.ndarray, name: str
 
 def labels(rows: list[list[str]]) -> np.ndarray:
     """Return a table with 1 where a row has a type."""
-    table = np.zeros((len(rows), len(KINDS)), "f4")
+    table = np.zeros((len(rows), len(KINDS)), "u1")
     for i, kinds in enumerate(rows):
         for kind in kinds:
             table[i, KINDS.index(kind)] = 1
@@ -191,8 +235,7 @@ def main() -> None:
     for name in ("clauses", "experts", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--name", default="clauses")
-    parser.add_argument("--leave-out", type=int, choices=(0, 1))
-    parser.add_argument("--least", type=int, default=40, help="texts a phrase must occur in")
+    parser.add_argument("--least", type=int, default=14, help="texts a phrase must occur in")
     parser.add_argument("--phrases", type=int, default=130_000)
     parser.add_argument("--weights", type=int, default=450_000)
     options = parser.parse_args()
@@ -202,12 +245,13 @@ def main() -> None:
     texts, y = [row["text"] for row in data], labels([row["types"] for row in data])
     shaped = np.array([row["by_shape"] for row in data])
 
-    words = learn_vocabulary(texts, options.least)
-    chosen = choose(rows_in_parallel(words, texts), y, options.phrases)
+    # Every third text is enough to choose the phrases, and needs far less memory.
+    words = learn_vocabulary(texts[::3], options.least)
+    chosen = choose(rows_in_parallel(words, texts[::3]), y[::3], options.phrases)
     words = words.keep(np.union1d(chosen, np.flatnonzero(words.single)))
     x = rows_in_parallel(words, texts)
 
-    everything = np.ones_like(y, "u1")
+    everything = np.ones_like(y)
     model = train(x, y, everything, rounds=2, rate=0.01)
     score = x @ model[0] + model[1]
     top, own = score.max(1), np.where(y > 0, score, -9).max(1)
@@ -215,31 +259,45 @@ def main() -> None:
     misleading = np.where(typed, (own < -0.85) & (top > 0.3), (top > -0.35) & ~shaped)
     good = np.flatnonzero(~misleading)
     print(f"{len(texts)} clauses, {misleading.sum()} with misleading headings")
-    model = train(x[good], y[good], everything[good], rounds=4, rate=0.01, start=model)
+    x, y, everything = x[good], y[good], everything[good]
+    model = train(x, y, everything, rounds=4, rate=0.01, start=model)
+    del x, data, score
 
     experts = [json.loads(line) for line in options.experts.open(encoding="utf-8")]
-    if options.leave_out is not None:
-        experts = [r for r in experts if zlib.crc32(r["group"].encode()) % 2 != options.leave_out]
-    expert_y = labels([r["yes"] for r in experts])
-    expert_known = np.maximum(expert_y, labels([r["no"] for r in experts])).astype("u1")
-    y = np.vstack([y[good], *[expert_y] * EXPERT_WEIGHT])
-    known = np.vstack([everything[good], *[expert_known] * EXPERT_WEIGHT])
     all_texts = [texts[i] for i in good]
-    expert_texts = [r["text"] for r in experts]
+    for left_out in (None, 0, 1):
+        some = [r for r in experts if zlib.crc32(r["group"].encode()) % 2 != left_out]
+        out = options.out if left_out is None else options.out.with_suffix(f".{left_out}.xz")
+        found = finish(words, model, (all_texts, y), some, options.weights)
+        write(out, *found, options.name)
+
+
+def finish(
+    words: Vocabulary,
+    model: tuple[np.ndarray, np.ndarray],
+    drafters: tuple[list[str], np.ndarray],
+    experts: list[dict[str, list[str]]],
+    weights: int,
+) -> tuple[Vocabulary, np.ndarray, np.ndarray]:
+    """Train on with the lawyers' labels, then keep only the strongest weights."""
+    texts, y = drafters
+    expert_y = labels([r["yes"] for r in experts])
+    expert_known = np.maximum(expert_y, labels([r["no"] for r in experts]))
+    known = np.vstack([np.ones_like(y), *[expert_known] * EXPERT_WEIGHT])
+    y = np.vstack([y, *[expert_y] * EXPERT_WEIGHT])
+    expert_texts = [str(r["text"]) for r in experts]
 
     def both(words: Vocabulary) -> sp.csr_matrix:
-        expert_x = words.rows(expert_texts)
-        parts = [rows_in_parallel(words, all_texts), *[expert_x] * EXPERT_WEIGHT]
-        return sp.vstack(parts).tocsr()
+        return rows_in_parallel(words, [*texts, *expert_texts * EXPERT_WEIGHT])
 
     w, b = train(both(words), y, known, rounds=2, rate=0.006, start=model)
-    cut = np.sort(np.abs(w), axis=None)[-min(options.weights, w.size)]
+    cut = np.sort(np.abs(w), axis=None)[-min(weights, w.size)]
     strong = (np.abs(w) >= cut) & (w != 0)
     kept = np.flatnonzero(strong.any(1) | words.single)
     words, strong = words.keep(kept), strong[kept]
     start = (np.where(strong, w[kept], 0).astype("f4"), b)
     w, b = train(both(words), y, known, rounds=1, rate=0.003, start=start, allowed=strong)
-    write(options.out, words, w, b, options.name)
+    return words, w, b
 
 
 if __name__ == "__main__":

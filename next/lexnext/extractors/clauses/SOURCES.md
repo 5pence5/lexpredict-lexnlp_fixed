@@ -4,7 +4,7 @@ Written without opening LexNLP's own source. Nothing here is copied from another
 
 ## Model (`clauses.model.xz`)
 
-The model holds words, short phrases and numbers. It holds no contract text. Every phrase occurs in at least 40 training texts.
+The model holds words, short phrases and numbers. It holds no contract text. Every phrase occurs in at least 14 training texts.
 
 | Used for | Source | Licence, and where it is stated | Date |
 |---|---|---|---|
@@ -15,7 +15,7 @@ The model holds words, short phrases and numbers. It holds no contract text. Eve
 
 Changes made: the texts were split into clauses, labelled by type, and reduced to phrase weights. The authors of these sources do not endorse this package.
 
-CUAD's test half was used once, to measure. Training clauses that share more than half of their 13-word runs with it, or with LEDGAR's validation and test sets, were dropped.
+CUAD's test half was used only to measure. Training clauses that share more than half of their 13-word runs with it, or with any clause used for calibration, were dropped.
 
 ## Tables
 

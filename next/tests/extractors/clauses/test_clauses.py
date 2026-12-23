@@ -44,6 +44,7 @@ England and Wales, without regard to conflict of laws principles.
 7. Counterparts. This Agreement may be executed in any number of counterparts, each of which is an
 original and all of which together constitute one and the same instrument.
 """
+ONLY = ["clauses.linear"]
 UNTITLED = {
     "indemnification": "The Supplier shall indemnify, defend and hold harmless the Customer from "
     "and against all claims, losses, damages and expenses arising out of any breach.",
@@ -70,7 +71,7 @@ def split(text: str) -> list[tuple[str | None, str | None, str]]:
 
 
 def kinds(text: str | Document) -> list[str]:
-    return [e.kind for e in lexnext.extract(text, kinds=["clause"], locale="en")]
+    return [e.kind for e in lexnext.extract(text, extractors=ONLY, locale="en")]
 
 
 def test_labels_a_whole_contract() -> None:
@@ -86,13 +87,13 @@ def test_works_without_headings(kind: str) -> None:
 
 
 def test_says_when_it_does_not_know() -> None:
-    (only,) = lexnext.extract(NONSENSE, kinds=["clause"], locale="en")
+    (only,) = lexnext.extract(NONSENSE, extractors=ONLY, locale="en")
     assert only.kind == "clause.unknown"
     assert len(only.alternatives) == 3
 
 
 def test_every_answer_has_a_measured_confidence_and_position() -> None:
-    result = lexnext.extract(CONTRACT, kinds=["clause"], locale="en", min_confidence=0.5)
+    result = lexnext.extract(CONTRACT, extractors=ONLY, locale="en", min_confidence=0.5)
     assert result.extractions
     for item in result:
         assert item.confidence is not None
@@ -210,7 +211,7 @@ def test_a_heading_adds_to_the_score_but_does_not_decide() -> None:
 
 def test_one_clause_can_have_several_types() -> None:
     text = f"1. General. {UNTITLED['severability']} {UNTITLED['entire_agreement']} {LAW}"
-    result = lexnext.extract(text, kinds=["clause"], locale="en")
+    result = lexnext.extract(text, extractors=ONLY, locale="en")
     assert {"clause.severability", "clause.entire_agreement", "clause.governing_law"} <= {
         e.kind for e in result
     }
@@ -247,7 +248,7 @@ def test_unknown_words_weaken_every_score() -> None:
     ],
 )
 def test_a_very_short_clause_goes_by_its_heading(text: str, kind: str, rule: str) -> None:
-    first = lexnext.extract(text, kinds=["clause"], locale="en").extractions[0]
+    first = lexnext.extract(text, extractors=ONLY, locale="en").extractions[0]
     assert (first.kind, first.provenance.rule_id) == (kind, rule)
     assert first.confidence is not None
 
