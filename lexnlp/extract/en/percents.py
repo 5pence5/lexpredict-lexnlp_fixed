@@ -17,16 +17,15 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
-from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
-from lexnlp.extract.en.ratios import get_ratio_annotations
 
-from .amounts import NUM_PTN_BEFORE_UNIT, get_amounts, quantize_by_float_digit
+from .amounts import NUM_CORE_PTN, get_amounts, quantize_by_float_digit
 from .money import CURRENCY_PREFIX_MAP, CURRENCY_SYMBOL_MAP
 
 PERCENT_UNIT_MAP: dict[str, Decimal] = {
     "%": Decimal("0.01"),
     "percent": Decimal("0.01"),
     "percents": Decimal("0.01"),
+    "per cent": Decimal("0.01"),
     "percentage point": Decimal("0.01"),
     "percentage points": Decimal("0.01"),
     "bps": Decimal("0.0001"),
@@ -37,19 +36,24 @@ PERCENT_UNIT_MAP: dict[str, Decimal] = {
 PERCENT_UNIT_LIST: list[str] = list(PERCENT_UNIT_MAP.keys())
 PERCENT_UNIT_LIST.sort(key=len, reverse=True)
 
-PERCENT_PTN = r"""
-(({num_ptn})[\s\)]*({percent_units}))(?:\W|$)
-""".format(
-    num_ptn=NUM_PTN_BEFORE_UNIT.replace("(?:\\W|$)", "").replace(
-        "[\\.\\d][\\d\\.,]",
-        "((?:{currency_prefixes}|[{currency_symbols}])\\s*)?[\\.\\d][\\d\\.,]".format(
-            currency_prefixes="|".join(CURRENCY_PREFIX_MAP),
-            currency_symbols="".join([re.escape(i) for i in CURRENCY_SYMBOL_MAP]),
-        ),
-    ),
-    percent_units="|".join([re.escape(i) for i in PERCENT_UNIT_LIST]),
-)
+_CURRENCY = "|".join(re.escape(i) for i in [*CURRENCY_PREFIX_MAP, *CURRENCY_SYMBOL_MAP])
+PERCENT_PTN = rf"""
+(?P<text>
+    (?:(?P<share>{NUM_CORE_PTN})(?:\s*\([^()]{{1,20}}\))?\s+of\s+)?     # "one-half (1/2) of" one percent
+    (?P<number>
+        (?P<currency>(?:{_CURRENCY})\s*)?
+        {NUM_CORE_PTN}
+    )
+    [\s\)-]*
+    (?P<unit>{"|".join(re.escape(i).replace(chr(92) + " ", chr(92) + "s+") for i in PERCENT_UNIT_LIST)})
+)(?!\w)
+"""
 PERCENT_PTN_RE = re.compile(PERCENT_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
+
+
+def _get_single_amount(text: str, float_digits: int) -> Decimal | None:
+    amounts: list[Decimal] = list(get_amounts(text, extended_sources=False, float_digits=float_digits))
+    return amounts[0] if len(amounts) == 1 else None
 
 
 def get_percents(
@@ -88,28 +92,37 @@ def get_percent_annotations(
     """
     Get percent usages within text.
     """
-    for match in PERCENT_PTN_RE.finditer(text.lower()):
-        source_text, number_text, currency_prefix, percent_item = match.groups()
-        if currency_prefix:
+    for match in PERCENT_PTN_RE.finditer(text):
+        if match.group("currency"):
             continue
 
-        numbers: list[Decimal] = list(get_amounts(number_text, float_digits=float_digits))
-        if len(numbers) == 1:
-            val: Decimal = Decimal(str(numbers[0]))
-        else:
-            ratios: list[RatioAnnotation] = list(get_ratio_annotations(number_text, float_digits=float_digits))
-            if len(ratios) == 1:
-                val: Decimal = Decimal(ratios[0].ratio)
-            else:
-                continue
+        val: Decimal | None = _get_single_amount(match.group("number"), float_digits)
+        if val is None:
+            continue
 
+        # "1/2 of 1%" is a half of a percent, while in "10 of 50%" the first number is unrelated
+        start: int = match.start("text")
+        if match.group("share"):
+            share: Decimal | None = _get_single_amount(match.group("share"), float_digits=0)
+            if share is not None and 0 < share < 1:
+                val = val * share
+                if float_digits:
+                    val = quantize_by_float_digit(amount=val, float_digits=float_digits)
+            else:
+                start = match.start("number")
+
+        percent_item: str = " ".join(match.group("unit").lower().split())
         fraction: Decimal = PERCENT_UNIT_MAP[percent_item] * val
 
         if float_digits:
             fraction: Decimal = quantize_by_float_digit(amount=fraction, float_digits=float_digits)
 
         yield PercentAnnotation(
-            coords=match.span(), text=source_text.strip(), amount=val, fraction=fraction, sign=percent_item
+            coords=(start, match.end("text")),
+            text=text[start : match.end("text")].lower(),
+            amount=val,
+            fraction=fraction,
+            sign=percent_item,
         )
 
 

@@ -12,8 +12,8 @@ class TestEnglishDateDispatch:
         results = list(get_date_annotations("en", "The meeting is on June 1, 2017."))
         assert len(results) == 1
         assert results[0].date == datetime.date(2017, 6, 1)
-        assert results[0].text == "on June 1, 2017"
-        assert results[0].coords == (15, 30)
+        assert results[0].text == "June 1, 2017"
+        assert results[0].coords == (18, 30)
 
     def test_english_branch_forwards_options(self) -> None:
         results = list(

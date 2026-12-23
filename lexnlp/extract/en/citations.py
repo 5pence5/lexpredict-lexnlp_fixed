@@ -23,18 +23,33 @@ from reporters_db import EDITIONS, REPORTERS
 
 from lexnlp.extract.common.annotations.citation_annotation import CitationAnnotation
 
+
+def _get_reporter_pattern(edition: str) -> str:
+    """Match an edition however its abbreviation is spaced: "U.S." and "U. S.", "F. Supp. 2d" and "F.Supp.2d"."""
+    return r"\s*".join(re.escape(part) for part in re.findall(r"[^\s.]+\.?|\.", edition))
+
+
+def _squeeze(reporter: str) -> str:
+    return "".join(reporter.split())
+
+
+# The spelling of a listed edition wins over another edition which only differs in spacing.
+EDITIONS_BY_SQUEEZED_NAME: dict[str, str] = {}
+for _edition in EDITIONS:
+    EDITIONS_BY_SQUEEZED_NAME.setdefault(_squeeze(_edition), _edition)
+
 CITATION_PTN = r"""
-(?:[\s,:\(]|^)
+(?<=[\s,:;\(\[]|^)
 (
 (\d+)\s+
 ({reporters})\s+
 (\d+)
-(?:,\s+(\d+(?:\-\d+)?))?
-(?:\s+\((.+?)?(\d{{4}})\))?
+(?:,\s+(\d+(?:[\-–]\d+)?)(?!\w|\s+[A-Z][\w.\s]{{0,25}}\s\d))?
+(?:\s+\(([^()]{{1,80}}?)?(\d{{4}})\))?
 )
-(?:\W|$)
-""".format(reporters="|".join([re.escape(i) for i in EDITIONS]))
-CITATION_PTN_RE = re.compile(CITATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
+(?!\w)
+""".format(reporters="|".join(_get_reporter_pattern(i) for i in sorted(EDITIONS, key=len, reverse=True)))
+CITATION_PTN_RE = re.compile(CITATION_PTN, re.MULTILINE | re.DOTALL | re.VERBOSE)
 
 
 def get_citations(
@@ -111,6 +126,8 @@ def get_citation_annotations(text: str) -> Generator[CitationAnnotation]:
     for match in CITATION_PTN_RE.finditer(text):
         source_text, volume, reporter, page, page2, court, year = match.groups()
         try:
+            if reporter not in EDITIONS:
+                reporter = EDITIONS_BY_SQUEEZED_NAME[_squeeze(reporter)]
             reporter_data = REPORTERS[EDITIONS[reporter]]
             reporter_full_name = ""
             if len(reporter_data) == 1:
@@ -120,11 +137,12 @@ def get_citation_annotations(text: str) -> Generator[CitationAnnotation]:
                     if reporter in period_data["editions"]:
                         start = period_data["editions"][reporter]["start"].year
                         end = period_data["editions"][reporter]["end"]
-                        if (end and start <= int(year) <= end.year) or start <= int(year):
+                        if start <= int(year) and (not end or int(year) <= end.year):
                             reporter_full_name = period_data["name"]
+                            break
 
             ant = CitationAnnotation(
-                coords=match.span(),
+                coords=match.span(1),
                 volume=int(volume) if volume else None,
                 year=int(year) if year and year.isdigit() else None,
                 reporter=reporter,

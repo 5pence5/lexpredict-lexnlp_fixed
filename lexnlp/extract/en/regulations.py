@@ -26,23 +26,24 @@ REGULATION_CODES_MAP = {
 }
 
 REGULATION_PTN = r"""
+(?<![\w.])
 (
 (\d+)\s*
-(U\.?S\.?C\.?|C\.?F\.?R\.?)\s*
-(Sec(?:tion|\.)?|§)?\s*
-(\d+[\da-zA-Z\-]*)
+(U\.?\s?S\.?\s?C\.?(?:\s?A\b\.?)?|C\.?\s?F\.?\s?R\.?)\s*
+(Sec(?:tions?|s?\.)?|Parts?|§§?)?\s*
+(\d+[\da-zA-Z]*(?:\.\d[\da-zA-Z]*|[\-–][\da-zA-Z]+)*(?:\([\da-zA-Z]{1,5}\))*)
 )"""
 REGULATION_PTN_RE = re.compile(REGULATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
 PUBLIC_LAW_PTN = r"""
 (
-Pub(?:lic|\.)\s+L(?:aw|\.)(?:\s+No.?)?\s+\d+\-\d+
+Pub(?:lic|\.)\s+L(?:aw|\.)(?:\s+No.?)?\s+\d+[\-–]\d+
 |
 \d+\s+Stat\.\s+[\d-]+
 )
 """
 PUBLIC_LAW_PTN_RE = re.compile(PUBLIC_LAW_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
-PUBLIC_LAW_SUB_RE = re.compile(r".+?(\d+\-\d+)", re.MULTILINE | re.DOTALL)
+PUBLIC_LAW_SUB_RE = re.compile(r".+?(\d+[\-–]\d+)", re.MULTILINE | re.DOTALL)
 REGULATIONS_DICT_KEYS = ["regulation_type", "regulation_code", "regulation_str"]
 
 
@@ -86,11 +87,16 @@ def get_regulation_annotations(text: str) -> Generator[RegulationAnnotation]:
 
     for match in REGULATION_PTN_RE.finditer(text):
         source_text, num1, regulation_type, sec, num2 = match.groups()
-        fixed_regulation_type = regulation_type.replace(".", "")
+        fixed_regulation_type = "".join(regulation_type.replace(".", "").split()).upper()
         if sec and "sec" in sec.lower():
             sec = "Section"
+        elif sec and "part" in sec.lower():
+            sec = "Part"
         regulation_parts = [num1, fixed_regulation_type, sec, num2] if sec else [num1, fixed_regulation_type, num2]
-        item = (REGULATION_CODES_MAP.get(fixed_regulation_type, regulation_type), " ".join(regulation_parts))
+        item = (
+            REGULATION_CODES_MAP.get(fixed_regulation_type.removesuffix("A"), regulation_type),
+            " ".join(regulation_parts),
+        )
 
         ant = RegulationAnnotation(coords=match.span(), source=item[0], name=item[1], text=source_text.strip())
         yield ant

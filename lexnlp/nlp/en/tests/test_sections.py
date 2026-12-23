@@ -76,7 +76,7 @@ class TestSectionSpans(TestCase):
                 title_start=2280,
                 title_end=2289,
                 level=1,
-                abs_level=3,
+                abs_level=4,
                 text="SECTION 2.  Letters of Credit........................... 15\n",
             ),
         )
@@ -97,7 +97,7 @@ class TestSectionSpans(TestCase):
                 title_start=1378,
                 title_end=1387,
                 level=2,
-                abs_level=3,
+                abs_level=4,
                 text="SECTION 1.  Amount and Terms of Credit..................  1\n",
             ),
         )

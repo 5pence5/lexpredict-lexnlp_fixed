@@ -22,6 +22,8 @@ class DurationParser:
 
     LOCALE = "en"
 
+    DAY_UNIT = "day"  # localized name of the unit in which summed up durations are measured
+
     @classmethod
     def get_annotations(
         cls,
@@ -54,6 +56,7 @@ class DurationParser:
                 annotations.append(grp[0])
             else:
                 summed = cls.sum_annotations(grp)
+                summed.text = text[slice(*summed.coords)]
                 annotations.append(summed)
         return annotations
 
@@ -66,8 +69,9 @@ class DurationParser:
         rst: DurationAnnotation = DurationAnnotation(coords, locale=ant_group[0].locale, is_complex=True)
         rst.duration_days = sum([d.duration_days for d in ant_group])
         rst.amount = rst.duration_days
-        rst.duration_type = ant_group[-1].duration_type
-        rst.duration_type_en = ant_group[-1].duration_type_en
+        # the amount is a number of days, whichever units it was written in
+        rst.duration_type = cls.DAY_UNIT
+        rst.duration_type_en = ant_group[-1].duration_type_en and "day"
         for ant in ant_group:
             if rst.value_dict is None:
                 rst.value_dict = {ant.duration_type: float(ant.amount)}

@@ -17,15 +17,22 @@ from lexnlp.extract.common.annotations.text_annotation import TextAnnotation
 ACT_PARTS_RE = re.compile(
     r"""
 (?P<text>
-    (?:sections?\s+
-        (?P<section>(?:\d+(?:\(\w\))*|,\s+|,?\s+and\s+)+)\s+of\s+the\s+
+    (?<!\w)
+    (?:(?:[Ss]ections?|SECTIONS?|[Ss]ecs?\.|§§?)\s*
+        (?P<section>\d[\w.\-]*(?:\(\w+\))*(?:(?:,\s+(?:and\s+|or\s+)?|\s+(?:and|or|to)\s+)\d[\w.\-]*(?:\(\w+\))*)*)
+        \s+of\s+(?:the\s+)?
     )?
     (?P<act_name>
-        (?:(?:[A-Z]\w+|[A-Z&]+|and|\d+(?:[a-z]{1,3})?),?\s*)*
-        (?<=\s)Act
+        (?:
+            (?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3})
+            (?:,?[^\S\n]*\n?[^\S\n]*(?<=\s)(?:(?:of|for|on|to|and|&)\s+)?(?:[A-Z][\w&'’\-]*|\d+[a-z]{0,3}))*?
+            ,?\s+Act
+            |
+            (?<=\s)Act
+        )
+        (?!\w)
     )
-    (?:\W+|$)
-    (?:of\s+(?P<year>\d{4}))?
+    (?:,?\s+(?:of\s+)?(?P<year>(?:1[6-9]|20)\d{2})(?!\w))?
 )""",
     re.VERBOSE | re.MULTILINE,
 )
