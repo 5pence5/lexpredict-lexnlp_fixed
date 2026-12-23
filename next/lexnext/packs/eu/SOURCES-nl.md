@@ -18,8 +18,13 @@ Retrieved 2026-12-23. This covers `data/lang/nl.toml`, `data/laws/nl.tsv` and th
 
 ## 2. Laws of Belgium
 
-- 27 codes and acts by name, as judgments of the Constitutional Court cite them. The dates of the act on the police
+- Codes and acts by name, as judgments of the Constitutional Court cite them. The dates of the act on the police
   office (5 August 1992) and of the road traffic act (16 March 1968) come from judgments 33/2022 and 60/2023.
+- Later additions. From judgments and decisions of the Constitutional Court, the Council of State and the Council for
+  Alien Law Litigation: Wetboek van de Belgische nationaliteit, the act of 15 December 1980, the acts on the Council of
+  State (12 January 1973), the act of 27 June 1969, the Aarhus Convention. The name "RSZ-wet" and the act of 12 April
+  1965 were checked by a web search that gave papers of the Chamber (dekamer.be) and judgment 118/2016.
+- Agreements of the National Labour Council get an id from their number (`beleg:cao/109`).
 - Other acts get an id from rank and date (`beleg:wet/2018-07-30`). Two acts of one day share it.
 - https://www.ejustice.just.fgov.be answered our script with a check for browsers. No table of Belgian acts was built,
   and artikel XI.172 of the Wetboek van economisch recht (official acts) could not be quoted. **Open point:** a person
@@ -42,3 +47,5 @@ Retrieved 2026-12-23. This covers `data/lang/nl.toml`, `data/laws/nl.tsv` and th
 - EU acts and judgments: publications.europa.eu, as above.
 - https://wetten.overheid.nl answered with a check for browsers; statutes were read from the BWB repository instead.
 - Courts: names as these decisions use them. No official list of courts was loaded.
+- Read while testing, nothing stored: decisions of the Belgian Council of State and Council for Alien Law Litigation,
+  the Staatscourant and Staatsblad, notices of TED, and contracts and terms from public web pages.

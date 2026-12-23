@@ -5,6 +5,10 @@
     python3 -I tools/build_fr.py read LEGI.tar.gz legi.tsv          # one line for each text of LEGI, about 10 minutes
     python3 -I tools/build_fr.py cited legi.tsv cited.tsv CASS.tar.gz ...   # count the Acts that courts cite
     python3 -I tools/build_fr.py write legi.tsv cited.tsv           # write data/laws/fr.tsv
+    python3 -I tools/build_fr.py names names.tsv CASS.tar.gz ...    # words of company names, for `name_words` in fr.toml
+    python3 -I tools/build_fr.py usual usual.tsv CASS.tar.gz ...    # Acts that a date alone means, for `[usual]` in fr.toml
+
+Both last lists are for a person to choose from: verbs and lawyers' words are taken out by hand.
 
 The archives are ``Freemium_<base>_global_<date>.tar.gz`` under https://echanges.dila.gouv.fr/OPENDATA/<BASE>/.
 Standard library only. SOURCES-fr.md names the files used last and their licence.
@@ -509,8 +513,54 @@ def write(legi: str, counted: str) -> None:
     print(f"{OUT.name}: {len(out) - 1} laws, {OUT.stat().st_size:,} bytes")
 
 
+# ------------------------------------------------------------------ lists for fr.toml
+
+NAME = re.compile(r"\b[Ss]ociétés? (?:[A-ZÀ-Þ][\w'’&.-]* ){1,3}([a-zà-ÿ][a-zà-ÿ'’-]{2,})")
+CAPITALS = re.compile(r"\b[Ss]ociétés? ((?:[A-ZÀ-Þ][\w'’&.-]* ?){2,5})")
+DATED = re.compile(
+    r"\b(loi|ordonnance|d[ée]cret)(?: organique)? (?:modifiée? )?n ?[°o] ?(\d{2,4}-\d{1,5}) "
+    r"(?:modifiée? )?du (\d{1,2}(?:er)? [a-zéû]+ \d{4})",
+    re.IGNORECASE,
+)
+
+
+def names(out: str, *archives: str) -> None:
+    """List small words that follow "société Alfa", with how often they and their form in capitals occur."""
+    small: Counter[str] = Counter()
+    large: Counter[str] = Counter()
+    for archive in archives:
+        for _, xml in texts(archive, "/"):
+            body = plain(re.sub(r"<[^>]+>", " ", xml))
+            small.update(NAME.findall(body))
+            large.update(w.casefold() for m in CAPITALS.findall(body) for w in m.split()[1:])
+    lines = [f"{w}\t{n}\t{large[w]}" for w, n in small.most_common() if n > 1 and large[w] > 3]
+    Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def usual(out: str, *archives: str) -> None:
+    """List, for each rank and date, the numbers that decisions give with it, most frequent first."""
+    dates: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    for archive in archives:
+        for _, xml in texts(archive, "/"):
+            for rank, number, day in set(DATED.findall(plain(re.sub(r"<[^>]+>", " ", xml)))):
+                dates[f"{slug(rank)} du {day.lower()}"][number] += 1
+    lines = []
+    for date, numbers in dates.items():
+        total = sum(numbers.values())
+        number, n = numbers.most_common(1)[0]
+        if len(numbers) > 1 and total >= 15 and n >= 0.9 * total:
+            lines.append(f"{date}\t{number}\t{n}\t{total}")
+    Path(out).write_text("\n".join(sorted(lines)) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
-    jobs: dict[str, Callable[..., None]] = {"read": read, "cited": cited, "write": write}
+    jobs: dict[str, Callable[..., None]] = {
+        "read": read,
+        "cited": cited,
+        "write": write,
+        "names": names,
+        "usual": usual,
+    }
     if len(sys.argv) < 4 or sys.argv[1] not in jobs:
         raise SystemExit(__doc__)
     jobs[sys.argv[1]](*sys.argv[2:])

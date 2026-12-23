@@ -8,7 +8,7 @@ capital_names = true
 # The two countries share names such as "Grondwet" and "Burgerlijk Wetboek": the text shows which is meant.
 [countries]
 nl = '(?<!\w)(?:Hoge Raad|HR \d|Awb|[Gg]erechtshof|CRvB|Centrale Raad van Beroep|Afdeling bestuursrechtspraak|ABRvS|Stb\.|Stcrt\.|Staatscourant|ECLI:NL:|Nederlandse?|Nederland|\d:\d{1,3}[a-z]? (?:lid \d |aanhef |onder [a-z] )?BW|Tweede Kamer|KvK|[Kk]antonrechter)'
-be = '(?<!\w)(?:Grondwettelijk Hof|GwH|Hof van [Cc]assatie|Belgisch(?:e)?|België|B\.S\.|ECLI:BE:|Gerechtelijk Wetboek|Ger\. ?W\.|[Hh]of van beroep|[Aa]rbeidshof|[Aa]rbeidsrechtbank|[Oo]ndernemingsrechtbank|Vlaamse?|Waalse?|Brusselse?|KBO|ordonnantie|[Pp]rejudiciële vraag gesteld door|arrest nr\. \d{1,3}/\d{4}|B\.\d{1,2}\.\d)'
+be = '(?<!\w)(?:Grondwettelijk Hof|GwH|Arbitragehof|Hof van [Cc]assatie|Belgisch(?:e)?|België|B\.S\.|ECLI:BE:|Gerechtelijk Wetboek|Ger\. ?W\.|[Hh]of van beroep|[Aa]rbeidshof|[Aa]rbeidsrechtbank|[Oo]ndernemingsrechtbank|Vlaamse?|Waalse?|Brusselse?|KBO|ordonnantie|[Pp]rejudiciële vraag gesteld door|(?:arrest )?nr\. \d{1,3}/(?:19|20)\d{2}(?= van| \)|\.| \()|[AB]\.\d{1,2}(?:\.\d{1,2}){0,3}\.|artikel(?:en)? 10(?:,| en) 11(?:,| en| van de Grondwet)|artikel(?:en)? (?:14[3-9]|1[5-9]\d)(?: en \d{1,3})? van de Grondwet|[Hh]et verwijzende rechtscollege|bestreden (?:wet|decreet|artikelen|bepaling(?:en)?) (?:schend|is|zijn)|wet van \d{1,2} <month> \d{4} «|gecoördineerde wetten|besluit van de Regent|koninklijk besluit van \d{1,2} <month> \d{4}|[Aa]rtikel \d{1,4}(?:bis|ter|quater)?(?:/\d{1,2})?,? § ?\d|RvV|Vreemdelingenwet van|Dienst Vreemdelingenzaken|gewest|BVBA|bvba|CVBA|RPR|Antwerpen|Gent|Brussel(?=,? (?:is|heeft|\d{4}|,))|btw BE|wegcode|parket|CAO nr\. \d{1,3}|NAR)(?!\w)'
 
 [ordinals]
 1 = ["eerste", "1e", "1ste"]
@@ -125,9 +125,14 @@ patterns = [
 # ---------------------------------------------------------------- provisions
 
 [provisions]
+said = '(?<!\w)(?:dat|datzelfde|dit|voormelde?|voornoemde?|genoemde?|bedoelde?|laatstgenoemde?) (?:[Aa]rtikel|[Aa]rt\.)'
+# "Gemeentewet:" before a list, "In artikel 5 van de wet … worden de volgende wijzigingen aangebracht:"
+amends = '(?:(?:wordt|worden) (?:als volgt gewijzigd|de volgende wijzigingen aangebracht) ?:|(?:[Ww]et(?:|boek)|[Bb]esluit|[Rr]egeling|[Dd]ecreet|[A-Z][A-Za-z]?[wbv])(?: \d{4})? ?:[ \t]{0,8}\n(?=\s{0,40}(?:(?:[a-z]{1,2}|\d{1,3})[.)°]|[-–•*])))'
+amends_end = '\n[^\S\n]{0,40}\n(?!\s{0,60}(?:(?:[a-z]{1,2}|\d{1,3})[.)°]|[-–•*„“"§]|[A-Z]{1,2}\.?\s|(?:(?:[Aa]an|[Ii]n|[Nn]a|[Vv]oor|[Oo]nder) )?[Aa]rtikel))|(?:\n| {3})(?:[Aa]rtikel|ARTIKEL|Art\.) (?:\d{1,3}|[IVXL]{1,7})(?:\.? ?\n| {2})'
 suffix_join = ""
 suffixes = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "nonies", "decies", "undecies", "duodecies", "terdecies"]
 strip = "°º)"
+trim = '(?<=\d)o(?!\w)'
 separator = '(?:, ?)?(?:en/of|en|of|dan wel|alsmede|alsook|evenals|respectievelijk|resp\.|onderscheidenlijk|noch|juncto|jo\.?|j°|jis\.?|j[oº]\.?)(?!\w)(?: (?:het|de|van|van het|van de|in|aan|met)(?!\w))?|,(?: (?:het|de|van|van het)(?!\w)(?= ?(?:\w{3,12} lid|art)))?'
 range = '(?:tot en met|t/m|t\.e\.m\.|tot|tem)(?!\w)(?: (?:het|de|artikel|art\.)(?!\w))?|[-–—](?=\d|[a-z]\b)'
 joiner = '(?:,? ?(?:juncto|jo\.?|jº\.?|j°|jis\.?|in samenhang (?:gelezen |bezien )?met|(?:gelezen )?in (?:samenhang|verbinding|combinatie) met|in verband met|i\.v\.m\.|jcto\.?))(?: (?:het bepaalde in |het )?(?=art))'
@@ -135,9 +140,9 @@ following = '(?:(?:en )?(?:e\.v\.|ev\.?|vv\.|v\.|volgende|verder))(?!\w)'
 outward = ',? ?van (?:het |de |dat |dit |genoemd |voornoemd |datzelfde |hetzelfde |het genoemde )?'
 outward_next = 'van (?:het |de |dat |dit |genoemd |voornoemd |datzelfde |hetzelfde |het genoemde )?'
 link = '(?: ?(?:e\.v\.|ev\.|vv?\.))?(?:,? (?:(?:voor)?laatste) (?:lid|volzin|zin|alinea|zinsnede|gedachtestreepje|streepje))?,?(?:,? ?\(?(?:van|uit|in|bij|der|ingevolge|krachtens|volgens)(?: (?:de|het|dit|deze|die|dat|genoemde?|voornoemde?|voormelde?))?(?: (?:genoemde?|voornoemde?|voormelde?|hiervoor genoemde?|Belgisch(?:e)?|Nederlandse?|huidige?|nieuwe?|oude?|toenmalige?|vroegere?|gewijzigde?|gecoördineerde?))?)?(?: ?\((?:oud|nieuw|oude tekst|nieuwe tekst)\))?(?: (?:oud|nieuw)(?= [A-Z]))?'
-link_back = '(?::?\s{1,3}[a-z]\.\s{1,3}|[\s,:(]{1,3})'
-unknown_law = '(?:(?:de )?[Cc]ao|CAO|APV|[Aa]lgemene (?:[Pp]laatselijke [Vv]erordening|voorwaarden)|[Bb]estemmingsplan|[Ss]tatuten|[Pp]lanregels|[Pp]lanvoorschriften|[Bb]eleidsregels?|Vc 2000|Vreemdelingencirculaire(?: 2000)?|[Hh]uishoudelijk reglement|[Ss]plitsingsreglement|[Mm]odelreglement|[Pp]rocesreglement|wetgevend koninklijk besluit)(?!\w)'
-foreign_law = '(?:Verdrag|[Vv]erdrag) (?:van|inzake|betreffende|tussen|over|nopens) (?:de |het )?\w{2,40}|(?<!\w)(?:Spaanse|Duitse|Franse|Italiaanse|Poolse|Portugese|Oostenrijkse|Griekse|Hongaarse|Turkse|Marokkaanse|Engelse) (?:[Gg]rondwet|[Bb]urgerlijk [Ww]etboek|[Ww]etboek van \w{3,20}|wet(?!\w))'
+link_back = '(?: (?:wordt|worden) (?:in|na|aan|onder|voor) |:?\s{1,3}[a-z]\.\s{1,3}|[\s,:(]{1,3})'
+unknown_law = '(?:(?:de )?[Cc]ao(?! ?nr)|CAO(?! ?nr)|APV|[Aa]lgemene (?:[Pp]laatselijke [Vv]erordening|voorwaarden)|[Bb]estemmingsplan|[Ss]tatuten|[Pp]lanregels|[Pp]lanvoorschriften|[Bb]eleidsregels?|Vc 2000|Vreemdelingencirculaire(?: 2000)?|[Hh]uishoudelijk reglement|[Ss]plitsingsreglement|[Mm]odelreglement|[Pp]rocesreglement|wetgevend koninklijk besluit)(?!\w)'
+foreign_law = '(?:Verdrag|[Vv]erdrag) (?:van(?! Aarhus| Århus)|inzake|betreffende|tussen|over|nopens) (?:de |het )?\w{2,40}|(?<!\w)(?:Spaanse|Duitse|Franse|Italiaanse|Poolse|Portugese|Oostenrijkse|Griekse|Hongaarse|Turkse|Marokkaanse|Engelse) (?:[Gg]rondwet|[Bb]urgerlijk [Ww]etboek|[Ww]etboek van \w{3,20}|wet(?!\w))'
 
 [[provisions.unit]]
 name = "annex"
@@ -178,7 +183,7 @@ plural = ["artikelen", "artikels", "artt.", "artt", "arts."]
 patterns = [
   '\d{1,2}[aA]?:\d{1,4}(?:\.\d{1,3})?[a-z]{0,3}(?!\w)',
   '[IVX]{1,5}\.\d{1,3}(?:[./]\d{1,2}){0,2}(?!\w)',
-  '\d{1,4}(?:\.\d{1,4}){1,4}[a-z]{0,2}(?!\w)',
+  '\d{1,4}[a-z]{0,2}(?:\.\d{1,4}){1,4}[a-z]{0,2}(?!\w)',
   '\d{1,4}(?:[a-z]{1,2}(?!\w)|(?:[ -]?<suffix>)?(?:/\d{1,3}(?:<suffix>)?){0,3}(?!\w))[°º]?',
   '[IVXLCDM]{1,7}(?![\w.])',
   '[RLD]\.? ?\d{3}(?:-\d{1,3}){1,2}',
@@ -190,7 +195,7 @@ opens = true
 name = "recital"
 words = ["(considerans|considerans,) overweging(|en)", "overweging(|en)"]
 plural = ["overwegingen"]
-patterns = ['\(?\d{1,3}\)?(?![\w.])']
+patterns = ['\(?\d{1,3}\)?(?![\w.])(?! (?:tot en met|t/m|en|tot) \d{1,2}\.\d)']
 shapes = []
 opens = true
 
@@ -239,7 +244,7 @@ alone = '([a-h]\))'
 [[provisions.unit]]
 name = "number"
 words = ["(aanhef|aanhef,) (en |)(onder|sub|onderdeel)", "onder", "sub", "onderdeel", "nummer", "ten"]
-patterns = ['\d{1,3}(?:[°º]|e(?!\w)|\))?(?![\w:]|\.\d)']
+patterns = ['\d{1,3}(?:[°ºo]|e(?!\w)|\))?(?![\w:]|\.\d)']
 shapes = []
 alone = '(\d{1,3}[°º](?:[ /]?<suffix>)?)'
 
@@ -283,10 +288,13 @@ unit = "paragraph"
 pattern = '\s?\((\d{1,2})\)'
 
 [pointing]
+stand_ins = { "hiervan" = ["wet", "richtlijn", "verordening", "besluit", "decreet", "verdrag", "wetboek"], "ervan" = ["wet", "richtlijn", "verordening", "besluit", "decreet", "verdrag", "wetboek"] }
 own = '(?:van |in |bij |ingevolge |krachtens )?(?:deze|dit|onderhavige?|de onderhavige) (?:verordening|richtlijn|beschikking|wet|wetboek|besluit|regeling|overeenkomst|contract|akte|reglement|verdrag|statuten|algemene voorwaarden|decreet|ordonnantie)(?!\w)'
-same = '(?:dezelfde|die|diezelfde|datzelfde|hetzelfde|genoemde?|voornoemde?|voormelde?|eerdergenoemde?|bovengenoemde?|bedoelde?|dat) (?P<what>verordening|richtlijn|beschikking|kaderbesluit|besluit|wetboek|wet|decreet|verdrag)(?!\w)(?! (?:van \d|\d|nr))'
+same = '(?:dezelfde|die|diezelfde|datzelfde|hetzelfde|genoemde?|voornoemde?|voormelde?|eerdergenoemde?|bovengenoemde?|bedoelde?|dat) (?P<what>verordening|richtlijn|beschikking|kaderbesluit|besluit|wetboek|wet|decreet|verdrag)(?!\w)(?! (?:van \d|\d|nr))|(?P<what_e>hiervan|ervan)(?!\w)'
 amending = '(?:gewijzigd|vervangen|ingevoegd|ingetrokken|opgeheven|vernietigd|hersteld|toegevoegd|aangevuld|genummerd|laatstelijk gewijzigd) (?:bij|door) (?:de |het )?(?:artikel \d{1,3} van (?:de|het) )?'
 same_inside = true
+# "(hierna : de Wegverkeerswet)", "(hierna: het algemeen procedurereglement)"
+alias = '\((?:hierna|verder|voortaan)(?: (?:ook|verkort|te noemen|genoemd|aangeduid als|kortweg|telkens|gezamenlijk)){0,2} ?[:,]? ?(?:(?:de|het) )?["“”„‘’\x27«]? ?(?P<alias>W[A-Z][A-Za-z]{0,3}|[A-Z]{1,5}[wb]|(?:(?:[Aa]lgemeen|[Nn]ieuwe?|[Oo]ude) )?[\w-]{0,40}(?:wet|[Ww]etboek|[Dd]ecreet|[Bb]esluit|[Rr]ichtlijn|[Vv]erordening|[Rr]eglement|[Rr]egeling|[Vv]erdrag|[Cc]onventie|[Oo]rdonnantie|[Cc]odex))["“”‘’\x27»]? ?\)'
 alias_form = '(?:A[A-Z]?[Wwv]|W[A-Za-z]|[A-Z][a-z]?[Ww]|U?AVG|GDPR|B[A-Za-z]*b|WvS|DSA|DMA|[A-Z]\w*wet|[A-Z]\w*besluit).{0,12}'
 
 # ---------------------------------------------------------------- EU law
@@ -308,7 +316,7 @@ H = ["aanbeveling(|en)"]
 [eu_cases]
 prefix = '(?:in )?(?:de )?(?:gevoegde )?za(?:ak|ken)(?: nrs?\.)?'
 pinpoint = 'punt(?:en)?|§§?|rechtsoverweging(?:en)?'
-lead = '(?:(?:HvJ|Hof van Justitie)(?: ?(?:van de )?(?:EU|EG|EEG|Europese Unie))?|arrest(?:en)?|beschikking(?:en)?|conclusie|advies)(?: van het Hof)?,?(?: van| d\.d\.)? ?<date>,?(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
+lead = '(?:(?:HvJ|Hof van Justitie)(?: ?(?:van de )?(?:EU|EG|EEG|Europese Unie))?|arrest(?:en)?|beschikking(?:en)?|conclusie|advies)(?: van het Hof)?,?(?: van| d\.d\.)? ?<date>,?(?: [^;\n]{0,200}?)?[ ,(]{0,3}(?<!artikel\s)(?<!artikelen\s)(?<!art\.\s)'
 lead_next = '(?<=van\s)<date>,(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
 joined = 'gevoegde'
 range = 'tot en met|t/m|tot|[-–]'
@@ -577,7 +585,7 @@ pattern = '''(?<![\w.])(?:(?P<court><court>),? ?(?:(?i:<ruling>) )?(?:van |d\.d\
 name = "nl.docket"
 ignore_case = false
 id = "nlcase:{court}/{docket}"
-pattern = '''(?<![\w.])(?!EHRM|Europees|HvJ)(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?\(?(?:(?i:met |in )?<nr>:? ?)(?P<docket>(?:[A-Z]{1,3} ?)?\d[\w./-]{2,20}\w(?: [A-Z]{2,5}(?!\w))?)(?!\w)(?P<point_part>\)?,? ?\(?<point>)?'''
+pattern = '''(?<![\w.])(?!EHRM|Europees|HvJ|GwH|Grondwettelijk|Arbitragehof|RvV|RVV|RvVb|Cass|Arbh|Arbrb|Arbeids|Orb|Ondernemingsrechtbank|Kh\.|Corr|Pol\.|Vred|Marktenhof|Hof van (?:[Bb]eroep|[Cc]assatie))(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?\(?(?:(?i:met |in )?<nr>:? ?)(?P<docket>(?!\d{2,3}\.\d{3}(?![\d.]\d))(?:[A-Z]{1,3} ?)?\d[\w./-]{2,20}\w(?: [A-Z]{2,5}(?!\w))?)(?!\w)(?P<point_part>\)?,? ?\(?<point>)?'''
 
 # "de uitspraak van 23 juni 2010 in zaak nr. 200908558/1/V6": these numbers are those of the Council of State
 [[case]]
@@ -605,13 +613,21 @@ ignore_case = false
 id = "becase:cass/{docket}"
 pattern = '''(?<!\w)(?:Cass\.|(?i:Hof van Cassatie)|[Aa]rrest)(?: \([^()\n]{1,20}\))?,? ?(?:(?i:arrest) )?(?:van )?(?P<date><date>),? ?\(?(?:(?:A\.?R\.?|<nr>) ?(?:nr\. ?)?)?(?P<docket>[CDFGHPS]\.\d{2}\.\d{4}\.[FN])'''
 
+# "Arbh. Gent 3 maart 2019, AR 2018/AG/123", "RvV 3 mei 2021, nr. 254.123": the courts of Belgium below the highest
+[[case]]
+name = "be.docket"
+jurisdiction = "be"
+ignore_case = false
+id = "becase:{court}/{docket}"
+pattern = '''(?<![\w.])(?=RvV|RVV|Raad voor V|Arb|Orb|Ondern|(?:Neder|Frans)|Kh\.|Corr|Pol|Vred|Marktenhof|Hof van [Bb]eroep|Rechtbank van)(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:(?:van |d\.d\. )?(?P<date><date>),? ?\(?)?(?:<nr>:? ?(?:nr\. ?)?)(?P<docket>\d[\w./-]{2,20}\w)(?!\w)'''
+
 [[case]]
 name = "be.rvs"
 jurisdiction = "be"
 court = "rvs"
 ignore_case = false
 id = "becase:rvs/{number}"
-pattern = '''(?<!\w)(?:RvS|R\.v\.St\.|Raad van State),? ?(?:(?P<date><date>),? ?)?(?:(?i:arrest) )?nr\. ?(?P<number>\d{2,3}\.\d{3})(?![\d.]\d)'''
+pattern = '''(?<!\w)(?:RvS|R\.v\.St\.|Raad van State),? ?(?:(?i:arrest) )?(?:(?:van )?(?P<date><date>),? ?)?(?:(?i:arrest) )?(?:met )?nr\. ?(?P<number>\d{2,3}\.\d{3})(?![\d.]\d)'''
 
 [[case]]
 name = "echr.case"
@@ -637,15 +653,23 @@ url = "https://zoek.officielebekendmakingen.nl/stb-{year}-{number}.html"
 name = "be.act"
 jurisdiction = "be"
 home = true
-pattern = '''(?<!\w)(?P<rank>(?:bijzondere |gewone |samenordenings|programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd)?wet(?: \([IVX]{1,4}\))?|(?:bijzonder |programma|tegemoetkomings)?decreet|(?:Vlaams|Waals) decreet|ordonnantie|koninklijk besluit|ministerieel besluit|K\.B\.|KB|M\.B\.|MB|besluit van de (?:Vlaamse|Waalse|Brusselse Hoofdstedelijke) Regering|samenwerkingsakkoord)(?: van de Vlaamse (?:Gemeenschap|Raad))? van (?P<date><date>)(?!,? ?\(?Stb)'''
+pattern = '''(?<!\w)(?P<rank>(?:bijzondere |gewone |organieke |algemene |gecoördineerde |besluit|samenordenings|programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd|kader|faillissements|loonbeschermings|arbeids|pacht|handelshuur|hypotheek|antiracisme|antidiscriminatie|gender|welzijns|ziekteverzekerings|verzekerings|overheidsopdrachten|taal|wapen|drug|kinderbijslag|pensioen|herstel|mededingings|elektriciteits|gas|camera|voetbal|wegverkeers|basis|internerings|provincie|gemeente)?wet(?: \([IVX]{1,4}\))?|(?:bijzonder |programma|tegemoetkomings)?decreet|(?:Vlaams|Waals) decreet|ordonnantie|koninklijk besluit|ministerieel besluit|besluit van de Regent|besluit van het Verenigd College|K\.B\.|KB|M\.B\.|MB|besluit van de (?:Vlaamse|Waalse|Brusselse Hoofdstedelijke) Regering|samenwerkingsakkoord)(?: van (?:de Vlaamse (?:Gemeenschap|Raad)|het (?:Vlaamse|Waalse) Gewest|de Franse Gemeenschap|de Duitstalige Gemeenschap))? van (?P<date><date>)(?!,? ?\(?Stb)'''
 id = "beleg:{rank}/{date}"
 
+# The agreements of the National Labour Council have numbers: "CAO nr. 109 betreffende de motivering van het ontslag"
+[[act]]
+name = "be.cao"
+jurisdiction = "be"
+pattern = '''(?<!\w)(?:cao|c\.a\.o\.|collectieve arbeidsovereenkomst) (?:nr\.?|n°|nummer) ?(?P<number>\d{1,3}(?: ?(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies))?)(?![\w/]|\.\d)'''
+id = "beleg:cao/{number}"
+
 [ranks]
-wet = ["(bijzondere |gewone |programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd|)wet"]
+wet = ["(bijzondere |gewone |algemene |organieke |gecoördineerde |besluit|programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd|kader|faillissements|loonbeschermings|arbeids|pacht|handelshuur|hypotheek|antiracisme|antidiscriminatie|gender|welzijns|ziekteverzekerings|verzekerings|overheidsopdrachten|taal|wapen|drug|kinderbijslag|pensioen|herstel|mededingings|elektriciteits|gas|camera|voetbal|wegverkeers|basis|internerings|provincie|gemeente|)wet"]
 decreet = ["(bijzonder |programma|Vlaams |Waals |)decreet"]
 ordonnantie = ["ordonnantie"]
 kb = ["koninklijk besluit", "K.B.", "KB"]
 mb = ["ministerieel besluit", "M.B.", "MB"]
+rb = ["besluit van de Regent"]
 bvr = ["besluit van de Vlaamse Regering"]
 bwr = ["besluit van de Waalse Regering"]
 bbhr = ["besluit van de Brusselse Hoofdstedelijke Regering"]
@@ -1798,7 +1822,7 @@ id = "beleg:wib-92"
 title = "Wetboek van de inkomstenbelastingen 1992"
 jurisdiction = "be"
 names = ["Wetboek van (de |)(i|I)nkomstenbelastingen(| 1992)"]
-ambiguous = ["WIB 92", "WIB 1992", "WIB92"]
+ambiguous = ["WIB", "WIB 92", "WIB 1992", "WIB92"]
 
 [[law]]
 id = "beleg:wbtw"
@@ -2228,6 +2252,45 @@ names = ["(r|R)ichtlijn betalingsachterstand(|en)"]
 [[law]]
 id = "celex:31985L0374"
 names = ["(r|R)ichtlijn productaansprakelijkheid"]
+
+[[law]]
+id = "beleg:wbn"
+title = "Wetboek van de Belgische nationaliteit"
+jurisdiction = "be"
+names = ["Wetboek van de Belgische (n|N)ationaliteit"]
+ambiguous = ["WBN"]
+
+[[law]]
+id = "beleg:wet/1980-12-15"
+title = "Wet van 15 december 1980 betreffende de toegang tot het grondgebied, het verblijf, de vestiging en de verwijdering van vreemdelingen"
+jurisdiction = "be"
+names = ["Vreemdelingenwet"]
+ambiguous = ["Vw."]
+
+[[law]]
+id = "beleg:wet/1973-01-12"
+title = "Wetten op de Raad van State, gecoördineerd op 12 januari 1973"
+jurisdiction = "be"
+names = ["(gecoördineerde |)(w|W)etten op de Raad van State(|, gecoördineerd op 12 januari 1973)", "RvS-(w|W)et"]
+
+[[law]]
+id = "beleg:wet/1965-04-12"
+title = "Wet van 12 april 1965 betreffende de bescherming van het loon der werknemers"
+jurisdiction = "be"
+names = ["Loonbeschermingswet(| van 12 april 1965)"]
+
+[[law]]
+id = "beleg:wet/1969-06-27"
+title = "Wet van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders"
+jurisdiction = "be"
+names = ["RSZ-(w|W)et"]
+
+[[law]]
+id = "int:aarhus"
+title = "Verdrag van Aarhus betreffende toegang tot informatie, inspraak in besluitvorming en toegang tot de rechter inzake milieuaangelegenheden"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Verdrag van (Aarhus|Århus)", "Aarhus(-verdrag|verdrag)"]
 
 [[law]]
 id = "int:echr"

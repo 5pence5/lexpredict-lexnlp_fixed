@@ -226,3 +226,123 @@ def test_hostile_text_is_fast() -> None:
     for piece in ("art. 1, 2, 3, 4 en ", "eerste en ", "wet van ", "("):
         list(reader.find(piece * (20_000 // len(piece))))
     assert time.perf_counter() - start < 2
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Belgium
+        (
+            "artikel 93 van het besluit van de Regent van 23 augustus 1948",
+            [
+                (
+                    "artikel 93 van het besluit van de Regent van 23 augustus 1948",
+                    "beleg:rb/1948-08-23#article_93",
+                )
+            ],
+        ),
+        (
+            "titel VI, hoofdstuk II, van de wetten op de Raad van State",
+            [
+                (
+                    "titel VI, hoofdstuk II, van de wetten op de Raad van State",
+                    "beleg:wet/1973-01-12#title_VI/chapter_II",
+                )
+            ],
+        ),
+        (
+            "In België: artikel 7, §3, van de kaderwet van 1 maart 1976",
+            [
+                (
+                    "artikel 7, §3, van de kaderwet van 1 maart 1976",
+                    "beleg:wet/1976-03-01#article_7/paragraph_3",
+                )
+            ],
+        ),
+        (
+            "artikel 3 van het decreet van het Vlaamse Gewest van 25 april 2014",
+            [
+                (
+                    "artikel 3 van het decreet van het Vlaamse Gewest van 25 april 2014",
+                    "beleg:decreet/2014-04-25#article_3",
+                )
+            ],
+        ),
+        (
+            "de wet van 16 maart 1968 (hierna : de Verkeerswet) en artikel 5 van de Verkeerswet, "
+            "zegt het Grondwettelijk Hof",
+            [
+                ("wet van 16 maart 1968", "beleg:wet/1968-03-16"),
+                ("artikel 5 van de Verkeerswet", "beleg:wet/1968-03-16#article_5"),
+            ],
+        ),
+        (
+            "de wet van 29 juli 1991, in het bijzonder de artikelen 2 en 3 hiervan. België",
+            [
+                ("wet van 29 juli 1991", "beleg:wet/1991-07-29"),
+                ("artikelen 2", "beleg:wet/1991-07-29#article_2"),
+                ("3 hiervan", "beleg:wet/1991-07-29#article_3"),
+            ],
+        ),
+        (
+            "artikel 9 van het Verdrag van Aarhus",
+            [("artikel 9 van het Verdrag van Aarhus", "int:aarhus#article_9")],
+        ),
+        ("artikel 9 van CAO nr. 109", [("artikel 9 van CAO nr. 109", "beleg:cao/109#article_9")]),
+        (
+            "RvS 12 januari 2022, nr. 252.610",
+            [("RvS 12 januari 2022, nr. 252.610", "becase:rvs/252610")],
+        ),
+        (
+            "RvV 3 mei 2021, nr. 254.123",
+            [("RvV 3 mei 2021, nr. 254.123", "becase:rvv/254123")],
+        ),
+        # "2o" is written for "2°", and an article number can have a letter inside
+        (
+            "artikel 2.12, onder a, onder 2o, Wabo",
+            [
+                (
+                    "artikel 2.12, onder a, onder 2o, Wabo",
+                    "nlleg:wabo#article_2.12/letter_a/number_2",
+                )
+            ],
+        ),
+        # "That article" has the law it had before
+        (
+            "Artikel 6:162 BW is van belang. In dat artikel 6:162 staat meer.",
+            [
+                ("Artikel 6:162 BW", "nlleg:bw#article_6:162"),
+                ("artikel 6:162", "nlleg:bw#article_6:162"),
+            ],
+        ),
+        # An act that changes another one
+        (
+            "ARTIKEL I  De Gemeentewet wordt als volgt gewijzigd:\nA\nArtikel 9 vervalt.\n"
+            "ARTIKEL II\nArtikel 12 vervalt.",
+            [
+                ("Gemeentewet", "nlleg:gemw"),
+                ("Artikel 9", "nlleg:gemw#article_9"),
+                ("Artikel 12", None),
+            ],
+        ),
+        (
+            "In de Waterwet wordt in artikel 7.10 een lid ingevoegd",
+            [("Waterwet wordt in artikel 7.10", "nlleg:bwbr0025458#article_7.10")],
+        ),
+        (
+            "de beschikking van 17 september 2024 met toepassing van artikel 39/73",
+            [("artikel 39/73", None)],
+        ),
+        # Headings of contracts, and a judgment that points at itself
+        ("De koper betaalt.\nArtikel 5. De verkoper levert.", []),
+        ("Inhoud\n2. Artikel 2: Totstandkoming van de overeenkomst 3\n", []),
+        ("De rechtbank is in overweging 6 tot en met 6.6 ingegaan op de zaak.", []),
+    ],
+)
+def test_belgium_and_later_families(text: str, expected: list[tuple[str, str | None]]) -> None:
+    assert [(text[m.start : m.end], m.value.id) for m in references("nl").find(text)] == expected
+
+
+def test_years_of_a_copyright_line_are_no_part_of_a_name() -> None:
+    text = "Copyright © 2013-2026 Voorbeeld B.V. Alle rechten"
+    assert [text[m.start : m.end] for m in companies("nl").find(text)] == ["Voorbeeld B.V."]

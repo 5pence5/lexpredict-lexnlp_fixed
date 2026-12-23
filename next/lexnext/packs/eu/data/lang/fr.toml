@@ -8,7 +8,7 @@ country = "fr"
 slug = { "œ" = "oe", "Œ" = "oe", "æ" = "ae", "’" = "-", "'" = "-" }
 
 [macros]
-no = '(?:(?:n ?[°ºo˚] ?s?|n° ?s|nos|numéros?)(?![a-z])\.?)'
+no = '(?:(?:n ?[°ºo˚] ?s?|n° ?s|nos|numéros?)(?![a-z])\.?|n(?=[\x20\xa0]?\d))'
 latin = '(?:[\x20\xa0-]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies|undecies|duodecies|terdecies|quaterdecies|quindecies|quinquedecies|sexdecies|sexdecies|septdecies|septemdecies|octodecies|novodecies|vicies|unvicies|duovicies|tervicies|quatervicies|quinvicies|tricies)(?![\w]))'
 a_place = '(?-i:(?!(?:Siège|Ressort|Lieu|Domicile|Travail|Défendeur)(?!\w))(?:(?:La|LA|Le|LE|Les|LES|Saint|SAINT|Sainte|SAINTE|St|ST)[\x20-])?<capital>[\w\x27’-]*(?: (?i:en|sur|sous|lès|les|la|le) <capital>[\w\x27’-]*)?)'
 place = '(?:(?i:Aix en Provence|Fort[\s-]de[\s-]France|Mont[\s-]de[\s-]Marsan|Clermont[\s-]Ferrand|Charleville[\s-]Mézières|Basse[\s-]Terre|Pointe[\s-]à[\s-]Pitre|Brive[\s-]la[\s-]Gaillarde|Villefranche[\s-]de[\s-]Rouergue|Saint[\s-]Denis(?:[\s-]de[\s-]la[\s-]Réunion)?|Cergy[\s-]Pontoise|Châlons[\s-]en[\s-]Champagne|Saint[\s-]Pierre(?:[\s-](?:de[\s-]la[\s-]Réunion|et[\s-]Miquelon))?|La Roche[\s-]sur[\s-]Yon|Les Sables[\s-]d[\x27’]Olonne|Romans[\s-]sur[\s-]Isère|Boulogne[\s-](?:sur[\s-]Mer|Billancourt)|Wallis[\s-]et[\s-]Futuna)(?![\w])|<a_place>)'
@@ -17,7 +17,7 @@ gap = '(?:[^;.()\n]|\n(?!\n)|\.(?= ?[,a-zéèàç\d-])){0,70}?'
 decision = '(?:arr[êe]ts?|jugements?|ordonnances?|décisions?|avis)'
 cass_no = '(?P<docket>(?P<a>\d{2}-\d{2})[.\x20]?(?P<b>\d{3}))(?![\d-]|[.,]\d)(?:(?:,| et| ;|,? à|/)? ?(?:<no> ?)?(?:[A-Z] ?)?\d{2}-\d{2}\.?\d{3}(?![\d-])){0,40}'
 chamber_name = '(?:(?:1(?:re|ère|ere)?|2(?:e|è|ème|de|nde)?|3(?:e|è|ème)?|première|premiere|deuxième|seconde|troisième)\.? ?(?:chambre civile|ch(?:amb)?\.? civ(?:ile|\.)?|civ(?:ile|\.)?)|(?:civile, )?chambre civile [123]|(?:ch(?:ambre|\.)? )?(?:sociale|commerciale(?:, financière et économique)?|criminelle|mixte|des requêtes)|(?:ch\. )?(?:soc|com|crim|req|mixte|réun|réunies)\.|assemblée plénière|ass\. ?plén\.|a\. ?p\.|chambres réunies|civ\.? ?(?:1(?:re|ère|ere)?|2(?:e|è|ème|de)?|3(?:e|è|ème)?|I{1,3})?\.?(?:,? sect\. ?\w{1,8}\.?)?)'
-rg_no = '(?:\d{2}/\d{3,5}|\d{4}/\d{3,6}|\d{2}[A-Z]{2}\d{4,5}|\d{4}[A-Z]\d{4,6}|\d{5,8})(?![\w/]|[.,-]\d)'
+rg_no = '(?:\d{7}/\d(?:-\d)?|\d{2}/\d{3,5}|\d{4}/\d{3,6}|\d{2}[A-Z]{2}\d{4,5}|\d{4}[A-Z]\d{4,6}|\d{5,8})(?![\w/]|[.,-]\d)'
 case_no = '(?:(?:N° ?R\.?G\.?|R\.?G\.?|<no>|rép\. gén\.)[\s:.]{0,3}){1,3}(?:F ?)?'
 joined_no = '(?:(?:,| et|,? à) ?(?:<no> ?)?<rg_no>){0,40}'
 
@@ -151,10 +151,13 @@ weak_separator = ','
 range = '(?:à|jusqu[\x27’]à|a)(?!\w)(?: l[\x27’])?|[-–—]'
 joiner = '(?:,? ?(?:combinés? (?:avec|à|aux?)|en combinaison avec|lus? en (?:combinaison|liaison) avec|lus? conjointement avec|ensemble)(?: l[\x27’]| les?| ceux d[eu]| celles d[eu]| de l[\x27’])?)'
 following = '(?:et|&) ?(?:suivants?|suivantes?|suiv\.?|s\.|ss\.?)(?!\w)'
-outward = '(?:(?:du|de la|de l[\x27’]|des|dudit|de ladite|desdits|de son|de ses|de leurs?|de cet|de ce|de ces|du même|de la même|sous|à l[\x27’]|d[\x27’])(?: ?(?:même|présent|présente|nouvel|ancien) )?)'
+outward = '(?:(?:dudit|de ladite|desdits|du|de la|de l[\x27’]|des|dudit|de ladite|desdits|de son|de ses|de leurs?|de cet|de ce|de ces|du même|de la même|sous|à l[\x27’]|d[\x27’])(?: ?(?:même|présent|présente|nouvel|ancien) )?)'
 link = '(?: (?:et|&) ?(?:suivants?|suivantes?|suiv\.?|s\.|ss\.?)(?!\w))?(?:(?: ?)(?:anciens?|anciennes?|nouveaux?|modifiés?|nouvelle rédaction|précités?|susvisés?|susmentionnés?|abrogés?|\(ancien\)|\(nouveau\)|\(anciens\)))?(?:,? ?\(?(?:devenue?s?|anciennement|ancien|ex)(?: (?:l[\x27’]|les ))?(?: ?articles?)? [\w][\w.\x20-]{0,24}(?:(?:,| et| à) [\w.-]{1,12}){0,4}\)?,?)?(?:,? (?:dans (?:sa|leur|ses|leurs) (?:rédactions?|versions?)|en (?:sa|leur) (?:rédaction|version)|tels? que|applicables?|alors)[^;\n]{0,160}?,)?(?:,? ?(?:(?:du|de la|de l[\x27’]|des|de|d[\x27’]|au|à la|à l[\x27’]|aux)(?: (?:présent|nouvel|nouveau|ancien))?|,))?'
 link_back = '[\s,:(]{1,5}(?:(?:et |pris |prise )?(?:(?:notamment|spécialement|en particulier|dont|en|à|dans) )?(?:(?:en|à|dans) )?(?:l[\x27’]|les |le |la |au |aux )?)?(?:\()?'
 unknown_law = '[Cc]ode(?: (?:de|du|des|de la|et) | d[\x27’]| de l[\x27’]| )[a-zà-ÿ]{3,20}(?:(?: (?:de|du|des|de la|et|et de|et des|et du) | d[\x27’]| de l[\x27’]| )[a-zà-ÿ]{4,20}){0,5}'
+# "l'article 2 du jugement", "les articles 1er et 3 de l'arrêt attaqué": parts of a decision
+not_law_after = '\s{1,8}(?:du|de ce|dudit|de la|de l[\x27’]|de cet|de cette|de son|du présent|du même) ?(?:(?:jugement|arrêt)(?!\w)|(?:ordonnance|décision) (?:attaquée|entreprise|déférée|du (?:juge|premier|tribunal)|rendue))'
+said = '(?:du|de ce|le|au|ce) même|dudit|ledit|audit|(?:de )?cet'
 owner = '(?:son|sa|ses|leurs?)(?!\w)'
 carry = '(?:[LRDA]\.?|\d{3}|\d+-\d)'
 
@@ -247,6 +250,21 @@ patterns = []
 shapes = []
 alone = '(?<!\n)(?<!\n[\x20\t\xa0])([IVX]{1,6}(?:<latin>|-0)?(?:[\x20]?-[\x20]?[A-Z](?!\w))?)(?![\w\x27’]|\.\w|-\d)'
 
+# "le B du III de l'article 37", "2 du C du II"
+[[provisions.unit]]
+name = "letter"
+words = []
+patterns = []
+shapes = []
+alone = '(?<!\n)(?<!\n[\x20\t\xa0])([A-HJ-U](?:<latin>)?)(?= du [IVX]{1,6}(?:<latin>)?(?: du | de l[\x27’]|,| et ))'
+
+[[provisions.unit]]
+name = "number"
+words = []
+patterns = []
+shapes = []
+alone = '(?:(?<!\n)(?<!\n[\x20\t\xa0])(?=\d{1,2} du [A-HJ-U] du [IVX]{1,6} )|(?:(?<=\b[ad]u[\x20\xa0])|(?<=\baux[\x20\xa0])|(?<=\b[ld]es[\x20\xa0])|(?<=\ble[\x20\xa0]))(?=\d{1,2}(?:(?: et|,| ou) \d{1,2}){0,3} (?:de l[\x27’]article|du [IVX]{1,6} de l[\x27’]article|du \d{1,2} ?°))|(?<=[\x20\xa0](?:et|ou)[\x20\xa0])(?=\d{1,2} de l[\x27’]article))(\d{1,2})'
+
 [[provisions.unit]]
 name = "number"
 words = ["numéro"]
@@ -260,7 +278,7 @@ words = ["lettre(|s)", "littera", "litt.", "let.", "lit."]
 plural = ["lettres"]
 patterns = ['[a-z]{1,2}\)?(?![\w\x27’])', '\([a-z]\)']
 shapes = []
-alone = '(?<!\n)(?<!\n[\x20\t\xa0])([a-z](?:<latin>)?)(?:\)|(?=,? (?:du|de l[\x27’]) ?(?:\d{1,2} ?°|[IVX]{1,5}(?!\w)|article|\d(?!\w))))'
+alone = '(?<!\n)(?<!\n[\x20\t\xa0])([a-z](?:<latin>)?)(?:\)|(?=(?:, [a-z]){0,8} (?:et|ou|à) [a-z] (?:du|de l[\x27’]) ?(?:même |\d{1,2} ?°|[IVX]{1,5}(?!\w)|article))|(?=(?:, [a-z]){1,8} (?:et|ou) [a-z] du )|(?=,? (?:du|de l[\x27’]) ?(?:\d{1,2} ?°|[IVX]{1,5}(?!\w)|article|\d(?!\w))))'
 
 [[provisions.unit]]
 name = "subparagraph"
@@ -292,6 +310,23 @@ plural = ["phrases"]
 patterns = ['\d{1,2}(?!\w)']
 shapes = []
 ordinal_before = true
+
+# French counts articles put in later in Latin, English in letters: "28 nonies" is Article 28h of an EU act
+[provisions.eu_suffixes]
+bis = "a"
+ter = "b"
+quater = "c"
+quinquies = "d"
+sexies = "e"
+septies = "f"
+octies = "g"
+nonies = "h"
+decies = "i"
+undecies = "j"
+duodecies = "k"
+terdecies = "l"
+quaterdecies = "m"
+quindecies = "n"
 
 [[provisions.tight]]
 after = "article"
@@ -330,8 +365,9 @@ unit = "number"
 pattern = '[-.](\d{1,2})°'
 
 [pointing]
+stand_ins = { "celle-ci" = ["loi", "directive", "ordonnance", "décision", "convention", "charte", "constitution"], "celui-ci" = ["code", "décret", "règlement", "arrêté", "traité", "accord", "livre"] }
 own = '(?:l[ea]s? )?présente?s? (?:loi|code|règlement|directive|décision|décret|ordonnance|arrêté|convention|accord|contrat|avenant|traité|protocole|annexe|chapitre|titre|section|article|délibération|statuts|conditions générales)(?!\w)'
-same = '''(?:(?:du|de la|le|la|au|à la|de ce|cette|ce|des|les|ces) )?mêmes? (?P<what>code|loi|ordonnance|décret|arrêté|règlement|directive|décision|convention|traité)s?(?!\w)|(?:le|la|du|au)?dite? (?P<what_b>code|loi|ordonnance|décret|arrêté|règlement|directive|convention|traité)(?!\w)|(?:ce|cette) (?P<what_c>code|loi|ordonnance|décret|règlement|directive)(?!\w)|(?P<what_d>code|loi|ordonnance|décret|arrêté|règlement|directive|convention)s? (?:du même jour )?(?:précitée?|susvisée?|susmentionnée?|susdite?|sus-visée?|susénoncée?)s?(?!\w)'''
+same = '''(?:(?:du|de la|le|la|au|à la|de ce|cette|ce|des|les|ces) )?mêmes? (?P<what>code|loi|ordonnance|décret|arrêté|règlement|directive|décision|convention|traité)s?(?!\w)|(?P<what_e>celle-ci|celui-ci)(?!\w)|(?:le|la|du|au)?dite? (?P<what_b>code|loi|ordonnance|décret|arrêté|règlement|directive|convention|traité)(?!\w)|(?:ce|cette) (?P<what_c>code|loi|ordonnance|décret|règlement|directive)(?!\w)|(?P<what_d>code|loi|ordonnance|décret|arrêté|règlement|directive|convention)s? (?:du même jour )?(?:précitée?|susvisée?|susmentionnée?|susdite?|sus-visée?|susénoncée?)s?(?!\w)'''
 alias = '''\(\x20?(?:(?:ci-après|ci-dessous|dite?|désignée?|dénommée?|appelée?|ou|également|:|,)[\s,:]{0,3}){0,4}(?:l[ea] |l[\x27’])?["“”«]\s?(?:l[ea] |l[\x27’])?(?P<alias>[A-Z][\w’-]{1,24}(?: (?:[A-Z][\w’-]{0,24}|de|du|des|et|la|sur)){0,5})\s?["“”»][^()\n"“”«»]{0,30}\)'''
 amending = '(?:modifiée?|complétée?|remplacée?|abrogée?)s? (?:en dernier lieu )?par (?:l[ea] |l[\x27’])?'
 
@@ -345,8 +381,8 @@ bare = "R"
 issuer = '(?:du (?:Parlement européen et du Conseil|Conseil(?: de l[\x27’]Union européenne)?)|de la (?:Commission|BCE)|de la Commission européenne)'
 
 [eu.words]
-R = ["(|sous-)règlement(|s)( d'exécution| délégué| délégués| d'application|)", "règl."]
-L = ["directive(|s)( d'exécution| déléguée| déléguées| cadre|-cadre|)", "dir."]
+R = ["(|sous-)règlement(|s)(| européen| européens| communautaire| communautaires)( d'exécution| délégué| délégués| d'application|)", "règl."]
+L = ["(première|deuxième|seconde|troisième|quatrième|cinquième|sixième|septième|huitième|neuvième|dixième|onzième|douzième|treizième|quatorzième) directive", "directive(|s)(| européenne| européennes| communautaire| communautaires)( d'exécution| déléguée| déléguées| cadre|-cadre|)", "dir."]
 D = ["décision(|s)( d'exécution| déléguée|-cadre| cadre|)"]
 E = ["action(|s) commune(|s)", "position(|s) commune(|s)"]
 H = ["recommandation(|s)"]
@@ -729,6 +765,12 @@ pattern = '(?<![\w(/])(?:Conseil d[\x27’][ÉE]tat|CONSEIL D[\x27’][ÉE]TAT|C
 id = "frcase:ce/{docket}"
 
 [[case]]
+name = "fr.ce.court_first"
+court = "ce"
+pattern = '(?<!\w)<decision> du Conseil d[\x27’][ÉE]tat,? \(?<no> ?(?P<docket>\d{4,6})(?![\w/]|[.,-]\d)<joined_no>\)?(?:,? (?:rendue? )?(?:en date )?(?:du|le) (?P<date><date>))?'
+id = "frcase:ce/{docket}"
+
+[[case]]
 name = "fr.ce.number"
 court = "ce"
 pattern = '(?<!\w)<decision> <no> ?(?P<docket>\d{4,6})<joined_no> (?:du|en date du|rendue? le) (?P<date><date>)(?:,? (?:du|rendue? par le|par le) Conseil d[\x27’][ÉE]tat|(?=,? (?:par (?:laquelle|lequel) )?le Conseil d[\x27’][ÉE]tat|,? (?:du juge des référés|la section du contentieux) du Conseil d[\x27’][ÉE]tat))'
@@ -751,8 +793,31 @@ id = "frcase:{court}/{docket}"
 
 [[case]]
 name = "fr.court.number_first"
-pattern = '(?<!\w)<decision> (?:<case_no>)(?P<docket><rg_no>)<joined_no>,? (?:du|en date du|rendue? le|prononcée? le) (?P<date><date>),? (?:rendue? par (?:le |la )|par (?:le |la )|du |de la )(?P<court><court>)'
+pattern = '(?<!\w)<decision> (?:<case_no>)(?P<docket><rg_no>)<joined_no>,? (?:du|en date du|rendue? le|prononcée? le) (?P<date><date>),? (?:rendue? par (?:le |la )|par (?:le |la )|du |de la )(?:(?:premi(?:er|ère) |vice-)?présidente? (?:de chambre )?(?:du |de la )|juge des référés (?:du |de la )|(?:délégué|déléguée|conseiller de la mise en état) (?:du |de la ))?(?P<court><court>)'
 id = "frcase:{court}/{docket}"
+
+# "le jugement du tribunal administratif d'Amiens n° 1501337 du 30 septembre 2024"
+[[case]]
+name = "fr.court.number"
+pattern = '(?<!\w)<decision> (?:rendue? )?(?:du |de la |par le |par la )(?:juge des référés (?:du |de la ))?(?P<court><court>)(?: \([^()\n]{1,60}\))?,? \(?<case_no>(?P<docket><rg_no>)<joined_no>\)?(?:,? (?:rendue? |prononcée? )?(?:en date )?(?:du|le) (?P<date><date>))?'
+id = "frcase:{court}/{docket}"
+
+# "(Paris, 4 juin 2024, n° RG : 23/08521)": the Cour de cassation names a court of appeal by its town
+[[case]]
+name = "fr.court.town"
+ignore_case = false
+pattern = '(?<=\()(?P<court>(?:Agen|Aix-en-Provence|Amiens|Angers|Basse-Terre|Bastia|Besançon|Bordeaux|Bourges|Caen|Cayenne|Chambéry|Colmar|Dijon|Douai|Fort-de-France|Grenoble|Limoges|Lyon|Metz|Montpellier|Nancy|Nîmes|Nouméa|Orléans|Papeete|Paris|Pau|Poitiers|Reims|Rennes|Riom|Rouen|Saint-Denis de la Réunion|Toulouse|Versailles)), (?:<chamber_name>, )?(?P<date><date>), <case_no>(?P<docket><rg_no>)'
+court_form = "cour d'appel de {}"
+id = "frcase:{court}/{docket}"
+
+# The letters in the number of a case of an administrative court of appeal name the court
+[[case]]
+name = "fr.caa.number"
+ignore_case = false
+pattern = '(?<!\w)(?:(?:[Rr]equêtes?|[Ii]nstances?|<no>|N°)[\s:]{0,3}(?:(?:<no>|N°)[\s:]{0,3})?)?(?P<docket>\d{2}(?:BX|DA|LY|MA|NC|NT|PA|VE|TL)\d{5})(?!\w)'
+docket_court = { BX = "caa-bordeaux", DA = "caa-douai", LY = "caa-lyon", MA = "caa-marseille", NC = "caa-nancy", NT = "caa-nantes", PA = "caa-paris", VE = "caa-versailles", TL = "caa-toulouse" }
+id = "frcase:{court}/{docket}"
+score = 0.8
 
 [[case]]
 name = "fr.court.number_ahead"
@@ -761,7 +826,7 @@ id = "frcase:{court}/{docket}"
 
 [[case]]
 name = "fr.court.date"
-pattern = '(?<!\w)<decision> (?:(?:rendue?|prononcée?) )?(?:contradictoirement )?(?:du|le|en date du) (?P<date><date>)(?:,? (?:<case_no>)(?P<docket><rg_no>),?)?,? (?:rendue? )?(?:par |du |de )(?:le |la )?(?P<court><court>)'
+pattern = '(?<!\w)<decision> (?:(?:rendue?|prononcée?) )?(?:contradictoirement )?(?:du|le|en date du) (?P<date><date>)(?:,? (?:<case_no>)(?P<docket><rg_no>),?)?,? (?:entre les parties,? )?(?:rendue? )?(?:par |du |de )(?:le |la )?(?:(?:premi(?:er|ère) |vice-)?présidente? (?:du |de la )|juge des référés (?:du |de la ))?(?P<court><court>)'
 id = "frcase:{court}/{docket}"
 score = 0.6
 
@@ -797,8 +862,8 @@ id = "echr:{docket}"
 
 [[act]]
 name = "fr.act"
-pattern = '(?<!\w)(?P<rank>loi(?: de finances(?: rectificative)?(?: pour \d{4})?| de financement de la sécurité sociale(?: pour \d{4})?| d[\x27’]orientation| de programme| de programmation)?|ordonnance|décret-loi|décret(?: en Conseil d[\x27’][ÉE]tat)?)s?(?: modifiée?s?| susvisée?s?)?,?(?: (?:<no> ?)| )(?P<number>\d{2,4} ?[-‑–] ?\d{1,5})(?![\w/]|[-.,]\d)(?:(?: modifiée?| susvisée?)?,?(?: en date)? du (?P<date><date>))?'
-more = '(?:,|;| et|,? ainsi que)(?: (?:la |le |du |de la |l[\x27’]))? ?<no> ?(?P<number>\d{2,4}[-‑–]\d{1,5})(?![\w/]|[-.,]\d)(?: (?:modifiée? )?du (?P<date><date>))?'
+pattern = '(?<!\w)(?P<rank>loi(?: de finances(?: rectificative)?(?: pour \d{4})?| de financement de la sécurité sociale(?: pour \d{4})?| d[\x27’]orientation| de programme| de programmation)?|ordonnance|décret-loi|décret(?: en Conseil d[\x27’][ÉE]tat)?)s?(?: d[\x27’]application)?(?: modifiée?s?| susvisée?s?)?,?(?: (?:<no> ?)| )(?P<number>\d{2,4} ?[-‑–] ?\d{1,5})(?![\w/]|[-.,]\d)(?:(?: modifiée?| susvisée?)?,?(?: en date)? du (?P<date><date>))?'
+more = '(?:,|;| et|,? ainsi que)(?: (?:la |le |du |de la |l[\x27’]))? ?(?:<no> ?)?(?P<number>\d{2,4}[-‑–]\d{1,5})(?![\w/]|[-.,]\d)(?: (?:modifiée? )?du (?P<date><date>))?'
 id = "frleg:{rank}/{number}"
 url = "https://www.legifrance.gouv.fr/eli/{rank}/{year}/{m}/{d}/{number}/jo/texte"
 
@@ -820,9 +885,29 @@ name = "fr.act.old_number"
 pattern = '(?<!\w)(?P<rank>loi|ordonnance|décret-loi|décret)s?,? <no> ?(?P<number>\d{2,5})(?![\w/-]|[.,]\d) du (?P<date><date>)'
 id = "frleg:{rank}/{number}"
 
+# "la loi Avenir, du 5 septembre 2018", "la loi « Badinter » du 5 juillet 1985"
+[[act]]
+name = "fr.act.name_and_date"
+rank = "loi"
+ignore_case = false
+pattern = '(?<!\w)[Ll]oi (?:dite )?(?:[«"“] ?[^«»"“”\n]{2,60} ?[»"”]|<capital>[\w\x27’-]{1,24}(?:[\x20-](?:<capital>[\w\x27’-]{0,24}|\d|et|de)){0,3}),?(?: modifiée)? du (?P<date><date>)'
+id = "frleg:loi/{date}"
+
+# The rules of procedure of the Conseil constitutionnel, which its decisions cite by date
+[[act]]
+name = "fr.act.rules"
+rank = "reglement"
+pattern = '(?:(?<=[-–—][\x20\xa0]le[\x20\xa0])|(?<=\ble[\x20\xa0])(?=règlement du [^;.\n]{8,20} (?:sur la procédure|relatif|applicable)))règlement (?:intérieur )?du (?P<date><date>)'
+
+# Two bodies overseas pass "lois du pays"
+[[act]]
+name = "fr.act.country"
+rank = "loi-du-pays"
+pattern = '(?<!\w)lois? du pays (?:<no> ?(?P<number>\d{4}[-‑–]\d{1,4})(?![\w/]|[-.,]\d)(?: du (?P<date><date>))?|du (?P<date_in><date>))'
+
 [[act]]
 name = "fr.act.date"
-pattern = '(?<!\w)(?P<rank>loi|décret-loi|décret)s?(?: (?:organique|constitutionnelle|modifiée?|susvisée?))?(?: en date)? du (?P<date><date>)'
+pattern = '(?<!\w)(?P<rank>loi(?: de finances(?: rectificative)?(?: pour \d{4})?| de financement de la sécurité sociale(?: pour \d{4})?)?|décret-loi|décret)s?(?: (?:organique|constitutionnelle|modifiée?|susvisée?))?(?: en date)? du (?P<date><date>)'
 id = "frleg:{rank}/{date}"
 
 # A judge also makes an "ordonnance", so one without a number needs words that only an Act has
@@ -832,13 +917,85 @@ rank = "ordonnance"
 pattern = '(?<!\w)ordonnances?(?: modifiée)?(?: en date)? du (?P<date><date>)(?=,?(?: (?:modifiée|susvisée|précitée))?,? (?:relatives?|portant|prises? (?:en|pour)|instituant|modifiée|sur l|d[\x27’]application))'
 id = "frleg:ordonnance/{date}"
 
+# The judge's own orders are of a date too, so this one counts only for a date in the table of laws
+[[act]]
+name = "fr.act.known_ordinance"
+rank = "ordonnance"
+pattern = '(?:(?<=issue[\x20\xa0]de[\x20\xa0]l[\x27’])|(?<!\w)(?=ordonnances?[^;.\n]{4,50}?(?:susvisée|mentionnée|précitée|visée|[;.,):]|$)))ordonnances?(?: modifiée| susvisée)?(?: en date)? du (?P<date><date>)(?=,?(?: (?:susvisée|mentionnée|précitée|visée))|(?: (?:modifiée|susvisée))?(?: ?[.;:,)]|$)|(?: ayant| ou | et ))'
+known = true
+id = "frleg:ordonnance/{date}"
+
 # Orders of ministers. Those of prefects and mayors have numbers of their own and are left out
 [[act]]
 name = "fr.arrete"
 rank = "arrete"
-pattern = '(?<!\w)arrêtés?(?: (?:ministériel|interministériel|royal|grand-ducal))?(?: modifiée?)?(?: en date)? du (?P<date><date>)(?=,?(?: (?:modifiée?|susvisée?|précitée?))? (?:relatifs?|relative|portant (?:application|approbation|organisation|extension|agrément de la|définition|règlement|fixation|création|réglementation|dispositions)|pris (?:en|pour l[\x27’]) ?application|fixant (?:les? |la |l[\x27’])(?!pays|délai|montant de l[\x27’]indemnité)|définissant|modifiant|instituant|établissant|modifié))'
+pattern = '(?<!\w)arrêtés?(?: (?:ministériel|interministériel|royal|grand-ducal))?(?: modifiée?)?(?: en date)? du (?P<date><date>)(?=,?(?: (?:modifiée?|susvisée?|précitée?))? (?:relatifs?|relative|portant (?:application|approbation|organisation|extension|agrément de la|définition|règlement|fixation|création|réglementation|dispositions)|pris (?:en|pour l[\x27’]) ?application|fixant (?:les? |la |l[\x27’])(?!pays|délai|montant de l[\x27’]indemnité)|définissant|modifiant|instituant|établissant|modifié|habilitant|autorisant la mise en)|,? ?\(?(?:NOR ?:|JORF|JO du|Journal officiel|publié au Journal officiel)|,? ?[-–,] ?art\.)'
 id = "frleg:arrete/{date}"
 score = 0.7
+
+# Many acts can bear one date. Courts that cite one of these by its date alone mean the act on the right: of the decisions in
+# CASS and CAPP that give a number with the date, at least 90 % (and 15 or more) give this one. The others are in the field "also"
+[usual]
+"frleg:loi/1957-12-31" = "frleg:loi/57-1424"
+"frleg:loi/1965-07-10" = "frleg:loi/65-557"
+"frleg:loi/1968-12-31" = "frleg:loi/68-1250"
+"frleg:loi/1970-01-02" = "frleg:loi/70-9"
+"frleg:loi/1970-07-15" = "frleg:loi/70-632"
+"frleg:loi/1971-06-29" = "frleg:loi/71-498"
+"frleg:loi/1971-12-31" = "frleg:loi/71-1130"
+"frleg:loi/1972-07-13" = "frleg:loi/72-657"
+"frleg:loi/1972-12-22" = "frleg:loi/72-1137"
+"frleg:loi/1974-12-27" = "frleg:loi/74-1118"
+"frleg:loi/1976-07-09" = "frleg:loi/76-616"
+"frleg:loi/1976-07-19" = "frleg:loi/76-663"
+"frleg:loi/1979-07-13" = "frleg:loi/79-596"
+"frleg:loi/1982-01-06" = "frleg:loi/82-4"
+"frleg:loi/1982-07-29" = "frleg:loi/82-652"
+"frleg:loi/1982-10-28" = "frleg:loi/82-915"
+"frleg:loi/1982-12-30" = "frleg:loi/82-1153"
+"frleg:loi/1983-07-13" = "frleg:loi/83-634"
+"frleg:loi/1986-07-17" = "frleg:loi/86-845"
+"frleg:loi/1986-12-23" = "frleg:loi/86-1290"
+"frleg:loi/1987-07-08" = "frleg:loi/87-502"
+"frleg:loi/1989-01-13" = "frleg:loi/89-18"
+"frleg:loi/1989-06-23" = "frleg:loi/89-421"
+"frleg:loi/1989-07-06" = "frleg:loi/89-462"
+"frleg:loi/1990-07-02" = "frleg:loi/90-568"
+"frleg:loi/1991-05-15" = "frleg:loi/91-491"
+"frleg:loi/1991-07-10" = "frleg:loi/91-647"
+"frleg:loi/1993-01-04" = "frleg:loi/93-2"
+"frleg:loi/1995-08-03" = "frleg:loi/95-884"
+"frleg:loi/1999-03-19" = "frleg:loi/99-209"
+"frleg:loi/2000-06-15" = "frleg:loi/2000-516"
+"frleg:loi/2001-05-15" = "frleg:loi/2001-420"
+"frleg:loi/2002-08-06" = "frleg:loi/2002-1062"
+"frleg:loi/2002-12-30" = "frleg:loi/2002-1577"
+"frleg:loi/2005-08-02" = "frleg:loi/2005-882"
+"frleg:loi/2005-12-15" = "frleg:loi/2005-1564"
+"frleg:loi/2006-12-21" = "frleg:loi/2006-1640"
+"frleg:loi/2008-01-21" = "frleg:loi/2008-67"
+"frleg:loi/2008-06-25" = "frleg:loi/2008-596"
+"frleg:loi/2008-08-20" = "frleg:loi/2008-789"
+"frleg:loi/2012-12-17" = "frleg:loi/2012-1404"
+"frleg:loi/2013-12-06" = "frleg:loi/2013-1117"
+"frleg:loi/2015-12-21" = "frleg:loi/2015-1702"
+"frleg:loi/2016-08-08" = "frleg:loi/2016-1088"
+"frleg:loi/2016-12-23" = "frleg:loi/2016-1827"
+"frleg:loi/2019-03-23" = "frleg:loi/2019-222"
+"frleg:loi/2019-05-22" = "frleg:loi/2019-486"
+"frleg:loi/2020-03-23" = "frleg:loi/2020-290"
+"frleg:loi/2021-12-22" = "frleg:loi/2021-1729"
+"frleg:ordonnance/1958-11-07" = "frleg:ordonnance/58-1067"
+"frleg:ordonnance/1958-12-22" = "frleg:ordonnance/58-1270"
+"frleg:ordonnance/1958-12-30" = "frleg:ordonnance/58-1374"
+"frleg:ordonnance/1967-08-21" = "frleg:ordonnance/67-706"
+"frleg:ordonnance/1982-01-16" = "frleg:ordonnance/82-41"
+"frleg:ordonnance/2004-07-01" = "frleg:ordonnance/2004-632"
+"frleg:ordonnance/2008-12-18" = "frleg:ordonnance/2008-1345"
+"frleg:ordonnance/2014-03-12" = "frleg:ordonnance/2014-326"
+"frleg:ordonnance/2016-02-10" = "frleg:ordonnance/2016-131"
+"frleg:ordonnance/2017-12-20" = "frleg:ordonnance/2017-1718"
+"frleg:ordonnance/2019-04-24" = "frleg:ordonnance/2019-359"
 
 [ranks]
 loi = ["loi", "loi de finances", "loi de finances rectificative", "loi d'orientation", "loi de programme", "loi de programmation", "loi de financement de la sécurité sociale"]
@@ -859,6 +1016,43 @@ names = [
   "CESDH", "Convention EDH", "Conv. EDH",
 ]
 ambiguous = ["CEDH"]
+
+[[act]]
+name = "fr.echr.protocol"
+kind = "treaty"
+jurisdiction = "int"
+title = "Protocole additionnel à la Convention européenne des droits de l'homme"
+pattern = '(?<!\w)protocole (?:additionnel )?<no> ?(?P<number>\d{1,2})(?: additionnel)? (?:à|de) (?:la |cette )?(?=convention (?:européenne|de sauvegarde|EDH)|CEDH|CESDH)(?:convention (?:européenne )?(?:de sauvegarde )?des droits de l[\x27’]homme(?: et des libertés fondamentales)?|\w+)'
+id = "int:echr/protocol-{number}"
+
+[[act]]
+name = "fr.echr.first_protocol"
+kind = "treaty"
+jurisdiction = "int"
+title = "Protocole additionnel à la Convention européenne des droits de l'homme"
+pattern = '(?<!\w)(?:premier |1er )?protocole additionnel à la (?=convention (?:européenne|de sauvegarde|EDH)|CEDH|CESDH)(?:convention (?:européenne )?(?:de sauvegarde )?des droits de l[\x27’]homme(?: et des libertés fondamentales)?|\w+)'
+id = "int:echr/protocol-1"
+
+[[law]]
+id = "frleg:loi/1790-08-16"
+names = ["loi des 16( et |-| - |–)24 août 1790", "lois des 16( et |-| - |–)24 août 1790"]
+
+# Slips of the pen that courts make
+[[law]]
+id = "frleg:code/justice-administrative"
+names = ["code justice administrative", "code de la justice administrative", "code de justice administratif"]
+
+[[law]]
+id = "frleg:code/securite-interieure"
+names = ["code de sécurité intérieure"]
+
+[[law]]
+id = "frleg:code/entree-et-du-sejour-des-etrangers-et-du-droit-d-asile"
+names = ["code de l'entrée et du séjour des étrangers", "code de l'entrée et du séjour des étrangers et d'asile", "code de l'entrée et du séjour des étrangers et du droit de l'asile"]
+
+[[law]]
+id = "celex:31977L0388"
+names = ["sixième directive TVA", "sixième directive"]
 
 [[law]]
 id = "int:crc"
@@ -969,14 +1163,116 @@ pattern = '(?<!\w)(?:Bull\.(?: (?:[Cc]iv|[Cc]rim|[Jj]oly|Joly|[Aa]ss\. plén|[Cc
 # ---------------------------------------------------------------- companies
 
 [companies]
-inside_name = ["et", "de", "du", "des", "la", "le", "les", "d", "l", "&"]
+inside_name = ["et", "de", "du", "des", "la", "le", "les", "d", "l", "&", "of", "and", "for", "the", "der", "von", "van", "di", "en", "aux"]
+# "SE" is also a word of texts in capitals
+name_links = ["de", "du", "des"]
+words_in_capitals = [
+  "SA", "SE", "a", "ont", "est", "sont", "été", "ete", "était", "etait", "étaient", "etaient", "avait", "avaient", "ayant", "étant", "etant", "ne", "n", "se", "sa", "son", "ses", "qui", "que", "qu", "dont",
+  "en", "à", "au", "aux", "par", "pour", "dans", "sur", "sous", "contre", "avec", "sans", "et", "ou", "le", "les", "un", "une", "ce", "cette", "il", "elle", "fait", "soit", "doit", "peut", "tendant", "devait", "devant",
+]
+doubtful = ["SE", "SCPI"]
+doubtful_before = ' (?:(?!au |à |dont |et |est |a |ayant |n°)\w|<no>)'
 not_in_name = [
   "Un", "Une", "Société", "Sociétés", "SOCIETE", "SOCIÉTÉ", "Entreprise", "Que", "Attendu", "Considérant", "Vu",
   "Monsieur", "Madame", "M.", "Mme", "MM.", "Mlle", "Maître", "Me", "Contre", "Avec", "Entre", "Selon", "Si", "Il", "Elle",
   "Nom", "Dénomination", "Raison", "Forme", "Siège", "Capital", "SIREN", "Avoué", "Avoués", "Avocat", "Avocats", "Assisté", "Assistée", "Assistés",
-  "Représenté", "Représentée", "Arrêt", "Arret", "Jugement", "Appelant", "Appelante", "Appelants", "Pour", "Relatif", "Relative", "Portant", "Accord", "Avenant", "Article", "Intimé", "Intimée", "Intimés", "Condamne", "Demandeur", "Demanderesse", "Défendeur", "Défenderesse", "SIRET", "RCS", "R.C.S.", "R.C.S",
+  "Représenté", "Représentée", "Numéro", "N°", "Siret", "Etre", "Être", "Section", "Chapitre", "Titre", "Annexe", "Sous-section", "Paragraphe", "Partie", "Mère", "Civile", "Anonyme", "Requérante", "Absorbante", "Absorbée", "Cédante", "Par", "Dont", "Au", "Aux", "Dans", "Sur", "En", "Ayant", "Qui", "ET", "ENTRE", "CONTRE", "D'UNE", "D'une", "Ci-après", "Décision", "Requête", "Loi", "Code", "Tribunal", "Cour", "Conseil", "Rejet", "Cassation", "Audience", "Président", "Greffier", "Ministère", "Commune", "Ville", "Arrêt", "Arret", "Jugement", "Appelant", "Appelante", "Appelants", "Pour", "Relatif", "Relative", "Portant", "Accord", "Avenant", "Article", "Intimé", "Intimée", "Intimés", "Condamne", "Demandeur", "Demanderesse", "Défendeur", "Défenderesse", "SIRET", "RCS", "R.C.S.", "R.C.S",
 ]
-introduces = ["société", "compagnie", "l'entreprise", "société dénommée", "société civile dénommée", "banque"]
+introduces = [
+  "société", "compagnie", "l'entreprise", "entreprise dénommée", "société dénommée", "société civile dénommée", "société dite", "banque", "société nationale",
+  "société (mère|holding|filiale|sœur|requérante|appelante|intimée|défenderesse|demanderesse|absorbante|absorbée|cédante|cessionnaire|bailleresse|locataire|preneuse|venderesse|de droit [a-z]|exploitante|titulaire|attributaire|débitrice|créancière)",
+  "société de droit (français|allemand|anglais|américain|belge|luxembourgeois|suisse|italien|espagnol|néerlandais|irlandais|portugais|polonais|étranger|monégasque|chypriote|danois|suédois|autrichien|canadien|japonais|chinois)",
+  "société d'(assurance|assurances|assurance mutuelle|architecture|avocats)", "société (coopérative|mutualiste)", "société par (action|actions) (simplifiée|simplifiées)", "compagnie d'assurance(|s)", "assureur la société",
+]
+introduces_many = ["sociétés", "compagnies", "sociétés dénommées", "compagnies d'assurance(|s)", "sociétés requérantes"]
+# Between two names of "les sociétés Alfa, Beta et Gamma"
+list_link = '[»"”]? ?(?:,? ?(?:et(?: de)?|ou|ainsi que(?: de)?)(?!\w)|[,;/])(?: (?:la société|société|l[\x27’]entreprise))? '
+list_words = ["et", "ou"]
+# "la société Alfa et la commune": what ends a name although its words may stand in one
+name_stop = '(?:et|ou|&) (?:(?:l[ae]s?|du|des|son|sa|ses|aux?|à|de la|de l[ae]s?) |l[\x27’]|d[\x27’]|de (?!<capital>))|(?:de|du|des|et|la|le|les) (?:l[\x27’])?\d|(?:de|du|des|la|le|les) (?:<no>|siège|somme)|[Pp]ar |Paris [IVX]'
+# "l'assemblée d'Alfa SA": letters before a name that are no part of it
+name_lead = '[dD][\x27’](?=<capital>)'
+# Names that hold the word "société" themselves
+own_name = '(?<![\w-])(?:(?i:société) (?i:générale)(?!\w)(?! d(?:e |[\x27’])[a-zà-ÿ])|[Bb]anque (?i:populaire|postale|française|européenne|privée|cantonale|nationale|régionale|commerciale|coopérative)(?!\w)|Banque(?= (?!Centrale|Mondiale|Publique|de France|DE FRANCE)<capital>)|(?:Société|SOCI[ÉE]T[ÉE]|Compagnie|COMPAGNIE) (?:des?|du|DES?|DU)(?: la| LA)?(?= <capital>)|(?:Société|SOCI[ÉE]T[ÉE]|Compagnie|COMPAGNIE|Banque) (?:de l|DE L|d|D)[\x27’](?=<capital>)|S(?:ociété|OCI[ÉE]T[ÉE]) (?i:nationale|nouvelle|industrielle|fermière|auxiliaire|parisienne|lyonnaise|marseillaise|bordelaise|centrale|européenne|française|internationale|immobilière|hôtelière|financière|foncière|commerciale|générale|régionale|méditerranéenne|normande|bretonne|alsacienne|réunionnaise|martiniquaise|guadeloupéenne|corse|toulousaine|nantaise|lilloise|monégasque|minière|touristique|thermale)(?=(?: (?:et|&) [a-z-]{5,20}(?:ale|elle|ière|ienne|aise|oise))?(?: (?:de |du |des |de la |de l[\x27’]|d[\x27’])| <capital>))|C(?:ompagnie|OMPAGNIE) (?i:générale|nationale|européenne|française|industrielle|immobilière|financière|parisienne|fermière)(?!\w))'
+# "Nom officiel : TRALUX"
+name_label = '(?<!\w)(?:[Nn]om officiel|[Rr]aison sociale|RAISON SOCIALE|[Dd]énomination(?: sociale)?|D[ÉE]NOMINATION(?: SOCIALE)?|[Nn]om de l[\x27’]entreprise|[Tt]itulaires?(?: du marché| des marchés)?|[Aa]ttributaires?(?: du marché)?) ?:[\x20\xa0\t]{0,4}(?=[«"]?[\x20\xa0]?<capital>)'
+# What stands right after a name and shows that it is a company
+shown_by = '[\x20\xa0](?=\((?:(?:n° ?|numéro )?(?:SIRET|SIREN|RCS|R\.C\.S)(?!\w)|(?:ci-après(?: dénommée?)?,? )?(?:la )?[«"“] ?(?:la )?[Ss]ociété ?[»"”]|(?:la|ci-après la) [Ss]ociété\)))'
+not_company = '(?:la |le |l[\x27’])?(?:communes?|ville|départements?|régions?|métropole|préfectures?|préfet|ministère|ministre|universités?|centres? hospitaliers?|CHU|CHR|CH|CHRU|GHT|communauté|syndicats?|tribunal|cour|conseil|établissements? public|offices?|agences?|mairie|hôpital|hôpitaux|hospices|assistance publique|association|collectivité|direction|chambre|SDIS|service départemental|caisse|école|lycée|collège|institut|fédération|union départementale|comité|grand port|OPH|CCI|CROUS|INSERM|CNRS|INRAE|état|monsieur|madame|m\.|mme|fondation|groupement hospitalier|parc national|CCAS|EHPAD|GIP|SIVOM|SIVU|SMICTOM|SYNDICAT)(?![\w])'
+# "SCP Alfa, Beta et Gamma": the partners are one name
+partner_forms = ["SCP", "S.C.P.", "SELARL", "S.E.L.A.R.L.", "SELAS", "SELAFA", "SARL", "SAS", "AARPI", "société civile professionnelle"]
+partners = '(?:(?:, | ?[-–] )(?!(?:Me|Maître|M\.|MM\.|Mme|SCP|SARL|SELARL|SAS|SELAS|SA|SCI|Avocat|AVOCAT)s?(?!\w))(?:(?:[Dd]e |DE |[Dd]u |DU |[Dd][\x27’]|[Dd]e La |[Ll]e |LE |[Ll]a |LA )?<capital>[\w\x27’-]{1,30})(?:[\x20\xa0-]{1,2}(?:(?:de|DE|du|DU|de la|van|von) )?<capital>[\w\x27’-]{1,30}){0,3}){0,8}(?:,? (?:et|ET|&) (?:(?!(?:Me|Maître|M\.|MM\.|Mme|SCP|SARL|SELARL|SAS|SELAS|SA|SCI|Avocat|AVOCAT)s?(?!\w))(?:(?:[Dd]e |DE |[Dd]u |DU |[Dd][\x27’]|[Dd]e La |[Ll]e |LE |[Ll]a |LA )?<capital>[\w\x27’-]{1,30})(?:[\x20\xa0-]{1,2}(?:(?:de|DE|du|DU|de la|van|von) )?<capital>[\w\x27’-]{1,30}){0,3}|[Aa]ssociés?)|(?=,? (?:SCP|SARL|SELARL|SELAS|Me|Maître|avocats?|notaires?|huissiers?|avoués?|commissaires?|pour avocat|représentée?)(?!\w)|[\x20\xa0]{0,3}(?:\n|\))))'
+# A company that the text has introduced is found again where its name stands alone
+again = true
+# Plain words that stand in names after the first word ("Alfa transports"). Counted in the decisions of CASS and CAPP after
+# "société": kept when the same word also stands there with a capital, which verbs never do. tools/build_fr.py names lists them.
+name_words = [
+  "régionale", "région",
+  "accidents", "achat", "acheminement", "acier", "aciers", "administratif", "affaires", "affinage", "agence", "agencement", "agences", "agency",
+  "agricole", "agriculture", "agrégats", "air", "airlines", "algérienne", "alimentaire", "alliance", "alternative", "aluminium", "ambiance",
+  "ambulance", "ambulances", "ameublement", "amiante", "amusements", "aménagement", "approvisionnement", "aquaculture", "arbitrage", "architectes",
+  "architecture", "ardennaise", "art", "ascenseurs", "assainissement", "asset", "assistance", "associé", "associés", "assurance", "assurances",
+  "ateliers", "atlantic", "atlantique", "audit", "auto", "automation", "automobile", "automobiles", "autos", "aviation", "avocats", "azur",
+  "aéronautique", "aérospace", "bail", "bakery", "bancaire", "bank", "banque", "banques", "bazar", "beauté", "belge", "biologie", "biotechnologies",
+  "biscuits", "blanche", "bleu", "bois", "boisson", "boissons", "boucherie", "boulangerie", "boutique", "brasserie", "bureau", "bureaux", "bâtiment",
+  "bâtiments", "bâtisseurs", "béton", "café", "camping", "campings", "campus", "canal", "candy", "caoutchouc", "capital", "capitalisation",
+  "carburants", "cargo", "carrelage", "carrière", "carrières", "carrosserie", "cars", "cartons", "casino", "casinos", "catamaran", "central",
+  "centrale", "challenge", "champagne", "champagnes", "charpente", "charpentes", "chauffage", "chaussures", "chimie", "chimique", "chimiques", "cie",
+  "ciments", "cinéma", "cinématographique", "cite", "civil", "clim", "climatisation", "clinique", "cliniques", "cloud", "club", "coeur", "coiffure",
+  "collectives", "collectivités", "comercial", "comercio", "commercial", "commerciale", "communication", "communications", "compagnons", "company",
+  "comptabilité", "comptable", "comptoirs", "computer", "comtoise", "concept", "conception", "confection", "confezioni", "confort", "conseil",
+  "conseils", "constructeur", "construction", "constructions", "consultants", "consulting", "consumer", "container", "containers", "continental",
+  "contrôle", "coopératif", "coopérative", "coordination", "copropriété", "corporate", "corporation", "corse", "cosmétique", "cosmétiques",
+  "courriers", "courses", "courtage", "courtier", "couture", "couverture", "croisières", "créances", "création", "crédit", "crédits", "créole",
+  "cuisine", "cycles", "câbles", "céramique", "céréales", "d'art", "d'assurance", "d'assurances", "d'azur", "d'entreprise", "d'exploitation",
+  "d'habitation", "d'ingénierie", "d'investissement", "d'investissements", "d'or", "d'épargne", "data", "del", "delta", "dentaire", "design",
+  "development", "diagnostic", "diagnostics", "diesel", "diffusion", "digital", "dijonnaise", "direct", "discount", "distribution", "dommages",
+  "déchets", "décoration", "décors", "défense", "délices", "démolition", "déménagement", "déménagements", "dépannage", "développement", "e-commerce",
+  "eau", "eaux", "electric", "electronics", "emballage", "emballages", "emploi", "enchères", "energie", "engineering", "enterprises", "entreprise",
+  "entreprises", "environnement", "espace", "espaces", "euro", "eurocourtage", "europe", "european", "européenne", "events", "expansion", "expert",
+  "expertise", "expertises", "exploitation", "export", "expositions", "express", "factor", "familial", "familiale", "fashion", "façade", "façades",
+  "fermetures", "fiduciaire", "film", "films", "fils", "filtration", "finance", "financement", "finances", "financière", "fire", "fleet", "fleurs",
+  "fluides", "foncier", "foncière", "foncières", "fonderie", "foreign", "forge", "formation", "formations", "forêt", "forêts", "franchise",
+  "franchising", "français", "française", "françaises", "fret", "frigo", "frigorifiques", "froid", "fruits", "frère", "frères", "funèbres",
+  "fédérale", "garage", "garantie", "garanties", "gaz", "generale", "gestion", "gestionnaire", "glacier", "global", "gourmand", "gourmet", "granit",
+  "granulats", "graphique", "gros", "group", "groupe", "groupement", "groupé", "génie", "générale", "générales", "génériques", "génétique", "gérance",
+  "habitat", "habitation", "hair", "holding", "holdings", "hydraulique", "hygiène", "hypermarchés", "hôtel", "hôtelière", "hôtellerie", "hôtels",
+  "iard", "image", "immo", "immobilier", "immobiliers", "immobilière", "import", "imprimerie", "imprimeur", "imprimeurs", "incendie", "individuelles",
+  "industrial", "industrie", "industriel", "industrielle", "industrielles", "industriels", "industries", "information", "informatique", "ingenierie",
+  "ingénierie", "ingéniérie", "innovation", "innovations", "instruments", "insurance", "inter", "interactive", "interim", "international",
+  "internationale", "internationaux", "internet", "intérim", "invest", "investissement", "investissements", "investment", "isolation", "jardins",
+  "jaunes", "jet", "jeux", "jouets", "juridique", "laboratoire", "laboratoires", "lavage", "lease", "liberté", "librairie", "libéré", "life", "lin",
+  "line", "liquide", "littoral", "location", "logement", "logements", "logiciel", "logiciels", "logis", "logistics", "logistique", "logistiques",
+  "loisirs", "lourds", "lunettes", "lyonnais", "lyonnaise", "lyonnaises", "machines", "mag", "magasins", "magazine", "magazines", "maintenance",
+  "maisons", "management", "manganèse", "manufacture", "manutention", "marine", "maritime", "maritimes", "market", "marketing", "marques", "marée",
+  "materiel", "matériaux", "maçonnerie", "media", "medical", "menuiserie", "menuiseries", "mesure", "mesures", "meuble", "meubles", "meunerie",
+  "minerals", "mobile", "mobilier", "mobilités", "mode", "moderne", "modernes", "mondiale", "moto", "motoculture", "motors", "motos", "moulin",
+  "mountain", "multiservices", "music", "mutual", "mutuel", "mutuelle", "mutuelles", "mécanique", "mécaniques", "média", "médias", "médical",
+  "médicale", "médicaux", "méditerranée", "méditerranéenne", "ménager", "métal", "métallerie", "métalliques", "métallurgie", "métrologie", "nantaise",
+  "national", "nationale", "nautic", "nautique", "navals", "navigation", "net", "nettoyage", "niçoise", "notarial", "nouvelle", "nouvelles",
+  "numérique", "nutrition", "négoce", "occitane", "occitanes", "oil", "optique", "optiques", "organisation", "organisations", "ouest", "outillage",
+  "oxygène", "packaging", "palettes", "papier", "paradis", "pare-brise", "parfums", "parisienne", "partenaire", "partenaires", "participation",
+  "participations", "partners", "patrimoine", "patrimoines", "paysage", "paysages", "peinture", "peintures", "pharma", "pharmaceutique",
+  "pharmaceutiques", "pharmacie", "photos", "pierre", "piscines", "pizza", "plafonds", "plage", "plaine", "plaisance", "plastique", "plastiques",
+  "plomberie", "pneumatiques", "pneus", "pompes", "populaire", "populaires", "postale", "press", "presse", "prestige", "price", "primeurs", "private",
+  "privée", "process", "production", "productions", "produits", "professionnelles", "promotion", "promotions", "propreté", "protection", "proximité",
+  "précision", "prévention", "prévoyance", "publications", "publicité", "publics", "père", "pétrochimique", "pétrole", "pêche", "quincaillerie",
+  "radio", "raffinage", "rail", "rapides", "rationnel", "recherche", "recherches", "records", "recrutement", "recyclage", "renouvelable",
+  "renouvelables", "rental", "restaurant", "restaurants", "restauration", "retraite", "retraites", "risks", "robotique", "roc", "rouge", "routage",
+  "routes", "royal", "réalisations", "réassurance", "réceptions", "régions", "rénovation", "républicain", "réseau", "réseaux", "résidence",
+  "résidences", "résidentiel", "sablière", "salvage", "santé", "scientifique", "scierie", "scène", "securities", "security", "seguros", "semences",
+  "serrurerie", "service", "services", "shipping", "shop", "sidérurgie", "signalisation", "social", "software", "soleil", "solutions", "spatial",
+  "spectacles", "spedition", "spiritueux", "sport", "sports", "star", "stock", "store", "studio", "sucre", "sud", "sud-ouest", "suisse",
+  "supermarchés", "support", "surgelés", "syndic", "sys", "system", "systeme", "systems", "système", "systèmes", "sécurité", "sélection", "taxi",
+  "taxis", "tec", "technique", "techniques", "technologie", "technologies", "technologiques", "technology", "telecom", "tennis", "terrassement",
+  "terre", "textile", "textiles", "thermes", "thermique", "titrisation", "toitures", "tools", "tourisme", "trading", "tradition", "traitement",
+  "traiteur", "traiteurs", "transaction", "transactions", "transfert", "transport", "transports", "travail", "travaux", "trucks", "trust", "tube",
+  "tubes", "tuyauterie", "télécom", "télécommunications", "télévision", "télévisions", "union", "universal", "universel", "vacances", "vaccins",
+  "valorisation", "ventilation", "verre", "verrerie", "vert", "verts", "viande", "viandes", "vidéo", "vie", "vignobles", "villa", "vins", "vision",
+  "vitrage", "voile", "voirie", "volailles", "volet", "voyages", "véhicules", "web", "yachting", "éclairage", "édition", "éditions", "électricité",
+  "électrique", "électriques", "électronique", "électroniques", "élevage", "énergie", "énergies", "énergétique", "énergétiques", "épargne",
+  "équilibre", "équipement", "équipements", "établissements", "étanchéité", "évènements", "événementiel", "événements",
+]
 roles = [
   "Directeur", "Directrice", "Général", "Délégué", "Déléguée", "Président", "Présidente", "Représentant", "Représentante", "Gérant", "Gérante",
   "Associé", "Associée", "Responsable", "Secrétaire", "Administrateur", "Administratrice", "Mandataire",
@@ -989,7 +1285,12 @@ before_name = [
   "société par actions simplifiée (SAS)", "société à responsabilité limitée (SARL)", "société anonyme (SA)", "société civile immobilière (SCI)", "société civile professionnelle", "société civile",
   "groupement d'intérêt économique", "entreprise unipersonnelle à responsabilité limitée", "société d'exercice libéral à responsabilité limitée", "société en commandite par actions", "société en commandite simple",
   "société civile de construction vente", "société civile d'exploitation agricole", "exploitation agricole à responsabilité limitée", "groupement agricole d'exploitation en commun", "groupement foncier agricole", "société coopérative",
-  "société d'économie mixte", "société publique locale", "société européenne",
+  "société d'économie mixte", "société publique locale", "société européenne", "société coopérative agricole", "société coopérative de production",
+  "société coopérative d'intérêt collectif", "société coopérative et participative", "société d'intérêt collectif agricole", "société civile de moyens",
+  "société d'exercice libéral par actions simplifiée", "société d'aménagement foncier et d'établissement rural", "société d'assurance mutuelle",
+  "société d'investissement à capital variable", "société d'habitations à loyer modéré", "société anonyme d'habitations à loyer modéré",
+  "société coopérative agricole (SCA)", "société coopérative à responsabilité limitée", "société civile de placement immobilier", "société civile d'attribution",
+  "SA d'HLM", "SAEM", "SAEML", "S.A.E.M.", "SEMOP", "AARPI",
 ]
 
 [[companies.form]]
@@ -1159,8 +1460,12 @@ elf = "211B"
 
 [[companies.form]]
 short = "SEM"
-names = ["SEML", "S.E.M.", "société d'économie mixte", "société d'économie mixte locale"]
+names = ["SEML", "SAEM", "SAEML", "S.A.E.M.",  "S.E.M.", "société d'économie mixte", "société d'économie mixte locale"]
 elf = "8VWR"
+
+[[companies.form]]
+short = "SEMOP"
+names = ["société d'économie mixte à opération unique"]
 
 [[companies.form]]
 short = "SPL"
@@ -1230,7 +1535,7 @@ names = ["N.V."]
 
 [[companies.form]]
 short = "Ltd"
-names = ["Ltd.", "Limited", "LTD"]
+names = ["Ltd.", "Limited", "limited", "LTD", "LIMITED"]
 
 [[companies.form]]
 short = "PLC"

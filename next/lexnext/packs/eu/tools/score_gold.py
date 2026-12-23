@@ -132,6 +132,7 @@ def score(code: str, args: argparse.Namespace) -> None:
         skip = [(x["start"], x["end"]) for x in row.get("ignore", [])]
         predicted = predict(code, text)
         used: set[tuple[str, int]] = set()
+        joint: list[tuple[int, int]] = []
         for kind, gold in labels:
             if kind not in predicted and not (code != "en" or kind in ("ref", "court")):
                 continue
@@ -149,6 +150,8 @@ def score(code: str, args: argparse.Namespace) -> None:
                 used |= {(kind, i) for i in near}
                 continue
             hit = bool(near)
+            if kind == "ref" and len(re.findall(r"\d/\d\d(?!\d)", gold["text"])) > 1:
+                joint.append((gold["start"], gold["end"]))  # one label for several joined cases
             right = hit and correct(code, kind, gold, pool[near[0]][3])
             totals[kind][0] += 1
             totals[kind][1] += hit
@@ -166,6 +169,8 @@ def score(code: str, args: argparse.Namespace) -> None:
                 if (kind, i) in used or any(a < end and start < b for a, b in skip):
                     continue
                 if kind == "ref" and sort == "other":
+                    continue
+                if sort == "case" and any(a <= start and end <= b for a, b in joint):
                     continue
                 totals[kind][3] += 1
                 notes.append(

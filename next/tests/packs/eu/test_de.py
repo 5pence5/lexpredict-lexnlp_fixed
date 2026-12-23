@@ -131,7 +131,7 @@ def test_laws(text: str, expected: list[tuple[str, str | None]]) -> None:
             "Beschluss des OVG Schleswig vom 3. Mai 2021 – 4 MB 12/21 –",
             [
                 (
-                    "OVG Schleswig vom 3. Mai 2021 – 4 MB 12/21",
+                    "Beschluss des OVG Schleswig vom 3. Mai 2021 – 4 MB 12/21",
                     "decase:ovg-schleswig-holstein/4 MB 12/21",
                 )
             ],
@@ -261,3 +261,91 @@ def test_awkward_text_stays_fast(fragment: str) -> None:
     references("de").find(text)
     list(companies("de").find(text))
     assert time.perf_counter() - start < 2
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Austria
+        ("OGH 12Os31/26i", [("OGH 12Os31/26i", "atcase:ogh/12 Os 31/26i")]),
+        ("RIS-Justiz RS0043414", [("RIS-Justiz RS0043414", "atcase:rs/RS0043414")]),
+        (
+            "VwGH 26.6.2019, Ra 2019/20/0050",
+            [("VwGH 26.6.2019, Ra 2019/20/0050", "atcase:vwgh/Ra 2019/20/0050")],
+        ),
+        (
+            "VfGH 12.3.2020, E 1234/2019",
+            [("VfGH 12.3.2020, E 1234/2019", "atcase:vfgh/E 1234/2019")],
+        ),
+        (
+            "BVwG 3.4.2020, W123 2212345-1/5E",
+            [("BVwG 3.4.2020, W123 2212345-1/5E", "atcase:bvwg/W123 2212345-1")],
+        ),
+        (
+            "§57 Abs4 Z2 ASVG, Österreich",
+            [("§57 Abs4 Z2 ASVG", "atleg:asvg#section_57/paragraph_4/number_2")],
+        ),
+        (
+            "Paragraph 28, Absatz 2, VwGVG",
+            [("Paragraph 28, Absatz 2, VwGVG", "atleg:vwgvg#section_28/paragraph_2")],
+        ),
+        # The smaller part first, and parts written together
+        (
+            "Nr. 1 des § 77 Abs. 3 Satz 1 AufenthG",
+            [
+                (
+                    "Nr. 1 des § 77 Abs. 3 Satz 1 AufenthG",
+                    "deleg:aufenthg#section_77/paragraph_3/sentence_1/number_1",
+                )
+            ],
+        ),
+        # A short name that the text gives a directive, and one that only names a person
+        (
+            "Richtlinie 2006/112/EG (im Folgenden: Mehrwertsteuerrichtlinie). "
+            "Art. 9 der Mehrwertsteuerrichtlinie",
+            [
+                ("Richtlinie 2006/112/EG", "celex:32006L0112"),
+                ("Art. 9 der Mehrwertsteuerrichtlinie", "celex:32006L0112#article_9"),
+            ],
+        ),
+        (
+            "nach der Richtlinie 2006/112/EG (im Folgenden: Gläubiger) hat der Gläubiger",
+            [("Richtlinie 2006/112/EG", "celex:32006L0112")],
+        ),
+        (
+            "Der VfGH hat im Erkenntnis vom 16. Dezember 2025, E1209-1210/2025",
+            [
+                (
+                    "Erkenntnis vom 16. Dezember 2025, E1209-1210/2025",
+                    "atcase:vfgh/E 1209-1210/2025",
+                )
+            ],
+        ),
+        # Headings and tables of contents
+        ("Schluss.\n§ 5. Der Käufer zahlt den Preis.", []),
+        ("§ 5 Haftung ........ 12\n", []),
+    ],
+)
+def test_austria_order_and_headings(text: str, expected: list[tuple[str, str | None]]) -> None:
+    assert found(text) == expected
+
+
+def test_the_text_shows_whose_law_a_shared_name_is() -> None:
+    austrian = "Der OGH (Wien) hält fest: § 1 UWG. RIS-Justiz RS0043414, BGBl. I Nr. 33/2013"
+    assert found(austrian)[0] == ("§ 1 UWG", "atleg:uwg#section_1")
+    assert found("Der BGH hält fest: § 1 UWG.") == [("§ 1 UWG", "deleg:uwg#section_1")]
+
+
+def test_company_words_that_are_no_name() -> None:
+    names = [(m.name, m.form) for m in companies("de").find("Die II. BV gilt.")]
+    assert names == []
+    text = "Die XY Versicherungs - AG klagt."
+    assert [text[m.start : m.end] for m in companies("de").find(text)] == ["XY Versicherungs - AG"]
+
+
+def test_a_court_name_that_two_countries_share() -> None:
+    austrian = "Der VwGH in Wien: Das Bundesverwaltungsgericht hat geirrt."
+    assert [c.id for c in references("de").courts(austrian)] == ["vwgh", "bvwg"]
+    assert [c.id for c in references("de").courts("Das Bundesverwaltungsgericht hat geirrt.")] == [
+        "bverwg"
+    ]

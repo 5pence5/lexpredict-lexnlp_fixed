@@ -1,3 +1,4 @@
+# ruff: noqa: E501, RUF001
 """Rebuild ``data/laws/pt.tsv`` from what Portugal told the EU about its laws.
 
     python -m lexnext.packs.eu.tools.build_pt
@@ -35,9 +36,7 @@ RANKS: Final = {
     "portaria": "portaria",
     "decreto regulamentar": "decreto-regulamentar",
 }
-MONTHS: Final = (
-    "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro"
-).split()  # fmt: skip
+MONTHS: Final = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]  # fmt: skip
 HEAD: Final = re.compile(
     r"\s*(?P<rank>Decreto[- ]Lei|Lei Orgânica|Lei|Portaria|Decreto Regulamentar)"
     r"\s+n[\Wº°o]{0,5}(?P<number>\d{1,4}(?:-[A-Z]{1,2})?)/(?P<year>\d{4}|\d{2})(?:/1)?,?\s+de\s+"

@@ -75,7 +75,7 @@ party = '(?:<capital>[\w\x27’.-]{0,30}|and|of|for|in|the|de|du|la|van|den|der|
 # "UK GDPR", "retained Regulation (EU) No 600/2014"
 foreign_eu = '(?:UK|U\.K\.|United Kingdom|British|Swiss|Turkish|Brazilian|Chinese|retained|assimilated|onshored|applied)(?: EU)?(?: version of(?: the)?)? (?:GDPR|General Data Protection Regulation|MAR|EMIR|MiFIR|MiFID(?: II)?|CRR|Prospectus Regulation|SFTR|Benchmarks? Regulation|BMR|PRIIPs(?: Regulation)?|Securitisation Regulation|CSDR|SSR|REACH|Market Abuse Regulation|(?:(?:Council|Commission|Implementing|Delegated) ){0,2}(?:Regulation|Directive|Decision) (?:\((?:EU|EC|EEC)\) )?(?:No\.? )?\d{1,4}/\d{1,4})(?!\w)'
 # "Companies Act 2006", "Cybersecurity Act 2018", "Act of 2017"
-dated_act = '[A-Z][\w\x27’-]{0,30}(?: (?:[A-Z][\w\x27’-]{0,30}|\([^()\n]{1,40}\)|and|of|for|the|&|etc\.?|on|in|to)){0,10} (?:Act|Code|Order|Rules|Regulations|Ordinance|Bill|Statute|Law|Measure),? (?:of )?(?:1[5-9]|20)\d\d(?!\d)|(?:Act|Law|Code|Ordinance|Constitution) (?:No\.? \d{1,5} )?of (?:\d{1,2} [A-Z][a-z]{2,8} )?(?:1[5-9]|20)\d\d(?!\d)'
+dated_act = '[A-Z][\w\x27’-]{0,30}(?: (?:[A-Z][\w\x27’-]{0,30}|\([^()\n]{1,160}\)|and|of|for|the|&|etc\.?|on|in|to)){0,10} (?:Act|Code|Order|Rules|Regulations|Ordinance|Bill|Statute|Law|Measure),? (?:of )?(?:1[5-9]|20)\d\d(?!\d)|(?:Act|Law|Code|Ordinance|Constitution) (?:No\.? \d{1,5} )?of (?:\d{1,2} [A-Z][a-z]{2,8} )?(?:1[5-9]|20)\d\d(?!\d)'
 # "Civil Code", "Estonian Criminal Code"
 national_act = '(?:[A-Z][a-z]{2,14}(?:an|ish|ch|ese|ek) )?(?:Data Protection|Companies|Employment Rights|Civil|Criminal|Commercial|Penal|Labour|Tax|Uniform Commercial|Internal Revenue|(?:Civil|Criminal) Procedure|Constitutional|Banking|Insolvency|Competition) (?:Act|Code|Law)(?!\w)|(?:[A-Z][a-z]{2,14}(?:an|ish|ch|ese|ek)|Basic|Federal) (?:[A-Z][a-z]{2,14} ){0,4}(?:Act|Code|Law|Constitution)(?!\w)'
 
@@ -85,9 +85,18 @@ range = '(?:to|through|until)(?!\w)|[-–—]'
 joiner = '(?:,? ?\(?(?:read |taken )?(?:in conjunction|in combination|together|in connection) with)(?!\w)'
 following = '(?:f{1,2}\.?(?!\w)|et seq\.?)'
 outward = '(?:of|to|in|under)(?: the)?(?!\w)'
-link = '''(?:,? ?et seq\.?(?!\w))?(?:(?:,? ?(?:of|to|in|under|from)(?: the)?(?: (?:(?:preamble|recitals|annex(?:es)?) (?:of|to)(?: the)?|said|aforementioned|abovementioned|above-mentioned|amended|repealed))?(?!\w)|,(?= ?(?:TFEU|TEU|EC|TEC|EEC|GDPR|Regulation|Directive|Council|Commission)(?!\w)))?)(?:,? ?\[)?'''
+link = '''(?:,? ?et seq\.?(?!\w))?(?:(?:,? ?(?:of|to|in|under|from)(?: the)?(?: (?:(?:preamble|recitals|annex(?:es)?) (?:of|to)(?: the)?|said|aforementioned|abovementioned|above-mentioned|amended|repealed))?(?!\w)|,(?= ?(?:TFEU|TEU|EC|TEC|EEC|GDPR|Regulation|Directive|Council|Commission)(?!\w)))?)(?:,? ?\[(?:the )?)?'''
 link_back = '''[^\S\n]?[(:–-][^\S\n]?|,?[^\S\n](?=(?:Arts?\.?|recitals?) )|[^\S\n](?=Article)|,[^\S\n](?=(?:Articles?|Annex) [\dIVX]{1,4}(?:\(\w{1,3}\)){0,3}(?:[.;)]|$))'''
 # Laws of a country, and laws of the EU as another country has taken them over. A provision of one is never EU law.
+link_far = '[^:;\n]{0,400}\(OJ [^()\n]{4,60}\):'
+not_inner_before = '(?:\d|(?<!\w)[A-Z][\w’\x27-]{1,20}),'
+foreign_named = '<dated_act>'
+# "Article 77 of that regulation deals with …, while Article 78 concerns"
+keeps_law = '[^.;:\n]{0,180}?,? (?:while|whereas|whilst|as well as|together with|with the exception of|except(?: for)?|but not|and also)(?: in| of| to)?'
+amends = '(?:is|are|shall be) (?:hereby )?(?:amended|corrected|modified) as follows:[ \t\u00a0]*(?=\n)'
+amends_end = '^\s{0,8}(?:Article|ARTICLE|Section|SECTION|ANNEX|Annex|Done at)(?!\w)'
+# paragraphs of a judgment, a letter or guidelines
+not_law_after = ',? (?:above|below|of (?:the|that|this|its|their|his|her|my) (?:judgments?|orders?|opinion|reasoning|application|appeal|defence|reply|rejoinder|submissions?|grounds|contested|decision|letter|statement|guidelines|present (?:judgment|order|opinion|decision)))(?!\w)|(?: (?:and|to) \d{1,4})? (?:above|below|of the present|hereof)(?!\w)'
 foreign_law = '(?:<foreign_eu>|<dated_act>|<national_act>|(?<=the\s)(?:EU|EC)(?= \w)|(?:EU|EC)(?= (?!(?:and|or|in|to|is|as|which|does|do|provides?|must|shall|may|have|has|are|was|were|that|on|by|with|for|the|because|when|not)(?!\w))[A-Za-z])|(?:EU |UK )?(?:GDPR|SCCs?|MiFID II|DORA|Data Act|AI Act)(?: [Dd]ata [Pp]rocessing| [Cc]ompliance)? (?:[Aa]ddendum|[Aa]greement|[Pp]olicy|[Nn]otice|[Ss]chedule|[Tt]erms|[Rr]ider)(?!\w)|Protocol (?:\(No\.? \d{1,2}\)|No\.? \d{1,2})(?!\w))'
 
 [[provisions.unit]]
@@ -138,6 +147,17 @@ patterns = ['\d{1,4}[a-z]{0,3}(?!\w)', '[IVXLCDM]{1,7}(?!\w)']
 shapes = []
 opens = true
 
+# Irish and British statutory instruments: "Regulation 2(1) of the … Regulations 2007"
+[[provisions.unit]]
+name = "rule"
+words = ["Regulation(|s)"]
+plural = ["Regulations"]
+patterns = ['(?<!\n)(?!17(?!\d))\d{1,3}[A-Z]{0,2}(?=\(\w{1,3}\)|,|;|\.\s|\.$|\)|\x20(?:and|or|to|of|is|are|shall|does|applies|apply|in)(?!\w))']
+shapes = []
+opens = true
+ignore_case = false
+rank = 5
+
 [[provisions.unit]]
 name = "recital"
 words = ["Recital(|s)"]
@@ -153,6 +173,7 @@ plural = ["§§", "paragraphs", "paras.", "paras"]
 patterns = ['\d{1,3}[a-z]{0,2}(?!\w)', '\(\d{1,3}[a-z]{0,2}\)']
 shapes = ["ordinal"]
 ordinal_before = true
+stands = ["paragraph(|s)", "para.", "paras."]
 
 [[provisions.unit]]
 name = "subsection"
@@ -160,6 +181,7 @@ words = ["subsection(|s)", "sub-section(|s)"]
 plural = ["subsections", "sub-sections"]
 patterns = ['\(?\d{1,3}[A-Z]{0,2}\)?(?!\w)']
 shapes = []
+stands = ["subsection(|s)", "sub-section(|s)"]
 
 [[provisions.unit]]
 name = "subparagraph"
@@ -167,6 +189,7 @@ words = ["subparagraph(|s)", "sub-paragraph(|s)", "subpara."]
 plural = ["subparagraphs", "sub-paragraphs"]
 patterns = ['\(?\d{1,2}\)?(?!\w)']
 shapes = []
+stands = ["subparagraph(|s)", "sub-paragraph(|s)"]
 ordinal_before = true
 
 [[provisions.unit]]
@@ -205,6 +228,11 @@ unit = "paragraph"
 pattern = '[^\S\n]?\([^\S\n]?(\d{1,3}[a-z]{0,2})[^\S\n]?\)'
 
 [[provisions.tight]]
+after = "rule"
+unit = "paragraph"
+pattern = '[^\S\n]?\((\d{1,3}[A-Z]{0,2})\)'
+
+[[provisions.tight]]
 after = "article"
 unit = "paragraph"
 pattern = '\.(\d{1,2})(?![\w/])'
@@ -213,6 +241,12 @@ pattern = '\.(\d{1,2})(?![\w/])'
 after = "article"
 unit = "point"
 pattern = '[^\S\n]?\([^\S\n]?([a-z]{1,2})[^\S\n]?\)'
+
+# "Paragraph 73(1) of the Estonian Criminal Code"
+[[provisions.tight]]
+after = "paragraph"
+unit = "subparagraph"
+pattern = '\((\d{1,2})\)'
 
 [[provisions.tight]]
 after = "paragraph"
@@ -251,7 +285,8 @@ pattern = '\.([A-Z0-9]{1,3})(?!\w)'
 
 [pointing]
 own = '''(?:this|the present) (?:(?:Implementing |Delegated |Framework )?(?:Regulation|Directive|Decision|Recommendation)|Treaty|Agreement|Contract|Addendum|DPA|Policy|Notice|Annex|Appendix|Schedule|Exhibit|Article|Section|Clause|Chapter)(?!\w)|the (?:Agreement|Contract|DPA|Principal Agreement|Main Agreement|Services Agreement|Terms|Clauses|Addendum)(?!\w)|(?:hereof|herein|hereunder|hereto|above|below)(?!\w)'''
-same = '''(?:that|the same|the said|said|the aforementioned|the abovementioned|the above-mentioned|the latter) (?P<what>regulation|directive|(?:framework |implementing )?decision|recommendation|treaty|convention)(?!\w)|the (?P<what2>regulation|directive|(?:framework )?decision)(?!\w)|thereof(?!\w)'''
+standing = '(?-i:the Treaty)(?!,? (?:on|establishing|of|between|concerning|for)(?!\w))'
+same = '''(?:that|the same|the said|said|the aforementioned|the abovementioned|the above-mentioned|the latter) (?P<what>regulation|directive|(?:framework |implementing )?decision|recommendation|treaty|convention)(?!\w)(?! \(?(?:nos?\.?|EU|EC|EEC|Euratom)?\)? ?\d)|the (?P<what2>regulation|directive|(?:framework )?decision)(?!\w)(?! \(?(?:nos?\.?|EU|EC|EEC|Euratom)?\)? ?\d)|thereof(?!\w)'''
 
 alias = '''\(\x20?(?:(?:hereinafter|hereafter|henceforth|collectively|together|also|referred to as|known as|called|or|each|as amended|,|:)[ ,:]{0,3}){0,4}(?:the )?["“”‘’\x27](?:the |The )?(?P<alias>(?:[A-Z][\w’-]{1,24} (?:(?:[A-Z][\w’-]{0,24}|of|on|and|the|for) ){0,4})?(?:Regulations?|Directives?|Decisions?|Recommendation|Code|Act|Law|Treaty|Convention|Charter|Clauses|Shield|Framework|GDPR))["“”‘’\x27][^()\n"“”‘’]{0,30}\)'''
 defines = '''["“”‘’\x27](?P<alias>[A-Z]{2,}[\w-]{0,12}|(?:[A-Z][\w-]{1,24} ){0,4}(?:GDPR|Regulation|Directive|Decision|Treaty|Act|Code|Clauses))["“”‘’\x27],? (?:means|shall mean|refers to|shall refer to|is)(?: the)? ?'''
@@ -277,14 +312,14 @@ H = ["(|Council |Commission )Recommendation(|s)"]
 O = ["(|ECB )Guideline(|s)"]
 
 [eu_cases]
-prefix = '''(?:in )?(?:joined )?cases?(?: nos?\.?)?'''
+prefix = '''(?:joined )?cases?(?: nos?\.?)?'''
 pinpoint = '''paragraphs?|paras?\.?|at paragraphs?|at paras?\.?|at \[|\[|points?|recitals?|§§?'''
 lead = '''(?:judgments?|orders?|opinion|ruling|decision)(?: of the (?:Court|General Court|Court of Justice)(?: of (?:Justice|First Instance))?(?: \([^()\n]{1,40}\))?)?(?: of|,)? <date>,?(?: in| in the)?(?: [^;\n]{0,200}?)?[ ,(]{0,3}(?:in )?'''
 lead_next = '(?<=of\s)<date>,(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
 opinion = '(?:Opinion|Ruling)(?: No\.?)?'
 joined = 'joined'
 range = 'to|and to|[-–]'
-tail = '''(?:,? [^;()\[\]\n]{1,120}?)?,? ?\[(?:19|20)\d\d\] ECR(?: ?(?:I|II|FP|SC)(?:-[A-Z]{1,2})?)?(?: ?[-–] ?| )?(?:\d{1,5}|0000)?'''
+tail = '''(?:,? [^;()\[\]\n]{1,120}?)?,? ?\[(?:19|20)\d\d\] ECR(?: ?(?:I|II|FP|SC)(?:-[A-Z]{1,2})?)?(?: ?[-‐‑–] ?| )?(?:\d{1,5}|0000)?'''
 
 # ---------------------------------------------------------------- courts
 
@@ -325,7 +360,7 @@ abbr = ["UPC"]
 [[court]]
 id = ""
 name = ""
-pattern = '(?<=[Tt]he\s)(?P<name><capital>(?:(?!\s[Tt]he\s)[^()\n,;]){1,80}) \([^()\n]{0,60}(?:Court|Tribunal|Council of State|Judge|Chamber)(?!\w)[^()\n]{0,80}\)'
+pattern = '(?<=[Tt]he\s)(?P<name>(?:<capital>|(?:hof|rechtbank|raad|cour|tribunal|corte|conseil|juzgado|audiencia|sąd|krajský|okresný|okresní|městský|nejvyšší|najvyšší)(?=\s))(?:(?!\s[Tt]he\s)[^()\n,;]){1,80}) \([^()\n]{0,60}(?:Court|Tribunal|Council of State|Judge|Chamber)(?!\w)[^()\n]{0,80}\)'
 
 # ---------------------------------------------------------------- the European Court of Human Rights
 
@@ -368,6 +403,21 @@ id = "oj:{series}/{year}/{number}"
 name = "eu.oj.new"
 pattern = '(?<!\w)OJ (?P<series>[LC]),? ?(?P<year>20\d\d)/(?P<number>\d{1,5}),? ?(?P<date><date>)'
 id = "oj:{series}/{year}/{number}"
+
+# Commission cases: "Case AT.40099 – Google Android", "Case COMP/M.6381", "State aid SA.38373"
+[[other]]
+name = "eu.commission.case"
+ignore_case = false
+jurisdiction = "eu"
+pattern = '(?<!\w)(?:[Cc]ases? (?:[Nn]os?\.? )?)?(?:COMP/|IV/)?(?P<series>AT|SA|M|FS|DMA)\.(?P<number>\d{3,6})(?!\w|\.\d)'
+id = "ec-case:{series}.{number}"
+
+[[other]]
+name = "eu.commission.case.old"
+ignore_case = false
+jurisdiction = "eu"
+pattern = '(?<!\w)(?:[Cc]ases? (?:[Nn]os?\.? )?)?(?:COMP|IV)/(?:[A-Z]-\d/)?(?P<number>\d{2}[.]?\d{3})(?!\w)'
+id = "ec-case:AT.{number}"
 
 [[other]]
 name = "eu.com"
@@ -442,8 +492,23 @@ id = "celex:12016E/PRO/{number}"
 name = "echr.protocol"
 jurisdiction = "int"
 kind = "treaty"
-pattern = '(?<!\w)(?:Additional )?Protocol No\.? (?P<number>\d{1,2}) (?:to the (?:ECHR|European Convention(?: on Human Rights)?|Convention(?: for the Protection of Human Rights)?)|(?:to|of) the ECHR|ECHR)(?!\w)'
+pattern = '(?<!\w)(?:Additional )?Protocol No\.? (?P<number>\d{1,2}) (?:to the (?:ECHR|European Convention(?: on Human Rights)?|Convention(?: for the Protection of Human Rights(?: and Fundamental Freedoms)?)?)|(?:to|of) the ECHR|ECHR)(?!\w)'
 id = "int:echr/protocol-{number}"
+
+# Irish statutory instruments, numbered by year. The Irish Statute Book has them at this address.
+[[act]]
+name = "ie.si"
+jurisdiction = "ie"
+pattern = '(?<!\w)(?:S\. ?I\.|SI) ?(?:(?:No\.?|Number) ?)?(?P<number>\d{1,4}) ?(?:of|/) ?(?P<year>(?:19|20)\d\d)(?!\w)'
+id = "ieleg:si/{year}/{number}"
+url = "https://www.irishstatutebook.ie/eli/{year}/si/{number}/made/en/html"
+
+# "the judgment of 24 January 2017 of the Rīgas … tiesa (Riga City Court, Latgale District)"
+[[case]]
+name = "national.date"
+jurisdiction = ""
+ignore_case = false
+pattern = '(?<!\w)(?:[Jj]udgments?|[Oo]rders?|[Dd]ecisions?) of (?P<date><date>) of the (?P<name>(?!European|General|Court)[^()\n,;.]{3,80} \([^()\n]{0,60}(?:Court|Tribunal|Council of State|Judge|Chamber)(?!\w)[^()\n]{0,80}\))'
 
 [companies]
 [[companies.form]]

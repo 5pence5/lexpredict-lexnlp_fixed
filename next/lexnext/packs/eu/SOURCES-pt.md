@@ -22,9 +22,12 @@ forms. They hold no text of any provision.
 
 ## 2. Names of codes and well-known laws in `pt.toml`
 
-Written by hand for this project: 88 usual names and abbreviations, with the number of the act that approved each. The
-numbers are single facts, checked one by one against https://diariodarepublica.pt. No act was found for the Código
-Comercial and for the Código do IMT as such; they have an id but no act.
+Written by hand for this project: 202 laws with their usual names and abbreviations and the number of the act that
+approved each. The numbers are single facts, checked one by one against https://diariodarepublica.pt. No act was found
+there for the Código Comercial, the Código do IMT, the uniform laws on bills and on cheques, the Constitution of 1933,
+the Código Civil of 1867 and the Código Penal of 1886; they have an id but no act.
+
+The abbreviations with a year (`CCIV66`, `CPC95`, `CONST82`, `LPTA85`) are the index style of the decisions on dgsi.pt.
 
 ## 3. Courts
 
@@ -46,6 +49,8 @@ Comercial and for the Código do IMT as such; they have an id but no act.
 
 - Decisions from dgsi.pt as republished in the dataset `hugosousa/dgsi` on Hugging Face, statutes and summaries from
   the Diário da República. The rules were run over them and samples were read. No passage is in this repository.
+- Portuguese texts of EU acts and judgments from https://publications.europa.eu and the tender terms of two
+  municipalities, read in the same way.
 - `dgsi.pt`, `parlamento.pt` and Wikidata's query service could not be reached.
 
 ## What Brazilian text would need

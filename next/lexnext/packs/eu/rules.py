@@ -20,6 +20,7 @@ MACRO: Final = re.compile(r"(?<!\?P)<([a-z_]+)>")
 _GROUP: Final = re.compile(r"\(([^()|]*\|[^()]*)\)")  # "(Oder)" without a bar is part of the name
 _QUOTES: Final = str.maketrans({"’": "'", "ʼ": "'", "‑": "-", "\u2010": "-", "–": "-"})
 _SPACE: Final = r"\s{1,8}"
+_SPACES: Final = re.compile(r"\\.|\[\^?\]?(?:\\.|[^\]\\])*\]| \??", re.DOTALL)
 
 
 def languages() -> tuple[str, ...]:
@@ -86,9 +87,9 @@ class Names[T]:
         for spelling in expand(name):
             self._put(spelling, entry, exact=exact)
 
-    def add_found(self, name: str, entry: T) -> None:
-        """Add a name taken from a text, letter by letter. In it ``(a|b)`` means nothing special."""
-        self._put(name, entry, exact=True)
+    def add_found(self, name: str, entry: T, *, exact: bool = True) -> None:
+        """Add a name taken from a text. In it ``(a|b)`` means nothing special."""
+        self._put(name, entry, exact=exact)
 
     def _put(self, spelling: str, entry: T, *, exact: bool | None) -> None:
         tokens = tuple(_TOKEN.findall(spelling.translate(_QUOTES)))
@@ -101,10 +102,17 @@ class Names[T]:
 
     def find(self, text: str) -> Iterator[tuple[int, int, list[T]]]:
         """Yield the longest name at each place, with everything it can mean."""
-        tokens = [(m.start(), m.end(), m[0].translate(_QUOTES)) for m in _TOKEN.finditer(text)]
+        tokens = [
+            (m.start(), m.end(), word if (word := m[0]).isascii() else word.translate(_QUOTES))
+            for m in _TOKEN.finditer(text)
+        ]
         folded = [t.casefold() for _, _, t in tokens]
+        starts = self._root.next
         i = 0
         while i < len(tokens):
+            if folded[i] not in starts:
+                i += 1
+                continue
             node, j = self._root, i
             best: tuple[int, list[T]] | None = None
             while j < len(tokens) and (following := node.next.get(folded[j])) is not None:
@@ -175,7 +183,7 @@ class Rules:
     def fill(self, pattern: str) -> str:
         """Write out the ``<macros>`` and flexible spaces of a pattern."""
         filled = MACRO.sub(lambda m: self.macros.get(m[1], m[0]), pattern)
-        return filled.replace(" ?", r"\s{0,8}").replace(" ", _SPACE)
+        return _SPACES.sub(_flexible, filled)
 
     def _macros(self) -> dict[str, str]:
         dates = self.data["dates"]
@@ -190,12 +198,20 @@ class Rules:
         written = "|".join(f"(?:{MACRO.sub(lambda m: macros[m[1]], p)})" for p in dates["written"])
         macros["date"] = (
             rf"(?:{written}|\d{{1,2}}\. ?\d{{1,2}}\. ?(?:\d{{4}}|\d{{2}})(?!\d)"
-            r"|\d{1,2}([/-])\d{1,2}(?:[/-])(?:\d{4}|\d{2})(?!\d)|\d{4}-\d{2}-\d{2}(?!\d))"
+            r"|\d{1,2}([/-])\d{1,2}(?:[/-])(?:\d{4}|\d{2})(?!\d)|\d{4}[/-]\d{2}[/-]\d{2}(?!\d))"
         ).replace("([/-])", "[/-]")
         for name, value in self.data.get("macros", {}).items():
             pattern = any_of(value) if isinstance(value, list) else value
             macros[name] = MACRO.sub(lambda m: macros.get(m[1], m[0]), pattern)
         return macros
+
+
+def _flexible(match: re.Match[str]) -> str:
+    """Let a space stand for any white space, inside a character class too."""
+    part = match[0]
+    if part[0] == " ":
+        return r"\s{0,8}" if part.endswith("?") else _SPACE
+    return part.replace(" ", r"\s") if part[0] == "[" else part
 
 
 @cache

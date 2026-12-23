@@ -118,11 +118,23 @@ _SAFE_CAPS: Final = frozenset(
         "GG",
     ]
 )
+_TREATIES: Final = ("EUV", "AEUV", "GRC", "EGV", "EAGV")
+"""Everybody means the EU treaty, not the rare federal rule with the same letters."""
 _CITED: Final = re.compile(
     r"\b(?:des|dem|das|der|die) ((?:[A-ZÄÖÜ][a-zäöüß]+-)?[A-ZÄÖÜ][a-zäöüß]{3,60}"
     r"(?:gesetz|gesetzes|[Oo]rdnung|verordnung|buch|buchs|buches))"
     r" (?:in der Fassung der Bekanntmachung )?vom (\d{1,2})\. ([A-Z][a-zä]+) (\d{4}) \((?:BGBl|RGBl)\. ?(?:I )?S\. (\d+)"
 )
+
+RIS: Final = (
+    "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Abschnitt.Von=0&Abschnitt.Bis=0"
+    "&Abschnitt.Typ=Alle&Fassung.FassungVom=2026-12-23&DokumenteProSeite=OneHundred&Seitennummer="
+)
+_AT_TITLE: Final = re.compile(
+    r"[A-ZÄÖÜ][\w-]{2,60}(?:gesetz|gesetzbuch|ordnung|verordnung|verfassungsgesetz)(?: \d{4})?"
+    r"|(?:[A-ZÄÖÜ][\w-]+,? (?:und |über |für )?){1,7}[\w-]*(?:gesetz|gesetzbuch|ordnung)(?: \d{4})?"
+)
+_AT_COMMON: Final = {"Geschäftsordnung", "Prüfungsordnung", "Studienordnung", "Geschäftsverordnung"}
 
 
 @dataclass(slots=True)
@@ -152,11 +164,15 @@ def main() -> None:
     known = read_wikidata(args.cache / "wdgii.json", acts)
     read_others(args.cache / "wdother.json", acts)
     split_glued(acts)
-    rows = table(acts)
-    head = "id\ttitle\tnames\tambiguous\turl"
+    rows = [(*row, "de") for row in table(acts)]
+    austrian = austria(args.cache)
+    rows += austrian
+    head = "id\ttitle\tnames\tambiguous\turl\tjurisdiction"
     path = PACK / "data" / "laws" / "de.tsv"
     path.write_text("\n".join([head, *("\t".join(r) for r in rows)]) + "\n", encoding="utf-8")
-    print(f"{len(rows)} laws, {mined} short names from other statutes, {known} from Wikidata")
+    print(
+        f"{len(rows)} laws, {len(austrian)} of them Austrian, {mined} short names from other statutes, {known} from Wikidata"
+    )
     write_places(args.cache / "wd.json")
 
 
@@ -166,6 +182,15 @@ def main() -> None:
 def fetch(cache: Path) -> None:
     """Get what is missing. The portal is slow and drops connections, so ask gently."""
     cache.mkdir(parents=True, exist_ok=True)
+    (cache / "ris").mkdir(exist_ok=True)
+    for page in range(1, 200):
+        path = cache / "ris" / f"{page}.json"
+        if not path.exists():
+            with urllib.request.urlopen(f"{RIS}{page}", timeout=60) as answer:
+                path.write_bytes(answer.read())
+        if '"OgdDocumentReference"' not in path.read_text(encoding="utf-8"):
+            path.unlink()
+            break
     if not (cache / "gesetze").exists():
         subprocess.run(
             [
@@ -412,6 +437,84 @@ def table(acts: dict[str, Act]) -> list[tuple[str, ...]]:
     return sorted(settle(rows, {a.slug for a in acts.values() if a.current}))
 
 
+def austria(cache: Path) -> list[tuple[str, ...]]:
+    """List the federal law of Austria that has an official abbreviation or a short title."""
+    found = []
+    for path in sorted(cache.glob("ris/*.json"), key=lambda p: int(p.stem)):
+        hits = json.loads(path.read_text(encoding="utf-8"))["OgdSearchResult"]
+        for item in hits["OgdDocumentResults"].get("OgdDocumentReference", []):
+            law = item["Data"]["Metadaten"]["Bundesrecht"]
+            more = law["BrKons"]
+            if more["Typ"] not in ("BG", "BVG", "V", "BG (Grundsatzgesetz)", "K"):
+                continue
+            title = " ".join(str(law["Kurztitel"]).split())
+            shorts = [" ".join(x.split()) for x in re.split(r"[;,|]", more.get("Abkuerzung", ""))]
+            shorts = [
+                x for x in shorts if re.fullmatch(r"[\w. /\u2013-]{2,30}", x) and _capitals(x)
+            ]
+            rank = 0 if more["Typ"].startswith(("BG", "BVG")) else 1
+            plain_law = re.search(r"gesetz|ordnung|gesetzbuch", title.casefold()) is None
+            year = _YEAR.search(shorts[0]) if shorts else None
+            found.append(
+                (
+                    rank,
+                    plain_law,
+                    -int(year[1]) if year else 0,
+                    title,
+                    shorts,
+                    more["Gesetzesnummer"],
+                )
+            )
+    rows: dict[str, tuple[str, ...]] = {}
+    taken: set[str] = set()
+    found.sort()
+    # A name that a law has as it stands is never the short form of one with a year.
+    owner: dict[str, str] = {}
+    for *_, title, shorts, number in found:
+        for name in (*shorts, title):
+            owner.setdefault(name, number)
+    for rank, _, _, title, shorts, number in found:
+        plain = _YEAR.sub("", title)
+        named = _AT_TITLE.fullmatch(title) and title not in _AT_COMMON
+        if not shorts and (rank or not named):
+            continue
+        key = slugify(shorts[0] if shorts else title)
+        if key in rows or not key:
+            continue
+        names: set[str] = set()
+        unsure: set[str] = set()
+        for short in dict.fromkeys([*shorts, *(_YEAR.sub("", x) for x in shorts)]):
+            if owner.get(short, number) == number and short not in taken and _capitals(short):
+                (names if _is_safe(short) else unsure).add(short)
+                if rank == 0 and " " not in short[:3]:
+                    names.add(f"ö{short}")
+        if named:
+            for name in {title, plain}:
+                if owner.get(name, number) == number and len(name) > 8:
+                    names |= (
+                        inflect(name)
+                        if name == plain
+                        else {f"{x}{title[len(plain) :]}" for x in inflect(plain)}
+                    )
+        names -= taken
+        unsure -= taken
+        taken |= names | unsure
+        url = f"https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={number}"
+        rows[key] = (
+            f"atleg:{key}",
+            title,
+            "|".join(sorted(names)),
+            "|".join(sorted(unsure)),
+            url,
+            "at",
+        )
+    return sorted(rows.values())
+
+
+def _capitals(name: str) -> bool:
+    return sum(c.isupper() for c in name) > 1
+
+
 def settle(rows: Sequence[tuple[str, ...]], current: set[str]) -> list[tuple[str, ...]]:
     """Leave each name with one law: its own short form, the law in force, the plainest identifier."""
     owners: dict[str, list[tuple[bool, bool, int, str]]] = defaultdict(list)
@@ -421,6 +524,8 @@ def settle(rows: Sequence[tuple[str, ...]], current: set[str]) -> list[tuple[str
             own = slugify(_YEAR.sub("", name)) == key.split(":")[1]
             owners[name].append((not own, slug not in current, len(key), key))
     best = {name: min(claims)[-1] for name, claims in owners.items()}
+    for name in _TREATIES:
+        best[name] = ""
     out = []
     for key, title, names, unsure, url in rows:
         kept = [

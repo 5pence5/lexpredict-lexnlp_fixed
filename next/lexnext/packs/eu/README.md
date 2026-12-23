@@ -24,6 +24,9 @@ A group name can stand only once in a pattern. Where a page, number or year may 
 
 Keep every repeat bounded (`{0,80}`, not `*`), so that no text can make a pattern run for ever.
 
+Start a pattern with `(?<!\w)`, or with a class that holds `\w`, such as `(?<![\w/])`. Such a pattern is tried only at
+words that begin with a letter it can start with (`scan.py`); any other is tried at every character. Results are the same.
+
 ## Sections of a data file
 
 | Section | What it holds |
@@ -51,8 +54,23 @@ Keep every repeat bounded (`{0,80}`, not `*`), so that no text can make a patter
 | `[chambers]` | `before` and `after`: patterns with a group `chamber` that widen a court to its chamber |
 | `[countries]` | For a language that several countries share: jurisdiction to a pattern of words that only its texts have. A name that is a law in each of them ("Grondwet") means that of the country with the most such words, or of the `country` of the language |
 | `[[act]] home = true` | With `[countries]`: the pattern counts only where the text belongs to the `jurisdiction` of the act ("wet van 3 juli 1978" in a Belgian text) |
+| `[provisions] adjacent` | What an item looks like that follows with nothing between, as in "ART2 N1 N2 ART5" |
+| `[provisions] without_article` | What may follow paragraphs or letters that reach no article: "do presente artigo", "da decisão". List the first kind under `own` as well |
+| `[[provisions.unit]] alone_with_law` | A number that needs no word when it stands beside a law: "o 483.º do Código Civil" |
+| `[[provisions.unit]] lower = true` | Large and small letters are the same: "AL. A)" is letter a |
 | `[provisions] suffix_join` | One spelling for "5 bis" and "5-bis": the text put between number and suffix |
 | `[provisions] outward_next` | Stricter `outward` for a list after a complete article: in "articolo 3, lettera m), dell'articolo 10" the comma closes article 3 |
+| `[provisions] free_order = true` | A coarser unit after a finer one may narrow it down: "artículo 5, letra b), número 3" is number 3 of letter b |
+| `[provisions] link_far` | As `link_back`, for a law with its title and place of publication in between: "Directive 2013/11/EU of … (OJ L 165, p. 63): Article 13" |
+| `[provisions] not_inner_before` | What stands before a part with no article when it is a part of something else than a law: "Submission of 5 March, paragraph 27" |
+| `[[provisions.unit]] glued`, `glued_to` | Words that a number may follow with no space: "§35 Abs4 Z1". `glued_to` says what may follow, a digit unless given |
+| `[[provisions.tight]] roman = true` | The roman number counts as an arabic one: "§ 823 I" is paragraph 1 |
+| `tidy` in `[[case]]`, `[[act]]`, `[[other]]` | Triples of group, pattern and replacement that give one spelling to a number: "12Os31/26i" is "12 Os 31/26i" |
+| `[companies] describes` | Words that only say what sort of company it is when an article stands before them: "das Ingenieurbüro Alfa GmbH" |
+| `jurisdiction` in `data/laws/<code>.tsv` | The country of a law, when the table holds laws of several |
+| `[provisions] keeps_law` | What may stand between a law and a bare provision that belongs to it as well: "Article 77 of that regulation concerns …, while Article 78" |
+| `[provisions] amends`, `amends_end` | A line that starts changes to another law ("Regulation … is amended as follows:"), to which bare provisions then belong, and the line where that ends |
+| `cite` in `[[case]]`, `court` in `[[other]]` | Group where the citation begins, when the pattern needs words before it. The court of an entry that has `kind = "case"` |
 | `[regions]` | Region code, as in `esleg:ct/ley/18/2003`, to its names. Tells laws with the same number apart |
 | `[[case]]` | `name`, `pattern` with groups `court`, `date`, `docket`, `point`, `point_part`; `id`; `more` for the next item of a list; `court` when it is fixed; `docket_court`: patterns in the docket number that show its court, when the text names none |
 | `[[act]]` | Laws known by number: `name`, `pattern` with groups `rank`, `number`, `year`, `date`; `id`; `url`; `more`; `fields`. `url_if`: a group that must be there for the `url`. `cited`: the key to look up in the table's `cited` column when it differs from `id`. Without `id`, a law that is not in the table stays unresolved |
@@ -61,7 +79,7 @@ Keep every repeat bounded (`{0,80}`, not `*`), so that no text can make a patter
 | `slugged` in `[[act]]` | Groups to spell as in an identifier: `BauO` gives `bauo` |
 | `[[other]]` | Gazettes, reports and rulings of offices: `name`, `pattern`, `id`, `kind`. `more`, with groups `item` and `date`, reads a list of dates; a date without its year takes the year of a later one |
 | `doubtful`, `doubtful_before` in `[companies]` | Forms that also mean something else (`AG`), and a pattern for what follows them then |
-| `[companies]` | `inside_name`, `not_in_name`, `before_name` (forms that stand in front, as in "SARL Dupont"), `introduces` (words before a name with no form, not part of it: "la société Dupont"; the form is then empty), `roles` (offices that end a name: "Directeur général de Dupont SA") |
+| `[companies]` | `inside_name`, `not_in_name`, `before_name` (forms that stand in front, as in "SARL Dupont"), `introduces` (words before a name with no form, not part of it: "la société Dupont"; the form is then empty), `roles` (offices that end a name: "Directeur général de Dupont SA"), `starts_name` (words of `inside_name` in capitals that may also begin a name: "EL CORTE INGLÉS") |
 | `[[companies.form]]` | `short`, `names`, `elf` (ISO 20275 code) |
 | `[[identifier]]` | `scheme`, `what`, `pattern`, `label` (a pattern or a list of them), `bare` (`true`: may stand without its label; or a stricter pattern for that case), `check` (a function in `checks.py`), `strict` (drop it when the check fails, even with a label), `strip` (pattern to take out of the value), `prefix`, `squeeze` |
 
@@ -71,19 +89,40 @@ More fields, all of them optional:
 |---|---|
 | `[language] capital_names = true` | A name listed with capitals needs them in the text too: "data act as evidence" is not the Data Act |
 | `[provisions] foreign_law` | Laws this file must not resolve ("Companies Act 2006", "UK GDPR"). A provision beside one stays unresolved |
+| `[[provisions.unit]] stands` | Words of a unit, or `true` for all of them, that is reported without its article: "Notwithstanding paragraph 1" |
+| `[provisions] foreign_named` | Those of `foreign_law` that are reported, unresolved, when they stand alone ("Companies Act 2006") |
 | `[[provisions.unit]] contract = true` | A unit that contracts use for themselves (section, clause). It joins a law only through a word of `link`, and never shares a law with an article: in "Clause 9 and Article 28 GDPR" the clause stays open |
 | `[pointing] alias`, `defines` | Longer names that a text gives a law, with a group `alias`: "(‘the Customs Code’)", "“GDPR” means Regulation …" |
 | `[pointing] amending`, `founding` | Words right before a law that show that a name after it belongs to an earlier law ("as amended by"), or to no law ("the Authority established by") |
 | `[pointing] law_word` | Last or first words of names of laws. With it, an abbreviation of the words before the bracket ("Data Processing Agreement (DPA)") is no name for a law |
 | `[pointing] same` | Groups whose name starts with `what` hold the word for the sort of act. With no such group ("thereof") the last law counts |
+| `[pointing] standing` | Words that mean the first EU treaty named in the text, however far away: "the Treaty" |
 | `[pointing] same_inside = true` | "die wet" is the last law whose title holds the word anywhere ("Algemene wet bestuursrecht"), not only at its start |
 | `[eu] bare` | CELEX letters that need no "(EU)" beside a year of four digits: `"RD"` reads "Regulation 2016/679" |
 | `[eu_cases] lead`, `lead_next` | What may stand before a case number and belongs to it: "judgment of 13 May 2014, Google Spain,". `lead_next` is for the next one: "and of 8 April 2014, …" |
 | `[eu_cases] tail` | What may follow and belongs to it: "[1963] ECR 1" |
-| `[eu_cases] joined`, `range` | Word that shows joined cases. They then give one reference with the first number, the others in `fields["joined"]` |
+| `[eu_cases] joined`, `range` | Word that shows joined cases. Each number is a reference of its own. All have the shared ECLI, and the other numbers in `fields["joined"]`; the last one carries the paragraph |
 | `[eu_cases] opinion` | Word for an Opinion of the Court |
+| `[[court]] home_names`, `home` | Names that mean this court only in a text from the country `home` (a key of `[countries]`): "Bundesverwaltungsgericht" in an Austrian text |
 | `[[court]] pattern` | Instead of names, a pattern with a group `name`: "the Riigikohus (Supreme Court, Estonia)". Later mentions of the name are found too |
 | `[[case]]`, `[[act]]`, `[[other]]` | `jurisdiction`, `score`, `ignore_case`, and for acts `kind` and `title` |
+| `[companies] introduces_many`, `list_link`, `list_words` | Words before a list of names ("les sociétés Alfa, Beta transports et Gamma"), what may stand between two of them, and the words that part them |
+| `[companies] name_words` | Small words that may belong to a name after its first word: "la société Axa assurances". Other small words end it |
+| `[companies] name_links`, `name_lead`, `name_stop` | Words that join parts of a name but never end it ("de"), what may stand before its first capital ("d'"), and a pattern that ends it |
+| `[companies] name_label`, `shown_by`, `own_name` | Labels before a name ("Nom de l'entreprise :"), what stands right after one ("(SIRET …)"), and names that need no form ("Banque Alfa", "Société générale") |
+| `[companies] not_company` | What may follow the words of `introduces` and is no company: "la société mère", a town, an office |
+| `[companies] partners`, `partner_forms` | A pattern for the list of partners in the name of a firm, and the forms that have one: "SCP Dupont, Durand et Petit" |
+| `[companies] again = true` | A company found once is found wherever the text names it again |
+| `[companies] words_in_capitals` | Forms that are also words, and so are none in running text that is all in capitals: "PRIS EN SA PREMIERE BRANCHE" |
+| `[provisions] said` | Words before a bare article that mean the article named last: "du 2° du I dudit article 56" |
+| `[provisions.eu_suffixes]` | Suffix to letter, for EU acts only: "article 28 nonies" is Article 28h |
+| `[pointing.stand_ins]` | A pronoun to the sorts of law it can mean: `"celle-ci" = ["loi", "directive"]` |
+| `[usual]` | Rank and date to the law that courts mean by them when several laws share the date. The others go in the field `also` |
+| `[[act]] known = true` | The pattern counts only for a law that the table has. For words that also mean something else, such as "ordonnance du …" |
+| `[[case]] court_form` | How to read the group `court` when it holds only a town: `"cour d'appel de {}"` |
+
+A `[[law]]` whose id is in the table needs no `title`; it then only adds names. A unit may have no `words` and no `patterns`, only `alone`.
+
 
 Names written with two or more capitals in the first word, and names of one word, must match in case. Longer names need not.
 

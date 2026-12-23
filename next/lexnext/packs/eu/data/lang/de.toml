@@ -5,6 +5,12 @@ name = "German"
 country = "de"
 slug = { "ä" = "ae", "ö" = "oe", "ü" = "ue", "ß" = "ss", "Ä" = "ae", "Ö" = "oe", "Ü" = "ue" }
 
+# Germany, Austria and Switzerland share names such as "ZPO" and "StGB": the text shows whose is meant.
+[countries]
+de = '(?<!\w)(?:BGH|BVerfGE?|BVerwGE?|BAG|BFH|BSG|BGBl\. ?(?:I|II)? S\.|Bundesgerichtshof|Bundesverfassungsgericht|Bundesrepublik|deutsche[nrsm]?|BGB|HGB|SGB|VwGO|VwVfG|InsO|Oberlandesgericht (?!Wien|Graz|Linz|Innsbruck)|Grundgesetz|HRB|GWB|VgV|VOB|Januar|Rn\.|ECLI:DE:)(?!\w)'
+at = '(?<!\w)(?:OGH|VwGH|VfGH|BVwG|VfSlg|VwSlg|RIS-Justiz|BGBl\. ?(?:I{1,3} )?Nr\.|LGBl\.|ABGB|ASVG|UGB|AngG|VwGVG|VwGG|VfGG|BVergG|B-VG|KSchG iVm|EMRK iVm|Österreich|[Öö]sterreichische[nrsm]?|Jänner|iSd|(?:Abs\.? ?\d{1,2}[a-z]?|§ ?\d{1,4}[a-z]?) ?(?:Z|lit\.? ?[a-z] Z|Ziffer) ?\d{1,2}|\d{1,2} ?Ob[AS]? ?\d{1,3}/\d{2}[a-z]|Firmenbuch|Wien|Wiener|Kollektivvertrag|ECLI:AT:)(?!\w)'
+ch = '(?<!\w)(?:BGE \d|BGer|[Ss]chweizerische[nrsm]?|Schweiz|SR \d{3}|Kantons?|kantonale[nrs]?|Bundesrat|OR|ZGB|SchKG|BGG|CHE-\d|ECLI:CH:|[1-9][A-F]_\d{1,4}/\d{4})(?!\w)'
+
 [places]
 # One key for the spellings of a place, so that "OLG Frankfurt a. M." and "OLG Frankfurt" are the same court.
 "Frankfurt" = ["Frankfurt am Main", "Frankfurt a. M.", "Frankfurt a.M.", "Frankfurt/Main", "Frankfurt/M.", "Frankfurt a. Main"]
@@ -26,12 +32,19 @@ slug = { "ä" = "ae", "ö" = "oe", "ü" = "ue", "ß" = "ss", "Ä" = "ae", "Ö" =
 "Charlottenburg" = ["Berlin-Charlottenburg"]
 
 [ordinals]
-1 = ["erste(r|n|s|)", "1."]
-2 = ["zweite(r|n|s|)", "2."]
-3 = ["dritte(r|n|s|)", "3."]
-4 = ["vierte(r|n|s|)", "4."]
-5 = ["fünfte(r|n|s|)", "5."]
-6 = ["sechste(r|n|s|)", "6."]
+-1 = ["letzte(r|n|s|m|)"]
+-2 = ["vorletzte(r|n|s|m|)"]
+# "Absatz eins": so the Austrian law database writes "Abs. 1" out for screen readers.
+1 = ["erste(r|n|s|m|)", "1.", "eins"]
+2 = ["zweite(r|n|s|m|)", "2."]
+3 = ["dritte(r|n|s|m|)", "3."]
+4 = ["vierte(r|n|s|m|)", "4."]
+5 = ["fünfte(r|n|s|m|)", "5."]
+6 = ["sechste(r|n|s|m|)", "6."]
+7 = ["siebte(r|n|s|m|)", "siebente(r|n|s|m|)"]
+8 = ["achte(r|n|s|m|)"]
+9 = ["neunte(r|n|s|m|)"]
+10 = ["zehnte(r|n|s|m|)"]
 
 # ---------------------------------------------------------------- pieces of pattern
 
@@ -185,14 +198,14 @@ seat = [
 "Berlin-Charlottenburg", "Dillingen a. d. Donau", "Neuburg a. d. Donau", "Wien",
 ]
 place = '<seat>(?: ?\((?:Oder|Saale|Spree|Eider|Donau|Jagst|Ems)\))?'
-decision = '(?i:(?:(?:Teil|Grund|End|Zwischen|Versäumnis|Anerkenntnis|Schluss|Revisions|Berufungs|Kammer|Senats|Vorlage|Hinweis|Nichtannahme|Beweis|Kosten|Verweisungs|Vorabentscheidungs|Leit|Plenar|Prozesskostenhilfe|Eil|Berichtigungs|Stattgabe|Nichtzulassungs)[- ]?)?(?:urteil(?:|e|s|es|en)|beschl(?:uss|uß|usses|üsse|üssen|üße)|bescheid(?:|e|es)|entscheidung(?:|en)|verfügung(?:|en)|ersuchen)|gerichtsbescheid(?:|e|es)|urt\.|beschl\.|entsch\.|vfg\.)(?!\w)|(?:U|B|GB)\.(?= ?v)'
+decision = '(?:(?i:(?:(?:Teil|Grund|End|Zwischen|Versäumnis|Anerkenntnis|Schluss|Revisions|Berufungs|Kammer|Senats|Vorlage|Hinweis|Nichtannahme|Beweis|Kosten|Verweisungs|Vorabentscheidungs|Leit|Plenar|Prozesskostenhilfe|Eil|Berichtigungs|Stattgabe|Nichtzulassungs)[- ]?)?(?:urteil(?:|e|s|es|en)|beschl(?:uss|uß|usses|üsse|üssen|üße)|bescheid(?:|e|es)|entscheidung(?:|en)|verfügung(?:|en)|ersuchen)|gerichtsbescheid(?:|e|es)|urt\.|beschl\.|entsch\.|vfg\.)(?!\w)|(?:U|B|GB)\.(?= ?v))'
 # Case numbers. "VI ZR 123/18", "6 C 12.14", "B 12 KR 3/20 R", "2-03 O 5/19", "M 10 K 19.30123", "25 W (pat) 51/19".
 docket = '(?:(?:LVerfG|VerfGH|VerfG|VGH(?= [ABN] )|Vf\.|AN|Au|RN|RO|[ABKLMSW]) ?)?(?:(?:\d{1,2}/\d{1,2}[a-z]?(?= [A-Z])|[IVX]{1,5}[a-z]?|\d{1,4}[a-z]{0,2}(?:-\d{1,3})?|[IVX]{1,4}-\d{1,3}) ?|[IVX]{1,4}-)?[A-ZÄÖÜ][A-Za-zÄÖÜäöü]{0,9}(?: ?\([A-Za-z]{1,8}\.?\))?(?:[ -](?:[A-Z]{1,4}[a-z]?|\d{1,4} (?:Js|Ds|UJs|AR)))?(?: ?\([A-Za-z]{1,8}\.?\))? ?(?:\d{1,6}(?:[-–]\d{1,3})?/\d{2}(?!\d)|\d{2}\.\d{2,6}(?![\d.])|\d{1,6}\.\d{2}(?![\d.]))(?:\.[A-Z]{1,6}(?:\.[A-Z]{1,3})?(?!\w))?(?:(?: (?:B ER|ER B|R KL|R|B|BH|ER|NZB|KL|RG|S|C|SH|E|F|AK|PKH|EK|WA|ZVW|Kart|WEG|Wx|UF|e|PKW|D|GR|KN|PE|EU|SB|FG|Kg|G|SN|MD|HAL|HGW|A)(?![\w.]))){0,2}(?: ?\([A-Z]{1,3}\d?\))?'
 date_link = '(?:,| ?\([^()\n]{1,40}\))?(?: ?[-–—,;:(])?(?: ?(?:mit dem |zum |zu )?(?:Aktenzeichen|Geschäftszeichen|Az\.?|Gz\.|AZ)(?: ?:)?)? ?[-–—(]? ?(?:(?:BVerwG|BVerfG|BAG|BGH|BFH|BSG|OVG|VGH|VG|LSG|LAG|FG|KG|OLG|LG|AG)(?: [A-Z]{2,3}(?= \d))? (?![ABN] ))?'
-a_court = '(?:gericht|gerichts|gerichtshof|gerichtshofs|[A-Za-z]{0,5}(?:VerfG|VerwG|VGH|OVG|OLG|OGH|LAG|LSG|ArbG|EuGH|EuG|EGMR|BGH|BFH|BAG|BSG|KG|LG|AG|VG|SG|FG))(?!\w)'
+a_court = '(?:gericht|gerichts|gerichtshof|gerichtshofs|[A-Za-z]{0,5}(?:VerfG|VerwG|VGH|OVG|OLG|OGH|LAG|LSG|ArbG|EuGH|EuG|EGMR|BGH|BFH(?!/NV)|BAG|BSG|KG|LG|AG|VG|SG|FG))(?!\w)'
 # What may stand between a decision and its margin number: "NJW 2020, 123", "juris".
 reports = '(?:(?!<a_court>|<date>|v\. |vom )[^;()\n]){0,60}?'
-margin = '(?:Rn\.|Rdnrn?\.|Rdn\.|Randnr\.|Randnummern?|Randziffern?|RdNr\.|Rz\.|Tz\.|Rn|Tn\.)'
+margin = '(?:Rn\.|Rdnrn?\.|Rdn\.|Randnr\.|Randnummern?|Randziffern?|RdNr\.|Rz\.?|Tz\.?|Rn|Rdnr|RdNr|Rdn|Tn\.|Punkt)'
 pin = '(?: ?[-–])?<reports>,? ?\(?<margin> ?(?P<point>\d{1,4})'
 register_court = '(?:Amtsgerichts?|AG|Registergerichts?|Handelsregisters?|HR|Handelsregister des Amtsgerichts|Genossenschaftsregister|Vereinsregister|Partnerschaftsregister)'
 
@@ -266,25 +279,32 @@ months = [
 ]
 written = ['\d{1,2}\. ?<month> \d{4}']
 patterns = [
-  '(?<!\w)(?:(?P<day>\d{1,2})\. ?)?(?P<month><month>)(?: des Jahres)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?:(?P<day>\d{1,2})\\?\. ?)?(?P<month><month>)(?: des Jahres)? (?P<year>\d{4})(?!\w)',
   '(?<!\w)(?P<day>[a-zäöüß]{4,20}ten) (?P<month><month>) (?P<year_words>zweitausend\w*|neunzehnhundert\w*)',
 ]
 
 # ---------------------------------------------------------------- provisions
 
 [provisions]
+said = '(?<!\w)(?:diese[mrs]?|jene[mrs]?|genannten?|erwähnten?|besagte[nmrs]?|zitierten?) (?:Art|§)'
 owner = '(?:ihre[mnrs]?|seine[mnrs]?|dessen|deren)'
 separator = '(?:(?:,|;) ?(?:und|oder|sowie)(?!\w)|,|;|/|(?:und|oder|sowie|beziehungsweise)(?!\w)|bzw\.|u\.)'
 range = '(?:bis|[-–—])'
-joiner = '(?:,? ?\(?(?:jeweils |auch )?(?:i\. ?V\. ?m\.|i\. ?V\. ?mit|iVm\.?|in Verbindung mit|i\. ?Verb\. ?m\.)(?: (?:den|dem|der)(?!\w))?)'
+joiner = '(?:,? ?\(?(?:jeweils |auch )?(?:i\. ?V\. ?m\.|i\. ?V\. ?mit|iVm\.?|in Verbindung mit|i\. ?Verb\. ?m\.)(?: (?:den|dem|der)(?!\w))?(?: ?,(?= ?(?:Paragraph|Art|§)))?)'
+outward = '(?:des|der|von|im|in|aus|zu)(?= ?(?:§|Art|Anl|Anh|Abs|Unterabs|Satz|Kap|Erw))'
 following = '(?:f{1,2}\.?(?!\w)|fortfolgende(?!\w)|folgende(?!\w))'
 link = '\)?(?: ?(?:f{1,2}\.?|fortfolgende|folgende)(?!\w))?(?: ?,)?(?: (?:a\. ?F\.|n\. ?F\.)(?: des)?)?(?: (?:des|der|dem|im|in der|vom|zum|zur|zu den|von))?(?: (?:geltenden|genannten|deutschen|neuen|alten|früheren|zitierten|österreichischen|schweizerischen|bayerischen))?'
 link_back = '(?: ?— ?| – (?=Art)|[\s,:(]{1,5})'
 unknown_law = '[A-ZÄÖÜ][\w-]{0,20}(?:G|VO|O|V|GB|StG)(?:[- ](?:NRW|NW|BW|SH|LSA|RP|MV|HE|SL|BE|BB|HB|HH|NI|TH|SN|ST|Bln|Bbg|M-V|LSA|Nds\.?|[IVX]{1,4}|\d{4}))?(?!\w)'
 
+# "Artikel 1 des Gesetzes … wird wie folgt geändert:", "aus dem Waffengesetz:" before a list
+amends = '(?:(?:wird|werden) (?:wie folgt|folgendermaßen) geändert|(?:[Gg]esetz(?:|es|s|buch|buchs|buches)|[Oo]rdnung|[A-ZÄÖÜ]{2,6}G?)(?: \d{4})?) ?:[ \t]{0,8}\n(?=\s{0,40}(?:(?:[a-zäöü]{1,2}|\d{1,3})[.)]|[-–•*]))'
+amends_end = '\n[^\S\n]{0,40}\n(?!\s{0,60}(?:(?:[a-zäöü]{1,2}|\d{1,3})[.)]|[-–•*„"§]|\(\d))|\n#{1,6} |\n(?:Artikel|Art\.) \d{1,3} ?\n'
+
 [[provisions.unit]]
 name = "annex"
-words = ["Anhang", "Anhänge", "Anlage"]
+words = ["Anhang", "Anhangs", "Anhänge(|n)", "Anlage(|n)", "Anl."]
+patterns = ['\d{1,2}(?:\.\d{1,2}){1,2}(?![\d.]*\d)']
 shapes = ["roman", "arabic"]
 opens = true
 
@@ -296,7 +316,8 @@ opens = true
 
 [[provisions.unit]]
 name = "article"
-words = ["Artikel(|n|s)", "Art.", "Art"]
+words = ["Artikel(|n|s)", "Art.", "Artt.", "Art"]
+glued = ["Art"]
 plural = ["Artikeln", "Artikel", "Art."]
 shapes = ["arabic", "roman"]
 opens = true
@@ -319,14 +340,20 @@ opens = true
 
 [[provisions.unit]]
 name = "paragraph"
-words = ["Abs.", "Abs", "Absatz", "Absätze(|n)"]
+words = ["Abs.", "Abs", "Absatz", "Absatzes", "Absätze(|n)"]
+glued = ["Abs"]
 plural = ["Absätze(|n)"]
+patterns = ['eins(?!\w)']
 shapes = ["arabic", "roman"]
+stands = ["Abs.", "Absatz", "Absätze(|n)"]
+ordinal_before = true
 
 [[provisions.unit]]
 name = "subparagraph"
-words = ["Unterabs.", "UAbs.", "Unterabsatz", "UA"]
+words = ["Unterabs.", "Unterabs", "UAbs.", "UAbs", "Uabs.", "UnterAbs.", "Unterabsatz", "Unterabsatzes", "Unterabsätze(|n)", "UA"]
+plural = ["Unterabsätze(|n)"]
 shapes = ["arabic"]
+ordinal_before = true
 
 # "§ 1 Abs. 2 Abschn. V Nr. 37 VTV"
 [[provisions.unit]]
@@ -336,19 +363,25 @@ shapes = ["roman", "arabic", "capital"]
 
 [[provisions.unit]]
 name = "sentence"
-words = ["Satz", "Sätze(|n)", "S."]
+words = ["Satz", "Satzes", "Sätze(|n)", "S.", "S"]
 plural = ["Sätze(|n)"]
+patterns = ['eins(?!\w)']
 shapes = ["arabic"]
+ordinal_before = true
 
 [[provisions.unit]]
 name = "number"
-words = ["Nr.", "Nrn.", "Nummer(|n)", "Ziff.", "Ziffer(|n)", "Nr", "Z"]
+words = ["Nr.", "Nrn.", "Nummer(|n)", "Ziff.", "Ziffer(|n)", "Ziff", "Nr", "Z", "Z."]
+glued = ["Z", "Nr"]
 plural = ["Nrn.", "Nummern", "Ziffern"]
+patterns = ['eins(?!\w)', '\d{1,3}\.\d{1,2}(?![\d.]*\d)']
 shapes = ["arabic"]
 
 [[provisions.unit]]
 name = "letter"
-words = ["Buchst.", "Buchst", "Buchstabe(|n)", "Buchstb.", "lit.", "Lit.", "Bst."]
+words = ["Buchst.", "Buchst", "Buchstabe(|n)", "Buchstb.", "lit.", "Lit.", "lit", "Litera", "litera", "Bst.", "Buchst"]
+glued = ["lit"]
+glued_to = '[a-z](?!\w)'
 plural = ["Buchstaben"]
 shapes = ["letter"]
 
@@ -376,18 +409,20 @@ shapes = ["arabic"]
 
 [[provisions.unit]]
 name = "sentence"
-words = ["Satz", "S."]
+words = ["Satz", "S.", "S"]
+patterns = ['eins(?!\w)']
 shapes = ["arabic"]
+ordinal_before = true
 
 [[provisions.unit]]
 name = "sentence_half"
-words = ["Halbs.", "HS", "HS.", "Halbsatz", "Hs.", "Hs", "Hbs.", "HalbS."]
+words = ["Teilsatz", "Teils.", "Halbs", "Halbsatzes", "Halbs.", "HS", "HS.", "Halbsatz", "Hs.", "Hs", "Hbs.", "HalbS."]
 shapes = ["arabic"]
 ordinal_before = true
 
 [[provisions.unit]]
 name = "alternative"
-words = ["Alt.", "Alternative", "Var.", "Variante", "Fall", "Spiegelstrich"]
+words = ["Alt.", "Alt", "Var", "Tatbestand", "Fall", "TS", "Alternative", "Var.", "Variante", "Fall", "Spiegelstrich"]
 shapes = ["arabic"]
 ordinal_before = true
 
@@ -395,11 +430,13 @@ ordinal_before = true
 [[provisions.tight]]
 after = "section"
 unit = "paragraph"
-pattern = '\s([IVX]{1,5})(?![\w.])(?!\s?[A-Z]{1,2}\s\d)'
+roman = true
+pattern = '\s([IVX]{1,5}[a-z]?)(?![\w.])(?!\s?[A-Z]{1,2}\s\d)'
 
 [[provisions.tight]]
 after = "article"
 unit = "paragraph"
+roman = true
 pattern = '\s([IVX]{1,5})(?![\w.])(?!\s?[A-Z]{1,2}\s\d)'
 
 [[provisions.tight]]
@@ -407,12 +444,30 @@ after = "paragraph"
 unit = "sentence"
 pattern = '(?<=[IVX])\s(\d{1,2})(?![\d/]|\.\s?[A-ZÄÖÜ\d]|\s?[%€])'
 
+# "§ 97 (4) GWB", but not the first words of a paragraph: "§ 4 (1) Der Antrag"
+[[provisions.tight]]
+after = "section"
+unit = "paragraph"
+pattern = '\s?\((\d{1,2}[a-z]?)\)(?!\s{0,3}(?:[A-ZÄÖÜ][a-zäöüß]+\s|\d))'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '\s?\((\d{1,2}[a-z]?)\)(?!\s{0,3}(?:[A-ZÄÖÜ][a-zäöüß]+\s|\d))'
+
+# "lit. a) aa)", "Buchst. b aa"
+[[provisions.tight]]
+after = "letter"
+unit = "subletter"
+pattern = ',?\s{0,2}((?:aa|bb|cc|dd|ee|ff|gg|hh)\)?)(?!\w)'
+
 [pointing]
 # In German the brackets follow the name at once: "Wiener Übereinkommen … vom 18.04.1961 (WÜD)".
 alias_reach = 24
+alias = '\([^()\n]{0,60}?(?:im Folgenden|im folgenden|nachfolgend|nachstehend|fortan|künftig|kurz|im Weiteren)(?: (?:nur|auch|kurz|als|bezeichnet als|noch))?[:,]? ?(?:(?:der|die|das) )?[„“”"«»‚‘\x27]?(?P<alias>(?:[A-ZÄÖÜ][\wäöüß-]{0,30} ?){0,2}?(?:[\w-]{0,40}(?:[Rr]ichtlinie|[Vv]erordnung|[Gg]esetz|[Bb]eschluss|[Oo]rdnung|[Vv]ertrag|[Kk]onvention|[Aa]bkommen|[Üü]bereinkommen|[Cc]harta)|(?!(?:AG|OHG|KG|UG|WEG|BV|NV)(?!\w))[A-ZÄÖÜ][\wÄÖÜäöü-]{0,14}(?:G|VO|RL|V|O|GB|K|Ü|A))(?: \d{4})?)[„“”"«»‘’\x27]? ?\)'
 alias_form = '(?!(?:BFH|BGH|BVerwG|BSG|BAG|BVerfG|EuGH|EuG|EGMR|BPatG|O?VG|VGH|FG|O?LG|LAG|LSG|EUR|GBA|BAMF|BSH|RKI|USA|GmbH|OHG|AG|KG|GbR|SE|UG|WEG|DDR|BRD)$)[\w-]*[A-Za-zÄÖÜäöü]'
 own = '(?:diese[rs]|der vorliegenden|des vorliegenden) (?:Verordnung|Richtlinie|Gesetzes|Beschlusses|Vertrag(?:e?s))(?!\w)'
-same = '(?:der|die|des|dem|den)selben (?P<what>Verordnung|Richtlinie|Gesetz(?:es)?)|(?:der|des) (?:genannten|erwähnten) (?P<what2>Verordnung|Richtlinie|Gesetzes)'
+same = '(?:der |des )?leg\.? ?cit\.?|(?:der|die|des|dem|den)selben (?P<what>Verordnung|Richtlinie|Gesetz(?:es)?)|(?:der|des) (?:genannten|erwähnten) (?P<what2>Verordnung|Richtlinie|Gesetzes)'
 
 # ---------------------------------------------------------------- EU law
 
@@ -424,7 +479,7 @@ and = '(?:und|sowie|oder|bzw\.)'
 issuer = '(?:des (?:Rates|Europäischen Parlaments und des Rates)|der Kommission)'
 
 [eu.words]
-R = ["(|Durchführungs|Delegierte |Delegierten |Grund|Rahmen)Verordnung(|en)", "(|D|Del)VO"]
+R = ["(|Durchführungs|Delegierte |Delegierten |Grund|Rahmen)Verordnung(|en)", "(|D|Del)VO", "(Durchführungs|Durchf|Grund|EU|EG)-VO"]
 L = ["(|Durchführungs|Delegierte |Delegierten |Rahmen)Richtlinie(|n)", "RL"]
 D = ["(|Durchführungs|Delegierter |Delegierten |Rahmen)(B|b)eschl(uss|usses|üsse|üssen|uß)", "Entscheidung(|en)"]
 H = ["Empfehlung(|en)"]
@@ -495,6 +550,63 @@ id = "gmsogb"
 name = "Gemeinsamer Senat der obersten Gerichtshöfe des Bundes"
 names = ["Gemeinsame(r|n) Senat(|s) der obersten Gerichtshöfe des Bundes"]
 abbr = ["GmS-OGB", "GmSOGB"]
+
+# Austria and Switzerland
+
+[[court]]
+id = "ogh"
+name = "Oberster Gerichtshof"
+names = ["Oberste(r|n) Gerichtshof(|s|es)"]
+abbr = ["OGH"]
+
+[[court]]
+id = "vwgh"
+name = "Verwaltungsgerichtshof"
+home = "at"
+home_names = ["Verwaltungsgerichtshof(|s|es)"]
+names = ["österreichische(r|n) Verwaltungsgerichtshof(|s|es)"]
+abbr = ["VwGH"]
+
+[[court]]
+id = "vfgh"
+name = "Verfassungsgerichtshof"
+home = "at"
+home_names = ["Verfassungsgerichtshof(|s|es)"]
+names = ["österreichische(r|n) Verfassungsgerichtshof(|s|es)"]
+abbr = ["VfGH"]
+
+[[court]]
+id = "bvwg"
+name = "Bundesverwaltungsgericht (Österreich)"
+home = "at"
+home_names = ["Bundesverwaltungsgericht(|s|es)"]
+abbr = ["BVwG"]
+
+[[court]]
+id = "bfg"
+name = "Bundesfinanzgericht"
+names = ["Bundesfinanzgericht(|s|es)"]
+abbr = ["BFG"]
+
+[[court]]
+id = "lvwg"
+name = "Landesverwaltungsgericht"
+names = ["Landesverwaltungsgericht(|s|es)"]
+abbr = ["LVwG"]
+place = true
+places = '(?:Wien|Niederösterreich|Oberösterreich|Salzburg|Tirol|Vorarlberg|Kärnten|Steiermark|Burgenland|NÖ|OÖ)'
+
+[[court]]
+id = "bger"
+name = "Schweizerisches Bundesgericht"
+names = ["Schweizerische(s|n) Bundesgericht(|s|es)"]
+abbr = ["BGer"]
+
+[[court]]
+id = "bvger"
+name = "Schweizerisches Bundesverwaltungsgericht"
+names = ["Schweizerische(s|n) Bundesverwaltungsgericht(|s|es)"]
+abbr = ["BVGer"]
 
 [[court]]
 id = "cjeu"
@@ -1015,17 +1127,125 @@ score = 0.8
 more = '(?:<reports>)(?:\)?;|,|und|sowie) (?:und |sowie )?(?P<item>(?:<decision> )?(?:vom |v\. )?(?P<date><date>)<date_link>(?P<docket>(?:\d{1,2} (?:CN|C|B|BN|A|VR|AV|WB|WDB?|WNB|P|PB|KSt|PKH)|Gr\. ?Sen\.) \d{1,4}\.\d{2}(?![\d.,]|\s?(?:€|EUR|Euro|%|Uhr))(?: ?\([A-Z]{1,2}:[^()\n]{1,20}\))?))(?P<point_part><pin>)?'
 
 
+# Austria: "VwGH 15.5.2020, Ra 2019/08/0123", "OGH 9 Ob 19/22z", "VfGH 12.3.2014, B 166/2013"
+[[case]]
+name = "at.vwgh"
+jurisdiction = "at"
+court = "vwgh"
+ignore_case = false
+id = "atcase:vwgh/{docket}"
+tidy = [["docket", "^Zln?e?n?\\.? ?", ""], ["docket", "^([A-Z][a-z])\\.? ?", "\\1 "]]
+pattern = '(?<![\w-])(?:(?:VwGH|Verwaltungsgerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.vwgh.docket"
+jurisdiction = "at"
+court = "vwgh"
+ignore_case = false
+id = "atcase:vwgh/{docket}"
+tidy = [["docket", "^Zln?e?n?\\.? ?", ""], ["docket", "^([A-Z][a-z])\\.? ?", "\\1 "]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>(?:Ra|Ro|Fr|Ko|So|Fe)\.? ?\d{4}/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:(?:Ra|Ro|Fr|Ko|So|Fe|Rv|Fs)\.? ?\d{4}|(?:Zl\.? ?|Zlen\. ?)?(?:19|20)?\d{2})/\d{2}/\d{4}(?!\d)(?:-\d{1,3}(?!\d))?))(?P<point_part><pin>)?'
+
+# "Der Verfassungsgerichtshof hat in seinem Erkenntnis vom 16. Dezember 2025, E1209-1210/2025, …": only this court has such numbers
+[[case]]
+name = "at.vfgh.docket"
+jurisdiction = "at"
+court = "vfgh"
+ignore_case = false
+id = "atcase:vfgh/{docket}"
+tidy = [["docket", "^([A-Z]+(?: I+)?) ?(?=\\d)", "\\1 "]]
+pattern = '(?<![\w-])(?:Erkenntnis(?:ses|se)?|Beschluss(?:es)?) vom (?P<date><date>),? ?(?P<docket>[EGUV] ?\d{1,5}(?:[-–]\d{1,5})?/(?:19|20)\d{2})(?!\d)(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.vfgh"
+jurisdiction = "at"
+court = "vfgh"
+ignore_case = false
+id = "atcase:vfgh/{docket}"
+tidy = [["docket", "^([A-Z]+(?: I+)?) ?(?=\\d)", "\\1 "], ["docket", " ?ua\\.?$", ""]]
+pattern = '(?<![\w-])(?:(?:VfGH|Verfassungsgerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>(?:[ABGEUVWK]|W I{1,3}|WI{1,3}|SV|UA|KI|KR|W I-\d) ?\d{1,4}(?:[-–]\d{1,4})?/(?:19|20)?\d{2}(?!\d)(?: ?ua\.?)?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>(?:[ABGEUVWK]|W I{1,3}|WI{1,3}|SV|UA|KI|KR|W I-\d) ?\d{1,4}(?:[-–]\d{1,4})?/(?:19|20)?\d{2}(?!\d)(?: ?ua\.?)?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.ogh"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:ogh/{docket}"
+tidy = [["docket", "^(\\d+) ?([A-Z][a-zA-Z ]*?) ?(\\d+/\\d+) ?", "\\1 \\2 \\3"]]
+pattern = '(?<![\w-])(?:(?:OGH|Oberste[rn] Gerichtshof(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.ogh.docket"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:ogh/{docket}"
+tidy = [["docket", "^(\\d+) ?([A-Z][a-zA-Z ]*?) ?(\\d+/\\d+) ?", "\\1 \\2 \\3"]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Fsc|Nd|Ds) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>\d{1,2} ?(?:Ob|ObA|ObS|Os|Ns|Nc|Ok|Bkd|Bkv|Fsc|Nd|Ds|Ob A) ?\d{1,3}/\d{2}(?: ?[a-z](?!\w))?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.bvwg"
+jurisdiction = "at"
+court = "bvwg"
+ignore_case = false
+id = "atcase:bvwg/{docket}"
+tidy = [["docket", "/\\d+[A-Z]?$", ""]]
+pattern = '(?<![\w-])(?:(?:BVwG|Bundesverwaltungsgericht(?:e?s)?)(?:[- ]Erkenntnis)?(?: ?\([^()\n]{1,30}\))?,? ?(?:<decision> |Erk(?:enntnis|\.) )?(?:(?:vom |v\. ?)?(?P<date><date>),? ?)?(?:(?:zu |GZ:? ?|Zl\.:? ?|Az\.:? ?))?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+
+[[case]]
+name = "at.bvwg.docket"
+jurisdiction = "at"
+court = "bvwg"
+ignore_case = false
+id = "atcase:bvwg/{docket}"
+tidy = [["docket", "/\\d+[A-Z]?$", ""]]
+pattern = '(?<![\w-])(?:(?:Erkenntnis |<decision> )?(?:vom |v\. ?)?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?)(?P<point_part><pin>)?'
+more = '(?:<reports>)(?:\)?;|,|und|sowie|bzw\.) ?(?:und |sowie |VwGH |OGH |VfGH )?(?P<item>(?:(?:vom )?(?P<date><date>),? ?)?(?P<docket>[WGLI]\d{3} \d{7}-\d(?:/\d{1,3}[A-Z]?)?))(?P<point_part><pin>)?'
+
+# "RIS-Justiz RS0114932"
+[[case]]
+name = "at.rechtssatz"
+jurisdiction = "at"
+court = "ogh"
+ignore_case = false
+id = "atcase:rs/{docket}"
+pattern = '(?<!\w)(?:RIS-Justiz,? )?(?P<docket>RS\d{7})(?!\d)'
+more = '(?:,|;|und) ?(?P<item>(?:RIS-Justiz )?(?P<docket>RS\d{7}))(?!\d)'
+
+# "Urteil des Bundesgerichts 2C_123/2019 vom 1. Mai 2020"
+[[case]]
+name = "ch.bger"
+jurisdiction = "ch"
+court = "bger"
+ignore_case = false
+id = "chcase:bger/{docket}"
+pattern = '(?<!\w)(?:(?:(?:BGer|<decision>(?: des (?:Schweizerischen )?Bundesgerichts?)?),? )?(?:Nr\. )?(?P<docket>[1-9][A-G]_\d{1,4}/\d{4})(?:,? (?:vom )?(?P<date><date>))?)'
+
+# "Senat, Beschluss vom 4. November 2019 - L 11 KA 27/19 B": a court cites itself
+[[case]]
+name = "de.senate"
+ignore_case = false
+pattern = '(?<!\w)(?:Senat|(?:des |der )?(?:erkennenden Senats|beschließenden Senats|Kammer)),? <decision>,? (?:vom |v\. ?)(?P<date><date>)<date_link>(?P<docket><docket>)(?: ?\[[A-Z]\])?(?P<point_part><pin>)?'
+score = 0.7
+
 [[case]]
 name = "de.docket"
 ignore_case = false
-pattern = '(?<!\w)(?:Aktenzeichen|Geschäftszeichen|Geschäftsnummer|Az\.|AZ|Az) ?:? ?(?P<docket><docket>)'
+pattern = '(?<!\w)(?:Aktenzeichen|Geschäftszeichen|Geschäftsnummer|Az\.|AZ|Az) ?:? ?(?P<docket><docket>(?:[a-z](?!\w))?)'
 score = 0.5
 
 [[case]]
 name = "de.echr"
 ignore_case = false
-pattern = '(?<![\w-])EGMR(?: ?\([^()\n]{1,30}\))?,? (?:<decision> )?(?:(?:vom |v\. )?(?P<date><date>))[^;\n]{0,80}?(?P<docket>\d{3,5}/\d\d)(?!\d)(?P<point_part><pin>)?'
+pattern = '(?<![\w-])EGMR(?: ?\([^()\n]{1,30}\))?,? (?:<decision> )?(?:(?:vom |v\. )?(?P<date><date>))[^;\n]{0,80}?(?P<docket>\d{1,2}\.?\d{3}/\d\d)(?!\d)(?P<point_part><pin>)?'
 id = "echr:{docket}"
+tidy = [["docket", "\\.", ""]]
 jurisdiction = "int"
 court = "echr"
 
@@ -1052,9 +1272,25 @@ pattern = '(?<!\w)(?P<series>SozR|Breith|Buchholz)(?: (?P<volume>\d{1,2}[-–]\d
 id = "dereport:{series}/{volume}/{first}/{number}"
 
 [[other]]
+name = "at.gazette"
+jurisdiction = "at"
+ignore_case = false
+pattern = '(?<!\w)(?P<series>d?RGBl|BGBl|StGBl|LGBl)\.? ?(?:(?P<part>I{1,3}) )?(?:Nr\.? ?)?(?P<number>\d{1,4})/(?P<year>(?:18|19|20)\d\d)(?!\d)'
+id = "atoj:{series}/{year}/{number}"
+
+[[other]]
+name = "at.reports"
+kind = "case"
+jurisdiction = "at"
+ignore_case = false
+pattern = '(?<!\w)(?P<series>VfSlg|VwSlg|SZ|SSt)\.? ?(?:Nr\. ?)?(?P<number>\d{1,2}[./]?\d{1,3})(?: ?[AF](?!\w))?(?:/(?P<year>(?:19|20)\d\d))?(?!\d)'
+id = "atreport:{series}/{number}"
+tidy = [["number", "[./]", ""]]
+
+[[other]]
 name = "de.gazette"
 ignore_case = false
-pattern = '(?<!\w)(?:BGBl|RGBl|BGBL)\.?(?:,? (?P<year>(?:18|19|20)\d\d))?(?:,? (?:Teil )?(?P<part>I{1,3})(?!\w))?(?:,? (?P<year_after>(?:18|19|20)\d\d))?(?:,? ?(?:S\.|Seite|Nr\.) ?(?P<number>\d{1,5}[a-z]?)|, ?(?P<number_after>\d{1,5}))(?: ?, ?(?:ber\.|berichtigt) ?(?:S\. ?)?\d{1,5})?'
+pattern = '(?<!\w)(?:BGBl|RGBl|BGBL)\.?(?:,? (?P<year>(?:18|19|20)\d\d))?(?:,? (?:Teil )?(?P<part>I{1,3})(?!\w))?(?:,? (?P<year_after>(?:18|19|20)\d\d))?(?:,? ?(?:S\.|Seite|Nr\.) ?(?P<number>\d{1,5}[a-z]?)(?!\d|/\d)|, ?(?P<number_after>\d{1,5}))(?: ?, ?(?:ber\.|berichtigt) ?(?:S\. ?)?\d{1,5})?'
 id = "deoj:bgbl/{part}/{year}/{number}"
 
 [[other]]
@@ -1254,6 +1490,7 @@ names = ["VV RVG", "VV-RVG", "RVG VV", "RVG-VV", "VVRVG"]
 
 [[law]]
 id = "int:echr"
+same_as = ["deleg:mrk"]
 title = "Europäische Menschenrechtskonvention"
 names = ["EMRK", "Europäische(|n|r) Menschenrechtskonvention", "(Europäische |Europäischen |)Konvention zum Schutz(|e) der Menschenrechte und Grundfreiheiten"]
 kind = "treaty"
@@ -1261,6 +1498,7 @@ jurisdiction = "int"
 
 [[law]]
 id = "int:refugee-convention"
+same_as = ["deleg:flueabk"]
 title = "Abkommen über die Rechtsstellung der Flüchtlinge"
 names = ["Genfer Flüchtlingskonvention", "Abkommen(|s) über die Rechtsstellung der Flüchtlinge"]
 ambiguous = ["GFK", "GK"]
@@ -1269,6 +1507,7 @@ jurisdiction = "int"
 
 [[law]]
 id = "int:cisg"
+same_as = ["deleg:unwavtruebk"]
 title = "UN-Kaufrecht"
 names = ["CISG", "UN-Kaufrecht(|s)", "Übereinkommen(|s) der Vereinten Nationen über (den internationalen Warenkauf|Verträge über den internationalen Warenkauf)"]
 kind = "treaty"
@@ -1283,6 +1522,7 @@ jurisdiction = "int"
 
 [[law]]
 id = "int:epc"
+same_as = ["deleg:eupatuebk"]
 title = "Europäisches Patentübereinkommen"
 names = ["EPÜ", "EPÜ 1973", "EPÜ 2000", "Europäische(s|n) Patentübereinkommen(|s)"]
 kind = "treaty"
@@ -1294,6 +1534,18 @@ title = "Dublin-II-Verordnung"
 names = ["Dublin II VO", "Dublin-II-VO", "Dublin II-VO", "Dublin-II-Verordnung", "Dublin II-Verordnung"]
 jurisdiction = "eu"
 fields = { celex = "32003R0343" }
+
+[[law]]
+id = "celex:12016E"
+names = ["AEUV", "Vertrag(|s|es) über die Arbeitsweise der (Europäischen Union|EU)"]
+
+[[law]]
+id = "celex:12016M"
+names = ["EUV", "EU-Vertrag(|s|es)", "Vertrag(|s|es) über die Europäische Union"]
+
+[[law]]
+id = "celex:12016P"
+names = ["GRCh", "GRC", "EU-GRCh", "EU-Grundrechtecharta", "Grundrechtecharta", "Grundrechte-Charta", "Charta der Grundrechte(| der (Europäischen Union|EU))"]
 
 [[law]]
 id = "celex:32016R0679"
@@ -2232,8 +2484,9 @@ jurisdiction = "de-ni"
 # ---------------------------------------------------------------- companies
 
 [companies]
+describes = '[A-ZÄÖÜ][\wäöüß-]*(?:büro|unternehmen|firma|konzern|kanzlei|agentur|hersteller(?:in)?|händler(?:in)?|betreiber(?:in)?|anbieter(?:in)?|versicherer(?:in|s)?|dienstleister(?:in)?|lieferant(?:in)?|[Pp]rojektgesellschaft|[Tt]ochtergesellschaft|[Ff]luggesellschaft|[Kk]onzerngesellschaft|[Oo]bjektgesellschaft|[Bb]etreibergesellschaft|[Hh]oldinggesellschaft|erin|ärin|orin|antin|entin)'
 inside_name = ["und", "u.", "für", "am", "an", "von", "zur", "de", "the", "of", "and", "for"]
-not_in_name = ["Die", "Der", "Das", "Den", "Dem", "Des", "Diese", "Dieser", "Eine", "Einer", "Ein", "Firma", "Fa.", "Firmen", "Beklagte", "Beklagten", "Klägerin", "Kläger", "Klägers", "Streithelferin", "Nebenintervenientin", "Antragstellerin", "Antragsgegnerin", "Beschwerdeführerin", "Beigeladene", "Beigeladenen", "Revision", "Schuldnerin", "Gläubigerin", "Insolvenzschuldnerin", "Arbeitgeberin", "Muttergesellschaft", "Tochtergesellschaft", "Gesellschaft", "Komplementärin", "Rechtsanwälte", "Bei", "Im", "In", "Mit", "Für", "Von", "Zur", "Zum", "Nach", "Als", "Auch", "Sowohl", "Wenn", "Dass", "Da", "Gegen", "Aus", "Seit", "Durch", "Einzelunternehmen", "Rechtsform", "Rechtsnachfolgerin", "Versicherer", "Fall", "Sache", "Urteil", "Urteile", "Beschluss", "Beschlüsse", "vgl.", "Vgl.", "Amtsgericht", "Landgericht", "Siehe", "So", "Hinsichtlich", "Gesellschafterin", "Geschäftsführer", "Geschäftsführerin", "Vorstand", "Aktien", "Zwischen", "Nr.", "Sachverständige", "Sachverständigen", "Sachverständiger", "Herr", "Herrn", "Frau", "Zeuge", "Zeugen", "Zeugin", "Verhältnis", "Unternehmen", "Unternehmens", "Lieferantin", "Vermieterin", "Mieterin", "Verkäuferin", "Käuferin", "Ihre", "Komplementär-GmbH", "Vorratsgesellschaft", "Verfügungsklägerin", "Verfügungsbeklagte", "Verfügungsbeklagten", "Nr", "Az."]
+not_in_name = ["§", "§§", "Abs.", "Absatz", "Satz", "Art.", "Artikel", "I.", "II.", "III.", "IV.", "Beteiligte", "Beteiligten", "Bieterin", "Auftraggeberin", "Auftragnehmerin", "Beschwerdeführer", "Rechtssache", "Übernahme", "Verschmelzung", "Los", "Anlage", "Die", "Der", "Das", "Den", "Dem", "Des", "Diese", "Dieser", "Eine", "Einer", "Ein", "Firma", "Fa.", "Firmen", "Beklagte", "Beklagten", "Klägerin", "Kläger", "Klägers", "Streithelferin", "Nebenintervenientin", "Antragstellerin", "Antragsgegnerin", "Beschwerdeführerin", "Beigeladene", "Beigeladenen", "Revision", "Schuldnerin", "Gläubigerin", "Insolvenzschuldnerin", "Arbeitgeberin", "Muttergesellschaft", "Tochtergesellschaft", "Gesellschaft", "Komplementärin", "Rechtsanwälte", "Bei", "Im", "In", "Mit", "Für", "Von", "Zur", "Zum", "Nach", "Als", "Auch", "Sowohl", "Wenn", "Dass", "Da", "Gegen", "Aus", "Seit", "Durch", "Einzelunternehmen", "Rechtsform", "Rechtsnachfolgerin", "Versicherer", "Fall", "Sache", "Urteil", "Urteile", "Beschluss", "Beschlüsse", "vgl.", "Vgl.", "Amtsgericht", "Landgericht", "Siehe", "So", "Hinsichtlich", "Gesellschafterin", "Geschäftsführer", "Geschäftsführerin", "Vorstand", "Aktien", "Zwischen", "Nr.", "Sachverständige", "Sachverständigen", "Sachverständiger", "Herr", "Herrn", "Frau", "Zeuge", "Zeugen", "Zeugin", "Verhältnis", "Unternehmen", "Unternehmens", "Lieferantin", "Vermieterin", "Mieterin", "Verkäuferin", "Käuferin", "Ihre", "Komplementär-GmbH", "Vorratsgesellschaft", "Verfügungsklägerin", "Verfügungsbeklagte", "Verfügungsbeklagten", "Nr", "Az."]
 # "AG Köln" is a local court, and "KG, Urteil vom" is the court of appeal in Berlin.
 doubtful_before = '(?: <seat>| ?\d{1,4}/\d{2}(?!\d)|,? <decision>|,? (?:vom |v\. )?<date>)'
 doubtful = ["AG", "KG", "SA", "UG"]

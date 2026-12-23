@@ -12,14 +12,17 @@ from typing import Final
 
 from .eu_tables import CaseRecord, act_exists, case_by_ecli, cases_by_number, eli_for, eurlex_url
 from .rules import Law, Rules, any_of, rules
+from .scan import Anchored, Finder, Places
 
 HYPHEN: Final = r"[-‑\u2010–]"
-_ECLI: Final = re.compile(
-    r"(?<![\w:])(?:ECLI\s?:\s?(?P<country>[A-Z]{2})|(?P<eu>EU))\s?:\s?(?P<court>[A-Z][A-Z0-9]{0,6})"
-    r"\s?:\s?(?P<year>[12]\d{3})\s?:\s?(?P<number>[A-Z0-9](?:[A-Z0-9.]{0,23}[A-Z0-9])?)(?!\w)"
+_ECLI: Final = Finder(
+    re.compile(
+        r"(?<![\w:])(?:ECLI\s?:\s?(?P<country>[A-Z]{2})|(?P<eu>EU))\s?:\s?(?P<court>[A-Z][A-Z0-9]{0,6})"
+        r"\s?:\s?(?P<year>[12]\d{3})\s?:\s?(?P<number>[A-Z0-9](?:[A-Z0-9.]{0,23}[A-Z0-9])?)(?!\w)"
+    )
 )
-_CELEX: Final = re.compile(
-    r"(?<![\w/])(?P<celex>[1-9][12]\d{3}[A-Z]{1,2}\d{3,4}(?:\(\d{2}\))?)(?!\w)"
+_CELEX: Final = Finder(
+    re.compile(r"(?<![\w/])(?P<celex>[1-9][12]\d{3}[A-Z]{1,2}\d{3,4}(?:\(\d{2}\))?)(?!\w)")
 )
 _ELI: Final = re.compile(
     r"(?:https?://)?data\.europa\.eu/eli/(?P<type>[a-z_]+)/(?P<year>\d{4})/(?P<number>\d+)"
@@ -107,19 +110,22 @@ class EuReader:
             rf"(?:\s?/\s?(?P<suffix>{community})(?:\s?,\s?{community})?)?(?(open)\]|(?!\s?/\s?\d))"
         )
         self._bare: str = eu.get("bare", "")
-        self._act = language.compile(
-            rf"(?<!\w)(?P<word>{every})\s{{1,6}}(?:{issuer}\s{{1,6}})?{body}", ignore_case=True
+        self._act = Finder(
+            language.compile(
+                rf"(?<!\w)(?P<word>{every})\s{{1,6}}(?:{issuer}\s{{1,6}})?{body}", ignore_case=True
+            )
         )
         self._more = language.compile(
             rf"\s{{0,3}}(?:,|;|{eu['and']})\s{{1,6}}(?:{number}\s?)?{body}", ignore_case=True
         )
         cases = language.data["eu_cases"]
         prefix = cases["prefix"]
-        self._case = language.compile(
+        case = language.compile(
             rf"(?<![\w/])(?:(?P<prefix>(?i:{prefix}))\s{{0,4}})?(?:(?P<court>[CTF])\s?{HYPHEN}\s?)?"
             r"(?P<number>\d{1,4})\s?/\s?(?P<year>\d{2})(?![\d/]|\.\d)"
             r"(?:\s(?:P|PPU|RENV|REV|DEP|RX|R|SA|OP|AJ)(?:\(R\))?(?!\w)){0,3}"
         )
+        self._case = Anchored(case, r"\d(?=\s?/\s?\d\d)")
         self._link = language.compile(
             rf"\s{{0,3}}(?:,|;|{eu['and']}|\()\s{{0,4}}", ignore_case=True
         )
@@ -129,8 +135,8 @@ class EuReader:
         self._joined = self._optional(language, cases, "joined")
         self._until = self._optional(language, cases, "range")
         opinion = cases.get("opinion", "(?!)")
-        self._opinion = language.compile(
-            rf"(?<!\w)(?:{opinion}) (?P<number>\d{{1,2}}/\d\d)(?![\d/])"
+        self._opinion = Finder(
+            language.compile(rf"(?<!\w)(?:{opinion}) (?P<number>\d{{1,2}}/\d\d)(?![\d/])")
         )
         self._point = language.compile(
             rf"\s{{0,3}}\)?\s{{0,3}},?\s{{0,3}}(?:{cases['pinpoint']})\s{{0,4}}(?P<n>\d{{1,4}})",
@@ -149,9 +155,10 @@ class EuReader:
 
     # ------------------------------------------------------------ acts
 
-    def acts(self, text: str) -> Iterator[Instrument]:
+    def acts(self, text: str, places: Places | None = None) -> Iterator[Instrument]:
         """Yield every EU act given by number, and every CELEX number or ELI."""
-        for match in self._act.finditer(text):
+        places = places or Places(text)
+        for match in self._act.finditer(places):
             letter = next(k for k, p in self._words.items() if p.fullmatch(match["word"]))
             start: int | None = match.start()
             current: re.Match[str] | None = match
@@ -162,11 +169,11 @@ class EuReader:
                 yield act
                 start = None
                 current = self._more.match(text, current.end())
-        for match in _CELEX.finditer(text):
+        for match in _CELEX.finditer(places):
             law = eu_law(match["celex"], match["celex"], self._lang)
             if match["celex"][0] == "3" and act_exists(match["celex"]) is not False:
                 yield Instrument(match.start(), match.end(), law, "id", "eu.celex")
-        for match in _ELI.finditer(text):
+        for match in _ELI.finditer(text) if "data.europa.eu/eli/" in text else ():
             known = _ELI_LETTER.get(match["type"].split("_")[0])
             if known:
                 celex = f"3{match['year']}{known}{int(match['number']):04}"
@@ -213,37 +220,43 @@ class EuReader:
 
     # ------------------------------------------------------------ cases
 
-    def cases(self, text: str) -> Iterator[EuCase]:
+    def cases(self, text: str, places: Places | None = None) -> Iterator[EuCase]:
         """Yield cases of the EU courts, and decisions of any court given by ECLI."""
-        eclis = {m.start(): m for m in _ECLI.finditer(text)}
+        places = places or Places(text)
+        eclis = {m.start(): m for m in _ECLI.finditer(places)}
         starts = sorted(eclis)
         used: set[int] = set()
         previous = 0
         for group in self._groups(text, eclis):
             numbers = [_number(m) for m in group]
             joined = len(group) > 1 and self._are_joined(group[0], numbers)
-            for i, match in enumerate(group[:1] if joined else group):
-                start, end = match.start(), (group[-1] if joined else match).end()
-                last = joined or i == len(group) - 1
-                at = self._ecli_after(
-                    text, end, numbers if joined else numbers[i : i + 1], eclis, starts
+            shared = (
+                self._ecli_after(text, group[-1].end(), numbers, eclis, starts) if joined else None
+            )
+            for i, match in enumerate(group):
+                start, end = match.start(), match.end()
+                last = i == len(group) - 1
+                at = (
+                    shared
+                    if joined
+                    else self._ecli_after(text, end, numbers[i : i + 1], eclis, starts)
                 )
                 ecli = None
                 if at is not None:
                     used.add(at)
-                    ecli, end = _ecli(eclis[at]), eclis[at].end()
+                    ecli = _ecli(eclis[at])
+                    end = eclis[at].end() if last or not joined else end
                 elif last and self._tail and (tail := self._tail.match(text, end)):
                     end = tail.end()
                 if i == 0 and self._lead:
                     start = self._lead_start(text, start, previous)
                 previous = end
-                yield self._case_at(
-                    text, start, end, numbers[i], ecli, tuple(numbers[1:]) if joined else ()
-                )
+                others = (*numbers[:i], *numbers[i + 1 :]) if joined else ()
+                yield self._case_at(text, start, end, numbers[i], ecli, others)
         for start, found in eclis.items():
             if start not in used:
                 yield self._by_ecli(text, start, found)
-        for match in self._opinion.finditer(text):
+        for match in self._opinion.finditer(places):
             if cases_by_number(f"Opinion {match['number']}"):
                 yield self._case_at(
                     text, match.start(), match.end(), f"Opinion {match['number']}", None

@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import re
 import tomllib
+from bisect import bisect_right
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from importlib.resources import files
 from typing import Any, Final
@@ -14,12 +15,28 @@ from typing import Any, Final
 from lexnext import IdentifierValue
 
 from .checks import CHECKS
-from .rules import MACRO, Rules, any_of, expand, fold, rules
+from .rules import MACRO, Names, Rules, any_of, expand, fold, rules
+from .scan import Finder, Places
 
 _SEPARATORS: Final = str.maketrans("", "", " \u00a0\u202f\u2009.-/\n\t‑–")
-_PIECE: Final = re.compile(r"[^\s,;:()«»„“”\"]+|[,;:()«»„“”\"]")
+_PIECE: Final = re.compile(r"[^\s,;:()«»„“”\"\[\]]+|[,;:()«»„“”\"\[\]]")
 _CLOSE: Final = re.compile(r"[»“”\"]")
+_CODE: Final = re.compile(r"(?=\w*\d\w*\d\w*\d)(?=\w*[A-Z])\w{12,}|(?:19|20)\d\d[-–](?:19|20)\d\d")
+"""A number of a register, an LEI or the years of a copyright line, which are no part of a name."""
 _REACH: Final = 110
+_NUMBERED: Final = re.compile(r"\d{1,3}(?:\.|\.?[ºª°])")
+_SHORT: Final = 4
+"""A name with fewer letters is looked for again only when it is in capitals."""
+_ABOVE: Final = re.compile(
+    r"(?:\A|\n)[^\S\n]*(\S[^\n:;()]{1,70}?)[^\S\n]*\n(?:[^\S\n]*\n){0,3}[^\S\n]*\Z"
+)
+_CAPITALS: Final = 55
+_QUOTE_ENDS: Final = re.compile(r"\s{0,2}»")
+"""So many capitals in 140 characters are running text, not a heading or a name."""
+_COMMA: Final = re.compile(r",\s{1,2}\Z")
+_POSTCODE: Final = re.compile(r"(?<!\w)\d{4,5}\s{1,2}([^\W\d_]+)")
+_GOES_ON: Final = re.compile(r"[-‑][^\W\d_]|['’]\w|[^\S\n](?=[^\W\d_a-zß-ÿ])\w+")
+_RUNS_IN: Final = re.compile(r"(?:[^\W\d_a-zß-ÿ][\w'’-]*\.?[^\S\n]|[\w@./][-‑@./])\Z")
 _WRAPPED: Final = 50
 """A line shorter than this was not wrapped: the next one starts something new."""
 
@@ -66,6 +83,7 @@ class CompanyReader:
                     (loose if len(spelling) > 12 and " " in spelling else exact).append(spelling)
         form = rf"(?:(?i:{any_of(loose)})|{any_of(exact)})"
         self._after = re.compile(rf"(?<![\w.])(?P<form>{form})(?![\w&])")
+        self._after_finder = Finder(self._after)
         # Forms that are also something else, such as "AG", and what follows them then.
         self._doubtful = set(data.get("doubtful", []))
         self._then_not = language.compile(data.get("doubtful_before", "(?!)"))
@@ -76,30 +94,202 @@ class CompanyReader:
         )
         name = r"\s{1,4}(?=[«„“\"]?\s?(?:[^\W\d_a-zß-ÿ]|\w['’][^\W\d_a-zß-ÿ]|\d))"
         self._front = re.compile(rf"(?<![\w.])(?P<form>{front}){name}") if fronts else None
-        words = data.get("introduces", [])
-        self._introduced = re.compile(rf"(?<!\w)(?i:{any_of(words)}){name}") if words else None
+        self._front_finder = Finder(self._front) if self._front is not None else None
+        self._introduced = self._intro(data.get("introduces", []), name)
+        self._listed = self._intro(data.get("introduces_many", []), name)
+        self._list_link = language.compile(data.get("list_link", "(?!)"))
+        self._list_end = {fold(w) for w in data.get("list_words", [])}
+        # "Alfa, Beta conseil et Gamma": words between a name and the comma or "and" before the next one
+        ends = any_of(data.get("list_words", [])) or "(?!)"
+        self._list_words = re.compile(
+            rf"(?:\s(?!{ends}\b)[^\W\d_A-Z]{{3,20}}){{1,3}}(?=(?:,\s[^,;.\n]{{1,50}})?\s(?:{ends})\s[A-Z]\w)"
+            if self._list_end
+            else "(?!)"
+        )
+        self._own_name = language.compile(data["own_name"]) if "own_name" in data else None
+        self._label = language.compile(data["name_label"]) if "name_label" in data else None
+        self._shown = language.compile(data["shown_by"]) if "shown_by" in data else None
+        self._public = language.compile(data.get("not_company", "(?!)"), ignore_case=True)
+        self._lead = language.compile(data.get("name_lead", "(?!)"))
+        self._cut = language.compile(data.get("name_stop", "(?!)"))
+        self._partners = language.compile(data.get("partners", "(?!)"))
+        self._firms = {_bare(w) for w in data.get("partner_forms", [])}
+        self._plain = {fold(w) for w in data.get("name_words", [])}
+        # Decisions once stood in capitals throughout. There "SA" is a word, and only words can end a name.
+        self._shouted = {fold(w) for w in data.get("words_in_capitals", [])}
+        self._again: bool = data.get("again", False)
         self._short = {_bare(w) for w in fronts if " " not in w}
         self._words = {fold(w) for w in data.get("inside_name", [])}
         # "La société Alfa transports, société par actions simplifiée": the name may end in plain words.
         self._apposed = re.compile(
             rf"(?:\s{{1,3}}[^\W\d_][^\s,;:().]{{1,24}}){{0,5}}(?P<stop>)\s?,\s{{1,3}}(?P<form>{form})(?![\w&])"
         )
+        self._links = {fold(w) for w in data.get("name_links", [])}
         self._stops = {fold(w) for w in data.get("not_in_name", [])}
         self._roles = {fold(w) for w in data.get("roles", [])}
+        self._starts = set(data.get("starts_name", []))
+        # "das Ingenieurbüro Alfa GmbH": after an article such a word only describes the company.
+        self._describes = language.compile(data.get("describes", "(?!)"))
         self._adjacent = data.get("comma_before_form", True)
+
+    @staticmethod
+    def _intro(words: list[str], name: str) -> re.Pattern[str] | None:
+        return re.compile(rf"(?<![\w-])(?i:{any_of(words)}){name}") if words else None
 
     def find(self, text: str) -> list[Company]:
         """List the companies in the text."""
+        out: list[Company] = []
+        for item in sorted(self._found(text), key=lambda c: (c.start, -c.end)):
+            if out and item.start < out[-1].end:
+                if item.rule == "form.after" != out[-1].rule and item.end >= out[-1].end:
+                    out[-1] = item
+                continue
+            out.append(item)
+        out = [self._to_quote(text, item) for item in out]
+        return self._with_later(text, out) if self._again else out
+
+    @staticmethod
+    def _to_quote(text: str, item: Company) -> Company:
+        """Take in the closing mark of ``SARL « Alfa »``."""
+        opening = text.rfind("«", item.start, item.end)
+        if opening < 0 or "»" in text[opening : item.end]:
+            return item
+        close = _QUOTE_ENDS.match(text, item.end)
+        return replace(item, end=close.end()) if close else item
+
+    def _found(self, text: str) -> Iterator[Company]:
+        yield from self._by_form(text)
+        if self._introduced is not None:
+            yield from self._by_word(text, self._introduced)
+        if self._listed is not None:
+            for match in self._listed.finditer(text):
+                if self._breaks(text, match):
+                    continue
+                yield from self._list(text, match.end())
+        if self._own_name is not None:
+            for match in self._own_name.finditer(text):
+                if self._shouted and _in_capitals(text, match.start()):
+                    continue
+                end = self._name_end(text, match.end(), begun=True)
+                yield self._plain_name(text, match.start(), end or match.end(), "own_name")
+        if self._label is not None:
+            for match in self._label.finditer(text):
+                if not self._public.match(text, match.end()) and (
+                    end := self._name_end(text, match.end(), line=True)
+                ):
+                    yield self._plain_name(text, match.end(), end, "label")
+        if self._shown is not None:
+            for match in self._shown.finditer(text):
+                start = self._name_start(text, match.start())
+                if start is not None and not self._public.match(text, start):
+                    yield self._plain_name(text, start, match.start(), "shown")
+
+    @staticmethod
+    def _plain_name(text: str, start: int, end: int, rule: str) -> Company:
+        """Describe a name that has no legal form beside it, without its quotes."""
+        inner = text[start:end]
+        start += len(inner) - len(inner.lstrip('«„“" \u00a0'))
+        end -= len(inner) - len(inner.rstrip(" \u00a0\n"))
+        return Company(start, end, " ".join(text[start:end].split()), "", None, rule)
+
+    def _list(self, text: str, at: int) -> Iterator[Company]:
+        """Read ``Alfa, Beta transports et Gamma`` after a word such as "companies"."""
+        for _ in range(60):
+            end = self._name_end(text, at, listed=True)
+            if end is None:
+                return
+            item = self._plain_name(text, at, end, "introduced")
+            if more := self._list_words.match(text, end):
+                item = replace(item, end=more.end(), name=" ".join(text[at : more.end()].split()))
+                end = more.end()
+            if sum(map(str.isalnum, item.name)) > 1:
+                yield item
+            link = self._list_link.match(text, end + (text[end : end + 1] in ("»", "”", '"')))
+            if link is None:
+                return
+            at = link.end()
+
+    def _with_later(self, text: str, known: list[Company]) -> list[Company]:
+        """Add the places where a company of this text is named again with nothing beside it.
+
+        A name that the first mention gives in full also mends later ones: after "la société Alfa
+        région nord, société anonyme" the words "la société Alfa région nord" are all name.
+        """
+        small = {m[0] for m in re.finditer(r"[^\W\d_]+", text) if m[0].islower()}
+        small |= {m[1].casefold() for m in _POSTCODE.finditer(text)}
+        names = self._spellings(known, small)
+        at = {c.start: i for i, c in enumerate(known)}
+        mended = False
+        for start, end, items in names.find(text):
+            i = at.get(start, -1)
+            if i >= 0 and known[i].rule == "introduced" and end > known[i].end:
+                known[i] = replace(items[0], start=start, end=end, rule="introduced")
+                mended = True
+        if mended:
+            known = [c for i, c in enumerate(known) if not i or c.start >= known[i - 1].end]
+            names = self._spellings(known, small)
+        starts = [c.start for c in known]
+        extra = []
+        for start, end, items in names.find(text):
+            i = bisect_right(starts, end - 1) - 1
+            if (i >= 0 and known[i].end > start) or not (
+                text[start].isupper() or text[start].isdigit()
+            ):
+                continue
+            before = _RUNS_IN.search(text[max(0, start - 30) : start])
+            if _GOES_ON.match(text, end) or (before and fold(before[0]) not in self._words):
+                continue  # part of a longer name, or of a person's
+            extra.append(replace(items[0], start=start, end=end, rule="again"))
+        return sorted([*known, *extra], key=lambda c: c.start) if extra else known
+
+    @staticmethod
+    def _spellings(known: list[Company], small: set[str]) -> Names[Company]:
+        """List the names worth looking for, in the ways a text may write them."""
+        names: Names[Company] = Names()
+        for item in {c.name: c for c in reversed(known)}.values():
+            words = re.findall(r"[^\W\d_]+", item.name)
+            letters = sum(map(len, words))
+            if letters < _SHORT and not (letters > 1 and item.name.isupper()):
+                continue
+            if (len(words) == 1 and words[0].casefold() in small) or _POSTCODE.match(item.name):
+                continue  # "la société Avenir" and "l'avenir", or a town
+            if len(words) > 1:
+                names.add_found(item.name, item, exact=False)
+                continue
+            names.add_found(item.name, item)
+            names.add_found(item.name.upper(), item)
+            if item.name.isupper() and letters > _SHORT:
+                names.add_found(item.name.title(), item)
+        return names
+
+    def _by_form(self, text: str) -> list[Company]:
         found = []
         floor = 0
-        for match in self._after.finditer(text):
+        places = Places(text)
+        for match in self._after_finder.finditer(places):
             if match["form"] in self._doubtful and self._then_not.match(text, match.end()):
                 continue
+            if fold(match["form"]) in self._shouted and _in_capitals(text, match.start()):
+                continue
+            if (
+                _COMMA.search(text[max(0, match.start() - 3) : match.start()])
+                and self._front is not None
+                and self._front.match(text, match.start())
+            ):
+                continue  # "SCP Alfa, SCP Beta": the form belongs to what follows
             # The form of one company ends its name: "Alfa S.L. y Beta S.L." are two.
             start = self._name_start(text, match.start(), floor)
             start = self._name_start(text, match.start()) if start is None else start
+            start = self._line_above(text, match.start()) if start is None else start
             if start is None:
                 continue
+            if (
+                self._front is not None
+                and "\n" in text[start : match.start()]
+                and self._front.match(text, match.start())
+                and not self._line_above(text, match.start())
+            ):
+                continue  # "RCS Dijon 433 842 044\nLa SAS Alfa"
             name = text[start : match.start()].rstrip(" ,\u00a0\n\t-–")
             if fold(name) in self._words:
                 continue  # "La société par actions simplifiée Alfa"
@@ -108,58 +298,82 @@ class CompanyReader:
             found.append(
                 Company(start, match.end(), " ".join(name.split()), short, elf, "form.after")
             )
-        if self._front is not None:
-            for match in self._front.finditer(text):
+        if self._front_finder is not None:
+            for match in self._front_finder.finditer(places):
+                if fold(match["form"]) in self._shouted and _in_capitals(text, match.start()):
+                    continue
                 end = self._name_end(text, match.end())
                 if end is not None:
                     short, elf = self._form(match["form"])
+                    if _bare(match["form"]) in self._firms and (
+                        more := self._partners.match(text, end)
+                    ):
+                        end = more.end()
                     name = " ".join(text[match.end() : end].lstrip('«„“"').split())
                     found.append(Company(match.start(), end, name, short, elf, "form.before"))
-        if self._introduced is not None:
-            known: list[str] = []
-            for match in self._introduced.finditer(text):
-                if (
-                    "\n" in match[0]
-                    and match.start() - text.rfind("\n", 0, match.start()) < _WRAPPED
-                ):
-                    continue  # the end of a heading or of an item, not of a wrapped line
-                end = self._name_end(text, match.end())
-                if end is not None:
-                    start = (
-                        match.end()
-                        + len(text[match.end() : end])
-                        - len(text[match.end() : end].lstrip('«„“" \u00a0'))
-                    )
-                    if text[end : end + 1] not in ("»", "”", '"') and (
-                        more := self._apposed.match(text, end)
-                    ):
-                        name = " ".join(text[start : more.start("stop")].split())
-                        short, elf = self._form(more["form"])
-                        found.append(
-                            Company(start, more.end("form"), name, short, elf, "form.after")
-                        )
-                        if name.split()[-1].islower():
-                            known.append(name)
-                        continue
-                    for name in known:  # "la société Alfa transports" further on
-                        if (
-                            text.startswith(name, start)
-                            and not text[start + len(name) : start + len(name) + 1].isalnum()
-                        ):
-                            end = max(end, start + len(name))
-                    found.append(
-                        Company(
-                            start, end, " ".join(text[start:end].split()), "", None, "introduced"
-                        )
-                    )
-        out: list[Company] = []
-        for item in sorted(found, key=lambda c: (c.start, -c.end)):
-            if out and item.start < out[-1].end:
-                if item.rule == "form.after" and item.end >= out[-1].end:
-                    out[-1] = item
+        return found
+
+    def _by_word(self, text: str, pattern: re.Pattern[str]) -> Iterator[Company]:
+        """Find names after a word such as "company"."""
+        known: list[str] = []
+        for match in pattern.finditer(text):
+            if self._breaks(text, match) or self._after.match(text, match.start()):
                 continue
-            out.append(item)
-        return out
+            if (end := self._name_end(text, match.end())) is None:
+                continue
+            item = self._plain_name(text, match.end(), end, "introduced")
+            if sum(map(str.isalnum, item.name)) == 1:
+                continue  # "la société X"
+            start = item.start
+            first = item.name.partition(" ")[0]
+            capital_word = first.isupper() and fold(first) in self._words and len(first) > 1
+            if capital_word and (_in_capitals(text, start) or fold(first) in self._links):
+                continue  # "LA COMPAGNIE DES EAUX" is one name
+            if text[end : end + 1] not in ("»", "”", '"') and (
+                more := self._apposed.match(text, end)
+            ):
+                name = " ".join(text[start : more.start("stop")].split())
+                short, elf = self._form(more["form"])
+                yield Company(start, more.end("form"), name, short, elf, "form.after")
+                if name.split()[-1].islower():
+                    known.append(name)
+                continue
+            for name in known:  # "la société Alfa transports" further on
+                if (
+                    text.startswith(name, start)
+                    and not text[start + len(name) : start + len(name) + 1].isalnum()
+                ):
+                    end = max(end, start + len(name))
+            yield self._plain_name(text, start, end, "introduced")
+
+    @staticmethod
+    def _breaks(text: str, match: re.Match[str]) -> bool:
+        """Say whether a tab or line break ends a heading or an item here, and is no wrapped line."""
+        if "\t" in match[0]:
+            return True
+        line = match.start() - text.rfind("\n", 0, match.start())
+        return "\n" in match[0] and line < _WRAPPED
+
+    def _line_above(self, text: str, at: int) -> int | None:
+        """Take the line above a form that opens its own line, as in a letterhead."""
+        above = _ABOVE.search(text[max(0, at - _REACH) : at])
+        if above is None:
+            return None
+        pieces = _PIECE.findall(above[1])
+        names = [w for w in pieces if self._is_name(w)]
+        plain = all(self._is_name(w) or fold(w) in self._words for w in pieces)
+        if not plain or not names or not self._is_name(pieces[0]) or not self._real(above[1]):
+            return None
+        if any(fold(w) in self._stops for w in pieces):
+            return None
+        return max(0, at - _REACH) + above.start(1)
+
+    def _real(self, name: str) -> bool:
+        """Say whether a name has a word of its own, besides articles and numbers."""
+        return any(
+            any(c.isalpha() for c in w) and fold(w) not in self._words
+            for w in re.findall(r"\w[\w'’-]*", name)
+        )
 
     def _form(self, written: str) -> tuple[str, str | None]:
         return self._forms.get(_bare(written), (" ".join(written.split()), None))
@@ -167,6 +381,8 @@ class CompanyReader:
     def _is_name(self, word: str) -> bool:
         if len(word) > 2 and word[1] in "'’" and word[2].isupper():
             return True  # "l'Oréal"
+        if len(word) > 2 and word[0].islower() and word[1].isupper():
+            return True  # "eBay"
         return (
             word[0].isupper()
             or word[0].isdigit()
@@ -198,16 +414,36 @@ class CompanyReader:
                 return at
             if word == "," and i == len(pieces) - 1 and self._adjacent:
                 continue
+            if word in "-–" and i == len(pieces) - 1:
+                continue  # "Alfa Versicherungs - AG"
+            if _CODE.fullmatch(word):
+                break
             folded = fold(word)
-            stops = folded in self._stops and not (word.islower() and folded in self._words)
+            following = pieces[i + 1][2] if i + 1 < len(pieces) else ""
+            # "HOSTAL VIA DE LA PLATA S.L.": in a name all in capitals the small words have them too.
+            small = folded in self._words and (
+                word.islower() or (word.isupper() and following.isupper() and start is not None)
+            )
+            # "A. R. Valente": one "A." may be the claimant, two such letters are a name.
+            initials = len(word) == 2 == len(following) and word[1] == following[1] == "."
+            before = pieces[i - 1][2] if i else ""
+            initials = initials or (len(word) == 2 == len(before) and word[1] == before[1] == ".")
+            stops = folded in self._stops and not small and not initials
             if folded in self._roles and start is not None:
                 return linked or start  # "Directrice des Ressources Humaines de Alfa SAS"
-            if word in ',;:()«»„“”"' or stops or (start is not None and _bare(word) in self._short):
+            if (
+                word in ',;:()«»„“”"[]'
+                or stops
+                or (start is not None and _bare(word) in self._short)
+            ):
                 break
-            if self._is_name(word):
+            if self._is_name(word) and (not small or word in self._starts):
                 if word.endswith(".") and len(word) > 4 and start is not None:
                     break  # the end of the sentence before
-                following = pieces[i + 1][2] if i + 1 < len(pieces) else ""
+                if word.isdigit() and start is not None and "\n" in text[stop:start]:
+                    break  # a page number or the end of a date, on the line before
+                if _NUMBERED.fullmatch(word) and not text[text.rfind("\n", 0, at) + 1 : at].strip():
+                    break  # the number of a paragraph: "8. Alfa Lda."
                 if word[0].isdigit() and (
                     start is None or (following.islower() and fold(following) in self._words)
                 ):
@@ -217,14 +453,43 @@ class CompanyReader:
                 break
             else:
                 linked = linked or start
+        start = self._without_noun(pieces, start)
+        if start is None or not self._real(text[start:end]):
+            return None
+        lead = self._lead.match(text, start)
+        return lead.end() if lead else start
+
+    def _without_noun(self, pieces: list[tuple[int, int, str]], start: int | None) -> int | None:
+        """Drop a word before the name that says what sort of company it is."""
+        for i in range(1, len(pieces) - 1):
+            if (
+                pieces[i][0] == start
+                and pieces[i - 1][2].islower()
+                and self._describes.fullmatch(pieces[i][2])
+                and self._is_name(pieces[i + 1][2])
+            ):
+                return pieces[i + 1][0]
         return start
 
-    def _name_end(self, text: str, start: int) -> int | None:
-        """Walk on from the legal form over the words of the name."""
-        if text[start] in '«„“"':
+    def _name_end(
+        self,
+        text: str,
+        start: int,
+        *,
+        listed: bool = False,
+        begun: bool = False,
+        line: bool = False,
+    ) -> int | None:
+        """Walk on from the legal form over the words of the name.
+
+        ``listed``: a word such as "and" parts two names. ``begun``: the name has its first word already.
+        ``line``: it ends with its line.
+        """
+        if text.startswith(("«", "„", "“", '"'), start):
             close = _CLOSE.search(text, start + 1, min(len(text), start + _REACH))
             return start + 1 + len(text[start + 1 : close.start()].rstrip()) if close else None
-        end = None
+        end = start if begun else None
+        shouted = bool(self._shouted) and _in_capitals(text, start)
         before = ""
         for match in _PIECE.finditer(text, start, min(len(text), start + _REACH)):
             word = match[0]
@@ -232,11 +497,19 @@ class CompanyReader:
                 break  # "la société Alfa le 27 novembre"
             before = word
             folded = fold(word)
+            if end is not None and self._cut.match(text, match.start()):
+                break
+            if shouted and folded in self._shouted:
+                break
+            if listed and folded in self._list_end:
+                after = _PIECE.search(text, match.end())
+                if after is None or fold(after[0]) not in self._plain:
+                    break
             if (
-                word in ',;:()«»„“”"'
+                word in ',;:()«»„“”"[]'
                 or folded in self._stops
                 or folded in self._roles
-                or "\n\n" in text[end or start : match.start()]
+                or ("\n" if line else "\n\n") in text[end or start : match.start()]
             ):
                 break
             if end is not None and _bare(word) in self._short:
@@ -245,9 +518,13 @@ class CompanyReader:
                 end = match.end() - (len(word) - len(word.rstrip(".")) if len(word) > 3 else 0)
                 if word.endswith(".") and len(word) > 3:
                     break
+            elif end is not None and folded.rstrip(".") in self._plain:
+                end = match.end() - (len(word) - len(word.rstrip(".")))
+                if word.endswith("."):
+                    break
             elif folded not in self._words:
                 break
-        return end
+        return end if end is not None and self._real(text[start:end]) else None
 
 
 class IdentifierReader:
@@ -335,6 +612,12 @@ class IdentifierReader:
             score,
             item["scheme"],
         )
+
+
+def _in_capitals(text: str, at: int) -> bool:
+    """Say whether a place is in running text that has no small letters at all."""
+    near = text[max(0, at - 30) : at + 70]
+    return not any(map(str.islower, near)) and sum(map(str.isupper, near)) > _CAPITALS
 
 
 def _unnamed(pattern: str) -> str:

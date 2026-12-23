@@ -684,6 +684,7 @@ label = [
   'numru ta(?:.|l-) ?(?:reġistrazzjoni|kumpanija)<no>',
 ]
 pattern = 'C<s>\d{1,6}'
+bare = '(?:(?<=Ltd \()|(?<=LTD \()|(?<=Limited \()|(?<=LIMITED \()|(?<=p\.l\.c\. \())C<s>\d{3,6}(?=\))'   # "Alfa Ltd (C 12345)"
 
 [[identifier]]
 scheme = "nl.kvk"

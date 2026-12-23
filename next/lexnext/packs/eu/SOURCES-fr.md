@@ -37,6 +37,10 @@ legal forms. They hold no text of any provision or decision.
   v2.0." with the same three duties as in section 1.
 - A usual name ("loi Hoguet") is in the table only when a decision writes it beside the number or date of the act.
   `tools/build_fr.py cited` counts this. Names we know to stand for several acts are left out.
+- `name_words` in `fr.toml`: small words that follow "société" and a name in CASS and CAPP and stand there with a capital
+  too. `tools/build_fr.py names` lists them. Verbs were taken out, and some words of trades added, by hand. Only words are taken, no names.
+- `[usual]` in `fr.toml`: of the decisions in CASS and CAPP that give a number with that date, 15 or more, at least 90 %
+  give this act. `tools/build_fr.py usual` counts them.
 - The usual short forms of codes ("C. civ.", "CESEDA") are our own editorial selection.
 - The seats of the 36 courts of appeal in `fr.toml` each occur in CASS.
 
@@ -48,7 +52,7 @@ legal forms. They hold no text of any provision or decision.
 
 ## Read for testing only, nothing copied
 
-JADE, INCA, JORF and ACCO from the same DILA site.
+JADE, INCA, JORF, ACCO, KALI and BALO, and newer files of the bases above, from the same DILA site.
 
 ## Not confirmed
 

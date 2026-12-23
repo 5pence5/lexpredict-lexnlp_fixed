@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import pytest
 
+from lexnext.packs.eu.entities import identifiers
 from lexnext.packs.eu.references import references
 
 GDPR = "celex:32016R0679"
@@ -154,7 +155,7 @@ def test_acts(text: str, expected: list[tuple[str, str]]) -> None:
         ),
         (
             "Joined Cases C-293/12 and C-594/12 Digital Rights Ireland",
-            [("Joined Cases C-293/12 and C-594/12", "cjeu:C-293/12")],
+            [("Joined Cases C-293/12", "cjeu:C-293/12"), ("C-594/12", "cjeu:C-594/12")],
         ),
         (
             "Cases C-131/12 and C-311/18",
@@ -271,8 +272,12 @@ def test_abbreviation_of_the_contract_is_not_a_law() -> None:
 
 
 def test_joined_cases_keep_every_number() -> None:
-    (mention,) = references("en").find("Joined Cases C-293/12 and C-594/12")
-    assert dict(mention.value.fields)["joined"] == "C-594/12"
+    text = "Joined Cases C-293/12 and C-594/12, EU:C:2014:238"
+    first, second = references("en").find(text)
+    assert dict(first.value.fields)["joined"] == "C-594/12"
+    assert dict(second.value.fields)["joined"] == "C-293/12"
+    assert {dict(m.value.fields)["ecli"] for m in (first, second)} == {"ECLI:EU:C:2014:238"}
+    assert text[second.start : second.end] == "C-594/12, EU:C:2014:238"
 
 
 def test_courts() -> None:
@@ -283,3 +288,66 @@ def test_courts() -> None:
         ("Riigikohus", "riigikohus"),
         ("General Court", "eugc"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # what a law that changes another names without a law is in the law it changes
+        (
+            "Regulation (EU) No 575/2013 is amended as follows:\n(1) in Article 4, the words are deleted;",
+            [
+                ("Regulation (EU) No 575/2013", "celex:32013R0575"),
+                ("Article 4", "celex:32013R0575#article_4"),
+            ],
+        ),
+        # "the Treaty" is the one that the text named first
+        (
+            "Article 101 of the Treaty on the Functioning of the European Union applies. Article 102 of the Treaty differs.",
+            [
+                (
+                    "Article 101 of the Treaty on the Functioning of the European Union",
+                    "celex:12016E#article_101",
+                ),
+                ("Article 102 of the Treaty", "celex:12016E#article_102"),
+            ],
+        ),
+        ("Article 102 of the Treaty", [("Article 102", None)]),
+        # an inner level alone is reported, with no law
+        ("paragraph 1 shall not apply", [("paragraph 1", None)]),
+        # Irish instruments are made of regulations
+        ("S.I. No. 336/2011", [("S.I. No. 336/2011", "ieleg:si/2011/336")]),
+        (
+            "Regulation 2(1) of S.I. No. 336 of 2011",
+            [
+                (
+                    "Regulation 2(1) of S.I. No. 336 of 2011",
+                    "ieleg:si/2011/336#rule_2/paragraph_1",
+                )
+            ],
+        ),
+        ("These Regulations amend SI 821 of 2007", [("SI 821 of 2007", "ieleg:si/2007/821")]),
+        ("the court in Case C\u2011203/15 held", [("Case C\u2011203/15", "cjeu:C-203/15")]),
+        (
+            "Case C-49/92 P Commission v Anic [1999] ECR I\u20114125, paragraph 145",
+            [
+                (
+                    "Case C-49/92 P Commission v Anic [1999] ECR I\u20114125",
+                    "cjeu:C-49/92#paragraph_145",
+                )
+            ],
+        ),
+        ("Case AT.40099 Google Android", [("Case AT.40099", "ec-case:AT.40099")]),
+        # a law of another country that has the name of an EU one
+        ("Article 6(1)(f) of the UK GDPR", [("Article 6(1)(f) of the UK GDPR", None)]),
+        ("Article 5 of [the GDPR]", [("Article 5 of [the GDPR", "celex:32016R0679#article_5")]),
+    ],
+)
+def test_whose_provision(text: str, expected: list[tuple[str, str | None]]) -> None:
+    assert found(text) == expected
+
+
+def test_maltese_company_number() -> None:
+    text = "between Alfa Ltd (C 12345), Malta, and"
+    (item,) = identifiers().find(text)
+    assert (text[item.start : item.end], item.value.scheme) == ("C 12345", "mt.crn")

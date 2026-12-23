@@ -11,12 +11,13 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal
-from functools import cache
+from functools import cache, lru_cache
 from typing import Final
 
 from lexnext import DateValue, MoneyValue, NumberValue, PercentValue
 
 from .rules import Rules, any_of, expand, fold, rules
+from .scan import Finder, Places
 
 _BLANK: Final = " \u00a0\u202f\u2009"
 _NAME_GOES_ON: Final = re.compile(r"-[^\W\d_a-zß-ÿ][a-zß-ÿ]")
@@ -25,6 +26,7 @@ _HUNDRED: Final = 100
 _THOUSAND: Final = 1000
 _MAX_DIGITS: Final = 24
 _MAX_WORDS: Final = 40
+_WORDS_KEPT: Final = 20_000
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,13 +82,15 @@ class ValueReader:
         self._other = other
         self._digits = (
             r"(?<![\w.,/])(?:"
-            rf"\d{{1,3}}(?:([{marks}{spaces}])\d{{3}})(?:\1\d{{3}})*(?:{decimal}(?:\d+|-{{1,2}}|–))?"
+            rf"\d{{1,3}}(?:([{marks}{spaces}])\d{{3}})(?:\1\d{{3}})*(?:{decimal}(?:\d+|-{{1,2}}|–)|(?!\1){re.escape(other)}\d{{1,2}}(?!\d))?"
             rf"|\d{{1,3}}(?:{re.escape(other)}\d{{3}})+{decimal}\d+"
             rf"|\d{{1,3}}(?:{decimal}\d{{3}})+{re.escape(other)}\d+"
             rf"|\d+(?:[{decimal}{re.escape(other)}](?:\d+|-{{1,2}}(?!\d)|–))?"
             r")(?!\d)"
         )
         self._number = re.compile(self._digits)
+        # The same words come again and again, and few of them are numbers.
+        self._read_word = lru_cache(maxsize=_WORDS_KEPT)(self._split_word)
         self._money_setup()
         percent = any_of(language.data["percent"]["words"])
         self._percent = re.compile(rf"\s{{0,3}}(?:%|{percent})", re.IGNORECASE)
@@ -135,16 +139,21 @@ class ValueReader:
                 return None
         return parts
 
+    def _split_word(self, text: str) -> tuple[str, list[tuple[str, int]] | None]:
+        word = fold(text)
+        return word, self._split(word)
+
     def words(self, text: str) -> Iterator[_Words]:
         """Yield numbers written in words. A lone article such as ``un`` counts as one."""
         run: list[tuple[str, int]] = []
         start = end = count = 0
         waiting = False
         for match in _WORD.finditer(text):
-            word = fold(match[0])
+            word, parts = self._read_word(match[0])
+            if not parts and not run:
+                continue
             gap = text[end : match.start()]
             near = bool(run) and (not gap.strip(" -‑\u00a0\u202f\n") and len(gap) <= 4)
-            parts = self._split(word)
             if parts and _NAME_GOES_ON.match(text, match.end()) and not match[0].isupper():
                 parts = None  # "Deux-Sèvres" is a place
             if parts and near and waiting and self._link_next and word not in self._link_next:
@@ -315,9 +324,9 @@ class ValueReader:
     def _date_setup(self) -> None:
         dates = self._language.data["dates"]
         compile_ = self._language.compile
-        self._written = [compile_(p, ignore_case=True) for p in dates["patterns"]]
+        self._written = [Finder(compile_(p, ignore_case=True)) for p in dates["patterns"]]
         self._numeric = re.compile(
-            r"(?<![\w.,/-])(?:(?P<iso>(\d{4})-(\d{2})-(\d{2}))"
+            r"(?<![\w.,/-])(?:(?P<iso>(\d{4})(?:-|/)(\d{2})(?:-|/)(\d{2}))"
             r"|(?P<day>\d{1,2})(?P<mark>\.\s?|/|-)(?P<month>\d{1,2})(?P=mark)"
             r"(?P<year>\d{4}|\d{2}))(?![\w/-]|[.,]\d)"
         )
@@ -332,8 +341,9 @@ class ValueReader:
                 value = _date(_year(match["year"]), int(match["month"]), int(match["day"]))
             if value is not None:
                 found.append(Found(match.start(), match.end(), value, "date.digits"))
-        for pattern in self._written:
-            for match in pattern.finditer(text):
+        places = Places(text)
+        for finder in self._written:
+            for match in finder.finditer(places):
                 value, end = self._read_written(text, match)
                 if value is not None:
                     rule = "date.written" if value.day else "date.month"

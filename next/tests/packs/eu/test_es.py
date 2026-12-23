@@ -342,3 +342,96 @@ def test_hostile_text(piece: str) -> None:
     references("es").find(text)
     list(identifiers("es").find(text))
     assert time.perf_counter() - start < 2
+
+
+LEC = "esleg:ley/1/2000"
+LJCA = "esleg:ley/29/1998"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # what a law that changes another names without a law is in the law it changes
+        (
+            "La Ley 39/2015, de 1 de octubre, queda modificada como sigue:\nUno. El artículo 21 tendrá esta redacción:",
+            [("Ley 39/2015, de 1 de octubre", LPAC), ("artículo 21", f"{LPAC}#article_21")],
+        ),
+        # a coarser level after a finer one, and a link before the next article
+        (
+            "artículo 5, letra b), número 3, de la Ley 1/2000, de 7 de enero, y en el artículo 6",
+            [
+                (
+                    "artículo 5, letra b), número 3, de la Ley 1/2000, de 7 de enero",
+                    f"{LEC}#article_5/letter_b/paragraph_3",
+                ),
+                ("artículo 6", None),
+            ],
+        ),
+        # "its article" is in the law named before
+        (
+            "El artículo 24 de la Constitución y su artículo 120 lo exigen",
+            [
+                ("artículo 24 de la Constitución", "esleg:ce#article_24"),
+                ("artículo 120", "esleg:ce#article_120"),
+            ],
+        ),
+        (
+            "La Ley 29/1998, de 13 de julio, en su artículo 78, lo permite",
+            [("Ley 29/1998, de 13 de julio, en su artículo 78", f"{LJCA}#article_78")],
+        ),
+        (
+            "el apartado 2, del artículo 9, de la Ley 29/1998",
+            [("apartado 2, del artículo 9, de la Ley 29/1998", f"{LJCA}#article_9/paragraph_2")],
+        ),
+        ("según el apartado 3, procede la inscripción", [("apartado 3", None)]),
+        # the first act of a new company in the BORME, which is no Constitution
+        ("Constitución. Comienzo de operaciones: 1.10.2025.", []),
+        # "the said Act" with its number is the Act of that number
+        (
+            "el artículo 44 de la mencionada Ley 3/2009",
+            [("artículo 44 de la mencionada Ley 3/2009", "esleg:ley/3/2009#article_44")],
+        ),
+        # the bracket that closes the sentence is no part of the citation
+        (
+            "(SSTC 14/1992, de 10 de febrero, y 233/2015, de 5 de noviembre)",
+            [
+                ("SSTC 14/1992, de 10 de febrero", "escase:tc/14/1992"),
+                ("233/2015, de 5 de noviembre", "escase:tc/233/2015"),
+            ],
+        ),
+        # judgments that share the words before them
+        (
+            "sentencias 123/2019, de 4 de marzo, y 45/2020, de 7 de febrero",
+            [
+                ("sentencias 123/2019, de 4 de marzo", None),
+                ("45/2020, de 7 de febrero", None),
+            ],
+        ),
+        (
+            "SSTS de 5 de mayo de 2018 y 7 de junio de 2019",
+            [("SSTS de 5 de mayo de 2018", None), ("7 de junio de 2019", None)],
+        ),
+    ],
+)
+def test_whose_provision(text: str, expected: list[tuple[str, str | None]]) -> None:
+    assert found(text) == expected
+
+
+def test_ordinal_of_either_gender() -> None:
+    (one,) = references("es").find("la disposición adicional vigésimo quinta de la Ley 1/2000")
+    assert one.value.pinpoint == (("other", "disposición adicional vigésima quinta"),)
+
+
+def test_small_words_in_a_name_in_capitals() -> None:
+    text = "HOSTAL VIA DE LA PLATA S.L. Nombramientos."
+    assert [c.name for c in companies("es").find(text)] == ["HOSTAL VIA DE LA PLATA"]
+
+
+def test_auditor_is_not_part_of_the_name() -> None:
+    text = "del Auditor de Cuentas Alfa Auditores, S.L. de la Sociedad"
+    assert [c.name for c in companies("es").find(text)] == ["Alfa Auditores"]
+
+
+def test_door_is_not_an_amount() -> None:
+    text = "Avenida Perón 38 pta 8, por 500 pta."
+    assert [text[m.start : m.end] for m in values("es").money(text)] == ["500 pta."]

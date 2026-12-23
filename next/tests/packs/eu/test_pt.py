@@ -191,6 +191,85 @@ def found(text: str) -> list[tuple[str, str | None]]:
             "in Diário da República, Série II, de 28 de abril de 2016",
             [("Diário da República, Série II, de 28 de abril de 2016", None)],
         ),
+        # ordinals and hyphens as EU texts and converted files write them
+        (
+            "nos termos do artigo 19.o, n.o 4, da Lei n.o 159\u2011A/2015,",
+            [
+                (
+                    "artigo 19.o, n.o 4, da Lei n.o 159\u2011A/2015",
+                    "ptleg:lei/159-A/2015#article_19/paragraph_4",
+                )
+            ],
+        ),
+        (
+            "o artigo 19. o do Regulamento (UE) n. o\xa0 1095/2010, a",
+            [
+                (
+                    "artigo 19. o do Regulamento (UE) n. o\xa0 1095/2010",
+                    "celex:32010R1095#article_19",
+                )
+            ],
+        ),
+        (
+            "(artº. 266º. nº. 2 da C.R.P. e 5º. do C.P.A.)",
+            [
+                ("artº. 266º. nº. 2 da C.R.P.", "ptleg:crp#article_266/paragraph_2"),
+                ("5º. do C.P.A.", "ptleg:cpa#article_5"),
+            ],
+        ),
+        (
+            "o artº 885º-nº2 do Código Civil",
+            [("artº 885º-nº2 do Código Civil", f"{CC}#article_885/paragraph_2")],
+        ),
+        # several items with the law far behind
+        (
+            "as alíneas d), e) e f) do artigo 2.º da Lei n.º 5/2004",
+            [
+                ("alíneas d)", "ptleg:lei/5/2004#article_2/letter_d"),
+                ("e)", "ptleg:lei/5/2004#article_2/letter_e"),
+                ("f) do artigo 2.º da Lei n.º 5/2004", "ptleg:lei/5/2004#article_2/letter_f"),
+            ],
+        ),
+        (
+            "artigos 368º e 369º ex vi artigo 424º nº 2, todos do CPC",
+            [
+                ("artigos 368º", f"{CPC}#article_368"),
+                ("369º", f"{CPC}#article_369"),
+                ("artigo 424º nº 2, todos do CPC", f"{CPC}#article_424/paragraph_2"),
+            ],
+        ),
+        # the index style of the court database
+        (
+            "Legislação Nacional: CCIV66 ART314 N1 B ART315. CPC95 ART668 D.",
+            [
+                ("CCIV66 ART314 N1 B", f"{CC}#article_314/paragraph_1/letter_b"),
+                ("ART315", f"{CC}#article_315"),
+                ("CPC95 ART668 D", f"{CPC}#article_668/letter_d"),
+            ],
+        ),
+        (
+            "CONSTITUIÇÃO DA REPÚBLICA PORTUGUESA (CRP): - ARTIGO 59.º, N.º 1.",
+            [
+                (
+                    "CONSTITUIÇÃO DA REPÚBLICA PORTUGUESA (CRP): - ARTIGO 59.º, N.º 1",
+                    "ptleg:crp#article_59/paragraph_1",
+                )
+            ],
+        ),
+        # acts of the parliament, bases, decisions by date
+        ("o Decreto 23/XV foi", [("Decreto 23/XV", "ptleg:decreto-ar/23/XV")]),
+        (
+            "a base XXXVII da Lei n.º 2127, de 3 de Agosto de 1965",
+            [("base XXXVII da Lei n.º 2127, de 3 de Agosto de 1965", "ptleg:lei/2127#base_XXXVII")],
+        ),
+        ("a decisão da Comissão de 2007 e", [("decisão da Comissão de 2007", None)]),
+        (
+            "o artigo 37.º-A do Estatuto da Aposentação",
+            [("artigo 37.º-A do Estatuto da Aposentação", "ptleg:ea#article_37-A")],
+        ),
+        ("pelo DL 183-D/80 DE 1980/06/09", [("DL 183-D/80 DE 1980/06/09", "ptleg:dl/183-D/1980")]),
+        # a heading of a list is no reference to the act itself
+        ("ADOTARAM A PRESENTE DIRETIVA: CAPÍTULO I", [("CAPÍTULO I", None)]),
         # nothing here
         ("os artigos 144º e 145º da contestação", []),
         ("inscrito na matriz sob o artigo 967º, sito em", []),
@@ -205,6 +284,12 @@ def test_references(text: str, expected: list[tuple[str, str | None]]) -> None:
 def test_abbreviation_of_a_body_is_no_law() -> None:
     text = "O Decreto-Lei n.º 190/86 cria as direções regionais de agricultura (DRA). As DRA funcionam."
     assert [t for t, _ in found(text)] == ["Decreto-Lei n.º 190/86"]
+
+
+def test_supreme_court_decisions_under_one_heading() -> None:
+    text = "Acórdãos do STJ:\n- de 08-03-2001, Rec. nº 210/00 - 1ª\n- de 12-06-2002, processo n.º 1518/02"
+    cases = [m.value for m in references("pt").find(text)]
+    assert [(c.court, c.date) for c in cases] == [("stj", "2001-03-08"), ("stj", "2002-06-12")]
 
 
 def test_urls() -> None:
@@ -237,6 +322,8 @@ def test_courts(text: str, expected: list[str]) -> None:
         ("Eulen, S. A., Sucursal em Portugal", [("Eulen", "Sucursal")]),
         ("Zonas de Estacionamento de Duração Limitada", []),
         ("DAÇÃO EM PAGAMENTO", []),
+        ("processo n.º 45\nAlfa Obras, Lda. recorreu", [("Alfa Obras", "Lda")]),
+        ("a A. R. Santos, Lda. pagou", [("A. R. Santos", "Lda")]),
     ],
 )
 def test_companies(text: str, expected: list[tuple[str, str]]) -> None:

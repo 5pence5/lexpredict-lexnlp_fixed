@@ -8,12 +8,15 @@ and Wikidata, both CC0.
 # ruff: noqa: E501, RUF001
 from __future__ import annotations
 
+import random
 import time
 
 import pytest
 
+from lexnext.packs.eu import find_identifiers
 from lexnext.packs.eu.checks import CHECKS
 from lexnext.packs.eu.entities import _heads, identifiers
+from lexnext.packs.eu.rules import languages
 
 VAT = {
     "AT": "ATU46674503 ATU28609707 ATU37301503 ATU14703908 ATU36905408",
@@ -213,3 +216,24 @@ def test_hostile_text_is_linear(piece: str) -> None:
     start = time.perf_counter()
     list(identifiers().find(text))
     assert time.perf_counter() - start < 1.5
+
+
+@pytest.mark.parametrize(
+    "text", ["L,33204245", "NIF V,46411621", "NIF V{46411621", "NIF V146411621"]
+)
+def test_space_in_a_class_is_only_a_space(text: str) -> None:
+    assert find_identifiers(text, "es") == []
+
+
+@pytest.mark.parametrize("code", languages())
+def test_damaged_numbers_do_not_crash(code: str) -> None:
+    rng = random.Random(7)
+    whole = [
+        "NIF A58818501", "USt-IdNr. DE136695976", "IBAN DE89370400440532013000", "SIREN 552 100 554",
+        "P. IVA 00743110157", "KvK 34179503", "NIPC 500 100 144", "BTW BE 0403.170.701", "FN 56247t",
+    ]  # fmt: skip
+    for _ in range(400):
+        chars = list(rng.choice(whole))
+        for _ in range(rng.randint(1, 3)):
+            chars[rng.randrange(len(chars))] = rng.choice(",.{}-/ \u00a0\n0189²٣ßXK")
+        find_identifiers("".join(chars), code)

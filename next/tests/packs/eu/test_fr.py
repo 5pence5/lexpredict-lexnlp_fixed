@@ -248,17 +248,145 @@ def test_references(text: str, expected: list[tuple[str, str | None]]) -> None:
     assert found(text) == expected
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # judgments that name the court before the number, or after a president
+        (
+            "le jugement du tribunal administratif d'Amiens n° 2101234 du 4 mars 2023",
+            [
+                (
+                    "jugement du tribunal administratif d'Amiens n° 2101234 du 4 mars 2023",
+                    "frcase:ta-amiens/2101234",
+                )
+            ],
+        ),
+        (
+            "jugement n° 2329007/4-1 du 26 juin 2025 du tribunal administratif de Paris",
+            [
+                (
+                    "jugement n° 2329007/4-1 du 26 juin 2025 du tribunal administratif de Paris",
+                    "frcase:ta-paris/2329007/4-1",
+                )
+            ],
+        ),
+        (
+            "l'ordonnance n° RG 25/00123 rendue le 9 octobre 2025 par le premier président de la cour d'appel de Paris",
+            [
+                (
+                    "ordonnance n° RG 25/00123 rendue le 9 octobre 2025 par le premier président de la cour d'appel de Paris",
+                    "frcase:ca-paris/25/00123",
+                )
+            ],
+        ),
+        ("la cour, sous le n° 24DA02367,", [("n° 24DA02367", "frcase:caa-douai/24DA02367")]),
+        ("L'article 2 du jugement est annulé", []),
+        ("l'ordonnance du 12 mars 2021 du juge des référés", []),
+        # EU law
+        (
+            "la sixième directive 77/388/CEE du Conseil",
+            [("sixième directive 77/388/CEE", "celex:31977L0388")],
+        ),
+        (
+            "article 28 nonies de la sixième directive",
+            [("article 28 nonies de la sixième directive", "celex:31977L0388#article_28h")],
+        ),
+        (
+            "le règlement européen n° 536/2014",
+            [("règlement européen n° 536/2014", "celex:32014R0536")],
+        ),
+        # pointers
+        (
+            "la loi n° 78-17 du 6 janvier 1978 et l'article 8 de celle-ci",
+            [
+                ("loi n° 78-17 du 6 janvier 1978", "frleg:loi/78-17"),
+                ("article 8 de celle-ci", "frleg:loi/78-17#article_8"),
+            ],
+        ),
+        (
+            "l'article 56 du CGI ; aux c et d du 2° du I dudit article 56",
+            [
+                ("article 56 du CGI", "frleg:code/general-des-impots#article_56"),
+                ("c", "frleg:code/general-des-impots#article_56/paragraph_I/number_2/letter_c"),
+                (
+                    "d du 2° du I dudit article 56",
+                    "frleg:code/general-des-impots#article_56/paragraph_I/number_2/letter_d",
+                ),
+            ],
+        ),
+        (
+            "au 2 du C du II de l'article 1er de la loi n° 2021-689 du 31 mai 2021",
+            [
+                (
+                    "2 du C du II de l'article 1er de la loi n° 2021-689 du 31 mai 2021",
+                    "frleg:loi/2021-689#article_1/paragraph_II/letter_C/number_2",
+                )
+            ],
+        ),
+        (
+            "au 1 de l'article 39 du CGI",
+            [("1 de l'article 39 du CGI", "frleg:code/general-des-impots#article_39/number_1")],
+        ),
+        # acts
+        (
+            "la loi Avenir, du 5 septembre 2018",
+            [("loi Avenir, du 5 septembre 2018", "frleg:loi/2018-771")],
+        ),
+        (
+            "l'ordonnance du 7 novembre 1958 susvisée",
+            [("ordonnance du 7 novembre 1958", "frleg:ordonnance/58-1067")],
+        ),
+        (
+            "issue de l'ordonnance du 10 février 2016 :",
+            [("ordonnance du 10 février 2016", "frleg:ordonnance/2016-131")],
+        ),
+        (
+            "la loi n 85-695 du 11 juillet 1985",
+            [("loi n 85-695 du 11 juillet 1985", "frleg:loi/85-695")],
+        ),
+        (
+            "la loi des 16 et 24 août 1790",
+            [("loi des 16 et 24 août 1790", "frleg:loi/1790-08-16")],
+        ),
+        (
+            "article L. 761-1 du code justice administrative",
+            [
+                (
+                    "article L. 761-1 du code justice administrative",
+                    "frleg:code/justice-administrative#article_L761-1",
+                )
+            ],
+        ),
+        (
+            "l'article 1er du premier protocole additionnel à la Convention européenne des droits de l'homme",
+            [
+                (
+                    "article 1er du premier protocole additionnel à la Convention européenne des droits de l'homme",
+                    "int:echr/protocol-1#article_1",
+                )
+            ],
+        ),
+    ],
+)
+def test_references_of_decisions(text: str, expected: list[tuple[str, str | None]]) -> None:
+    """Shapes that courts use when they cite judgments, EU acts, and laws by a date or a pronoun."""
+    assert found(text) == expected
+
+
 def test_a_date_that_several_laws_share_stays_open() -> None:
-    """Many Acts bear the date of 10 July 1991. A full citation in the text settles which is meant."""
-    [mention] = references("fr").find("l'article 37 de la loi du 10 juillet 1991")
+    """Two Acts bear the date of 11 July 1985. A full citation in the text settles which is meant."""
+    [mention] = references("fr").find("l'article 40 de la loi du 11 juillet 1985")
     assert mention.value.id is None
-    assert "frleg:loi/91-647" in mention.value.candidates
-    assert (
-        found("la loi n° 91-647 du 10 juillet 1991 et l'article 37 de la loi du 10 juillet 1991")[
-            -1
-        ][1]
-        == "frleg:loi/91-647#article_37"
-    )
+    assert "frleg:loi/85-695" in mention.value.candidates
+    text = "la loi n° 85-695 du 11 juillet 1985 et l'article 40 de la loi du 11 juillet 1985"
+    assert found(text)[-1][1] == "frleg:loi/85-695#article_40"
+
+
+def test_a_date_that_courts_use_for_one_law() -> None:
+    """Of the Acts of 10 July 1991, courts mean the one on legal aid. The others are told too."""
+    [mention] = references("fr").find("l'article 37 de la loi du 10 juillet 1991")
+    assert mention.value.id == "frleg:loi/91-647#article_37"
+    assert dict(mention.value.fields).get("also")
 
 
 def test_headings_are_no_references() -> None:
@@ -296,6 +424,53 @@ def test_courts(text: str, expected: str) -> None:
         ("la société Alfa le 27 novembre 1992", [("Alfa", "Alfa", "")]),
         ("Directrice des Ressources Humaines de Alfa SAS", [("Alfa SAS", "Alfa", "SAS")]),
         ("ACCORD D'ENTREPRISE\nRELATIF AU TEMPS DE TRAVAIL", []),
+        # with no form
+        (
+            "les sociétés Alfa, Beta conseil et Gamma ont formé un pourvoi",
+            [("Alfa", "Alfa", ""), ("Beta conseil", "Beta conseil", ""), ("Gamma", "Gamma", "")],
+        ),
+        (
+            "la société Alfa assurances iard mutuelle, dont le siège",
+            [("Alfa assurances iard mutuelle", "Alfa assurances iard mutuelle", "")],
+        ),
+        ("la société mère a cédé ses titres à la société requérante", []),
+        ("la société civile immobilière et les sociétés d'assurance", []),
+        ("la société d'économie mixte de la ville", []),
+        ("VIE DE L'ENTREPRISE\tPAGEREF _Toc235102994 4", []),
+        ("la société générale de faux plafonds", []),
+        ("La société Alfane a cédé. Le contrat lie Alfane.", [("Alfane", "Alfane", "")] * 2),
+        ("Nom de l'entreprise : ALFA", [("ALFA", "ALFA", "")]),
+        ("ALFA BETA (SIRET 552 100 554 00013)", [("ALFA BETA", "ALFA BETA", "")]),
+        ("à la Société générale", [("Société générale", "Société générale", "")]),
+        ("à la Société générale\n", [("Société générale", "Société générale", "")]),
+        # firms, quotes and lines
+        (
+            "ayant la SCP Durand et Petit pour avocat",
+            [("SCP Durand et Petit", "Durand et Petit", "SCP")],
+        ),
+        (
+            "la SCP Alfa, Beta et Gamma, avocat",
+            [("SCP Alfa, Beta et Gamma", "Alfa, Beta et Gamma", "SCP")],
+        ),
+        ("sous le n° 459\nLa SAS ALFA a demandé", [("SAS ALFA", "ALFA", "SAS")]),
+        (
+            "la société coopérative agricole « ALF » demande",
+            [("société coopérative agricole « ALF »", "ALF", "société coopérative agricole")],
+        ),
+        (
+            "ALFA DISTRIBUTION\nSociété par actions simplifiée au capital",
+            [
+                (
+                    "ALFA DISTRIBUTION\nSociété par actions simplifiée",
+                    "ALFA DISTRIBUTION",
+                    "SAS",
+                )
+            ],
+        ),
+        (
+            "SUR LE MOYEN UNIQUE, PRIS EN SA PREMIERE BRANCHE : ATTENDU QU'IL RESULTE DE L'ARRET CONFIRMATIF ATTAQUE QUE",
+            [],
+        ),
     ],
 )
 def test_companies(text: str, expected: list[tuple[str, str, str]]) -> None:
@@ -319,6 +494,7 @@ def test_identifiers() -> None:
         ("septante-cinq francs suisses", [("75", "CHF")]),
         ("huitante et nonante euros", [("90", "EUR")]),
         ("la somme de 28.069,65 francs", [("28069.65", "FRF")]),
+        ("au capital de 3\u00a0813\u00a0460.75 euros", [("3813460.75", "EUR")]),
         ("Arrêt n° 459 FS-B", []),
     ],
 )
