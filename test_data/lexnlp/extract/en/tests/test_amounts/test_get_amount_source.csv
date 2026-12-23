@@ -10,14 +10,14 @@ will cost 25/100,0.25,25/100
 THIRTY-SIX THOUSAND TWO-HUNDRED SIXTY-SIX AND 2/100,36266.02,THIRTY-SIX THOUSAND TWO-HUNDRED SIXTY-SIX AND 2/100
 twenty-five and NO/100,25,twenty-five and NO/100
 total Seven Hundred Eighty and 87/100 Dollars ($780.87) per month,780.87,Seven Hundred Eighty and 87/100 Dollars
-,780.87,$780.87)
+,780.87,$780.87
 one hundred AND five AND 25/100,105.25,one hundred AND five AND 25/100
 twenty-FIFTH day of month,25,twenty-FIFTH day
 "amount of RMB 200,000 (TWO HUNDRED THOUSAND YUAN) ",200000.0,"RMB 200,000"
-,200000,(TWO HUNDRED THOUSAND YUAN
+,200000,TWO HUNDRED THOUSAND YUAN
 get .5 of total amount,0.5,.5
 get .5 million,500000.0,.5 million
-"they need $25,400, 1 million people and 3.5 tons of sugar",25400.0,"$25,400,"
+"they need $25,400, 1 million people and 3.5 tons of sugar",25400.0,"$25,400"
 ,1000000.0,1 million people
 ,3.5,3.5 tons
 three-tenths,0.3,three-tenths
@@ -51,12 +51,12 @@ There are two hundred and thirty million ants here.,230000000,two hundred and th
 nine hundred and ninety-nine bottles,999,nine hundred and ninety-nine bottles
 I found 27.5123 apples.,27.5123,27.5123 apples
 "The aggregate Term Loan Commitment with respect to the Initial Term Loan of all Term Loan Lenders on
-the Closing Date shall be $200,000,000.",200000000.0,"$200,000,000."
+the Closing Date shall be $200,000,000.",200000000.0,"$200,000,000"
 There are FIFTY MILLION dollars.,50000000,FIFTY MILLION dollars
 There are 50 MILLION dollars.,50000000.0,50 MILLION dollars
 "There are 10 people, five dogs and one cat.",10.0,10 people
 ,5,five dogs
-,1,and one cat
+,1,one cat
 This string ends with the number 20,20.0,20
 "This string ends with the number 20,000",20000.0,"20,000"
 "This string ends with the number 20,000,000",20000000.0,"20,000,000"

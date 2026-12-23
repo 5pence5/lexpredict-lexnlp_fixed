@@ -28,8 +28,8 @@ def test_condition_annotations_preserve_multiple_match_spans():
     assert [
         (annotation.coords, annotation.condition, annotation.pre, annotation.post) for annotation in annotations
     ] == [
-        ((0, 28), "subject to", "The Tenant pays,", ""),
-        ((28, 46), "until", "adjustment,", ""),
+        ((0, 27), "subject to", "The Tenant pays,", "adjustment,"),
+        ((28, 45), "until", "adjustment,", "the lease expires."),
     ]
 
 
@@ -41,9 +41,9 @@ def test_constraint_annotations_preserve_multiple_match_spans():
     assert [
         (annotation.coords, annotation.constraint, annotation.pre, annotation.post) for annotation in annotations
     ] == [
-        ((0, 21), "greater than", "this is", ""),
-        ((21, 37), "within", "that and", ""),
-        ((37, 55), "after", "thirty days", ""),
+        ((0, 20), "greater than", "this is", "that and"),
+        ((21, 36), "within", "that and", "thirty days"),
+        ((37, 54), "after", "thirty days", "notice."),
     ]
 
 
@@ -55,4 +55,4 @@ def test_constraint_at_sentence_start_preserves_post_text():
         annotation.constraint,
         annotation.pre,
         annotation.post,
-    ) == ((0, 35), "after", "", "this date everything happens.")
+    ) == ((0, 5), "after", "", "this date everything happens.")

@@ -26,19 +26,19 @@ class TestGetPercents(AssertionMixin):
             [
                 {
                     "location_start": 56,
-                    "location_end": 74,
+                    "location_end": 73,
                     "source_text": "15 Volumenprozent",
                     "unit_name": "prozent",
                     "amount": 15.0,
-                    "real_amount": 15.0,
+                    "real_amount": Decimal("0.15"),
                 },
                 {
                     "location_start": 78,
-                    "location_end": 96,
+                    "location_end": 95,
                     "source_text": "18 Volumenprozent",
                     "unit_name": "prozent",
                     "amount": 18.0,
-                    "real_amount": 18.0,
+                    "real_amount": Decimal("0.18"),
                 },
             ],
         )
@@ -50,12 +50,12 @@ class TestGetPercents(AssertionMixin):
             res,
             [
                 {
-                    "location_start": 22,
-                    "location_end": 39,
-                    "source_text": " zwanzig Prozent",
+                    "location_start": 23,
+                    "location_end": 38,
+                    "source_text": "zwanzig Prozent",
                     "unit_name": "prozent",
                     "amount": 20,
-                    "real_amount": 20,
+                    "real_amount": Decimal("0.2"),
                 }
             ],
         )
@@ -65,12 +65,12 @@ class TestGetPercents(AssertionMixin):
             res,
             [
                 {
-                    "location_start": 22,
-                    "location_end": 33,
-                    "source_text": " zwanzig %",
+                    "location_start": 23,
+                    "location_end": 32,
+                    "source_text": "zwanzig %",
                     "unit_name": "%",
                     "amount": 20,
-                    "real_amount": 20,
+                    "real_amount": Decimal("0.2"),
                 }
             ],
         )
@@ -79,11 +79,11 @@ class TestGetPercents(AssertionMixin):
         text = "Dieses Einkommen macht zwanzig Prozent des Gesamteinkommens aus"
         res = list(get_percent_annotations(text))
         self.assertEqual(1, len(res))
-        self.assertEqual((22, 39), res[0].coords)
+        self.assertEqual((23, 38), res[0].coords)
         self.assertEqual("zwanzig Prozent", res[0].text.strip())
         self.assertEqual("prozent", res[0].sign)
         self.assertEqual(Decimal(20), res[0].amount)
-        self.assertEqual(Decimal(20), res[0].fraction)
+        self.assertEqual(Decimal("0.2"), res[0].fraction)
 
     def test_file_samples(self):
         tester = TypedAnnotationsTester()

@@ -30,12 +30,21 @@ from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
 from lexnlp.extract.common.date_parsing.datefinder import DateFinder
 from lexnlp.extract.common.dates import DateParser
 from lexnlp.extract.common.dates_classifier_model import build_date_model, get_date_features
+from lexnlp.extract.en.complete_dates import get_complete_dates, mask_spans
 from lexnlp.extract.en.date_model import DATE_MODEL_CHARS, MODEL_DATE, MODULE_PATH
 
 # Distance in characters to use to merge two date strings
 
 
 DATE_MERGE_WINDOW = 10
+
+# Later years are parts of numbers
+MAX_YEAR = 2300
+
+# Words in front of and behind a date which DateFinder includes
+FILLERS = rf"(?:{DateFinder.EXTRA_TOKENS_PATTERN})"
+LEADING_FILLERS_RE = re.compile(rf"\s*(?:{FILLERS}(?!\w)[\s,.:\-]*)+(?=\S)", re.IGNORECASE)
+TRAILING_FILLERS_RE = re.compile(rf"(?:[\s,.:\-]+{FILLERS})+$", re.IGNORECASE)
 
 # Maximum date length
 DATE_MAX_LENGTH = 40
@@ -100,6 +109,21 @@ def get_raw_dates(text, strict=False, base_date=None, return_source=False, local
         locale = Locale(locale)
     elif locale is None:
         locale = Locale("")
+    if locale.language in ("", "en"):
+        complete_dates = list(get_complete_dates(text, day_first=locale.locale_code not in ("", "EN", "US")))
+        rest = mask_spans(text, [span for _, span in complete_dates])
+        dates = [*complete_dates, *_get_partial_dates(rest, strict, base_date, locale)]
+        dates.sort(key=lambda d: d[1])
+    else:
+        dates = _get_partial_dates(text, strict, base_date, locale)
+    yield from dates if return_source else (date for date, _ in dates)
+
+
+def _get_partial_dates(text: str, strict: bool, base_date, locale: Locale) -> Generator:
+    """
+    Dates found by DateFinder: relative ones, dates with a time and dates without a day or a year.
+    :return: tuples of (date, (start_index, end_index))
+    """
     # Setup base date
     if not base_date:
         base_date = datetime.datetime.now().replace(day=1, month=1, hour=0, minute=0, second=0, microsecond=0)
@@ -279,15 +303,15 @@ def get_raw_dates(text, strict=False, base_date=None, return_source=False, local
             except ValueError:
                 possible_matched.append(False)
                 continue
+        # "DS/CS-3957/14/Issue 7" is a file number
+        if not 1000 <= date.year < MAX_YEAR:
+            possible_matched.append(False)
+            continue
         possible_matched.append(True)
 
         if isinstance(date, datetime.datetime) and date.hour == 0 and date.minute == 0:
             date = date.date()
-        # Append
-        if return_source:
-            yield (date, index)
-        else:
-            yield date
+        yield (date, index)
 
 
 def check_date_parts_are_in_date(date: datetime.datetime, date_props: dict[str, list[Any]]) -> bool:
@@ -369,6 +393,16 @@ def get_dates(text: str, strict=False, base_date=None, return_source=False, thre
             yield ant.date
 
 
+def _trim_fillers(text: str, start: int, end: int) -> tuple[int, int]:
+    leading = LEADING_FILLERS_RE.match(text, start, end)
+    if leading:
+        start = leading.end()
+    trailing = TRAILING_FILLERS_RE.search(text, start, end)
+    if trailing:
+        end = trailing.start()
+    return start, end
+
+
 def get_date_annotations(
     text: str,
     strict: bool | None = None,
@@ -400,6 +434,7 @@ def get_date_annotations(
         date_score = MODEL_DATE.predict_proba([feature_list])
         if date_score[0, 1] >= threshold:
             date, coordinates = raw_date
+            coordinates = _trim_fillers(text, *coordinates)
             annotation = DateAnnotation(
                 coords=coordinates, text=text[slice(*coordinates)], date=date, score=date_score[0, 1]
             )

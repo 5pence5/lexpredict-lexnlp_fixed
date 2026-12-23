@@ -24,7 +24,7 @@ import requests
 
 # Project
 from lexnlp.ml.model_io import lazy_bundled_model
-from lexnlp.nlp.en.segments.utils import build_document_line_distribution
+from lexnlp.nlp.en.segments.utils import build_document_line_distribution, normalize_line_endings
 from lexnlp.utils.decorators import safe_failure
 from lexnlp.utils.unicode.unicode_lookup import UNICODE_CHAR_TOP_CATEGORY_MAPPING
 
@@ -78,13 +78,13 @@ def build_title_features(
 
         alpha_count, number_count, punct_count, blankspace_count = 0, 0, 0, 0
         for c in line:
-            if UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "L":
+            if UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "L":
                 alpha_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "Z":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "Z":
                 blankspace_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "N":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "N":
                 number_count += 1
-            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING[c] == "P":
+            elif UNICODE_CHAR_TOP_CATEGORY_MAPPING.get(c) == "P":
                 punct_count += 1
 
         # Count characters
@@ -132,7 +132,7 @@ def build_document_title_features(text: str, window_pre=3, window_post=3):
     Get a document title given file text.
     """
     # Get document character distribution
-    doc_distribution = build_document_line_distribution(text)
+    doc_distribution = build_document_line_distribution(normalize_line_endings(text))
 
     # Parse all lines
     lines = text.splitlines()

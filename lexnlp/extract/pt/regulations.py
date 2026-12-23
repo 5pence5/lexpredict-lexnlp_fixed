@@ -56,8 +56,8 @@ _ACT_TYPE_RE = (
 FORMAL_CITATION_RE = re.compile(
     rf"(?P<full>{_ACT_TYPE_RE}\s+"
     r"(?:nº|n\.º|n°|n\.\s*[º°]|no\.|n\s+o\s*)?\s*"
-    r"(?P<number>\d{1,3}(?:\.\d{3})*)"
-    r"(?:[/,-]?\s*(?P<year>\d{4}))?"
+    r"(?P<number>\d{1,3}(?:\.\d{3})+|\d+)"
+    r"(?:\s*[/,-]\s*(?P<year>\d{4})(?!\d)|/(?P<year>\d{2})(?!\d))?"
     r"(?:\s*,?\s*de\s+\d{1,2}\s+de\s+\p{L}+\s+de\s+\d{4})?)",
     re.UNICODE | re.IGNORECASE,
 )
@@ -305,7 +305,7 @@ class RegulationsParser:
             Generator[RegulationAnnotation]: An iterator of RegulationAnnotation objects for each match.
         """
         # Materialise formal citations first so we can suppress trigger-phrase
-        # annotations whose span fully contains a formal citation -- the
+        # annotations whose span overlaps a formal citation -- the
         # trigger regex tends to greedily run past the act number into the
         # surrounding clause, while the formal citation captures exactly the
         # canonical ``Lei nº 12.527`` / ``Decreto nº 7.724`` shape.
@@ -314,8 +314,8 @@ class RegulationsParser:
 
         for trigger in self._parse_trigger_phrases(text, locale):
             t_start, t_end = trigger.coords
-            if any(t_start <= fs and fe <= t_end for fs, fe in formal_spans):
-                # Trigger phrase swallowed a formal citation; the formal
+            if any(t_start < fe and fs < t_end for fs, fe in formal_spans):
+                # Trigger phrase overlaps a formal citation; the formal
                 # citation is the canonical span, so drop the trigger.
                 continue
             yield trigger
