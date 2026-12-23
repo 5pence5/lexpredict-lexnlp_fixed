@@ -8,10 +8,10 @@ from dataclasses import dataclass, field, replace
 type Pairs = tuple[tuple[str, str], ...]
 
 _UNITS = {
-    "section": r"[Ss]ections?|[Ss]ect\.|[Ss]s?\.?|§§?",
+    "section": r"[Ss]ections?|[Ss]ect\.|ss?\.?(?=[\s0-9])|SS?\.?(?=\s)|§§?",
     "regulation": r"[Rr]egulations?|[Rr]egs?\.?",
     "article": r"[Aa]rticles?|[Aa]rts?\.?",
-    "rule": r"[Rr]ules?|[Rr]r?\.?",
+    "rule": r"[Rr]ules?|rr?\.?(?=[\s0-9])",
     "schedule": r"[Ss]chedules?|[Ss]ch(?:ed)?s?\.?",
     "part": r"[Pp]arts?|[Pp]t\.?",
     "chapter": r"[Cc]hapters?|[Cc]h\.?",
@@ -38,12 +38,25 @@ _ITEMS = re.compile(rf"(?:(?P<join>{_JOIN}))?(?P<number>{_NUMBER})?(?P<groups>{_
 _GROUP = re.compile(r"\(([0-9A-Za-z]{1,6})\)")
 _NEST = re.compile(r",?\s{1,3}(?:of|to|in|under)\s{1,3}(?:the\s{1,3})?")
 _SIBLING = re.compile(
-    r"(?:\s{0,3},)?\s{0,3}(?:and|or|and/or|,)\s{1,3}(?:the\s{1,3}|to\s{1,3}|in\s{1,3}|under\s{1,3})?"
+    r"(?:\s{0,3},)?\s{0,3}(?:and|or|and/or|,)(?:,?\s{1,3}where\s{1,3}(?:relevant|applicable|appropriate|necessary),?)?\s{1,3}(?:the\s{1,3}|to\s{1,3}|in\s{1,3}|under\s{1,3})?"
 )
 _BOTH = re.compile(r"\s{1,3}(?:of|to|in|under),?\s{1,3}(?:and|or)\s{1,3}(?:the\s{1,3})?")
 BEFORE_WORK = re.compile(
-    r"(?:,?\s{1,3}(?:of|to|in|under|from|by),?\s{1,3}(?:the\s{1,3}|that\s{1,3}|those\s{1,3})?|,?\s{1,3})"
+    r"(?:\s{0,3}\(?inclusive\)?)?(?:,?\s{1,3}(?:of|to|in|under|from|by),?\s{1,3}(?:the\s{1,3}|that\s{1,3}|those\s{1,3})?|,?\s{1,3})"
 )
+_DOWN = re.compile(r"\s{0,3},?\s{1,3}")
+_DEPTH = {
+    "annex": 0,
+    "schedule": 0,
+    "part": 1,
+    "chapter": 2,
+    "section": 3,
+    "regulation": 3,
+    "article": 3,
+    "rule": 3,
+    "subsection": 4,
+    "paragraph": 4,
+}
 _ROMAN = re.compile(r"[ivxl]{1,6}")
 
 _LEVELS = {
@@ -177,6 +190,14 @@ def chain_before(text: str, provisions: list[Provision], last: int, stop: int) -
             break
         gap = text[earlier.end : current.start]
         nested = False
+        down = _DOWN.fullmatch(gap) and _DEPTH[earlier.unit] < _DEPTH[current.unit]
+        if down and len(earlier.items) == 1:
+            # "Part I, section 1 of the Act" is one reference, written from the outside in.
+            outer = _items(earlier, ())[0].path if current.unit not in TOP else ()
+            items[0] = replace(items[0], start=earlier.start, path=(*outer, *items[0].path))
+            own = items[0].path
+            current = earlier
+            continue
         if _BOTH.fullmatch(gap):
             parent = ()
         elif _NEST.fullmatch(gap):
@@ -201,9 +222,9 @@ def chain_before(text: str, provisions: list[Provision], last: int, stop: int) -
     return items
 
 
-def after_work(provision: Provision) -> list[Item]:
+def after_work(provision: Provision, parent: Pairs = ()) -> list[Item]:
     """Return the provisions in "the Companies Act 2006, ss 171 and 172"."""
-    return _items(provision, ())
+    return _items(provision, parent)
 
 
 def url_path(path: Pairs) -> str:

@@ -28,7 +28,9 @@
     "Civil Procedure Rules": "Civil Procedure Rules 1998",
     "CPR": "Civil Procedure Rules 1998",
     "Family Procedure Rules": "Family Procedure Rules 2010",
-    "FPR": "Family Procedure Rules 2010"
+    "FPR": "Family Procedure Rules 2010",
+    "Rules of the Court of Session 1994": "Act of Sederunt (Rules of the Court of Session 1994) 1994",
+    "Rules of the Court of Session": "Act of Sederunt (Rules of the Court of Session 1994) 1994"
   },
   "required_year": {
     "CA": "Companies Act",
@@ -61,16 +63,71 @@
     "PCR": "Public Contracts Regulations"
   },
   "assimilated": {
-    "UK GDPR": ["eur/2016/679", "UK General Data Protection Regulation"],
-    "UK General Data Protection Regulation": ["eur/2016/679", "UK General Data Protection Regulation"],
-    "UK MAR": ["eur/2014/596", "UK Market Abuse Regulation"],
-    "UK Market Abuse Regulation": ["eur/2014/596", "UK Market Abuse Regulation"],
-    "UK EMIR": ["eur/2012/648", "UK European Market Infrastructure Regulation"],
-    "UK MiFIR": ["eur/2014/600", "UK Markets in Financial Instruments Regulation"],
-    "UK CRR": ["eur/2013/575", "UK Capital Requirements Regulation"],
-    "UK PRIIPs Regulation": ["eur/2014/1286", "UK PRIIPs Regulation"],
-    "UK SFTR": ["eur/2015/2365", "UK Securities Financing Transactions Regulation"],
-    "UK Benchmarks Regulation": ["eur/2016/1011", "UK Benchmarks Regulation"],
-    "UK Prospectus Regulation": ["eur/2017/1129", "UK Prospectus Regulation"]
+    "UK GDPR": [
+      "eur/2016/679",
+      "UK General Data Protection Regulation"
+    ],
+    "UK General Data Protection Regulation": [
+      "eur/2016/679",
+      "UK General Data Protection Regulation"
+    ],
+    "UK MAR": [
+      "eur/2014/596",
+      "UK Market Abuse Regulation"
+    ],
+    "UK Market Abuse Regulation": [
+      "eur/2014/596",
+      "UK Market Abuse Regulation"
+    ],
+    "UK EMIR": [
+      "eur/2012/648",
+      "UK European Market Infrastructure Regulation"
+    ],
+    "UK MiFIR": [
+      "eur/2014/600",
+      "UK Markets in Financial Instruments Regulation"
+    ],
+    "UK CRR": [
+      "eur/2013/575",
+      "UK Capital Requirements Regulation"
+    ],
+    "UK PRIIPs Regulation": [
+      "eur/2014/1286",
+      "UK PRIIPs Regulation"
+    ],
+    "UK SFTR": [
+      "eur/2015/2365",
+      "UK Securities Financing Transactions Regulation"
+    ],
+    "UK Benchmarks Regulation": [
+      "eur/2016/1011",
+      "UK Benchmarks Regulation"
+    ],
+    "UK Prospectus Regulation": [
+      "eur/2017/1129",
+      "UK Prospectus Regulation"
+    ]
+  },
+  "undated": {
+    "Statute of Frauds": [
+      "aep/Cha2/29/3",
+      "Statute of Frauds (1677)"
+    ],
+    "Bill of Rights 1689": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ],
+    "Bill of Rights 1688": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ],
+    "Act of Settlement": [
+      "aep/Will3/12-13/2",
+      "Act of Settlement (1700)"
+    ],
+    "Bill of Rights": [
+      "aep/WillandMarSess2/1/2",
+      "Bill of Rights [1688]"
+    ]
   }
 }

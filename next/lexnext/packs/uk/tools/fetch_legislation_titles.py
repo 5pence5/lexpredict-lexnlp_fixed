@@ -17,6 +17,7 @@ import io
 import sys
 import time
 import urllib.request
+from http import HTTPStatus
 from pathlib import Path
 
 BASE = "https://www.legislation.gov.uk"
@@ -50,16 +51,21 @@ TYPES = [
 
 
 def fetch(url: str) -> str:
-    """Return the body of ``url``, trying four times before giving up."""
-    for attempt in range(4):
+    """Return the body of ``url``, trying five times before giving up."""
+    for attempt in range(5):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": "uk-law-pack-builder/1.0"})
             with urllib.request.urlopen(request, timeout=120) as response:
                 body: bytes = response.read()
-                return body.decode("utf-8-sig")
+                # A busy site answers 202 with an empty page, which is not the end of the list.
+                if response.status == HTTPStatus.OK and body.lstrip(b"\xef\xbb\xbf").startswith(
+                    b"ID,"
+                ):
+                    return body.decode("utf-8-sig")
+                print(f"  retry {attempt + 1}: status {response.status}", file=sys.stderr)
         except OSError as error:
             print(f"  retry {attempt + 1}: {error}", file=sys.stderr)
-            time.sleep(DELAY_SECONDS * 4**attempt)
+        time.sleep(DELAY_SECONDS * 4 ** (attempt + 1))
     raise RuntimeError(f"could not download {url}")
 
 
