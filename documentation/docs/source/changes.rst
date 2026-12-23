@@ -17,6 +17,10 @@ Added
 * ``get_cusip`` finds CINS codes, which begin with a letter.  ``get_ssns`` and
   ``get_us_phones`` accept non-breaking hyphens, and
   ``get_us_phones`` finds a number inside parentheses.
+* Identifiers and phone numbers are found in more of the forms that real
+  contracts use: an area code before a slash, a code run together with the next
+  word, a number whose label follows it on a cover page, and tables of patents
+  and trademarks.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
@@ -62,6 +66,9 @@ Added
 Changed
 ~~~~~~~
 
+* Citations are found about twice as fast in court opinions and five times as
+  fast in contracts when eyecite is installed, with the same results.  A
+  citation after whitespace at the very start of a text is no longer missed.
 * Contract-type probabilities are calibrated.  The previous default model was so
   unsure of right answers that ``detect_contract_type`` almost never answered on
   full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
