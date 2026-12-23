@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 
+from .look import glimpse
 from .model import ContractGraph
-from .query import Answer, Match, Quote
+from .query import BY_ITS_WORDS, Answer, Match, Quote
 
 _VERB = {
     "obligation": "must",
@@ -26,19 +28,21 @@ def _cite(quote: Quote) -> str:
     return f'"{_flat(quote.text)}" ({where})'
 
 
-_LONGEST = 240
 _SHOWN = 3
+# "The Trade Body must publish": the sentence says who, although it is no party.
+_NAMED = re.compile(
+    r"\W*((?:(?i:the|an?|each|every|any|all)\s+)(?:[A-Z][\w'\u2019-]*\s+){1,5}?)"
+    r"(?:must|shall|will|may)\s+(?!be\b|not\s+be\b)"
+)
 
 
-def _glimpse(quote: Quote) -> str:
-    """Return the start of a passage that is only pointed at."""
-    text = _flat(quote.text)
-    if len(text) > _LONGEST:
-        text = f"{text[:_LONGEST].rsplit(' ', 1)[0]} ..."
+def _cut(quote: Quote) -> str:
+    """Return a passage that is only pointed at, cut to what matters if it is long."""
     where = f"clause {quote.clause}" if quote.clause else f"{quote.span.start}:{quote.span.end}"
-    return f'"{text}" ({where})'
+    return f'"{glimpse(quote.text)}" ({where})'
 
 
+_GENERAL = {True: "After a breach of", False: "To check, may apply after a breach of"}
 _READ_IT = "Read each consequence in the text before you rely on it. These links are often wrong."
 
 
@@ -47,9 +51,13 @@ def to_markdown(answer: Answer) -> str:
     lines: list[str] = []
     if not answer.matches and not answer.unnamed:
         lines.append(answer.reason)
+        if answer.closest:
+            lines.append("The closest duties found. Check whether they answer the question:")
+            for match in answer.closest:
+                lines += _match(match, breach=False)
         if answer.look_at:
             lines.append("These passages use similar words. Check them:")
-            lines += [f"- {_glimpse(q)}" for q in answer.look_at]
+            lines += [f"- {_cut(q)}" for q in answer.look_at]
         return "\n".join(lines)
     for match in answer.matches:
         lines += _match(match, answer.query.consequences)
@@ -57,16 +65,18 @@ def to_markdown(answer: Answer) -> str:
         lines.append("It is not clear who must do these. Check the text:")
         for match in answer.unnamed:
             lines += _match(match, answer.query.consequences)
-    general: dict[str, tuple[Quote, set[str]]] = {}
-    for match in (*answer.matches, *answer.unnamed):
+    everyone = (*answer.matches, *answer.unnamed)
+    general: dict[tuple[str, str], tuple[Quote, set[str]]] = {}
+    for match in everyone:
         for item in match.consequences:
             if item.scope == "agreement":
-                general.setdefault(item.duty, (item.quote, set()))[1].add(match.duty)
-    total = len(answer.matches) + len(answer.unnamed)
-    for quote, duties in general.values():
+                what = "May be an excuse for" if item.rule == "excuse" else _GENERAL[item.stated]
+                general.setdefault((item.duty, what), (item.quote, set()))[1].add(match.duty)
+    for (_, what), (quote, duties) in sorted(general.items(), key=lambda g: g[0][1]):
+        total = len(everyone)
         reach = "any of these" if len(duties) == total else f"{len(duties)} of these {total}"
-        lines.append(f"- After a serious breach of {reach}: {_cite(quote)}")
-    if any(m.consequences for m in (*answer.matches, *answer.unnamed)):
+        lines.append(f"- {what} {reach}: {_cite(quote)}")
+    if any(c.stated for m in everyone for c in m.consequences):
         lines.append(_READ_IT)
     if answer.check:
         lines.append(
@@ -79,6 +89,8 @@ def to_markdown(answer: Answer) -> str:
 
 def _match(match: Match, breach: bool) -> Iterable[str]:
     who = " and ".join(match.who) or "Not clear who"
+    if not match.who and (named := _NAMED.match(match.quote.text)):
+        who = f"{_flat(named[1])} (not one of the parties found)"
     verb = _VERB[match.kind]
     if match.kind == "exemption" and match.amounts:
         verb = "has limited liability"  # it is bound, up to a sum
@@ -92,22 +104,36 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
     ):
         for quote in quotes:
             yield f"  - {title}: {_cite(quote)}"
-    specific = [c for c in match.consequences if c.scope != "agreement"]
-    if breach and not specific:
-        yield (
-            "  - If not done: no consequence was found for this duty. That does not mean there is"
-            " none." + (" Check:" if match.look_at else "")
-        )
-        for quote in match.look_at[:_SHOWN]:
-            yield f"    - {_glimpse(quote)}"
-    for item in specific:
+    if breach and BY_ITS_WORDS not in match.notes:
+        yield from _if_not_done(match)
+    for note in match.notes:
+        yield f"  - Note: {note}"
+
+
+def _if_not_done(match: Match) -> Iterable[str]:
+    stated = [c for c in match.consequences if c.stated]
+    for item in stated:
+        if item.scope == "agreement":
+            continue  # said once, for all duties together
         yield f"  - If not done: {_cite(item.quote)}"
         for quote in item.amounts:
             yield f"    - Amount: {_cite(quote)}"
         for quote in item.limits:
             yield f"    - Capped by: {_cite(quote)}"
-    for note in match.notes:
-        yield f"  - Note: {note}"
+    if stated:
+        return
+    # What a model turned down comes last. It can be wrong too.
+    doubtful = [c for c in match.consequences if c.scope != "agreement"]
+    doubtful.sort(key=lambda c: (c.confirmed is False, not c.certain))
+    ahead = [c.quote for c in doubtful if c.confirmed is None][:_SHOWN]
+    behind = [c.quote for c in doubtful if c.confirmed is False]
+    places = [*ahead, *match.look_at[:_SHOWN], *behind][: 2 * _SHOWN]
+    yield (
+        "  - If not done: no consequence was confirmed for this duty. That does not mean there is"
+        " none." + (" Check:" if places else "")
+    )
+    for quote in places:
+        yield f"    - {_cut(quote)}"
 
 
 def to_mermaid(graph: ContractGraph, kinds: Iterable[str] = ("bound", "due", "on_breach")) -> str:

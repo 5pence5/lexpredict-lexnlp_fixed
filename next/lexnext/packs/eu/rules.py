@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import re
 import tomllib
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
-from functools import cache
+from functools import cache, cached_property
 from importlib.resources import files
 from typing import Any, Final
 
@@ -136,6 +136,18 @@ class Names[T]:
 
 def _as_capital(listed: tuple[str, ...], seen: tuple[str, ...]) -> bool:
     return all(s[0].isupper() or not n[0].isupper() for n, s in zip(listed, seen, strict=True))
+
+
+class Later:
+    """A pattern that is compiled when a text first needs it. Most texts need few of them."""
+
+    def __init__(self, source: Callable[[], str]) -> None:
+        self._source = source
+
+    @cached_property
+    def get(self) -> re.Pattern[str]:
+        """Return the compiled pattern."""
+        return re.compile(self._source())
 
 
 @dataclass(frozen=True, slots=True)

@@ -16,6 +16,7 @@ import pytest
 from lexnext.packs.eu import find_identifiers
 from lexnext.packs.eu.checks import CHECKS
 from lexnext.packs.eu.entities import _heads, identifiers
+from lexnext.packs.eu.references import references
 from lexnext.packs.eu.rules import languages
 
 VAT = {
@@ -237,3 +238,17 @@ def test_damaged_numbers_do_not_crash(code: str) -> None:
         for _ in range(rng.randint(1, 3)):
             chars[rng.randrange(len(chars))] = rng.choice(",.{}-/ \u00a0\n0189²٣ßXK")
         find_identifiers("".join(chars), code)
+
+
+@pytest.mark.parametrize("code", [None, *languages()])
+def test_patterns_made_late_are_valid(code: str | None) -> None:
+    reader = identifiers(code)
+    late = [p for _, _, named, alone in reader._items for p in (named, alone) if p]
+    for pattern in (*late, *reader._shared.values(), *reader._labels._any.values()):
+        assert pattern.get.pattern
+
+
+@pytest.mark.parametrize("code", languages())
+def test_local_courts_made_late_are_valid(code: str) -> None:
+    for local in references(code)._local:
+        assert "place" in local.finder.pattern.groupindex

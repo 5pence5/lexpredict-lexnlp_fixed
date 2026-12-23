@@ -12,7 +12,16 @@ from lexnext.graph.facts import Facts
 
 # GOLD=gold2 scores the second set of contracts.
 GOLD = Path(__file__).parent / os.environ.get("GOLD", "gold")
-KINDS = ("bound", "due", "amount", "on_breach", "on_breach:specific", "overrides", "limits")
+KINDS = (
+    "bound",
+    "due",
+    "amount",
+    "on_breach",
+    "on_breach:specific",
+    "on_breach:shown",
+    "overrides",
+    "limits",
+)
 
 
 def gold_pairs(links, kind):
@@ -31,7 +40,9 @@ def made_pairs(graph, kind):
     return {
         (e.source, e.target)
         for e in graph.edges(name)
-        if not narrow or e.attrs.get("scope") != "agreement"
+        if (not narrow or e.attrs.get("scope") != "agreement")
+        # Links shown only as something to check are not claims, so they are not scored.
+        and (narrow == "shown" or e.attrs.get("certain", True))
     }
 
 
