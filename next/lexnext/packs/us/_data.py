@@ -7,15 +7,52 @@ import gzip
 import re
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from functools import lru_cache
+from collections.abc import Callable, Iterator, Mapping
+from functools import cached_property, lru_cache
 from importlib.resources import files
 from typing import NamedTuple
 
 
-def _rows(name: str) -> list[list[str]]:
+def _text(name: str) -> str:
     raw = (files(__package__) / "data" / name).read_bytes()
-    text = (gzip.decompress(raw) if name.endswith(".gz") else raw).decode("utf-8")
-    return [line.split("\t") for line in text.split("\n") if line]
+    return (gzip.decompress(raw) if name.endswith(".gz") else raw).decode("utf-8")
+
+
+def _rows(name: str) -> list[list[str]]:
+    return [line.split("\t") for line in _text(name).split("\n") if line]
+
+
+_BLOCK = re.compile(r"^([^\t\n]+)\t[^\n]*(?:\n\1\t[^\n]*)*", re.MULTILINE)
+
+
+class Blocks[T](Mapping[str, T]):
+    """A large table whose first column repeats. The rows of one key are parsed when it is asked for.
+
+    Two threads may parse the same block at once; both get the same content, so no lock is needed.
+    """
+
+    def __init__(self, name: str, parse: Callable[[str, Iterator[list[str]]], T]) -> None:
+        self._table = _text(name)
+        self._spans = {m[1]: m.span() for m in _BLOCK.finditer(self._table)}
+        self._parse = parse
+        self._read: dict[str, T] = {}
+
+    def __getitem__(self, key: str) -> T:
+        found = self._read.get(key)
+        if found is None:
+            start, end = self._spans[key]
+            lines = self._table[start:end].split("\n")
+            found = self._read[key] = self._parse(key, (line.split("\t")[1:] for line in lines))
+        return found
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._spans)
+
+    def __len__(self) -> int:
+        return len(self._spans)
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._spans
 
 
 def squash(text: str) -> str:
@@ -102,34 +139,42 @@ class Decision(NamedTuple):
     parallel: tuple[str, ...]
 
 
+_PARALLEL = {"S. Ct.": "sct", "L. Ed.": "led", "L. Ed. 2d": "led2d"}
+
+
+def _decisions(volume: str, rows: Iterator[list[str]]) -> list[Decision]:
+    found = [
+        Decision(
+            int(volume), int(page), year, name, int(last or page), tuple(c for c in (sct, led) if c)
+        )
+        for page, year, name, sct, led, last in rows
+    ]
+    found.sort(key=lambda d: d.page)
+    return found
+
+
 class Scotus:
     """Every decision in the U.S. Reports, found by any of its citations."""
 
     def __init__(self) -> None:
-        self.by_cite: dict[tuple[str, str, int], list[Decision]] = defaultdict(list)
-        self.volumes: dict[tuple[str, str], list[tuple[int, Decision]]] = defaultdict(list)
-        self.pages: dict[int, list[Decision]] = defaultdict(list)
-        for volume, page, year, name, sct, led, last in _rows("scotus.tsv.gz"):
-            row = Decision(
-                int(volume),
-                int(page),
-                year,
-                name,
-                int(last or page),
-                tuple(c for c in (sct, led) if c),
-            )
-            self.by_cite["us", volume, row.page].append(row)
-            self.pages[row.volume].append(row)
+        self.pages = Blocks("scotus.tsv.gz", _decisions)
+
+    @cached_property
+    def volumes(self) -> dict[tuple[str, str], list[tuple[int, Decision]]]:
+        """Volume of a parallel reporter to its first pages."""
+        found: dict[tuple[str, str], list[tuple[int, Decision]]] = defaultdict(list)
+        for row in (d for rows in self.pages.values() for d in rows):
             for cite in row.parallel:
-                vol, reporter, first = re.match(r"(\d+) (.+) (\d+)$", cite).groups()  # type: ignore[union-attr]
-                self.by_cite[squash(reporter), vol, int(first)].append(row)
-                self.volumes[squash(reporter), vol].append((int(first), row))
-        for rows in self.pages.values():
-            rows.sort(key=lambda d: d.page)
+                volume, _, rest = cite.partition(" ")
+                reporter, _, first = rest.rpartition(" ")
+                found[_PARALLEL[reporter], volume].append((int(first), row))
+        return found
 
     def find(self, slug: str, volume: str, page: int) -> list[Decision]:
         """Decisions that start at this page."""
-        return self.by_cite.get((slug, volume, page), [])
+        if slug == "us":
+            return [d for d in self.pages.get(volume, ()) if d.page == page]
+        return [d for first, d in self.volumes.get((slug, volume), ()) if first == page]
 
     def near(self, slug: str, volume: str, pin: str) -> Decision | None:
         """Return the decision in a parallel reporter that starts closest before a page."""
@@ -143,7 +188,7 @@ class Scotus:
 
     def around(self, volume: int, page: int) -> list[Decision]:
         """Decisions of the U.S. Reports that contain this page."""
-        rows = self.pages.get(volume, [])
+        rows = self.pages.get(str(volume), [])
         i = bisect_right(rows, page, key=lambda d: d.page)
         hits = [d for d in rows[max(0, i - 6) : i] if d.page <= page <= d.last]
         started = [d for d in hits if d.last > d.page]
@@ -193,21 +238,20 @@ def court_key(text: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def usc() -> dict[str, dict[str, tuple[str, str, str]]]:
+def usc() -> Mapping[str, dict[str, tuple[str, str, str]]]:
     """Title, then section, to status, new place and heading."""
-    found: dict[str, dict[str, tuple[str, str, str]]] = defaultdict(dict)
-    for title, section, status, target, heading in _rows("usc.tsv.gz"):
-        found[title][section] = (status, target, heading)
-    return dict(found)
+    return Blocks(
+        "usc.tsv.gz",
+        lambda _title, rows: {
+            section: (status, target, title) for section, status, target, title in rows
+        },
+    )
 
 
 @lru_cache(maxsize=1)
-def cfr() -> dict[str, dict[str, str]]:
+def cfr() -> Mapping[str, dict[str, str]]:
     """Title, then section or part (``p240``), to its heading where known."""
-    found: dict[str, dict[str, str]] = defaultdict(dict)
-    for title, section, heading in _rows("cfr.tsv.gz"):
-        found[title][section] = heading
-    return dict(found)
+    return Blocks("cfr.tsv.gz", lambda _title, rows: dict(rows))
 
 
 class NamedRule(NamedTuple):
@@ -305,6 +349,13 @@ _MORE_LAWS = {
 }
 
 
+def _places(_act: str, rows: Iterator[list[str]]) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    for section, place in rows:
+        found.setdefault(section, []).append(place)
+    return found
+
+
 class ActSections:
     """Where the sections of each act are in the Code.
 
@@ -312,10 +363,7 @@ class ActSections:
     """
 
     def __init__(self) -> None:
-        rows: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
-        for act, section, place in _rows("act_sections.tsv.gz"):
-            rows[act][section].append(place)
-        self.rows = {act: dict(sections) for act, sections in rows.items()}
+        self.rows = Blocks("act_sections.tsv.gz", _places)
         self.acts = sorted(self.rows)
 
     def find(self, act: str, number: str, subs: tuple[str, ...]) -> list[str]:
@@ -424,10 +472,18 @@ def ucc_section(place: str, section: str) -> tuple[str, str] | None:
     return (rule[0], rule[1].replace("{n}", number)) if rule else None
 
 
-def load_all() -> None:
-    """Read every table."""
+def load_small() -> None:
+    """Read the tables that every text needs. The large ones wait for a citation that needs them."""
     for table in (
-        reporters, reporter_courts, scotus, courts, usc, cfr, named_rules, laws, act_sections,
-        state_codes, state_forms, _ucc,
+        reporters, reporter_courts, courts, named_rules, laws, state_codes, state_forms, _ucc,
     ):  # fmt: skip
         table()
+
+
+def load_all() -> None:
+    """Read every table, all rows included."""
+    load_small()
+    scotus().volumes  # noqa: B018
+    act_sections()
+    for table in (usc(), cfr()):
+        list(table.values())

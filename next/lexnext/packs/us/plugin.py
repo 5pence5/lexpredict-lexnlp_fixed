@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from lexnext import Candidate, Context, ExtractorSpec, Link, Registry, TextView
 
 from . import to_value
-from ._data import load_all
+from ._data import load_small
 from ._finder import find
 
 KINDS = frozenset(
@@ -27,8 +27,8 @@ class UsLawExtractor:
     )
 
     def load(self) -> None:
-        """Read the tables now rather than at the first document."""
-        load_all()
+        """Read the tables that every text needs. Large ones wait until they are needed."""
+        load_small()
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
         """Yield every reference, linked to the earlier mention it depends on."""
