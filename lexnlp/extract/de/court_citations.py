@@ -81,7 +81,8 @@ class CourtCitationsParser:
         # TODO: can we turn this into a generator?
         self.language: str = language
         self.items: list[CourtCitationAnnotation] = []
-        self.find_citations_in_embraced_text(text)
+        # the last characters of a text are never a part of a chunk, so give it some which don't matter
+        self.find_citations_in_embraced_text(text + "  ")
         return self.items
 
     def find_citations_in_embraced_text(self, text: str) -> None:
@@ -112,7 +113,7 @@ class CourtCitationsParser:
             self.get_detail_from_chunk(chunk[0], chunk[1] + start)
 
     def get_detail_from_chunk(self, chunk_text: str, chunk_start: int) -> None:
-        chunk_body = chunk_text.strip(r"() \t")
+        chunk_body = chunk_text.strip("() \t\r\n")
         dates = self.get_dates_from_text(chunk_body)
         registries = self.get_registries_from_text(chunk_body)
         triggers = CourtCitationsParser.reg_trigger_words.search(chunk_body)

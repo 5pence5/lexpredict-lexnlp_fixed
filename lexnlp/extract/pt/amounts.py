@@ -135,22 +135,28 @@ _FRACTIONS = {
     "metade": Decimal("0.5"),
     "terço": Decimal("1") / Decimal("3"),
     "terco": Decimal("1") / Decimal("3"),
+    "terços": Decimal("1") / Decimal("3"),
+    "tercos": Decimal("1") / Decimal("3"),
     "quarto": Decimal("0.25"),
     "quartos": Decimal("0.25"),
 }
 
+# These count parts only after a numerator ("dois terços"); alone they are ordinals or other words ("o quarto dia").
+_COUNTED_FRACTIONS = frozenset(["terço", "terco", "terços", "tercos", "quarto", "quartos"])
+
 # Combined word list, longest-first so the regex prefers ``trezentos`` over
-# ``trez`` etc. The regex also matches the connector ``e`` between parts.
+# ``trez`` etc.
 _WORD_TOKENS = sorted(
-    set(_SMALL) | set(_MULTIPLIERS) | set(_FRACTIONS) | {"e"},
+    set(_SMALL) | set(_MULTIPLIERS) | set(_FRACTIONS),
     key=len,
     reverse=True,
 )
 _WORD_PTN = "|".join(re.escape(t) for t in _WORD_TOKENS)
 # Recognises a contiguous run of pt-BR number words with optional ``e``
 # connectors and inter-token whitespace / hyphens (``vinte-e-um``).
+_WORD_NUMBER_PTN = rf"(?<!\w)(?:{_WORD_PTN})(?!\w)(?:[\s-]+(?:e[\s-]+)?(?:{_WORD_PTN})(?!\w))*"
 _WORD_NUMBER_RE = re.compile(
-    rf"(?<!\w)(?:{_WORD_PTN})(?:[\s-]+(?:{_WORD_PTN}))*(?!\w)",
+    _WORD_NUMBER_PTN,
     re.UNICODE | re.IGNORECASE,
 )
 
@@ -163,6 +169,16 @@ _NUM_WITH_MULT_RE = re.compile(
     rf"(?<![\w.])(?P<num>{_PT_NUMBER_PTN})\s+(?P<mult>{_MULT_RE_PART})(?!\w)",
     re.UNICODE | re.IGNORECASE,
 )
+# A quantity in front of a unit or a currency, in digits, in words or in both: "5 milhões", "trinta", "30 (trinta)".
+QUANTITY_PTN = (
+    rf"(?:(?<![\w.,])(?:{_PT_NUMBER_PTN})(?!\d)(?:\s+(?:{_MULT_RE_PART})(?!\w)(?:\s+e\s+mei[oa](?!\w))?)?"
+    rf"(?:\s*\({_WORD_NUMBER_PTN}\))?"
+    rf"|{_WORD_NUMBER_PTN}(?:\s*\((?:{_PT_NUMBER_PTN})\))?)"
+)
+_QUANTITY_IN_DIGITS_RE = re.compile(
+    rf"(?P<num>{_PT_NUMBER_PTN})(?:\s+(?P<mult>{_MULT_RE_PART})(?P<half>\s+e\s+mei[oa])?)?$", re.UNICODE | re.IGNORECASE
+)
+_PER_RE = re.compile(r"(?<!\w)por\s+$", re.IGNORECASE)
 _PLAIN_NUMBER_RE = re.compile(rf"(?<![\w.,])(?P<num>{_PT_NUMBER_PTN})(?!\d)")
 
 
@@ -174,6 +190,19 @@ _PLAIN_NUMBER_RE = re.compile(rf"(?<![\w.,])(?P<num>{_PT_NUMBER_PTN})(?!\d)")
 def _parse_pt_number(raw: str) -> Decimal:
     """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
     return Decimal(raw.replace(".", "").replace(",", "."))
+
+
+def parse_quantity(raw: str) -> Decimal | None:
+    """
+    Convert text matched by :data:`QUANTITY_PTN` to a number. A repetition in brackets is left out.
+    """
+    written = raw.split("(")[0].strip()
+    match = _QUANTITY_IN_DIGITS_RE.match(written)
+    if match is None:
+        return text_to_number(written)
+    multiplier = Decimal(_MULTIPLIERS[match.group("mult").lower()]) if match.group("mult") else Decimal(1)
+    number = _parse_pt_number(match.group("num"))
+    return (number + Decimal("0.5") if match.group("half") else number) * multiplier
 
 
 def text_to_number(text: str) -> Decimal | None:
@@ -220,6 +249,13 @@ def text_to_number(text: str) -> Decimal | None:
             saw_anything = True
         elif tok in _FRACTIONS:
             frac = _FRACTIONS[tok]
+            if tok in _COUNTED_FRACTIONS:
+                if current == 0 or tokens[i - 1] not in _SMALL:
+                    return None
+                # "dois terços": the number before is the numerator
+                current *= frac
+                i += 1
+                continue
             # Look ahead one token (skipping a connector "e") for a
             # multiplier so "meio milhão" / "meia bilhão" resolve to
             # 500_000 / 500_000_000 instead of 0.5 (which would be the
@@ -283,13 +319,11 @@ def get_amount_annotations(text: str, float_digits: int = 4) -> Iterator[AmountA
         span = match.span()
         if _is_dup(span):
             continue
-        # Reject single-token "e" matches (the regex allows leading "e"
-        # because it appears in the alternation; just skip those).
         phrase = match.group()
-        stripped = phrase.strip()
-        if stripped.lower() == "e":
+        if phrase.lower() == "cento" and _PER_RE.search(text, max(0, span[0] - 10), span[0]):
+            # "por cento" is a unit
             continue
-        value = text_to_number(stripped)
+        value = text_to_number(phrase)
         if value is None:
             continue
         seen_spans.append(span)
@@ -330,9 +364,11 @@ NUM_PTN: str = _PT_NUMBER_PTN
 
 __all__ = [
     "NUM_PTN",
+    "QUANTITY_PTN",
     "get_amount_annotation_list",
     "get_amount_annotations",
     "get_amount_list",
     "get_amounts",
+    "parse_quantity",
     "text_to_number",
 ]

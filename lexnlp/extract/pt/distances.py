@@ -24,7 +24,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.distance_annotation import DistanceAnnotation
-from lexnlp.extract.pt.amounts import NUM_PTN, _parse_pt_number  # noqa: PLC2701 - reuse pt number parser
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity
 
 # Symbol -> canonical English unit name (matches the EN convention so the
 # annotation's ``distance_type`` stays comparable across locales).
@@ -74,8 +74,8 @@ _TOKEN_PART = "|".join(re.escape(t) for t in sorted(DISTANCE_TOKEN_MAP, key=len,
 _SYMBOL_PART = "|".join(re.escape(s) for s in DISTANCE_SYMBOL_MAP)
 
 DISTANCE_PTN_RE = re.compile(
-    rf"(?P<text>(?P<num>{NUM_PTN})\s*"
-    rf"(?P<unit>{_TOKEN_PART}|{_SYMBOL_PART}))(?:\W|$)",
+    rf"(?P<text>(?P<num>{QUANTITY_PTN})\s*"
+    rf"(?P<unit>{_TOKEN_PART}|{_SYMBOL_PART}))(?!\w)",
     re.IGNORECASE | re.MULTILINE | re.UNICODE,
 )
 
@@ -89,7 +89,9 @@ def _resolve_unit(token: str) -> str:
 def get_distance_annotations(text: str, float_digits: int = 4) -> Iterator[DistanceAnnotation]:
     """Yield :class:`DistanceAnnotation` for every distance in *text*."""
     for match in DISTANCE_PTN_RE.finditer(text):
-        amount = _parse_pt_number(match.group("num"))
+        amount = parse_quantity(match.group("num"))
+        if amount is None:
+            continue
         if float_digits:
             amount = round(amount, float_digits)
         yield DistanceAnnotation(
