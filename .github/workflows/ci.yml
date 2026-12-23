@@ -512,7 +512,37 @@ jobs:
         run: |
           uv venv .venv-smoke --python "${PYTHON_VERSION}"
           uv pip install --python .venv-smoke/bin/python dist/*.whl
-          .venv-smoke/bin/python - <<'PY'
-          import lexnlp
-          print(getattr(lexnlp, "__version__", "unknown"))
-          PY
+
+      # Outside the repository, so that the wheel is tested and not the checkout.
+      - name: Extract real text with the installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          "${GITHUB_WORKSPACE}/.venv-smoke/bin/python" -P "${GITHUB_WORKSPACE}/ci/smoke_test_wheel.py"
+
+  clean-install:
+    name: Clean Install (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.13", "3.14"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build the wheel
+        run: uv build --wheel --python ${{ matrix.python }}
+
+      # The newest releases that the version ranges allow, as a new user gets them.
+      - name: Install the wheel and extract real text
+        shell: bash
+        run: |
+          wheel="$(echo "${PWD}"/dist/*.whl)"
+          smoke_test="${PWD}/ci/smoke_test_wheel.py"
+          cd "${RUNNER_TEMP}"
+          uv run --no-project --python ${{ matrix.python }} --with "${wheel}" python -P "${smoke_test}"

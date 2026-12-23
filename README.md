@@ -154,14 +154,15 @@ Both are wired into CI. See `documentation/docs/source/guides/lossless_segmentat
 for the full API and `development/segmentation_v2_design.rst` for the design notes.
 
 ## New in this branch: `lexnlp.extract.batch`
-Concurrent and Arrow-native extraction helpers that exercise the Python 3.13 feature set declared in `pyproject.toml`:
+Extract from many documents at once, on every CPU core, with one result per document:
 
 ```python
 from lexnlp.extract.batch import extract_batch, annotations_to_dataframe, find_fuzzy_dates
 from lexnlp.extract.en.amounts import get_amount_annotations
 
-# Concurrent batch extraction via ``asyncio.TaskGroup``:
-results = extract_batch(get_amount_annotations, docs, max_workers=8)
+# One document's failure is recorded in its own result and does not stop the others.
+if __name__ == "__main__":  # needed because this starts new processes
+    results = extract_batch(get_amount_annotations, docs, executor="process")
 
 # Convert any iterable of annotations to a PyArrow-backed pandas DataFrame:
 df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
@@ -169,6 +170,11 @@ df = annotations_to_dataframe(ann for r in results for ann in r.annotations)
 # Fuzzy ISO-date matcher built on the ``regex`` 2024+ engine:
 matches = list(find_fuzzy_dates("Shipped 2O24-01-15", max_edits=1))
 ```
+
+Starting the processes takes a few seconds, so use `executor="process"` for work that
+takes longer than that. The default runs in one background thread. Raising `max_workers`
+for threads makes LexNLP's own extractors slower, because they compete for one core; it
+only helps an extractor that waits, for example on a network service.
 
 See `MODERNIZATION_ROADMAP.md` §4.0 for the full design.
 
