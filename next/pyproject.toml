@@ -22,6 +22,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+  "anthropic>=1.0",
   "hypothesis>=6.120",
   "jsonschema>=4.23",
   "mypy>=1.14",
@@ -29,6 +30,17 @@ dev = [
   "pytest-xdist>=3.6",
   "ruff>=0.15",
   "types-jsonschema",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=1.0"]
+pdf = ["pypdfium2>=5.0"]
+ocr = [
+  "numpy>=2.0",
+  "onnxruntime>=1.20",
+  "opencv-python-headless>=4.10",
+  "pypdfium2>=5.0",
+  "rapidocr>=3.9",
 ]
 
 [project.scripts]
@@ -69,6 +81,8 @@ ignore = [
 "tools/**" = ["T20", "S"]
 "lexnext/**/tools/**" = ["T20", "S"]
 "lexnext/cli.py" = ["T20"]
+"lexnext/ai/__main__.py" = ["T20"]
+"tests/ai/**" = ["ARG", "D", "S", "PLC0415", "RUF001"]
 "lexnext/testing.py" = ["S101"]
 
 [tool.ruff.format]
