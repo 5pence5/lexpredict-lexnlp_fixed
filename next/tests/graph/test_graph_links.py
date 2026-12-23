@@ -1038,8 +1038,8 @@ def test_a_storm_excuses_and_is_not_a_price():
     )
     assert [(e.source, e.rule) for e in graph.edges("on_breach")] == [("mow", "excuse")]
     answer = to_markdown(ask(graph, "What must Pike do, and what happens if it does not?"))
-    assert "Excuse for" in answer
-    assert "After a serious breach" not in answer
+    assert "May be an excuse for" in answer
+    assert "After a breach" not in answer
 
 
 def test_a_second_chance_is_not_what_a_breach_costs():
@@ -1253,21 +1253,27 @@ def test_a_general_rule_that_costs_nobody_anything_is_only_a_lead():
 
 
 @pytest.mark.parametrize(
-    ("act", "said"),
-    [("leave", "After a serious breach of"), ("paint", "May apply after a breach of")],
+    ("confirm", "said"),
+    [
+        (None, "To check, may apply after a breach of"),
+        (lambda _: None, "To check, may apply after a breach of"),
+        (lambda _: False, "To check, may apply after a breach of"),
+        (lambda _: True, "After a breach of"),
+    ],
 )
-def test_the_answer_shows_how_sure_a_general_rule_is(act, said):
-    remedy = f"{IF_BROKEN}, Orla may {act}"
-    rest = {"kind": "right", "action": act, "conditions": [IF_BROKEN]}
+def test_a_general_rule_is_stated_only_when_it_is_confirmed(confirm, said):
+    remedy = f"{IF_BROKEN}, Orla may leave"
+    rest = {"kind": "right", "action": "leave", "conditions": [IF_BROKEN]}
     graph = build_graph(
         contract(
             f"Pike shall mow the lawn. {remedy}.",
             [duty("mow", "Pike shall mow the lawn", "Pike"), duty("rule", remedy, "Orla", **rest)],
         )
     )
-    answer = to_markdown(ask(graph, "What must Pike do, and what happens if it does not?"))
+    question = "What must Pike do, and what happens if it does not?"
+    answer = to_markdown(ask(graph, question, confirm=confirm))
     assert f"- {said} any of these" in answer
-    assert "Read each consequence in the text" in answer
+    assert ("Read each consequence in the text" in answer) == said.startswith("After")
 
 
 def test_an_event_of_default_may_be_something_else_than_a_broken_duty():

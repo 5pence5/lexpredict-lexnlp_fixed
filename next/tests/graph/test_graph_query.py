@@ -20,6 +20,7 @@ from lexnext.graph import (
     to_markdown,
     to_mermaid,
 )
+from lexnext.graph.look import glimpse
 from lexnext.graph.timing import read_date, read_length, read_relation
 
 from .helpers import at, load, norm, party
@@ -391,7 +392,8 @@ def test_a_consequence_that_was_not_found_is_not_said_to_be_missing():
     assert match.look_at[0].clause == "3"
     said = to_markdown(answer)
     assert (
-        "no consequence was found for this duty. That does not mean there is none. Check:" in said
+        "no consequence was confirmed for this duty. That does not mean there is none. Check:"
+        in said
     )
     assert "entitled to a refund of the price" in said
     assert "stated" not in said
@@ -434,13 +436,13 @@ def test_a_missing_clause_was_only_not_found():
 
 
 def test_a_long_passage_is_cut_only_in_what_people_read():
-    long = "If the lawn is not mown, Orla is entitled to " + "a very " * 80 + "big refund"
+    long = "If the lawn is not mown, Orla is entitled to " + "a very " * 160 + "big refund"
     facts = contract(
         f"Pike shall mow the lawn. {long}.", [duty("mow", "Pike shall mow the lawn", "Pike")]
     )
     answer = find(build_graph(facts), Query(consequences=True))
     assert answer.matches[0].look_at[0].text == f"{long}."
-    assert 'very a ..." (' in to_markdown(answer)
+    assert ' ..." (' in to_markdown(answer)
 
 
 # -- asking in other words --------------------------------------------------------
@@ -498,7 +500,121 @@ def test_a_remedy_found_only_by_the_failure_it_describes_says_so():
 def test_a_consequence_comes_with_a_warning_to_read_it(services):
     warning = "Read each consequence in the text"
     question = "What must the Supplier do within 30 days, and what does it cost if they do not?"
-    answer = ask(services, question)
+    answer = ask(services, question, confirm=lambda _: True)
     assert any(match.consequences for match in answer.matches)
     assert warning in to_markdown(answer)
+    assert warning not in to_markdown(ask(services, question))  # nothing is stated without it
     assert warning not in to_markdown(ask(services, "What must the Supplier do within 30 days?"))
+
+
+@pytest.mark.parametrize(
+    ("then", "known"),
+    [
+        ("Failure to do so will result in the loss of the prize", True),
+        ("If it does not, the prize is lost", True),
+        ("In the event of such failure the prize is lost", True),
+        ("Failing which the prize is lost", True),
+        ("If Orla fails to pay the rent, the prize is lost", False),
+        ("Failure to pay the rent will result in the loss of the prize", False),
+        ("The prize is a cup", False),
+    ],
+)
+def test_the_next_sentence_says_what_a_failure_leads_to(then, known):
+    facts = contract(
+        f"Pike shall mow the lawn by noon. {then}.",
+        [duty("mow", "Pike shall mow the lawn by noon", "Pike")],
+    )
+    (match,) = find(build_graph(facts), Query(consequences=True)).matches
+    assert [c.quote.text for c in match.consequences] == ([f"{then}."] if known else [])
+    assert all(c.stated for c in match.consequences)
+
+
+def test_a_sentence_between_a_duty_and_its_failure_breaks_the_link():
+    facts = contract(
+        "Pike shall mow. Orla shall feed the hens. Failure to do so will cost a pound.",
+        [duty("mow", "Pike shall mow", "Pike")],
+    )
+    (match,) = find(build_graph(facts), Query(consequences=True)).matches
+    assert not match.consequences
+
+
+def test_a_long_passage_is_cut_around_the_failure():
+    said = glimpse(
+        "the garden and " * 60 + "if Pike fails to mow, Orla may leave " + "at once " * 90
+    )
+    assert said.startswith("... ")
+    assert said.endswith(" ...")
+    assert "if Pike fails to mow, Orla may leave" in said
+
+
+def test_an_event_named_in_the_question_is_answered_by_what_it_triggers():
+    said = "If a Red Notice is not complied with, Orla may stop work"
+    facts = contract(
+        f"Pike shall mow the lawn. {said}.",
+        [
+            duty("mow", "Pike shall mow the lawn", "Pike"),
+            duty("stop", said, "Orla", kind="right",
+                 conditions=["If a Red Notice is not complied with"]),
+        ],
+    )  # fmt: skip
+    answer = ask(build_graph(facts), "What happens if a Red Notice is not complied with?")
+    assert answer.matches[0].duty == "stop"
+    assert "If not done" not in to_markdown(answer)
+
+
+def test_who_acts_is_read_from_the_sentence_when_it_is_no_party():
+    facts = contract(
+        "The Hens Board must publish a list. The Lawn Report must be signed.",
+        [
+            duty("list", "The Hens Board must publish a list", None),
+            duty("sign", "The Lawn Report must be signed", None),
+        ],
+    )
+    said = to_markdown(find(build_graph(facts), Query()))
+    assert "**The Hens Board (not one of the parties found)** must" in said
+    assert '**Not clear who** must: "The Lawn Report' in said
+
+
+@pytest.mark.parametrize("mark", ["'", "\u2019"])
+def test_an_apostrophe_does_not_make_a_name_unknown(mark):
+    facts = contract(
+        "Pike shall not poach Acme Tools\u2019 customers. The Tenant leaves on the Exit Date.",
+        [
+            duty(
+                "ban", "Pike shall not poach Acme Tools\u2019 customers", "Pike", kind="prohibition"
+            )
+        ],
+    )
+    graph = build_graph(facts)
+    for name in (f"Acme Tools{mark} customers", f"Acme Tools{mark} staff and customers"):
+        assert (
+            "was not found in this contract"
+            not in ask(graph, f"What must Pike not do with {name}?").reason
+        )
+    asked = ask(graph, f"What must Pike do before the Tenant{mark}s Exit Date?")
+    assert "Exit Date" not in asked.reason
+
+
+def test_a_duty_in_a_passage_to_check_is_shown_with_who_and_when():
+    text = "Pike shall send the yearly garden report to the council of Rowe by noon"
+    facts = contract(
+        f"{text}.", [duty("send", text, "Pike", timing=["by noon"])],
+    )  # fmt: skip
+    answer = ask(build_graph(facts), "Who hands the big blue secret garden folder over?")
+    assert not answer
+    assert [m.duty for m in answer.closest] == ["send"]
+    assert "Check whether they answer the question" in to_markdown(answer)
+
+
+def test_all_bans_of_one_list_are_given():
+    items = ["(a) sell the barn", "(b) burn hay", "(c) keep bees"]
+    text = "2 Pike shall not " + ", ".join(items) + "."
+    facts = contract(
+        text,
+        [duty(i[1], i[4:], None, kind="prohibition") for i in items],
+        clauses=[("2", text), *((f"2{i[:3]}", i, "c2") for i in items)],
+    )
+    who = at(facts.text, "Pike shall")[0]
+    facts = replace(facts, norms=tuple(replace(n, bearer=(who, who + 4)) for n in facts.norms))
+    answer = ask(build_graph(facts), "What must Pike not do with the barn?")
+    assert {m.duty for m in answer.matches} == {"a", "b", "c"}
