@@ -1104,7 +1104,13 @@
     "end": 381,
     "quote": "Customer Relationship Management"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 384,
+     "end": 387,
+     "quote": "CRM"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1120,11 +1126,6 @@
     "quote": "Customer Relationship Management"
    },
    "uses": [
-    {
-     "start": 384,
-     "end": 387,
-     "quote": "CRM"
-    },
     {
      "start": 9239,
      "end": 9242,

@@ -3196,7 +3196,58 @@
     "end": 14534,
     "quote": "the Freedom of Information Act 2000 and any subordinate legislation made thereunder from time to time together with any guidance and/or codes of practice issued by the Information Commissioner in relation to such legislation"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 14262,
+     "end": 14266,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14298,
+     "end": 14302,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14588,
+     "end": 14592,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14634,
+     "end": 14638,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14685,
+     "end": 14689,
+     "quote": "FOIA"
+    },
+    {
+     "start": 14872,
+     "end": 14876,
+     "quote": "FOIA"
+    },
+    {
+     "start": 15139,
+     "end": 15143,
+     "quote": "FOIA"
+    },
+    {
+     "start": 16120,
+     "end": 16124,
+     "quote": "FOIA"
+    },
+    {
+     "start": 16704,
+     "end": 16708,
+     "quote": "FOIA"
+    },
+    {
+     "start": 17966,
+     "end": 17970,
+     "quote": "FOIA"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3391,56 +3442,6 @@
    },
    "note": "Defined a second time, for clause 11.",
    "uses": [
-    {
-     "start": 14262,
-     "end": 14266,
-     "quote": "FOIA"
-    },
-    {
-     "start": 14298,
-     "end": 14302,
-     "quote": "FOIA"
-    },
-    {
-     "start": 14588,
-     "end": 14592,
-     "quote": "FOIA"
-    },
-    {
-     "start": 14634,
-     "end": 14638,
-     "quote": "FOIA"
-    },
-    {
-     "start": 14685,
-     "end": 14689,
-     "quote": "FOIA"
-    },
-    {
-     "start": 14872,
-     "end": 14876,
-     "quote": "FOIA"
-    },
-    {
-     "start": 15139,
-     "end": 15143,
-     "quote": "FOIA"
-    },
-    {
-     "start": 16120,
-     "end": 16124,
-     "quote": "FOIA"
-    },
-    {
-     "start": 16704,
-     "end": 16708,
-     "quote": "FOIA"
-    },
-    {
-     "start": 17966,
-     "end": 17970,
-     "quote": "FOIA"
-    },
     {
      "start": 18077,
      "end": 18081,

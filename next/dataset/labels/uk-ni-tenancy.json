@@ -1757,7 +1757,23 @@
     "end": 271,
     "quote": "House in Multiple Occupation"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 273,
+     "end": 276,
+     "quote": "HMO"
+    },
+    {
+     "start": 307,
+     "end": 310,
+     "quote": "HMO"
+    },
+    {
+     "start": 1915,
+     "end": 1918,
+     "quote": "HMO"
+    }
+   ],
    "found_by": "a"
   },
   {
@@ -1800,23 +1816,8 @@
    "id": "dnew1",
    "uses": [
     {
-     "start": 273,
-     "end": 276,
-     "quote": "HMO"
-    },
-    {
-     "start": 307,
-     "end": 310,
-     "quote": "HMO"
-    },
-    {
      "start": 378,
      "end": 381,
-     "quote": "HMO"
-    },
-    {
-     "start": 1915,
-     "end": 1918,
      "quote": "HMO"
     }
    ],

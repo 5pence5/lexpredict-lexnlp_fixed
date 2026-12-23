@@ -2004,7 +2004,28 @@
     "end": 549,
     "quote": "an agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 556,
+     "end": 570,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 727,
+     "end": 741,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 792,
+     "end": 806,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 984,
+     "end": 998,
+     "quote": "2016 Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2071,26 +2092,6 @@
     "quote": "the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016"
    },
    "uses": [
-    {
-     "start": 556,
-     "end": 570,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 727,
-     "end": 741,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 792,
-     "end": 806,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 984,
-     "end": 998,
-     "quote": "2016 Agreement"
-    },
     {
      "start": 2046,
      "end": 2060,
@@ -2284,48 +2285,6 @@
     "end": 5199,
     "quote": "has the meaning given in paragraph 3A(9) of Schedule 3"
    },
-   "uses": [],
-   "found_by": "ab"
-  },
-  {
-   "id": "d10",
-   "term": {
-    "start": 6620,
-    "end": 6651,
-    "quote": "applicable standards objectives"
-   },
-   "meaning": {
-    "start": 6437,
-    "end": 6613,
-    "quote": "the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003"
-   },
-   "uses": [
-    {
-     "start": 6620,
-     "end": 6651,
-     "quote": "applicable standards objectives"
-    },
-    {
-     "start": 7083,
-     "end": 7114,
-     "quote": "applicable standards objectives"
-    }
-   ],
-   "found_by": "ab"
-  },
-  {
-   "id": "d11",
-   "term": {
-    "start": 8781,
-    "end": 8806,
-    "quote": "UK Public Online Material"
-   },
-   "meaning": {
-    "start": 8814,
-    "end": 9387,
-    "quote": "content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources"
-   },
-   "note": "Paragraph 3A(10) lists what is left out.",
    "uses": [
     {
      "start": 3923,
@@ -2421,7 +2380,50 @@
      "start": 8619,
      "end": 8644,
      "quote": "UK Public Online Material"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 6620,
+    "end": 6651,
+    "quote": "applicable standards objectives"
+   },
+   "meaning": {
+    "start": 6437,
+    "end": 6613,
+    "quote": "the standards objectives contained in section 319(2)(a), (b), (c) (including the special impartiality requirements in section 320) and (d) to (f) of the Communications Act 2003"
+   },
+   "uses": [
+    {
+     "start": 6620,
+     "end": 6651,
+     "quote": "applicable standards objectives"
     },
+    {
+     "start": 7083,
+     "end": 7114,
+     "quote": "applicable standards objectives"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 8781,
+    "end": 8806,
+    "quote": "UK Public Online Material"
+   },
+   "meaning": {
+    "start": 8814,
+    "end": 9387,
+    "quote": "content provided as part of the UK Public Services by the BBC online and intended for users in the UK (or any part of the UK), including BBC-branded content on third party websites, applications and interfaces and any content included in—\n\n(a) BBC news and sports websites;\n\n(b) BBC apps on a smartphone, television or other device;\n\n(c) any BBC social media account (including reposts by a BBC social media account of any content posted on any other social media account including that of any individual working for the BBC); or\n\n(d) BBC educational and learning resources"
+   },
+   "note": "Paragraph 3A(10) lists what is left out.",
+   "uses": [
     {
      "start": 8781,
      "end": 8806,

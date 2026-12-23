@@ -1310,7 +1310,23 @@
     "end": 960,
     "quote": "has the meaning given in Paragraph 1.2 of Part B of this Schedule"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 862,
+     "end": 892,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 1960,
+     "end": 1990,
+     "quote": "Performance Monitoring Reports"
+    },
+    {
+     "start": 4777,
+     "end": 4807,
+     "quote": "Performance Monitoring Reports"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1325,7 +1341,13 @@
     "end": 1063,
     "quote": "has the meaning given in Paragraph 1.3 of Part B of this Schedule"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 968,
+     "end": 995,
+     "quote": "Performance Review Meetings"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1495,21 +1517,6 @@
    },
    "uses": [
     {
-     "start": 862,
-     "end": 892,
-     "quote": "Performance Monitoring Reports"
-    },
-    {
-     "start": 1960,
-     "end": 1990,
-     "quote": "Performance Monitoring Reports"
-    },
-    {
-     "start": 4777,
-     "end": 4807,
-     "quote": "Performance Monitoring Reports"
-    },
-    {
      "start": 13470,
      "end": 13500,
      "quote": "Performance Monitoring Reports"
@@ -1550,11 +1557,6 @@
     "quote": "meetings to discuss Performance Monitoring Reports"
    },
    "uses": [
-    {
-     "start": 968,
-     "end": 995,
-     "quote": "Performance Review Meetings"
-    },
     {
      "start": 14835,
      "end": 14862,

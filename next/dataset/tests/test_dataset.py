@@ -322,6 +322,22 @@ def test_no_direct_contact_details(name):
         assert not re.search(r"\w@", (texts.HERE / "saved" / saved).read_text("utf-8"))
 
 
+def test_a_term_defined_twice_shares_its_uses_by_clause() -> None:
+    text = "This is Acme (Seller).\n\n1 Seller sells.\n\nSchedule 1\n\nSeller means Beta. Seller pays."
+    draft = {
+        "clauses": [{"id": "c1", "label": "1", "at": "2|1"}, {"id": "s1", "label": "Schedule 1", "at": "3|Schedule 1"}],
+        "definitions": [
+            {"id": "d1", "term": "1|Seller", "meaning": "1|Acme"},
+            {"id": "d2", "term": "4#1|Seller", "meaning": "4|Beta"},
+        ],
+    }
+    built, problems = records.build(draft, text)
+    assert not problems
+    starts = {d["id"]: [u["start"] for u in d["uses"]] for d in built["definitions"]}
+    every = [i for i in range(len(text)) if text.startswith("Seller", i)]
+    assert starts == {"d1": every[:2], "d2": every[2:]}
+
+
 def test_quick_check_puts_disputed_labels_first_then_random_ones(labels: dict) -> None:
     norm = labels["norms"][0]
     norm["disputed"] = "The bearer looks wrong."

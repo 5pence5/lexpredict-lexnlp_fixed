@@ -493,21 +493,6 @@
      "quote": "HSDA"
     },
     {
-     "start": 293,
-     "end": 297,
-     "quote": "HSDA"
-    },
-    {
-     "start": 358,
-     "end": 362,
-     "quote": "HSDA"
-    },
-    {
-     "start": 1137,
-     "end": 1141,
-     "quote": "HSDA"
-    },
-    {
      "start": 1219,
      "end": 1223,
      "quote": "HSDA"
@@ -695,7 +680,23 @@
     "quote": "a housing supply delivery agreement"
    },
    "note": "Also 'Housing Supply Delivery Agreement (HSDA)' in the title line; clause 1 says the terms of this letter constitute the HSDA",
-   "uses": [],
+   "uses": [
+    {
+     "start": 293,
+     "end": 297,
+     "quote": "HSDA"
+    },
+    {
+     "start": 358,
+     "end": 362,
+     "quote": "HSDA"
+    },
+    {
+     "start": 1137,
+     "end": 1141,
+     "quote": "HSDA"
+    }
+   ],
    "found_by": "ab"
   },
   {

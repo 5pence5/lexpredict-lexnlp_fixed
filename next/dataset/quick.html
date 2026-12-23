@@ -129,7 +129,15 @@ addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if (k === "y") answer(true); else if (k === "n") answer(false); else if (k === "u") answer(null); else if (k === "arrowleft") go(-1); else if (k === "arrowright" && !$("next").hidden) go(1);
 });
-const start = saved => { try { saved = saved && saved.answers ? saved : JSON.parse(localStorage.getItem(key)); } catch { /* as above */ } if (saved) Object.assign(state, saved); $("name").value = state.name; draw(); };
+const earlier = () => {                              // answers given on an older version of this page
+  const ids = new Set(cards.map(idOf)), answers = {}; let name = "";
+  for (const k of Object.keys(localStorage).filter(k => k.startsWith("quick-check:"))) {
+    const old = JSON.parse(localStorage.getItem(k)); name ||= old.name;
+    for (const [id, a] of Object.entries(old.answers)) if (ids.has(id)) answers[id] = a;
+  }
+  return Object.keys(answers).length ? { at: 0, name, answers } : null;
+};
+const start = saved => { try { saved = saved && saved.answers ? saved : JSON.parse(localStorage.getItem(key)) || earlier(); } catch { /* as above */ } if (saved) Object.assign(state, saved); $("name").value = state.name; draw(); };
 const hot = window.claude?.hot;
 hot?.snapshot(() => state);
 if (hot?.ready) hot.ready(start); else start(hot?.data);

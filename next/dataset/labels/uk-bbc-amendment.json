@@ -1817,7 +1817,68 @@
     "end": 1749,
     "quote": "an agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 1756,
+     "end": 1770,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 1927,
+     "end": 1941,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 2052,
+     "end": 2066,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 3611,
+     "end": 3625,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 3765,
+     "end": 3779,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 4520,
+     "end": 4534,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 4825,
+     "end": 4839,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 5387,
+     "end": 5401,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 6077,
+     "end": 6091,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 10136,
+     "end": 10150,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 12826,
+     "end": 12840,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 13178,
+     "end": 13192,
+     "quote": "2016 Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1925,68 +1986,8 @@
    },
    "uses": [
     {
-     "start": 1756,
-     "end": 1770,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 1927,
-     "end": 1941,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 2052,
-     "end": 2066,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 3611,
-     "end": 3625,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 3765,
-     "end": 3779,
-     "quote": "2016 Agreement"
-    },
-    {
      "start": 4339,
      "end": 4353,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 4520,
-     "end": 4534,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 4825,
-     "end": 4839,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 5387,
-     "end": 5401,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 6077,
-     "end": 6091,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 10136,
-     "end": 10150,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 12826,
-     "end": 12840,
-     "quote": "2016 Agreement"
-    },
-    {
-     "start": 13178,
-     "end": 13192,
      "quote": "2016 Agreement"
     }
    ],
@@ -2061,7 +2062,33 @@
     "end": 7720,
     "quote": "expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 7185,
+     "end": 7196,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7367,
+     "end": 7378,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7415,
+     "end": 7426,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7566,
+     "end": 7577,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8384,
+     "end": 8395,
+     "quote": "expenditure"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2102,7 +2129,28 @@
     "end": 8037,
     "quote": "the area the outer boundary of which is represented by the London Orbital Motorway (M25)"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 7331,
+     "end": 7339,
+     "quote": "M25 area"
+    },
+    {
+     "start": 7933,
+     "end": 7941,
+     "quote": "M25 area"
+    },
+    {
+     "start": 8497,
+     "end": 8505,
+     "quote": "M25 area"
+    },
+    {
+     "start": 11288,
+     "end": 11296,
+     "quote": "M25 area"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2118,31 +2166,6 @@
     "quote": "expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a)"
    },
    "uses": [
-    {
-     "start": 7185,
-     "end": 7196,
-     "quote": "expenditure"
-    },
-    {
-     "start": 7367,
-     "end": 7378,
-     "quote": "expenditure"
-    },
-    {
-     "start": 7415,
-     "end": 7426,
-     "quote": "expenditure"
-    },
-    {
-     "start": 7566,
-     "end": 7577,
-     "quote": "expenditure"
-    },
-    {
-     "start": 8384,
-     "end": 8395,
-     "quote": "expenditure"
-    },
     {
      "start": 8534,
      "end": 8545,
@@ -2211,28 +2234,8 @@
    },
    "uses": [
     {
-     "start": 7331,
-     "end": 7339,
-     "quote": "M25 area"
-    },
-    {
-     "start": 7933,
-     "end": 7941,
-     "quote": "M25 area"
-    },
-    {
-     "start": 8497,
-     "end": 8505,
-     "quote": "M25 area"
-    },
-    {
      "start": 9719,
      "end": 9727,
-     "quote": "M25 area"
-    },
-    {
-     "start": 11288,
-     "end": 11296,
      "quote": "M25 area"
     }
    ],

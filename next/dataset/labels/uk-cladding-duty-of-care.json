@@ -2101,7 +2101,13 @@
     "end": 3616,
     "quote": "a funding agreement dated Insert date GFA Countersigned between Homes England and the Employer"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3683,
+     "end": 3700,
+     "quote": "Funding Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2493,11 +2499,6 @@
     "quote": "the meaning ascribed in recital (D)"
    },
    "uses": [
-    {
-     "start": 3683,
-     "end": 3700,
-     "quote": "Funding Agreement"
-    },
     {
      "start": 7420,
      "end": 7437,

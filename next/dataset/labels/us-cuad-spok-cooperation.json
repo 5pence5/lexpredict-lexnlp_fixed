@@ -1972,7 +1972,13 @@
     "end": 1725,
     "quote": "the Securities and Exchange Commission"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 1732,
+     "end": 1735,
+     "quote": "SEC"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2159,11 +2165,6 @@
    },
    "note": "Defined a second time.",
    "uses": [
-    {
-     "start": 1732,
-     "end": 1735,
-     "quote": "SEC"
-    },
     {
      "start": 2319,
      "end": 2322,

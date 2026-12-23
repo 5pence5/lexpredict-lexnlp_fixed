@@ -2617,7 +2617,28 @@
     "quote": "National Cybersecurity Center of Excellence"
    },
    "party": "p6",
-   "uses": [],
+   "uses": [
+    {
+     "start": 635,
+     "end": 640,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 14645,
+     "end": 14650,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 14905,
+     "end": 14910,
+     "quote": "NCCoE"
+    },
+    {
+     "start": 15122,
+     "end": 15127,
+     "quote": "NCCoE"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3160,11 +3181,6 @@
    "party": "p6",
    "uses": [
     {
-     "start": 635,
-     "end": 640,
-     "quote": "NCCoE"
-    },
-    {
      "start": 9091,
      "end": 9096,
      "quote": "NCCoE"
@@ -3177,21 +3193,6 @@
     {
      "start": 9709,
      "end": 9714,
-     "quote": "NCCoE"
-    },
-    {
-     "start": 14645,
-     "end": 14650,
-     "quote": "NCCoE"
-    },
-    {
-     "start": 14905,
-     "end": 14910,
-     "quote": "NCCoE"
-    },
-    {
-     "start": 15122,
-     "end": 15127,
      "quote": "NCCoE"
     }
    ],

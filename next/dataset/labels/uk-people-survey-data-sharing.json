@@ -1027,61 +1027,10 @@
     "end": 106,
     "quote": "the Civil Service People Survey"
    },
-   "uses": [],
-   "found_by": "ab"
-  },
-  {
-   "id": "d2",
-   "term": {
-    "start": 159,
-    "end": 166,
-    "quote": "Parties"
-   },
-   "meaning": {
-    "start": 25,
-    "end": 113,
-    "quote": "Cabinet Office and organisations participating in the Civil Service People Survey (CSPS)"
-   },
-   "uses": [
-    {
-     "start": 159,
-     "end": 166,
-     "quote": "Parties"
-    },
-    {
-     "start": 244,
-     "end": 251,
-     "quote": "Parties"
-    }
-   ],
-   "found_by": "ab"
-  },
-  {
-   "term": {
-    "start": 910,
-    "end": 914,
-    "quote": "CSPS"
-   },
-   "meaning": {
-    "start": 881,
-    "end": 908,
-    "quote": "Civil Service People Survey"
-   },
-   "id": "dnew2",
    "uses": [
     {
      "start": 108,
      "end": 112,
-     "quote": "CSPS"
-    },
-    {
-     "start": 910,
-     "end": 914,
-     "quote": "CSPS"
-    },
-    {
-     "start": 1026,
-     "end": 1030,
      "quote": "CSPS"
     },
     {
@@ -1147,6 +1096,58 @@
     {
      "start": 13964,
      "end": 13968,
+     "quote": "CSPS"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 159,
+    "end": 166,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 25,
+    "end": 113,
+    "quote": "Cabinet Office and organisations participating in the Civil Service People Survey (CSPS)"
+   },
+   "uses": [
+    {
+     "start": 159,
+     "end": 166,
+     "quote": "Parties"
+    },
+    {
+     "start": 244,
+     "end": 251,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 910,
+    "end": 914,
+    "quote": "CSPS"
+   },
+   "meaning": {
+    "start": 881,
+    "end": 908,
+    "quote": "Civil Service People Survey"
+   },
+   "id": "dnew2",
+   "uses": [
+    {
+     "start": 910,
+     "end": 914,
+     "quote": "CSPS"
+    },
+    {
+     "start": 1026,
+     "end": 1030,
      "quote": "CSPS"
     }
    ],

@@ -2507,7 +2507,198 @@
     "quote": "Indorama Loop Technologies, LLC"
    },
    "party": "jv",
-   "uses": [],
+   "uses": [
+    {
+     "start": 434,
+     "end": 455,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 476,
+     "end": 497,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 1155,
+     "end": 1176,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 1798,
+     "end": 1819,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 2153,
+     "end": 2174,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 2378,
+     "end": 2399,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 2405,
+     "end": 2426,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 7508,
+     "end": 7529,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 7728,
+     "end": 7749,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 7864,
+     "end": 7885,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 8686,
+     "end": 8707,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 8831,
+     "end": 8852,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 8931,
+     "end": 8952,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9080,
+     "end": 9101,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9167,
+     "end": 9188,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9402,
+     "end": 9423,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9446,
+     "end": 9467,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9611,
+     "end": 9632,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9843,
+     "end": 9864,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 9869,
+     "end": 9890,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10066,
+     "end": 10087,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10271,
+     "end": 10292,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10478,
+     "end": 10499,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10573,
+     "end": 10594,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10661,
+     "end": 10682,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10790,
+     "end": 10811,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 10942,
+     "end": 10963,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 11224,
+     "end": 11245,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 11319,
+     "end": 11340,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 11385,
+     "end": 11406,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 11440,
+     "end": 11461,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 11849,
+     "end": 11870,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 12499,
+     "end": 12520,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 12662,
+     "end": 12683,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 13368,
+     "end": 13389,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 13428,
+     "end": 13449,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 19971,
+     "end": 19992,
+     "quote": "Joint Venture Company"
+    },
+    {
+     "start": 23864,
+     "end": 23885,
+     "quote": "Joint Venture Company"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2522,7 +2713,268 @@
     "end": 497,
     "quote": "each of Loop and Joint Venture Company"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 504,
+     "end": 509,
+     "quote": "Party"
+    },
+    {
+     "start": 3147,
+     "end": 3152,
+     "quote": "Party"
+    },
+    {
+     "start": 3282,
+     "end": 3287,
+     "quote": "Party"
+    },
+    {
+     "start": 4026,
+     "end": 4031,
+     "quote": "Party"
+    },
+    {
+     "start": 5732,
+     "end": 5737,
+     "quote": "Party"
+    },
+    {
+     "start": 5778,
+     "end": 5783,
+     "quote": "Party"
+    },
+    {
+     "start": 5850,
+     "end": 5855,
+     "quote": "Party"
+    },
+    {
+     "start": 6488,
+     "end": 6493,
+     "quote": "Party"
+    },
+    {
+     "start": 6516,
+     "end": 6521,
+     "quote": "Party"
+    },
+    {
+     "start": 6571,
+     "end": 6576,
+     "quote": "Party"
+    },
+    {
+     "start": 15218,
+     "end": 15223,
+     "quote": "Party"
+    },
+    {
+     "start": 15635,
+     "end": 15640,
+     "quote": "Party"
+    },
+    {
+     "start": 15821,
+     "end": 15826,
+     "quote": "Party"
+    },
+    {
+     "start": 16002,
+     "end": 16007,
+     "quote": "Party"
+    },
+    {
+     "start": 16100,
+     "end": 16105,
+     "quote": "Party"
+    },
+    {
+     "start": 16240,
+     "end": 16245,
+     "quote": "Party"
+    },
+    {
+     "start": 16348,
+     "end": 16353,
+     "quote": "Party"
+    },
+    {
+     "start": 16558,
+     "end": 16563,
+     "quote": "Party"
+    },
+    {
+     "start": 16930,
+     "end": 16935,
+     "quote": "Party"
+    },
+    {
+     "start": 17220,
+     "end": 17225,
+     "quote": "Party"
+    },
+    {
+     "start": 17258,
+     "end": 17263,
+     "quote": "Party"
+    },
+    {
+     "start": 17404,
+     "end": 17409,
+     "quote": "Party"
+    },
+    {
+     "start": 17460,
+     "end": 17465,
+     "quote": "Party"
+    },
+    {
+     "start": 17532,
+     "end": 17537,
+     "quote": "Party"
+    },
+    {
+     "start": 17577,
+     "end": 17582,
+     "quote": "Party"
+    },
+    {
+     "start": 17669,
+     "end": 17674,
+     "quote": "Party"
+    },
+    {
+     "start": 17725,
+     "end": 17730,
+     "quote": "Party"
+    },
+    {
+     "start": 17772,
+     "end": 17777,
+     "quote": "Party"
+    },
+    {
+     "start": 17834,
+     "end": 17839,
+     "quote": "Party"
+    },
+    {
+     "start": 17926,
+     "end": 17931,
+     "quote": "Party"
+    },
+    {
+     "start": 17958,
+     "end": 17963,
+     "quote": "Party"
+    },
+    {
+     "start": 18009,
+     "end": 18014,
+     "quote": "Party"
+    },
+    {
+     "start": 18298,
+     "end": 18303,
+     "quote": "Party"
+    },
+    {
+     "start": 18620,
+     "end": 18625,
+     "quote": "Party"
+    },
+    {
+     "start": 18656,
+     "end": 18661,
+     "quote": "Party"
+    },
+    {
+     "start": 19531,
+     "end": 19536,
+     "quote": "Party"
+    },
+    {
+     "start": 19600,
+     "end": 19605,
+     "quote": "Party"
+    },
+    {
+     "start": 19850,
+     "end": 19855,
+     "quote": "Party"
+    },
+    {
+     "start": 19933,
+     "end": 19938,
+     "quote": "Party"
+    },
+    {
+     "start": 20421,
+     "end": 20426,
+     "quote": "Party"
+    },
+    {
+     "start": 20471,
+     "end": 20476,
+     "quote": "Party"
+    },
+    {
+     "start": 21212,
+     "end": 21217,
+     "quote": "Party"
+    },
+    {
+     "start": 22716,
+     "end": 22721,
+     "quote": "Party"
+    },
+    {
+     "start": 22748,
+     "end": 22753,
+     "quote": "Party"
+    },
+    {
+     "start": 23017,
+     "end": 23022,
+     "quote": "Party"
+    },
+    {
+     "start": 24854,
+     "end": 24859,
+     "quote": "Party"
+    },
+    {
+     "start": 25390,
+     "end": 25395,
+     "quote": "Party"
+    },
+    {
+     "start": 25415,
+     "end": 25420,
+     "quote": "Party"
+    },
+    {
+     "start": 25512,
+     "end": 25517,
+     "quote": "Party"
+    },
+    {
+     "start": 25625,
+     "end": 25630,
+     "quote": "Party"
+    },
+    {
+     "start": 26155,
+     "end": 26160,
+     "quote": "Party"
+    },
+    {
+     "start": 26879,
+     "end": 26884,
+     "quote": "Party"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2537,7 +2989,93 @@
     "end": 497,
     "quote": "each of Loop and Joint Venture Company"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 535,
+     "end": 542,
+     "quote": "Parties"
+    },
+    {
+     "start": 2552,
+     "end": 2559,
+     "quote": "Parties"
+    },
+    {
+     "start": 2784,
+     "end": 2791,
+     "quote": "Parties"
+    },
+    {
+     "start": 6844,
+     "end": 6851,
+     "quote": "Parties"
+    },
+    {
+     "start": 8443,
+     "end": 8450,
+     "quote": "Parties"
+    },
+    {
+     "start": 16687,
+     "end": 16694,
+     "quote": "Parties"
+    },
+    {
+     "start": 18841,
+     "end": 18848,
+     "quote": "Parties"
+    },
+    {
+     "start": 19012,
+     "end": 19019,
+     "quote": "Parties"
+    },
+    {
+     "start": 20139,
+     "end": 20146,
+     "quote": "Parties"
+    },
+    {
+     "start": 22584,
+     "end": 22591,
+     "quote": "Parties"
+    },
+    {
+     "start": 22816,
+     "end": 22823,
+     "quote": "Parties"
+    },
+    {
+     "start": 23070,
+     "end": 23077,
+     "quote": "Parties"
+    },
+    {
+     "start": 26090,
+     "end": 26097,
+     "quote": "Parties"
+    },
+    {
+     "start": 26579,
+     "end": 26586,
+     "quote": "Parties"
+    },
+    {
+     "start": 27362,
+     "end": 27369,
+     "quote": "Parties"
+    },
+    {
+     "start": 28438,
+     "end": 28445,
+     "quote": "Parties"
+    },
+    {
+     "start": 28550,
+     "end": 28557,
+     "quote": "Parties"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2791,7 +3329,13 @@
     "end": 3104,
     "quote": "has the meaning set forth in Section 2.3"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3045,
+     "end": 3062,
+     "quote": "Acceptance Notice"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2832,7 +3376,23 @@
     "end": 3795,
     "quote": "the direct or indirect ownership of at least fifty percent (50%) of the outstanding shares or other voting rights of the subject entity to elect directors (or, in the case of an entity that is not a corporation, for the election of the corresponding managing authority), or if not meeting the preceding, any entity owned or controlled by or owning or controlling at the maximum control or ownership right permitted in the country where such entity exists"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3264,
+     "end": 3271,
+     "quote": "control"
+    },
+    {
+     "start": 3326,
+     "end": 3333,
+     "quote": "control"
+    },
+    {
+     "start": 3719,
+     "end": 3726,
+     "quote": "control"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2874,7 +3434,18 @@
     "end": 3921,
     "quote": "has the meaning set forth in Section 2.4"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3869,
+     "end": 3879,
+     "quote": "Assignment"
+    },
+    {
+     "start": 26001,
+     "end": 26011,
+     "quote": "Assignment"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2889,7 +3460,13 @@
     "end": 3985,
     "quote": "has the meaning set forth in Section 2.4"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3928,
+     "end": 3943,
+     "quote": "Assignment Date"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2951,7 +3528,23 @@
     "end": 4423,
     "quote": "has the meaning set forth in Section 2.2"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 4362,
+     "end": 4381,
+     "quote": "Considered Contract"
+    },
+    {
+     "start": 27961,
+     "end": 27980,
+     "quote": "Considered Contract"
+    },
+    {
+     "start": 28019,
+     "end": 28038,
+     "quote": "Considered Contract"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3007,7 +3600,18 @@
     "end": 4610,
     "quote": "has the meaning set forth in Section 2.2"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 4551,
+     "end": 4568,
+     "quote": "Eligible Contract"
+    },
+    {
+     "start": 27941,
+     "end": 27958,
+     "quote": "Eligible Contract"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3024,41 +3628,6 @@
    },
    "party": "jv",
    "uses": [
-    {
-     "start": 434,
-     "end": 455,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 476,
-     "end": 497,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 1155,
-     "end": 1176,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 1798,
-     "end": 1819,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 2153,
-     "end": 2174,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 2378,
-     "end": 2399,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 2405,
-     "end": 2426,
-     "quote": "Joint Venture Company"
-    },
     {
      "start": 4618,
      "end": 4639,
@@ -3082,161 +3651,6 @@
     {
      "start": 6387,
      "end": 6408,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 7508,
-     "end": 7529,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 7728,
-     "end": 7749,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 7864,
-     "end": 7885,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 8686,
-     "end": 8707,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 8831,
-     "end": 8852,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 8931,
-     "end": 8952,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9080,
-     "end": 9101,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9167,
-     "end": 9188,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9402,
-     "end": 9423,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9446,
-     "end": 9467,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9611,
-     "end": 9632,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9843,
-     "end": 9864,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 9869,
-     "end": 9890,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10066,
-     "end": 10087,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10271,
-     "end": 10292,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10478,
-     "end": 10499,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10573,
-     "end": 10594,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10661,
-     "end": 10682,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10790,
-     "end": 10811,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 10942,
-     "end": 10963,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 11224,
-     "end": 11245,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 11319,
-     "end": 11340,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 11385,
-     "end": 11406,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 11440,
-     "end": 11461,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 11849,
-     "end": 11870,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 12499,
-     "end": 12520,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 12662,
-     "end": 12683,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 13368,
-     "end": 13389,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 13428,
-     "end": 13449,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 19971,
-     "end": 19992,
-     "quote": "Joint Venture Company"
-    },
-    {
-     "start": 23864,
-     "end": 23885,
      "quote": "Joint Venture Company"
     }
    ],
@@ -3531,7 +3945,13 @@
     "end": 6024,
     "quote": "has the meaning set forth in Section 2.7"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 5952,
+     "end": 5982,
+     "quote": "Marketing and Sale Restriction"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3612,7 +4032,23 @@
     "end": 6146,
     "quote": "has the meaning set forth in Section 2.2"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 4490,
+     "end": 4507,
+     "quote": "Proposed Contract"
+    },
+    {
+     "start": 6087,
+     "end": 6104,
+     "quote": "Proposed Contract"
+    },
+    {
+     "start": 6674,
+     "end": 6691,
+     "quote": "Proposed Contract"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3627,7 +4063,13 @@
     "end": 6220,
     "quote": "has the meaning set forth in Section 2.2"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 6154,
+     "end": 6178,
+     "quote": "Proposed Contract Notice"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3642,7 +4084,13 @@
     "end": 6286,
     "quote": "has the meaning set forth in Section 2.3"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 6228,
+     "end": 6244,
+     "quote": "Rejection Notice"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3657,7 +4105,13 @@
     "end": 6349,
     "quote": "has the meaning set forth in Section 2.3"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 6294,
+     "end": 6307,
+     "quote": "Review Period"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3762,21 +4216,6 @@
    "note": "Section 2 is a misprint. The meaning is in 1.3.",
    "uses": [
     {
-     "start": 3264,
-     "end": 3271,
-     "quote": "control"
-    },
-    {
-     "start": 3326,
-     "end": 3333,
-     "quote": "control"
-    },
-    {
-     "start": 3719,
-     "end": 3726,
-     "quote": "control"
-    },
-    {
      "start": 6584,
      "end": 6591,
      "quote": "control"
@@ -3796,7 +4235,63 @@
     "end": 6777,
     "quote": "any Proposed Contract that is accepted or deemed accepted as a Transferred Contract pursuant to Section 2.3"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 4062,
+     "end": 4082,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 4145,
+     "end": 4165,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 6642,
+     "end": 6662,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 6733,
+     "end": 6753,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 8721,
+     "end": 8741,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 10033,
+     "end": 10053,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 10216,
+     "end": 10236,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 10548,
+     "end": 10568,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 10716,
+     "end": 10736,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 10896,
+     "end": 10916,
+     "quote": "Transferred Contract"
+    },
+    {
+     "start": 12133,
+     "end": 12153,
+     "quote": "Transferred Contract"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3812,11 +4307,6 @@
     "quote": "each such notice"
    },
    "uses": [
-    {
-     "start": 6154,
-     "end": 6178,
-     "quote": "Proposed Contract Notice"
-    },
     {
      "start": 7466,
      "end": 7490,
@@ -3869,21 +4359,6 @@
    },
    "uses": [
     {
-     "start": 4490,
-     "end": 4507,
-     "quote": "Proposed Contract"
-    },
-    {
-     "start": 6087,
-     "end": 6104,
-     "quote": "Proposed Contract"
-    },
-    {
-     "start": 6674,
-     "end": 6691,
-     "quote": "Proposed Contract"
-    },
-    {
      "start": 7944,
      "end": 7961,
      "quote": "Proposed Contract"
@@ -3930,11 +4405,6 @@
    },
    "uses": [
     {
-     "start": 4551,
-     "end": 4568,
-     "quote": "Eligible Contract"
-    },
-    {
      "start": 8465,
      "end": 8482,
      "quote": "Eligible Contract"
@@ -3947,11 +4417,6 @@
     {
      "start": 8806,
      "end": 8823,
-     "quote": "Eligible Contract"
-    },
-    {
-     "start": 27941,
-     "end": 27958,
      "quote": "Eligible Contract"
     }
    ],
@@ -3970,11 +4435,6 @@
     "quote": "Each such Proposed Contract that does not qualify as an Eligible Contract"
    },
    "uses": [
-    {
-     "start": 4362,
-     "end": 4381,
-     "quote": "Considered Contract"
-    },
     {
      "start": 8571,
      "end": 8590,
@@ -4014,16 +4474,6 @@
      "start": 9998,
      "end": 10017,
      "quote": "Considered Contract"
-    },
-    {
-     "start": 27961,
-     "end": 27980,
-     "quote": "Considered Contract"
-    },
-    {
-     "start": 28019,
-     "end": 28038,
-     "quote": "Considered Contract"
     }
    ],
    "found_by": "ab"
@@ -4041,11 +4491,6 @@
     "quote": "ten (10) days following Joint Venture Company's receipt of the Proposed Contract Notice"
    },
    "uses": [
-    {
-     "start": 6294,
-     "end": 6307,
-     "quote": "Review Period"
-    },
     {
      "start": 9150,
      "end": 9163,
@@ -4083,11 +4528,6 @@
    },
    "uses": [
     {
-     "start": 3045,
-     "end": 3062,
-     "quote": "Acceptance Notice"
-    },
-    {
      "start": 9277,
      "end": 9294,
      "quote": "Acceptance Notice"
@@ -4124,11 +4564,6 @@
    },
    "uses": [
     {
-     "start": 6228,
-     "end": 6244,
-     "quote": "Rejection Notice"
-    },
-    {
      "start": 9300,
      "end": 9316,
      "quote": "Rejection Notice"
@@ -4158,7 +4593,18 @@
     "end": 10423,
     "quote": "an assignment and assumption agreement substantially in the form of Exhibit C attached to this Agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 10125,
+     "end": 10135,
+     "quote": "Assignment"
+    },
+    {
+     "start": 10426,
+     "end": 10436,
+     "quote": "Assignment"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -4174,11 +4620,6 @@
     "quote": "the date a Proposed Contract becomes a Transferred Contract"
    },
    "uses": [
-    {
-     "start": 3928,
-     "end": 3943,
-     "quote": "Assignment Date"
-    },
     {
      "start": 10243,
      "end": 10258,
@@ -4201,11 +4642,6 @@
    },
    "note": "The volume named by the redacted label later in this unit is also defined, but its term is missing.",
    "uses": [
-    {
-     "start": 5952,
-     "end": 5982,
-     "quote": "Marketing and Sale Restriction"
-    },
     {
      "start": 12160,
      "end": 12190,
@@ -4308,26 +4744,6 @@
     "quote": "This Assignment and Assumption Agreement"
    },
    "uses": [
-    {
-     "start": 3869,
-     "end": 3879,
-     "quote": "Assignment"
-    },
-    {
-     "start": 10125,
-     "end": 10135,
-     "quote": "Assignment"
-    },
-    {
-     "start": 10426,
-     "end": 10436,
-     "quote": "Assignment"
-    },
-    {
-     "start": 26001,
-     "end": 26011,
-     "quote": "Assignment"
-    },
     {
      "start": 28816,
      "end": 28826,
@@ -4625,266 +5041,6 @@
    },
    "uses": [
     {
-     "start": 504,
-     "end": 509,
-     "quote": "Party"
-    },
-    {
-     "start": 3147,
-     "end": 3152,
-     "quote": "Party"
-    },
-    {
-     "start": 3282,
-     "end": 3287,
-     "quote": "Party"
-    },
-    {
-     "start": 4026,
-     "end": 4031,
-     "quote": "Party"
-    },
-    {
-     "start": 5732,
-     "end": 5737,
-     "quote": "Party"
-    },
-    {
-     "start": 5778,
-     "end": 5783,
-     "quote": "Party"
-    },
-    {
-     "start": 5850,
-     "end": 5855,
-     "quote": "Party"
-    },
-    {
-     "start": 6488,
-     "end": 6493,
-     "quote": "Party"
-    },
-    {
-     "start": 6516,
-     "end": 6521,
-     "quote": "Party"
-    },
-    {
-     "start": 6571,
-     "end": 6576,
-     "quote": "Party"
-    },
-    {
-     "start": 15218,
-     "end": 15223,
-     "quote": "Party"
-    },
-    {
-     "start": 15635,
-     "end": 15640,
-     "quote": "Party"
-    },
-    {
-     "start": 15821,
-     "end": 15826,
-     "quote": "Party"
-    },
-    {
-     "start": 16002,
-     "end": 16007,
-     "quote": "Party"
-    },
-    {
-     "start": 16100,
-     "end": 16105,
-     "quote": "Party"
-    },
-    {
-     "start": 16240,
-     "end": 16245,
-     "quote": "Party"
-    },
-    {
-     "start": 16348,
-     "end": 16353,
-     "quote": "Party"
-    },
-    {
-     "start": 16558,
-     "end": 16563,
-     "quote": "Party"
-    },
-    {
-     "start": 16930,
-     "end": 16935,
-     "quote": "Party"
-    },
-    {
-     "start": 17220,
-     "end": 17225,
-     "quote": "Party"
-    },
-    {
-     "start": 17258,
-     "end": 17263,
-     "quote": "Party"
-    },
-    {
-     "start": 17404,
-     "end": 17409,
-     "quote": "Party"
-    },
-    {
-     "start": 17460,
-     "end": 17465,
-     "quote": "Party"
-    },
-    {
-     "start": 17532,
-     "end": 17537,
-     "quote": "Party"
-    },
-    {
-     "start": 17577,
-     "end": 17582,
-     "quote": "Party"
-    },
-    {
-     "start": 17669,
-     "end": 17674,
-     "quote": "Party"
-    },
-    {
-     "start": 17725,
-     "end": 17730,
-     "quote": "Party"
-    },
-    {
-     "start": 17772,
-     "end": 17777,
-     "quote": "Party"
-    },
-    {
-     "start": 17834,
-     "end": 17839,
-     "quote": "Party"
-    },
-    {
-     "start": 17926,
-     "end": 17931,
-     "quote": "Party"
-    },
-    {
-     "start": 17958,
-     "end": 17963,
-     "quote": "Party"
-    },
-    {
-     "start": 18009,
-     "end": 18014,
-     "quote": "Party"
-    },
-    {
-     "start": 18298,
-     "end": 18303,
-     "quote": "Party"
-    },
-    {
-     "start": 18620,
-     "end": 18625,
-     "quote": "Party"
-    },
-    {
-     "start": 18656,
-     "end": 18661,
-     "quote": "Party"
-    },
-    {
-     "start": 19531,
-     "end": 19536,
-     "quote": "Party"
-    },
-    {
-     "start": 19600,
-     "end": 19605,
-     "quote": "Party"
-    },
-    {
-     "start": 19850,
-     "end": 19855,
-     "quote": "Party"
-    },
-    {
-     "start": 19933,
-     "end": 19938,
-     "quote": "Party"
-    },
-    {
-     "start": 20421,
-     "end": 20426,
-     "quote": "Party"
-    },
-    {
-     "start": 20471,
-     "end": 20476,
-     "quote": "Party"
-    },
-    {
-     "start": 21212,
-     "end": 21217,
-     "quote": "Party"
-    },
-    {
-     "start": 22716,
-     "end": 22721,
-     "quote": "Party"
-    },
-    {
-     "start": 22748,
-     "end": 22753,
-     "quote": "Party"
-    },
-    {
-     "start": 23017,
-     "end": 23022,
-     "quote": "Party"
-    },
-    {
-     "start": 24854,
-     "end": 24859,
-     "quote": "Party"
-    },
-    {
-     "start": 25390,
-     "end": 25395,
-     "quote": "Party"
-    },
-    {
-     "start": 25415,
-     "end": 25420,
-     "quote": "Party"
-    },
-    {
-     "start": 25512,
-     "end": 25517,
-     "quote": "Party"
-    },
-    {
-     "start": 25625,
-     "end": 25630,
-     "quote": "Party"
-    },
-    {
-     "start": 26155,
-     "end": 26160,
-     "quote": "Party"
-    },
-    {
-     "start": 26879,
-     "end": 26884,
-     "quote": "Party"
-    },
-    {
      "start": 29277,
      "end": 29282,
      "quote": "Party"
@@ -4930,91 +5086,6 @@
     "quote": "each of Assignor and Assignee"
    },
    "uses": [
-    {
-     "start": 535,
-     "end": 542,
-     "quote": "Parties"
-    },
-    {
-     "start": 2552,
-     "end": 2559,
-     "quote": "Parties"
-    },
-    {
-     "start": 2784,
-     "end": 2791,
-     "quote": "Parties"
-    },
-    {
-     "start": 6844,
-     "end": 6851,
-     "quote": "Parties"
-    },
-    {
-     "start": 8443,
-     "end": 8450,
-     "quote": "Parties"
-    },
-    {
-     "start": 16687,
-     "end": 16694,
-     "quote": "Parties"
-    },
-    {
-     "start": 18841,
-     "end": 18848,
-     "quote": "Parties"
-    },
-    {
-     "start": 19012,
-     "end": 19019,
-     "quote": "Parties"
-    },
-    {
-     "start": 20139,
-     "end": 20146,
-     "quote": "Parties"
-    },
-    {
-     "start": 22584,
-     "end": 22591,
-     "quote": "Parties"
-    },
-    {
-     "start": 22816,
-     "end": 22823,
-     "quote": "Parties"
-    },
-    {
-     "start": 23070,
-     "end": 23077,
-     "quote": "Parties"
-    },
-    {
-     "start": 26090,
-     "end": 26097,
-     "quote": "Parties"
-    },
-    {
-     "start": 26579,
-     "end": 26586,
-     "quote": "Parties"
-    },
-    {
-     "start": 27362,
-     "end": 27369,
-     "quote": "Parties"
-    },
-    {
-     "start": 28438,
-     "end": 28445,
-     "quote": "Parties"
-    },
-    {
-     "start": 28550,
-     "end": 28557,
-     "quote": "Parties"
-    },
     {
      "start": 29308,
      "end": 29315,
@@ -5143,61 +5214,6 @@
     "quote": "the Loop Sales Contract"
    },
    "uses": [
-    {
-     "start": 4062,
-     "end": 4082,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 4145,
-     "end": 4165,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 6642,
-     "end": 6662,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 6733,
-     "end": 6753,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 8721,
-     "end": 8741,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 10033,
-     "end": 10053,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 10216,
-     "end": 10236,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 10548,
-     "end": 10568,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 10716,
-     "end": 10736,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 10896,
-     "end": 10916,
-     "quote": "Transferred Contract"
-    },
-    {
-     "start": 12133,
-     "end": 12153,
-     "quote": "Transferred Contract"
-    },
     {
      "start": 30088,
      "end": 30108,

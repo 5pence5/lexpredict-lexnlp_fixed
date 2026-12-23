@@ -3427,7 +3427,23 @@
     "quote": "any hearing day (be it a five minute directions hearing or day 14 of a fact-finding hearing) and advocates meetings"
    },
    "note": "For solicitors",
-   "uses": [],
+   "uses": [
+    {
+     "start": 1783,
+     "end": 1788,
+     "quote": "event"
+    },
+    {
+     "start": 25649,
+     "end": 25654,
+     "quote": "event"
+    },
+    {
+     "start": 25741,
+     "end": 25746,
+     "quote": "event"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3444,21 +3460,6 @@
    },
    "note": "For Counsel",
    "uses": [
-    {
-     "start": 1783,
-     "end": 1788,
-     "quote": "event"
-    },
-    {
-     "start": 25649,
-     "end": 25654,
-     "quote": "event"
-    },
-    {
-     "start": 25741,
-     "end": 25746,
-     "quote": "event"
-    },
     {
      "start": 25889,
      "end": 25894,

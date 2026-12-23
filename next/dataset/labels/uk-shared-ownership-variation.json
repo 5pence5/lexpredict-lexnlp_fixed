@@ -653,7 +653,48 @@
     "quote": "RP"
    },
    "party": "p1",
-   "uses": [],
+   "uses": [
+    {
+     "start": 18,
+     "end": 20,
+     "quote": "RP"
+    },
+    {
+     "start": 126,
+     "end": 128,
+     "quote": "RP"
+    },
+    {
+     "start": 1114,
+     "end": 1116,
+     "quote": "RP"
+    },
+    {
+     "start": 1247,
+     "end": 1249,
+     "quote": "RP"
+    },
+    {
+     "start": 1311,
+     "end": 1313,
+     "quote": "RP"
+    },
+    {
+     "start": 1399,
+     "end": 1401,
+     "quote": "RP"
+    },
+    {
+     "start": 2942,
+     "end": 2944,
+     "quote": "RP"
+    },
+    {
+     "start": 4035,
+     "end": 4037,
+     "quote": "RP"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -927,36 +968,6 @@
    "note": "Second meaning given to RP, beside the party label in the parties block.",
    "uses": [
     {
-     "start": 18,
-     "end": 20,
-     "quote": "RP"
-    },
-    {
-     "start": 126,
-     "end": 128,
-     "quote": "RP"
-    },
-    {
-     "start": 1114,
-     "end": 1116,
-     "quote": "RP"
-    },
-    {
-     "start": 1247,
-     "end": 1249,
-     "quote": "RP"
-    },
-    {
-     "start": 1311,
-     "end": 1313,
-     "quote": "RP"
-    },
-    {
-     "start": 1399,
-     "end": 1401,
-     "quote": "RP"
-    },
-    {
      "start": 1883,
      "end": 1885,
      "quote": "RP"
@@ -964,16 +975,6 @@
     {
      "start": 2424,
      "end": 2426,
-     "quote": "RP"
-    },
-    {
-     "start": 2942,
-     "end": 2944,
-     "quote": "RP"
-    },
-    {
-     "start": 4035,
-     "end": 4037,
      "quote": "RP"
     }
    ],

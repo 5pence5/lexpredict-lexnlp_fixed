@@ -885,7 +885,13 @@
     "end": 824,
     "quote": "immigration removal centre"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 826,
+     "end": 829,
+     "quote": "IRC"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1132,7 +1138,18 @@
     "quote": "the Office for Health Improvement and Disparities"
    },
    "party": "p5",
-   "uses": [],
+   "uses": [
+    {
+     "start": 4222,
+     "end": 4226,
+     "quote": "OHID"
+    },
+    {
+     "start": 4659,
+     "end": 4663,
+     "quote": "OHID"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1511,16 +1528,6 @@
    "party": "p5",
    "uses": [
     {
-     "start": 4222,
-     "end": 4226,
-     "quote": "OHID"
-    },
-    {
-     "start": 4659,
-     "end": 4663,
-     "quote": "OHID"
-    },
-    {
      "start": 21827,
      "end": 21831,
      "quote": "OHID"
@@ -1546,11 +1553,6 @@
     "quote": "immigration removal centre"
    },
    "uses": [
-    {
-     "start": 826,
-     "end": 829,
-     "quote": "IRC"
-    },
     {
      "start": 24656,
      "end": 24659,

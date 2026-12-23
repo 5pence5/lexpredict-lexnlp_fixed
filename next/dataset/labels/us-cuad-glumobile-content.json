@@ -1054,7 +1054,208 @@
     "quote": "TWENTIETH CENTURY FOX LICENSING & MERCHANDISING"
    },
    "note": "The original Fox, replaced by 1(a)",
-   "uses": [],
+   "uses": [
+    {
+     "start": 266,
+     "end": 269,
+     "quote": "Fox"
+    },
+    {
+     "start": 298,
+     "end": 301,
+     "quote": "Fox"
+    },
+    {
+     "start": 344,
+     "end": 347,
+     "quote": "Fox"
+    },
+    {
+     "start": 1652,
+     "end": 1655,
+     "quote": "Fox"
+    },
+    {
+     "start": 2223,
+     "end": 2226,
+     "quote": "Fox"
+    },
+    {
+     "start": 2264,
+     "end": 2267,
+     "quote": "Fox"
+    },
+    {
+     "start": 2911,
+     "end": 2914,
+     "quote": "Fox"
+    },
+    {
+     "start": 3602,
+     "end": 3605,
+     "quote": "Fox"
+    },
+    {
+     "start": 3643,
+     "end": 3646,
+     "quote": "Fox"
+    },
+    {
+     "start": 4901,
+     "end": 4904,
+     "quote": "Fox"
+    },
+    {
+     "start": 5199,
+     "end": 5202,
+     "quote": "Fox"
+    },
+    {
+     "start": 5427,
+     "end": 5430,
+     "quote": "Fox"
+    },
+    {
+     "start": 5506,
+     "end": 5509,
+     "quote": "Fox"
+    },
+    {
+     "start": 5883,
+     "end": 5886,
+     "quote": "Fox"
+    },
+    {
+     "start": 6678,
+     "end": 6681,
+     "quote": "Fox"
+    },
+    {
+     "start": 6748,
+     "end": 6751,
+     "quote": "Fox"
+    },
+    {
+     "start": 6997,
+     "end": 7000,
+     "quote": "Fox"
+    },
+    {
+     "start": 7493,
+     "end": 7496,
+     "quote": "Fox"
+    },
+    {
+     "start": 7561,
+     "end": 7564,
+     "quote": "Fox"
+    },
+    {
+     "start": 7728,
+     "end": 7731,
+     "quote": "Fox"
+    },
+    {
+     "start": 7853,
+     "end": 7856,
+     "quote": "Fox"
+    },
+    {
+     "start": 8191,
+     "end": 8194,
+     "quote": "Fox"
+    },
+    {
+     "start": 8196,
+     "end": 8199,
+     "quote": "Fox"
+    },
+    {
+     "start": 8276,
+     "end": 8279,
+     "quote": "Fox"
+    },
+    {
+     "start": 8468,
+     "end": 8471,
+     "quote": "Fox"
+    },
+    {
+     "start": 8583,
+     "end": 8586,
+     "quote": "Fox"
+    },
+    {
+     "start": 9282,
+     "end": 9285,
+     "quote": "Fox"
+    },
+    {
+     "start": 9644,
+     "end": 9647,
+     "quote": "Fox"
+    },
+    {
+     "start": 9757,
+     "end": 9760,
+     "quote": "Fox"
+    },
+    {
+     "start": 9831,
+     "end": 9834,
+     "quote": "Fox"
+    },
+    {
+     "start": 9889,
+     "end": 9892,
+     "quote": "Fox"
+    },
+    {
+     "start": 10039,
+     "end": 10042,
+     "quote": "Fox"
+    },
+    {
+     "start": 10109,
+     "end": 10112,
+     "quote": "Fox"
+    },
+    {
+     "start": 10174,
+     "end": 10177,
+     "quote": "Fox"
+    },
+    {
+     "start": 10289,
+     "end": 10292,
+     "quote": "Fox"
+    },
+    {
+     "start": 10313,
+     "end": 10316,
+     "quote": "Fox"
+    },
+    {
+     "start": 10634,
+     "end": 10637,
+     "quote": "Fox"
+    },
+    {
+     "start": 10750,
+     "end": 10753,
+     "quote": "Fox"
+    },
+    {
+     "start": 10792,
+     "end": 10795,
+     "quote": "Fox"
+    },
+    {
+     "start": 11689,
+     "end": 11692,
+     "quote": "Fox"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1091,7 +1292,228 @@
     "quote": "Glu Mobile, Inc."
    },
    "party": "p2",
-   "uses": [],
+   "uses": [
+    {
+     "start": 431,
+     "end": 439,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1000,
+     "end": 1008,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1436,
+     "end": 1444,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1627,
+     "end": 1635,
+     "quote": "Licensee"
+    },
+    {
+     "start": 1963,
+     "end": 1971,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2213,
+     "end": 2221,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2242,
+     "end": 2250,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2319,
+     "end": 2327,
+     "quote": "Licensee"
+    },
+    {
+     "start": 2350,
+     "end": 2358,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3050,
+     "end": 3058,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3345,
+     "end": 3353,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3592,
+     "end": 3600,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3621,
+     "end": 3629,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3698,
+     "end": 3706,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3729,
+     "end": 3737,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3879,
+     "end": 3887,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4341,
+     "end": 4349,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4570,
+     "end": 4578,
+     "quote": "Licensee"
+    },
+    {
+     "start": 4701,
+     "end": 4709,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5405,
+     "end": 5413,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5484,
+     "end": 5492,
+     "quote": "Licensee"
+    },
+    {
+     "start": 5903,
+     "end": 5911,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6160,
+     "end": 6168,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6359,
+     "end": 6367,
+     "quote": "Licensee"
+    },
+    {
+     "start": 6759,
+     "end": 6767,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7194,
+     "end": 7202,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7219,
+     "end": 7227,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7324,
+     "end": 7332,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7536,
+     "end": 7544,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7677,
+     "end": 7685,
+     "quote": "Licensee"
+    },
+    {
+     "start": 7696,
+     "end": 7704,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8051,
+     "end": 8059,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8133,
+     "end": 8141,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8311,
+     "end": 8319,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8444,
+     "end": 8452,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8571,
+     "end": 8579,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8606,
+     "end": 8614,
+     "quote": "Licensee"
+    },
+    {
+     "start": 8808,
+     "end": 8816,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9270,
+     "end": 9278,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9402,
+     "end": 9410,
+     "quote": "Licensee"
+    },
+    {
+     "start": 9622,
+     "end": 9630,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10715,
+     "end": 10723,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10728,
+     "end": 10736,
+     "quote": "Licensee"
+    },
+    {
+     "start": 10951,
+     "end": 10959,
+     "quote": "Licensee"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1107,7 +1529,38 @@
     "quote": "Fox Mobile Entertainment, Inc."
    },
    "party": "p1",
-   "uses": [],
+   "uses": [
+    {
+     "start": 576,
+     "end": 579,
+     "quote": "Fox"
+    },
+    {
+     "start": 730,
+     "end": 733,
+     "quote": "Fox"
+    },
+    {
+     "start": 766,
+     "end": 769,
+     "quote": "Fox"
+    },
+    {
+     "start": 797,
+     "end": 800,
+     "quote": "Fox"
+    },
+    {
+     "start": 872,
+     "end": 875,
+     "quote": "Fox"
+    },
+    {
+     "start": 908,
+     "end": 911,
+     "quote": "Fox"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1461,236 +1914,6 @@
    "id": "dnew2",
    "uses": [
     {
-     "start": 266,
-     "end": 269,
-     "quote": "Fox"
-    },
-    {
-     "start": 298,
-     "end": 301,
-     "quote": "Fox"
-    },
-    {
-     "start": 344,
-     "end": 347,
-     "quote": "Fox"
-    },
-    {
-     "start": 576,
-     "end": 579,
-     "quote": "Fox"
-    },
-    {
-     "start": 730,
-     "end": 733,
-     "quote": "Fox"
-    },
-    {
-     "start": 766,
-     "end": 769,
-     "quote": "Fox"
-    },
-    {
-     "start": 797,
-     "end": 800,
-     "quote": "Fox"
-    },
-    {
-     "start": 872,
-     "end": 875,
-     "quote": "Fox"
-    },
-    {
-     "start": 908,
-     "end": 911,
-     "quote": "Fox"
-    },
-    {
-     "start": 1652,
-     "end": 1655,
-     "quote": "Fox"
-    },
-    {
-     "start": 2223,
-     "end": 2226,
-     "quote": "Fox"
-    },
-    {
-     "start": 2264,
-     "end": 2267,
-     "quote": "Fox"
-    },
-    {
-     "start": 2911,
-     "end": 2914,
-     "quote": "Fox"
-    },
-    {
-     "start": 3602,
-     "end": 3605,
-     "quote": "Fox"
-    },
-    {
-     "start": 3643,
-     "end": 3646,
-     "quote": "Fox"
-    },
-    {
-     "start": 4901,
-     "end": 4904,
-     "quote": "Fox"
-    },
-    {
-     "start": 5199,
-     "end": 5202,
-     "quote": "Fox"
-    },
-    {
-     "start": 5427,
-     "end": 5430,
-     "quote": "Fox"
-    },
-    {
-     "start": 5506,
-     "end": 5509,
-     "quote": "Fox"
-    },
-    {
-     "start": 5883,
-     "end": 5886,
-     "quote": "Fox"
-    },
-    {
-     "start": 6678,
-     "end": 6681,
-     "quote": "Fox"
-    },
-    {
-     "start": 6748,
-     "end": 6751,
-     "quote": "Fox"
-    },
-    {
-     "start": 6997,
-     "end": 7000,
-     "quote": "Fox"
-    },
-    {
-     "start": 7493,
-     "end": 7496,
-     "quote": "Fox"
-    },
-    {
-     "start": 7561,
-     "end": 7564,
-     "quote": "Fox"
-    },
-    {
-     "start": 7728,
-     "end": 7731,
-     "quote": "Fox"
-    },
-    {
-     "start": 7853,
-     "end": 7856,
-     "quote": "Fox"
-    },
-    {
-     "start": 8191,
-     "end": 8194,
-     "quote": "Fox"
-    },
-    {
-     "start": 8196,
-     "end": 8199,
-     "quote": "Fox"
-    },
-    {
-     "start": 8276,
-     "end": 8279,
-     "quote": "Fox"
-    },
-    {
-     "start": 8468,
-     "end": 8471,
-     "quote": "Fox"
-    },
-    {
-     "start": 8583,
-     "end": 8586,
-     "quote": "Fox"
-    },
-    {
-     "start": 9282,
-     "end": 9285,
-     "quote": "Fox"
-    },
-    {
-     "start": 9644,
-     "end": 9647,
-     "quote": "Fox"
-    },
-    {
-     "start": 9757,
-     "end": 9760,
-     "quote": "Fox"
-    },
-    {
-     "start": 9831,
-     "end": 9834,
-     "quote": "Fox"
-    },
-    {
-     "start": 9889,
-     "end": 9892,
-     "quote": "Fox"
-    },
-    {
-     "start": 10039,
-     "end": 10042,
-     "quote": "Fox"
-    },
-    {
-     "start": 10109,
-     "end": 10112,
-     "quote": "Fox"
-    },
-    {
-     "start": 10174,
-     "end": 10177,
-     "quote": "Fox"
-    },
-    {
-     "start": 10289,
-     "end": 10292,
-     "quote": "Fox"
-    },
-    {
-     "start": 10313,
-     "end": 10316,
-     "quote": "Fox"
-    },
-    {
-     "start": 10634,
-     "end": 10637,
-     "quote": "Fox"
-    },
-    {
-     "start": 10750,
-     "end": 10753,
-     "quote": "Fox"
-    },
-    {
-     "start": 10792,
-     "end": 10795,
-     "quote": "Fox"
-    },
-    {
-     "start": 11689,
-     "end": 11692,
-     "quote": "Fox"
-    },
-    {
      "start": 11722,
      "end": 11725,
      "quote": "Fox"
@@ -1713,226 +1936,6 @@
    "note": "two printed columns run together in the signature block",
    "id": "dnew1",
    "uses": [
-    {
-     "start": 431,
-     "end": 439,
-     "quote": "Licensee"
-    },
-    {
-     "start": 1000,
-     "end": 1008,
-     "quote": "Licensee"
-    },
-    {
-     "start": 1436,
-     "end": 1444,
-     "quote": "Licensee"
-    },
-    {
-     "start": 1627,
-     "end": 1635,
-     "quote": "Licensee"
-    },
-    {
-     "start": 1963,
-     "end": 1971,
-     "quote": "Licensee"
-    },
-    {
-     "start": 2213,
-     "end": 2221,
-     "quote": "Licensee"
-    },
-    {
-     "start": 2242,
-     "end": 2250,
-     "quote": "Licensee"
-    },
-    {
-     "start": 2319,
-     "end": 2327,
-     "quote": "Licensee"
-    },
-    {
-     "start": 2350,
-     "end": 2358,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3050,
-     "end": 3058,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3345,
-     "end": 3353,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3592,
-     "end": 3600,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3621,
-     "end": 3629,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3698,
-     "end": 3706,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3729,
-     "end": 3737,
-     "quote": "Licensee"
-    },
-    {
-     "start": 3879,
-     "end": 3887,
-     "quote": "Licensee"
-    },
-    {
-     "start": 4341,
-     "end": 4349,
-     "quote": "Licensee"
-    },
-    {
-     "start": 4570,
-     "end": 4578,
-     "quote": "Licensee"
-    },
-    {
-     "start": 4701,
-     "end": 4709,
-     "quote": "Licensee"
-    },
-    {
-     "start": 5405,
-     "end": 5413,
-     "quote": "Licensee"
-    },
-    {
-     "start": 5484,
-     "end": 5492,
-     "quote": "Licensee"
-    },
-    {
-     "start": 5903,
-     "end": 5911,
-     "quote": "Licensee"
-    },
-    {
-     "start": 6160,
-     "end": 6168,
-     "quote": "Licensee"
-    },
-    {
-     "start": 6359,
-     "end": 6367,
-     "quote": "Licensee"
-    },
-    {
-     "start": 6759,
-     "end": 6767,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7194,
-     "end": 7202,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7219,
-     "end": 7227,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7324,
-     "end": 7332,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7536,
-     "end": 7544,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7677,
-     "end": 7685,
-     "quote": "Licensee"
-    },
-    {
-     "start": 7696,
-     "end": 7704,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8051,
-     "end": 8059,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8133,
-     "end": 8141,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8311,
-     "end": 8319,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8444,
-     "end": 8452,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8571,
-     "end": 8579,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8606,
-     "end": 8614,
-     "quote": "Licensee"
-    },
-    {
-     "start": 8808,
-     "end": 8816,
-     "quote": "Licensee"
-    },
-    {
-     "start": 9270,
-     "end": 9278,
-     "quote": "Licensee"
-    },
-    {
-     "start": 9402,
-     "end": 9410,
-     "quote": "Licensee"
-    },
-    {
-     "start": 9622,
-     "end": 9630,
-     "quote": "Licensee"
-    },
-    {
-     "start": 10715,
-     "end": 10723,
-     "quote": "Licensee"
-    },
-    {
-     "start": 10728,
-     "end": 10736,
-     "quote": "Licensee"
-    },
-    {
-     "start": 10951,
-     "end": 10959,
-     "quote": "Licensee"
-    },
     {
      "start": 11730,
      "end": 11738,

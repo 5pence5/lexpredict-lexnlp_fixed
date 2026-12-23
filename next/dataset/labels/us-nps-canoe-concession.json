@@ -2882,7 +2882,218 @@
    },
    "party": "p1",
    "note": "The label follows the whole description of the United States and how it acts.",
-   "uses": [],
+   "uses": [
+    {
+     "start": 113,
+     "end": 121,
+     "quote": "Director"
+    },
+    {
+     "start": 195,
+     "end": 203,
+     "quote": "Director"
+    },
+    {
+     "start": 266,
+     "end": 274,
+     "quote": "Director"
+    },
+    {
+     "start": 675,
+     "end": 683,
+     "quote": "Director"
+    },
+    {
+     "start": 2405,
+     "end": 2413,
+     "quote": "Director"
+    },
+    {
+     "start": 2696,
+     "end": 2704,
+     "quote": "Director"
+    },
+    {
+     "start": 3052,
+     "end": 3060,
+     "quote": "Director"
+    },
+    {
+     "start": 3103,
+     "end": 3111,
+     "quote": "Director"
+    },
+    {
+     "start": 3532,
+     "end": 3540,
+     "quote": "Director"
+    },
+    {
+     "start": 4109,
+     "end": 4117,
+     "quote": "Director"
+    },
+    {
+     "start": 4916,
+     "end": 4924,
+     "quote": "Director"
+    },
+    {
+     "start": 5317,
+     "end": 5325,
+     "quote": "Director"
+    },
+    {
+     "start": 6335,
+     "end": 6343,
+     "quote": "Director"
+    },
+    {
+     "start": 7596,
+     "end": 7604,
+     "quote": "Director"
+    },
+    {
+     "start": 7727,
+     "end": 7735,
+     "quote": "Director"
+    },
+    {
+     "start": 7910,
+     "end": 7918,
+     "quote": "Director"
+    },
+    {
+     "start": 8017,
+     "end": 8025,
+     "quote": "Director"
+    },
+    {
+     "start": 8280,
+     "end": 8288,
+     "quote": "Director"
+    },
+    {
+     "start": 8391,
+     "end": 8399,
+     "quote": "Director"
+    },
+    {
+     "start": 8565,
+     "end": 8573,
+     "quote": "Director"
+    },
+    {
+     "start": 9732,
+     "end": 9740,
+     "quote": "Director"
+    },
+    {
+     "start": 10456,
+     "end": 10464,
+     "quote": "Director"
+    },
+    {
+     "start": 11224,
+     "end": 11232,
+     "quote": "Director"
+    },
+    {
+     "start": 12119,
+     "end": 12127,
+     "quote": "Director"
+    },
+    {
+     "start": 12188,
+     "end": 12196,
+     "quote": "Director"
+    },
+    {
+     "start": 12335,
+     "end": 12343,
+     "quote": "Director"
+    },
+    {
+     "start": 12562,
+     "end": 12570,
+     "quote": "Director"
+    },
+    {
+     "start": 12856,
+     "end": 12864,
+     "quote": "Director"
+    },
+    {
+     "start": 13179,
+     "end": 13187,
+     "quote": "Director"
+    },
+    {
+     "start": 13223,
+     "end": 13231,
+     "quote": "Director"
+    },
+    {
+     "start": 13374,
+     "end": 13382,
+     "quote": "Director"
+    },
+    {
+     "start": 13538,
+     "end": 13546,
+     "quote": "Director"
+    },
+    {
+     "start": 13676,
+     "end": 13684,
+     "quote": "Director"
+    },
+    {
+     "start": 13770,
+     "end": 13778,
+     "quote": "Director"
+    },
+    {
+     "start": 13835,
+     "end": 13843,
+     "quote": "Director"
+    },
+    {
+     "start": 13957,
+     "end": 13965,
+     "quote": "Director"
+    },
+    {
+     "start": 14088,
+     "end": 14096,
+     "quote": "Director"
+    },
+    {
+     "start": 14331,
+     "end": 14339,
+     "quote": "Director"
+    },
+    {
+     "start": 15232,
+     "end": 15240,
+     "quote": "Director"
+    },
+    {
+     "start": 15404,
+     "end": 15412,
+     "quote": "Director"
+    },
+    {
+     "start": 16067,
+     "end": 16075,
+     "quote": "Director"
+    },
+    {
+     "start": 16571,
+     "end": 16579,
+     "quote": "Director"
+    }
+   ],
    "found_by": "a"
   },
   {
@@ -3913,216 +4124,6 @@
    },
    "party": "p1",
    "uses": [
-    {
-     "start": 113,
-     "end": 121,
-     "quote": "Director"
-    },
-    {
-     "start": 195,
-     "end": 203,
-     "quote": "Director"
-    },
-    {
-     "start": 266,
-     "end": 274,
-     "quote": "Director"
-    },
-    {
-     "start": 675,
-     "end": 683,
-     "quote": "Director"
-    },
-    {
-     "start": 2405,
-     "end": 2413,
-     "quote": "Director"
-    },
-    {
-     "start": 2696,
-     "end": 2704,
-     "quote": "Director"
-    },
-    {
-     "start": 3052,
-     "end": 3060,
-     "quote": "Director"
-    },
-    {
-     "start": 3103,
-     "end": 3111,
-     "quote": "Director"
-    },
-    {
-     "start": 3532,
-     "end": 3540,
-     "quote": "Director"
-    },
-    {
-     "start": 4109,
-     "end": 4117,
-     "quote": "Director"
-    },
-    {
-     "start": 4916,
-     "end": 4924,
-     "quote": "Director"
-    },
-    {
-     "start": 5317,
-     "end": 5325,
-     "quote": "Director"
-    },
-    {
-     "start": 6335,
-     "end": 6343,
-     "quote": "Director"
-    },
-    {
-     "start": 7596,
-     "end": 7604,
-     "quote": "Director"
-    },
-    {
-     "start": 7727,
-     "end": 7735,
-     "quote": "Director"
-    },
-    {
-     "start": 7910,
-     "end": 7918,
-     "quote": "Director"
-    },
-    {
-     "start": 8017,
-     "end": 8025,
-     "quote": "Director"
-    },
-    {
-     "start": 8280,
-     "end": 8288,
-     "quote": "Director"
-    },
-    {
-     "start": 8391,
-     "end": 8399,
-     "quote": "Director"
-    },
-    {
-     "start": 8565,
-     "end": 8573,
-     "quote": "Director"
-    },
-    {
-     "start": 9732,
-     "end": 9740,
-     "quote": "Director"
-    },
-    {
-     "start": 10456,
-     "end": 10464,
-     "quote": "Director"
-    },
-    {
-     "start": 11224,
-     "end": 11232,
-     "quote": "Director"
-    },
-    {
-     "start": 12119,
-     "end": 12127,
-     "quote": "Director"
-    },
-    {
-     "start": 12188,
-     "end": 12196,
-     "quote": "Director"
-    },
-    {
-     "start": 12335,
-     "end": 12343,
-     "quote": "Director"
-    },
-    {
-     "start": 12562,
-     "end": 12570,
-     "quote": "Director"
-    },
-    {
-     "start": 12856,
-     "end": 12864,
-     "quote": "Director"
-    },
-    {
-     "start": 13179,
-     "end": 13187,
-     "quote": "Director"
-    },
-    {
-     "start": 13223,
-     "end": 13231,
-     "quote": "Director"
-    },
-    {
-     "start": 13374,
-     "end": 13382,
-     "quote": "Director"
-    },
-    {
-     "start": 13538,
-     "end": 13546,
-     "quote": "Director"
-    },
-    {
-     "start": 13676,
-     "end": 13684,
-     "quote": "Director"
-    },
-    {
-     "start": 13770,
-     "end": 13778,
-     "quote": "Director"
-    },
-    {
-     "start": 13835,
-     "end": 13843,
-     "quote": "Director"
-    },
-    {
-     "start": 13957,
-     "end": 13965,
-     "quote": "Director"
-    },
-    {
-     "start": 14088,
-     "end": 14096,
-     "quote": "Director"
-    },
-    {
-     "start": 14331,
-     "end": 14339,
-     "quote": "Director"
-    },
-    {
-     "start": 15232,
-     "end": 15240,
-     "quote": "Director"
-    },
-    {
-     "start": 15404,
-     "end": 15412,
-     "quote": "Director"
-    },
-    {
-     "start": 16067,
-     "end": 16075,
-     "quote": "Director"
-    },
-    {
-     "start": 16571,
-     "end": 16579,
-     "quote": "Director"
-    },
     {
      "start": 17940,
      "end": 17948,

@@ -489,7 +489,108 @@
     "quote": "Kubient, Inc."
    },
    "party": "p1",
-   "uses": [],
+   "uses": [
+    {
+     "start": 91,
+     "end": 98,
+     "quote": "Kubient"
+    },
+    {
+     "start": 107,
+     "end": 114,
+     "quote": "Kubient"
+    },
+    {
+     "start": 365,
+     "end": 372,
+     "quote": "Kubient"
+    },
+    {
+     "start": 508,
+     "end": 515,
+     "quote": "Kubient"
+    },
+    {
+     "start": 1591,
+     "end": 1598,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2137,
+     "end": 2144,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2209,
+     "end": 2216,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2237,
+     "end": 2244,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2493,
+     "end": 2500,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2607,
+     "end": 2614,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2624,
+     "end": 2631,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2736,
+     "end": 2743,
+     "quote": "Kubient"
+    },
+    {
+     "start": 2971,
+     "end": 2978,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3208,
+     "end": 3215,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3344,
+     "end": 3351,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3462,
+     "end": 3469,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3842,
+     "end": 3849,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3888,
+     "end": 3895,
+     "quote": "Kubient"
+    },
+    {
+     "start": 3964,
+     "end": 3971,
+     "quote": "Kubient"
+    },
+    {
+     "start": 4343,
+     "end": 4350,
+     "quote": "Kubient"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -505,7 +606,83 @@
     "quote": "The Associated Press"
    },
    "party": "p2",
-   "uses": [],
+   "uses": [
+    {
+     "start": 145,
+     "end": 153,
+     "quote": "Customer"
+    },
+    {
+     "start": 343,
+     "end": 351,
+     "quote": "Customer"
+    },
+    {
+     "start": 533,
+     "end": 541,
+     "quote": "Customer"
+    },
+    {
+     "start": 877,
+     "end": 885,
+     "quote": "Customer"
+    },
+    {
+     "start": 1815,
+     "end": 1823,
+     "quote": "Customer"
+    },
+    {
+     "start": 2013,
+     "end": 2021,
+     "quote": "Customer"
+    },
+    {
+     "start": 2092,
+     "end": 2100,
+     "quote": "Customer"
+    },
+    {
+     "start": 2353,
+     "end": 2361,
+     "quote": "Customer"
+    },
+    {
+     "start": 2515,
+     "end": 2523,
+     "quote": "Customer"
+    },
+    {
+     "start": 2707,
+     "end": 2715,
+     "quote": "Customer"
+    },
+    {
+     "start": 2818,
+     "end": 2826,
+     "quote": "Customer"
+    },
+    {
+     "start": 3180,
+     "end": 3188,
+     "quote": "Customer"
+    },
+    {
+     "start": 3380,
+     "end": 3388,
+     "quote": "Customer"
+    },
+    {
+     "start": 3709,
+     "end": 3717,
+     "quote": "Customer"
+    },
+    {
+     "start": 4414,
+     "end": 4422,
+     "quote": "Customer"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -666,106 +843,6 @@
    "id": "dnew2",
    "uses": [
     {
-     "start": 91,
-     "end": 98,
-     "quote": "Kubient"
-    },
-    {
-     "start": 107,
-     "end": 114,
-     "quote": "Kubient"
-    },
-    {
-     "start": 365,
-     "end": 372,
-     "quote": "Kubient"
-    },
-    {
-     "start": 508,
-     "end": 515,
-     "quote": "Kubient"
-    },
-    {
-     "start": 1591,
-     "end": 1598,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2137,
-     "end": 2144,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2209,
-     "end": 2216,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2237,
-     "end": 2244,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2493,
-     "end": 2500,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2607,
-     "end": 2614,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2624,
-     "end": 2631,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2736,
-     "end": 2743,
-     "quote": "Kubient"
-    },
-    {
-     "start": 2971,
-     "end": 2978,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3208,
-     "end": 3215,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3344,
-     "end": 3351,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3462,
-     "end": 3469,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3842,
-     "end": 3849,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3888,
-     "end": 3895,
-     "quote": "Kubient"
-    },
-    {
-     "start": 3964,
-     "end": 3971,
-     "quote": "Kubient"
-    },
-    {
-     "start": 4343,
-     "end": 4350,
-     "quote": "Kubient"
-    },
-    {
      "start": 4638,
      "end": 4645,
      "quote": "Kubient"
@@ -848,81 +925,6 @@
    "id": "dnew1",
    "uses": [
     {
-     "start": 145,
-     "end": 153,
-     "quote": "Customer"
-    },
-    {
-     "start": 343,
-     "end": 351,
-     "quote": "Customer"
-    },
-    {
-     "start": 533,
-     "end": 541,
-     "quote": "Customer"
-    },
-    {
-     "start": 877,
-     "end": 885,
-     "quote": "Customer"
-    },
-    {
-     "start": 1815,
-     "end": 1823,
-     "quote": "Customer"
-    },
-    {
-     "start": 2013,
-     "end": 2021,
-     "quote": "Customer"
-    },
-    {
-     "start": 2092,
-     "end": 2100,
-     "quote": "Customer"
-    },
-    {
-     "start": 2353,
-     "end": 2361,
-     "quote": "Customer"
-    },
-    {
-     "start": 2515,
-     "end": 2523,
-     "quote": "Customer"
-    },
-    {
-     "start": 2707,
-     "end": 2715,
-     "quote": "Customer"
-    },
-    {
-     "start": 2818,
-     "end": 2826,
-     "quote": "Customer"
-    },
-    {
-     "start": 3180,
-     "end": 3188,
-     "quote": "Customer"
-    },
-    {
-     "start": 3380,
-     "end": 3388,
-     "quote": "Customer"
-    },
-    {
-     "start": 3709,
-     "end": 3717,
-     "quote": "Customer"
-    },
-    {
-     "start": 4414,
-     "end": 4422,
-     "quote": "Customer"
-    },
-    {
      "start": 4692,
      "end": 4700,
      "quote": "Customer"
@@ -982,21 +984,6 @@
      "start": 5493,
      "end": 5500,
      "quote": "Revenue"
-    },
-    {
-     "start": 6304,
-     "end": 6311,
-     "quote": "Revenue"
-    },
-    {
-     "start": 6663,
-     "end": 6670,
-     "quote": "Revenue"
-    },
-    {
-     "start": 6794,
-     "end": 6801,
-     "quote": "Revenue"
     }
    ],
    "found_by": "ab"
@@ -1040,7 +1027,23 @@
     "quote": "Net Revenue"
    },
    "note": "A second meaning, for Direct Deals only.",
-   "uses": [],
+   "uses": [
+    {
+     "start": 6304,
+     "end": 6311,
+     "quote": "Revenue"
+    },
+    {
+     "start": 6663,
+     "end": 6670,
+     "quote": "Revenue"
+    },
+    {
+     "start": 6794,
+     "end": 6801,
+     "quote": "Revenue"
+    }
+   ],
    "found_by": "b"
   },
   {

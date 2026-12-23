@@ -4293,7 +4293,43 @@
     "end": 7082,
     "quote": "a percentage stated in an application under Clause 8.2 being a minimum of 10% of the Market Value provided that the Specified Proportion may never be such that the Remaining Proportion will be less than 5%"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 5152,
+     "end": 5172,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 6850,
+     "end": 6870,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 6993,
+     "end": 7013,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 20934,
+     "end": 20954,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 21134,
+     "end": 21154,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 21584,
+     "end": 21604,
+     "quote": "Specified Proportion"
+    },
+    {
+     "start": 21825,
+     "end": 21845,
+     "quote": "Specified Proportion"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -4534,41 +4570,6 @@
    },
    "id": "dnew2",
    "uses": [
-    {
-     "start": 5152,
-     "end": 5172,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 6850,
-     "end": 6870,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 6993,
-     "end": 7013,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 20934,
-     "end": 20954,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 21134,
-     "end": 21154,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 21584,
-     "end": 21604,
-     "quote": "Specified Proportion"
-    },
-    {
-     "start": 21825,
-     "end": 21845,
-     "quote": "Specified Proportion"
-    },
     {
      "start": 28848,
      "end": 28868,

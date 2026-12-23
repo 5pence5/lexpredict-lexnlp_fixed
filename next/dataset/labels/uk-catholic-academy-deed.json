@@ -2030,129 +2030,10 @@
     "quote": "a funding agreement"
    },
    "note": "Single academy alternative.",
-   "uses": [],
-   "found_by": "ab"
-  },
-  {
-   "id": "d2",
-   "term": {
-    "start": 685,
-    "end": 715,
-    "quote": "Supplemental Funding Agreement"
-   },
-   "meaning": {
-    "start": 648,
-    "end": 678,
-    "quote": "Supplemental Funding Agreement"
-   },
-   "note": "Multi academy alternative.",
-   "uses": [
-    {
-     "start": 648,
-     "end": 678,
-     "quote": "Supplemental Funding Agreement"
-    },
-    {
-     "start": 685,
-     "end": 715,
-     "quote": "Supplemental Funding Agreement"
-    },
-    {
-     "start": 18353,
-     "end": 18383,
-     "quote": "Supplemental Funding Agreement"
-    },
-    {
-     "start": 19961,
-     "end": 19991,
-     "quote": "Supplemental Funding Agreement"
-    }
-   ],
-   "found_by": "ab"
-  },
-  {
-   "id": "d3",
-   "term": {
-    "start": 766,
-    "end": 790,
-    "quote": "Master Funding Agreement"
-   },
-   "meaning": {
-    "start": 731,
-    "end": 759,
-    "quote": "its Master Funding Agreement"
-   },
-   "uses": [
-    {
-     "start": 735,
-     "end": 759,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 766,
-     "end": 790,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 2364,
-     "end": 2388,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 4649,
-     "end": 4673,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 20939,
-     "end": 20963,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 21268,
-     "end": 21292,
-     "quote": "Master Funding Agreement"
-    },
-    {
-     "start": 22132,
-     "end": 22156,
-     "quote": "Master Funding Agreement"
-    }
-   ],
-   "found_by": "ab"
-  },
-  {
-   "id": "d4",
-   "term": {
-    "start": 820,
-    "end": 837,
-    "quote": "Funding Agreement"
-   },
-   "meaning": {
-    "start": 648,
-    "end": 803,
-    "quote": "Supplemental Funding Agreement (the “Supplemental Funding Agreement” ) which, with its Master Funding Agreement (the “Master Funding Agreement”), dated [ ]"
-   },
-   "note": "Multi academy alternative.",
    "uses": [
     {
      "start": 557,
      "end": 574,
-     "quote": "Funding Agreement"
-    },
-    {
-     "start": 820,
-     "end": 837,
-     "quote": "Funding Agreement"
-    },
-    {
-     "start": 2273,
-     "end": 2290,
-     "quote": "Funding Agreement"
-    },
-    {
-     "start": 3707,
-     "end": 3724,
      "quote": "Funding Agreement"
     },
     {
@@ -2258,6 +2139,126 @@
     {
      "start": 25340,
      "end": 25357,
+     "quote": "Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 685,
+    "end": 715,
+    "quote": "Supplemental Funding Agreement"
+   },
+   "meaning": {
+    "start": 648,
+    "end": 678,
+    "quote": "Supplemental Funding Agreement"
+   },
+   "note": "Multi academy alternative.",
+   "uses": [
+    {
+     "start": 648,
+     "end": 678,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 685,
+     "end": 715,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 18353,
+     "end": 18383,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 19961,
+     "end": 19991,
+     "quote": "Supplemental Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 766,
+    "end": 790,
+    "quote": "Master Funding Agreement"
+   },
+   "meaning": {
+    "start": 731,
+    "end": 759,
+    "quote": "its Master Funding Agreement"
+   },
+   "uses": [
+    {
+     "start": 735,
+     "end": 759,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 766,
+     "end": 790,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 2364,
+     "end": 2388,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 4649,
+     "end": 4673,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 20939,
+     "end": 20963,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 21268,
+     "end": 21292,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 22132,
+     "end": 22156,
+     "quote": "Master Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 820,
+    "end": 837,
+    "quote": "Funding Agreement"
+   },
+   "meaning": {
+    "start": 648,
+    "end": 803,
+    "quote": "Supplemental Funding Agreement (the “Supplemental Funding Agreement” ) which, with its Master Funding Agreement (the “Master Funding Agreement”), dated [ ]"
+   },
+   "note": "Multi academy alternative.",
+   "uses": [
+    {
+     "start": 820,
+     "end": 837,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 2273,
+     "end": 2290,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 3707,
+     "end": 3724,
      "quote": "Funding Agreement"
     }
    ],

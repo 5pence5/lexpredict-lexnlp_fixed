@@ -422,7 +422,38 @@
     "end": 171,
     "quote": "entered into on April 15, 2010"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 93,
+     "end": 114,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 117,
+     "end": 138,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 844,
+     "end": 865,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 3459,
+     "end": 3480,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 3505,
+     "end": 3526,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 4259,
+     "end": 4280,
+     "quote": "Development Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -438,7 +469,38 @@
     "quote": "Cargill, Incorporated"
    },
    "party": "p1",
-   "uses": [],
+   "uses": [
+    {
+     "start": 189,
+     "end": 196,
+     "quote": "Cargill"
+    },
+    {
+     "start": 357,
+     "end": 364,
+     "quote": "Cargill"
+    },
+    {
+     "start": 564,
+     "end": 571,
+     "quote": "Cargill"
+    },
+    {
+     "start": 587,
+     "end": 594,
+     "quote": "Cargill"
+    },
+    {
+     "start": 763,
+     "end": 770,
+     "quote": "Cargill"
+    },
+    {
+     "start": 893,
+     "end": 900,
+     "quote": "Cargill"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -497,36 +559,6 @@
    },
    "party": "p1",
    "uses": [
-    {
-     "start": 189,
-     "end": 196,
-     "quote": "Cargill"
-    },
-    {
-     "start": 357,
-     "end": 364,
-     "quote": "Cargill"
-    },
-    {
-     "start": 564,
-     "end": 571,
-     "quote": "Cargill"
-    },
-    {
-     "start": 587,
-     "end": 594,
-     "quote": "Cargill"
-    },
-    {
-     "start": 763,
-     "end": 770,
-     "quote": "Cargill"
-    },
-    {
-     "start": 893,
-     "end": 900,
-     "quote": "Cargill"
-    },
     {
      "start": 1647,
      "end": 1654,
@@ -701,21 +733,6 @@
    },
    "uses": [
     {
-     "start": 93,
-     "end": 114,
-     "quote": "Development Agreement"
-    },
-    {
-     "start": 117,
-     "end": 138,
-     "quote": "Development Agreement"
-    },
-    {
-     "start": 844,
-     "end": 865,
-     "quote": "Development Agreement"
-    },
-    {
      "start": 1312,
      "end": 1333,
      "quote": "Development Agreement"
@@ -733,21 +750,6 @@
     {
      "start": 2047,
      "end": 2068,
-     "quote": "Development Agreement"
-    },
-    {
-     "start": 3459,
-     "end": 3480,
-     "quote": "Development Agreement"
-    },
-    {
-     "start": 3505,
-     "end": 3526,
-     "quote": "Development Agreement"
-    },
-    {
-     "start": 4259,
-     "end": 4280,
      "quote": "Development Agreement"
     }
    ],

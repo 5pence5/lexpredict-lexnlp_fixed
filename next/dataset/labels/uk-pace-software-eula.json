@@ -1276,7 +1276,208 @@
     "end": 141,
     "quote": "This licence agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 143,
+     "end": 150,
+     "quote": "Licence"
+    },
+    {
+     "start": 670,
+     "end": 677,
+     "quote": "Licence"
+    },
+    {
+     "start": 1420,
+     "end": 1427,
+     "quote": "Licence"
+    },
+    {
+     "start": 2504,
+     "end": 2511,
+     "quote": "Licence"
+    },
+    {
+     "start": 2597,
+     "end": 2604,
+     "quote": "Licence"
+    },
+    {
+     "start": 2777,
+     "end": 2784,
+     "quote": "Licence"
+    },
+    {
+     "start": 2966,
+     "end": 2973,
+     "quote": "Licence"
+    },
+    {
+     "start": 3150,
+     "end": 3157,
+     "quote": "Licence"
+    },
+    {
+     "start": 4354,
+     "end": 4361,
+     "quote": "Licence"
+    },
+    {
+     "start": 4416,
+     "end": 4423,
+     "quote": "Licence"
+    },
+    {
+     "start": 4743,
+     "end": 4750,
+     "quote": "Licence"
+    },
+    {
+     "start": 6273,
+     "end": 6280,
+     "quote": "Licence"
+    },
+    {
+     "start": 8682,
+     "end": 8689,
+     "quote": "Licence"
+    },
+    {
+     "start": 9620,
+     "end": 9627,
+     "quote": "Licence"
+    },
+    {
+     "start": 10346,
+     "end": 10353,
+     "quote": "Licence"
+    },
+    {
+     "start": 10841,
+     "end": 10848,
+     "quote": "Licence"
+    },
+    {
+     "start": 11645,
+     "end": 11652,
+     "quote": "Licence"
+    },
+    {
+     "start": 12900,
+     "end": 12907,
+     "quote": "Licence"
+    },
+    {
+     "start": 13599,
+     "end": 13606,
+     "quote": "Licence"
+    },
+    {
+     "start": 14004,
+     "end": 14011,
+     "quote": "Licence"
+    },
+    {
+     "start": 14170,
+     "end": 14177,
+     "quote": "Licence"
+    },
+    {
+     "start": 14421,
+     "end": 14428,
+     "quote": "Licence"
+    },
+    {
+     "start": 14598,
+     "end": 14605,
+     "quote": "Licence"
+    },
+    {
+     "start": 14908,
+     "end": 14915,
+     "quote": "Licence"
+    },
+    {
+     "start": 15057,
+     "end": 15064,
+     "quote": "Licence"
+    },
+    {
+     "start": 15156,
+     "end": 15163,
+     "quote": "Licence"
+    },
+    {
+     "start": 15364,
+     "end": 15371,
+     "quote": "Licence"
+    },
+    {
+     "start": 15442,
+     "end": 15449,
+     "quote": "Licence"
+    },
+    {
+     "start": 16635,
+     "end": 16642,
+     "quote": "Licence"
+    },
+    {
+     "start": 16735,
+     "end": 16742,
+     "quote": "Licence"
+    },
+    {
+     "start": 16816,
+     "end": 16823,
+     "quote": "Licence"
+    },
+    {
+     "start": 16878,
+     "end": 16885,
+     "quote": "Licence"
+    },
+    {
+     "start": 17137,
+     "end": 17144,
+     "quote": "Licence"
+    },
+    {
+     "start": 17270,
+     "end": 17277,
+     "quote": "Licence"
+    },
+    {
+     "start": 17674,
+     "end": 17681,
+     "quote": "Licence"
+    },
+    {
+     "start": 18265,
+     "end": 18272,
+     "quote": "Licence"
+    },
+    {
+     "start": 18353,
+     "end": 18360,
+     "quote": "Licence"
+    },
+    {
+     "start": 18757,
+     "end": 18764,
+     "quote": "Licence"
+    },
+    {
+     "start": 19234,
+     "end": 19241,
+     "quote": "Licence"
+    },
+    {
+     "start": 19395,
+     "end": 19402,
+     "quote": "Licence"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2456,21 +2657,6 @@
    },
    "uses": [
     {
-     "start": 143,
-     "end": 150,
-     "quote": "Licence"
-    },
-    {
-     "start": 670,
-     "end": 677,
-     "quote": "Licence"
-    },
-    {
-     "start": 1420,
-     "end": 1427,
-     "quote": "Licence"
-    },
-    {
      "start": 1477,
      "end": 1484,
      "quote": "Licence"
@@ -2483,191 +2669,6 @@
     {
      "start": 1736,
      "end": 1743,
-     "quote": "Licence"
-    },
-    {
-     "start": 2504,
-     "end": 2511,
-     "quote": "Licence"
-    },
-    {
-     "start": 2597,
-     "end": 2604,
-     "quote": "Licence"
-    },
-    {
-     "start": 2777,
-     "end": 2784,
-     "quote": "Licence"
-    },
-    {
-     "start": 2966,
-     "end": 2973,
-     "quote": "Licence"
-    },
-    {
-     "start": 3150,
-     "end": 3157,
-     "quote": "Licence"
-    },
-    {
-     "start": 4354,
-     "end": 4361,
-     "quote": "Licence"
-    },
-    {
-     "start": 4416,
-     "end": 4423,
-     "quote": "Licence"
-    },
-    {
-     "start": 4743,
-     "end": 4750,
-     "quote": "Licence"
-    },
-    {
-     "start": 6273,
-     "end": 6280,
-     "quote": "Licence"
-    },
-    {
-     "start": 8682,
-     "end": 8689,
-     "quote": "Licence"
-    },
-    {
-     "start": 9620,
-     "end": 9627,
-     "quote": "Licence"
-    },
-    {
-     "start": 10346,
-     "end": 10353,
-     "quote": "Licence"
-    },
-    {
-     "start": 10841,
-     "end": 10848,
-     "quote": "Licence"
-    },
-    {
-     "start": 11645,
-     "end": 11652,
-     "quote": "Licence"
-    },
-    {
-     "start": 12900,
-     "end": 12907,
-     "quote": "Licence"
-    },
-    {
-     "start": 13599,
-     "end": 13606,
-     "quote": "Licence"
-    },
-    {
-     "start": 14004,
-     "end": 14011,
-     "quote": "Licence"
-    },
-    {
-     "start": 14170,
-     "end": 14177,
-     "quote": "Licence"
-    },
-    {
-     "start": 14421,
-     "end": 14428,
-     "quote": "Licence"
-    },
-    {
-     "start": 14598,
-     "end": 14605,
-     "quote": "Licence"
-    },
-    {
-     "start": 14908,
-     "end": 14915,
-     "quote": "Licence"
-    },
-    {
-     "start": 15057,
-     "end": 15064,
-     "quote": "Licence"
-    },
-    {
-     "start": 15156,
-     "end": 15163,
-     "quote": "Licence"
-    },
-    {
-     "start": 15364,
-     "end": 15371,
-     "quote": "Licence"
-    },
-    {
-     "start": 15442,
-     "end": 15449,
-     "quote": "Licence"
-    },
-    {
-     "start": 16635,
-     "end": 16642,
-     "quote": "Licence"
-    },
-    {
-     "start": 16735,
-     "end": 16742,
-     "quote": "Licence"
-    },
-    {
-     "start": 16816,
-     "end": 16823,
-     "quote": "Licence"
-    },
-    {
-     "start": 16878,
-     "end": 16885,
-     "quote": "Licence"
-    },
-    {
-     "start": 17137,
-     "end": 17144,
-     "quote": "Licence"
-    },
-    {
-     "start": 17270,
-     "end": 17277,
-     "quote": "Licence"
-    },
-    {
-     "start": 17674,
-     "end": 17681,
-     "quote": "Licence"
-    },
-    {
-     "start": 18265,
-     "end": 18272,
-     "quote": "Licence"
-    },
-    {
-     "start": 18353,
-     "end": 18360,
-     "quote": "Licence"
-    },
-    {
-     "start": 18757,
-     "end": 18764,
-     "quote": "Licence"
-    },
-    {
-     "start": 19234,
-     "end": 19241,
-     "quote": "Licence"
-    },
-    {
-     "start": 19395,
-     "end": 19402,
      "quote": "Licence"
     }
    ],

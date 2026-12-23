@@ -995,7 +995,23 @@
     "quote": "the sum of the daily assets for each calendar day in the quarter divided by the number of calendar days in the quarter"
    },
    "note": "Unit 22 gives another meaning for a stub quarter.",
-   "uses": [],
+   "uses": [
+    {
+     "start": 3937,
+     "end": 3957,
+     "quote": "Average Daily Assets"
+    },
+    {
+     "start": 3992,
+     "end": 4012,
+     "quote": "Average Daily Assets"
+    },
+    {
+     "start": 4146,
+     "end": 4166,
+     "quote": "Average Daily Assets"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1012,21 +1028,6 @@
    },
    "note": "Second meaning, for a stub quarter only.",
    "uses": [
-    {
-     "start": 3937,
-     "end": 3957,
-     "quote": "Average Daily Assets"
-    },
-    {
-     "start": 3992,
-     "end": 4012,
-     "quote": "Average Daily Assets"
-    },
-    {
-     "start": 4146,
-     "end": 4166,
-     "quote": "Average Daily Assets"
-    },
     {
      "start": 4733,
      "end": 4753,

@@ -2790,7 +2790,48 @@
     "end": 803,
     "quote": "the National Flood Insurance Program"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 823,
+     "end": 827,
+     "quote": "NFIP"
+    },
+    {
+     "start": 3461,
+     "end": 3465,
+     "quote": "NFIP"
+    },
+    {
+     "start": 4567,
+     "end": 4571,
+     "quote": "NFIP"
+    },
+    {
+     "start": 6150,
+     "end": 6154,
+     "quote": "NFIP"
+    },
+    {
+     "start": 6391,
+     "end": 6395,
+     "quote": "NFIP"
+    },
+    {
+     "start": 9242,
+     "end": 9246,
+     "quote": "NFIP"
+    },
+    {
+     "start": 20922,
+     "end": 20926,
+     "quote": "NFIP"
+    },
+    {
+     "start": 21624,
+     "end": 21628,
+     "quote": "NFIP"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3785,7 +3826,83 @@
     "quote": "Federal Emergency Management Agency"
    },
    "party": "p3",
-   "uses": [],
+   "uses": [
+    {
+     "start": 2027,
+     "end": 2031,
+     "quote": "FEMA"
+    },
+    {
+     "start": 4340,
+     "end": 4344,
+     "quote": "FEMA"
+    },
+    {
+     "start": 9214,
+     "end": 9218,
+     "quote": "FEMA"
+    },
+    {
+     "start": 9604,
+     "end": 9608,
+     "quote": "FEMA"
+    },
+    {
+     "start": 13926,
+     "end": 13930,
+     "quote": "FEMA"
+    },
+    {
+     "start": 14150,
+     "end": 14154,
+     "quote": "FEMA"
+    },
+    {
+     "start": 14238,
+     "end": 14242,
+     "quote": "FEMA"
+    },
+    {
+     "start": 14426,
+     "end": 14430,
+     "quote": "FEMA"
+    },
+    {
+     "start": 14695,
+     "end": 14699,
+     "quote": "FEMA"
+    },
+    {
+     "start": 15129,
+     "end": 15133,
+     "quote": "FEMA"
+    },
+    {
+     "start": 21596,
+     "end": 21600,
+     "quote": "FEMA"
+    },
+    {
+     "start": 23817,
+     "end": 23821,
+     "quote": "FEMA"
+    },
+    {
+     "start": 24560,
+     "end": 24564,
+     "quote": "FEMA"
+    },
+    {
+     "start": 28194,
+     "end": 28198,
+     "quote": "FEMA"
+    },
+    {
+     "start": 28614,
+     "end": 28618,
+     "quote": "FEMA"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3954,36 +4071,6 @@
    "note": "Defined a second time.",
    "uses": [
     {
-     "start": 823,
-     "end": 827,
-     "quote": "NFIP"
-    },
-    {
-     "start": 3461,
-     "end": 3465,
-     "quote": "NFIP"
-    },
-    {
-     "start": 4567,
-     "end": 4571,
-     "quote": "NFIP"
-    },
-    {
-     "start": 6150,
-     "end": 6154,
-     "quote": "NFIP"
-    },
-    {
-     "start": 6391,
-     "end": 6395,
-     "quote": "NFIP"
-    },
-    {
-     "start": 9242,
-     "end": 9246,
-     "quote": "NFIP"
-    },
-    {
      "start": 16309,
      "end": 16313,
      "quote": "NFIP"
@@ -3991,16 +4078,6 @@
     {
      "start": 16704,
      "end": 16708,
-     "quote": "NFIP"
-    },
-    {
-     "start": 20922,
-     "end": 20926,
-     "quote": "NFIP"
-    },
-    {
-     "start": 21624,
-     "end": 21628,
      "quote": "NFIP"
     }
    ],
@@ -4022,56 +4099,6 @@
    "note": "Defined a second time.",
    "uses": [
     {
-     "start": 2027,
-     "end": 2031,
-     "quote": "FEMA"
-    },
-    {
-     "start": 4340,
-     "end": 4344,
-     "quote": "FEMA"
-    },
-    {
-     "start": 9214,
-     "end": 9218,
-     "quote": "FEMA"
-    },
-    {
-     "start": 9604,
-     "end": 9608,
-     "quote": "FEMA"
-    },
-    {
-     "start": 13926,
-     "end": 13930,
-     "quote": "FEMA"
-    },
-    {
-     "start": 14150,
-     "end": 14154,
-     "quote": "FEMA"
-    },
-    {
-     "start": 14238,
-     "end": 14242,
-     "quote": "FEMA"
-    },
-    {
-     "start": 14426,
-     "end": 14430,
-     "quote": "FEMA"
-    },
-    {
-     "start": 14695,
-     "end": 14699,
-     "quote": "FEMA"
-    },
-    {
-     "start": 15129,
-     "end": 15133,
-     "quote": "FEMA"
-    },
-    {
      "start": 16936,
      "end": 16940,
      "quote": "FEMA"
@@ -4079,31 +4106,6 @@
     {
      "start": 17054,
      "end": 17058,
-     "quote": "FEMA"
-    },
-    {
-     "start": 21596,
-     "end": 21600,
-     "quote": "FEMA"
-    },
-    {
-     "start": 23817,
-     "end": 23821,
-     "quote": "FEMA"
-    },
-    {
-     "start": 24560,
-     "end": 24564,
-     "quote": "FEMA"
-    },
-    {
-     "start": 28194,
-     "end": 28198,
-     "quote": "FEMA"
-    },
-    {
-     "start": 28614,
-     "end": 28618,
      "quote": "FEMA"
     }
    ],

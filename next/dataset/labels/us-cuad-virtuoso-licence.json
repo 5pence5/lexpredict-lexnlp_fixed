@@ -4062,7 +4062,38 @@
     "quote": "direct, contributory, or inducement to infringe"
    },
    "note": "Nothing else defines it",
-   "uses": [],
+   "uses": [
+    {
+     "start": 2066,
+     "end": 2078,
+     "quote": "infringement"
+    },
+    {
+     "start": 2110,
+     "end": 2122,
+     "quote": "infringement"
+    },
+    {
+     "start": 2546,
+     "end": 2558,
+     "quote": "infringement"
+    },
+    {
+     "start": 11599,
+     "end": 11611,
+     "quote": "infringement"
+    },
+    {
+     "start": 11623,
+     "end": 11635,
+     "quote": "infringement"
+    },
+    {
+     "start": 16804,
+     "end": 16816,
+     "quote": "infringement"
+    }
+   ],
    "found_by": "a"
   },
   {
@@ -4211,38 +4242,8 @@
    "note": "Nothing else defines it",
    "uses": [
     {
-     "start": 2066,
-     "end": 2078,
-     "quote": "infringement"
-    },
-    {
-     "start": 2110,
-     "end": 2122,
-     "quote": "infringement"
-    },
-    {
-     "start": 2546,
-     "end": 2558,
-     "quote": "infringement"
-    },
-    {
      "start": 2595,
      "end": 2607,
-     "quote": "infringement"
-    },
-    {
-     "start": 11599,
-     "end": 11611,
-     "quote": "infringement"
-    },
-    {
-     "start": 11623,
-     "end": 11635,
-     "quote": "infringement"
-    },
-    {
-     "start": 16804,
-     "end": 16816,
      "quote": "infringement"
     }
    ],

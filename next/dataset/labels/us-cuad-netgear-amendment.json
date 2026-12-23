@@ -426,7 +426,43 @@
     "end": 325,
     "quote": "a Distributor Agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 316,
+     "end": 325,
+     "quote": "Agreement"
+    },
+    {
+     "start": 328,
+     "end": 337,
+     "quote": "Agreement"
+    },
+    {
+     "start": 413,
+     "end": 422,
+     "quote": "Agreement"
+    },
+    {
+     "start": 535,
+     "end": 544,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1012,
+     "end": 1021,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3629,
+     "end": 3638,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3700,
+     "end": 3709,
+     "quote": "Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -579,31 +615,6 @@
    },
    "uses": [
     {
-     "start": 316,
-     "end": 325,
-     "quote": "Agreement"
-    },
-    {
-     "start": 328,
-     "end": 337,
-     "quote": "Agreement"
-    },
-    {
-     "start": 413,
-     "end": 422,
-     "quote": "Agreement"
-    },
-    {
-     "start": 535,
-     "end": 544,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1012,
-     "end": 1021,
-     "quote": "Agreement"
-    },
-    {
      "start": 2085,
      "end": 2094,
      "quote": "Agreement"
@@ -621,16 +632,6 @@
     {
      "start": 3420,
      "end": 3429,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3629,
-     "end": 3638,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3700,
-     "end": 3709,
      "quote": "Agreement"
     }
    ],

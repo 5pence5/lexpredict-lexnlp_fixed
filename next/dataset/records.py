@@ -287,11 +287,23 @@ def _mentions(out: dict[str, Any], quotes: Quotes) -> None:
         if word in masks:
             continue
         owner[word]["mentions"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
-    terms = {d["term"]["quote"].strip("\"“”'‘’ "): d for d in out["definitions"]}
-    for definition in out["definitions"]:
+    terms: dict[str, list[dict[str, Any]]] = {}
+    for definition in sorted(out["definitions"], key=lambda d: d["term"]["start"]):
         definition["uses"] = []
+        terms.setdefault(definition["term"]["quote"].strip("\"“”'‘’ "), []).append(definition)
+    tops = [c["at"] for c in out["clauses"] if not c.get("parent")]
     for start, end, word in quotes.every([t for t in terms if t]):
-        terms[word]["uses"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
+        meant = _meant(terms[word], start, tops)
+        meant["uses"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
+
+
+def _meant(same: list[dict[str, Any]], at: int, tops: list[dict[str, Any]]) -> dict[str, Any]:
+    """Which definition of a term a use means: its own, else one in the same clause or schedule, else the first."""
+    own = [d for d in same if d["term"]["start"] <= at < d["term"]["end"]]
+    here = [top for top in tops if top["start"] <= at < top["end"]]
+    near = [d for d in same if any(top["start"] <= d["term"]["start"] < top["end"] for top in here)]
+    before = [d for d in near if d["term"]["start"] <= at]
+    return (own or before[-1:] or near or same)[0]
 
 
 def spans_of(record: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:

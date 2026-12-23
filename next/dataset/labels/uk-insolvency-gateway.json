@@ -1551,7 +1551,108 @@
     "end": 1357,
     "quote": "a Complaints Gateway"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 1350,
+     "end": 1357,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1364,
+     "end": 1371,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1451,
+     "end": 1458,
+     "quote": "Gateway"
+    },
+    {
+     "start": 1782,
+     "end": 1789,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4519,
+     "end": 4526,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4571,
+     "end": 4578,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4692,
+     "end": 4699,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4853,
+     "end": 4860,
+     "quote": "Gateway"
+    },
+    {
+     "start": 4968,
+     "end": 4975,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5208,
+     "end": 5215,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5307,
+     "end": 5314,
+     "quote": "Gateway"
+    },
+    {
+     "start": 5675,
+     "end": 5682,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6496,
+     "end": 6503,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6648,
+     "end": 6655,
+     "quote": "Gateway"
+    },
+    {
+     "start": 6879,
+     "end": 6886,
+     "quote": "Gateway"
+    },
+    {
+     "start": 7723,
+     "end": 7730,
+     "quote": "Gateway"
+    },
+    {
+     "start": 7953,
+     "end": 7960,
+     "quote": "Gateway"
+    },
+    {
+     "start": 10650,
+     "end": 10657,
+     "quote": "Gateway"
+    },
+    {
+     "start": 11804,
+     "end": 11811,
+     "quote": "Gateway"
+    },
+    {
+     "start": 13973,
+     "end": 13980,
+     "quote": "Gateway"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1864,26 +1965,6 @@
    },
    "uses": [
     {
-     "start": 1350,
-     "end": 1357,
-     "quote": "Gateway"
-    },
-    {
-     "start": 1364,
-     "end": 1371,
-     "quote": "Gateway"
-    },
-    {
-     "start": 1451,
-     "end": 1458,
-     "quote": "Gateway"
-    },
-    {
-     "start": 1782,
-     "end": 1789,
-     "quote": "Gateway"
-    },
-    {
      "start": 2632,
      "end": 2639,
      "quote": "Gateway"
@@ -1901,86 +1982,6 @@
     {
      "start": 3122,
      "end": 3129,
-     "quote": "Gateway"
-    },
-    {
-     "start": 4519,
-     "end": 4526,
-     "quote": "Gateway"
-    },
-    {
-     "start": 4571,
-     "end": 4578,
-     "quote": "Gateway"
-    },
-    {
-     "start": 4692,
-     "end": 4699,
-     "quote": "Gateway"
-    },
-    {
-     "start": 4853,
-     "end": 4860,
-     "quote": "Gateway"
-    },
-    {
-     "start": 4968,
-     "end": 4975,
-     "quote": "Gateway"
-    },
-    {
-     "start": 5208,
-     "end": 5215,
-     "quote": "Gateway"
-    },
-    {
-     "start": 5307,
-     "end": 5314,
-     "quote": "Gateway"
-    },
-    {
-     "start": 5675,
-     "end": 5682,
-     "quote": "Gateway"
-    },
-    {
-     "start": 6496,
-     "end": 6503,
-     "quote": "Gateway"
-    },
-    {
-     "start": 6648,
-     "end": 6655,
-     "quote": "Gateway"
-    },
-    {
-     "start": 6879,
-     "end": 6886,
-     "quote": "Gateway"
-    },
-    {
-     "start": 7723,
-     "end": 7730,
-     "quote": "Gateway"
-    },
-    {
-     "start": 7953,
-     "end": 7960,
-     "quote": "Gateway"
-    },
-    {
-     "start": 10650,
-     "end": 10657,
-     "quote": "Gateway"
-    },
-    {
-     "start": 11804,
-     "end": 11811,
-     "quote": "Gateway"
-    },
-    {
-     "start": 13973,
-     "end": 13980,
      "quote": "Gateway"
     }
    ],
@@ -2049,7 +2050,13 @@
     "end": 3278,
     "quote": "has the meaning given in paragraph 8"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 3212,
+     "end": 3240,
+     "quote": "Intellectual Property Rights"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2404,11 +2411,6 @@
     "quote": "patents, inventions, trademarks, service marks, logos, design rights (whether registrable or not), applications for any of those rights, copyright (including Crown copyright), database rights, domain names, trade or business names, moral rights and other similar rights or obligations, whether registrable or not, in any country (including but not limited to, the United Kingdom) and the right to sue for passing off"
    },
    "uses": [
-    {
-     "start": 3212,
-     "end": 3240,
-     "quote": "Intellectual Property Rights"
-    },
     {
      "start": 9859,
      "end": 9887,

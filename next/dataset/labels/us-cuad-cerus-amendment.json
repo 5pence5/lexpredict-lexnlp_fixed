@@ -1126,7 +1126,113 @@
     "end": 465,
     "quote": "the Supply and Manufacturing Agreement dated April 1, 2017 between Cerus Corporation (\"Cerus\") and Porex Corporation"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 378,
+     "end": 387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 482,
+     "end": 491,
+     "quote": "Agreement"
+    },
+    {
+     "start": 754,
+     "end": 763,
+     "quote": "Agreement"
+    },
+    {
+     "start": 797,
+     "end": 806,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1160,
+     "end": 1169,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1296,
+     "end": 1305,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1928,
+     "end": 1937,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2132,
+     "end": 2141,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2990,
+     "end": 2999,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3382,
+     "end": 3391,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5078,
+     "end": 5087,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5557,
+     "end": 5566,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6478,
+     "end": 6487,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6530,
+     "end": 6539,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6569,
+     "end": 6578,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6688,
+     "end": 6697,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6800,
+     "end": 6809,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7135,
+     "end": 7144,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7208,
+     "end": 7217,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7340,
+     "end": 7349,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7485,
+     "end": 7494,
+     "quote": "Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -1409,111 +1515,6 @@
    },
    "note": "A second meaning, for the Statement of Work form.",
    "uses": [
-    {
-     "start": 378,
-     "end": 387,
-     "quote": "Agreement"
-    },
-    {
-     "start": 482,
-     "end": 491,
-     "quote": "Agreement"
-    },
-    {
-     "start": 754,
-     "end": 763,
-     "quote": "Agreement"
-    },
-    {
-     "start": 797,
-     "end": 806,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1160,
-     "end": 1169,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1296,
-     "end": 1305,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1928,
-     "end": 1937,
-     "quote": "Agreement"
-    },
-    {
-     "start": 2132,
-     "end": 2141,
-     "quote": "Agreement"
-    },
-    {
-     "start": 2990,
-     "end": 2999,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3382,
-     "end": 3391,
-     "quote": "Agreement"
-    },
-    {
-     "start": 5078,
-     "end": 5087,
-     "quote": "Agreement"
-    },
-    {
-     "start": 5557,
-     "end": 5566,
-     "quote": "Agreement"
-    },
-    {
-     "start": 6478,
-     "end": 6487,
-     "quote": "Agreement"
-    },
-    {
-     "start": 6530,
-     "end": 6539,
-     "quote": "Agreement"
-    },
-    {
-     "start": 6569,
-     "end": 6578,
-     "quote": "Agreement"
-    },
-    {
-     "start": 6688,
-     "end": 6697,
-     "quote": "Agreement"
-    },
-    {
-     "start": 6800,
-     "end": 6809,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7135,
-     "end": 7144,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7208,
-     "end": 7217,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7340,
-     "end": 7349,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7485,
-     "end": 7494,
-     "quote": "Agreement"
-    },
     {
      "start": 9923,
      "end": 9932,

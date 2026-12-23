@@ -4058,21 +4058,6 @@
     "end": 11397,
     "quote": "an incentive payment to Contractor"
    },
-   "uses": [],
-   "found_by": "a"
-  },
-  {
-   "id": "d20",
-   "term": {
-    "start": 14302,
-    "end": 14319,
-    "quote": "Incentive Payment"
-   },
-   "meaning": {
-    "start": 14487,
-    "end": 14836,
-    "quote": "an amount equal to ____% (not to exceed 50%) of the amount by which the sum of Owner’s certified cost of interest, real estate taxes, insurance premiums and mortgage insurance premium during construction, as approved by HUD through Project Substantial Completion, is exceeded by HUD's estimates of these same items, which estimate is $______________"
-   },
    "uses": [
     {
      "start": 4391,
@@ -4118,7 +4103,23 @@
      "start": 12890,
      "end": 12907,
      "quote": "Incentive Payment"
-    },
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 14302,
+    "end": 14319,
+    "quote": "Incentive Payment"
+   },
+   "meaning": {
+    "start": 14487,
+    "end": 14836,
+    "quote": "an amount equal to ____% (not to exceed 50%) of the amount by which the sum of Owner’s certified cost of interest, real estate taxes, insurance premiums and mortgage insurance premium during construction, as approved by HUD through Project Substantial Completion, is exceeded by HUD's estimates of these same items, which estimate is $______________"
+   },
+   "uses": [
     {
      "start": 14302,
      "end": 14319,

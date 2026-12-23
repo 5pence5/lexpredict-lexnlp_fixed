@@ -2072,7 +2072,248 @@
     "end": 64,
     "quote": "THIS MAINTENANCE AGREEMENT"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 72,
+     "end": 81,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1378,
+     "end": 1387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1667,
+     "end": 1676,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1998,
+     "end": 2007,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2098,
+     "end": 2107,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2618,
+     "end": 2627,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3005,
+     "end": 3014,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3812,
+     "end": 3821,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4031,
+     "end": 4040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5511,
+     "end": 5520,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5931,
+     "end": 5940,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7173,
+     "end": 7182,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7484,
+     "end": 7493,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8028,
+     "end": 8037,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8269,
+     "end": 8278,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10644,
+     "end": 10653,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11104,
+     "end": 11113,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11315,
+     "end": 11324,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11434,
+     "end": 11443,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11635,
+     "end": 11644,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12211,
+     "end": 12220,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12722,
+     "end": 12731,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13799,
+     "end": 13808,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14569,
+     "end": 14578,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14965,
+     "end": 14974,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16302,
+     "end": 16311,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16544,
+     "end": 16553,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16716,
+     "end": 16725,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17024,
+     "end": 17033,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18437,
+     "end": 18446,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18981,
+     "end": 18990,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19178,
+     "end": 19187,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19471,
+     "end": 19480,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19802,
+     "end": 19811,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19916,
+     "end": 19925,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20104,
+     "end": 20113,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21567,
+     "end": 21576,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21598,
+     "end": 21607,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22263,
+     "end": 22272,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22923,
+     "end": 22932,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23089,
+     "end": 23098,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23243,
+     "end": 23252,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25671,
+     "end": 25680,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25705,
+     "end": 25714,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25919,
+     "end": 25928,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26127,
+     "end": 26136,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26357,
+     "end": 26366,
+     "quote": "Agreement"
+    },
+    {
+     "start": 27072,
+     "end": 27081,
+     "quote": "Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -2983,7 +3224,153 @@
     "end": 1019,
     "quote": "SUNTRON CORPORATION, a Delaware corporation, K*TEC OPERATING CORP., a Delaware corporation, SUNTRON GCO, L.P., a Texas limited partnership, EFTC OPERATING CORP., a Delaware corporation, SUNTRON-IOWA, INC., a Delaware corporation, CURRENT ELECTRONICS, INC., an Oregon corporation, RM ELECTRONICS, INC., a New Hampshire corporation, and SUNTRON-KANSAS, INC., a Delaware corporation"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 1040,
+     "end": 1049,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 1557,
+     "end": 1566,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2319,
+     "end": 2328,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2451,
+     "end": 2460,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2800,
+     "end": 2809,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 3628,
+     "end": 3637,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 4327,
+     "end": 4336,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5735,
+     "end": 5744,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5779,
+     "end": 5788,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5842,
+     "end": 5851,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 9699,
+     "end": 9708,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 11237,
+     "end": 11246,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 12868,
+     "end": 12877,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 12950,
+     "end": 12959,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 13178,
+     "end": 13187,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 14251,
+     "end": 14260,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 14762,
+     "end": 14771,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 17910,
+     "end": 17919,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 18183,
+     "end": 18192,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 20142,
+     "end": 20151,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 22210,
+     "end": 22219,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23042,
+     "end": 23051,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23409,
+     "end": 23418,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23786,
+     "end": 23795,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23843,
+     "end": 23852,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 24690,
+     "end": 24699,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 25213,
+     "end": 25222,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 25871,
+     "end": 25880,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 26309,
+     "end": 26318,
+     "quote": "Borrowers"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -3432,151 +3819,6 @@
    },
    "uses": [
     {
-     "start": 1040,
-     "end": 1049,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 1557,
-     "end": 1566,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 2319,
-     "end": 2328,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 2451,
-     "end": 2460,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 2800,
-     "end": 2809,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 3628,
-     "end": 3637,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 4327,
-     "end": 4336,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 5735,
-     "end": 5744,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 5779,
-     "end": 5788,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 5842,
-     "end": 5851,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 9699,
-     "end": 9708,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 11237,
-     "end": 11246,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 12868,
-     "end": 12877,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 12950,
-     "end": 12959,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 13178,
-     "end": 13187,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 14251,
-     "end": 14260,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 14762,
-     "end": 14771,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 17910,
-     "end": 17919,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 18183,
-     "end": 18192,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 20142,
-     "end": 20151,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 22210,
-     "end": 22219,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 23042,
-     "end": 23051,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 23409,
-     "end": 23418,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 23786,
-     "end": 23795,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 23843,
-     "end": 23852,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 24690,
-     "end": 24699,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 25213,
-     "end": 25222,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 25871,
-     "end": 25880,
-     "quote": "Borrowers"
-    },
-    {
-     "start": 26309,
-     "end": 26318,
-     "quote": "Borrowers"
-    },
-    {
      "start": 28575,
      "end": 28584,
      "quote": "Borrowers"
@@ -3597,246 +3839,6 @@
     "quote": "the foregoing Maintenance Agreement"
    },
    "uses": [
-    {
-     "start": 72,
-     "end": 81,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1378,
-     "end": 1387,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1667,
-     "end": 1676,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1998,
-     "end": 2007,
-     "quote": "Agreement"
-    },
-    {
-     "start": 2098,
-     "end": 2107,
-     "quote": "Agreement"
-    },
-    {
-     "start": 2618,
-     "end": 2627,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3005,
-     "end": 3014,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3812,
-     "end": 3821,
-     "quote": "Agreement"
-    },
-    {
-     "start": 4031,
-     "end": 4040,
-     "quote": "Agreement"
-    },
-    {
-     "start": 5511,
-     "end": 5520,
-     "quote": "Agreement"
-    },
-    {
-     "start": 5931,
-     "end": 5940,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7173,
-     "end": 7182,
-     "quote": "Agreement"
-    },
-    {
-     "start": 7484,
-     "end": 7493,
-     "quote": "Agreement"
-    },
-    {
-     "start": 8028,
-     "end": 8037,
-     "quote": "Agreement"
-    },
-    {
-     "start": 8269,
-     "end": 8278,
-     "quote": "Agreement"
-    },
-    {
-     "start": 10644,
-     "end": 10653,
-     "quote": "Agreement"
-    },
-    {
-     "start": 11104,
-     "end": 11113,
-     "quote": "Agreement"
-    },
-    {
-     "start": 11315,
-     "end": 11324,
-     "quote": "Agreement"
-    },
-    {
-     "start": 11434,
-     "end": 11443,
-     "quote": "Agreement"
-    },
-    {
-     "start": 11635,
-     "end": 11644,
-     "quote": "Agreement"
-    },
-    {
-     "start": 12211,
-     "end": 12220,
-     "quote": "Agreement"
-    },
-    {
-     "start": 12722,
-     "end": 12731,
-     "quote": "Agreement"
-    },
-    {
-     "start": 13799,
-     "end": 13808,
-     "quote": "Agreement"
-    },
-    {
-     "start": 14569,
-     "end": 14578,
-     "quote": "Agreement"
-    },
-    {
-     "start": 14965,
-     "end": 14974,
-     "quote": "Agreement"
-    },
-    {
-     "start": 16302,
-     "end": 16311,
-     "quote": "Agreement"
-    },
-    {
-     "start": 16544,
-     "end": 16553,
-     "quote": "Agreement"
-    },
-    {
-     "start": 16716,
-     "end": 16725,
-     "quote": "Agreement"
-    },
-    {
-     "start": 17024,
-     "end": 17033,
-     "quote": "Agreement"
-    },
-    {
-     "start": 18437,
-     "end": 18446,
-     "quote": "Agreement"
-    },
-    {
-     "start": 18981,
-     "end": 18990,
-     "quote": "Agreement"
-    },
-    {
-     "start": 19178,
-     "end": 19187,
-     "quote": "Agreement"
-    },
-    {
-     "start": 19471,
-     "end": 19480,
-     "quote": "Agreement"
-    },
-    {
-     "start": 19802,
-     "end": 19811,
-     "quote": "Agreement"
-    },
-    {
-     "start": 19916,
-     "end": 19925,
-     "quote": "Agreement"
-    },
-    {
-     "start": 20104,
-     "end": 20113,
-     "quote": "Agreement"
-    },
-    {
-     "start": 21567,
-     "end": 21576,
-     "quote": "Agreement"
-    },
-    {
-     "start": 21598,
-     "end": 21607,
-     "quote": "Agreement"
-    },
-    {
-     "start": 22263,
-     "end": 22272,
-     "quote": "Agreement"
-    },
-    {
-     "start": 22923,
-     "end": 22932,
-     "quote": "Agreement"
-    },
-    {
-     "start": 23089,
-     "end": 23098,
-     "quote": "Agreement"
-    },
-    {
-     "start": 23243,
-     "end": 23252,
-     "quote": "Agreement"
-    },
-    {
-     "start": 25671,
-     "end": 25680,
-     "quote": "Agreement"
-    },
-    {
-     "start": 25705,
-     "end": 25714,
-     "quote": "Agreement"
-    },
-    {
-     "start": 25919,
-     "end": 25928,
-     "quote": "Agreement"
-    },
-    {
-     "start": 26127,
-     "end": 26136,
-     "quote": "Agreement"
-    },
-    {
-     "start": 26357,
-     "end": 26366,
-     "quote": "Agreement"
-    },
-    {
-     "start": 27072,
-     "end": 27081,
-     "quote": "Agreement"
-    },
     {
      "start": 28654,
      "end": 28663,
