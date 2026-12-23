@@ -76,13 +76,13 @@ class TestNltkExtractEdgeCases:
 
     def test_empty_chunk_is_skipped(self) -> None:
         with (
-            patch("nltk.ne_chunk", return_value=[Tree("PERSON", [])]),
+            patch("lexnlp.utils.nltk_models.ne_chunk", return_value=[Tree("PERSON", [])]),
         ):
             assert _nltk_extract("hello") == []
 
     def test_oversized_chunk_is_skipped(self) -> None:
         big = Tree("PERSON", [(f"w{i}", "NN") for i in range(5)])
-        with patch("nltk.ne_chunk", return_value=[big]):
+        with patch("lexnlp.utils.nltk_models.ne_chunk", return_value=[big]):
             assert _nltk_extract("hello") == []
 
 

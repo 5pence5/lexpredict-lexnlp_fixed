@@ -23,6 +23,8 @@ import nltk
 import regex as re
 from nltk.corpus import wordnet
 
+from lexnlp.utils.nltk_models import pos_tag
+
 MODULE_PATH = os.path.dirname(os.path.abspath(__file__))
 
 # Stopwords
@@ -153,7 +155,7 @@ def get_lemmas(text, lowercase=False, stopword=False, lemmatizer=DEFAULT_LEMMATI
     :return:
     """
     tokens = get_token_list(text, lowercase=False, stopword=False)
-    pos = nltk.pos_tag(tokens)
+    pos = pos_tag(tokens)
 
     if stopword:
         for i in range(len(tokens)):
@@ -190,7 +192,7 @@ def get_verbs(text, lowercase=False, lemmatize=False) -> Generator:
     Get only verbs from text.
     """
     tokens = get_token_list(text)
-    pos = nltk.pos_tag(tokens)
+    pos = pos_tag(tokens)
     verb_index = [i for i in range(len(pos)) if pos[i][1].startswith("V")]
     if lemmatize:
         lemmas = get_lemma_list(text, lowercase=lowercase)
@@ -206,7 +208,7 @@ def get_nouns(text, lowercase=False, lemmatize=False) -> Generator:
     Get only nouns from text.
     """
     tokens = get_token_list(text)
-    pos = nltk.pos_tag(tokens)
+    pos = pos_tag(tokens)
     noun_index = [i for i in range(len(pos)) if pos[i][1].startswith("N")]
     if lemmatize:
         lemmas = get_lemma_list(text, lowercase=lowercase)
@@ -222,7 +224,7 @@ def get_adverbs(text, lowercase=False, lemmatize=False) -> Generator:
     Get only adverbs from text.
     """
     tokens = get_token_list(text)
-    pos = nltk.pos_tag(tokens)
+    pos = pos_tag(tokens)
     adverb_index = [i for i in range(len(pos)) if pos[i][1].startswith("RB")]
     if lemmatize:
         lemmas = get_lemma_list(text, lowercase=lowercase)
@@ -238,7 +240,7 @@ def get_adjectives(text, lowercase=False, lemmatize=False) -> Generator:
     Get only adjectives from text.
     """
     tokens = get_token_list(text)
-    pos = nltk.pos_tag(tokens)
+    pos = pos_tag(tokens)
     adj_index = [i for i in range(len(pos)) if pos[i][1].startswith("JJ")]
     if lemmatize:
         lemmas = get_lemma_list(text, lowercase=lowercase)

@@ -144,7 +144,11 @@ RE_ARTICLE_COMPANY = re.compile(
 )
 
 # Create party...as pattern
+# ``\G`` ties each attempt to where the previous match ended. When there is no
+# match from there, there is none from any later character either, and trying
+# them all made text without a party phrase take quadratic time.
 PARTY_AS_PATTERN = r"""
+    \G
     (?P<party_string>.+?)[\s\,]
     (as\ the\s|as\s|\"|“)
     (?P<party_type>.+?)(?=\,|\;|\.|\"|”|\n|$)

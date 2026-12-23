@@ -23,7 +23,7 @@ __email__ = "support@contraxsuite.com"
 
 
 from collections.abc import Iterator
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 import regex as re
 
@@ -157,7 +157,7 @@ _WORD_NUMBER_RE = re.compile(
 # Brazilian-numeric fragment, optionally followed by a multiplier word
 # ("2,5 milhões", "1.234,56 mil"). We match this *before* the bare
 # word-only matcher so the multiplier is consumed only once.
-_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?"
+_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
 _MULT_RE_PART = "|".join(re.escape(t) for t in sorted(_MULTIPLIERS, key=len, reverse=True))
 _NUM_WITH_MULT_RE = re.compile(
     rf"(?<![\w.])(?P<num>{_PT_NUMBER_PTN})\s+(?P<mult>{_MULT_RE_PART})(?!\w)",
@@ -174,6 +174,14 @@ _PLAIN_NUMBER_RE = re.compile(rf"(?<![\w.,])(?P<num>{_PT_NUMBER_PTN})(?!\d)")
 def _parse_pt_number(raw: str) -> Decimal:
     """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
     return Decimal(raw.replace(".", "").replace(",", "."))
+
+
+def round_amount(amount: Decimal, float_digits: int) -> Decimal:
+    """Round ``amount``, leaving numbers too long for the decimal context as they are."""
+    try:
+        return round(amount, float_digits)
+    except InvalidOperation:
+        return amount
 
 
 def text_to_number(text: str) -> Decimal | None:
@@ -275,7 +283,7 @@ def get_amount_annotations(text: str, float_digits: int = 4) -> Iterator[AmountA
         seen_spans.append(span)
         amount = _parse_pt_number(match.group("num")) * Decimal(_MULTIPLIERS[match.group("mult").lower()])
         if float_digits:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         yield AmountAnnotation(coords=span, text=match.group(), value=amount, locale="pt")
 
     # 2) word-only phrases ("cento e vinte e cinco")
@@ -294,7 +302,7 @@ def get_amount_annotations(text: str, float_digits: int = 4) -> Iterator[AmountA
             continue
         seen_spans.append(span)
         if float_digits:
-            value = round(value, float_digits)
+            value = round_amount(value, float_digits)
         yield AmountAnnotation(coords=span, text=phrase, value=value, locale="pt")
 
     # 3) plain numerics
@@ -304,7 +312,7 @@ def get_amount_annotations(text: str, float_digits: int = 4) -> Iterator[AmountA
             continue
         amount = _parse_pt_number(match.group("num"))
         if float_digits:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         yield AmountAnnotation(coords=span, text=match.group("num"), value=amount, locale="pt")
 
 

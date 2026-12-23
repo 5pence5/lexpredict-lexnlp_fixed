@@ -74,6 +74,7 @@ class TestEnsureTagDownloaded:
 class TestLoadPipelineForTag:
     def test_loads_model_from_tag_path(self, monkeypatch, tmp_path) -> None:
         from lexnlp.extract.en.contracts import runtime_model
+        from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED
 
         sentinel_path = tmp_path / "pipe.skops"
         sentinel_path.write_bytes(b"x")
@@ -81,14 +82,15 @@ class TestLoadPipelineForTag:
         seen: dict[str, object] = {}
         monkeypatch.setattr(runtime_model, "ensure_tag_downloaded", lambda tag: sentinel_path)
 
-        def fake_load(path, trusted: bool = False):
+        def fake_load(path, trusted: bool = False, extra_trusted: tuple[str, ...] = ()):
             seen["path"] = path
             seen["trusted"] = trusted
+            seen["extra_trusted"] = extra_trusted
             return sentinel_pipeline
 
         monkeypatch.setattr(runtime_model, "load_model", fake_load)
         assert runtime_model.load_pipeline_for_tag("some/tag") is sentinel_pipeline
-        assert seen == {"path": sentinel_path, "trusted": True}
+        assert seen == {"path": sentinel_path, "trusted": True, "extra_trusted": OWN_ARTIFACT_EXTRA_TRUSTED}
 
 
 class TestExtractLabel:

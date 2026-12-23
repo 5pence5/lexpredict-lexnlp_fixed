@@ -42,7 +42,7 @@ class TestLoadCompressed(TestCase):
         self.assertIn("No model members found", str(caught.exception))
         self.assertIn(str(archive), str(caught.exception))
         self.assertFalse(detector.initialized)
-        self.assertFalse((folder / "unpack_def_model_temp").exists())
+        self.assertEqual(list(folder.iterdir()), [archive])
 
     def test_unknown_member_name_raises(self) -> None:
         folder = Path(self._tmp())
@@ -70,7 +70,7 @@ class TestLoadCompressed(TestCase):
         self.assertTrue(detector.initialized)
         self.assertEqual([Path(path).name for path in definition.load_paths], ["definition.skops"])
         self.assertEqual([Path(path).name for path in term.load_paths], ["term.pickle"])
-        self.assertFalse((folder / "unpack_def_model_temp").exists())
+        self.assertEqual(list(folder.iterdir()), [archive])
 
     def _tmp(self) -> str:
         import tempfile

@@ -66,7 +66,7 @@ _PT_UNITS = {
 _UNIT_PART = "|".join(sorted(_PT_UNITS.keys(), key=len, reverse=True))
 
 # Brazilian number: optional ``.`` thousands groups, optional ``,`` decimal.
-_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?"
+_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
 
 # Optional prefix ("aproximadamente", "cerca de", "no mínimo", "no máximo")
 # — note the inner alternation is NOT made optional here: the outer

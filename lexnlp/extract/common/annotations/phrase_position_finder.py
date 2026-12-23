@@ -71,6 +71,10 @@ class PhrasePositionFinder:
             cstart = stoc[start]
             con_word_start = condensed.find(word, cstart)
             con_word_start = con_word_start if con_word_start >= 0 else cstart
+            if con_word_start >= len(ctos):
+                # Only spaces are left, so neither this phrase nor any later one
+                # can be located.
+                break
             src_index = ctos[con_word_start]
             w_end = src_index + len(src_word)
             if w_end < len(ctos):

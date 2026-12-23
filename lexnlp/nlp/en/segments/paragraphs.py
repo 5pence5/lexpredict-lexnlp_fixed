@@ -20,6 +20,7 @@ import os
 import string
 import unicodedata
 from collections.abc import Generator
+from itertools import pairwise
 from re import Pattern
 from re import compile as re_compile
 from typing import Final
@@ -182,6 +183,26 @@ def _form_potential_paragraph(
         return span[0], span[1], paragraph
 
 
+def _split_short_text_on_blank_lines(
+    text: str,
+    lines: list[str],
+    line_spans: list[tuple[int, int]],
+) -> Generator[tuple[int, int, str]]:
+    """
+    Split a text with fewer lines than the segmenter's window.
+
+    Such a text cannot fill the model's input, and the model does not check: it
+    reads whatever lies past the end of the row, so its answer is arbitrary. A
+    blank line is the only paragraph break these texts can show.
+    """
+    visible = [i for i, line in enumerate(lines) if line.strip()]
+    breaks = [line for previous, line in pairwise(visible) if line - previous > 1]
+    for pos0, pos1 in zip([0, *breaks], [*breaks, None], strict=True):
+        maybe_paragraph = _form_potential_paragraph(pos0, pos1, text, line_spans)
+        if maybe_paragraph is not None:
+            yield maybe_paragraph
+
+
 def get_paragraph_spans(
     text: str,
     window_pre=3,
@@ -208,6 +229,11 @@ def get_paragraph_spans(
     # Get document character distribution
     doc_distribution: dict[str, float] = build_document_line_distribution(text)
     lines, line_spans = splitlines_with_spans(text)
+    if not lines:
+        return
+    if len(lines) <= max(window_pre, window_post):
+        yield from _split_short_text_on_blank_lines(text, lines, line_spans)
+        return
     feature_data: list[dict] = [
         build_paragraph_break_features(
             lines=lines,

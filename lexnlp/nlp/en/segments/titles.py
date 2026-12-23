@@ -143,7 +143,22 @@ def build_document_title_features(text: str, window_pre=3, window_post=3):
         feature_data.append(build_title_features(lines, line_id, window_pre, window_post, include_doc=doc_distribution))
 
     # Get feature DF
-    data_keys = set()
+    # Start from every window offset: rows of a short document do not reach all
+    # of them, and the model needs the full width it was trained on.
+    data_keys = {
+        f"line_{name}_{offset}"
+        for offset in range(-window_pre, window_post + 1)
+        for name in (
+            "len",
+            "lenstrip",
+            "title_case",
+            "upper_case",
+            "n_alpha",
+            "n_number",
+            "n_punct",
+            "n_whitespace",
+        )
+    }
     for row in feature_data:
         for key in row:
             data_keys.add(key)

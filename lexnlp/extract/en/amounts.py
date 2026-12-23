@@ -45,6 +45,7 @@ from num2words import num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
 from lexnlp.utils.amount_delimiting import infer_delimiters
+from lexnlp.utils.nltk_models import pos_tag
 
 # Define small numbers
 
@@ -121,10 +122,24 @@ fraction_symbols = "".join(fraction_smb_to_value)
 FRACTION_TAIL = rf"\s{{0,2}}[{fraction_symbols}]+"
 FRACTION_TAIL_RE = re.compile(FRACTION_TAIL, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
+# Possessive quantifiers (``*+``) below only stop the engine from retrying
+# shorter prefixes that cannot match: number words never start with a digit, a
+# delimiter or a space. Without them a long run of digits or dots is quadratic.
+_DIGIT_RUN = r"[\.\d][\d\.,'/]*"
 NUM_PTN = (
-    rf"(?:(?:(?:(?:(?:[\.\d][\d\.,]*\s*|\W|^)(?:(?:{'|'.join(small_numbers)}|{'|'.join(big_numbers)}|hundred"
+    rf"(?:(?:(?:(?:(?:[\.\d][\d\.,]*+\s*+|\W|^)(?:(?:{'|'.join(small_numbers)}|{'|'.join(big_numbers)}|hundred"
     rf"(?:th(?:s)?)?|dozen|and|a\s+half|quarters?)[\s-]*)+)(?:(?:no|\d{{1,2}})/100)?)|(?<=\W|^)"
-    rf"(?:[\.\d][\d\.,'/]*))(?:\W|$))(?:{FRACTION_TAIL})*"
+    rf"(?:{_DIGIT_RUN}))(?:\W|$))(?:{FRACTION_TAIL})*"
+)
+
+# ``NUM_PTN`` for use directly in front of a unit ("days", "%", "miles", ...).
+# A unit cannot start inside a digit run, so the only positions worth trying are
+# the end of the run and one character earlier, where the run's last delimiter
+# serves as the ``\W`` that closes the number. Trying every position made long
+# runs, such as the dot leaders of a table of contents, take minutes.
+NUM_PTN_BEFORE_UNIT = NUM_PTN.replace(
+    _DIGIT_RUN,
+    r"[\.\d](?:[\d\.,'/]*+|(?>[\d\.,'/]*(?=[\d\.,'/](?![\d\.,'/]))))",
 )
 
 NUM_PTN_RE = re.compile(NUM_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
@@ -189,7 +204,7 @@ def cleanup(text) -> str:
 
     text = re.sub(r"\s+and\s*$|^\s*and\s+", "", text)
 
-    if not (text.startswith(".") and text[1].isdigit()):
+    if not (text.startswith(".") and text[1:2].isdigit()):
         text = text.lstrip(punctuation_and_whitespace)
 
     # TODO: do not hardcode 'en_US'! This should come from a locale string
@@ -307,10 +322,31 @@ def text2num(
 
 def get_np(text) -> Generator[str]:
     tokens: list[str] = nltk.word_tokenize(text)
-    pos_tokens: nltk.tree.Tree = nltk.tag.pos_tag(tokens)
+    pos_tokens: nltk.tree.Tree = pos_tag(tokens)
     chunks: nltk.tree.Tree = chunker.parse(pos_tokens)
     for subtree in chunks.subtrees(filter=lambda t: t.label() == "NP"):
         yield " ".join(i[0] for i in subtree.leaves())
+
+
+#: How much text around an amount is parsed to find its unit. The unit has to
+#: touch the amount, so the rest of the document is irrelevant, and tagging all
+#: of it again for every amount made long documents quadratic.
+_UNIT_CONTEXT_LENGTH = 400
+
+
+def following_text(text: str, start: int) -> str:
+    """Return the text after ``start`` that can hold an amount's unit."""
+    end = start + _UNIT_CONTEXT_LENGTH
+    if end >= len(text):
+        return text[start:]
+    # Do not cut a word in half.
+    space = text.rfind(" ", start, end)
+    return text[start : space if space > start else end]
+
+
+def preceding_text(text: str, end: int) -> str:
+    """Return the text before ``end`` that can hold an amount's unit."""
+    return text[max(0, end - _UNIT_CONTEXT_LENGTH) : end]
 
 
 def quantize_by_float_digit(amount: Decimal, float_digits: int) -> Decimal:
@@ -416,15 +452,16 @@ def get_amount_annotations(
 
         if extended_sources:
             unit = ""
-            next_text = text[match.span()[1] :]
+            next_text = following_text(text, match.end())
             if next_text:
                 for np in get_np(next_text):
                     if next_text.startswith(np):
                         unit = np
+                        break
                 if unit:
                     found_item = " ".join([found_item.strip(), unit])
             if not unit:
-                prev_text = text[: match.span()[0]]
+                prev_text = preceding_text(text, match.start())
                 prev_text_tags = nltk.word_tokenize(prev_text)
                 if prev_text_tags and prev_text_tags[-1].lower() in allowed_prev_units:
                     sep = " " if text[match.span()[0] - 1] == " " else ""

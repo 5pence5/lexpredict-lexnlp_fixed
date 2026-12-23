@@ -26,6 +26,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.money_annotation import MoneyAnnotation
+from lexnlp.extract.pt.amounts import round_amount
 
 # Brazilian Real and common foreign currencies seen in Brazilian contracts.
 _CURRENCY_SYMBOL_TO_CODE: dict[str, str] = {
@@ -61,7 +62,7 @@ _CURRENCY_SYMBOL_RE_PART = "R\\$|US\\$|\\$|€|£|¥"
 
 # Brazilian numeric pattern: optional thousands "." groups, optional decimal ","
 # fraction (e.g. "1.234,56" / "12,5" / "100").
-_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?"
+_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
 
 # Symbol/code prefix: "R$ 100,00", "USD 1.234,56". The leading
 # ``(?<!\w)`` lookbehind prevents matches inside larger tokens like
@@ -110,7 +111,7 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
         seen_spans.add(span)
         amount = _parse_pt_number(match.group("num"))
         if float_digits is not None:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         yield MoneyAnnotation(
             coords=span,
             text=match.group("text"),
@@ -128,7 +129,7 @@ def get_money_annotations(text: str, float_digits: int = 4) -> Iterator[MoneyAnn
             continue
         amount = _parse_pt_number(match.group("num"))
         if float_digits is not None:
-            amount = round(amount, float_digits)
+            amount = round_amount(amount, float_digits)
         yield MoneyAnnotation(
             coords=span,
             text=match.group("text"),

@@ -17,6 +17,7 @@ from itertools import groupby
 import nltk
 
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
+from lexnlp.utils.nltk_models import pos_tag
 from lexnlp.utils.pos_adjustments import TokenPosTagAdjustment
 
 # Default punctuation to accept
@@ -95,7 +96,7 @@ class NPExtractor:
         text = self.replace(text)
         tokenizer_func = self.get_tokenizer()
         tokens = tokenizer_func(text)
-        pos_tokens = nltk.tag.pos_tag(tokens)
+        pos_tokens = pos_tag(tokens)
         for adjustment in self.token_pos_tag_adjustments:
             pos_tokens = [*map(adjustment, pos_tokens)]
         chunks = self.chunker.parse(pos_tokens)

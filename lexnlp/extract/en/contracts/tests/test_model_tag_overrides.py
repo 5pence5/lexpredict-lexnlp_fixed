@@ -6,6 +6,7 @@ from lexnlp.extract.en.contracts.predictors import (
     ProbabilityPredictorIsContract,
 )
 from lexnlp.ml import catalog as ml_catalog
+from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED
 from lexnlp.ml.predictor import ProbabilityPredictor
 
 
@@ -32,10 +33,11 @@ def test_probability_predictor_uses_model_io_loader_for_default_pipeline(monkeyp
 
     monkeypatch.setattr("lexnlp.ml.predictor.get_path_from_catalog", fake_get_path)
 
-    def fake_load_model(path, *, trusted):
+    def fake_load_model(path, *, trusted, extra_trusted):
         called["load_model"] += 1
         assert path == model_path
         assert trusted is True
+        assert extra_trusted == OWN_ARTIFACT_EXTRA_TRUSTED
         return sentinel_pipeline
 
     monkeypatch.setattr("lexnlp.ml.predictor.load_model", fake_load_model)

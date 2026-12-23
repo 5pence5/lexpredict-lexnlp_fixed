@@ -7,13 +7,21 @@ import argparse
 import logging
 import os
 import sys
+import time
 import zipfile
 from collections.abc import Iterable, Sequence
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 LOGGER = logging.getLogger("lexnlp.bootstrap")
+
+# Transient failures (timeouts, dropped connections, 5xx) are retried, waiting
+# DOWNLOAD_RETRY_DELAY seconds and doubling each time.
+DOWNLOAD_ATTEMPTS = 4
+DOWNLOAD_RETRY_DELAY = 5
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STANFORD_DIR = REPO_ROOT / "libs" / "stanford_nlp"
@@ -187,6 +195,14 @@ def ensure_directory(path: Path, dry_run: bool) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
+def is_transient_download_error(error: Exception) -> bool:
+    """Tell whether repeating a failed download can help."""
+    if isinstance(error, HTTPError):
+        return error.code in (408, 429) or error.code >= 500
+    # Covers URLError, timeouts and connections dropped halfway.
+    return isinstance(error, (OSError, HTTPException))
+
+
 def download_file(
     url: str,
     destination: Path,
@@ -216,18 +232,24 @@ def download_file(
     request = Request(url, headers={"User-Agent": "lexnlp-bootstrap/1.0"})
     LOGGER.info("Downloading %s", url)
 
-    try:
-        with urlopen(request, timeout=timeout) as response, tmp_destination.open("wb") as output_file:
-            while True:
-                chunk = response.read(64 * 1024)
-                if not chunk:
-                    break
-                output_file.write(chunk)
-        tmp_destination.replace(destination)
-    except Exception:
-        if tmp_destination.exists():
-            tmp_destination.unlink()
-        raise
+    for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
+        try:
+            with urlopen(request, timeout=timeout) as response, tmp_destination.open("wb") as output_file:
+                while True:
+                    chunk = response.read(64 * 1024)
+                    if not chunk:
+                        break
+                    output_file.write(chunk)
+            tmp_destination.replace(destination)
+            break
+        except Exception as error:
+            if tmp_destination.exists():
+                tmp_destination.unlink()
+            if attempt == DOWNLOAD_ATTEMPTS or not is_transient_download_error(error):
+                raise
+            delay = DOWNLOAD_RETRY_DELAY * 2 ** (attempt - 1)
+            LOGGER.warning("Download of %s failed (%s); retrying in %s s", url, error, delay)
+            time.sleep(delay)
 
     LOGGER.info("Saved %s", destination)
 

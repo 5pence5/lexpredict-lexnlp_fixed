@@ -371,7 +371,10 @@ def get_definition_list_in_sentence(
         break
 
     # make definitions out of entries
-    for term, start, end in result:
+    # Overlapping candidates can clean up to the same term, and the first one wins
+    # later on, so go through them in a fixed order: set order changes from one
+    # run of Python to the next.
+    for term, start, end in sorted(result, key=lambda item: item[1:] + item[:1]):
         term_cleared = TextBeautifier.strip_pair_symbols((term, start, end))
         term_cleared = trim_defined_term(term_cleared[0], term_cleared[1], term_cleared[2])
         was_quoted = term_cleared[3]

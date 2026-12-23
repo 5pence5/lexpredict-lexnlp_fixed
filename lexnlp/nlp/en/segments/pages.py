@@ -25,7 +25,7 @@ import pandas
 
 # Project imports
 from lexnlp.ml.model_io import load_bundled_model
-from lexnlp.nlp.en.segments.utils import build_document_distribution
+from lexnlp.nlp.en.segments.utils import build_document_distribution, feature_lines_count
 
 # Setup module path
 
@@ -155,6 +155,8 @@ def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generat
     # Get document character distribution
     doc_distribution = build_document_distribution(text)
     lines = text.splitlines()
+    if not lines:
+        return
     test_feature_data = []
     for line_id in range(len(lines)):
         test_feature_data.append(
@@ -162,7 +164,14 @@ def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generat
         )
 
     # Predict page breaks
-    column_names = list(get_page_break_feature_names(len(lines), window_pre, window_post, include_doc=doc_distribution))
+    column_names = list(
+        get_page_break_feature_names(
+            feature_lines_count(len(lines), window_pre, window_post),
+            window_pre,
+            window_post,
+            include_doc=doc_distribution,
+        )
+    )
     column_names.sort()
     test_feature_df = pandas.DataFrame(test_feature_data, columns=column_names).fillna(-1)
     # Avoid pandas dtype deprecation noise in sklearn validation by passing a numpy array.
