@@ -886,6 +886,7 @@ tika = [
 [package.dev-dependencies]
 dev = [
     { name = "build" },
+    { name = "eyecite" },
     { name = "memory-profiler" },
     { name = "pylint" },
     { name = "pytest" },
@@ -901,6 +902,7 @@ lint = [
     { name = "ty" },
 ]
 test = [
+    { name = "eyecite" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
@@ -964,6 +966,7 @@ provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "tik
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2.2" },
+    { name = "eyecite", specifier = ">=2.7.8,<3" },
     { name = "memory-profiler", specifier = ">=0.61.0" },
     { name = "pylint", specifier = ">=3.3.0" },
     { name = "pytest", specifier = ">=8.3.0" },
@@ -979,6 +982,7 @@ lint = [
     { name = "ty", specifier = ">=0.0.1a5" },
 ]
 test = [
+    { name = "eyecite", specifier = ">=2.7.8,<3" },
     { name = "pytest", specifier = ">=8.3.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },
     { name = "pytest-xdist", specifier = ">=3.6.0" },
