@@ -64,10 +64,10 @@ The share of amounts, dates and percentages that came out right, and in brackets
 
 | Pages | Values | Engine alone, before | Engine alone, now | With the second reader |
 |---|---|---|---|---|
-| Fresh pages, made up: 8 faxes | 213 | 77% | 83% | 95%, later 96% (0) |
+| Fresh pages, made up: 8 faxes | 213 | 77% | 83% | 95%, later 97% (0) |
 | Fresh pages, made up: 8 tables without rules, 5 of them faxed | 320 | 80% | 88% | 98%, later 97% (0) |
 | Fresh pages, made up: 8 faint typescripts | 214 | 94% | 94% | 100% (0) |
-| 16 pages of real contracts, made to look like bad faxes | 132 | 41% | 59% | 75%, later 83% (0) |
+| 16 pages of real contracts, made to look like bad faxes | 132 | 41% | 59% | 75%, later 84% (0) |
 
 The first figure in the last column was scored before any change that these pages led to, and "later" is after those changes, so expect the first on new files. Four of the 16 real pages, with 17 of the values, are so broken that a person cannot read them either. The values in the made-up pages are random, so no model could guess them. Real faxes have not been tried.
 

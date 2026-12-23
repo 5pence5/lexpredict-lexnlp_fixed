@@ -32,6 +32,11 @@ _LEAST_ALIKE: Final = 0.3
 _LEAST_ALIKE_NUMBERS: Final = 0.65
 _ONE_DOUBTS: Final = 0.85
 """The most that a word can be trusted when the second reading does not have it."""
+_MARKUP: Final = re.compile(
+    r"<[^<>]{1,200}>|\||\*\*|^#+ "  # tables, bold, headings
+    r"|\\[()]|\\(?=[$%&])|\^\{(?=\w+\})|(?<=\^\{\w)\}|(?<=\^\{\w\w)\}",  # formulas
+    re.MULTILINE,
+)
 _MOST_CELLS: Final = 40_000
 
 
@@ -59,7 +64,7 @@ def said_words(pieces: Sequence[tuple[str, float]]) -> list[Said]:
     text = "".join(p for p, _ in pieces)
     sure = [s for p, s in pieces for _ in p]
     blank = list(text)
-    for found in re.finditer(r"<[^<>]{1,200}>|\*\*|^#+ |\\(?=[$%&])|\|", text, re.M):
+    for found in _MARKUP.finditer(text):
         for i in range(*found.span()):
             blank[i] = " " if found[0][0] in "<|" else "\0"
     out = []
@@ -208,7 +213,8 @@ def _pairs(ours: list[str], theirs: list[str]) -> list[tuple[list[int], list[int
     links = _letters_matched([c for c, _ in a], [c for c, _ in b])
     joined: dict[int, set[int]] = defaultdict(set)
     for x, y in links:
-        joined[a[x][1]].add(b[y][1])
+        if a[x][0] == b[y][0]:
+            joined[a[x][1]].add(b[y][1])
     out: list[tuple[list[int], list[int]]] = []
     for i in sorted(joined):
         them = joined[i]

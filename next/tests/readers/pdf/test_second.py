@@ -238,3 +238,13 @@ def test_number_that_looks_quite_different_is_not_taken_over() -> None:
 def test_currency_sign_of_the_better_reading_is_taken() -> None:
     out = read(page("The price is \u20ac403,370 in all"), "The price is \u00a3403,370 in all")
     assert out[3].text == "\u00a3403,370"
+
+
+def test_formula_marks_are_taken_out() -> None:
+    words = said_words(said("a fee (\\($10,000.00\\)) by Law\\(^{6}\\) {x}"))
+    assert [w.text for w in words] == ["a", "fee", "($10,000.00)", "by", "Law6", "{x}"]
+
+
+def test_neighbour_of_a_word_is_not_pulled_in() -> None:
+    out = read(page('as amended. "Minimum wage'), "as amended. Minimum wage")
+    assert [w.text for w in out] == ["as", "amended.", "Minimum", "wage"]
