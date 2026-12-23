@@ -45,12 +45,23 @@ class DeDurationParser(DurationParser):
         "stunden": "hour",
         "tag": "day",
         "tage": "day",
+        "tages": "day",
+        "tagen": "day",
         "woche": "week",
         "wochen": "week",
         "monat": "month",
         "monate": "month",
+        "monats": "month",
+        "monates": "month",
+        "monaten": "month",
         "vierteljahr": "quarter",
         "vierteljahre": "quarter",
+        "vierteljahres": "quarter",
+        "vierteljahren": "quarter",
+        "quartal": "quarter",
+        "quartale": "quarter",
+        "quartals": "quarter",
+        "quartalen": "quarter",
         "jahr": "year",
         "jahre": "year",
         "jahres": "year",
@@ -62,10 +73,11 @@ class DeDurationParser(DurationParser):
     DURATION_MAP_RE = re.compile(duration_items_joined)
 
     DURATION_PTN = rf"""
-    (?P<text>(?P<num_text>{amounts_parser.NUM_PTN})?
-    (?P<unit_prefix>(?:kalend[ae]r|lebens|actual))?
-    (?P<unit_name>{duration_items_joined}))
-    (?:\W|$)
+    (?P<text>
+        (?:(?P<num_text>{amounts_parser.NUM_PTN})(?:\s*\([^()]{{1,20}}\)|\s*\))?[\s\.\-]*|(?<!\w))
+        (?P<unit_prefix>kalend[ae]r|lebens|geschäfts|vertrags|werk|arbeits|bank|börsen|actual)?
+        (?P<unit_name>{duration_items_joined})
+    )(?!\w)
     """
 
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
@@ -75,13 +87,14 @@ class DeDurationParser(DurationParser):
     INNER_PUNCTUATION = re.compile(r"[\s\,]")
 
     LOCALE = "de"
+    DAY_UNIT = "tag"
 
     @classmethod
     def get_all_annotations(cls, text: str, float_digits: int = 4) -> list[DurationAnnotation]:
         all_annotations: list[DurationAnnotation] = []
         for match in cls.DURATION_PTN_RE.finditer(text):
             capture = match.capturesdict()
-            amount_text = "".join(capture.get("num_text", ""))
+            amount_text = "".join(capture.get("num_text") or "")
             amounts = list(get_amounts(amount_text, float_digits=float_digits))
             if len(amounts) != 1:
                 amount = Decimal("1.0")
@@ -102,7 +115,7 @@ class DeDurationParser(DurationParser):
                 amount_days: Decimal = quantize_by_float_digit(amount=amount_days, float_digits=float_digits)
 
             ant: DurationAnnotation = DurationAnnotation(
-                coords=match.span(),
+                coords=match.span("text"),
                 text="".join(capture.get("text", "")),
                 amount=amount,
                 duration_days=amount_days,

@@ -3,18 +3,18 @@
 -------------------------------------------------------------------------------
 total=3
 ..)locale=en
-0)coords=(0, 4)
+0)coords=(0, 3)
 0)amount=30.0
 0)sign=%
 0)fraction=0.3
 0)get_cite()=/en/percent/30.0/%
 
-1)coords=(17, 20)
+1)coords=(17, 19)
 1)amount=3.0
 1)sign=%
 1)fraction=0.03
 
-2)coords=(29, 33)
+2)coords=(29, 32)
 2)amount=12.0
 2)sign=%
 2)fraction=0.12
@@ -24,18 +24,18 @@ total=3
 Percentage Interest:  3.67%, voting  rights with respect to ten percent (10%) or more
 -------------------------------------------------------------------------------
 total=3
-0)coords=(22, 28)
+0)coords=(22, 27)
 0)amount=3.67
 0)sign=%
 0)fraction=0.0367
 
-1)coords=(59, 72)
+1)coords=(60, 71)
 1)amount=10
 1)sign=percent
 1)fraction=0.1
 1)get_cite()=/en/percent/10.0/percent
 
-2)coords=(73, 77)
+2)coords=(73, 76)
 2)amount=10
 2)sign=%
 

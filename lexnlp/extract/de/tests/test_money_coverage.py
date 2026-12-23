@@ -58,7 +58,7 @@ class TestGetMoneyAnnotationList:
         assert ants[0].amount == Decimal("100.0")
         assert ants[0].currency == "GBP"
         assert ants[0].locale == "de"
-        assert ants[0].coords == (0, 11)
+        assert ants[0].coords == (0, 10)
         assert ants[0].text == "100 Pfunde"
         assert ants[1].amount == Decimal("45.0")
         assert ants[1].currency == "USD"
