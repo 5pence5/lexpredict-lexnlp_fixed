@@ -161,6 +161,7 @@ def get_us_phone_annotation_list(text: str) -> list[PhoneAnnotation]:
 def get_pii(text: str, return_sources: bool = False, extended: bool = False) -> Generator[tuple]:
     """
     Find possible PII references in the text.
+
     :param text:
     :param return_sources:
     :param extended: also find the other personal data types of lexnlp.extract.en.identifiers,
