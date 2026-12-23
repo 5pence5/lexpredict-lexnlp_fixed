@@ -670,8 +670,9 @@ def _items_of(text: str, sentence: Span) -> Iterable[Span]:
 
 
 _HEADING: Final = re.compile(
-    r"^[^\S\n]*((?:(?:ARTICLE|SECTION|CLAUSE|SCHEDULE|EXHIBIT|ANNEX|APPENDIX|PART)[^\S\n]+)?"
-    r"(?:\d{1,3}(?:\.\d{1,3}){0,3}|(?<=[^\S\n])[A-Z\d]{1,5})(?!\w)[.):]?)(?:[^\S\n]*[-:\u2013\u2014])?"
+    r"^[^\S\n]*((?:\d{1,3}(?:\.\d{1,3}){0,3}"
+    r"|(?:ARTICLE|SECTION|CLAUSE|SCHEDULE|EXHIBIT|ANNEX|APPENDIX|PART)[^\S\n]+"
+    r"(?:\d{1,3}(?:\.\d{1,3}){0,3}|(?-i:[A-Z\d]{1,5})))(?!\w)[.):]?)(?:[^\S\n]*[-:\u2013\u2014])?"
     r"\s{0,40}([A-Z\"\u201c][^\n.;:]{2,60})",
     re.IGNORECASE | re.MULTILINE,
 )
@@ -686,6 +687,35 @@ def heading_before(text: str, position: int) -> str | None:
         if title[0].isupper() or not title[0].isalpha():
             found = " ".join(f"{number} {title}".split())
     return found
+
+
+_OWN_NUMBER: Final = re.compile(
+    r"\s*((?:(?:Article|Section|Clause|Paragraph)\s+)?\d{1,3}(?:\.\d{1,3}){0,3})(?![\w%])[.):]?"
+    r"(?=\s{1,40}[A-Z\"\u201c(])",
+    re.IGNORECASE,
+)
+
+
+def clause_number(text: str, span: Span) -> str | None:
+    """Return the number of the clause a quote stands in, such as "12.3" or "Section 4".
+
+    It is read from the layout, so it can be missing, or be that of a clause above or beside
+    it when the numbers are not at the start of a line.
+    """
+    own = _OWN_NUMBER.match(text, span.start, span.end)
+    if own:
+        return " ".join(own[1].split())
+    # The number may stand just before the quote, on the same line.
+    line = text.rfind("\n", 0, span.start) + 1
+    heading = heading_before(text, min(span.end, max(span.start, line) + 80))
+    found = heading and _NUMBER_FIRST.match(heading)
+    return found[0].rstrip(" .):") if found else None
+
+
+_NUMBER_FIRST: Final = re.compile(
+    r"(?:(?:article|section|clause|schedule|exhibit|annex|appendix|part) \w+(?:\.\d+)*|[\d.]+)",
+    re.IGNORECASE,
+)
 
 
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:

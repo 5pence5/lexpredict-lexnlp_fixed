@@ -81,6 +81,9 @@ class Quote:
     over_page_break: bool = False
     """True when a page number, running header or ruled line stands in the middle of
     ``text``, and the model left it out."""
+    clause: str | None = None
+    """The number of the clause it stands in, such as ``12.3``, read from the layout of the
+    document by code. ``None`` when no number was found. It can be wrong in an odd layout."""
 
     @property
     def span(self) -> Span:
@@ -97,6 +100,7 @@ class Quote:
             "widened": self.widened,
             "places": self.places,
             "over_page_break": self.over_page_break,
+            "clause": self.clause,
         }
 
 

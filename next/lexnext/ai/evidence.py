@@ -14,6 +14,7 @@ from lexnext.ai.quotes import (
     Failure,
     Match,
     QuoteFinder,
+    clause_number,
     heading_before,
     merge_spans,
     near,
@@ -99,7 +100,14 @@ class Checker:
         while original[end - 1].isspace():
             end -= 1
         quote = Quote(
-            start, end, original[start:end], match.exact, widened, places, match.over_page_break
+            start,
+            end,
+            original[start:end],
+            match.exact,
+            widened,
+            places,
+            match.over_page_break,
+            clause_number(original, Span(start, end)),
         )
         return Proof(quote, shown, sentence)
 

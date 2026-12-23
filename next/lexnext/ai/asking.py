@@ -581,7 +581,7 @@ class Asker:
         return Answer(
             question=question,
             status=status,
-            statements=kept,
+            statements=_with_numbers(question, kept),
             read=read,
             read_all=read_all,
             issues=tuple(_issue(code) for code in dict.fromkeys(codes)),
@@ -742,7 +742,7 @@ class Asker:
         return Answer(
             question=question,
             status=status,
-            statements=kept,
+            statements=_with_numbers(question, kept),
             read=read,
             read_all=read_all,
             issues=tuple(_issue(code) for code in dict.fromkeys(codes)),
@@ -1146,6 +1146,32 @@ def _repeats(new: str, old: str) -> bool:
     return any(
         known[start : start + len(said)] == said for start in range(len(known) - len(said) + 1)
     )
+
+
+_WHICH_CLAUSE: Final = re.compile(
+    r"\b(?:which|what|where)\b[^.?!]{0,40}\b(?:clause|section|article|paragraph|provision)s?\b",
+    re.IGNORECASE,
+)
+
+
+def _with_numbers(question: str, kept: tuple[Statement, ...]) -> tuple[Statement, ...]:
+    """Name the clause when that is the question. Code reads the number, not the model."""
+    if not _WHICH_CLAUSE.search(question):
+        return kept
+    named = []
+    for statement in kept:
+        numbers = dict.fromkeys(q.clause for q in statement.quotes if q.clause)
+        missing = [
+            n
+            for n in numbers
+            if not re.search(rf"(?<![\w.]){re.escape(n)}(?!\w|\.\d)", statement.text)
+        ]
+        named.append(
+            replace(statement, text=f"{statement.text} ({', '.join(missing)})")
+            if missing
+            else statement
+        )
+    return tuple(named)
 
 
 def _with_heading(text: str, span: Span) -> str:

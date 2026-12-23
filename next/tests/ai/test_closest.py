@@ -23,7 +23,7 @@ from lexnext.ai import (
 )
 from lexnext.ai.asking import _repeats
 from lexnext.ai.evidence import is_empty_field
-from lexnext.ai.quotes import sentences
+from lexnext.ai.quotes import clause_number, sentences
 from lexnext.ai.reading import split_passages
 from lexnext.ai.results import Answer
 from lexnext.ai.searching import WordSearch, contract_words, in_rounds
@@ -222,6 +222,59 @@ def test_the_check_does_not_get_a_whole_list_of_definitions() -> None:
 )
 def test_only_a_true_repeat_is_dropped(new: str, old: str, same: bool) -> None:
     assert _repeats(new, old) is same
+
+
+# The number of the clause
+
+NUMBERED = """1. Payment
+
+1.1 The Buyer shall pay the fee.
+
+2. Assignment
+
+  This Agreement may not be assigned by the Buyer.
+
+Schedule of Prices
+
+Nothing is payable for delivery. 12 Units are free.
+"""
+
+
+@pytest.mark.parametrize(
+    ("words", "number"),
+    [
+        ("1.1 The Buyer shall pay the fee.", "1.1"),
+        ("The Buyer shall pay the fee.", "1.1"),
+        ("shall pay the fee.", "1.1"),
+        ("This Agreement may not be assigned by the Buyer.", "2"),
+        ("Nothing is payable for delivery.", "2"),
+    ],
+)
+def test_a_quote_knows_its_clause(words: str, number: str) -> None:
+    start = NUMBERED.index(words)
+    assert clause_number(NUMBERED, Span(start, start + len(words))) == number
+
+
+def test_no_clause_number_is_made_up() -> None:
+    text = "  This Agreement is short.\n\nThe Buyer pays 5% of the price."
+    assert clause_number(text, Span(2, 26)) is None
+    assert clause_number(text, Span(text.index("The B"), len(text))) is None
+
+
+def test_the_clause_is_named_when_the_question_asks_for_it() -> None:
+    rule = "This Agreement may not be assigned by the Buyer."
+    model = Fake(points(("It deals with assignment.", rule)))
+    answer = ask(NUMBERED, "Which clause deals with assignment?", model=model)
+    assert answer.text == "It deals with assignment. (2)"
+    assert answer.quotes[0].clause == "2"
+    assert answer.quotes[0].to_dict()["clause"] == "2"
+    model = Fake(points(("Clause 2 deals with it.", rule)))
+    answer = ask(NUMBERED, "Which clause deals with assignment?", model=model)
+    assert answer.text == "Clause 2 deals with it."
+    model = Fake(points(("The Buyer may not assign it.", rule)))
+    assert ask(NUMBERED, "Who may not assign it?", model=model).text == (
+        "The Buyer may not assign it."
+    )
 
 
 # What was left out

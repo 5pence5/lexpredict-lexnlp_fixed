@@ -33,6 +33,8 @@ else:
 
 An answer you should check is false in `if answer:`, so it is never used by accident. Its text and quotes are there when you ask for them. For a field, `value` is then `None` and the value is in `found`.
 
+`quote.clause` is the number of the clause a quote stands in, such as "12.3". Code reads it from the layout, not the model. When a question asks which clause deals with something, the number is added to the answer. For the quotes behind 39 such questions it was exact 32 times, one level finer 4 times ("16.3" for "16") and missing 3 times. For 354 other quotes it was exact 266 times, so check it before you cite it.
+
 Use `ask_many` for several questions about one document.
 
 ## How a question is answered
@@ -153,6 +155,7 @@ The final test was 42 questions about ten whole contracts that were not used to 
 
 - 28 of the 42 were marked `answered`: 18 of those were right, 9 incomplete and 1 wrong. So an answer that stands is seldom wrong but often leaves something out. Read the clause before you rely on it.
 - On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
+- Three of the incomplete answers named no clause number when asked for one. Code adds it now; that came after this test.
 - The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
 `fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
