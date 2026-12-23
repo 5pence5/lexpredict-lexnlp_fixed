@@ -6,7 +6,7 @@ from __future__ import annotations
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import cue_at
+from .phrases import CLOSED, cue_at, date_comma
 from .records import Draft
 from .tokens import Token, tokenize
 
@@ -34,7 +34,7 @@ class TextReader:
                 depth -= 1
             elif depth <= 0 and t.text in ";.":
                 return None
-            elif depth <= 0 and t.text == ",":
+            elif depth <= 0 and self._comma(j):
                 n = self._low(j + 1)
                 if n == "to" and self._low(j + 2) not in lx.DETERMINERS | {"the"}:
                     return j
@@ -125,13 +125,14 @@ class TextReader:
                 if e is None:
                     break
                 k = e + 1
+            elif hit and hit[1] == "timing" and self._low(hit[2]) == "to" and hit[0] in CLOSED:
+                mid.append((k, hit[2]))  # "the right at any time to inspect"
+                k = hit[2]
             elif (
                 not plain
                 and hit
                 and hit[1] == "timing"
-                and (
-                    e := next((j for j in range(k, min(b, k + 14)) if self.toks[j].text == ","), 0)
-                )
+                and (e := next((q for q in range(k, min(b, k + 16)) if self._comma(q)), 0))
                 and self.toks[min(e + 1, b - 1)].low
                 not in lx.CONJ | lx.PREPOSITIONS | lx.DETERMINERS
                 and not self._phrase_before_verb(k, b)
@@ -162,9 +163,29 @@ class TextReader:
             ):
                 mid.append((k, e))
                 k = e
+            elif (
+                not plain
+                and t.low in ("upon", "by", "on", "with", "without", "at", "in", "after", "subject")
+                and (c := self._comma_before_verb(k, b))
+            ):
+                mid.append((k, c))
+                k = c + 1
             else:
                 break
         return k
+
+    def _comma(self, k: int) -> bool:
+        """Return whether this is a comma outside a date, unlike the one in "May 1, 2026"."""
+        return self.toks[k].text == "," and not date_comma(self.toks, k)
+
+    def _comma_before_verb(self, k: int, b: int) -> int | None:
+        """Find the comma in "may upon written notice to Acme, terminate"."""
+        for j in range(k + 1, min(b - 1, k + 25)):
+            if self.toks[j].text in ".;:":
+                return None
+            if self._comma(j):
+                return j if self._low(j + 1) in lx.ACTION_VERBS else None
+        return None
 
     def _participle(self, k: int) -> bool:
         low = self._low(k)

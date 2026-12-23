@@ -69,7 +69,7 @@ for _v in _TABLE.values():
     _v.sort(key=lambda x: -len(x[0]))
 
 # These are complete on their own and never take the words after them.
-_CLOSED = {
+CLOSED = {
     "promptly", "immediately", "forthwith", "annually", "monthly", "quarterly", "weekly",
     "daily", "thereafter",
     "from time to time", "at all times", "at any time", "in advance", "without delay",
@@ -276,7 +276,8 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "subject to":
             return prev not in ("be", "is", "are", "and", "being", "made")
         case "from time to time" | "at any time":  # "as may be amended from time to time"
-            return not any(t.low in lx.MODALS for t in toks[max(0, i - 5) : i]) or prev in lx.MODALS
+            near = {t.low for t in toks[max(0, i - 6) : i]}
+            return not (near & lx.MODALS and near & {"as", "which", "that", "other"})
         case "daily" | "weekly" | "monthly" | "quarterly":
             return nxt in ("", ",", ".", ";", "and", "for", "in", "on", "to")
     return True
@@ -309,7 +310,7 @@ def _about_time(toks: list[Token], j: int, b: int) -> bool:
 
 
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
-    if cue in _CLOSED:
+    if cue in CLOSED:
         if (
             j < b
             and toks[j].low in ("upon", "after", "following")
@@ -360,7 +361,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
                 and not toks[k - 1].low.endswith("ly")
             ):
                 return k
-            if kind == "timing" and n not in ("or", "and") and not _date_comma(toks, k):
+            if kind == "timing" and n not in ("or", "and") and not date_comma(toks, k):
                 return k
             if clause and cue.startswith("without") and n not in ("or", "which"):
                 return k
@@ -403,5 +404,6 @@ def _series(toks: list[Token], k: int, b: int) -> bool:
     return False
 
 
-def _date_comma(toks: list[Token], k: int) -> bool:
+def date_comma(toks: list[Token], k: int) -> bool:
+    """Return whether the comma at ``k`` stands before the year of a date."""
     return k + 1 < len(toks) and toks[k + 1].text.isdigit() and len(toks[k + 1].text) == 4

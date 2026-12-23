@@ -13,7 +13,34 @@ from .records import Draft, Subject, Trigger
 class SubjectReader(TextReader):
     """Finds the subject of a trigger, or that the clause lays down no rule."""
 
-    def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:  # noqa: PLR0915
+    def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
+        """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        s = self._subject_of(t, lo, prev)
+        if s is None and not t.inverted and t.a > lo:
+            s = self._after_opening(t, lo)
+        return s
+
+    def _after_opening(self, t: Trigger, lo: int) -> Subject | None:
+        """Read "Upon termination of this Agreement Acme shall", where a comma is missing."""
+        toks, e, start = self.toks, t.a, lo
+        while e > lo and is_adverb(toks[e - 1]):
+            e -= 1
+        while start < e and toks[start].text[0].isdigit():
+            start += 1
+        if start >= e or toks[start].low not in ("upon", "on", "following", "after", "during"):
+            return None
+        for s in range(start + 2, e):
+            before = toks[s - 1]
+            if (
+                before.word
+                and before.low in lx.THING_NOUNS
+                and self.people.full_phrase(s, e) == e
+                and toks[s].cap
+            ):
+                return Subject(s, e, start, True, self._neg(s))
+        return None
+
+    def _subject_of(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:  # noqa: PLR0915
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
         toks = self.toks
         if t.inverted:
@@ -144,8 +171,8 @@ class SubjectReader(TextReader):
             start += 1
         joined = start > cs or (cs > lo and toks[cs - 1].text == ",")
         if start >= e:
-            if prev is None:
-                return None
+            if prev is None or (cs > lo and self._low(cs - 1) == "that" and start == cs):
+                return None  # "any suit that may arise"
             return self._inherit(prev, cs)
         if (
             cs > lo
@@ -402,11 +429,27 @@ class SubjectReader(TextReader):
         for j in range(k - 1, max(-1, k - 14), -1):
             if self.toks[j].text in ".;":
                 return False
-            if self._low(j) in ("agrees", "agree", "agreed", "covenants", "warrants"):
+            if self._low(j) in lx.PROMISE_VERBS | {"agreed", "warrants"}:
                 return True
         return False
 
     def _promisor(self, that: int, lo: int) -> tuple[int, int] | None:
+        """Find who agrees, in "Acme agrees with Buyer that ..."."""
+        speak = lx.PROMISE_VERBS | lx.WARRANT_VERBS | lx.ACK_VERBS
+        verb = next(
+            (j for j in range(that - 1, max(lo - 1, that - 9), -1) if self._low(j) in speak), None
+        )
+        if verb is not None:
+            if (
+                self._low(verb + 1) in ("to", "with")
+                and self.people.full_phrase(verb + 2, that) == that
+            ):
+                that = verb + 1
+            if self._low(verb - 1) == "and":  # "Smith acknowledges ... and covenants that"
+                for s in range(max(lo, verb - 80), verb - 1):
+                    e = self.people.full_phrase(s, verb)
+                    if e is not None and self._low(e) in speak:
+                        return s, e
         for j in range(that - 1, max(lo - 1, that - 16), -1):
             if self._low(j) in lx.PROMISE_VERBS | lx.WARRANT_VERBS | lx.ACK_VERBS | {
                 "hereby",

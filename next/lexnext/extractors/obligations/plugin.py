@@ -71,6 +71,7 @@ def _norm(norm: Norm) -> Candidate:
         rule_id=norm.rule,
         parts=_parts(
             ("actor", (norm.bearer,)),
+            ("subject", (norm.subject,)),
             ("trigger", (norm.trigger,)),
             ("action", (norm.action,)),
             ("counterparty", norm.counterparties),

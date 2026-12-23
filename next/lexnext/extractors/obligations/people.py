@@ -148,15 +148,34 @@ class People:
             and len(low) > 4
         )
 
+    def _blank(self, i: int, b: int) -> int | None:
+        """Return the end of a template's blank for a name, as in "[Local authority's name]"."""
+        if "[" not in self.toks[i].gap:
+            return None
+        for k in range(i, min(b, i + 8)):
+            if k + 1 < len(self.toks) and "]" in self.toks[k + 1].gap:
+                return k + 1 if self.toks[k].low == "name" else None
+        return None
+
     def phrase(self, i: int, b: int) -> int | None:
         """If a noun phrase naming a person starts at ``i``, return the index after it."""
         t = self.toks[i]
         if t.low in lx.PRONOUNS:
             return i + 1
+        if blank := self._blank(i, b):
+            return blank
         if not t.word or (t.low in _STOP - lx.RELATIVES and t.low != "both"):
             return None
         j, last = i, None
         det = t.low in lx.DETERMINERS
+        if (
+            t.low in ("either", "both", "neither")
+            and i + 3 < b
+            and self.toks[i + 1].low in lx.PRONOUNS
+            and self.toks[i + 2].low in ("or", "and", "nor")
+            and self.toks[i + 3].low in lx.PRONOUNS
+        ):
+            return i + 4  # "either you or we"
         if det:
             j += 1
             if (
@@ -183,6 +202,17 @@ class People:
             return None
         for k in range(j, min(b, j + 8)):
             w = self.toks[k]
+            if (
+                w.cap
+                and w.low in lx.PUBLIC_BODIES
+                and k + 2 < b
+                and self.toks[k + 1].low == "of"
+                and self.toks[k + 2].cap
+            ):  # "the State of New York"
+                e = k + 3
+                while e < b and self.toks[e].cap and self.toks[e].word:
+                    e += 1
+                return e
             if not w.word:
                 if (
                     w.text == "."
@@ -200,6 +230,15 @@ class People:
                 break
             if self.noun(k):
                 before = self.toks[k - 1]
+                if (
+                    last is None
+                    and k > j
+                    and before.low in lx.THING_NOUNS
+                    and w.low not in lx.PERSON_NOUNS
+                    and self.is_name(k)
+                    and w.low not in _COMPANY
+                ):
+                    return None  # "in carrying out the Services Acme undertakes"
                 if last is None and w.cap and not before.cap and before.low in lx.THING_NOUNS:
                     return None  # "all information Licensor may request"
                 last = k + 1

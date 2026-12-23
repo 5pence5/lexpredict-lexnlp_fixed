@@ -27,7 +27,7 @@ Relation kinds have their own names: `term.refers_to`, `mention.refers_to`, `ref
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.
 
-Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `timing`, `trigger`.
+Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `subject`, `timing`, `trigger`.
 
 Layers in common use: `sentences`, `tokens`.
 

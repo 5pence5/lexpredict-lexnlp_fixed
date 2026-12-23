@@ -13,8 +13,8 @@ _TOKEN = re.compile(
     r"\d+(?:[.,]\d+)*"  # 5.2, 1,000.00
     r"|[A-Za-z](?:\.[A-Za-z])+\b\.?"  # U.S., e.g.
     r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com  # noqa: RUF001
-    r"|[^\W\d_][^\W_]*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, hyphens, 's  # noqa: RUF001
-    r"|\w+|[^\w\s]"
+    r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, hyphens, 's  # noqa: RUF001
+    r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
 )
 # Page furniture left behind by filings: footers and lone page numbers.
 _NOISE = re.compile(
@@ -25,6 +25,11 @@ _NOISE = re.compile(
 )
 _LABEL = re.compile(
     r"\((?:[a-z]{1,2}|[ivx]{1,6}|[A-Z]|\d{1,2})\)|(?<![\w(.])(?:[a-zA-Z]|[ivx]{1,5}|\d{1,2})\)"
+)
+# Labels with no bracket. These count only at the start of a line or right after ":" or ";".
+_BARE_LABEL = re.compile(
+    r"(?:(?<=\n)[ \t]{0,40}|(?:(?<=[:;])|(?<=:-)|(?<=[;,] and)|(?<=[;,] or))\s{0,9})"
+    r"(\d{1,2}(?:\.\d{1,2}){2,3}|[a-zA-Z]\.|[•●▪◦])(?=\s)"
 )
 _CITES = frozenset(
     [
@@ -63,7 +68,7 @@ class Token:
     text: str
     low: str
     gap: str
-    """White space before the token."""
+    """What stands before the token: white space, and any square brackets."""
     label: str | None = None
     """Set on the single token that stands for a list label."""
 
@@ -74,14 +79,15 @@ class Token:
 
     @property
     def cap(self) -> bool:
-        """Whether it has a capital letter anywhere, as "eShop" does."""
-        return any(c.isupper() for c in self.text)
+        """Whether it is written like a name: a capital anywhere ("eShop") or "plan_b"."""
+        return any(c.isupper() or c == "_" for c in self.text)
 
 
 def tokenize(text: str) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
+    bare = {m.start(1): m.end(1) for m in _BARE_LABEL.finditer(text)}
     out: list[Token] = []
     pos, last, d = 0, 0, 0
     while m := _TOKEN.search(text, pos):
@@ -95,6 +101,9 @@ def tokenize(text: str) -> list[Token]:
         if s in labels and not _is_reference(text, s, out):
             e = labels[s]
             label = text[s:e].strip("()")
+        elif s in bare:
+            e = bare[s]
+            label = text[s:e].rstrip(".")
         tok = text[s:e]
         out.append(Token(s, e, tok, tok.lower().replace("’", "'"), text[last:s], label))  # noqa: RUF001
         pos = last = e
@@ -185,6 +194,10 @@ def label_style(label: str, previous: str | None) -> str:
     """Name the numbering a label belongs to, so that "(i)" after "(h)" is a letter."""
     if label.isdigit():
         return "1"
+    if "." in label:
+        return "1" + ".1" * label.count(".")
+    if not label.isalpha():
+        return "•"
     if label.isupper():
         return "A"
     if set(label) <= set("ivx"):
@@ -215,7 +228,7 @@ def items(toks: list[Token], a: int, b: int) -> list[Item]:
             continue
         style = label_style(lab, next((s[2] for s in reversed(stack) if s[0] == "a"), None))
         styles = [s[0] for s in stack]
-        first = lab.lower() in ("a", "i", "1")
+        first = lab.lower() in ("a", "i", "1") or lab.endswith(".1")
         if style in styles and not (first and styles[-1] != style):
             while stack[-1][0] != style:
                 stack.pop()

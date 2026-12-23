@@ -200,7 +200,12 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
             in ("take", "do", "choose", "elect", "have", "undertake", "perform", "engage")
         ):
             k = t.verb + 1
-            while k < min(b, t.verb + 18) and not toks[k].label and toks[k].text not in ".;":
+            told = "following" in (self._low(k), self._low(k + 1))
+            while (
+                k < min(b, t.verb + (45 if told else 18))
+                and not toks[k].label
+                and toks[k].text not in ".;"
+            ):
                 k += 1
             if (
                 k < b - 1
@@ -208,7 +213,7 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
                 and (toks[k - 1].text == ":" or self._low(k - 1) == "to")
             ):
                 v = self._skip(k + 1, b, [])
-                if v < b and self._low(v) in lx.ACTION_VERBS and not toks[v].cap:
+                if v < b and (told or (self._low(v) in lx.ACTION_VERBS and not toks[v].cap)):
                     t.list_next, t.verb = True, k
         if t.list_next:
             k = t.verb
@@ -352,6 +357,8 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
                 "parties",
             ):
                 ref = None
+            if self._low(d.bearer[0]) in ("it", "he", "she") and ref is last:
+                ref = self._named_before(d.bearer[0]) or ref
             resolved = self._span(*ref) if ref else None
         elif d.bearer:
             last = d.bearer
@@ -389,10 +396,27 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
             out.append(self._build(d, count, d.kind, d.trig.verb, d.act, d.end, resolved, d.label))
         return out, last
 
+    def _named_before(self, i: int) -> tuple[int, int] | None:
+        """Find who "it" is in "If the University receives a request, it shall"."""
+        k = i - 1
+        while k > 0 and not ends_sentence(self.toks, k) and i - k < 60:
+            k -= 1
+        for s in range(k, i - 1):
+            if self.toks[s].low in lx.SUBORDINATORS | lx.PROMISE_VERBS:
+                at = s + 1
+                if self.toks[s].low in lx.PROMISE_VERBS:
+                    for q in range(k, s):
+                        e = self.people.full_phrase(q, s)
+                        if e == s or (e is not None and is_adverb(self.toks[e])):
+                            return q, e
+                e = self.people.full_phrase(at, i)
+                if e is not None and self.toks[at].low not in lx.PRONOUNS:
+                    return at, e
+        return None
+
     def _own_clause(self, a: int, b: int) -> bool:
-        return any(
-            self._low(k) in ("shall", "will", "must") for k in range(a + 1, min(b, a + 8))
-        ) and self._starts_np(a)
+        own = {"shall", "will", "must", "does", "do", "is", "are", "has"}
+        return any(self._low(k) in own for k in range(a + 1, min(b, a + 8))) and self._starts_np(a)
 
     def _build(
         self,
@@ -431,6 +455,7 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
                     groups[p.kind].append(sp)
         trigger = self._span(d.trig.a, max(d.trig.b, d.trig.a + 1))
         bearer = self._span(*d.bearer) if d.bearer else None
+        about = self._span(d.subj.a, d.subj.b) if d.subj and d.subj.b > d.subj.a else None
         counter = (
             [self._span(*c) for c in d.counter]
             if d.counter
@@ -440,6 +465,7 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
             trigger,
             action,
             *([bearer] if bearer else []),
+            *([about] if about else []),
             *(s for g in groups.values() for s in g),
         ]
         lo, hi = min(p.start for p in parts), max(p.end for p in parts)
@@ -450,6 +476,7 @@ class _Reader(TriggerReader, SubjectReader, JudgeReader):
             trigger=trigger,
             verb=Span(toks[verb].start, toks[verb].end, toks[verb].text),
             action=action,
+            subject=about,
             bearer=bearer,
             bearer_resolved=resolved,
             counterparties=tuple(counter),

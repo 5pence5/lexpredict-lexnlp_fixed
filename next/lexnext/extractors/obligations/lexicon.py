@@ -41,6 +41,7 @@ NOT_ADVERBS = _w(
 
 # People and bodies that can hold a duty or a right.
 PERSON_NOUNS = _w(
+    "official officials applicant applicants "
     "party parties company companies corporation bank banks client clients customer customers "
     "supplier vendor agent agents affiliate affiliates subsidiary subsidiaries person persons "
     "individual entity entities employee employees personnel staff director directors officer "
@@ -198,8 +199,8 @@ BE_DUTY = _w("required obligated obliged responsible liable bound accountable ob
 BE_BAN = _w("prohibited precluded restricted barred forbidden enjoined")
 BE_RELIEF = _w("relieved released discharged excused exempt")
 HAVE_RIGHT = _w(
-    "right rights option authority discretion opportunity power permission control approval "
-    "privilege access remedies recourse time days period"
+    "right rights option ability authority discretion opportunity power permission control "
+    "approval privilege access remedies recourse time days period"
 )
 HAVE_DUTY = _w(
     "obligation obligations responsibility responsibilities liability liabilities duty duties"
@@ -226,4 +227,10 @@ EFFECTS = _w(
 
 MONTHS = _w("""
     january february march april may june july august september october november december
+""")
+
+# With "of" and a name after them, these name a public body.
+PUBLIC_BODIES = _w("""
+    state city county town township borough village commonwealth province republic university
+    department ministry secretary bank board office
 """)

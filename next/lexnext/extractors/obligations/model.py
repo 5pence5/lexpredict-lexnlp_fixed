@@ -30,6 +30,8 @@ class Norm:
     """The words that carry the force, such as "shall not" or "is entitled to"."""
     verb: Span
     action: Span
+    subject: Span | None = None
+    """What the sentence is about. In "The Fees shall be paid by Acme" it is "The Fees"."""
     bearer: Span | None = None
     """Who must, may or must not act. None when the text does not say."""
     bearer_resolved: Span | None = None

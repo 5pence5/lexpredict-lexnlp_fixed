@@ -190,6 +190,8 @@ class TriggerReader(TextReader):
             t = self._be(a, k + 1, b, modal, neg)
         elif w == "have":
             t = self._have(a, k + 1, b, modal, neg)
+            if t is None and modal == "must" and not neg:
+                t = Trigger(a, end, kind, k, "modal", modal=modal)
         elif self.toks[k].text == ":" or self.toks[k].label:
             t = Trigger(a, end, kind, k, "modal-list", modal=modal, list_next=True)
             t.kind = FLIP[kind] if neg and kind != "prohibition" else kind
@@ -504,8 +506,19 @@ class TriggerReader(TextReader):
             return None
         t = Trigger(i, j + 1, "prohibition" if neg else "obligation", j + 1, "promise", mid=mid)
         if self._low(j + 1) in lx.DETERMINERS:
-            return None
-        return self._done(t, b)
+            k = j + 3
+            if self._low(j + 2) != "following":
+                return None
+            while k < min(b, j + 14) and not self.toks[k].label:
+                k += 1
+            if k >= b or not self.toks[k].label:
+                return None
+            t.verb, t.list_next = k, True
+            return t
+        done = self._done(t, b)
+        if done and self._low(done.verb) in ("refrain", "forbear", "forebear", "abstain", "desist"):
+            done.kind = FLIP[done.kind]
+        return done
 
     def _grant(self, i: int, b: int) -> Trigger | None:
         """Read "X grants Y a licence to use Z", which gives Y a right."""

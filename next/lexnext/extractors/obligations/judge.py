@@ -42,6 +42,12 @@ class JudgeReader(TextReader):
             elif kind in ("obligation", "right"):
                 kind = "prohibition"
         bearer = (s.a, s.b) if s.person else None
+        if (
+            kind == "prohibition"
+            and verb == "in"
+            and self._low(t.verb + 1) in ("breach", "default")
+        ):
+            kind = "exemption"  # "shall not be in breach if ..."
         special = not t.rule.startswith("modal")
         if t.rule == "promise-not" and (not s.inherited or verb in ("exceed", "be")):
             return None
@@ -67,6 +73,7 @@ class JudgeReader(TextReader):
                     and self.toks[s.a].cap
                     and self._low(s.a) not in lx.DETERMINERS
                     and self._low(s.b - 1) not in lx.THING_NOUNS
+                    and self.toks[s.b - 1].cap
                 ):
                     return kind, (s.a, s.b), 0.6
                 if t.rule in ("be-required", "be-entitled") and s.promisor is None and t.modal:
@@ -94,6 +101,11 @@ class JudgeReader(TextReader):
                 kind = "prohibition"
             elif verb == "receive" and t.modal in ("shall", "will"):
                 kind = "right"
+        happens = ("incurred", "suffered", "sustained", "arise", "occur", "result", "happen")
+        if t.modal in ("may", "can") and verb in happens and not t.negative and not neg:
+            return None  # "expenses that may be incurred by the Buyer"
+        if verb == "operate" and self._low(t.verb + 1) in ("to", "as"):
+            return None  # "delay shall operate to extend the Term"
         if t.passive:
             by = self._by_agent(t.verb, b) if verb not in ("received", "affected") else None
             if (
@@ -157,6 +169,8 @@ class JudgeReader(TextReader):
             ):
                 return None
             if s.person:
+                if kind == "exemption" and self._low(t.verb + 1) in ("breach", "default"):
+                    return kind, bearer, 0.8
                 if (
                     verb in ("a", "an", "the", "in", "deemed", "subject", "considered")
                     or self.toks[t.verb].cap
@@ -190,6 +204,8 @@ class JudgeReader(TextReader):
                 return None
             if t.modal == "should":
                 return (kind, bearer, 0.5) if verb in lx.ACTION_VERBS else None
+            if verb == "have" and t.modal == "must":
+                return kind, bearer, 0.7
             if verb == "have" or (
                 verb == "retain"
                 and any(
@@ -210,9 +226,10 @@ class JudgeReader(TextReader):
             return None
         if verb == "include" and t.modal == "will":
             return None
-        if verb == "exceed":
-            limited = any("liabilit" in self._low(q) for q in range(s.a, s.b))
-            return (kind, s.promisor, 0.5) if (t.negative or neg) and not limited else None
+        if verb in ("exceed", "extend") and (t.negative or neg):
+            if any("liabilit" in self._low(q) for q in range(s.a, s.b)):
+                return "exemption", None, 0.7
+            return (kind, s.promisor, 0.5) if verb == "exceed" else None
         if verb in lx.COMPLIANCE_VERBS - lx.EFFECT_VERBS and (
             not (t.negative or neg) or verb in ("bear", "permit", "contain")
         ):

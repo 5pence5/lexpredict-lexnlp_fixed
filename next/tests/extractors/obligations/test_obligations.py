@@ -152,9 +152,9 @@ def test_every_span_is_the_exact_source_text() -> None:
 
 
 def test_accuracy_does_not_drop() -> None:
-    from scripts.score_obligations import score
+    from scripts.score_obligations import load, score_documents, total
 
-    dev = score("dev")
+    dev = total(score_documents(load("dev")))
     assert dev["find"].precision >= 0.95
     assert dev["find"].recall >= 0.90
     assert dev["kind and actor"].f1 >= 0.88
@@ -172,6 +172,7 @@ def test_through_the_core() -> None:
     roles = {p.role: SAMPLES[0][p.start : p.end] for p in found.parts}
     assert roles == {
         "actor": "The Supplier",
+        "subject": "The Supplier",
         "trigger": "shall",
         "action": "deliver the Goods to the Buyer",
         "counterparty": "the Buyer",
@@ -213,3 +214,79 @@ def test_people_who_share_an_article_stay_together() -> None:
 
 def test_a_month_is_not_a_person() -> None:
     assert one("The Client shall pay the fee from January to June.").counterparties == ()
+
+
+def test_a_numbered_list_gives_one_norm_per_item() -> None:
+    text = (
+        "In carrying out the Services Acme undertakes to the Customer that it shall:-\n"
+        "2.2.1 comply with all laws;\n2.2.2 not copy the Data; and\n2.2.3 keep records.\n"
+    )
+    norms = extract(text).norms
+    assert [n.action.text for n in norms] == [
+        "comply with all laws",
+        "copy the Data",
+        "keep records",
+    ]
+    assert [n.kind for n in norms] == ["obligation", "prohibition", "obligation"]
+    assert {n.bearer_resolved.text for n in norms if n.bearer_resolved} == {"Acme"}
+    assert all(n.bearer_resolved for n in norms)
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "actor"),
+    [
+        ("[Local authority's name] agrees to share key contacts.", "obligation", "Local authority's name"),
+        ("The State of Delaware agrees to waive any defenses.", "obligation", "The State of Delaware"),
+        ("Upon termination of this Agreement plan_b shall delete the Content.", "obligation", "plan_b"),
+        ("Either you or we may terminate this Agreement.", "right", "Either you or we"),
+        ("The Department agrees to refrain from filing suit.", "prohibition", "The Department"),
+        ("Neither party will be in breach of any obligation by publishing the Results.", "exemption", "Neither party"),
+        ("The liability of either party shall not exceed the Fees.", "exemption", None),
+        ("The Agency must have a complaints process in place.", "obligation", "The Agency"),
+    ],
+)  # fmt: skip
+def test_who_and_what_kind(text: str, kind: str, actor: str | None) -> None:
+    norm = one(text)
+    assert norm.kind == kind
+    assert (norm.bearer.text if norm.bearer else None) == actor
+
+
+def test_it_means_the_party_in_the_same_sentence() -> None:
+    norm = extract(
+        "The recipient shall keep the Data safe. If the University receives a request, it shall tell the Company."
+    ).norms[1]
+    assert norm.bearer_resolved is not None
+    assert norm.bearer_resolved.text == "the University"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The Supplier shall pay all expenses that may be incurred by the Buyer.",
+        "The Supplier shall defend any suit that may arise against the Buyer.",
+    ],
+)
+def test_what_may_happen_is_not_a_right(text: str) -> None:
+    assert one(text).kind == "obligation"
+
+
+def test_a_date_with_a_comma_stays_whole() -> None:
+    norm = one("Acme may, by notice given on or before September 30, 2027, extend the Term.")
+    assert norm.action.text == "extend the Term"
+    assert texts(norm.timing) == ["on or before September 30, 2027"]
+
+
+def test_a_right_at_any_time_to_do_listed_things() -> None:
+    norms = extract(
+        "Acme shall have the right at any time to (i) inspect the site, and (ii) audit the books."
+    ).norms
+    assert [n.action.text for n in norms] == ["inspect the site", "audit the books"]
+    assert [texts(n.timing) for n in norms] == [["at any time"], ["at any time"]]
+
+
+def test_the_subject_is_kept_when_nobody_is_named() -> None:
+    norm = one("The Fees shall be paid in euro.")
+    assert norm.bearer is None
+    assert norm.subject is not None
+    assert norm.subject.text == "The Fees"
+    assert norm.span.text == "The Fees shall be paid in euro"

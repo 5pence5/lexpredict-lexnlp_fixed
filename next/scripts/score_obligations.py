@@ -18,12 +18,7 @@ from lexnext.extractors.obligations import Norm, extract
 from lexnext.extractors.obligations.plugin import KINDS
 
 DATA = Path(__file__).parent.parent / "tests/extractors/obligations/data/contracts.jsonl"
-LISTS = {
-    "counterparties": "counterparties",
-    "conditions": "conditions",
-    "exceptions": "exceptions",
-    "timing": "timing",
-}
+LISTS = ("counterparties", "conditions", "exceptions", "timing")
 _LEAD = re.compile(r"^(?:the|a|an|each of|both|each|by|either|any|no|neither|such)\s+", re.I)
 
 type Range = tuple[int, int]
@@ -107,51 +102,84 @@ def _same(text: str, a: Range | None, b: Range | None) -> bool:
     return _plain(text, a) == _plain(text, b) or _iou(a, b) > 0.5
 
 
-def score(split: str) -> dict[str, Score]:
-    """Scores for one half of the labels, ``dev`` or ``test``."""
-    c: Counter[str] = Counter()
-    for line in DATA.read_text(encoding="utf-8").splitlines():
-        row = json.loads(line)
-        if row["split"] != split:
-            continue
-        text, gold = row["text"], row["norms"]
-        found = [_found(n) for n in extract(text).norms]
-        c["gold"] += len(gold)
-        c["found"] += len(found)
-        for i, j in _pairs(gold, found):
-            g, f = gold[i], found[j]
-            kind = g["kind"] == f["kind"]
-            actor = _same(text, g["actor"], f["actor"])
-            c["find"] += 1
-            c["find and kind"] += kind
-            c["kind and actor"] += kind and actor
-            c["kind, actor and action"] += kind and actor and _iou(g["action"], f["action"]) >= 0.5
-            for name in LISTS:
-                c[f"{name} gold"] += len(g[name])
-                c[f"{name} found"] += len(f[name])
-                left = list(f[name])
-                for a in g[name]:
-                    hit = next(
-                        (
-                            b
-                            for b in left
-                            if _iou(a, b) >= 0.5
-                            or (name == "counterparties" and _plain(text, a) == _plain(text, b))
-                        ),
-                        None,
-                    )
-                    if hit is not None:
-                        left.remove(hit)
-                        c[f"{name} hits"] += 1
-    whole = ("find", "find and kind", "kind and actor", "kind, actor and action")
-    out = {name: Score(c[name], c["gold"], c["found"]) for name in whole}
-    for name in LISTS:
-        out[name] = Score(c[f"{name} hits"], c[f"{name} gold"], c[f"{name} found"])
-    return out
+type Row = dict[str, Any]
+"""One norm: ``kind``, the ranges ``trigger``, ``verb``, ``action`` and ``actor``, and the lists."""
+WHOLE = ("find", "find and kind", "kind and actor", "kind, actor and action")
+
+
+def predict(text: str) -> list[Row]:
+    """Run the extractor and return its norms in the shape of the labels."""
+    return [_found(n) for n in extract(text).norms]
+
+
+def load(split: str) -> list[Row]:
+    """Read the labelled passages of one half, ``dev`` or ``test``."""
+    rows = (json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines())
+    return [row for row in rows if row["split"] == split]
+
+
+def count(text: str, gold: list[Row], found: list[Row]) -> dict[str, Score]:
+    """Compare one document's predictions with its labels: labelled, predicted and correct."""
+    hits: Counter[str] = Counter()
+    listed: Counter[str] = Counter()
+    given: Counter[str] = Counter()
+    for i, j in _pairs(gold, found):
+        g, f = gold[i], found[j]
+        kind = g["kind"] == f["kind"]
+        actor = kind and _same(text, g["actor"], f["actor"])
+        hits["find"] += 1
+        hits["find and kind"] += kind
+        hits["kind and actor"] += actor
+        hits["kind, actor and action"] += actor and _iou(g["action"], f["action"]) >= 0.5
+        for name in LISTS:
+            listed[name] += len(g[name])
+            given[name] += len(f[name])
+            left = list(f[name])
+            for a in g[name]:
+                hit = next((b for b in left if _part_matches(name, text, a, b)), None)
+                if hit is not None:
+                    left.remove(hit)
+                    hits[name] += 1
+    out = {name: Score(hits[name], len(gold), len(found)) for name in WHOLE}
+    return out | {name: Score(hits[name], listed[name], given[name]) for name in LISTS}
+
+
+def _part_matches(name: str, text: str, a: Range, b: Range) -> bool:
+    return _iou(a, b) >= 0.5 or (name == "counterparties" and _plain(text, a) == _plain(text, b))
+
+
+def score_documents(
+    rows: list[Row], predictions: dict[str, list[Row]] | None = None
+) -> dict[str, dict[str, Score]]:
+    """Count for every document, by its ``id``. Without predictions, the extractor makes them.
+
+    The parts, such as conditions, are counted on the norms that both sides found.
+    """
+    return {
+        row["id"]: count(
+            row["text"],
+            row["norms"],
+            predict(row["text"]) if predictions is None else predictions.get(row["id"], []),
+        )
+        for row in rows
+    }
+
+
+def total(documents: dict[str, dict[str, Score]]) -> dict[str, Score]:
+    """Add up the counts of all documents."""
+    return {
+        name: Score(
+            sum(d[name].hits for d in documents.values()),
+            sum(d[name].gold for d in documents.values()),
+            sum(d[name].found for d in documents.values()),
+        )
+        for name in (*WHOLE, *LISTS)
+    }
 
 
 if __name__ == "__main__":
-    for title, s in score(sys.argv[1] if len(sys.argv) > 1 else "dev").items():
+    results = total(score_documents(load(sys.argv[1] if len(sys.argv) > 1 else "dev")))
+    for title, s in results.items():
         print(
             f"{title:24} P {s.precision:.3f}  R {s.recall:.3f}  F1 {s.f1:.3f}  ({s.gold} labelled)"
         )
