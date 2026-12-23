@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import time
 
+from pathlib import Path
+
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -476,8 +478,11 @@ def test_labels_and_dates() -> None:
     assert dates_in("on 1 June 2019 and July 4, 2020") == {"2019-06-01", "2020-07-04"}
 
 
-def test_scores_on_the_development_half_do_not_fall() -> None:
-    """The other half of the labels is for the final check only and is never read here."""
+@pytest.mark.skipif(
+    not (Path(__file__).parent / "gold_amendments" / "labels.json").exists(),
+    reason="the real amendments name people, so they are not published: run restore.py first",
+)
+def test_scores_on_real_amendments_do_not_fall() -> None:
     found = wanted = right = 0
     for record, text in score_amendments.load("dev"):
         quotes = score_amendments.place_quotes(record, text)
