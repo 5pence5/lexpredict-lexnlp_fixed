@@ -212,3 +212,15 @@ def test_tables() -> None:
     assert act_sections().find("/us/act/1934-06-06/ch404", "10", ("b",)) == ["15:78j/b"]
     assert scotus().find("us", "347", 483)[0].name == "Brown v. Board of Education"
     assert len(state_codes()) > 300
+
+
+def test_british_acts_are_left_alone() -> None:
+    assert (
+        ids("The Freedom of Information Act 2000 (“FOIA”) applies. Requests under the FOIA.") == {}
+    )
+    assert one("disclosed under the Freedom of Information Act") == "uslm:/us/usc/t5/s552"
+
+
+def test_span_never_ends_in_a_space() -> None:
+    text = "under FederalRuleof Evidence "
+    assert all(not text[start:end].endswith(" ") for start, end, *_ in find_references(text))

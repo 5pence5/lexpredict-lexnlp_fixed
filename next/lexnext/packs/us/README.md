@@ -80,11 +80,28 @@ pack adds and not a fault in eyecite.
 The tuned half scored higher (99.6% found in opinions, 93.4% right law in contracts). The gap is the honest
 measure of how far the rules were fitted to it. Court rules (8 of 18), bare sections and state codes are the weakest.
 
+### A second check, by someone else
+
+Another project thread compared the two on 64 fresh opinion excerpts from 50 courts, 1850 to 2019, labelled by two
+AI readers. It set eyecite up itself.
+
+| Fresh excerpts | This pack | eyecite 2.7.8 |
+|---|---|---|
+| Full case citations found | 387 of 403 | 386 of 403 |
+| Precision | 99.2% | 98.7% |
+| Short forms found | 89 of 90 | 79 of 90 |
+| Short forms tied to the right case | 70 of 71 | 45 of 71 |
+| Statutes and regulations found | 70 of 80 | 30 of 80 |
+
+So the pack is level with eyecite on full case citations, and clearly better at linking short forms and at statutes.
+
 Speed on 5.1 million characters of opinions, one core: 0.78 million characters a second, against 0.24 for eyecite
-with Hyperscan and 0.09 with its default tokenizer. The first call takes about two seconds to read the tables;
+with Hyperscan and 0.09 with its default tokenizer. The second check also found it about 3 times
+as fast as eyecite with Hyperscan. The first call takes about two seconds to read the tables;
 `load()` does that ahead of time.
 
-How to repeat all of this: `benchmarks/us/README.md`.
+The labels and scoring scripts are not in the repository, because the labels hold passages of contracts whose
+republication has not been agreed yet.
 
 ## Limits
 

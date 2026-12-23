@@ -262,6 +262,8 @@ _UNSURE = frozenset(
         "SSA",
     ]
 )
+_BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
+_AMERICAN = re.compile(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
 _DEFINED_AFTER = re.compile(
     r"[^();]{0,90}?\(\s*(?:[^()“”\"']{0,40}?)(?:the|The|such|as)?\s*[“\"'‘]+\s*(?P<alias>[A-Z0-9][^“”\"'’‘()]{1,48}?)\s*[”\"'’]+"
 )
@@ -404,6 +406,7 @@ class Laws:
         self.taken: list[tuple[int, int]] = []
         self.spans: list[tuple[int, int]] = []
         self.mentions: list[LawMention] = []
+        self.foreign: set[str] = set()
         self.defined: dict[str, tuple[Law, ...]] = {}
         self._codes()
         self._numbered()
@@ -435,6 +438,8 @@ class Laws:
         return i == len(self.taken) or self.taken[i][0] >= end
 
     def _put(self, ref: Ref) -> bool:
+        while ref.end > ref.start and self.text[ref.end - 1].isspace():
+            ref.end -= 1
         if not self._free(ref.start, ref.end):
             return False
         self.taken.insert(bisect_left(self.taken, (ref.start, ref.end)), (ref.start, ref.end))
@@ -597,6 +602,8 @@ class Laws:
         table = laws()
         for m in _LAW_END.finditer(text):
             found = self._longest(m, table)
+            if found and self._foreign_name(found, m.end()):
+                continue
             if found:
                 self._mention(*found, "act.name", 0.97)
         for m in _ACRONYM.finditer(text):
@@ -612,6 +619,14 @@ class Laws:
                     0.95,
                 )
         self._cited_names()
+        if self.foreign:
+            british = not _AMERICAN.search(text)
+            self.mentions = [
+                x
+                for x in self.mentions
+                if text[x.start : x.end] not in self.foreign
+                and not (british and x.laws[0].place == "us")
+            ]
         self.mentions.sort(key=lambda x: (x.start, -x.end))
         kept: list[LawMention] = []
         for mention in self.mentions:
@@ -619,6 +634,19 @@ class Laws:
                 continue
             kept.append(mention)
         self.mentions = kept
+
+    def _foreign_name(self, found: tuple[int, int, tuple[Law, ...]], end: int) -> bool:
+        """``Freedom of Information Act 2000``: a year without "of" that is not the year of our act."""
+        start, stop, hits = found
+        year = _BRITISH_YEAR.match(self.text, end)
+        if stop != end or not year or year["year"] in {law.year for law in hits}:
+            return False
+        self.foreign.add(self.text[start:stop])
+        if alias := _DEFINED_AFTER.match(self.text, year.end()):
+            self.foreign.add(alias["alias"])
+        if alias := _DEFINED_BEFORE.search(self.text, max(0, start - 120), start):
+            self.foreign.add(alias["alias"])
+        return True
 
     def _cited_names(self) -> None:
         """Take the word of the text for ``Stark Law (42 U.S.C. § 1395nn)``."""
