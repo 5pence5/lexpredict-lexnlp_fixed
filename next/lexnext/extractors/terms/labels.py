@@ -30,6 +30,11 @@ _WORDS = [
     "nineteen",
     "twenty",
 ]
+_ORDINAL_WORDS = (
+    *("first", "second", "third", "fourth", "fifth", "sixth"),
+    *("seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"),
+)
+ORDINALS = {word: n for n, word in enumerate(_ORDINAL_WORDS, 1)}
 NUMBER_WORDS = {word: n for n, word in enumerate(_WORDS, 1)}
 NUMBER_WORDS.update({f"twenty-{word}": 20 + n for n, word in enumerate(_WORDS[:9], 1)})
 

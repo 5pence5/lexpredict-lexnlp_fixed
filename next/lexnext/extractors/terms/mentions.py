@@ -10,12 +10,12 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from itertools import zip_longest
 
-from .labels import NUMBER_WORDS, readings
+from .labels import NUMBER_WORDS, ORDINALS, readings
 
 _KEYWORDS = {
     "section": r"(?:sub-?)?sections?|secs?\.|§{1,2}",
     "article": r"articles?|arts?\.",
-    "clause": r"(?:sub-?)?clauses?",
+    "clause": r"(?:sub-?)?clauses?|conditions?",
     "paragraph": r"(?:sub-?)?paragraphs?|paras?\.?",
     "part": r"parts?",
     "item": r"items?",
@@ -34,7 +34,9 @@ _KEYWORD = re.compile(
     re.IGNORECASE,
 )
 
-_GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
+# Spaces, at most one line break, and the marks for reading direction that Word leaves behind.
+_S = r"[ \t\xa0\u200b-\u200f\ufeff]"
+_GAP = rf"{_S}*(?:\r?\n{_S}*)?"
 _ANY_GAP = re.compile(_GAP)
 _MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
@@ -53,6 +55,24 @@ _CLAUSE_LABEL = re.compile(
     rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
     rf"|(?P<word>(?:{_WORD}))\b"
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
+)
+# "pursuant to Clause", a page break, "13.2 the date"
+_OVER_BREAK = re.compile(r"\s{2,8}(?P<label>\d{1,2}(?:\.\d{1,2})*)(?![\w.]|\)?[ \t]+[A-Z])")
+_INTO_BREAK = re.compile(
+    r"\b(?:to|under|with|in|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
+    re.IGNORECASE,
+)
+_ORDINAL = re.compile(
+    rf"\b(?P<id>{'|'.join(w.capitalize() for w in ORDINALS)})[ \t\xa0]+"
+    r"(?P<word>Schedule|Appendix|Annex(?:ure)?)(?![\w’'-])"
+)
+_PLAIN = r"\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*"
+# "as specified in 7.1.1", "in accordance with 8.2 or 8.3"
+_NUMBER_ALONE = re.compile(
+    rf"\b(?:in|with|under|to|by|where|per)[ \t\xa0]+(?P<list>{_PLAIN}"
+    rf"(?:(?:,[ \t\xa0]*|,?[ \t\xa0]+(?:and|or)[ \t\xa0]+){_PLAIN})*)"
+    r"(?![\w%.]?[\w%]|[ \t\xa0]*(?:%|per[ \t]?cent|million|billion|times|[a-z]{0,2}m\b|hours|days"
+    r"|months|years|acres|miles|metres|feet|x\b))"
 )
 _WORD_LABEL = re.compile(rf"(?:{_WORD})\b", re.IGNORECASE)
 _ATTACHMENT_LABEL = re.compile(
@@ -197,6 +217,14 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
             return None
         return m.start("id"), m.end("id"), m["id"]
     m = _CLAUSE_LABEL.match(text, at)
+    if (
+        m is None
+        and (far := _OVER_BREAK.match(text, pos))
+        and _INTO_BREAK.search(text[max(0, pos - 30) : pos])
+    ):
+        return *far.span("label"), far["label"]
+    if word[:1] in "cC" and word[1:2] == "o":  # a condition is a clause only with a number
+        return (*m.span(), m[0]) if m and m["decimal"] else None
     if m is None:
         m = (
             _WORD_LABEL.match(text, at)
@@ -226,7 +254,11 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
         sep = _SEPARATOR.match(text, pos)
         if sep is None and plural and (aside := _LIST_ASIDE.match(text, pos)):
             sep = _SEPARATOR.match(text, aside.end())
-        if sep is None or sep[0] == "," or (not plural and (mention.this or ";" in sep[0])):
+        if sep is None:
+            return
+        if sep[0] == "," and not (plural and re.match(r"\d{1,2}(?!\d)", text[pos + 1 : pos + 4])):
+            return
+        if not plural and (mention.this or ";" in sep[0]):
             return
         at = sep.end()
         if mention.keyword in ATTACHMENTS:
@@ -266,6 +298,7 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
             elif (m["decimal"] and _NOT_A_LABEL.match(text, m.end())) or (
                 m["decimal"]
                 and not plural
+                and len(mention.items) < 2
                 and not re.search(r"[.(]", label)
                 and not re.match(
                     rf"{_GAP}(?:[.;)]|,|(?:of|above|below|hereof|shall|and|or)\b)",
@@ -305,6 +338,14 @@ def page_footers(text: str) -> frozenset[int]:
     return frozenset(out)
 
 
+_NUMBERED_LINE = re.compile(r"^[ \t\xa0]*(\d{1,2}(?:\.\d{1,2})+)\.?(?=\s)", re.MULTILINE)
+
+
+def numbered_lines(text: str) -> frozenset[str]:
+    """Return the numbers such as "7.1.1" that open a line."""
+    return frozenset(m[1] for m in _NUMBERED_LINE.finditer(text))
+
+
 def find_mentions(text: str) -> list[Mention]:
     """Every place that cites a provision by number, by letter or as "this Section"."""
     out: list[Mention] = []
@@ -325,6 +366,8 @@ def find_mentions(text: str) -> list[Mention]:
                     continue
                 out.append(Mention(m.start(), blank.end(), keyword, blank=True))
                 done = blank.end()
+            elif word[1:2] == "o" and word[0] in "cC":
+                continue
             elif this and keyword not in {"part", "item", "rule"} and not _is_plural(word):
                 out.append(Mention(m.start(), m.end(), keyword, this=True, bare=True))
             continue
@@ -359,10 +402,32 @@ def find_mentions(text: str) -> list[Mention]:
             for k in re.finditer(r"\(\w+\)", m["list"])
         ]
         out.append(loose)
+    out += _unusual(text, spans)
     for m in _ERROR.finditer(text):
         out.append(Mention(m.start(), m.end(), "section", blank=True))
     out.sort(key=lambda x: x.start)
     _join(text, out)
+    return out
+
+
+def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
+    """Citations with no keyword, "in accordance with 8.2", and "the First Schedule"."""
+    out: list[Mention] = []
+    known = numbered_lines(text) if _NUMBER_ALONE.search(text) else frozenset()
+    for m in _NUMBER_ALONE.finditer(text):
+        start = m.start("list")
+        items = [
+            Item(start + k.start(), start + k.end(), k[0], "clause")
+            for k in re.finditer(r"[\d.]*\d(?:\(\w+\))*", m["list"])
+        ]
+        i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+        covered = i >= 0 and spans[i][1] > start
+        if not covered and all(item.label.split("(")[0] in known for item in items):
+            out.append(Mention(start, m.end("list"), "clause", items))
+    for m in _ORDINAL.finditer(text):
+        word = m["word"].lower().removesuffix("ure")
+        item = Item(*m.span(), str(ORDINALS[m["id"].lower()]), word)
+        out.append(Mention(*m.span(), word, [item]))
     return out
 
 

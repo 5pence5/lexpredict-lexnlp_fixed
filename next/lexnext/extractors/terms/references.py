@@ -53,7 +53,9 @@ _OTHER_AFTER = re.compile(
     rf"(?:,{_O}as{_G}(?:so{_G})?(?:amended|modified|supplemented|restated)[^,.;\n]{{0,40}},)?,?{_O}"
     rf"(?P<how>of|to|in|under|and{_G}of){_G}(?P<which>(?:(?:the|that|such|said|each|an?|any|its"
     rf"|their|certain|applicable|your|our|original|existing|previous|prior|earlier|underlying"
-    rf"|other|another){_G}){{0,3}})(?P<name>{_NAME}|agreement|contract|lease|act|code|statute|deed"
+    rf"|other|another){_G}){{0,3}})"
+    rf"(?P<name>(?:(?:19|20)\d\d{_G})?{_NAME}|[A-Z]{{2,5}}[- ]?\d{{3,6}}\b"
+    rf"|agreement|contract|lease|act|code|statute|deed"
     rf"|by-?laws|charter|articles{_G}of{_G}(?:association|incorporation)|constitution)"
 )
 _ANOTHER = re.compile(
@@ -88,6 +90,23 @@ _LAW_BEFORE = re.compile(
     r"|Regulation S-K|S-K)|\bAct,?\s+\d{4})[\s,]*(?:at\s+|\()?$"
 )
 # An amendment: "Section 9.5 is hereby amended", "Section 2 of the Plan shall be restated"
+# "after paragraph 5 insert", "Omit paragraph (4)", "words deleted from Clause 3.19.2"
+_EDITED_AFTER = re.compile(
+    rf"[^.;\n]{{0,60}}?{_G}(?:insert|substitute|add|omit)\b(?!{_G}(?:to|for){_G}the)", re.IGNORECASE
+)
+_EDITED_BEFORE = re.compile(
+    rf"(?:\b(?:omit|(?:deleted|removed|omitted){_G}from|inserted{_G}(?:in|into|after|before)"
+    rf"|existing){_G}(?:the{_G})?|\b(?:insert|substitute|before|after|for)[\s—:-]*[“\"][^”\"\n]{{0,40}})$",
+    re.IGNORECASE,
+)
+_FORM_BEFORE = re.compile(rf"\bDocument{_G}[A-Z]\d{{2,4}}(?:[-–—]\d{{4}})?,?{_G}$")
+_AMENDING = re.compile(
+    r"\b(?:amend(?:s|ment|ing)|deed of variation|variation of lease|supplemental)\b", re.IGNORECASE
+)
+_ORDERS = re.compile(
+    rf"\b(?:insert|substitute|omit){_O}(?:[-—–:]|[“\"])|\b(?:is|are){_G}amended{_G}as{_G}follows\b",
+    re.IGNORECASE,
+)
 _CHANGED = re.compile(
     rf"[^.;\n]{{0,60}}?\b(?:is|are|shall{_G}be){_G}(?:hereby{_G})?(?:further{_G})?"
     r"(?:amended|deleted|replaced|restated|modified)\b",
@@ -183,6 +202,7 @@ class Resolver:
 
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
+        self.amends = _amends(outline.text)
         # What a number means to one clause does not change from line to line.
         self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
         # Numbers that a PDF tore off their text say where nothing is.
@@ -226,6 +246,8 @@ class Resolver:
                 word, _, ident = key.partition(" ")
                 if word == keyword and value is not None and number(ident.upper()) == value:
                     found = group
+        if not found and len(alone := self.attachments.get(keyword, [])) == 1:
+            found = alone  # "Annex A", printed as "ANNEX"
         if not found and "(" in label:
             head, marks = split_label(label)
             base = self.attachment(keyword, head, at)
@@ -630,7 +652,11 @@ def _scope(
         name = m["name"] or m["other"]
         if " ".join(name.split()).lower() in foreign:
             return "external", name
-    if amends and _CHANGED.match(after):
+    if _FORM_BEFORE.search(before):
+        return "external", ""
+    if amends and (
+        _CHANGED.match(after) or _EDITED_AFTER.match(after) or _EDITED_BEFORE.search(before)
+    ):
         return "external", ""
     if m := _OTHER_AFTER.match(after):
         name = m["name"].strip(" .,)")
@@ -649,7 +675,7 @@ def _scope(
             return "external", name
         if _LAW.search(name):
             return "external", name
-        if not name[0].isupper() or _STRUCTURE.match(name):
+        if not (name[0].isupper() or name[0].isdigit()) or _STRUCTURE.match(name):
             return ("external", name) if name.islower() and low != "agreement" else ("unknown", "")
         direct = m["how"].endswith("of") or mention.keyword in ATTACHMENTS
         if not direct or _HOLDER.match(behind):
@@ -730,7 +756,7 @@ def _scopes(
 ) -> dict[int, tuple[ReferenceScope, str]]:
     """Decide for each mention, by ``id``, whether it cites this contract or another text."""
     scopes: dict[int, tuple[ReferenceScope, str]] = {}
-    amends = re.search(r"\bamendment\b", text[:1500], re.I) is not None
+    amends = _amends(text)
     for mention in reversed(mentions):
         scope = _scope(text, mention, own, foreign, amends=amends)
         box = mention.container
@@ -775,6 +801,8 @@ def _fill(
         if plain:
             resolver.known[at] = result
     status = result.status
+    if resolver.amends and status == "missing" and not mention.this:
+        scope = status = "external"  # the numbers are those of the document it changes
     targets = tuple(c.id for c in result.clauses)
     if mention.of_term is not None:
         status, targets = "partial", ()
@@ -852,6 +880,11 @@ def _relation(text: str, pos: int) -> ReferenceRelation:
     return "refers_to"
 
 
+def _amends(text: str) -> bool:
+    """Whether this document changes another one, whose numbers it then cites."""
+    return _AMENDING.search(text, 0, 1500) is not None or len(_ORDERS.findall(text)) > 4
+
+
 def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | None:
     """Find what "this Section" means where it is written."""
     chain = outline.chain(here)
@@ -869,6 +902,10 @@ def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | 
     if keyword in {"section", "clause"}:
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
         return numbered[0] if numbered else None
+    if keyword == "paragraph" and here is not None and len(here.marks) == 1:
+        above = outline.by_id.get(here.parent or "")
+        if here.marks[0].isdigit() and above is not None and above.number and not above.marks:
+            return above  # in UK drafting "(2)" is a sub-paragraph
     if keyword == "paragraph":
         return next((c for c in chain if c.kind == "clause"), None)
     return None

@@ -214,3 +214,73 @@ def test_a_number_after_a_ruled_line_opens_a_clause() -> None:
 def test_an_exhibit_after_a_very_short_agreement() -> None:
     text = "1. Form. The form is in Exhibit A.\n\nEXHIBIT A\n\nForm of Order\n\n1. Fee. Text.\n"
     assert targets(text) == [("Exhibit A", "resolved", ["EXHIBIT "])]
+
+
+UK = "1. Rent. Text.\n2. Repair. Text.\n3. Notice. Text.\n4. Law. Text.\n"
+
+
+@pytest.mark.parametrize(
+    ("words", "found"),
+    [
+        ("See condition 3.", ["3. Notic"]),
+        ("See Clause \u200e2.", ["2. Repai"]),
+        ("See clauses 2 to 4.", ["2. Repai", "3. Notic", "4. Law. "]),
+        ("Pay under clause 1, 2 or 3 as the case may be.", ["1. Rent.", "2. Repai", "3. Notic"]),
+        ("Pay under Clause\n\n3) on the last day.", ["3. Notic"]),
+    ],
+)
+def test_uk_ways_to_cite_a_clause(words: str, found: list[str]) -> None:
+    got = targets(f"{UK}5. Other. {words}\n")
+    assert [t for _, status, ts in got for t in ts if status == "resolved"] == found
+
+
+def test_a_number_alone_is_a_reference_only_to_a_clause_that_exists() -> None:
+    text = "7.1 Fee. Text.\n7.2 Late. The fee set in 7.1 rises. The fee grew from 2.5 to 3.5.\n"
+    assert targets(text) == [("7.1", "resolved", ["7.1 Fee."])]
+
+
+@pytest.mark.parametrize("name", ["The First Schedule", "THE FIRST SCHEDULE"])
+def test_schedules_named_by_an_ordinal(name: str) -> None:
+    text = f"{UK}5. Land. The land is in the First Schedule.\n\n{name}\n\nThe land at Low Farm.\n"
+    [(_, status, found)] = targets(text)
+    assert (status, [f.lower() for f in found]) == ("resolved", ["first sc"])
+
+
+def test_a_schedule_with_no_number() -> None:
+    text = f"{UK}5. Land. The land is in the Schedule to this Lease.\n\nTHE SCHEDULE\n\nLow Farm.\n"
+    assert "Schedule" in full(text)
+
+
+def test_an_annex_with_no_letter() -> None:
+    text = f"{UK}5. Form. The form is at Annex A.\n\nANNEX: FORM OF NOTICE\n\nTo the owner.\n"
+    assert targets(text) == [("Annex A", "resolved", ["ANNEX: F"])]
+
+
+def test_the_exhibit_a_contract_was_filed_under_and_its_own() -> None:
+    text = (
+        f"EXHIBIT B: Offered Lease\n\n{UK}5. Cover. The cover is in Exhibit B.\n\n"
+        "EXHIBIT A: Rules\n\nNo noise.\n\nEXHIBIT B: Insurance\n\nThe cover is ten dollars.\n"
+    )
+    a = analyze(text)
+    [ref] = [r for r in a.references if r.label == "Exhibit B"]
+    [target] = [c for c in a.clauses if c.id in ref.targets]
+    assert target.start == text.index("EXHIBIT B: Insurance")
+
+
+def test_a_schedule_of_an_agreement_named_by_its_year() -> None:
+    text = f"{UK}5. Past. Paragraph 2 of Schedule 3 to the 2016 Agreement applied.\n"
+    assert {status for _, status, _ in targets(text)} == {"external"}
+
+
+def test_edits_to_another_document() -> None:
+    text = (
+        "Deed of Variation\n\n1. Changes. Text.\n2. Omit paragraph 1.\n"
+        '3. After paragraph 2 insert "or later".\n4. See clause 1 of this Deed.\n'
+    )
+    assert [s for _, s, _ in targets(text)] == ["external", "external", "resolved"]
+
+
+def test_a_number_split_by_a_space() -> None:
+    lines = "".join(f"5.{n} Item. Text.\n" for n in range(1, 12))
+    text = f"{lines}5.1 2 Part of it. Text.\n5.13 More. See Clause 5.12.\n"
+    assert targets(text) == [("5.12", "resolved", ["5.1 2 Pa"])]

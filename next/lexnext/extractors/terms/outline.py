@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
 from typing import Any, Literal
 
-from .labels import letters, number, readings
+from .labels import ORDINALS, letters, number, readings
 from .mentions import ATTACHMENTS, NOT_IDS, Mention, page_footers, split_label
 from .model import Clause, ClauseKind, Range
 
@@ -30,6 +30,12 @@ _ATTACHMENT = re.compile(
     r"|[IVX]{1,5}(?!\w)"
     r"|[A-Z]{1,2}(?:[.-]?\d{1,3})*(?:-[A-Z])?|(?i:one|two|three|four|five|six|seven|eight|nine"
     r"|ten))[\"”'’]?(?![\w]))?"
+)
+# "The First Schedule to the Mortgage" and "THE SCHEDULE" as titles
+_ORDINAL_TITLE = re.compile(
+    rf"^[ \t\xa0]*(?:(?:the[ \t\xa0]+)?(?P<id>{'|'.join(ORDINALS)})|the)[ \t\xa0]+"
+    r"(?P<word>schedule|appendix)\b",
+    re.MULTILINE | re.IGNORECASE,
 )
 _PART = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<word>PART|Part)[ \t\xa0]+(?P<id>[A-Z]|\d{1,2}"
@@ -127,6 +133,14 @@ def _line_start(text: str, pos: int) -> bool:
     return i >= 7 and text[i] in "-_=*" and len(set(text[i - 7 : i + 1])) == 1  # a ruled line
 
 
+def _over_part(text: str, pos: int) -> bool:
+    """Whether "PART I" is the next line, so that what stands here is a title."""
+    return (
+        re.match(r"[ \t]*\n\s*(?:PART|Part)[ \t]+(?:[A-Z]|[IVX]+|\d)\b", text[pos : pos + 40])
+        is not None
+    )
+
+
 def _after_page_number(text: str, m: re.Match[str]) -> bool:
     """Whether only a page number stands before this on its line, and a title follows."""
     return bool(
@@ -214,11 +228,17 @@ class _Collector:
                 continue
             if m.start() in footers:
                 continue
-            line = _line_start(text, m.start()) or _after_page_number(text, m)
+            boxed = text[max(0, m.start() - 1) : m.start()] == "[" and _line_start(
+                text, m.start() - 1
+            )  # "[Appendix 1]" in a form
+            sure = boxed or (
+                m["id"] is not None and _over_part(text, m.end()) and not self._cited(m.start())
+            )
+            line = sure or _line_start(text, m.start()) or _after_page_number(text, m)
             upper = m["word"].isupper()
             rest = text[m.end() : m.end() + 60]
             if m["id"] is None:
-                eol = re.match(r"[ \t\xa0]*(?:\r?\n|$)", rest)
+                eol = re.match(r"[ \t\xa0]*(?:\r?\n|$|:[ \t]*[A-Z]{2})", rest)
                 if not (line and eol and upper) or m["word"] not in {
                     "SCHEDULE",
                     "APPENDIX",
@@ -238,6 +258,7 @@ class _Collector:
                     continue
                 if (
                     not upper
+                    and not sure
                     and _before(text, m.start()) not in _STOPS | {""}
                     and not _after_page_number(text, m)
                     and not _blank_line(text, m.start())
@@ -261,6 +282,24 @@ class _Collector:
                     m[0],
                     line=line,
                     word=m["word"].lower().removesuffix("ure"),
+                )
+            )
+
+        for m in _ORDINAL_TITLE.finditer(text):
+            if not _titles_page(text, m):
+                continue
+            word = m["word"].lower().removesuffix("ure")
+            ident = str(ORDINALS[m["id"].lower()]) if m["id"] else ""
+            self.marks = [k for k in self.marks if not m.start() <= k.start < m.end()]
+            label = f"{word.capitalize()} {ident}".strip()
+            self.marks.append(
+                _Mark(
+                    m.start("id" if ident else "word"),
+                    m.end(),
+                    "attachment",
+                    label,
+                    line=True,
+                    word=word,
                 )
             )
 
@@ -376,6 +415,15 @@ class _Collector:
             self.marks.append(
                 _Mark(m.start(), m.end(), "decimal", m[0], value, line=line, weak=weak)
             )
+        numbers = {m.number for m in self.marks if m.kind == "decimal"}
+        for mark in self.marks:  # "5.1 2 Part of", which is 5.12 after 5.11
+            if mark.kind == "decimal" and mark.line and len(mark.number) > 1:
+                tail = re.match(r"[ \t](\d)(?=[ \t]+[A-Z])", text[mark.end : mark.end + 5])
+                if tail and mark.text[-1:].isdigit():
+                    whole = (*mark.number[:-1], int(f"{mark.number[-1]}{tail[1]}"))
+                    if (*whole[:-1], whole[-1] - 1) in numbers and whole not in numbers:
+                        mark.number, mark.end = whole, mark.end + tail.end()
+                        mark.text = ".".join(map(str, whole))
         for m in _SPACED_DOT.finditer(text):
             if not self._cited(m.start()):
                 self.marks.append(
@@ -483,6 +531,19 @@ def _is_loud(text: str, pos: int) -> bool:
         r"[^A-Za-z]", "", re.split(r"[.:\n]", text[pos : pos + 40].lstrip(" .\t\n"), maxsplit=1)[0]
     )
     return len(title) > 3 and sum(c.isupper() for c in title) > 0.85 * len(title)
+
+
+def _titles_page(text: str, m: re.Match[str]) -> bool:
+    """Whether "The First Schedule" is a title and not the start of a line of a sentence."""
+    if m["id"] is None and not m["word"].isupper():
+        return False
+    rest = text[m.end() : m.end() + 120].split("\n", 1)[0].strip(" \t\r\xa0")
+    return (
+        m["word"][0].isupper()
+        and _blank_line(text, m.start())
+        and (not rest or re.match(r"(?:[-–—:(\[]|[A-Z]|to the [A-Z])", rest) is not None)
+        and not rest.endswith((".", ";", ","))
+    )
 
 
 def _blank_line(text: str, pos: int) -> bool:
@@ -859,10 +920,16 @@ def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
             before = text[: mark.start].strip()
             if len(before) < 200 and re.search(r"\d{1,2}(?:\.|-|\(|$)|[A-Z]$", mark.text):
                 name = _attachment_name(mark).lower()  # often printed again above the signatures
+                own = re.search(
+                    rf"\b(?:in|to|as|at|see|under)[ \t\xa0]+{re.escape(name)}(?![\w.-]*\w)",
+                    text[mark.end :],
+                    re.IGNORECASE,
+                )  # the agreement has an exhibit with the same name
                 return [
                     m
                     for m in marks
-                    if m.kind != "attachment" or _attachment_name(m).lower() != name
+                    if m is not mark
+                    and (own or m.kind != "attachment" or _attachment_name(m).lower() != name)
                 ]
         if mark.start > 4000:
             break
@@ -959,7 +1026,7 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
         j = i
         while j + 1 < len(where) and where[j + 1] == where[j] + 1 and gap[where[j]] < 260:
             j += 1
-        if j > i:
+        if j > i and not (i > 0 and _carries_on(text, marks, where[i - 1], where[i])):
             later = set(names[j + 1 :])
             for k in range(i, j + 1):
                 rest = text[marks[where[k]].end : marks[where[k]].start + gap[where[k]]].strip(
@@ -987,6 +1054,20 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
         i = j + 1
     listed += [marks[k] for k in sorted(drop)]
     return [m for k, m in enumerate(marks) if k not in drop], listed
+
+
+def _carries_on(text: str, marks: list[_Mark], a: int, b: int) -> bool:
+    """Whether attachment B, a title alone, comes right after an attached Exhibit A."""
+    one, two = (_attachment_name(marks[k]).rsplit(" ", 1) for k in (a, b))
+    if one[0] != two[0] or len(one) != 2 or len(two) != 2:
+        return False
+    if len(one[1]) == len(two[1]) == 1 and one[1].isalpha():
+        follows = ord(two[1]) - ord(one[1]) == 1
+    else:
+        x, y = number(one[1]), number(two[1])
+        follows = x is not None and y is not None and x[:-1] == y[:-1] and y[-1] - x[-1] == 1
+    body = marks[b].start - marks[a].end
+    return follows and body > 400 and _blank_line(text, marks[b].start)
 
 
 def _looks_like_contents(text: str, marks: list[_Mark]) -> bool:

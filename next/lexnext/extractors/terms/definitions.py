@@ -110,6 +110,11 @@ _PLAIN = re.compile(
     r"|&)[ \xa0])*(?:[A-Z(][\w’'&/.()-]*|\d[\w.-]*)){0,8})"
     r"(?P<aside>[ \xa0]*[:,]?[ \xa0]*(?:\([^()\n]{1,60}\))?[ \xa0]*)$"
 )
+# "Varied lease means", at the start of a line
+_LOWER = re.compile(
+    r"(?:^|\n)[ \t]*(?P<term>[A-Z][a-z]+(?: (?!this|that|which|by|any)[a-z]+){1,3})"
+    r"(?P<aside>)[ \xa0]*$"
+)
 _ROW = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?:(?:[Tt]he"
     r"|[Aa]n?)[ \xa0])?[“\"‘']?(?P<term>[A-Z][\w’'&/.-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|in"
@@ -122,7 +127,13 @@ _LOOSE_BRACKET = re.compile(
     r"(?P<lead>(?:(?i:the|he|an?|each|both|collectively|collective|individually|together"
     r"|jointly|hereinafter|hereafter|herein|referred\s+to\s+as|called|as|and|or)[,\s]+)*)"
     r"(?P<open>[\"“”'‘’]?)\s*(?P<term>[A-Z][\w’'&/.-]*(?:\s(?:(?:of|and|or|the|to|for|in|on|by"
-    r"|with|&)\s)*[A-Z][\w’'&/.-]*){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:;[^()]*)?"
+    r"|with|&)\s)*[A-Z][\w’'&/.-]*){0,6})\s*(?P<close>[\"“”'‘’]?)\s*(?:(?:,\s*|\s+or\s+)(?:you|your|us|we|our|ours)\b)*(?:;[^()]*)?"
+)
+# "clause 9 (Dispute Resolution)" gives the title of the clause
+_CITED_PART = re.compile(
+    r"\b(?:clauses?|sections?|articles?|paragraphs?|parts?|schedules?|exhibits?|annex|appendix"
+    r"|conditions?|rules?|items?)[\s\xa0]+[\w.()\u200e-]+[\s\xa0]*$",
+    re.IGNORECASE,
 )
 _BORROWED = re.compile(
     r"[\s,]*\(?(?:as|which)\s+(?:such|that|this|the)?\s*(?:terms?|phrase|expression)\s+(?:is"
@@ -549,6 +560,8 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
         elif _after_party(text, start) and uses(m["term"]) > 1:
             sure.append(item)  # "Acme Limited, a company registered in England (Supplier)"
             plain += bool(m["lead"])
+        elif _CITED_PART.search(text[max(0, start - 40) : start]):
+            continue
         elif m["lead"]:
             led.append(item)
         elif _abbreviates(text, start, m["term"]):
@@ -560,6 +573,11 @@ def _unquoted_brackets(text: str, brackets: dict[int, int], taken: set[int]) -> 
     ):  # this contract defines its terms so
         sure += led
         sure += [f for f in bare if uses(f.term) > 2]
+        return sure
+    sure += [f for f in led if text[f.start - 4 : f.start].lower() == "the " and uses(f.term) > 1]
+    again = [f for f in bare if uses(f.term, f.end) > 0 and text[f.start - 2].isspace()]
+    if len(again) >= 3 and len(again) > 2 * quoted:
+        sure += again
     return sure
 
 
@@ -599,7 +617,9 @@ def _abbreviates(text: str, pos: int, short: str) -> bool:
     initials = "".join(
         w[0] for w in re.findall(r"[A-Za-z][\w’']*", text[max(0, pos - 90) : pos]) if w[0].isupper()
     )
-    return short in initials[-len(short) - 3 :]
+    words = re.findall(r"[A-Za-z]+", text[max(0, pos - 90) : pos])
+    every = "".join(w[0] for w in words[-len(short) :]).upper()
+    return short in initials[-len(short) - 3 :] or short == every
 
 
 def _denied(text: str, pos: int) -> bool:
@@ -752,10 +772,12 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
         clause = outline.at(v.start())
         if clause is not None and low < clause.label_end < v.start():
             low = clause.label_end
-        m = _PLAIN.search(text[low : v.start()])
+        m = _PLAIN.search(text[low : v.start()]) or (
+            _LOWER.search(text[low : v.start()]) if v[0].startswith("means") else None
+        )
         if m is None:
             continue
-        verb, start = v[0], low + m.start()
+        verb, start = v[0], low + m.start("term")
         term = m["term"].strip()
         if start in taken or start + 1 in taken:
             continue
@@ -763,7 +785,7 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
         if article:
             start += article.end()
             term = term[article.end() :]
-        if _COMMON_OPENERS.match(term) or not _opens(text, low + m.start(), outline):
+        if _COMMON_OPENERS.match(term) or not _opens(text, low + m.start("term"), outline):
             continue
         if verb.endswith("mean") and " " not in verb and not term.endswith("s"):
             continue

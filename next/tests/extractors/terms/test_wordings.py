@@ -253,3 +253,22 @@ def test_an_undefined_term_is_only_possible() -> None:
         "Report."
     )
     assert [(f.kind, f.likely) for f in analyze(text).findings] == [("undefined_term", False)]
+
+
+def test_terms_in_brackets_without_quotation_marks() -> None:
+    text = (
+        "1. Term. The lease (Lease) starts on the first day (Start Date) and ends on the last day "
+        "(End Date). The Lease binds both. The Start Date and the End Date are fixed.\n"
+        "2. Disputes. See clause 9 (Dispute Resolution). Dispute Resolution is slow.\n"
+    )
+    assert [d.term for d in analyze(text).definitions] == ["Lease", "Start Date", "End Date"]
+
+
+def test_one_term_in_brackets_after_the() -> None:
+    text = "1. Rates. The rates change (the New Rates). The New Rates apply (the Board said).\n"
+    assert [d.term for d in analyze(text).definitions] == ["New Rates"]
+
+
+def test_a_term_with_words_in_small_letters() -> None:
+    text = "1. Terms\n\nVaried lease means the lease as changed.\n\nThe Varied lease binds both.\n"
+    assert [d.term for d in analyze(text).definitions] == ["Varied lease"]
