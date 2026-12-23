@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import importlib
 import importlib.util
-import threading
 from collections import Counter
 from collections.abc import Callable
 from pathlib import PurePath
@@ -34,8 +33,6 @@ class Library:
         self.readers: dict[str, Callable[[bytes], Any]] = {}
         self.missing: dict[str, str] = {}
         self._documents: dict[str, Any] = {}
-        # The server answers requests side by side, but PDFium is not made for that.
-        self._reading = threading.Lock()
         for ending, (module, function) in READERS.items():
             try:
                 found = importlib.import_module(f"{CORE}.{module}")
@@ -63,8 +60,7 @@ class Library:
         if reader is None:
             raise ReadError("This kind of file cannot be read here.")
         try:
-            with self._reading:
-                document = reader(data)
+            document = reader(data)
         except Exception as error:
             text = reason(error)
             raise ReadError(f"This file was not read: {text.rstrip('.')}.") from error
@@ -88,14 +84,14 @@ class Library:
 
 def reason(error: Exception) -> str:
     """Say why a file could not be read, without repeating anything from the file."""
-    name = type(error).__name__
-    if name == "PdfReadError":
-        if "password" in str(error).lower():
-            return "it needs a password. Save a copy without one and open that"
+    code = getattr(error, "code", None)
+    if code == "pdf.password":
+        return "it needs a password. Save a copy without one and open that"
+    if code == "pdf.damaged":
         return "it is damaged or is not a PDF"
     # The Word reader's errors carry a plain message without contract text.
-    message = getattr(error, "message", None) if hasattr(error, "code") else None
-    return str(message or f"it could not be opened ({name})")
+    message = getattr(error, "message", None) if code else None
+    return str(message or f"it could not be opened ({type(error).__name__})")
 
 
 def pages(document: Any) -> list[list[int]]:

@@ -175,13 +175,17 @@ def test_the_extractor_gets_the_whole_document() -> None:
 
 
 class PdfReadError(ValueError):
-    """Stands in for the PDF reader's error, which is known by its name."""
+    """Stands in for the PDF reader's error, which is known by its code."""
+
+    def __init__(self, code: str) -> None:
+        super().__init__("secret clause")
+        self.code = code
 
 
 def test_pdf_files_get_page_numbers_and_plain_errors() -> None:
     def read_pdf(data: bytes) -> Any:
         if data in (b"locked", b"bad"):
-            raise PdfReadError("Incorrect password" if data == b"locked" else "secret clause")
+            raise PdfReadError("pdf.password" if data == b"locked" else "pdf.damaged")
         origins = [
             SimpleNamespace(start=start, attributes=(("page", page),))
             for start, page in ((0, 1), (2, 1), (4, 2))
