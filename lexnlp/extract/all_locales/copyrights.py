@@ -9,12 +9,12 @@ __email__ = "support@contraxsuite.com"
 from collections.abc import Generator
 
 from lexnlp.extract.all_locales.languages import (
-    DEFAULT_LANGUAGE,
     LANG_DE,
     LANG_EN,
     LANG_ES,
     LANG_PT,
     Locale,
+    select_routine,
 )
 from lexnlp.extract.common.annotations.copyright_annotation import CopyrightAnnotation
 from lexnlp.extract.de.copyrights import get_copyright_annotations as get_copyright_annotations_de
@@ -31,5 +31,5 @@ ROUTINE_BY_LOCALE = {
 
 
 def get_copyright_annotations(locale: str, text: str, return_sources: bool = False) -> Generator[CopyrightAnnotation]:
-    routine = ROUTINE_BY_LOCALE.get(Locale(locale).language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
+    routine = select_routine(ROUTINE_BY_LOCALE, Locale(locale))
     yield from routine(text, return_sources)

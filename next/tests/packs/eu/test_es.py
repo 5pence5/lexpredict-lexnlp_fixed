@@ -338,6 +338,9 @@ def test_percent() -> None:
 def test_hostile_text(piece: str) -> None:
     """Repeated beginnings of citations do not blow up."""
     text = piece * (5_000 // len(piece))
+    # The first use loads data and compiles patterns, which is not measured here.
+    references("es").find("")
+    list(identifiers("es").find(""))
     start = time.perf_counter()
     references("es").find(text)
     list(identifiers("es").find(text))

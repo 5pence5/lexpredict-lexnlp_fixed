@@ -1,0 +1,290 @@
+# SPDX-License-Identifier: MIT
+"""Decide which noun phrases name somebody who can hold a duty or a right."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+
+from . import lexicon as lx
+from .tokens import Token
+
+_COMPANY = frozenset(
+    [
+        "inc",
+        "inc.",
+        "ltd",
+        "ltd.",
+        "llc",
+        "corp",
+        "corp.",
+        "plc",
+        "gmbh",
+        "limited",
+        "incorporated",
+        "co.",
+        "l.p",
+        "lp",
+        "llp",
+        "n.v",
+        "b.v",
+        "s.a",
+        "ag",
+    ]
+)
+_QUOTED = re.compile(
+    r"[(,]\s*(?:the|each|a|an|hereinafter|collectively|together|individually|or|,|\s)*[\"“]([^\"”]{2,40})[\"”]",
+    re.I,
+)
+
+
+def is_adverb(t: Token) -> bool:
+    """Return whether the word can stand between a modal and its verb."""
+    return t.low in lx.ADVERBS or (t.low.endswith("ly") and t.low not in lx.NOT_ADVERBS)
+
+
+_STOP = (
+    lx.PREPOSITIONS | lx.SUBORDINATORS | lx.RELATIVES | lx.MODALS | lx.CONJ | lx.BE_FORMS
+    | {"has", "have", "had", "agrees", "agree", "hereby", "do", "does", "did", "so", "there", "not"}
+)  # fmt: skip
+
+
+_ACTIVE = lx.ACTION_VERBS - {"provide", "require", "set", "act", "commence", "terminate"}
+
+
+class People:
+    """Knows the parties of one text by lexicon and by how the text uses names."""
+
+    def __init__(self, toks: list[Token]) -> None:
+        self.toks = toks
+        self.names: set[str] = set()
+        seen: Counter[str] = Counter()
+        for i, t in enumerate(toks[:-1]):
+            if (
+                not (t.word and t.cap)
+                or t.low in lx.THING_NOUNS
+                or t.low in lx.DETERMINERS
+                or t.low in _STOP
+            ):
+                continue
+            n = toks[i + 1]
+            if t.low in lx.PERSON_NOUNS or t.low in lx.PRONOUNS or len(t.text) < 2:
+                continue
+            j = i + 1
+            if n.low in lx.MODALS or n.low in (
+                "agrees",
+                "acknowledges",
+                "represents",
+                "hereby",
+                "undertakes",
+                "covenants",
+            ):
+                j += n.low in lx.MODALS
+                while j < len(toks) - 1 and (is_adverb(toks[j]) or toks[j].low == "hereby"):
+                    j += 1
+                j = min(j, len(toks) - 1)
+                if (
+                    n.low not in lx.MODALS
+                    or toks[j].low in _ACTIVE
+                    or (
+                        toks[j].word
+                        and toks[j].low not in lx.EFFECT_VERBS | lx.COMPLIANCE_VERBS | lx.BE_FORMS
+                        and not self._modifier(i)
+                    )
+                ):
+                    seen[t.low] += 1
+            elif (
+                toks[i - 1].low == "by"
+                and i > 1
+                and (toks[i - 2].low.endswith("ed") or toks[i - 2].low in lx.IRREGULAR_PARTICIPLES)
+                and not (n.word and n.cap)
+                and not self._modifier(i)
+            ):
+                seen[t.low] += 1
+            elif t.low.endswith(("'s", "s'")):
+                base = t.low.removesuffix("'s")
+                if toks[i + 1].low in (
+                    "prior",
+                    "written",
+                    "consent",
+                    "request",
+                    "approval",
+                    "option",
+                    "expense",
+                    "obligations",
+                ):
+                    seen[base] += 1
+            elif n.text.lower() in _COMPANY or (
+                n.text == "," and toks[min(i + 2, len(toks) - 1)].low in _COMPANY
+            ):
+                seen[t.low] += 1
+        self.names = set(seen)
+
+    def _modifier(self, i: int) -> bool:
+        """Return whether the name follows an article, as in "the Closing"."""
+        return i > 0 and self.toks[i - 1].low in lx.DETERMINERS
+
+    def is_name(self, i: int) -> bool:
+        """Return whether the text uses this word as the name of somebody."""
+        t = self.toks[i]
+        return (t.cap and (t.low.rstrip("'") in self.names or t.low in self.names)) or (
+            t.low in _COMPANY and t.cap
+        )
+
+    def noun(self, i: int) -> bool:
+        """Return whether the token can head a noun phrase that names a person."""
+        t = self.toks[i]
+        if not t.word:
+            return False
+        if t.low.endswith("'s"):
+            return t.low in self.names
+        low = t.low.rstrip("'")
+        if low in lx.PERSON_NOUNS or self.is_name(i):
+            return True
+        if low in lx.THING_NOUNS or low in _STOP:
+            return False
+        return (
+            t.cap
+            and re.search(r"(?:[^aeiou]or|er|ee|ant|ist)s?$", low) is not None
+            and len(low) > 4
+        )
+
+    def _blank(self, i: int, b: int) -> int | None:
+        """Return the end of a template's blank for a name, as in "[Local authority's name]"."""
+        if "[" not in self.toks[i].gap:
+            return None
+        for k in range(i, min(b, i + 8)):
+            if k + 1 < len(self.toks) and "]" in self.toks[k + 1].gap:
+                return k + 1 if self.toks[k].low == "name" else None
+        return None
+
+    def phrase(self, i: int, b: int) -> int | None:
+        """If a noun phrase naming a person starts at ``i``, return the index after it."""
+        if i >= len(self.toks):
+            return None
+        t = self.toks[i]
+        if t.low in lx.PRONOUNS:
+            return i + 1
+        if blank := self._blank(i, b):
+            return blank
+        if not t.word or (t.low in _STOP - lx.RELATIVES and t.low != "both"):
+            return None
+        j, last = i, None
+        det = t.low in lx.DETERMINERS
+        if (
+            t.low in ("either", "both", "neither")
+            and i + 3 < b
+            and self.toks[i + 1].low in lx.PRONOUNS
+            and self.toks[i + 2].low in ("or", "and", "nor")
+            and self.toks[i + 3].low in lx.PRONOUNS
+        ):
+            return i + 4  # "either you or we"
+        if det:
+            j += 1
+            if (
+                t.low == "that"
+                and j < b
+                and (self.toks[j].cap or self.toks[j].low in lx.DETERMINERS | lx.PRONOUNS)
+            ):
+                return None
+            if j < b and self.toks[j].low == "of":
+                inner = self.phrase(j + 1, b)
+                return self._join(inner, b) if inner else None
+            if t.low in ("either", "each", "neither", "both") and (j >= b or not self.toks[j].word):
+                return j
+            if j < b and self.toks[j].low in ("other", "others"):
+                n = j + 1
+                if (
+                    n >= b
+                    or not self.toks[n].word
+                    or self.toks[n].low in _STOP | lx.DETERMINERS
+                    or self.toks[n].low in lx.ACTION_VERBS
+                ):
+                    return n
+        elif not t.cap and not self.noun(i):
+            return None
+        for k in range(j, min(b, j + 8)):
+            w = self.toks[k]
+            if (
+                w.cap
+                and w.low in lx.PUBLIC_BODIES
+                and k + 2 < b
+                and self.toks[k + 1].low == "of"
+                and self.toks[k + 2].cap
+            ):  # "the State of New York"
+                e = k + 3
+                while e < b and self.toks[e].cap and self.toks[e].word:
+                    e += 1
+                return e
+            if not w.word:
+                if (
+                    w.text == "."
+                    and k > j
+                    and self.toks[k - 1].low in _COMPANY | {"inc", "ltd", "corp", "co"}
+                ):
+                    last = k + 1
+                    continue
+                if w.text == "," and k + 1 < b and self.toks[k + 1].low in _COMPANY and last == k:
+                    continue
+                break
+            if w.low in _STOP or (w.low in lx.DETERMINERS and k > j):
+                break
+            if last is not None and not w.cap and not self.noun(k):
+                break
+            if self.noun(k):
+                before = self.toks[k - 1]
+                if (
+                    last is None
+                    and k > j
+                    and before.low in lx.THING_NOUNS
+                    and w.low not in lx.PERSON_NOUNS
+                    and self.is_name(k)
+                    and w.low not in _COMPANY
+                ):
+                    return None  # "in carrying out the Services Acme undertakes"
+                if last is None and w.cap and not before.cap and before.low in lx.THING_NOUNS:
+                    return None  # "all information Licensor may request"
+                last = k + 1
+            elif last is not None:
+                if w.cap:
+                    return None  # "Company Products"
+                if not w.low.endswith("'s"):
+                    break
+        if last is not None and last < b and self.toks[last - 1].low.endswith("'"):
+            return None
+        return last
+
+    def _join(self, end: int, b: int) -> int:
+        """Extend over "A, B and C"."""
+        k = end
+        count = 1
+        while k < b and self.toks[k].text in (",", "and", "or", "and/or", "&", "nor"):
+            n = k + 1
+            while n < b and self.toks[n].low in ("and", "or"):
+                n += 1
+            nxt = self.phrase(n, b) if n < b else None
+            if nxt is None or self.toks[n].low == self.toks[k - 1].low:
+                break
+            if self.toks[k].text == ",":  # a comma only joins inside a list that ends in and/or
+                m = nxt
+                while (
+                    m < b
+                    and self.toks[m].text == ","
+                    and m + 1 < b
+                    and (p := self.phrase(m + 1, b))
+                ):
+                    m = p
+                if self.toks[n - 1].low in ("and", "or") and count == 1:
+                    break
+                if self.toks[n - 1].low not in ("and", "or") and not (
+                    m < b and self.toks[m].low in ("and", "or", ",")
+                ):
+                    break
+            end = k = nxt
+            count += 1
+        return end
+
+    def full_phrase(self, i: int, b: int) -> int | None:
+        """Like ``phrase``, but read "A, B and C" as one."""
+        end = self.phrase(i, b)
+        return self._join(end, b) if end is not None else None

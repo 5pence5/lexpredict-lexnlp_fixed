@@ -1,0 +1,111 @@
+Region,Court ID,Jurisdiction,Court Type,Court Name,Other Names,Alias
+PT,1001,Portugal,Tribunal Supremo,Supremo Tribunal de Justiça,,STJ
+PT,1002,Portugal,Tribunal Supremo,Supremo Tribunal Administrativo,,STA
+PT,1003,Portugal,Tribunal Constitucional,Tribunal Constitucional,,TC
+PT,1004,Portugal,Tribunal de Contas,Tribunal de Contas,,TdC
+PT,1005,Portugal,Tribunal de Conflitos,Tribunal dos Conflitos,Tribunal de Conflitos,
+PT,1006,Portugal,Tribunal da Relação,Tribunal da Relação de Lisboa,Relação de Lisboa,TRL
+PT,1007,Portugal,Tribunal da Relação,Tribunal da Relação do Porto,Relação do Porto,TRP
+PT,1008,Portugal,Tribunal da Relação,Tribunal da Relação de Coimbra,Relação de Coimbra,TRC
+PT,1009,Portugal,Tribunal da Relação,Tribunal da Relação de Évora,Relação de Évora,TRE
+PT,1010,Portugal,Tribunal da Relação,Tribunal da Relação de Guimarães,Relação de Guimarães,TRG
+PT,1011,Portugal,Tribunal Central Administrativo,Tribunal Central Administrativo Norte,Tribunal Central Administrativo do Norte|TCA Norte|TCA-Norte|TCA do Norte,TCAN
+PT,1012,Portugal,Tribunal Central Administrativo,Tribunal Central Administrativo Sul,Tribunal Central Administrativo do Sul|TCA Sul|TCA-Sul|TCA do Sul,TCAS
+PT,1013,Portugal,Tribunal Central Administrativo,Tribunal Central Administrativo Centro,Tribunal Central Administrativo do Centro|TCA Centro|TCA-Centro|TCA do Centro,TCAC
+PT,1014,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Almada,TAF de Almada,
+PT,1015,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Aveiro,TAF de Aveiro,
+PT,1016,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Beja,TAF de Beja,
+PT,1017,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Braga,TAF de Braga,
+PT,1018,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Castelo Branco,TAF de Castelo Branco,
+PT,1019,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Coimbra,TAF de Coimbra,
+PT,1020,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal do Funchal,TAF do Funchal,
+PT,1021,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Leiria,TAF de Leiria,
+PT,1022,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo de Círculo de Lisboa,TAC de Lisboa,
+PT,1023,Portugal,Tribunal Administrativo e Fiscal,Tribunal Tributário de Lisboa,,
+PT,1024,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Loulé,TAF de Loulé,
+PT,1025,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Mirandela,TAF de Mirandela,
+PT,1026,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Penafiel,TAF de Penafiel,
+PT,1027,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Ponta Delgada,TAF de Ponta Delgada,
+PT,1028,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal do Porto,TAF do Porto,
+PT,1029,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Sintra,TAF de Sintra,
+PT,1030,Portugal,Tribunal Administrativo e Fiscal,Tribunal Administrativo e Fiscal de Viseu,TAF de Viseu,
+PT,1031,Portugal,Tribunal de Competência Territorial Alargada,Tribunal da Propriedade Intelectual,,
+PT,1032,Portugal,Tribunal de Competência Territorial Alargada,"Tribunal da Concorrência, Regulação e Supervisão",,TCRS
+PT,1033,Portugal,Tribunal de Competência Territorial Alargada,Tribunal Marítimo,Tribunal Marítimo de Lisboa,
+PT,1034,Portugal,Tribunal de Competência Territorial Alargada,Tribunal Central de Instrução Criminal,,TCIC
+PT,1035,Portugal,Tribunal de Competência Territorial Alargada,Tribunal de Execução das Penas de Coimbra,TEP de Coimbra,
+PT,1036,Portugal,Tribunal de Competência Territorial Alargada,Tribunal de Execução das Penas de Évora,TEP de Évora,
+PT,1037,Portugal,Tribunal de Competência Territorial Alargada,Tribunal de Execução das Penas de Lisboa,TEP de Lisboa,
+PT,1038,Portugal,Tribunal de Competência Territorial Alargada,Tribunal de Execução das Penas do Porto,TEP do Porto,
+PT,1039,Portugal,Tribunal de Competência Territorial Alargada,Tribunal de Execução das Penas de Ponta Delgada,TEP de Ponta Delgada,
+PT,1040,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca dos Açores,Tribunal da Comarca dos Açores|Tribunal de Comarca dos Açores,
+PT,1041,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Aveiro,Tribunal da Comarca de Aveiro|Tribunal de Comarca de Aveiro,
+PT,1042,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Beja,Tribunal da Comarca de Beja|Tribunal de Comarca de Beja,
+PT,1043,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Braga,Tribunal da Comarca de Braga|Tribunal de Comarca de Braga,
+PT,1044,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Bragança,Tribunal da Comarca de Bragança|Tribunal de Comarca de Bragança,
+PT,1045,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Castelo Branco,Tribunal da Comarca de Castelo Branco|Tribunal de Comarca de Castelo Branco,
+PT,1046,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Coimbra,Tribunal da Comarca de Coimbra|Tribunal de Comarca de Coimbra,
+PT,1047,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Évora,Tribunal da Comarca de Évora|Tribunal de Comarca de Évora,
+PT,1048,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Faro,Tribunal da Comarca de Faro|Tribunal de Comarca de Faro,
+PT,1049,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca da Guarda,Tribunal da Comarca da Guarda|Tribunal de Comarca da Guarda,
+PT,1050,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Leiria,Tribunal da Comarca de Leiria|Tribunal de Comarca de Leiria,
+PT,1051,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Lisboa,Tribunal da Comarca de Lisboa|Tribunal de Comarca de Lisboa,
+PT,1052,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Lisboa Norte,Tribunal da Comarca de Lisboa Norte|Tribunal de Comarca de Lisboa Norte,
+PT,1053,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Lisboa Oeste,Tribunal da Comarca de Lisboa Oeste|Tribunal de Comarca de Lisboa Oeste,
+PT,1054,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca da Madeira,Tribunal da Comarca da Madeira|Tribunal de Comarca da Madeira,
+PT,1055,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Portalegre,Tribunal da Comarca de Portalegre|Tribunal de Comarca de Portalegre,
+PT,1056,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca do Porto,Tribunal da Comarca do Porto|Tribunal de Comarca do Porto,
+PT,1057,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca do Porto Este,Tribunal da Comarca do Porto Este|Tribunal de Comarca do Porto Este,
+PT,1058,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Santarém,Tribunal da Comarca de Santarém|Tribunal de Comarca de Santarém,
+PT,1059,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Setúbal,Tribunal da Comarca de Setúbal|Tribunal de Comarca de Setúbal,
+PT,1060,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Viana do Castelo,Tribunal da Comarca de Viana do Castelo|Tribunal de Comarca de Viana do Castelo,
+PT,1061,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Vila Real,Tribunal da Comarca de Vila Real|Tribunal de Comarca de Vila Real,
+PT,1062,Portugal,Tribunal Judicial de Comarca,Tribunal Judicial da Comarca de Viseu,Tribunal da Comarca de Viseu|Tribunal de Comarca de Viseu,
+EU,1063,União Europeia,Tribunal de Justiça,Tribunal de Justiça da União Europeia,Tribunal de Justiça da UE|Tribunal de Justiça das Comunidades Europeias|Tribunal de Justiça das Comunidades|Corte de Justiça da União Europeia,TJUE
+EU,1064,União Europeia,Tribunal Geral,Tribunal Geral da União Europeia,Tribunal Geral da UE|Tribunal de Primeira Instância das Comunidades Europeias,TGUE
+EU,1065,União Europeia,Tribunal de Contas,Tribunal de Contas Europeu,,
+INT,1066,Internacional,Tribunal Unificado de Patentes,Tribunal Unificado de Patentes,,
+INT,1067,Internacional,Tribunal de Direitos Humanos,Tribunal Europeu dos Direitos do Homem,Tribunal Europeu dos Direitos Humanos|Tribunal Europeu de Direitos Humanos|Corte Europeia de Direitos Humanos|Corte Europeia dos Direitos Humanos|Corte Europeia dos Direitos do Homem,TEDH
+INT,1068,Internacional,Tribunal de Direitos Humanos,Corte Interamericana de Direitos Humanos,Tribunal Interamericano de Direitos Humanos|Corte IDH,
+INT,1069,Internacional,Tribunal Penal Internacional,Tribunal Penal Internacional,,
+INT,1070,Internacional,Tribunal Internacional de Justiça,Tribunal Internacional de Justiça,Corte Internacional de Justiça,
+AO,1071,Angola,Tribunal Supremo,Tribunal Supremo,,
+AO,1072,Angola,Tribunal Constitucional,Tribunal Constitucional,,
+AO,1073,Angola,Tribunal de Contas,Tribunal de Contas,,
+AO,1074,Angola,Tribunal da Relação,Tribunal da Relação de Luanda,Relação de Luanda,
+AO,1075,Angola,Tribunal da Relação,Tribunal da Relação de Benguela,Relação de Benguela,
+MZ,1076,Moçambique,Tribunal Supremo,Tribunal Supremo,,
+MZ,1077,Moçambique,Tribunal Administrativo,Tribunal Administrativo,,
+CV,1078,Cabo Verde,Tribunal Supremo,Supremo Tribunal de Justiça,,STJ
+GW,1079,Guiné-Bissau,Tribunal Supremo,Supremo Tribunal de Justiça,,STJ
+ST,1080,São Tomé e Príncipe,Tribunal Supremo,Supremo Tribunal de Justiça,,STJ
+BR,1081,Federal,Tribunal de Contas,Tribunal de Contas da União,,TCU
+BR,1082,Acre,Tribunal de Contas,Tribunal de Contas do Estado do Acre,,TCE-AC
+BR,1083,Alagoas,Tribunal de Contas,Tribunal de Contas do Estado de Alagoas,,TCE-AL
+BR,1084,Amapá,Tribunal de Contas,Tribunal de Contas do Estado do Amapá,,TCE-AP
+BR,1085,Amazonas,Tribunal de Contas,Tribunal de Contas do Estado do Amazonas,,TCE-AM
+BR,1086,Bahia,Tribunal de Contas,Tribunal de Contas do Estado da Bahia,,TCE-BA
+BR,1087,Ceará,Tribunal de Contas,Tribunal de Contas do Estado do Ceará,,TCE-CE
+BR,1088,Espírito Santo,Tribunal de Contas,Tribunal de Contas do Estado do Espírito Santo,,TCE-ES
+BR,1089,Goiás,Tribunal de Contas,Tribunal de Contas do Estado de Goiás,,TCE-GO
+BR,1090,Maranhão,Tribunal de Contas,Tribunal de Contas do Estado do Maranhão,,TCE-MA
+BR,1091,Mato Grosso,Tribunal de Contas,Tribunal de Contas do Estado de Mato Grosso,,TCE-MT
+BR,1092,Mato Grosso do Sul,Tribunal de Contas,Tribunal de Contas do Estado de Mato Grosso do Sul,,TCE-MS
+BR,1093,Minas Gerais,Tribunal de Contas,Tribunal de Contas do Estado de Minas Gerais,,TCE-MG
+BR,1094,Pará,Tribunal de Contas,Tribunal de Contas do Estado do Pará,,TCE-PA
+BR,1095,Paraíba,Tribunal de Contas,Tribunal de Contas do Estado da Paraíba,,TCE-PB
+BR,1096,Paraná,Tribunal de Contas,Tribunal de Contas do Estado do Paraná,,TCE-PR
+BR,1097,Pernambuco,Tribunal de Contas,Tribunal de Contas do Estado de Pernambuco,,TCE-PE
+BR,1098,Piauí,Tribunal de Contas,Tribunal de Contas do Estado do Piauí,,TCE-PI
+BR,1099,Rio de Janeiro,Tribunal de Contas,Tribunal de Contas do Estado do Rio de Janeiro,,TCE-RJ
+BR,1100,Rio Grande do Norte,Tribunal de Contas,Tribunal de Contas do Estado do Rio Grande do Norte,,TCE-RN
+BR,1101,Rio Grande do Sul,Tribunal de Contas,Tribunal de Contas do Estado do Rio Grande do Sul,,TCE-RS
+BR,1102,Rondônia,Tribunal de Contas,Tribunal de Contas do Estado de Rondônia,,TCE-RO
+BR,1103,Roraima,Tribunal de Contas,Tribunal de Contas do Estado de Roraima,,TCE-RR
+BR,1104,Santa Catarina,Tribunal de Contas,Tribunal de Contas do Estado de Santa Catarina,,TCE-SC
+BR,1105,São Paulo,Tribunal de Contas,Tribunal de Contas do Estado de São Paulo,,TCE-SP
+BR,1106,Sergipe,Tribunal de Contas,Tribunal de Contas do Estado de Sergipe,,TCE-SE
+BR,1107,Tocantins,Tribunal de Contas,Tribunal de Contas do Estado do Tocantins,,TCE-TO
+BR,1108,Distrito Federal,Tribunal de Contas,Tribunal de Contas do Distrito Federal,,TCDF
+BR,1109,São Paulo,Tribunal de Contas,Tribunal de Contas do Município de São Paulo,,TCM-SP
+BR,1110,Rio de Janeiro,Tribunal de Contas,Tribunal de Contas do Município do Rio de Janeiro,,TCM-RJ
