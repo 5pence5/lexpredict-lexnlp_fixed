@@ -143,16 +143,17 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-36 questions about whole contracts, two or three of each of 14 kinds, `gemma4:e4b-it-qat` in Ollama on four CPU cores, about 46 seconds a question:
+The final test was 42 questions about ten whole contracts that were not used to improve the steps, three of each of 14 kinds. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took about 40 seconds a question:
 
-| | The contract answers it (28) | It is silent or blank (8) |
+| | The contract answers it (32) | It is silent or blank (10) |
 |---|---|---|
-| Right | 19 | 7 |
-| Partly right | 5 | |
-| Wrong, or an answer where there is none | 3 | 1 |
-| No answer | 1 | |
+| Right | 21 | 10 |
+| Partly right | 10 | |
+| Wrong, or an answer where there is none | 1 | 0 |
 
-These contracts were used to improve the steps, so expect less on yours. Of the 26 results marked `answered`, 20 were handled right, 3 were incomplete and 3 were wrong. Read the quotes before you rely on one.
+- 28 of the 42 were marked `answered`: 18 of those were right, 9 incomplete and 1 wrong. So an answer that stands is seldom wrong but often leaves something out. Read the clause before you rely on it.
+- On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
+- The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
 `fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
 
