@@ -232,7 +232,7 @@ class TimeExtractor:
                 attributes=attributes,
             )
             if item.link is not None:
-                yield _deadline(
+                yield deadline(
                     text,
                     (quantity.start, quantity.end),
                     item.link,
@@ -241,7 +241,7 @@ class TimeExtractor:
                 )
         for cue in found.cues:
             anchors = _anchors(text, cue.link, contract, found)
-            yield _deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
+            yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
         for span in find_spans(text, _reaches(found)):
             yield Candidate(
                 kind="period.event",
@@ -396,13 +396,14 @@ def _reaches(found: TimeScan) -> Iterator[tuple[int, int]]:
             yield min(start, link.trigger[0]), max(end, link.trigger[1])
 
 
-def _deadline(
+def deadline(
     text: str,
     span: tuple[int, int],
     link: Link,
     lengths: tuple[DurationValue | None, DurationValue | None],
     anchors: tuple[ResultLink, ...],
 ) -> Candidate:
+    """Return a deadline. ``span`` is its amount or cue, ``lengths`` its offset and shorter end."""
     start, end = span
     offset, low = lengths
     parts = [Part("offset", start, end)]
@@ -452,5 +453,6 @@ __all__ = [
     "RecurrenceValue",
     "RollValue",
     "TimeExtractor",
+    "deadline",
     "register",
 ]
