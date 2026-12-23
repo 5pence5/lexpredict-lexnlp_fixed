@@ -36,7 +36,7 @@ _KEYWORD = re.compile(
 
 # Spaces, at most one line break, and the marks for reading direction that Word leaves behind.
 _S = r"[ \t\xa0\u200b-\u200f\ufeff]"
-_GAP = rf"{_S}*(?:\r?\n{_S}*)?"
+_GAP = rf"{_S}*+(?:\r?\n{_S}*+)?+"
 _ANY_GAP = re.compile(_GAP)
 _MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
@@ -103,7 +103,7 @@ _ATTACHMENT_LABEL = re.compile(
     rf"|[A-Z]{{1,2}}(?:[.-]?\d{{1,3}})*(?:-[A-Z](?![a-z]))?{_MARK}*)(?![\w])[\"”']?"
 )
 _TITLE = re.compile(
-    r"[ \t\xa0]*\r?\n?[ \t\xa0]*[(\[]"
+    r"[ \t\xa0]*+\r?\n?[ \t\xa0]*+[(\[]"
     r"(?P<title>[\"“]?[A-Z][^()\[\]\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?)[)\]]"
 )
 _SEPARATOR = re.compile(

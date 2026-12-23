@@ -1,5 +1,7 @@
 """The terms extractor inside the engine."""
 
+import time
+
 import pytest
 
 from lexnext import extract
@@ -69,3 +71,11 @@ def test_unusual_white_space_at_an_edge(space: str) -> None:
     ):
         for found in extract(text, locale="en"):
             assert found.text == found.text.strip()
+
+
+@pytest.mark.parametrize("blank", [" ", "\t", "\xa0"])
+def test_a_long_run_of_blanks_after_a_reference_is_fast(blank: str) -> None:
+    text = f"1. Fee. It is paid as set out in clause 5.2(a){blank * 20_000}x. End.\n"
+    start = time.perf_counter()
+    extract(text, locale="en-GB")
+    assert time.perf_counter() - start < 1.0
