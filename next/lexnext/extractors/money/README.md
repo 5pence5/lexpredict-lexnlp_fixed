@@ -1,0 +1,47 @@
+# Money terms
+
+Finds amounts, percentages, multiples and ratios, says what each one is for, and turns the calculation around it into a formula that can be worked out.
+
+```python
+from lexnext.extractors.money import analyse, money
+
+text = """Licensee shall pay a royalty of 5% of Net Sales up to $1,000,000 and 3% of Net Sales
+thereafter. Liability shall not exceed the greater of $500,000 and 10% of the Fees."""
+
+found = analyse(text)
+for item in found.terms:
+    print(item.term)
+# royalty: tiered([Net Sales], slice by slice: 5% above 0 up to USD 1,000,000; 3% above USD 1,000,000)
+# liability: ≤ max(USD 500,000, 10% × [Fees])
+
+print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # USD 110,000.00
+```
+
+## What a term holds
+
+- `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
+- `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `not_a_limit` or `exact`.
+- `purpose`: liability, rent, royalty and so on, or `other`. This is the weakest part. See below.
+- `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
+- `issues`: what to check by hand.
+
+| Issue | Meaning |
+|---|---|
+| `words_and_figures_differ`, `currencies_differ` | The document contradicts itself. The first reading is used, and the other is in `alternatives` |
+| `point_read_as_thousands` | "€1.500" was read as 1,500 |
+| `minus_sign_before` | A minus sign stands before the amount. The value is still positive |
+| `irregular_digit_grouping` | Commas in odd places |
+| `part_not_read`, `too_deeply_nested` | The formula leaves something out |
+| `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
+| `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
+| `total_differs` | Instalments do not add up to the stated total |
+
+## Working things out
+
+Values are `Decimal`. Unlike things are refused rather than guessed: two currencies without an exchange rate (`fx=`), a sum per month against a one-off sum, or a bare number where a rate is needed (use `percent("5.3")`).
+
+## Known limits
+
+- English only.
+- Calculations that run over several sentences, or are set out in tables, are not joined.
+- Agreement with labels made by AI readers, on 80 CUAD passages scored once and not used for tuning: amounts with the right value and span 93% precision and 93% recall; limits 97%; formulas 67% precision and 51% recall; purpose 43%. On the 124 passages used for tuning, formulas reach 84% and 84%, and purpose 77%, so expect the lower figures on new contracts. No lawyer has checked the labels.

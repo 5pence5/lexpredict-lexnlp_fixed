@@ -2,8 +2,7 @@
 """ISO 4217 currencies and the ways contracts write them.
 
 Codes and minor units follow the ISO 4217 list published by SIX on 2026-09-17. Withdrawn codes
-stay readable,
-because old contracts still use them.
+stay readable, because old contracts still use them.
 """
 
 from __future__ import annotations
