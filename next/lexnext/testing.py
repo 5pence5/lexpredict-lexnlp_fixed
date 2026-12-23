@@ -173,7 +173,7 @@ def check_scaling(
 
 
 _SMALL: Final = 1000  # characters that any extractor should read at once, on any machine
-_LINEAR: Final = 2.8  # twice the text should take twice the time; a square takes four times
+_LINEAR: Final = 8  # four times the text should take four times the time; a square takes 16
 
 
 def _too_slow(run: Callable[[int], float], size: int, seconds: float) -> float | None:
@@ -188,8 +188,8 @@ def _too_slow(run: Callable[[int], float], size: int, seconds: float) -> float |
     if taken < seconds:
         return None
     if size > _SMALL and taken < 10 * seconds:
-        half = min(run(size // 2), run(size // 2))
-        if taken < _LINEAR * half:
+        quarter = min(run(size // 4), run(size // 4))
+        if taken < _LINEAR * quarter:
             return None
     return taken
 
