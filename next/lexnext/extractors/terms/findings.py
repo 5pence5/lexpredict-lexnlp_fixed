@@ -989,8 +989,11 @@ def _outside_scope(
             ):
                 places[u.definition].append(u)
     where = {d.id: d for d in definitions}
+    leaks = Counter(where[x].scope for x in places)
     for id_, found in places.items():
         d = where[id_]
+        if leaks[d.scope] > 2:
+            continue  # that clause defines terms for the whole contract, whatever it says
         limit = outline.by_id[d.scope or ""]
         report.add(
             "used_outside_scope",

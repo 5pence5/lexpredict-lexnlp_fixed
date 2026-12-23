@@ -284,3 +284,14 @@ def test_a_number_split_by_a_space() -> None:
     lines = "".join(f"5.{n} Item. Text.\n" for n in range(1, 12))
     text = f"{lines}5.1 2 Part of it. Text.\n5.13 More. See Clause 5.12.\n"
     assert targets(text) == [("5.12", "resolved", ["5.1 2 Pa"])]
+
+
+def test_the_only_schedule_cited_on_its_own() -> None:
+    text = f"{UK}5. Rights. They are in the Schedule.\n\nTHE SCHEDULE\n\nA right of way.\n"
+    [(label, status, found)] = targets(text)
+    assert (label, status, found) == ("Schedule", "resolved", ["SCHEDULE"])
+
+
+def test_a_numbered_form_is_another_document() -> None:
+    text = f"{UK}5. Cost. The cost in Section 2 of HUD-92264 applies. See paragraph 3.\n"
+    assert [s for _, s, _ in targets(text)] == ["external", "resolved"]

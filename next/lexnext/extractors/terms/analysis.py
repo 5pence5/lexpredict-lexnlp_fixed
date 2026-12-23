@@ -221,7 +221,12 @@ def _limit(text: str, start: int, end: int, *, opening: bool) -> re.Match[str] |
             m["how"].lower().startswith("for") and _THEN_TERM.match(text, m.end())
         ):
             continue  # "as used in Section 5" may be a pointer to that section
-        if _NO_LIMIT.match(text, m.end()):
+        if _NO_LIMIT.match(text, m.end()) or (
+            not m["how"].lower().startswith("for")
+            and re.search(
+                r"\bthis\s+(?:agreement|contract|deed|lease)\b", text[start : m.start()], re.I
+            )
+        ):
             continue
         if m["how"].lower() != "in" or (opening and not text[start : m.start()].strip(" \t\xa0(")):
             return m
@@ -251,6 +256,8 @@ class _Scopes:
             m = _limit(text, d.end, high, opening=False)
         if m is not None and (found := self._named(m, chain)):
             return found
+        if d.kind == "inline":
+            return None  # (the "Products") names something, wherever it stands
         for clause in chain:
             after, scope = self._lead(clause)
             if scope and d.start >= after:
@@ -271,6 +278,11 @@ class _Scopes:
                     r"\b(?:follow|mean|defin|terms?)", self.text[clause.label_end : colon], re.I
                 ):
                     m = None
+            opening = self.text[clause.start : max(colon, clause.start)]
+            if m and re.search(
+                r"\bthis\s+(?:agreement|contract|deed|lease|licen[cs]e)\b", opening, re.I
+            ):
+                m = None  # "Terms used in this Agreement have the meanings given in this Section:"
             self._leads[clause.id] = (
                 colon,
                 self._named(m, self.outline.chain(clause)) if m else None,

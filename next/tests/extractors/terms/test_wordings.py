@@ -323,3 +323,32 @@ def test_a_term_used_outside_the_clause_it_was_defined_for() -> None:
     )
     assert faults(text) == [("used_outside_scope", "Storm")]
     assert faults(text.replace("clause 1,", "clause 1 and elsewhere in this Deed,")) == []
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Terms used in this Agreement have the meanings given in this Section:",
+        "The definitions in this clause apply in this Agreement:",
+    ],
+)
+def test_the_definitions_clause_is_not_a_limit(words: str) -> None:
+    text = f'1. {words}\n"Storm" means wind of force ten.\n2. Claims. The buyer reports a Storm.\n'
+    a = analyze(text)
+    assert [d.scope for d in a.definitions] == [None]
+    assert not a.findings
+
+
+def test_a_limit_to_one_paragraph() -> None:
+    text = (
+        '1. Pay.\n(a) First. Text.\n(b) For the purposes of this paragraph (b), "Day" means a day.\n'
+        "2. Law. Text.\n"
+    )
+    a = analyze(text)
+    [d] = a.definitions
+    assert d.scope == next(c.id for c in a.clauses if c.full == "1(b)")
+
+
+def test_who_issued_a_document_is_not_the_document() -> None:
+    text = '1. Terms. "Ratio" has the meaning given in notes issued by the Board.\n'
+    assert [d.instrument for d in analyze(text).definitions] == [""]

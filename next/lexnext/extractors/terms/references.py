@@ -683,7 +683,7 @@ def _scope(
         titled = re.search(r"\b(?:the|that|such|said)\b", m["which"])
         short = re.fullmatch(r"[A-Z]{2,6}", name)
         far = titled and (" " in name or short or mention.keyword in ATTACHMENTS)
-        if _INSTRUMENT.search(name) or far:
+        if _INSTRUMENT.search(name) or far or re.fullmatch(r"[A-Z]{2,5}[- ]?\d{3,6}", name):
             return "external", name
         return "unknown", name if titled else ""
     return "unknown", ""
@@ -821,7 +821,7 @@ def _fill(
         blank,
         start=item.start,
         end=item.end,
-        label=_full_label(mention, item, result, scope),
+        label=_full_label(mention, item, result, scope).strip(),
         scope=scope,
         status=status,
         targets=targets,

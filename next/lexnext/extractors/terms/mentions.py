@@ -66,6 +66,16 @@ _ORDINAL = re.compile(
     rf"\b(?P<id>{'|'.join(w.capitalize() for w in ORDINALS)})[ \t\xa0]+"
     r"(?P<word>Schedule|Appendix|Annex(?:ure)?)(?![\w’'-])"
 )
+# "the rights set out in the Schedule", when a title says THE SCHEDULE and nothing else
+_ONLY_TITLE = re.compile(
+    r"^[ \t]*(?:(?:THE[ \t]+)?(?:SCHEDULE|APPENDIX|ANNEX(?:URE)?)[ \t]*(?:$|:)"
+    r"|THE[ \t]+SCHEDULE\b)",
+    re.MULTILINE,
+)
+_THE_ONLY = re.compile(
+    r"\b(?:in|to|of|under|by|with|at|on)\s+the\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
+    r"(?![\w’'-])(?!\s+(?:[\dA-Z(]|(?:to|of)\s+(?:the|that|such|an?)\b))"
+)
 _PLAIN = r"\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*"
 # "as specified in 7.1.1", "in accordance with 8.2 or 8.3"
 _NUMBER_ALONE = re.compile(
@@ -234,7 +244,7 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
         return (m.start(), m.end(), m[0]) if m else None
     if m["letter"] and (
         keyword not in {"part", "recital", "section", "paragraph", "article"}
-        or not word[0].isupper()
+        or not (word[0].isupper() or (keyword == "paragraph" and not _is_plural(word)))
     ):
         return None
     if m["word"] and not word[0].isupper():
@@ -424,6 +434,12 @@ def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
         covered = i >= 0 and spans[i][1] > start
         if not covered and all(item.label.split("(")[0] in known for item in items):
             out.append(Mention(start, m.end("list"), "clause", items))
+    if _ONLY_TITLE.search(text):
+        for m in _THE_ONLY.finditer(text):
+            word = m["word"].lower().removesuffix("ure")
+            i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+            if i < 0 or spans[i][1] < m.start() - 2:  # not "paragraph 2 of the Schedule"
+                out.append(Mention(*m.span("word"), word, [Item(*m.span("word"), "", word)]))
     for m in _ORDINAL.finditer(text):
         word = m["word"].lower().removesuffix("ure")
         item = Item(*m.span(), str(ORDINALS[m["id"].lower()]), word)
