@@ -1,0 +1,356 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "8|1. The Electricity Boards"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. The Electricity Boards"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "10|3. The Electricity Boards"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "11|4. In order"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "12|5. Clauses 2"
+  },
+  {
+   "id": "a1",
+   "label": "Appendix 1",
+   "at": "14|APPENDIX 1"
+  },
+  {
+   "id": "a1a",
+   "label": "Appendix 1(a)",
+   "parent": "a1",
+   "at": "15|(a) Trade"
+  },
+  {
+   "id": "a1b",
+   "label": "Appendix 1(b)",
+   "parent": "a1",
+   "at": "20|(b) Trade"
+  },
+  {
+   "id": "a1c",
+   "label": "Appendix 1(c)",
+   "parent": "a1",
+   "at": "22|(c) Trade"
+  },
+  {
+   "id": "a1d",
+   "label": "Appendix 1(d)",
+   "parent": "a1",
+   "at": "27|(d) Trade"
+  },
+  {
+   "id": "a1e",
+   "label": "Appendix 1(e)",
+   "parent": "a1",
+   "at": "29|(e) Trade"
+  },
+  {
+   "id": "a2",
+   "label": "Appendix 2",
+   "at": "33|APPENDIX 2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pCO",
+   "name": "The Electricity Council",
+   "kind": "public_body",
+   "role": "Council",
+   "aliases": [
+    "ELECTRICITY COUNCIL",
+    "Electricity Council",
+    "Council"
+   ],
+   "not_in": [
+    "National Joint Industrial Council",
+    "National Joint Council"
+   ],
+   "at": "2|THE ELECTRICITY COUNCIL"
+  },
+  {
+   "id": "pNS",
+   "name": "North of Scotland Hydro-Electric Board",
+   "kind": "public_body",
+   "aliases": [
+    "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+   ],
+   "at": "2|NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+  },
+  {
+   "id": "pSS",
+   "name": "South of Scotland Electricity Board",
+   "kind": "public_body",
+   "aliases": [
+    "SOUTH OF SCOTLAND ELECTRICITY BOARD"
+   ],
+   "at": "2|SOUTH OF SCOTLAND ELECTRICITY BOARD"
+  },
+  {
+   "id": "pCE",
+   "name": "Central Electricity Generating Board",
+   "kind": "public_body",
+   "at": "4|Central Electricity Generating Board",
+   "note": "The Council signs on its behalf (recital 2)."
+  },
+  {
+   "id": "pEB",
+   "name": "Electricity Boards",
+   "kind": "class",
+   "aliases": [
+    "Electricity Board"
+   ],
+   "not_in": [
+    "London Electricity Board",
+    "South Eastern Electricity Board",
+    "Southern Electricity Board",
+    "South Western Electricity Board",
+    "Eastern Electricity Board",
+    "East Midlands Electricity Board",
+    "Midlands Electricity Board",
+    "South Wales Electricity Board",
+    "Merseyside and North Wales Electricity Board",
+    "Yorkshire Electricity Board",
+    "North Eastern Electricity Board",
+    "North Western Electricity Board"
+   ],
+   "at": "4#1|Electricity Board",
+   "note": "Covers the Council, the two Scottish boards, the Generating Board and the twelve Area Electricity Boards in Appendix 2, who act together."
+  },
+  {
+   "id": "pUN",
+   "name": "Unions",
+   "kind": "class",
+   "role": "Unions",
+   "aliases": [
+    "TRADE UNIONS"
+   ],
+   "at": "2|TRADE UNIONS whose names are set out in the Appendix 1",
+   "note": "The nine unions named in Appendix 1 act only as this class, so they have no records of their own."
+  },
+  {
+   "id": "pEM",
+   "name": "Electricity Board employees",
+   "kind": "class",
+   "aliases": [
+    "employees",
+    "employee"
+   ],
+   "at": "7|Electricity Board employees"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|Council",
+   "meaning": "2|THE ELECTRICITY COUNCIL",
+   "party": "pCO"
+  },
+  {
+   "id": "d2",
+   "term": "2|Employers",
+   "meaning": "2|THE ELECTRICITY COUNCIL >> THE SOUTH OF SCOTLAND ELECTRICITY BOARD"
+  },
+  {
+   "id": "d3",
+   "term": "2|Unions",
+   "meaning": "2|TRADE UNIONS whose names are set out in the Appendix 1 to this Agreement",
+   "party": "pUN"
+  },
+  {
+   "id": "d4",
+   "term": "4#1|Electricity Board",
+   "meaning": "4|the Council, the North of Scotland >> their predecessors",
+   "party": "pEB"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "9|on the termination of their contract of employment for reasons of redundancy"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1970-01-20",
+   "role": "agreement",
+   "at": "2|Twentieth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1969-12-18",
+   "role": "other",
+   "at": "6|eighteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1970-01-14",
+   "role": "other",
+   "at": "6|fourteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1970-01-13",
+   "role": "other",
+   "at": "6|thirteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1969-12-16",
+   "role": "other",
+   "at": "6|sixteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1969-12-19",
+   "role": "other",
+   "at": "6|nineteenth day of December One thousand nine hundred and sixty-nine"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8#1|shall",
+   "action": "8|apply to the First Secretary of State >> to which this Agreement applies",
+   "bearers": [
+    "pEB",
+    "pUN"
+   ],
+   "counterparties": [
+    "pEB",
+    "pUN"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "9|shall have a right to",
+   "action": "9|payments on the termination of their contract of employment >> any statutory modification thereof",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pEB"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "10|are willing to",
+   "action": "10|submit to such a tribunal >> as to the amount of such a payment",
+   "bearers": [
+    "pEB",
+    "pUN"
+   ],
+   "counterparties": [
+    "pEB",
+    "pUN"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11#3|shall",
+   "action": "11|be incorporated into each individual contract of employment >> incorporate by reference",
+   "bearers": [
+    "pEB"
+   ],
+   "counterparties": [
+    "pUN",
+    "pEM"
+   ],
+   "note": "The Boards are taken as the makers of the employment contracts."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": "2|Appendix 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "a2"
+   ],
+   "at": "4|Appendix 2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": "6|Appendix 1"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this paragraph"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "at": "12|Clauses 2 to 4"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "12|Clause 1"
+  }
+ ],
+ "consequences": [],
+ "end": "13|AS WITNESS"
+}

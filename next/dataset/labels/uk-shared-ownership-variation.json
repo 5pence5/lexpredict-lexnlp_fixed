@@ -1,0 +1,1495 @@
+{
+ "format": "1.0",
+ "id": "uk-shared-ownership-variation",
+ "language": "en",
+ "title": "Deed of variation: shared ownership flat lease (2010 model lease)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "lease amendment",
+ "split": "dev",
+ "group": "shared-ownership-variation",
+ "publisher": "Homes England",
+ "page": "https://www.gov.uk/guidance/capital-funding-guide/1-shared-ownership",
+ "url": "https://assets.publishing.service.gov.uk/media/5807576640f0b64fbe00001c/Deed_of_Variation_Flat_Lease_2010_form_of_model_lease.doc",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "49f1b625b7f72962dba8fb6714ec5356ed5238d1a1c71100a63bb1ae42258eed",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions and interpretation",
+   "at": {
+    "start": 1626,
+    "end": 2638,
+    "quote": "1 Definitions and interpretation\n\nIn this Deed the following words and expressions have the meaning specified in the Lease except when expressly stated to the contrary.\n\n1.1 Definitions\n\nProperty means [ ].\n\nLease means the Lease dated [ ] between (1) [the RP] and (2) [the Leaseholder]2 of the Property.\n\nVaried lease means the Lease amended pursuant to this Deed.\n\n1.2 Interpretation\n\n1.2.1 The headings above the clauses and the contents pages of this Deed are for reference only and shall not affect its construction.\n\n1.2.2 Any reference to a clause or schedule without further designation shall be a reference to a clause or schedule of this Deed.\n\n1.2.3 The Lease includes all or any deeds and documents supplemental to the Lease whether or not expressed to be so.\n\n1.2.4 The expression the RP means the person for the time being entitled to the reversion immediately expectant on the end of the Term howsoever it ends.\n\n1.2.5 The expression the Leaseholder includes the Leaseholder’s successors in title."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "Definitions",
+   "parent": "c1",
+   "at": {
+    "start": 1796,
+    "end": 1991,
+    "quote": "1.1 Definitions\n\nProperty means [ ].\n\nLease means the Lease dated [ ] between (1) [the RP] and (2) [the Leaseholder]2 of the Property.\n\nVaried lease means the Lease amended pursuant to this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "heading": "Interpretation",
+   "parent": "c1",
+   "at": {
+    "start": 1993,
+    "end": 2638,
+    "quote": "1.2 Interpretation\n\n1.2.1 The headings above the clauses and the contents pages of this Deed are for reference only and shall not affect its construction.\n\n1.2.2 Any reference to a clause or schedule without further designation shall be a reference to a clause or schedule of this Deed.\n\n1.2.3 The Lease includes all or any deeds and documents supplemental to the Lease whether or not expressed to be so.\n\n1.2.4 The expression the RP means the person for the time being entitled to the reversion immediately expectant on the end of the Term howsoever it ends.\n\n1.2.5 The expression the Leaseholder includes the Leaseholder’s successors in title."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.1",
+   "label": "1.2.1",
+   "parent": "c1.2",
+   "at": {
+    "start": 2013,
+    "end": 2147,
+    "quote": "1.2.1 The headings above the clauses and the contents pages of this Deed are for reference only and shall not affect its construction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.2",
+   "label": "1.2.2",
+   "parent": "c1.2",
+   "at": {
+    "start": 2149,
+    "end": 2279,
+    "quote": "1.2.2 Any reference to a clause or schedule without further designation shall be a reference to a clause or schedule of this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.3",
+   "label": "1.2.3",
+   "parent": "c1.2",
+   "at": {
+    "start": 2281,
+    "end": 2397,
+    "quote": "1.2.3 The Lease includes all or any deeds and documents supplemental to the Lease whether or not expressed to be so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.4",
+   "label": "1.2.4",
+   "parent": "c1.2",
+   "at": {
+    "start": 2399,
+    "end": 2552,
+    "quote": "1.2.4 The expression the RP means the person for the time being entitled to the reversion immediately expectant on the end of the Term howsoever it ends."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2.5",
+   "label": "1.2.5",
+   "parent": "c1.2",
+   "at": {
+    "start": 2554,
+    "end": 2638,
+    "quote": "1.2.5 The expression the Leaseholder includes the Leaseholder’s successors in title."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Variation",
+   "at": {
+    "start": 2640,
+    "end": 3096,
+    "quote": "2 Variation\n\n2.1 The provisions varied\n\nThe parties agree that the Lease is varied as set out at Schedule 1 to this Deed.\n\n2.2 Future construction\n\n2.2.1 The Lease will, from the date of this Deed, take effect and be construed taking account of the variations contained in the Varied Lease.\n\n2.2.2 The RP and the Leaseholder confirm that the covenants and conditions contained in the Lease (as varied by this Deed) are to continue in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "The provisions varied",
+   "parent": "c2",
+   "at": {
+    "start": 2653,
+    "end": 2761,
+    "quote": "2.1 The provisions varied\n\nThe parties agree that the Lease is varied as set out at Schedule 1 to this Deed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "Future construction",
+   "parent": "c2",
+   "at": {
+    "start": 2763,
+    "end": 3096,
+    "quote": "2.2 Future construction\n\n2.2.1 The Lease will, from the date of this Deed, take effect and be construed taking account of the variations contained in the Varied Lease.\n\n2.2.2 The RP and the Leaseholder confirm that the covenants and conditions contained in the Lease (as varied by this Deed) are to continue in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "parent": "c2.2",
+   "at": {
+    "start": 2788,
+    "end": 2930,
+    "quote": "2.2.1 The Lease will, from the date of this Deed, take effect and be construed taking account of the variations contained in the Varied Lease."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "parent": "c2.2",
+   "at": {
+    "start": 2932,
+    "end": 3096,
+    "quote": "2.2.2 The RP and the Leaseholder confirm that the covenants and conditions contained in the Lease (as varied by this Deed) are to continue in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Restrictions on Disposition",
+   "at": {
+    "start": 3098,
+    "end": 3734,
+    "quote": "3 Restrictions on Disposition\n\n3.1 The Tenant hereby agrees to apply at its own expense to the Land Registry to:\n\n3.1.1 register this Deed against the Leaseholder's title to the Property and the Landlord's title to the reversion immediately expectant upon the Term of the Lease [and]\n\n3.1.2 [cancel any restriction which is no longer required to be registered against the Leaseholder's title to the Property as a result of the Varied Lease]3.\n\n3.2 The Landlord consents to the applications referred to at Clause 3.1 and will provide the necessary evidence and all reasonable assistance to the Leaseholder to assist with their completion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 3129,
+    "end": 3540,
+    "quote": "3.1 The Tenant hereby agrees to apply at its own expense to the Land Registry to:\n\n3.1.1 register this Deed against the Leaseholder's title to the Property and the Landlord's title to the reversion immediately expectant upon the Term of the Lease [and]\n\n3.1.2 [cancel any restriction which is no longer required to be registered against the Leaseholder's title to the Property as a result of the Varied Lease]3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1.1",
+   "label": "3.1.1",
+   "parent": "c3.1",
+   "at": {
+    "start": 3212,
+    "end": 3381,
+    "quote": "3.1.1 register this Deed against the Leaseholder's title to the Property and the Landlord's title to the reversion immediately expectant upon the Term of the Lease [and]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1.2",
+   "label": "3.1.2",
+   "parent": "c3.1",
+   "at": {
+    "start": 3383,
+    "end": 3540,
+    "quote": "3.1.2 [cancel any restriction which is no longer required to be registered against the Leaseholder's title to the Property as a result of the Varied Lease]3."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 3542,
+    "end": 3734,
+    "quote": "3.2 The Landlord consents to the applications referred to at Clause 3.1 and will provide the necessary evidence and all reasonable assistance to the Leaseholder to assist with their completion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Contracts (Rights of Third Parties) Act 1999",
+   "at": {
+    "start": 3736,
+    "end": 3877,
+    "quote": "4 Contracts (Rights of Third Parties) Act 1999\n\nNothing in this Deed is intended to confer any benefit on any person who is not a party to it"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Charities",
+   "at": {
+    "start": 3879,
+    "end": 3947,
+    "quote": "5 [Charities\n\nInsert appropriate charities statement, if applicable]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1",
+   "label": "Schedule 1",
+   "heading": "Variations",
+   "at": {
+    "start": 4192,
+    "end": 6000,
+    "quote": "Schedule 1 – Variations]\n\n1.\n\nClause 3.19.1 is deleted and replaced with the following:\n\n\"Subject to Clause ‎3.19.5, during the Pre-Emption Period the Leaseholder shall not: assign the whole of the Premises otherwise than as permitted pursuant to the provisions of Clause ‎3.19.2 and Clause ‎3.19.3\"\n\n2.\n\nThe following wording shall be deleted from Clause 3.19.2:\n\n\"or underlet upon the terms set out in Clauses 3.19.1(a) and Clause 3.19.1(b)\"\n\n4.\n\nClause 3.19.6 shall be deleted in its entirety.\n\n5.\n\nSchedule 6 (Staircasing Provisions) – the existing paragraph 2 is deleted and replaced with the following:\n\n2 Upon payment of the sum referred to in paragraph ‎1(d) in circumstances where the Acquired Percentage has become 100%:\n\n(a) the definition of \"Acquired Percentage\" shall be amended to mean a 100% percentage interest in the Premises;\n\n(b) the Specified Rent shall be reduced to the Minimum Rent; and\n\n(c) the following provisions of this Lease shall no longer have effect:\n\n(i) Definition of \"Default\", \"Enforcement Date\", “Final Staircasing”, \"Loss\", \"Mortgagee Protection Claim\", \"Payment Sum\", “Portioned Percentage”, \"Pre-emption Period\", “Unacquired Percentage”, \"Valuer\" and \"Valuer's Certificate\";\n\n(ii) Clause ‎3.18.2;\n\n(iii) Clause ‎3.19;\n\n(iv) Clause 5.8;\n\n(v) Clause ‎8 (Mortgage protection);\n\n(v) ‎Schedule 5 (Rent Review); and\n\n(vi) this ‎Schedule 6 (Staircasing Provisions ) (except this paragraph 2).;\n\n(vii) ‎Schedule 7 (Assignment of whole to Nominated Purchasers ); and\n\n(viii) ‎Schedule 8 (Surrender by Leaseholder (Pre-emption).\n\n6.\n\nSchedule 9 – Defined Terms\n\nThe existing definition of Pre-emption Period shall be deleted and replaced with the following:\n\n“Pre-emption Period” means the period commencing on the Commencement Date and ending on the date of Final Staircasing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.1",
+   "label": "Schedule 1, paragraph 1",
+   "parent": "s1",
+   "at": {
+    "start": 4218,
+    "end": 4491,
+    "quote": "1.\n\nClause 3.19.1 is deleted and replaced with the following:\n\n\"Subject to Clause ‎3.19.5, during the Pre-Emption Period the Leaseholder shall not: assign the whole of the Premises otherwise than as permitted pursuant to the provisions of Clause ‎3.19.2 and Clause ‎3.19.3\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.2",
+   "label": "Schedule 1, paragraph 2",
+   "parent": "s1",
+   "at": {
+    "start": 4493,
+    "end": 4635,
+    "quote": "2.\n\nThe following wording shall be deleted from Clause 3.19.2:\n\n\"or underlet upon the terms set out in Clauses 3.19.1(a) and Clause 3.19.1(b)\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.4",
+   "label": "Schedule 1, paragraph 4",
+   "parent": "s1",
+   "at": {
+    "start": 4637,
+    "end": 4688,
+    "quote": "4.\n\nClause 3.19.6 shall be deleted in its entirety."
+   },
+   "note": "The Schedule prints no paragraph 3.",
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.5",
+   "label": "Schedule 1, paragraph 5",
+   "parent": "s1",
+   "at": {
+    "start": 4690,
+    "end": 5751,
+    "quote": "5.\n\nSchedule 6 (Staircasing Provisions) – the existing paragraph 2 is deleted and replaced with the following:\n\n2 Upon payment of the sum referred to in paragraph ‎1(d) in circumstances where the Acquired Percentage has become 100%:\n\n(a) the definition of \"Acquired Percentage\" shall be amended to mean a 100% percentage interest in the Premises;\n\n(b) the Specified Rent shall be reduced to the Minimum Rent; and\n\n(c) the following provisions of this Lease shall no longer have effect:\n\n(i) Definition of \"Default\", \"Enforcement Date\", “Final Staircasing”, \"Loss\", \"Mortgagee Protection Claim\", \"Payment Sum\", “Portioned Percentage”, \"Pre-emption Period\", “Unacquired Percentage”, \"Valuer\" and \"Valuer's Certificate\";\n\n(ii) Clause ‎3.18.2;\n\n(iii) Clause ‎3.19;\n\n(iv) Clause 5.8;\n\n(v) Clause ‎8 (Mortgage protection);\n\n(v) ‎Schedule 5 (Rent Review); and\n\n(vi) this ‎Schedule 6 (Staircasing Provisions ) (except this paragraph 2).;\n\n(vii) ‎Schedule 7 (Assignment of whole to Nominated Purchasers ); and\n\n(viii) ‎Schedule 8 (Surrender by Leaseholder (Pre-emption)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2",
+   "label": "Schedule 6, paragraph 2",
+   "parent": "s1.5",
+   "at": {
+    "start": 4802,
+    "end": 5751,
+    "quote": "2 Upon payment of the sum referred to in paragraph ‎1(d) in circumstances where the Acquired Percentage has become 100%:\n\n(a) the definition of \"Acquired Percentage\" shall be amended to mean a 100% percentage interest in the Premises;\n\n(b) the Specified Rent shall be reduced to the Minimum Rent; and\n\n(c) the following provisions of this Lease shall no longer have effect:\n\n(i) Definition of \"Default\", \"Enforcement Date\", “Final Staircasing”, \"Loss\", \"Mortgagee Protection Claim\", \"Payment Sum\", “Portioned Percentage”, \"Pre-emption Period\", “Unacquired Percentage”, \"Valuer\" and \"Valuer's Certificate\";\n\n(ii) Clause ‎3.18.2;\n\n(iii) Clause ‎3.19;\n\n(iv) Clause 5.8;\n\n(v) Clause ‎8 (Mortgage protection);\n\n(v) ‎Schedule 5 (Rent Review); and\n\n(vi) this ‎Schedule 6 (Staircasing Provisions ) (except this paragraph 2).;\n\n(vii) ‎Schedule 7 (Assignment of whole to Nominated Purchasers ); and\n\n(viii) ‎Schedule 8 (Surrender by Leaseholder (Pre-emption)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2a",
+   "label": "Schedule 6, paragraph 2(a)",
+   "parent": "z2",
+   "at": {
+    "start": 4924,
+    "end": 5036,
+    "quote": "(a) the definition of \"Acquired Percentage\" shall be amended to mean a 100% percentage interest in the Premises;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2b",
+   "label": "Schedule 6, paragraph 2(b)",
+   "parent": "z2",
+   "at": {
+    "start": 5038,
+    "end": 5102,
+    "quote": "(b) the Specified Rent shall be reduced to the Minimum Rent; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c",
+   "label": "Schedule 6, paragraph 2(c)",
+   "parent": "z2",
+   "at": {
+    "start": 5104,
+    "end": 5751,
+    "quote": "(c) the following provisions of this Lease shall no longer have effect:\n\n(i) Definition of \"Default\", \"Enforcement Date\", “Final Staircasing”, \"Loss\", \"Mortgagee Protection Claim\", \"Payment Sum\", “Portioned Percentage”, \"Pre-emption Period\", “Unacquired Percentage”, \"Valuer\" and \"Valuer's Certificate\";\n\n(ii) Clause ‎3.18.2;\n\n(iii) Clause ‎3.19;\n\n(iv) Clause 5.8;\n\n(v) Clause ‎8 (Mortgage protection);\n\n(v) ‎Schedule 5 (Rent Review); and\n\n(vi) this ‎Schedule 6 (Staircasing Provisions ) (except this paragraph 2).;\n\n(vii) ‎Schedule 7 (Assignment of whole to Nominated Purchasers ); and\n\n(viii) ‎Schedule 8 (Surrender by Leaseholder (Pre-emption)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c1",
+   "label": "Schedule 6, paragraph 2(c)(i)",
+   "parent": "z2c",
+   "at": {
+    "start": 5177,
+    "end": 5407,
+    "quote": "(i) Definition of \"Default\", \"Enforcement Date\", “Final Staircasing”, \"Loss\", \"Mortgagee Protection Claim\", \"Payment Sum\", “Portioned Percentage”, \"Pre-emption Period\", “Unacquired Percentage”, \"Valuer\" and \"Valuer's Certificate\";"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c2",
+   "label": "Schedule 6, paragraph 2(c)(ii)",
+   "parent": "z2c",
+   "at": {
+    "start": 5409,
+    "end": 5429,
+    "quote": "(ii) Clause ‎3.18.2;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c3",
+   "label": "Schedule 6, paragraph 2(c)(iii)",
+   "parent": "z2c",
+   "at": {
+    "start": 5431,
+    "end": 5450,
+    "quote": "(iii) Clause ‎3.19;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c4",
+   "label": "Schedule 6, paragraph 2(c)(iv)",
+   "parent": "z2c",
+   "at": {
+    "start": 5452,
+    "end": 5468,
+    "quote": "(iv) Clause 5.8;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c5",
+   "label": "Schedule 6, paragraph 2(c)(v)",
+   "parent": "z2c",
+   "at": {
+    "start": 5470,
+    "end": 5506,
+    "quote": "(v) Clause ‎8 (Mortgage protection);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c5b",
+   "label": "Schedule 6, paragraph 2(c)(v) (alternative)",
+   "parent": "z2c",
+   "at": {
+    "start": 5508,
+    "end": 5542,
+    "quote": "(v) ‎Schedule 5 (Rent Review); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c6",
+   "label": "Schedule 6, paragraph 2(c)(vi)",
+   "parent": "z2c",
+   "at": {
+    "start": 5544,
+    "end": 5619,
+    "quote": "(vi) this ‎Schedule 6 (Staircasing Provisions ) (except this paragraph 2).;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c7",
+   "label": "Schedule 6, paragraph 2(c)(vii)",
+   "parent": "z2c",
+   "at": {
+    "start": 5621,
+    "end": 5690,
+    "quote": "(vii) ‎Schedule 7 (Assignment of whole to Nominated Purchasers ); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "z2c8",
+   "label": "Schedule 6, paragraph 2(c)(viii)",
+   "parent": "z2c",
+   "at": {
+    "start": 5692,
+    "end": 5751,
+    "quote": "(viii) ‎Schedule 8 (Surrender by Leaseholder (Pre-emption)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s1.6",
+   "label": "Schedule 1, paragraph 6",
+   "parent": "s1",
+   "at": {
+    "start": 5753,
+    "end": 6000,
+    "quote": "6.\n\nSchedule 9 – Defined Terms\n\nThe existing definition of Pre-emption Period shall be deleted and replaced with the following:\n\n“Pre-emption Period” means the period commencing on the Commencement Date and ending on the date of Final Staircasing."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "RP",
+   "kind": "company",
+   "role": "RP",
+   "aliases": [
+    "Landlord"
+   ],
+   "at": {
+    "start": 1114,
+    "end": 1116,
+    "quote": "RP"
+   },
+   "note": "Clause 3 says Landlord, the Lease's word for the RP.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 18,
+     "end": 20,
+     "quote": "RP"
+    },
+    {
+     "start": 126,
+     "end": 128,
+     "quote": "RP"
+    },
+    {
+     "start": 250,
+     "end": 258,
+     "quote": "Landlord"
+    },
+    {
+     "start": 1114,
+     "end": 1116,
+     "quote": "RP"
+    },
+    {
+     "start": 1247,
+     "end": 1249,
+     "quote": "RP"
+    },
+    {
+     "start": 1311,
+     "end": 1313,
+     "quote": "RP"
+    },
+    {
+     "start": 1399,
+     "end": 1401,
+     "quote": "RP"
+    },
+    {
+     "start": 1883,
+     "end": 1885,
+     "quote": "RP"
+    },
+    {
+     "start": 2424,
+     "end": 2426,
+     "quote": "RP"
+    },
+    {
+     "start": 2942,
+     "end": 2944,
+     "quote": "RP"
+    },
+    {
+     "start": 3293,
+     "end": 3301,
+     "quote": "Landlord"
+    },
+    {
+     "start": 3550,
+     "end": 3558,
+     "quote": "Landlord"
+    },
+    {
+     "start": 4035,
+     "end": 4037,
+     "quote": "RP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Leaseholder",
+   "kind": "person",
+   "role": "Leaseholder",
+   "aliases": [
+    "Tenant"
+   ],
+   "at": {
+    "start": 1279,
+    "end": 1290,
+    "quote": "Leaseholder"
+   },
+   "note": "Clause 3.1 says Tenant for the Leaseholder.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 34,
+     "end": 45,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1279,
+     "end": 1290,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1324,
+     "end": 1335,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1410,
+     "end": 1421,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1900,
+     "end": 1911,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2579,
+     "end": 2590,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2604,
+     "end": 2615,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2953,
+     "end": 2964,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3137,
+     "end": 3143,
+     "quote": "Tenant"
+    },
+    {
+     "start": 3249,
+     "end": 3260,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3470,
+     "end": 3481,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3691,
+     "end": 3702,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 4153,
+     "end": 4164,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 4343,
+     "end": 4354,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 5725,
+     "end": 5736,
+     "quote": "Leaseholder"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 1247,
+    "end": 1249,
+    "quote": "RP"
+   },
+   "meaning": {
+    "start": 1114,
+    "end": 1116,
+    "quote": "RP"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 18,
+     "end": 20,
+     "quote": "RP"
+    },
+    {
+     "start": 126,
+     "end": 128,
+     "quote": "RP"
+    },
+    {
+     "start": 1114,
+     "end": 1116,
+     "quote": "RP"
+    },
+    {
+     "start": 1247,
+     "end": 1249,
+     "quote": "RP"
+    },
+    {
+     "start": 1311,
+     "end": 1313,
+     "quote": "RP"
+    },
+    {
+     "start": 1399,
+     "end": 1401,
+     "quote": "RP"
+    },
+    {
+     "start": 2942,
+     "end": 2944,
+     "quote": "RP"
+    },
+    {
+     "start": 4035,
+     "end": 4037,
+     "quote": "RP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1279,
+    "end": 1290,
+    "quote": "Leaseholder"
+   },
+   "meaning": {
+    "start": 1262,
+    "end": 1265,
+    "quote": "[ ]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 34,
+     "end": 45,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1279,
+     "end": 1290,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1324,
+     "end": 1335,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1410,
+     "end": 1421,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 1900,
+     "end": 1911,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2579,
+     "end": 2590,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2604,
+     "end": 2615,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 2953,
+     "end": 2964,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3249,
+     "end": 3260,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3470,
+     "end": 3481,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 3691,
+     "end": 3702,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 4153,
+     "end": 4164,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 4343,
+     "end": 4354,
+     "quote": "Leaseholder"
+    },
+    {
+     "start": 5725,
+     "end": 5736,
+     "quote": "Leaseholder"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 1813,
+    "end": 1821,
+    "quote": "Property"
+   },
+   "meaning": {
+    "start": 1828,
+    "end": 1831,
+    "quote": "[ ]"
+   },
+   "uses": [
+    {
+     "start": 106,
+     "end": 114,
+     "quote": "Property"
+    },
+    {
+     "start": 1813,
+     "end": 1821,
+     "quote": "Property"
+    },
+    {
+     "start": 1921,
+     "end": 1929,
+     "quote": "Property"
+    },
+    {
+     "start": 3276,
+     "end": 3284,
+     "quote": "Property"
+    },
+    {
+     "start": 3497,
+     "end": 3505,
+     "quote": "Property"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1834,
+    "end": 1839,
+    "quote": "Lease"
+   },
+   "meaning": {
+    "start": 1846,
+    "end": 1929,
+    "quote": "the Lease dated [ ] between (1) [the RP] and (2) [the Leaseholder]2 of the Property"
+   },
+   "uses": [
+    {
+     "start": 85,
+     "end": 90,
+     "quote": "Lease"
+    },
+    {
+     "start": 186,
+     "end": 191,
+     "quote": "Lease"
+    },
+    {
+     "start": 1359,
+     "end": 1364,
+     "quote": "Lease"
+    },
+    {
+     "start": 1443,
+     "end": 1448,
+     "quote": "Lease"
+    },
+    {
+     "start": 1535,
+     "end": 1540,
+     "quote": "Lease"
+    },
+    {
+     "start": 1743,
+     "end": 1748,
+     "quote": "Lease"
+    },
+    {
+     "start": 1834,
+     "end": 1839,
+     "quote": "Lease"
+    },
+    {
+     "start": 1850,
+     "end": 1855,
+     "quote": "Lease"
+    },
+    {
+     "start": 1955,
+     "end": 1960,
+     "quote": "Lease"
+    },
+    {
+     "start": 2291,
+     "end": 2296,
+     "quote": "Lease"
+    },
+    {
+     "start": 2357,
+     "end": 2362,
+     "quote": "Lease"
+    },
+    {
+     "start": 2707,
+     "end": 2712,
+     "quote": "Lease"
+    },
+    {
+     "start": 2798,
+     "end": 2803,
+     "quote": "Lease"
+    },
+    {
+     "start": 2924,
+     "end": 2929,
+     "quote": "Lease"
+    },
+    {
+     "start": 3024,
+     "end": 3029,
+     "quote": "Lease"
+    },
+    {
+     "start": 3370,
+     "end": 3375,
+     "quote": "Lease"
+    },
+    {
+     "start": 3532,
+     "end": 3537,
+     "quote": "Lease"
+    },
+    {
+     "start": 5141,
+     "end": 5146,
+     "quote": "Lease"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1932,
+    "end": 1944,
+    "quote": "Varied lease"
+   },
+   "meaning": {
+    "start": 1951,
+    "end": 1990,
+    "quote": "the Lease amended pursuant to this Deed"
+   },
+   "uses": [
+    {
+     "start": 1932,
+     "end": 1944,
+     "quote": "Varied lease"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2424,
+    "end": 2426,
+    "quote": "RP"
+   },
+   "meaning": {
+    "start": 2433,
+    "end": 2551,
+    "quote": "the person for the time being entitled to the reversion immediately expectant on the end of the Term howsoever it ends"
+   },
+   "party": "p1",
+   "note": "Second meaning given to RP, beside the party label in the parties block.",
+   "uses": [
+    {
+     "start": 1883,
+     "end": 1885,
+     "quote": "RP"
+    },
+    {
+     "start": 2424,
+     "end": 2426,
+     "quote": "RP"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 4947,
+    "end": 4966,
+    "quote": "Acquired Percentage"
+   },
+   "meaning": {
+    "start": 4993,
+    "end": 5035,
+    "quote": "a 100% percentage interest in the Premises"
+   },
+   "uses": [
+    {
+     "start": 4886,
+     "end": 4905,
+     "quote": "Acquired Percentage"
+    },
+    {
+     "start": 4947,
+     "end": 4966,
+     "quote": "Acquired Percentage"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 5883,
+    "end": 5901,
+    "quote": "Pre-emption Period"
+   },
+   "meaning": {
+    "start": 5909,
+    "end": 5999,
+    "quote": "the period commencing on the Commencement Date and ending on the date of Final Staircasing"
+   },
+   "uses": [
+    {
+     "start": 5325,
+     "end": 5343,
+     "quote": "Pre-emption Period"
+    },
+    {
+     "start": 5812,
+     "end": 5830,
+     "quote": "Pre-emption Period"
+    },
+    {
+     "start": 5883,
+     "end": 5901,
+     "quote": "Pre-emption Period"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 4399,
+    "end": 4490,
+    "quote": "otherwise than as permitted pursuant to the provisions of Clause ‎3.19.2 and Clause ‎3.19.3"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 6,
+    "end": 11,
+    "quote": "20[ ]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 1093,
+    "end": 1098,
+    "quote": "dated"
+   },
+   "note": "Blank follows.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1862,
+    "end": 1865,
+    "quote": "[ ]"
+   },
+   "note": "Date of the Lease, blank.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 4316,
+    "end": 4338,
+    "quote": "the Pre-Emption Period"
+   },
+   "at": {
+    "start": 4309,
+    "end": 4338,
+    "quote": "during the Pre-Emption Period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "100",
+   "role": "acquired percentage",
+   "at": {
+    "start": 4917,
+    "end": 4921,
+    "quote": "100%"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "100",
+   "role": "acquired percentage",
+   "at": {
+    "start": 4995,
+    "end": 4999,
+    "quote": "100%"
+   },
+   "base": {
+    "start": 5023,
+    "end": 5035,
+    "quote": "the Premises"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3151,
+    "end": 3160,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3218,
+    "end": 3375,
+    "quote": "register this Deed against the Leaseholder's title to the Property and the Landlord's title to the reversion immediately expectant upon the Term of the Lease"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The act is an application to the Land Registry, at the Leaseholder's expense (unit 43).",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3151,
+    "end": 3160,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3390,
+    "end": 3537,
+    "quote": "cancel any restriction which is no longer required to be registered against the Leaseholder's title to the Property as a result of the Varied Lease"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Optional wording in square brackets. The act is an application to the Land Registry (unit 43).",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3618,
+    "end": 3622,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3623,
+    "end": 3734,
+    "quote": "provide the necessary evidence and all reasonable assistance to the Leaseholder to assist with their completion"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4355,
+    "end": 4364,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4366,
+    "end": 4398,
+    "quote": "assign the whole of the Premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "New wording for clause 3.19.1 of the Lease.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "s1"
+   ],
+   "at": {
+    "start": 2737,
+    "end": 2747,
+    "quote": "Schedule 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 3603,
+    "end": 3613,
+    "quote": "Clause 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4222,
+    "end": 4235,
+    "quote": "Clause 3.19.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "external": true,
+   "at": {
+    "start": 4293,
+    "end": 4307,
+    "quote": "Clause ‎3.19.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4457,
+    "end": 4471,
+    "quote": "Clause ‎3.19.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4476,
+    "end": 4490,
+    "quote": "Clause ‎3.19.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4541,
+    "end": 4554,
+    "quote": "Clause 3.19.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4596,
+    "end": 4613,
+    "quote": "Clauses 3.19.1(a)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4618,
+    "end": 4634,
+    "quote": "Clause 3.19.1(b)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4641,
+    "end": 4654,
+    "quote": "Clause 3.19.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4694,
+    "end": 4704,
+    "quote": "Schedule 6"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4745,
+    "end": 4756,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4843,
+    "end": 4858,
+    "quote": "paragraph ‎1(d)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5414,
+    "end": 5428,
+    "quote": "Clause ‎3.18.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5437,
+    "end": 5449,
+    "quote": "Clause ‎3.19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5457,
+    "end": 5467,
+    "quote": "Clause 5.8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5474,
+    "end": 5483,
+    "quote": "Clause ‎8"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5513,
+    "end": 5523,
+    "quote": "Schedule 5"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5549,
+    "end": 5565,
+    "quote": "this ‎Schedule 6"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "z2"
+   ],
+   "at": {
+    "start": 5600,
+    "end": 5616,
+    "quote": "this paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5628,
+    "end": 5638,
+    "quote": "Schedule 7"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5700,
+    "end": 5710,
+    "quote": "Schedule 8"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5757,
+    "end": 5767,
+    "quote": "Schedule 9"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

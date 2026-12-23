@@ -502,6 +502,7 @@
     "end": 65,
     "quote": "CREMER OLEO GmbH & Co KG"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 41,
@@ -739,6 +740,7 @@
     "end": 187,
     "quote": "Ultragenyx Pharmaceutical Inc"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 158,

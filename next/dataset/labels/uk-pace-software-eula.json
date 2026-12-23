@@ -1,0 +1,5696 @@
+{
+ "format": "1.0",
+ "id": "uk-pace-software-eula",
+ "language": "en",
+ "title": "PACE software end user licence agreement (version 4)",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "software licence",
+ "split": "dev",
+ "group": "pace-software-eula",
+ "publisher": "UK Health Security Agency",
+ "page": "https://www.gov.uk/guidance/probabilistic-accident-consequence-evaluation-pace-software",
+ "url": "https://assets.publishing.service.gov.uk/media/6aedf9a55f999d401cc42b92/EULA_-_End_user_licence_agreement.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "138819cee15f46ab7b039b6e891ec05445974303b8e1013b8655010b18ed24ae",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cN",
+   "label": "IMPORTANT NOTICE TO ALL USERS",
+   "heading": "IMPORTANT NOTICE TO ALL USERS",
+   "at": {
+    "start": 997,
+    "end": 1449,
+    "quote": "IMPORTANT NOTICE TO ALL USERS:\n\nBEFORE INSTALLING YOU AGREE TO THE TERMS OF THIS LICENCE WHICH WILL BIND YOU AND YOUR EMPLOYEES. THE TERMS OF THIS LICENCE INCLUDE, IN PARTICULAR, LIMITATIONS ON LIABILITY IN CONDITION 8.\n\nIF YOU DO NOT AGREE TO THE TERMS OF THIS LICENCE, WE WILL NOT LICENSE THE SOFTWARE AND TECHNICAL DOCUMENTATION TO YOU AND YOU MUST DISCONTINUE THE INSTALLATION PROCESS.\n\nYou should print a copy of this Licence for future reference."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": {
+    "start": 1451,
+    "end": 2265,
+    "quote": "1. DEFINITIONS Under this Licence, unless the context otherwise requires, the following expressions have the following meanings; Business Day means a day other than a Saturday, Sunday or public holiday in England when banks in London are open for business. Licence means this End User Licence Agreement. Licence Fee means the fee, as specified in the order form and as payable by you to us in accordance with condition 5.\n\nPACE means the software, an add-in within ESRI ArcGIS, to perform off-site probabilistic safety assessment calculations and together with a supporting set of default data known as the PACE RUN SET. PACE RUN SET is a set of default data that can be used with PACE software, and is included as a part of PACE. Support Services means the services provided by us to you specified in condition 4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "GRANT AND SCOPE OF LICENCE",
+   "at": {
+    "start": 2267,
+    "end": 4362,
+    "quote": "2. GRANT AND SCOPE OF LICENCE\n\n2.1. In consideration of the payment of the Licence Fee, the Licensor hereby grants to you a non-exclusive, non-transferable licence to use the Software and the Technical Documentation on the terms of this Licence.\n\n2.2. If you have purchased:\n\n2.2.1. single user licence of the Software, then this Licence permits up to a maximum of one user who may install and use the Software for your internal business purposes only;\n\n2.2.2. multiple user licence of the Software, then this Licence permits up to a maximum of three users who may install and use the Software for your internal business purposes only;\n\n2.3. We may at our discretion permit only single users to the Licence provided that we notify you prior to the payment of the Licence Fee by you.\n\n2.4. You agree that where there are more than the permitted users, you shall request more than one Licence and shall pay any additional Licence Fee as set out in the order form.\n\n2.5. You may:\n\n2.5.1. load, install and use the Software on a portable, lap-top or home computer where the Software is permanently installed on the hard disk(s) or other storage device(s) of the Licensee’s Systems (but not a file server) for use by your relevant employee(s) or persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf (Contractor);\n\n2.2.1. provided you comply with the provisions in condition 3, make up to 2 copies of the Software for back-up purposes;\n\n2.2.2. receive and use any free supplementary software code or update of the Software incorporating \"patches\" and corrections of errors as may be provided by us to you from time to time;\n\n2.2.3. use any Technical Documentation in support of the use permitted under condition 2.2 and make up to 2 copies of the Technical Documentation as may be reasonably necessary for its lawful use.\n\n2.6. If you are purchasing the Software on behalf of a third party user of the Software, both you, as the purchaser, and the third party, as the user, shall be bound by the terms and conditions set out in this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2298,
+    "end": 2512,
+    "quote": "2.1. In consideration of the payment of the Licence Fee, the Licensor hereby grants to you a non-exclusive, non-transferable licence to use the Software and the Technical Documentation on the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2514,
+    "end": 2902,
+    "quote": "2.2. If you have purchased:\n\n2.2.1. single user licence of the Software, then this Licence permits up to a maximum of one user who may install and use the Software for your internal business purposes only;\n\n2.2.2. multiple user licence of the Software, then this Licence permits up to a maximum of three users who may install and use the Software for your internal business purposes only;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "parent": "c2.2",
+   "at": {
+    "start": 2543,
+    "end": 2719,
+    "quote": "2.2.1. single user licence of the Software, then this Licence permits up to a maximum of one user who may install and use the Software for your internal business purposes only;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "parent": "c2.2",
+   "at": {
+    "start": 2721,
+    "end": 2902,
+    "quote": "2.2.2. multiple user licence of the Software, then this Licence permits up to a maximum of three users who may install and use the Software for your internal business purposes only;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2904,
+    "end": 3049,
+    "quote": "2.3. We may at our discretion permit only single users to the Licence provided that we notify you prior to the payment of the Licence Fee by you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 3051,
+    "end": 3228,
+    "quote": "2.4. You agree that where there are more than the permitted users, you shall request more than one Licence and shall pay any additional Licence Fee as set out in the order form."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": {
+    "start": 3230,
+    "end": 4142,
+    "quote": "2.5. You may:\n\n2.5.1. load, install and use the Software on a portable, lap-top or home computer where the Software is permanently installed on the hard disk(s) or other storage device(s) of the Licensee’s Systems (but not a file server) for use by your relevant employee(s) or persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf (Contractor);\n\n2.2.1. provided you comply with the provisions in condition 3, make up to 2 copies of the Software for back-up purposes;\n\n2.2.2. receive and use any free supplementary software code or update of the Software incorporating \"patches\" and corrections of errors as may be provided by us to you from time to time;\n\n2.2.3. use any Technical Documentation in support of the use permitted under condition 2.2 and make up to 2 copies of the Technical Documentation as may be reasonably necessary for its lawful use."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5.1",
+   "label": "2.5.1",
+   "parent": "c2.5",
+   "at": {
+    "start": 3245,
+    "end": 3634,
+    "quote": "2.5.1. load, install and use the Software on a portable, lap-top or home computer where the Software is permanently installed on the hard disk(s) or other storage device(s) of the Licensee’s Systems (but not a file server) for use by your relevant employee(s) or persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf (Contractor);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.1b",
+   "label": "2.2.1 (alternative)",
+   "parent": "c2.5",
+   "at": {
+    "start": 3636,
+    "end": 3756,
+    "quote": "2.2.1. provided you comply with the provisions in condition 3, make up to 2 copies of the Software for back-up purposes;"
+   },
+   "note": "Misnumbered: sits under 2.5.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.2b",
+   "label": "2.2.2 (alternative)",
+   "parent": "c2.5",
+   "at": {
+    "start": 3758,
+    "end": 3944,
+    "quote": "2.2.2. receive and use any free supplementary software code or update of the Software incorporating \"patches\" and corrections of errors as may be provided by us to you from time to time;"
+   },
+   "note": "Misnumbered: sits under 2.5.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.3b",
+   "label": "2.2.3",
+   "parent": "c2.5",
+   "at": {
+    "start": 3946,
+    "end": 4142,
+    "quote": "2.2.3. use any Technical Documentation in support of the use permitted under condition 2.2 and make up to 2 copies of the Technical Documentation as may be reasonably necessary for its lawful use."
+   },
+   "note": "Misnumbered: sits under 2.5.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "parent": "c2",
+   "at": {
+    "start": 4144,
+    "end": 4362,
+    "quote": "2.6. If you are purchasing the Software on behalf of a third party user of the Software, both you, as the purchaser, and the third party, as the user, shall be bound by the terms and conditions set out in this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "RESTRICTIONS",
+   "at": {
+    "start": 4364,
+    "end": 7880,
+    "quote": "3. RESTRICTIONS Except as expressly set out in this Licence or as permitted by any local law, you undertake:\n\n(a) not to copy the Software or Technical Documentation except where such copying is incidental to normal use of the Software or where it is necessary for the purpose of back-up or operational security;\n\n(b) not to rent, lease, sub-license (except as permitted by this Licence), loan, translate, merge, adapt, vary or modify the Software or Technical Documentation;\n\n(c) not to make alterations to, or modifications of, the whole or any part of the Software nor permit the Software or any part of it to be combined with, or become incorporated in, any other programs;\n\n(d) not to disassemble, de-compile, reverse engineer or create derivative works based on the whole or any part of the Software nor attempt to do any such things except to the extent that (by virtue of section 296A of the Copyright, Designs and Patents Act 1988) such actions cannot be prohibited because they are essential for the purpose of achieving inter- operability of the Software with another software program, and provided that the information obtained by you during such activities:\n\n(i) is used only for the purpose of achieving inter-operability of the Software with another software program;\n\n(ii) is not disclosed or communicated without our prior written consent to any third party to whom it is not necessary to disclose or communicate it; and\n\n(iii) is not used to create any software which is substantially similar to the Software;\n\n(e) to keep all copies of the Software secure and to maintain accurate and up-to-date records of the number and locations of all copies of the Software;\n\n(f) to scan the Software for all viruses prior to installation;\n\n(g) to supervise and control use of the Software and ensure that the Software is used by your employees and representatives in accordance with the terms of this Licence;\n\n(h) to include our copyright notice on all entire and partial copies of the Software in any medium;\n\n(i) not to provide, or otherwise make available, the Software in any form, in whole or in part (including, but not limited to, program listings, object and source program listings, object code and source code) to any person other than your employees or persons contracted by you to perform calculations in support of your work without prior written consent from us;\n\n(j) to ensure that your Contractor:\n\n(i) registers with us and obtains our written permission to use the Software and Technical Documentation;\n\n(ii) enters into an agreement with us to the effect that, on termination of the agreement between you and the Contractor that requires the Contractor to use the Software for calculations; (i) the Contractor shall, within fourteen (14) days after the date of such termination, return the Software and Technical Documentation to you; and (ii) the Contractor shall retain no copies of the Software and Technical Documentation. On being granted our written permission, the Contractor shall then be entitled to use the Software and Technical Documentation, but expressly and only in support of your work.\n\n(k) to replace the current version of the Software with the updated version forthwith upon receipt;\n\n(l) to comply with all applicable technology control or export laws and regulations;\n\n(m) not to make create any software that is substantially similar in its expression to the Software; and\n\n(n) to only use the PACE Run Set as an input to the PACE Software and for no other purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3a",
+   "label": "3(a)",
+   "parent": "c3",
+   "at": {
+    "start": 4474,
+    "end": 4676,
+    "quote": "(a) not to copy the Software or Technical Documentation except where such copying is incidental to normal use of the Software or where it is necessary for the purpose of back-up or operational security;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3b",
+   "label": "3(b)",
+   "parent": "c3",
+   "at": {
+    "start": 4678,
+    "end": 4839,
+    "quote": "(b) not to rent, lease, sub-license (except as permitted by this Licence), loan, translate, merge, adapt, vary or modify the Software or Technical Documentation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3c",
+   "label": "3(c)",
+   "parent": "c3",
+   "at": {
+    "start": 4841,
+    "end": 5041,
+    "quote": "(c) not to make alterations to, or modifications of, the whole or any part of the Software nor permit the Software or any part of it to be combined with, or become incorporated in, any other programs;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3d",
+   "label": "3(d)",
+   "parent": "c3",
+   "at": {
+    "start": 5043,
+    "end": 5891,
+    "quote": "(d) not to disassemble, de-compile, reverse engineer or create derivative works based on the whole or any part of the Software nor attempt to do any such things except to the extent that (by virtue of section 296A of the Copyright, Designs and Patents Act 1988) such actions cannot be prohibited because they are essential for the purpose of achieving inter- operability of the Software with another software program, and provided that the information obtained by you during such activities:\n\n(i) is used only for the purpose of achieving inter-operability of the Software with another software program;\n\n(ii) is not disclosed or communicated without our prior written consent to any third party to whom it is not necessary to disclose or communicate it; and\n\n(iii) is not used to create any software which is substantially similar to the Software;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3di",
+   "label": "3(d)(i)",
+   "parent": "c3d",
+   "at": {
+    "start": 5536,
+    "end": 5646,
+    "quote": "(i) is used only for the purpose of achieving inter-operability of the Software with another software program;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3dii",
+   "label": "3(d)(ii)",
+   "parent": "c3d",
+   "at": {
+    "start": 5648,
+    "end": 5801,
+    "quote": "(ii) is not disclosed or communicated without our prior written consent to any third party to whom it is not necessary to disclose or communicate it; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3diii",
+   "label": "3(d)(iii)",
+   "parent": "c3d",
+   "at": {
+    "start": 5803,
+    "end": 5891,
+    "quote": "(iii) is not used to create any software which is substantially similar to the Software;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3e",
+   "label": "3(e)",
+   "parent": "c3",
+   "at": {
+    "start": 5893,
+    "end": 6045,
+    "quote": "(e) to keep all copies of the Software secure and to maintain accurate and up-to-date records of the number and locations of all copies of the Software;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3f",
+   "label": "3(f)",
+   "parent": "c3",
+   "at": {
+    "start": 6047,
+    "end": 6110,
+    "quote": "(f) to scan the Software for all viruses prior to installation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3g",
+   "label": "3(g)",
+   "parent": "c3",
+   "at": {
+    "start": 6112,
+    "end": 6281,
+    "quote": "(g) to supervise and control use of the Software and ensure that the Software is used by your employees and representatives in accordance with the terms of this Licence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3h",
+   "label": "3(h)",
+   "parent": "c3",
+   "at": {
+    "start": 6283,
+    "end": 6382,
+    "quote": "(h) to include our copyright notice on all entire and partial copies of the Software in any medium;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3i",
+   "label": "3(i)",
+   "parent": "c3",
+   "at": {
+    "start": 6384,
+    "end": 6749,
+    "quote": "(i) not to provide, or otherwise make available, the Software in any form, in whole or in part (including, but not limited to, program listings, object and source program listings, object code and source code) to any person other than your employees or persons contracted by you to perform calculations in support of your work without prior written consent from us;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3j",
+   "label": "3(j)",
+   "parent": "c3",
+   "at": {
+    "start": 6751,
+    "end": 7494,
+    "quote": "(j) to ensure that your Contractor:\n\n(i) registers with us and obtains our written permission to use the Software and Technical Documentation;\n\n(ii) enters into an agreement with us to the effect that, on termination of the agreement between you and the Contractor that requires the Contractor to use the Software for calculations; (i) the Contractor shall, within fourteen (14) days after the date of such termination, return the Software and Technical Documentation to you; and (ii) the Contractor shall retain no copies of the Software and Technical Documentation. On being granted our written permission, the Contractor shall then be entitled to use the Software and Technical Documentation, but expressly and only in support of your work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3ji",
+   "label": "3(j)(i)",
+   "parent": "c3j",
+   "at": {
+    "start": 6788,
+    "end": 6893,
+    "quote": "(i) registers with us and obtains our written permission to use the Software and Technical Documentation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3jii",
+   "label": "3(j)(ii)",
+   "parent": "c3j",
+   "at": {
+    "start": 6895,
+    "end": 7494,
+    "quote": "(ii) enters into an agreement with us to the effect that, on termination of the agreement between you and the Contractor that requires the Contractor to use the Software for calculations; (i) the Contractor shall, within fourteen (14) days after the date of such termination, return the Software and Technical Documentation to you; and (ii) the Contractor shall retain no copies of the Software and Technical Documentation. On being granted our written permission, the Contractor shall then be entitled to use the Software and Technical Documentation, but expressly and only in support of your work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3jiii1",
+   "label": "3(j)(ii)(i)",
+   "parent": "c3jii",
+   "at": {
+    "start": 7083,
+    "end": 7230,
+    "quote": "(i) the Contractor shall, within fourteen (14) days after the date of such termination, return the Software and Technical Documentation to you; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3jiii2",
+   "label": "3(j)(ii)(ii)",
+   "parent": "c3jii",
+   "at": {
+    "start": 7231,
+    "end": 7494,
+    "quote": "(ii) the Contractor shall retain no copies of the Software and Technical Documentation. On being granted our written permission, the Contractor shall then be entitled to use the Software and Technical Documentation, but expressly and only in support of your work."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3k",
+   "label": "3(k)",
+   "parent": "c3",
+   "at": {
+    "start": 7496,
+    "end": 7595,
+    "quote": "(k) to replace the current version of the Software with the updated version forthwith upon receipt;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3l",
+   "label": "3(l)",
+   "parent": "c3",
+   "at": {
+    "start": 7597,
+    "end": 7681,
+    "quote": "(l) to comply with all applicable technology control or export laws and regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3m",
+   "label": "3(m)",
+   "parent": "c3",
+   "at": {
+    "start": 7683,
+    "end": 7787,
+    "quote": "(m) not to make create any software that is substantially similar in its expression to the Software; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3n",
+   "label": "3(n)",
+   "parent": "c3",
+   "at": {
+    "start": 7789,
+    "end": 7880,
+    "quote": "(n) to only use the PACE Run Set as an input to the PACE Software and for no other purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "SUPPORT SERVICES",
+   "at": {
+    "start": 7882,
+    "end": 9628,
+    "quote": "4. SUPPORT SERVICES\n\n4.1. For a period of one calendar year after initial delivery of the Software, we shall use reasonable endeavours to provide you with Support Services, limited to assistance with installation, and/or operation, of the Software, and/or correction of critical errors, at no additional cost to you.\n\n4.2. As part of the Support Services, we shall provide a Help Desk accessed by emailing us at XXXXXXXXXXXXXXXXX.\n\n4.3. We may at our discretion determine that any support requested by you does not fall within the Support Services as set out in condition 4.4.\n\n4.4. For the avoidance of doubt, the following support is not included in the Support Services:\n\n4.4.1. support of other software, accessories, attachments, machines, systems or other devices not supplied by us under this Licence;\n\n4.4.2. rectification of lost or corrupted data arising for any reason other than our negligence;\n\n4.4.3. attendance to faults caused by using the Software outside its design or other specifications or outside the provisions laid down in any Technical Documentation;\n\n4.4.4. diagnosis and/or rectification of problems not associated with the Software;\n\n4.4.5. loss or damage caused directly or indirectly by your error or omission.\n\n4.5. If you require the Support Services beyond the initial one-year period as set out in condition 4.1 and/or any additional technical and/or scientific support related to applications of the Software during or after the initial one year period (Additional Services), we may, at our sole discretion provide such Additional Services subject to an additional charge. Any Additional Services shall be embodied in an order and the order shall be made under, and shall incorporate, the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 7903,
+    "end": 8198,
+    "quote": "4.1. For a period of one calendar year after initial delivery of the Software, we shall use reasonable endeavours to provide you with Support Services, limited to assistance with installation, and/or operation, of the Software, and/or correction of critical errors, at no additional cost to you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 8200,
+    "end": 8312,
+    "quote": "4.2. As part of the Support Services, we shall provide a Help Desk accessed by emailing us at XXXXXXXXXXXXXXXXX."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 8314,
+    "end": 8458,
+    "quote": "4.3. We may at our discretion determine that any support requested by you does not fall within the Support Services as set out in condition 4.4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 8460,
+    "end": 9122,
+    "quote": "4.4. For the avoidance of doubt, the following support is not included in the Support Services:\n\n4.4.1. support of other software, accessories, attachments, machines, systems or other devices not supplied by us under this Licence;\n\n4.4.2. rectification of lost or corrupted data arising for any reason other than our negligence;\n\n4.4.3. attendance to faults caused by using the Software outside its design or other specifications or outside the provisions laid down in any Technical Documentation;\n\n4.4.4. diagnosis and/or rectification of problems not associated with the Software;\n\n4.4.5. loss or damage caused directly or indirectly by your error or omission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4.1",
+   "label": "4.4.1",
+   "parent": "c4.4",
+   "at": {
+    "start": 8557,
+    "end": 8690,
+    "quote": "4.4.1. support of other software, accessories, attachments, machines, systems or other devices not supplied by us under this Licence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4.2",
+   "label": "4.4.2",
+   "parent": "c4.4",
+   "at": {
+    "start": 8692,
+    "end": 8788,
+    "quote": "4.4.2. rectification of lost or corrupted data arising for any reason other than our negligence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4.3",
+   "label": "4.4.3",
+   "parent": "c4.4",
+   "at": {
+    "start": 8790,
+    "end": 8957,
+    "quote": "4.4.3. attendance to faults caused by using the Software outside its design or other specifications or outside the provisions laid down in any Technical Documentation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4.4",
+   "label": "4.4.4",
+   "parent": "c4.4",
+   "at": {
+    "start": 8959,
+    "end": 9042,
+    "quote": "4.4.4. diagnosis and/or rectification of problems not associated with the Software;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4.5",
+   "label": "4.4.5",
+   "parent": "c4.4",
+   "at": {
+    "start": 9044,
+    "end": 9122,
+    "quote": "4.4.5. loss or damage caused directly or indirectly by your error or omission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": {
+    "start": 9124,
+    "end": 9628,
+    "quote": "4.5. If you require the Support Services beyond the initial one-year period as set out in condition 4.1 and/or any additional technical and/or scientific support related to applications of the Software during or after the initial one year period (Additional Services), we may, at our sole discretion provide such Additional Services subject to an additional charge. Any Additional Services shall be embodied in an order and the order shall be made under, and shall incorporate, the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "LICENCE FEE AND SUPPORT CHARGES",
+   "at": {
+    "start": 9630,
+    "end": 10451,
+    "quote": "5. LICENCE FEE AND SUPPORT CHARGES\n\n5.1. Upon receipt of your order, we will send you an invoice for the Licence Fee, which is payable in advance.\n\n5.2. The Software, accompanied by the Technical Documentation, will be dispatched to you as a digital download, upon payment of the License Fee by you.\n\n5.3. Charges for any Additional Service shall be agreed in writing prior to the performance of such service by us and shall be invoiced to, and payable by, you in advance.\n\n5.4. We may, at our sole discretion, offer to provide the Support Services and/or Additional Services, on a renewable annual basis, subject to an additional charge, payable in advance.\n\n5.5. All amounts and fees stated or referred to in this Licence are exclusive of value added tax, which shall be added to our invoice(s) at the appropriate rate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 9666,
+    "end": 9776,
+    "quote": "5.1. Upon receipt of your order, we will send you an invoice for the Licence Fee, which is payable in advance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 9778,
+    "end": 9929,
+    "quote": "5.2. The Software, accompanied by the Technical Documentation, will be dispatched to you as a digital download, upon payment of the License Fee by you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 9931,
+    "end": 10102,
+    "quote": "5.3. Charges for any Additional Service shall be agreed in writing prior to the performance of such service by us and shall be invoiced to, and payable by, you in advance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "c5",
+   "at": {
+    "start": 10104,
+    "end": 10288,
+    "quote": "5.4. We may, at our sole discretion, offer to provide the Support Services and/or Additional Services, on a renewable annual basis, subject to an additional charge, payable in advance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "parent": "c5",
+   "at": {
+    "start": 10290,
+    "end": 10451,
+    "quote": "5.5. All amounts and fees stated or referred to in this Licence are exclusive of value added tax, which shall be added to our invoice(s) at the appropriate rate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": {
+    "start": 10453,
+    "end": 11721,
+    "quote": "6. INTELLECTUAL PROPERTY RIGHTS\n\n6.1. You acknowledge that all intellectual property rights in the Software and the Technical Documentation throughout the world belong to us, that rights in the Software are licensed (not sold) to you, and that you have no rights in, or to, the Software or the Technical Documentation other than the right to use them in accordance with the terms of this Licence.\n\n6.2. You acknowledge that you have no right to have access to the Software in source code form or in unlocked coding or with comments.\n\n6.3. The integrity of this Software is protected by technical protection measures (TPM) so that the intellectual property rights, including copyright, in our Software are not misappropriated. You must not attempt in any way to remove or circumvent any such TPM, nor to apply, manufacture for sale, hire, import, distribute, sell, nor let, offer, advertise or expose for sale or hire, nor have in your possession for private or commercial purposes, any means whose sole intended purpose is to facilitate the unauthorised removal or circumvention of such TPM.\n\n6.4. Any new inventions, designs or processes that evolve in performance of or as a result of this Licence shall be our sole property unless otherwise agreed in writing by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 10486,
+    "end": 10849,
+    "quote": "6.1. You acknowledge that all intellectual property rights in the Software and the Technical Documentation throughout the world belong to us, that rights in the Software are licensed (not sold) to you, and that you have no rights in, or to, the Software or the Technical Documentation other than the right to use them in accordance with the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 10851,
+    "end": 10985,
+    "quote": "6.2. You acknowledge that you have no right to have access to the Software in source code form or in unlocked coding or with comments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 10987,
+    "end": 11544,
+    "quote": "6.3. The integrity of this Software is protected by technical protection measures (TPM) so that the intellectual property rights, including copyright, in our Software are not misappropriated. You must not attempt in any way to remove or circumvent any such TPM, nor to apply, manufacture for sale, hire, import, distribute, sell, nor let, offer, advertise or expose for sale or hire, nor have in your possession for private or commercial purposes, any means whose sole intended purpose is to facilitate the unauthorised removal or circumvention of such TPM."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 11546,
+    "end": 11721,
+    "quote": "6.4. Any new inventions, designs or processes that evolve in performance of or as a result of this Licence shall be our sole property unless otherwise agreed in writing by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "LIMITED WARRANTY",
+   "at": {
+    "start": 11723,
+    "end": 12908,
+    "quote": "7. LIMITED WARRANTY\n\n7.1. We warrant that:\n\n7.1.1. the Software will, when properly used and on an operating system for which it was designed, perform substantially in accordance with the functions described in the Technical Documentation; and\n\n7.1.2. that the Technical Documentation correctly describes the operation of the Software in all material respects for a period of 180 days from the date of installation of the Software (Warranty Period).\n\n7.2. If, within the Warranty Period, you notify us in writing of any defect or fault in the Software as a result of which it fails to perform substantially in accordance with the Technical Documentation, we will, at our sole option, either repair or replace the Software, provided that you make available all the information that may be necessary to help us to remedy the defect or fault, including sufficient information to enable us to recreate the defect or fault.\n\n7.3. The warranty does not apply:\n\n7.3.1. if the defect or fault in the Software results from you having amended the Software; or\n\n7.3.2. if the defect or fault in the Software results from you having used the Software in contravention of the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 11744,
+    "end": 12172,
+    "quote": "7.1. We warrant that:\n\n7.1.1. the Software will, when properly used and on an operating system for which it was designed, perform substantially in accordance with the functions described in the Technical Documentation; and\n\n7.1.2. that the Technical Documentation correctly describes the operation of the Software in all material respects for a period of 180 days from the date of installation of the Software (Warranty Period)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "parent": "c7.1",
+   "at": {
+    "start": 11767,
+    "end": 11966,
+    "quote": "7.1.1. the Software will, when properly used and on an operating system for which it was designed, perform substantially in accordance with the functions described in the Technical Documentation; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "parent": "c7.1",
+   "at": {
+    "start": 11968,
+    "end": 12172,
+    "quote": "7.1.2. that the Technical Documentation correctly describes the operation of the Software in all material respects for a period of 180 days from the date of installation of the Software (Warranty Period)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 12174,
+    "end": 12641,
+    "quote": "7.2. If, within the Warranty Period, you notify us in writing of any defect or fault in the Software as a result of which it fails to perform substantially in accordance with the Technical Documentation, we will, at our sole option, either repair or replace the Software, provided that you make available all the information that may be necessary to help us to remedy the defect or fault, including sufficient information to enable us to recreate the defect or fault."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": {
+    "start": 12643,
+    "end": 12908,
+    "quote": "7.3. The warranty does not apply:\n\n7.3.1. if the defect or fault in the Software results from you having amended the Software; or\n\n7.3.2. if the defect or fault in the Software results from you having used the Software in contravention of the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3.1",
+   "label": "7.3.1",
+   "parent": "c7.3",
+   "at": {
+    "start": 12678,
+    "end": 12772,
+    "quote": "7.3.1. if the defect or fault in the Software results from you having amended the Software; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.3.2",
+   "label": "7.3.2",
+   "parent": "c7.3",
+   "at": {
+    "start": 12774,
+    "end": 12908,
+    "quote": "7.3.2. if the defect or fault in the Software results from you having used the Software in contravention of the terms of this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "LIMITATION OF LIABILITY",
+   "at": {
+    "start": 12910,
+    "end": 15012,
+    "quote": "8. LIMITATION OF LIABILITY\n\n8.1. You acknowledge that the Software has not been developed to meet your individual requirements, and that it is therefore your responsibility to ensure that the facilities and functions of the Software as described in the Technical Documentation meet your requirements.\n\n8.2. We only supply the Software and Technical Documentation for internal use by your business, and you agree not to use the Software or Technical Documentation for any re-sale purposes.\n\n8.3. We shall not under any circumstances whatever be liable to you, whether in contract, tort (including negligence), breach of statutory duty, or otherwise, arising under or in connection with the Licence for:\n\n8.3.1. loss of profits, sales, business, or revenue;\n\n8.3.2. business interruption;\n\n8.3.3. loss of anticipated savings;\n\n8.3.4. loss or corruption of data or information;\n\n8.3.5. loss of business opportunity, goodwill or reputation; or\n\n8.4. any indirect or consequential loss or damage.\n\n8.5. Notwithstanding condition 8.3, our maximum aggregate liability under or in connection with this Licence whether in contract, tort (including negligence) or otherwise, shall in all circumstances be limited to a sum equal to the Licence Fee.\n\n8.6. Nothing in this Licence shall limit or exclude our liability for:\n\n8.6.1. death or personal injury resulting from our negligence;\n\n8.6.2. fraud or fraudulent misrepresentation;\n\n8.6.3. any other liability that cannot be excluded or limited by English law.\n\n8.7. This Licence sets out the full extent of our obligations and liabilities in respect of the supply of the Software and the Technical Documentation. Except as expressly stated in this Licence, there are no conditions, warranties, representations or other terms, express or implied, that are binding on us. Any condition, warranty, representation or other term concerning the supply of the Software and the Technical Documentation which might otherwise be implied into, or incorporated in, this Licence whether by statute, common law or otherwise, is excluded to the fullest extent permitted by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 12938,
+    "end": 13210,
+    "quote": "8.1. You acknowledge that the Software has not been developed to meet your individual requirements, and that it is therefore your responsibility to ensure that the facilities and functions of the Software as described in the Technical Documentation meet your requirements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 13212,
+    "end": 13398,
+    "quote": "8.2. We only supply the Software and Technical Documentation for internal use by your business, and you agree not to use the Software or Technical Documentation for any re-sale purposes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 13400,
+    "end": 13849,
+    "quote": "8.3. We shall not under any circumstances whatever be liable to you, whether in contract, tort (including negligence), breach of statutory duty, or otherwise, arising under or in connection with the Licence for:\n\n8.3.1. loss of profits, sales, business, or revenue;\n\n8.3.2. business interruption;\n\n8.3.3. loss of anticipated savings;\n\n8.3.4. loss or corruption of data or information;\n\n8.3.5. loss of business opportunity, goodwill or reputation; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3.1",
+   "label": "8.3.1",
+   "parent": "c8.3",
+   "at": {
+    "start": 13613,
+    "end": 13665,
+    "quote": "8.3.1. loss of profits, sales, business, or revenue;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3.2",
+   "label": "8.3.2",
+   "parent": "c8.3",
+   "at": {
+    "start": 13667,
+    "end": 13696,
+    "quote": "8.3.2. business interruption;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3.3",
+   "label": "8.3.3",
+   "parent": "c8.3",
+   "at": {
+    "start": 13698,
+    "end": 13733,
+    "quote": "8.3.3. loss of anticipated savings;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3.4",
+   "label": "8.3.4",
+   "parent": "c8.3",
+   "at": {
+    "start": 13735,
+    "end": 13784,
+    "quote": "8.3.4. loss or corruption of data or information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3.5",
+   "label": "8.3.5",
+   "parent": "c8.3",
+   "at": {
+    "start": 13786,
+    "end": 13849,
+    "quote": "8.3.5. loss of business opportunity, goodwill or reputation; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": {
+    "start": 13851,
+    "end": 13901,
+    "quote": "8.4. any indirect or consequential loss or damage."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "parent": "c8",
+   "at": {
+    "start": 13903,
+    "end": 14147,
+    "quote": "8.5. Notwithstanding condition 8.3, our maximum aggregate liability under or in connection with this Licence whether in contract, tort (including negligence) or otherwise, shall in all circumstances be limited to a sum equal to the Licence Fee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6",
+   "label": "8.6",
+   "parent": "c8",
+   "at": {
+    "start": 14149,
+    "end": 14409,
+    "quote": "8.6. Nothing in this Licence shall limit or exclude our liability for:\n\n8.6.1. death or personal injury resulting from our negligence;\n\n8.6.2. fraud or fraudulent misrepresentation;\n\n8.6.3. any other liability that cannot be excluded or limited by English law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6.1",
+   "label": "8.6.1",
+   "parent": "c8.6",
+   "at": {
+    "start": 14221,
+    "end": 14283,
+    "quote": "8.6.1. death or personal injury resulting from our negligence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6.2",
+   "label": "8.6.2",
+   "parent": "c8.6",
+   "at": {
+    "start": 14285,
+    "end": 14330,
+    "quote": "8.6.2. fraud or fraudulent misrepresentation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.6.3",
+   "label": "8.6.3",
+   "parent": "c8.6",
+   "at": {
+    "start": 14332,
+    "end": 14409,
+    "quote": "8.6.3. any other liability that cannot be excluded or limited by English law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.7",
+   "label": "8.7",
+   "parent": "c8",
+   "at": {
+    "start": 14411,
+    "end": 15012,
+    "quote": "8.7. This Licence sets out the full extent of our obligations and liabilities in respect of the supply of the Software and the Technical Documentation. Except as expressly stated in this Licence, there are no conditions, warranties, representations or other terms, express or implied, that are binding on us. Any condition, warranty, representation or other term concerning the supply of the Software and the Technical Documentation which might otherwise be implied into, or incorporated in, this Licence whether by statute, common law or otherwise, is excluded to the fullest extent permitted by law."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 15014,
+    "end": 15777,
+    "quote": "9. TERMINATION\n\n9.1. We may terminate this Licence immediately by written notice to you if you commit a material or persistent breach of this Licence which you fail to remedy (if remediable) within 14 days after the service of written notice requiring you to do so.\n\n9.2. Upon termination for any reason:\n\n9.2.1. all rights granted to you under this Licence shall cease;\n\n9.2.2. you must cease all activities authorised by this Licence;\n\n9.2.3. you must immediately delete or remove the Software from all computer equipment in your possession and immediately destroy or return to us (at our option) all copies of the Software then in your possession, custody or control and, in the case of destruction, certify to us in writing or by e-mail that you have done so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 15030,
+    "end": 15279,
+    "quote": "9.1. We may terminate this Licence immediately by written notice to you if you commit a material or persistent breach of this Licence which you fail to remedy (if remediable) within 14 days after the service of written notice requiring you to do so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 15281,
+    "end": 15777,
+    "quote": "9.2. Upon termination for any reason:\n\n9.2.1. all rights granted to you under this Licence shall cease;\n\n9.2.2. you must cease all activities authorised by this Licence;\n\n9.2.3. you must immediately delete or remove the Software from all computer equipment in your possession and immediately destroy or return to us (at our option) all copies of the Software then in your possession, custody or control and, in the case of destruction, certify to us in writing or by e-mail that you have done so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2.1",
+   "label": "9.2.1",
+   "parent": "c9.2",
+   "at": {
+    "start": 15320,
+    "end": 15384,
+    "quote": "9.2.1. all rights granted to you under this Licence shall cease;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2.2",
+   "label": "9.2.2",
+   "parent": "c9.2",
+   "at": {
+    "start": 15386,
+    "end": 15450,
+    "quote": "9.2.2. you must cease all activities authorised by this Licence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2.3",
+   "label": "9.2.3",
+   "parent": "c9.2",
+   "at": {
+    "start": 15452,
+    "end": 15777,
+    "quote": "9.2.3. you must immediately delete or remove the Software from all computer equipment in your possession and immediately destroy or return to us (at our option) all copies of the Software then in your possession, custody or control and, in the case of destruction, certify to us in writing or by e-mail that you have done so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "COMMUNICATIONS BETWEEN US",
+   "at": {
+    "start": 15779,
+    "end": 16462,
+    "quote": "10. COMMUNICATIONS BETWEEN US\n\n10.1. If we have to contact you or give you notice in writing, we will do so by e-mail to the address you provide to us in your order for the Software.\n\n10.2. Any notice given by you to us, or by us to you, will be deemed received and properly served immediately when posted on our website, 24 hours after an e-mail is sent, or three days after the date of posting of any letter. In proving the service of any notice, it will be sufficient to prove, in the case of a letter, that such letter was properly addressed, stamped and placed in the post and, in the case of an e-mail that such e-mail was sent to the specified e-mail address of the addressee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 15810,
+    "end": 15961,
+    "quote": "10.1. If we have to contact you or give you notice in writing, we will do so by e-mail to the address you provide to us in your order for the Software."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 15963,
+    "end": 16462,
+    "quote": "10.2. Any notice given by you to us, or by us to you, will be deemed received and properly served immediately when posted on our website, 24 hours after an e-mail is sent, or three days after the date of posting of any letter. In proving the service of any notice, it will be sufficient to prove, in the case of a letter, that such letter was properly addressed, stamped and placed in the post and, in the case of an e-mail that such e-mail was sent to the specified e-mail address of the addressee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "OTHER IMPORTANT TERMS",
+   "at": {
+    "start": 16464,
+    "end": 19594,
+    "quote": "11. OTHER IMPORTANT TERMS\n\n11.1. We will only use your personal information as set out in our privacy policy:\n\n11.2. We may transfer our rights and obligations under this Licence to another organisation, but this will not affect your rights or our obligations under this Licence.\n\n11.3. You may only transfer your rights or your obligations under this Licence to another person if we agree in writing.\n\n11.4. This Licence and any document expressly referred to in it constitute the entire agreement between you and us. You acknowledge that you have not relied on any statement, promise or representation made or given by or on behalf of the us which is not set out in this Licence or any document expressly referred to in it.\n\n11.5. If we fail to insist that you perform any of your obligations under this Licence, or if we do not enforce our rights against you, or if we delay in doing so, that will not mean that we have waived our rights against you and will not mean that you do not have to comply with those obligations. If we do waive a default by you, we will only do so in writing, and that will not mean that we will automatically waive any later default by you.\n\n11.6. Each of the conditions of this Licence operates separately. If any court or competent authority decides that any of them are unlawful or unenforceable, the remaining conditions will remain in full force and effect.\n\n11.7. All information, data, drawings, specifications, documentation, listings, or object code which we may have imparted and may from time to time impart to you relating to the Software (other than the ideas and principles underlying the same) or Technical Documentation or procedures or modems is confidential. You hereby agree that it shall use the same solely in accordance with the provisions of this Licence and that it shall not at any time during or after expiry or termination of this Licence (in whole or with respect to the Support Services only), disclose the same, whether directly or indirectly to any third party without our prior written consent. We may grant permission for any disclosure required by a governmental agency having regulatory authority over you.\n\n11.8. We shall not be liable to you for any delay in performing, or for failure to perform, our obligations under this Licence if the delay or failure results from any cause or circumstance beyond our reasonable control (Force Majeure Event), provided the same arises without our fault or negligence. If a Force Majeure Event occurs, the date(s) for performance of the obligation affected shall be postponed for as long as is made necessary by the Force Majeure Event, provided that, if any Force Majeure Event continues for a period of or exceeding three months, either party may terminate this Licence immediately by written notice to the other party. We shall use our reasonable endeavours to minimise the effects of any Force Majeure Event.\n\n11.9. This Licence, its subject matter and its formation (and any non-contractual disputes or claims) are governed by English law. We both agree to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 16491,
+    "end": 16573,
+    "quote": "11.1. We will only use your personal information as set out in our privacy policy:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "parent": "c11",
+   "at": {
+    "start": 16575,
+    "end": 16743,
+    "quote": "11.2. We may transfer our rights and obligations under this Licence to another organisation, but this will not affect your rights or our obligations under this Licence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.3",
+   "label": "11.3",
+   "parent": "c11",
+   "at": {
+    "start": 16745,
+    "end": 16865,
+    "quote": "11.3. You may only transfer your rights or your obligations under this Licence to another person if we agree in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.4",
+   "label": "11.4",
+   "parent": "c11",
+   "at": {
+    "start": 16867,
+    "end": 17189,
+    "quote": "11.4. This Licence and any document expressly referred to in it constitute the entire agreement between you and us. You acknowledge that you have not relied on any statement, promise or representation made or given by or on behalf of the us which is not set out in this Licence or any document expressly referred to in it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.5",
+   "label": "11.5",
+   "parent": "c11",
+   "at": {
+    "start": 17191,
+    "end": 17635,
+    "quote": "11.5. If we fail to insist that you perform any of your obligations under this Licence, or if we do not enforce our rights against you, or if we delay in doing so, that will not mean that we have waived our rights against you and will not mean that you do not have to comply with those obligations. If we do waive a default by you, we will only do so in writing, and that will not mean that we will automatically waive any later default by you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.6",
+   "label": "11.6",
+   "parent": "c11",
+   "at": {
+    "start": 17637,
+    "end": 17857,
+    "quote": "11.6. Each of the conditions of this Licence operates separately. If any court or competent authority decides that any of them are unlawful or unenforceable, the remaining conditions will remain in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.7",
+   "label": "11.7",
+   "parent": "c11",
+   "at": {
+    "start": 17859,
+    "end": 18636,
+    "quote": "11.7. All information, data, drawings, specifications, documentation, listings, or object code which we may have imparted and may from time to time impart to you relating to the Software (other than the ideas and principles underlying the same) or Technical Documentation or procedures or modems is confidential. You hereby agree that it shall use the same solely in accordance with the provisions of this Licence and that it shall not at any time during or after expiry or termination of this Licence (in whole or with respect to the Support Services only), disclose the same, whether directly or indirectly to any third party without our prior written consent. We may grant permission for any disclosure required by a governmental agency having regulatory authority over you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.8",
+   "label": "11.8",
+   "parent": "c11",
+   "at": {
+    "start": 18638,
+    "end": 19382,
+    "quote": "11.8. We shall not be liable to you for any delay in performing, or for failure to perform, our obligations under this Licence if the delay or failure results from any cause or circumstance beyond our reasonable control (Force Majeure Event), provided the same arises without our fault or negligence. If a Force Majeure Event occurs, the date(s) for performance of the obligation affected shall be postponed for as long as is made necessary by the Force Majeure Event, provided that, if any Force Majeure Event continues for a period of or exceeding three months, either party may terminate this Licence immediately by written notice to the other party. We shall use our reasonable endeavours to minimise the effects of any Force Majeure Event."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.9",
+   "label": "11.9",
+   "parent": "c11",
+   "at": {
+    "start": 19384,
+    "end": 19594,
+    "quote": "11.9. This Licence, its subject matter and its formation (and any non-contractual disputes or claims) are governed by English law. We both agree to the exclusive jurisdiction of the courts of England and Wales."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Licensee",
+   "kind": "other",
+   "at": {
+    "start": 186,
+    "end": 194,
+    "quote": "Licensee"
+   },
+   "role": "Licensee",
+   "note": "No name. Written as 'you'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 186,
+     "end": 194,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3425,
+     "end": 3433,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "UK Health Security Agency",
+   "kind": "public_body",
+   "at": {
+    "start": 207,
+    "end": 232,
+    "quote": "UK Health Security Agency"
+   },
+   "role": "Licensor",
+   "aliases": [
+    "Licensor"
+   ],
+   "note": "Written as 'we' and 'us'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 207,
+     "end": 232,
+     "quote": "UK Health Security Agency"
+    },
+    {
+     "start": 398,
+     "end": 406,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2359,
+     "end": 2367,
+     "quote": "Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Contractor",
+   "kind": "class",
+   "at": {
+    "start": 3508,
+    "end": 3620,
+    "quote": "persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf"
+   },
+   "role": "Contractor",
+   "note": "Not a signatory, but clause 3(j) sets out what it must and may do.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3622,
+     "end": 3632,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6775,
+     "end": 6785,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7005,
+     "end": 7015,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7034,
+     "end": 7044,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7091,
+     "end": 7101,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7240,
+     "end": 7250,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7364,
+     "end": 7374,
+     "quote": "Contractor"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 143,
+    "end": 150,
+    "quote": "Licence"
+   },
+   "meaning": {
+    "start": 119,
+    "end": 141,
+    "quote": "This licence agreement"
+   },
+   "uses": [
+    {
+     "start": 143,
+     "end": 150,
+     "quote": "Licence"
+    },
+    {
+     "start": 670,
+     "end": 677,
+     "quote": "Licence"
+    },
+    {
+     "start": 1420,
+     "end": 1427,
+     "quote": "Licence"
+    },
+    {
+     "start": 2504,
+     "end": 2511,
+     "quote": "Licence"
+    },
+    {
+     "start": 2597,
+     "end": 2604,
+     "quote": "Licence"
+    },
+    {
+     "start": 2777,
+     "end": 2784,
+     "quote": "Licence"
+    },
+    {
+     "start": 2966,
+     "end": 2973,
+     "quote": "Licence"
+    },
+    {
+     "start": 3150,
+     "end": 3157,
+     "quote": "Licence"
+    },
+    {
+     "start": 4354,
+     "end": 4361,
+     "quote": "Licence"
+    },
+    {
+     "start": 4416,
+     "end": 4423,
+     "quote": "Licence"
+    },
+    {
+     "start": 4743,
+     "end": 4750,
+     "quote": "Licence"
+    },
+    {
+     "start": 6273,
+     "end": 6280,
+     "quote": "Licence"
+    },
+    {
+     "start": 8682,
+     "end": 8689,
+     "quote": "Licence"
+    },
+    {
+     "start": 9620,
+     "end": 9627,
+     "quote": "Licence"
+    },
+    {
+     "start": 10346,
+     "end": 10353,
+     "quote": "Licence"
+    },
+    {
+     "start": 10841,
+     "end": 10848,
+     "quote": "Licence"
+    },
+    {
+     "start": 11645,
+     "end": 11652,
+     "quote": "Licence"
+    },
+    {
+     "start": 12900,
+     "end": 12907,
+     "quote": "Licence"
+    },
+    {
+     "start": 13599,
+     "end": 13606,
+     "quote": "Licence"
+    },
+    {
+     "start": 14004,
+     "end": 14011,
+     "quote": "Licence"
+    },
+    {
+     "start": 14170,
+     "end": 14177,
+     "quote": "Licence"
+    },
+    {
+     "start": 14421,
+     "end": 14428,
+     "quote": "Licence"
+    },
+    {
+     "start": 14598,
+     "end": 14605,
+     "quote": "Licence"
+    },
+    {
+     "start": 14908,
+     "end": 14915,
+     "quote": "Licence"
+    },
+    {
+     "start": 15057,
+     "end": 15064,
+     "quote": "Licence"
+    },
+    {
+     "start": 15156,
+     "end": 15163,
+     "quote": "Licence"
+    },
+    {
+     "start": 15364,
+     "end": 15371,
+     "quote": "Licence"
+    },
+    {
+     "start": 15442,
+     "end": 15449,
+     "quote": "Licence"
+    },
+    {
+     "start": 16635,
+     "end": 16642,
+     "quote": "Licence"
+    },
+    {
+     "start": 16735,
+     "end": 16742,
+     "quote": "Licence"
+    },
+    {
+     "start": 16816,
+     "end": 16823,
+     "quote": "Licence"
+    },
+    {
+     "start": 16878,
+     "end": 16885,
+     "quote": "Licence"
+    },
+    {
+     "start": 17137,
+     "end": 17144,
+     "quote": "Licence"
+    },
+    {
+     "start": 17270,
+     "end": 17277,
+     "quote": "Licence"
+    },
+    {
+     "start": 17674,
+     "end": 17681,
+     "quote": "Licence"
+    },
+    {
+     "start": 18265,
+     "end": 18272,
+     "quote": "Licence"
+    },
+    {
+     "start": 18353,
+     "end": 18360,
+     "quote": "Licence"
+    },
+    {
+     "start": 18757,
+     "end": 18764,
+     "quote": "Licence"
+    },
+    {
+     "start": 19234,
+     "end": 19241,
+     "quote": "Licence"
+    },
+    {
+     "start": 19395,
+     "end": 19402,
+     "quote": "Licence"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 186,
+    "end": 194,
+    "quote": "Licensee"
+   },
+   "meaning": {
+    "start": 181,
+    "end": 184,
+    "quote": "you"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 186,
+     "end": 194,
+     "quote": "Licensee"
+    },
+    {
+     "start": 3425,
+     "end": 3433,
+     "quote": "Licensee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 198,
+    "end": 201,
+    "quote": "you"
+   },
+   "meaning": {
+    "start": 181,
+    "end": 184,
+    "quote": "you"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 181,
+     "end": 184,
+     "quote": "you"
+    },
+    {
+     "start": 198,
+     "end": 201,
+     "quote": "you"
+    },
+    {
+     "start": 645,
+     "end": 648,
+     "quote": "you"
+    },
+    {
+     "start": 737,
+     "end": 740,
+     "quote": "you"
+    },
+    {
+     "start": 1831,
+     "end": 1834,
+     "quote": "you"
+    },
+    {
+     "start": 2236,
+     "end": 2239,
+     "quote": "you"
+    },
+    {
+     "start": 2385,
+     "end": 2388,
+     "quote": "you"
+    },
+    {
+     "start": 2522,
+     "end": 2525,
+     "quote": "you"
+    },
+    {
+     "start": 2998,
+     "end": 3001,
+     "quote": "you"
+    },
+    {
+     "start": 3045,
+     "end": 3048,
+     "quote": "you"
+    },
+    {
+     "start": 3118,
+     "end": 3121,
+     "quote": "you"
+    },
+    {
+     "start": 3530,
+     "end": 3533,
+     "quote": "you"
+    },
+    {
+     "start": 3652,
+     "end": 3655,
+     "quote": "you"
+    },
+    {
+     "start": 3922,
+     "end": 3925,
+     "quote": "you"
+    },
+    {
+     "start": 4152,
+     "end": 4155,
+     "quote": "you"
+    },
+    {
+     "start": 4238,
+     "end": 4241,
+     "quote": "you"
+    },
+    {
+     "start": 4458,
+     "end": 4461,
+     "quote": "you"
+    },
+    {
+     "start": 5507,
+     "end": 5510,
+     "quote": "you"
+    },
+    {
+     "start": 6659,
+     "end": 6662,
+     "quote": "you"
+    },
+    {
+     "start": 6993,
+     "end": 6996,
+     "quote": "you"
+    },
+    {
+     "start": 7222,
+     "end": 7225,
+     "quote": "you"
+    },
+    {
+     "start": 8028,
+     "end": 8031,
+     "quote": "you"
+    },
+    {
+     "start": 8194,
+     "end": 8197,
+     "quote": "you"
+    },
+    {
+     "start": 8384,
+     "end": 8387,
+     "quote": "you"
+    },
+    {
+     "start": 9132,
+     "end": 9135,
+     "quote": "you"
+    },
+    {
+     "start": 9712,
+     "end": 9715,
+     "quote": "you"
+    },
+    {
+     "start": 9863,
+     "end": 9866,
+     "quote": "you"
+    },
+    {
+     "start": 9925,
+     "end": 9928,
+     "quote": "you"
+    },
+    {
+     "start": 10087,
+     "end": 10090,
+     "quote": "you"
+    },
+    {
+     "start": 10683,
+     "end": 10686,
+     "quote": "you"
+    },
+    {
+     "start": 10697,
+     "end": 10700,
+     "quote": "you"
+    },
+    {
+     "start": 10877,
+     "end": 10880,
+     "quote": "you"
+    },
+    {
+     "start": 12211,
+     "end": 12214,
+     "quote": "you"
+    },
+    {
+     "start": 12460,
+     "end": 12463,
+     "quote": "you"
+    },
+    {
+     "start": 12737,
+     "end": 12740,
+     "quote": "you"
+    },
+    {
+     "start": 12833,
+     "end": 12836,
+     "quote": "you"
+    },
+    {
+     "start": 13312,
+     "end": 13315,
+     "quote": "you"
+    },
+    {
+     "start": 13464,
+     "end": 13467,
+     "quote": "you"
+    },
+    {
+     "start": 15098,
+     "end": 15101,
+     "quote": "you"
+    },
+    {
+     "start": 15105,
+     "end": 15108,
+     "quote": "you"
+    },
+    {
+     "start": 15170,
+     "end": 15173,
+     "quote": "you"
+    },
+    {
+     "start": 15266,
+     "end": 15269,
+     "quote": "you"
+    },
+    {
+     "start": 15349,
+     "end": 15352,
+     "quote": "you"
+    },
+    {
+     "start": 15393,
+     "end": 15396,
+     "quote": "you"
+    },
+    {
+     "start": 15459,
+     "end": 15462,
+     "quote": "you"
+    },
+    {
+     "start": 15760,
+     "end": 15763,
+     "quote": "you"
+    },
+    {
+     "start": 15838,
+     "end": 15841,
+     "quote": "you"
+    },
+    {
+     "start": 15850,
+     "end": 15853,
+     "quote": "you"
+    },
+    {
+     "start": 15912,
+     "end": 15915,
+     "quote": "you"
+    },
+    {
+     "start": 15989,
+     "end": 15992,
+     "quote": "you"
+    },
+    {
+     "start": 16012,
+     "end": 16015,
+     "quote": "you"
+    },
+    {
+     "start": 16971,
+     "end": 16974,
+     "quote": "you"
+    },
+    {
+     "start": 17004,
+     "end": 17007,
+     "quote": "you"
+    },
+    {
+     "start": 17223,
+     "end": 17226,
+     "quote": "you"
+    },
+    {
+     "start": 17322,
+     "end": 17325,
+     "quote": "you"
+    },
+    {
+     "start": 17413,
+     "end": 17416,
+     "quote": "you"
+    },
+    {
+     "start": 17440,
+     "end": 17443,
+     "quote": "you"
+    },
+    {
+     "start": 17518,
+     "end": 17521,
+     "quote": "you"
+    },
+    {
+     "start": 17631,
+     "end": 17634,
+     "quote": "you"
+    },
+    {
+     "start": 18017,
+     "end": 18020,
+     "quote": "you"
+    },
+    {
+     "start": 18632,
+     "end": 18635,
+     "quote": "you"
+    },
+    {
+     "start": 18670,
+     "end": 18673,
+     "quote": "you"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 398,
+    "end": 406,
+    "quote": "Licensor"
+   },
+   "meaning": {
+    "start": 207,
+    "end": 232,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 398,
+     "end": 406,
+     "quote": "Licensor"
+    },
+    {
+     "start": 2359,
+     "end": 2367,
+     "quote": "Licensor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 408,
+    "end": 410,
+    "quote": "us"
+   },
+   "meaning": {
+    "start": 207,
+    "end": 232,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 408,
+     "end": 410,
+     "quote": "us"
+    },
+    {
+     "start": 1838,
+     "end": 1840,
+     "quote": "us"
+    },
+    {
+     "start": 2230,
+     "end": 2232,
+     "quote": "us"
+    },
+    {
+     "start": 3916,
+     "end": 3918,
+     "quote": "us"
+    },
+    {
+     "start": 6746,
+     "end": 6748,
+     "quote": "us"
+    },
+    {
+     "start": 6807,
+     "end": 6809,
+     "quote": "us"
+    },
+    {
+     "start": 6930,
+     "end": 6932,
+     "quote": "us"
+    },
+    {
+     "start": 8288,
+     "end": 8290,
+     "quote": "us"
+    },
+    {
+     "start": 8668,
+     "end": 8670,
+     "quote": "us"
+    },
+    {
+     "start": 10042,
+     "end": 10044,
+     "quote": "us"
+    },
+    {
+     "start": 10624,
+     "end": 10626,
+     "quote": "us"
+    },
+    {
+     "start": 11718,
+     "end": 11720,
+     "quote": "us"
+    },
+    {
+     "start": 12222,
+     "end": 12224,
+     "quote": "us"
+    },
+    {
+     "start": 12529,
+     "end": 12531,
+     "quote": "us"
+    },
+    {
+     "start": 12606,
+     "end": 12608,
+     "quote": "us"
+    },
+    {
+     "start": 14716,
+     "end": 14718,
+     "quote": "us"
+    },
+    {
+     "start": 15594,
+     "end": 15596,
+     "quote": "us"
+    },
+    {
+     "start": 15728,
+     "end": 15730,
+     "quote": "us"
+    },
+    {
+     "start": 15927,
+     "end": 15929,
+     "quote": "us"
+    },
+    {
+     "start": 15996,
+     "end": 15998,
+     "quote": "us"
+    },
+    {
+     "start": 16006,
+     "end": 16008,
+     "quote": "us"
+    },
+    {
+     "start": 16979,
+     "end": 16981,
+     "quote": "us"
+    },
+    {
+     "start": 17105,
+     "end": 17107,
+     "quote": "us"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 414,
+    "end": 416,
+    "quote": "we"
+   },
+   "meaning": {
+    "start": 207,
+    "end": 232,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 414,
+     "end": 416,
+     "quote": "we"
+    },
+    {
+     "start": 2988,
+     "end": 2990,
+     "quote": "we"
+    },
+    {
+     "start": 7982,
+     "end": 7984,
+     "quote": "we"
+    },
+    {
+     "start": 8238,
+     "end": 8240,
+     "quote": "we"
+    },
+    {
+     "start": 9393,
+     "end": 9395,
+     "quote": "we"
+    },
+    {
+     "start": 9699,
+     "end": 9701,
+     "quote": "we"
+    },
+    {
+     "start": 12378,
+     "end": 12380,
+     "quote": "we"
+    },
+    {
+     "start": 15819,
+     "end": 15821,
+     "quote": "we"
+    },
+    {
+     "start": 15873,
+     "end": 15875,
+     "quote": "we"
+    },
+    {
+     "start": 16845,
+     "end": 16847,
+     "quote": "we"
+    },
+    {
+     "start": 17200,
+     "end": 17202,
+     "quote": "we"
+    },
+    {
+     "start": 17285,
+     "end": 17287,
+     "quote": "we"
+    },
+    {
+     "start": 17333,
+     "end": 17335,
+     "quote": "we"
+    },
+    {
+     "start": 17379,
+     "end": 17381,
+     "quote": "we"
+    },
+    {
+     "start": 17493,
+     "end": 17495,
+     "quote": "we"
+    },
+    {
+     "start": 17523,
+     "end": 17525,
+     "quote": "we"
+    },
+    {
+     "start": 17582,
+     "end": 17584,
+     "quote": "we"
+    },
+    {
+     "start": 17960,
+     "end": 17962,
+     "quote": "we"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 489,
+    "end": 497,
+    "quote": "Software"
+   },
+   "meaning": {
+    "start": 424,
+    "end": 487,
+    "quote": "PACE™ computer software and any data supplied with the software"
+   },
+   "uses": [
+    {
+     "start": 489,
+     "end": 497,
+     "quote": "Software"
+    },
+    {
+     "start": 605,
+     "end": 613,
+     "quote": "Software"
+    },
+    {
+     "start": 698,
+     "end": 706,
+     "quote": "Software"
+    },
+    {
+     "start": 770,
+     "end": 778,
+     "quote": "Software"
+    },
+    {
+     "start": 2442,
+     "end": 2450,
+     "quote": "Software"
+    },
+    {
+     "start": 2577,
+     "end": 2585,
+     "quote": "Software"
+    },
+    {
+     "start": 2669,
+     "end": 2677,
+     "quote": "Software"
+    },
+    {
+     "start": 2757,
+     "end": 2765,
+     "quote": "Software"
+    },
+    {
+     "start": 2852,
+     "end": 2860,
+     "quote": "Software"
+    },
+    {
+     "start": 3278,
+     "end": 3286,
+     "quote": "Software"
+    },
+    {
+     "start": 3337,
+     "end": 3345,
+     "quote": "Software"
+    },
+    {
+     "start": 3545,
+     "end": 3553,
+     "quote": "Software"
+    },
+    {
+     "start": 3726,
+     "end": 3734,
+     "quote": "Software"
+    },
+    {
+     "start": 3835,
+     "end": 3843,
+     "quote": "Software"
+    },
+    {
+     "start": 4175,
+     "end": 4183,
+     "quote": "Software"
+    },
+    {
+     "start": 4223,
+     "end": 4231,
+     "quote": "Software"
+    },
+    {
+     "start": 4494,
+     "end": 4502,
+     "quote": "Software"
+    },
+    {
+     "start": 4591,
+     "end": 4599,
+     "quote": "Software"
+    },
+    {
+     "start": 4803,
+     "end": 4811,
+     "quote": "Software"
+    },
+    {
+     "start": 4923,
+     "end": 4931,
+     "quote": "Software"
+    },
+    {
+     "start": 4947,
+     "end": 4955,
+     "quote": "Software"
+    },
+    {
+     "start": 5161,
+     "end": 5169,
+     "quote": "Software"
+    },
+    {
+     "start": 5421,
+     "end": 5429,
+     "quote": "Software"
+    },
+    {
+     "start": 5607,
+     "end": 5615,
+     "quote": "Software"
+    },
+    {
+     "start": 5882,
+     "end": 5890,
+     "quote": "Software"
+    },
+    {
+     "start": 5923,
+     "end": 5931,
+     "quote": "Software"
+    },
+    {
+     "start": 6036,
+     "end": 6044,
+     "quote": "Software"
+    },
+    {
+     "start": 6063,
+     "end": 6071,
+     "quote": "Software"
+    },
+    {
+     "start": 6152,
+     "end": 6160,
+     "quote": "Software"
+    },
+    {
+     "start": 6181,
+     "end": 6189,
+     "quote": "Software"
+    },
+    {
+     "start": 6359,
+     "end": 6367,
+     "quote": "Software"
+    },
+    {
+     "start": 6437,
+     "end": 6445,
+     "quote": "Software"
+    },
+    {
+     "start": 6856,
+     "end": 6864,
+     "quote": "Software"
+    },
+    {
+     "start": 7056,
+     "end": 7064,
+     "quote": "Software"
+    },
+    {
+     "start": 7182,
+     "end": 7190,
+     "quote": "Software"
+    },
+    {
+     "start": 7281,
+     "end": 7289,
+     "quote": "Software"
+    },
+    {
+     "start": 7409,
+     "end": 7417,
+     "quote": "Software"
+    },
+    {
+     "start": 7538,
+     "end": 7546,
+     "quote": "Software"
+    },
+    {
+     "start": 7774,
+     "end": 7782,
+     "quote": "Software"
+    },
+    {
+     "start": 7846,
+     "end": 7854,
+     "quote": "Software"
+    },
+    {
+     "start": 7972,
+     "end": 7980,
+     "quote": "Software"
+    },
+    {
+     "start": 8121,
+     "end": 8129,
+     "quote": "Software"
+    },
+    {
+     "start": 8838,
+     "end": 8846,
+     "quote": "Software"
+    },
+    {
+     "start": 9033,
+     "end": 9041,
+     "quote": "Software"
+    },
+    {
+     "start": 9317,
+     "end": 9325,
+     "quote": "Software"
+    },
+    {
+     "start": 9787,
+     "end": 9795,
+     "quote": "Software"
+    },
+    {
+     "start": 10552,
+     "end": 10560,
+     "quote": "Software"
+    },
+    {
+     "start": 10647,
+     "end": 10655,
+     "quote": "Software"
+    },
+    {
+     "start": 10731,
+     "end": 10739,
+     "quote": "Software"
+    },
+    {
+     "start": 10917,
+     "end": 10925,
+     "quote": "Software"
+    },
+    {
+     "start": 11014,
+     "end": 11022,
+     "quote": "Software"
+    },
+    {
+     "start": 11145,
+     "end": 11153,
+     "quote": "Software"
+    },
+    {
+     "start": 11778,
+     "end": 11786,
+     "quote": "Software"
+    },
+    {
+     "start": 12049,
+     "end": 12057,
+     "quote": "Software"
+    },
+    {
+     "start": 12145,
+     "end": 12153,
+     "quote": "Software"
+    },
+    {
+     "start": 12266,
+     "end": 12274,
+     "quote": "Software"
+    },
+    {
+     "start": 12436,
+     "end": 12444,
+     "quote": "Software"
+    },
+    {
+     "start": 12715,
+     "end": 12723,
+     "quote": "Software"
+    },
+    {
+     "start": 12760,
+     "end": 12768,
+     "quote": "Software"
+    },
+    {
+     "start": 12811,
+     "end": 12819,
+     "quote": "Software"
+    },
+    {
+     "start": 12853,
+     "end": 12861,
+     "quote": "Software"
+    },
+    {
+     "start": 12968,
+     "end": 12976,
+     "quote": "Software"
+    },
+    {
+     "start": 13134,
+     "end": 13142,
+     "quote": "Software"
+    },
+    {
+     "start": 13236,
+     "end": 13244,
+     "quote": "Software"
+    },
+    {
+     "start": 13337,
+     "end": 13345,
+     "quote": "Software"
+    },
+    {
+     "start": 14521,
+     "end": 14529,
+     "quote": "Software"
+    },
+    {
+     "start": 14803,
+     "end": 14811,
+     "quote": "Software"
+    },
+    {
+     "start": 15501,
+     "end": 15509,
+     "quote": "Software"
+    },
+    {
+     "start": 15631,
+     "end": 15639,
+     "quote": "Software"
+    },
+    {
+     "start": 15952,
+     "end": 15960,
+     "quote": "Software"
+    },
+    {
+     "start": 18037,
+     "end": 18045,
+     "quote": "Software"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 556,
+    "end": 579,
+    "quote": "Technical Documentation"
+   },
+   "meaning": {
+    "start": 504,
+    "end": 554,
+    "quote": "Any printed materials and electronic documentation"
+   },
+   "uses": [
+    {
+     "start": 556,
+     "end": 579,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 618,
+     "end": 641,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 710,
+     "end": 733,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 783,
+     "end": 806,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 2459,
+     "end": 2482,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 3558,
+     "end": 3581,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 3961,
+     "end": 3984,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 4068,
+     "end": 4091,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 4506,
+     "end": 4529,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 4815,
+     "end": 4838,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 6869,
+     "end": 6892,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 7195,
+     "end": 7218,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 7294,
+     "end": 7317,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 7422,
+     "end": 7445,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 8933,
+     "end": 8956,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 9816,
+     "end": 9839,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 10569,
+     "end": 10592,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 10747,
+     "end": 10770,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 11938,
+     "end": 11961,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 11984,
+     "end": 12007,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 12353,
+     "end": 12376,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 13163,
+     "end": 13186,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 13249,
+     "end": 13272,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 13349,
+     "end": 13372,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 14538,
+     "end": 14561,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 14820,
+     "end": 14843,
+     "quote": "Technical Documentation"
+    },
+    {
+     "start": 18107,
+     "end": 18130,
+     "quote": "Technical Documentation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1580,
+    "end": 1592,
+    "quote": "Business Day"
+   },
+   "meaning": {
+    "start": 1599,
+    "end": 1706,
+    "quote": "a day other than a Saturday, Sunday or public holiday in England when banks in London are open for business"
+   },
+   "uses": [
+    {
+     "start": 1580,
+     "end": 1592,
+     "quote": "Business Day"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 1708,
+    "end": 1715,
+    "quote": "Licence"
+   },
+   "meaning": {
+    "start": 1722,
+    "end": 1753,
+    "quote": "this End User Licence Agreement"
+   },
+   "uses": [
+    {
+     "start": 1477,
+     "end": 1484,
+     "quote": "Licence"
+    },
+    {
+     "start": 1708,
+     "end": 1715,
+     "quote": "Licence"
+    },
+    {
+     "start": 1736,
+     "end": 1743,
+     "quote": "Licence"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 1755,
+    "end": 1766,
+    "quote": "Licence Fee"
+   },
+   "meaning": {
+    "start": 1773,
+    "end": 1871,
+    "quote": "the fee, as specified in the order form and as payable by you to us in accordance with condition 5"
+   },
+   "uses": [
+    {
+     "start": 1755,
+     "end": 1766,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 2342,
+     "end": 2353,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 3030,
+     "end": 3041,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 3187,
+     "end": 3198,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 9735,
+     "end": 9746,
+     "quote": "Licence Fee"
+    },
+    {
+     "start": 14135,
+     "end": 14146,
+     "quote": "Licence Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 1874,
+    "end": 1878,
+    "quote": "PACE"
+   },
+   "meaning": {
+    "start": 1885,
+    "end": 2070,
+    "quote": "the software, an add-in within ESRI ArcGIS, to perform off-site probabilistic safety assessment calculations and together with a supporting set of default data known as the PACE RUN SET"
+   },
+   "uses": [
+    {
+     "start": 424,
+     "end": 428,
+     "quote": "PACE"
+    },
+    {
+     "start": 913,
+     "end": 917,
+     "quote": "PACE"
+    },
+    {
+     "start": 1874,
+     "end": 1878,
+     "quote": "PACE"
+    },
+    {
+     "start": 2132,
+     "end": 2136,
+     "quote": "PACE"
+    },
+    {
+     "start": 2176,
+     "end": 2180,
+     "quote": "PACE"
+    },
+    {
+     "start": 7809,
+     "end": 7813,
+     "quote": "PACE"
+    },
+    {
+     "start": 7841,
+     "end": 7845,
+     "quote": "PACE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 2072,
+    "end": 2084,
+    "quote": "PACE RUN SET"
+   },
+   "meaning": {
+    "start": 2088,
+    "end": 2180,
+    "quote": "a set of default data that can be used with PACE software, and is included as a part of PACE"
+   },
+   "uses": [
+    {
+     "start": 2058,
+     "end": 2070,
+     "quote": "PACE RUN SET"
+    },
+    {
+     "start": 2072,
+     "end": 2084,
+     "quote": "PACE RUN SET"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2182,
+    "end": 2198,
+    "quote": "Support Services"
+   },
+   "meaning": {
+    "start": 2205,
+    "end": 2264,
+    "quote": "the services provided by us to you specified in condition 4"
+   },
+   "uses": [
+    {
+     "start": 2182,
+     "end": 2198,
+     "quote": "Support Services"
+    },
+    {
+     "start": 8037,
+     "end": 8053,
+     "quote": "Support Services"
+    },
+    {
+     "start": 8220,
+     "end": 8236,
+     "quote": "Support Services"
+    },
+    {
+     "start": 8413,
+     "end": 8429,
+     "quote": "Support Services"
+    },
+    {
+     "start": 8538,
+     "end": 8554,
+     "quote": "Support Services"
+    },
+    {
+     "start": 9148,
+     "end": 9164,
+     "quote": "Support Services"
+    },
+    {
+     "start": 10162,
+     "end": 10178,
+     "quote": "Support Services"
+    },
+    {
+     "start": 18394,
+     "end": 18410,
+     "quote": "Support Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 3622,
+    "end": 3632,
+    "quote": "Contractor"
+   },
+   "meaning": {
+    "start": 3508,
+    "end": 3620,
+    "quote": "persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 3622,
+     "end": 3632,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6775,
+     "end": 6785,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7005,
+     "end": 7015,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7034,
+     "end": 7044,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7091,
+     "end": 7101,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7240,
+     "end": 7250,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7364,
+     "end": 7374,
+     "quote": "Contractor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 9371,
+    "end": 9390,
+    "quote": "Additional Services"
+   },
+   "meaning": {
+    "start": 9235,
+    "end": 9369,
+    "quote": "any additional technical and/or scientific support related to applications of the Software during or after the initial one year period"
+   },
+   "note": "May also cover Support Services beyond the first year.",
+   "uses": [
+    {
+     "start": 9371,
+     "end": 9390,
+     "quote": "Additional Services"
+    },
+    {
+     "start": 9437,
+     "end": 9456,
+     "quote": "Additional Services"
+    },
+    {
+     "start": 9494,
+     "end": 9513,
+     "quote": "Additional Services"
+    },
+    {
+     "start": 10186,
+     "end": 10205,
+     "quote": "Additional Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 11070,
+    "end": 11073,
+    "quote": "TPM"
+   },
+   "meaning": {
+    "start": 11039,
+    "end": 11068,
+    "quote": "technical protection measures"
+   },
+   "uses": [
+    {
+     "start": 11070,
+     "end": 11073,
+     "quote": "TPM"
+    },
+    {
+     "start": 11244,
+     "end": 11247,
+     "quote": "TPM"
+    },
+    {
+     "start": 11540,
+     "end": 11543,
+     "quote": "TPM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 12155,
+    "end": 12170,
+    "quote": "Warranty Period"
+   },
+   "meaning": {
+    "start": 12087,
+    "end": 12153,
+    "quote": "a period of 180 days from the date of installation of the Software"
+   },
+   "uses": [
+    {
+     "start": 12155,
+     "end": 12170,
+     "quote": "Warranty Period"
+    },
+    {
+     "start": 12194,
+     "end": 12209,
+     "quote": "Warranty Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 18859,
+    "end": 18878,
+    "quote": "Force Majeure Event"
+   },
+   "meaning": {
+    "start": 18802,
+    "end": 18857,
+    "quote": "any cause or circumstance beyond our reasonable control"
+   },
+   "uses": [
+    {
+     "start": 18859,
+     "end": 18878,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 18944,
+     "end": 18963,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 19086,
+     "end": 19105,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 19129,
+     "end": 19148,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 19362,
+     "end": 19381,
+     "quote": "Force Majeure Event"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1218,
+    "end": 1266,
+    "quote": "IF YOU DO NOT AGREE TO THE TERMS OF THIS LICENCE"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2519,
+    "end": 2540,
+    "quote": "If you have purchased"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2550,
+    "end": 2585,
+    "quote": "single user licence of the Software"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2728,
+    "end": 2765,
+    "quote": "multiple user licence of the Software"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2974,
+    "end": 3048,
+    "quote": "provided that we notify you prior to the payment of the Licence Fee by you"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 3071,
+    "end": 3116,
+    "quote": "where there are more than the permitted users"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 3643,
+    "end": 3697,
+    "quote": "provided you comply with the provisions in condition 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 4149,
+    "end": 4231,
+    "quote": "If you are purchasing the Software on behalf of a third party user of the Software"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 4380,
+    "end": 4456,
+    "quote": "Except as expressly set out in this Licence or as permitted by any local law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 4530,
+    "end": 4675,
+    "quote": "except where such copying is incidental to normal use of the Software or where it is necessary for the purpose of back-up or operational security"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 4715,
+    "end": 4750,
+    "quote": "except as permitted by this Licence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 5204,
+    "end": 5459,
+    "quote": "except to the extent that (by virtue of section 296A of the Copyright, Designs and Patents Act 1988) such actions cannot be prohibited because they are essential for the purpose of achieving inter- operability of the Software with another software program"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 5465,
+    "end": 5890,
+    "quote": "provided that the information obtained by you during such activities:\n\n(i) is used only for the purpose of achieving inter-operability of the Software with another software program;\n\n(ii) is not disclosed or communicated without our prior written consent to any third party to whom it is not necessary to disclose or communicate it; and\n\n(iii) is not used to create any software which is substantially similar to the Software"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 6608,
+    "end": 6710,
+    "quote": "other than your employees or persons contracted by you to perform calculations in support of your work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 6711,
+    "end": 6748,
+    "quote": "without prior written consent from us"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 6953,
+    "end": 7081,
+    "quote": "on termination of the agreement between you and the Contractor that requires the Contractor to use the Software for calculations"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 7319,
+    "end": 7358,
+    "quote": "On being granted our written permission"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 9129,
+    "end": 9391,
+    "quote": "If you require the Support Services beyond the initial one-year period as set out in condition 4.1 and/or any additional technical and/or scientific support related to applications of the Software during or after the initial one year period (Additional Services)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 9457,
+    "end": 9488,
+    "quote": "subject to an additional charge"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 9671,
+    "end": 9697,
+    "quote": "Upon receipt of your order"
+   },
+   "found_by": "ab",
+   "disputed": "'Upon receipt of your order, we will send you an invoice' only sets when. Should be: deadline, relation on"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 9890,
+    "end": 9928,
+    "quote": "upon payment of the License Fee by you"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 10236,
+    "end": 10287,
+    "quote": "subject to an additional charge, payable in advance"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 11793,
+    "end": 11864,
+    "quote": "when properly used and on an operating system for which it was designed"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 12179,
+    "end": 12376,
+    "quote": "If, within the Warranty Period, you notify us in writing of any defect or fault in the Software as a result of which it fails to perform substantially in accordance with the Technical Documentation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 12446,
+    "end": 12561,
+    "quote": "provided that you make available all the information that may be necessary to help us to remedy the defect or fault"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 12661,
+    "end": 12768,
+    "quote": "does not apply:\n\n7.3.1. if the defect or fault in the Software results from you having amended the Software"
+   },
+   "note": "Either ground is enough.",
+   "found_by": "b"
+  },
+  {
+   "id": "x37",
+   "kind": "exception",
+   "at": {
+    "start": 12781,
+    "end": 12907,
+    "quote": "if the defect or fault in the Software results from you having used the Software in contravention of the terms of this Licence"
+   },
+   "note": "Governed by 'The warranty does not apply' in 7.3.",
+   "found_by": "ab"
+  },
+  {
+   "kind": "exception",
+   "at": {
+    "start": 14154,
+    "end": 14408,
+    "quote": "Nothing in this Licence shall limit or exclude our liability for:\n\n8.6.1. death or personal injury resulting from our negligence;\n\n8.6.2. fraud or fraudulent misrepresentation;\n\n8.6.3. any other liability that cannot be excluded or limited by English law"
+   },
+   "note": "carve-out in its own clause, with its three printed items; it also cuts back the exemptions in 8.3 and 8.4",
+   "id": "xnew1",
+   "found_by": "settling"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 15102,
+    "end": 15278,
+    "quote": "if you commit a material or persistent breach of this Licence which you fail to remedy (if remediable) within 14 days after the service of written notice requiring you to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 15286,
+    "end": 15317,
+    "quote": "Upon termination for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 15689,
+    "end": 15715,
+    "quote": "in the case of destruction"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 15816,
+    "end": 15871,
+    "quote": "If we have to contact you or give you notice in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 16842,
+    "end": 16864,
+    "quote": "if we agree in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": {
+    "start": 18487,
+    "end": 18520,
+    "quote": "without our prior written consent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": {
+    "start": 18765,
+    "end": 18879,
+    "quote": "if the delay or failure results from any cause or circumstance beyond our reasonable control (Force Majeure Event)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": {
+    "start": 18881,
+    "end": 18937,
+    "quote": "provided the same arises without our fault or negligence"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": {
+    "start": 19122,
+    "end": 19200,
+    "quote": "if any Force Majeure Event continues for a period of or exceeding three months"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2022-12-01",
+   "role": "agreement",
+   "at": {
+    "start": 28,
+    "end": 43,
+    "quote": "1 December 2022"
+   },
+   "note": "Date printed under the title.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7116,
+    "end": 7134,
+    "quote": "fourteen (14) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 7924,
+    "end": 7941,
+    "quote": "one calendar year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 9184,
+    "end": 9192,
+    "quote": "one-year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 9354,
+    "end": 9362,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 12099,
+    "end": 12107,
+    "quote": "180 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 15212,
+    "end": 15219,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "24",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 16101,
+    "end": 16109,
+    "quote": "24 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "3",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 16138,
+    "end": 16148,
+    "quote": "three days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 19188,
+    "end": 19200,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": {
+    "start": 3011,
+    "end": 3048,
+    "quote": "the payment of the Licence Fee by you"
+   },
+   "at": {
+    "start": 3002,
+    "end": 3048,
+    "quote": "prior to the payment of the Licence Fee by you"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": {
+    "start": 6097,
+    "end": 6109,
+    "quote": "installation"
+   },
+   "at": {
+    "start": 6088,
+    "end": 6109,
+    "quote": "prior to installation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 7141,
+    "end": 7169,
+    "quote": "the date of such termination"
+   },
+   "at": {
+    "start": 7109,
+    "end": 7169,
+    "quote": "within fourteen (14) days after the date of such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "anchor": {
+    "start": 7587,
+    "end": 7594,
+    "quote": "receipt"
+   },
+   "at": {
+    "start": 7572,
+    "end": 7594,
+    "quote": "forthwith upon receipt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 7948,
+    "end": 7980,
+    "quote": "initial delivery of the Software"
+   },
+   "at": {
+    "start": 7908,
+    "end": 7980,
+    "quote": "For a period of one calendar year after initial delivery of the Software"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": {
+    "start": 9765,
+    "end": 9775,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": {
+    "start": 10091,
+    "end": 10101,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 12113,
+    "end": 12153,
+    "quote": "the date of installation of the Software"
+   },
+   "at": {
+    "start": 12083,
+    "end": 12153,
+    "quote": "for a period of 180 days from the date of installation of the Software"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 12183,
+    "end": 12209,
+    "quote": "within the Warranty Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 15065,
+    "end": 15076,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 15226,
+    "end": 15278,
+    "quote": "the service of written notice requiring you to do so"
+   },
+   "at": {
+    "start": 15205,
+    "end": 15278,
+    "quote": "within 14 days after the service of written notice requiring you to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 15468,
+    "end": 15479,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 15561,
+    "end": 15572,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "after",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 19159,
+    "end": 19200,
+    "quote": "for a period of or exceeding three months"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 19242,
+    "end": 19253,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "licence fee",
+   "at": {
+    "start": 1773,
+    "end": 1812,
+    "quote": "the fee, as specified in the order form"
+   },
+   "note": "The sum is only in the order form.",
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 14116,
+    "end": 14146,
+    "quote": "a sum equal to the Licence Fee"
+   },
+   "role": "liability cap",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 586,
+    "end": 593,
+    "quote": "licence"
+   },
+   "action": {
+    "start": 594,
+    "end": 648,
+    "quote": "use of the Software and Technical Documentation to you"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The grant, repeated in 2.1.",
+   "found_by": "a"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1344,
+    "end": 1348,
+    "quote": "MUST"
+   },
+   "action": {
+    "start": 1349,
+    "end": 1385,
+    "quote": "DISCONTINUE THE INSTALLATION PROCESS"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1392,
+    "end": 1398,
+    "quote": "should"
+   },
+   "action": {
+    "start": 1399,
+    "end": 1448,
+    "quote": "print a copy of this Licence for future reference"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 2375,
+    "end": 2381,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 2389,
+    "end": 2511,
+    "quote": "a non-exclusive, non-transferable licence to use the Software and the Technical Documentation on the terms of this Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2645,
+    "end": 2648,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2649,
+    "end": 2718,
+    "quote": "install and use the Software for your internal business purposes only"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "note": "At most one user.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 2828,
+    "end": 2831,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2832,
+    "end": 2901,
+    "quote": "install and use the Software for your internal business purposes only"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x4"
+   ],
+   "note": "At most three users.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 2912,
+    "end": 2915,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2934,
+    "end": 2973,
+    "quote": "permit only single users to the Licence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3122,
+    "end": 3127,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3128,
+    "end": 3157,
+    "quote": "request more than one Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3162,
+    "end": 3167,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3168,
+    "end": 3227,
+    "quote": "pay any additional Licence Fee as set out in the order form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 3239,
+    "end": 3242,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3252,
+    "end": 3620,
+    "quote": "load, install and use the Software on a portable, lap-top or home computer where the Software is permanently installed on the hard disk(s) or other storage device(s) of the Licensee’s Systems (but not a file server) for use by your relevant employee(s) or persons contracted by you to use the Software and Technical Documentation to perform calculations on your behalf"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 3239,
+    "end": 3242,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3699,
+    "end": 3755,
+    "quote": "make up to 2 copies of the Software for back-up purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3239,
+    "end": 3242,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3765,
+    "end": 3943,
+    "quote": "receive and use any free supplementary software code or update of the Software incorporating \"patches\" and corrections of errors as may be provided by us to you from time to time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 3239,
+    "end": 3242,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3953,
+    "end": 4036,
+    "quote": "use any Technical Documentation in support of the use permitted under condition 2.2"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 3239,
+    "end": 3242,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4041,
+    "end": 4141,
+    "quote": "make up to 2 copies of the Technical Documentation as may be reasonably necessary for its lawful use"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4295,
+    "end": 4300,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4301,
+    "end": 4361,
+    "quote": "be bound by the terms and conditions set out in this Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "Also binds the third party user, who is not a party here.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 4485,
+    "end": 4529,
+    "quote": "copy the Software or Technical Documentation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 4689,
+    "end": 4838,
+    "quote": "rent, lease, sub-license (except as permitted by this Licence), loan, translate, merge, adapt, vary or modify the Software or Technical Documentation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 4852,
+    "end": 4931,
+    "quote": "make alterations to, or modifications of, the whole or any part of the Software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 4936,
+    "end": 5040,
+    "quote": "permit the Software or any part of it to be combined with, or become incorporated in, any other programs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 5054,
+    "end": 5203,
+    "quote": "disassemble, de-compile, reverse engineer or create derivative works based on the whole or any part of the Software nor attempt to do any such things"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x12",
+    "x13"
+   ],
+   "note": "Items (i) to (iii) are terms of the exception, so they are in the condition.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 5900,
+    "end": 5938,
+    "quote": "keep all copies of the Software secure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 5946,
+    "end": 6044,
+    "quote": "maintain accurate and up-to-date records of the number and locations of all copies of the Software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6054,
+    "end": 6087,
+    "quote": "scan the Software for all viruses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6119,
+    "end": 6160,
+    "quote": "supervise and control use of the Software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6165,
+    "end": 6280,
+    "quote": "ensure that the Software is used by your employees and representatives in accordance with the terms of this Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6290,
+    "end": 6381,
+    "quote": "include our copyright notice on all entire and partial copies of the Software in any medium"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6395,
+    "end": 6607,
+    "quote": "provide, or otherwise make available, the Software in any form, in whole or in part (including, but not limited to, program listings, object and source program listings, object code and source code) to any person"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x14",
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6758,
+    "end": 6892,
+    "quote": "ensure that your Contractor:\n\n(i) registers with us and obtains our written permission to use the Software and Technical Documentation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 6900,
+    "end": 6932,
+    "quote": "enters into an agreement with us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Opening words in (j): 'to ensure that your Contractor'.",
+   "found_by": "a"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 7102,
+    "end": 7107,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7171,
+    "end": 7225,
+    "quote": "return the Software and Technical Documentation to you"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7251,
+    "end": 7256,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7257,
+    "end": 7317,
+    "quote": "retain no copies of the Software and Technical Documentation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 7375,
+    "end": 7400,
+    "quote": "shall then be entitled to"
+   },
+   "action": {
+    "start": 7401,
+    "end": 7493,
+    "quote": "use the Software and Technical Documentation, but expressly and only in support of your work"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 7503,
+    "end": 7571,
+    "quote": "replace the current version of the Software with the updated version"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 7604,
+    "end": 7680,
+    "quote": "comply with all applicable technology control or export laws and regulations"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 7694,
+    "end": 7782,
+    "quote": "make create any software that is substantially similar in its expression to the Software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 4462,
+    "end": 4471,
+    "quote": "undertake"
+   },
+   "action": {
+    "start": 7796,
+    "end": 7879,
+    "quote": "only use the PACE Run Set as an input to the PACE Software and for no other purpose"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on type: trigger is \"undertake to\", an obligation; \"only\" sits in the action, not \"may only\" / \"only use... for no other purpose\": like \"may only\", prohibition. LATER Should be: obligation"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 7985,
+    "end": 7990,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7991,
+    "end": 8197,
+    "quote": "use reasonable endeavours to provide you with Support Services, limited to assistance with installation, and/or operation, of the Software, and/or correction of critical errors, at no additional cost to you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 8241,
+    "end": 8246,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8247,
+    "end": 8311,
+    "quote": "provide a Help Desk accessed by emailing us at XXXXXXXXXXXXXXXXX"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 8322,
+    "end": 8325,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8344,
+    "end": 8457,
+    "quote": "determine that any support requested by you does not fall within the Support Services as set out in condition 4.4"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": {
+    "start": 9396,
+    "end": 9399,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9424,
+    "end": 9456,
+    "quote": "provide such Additional Services"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18",
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9514,
+    "end": 9519,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9520,
+    "end": 9543,
+    "quote": "be embodied in an order"
+   },
+   "note": "Who places the order is not said.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": {
+    "start": 9702,
+    "end": 9706,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9707,
+    "end": 9746,
+    "quote": "send you an invoice for the Licence Fee"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "'Will send an invoice' by the one being paid, so a right.",
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 9754,
+    "end": 9764,
+    "quote": "is payable"
+   },
+   "action": {
+    "start": 9731,
+    "end": 9746,
+    "quote": "the Licence Fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 9841,
+    "end": 9845,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9846,
+    "end": 9888,
+    "quote": "be dispatched to you as a digital download"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 10049,
+    "end": 10054,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10055,
+    "end": 10069,
+    "quote": "be invoiced to"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 10049,
+    "end": 10054,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10075,
+    "end": 10090,
+    "quote": "payable by, you"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Charges for any Additional Service.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 10112,
+    "end": 10115,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10141,
+    "end": 10234,
+    "quote": "offer to provide the Support Services and/or Additional Services, on a renewable annual basis"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 10394,
+    "end": 10399,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10400,
+    "end": 10450,
+    "quote": "be added to our invoice(s) at the appropriate rate"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Value added tax.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "exemption",
+   "trigger": {
+    "start": 10881,
+    "end": 10897,
+    "quote": "have no right to"
+   },
+   "action": {
+    "start": 10898,
+    "end": 10984,
+    "quote": "have access to the Software in source code form or in unlocked coding or with comments"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Read like 'is not entitled to': it frees the Licensor from giving source code. Framed as an acknowledgement.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n49",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11183,
+    "end": 11191,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 11192,
+    "end": 11247,
+    "quote": "attempt in any way to remove or circumvent any such TPM"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11183,
+    "end": 11191,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 11256,
+    "end": 11543,
+    "quote": "apply, manufacture for sale, hire, import, distribute, sell, nor let, offer, advertise or expose for sale or hire, nor have in your possession for private or commercial purposes, any means whose sole intended purpose is to facilitate the unauthorised removal or circumvention of such TPM"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 11787,
+    "end": 11791,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11866,
+    "end": 11961,
+    "quote": "perform substantially in accordance with the functions described in the Technical Documentation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24",
+    "x23",
+    "x37"
+   ],
+   "note": "A warranty about the future.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 11752,
+    "end": 11764,
+    "quote": "warrant that"
+   },
+   "action": {
+    "start": 11980,
+    "end": 12082,
+    "quote": "the Technical Documentation correctly describes the operation of the Software in all material respects"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x37"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "Labelled as a continuing duty because it runs for 180 days.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 12381,
+    "end": 12385,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12407,
+    "end": 12444,
+    "quote": "either repair or replace the Software"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26",
+    "x23",
+    "x37"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 13063,
+    "end": 13085,
+    "quote": "your responsibility to"
+   },
+   "action": {
+    "start": 13086,
+    "end": 13209,
+    "quote": "ensure that the facilities and functions of the Software as described in the Technical Documentation meet your requirements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13316,
+    "end": 13328,
+    "quote": "agree not to"
+   },
+   "action": {
+    "start": 13329,
+    "end": 13397,
+    "quote": "use the Software or Technical Documentation for any re-sale purposes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "exemption",
+   "trigger": {
+    "start": 13408,
+    "end": 13417,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13451,
+    "end": 13900,
+    "quote": "be liable to you, whether in contract, tort (including negligence), breach of statutory duty, or otherwise, arising under or in connection with the Licence for:\n\n8.3.1. loss of profits, sales, business, or revenue;\n\n8.3.2. business interruption;\n\n8.3.3. loss of anticipated savings;\n\n8.3.4. loss or corruption of data or information;\n\n8.3.5. loss of business opportunity, goodwill or reputation; or\n\n8.4. any indirect or consequential loss or damage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 14075,
+    "end": 14115,
+    "quote": "shall in all circumstances be limited to"
+   },
+   "action": {
+    "start": 13939,
+    "end": 14011,
+    "quote": "our maximum aggregate liability under or in connection with this Licence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "conditions": [
+    "xnew1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": {
+    "start": 15038,
+    "end": 15041,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15042,
+    "end": 15101,
+    "quote": "terminate this Licence immediately by written notice to you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": {
+    "start": 15397,
+    "end": 15401,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15402,
+    "end": 15449,
+    "quote": "cease all activities authorised by this Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 15463,
+    "end": 15467,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15480,
+    "end": 15556,
+    "quote": "delete or remove the Software from all computer equipment in your possession"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 15463,
+    "end": 15467,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15573,
+    "end": 15683,
+    "quote": "destroy or return to us (at our option) all copies of the Software then in your possession, custody or control"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 15463,
+    "end": 15467,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15717,
+    "end": 15776,
+    "quote": "certify to us in writing or by e-mail that you have done so"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x28",
+    "x29"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": {
+    "start": 15876,
+    "end": 15880,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15881,
+    "end": 15960,
+    "quote": "do so by e-mail to the address you provide to us in your order for the Software"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": {
+    "start": 16500,
+    "end": 16504,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16505,
+    "end": 16572,
+    "quote": "only use your personal information as set out in our privacy policy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on type: \"will\" is a promise, so obligation; the words are not \"may only\" / \"will only use... as set out\" forbids other uses: prohibition. LATER Should be: obligation"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": {
+    "start": 16584,
+    "end": 16587,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16588,
+    "end": 16666,
+    "quote": "transfer our rights and obligations under this Licence to another organisation"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "trigger": {
+    "start": 16755,
+    "end": 16763,
+    "quote": "may only"
+   },
+   "action": {
+    "start": 16764,
+    "end": 16841,
+    "quote": "transfer your rights or your obligations under this Licence to another person"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 18197,
+    "end": 18202,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18203,
+    "end": 18272,
+    "quote": "use the same solely in accordance with the provisions of this Licence"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18285,
+    "end": 18294,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 18418,
+    "end": 18486,
+    "quote": "disclose the same, whether directly or indirectly to any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": {
+    "start": 18525,
+    "end": 18528,
+    "quote": "may"
+   },
+   "action": {
+    "start": 18529,
+    "end": 18635,
+    "quote": "grant permission for any disclosure required by a governmental agency having regulatory authority over you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "exemption",
+   "trigger": {
+    "start": 18647,
+    "end": 18656,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 18657,
+    "end": 18764,
+    "quote": "be liable to you for any delay in performing, or for failure to perform, our obligations under this Licence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x34",
+    "x35"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "right",
+   "trigger": {
+    "start": 19215,
+    "end": 19218,
+    "quote": "may"
+   },
+   "action": {
+    "start": 19219,
+    "end": 19290,
+    "quote": "terminate this Licence immediately by written notice to the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "deadlines": [
+    "l14",
+    "l15"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 19295,
+    "end": 19300,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19301,
+    "end": 19381,
+    "quote": "use our reasonable endeavours to minimise the effects of any Force Majeure Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 19523,
+    "end": 19531,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 19536,
+    "end": 19593,
+    "quote": "exclusive jurisdiction of the courts of England and Wales"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 1204,
+    "end": 1215,
+    "quote": "CONDITION 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 1860,
+    "end": 1871,
+    "quote": "condition 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 2253,
+    "end": 2264,
+    "quote": "condition 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 3686,
+    "end": 3697,
+    "quote": "condition 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": {
+    "start": 4023,
+    "end": 4036,
+    "quote": "condition 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": {
+    "start": 8444,
+    "end": 8457,
+    "quote": "condition 4.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": {
+    "start": 9214,
+    "end": 9227,
+    "quote": "condition 4.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c8.3"
+   ],
+   "at": {
+    "start": 13924,
+    "end": 13937,
+    "quote": "condition 8.3"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n51",
+   "norm": "n53",
+   "at": {
+    "start": 12296,
+    "end": 12376,
+    "quote": "it fails to perform substantially in accordance with the Technical Documentation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": {
+    "start": 15105,
+    "end": 15163,
+    "quote": "you commit a material or persistent breach of this Licence"
+   },
+   "found_by": "a"
+  }
+ ]
+}

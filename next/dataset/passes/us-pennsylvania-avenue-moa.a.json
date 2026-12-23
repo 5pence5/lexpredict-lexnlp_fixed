@@ -1,0 +1,2379 @@
+{
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "I",
+   "heading": "Property Development",
+   "at": "20|I. Property"
+  },
+  {
+   "id": "cI.A",
+   "label": "I.A",
+   "parent": "cI",
+   "at": "21|A. GSA"
+  },
+  {
+   "id": "cI.B",
+   "label": "I.B",
+   "parent": "cI",
+   "at": "23|B. GSA"
+  },
+  {
+   "id": "cI.B.1",
+   "label": "I.B.1",
+   "parent": "cI.B",
+   "at": "28|1. If"
+  },
+  {
+   "id": "cI.B.2",
+   "label": "I.B.2",
+   "parent": "cI.B",
+   "at": "32|2. If"
+  },
+  {
+   "id": "cI.B.2.a",
+   "label": "I.B.2.a",
+   "parent": "cI.B.2",
+   "at": "37|a. Accept"
+  },
+  {
+   "id": "cI.B.2.b",
+   "label": "I.B.2.b",
+   "parent": "cI.B.2",
+   "at": "40|b. Work"
+  },
+  {
+   "id": "cI.C",
+   "label": "I.C",
+   "parent": "cI",
+   "at": "42|C. If"
+  },
+  {
+   "id": "cI.C.1",
+   "label": "I.C.1",
+   "parent": "cI.C",
+   "at": "46|1. Within"
+  },
+  {
+   "id": "cI.C.2",
+   "label": "I.C.2",
+   "parent": "cI.C",
+   "at": "51|2. Within"
+  },
+  {
+   "id": "cI.C.3",
+   "label": "I.C.3",
+   "parent": "cI.C",
+   "at": "53|3. If"
+  },
+  {
+   "id": "cI.C.4",
+   "label": "I.C.4",
+   "parent": "cI.C",
+   "at": "60|4. If"
+  },
+  {
+   "id": "cI.D",
+   "label": "I.D",
+   "parent": "cI",
+   "at": "65|D. If"
+  },
+  {
+   "id": "cI.E",
+   "label": "I.E",
+   "parent": "cI",
+   "at": "73|E. After"
+  },
+  {
+   "id": "cII",
+   "label": "II",
+   "heading": "Property Redevelopment (Major Modifications)",
+   "at": "74|II. Property"
+  },
+  {
+   "id": "cII.A",
+   "label": "II.A",
+   "parent": "cII",
+   "at": "75|A. The"
+  },
+  {
+   "id": "cII.B",
+   "label": "II.B",
+   "parent": "cII",
+   "at": "76|B. GSA"
+  },
+  {
+   "id": "cII.B.1",
+   "label": "II.B.1",
+   "parent": "cII.B",
+   "at": "77|1. If"
+  },
+  {
+   "id": "cII.B.1.a",
+   "label": "II.B.1.a",
+   "parent": "cII.B.1",
+   "at": "82|a. If"
+  },
+  {
+   "id": "cII.B.1.b",
+   "label": "II.B.1.b",
+   "parent": "cII.B.1",
+   "at": "84|b. If"
+  },
+  {
+   "id": "cII.B.1.b.1",
+   "label": "II.B.1.b(1)",
+   "parent": "cII.B.1.b",
+   "at": "88|(1) Accept"
+  },
+  {
+   "id": "cII.B.1.b.2",
+   "label": "II.B.1.b(2)",
+   "parent": "cII.B.1.b",
+   "at": "92|(2) Work"
+  },
+  {
+   "id": "cII.B.2",
+   "label": "II.B.2",
+   "parent": "cII.B",
+   "at": "94|2. If"
+  },
+  {
+   "id": "cIII",
+   "label": "III",
+   "heading": "Priority Redevelopment (Minor Modifications)",
+   "at": "101|III. Priority"
+  },
+  {
+   "id": "cIV",
+   "label": "IV",
+   "heading": "GSA Proposals for Plan, General and/or Square Guidelines Amendment",
+   "at": "109|IV. GSA"
+  },
+  {
+   "id": "cIV.A",
+   "label": "IV.A",
+   "parent": "cIV",
+   "at": "112|A. GSA"
+  },
+  {
+   "id": "cIV.B",
+   "label": "IV.B",
+   "parent": "cIV",
+   "at": "118|B. GSA"
+  },
+  {
+   "id": "cV",
+   "label": "V",
+   "heading": "NCPC Proposals for Plan, General and/or Square Guidelines Amendments",
+   "at": "121|V. NCPC"
+  },
+  {
+   "id": "cV.A",
+   "label": "V.A",
+   "parent": "cV",
+   "at": "126|A. If"
+  },
+  {
+   "id": "cV.B",
+   "label": "V.B",
+   "parent": "cV",
+   "at": "131|B. If"
+  },
+  {
+   "id": "cVI",
+   "label": "VI",
+   "heading": "NPS Proposals for Plan Amendment",
+   "at": "136|VI. NPS"
+  },
+  {
+   "id": "cVI.A",
+   "label": "VI.A",
+   "parent": "cVI",
+   "at": "139|A. If"
+  },
+  {
+   "id": "cVII",
+   "label": "VII",
+   "heading": "Review of Building Permits",
+   "at": "144|VII. Review"
+  },
+  {
+   "id": "cVIII",
+   "label": "VIII",
+   "heading": "Savings Provision",
+   "at": "146|VIII. Savings"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "General Services Administration",
+   "kind": "public_body",
+   "role": "GSA",
+   "aliases": [
+    "GSA"
+   ],
+   "at": "3|General Services Administration"
+  },
+  {
+   "id": "p2",
+   "name": "Department of the Interior--National Park Service",
+   "kind": "public_body",
+   "role": "NPS",
+   "aliases": [
+    "NPS",
+    "National Park Service"
+   ],
+   "at": "3|Department of the Interior--National Park Service"
+  },
+  {
+   "id": "p3",
+   "name": "National Capital Planning Commission",
+   "kind": "public_body",
+   "role": "NCPC",
+   "aliases": [
+    "NCPC"
+   ],
+   "at": "4|National Capital Planning Commission",
+   "note": "Duties of \"NCPC staff\" are given to NCPC"
+  },
+  {
+   "id": "p4",
+   "name": "property owner",
+   "kind": "class",
+   "role": "property owner",
+   "at": "74|property owner",
+   "note": "Any owner in the Plan area; not a signatory but given duties by this label"
+  },
+  {
+   "id": "p5",
+   "name": "selected developer",
+   "kind": "other",
+   "role": "selected developer",
+   "at": "73|selected developer",
+   "note": "Not a signatory but given duties by this label. Probably the same as the \"selected offeror\""
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Memorandum",
+   "meaning": "3|This Memorandum of Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|GSA",
+   "meaning": "3|General Services Administration",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|NPS",
+   "meaning": "3|Department of the Interior--National Park Service",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "5|NCPC",
+   "meaning": "4|National Capital Planning Commission",
+   "party": "p3"
+  },
+  {
+   "id": "d5",
+   "term": "5|Pennsylvania Avenue area",
+   "meaning": "5|as defined in 40 U.S.C. 871(f)"
+  },
+  {
+   "id": "d6",
+   "term": "7|Plan",
+   "meaning": "6|the Pennsylvania Avenue Plan of 1974"
+  },
+  {
+   "id": "d7",
+   "term": "10|PADC",
+   "meaning": "9|Pennsylvania Avenue Development Corporation"
+  },
+  {
+   "id": "d8",
+   "term": "22|RFP",
+   "meaning": "21|Request for Proposals"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "20|If GSA decides to develop any property subject to the Plan"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "24|Once GSA has made a selection"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "28|If, within the 10 calendar day review period, NCPC staff informs >> the General and Square Guidelines"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "32|If, within the 10 calendar day review period, NCPC staff informs >> the General and/or Square Guidelines"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "35|upon consideration of NCPC's written statement"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "41|If, after good faith efforts, no resolution is reached"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "42|If the proposal that GSA selects requires an amendment to the Plan"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "47|If NPS determines that a proposed Plan amendment affects these responsibilities"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "48|Unless otherwise agreed"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "53|If NPS and NCPC support an amendment to the Plan",
+   "note": "Either this or GSA accepting the modifications"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "53|if GSA accepts the proposed modifications to the Plan amendment proposal",
+   "note": "Either this or NPS and NCPC support"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "57|If after 60 legislative days, none of the committees has disapproved of the proposed amendment of the Plan"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "60|If NPS and/or NCPC does not support amendment of the Plan",
+   "note": "Either this or GSA rejecting the modifications"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "60|if GSA does not accept the proposed modifications to the Plan amendment proposal",
+   "note": "Either this or lack of support"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "62|If no resolution can be reached"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "64|If after 60 legislative days, none of the committees has disapproved of the proposed amendment of the Plan"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "65|If the proposal that GSA selects requires an amendment to the General and/or Square Guidelines"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "70|with the exception that proposed amendments to General and Square Guidelines need not be submitted >> named in paragraph I.C.3"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "73|unless otherwise specified in the contract"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "74|If a property owner wishes to redevelop property >> necessary to continue occupancy)"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "77|If GSA believes that the proposal conforms to the Plan, the General and Square Guidelines"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "82|If within the 10 calendar day review period, NCPC staff informs >> the General and/or Square Guidelines"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "84|If within the 10 calendar day review period, NCPC staff informs >> the General and/or Square Guidelines"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "87|upon consideration of NCPC's written statement"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "93|If, after good faith efforts, no resolution is reached"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "94|If GSA believes that the proposal will require amendment >> does not support the proposed amendment"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "96|If GSA believes that the proposal will require an amendment >> supports such an amendment"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "100|If GSA believes that the proposal will require an amendment of the Plan"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "101|If a property owner wishes to make any modifications >> outdoor cafe tables)"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "102|If, within five calendar days >> or Square Guidelines"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "104|If NCPC staff believes that the proposed modification will require an amendment to the Plan, the General and/or Square Guidelines"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": "106|If GSA determines that the proposed change does not conform to the Plan, the General and/or Square Guidelines"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": "110|If GSA wishes to amend the Plan, the General and/or Square Guidelines"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": "122|If NCPC wishes to amend the Plan, the General and/or Square Guidelines"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": "126|If NPS and GSA accept NCPC's proposal for Plan amendment"
+  },
+  {
+   "id": "x36",
+   "kind": "condition",
+   "at": "127|If after 60 legislative days, none of the committees has disapproved of the proposed amendment of the Plan"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": "128|If NPS and/or GSA does not accept NCPC's proposal for Plan amendment"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": "128|If, after good faith efforts, no mutually acceptable resolution is reached"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": "131|If GSA accepts NCPC's proposal for amendment of the General and/ >> or Square Guidelines"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": "132|If GSA does not accept NCPC's proposal for amendment of the General and/or Square Guidelines"
+  },
+  {
+   "id": "x41",
+   "kind": "condition",
+   "at": "134|If after good faith efforts, no resolution is reached"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": "136|If NPS wishes to amend the Plan"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": "139|If NCPC and GSA accept NPS's proposal for Plan amendment"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": "140|If after 60 legislative days, none of the committees has disapproved of the proposed amendment of the Plan"
+  },
+  {
+   "id": "x45",
+   "kind": "condition",
+   "at": "141|If NCPC and/or GSA does not accept NPS's proposal for Plan amendment"
+  },
+  {
+   "id": "x46",
+   "kind": "condition",
+   "at": "141|If, after good faith efforts, no mutually acceptable resolution is reached"
+  },
+  {
+   "id": "x47",
+   "kind": "condition",
+   "at": "145|where appropriate"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1996-04-01",
+   "role": "other",
+   "at": "10|April 1, 1996",
+   "note": "Date PADC is abolished"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1996-07-25",
+   "role": "signature",
+   "at": "149|July 25, 1996"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1996-07-25",
+   "role": "signature",
+   "at": "153|July 25, 1996"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1996-07-24",
+   "role": "signature",
+   "at": "157|July 24, 1996"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30|10 calendar days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "52|45 calendar days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "80|10 calendar days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "25|10 calendar days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|10 calendar day"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "32|10 calendar day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "46|30 calendar days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|30 calendar days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "51|45 calendar days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "57|60 legislative days",
+   "note": "Legislative days are not a listed unit"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "64|60 legislative days",
+   "note": "Legislative days are not a listed unit"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "79|10 calendar days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "82|10 calendar day"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": "84|10 calendar day"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": "102|five calendar days"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "124|45 calendar days"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "124|30 days"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "127|60 legislative days",
+   "note": "Legislative days are not a listed unit"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "137|45 calendar days"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "140|60 legislative days",
+   "note": "Legislative days are not a listed unit"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "23|making its final determination",
+   "at": "23|before making its final determination"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": "24|contract award",
+   "at": "24|prior to contract award"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "at": "25|10 calendar days"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "at": "28|within the 10 calendar day review period"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "at": "32|within the 10 calendar day review period"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "46|receiving a proposal for a Plan amendment",
+   "at": "46|Within 30 calendar days of receiving a proposal for a Plan amendment"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "at": "48|within 30 calendar days",
+   "note": "The time NPS has to act"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "51|receiving a proposal for a Plan amendment",
+   "at": "51|Within 45 calendar days of receiving a proposal for a Plan amendment"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "anchor": "51|consideration by NCPC in public session",
+   "at": "51|after consideration by NCPC in public session"
+  },
+  {
+   "id": "l10",
+   "relation": "after",
+   "times": [
+    "t14"
+   ],
+   "at": "57|after 60 legislative days"
+  },
+  {
+   "id": "l11",
+   "relation": "after",
+   "times": [
+    "t15"
+   ],
+   "at": "64|after 60 legislative days"
+  },
+  {
+   "id": "l12",
+   "relation": "after",
+   "anchor": "73|a contract has been awarded",
+   "at": "73|After a contract has been awarded"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "at": "79|10 calendar days"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": "82|within the 10 calendar day review period"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": "84|within the 10 calendar day review period"
+  },
+  {
+   "id": "l16",
+   "relation": "before",
+   "anchor": "102|applying for a D.C. building permit",
+   "at": "102|prior to applying for a D.C. building permit"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t19"
+   ],
+   "anchor": "102|receiving notification from the property owner",
+   "at": "102|within five calendar days after receiving notification from the property owner"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "at": "124|45 calendar days"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t21"
+   ],
+   "at": "124|30 days"
+  },
+  {
+   "id": "l20",
+   "relation": "after",
+   "times": [
+    "t22"
+   ],
+   "at": "127|after 60 legislative days"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t23"
+   ],
+   "at": "137|45 calendar days"
+  },
+  {
+   "id": "l22",
+   "relation": "after",
+   "times": [
+    "t24"
+   ],
+   "at": "140|after 60 legislative days"
+  },
+  {
+   "id": "l23",
+   "relation": "before",
+   "anchor": "145|issuance of a building permit",
+   "at": "145|prior to issuance of a building permit"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|prepare (with the advice of NCPC) the Request for Proposals (RFP)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|convene a panel that shall include a representative from NCPC staff to review submitted proposals",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "23#3|shall",
+   "action": "23|ensure that the selected proposal has been evaluated by a design committee assembled by GSA to ensure high quality building and urban design",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The duty is on the panel, which GSA convenes"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "24#1|shall",
+   "action": "24|include a representative from NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Describes the design committee, which GSA assembles"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "24#2|shall",
+   "action": "24|transmit a copy of the selected proposal to NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "25|will have",
+   "action": "25|consider whether the proposed selection conforms to the Plan and the General and Square Guidelines",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "A review period for NCPC staff"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "29|may",
+   "action": "29|proceed to contract award",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x3"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "33|shall",
+   "action": "33|provide GSA with a written statement explaining NCPC's reasons for so concluding",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "35|may",
+   "action": "37|Accept NCPC's view and either reject the proposal or require >> as appropriate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x4",
+    "x5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "35|may",
+   "action": "40|Work with NCPC staff to reconcile differences in view regarding the need for amendment of the Plan, the General and/or Square Guidelines",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x4",
+    "x5"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "41|may",
+   "action": "41|reject NCPC's view and provide a written memorandum that explains GSA's reasons for rejecting NCPC's view and proceed to contract award",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x4",
+    "x6"
+   ],
+   "note": "One course of action, so one right"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "43#1|shall",
+   "action": "43|transmit the selected offeror's proposal for Plan amendment (along with all relevant documentation) to NPS and NCPC for review and comment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x7"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "46|shall",
+   "action": "46|advise GSA and NCPC whether the proposed Plan amendment affects >> Pennsylvania Avenue National Historic Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|notify GSA and NCPC of its support of, recommended modifications to >> within the Pennsylvania Avenue National Historic Site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|deem a failure of NPS to act within 30 calendar days as a determination >> Pennsylvania Avenue National Historic Site",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "51|shall",
+   "action": "51|advise GSA of its views on the proposed Plan amendment",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8",
+    "l9"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "51|support, recommend modification of or oppose the proposed amendment",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|transmit the proposed Plan amendment to the Committee on Transportation >> Committee on Appropriations of the Senate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|amend the Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|transmit a copy of the amendment to the Plan to NPS and NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "58|award the contract",
+   "bearers": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "note": "Owed to the selected offeror, who is not labelled as a party"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|meet and attempt to reconcile their views",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "62|may",
+   "action": "62|transmit the proposal for a Plan amendment to the Congressional committees named in paragraph I.C.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "63|shall",
+   "action": "63|include a written statement from NPS and/or NCPC >> supporting the Plan amendment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Applies to the submission to the Congressional committees"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|amend the Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|transmit a copy of the amendment to the Plan to NPS and NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|award the contract",
+   "bearers": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Owed to the selected offeror, who is not labelled as a party"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "66|shall",
+   "action": "66|transmit the selected offeror's proposal for amendment (along with all relevant documentation) to NCPC for review and comment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x1",
+    "x17"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "70|shall",
+   "action": "70|follow the same procedures and time frames that apply to proposals to amend the Plan (set forth above in I.C.)",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "71|need not",
+   "action": "71|be submitted either to NPS or to the Congressional committees named in paragraph I.C.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "GSA is the body that would have to submit them"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "73#1|shall",
+   "action": "73|work closely with GSA",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "73#2|shall",
+   "action": "73|be submitted to GSA",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x19"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "Passive; read as the selected developer's duty from the sentence before"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "75|shall",
+   "action": "75|submit its proposed redevelopment plan to GSA and NCPC in writing",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "76|shall",
+   "action": "76|make an initial determination of whether the proposal conforms to the Plan, the General and Square Guidelines",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "78|shall",
+   "action": "78|notify NCPC of its determination",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x20",
+    "x21"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "79|will have",
+   "action": "79|consider whether the proposal conforms to the Plan, the General and Square Guidelines",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "A review period for NCPC staff"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "83|may",
+   "action": "83|approve the proposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x20",
+    "x22"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "86|shall",
+   "action": "86|provide GSA with a written statement explaining NCPC's reasons for concluding that an amendment is necessary",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x23"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "87|may",
+   "action": "88|Accept NCPC's view and either reject the proposal or require >> (General and Square Guidelines amendment)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x20",
+    "x23",
+    "x24"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": "87|may",
+   "action": "92|Work with NCPC staff to attempt to reconcile differences in view regarding the need for amendment of the Plan, the General and/or Square Guidelines",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x20",
+    "x23",
+    "x24"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "93|may",
+   "action": "93|reject NCPC's view and approve the proposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x20",
+    "x23",
+    "x25"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "93|shall",
+   "action": "93|provide to NCPC a written memorandum explaining its reasons for rejecting NCPC's view",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x20",
+    "x23",
+    "x25"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": "95|may not",
+   "action": "95|proceed with the proposal",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x26"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "97|shall",
+   "action": "97|transmit the proposal (along with all relevant documentation) to NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x20",
+    "x27"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "98|shall",
+   "action": "98|follow the procedures described above in paragraphs I.C. (Plan amendment) and I.D. (General and Square Guidelines amendment), as appropriate",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20",
+    "x27"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "100#2|will",
+   "action": "100|transmit the proposal (along with all relevant documentation) to NPS",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x28"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "100#2|will",
+   "action": "100|follow the procedures described above in paragraph I.C. (Plan amendment)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x20",
+    "x28"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "101|shall",
+   "action": "101|notify GSA and NCPC in writing",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "103|may",
+   "action": "103|proceed with its review of the proposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "105|shall",
+   "action": "105|follow the procedures set forth in paragraph II.B.1.b",
+   "bearers": [
+    "p3",
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p1"
+   ],
+   "conditions": [
+    "x31"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "107|shall",
+   "action": "107|follow the procedures set forth above in paragraphs I.C. (Plan amendment) and I.D. (General and Square Guidelines amendment), as appropriate",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x32"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "112#1|shall",
+   "action": "112|transmit a proposal to amend the Plan (along with all relevant documentation) to NPS and NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "112#1|shall",
+   "action": "112|follow the procedures set forth in paragraph I.C",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "112#2|shall",
+   "action": "112|be consistent with and respect the goals and objectives stated in Chapter 2 of the original 1974 Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "118|shall",
+   "action": "118|transmit a proposal for an amendment to the General and/or Square Guidelines (along with all relevant documentation) to NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "118|shall",
+   "action": "120|follow the procedures set forth above in paragraph I.D",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x33"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "123#1|shall",
+   "action": "123|transmit a proposal to NPS and GSA (along with all relevant documentation) for consideration",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x34"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "123|shall have",
+   "action": "124|consider proposals for Plan amendment",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "124|shall have",
+   "action": "124|consider proposals for amendment of General and/or Square Guidelines",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "127#1|shall",
+   "action": "127|transmit the proposal to the Congressional committees named in paragraph I.C.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x35"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "127#1|amend the Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "127|transmit a copy of the amendment to the Plan to NPS and NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "128|shall",
+   "action": "128|work together to reconcile differences in view",
+   "bearers": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x37"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "128|may",
+   "action": "128|take no further action with respect to the proposal or transmit the proposal >> supporting its proposed Plan amendment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x37",
+    "x38"
+   ],
+   "note": "Two options under one right"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "132|shall",
+   "action": "132|make the amendments",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x39"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "132|shall",
+   "action": "132|transmit a copy of the amendment to the General and/or Square Guidelines to NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x39"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "134|work with NCPC staff to reconcile differences in view",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x40"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": "134|may",
+   "action": "134|elect to take no further action with respect to the proposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x40",
+    "x41"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "137#1|shall",
+   "action": "137|transmit a proposal to GSA and NCPC (along with all relevant documentation) for consideration",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x42"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": "137|shall have",
+   "action": "138|consider NPS proposals for Plan amendment",
+   "bearers": [
+    "p3",
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x42"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "140#1|shall",
+   "action": "140|transmit the proposal to the Congressional committees named in paragraph I.C.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x43"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "140#2|shall",
+   "action": "140#1|amend the Plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x44"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "140#2|shall",
+   "action": "140|transmit a copy of the amendment to the Plan to NPS and NCPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x44"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "141|shall",
+   "action": "141|work together to reconcile differences in view",
+   "bearers": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x45"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "right",
+   "trigger": "141|may",
+   "action": "141|take no further action with respect to the proposal or transmit the proposal >> supporting its proposed Plan amendment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x45",
+    "x46"
+   ],
+   "note": "Two options under one right"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "144|shall",
+   "action": "144|review D.C. building permit applications for non-federal buildings",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Duty of NCPC staff"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "144|shall",
+   "action": "145|certify to the D.C. government >> not inconsistent with the Plan",
+   "bearers": [
+    "p3"
+   ],
+   "conditions": [
+    "x47"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "note": "Duty of NCPC staff, performed to the D.C. government, which is not a party"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C",
+    "cI.D"
+   ],
+   "at": "38|paragraphs I.C. (Plan amendment) and I.D"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "62|paragraph I.C.3"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C"
+   ],
+   "at": "70|I.C"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "72|paragraph I.C.3"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C",
+    "cI.D"
+   ],
+   "at": "90|paragraphs I.C. (Plan amendment) and I.D"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C",
+    "cI.D"
+   ],
+   "at": "98|paragraphs I.C. (Plan amendment) and I.D"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C"
+   ],
+   "at": "100|paragraph I.C"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cII.B.1.b"
+   ],
+   "at": "105|paragraph II.B.1.b"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C",
+    "cI.D"
+   ],
+   "at": "107|paragraphs I.C. (Plan amendment) and I.D"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C"
+   ],
+   "at": "112|paragraph I.C"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "112|Chapter 2 of the original 1974 Plan"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cI.D"
+   ],
+   "at": "120|paragraph I.D"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "127|paragraph I.C.3"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "128|paragraph I.C.3"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "140|paragraph I.C.3"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cI.C.3"
+   ],
+   "at": "141|paragraph I.C.3"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n15",
+   "at": "48|a failure of NPS to act within 30 calendar days"
+  }
+ ],
+ "end": "149|Dated",
+ "notes": "\"NCPC staff\" is read as NCPC. The panel and the design committee are read as GSA, which sets them up."
+}

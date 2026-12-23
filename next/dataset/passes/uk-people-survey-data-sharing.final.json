@@ -1,0 +1,1640 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "MOU Purpose",
+   "at": "9|1. MOU Purpose"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Overview",
+   "at": "12|2. Overview"
+  },
+  {
+   "id": "c2A",
+   "label": "2A",
+   "heading": "User Research",
+   "parent": "c2",
+   "at": "16|2A. User Research"
+  },
+  {
+   "id": "c2B",
+   "label": "2B",
+   "heading": "Questionnaire",
+   "parent": "c2",
+   "at": "19|2B. Questionnaire"
+  },
+  {
+   "id": "c2C",
+   "label": "2C",
+   "heading": "Survey Data",
+   "parent": "c2",
+   "at": "23|2C. Survey Data"
+  },
+  {
+   "id": "c2D",
+   "label": "2D",
+   "heading": "Dashboards",
+   "parent": "c2",
+   "at": "27|2D. Dashboards"
+  },
+  {
+   "id": "c2E",
+   "label": "2E",
+   "heading": "Pulse Surveys",
+   "parent": "c2",
+   "at": "32|2E. Pulse Surveys"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Data Protection",
+   "at": "34|3. Data Protection"
+  },
+  {
+   "id": "c3A",
+   "label": "3A",
+   "heading": "Cabinet Office and Participating Organisation responsibilities as joint data controllers",
+   "parent": "c3",
+   "at": "36|3A. Cabinet Office"
+  },
+  {
+   "id": "c3B",
+   "label": "3B",
+   "heading": "Specific Cabinet Office Responsibilities",
+   "parent": "c3",
+   "at": "46|3B. Specific"
+  },
+  {
+   "id": "c3C",
+   "label": "3C",
+   "heading": "Specific Participating Organisation Responsibilities",
+   "parent": "c3",
+   "at": "58|3C. Specific"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Individual rights",
+   "at": "68|4. Individual rights"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Data breach",
+   "at": "74|5. Data breach"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Data retention",
+   "at": "80|6. Data retention"
+  },
+  {
+   "id": "c6A",
+   "label": "6A",
+   "heading": "Survey data",
+   "parent": "c6",
+   "at": "81|6A. Survey data"
+  },
+  {
+   "id": "c6B",
+   "label": "6B",
+   "heading": "User research data",
+   "parent": "c6",
+   "at": "87|6B. User research"
+  },
+  {
+   "id": "c6C",
+   "label": "6C",
+   "heading": "User logins",
+   "parent": "c6",
+   "at": "90|6C. User logins"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Publishing this MOU",
+   "at": "95|7. Publishing"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Contact information",
+   "at": "97|8. Contact"
+  },
+  {
+   "id": "cA",
+   "label": "Annex A",
+   "heading": "List of signatory organisations",
+   "at": "99|Annex A"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cabinet Office",
+   "kind": "public_body",
+   "aliases": [
+    "CO"
+   ],
+   "at": "1|Cabinet Office",
+   "note": "Also printed among the signatory organisations in Annex A. 'We' in 2C",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Participating organisations",
+   "kind": "class",
+   "aliases": [
+    "organisations participating in the Civil Service People Survey (CSPS)",
+    "organisations participating in the Civil Service People Survey",
+    "organisations participating in the survey",
+    "organisations that participate in the survey",
+    "organisations who participate in the CSPS or pulse surveys",
+    "Organisations which participate",
+    "participating organisations",
+    "participating organisation",
+    "Participating Organisation",
+    "signatory organisations",
+    "organisations",
+    "Organisations",
+    "organisation"
+   ],
+   "at": "1|organisations participating in the Civil Service People Survey (CSPS)",
+   "note": "The organisations listed in Annex A act together as a class. Their survey and engagement managers are treated as part of them",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Qualtrics",
+   "kind": "company",
+   "aliases": [
+    "survey supplier"
+   ],
+   "at": "14#1|Qualtrics",
+   "note": "Processor given duties by name; does not sign",
+   "standing": "other"
+  },
+  {
+   "id": "p4",
+   "name": "SplitPin",
+   "kind": "company",
+   "at": "75|SplitPin",
+   "note": "Qualtrics' implementation partner, given duties by name; does not sign",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1|CSPS",
+   "meaning": "1|the Civil Service People Survey"
+  },
+  {
+   "id": "d2",
+   "term": "1#1|Parties",
+   "meaning": "1|Cabinet Office and organisations participating in the Civil Service People Survey (CSPS)"
+  },
+  {
+   "id": "d3",
+   "term": "35|UK GDPR",
+   "meaning": "35|the United Kingdom General Data Protection Regulation"
+  },
+  {
+   "id": "d4",
+   "term": "75#1|DPO",
+   "meaning": "75|Data Protection Officer"
+  },
+  {
+   "term": "10#1|CSPS",
+   "meaning": "10|Civil Service People Survey",
+   "id": "dnew2"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "25|where it would not breach respondents’ data protection rights to do so"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "29|if they move on from their role or ask to be removed"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "30|on request"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "43|Where either of these are the case"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "43|where a participating organisation stores or processes personal data pursuant to this MOU outside of the UK"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "55|where data is required from multiple organisations or systems"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "62|if obtained from the Cabinet Office"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "65|where data relates only to their own staff"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "71|In response to any subject access request"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "76|Where such breaches are reportable"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "83|If the data are no longer in use at this point"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "83|if they are still in use"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "91|When the Cabinet Office is notified in writing that that individual no longer performs this role"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "92|when Cabinet Office are informed in writing that they have moved on from their role or should no longer have access"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "94|whenever the survey or engagement manager, or Cabinet Office, are informed in writing that they should no longer have access"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "72|Depending on the details of the request"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "at": "8|17 September 2025",
+   "kind": "date",
+   "value": "2025-09-17",
+   "role": "signature"
+  },
+  {
+   "id": "t2",
+   "at": "64|two weeks",
+   "kind": "duration",
+   "value": "2",
+   "unit": "week",
+   "role": "deadline"
+  },
+  {
+   "id": "t3",
+   "at": "71|one month",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline"
+  },
+  {
+   "id": "t4",
+   "at": "77|72 hours",
+   "kind": "duration",
+   "value": "72",
+   "unit": "hour",
+   "role": "deadline"
+  },
+  {
+   "id": "t5",
+   "at": "82|10 years",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t6",
+   "at": "84|5 years",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t7",
+   "at": "88|March 2026",
+   "kind": "date",
+   "role": "deadline"
+  },
+  {
+   "id": "t0",
+   "at": "4|Date",
+   "kind": "date",
+   "role": "signature",
+   "note": "No date given: 'Signed on different dates by participating organisations'"
+  },
+  {
+   "id": "t8",
+   "at": "20|September",
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year"
+  },
+  {
+   "id": "t9",
+   "at": "20|October",
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year"
+  },
+  {
+   "id": "t10",
+   "at": "20|November",
+   "kind": "date",
+   "role": "other",
+   "note": "Month of the main survey, no year"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": "45|promptly"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "64|within two weeks of receipt of the request",
+   "anchor": "64|receipt of the request",
+   "times": [
+    "t2"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "71|within one month of the original request",
+   "anchor": "71|the original request",
+   "times": [
+    "t3"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "73|in a timely manner"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "77|within 72 hours",
+   "times": [
+    "t4"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "82|for 10 years after the date the survey is completed",
+   "anchor": "82|the date the survey is completed",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": "82|at which point",
+   "anchor": "82|which point",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "at": "83|from then on",
+   "anchor": "83|then"
+  },
+  {
+   "id": "l9",
+   "relation": "until",
+   "at": "84|for up to 5 years after the date the survey is completed",
+   "anchor": "84|the date the survey is completed",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": "84|when asked by the Cabinet Office to delete it",
+   "anchor": "84|asked by the Cabinet Office to delete it"
+  },
+  {
+   "id": "l11",
+   "relation": "until",
+   "at": "86|until no longer considered useful",
+   "anchor": "86|no longer considered useful"
+  },
+  {
+   "id": "l12",
+   "relation": "until",
+   "at": "88|until March 2026",
+   "times": [
+    "t7"
+   ]
+  },
+  {
+   "id": "l13",
+   "relation": "until",
+   "at": "88|until Cabinet Office are notified in writing by the individual that they no longer wish to participate",
+   "anchor": "88|Cabinet Office are notified in writing by the individual that they no longer wish to participate"
+  },
+  {
+   "id": "l14",
+   "relation": "until",
+   "at": "88|until it is no longer needed to inform the delivery of the CSPS",
+   "anchor": "88|it is no longer needed to inform the delivery of the CSPS"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": "91|while that individual performs this role",
+   "anchor": "91|that individual performs this role"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "at": "92|while they are under contract with Cabinet Office",
+   "anchor": "92|they are under contract with Cabinet Office"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "at": "93|while they are under contract with Cabinet Office",
+   "anchor": "93|they are under contract with Cabinet Office"
+  },
+  {
+   "relation": "during",
+   "at": "83|on an annual basis",
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "1|shall",
+   "action": "1|be properly accounted for in accordance with the terms of this MOU",
+   "note": "Passive: the text does not say who must account"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "17#1|will",
+   "action": "17|conduct user research with a range of stakeholders >> meet users’ needs",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "17#2|will",
+   "action": "17|design and conduct the user research",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "17#2|will",
+   "action": "17|analyse the findings",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "21|can",
+   "action": "21|add some ‘local questions’ on additional topics for staff in their organisation to answer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "21|can",
+   "action": "21|ask to show their local grades rather than their Civil Service equivalents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "25#1|may",
+   "action": "25|share an organisation’s individual survey responses with a qualified analyst from that organisation for further analysis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "25#2|may",
+   "action": "25|disclose each organisation’s data in compliance with a Freedom of Information request or in response to a court order or other legal obligation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "28#1|will",
+   "action": "28|design a series of digital dashboards to report the results from the CSPS for each organisation",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "28|will be responsible for",
+   "action": "28|deciding who within their organisation can access the dashboards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "28|will be responsible for",
+   "action": "28|deciding how they will access the dashboards >> multiple employees)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "29|will be responsible for",
+   "action": "29|ensuring their dashboard access list is up-to-date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "29|will be responsible for",
+   "action": "29|removing users",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "30|will also be able to",
+   "action": "30|update user permissions",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|offer organisations the opportunity to participate in smaller pulse surveys on an ad hoc basis",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "35#1|will",
+   "action": "35|comply with all relevant provisions >> Data Protection Act 2018",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "35#2|will",
+   "action": "35|actively work to ensure that both parties comply with the Regulation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "37|will",
+   "action": "37|act as joint data controllers in the circumstances >> pursuant to this MOU",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "38|will only",
+   "action": "38|process such personal data to the extent necessary to meet the purposes of the survey",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "'They' is Cabinet Office and participating organisations"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "42#1|may",
+   "action": "42#1|be transferred and stored securely outside the UK",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive: data on Cabinet Office infrastructure, so read as Cabinet Office's right"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "42#2|may",
+   "action": "42|be transferred and stored securely in Frankfurt, Germany",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive: data on Qualtrics platforms, so read as Qualtrics' right"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|be subject to equivalent legal protection through the use of Model Contract Clauses",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "note": "Either of these conditions. Passive: read as a duty of the controllers"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "44|will",
+   "action": "44|ensure that they have appropriate technical and organisational procedures in place to protect any personal data they are processing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "45#1|will",
+   "action": "45|inform affected organisations, and vice versa, of any unauthorised or unlawful processing, accidental disclosure, loss, destruction or damage to any such personal data",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "'Vice versa' makes the duty mutual"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "45#2|will",
+   "action": "45|take reasonable steps to ensure the suitability of their staff having access to such personal data",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "48|Carrying out any required Data Protection Impact Assessment for the CSPS project and pulse surveys",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "49|Defining and managing the contractual relationship with Qualtrics",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "50|Following Cabinet Office Data Security Guidance to ensure that the necessary measures are taken to protect personal data",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "51|Ensuring Cabinet Office staff are appropriately trained >> approved processes for data handling",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "52|Ensuring Cabinet Office staff have appropriate security clearance to handle personal information collected during the CSPS",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "53|Providing a data sharing agreement to enable sharing of individual-level data with organisations that participate in the survey",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "54|Secure transfer of individual-level data to participating organisations who have signed the data sharing agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "55|Coordinating responses to Data Subject Requests",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "56|Reporting any data breaches within Cabinet Office to their Data Protection Officer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "56|any reportable breaches to the ICO and affected data subjects as required",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "47|has the following specific responsibilities",
+   "action": "57|Maintaining any Article 30 processing records for data held on CO systems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "60|Defining local questions and local grades asked in the main CSPS and in some cases ad hoc pulse surveys",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "61|Identifying members of staff to participate in CSPS user research",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "62|Looking after any individual-level survey data >> in accordance with the Data Sharing Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "63|Deciding who within their organisation can access their organisation’s CSPS and pulse survey dashboards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "63|deciding how access will be granted (though unique or generic logins)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "63|keeping their dashboard access list up-to-date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "64|Informing Cabinet Office of any Data Subject Requests for data collected in the main CSPS",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "65|Responding to Data Subject requests where data relates only to their own staff, including requests to change access to the dashboards",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "66|Reporting any data breaches within their organisation to their Data Protection Officer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "66|any reportable breaches to the ICO and affected data subjects",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "59|will have the following responsibilities",
+   "action": "67|Maintaining any Article 30 processing records for data held on organisation systems",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": "70|may",
+   "action": "70|be directed to Cabinet Office >> organisations participating in the survey",
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The right is held by data subjects, who are not a party"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71|undertake a proportionate and reasonable search",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "note": "Owed to the requester, who is not a party. Cabinet Office or the relevant organisation"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71#1|respond",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "Owed to the requester, who is not a party. Cabinet Office or the relevant organisation"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "72|will",
+   "action": "72|coordinate the collation of data from relevant parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "72|will",
+   "action": "72|ensure that the requestor receives a response",
+   "bearers": [
+    "p1"
+   ],
+   "note": "Owed to the requester, who is not a party",
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "73|will",
+   "action": "73|support this process by responding in a timely manner and providing the relevant data",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "75|is responsible for",
+   "action": "75|reporting any breach within Cabinet Office to their Data Protection Officer (DPO)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "75|is responsible for",
+   "action": "75|reporting any breaches within Qualtrics (and their implementation partner SplitPin) to their DPO",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "76#1|will",
+   "action": "76|report them to the ICO and affected data subjects",
+   "bearers": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "Made to the ICO and data subjects, who are not parties; owed under the MOU to the other controllers",
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "76#2|will",
+   "action": "76|inform any organisations participating in the survey affected by the breach",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "77|will",
+   "action": "77|be reported to the Information Commissioner within 72 hours, in consultation with the Cabinet Office DPO",
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Passive: may be Cabinet Office or the organisation that had the breach",
+   "bearers": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "78|are responsible for",
+   "action": "78|reporting any data breaches within their systems to their DPO as well as to the Cabinet Office",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "79|are responsible for",
+   "action": "79|reporting any data breaches within their systems to their Data Protection Officer as well as to the Cabinet Office",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "79|should",
+   "action": "79|report any reportable breaches to the ICO and data subjects as appropriate",
+   "bearers": [
+    "p2"
+   ],
+   "note": "Made to the ICO and data subjects, who are not parties; owed under the MOU to the other controllers",
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "82#1|will",
+   "action": "82|be held by the Cabinet Office for statistical purposes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "82#2|will",
+   "action": "82|be reviewed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "Passive: Cabinet Office holds the data"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "83#1|will",
+   "action": "83|be deleted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Passive: Cabinet Office holds the data"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "83#2|will",
+   "action": "83|be retained",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "Passive: Cabinet Office holds the data"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "83#3|will",
+   "action": "83|be reviewed on an annual basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8",
+    "lnew1"
+   ],
+   "note": "Passive: Cabinet Office holds the data"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "84|will",
+   "action": "84|be held by the Cabinet Office’s survey supplier",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "85|responsible for",
+   "action": "85|determining how long they will be retained by their organisation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "86|will",
+   "action": "86|be kept indefinitely",
+   "deadlines": [
+    "l11"
+   ],
+   "note": "Passive: the holder is not named, and both the Cabinet Office and Qualtrics hold survey data"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "88#1|will",
+   "action": "88|be retained by the Cabinet Office",
+   "bearers": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "note": "Whichever deadline comes first",
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "88#2|will",
+   "action": "88|retain the anonymised opinion data indefinitely",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "89|responsible for",
+   "action": "89|determining how long the contact details will be retained by their organisation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "91#1|will",
+   "action": "91|be held and used by the Cabinet Office",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "91#2|will",
+   "action": "91|be deleted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "Passive: Cabinet Office holds the information"
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "92#1|will",
+   "action": "92|be stored and used by Qualtrics (and their implementation partner SplitPin)",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "92#2|will",
+   "action": "92|be removed from the list",
+   "conditions": [
+    "x14"
+   ],
+   "note": "Passive: Cabinet Office is told and Qualtrics holds the list, so the actor is unclear"
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "93|will",
+   "action": "93|be stored and used by Qualtrics (and their implementation partner SplitPin)",
+   "bearers": [
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "94#1|will",
+   "action": "94|manage this list",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as a duty of organisation survey and engagement managers, who belong to the participating organisations"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "94#2|will",
+   "action": "94|be removed from the list",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "Passive: the managers run the list"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "96|will",
+   "action": "96|take responsibility for publishing this MOU",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n200",
+   "type": "obligation",
+   "trigger": "18#1|will",
+   "action": "18|help recruit volunteers from their organisation to participate in the user research",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'In some cases' only."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": "3|Annex A"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c2A",
+    "c2B",
+    "c2C",
+    "c2D",
+    "c2E"
+   ],
+   "at": "37|sections 2A to 2E"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n16",
+   "norm": "n58",
+   "at": "77|Any breach under relevant data protection legislation",
+   "note": "'Breach' may mean a data breach rather than a failure of the duty to comply"
+  }
+ ],
+ "notes": "A memorandum of understanding. The signature block is printed before clause 1. Unit 4 gives no date, only that the organisations signed on different dates. 'We' in 2C is the Cabinet Office."
+}

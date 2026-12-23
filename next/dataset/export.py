@@ -9,6 +9,121 @@ from typing import Any
 TYPES = ["date", "duration", "money", "percent", "party", "definition"]
 
 
+# Broad kinds, so results can be reported by kind even though most exact types occur once.
+KINDS = {
+    "lease": {
+        "lease",
+        "lease amendment",
+        "grazing licence",
+        "tenancy",
+        "mooring licence",
+        "tenancy conditions",
+        "land access licence",
+        "facility use",
+        "venue hire",
+    },
+    "loan and security": {
+        "loan",
+        "loan and mortgage",
+        "security",
+        "guarantee",
+        "promissory note",
+        "bond",
+        "debt rescheduling",
+        "mortgage conditions",
+        "indemnity",
+    },
+    "employment": {
+        "employment",
+        "executive services",
+        "collective agreement",
+        "service commitment",
+        "secondment agreement",
+        "volunteer agreement",
+    },
+    "software and content": {
+        "software licence",
+        "software support",
+        "website maintenance",
+        "hosting",
+        "infrastructure services",
+        "content licence",
+        "licence",
+        "software development",
+        "data licence",
+        "copyright licence terms",
+    },
+    "services": {
+        "services",
+        "clinical services",
+        "consultancy",
+        "consulting",
+        "outsourcing",
+        "training services",
+        "transportation",
+        "agency",
+        "affiliate",
+        "legal services",
+        "mediation",
+        "maintenance",
+        "advertising services",
+        "government services",
+        "agency arrangement",
+        "insurance services",
+        "booking terms",
+        "membership",
+    },
+    "supply": {"supply", "supply of goods", "manufacturing", "distribution", "supply terms", "sale of materials"},
+    "settlement and regulatory": {
+        "settlement",
+        "remedial agreement",
+        "regulatory agreement",
+        "permit",
+        "regulatory undertaking",
+        "export control undertaking",
+        "street works licence",
+        "exploration licence",
+    },
+    "funding": {"funding agreement", "grant", "planning obligation", "fund agreement", "funding memorandum"},
+    "cooperation": {
+        "data sharing",
+        "information sharing",
+        "partnership",
+        "cost sharing",
+        "joint venture",
+        "cooperation agreement",
+        "intergovernmental agreement",
+        "shareholder cooperation",
+        "memorandum of understanding",
+        "strategic alliance",
+        "data access agreement",
+    },
+    "investment": {"investment", "share sale"},
+    "marketing and sponsorship": {"sponsorship", "marketing", "endorsement", "promotion"},
+    "contract parts": {
+        "payment schedule",
+        "service levels",
+        "contract terms",
+        "contract variation form",
+        "service level",
+        "amendment",
+    },
+    "construction": {"construction", "collateral warranty"},
+    "intellectual property": {
+        "intellectual property",
+        "IP assignment",
+        "research collaboration",
+        "publishing",
+        "confidentiality",
+        "material transfer agreement",
+    },
+}
+
+
+def broad_kind(exact: str) -> str:
+    return next((broad for broad, types in KINDS.items() if exact in types), "other")
+
+
 def _money(amount: dict[str, Any]) -> str | None:
     if amount["kind"] == "percent" or (amount.get("value") and not amount.get("currency")):
         return "percent"
@@ -56,6 +171,8 @@ def flat(data: dict[str, Any], text: str) -> dict[str, Any]:
         "split": data["split"],
         "group": data["group"],
         "jurisdiction": data["jurisdiction"],
+        "contract_kind": broad_kind(data["type"]),
+        "contract_type": data["type"],
         "source": data["page"],
         "licence": data["licence"],
         "labelled_by": data["labelled_by"],

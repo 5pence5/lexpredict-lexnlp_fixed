@@ -1,0 +1,757 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Required Production",
+   "at": "8|1. Required Production"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Lead Sponsorship",
+   "at": "9|2. Lead Sponsorship"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Signage at Public Appearances",
+   "at": "10|3. Signage at Public Appearances"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Use of Logo",
+   "at": "11|4. Use of Logo"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Featured Guests",
+   "at": "12|5. Featured Guests"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Provision of Lead in Trailer and Commercials",
+   "at": "13|6. Provision of Lead in Trailer and Commercials"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Sales and Other Taxes",
+   "at": "14|7. Sales and Other Taxes"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Notice",
+   "at": "15|8. Notice"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Term and Renewal",
+   "at": "18|9. Term and Renewal"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Force Majeure",
+   "at": "19|10. Force Majeure"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Governing Law",
+   "at": "20|11. Governing Law"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Rights Cumulative",
+   "at": "21|12. Rights Cumulative"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Attorneys' Fees",
+   "at": "22|13. Attorneys' Fees"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Multiple Counterparts",
+   "at": "25|14. Multiple Counterparts"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Payment of Money",
+   "at": "26|15. Payment of Money"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Exculpatory Clause",
+   "at": "29|16. Exculpatory Clause"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Place of Performance",
+   "at": "30|17. Place of Performance"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Assignment",
+   "at": "31|18. Assignment"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Other Agreements",
+   "at": "32|19. Other Agreements"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Partial Invalidity",
+   "at": "36|20. Partial Invalidity"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Government Regulation",
+   "at": "37|21. Government Regulation"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "R. C. Boyd Enterprises, LLC",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Boyd",
+    "R. C. BOYD ENTERPRISES, LLC"
+   ],
+   "not_in": [
+    "R.C. Boyd"
+   ],
+   "at": "4|R. C. Boyd Enterprises, LLC"
+  },
+  {
+   "id": "p2",
+   "name": "Cano Petroleum, Inc.",
+   "kind": "company",
+   "role": "Sponsor",
+   "aliases": [
+    "Sponsor",
+    "Cano",
+    "CANO PETROLEUM, INC."
+   ],
+   "at": "4|Cano Petroleum, Inc."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4|Company",
+   "meaning": "4|R. C. Boyd Enterprises, LLC",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "4#2|Boyd",
+   "meaning": "4|R. C. Boyd Enterprises, LLC",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "4|Sponsor",
+   "meaning": "4|Cano Petroleum, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "4#2|Cano",
+   "meaning": "4|Cano Petroleum, Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "5#2|Honey Hole",
+   "meaning": "5|the television production known as Honey Hole"
+  },
+  {
+   "id": "d6",
+   "term": "5|Show",
+   "meaning": "5|the television production known as Honey Hole"
+  },
+  {
+   "id": "d7",
+   "term": "23#1|prevailing party",
+   "meaning": "23|the party in whose favor final judgment is entered"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "19|In the event that either party shall be prevented >> control of the parties hereto"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "22|If any legal action is brought by either of the parties hereto"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "27|If Cano fails to make any payment when required by this Agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "28|following cancellation of the Agreement"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "31|without the prior written consent of the other party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "4|5th day of December, 2007",
+   "role": "agreement",
+   "value": "2007-12-05"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "9#1|thirty second",
+   "role": "other"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "9#2|thirty second",
+   "role": "other"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "9#3|thirty second",
+   "role": "other"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "13|30 second",
+   "role": "other"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": "18|one (1) year",
+   "role": "term",
+   "value": "1",
+   "unit": "year"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "18|January 1, 2008",
+   "role": "effective",
+   "value": "2008-01-01"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "18|December 31, 2008",
+   "role": "expiry",
+   "value": "2008-12-31"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "26|January 1, 2008",
+   "role": "deadline",
+   "value": "2008-01-01"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "26|April 1, 2008",
+   "role": "deadline",
+   "value": "2008-04-01"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "26|July 1, 2008",
+   "role": "deadline",
+   "value": "2008-07-01"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "at": "26|October 1, 2008",
+   "role": "deadline",
+   "value": "2008-10-01"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "at": "27|ten (10) days",
+   "role": "notice",
+   "value": "10",
+   "unit": "day"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "at": "38|5th day of December, 2007",
+   "role": "signature",
+   "value": "2007-12-05"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "at": "38|January 1, 2008",
+   "role": "effective",
+   "value": "2008-01-01"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "10|during the term of this Agreement",
+   "anchor": "10|term of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "26|on January 1, 2008 >> October 1, 2008",
+   "times": [
+    "t9",
+    "t10",
+    "t11",
+    "t12"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "at": "27|following the passage of ten (10) days after having given Cano written notice of its default",
+   "anchor": "27|having given Cano written notice of its default",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "28|immediately"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "150000",
+   "currency": "USD",
+   "role": "price",
+   "at": "26|$150,000.00 (One Hundred Fifty Thousand Dollars)"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "installment",
+   "at": "26|$37,500.00 (Thirty Seven Thousand Five Hundred Dollars)"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "8|produce no less than forty (40) original episodes of the Show per year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "8|shall"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "9|be identified as the lead sponsor >> during each episode",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "9|shall"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "action": "10|place signage >> children's benefits",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "trigger": "10|shall be entitled to"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "11|appear on the primary boat and vehicle used in each episode",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "11#1|shall"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "11|be substantially the same size as other such sponsors",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "11#2|shall"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "12|feature not less than two (2) persons >> episodes per year",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "12|agrees to"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "13|utilize the already produced lead-in, commercials and trailers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "13|shall"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": "14|add sales, excise and any other tax or surcharge to its invoices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "14|will"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": "15|be in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "15|shall"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "action": "15|be effected by personal delivery >> return receipt requested",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "15|may"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "action": "17|change the address >> provisions of this Paragraph",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "17#1|may"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "action": "19|any further performance >> terms of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "trigger": "19|shall be excused from"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "20|lie exclusively in Tarrant County, Texas",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "20#2|shall"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "20|lie exclusively in the Northern District of Texas, Fort Worth Division",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "20#3|shall"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "action": "22|recover from the other party >> may be awarded",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "trigger": "22|shall be entitled to"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "action": "26|compensation in the amount of $150,000.00 (One Hundred Fifty Thousand Dollars)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "trigger": "26|shall be entitled to"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "26|paid in equal installments of $37,500.00 (Thirty Seven Thousand Five Hundred Dollars)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "trigger": "26#2|to be"
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "action": "27|canceling this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "trigger": "27|shall have the option of"
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "action": "28|further obligation to Cano",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "trigger": "28|shall have no"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "28|remain liable for all unpaid installments for the then current term of the Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "trigger": "28#2|shall"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "action": "29|to the Company or any third party >> of any episode",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "29|will not be liable"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "30|be paid to the Company at Southlake, Tarrant County, Texas",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "30|shall"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "action": "31|be assigned by either party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "trigger": "31|may not"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "17|this Paragraph",
+   "targets": [
+    "c8"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "23|this clause",
+   "targets": [
+    "c13"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "24|this paragraph",
+   "targets": [
+    "c13"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n18",
+   "at": "27|If Cano fails to make any payment when required by this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n17",
+   "norm": "n20",
+   "at": "27|If Cano fails to make any payment when required by this Agreement"
+  }
+ ],
+ "end": "38|This Agreement is executed in duplicate"
+}

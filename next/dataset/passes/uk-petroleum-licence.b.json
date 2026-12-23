@@ -1,0 +1,2760 @@
+{
+ "clauses": [
+  {
+   "id": "cSchedule_1",
+   "label": "Schedule 1",
+   "at": "1|SCHEDULE 1",
+   "heading": "MODEL CLAUSES FOR EXPLORATION LICENCES"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "4|1.—(1)",
+   "heading": "Interpretation",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c1(1)",
+   "label": "1(1)",
+   "at": "4|(1)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(2)",
+   "label": "1(2)",
+   "at": "13|(2)",
+   "parent": "c1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "15|2. In",
+   "heading": "Grant of Licence",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "17|3. The",
+   "heading": "Prospecting methods",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "19|4. This",
+   "heading": "Term of licence",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "21|5. Without",
+   "heading": "Right of Licensee to determine licence",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "23|6.—(1)",
+   "heading": "Payment of consideration for licence",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c6(1)",
+   "label": "6(1)",
+   "at": "23|(1)",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(2)",
+   "label": "6(2)",
+   "at": "24|(2)",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "26|7.—(1)",
+   "heading": "Commencement, abandonment and plugging of Wells",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c7(1)",
+   "label": "7(1)",
+   "at": "26|(1)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(2)",
+   "label": "7(2)",
+   "at": "27|(2)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(3)",
+   "label": "7(3)",
+   "at": "28|(3)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(4)",
+   "label": "7(4)",
+   "at": "29|(4)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(5)",
+   "label": "7(5)",
+   "at": "30|(5)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(6)",
+   "label": "7(6)",
+   "at": "31|(6)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(7)",
+   "label": "7(7)",
+   "at": "32|(7)",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "34|8. No",
+   "heading": "Distance of Wells from boundaries of Exploration Area",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "36|9.—(1)",
+   "heading": "Avoidance of harmful methods of working",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c9(1)",
+   "label": "9(1)",
+   "at": "36|(1)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(1)(a)",
+   "label": "9(1)(a)",
+   "at": "37|(a)",
+   "parent": "c9(1)"
+  },
+  {
+   "id": "c9(1)(b)",
+   "label": "9(1)(b)",
+   "at": "38|(b)",
+   "parent": "c9(1)"
+  },
+  {
+   "id": "c9(1)(c)",
+   "label": "9(1)(c)",
+   "at": "39|(c)",
+   "parent": "c9(1)"
+  },
+  {
+   "id": "c9(1)(d)",
+   "label": "9(1)(d)",
+   "at": "40|(d)",
+   "parent": "c9(1)"
+  },
+  {
+   "id": "c9(1)(e)",
+   "label": "9(1)(e)",
+   "at": "41|(e)",
+   "parent": "c9(1)"
+  },
+  {
+   "id": "c9(2)",
+   "label": "9(2)",
+   "at": "42|(2)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(3)",
+   "label": "9(3)",
+   "at": "43|(3)",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "45|10. The",
+   "heading": "Fishing and navigation",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "47|11.—(1)",
+   "heading": "Licensee to keep records",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c11(1)",
+   "label": "11(1)",
+   "at": "47|(1)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(1)(a)",
+   "label": "11(1)(a)",
+   "at": "48|(a)",
+   "parent": "c11(1)"
+  },
+  {
+   "id": "c11(1)(b)",
+   "label": "11(1)(b)",
+   "at": "49|(b)",
+   "parent": "c11(1)"
+  },
+  {
+   "id": "c11(1)(c)",
+   "label": "11(1)(c)",
+   "at": "50|(c)",
+   "parent": "c11(1)"
+  },
+  {
+   "id": "c11(1)(d)",
+   "label": "11(1)(d)",
+   "at": "51|(d)",
+   "parent": "c11(1)"
+  },
+  {
+   "id": "c11(1)(e)",
+   "label": "11(1)(e)",
+   "at": "52|(e)",
+   "parent": "c11(1)"
+  },
+  {
+   "id": "c11(2)",
+   "label": "11(2)",
+   "at": "53|(2)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(3)",
+   "label": "11(3)",
+   "at": "54|(3)",
+   "parent": "c11"
+  },
+  {
+   "id": "c11(3)(a)",
+   "label": "11(3)(a)",
+   "at": "55|(a)",
+   "parent": "c11(3)"
+  },
+  {
+   "id": "c11(3)(b)",
+   "label": "11(3)(b)",
+   "at": "56|(b)",
+   "parent": "c11(3)"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "58|12.—(1)",
+   "heading": "Returns",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c12(1)",
+   "label": "12(1)",
+   "at": "58|(1)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(1)(a)",
+   "label": "12(1)(a)",
+   "at": "59|(a)",
+   "parent": "c12(1)"
+  },
+  {
+   "id": "c12(1)(b)",
+   "label": "12(1)(b)",
+   "at": "60|(b)",
+   "parent": "c12(1)"
+  },
+  {
+   "id": "c12(1)(c)",
+   "label": "12(1)(c)",
+   "at": "61|(c)",
+   "parent": "c12(1)"
+  },
+  {
+   "id": "c12(1)(d)",
+   "label": "12(1)(d)",
+   "at": "62|(d)",
+   "parent": "c12(1)"
+  },
+  {
+   "id": "c12(2)",
+   "label": "12(2)",
+   "at": "63|(2)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(3)",
+   "label": "12(3)",
+   "at": "65|(3)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(4)",
+   "label": "12(4)",
+   "at": "66|(4)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(5)",
+   "label": "12(5)",
+   "at": "67|(5)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(5)(a)",
+   "label": "12(5)(a)",
+   "at": "68|(a)",
+   "parent": "c12(5)"
+  },
+  {
+   "id": "c12(5)(b)",
+   "label": "12(5)(b)",
+   "at": "69|(b)",
+   "parent": "c12(5)"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "71|13.—(1)",
+   "heading": "Licensee to keep samples",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c13(1)",
+   "label": "13(1)",
+   "at": "71|(1)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(2)",
+   "label": "13(2)",
+   "at": "72|(2)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(2)(a)",
+   "label": "13(2)(a)",
+   "at": "73|(a)",
+   "parent": "c13(2)"
+  },
+  {
+   "id": "c13(2)(b)",
+   "label": "13(2)(b)",
+   "at": "74|(b)",
+   "parent": "c13(2)"
+  },
+  {
+   "id": "c13(3)",
+   "label": "13(3)",
+   "at": "75|(3)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(3)(a)",
+   "label": "13(3)(a)",
+   "at": "76|(a)",
+   "parent": "c13(3)"
+  },
+  {
+   "id": "c13(3)(b)",
+   "label": "13(3)(b)",
+   "at": "77|(b)",
+   "parent": "c13(3)"
+  },
+  {
+   "id": "c13(4)",
+   "label": "13(4)",
+   "at": "78|(4)",
+   "parent": "c13"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "80|14. All",
+   "heading": "Reports to be treated as confidential",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c14(a)",
+   "label": "14(a)",
+   "at": "82|(a)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(b)",
+   "label": "14(b)",
+   "at": "83|(b)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(c)",
+   "label": "14(c)",
+   "at": "84|(c)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(d)",
+   "label": "14(d)",
+   "at": "85|(d)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(d)(i)",
+   "label": "14(d)(i)",
+   "at": "86|(i)",
+   "parent": "c14(d)"
+  },
+  {
+   "id": "c14(d)(ii)",
+   "label": "14(d)(ii)",
+   "at": "87|(ii)",
+   "parent": "c14(d)"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "89|15. The",
+   "heading": "Power to inspect records",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c15(a)",
+   "label": "15(a)",
+   "at": "90|(a)",
+   "parent": "c15"
+  },
+  {
+   "id": "c15(b)",
+   "label": "15(b)",
+   "at": "91|(b)",
+   "parent": "c15"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "93|16. Any",
+   "heading": "Rights of access",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c16(a)",
+   "label": "16(a)",
+   "at": "94|(a)",
+   "parent": "c16"
+  },
+  {
+   "id": "c16(b)",
+   "label": "16(b)",
+   "at": "95|(b)",
+   "parent": "c16"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "97|17. If",
+   "heading": "Power to execute works",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "99|18. The",
+   "heading": "Indemnity against third party claims",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "101|19. The",
+   "heading": "Agreement not to assign",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "103|20.—(1)",
+   "heading": "Power of revocation",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c20(1)",
+   "label": "20(1)",
+   "at": "103|(1)",
+   "parent": "c20"
+  },
+  {
+   "id": "c20(2)",
+   "label": "20(2)",
+   "at": "104|(2)",
+   "parent": "c20"
+  },
+  {
+   "id": "c20(2)(a)",
+   "label": "20(2)(a)",
+   "at": "105|(a)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(b)",
+   "label": "20(2)(b)",
+   "at": "106|(b)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(c)",
+   "label": "20(2)(c)",
+   "at": "107|(c)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(d)",
+   "label": "20(2)(d)",
+   "at": "108|(d)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(e)",
+   "label": "20(2)(e)",
+   "at": "109|(e)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(f)",
+   "label": "20(2)(f)",
+   "at": "110|(f)",
+   "parent": "c20(2)"
+  },
+  {
+   "id": "c20(2)(f)(i)",
+   "label": "20(2)(f)(i)",
+   "at": "111|(i)",
+   "parent": "c20(2)(f)"
+  },
+  {
+   "id": "c20(2)(f)(ii)",
+   "label": "20(2)(f)(ii)",
+   "at": "112|(ii)",
+   "parent": "c20(2)(f)"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "115|21.—(1)",
+   "heading": "Arbitration",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c21(1)",
+   "label": "21(1)",
+   "at": "115|(1)",
+   "parent": "c21"
+  },
+  {
+   "id": "c21(2)",
+   "label": "21(2)",
+   "at": "116|(2)",
+   "parent": "c21"
+  },
+  {
+   "id": "c21(3)",
+   "label": "21(3)",
+   "at": "117|(3)",
+   "parent": "c21"
+  },
+  {
+   "id": "c21(3)(a)",
+   "label": "21(3)(a)",
+   "at": "118|(a)",
+   "parent": "c21(3)"
+  },
+  {
+   "id": "c21(3)(b)",
+   "label": "21(3)(b)",
+   "at": "119|(b)",
+   "parent": "c21(3)"
+  },
+  {
+   "id": "c21(4)",
+   "label": "21(4)",
+   "at": "120|(4)",
+   "parent": "c21"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": "122|22.—(1)",
+   "heading": "Ministry of Defence",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c22(1)",
+   "label": "22(1)",
+   "at": "122|(1)",
+   "parent": "c22"
+  },
+  {
+   "id": "c22(2)",
+   "label": "22(2)",
+   "at": "123|(2)",
+   "parent": "c22"
+  },
+  {
+   "id": "c22(3)",
+   "label": "22(3)",
+   "at": "124|(3)",
+   "parent": "c22"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": "126|23.—(1)",
+   "heading": "Department for the Environment Food and Rural Affairs/Scottish Executive",
+   "parent": "cSchedule_1"
+  },
+  {
+   "id": "c23(1)",
+   "label": "23(1)",
+   "at": "126|(1)",
+   "parent": "c23"
+  },
+  {
+   "id": "c23(1)(a)",
+   "label": "23(1)(a)",
+   "at": "128|(a)",
+   "parent": "c23(1)"
+  },
+  {
+   "id": "c23(1)(b)",
+   "label": "23(1)(b)",
+   "at": "129|(b)",
+   "parent": "c23(1)"
+  },
+  {
+   "id": "c23(1)(c)",
+   "label": "23(1)(c)",
+   "at": "130|(c)",
+   "parent": "c23(1)"
+  },
+  {
+   "id": "c23(1)(d)",
+   "label": "23(1)(d)",
+   "at": "131|(d)",
+   "parent": "c23(1)"
+  },
+  {
+   "id": "c23(2)",
+   "label": "23(2)",
+   "at": "132|(2)",
+   "parent": "c23"
+  },
+  {
+   "id": "c23(3)",
+   "label": "23(3)",
+   "at": "134|(3)",
+   "parent": "c23"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Licensee",
+   "kind": "other",
+   "at": "6|Licensee",
+   "role": "Licensee",
+   "aliases": [
+    "Licensee"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Secretary of State for Trade and Industry",
+   "kind": "public_body",
+   "at": "9#1|Secretary of State for Trade and Industry",
+   "role": "Minister",
+   "aliases": [
+    "Minister"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of State",
+   "kind": "public_body",
+   "at": "129|Secretary of State",
+   "not_in": [
+    "Secretary of State for Trade and Industry"
+   ],
+   "note": "Used in clause 23 under a DEFRA/Scottish Executive heading, so kept apart from the Minister."
+  },
+  {
+   "id": "p4",
+   "name": "Chancellor of the Exchequer",
+   "kind": "public_body",
+   "at": "66|Chancellor of the Exchequer"
+  },
+  {
+   "id": "p5",
+   "name": "Natural Environment Research Council",
+   "kind": "public_body",
+   "at": "83|Natural Environment Research Council",
+   "aliases": [
+    "Council"
+   ],
+   "not_in": [
+    "Order in Council"
+   ],
+   "note": "Rights also go to 'any other body of a like nature', a loose description."
+  },
+  {
+   "id": "p6",
+   "name": "Chief Inspector of Her Majesty’s Coastguard",
+   "kind": "public_body",
+   "at": "43|Chief Inspector of Her Majesty’s Coastguard"
+  },
+  {
+   "id": "p7",
+   "name": "Ministry of Defence",
+   "kind": "public_body",
+   "at": "122|Ministry of Defence"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5#1|Act",
+   "meaning": "5|the Petroleum Act 1998"
+  },
+  {
+   "id": "d2",
+   "term": "6|Exploration Area",
+   "meaning": "6|the area for the time being >> by this licence"
+  },
+  {
+   "id": "d3",
+   "term": "7|Landward Area",
+   "meaning": "7|an area on the landward side >> in Council 1964"
+  },
+  {
+   "id": "d4",
+   "term": "8|Licensee",
+   "meaning": "8|the person or persons >> have been assigned",
+   "party": "p1"
+  },
+  {
+   "id": "d5",
+   "term": "9|Minister",
+   "meaning": "9|the Secretary of State for Trade and Industry",
+   "party": "p2"
+  },
+  {
+   "id": "d6",
+   "term": "10|Petroleum",
+   "meaning": "10|any mineral oil >> destructive distillation"
+  },
+  {
+   "id": "d7",
+   "term": "11|Seaward Area",
+   "meaning": "11|an area on the seaward side >> Part I of the Act"
+  },
+  {
+   "id": "d8",
+   "term": "12|Well",
+   "meaning": "12|borehole"
+  },
+  {
+   "id": "d9",
+   "term": "80|specified data",
+   "meaning": "80#1|records, returns, plans >> provisions of this licence"
+  },
+  {
+   "id": "d10",
+   "term": "117|Scottish area",
+   "meaning": "117|as defined in article 1(2) >> Order 1987"
+  },
+  {
+   "id": "d11",
+   "term": "120|Northern Irish area",
+   "meaning": "120|as defined in article 1(2) >> Order 1987"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "15|except with the agreement of the holder >> any such rights"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "19|if the Minister sees fit and the Licensee >> request for its extension"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "26|without the consent in writing of the Minister"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "27|without the consent in writing of the Minister"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "27|except as provided in paragraphs (5) and (6) of this clause"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "29|If any such condition under paragraph (1) >> plugging or sealing of the Well"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "30|Where the Licensee’s rights in any area cease >> referred to in that proviso"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "30|unless the Minister otherwise determines"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "31|unless the Minister otherwise determines"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "34|except with the consent in writing of the Minister"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "42|If the Licensee objects to any such instruction on the ground that it is unreasonable"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "54|when requested to do so"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "72|unless— >> to be delivered to him"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "80|except with the consent in writing of the Licensee"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "97|If the Licensee shall at any time fail to perform >> clauses 7 or 9 of this licence"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "101|without the consent of the Minister in writing"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "103|If any of the events specified in the following paragraph shall occur",
+   "note": "Any of these."
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "107|the bankruptcy of the Licensee"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "108|the making by the Licensee >> with his creditors"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "109|if the Licensee is a company >> compulsory or voluntary"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "110|if the Licensee is a company >> within the United Kingdom"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "115|If at any time any dispute >> in respect thereof"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "115|except where it is expressly provided >> consented to by the Minister"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "130|unless safety of navigation or security of cargo considerations dictate otherwise"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "133|If as a result of such consultation >> should be modified"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "effective",
+   "at": "19|(startdate)"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "term",
+   "at": "19#1|three years"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "19|three months"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "renewal",
+   "at": "19#2|three years"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "21|six months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": "30|one month"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "deadline",
+   "at": "31|one month"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "42|fourteen days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "deadline",
+   "at": "56|four weeks"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "deadline",
+   "at": "58|fifteenth day of each month"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": "63#1|two months"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": "63#2|two months"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "deadline",
+   "at": "69|four weeks"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "71|five years"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "72|five years"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "73|six months"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "74|six months"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "86|five years"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "period",
+   "at": "105|two months"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "notice",
+   "at": "122|six months"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "6",
+   "unit": "week",
+   "role": "notice",
+   "at": "123|six weeks"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "anchor": "19|expiry of the said term",
+   "at": "19|at least three months before the expiry of the said term"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": "21|not less than six months' previous notice"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "23|during the term of this licence"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "23|at the times and in the manner so specified"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "30|date on which such rights cease to be exercisable",
+   "at": "30|within one month after the date on which such rights cease to be exercisable"
+  },
+  {
+   "id": "l6",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "anchor": "31|expiry or determination of the Licensee’s rights",
+   "at": "31|not less than one month before the expiry or determination >> under this licence"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "42|date upon which the same was given",
+   "at": "42|within fourteen days from the date upon which the same was given"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "anchor": "43|occurrence of that event",
+   "at": "43|forthwith after the occurrence of that event"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "anchor": "43|occurrence of any event causing escape of Petroleum into the sea",
+   "at": "43|forthwith after the occurrence of any event causing escape of Petroleum into the sea"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "anchor": "55|request",
+   "at": "55|within any time limit specified in the request"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "56|request",
+   "at": "56|within four weeks of the request"
+  },
+  {
+   "id": "l12",
+   "relation": "by",
+   "times": [
+    "t10"
+   ],
+   "at": "58|on or before the fifteenth day of each month in which this licence is in force"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "63|end of each calendar year",
+   "at": "63|Within two months after the end of each calendar year >> licence is in force"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "63|expiration or determination of this licence",
+   "at": "63|within two months after the expiration or determination of this licence"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "anchor": "68|request",
+   "at": "68|within any time limit specified in the request"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "69|request",
+   "at": "69|within four weeks of the request"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "times": [
+    "t14"
+   ],
+   "at": "71|for a period of five years"
+  },
+  {
+   "id": "l18",
+   "relation": "after",
+   "times": [
+    "t15"
+   ],
+   "anchor": "72|expiry of the said period",
+   "at": "72|after the expiry of the said period of five years"
+  },
+  {
+   "id": "l19",
+   "relation": "at_least_before",
+   "times": [
+    "t16"
+   ],
+   "anchor": "73|date of the disposal",
+   "at": "73|at least six months before the date of the disposal"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": "74|within the said period of six months"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": "78|forthwith"
+  },
+  {
+   "id": "l22",
+   "relation": "after",
+   "times": [
+    "t18"
+   ],
+   "anchor": "86|date when the data were due to be supplied",
+   "at": "86|after the expiration of the period of five years >> received those data"
+  },
+  {
+   "id": "l23",
+   "relation": "after",
+   "at": "87|after the expiration of such longer period as the Minister may determine"
+  },
+  {
+   "id": "l24",
+   "relation": "after",
+   "anchor": "97|giving to the Licensee reasonable notice",
+   "at": "97|after giving to the Licensee reasonable notice in writing of his intention"
+  },
+  {
+   "id": "l25",
+   "relation": "after",
+   "times": [
+    "t19"
+   ],
+   "anchor": "105|days whereon the same ought to have been paid",
+   "at": "105|for two months next after any of the days >> have been paid"
+  },
+  {
+   "id": "l26",
+   "relation": "at_least_before",
+   "times": [
+    "t20"
+   ],
+   "anchor": "122|installation movements",
+   "at": "122|six months' prior notice"
+  },
+  {
+   "id": "l27",
+   "relation": "at_least_before",
+   "times": [
+    "t21"
+   ],
+   "anchor": "123|seismic survey",
+   "at": "123|six weeks' prior notice"
+  },
+  {
+   "id": "l28",
+   "relation": "after",
+   "anchor": "129|informing the Secretary of State",
+   "at": "129|after informing the Secretary of State of the result of such consultations"
+  },
+  {
+   "id": "l29",
+   "relation": "within",
+   "at": "132|without unreasonable delay"
+  },
+  {
+   "id": "l30",
+   "relation": "within",
+   "at": "134|promptly"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "15|hereby grants",
+   "action": "15|search for Petroleum in the strata >> below the low water line",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": "15|shall be exercisable",
+   "action": "15|no rights conferred by this Licence >> get Petroleum",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "'No rights ... shall be exercisable'; the words that ban come before the trigger."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "17|may",
+   "action": "17|from time to time approve",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "19|may",
+   "action": "19|be continued for a further period of three years",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The extension is at the Minister's discretion, on the Licensee's request."
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "21|determine this licence >> to that effect",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "The notice period sits inside the action."
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|pay to the Minister >> so specified",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": "24|shall not",
+   "action": "24|be entitled to be repaid >> pursuant to this licence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "26|shall not",
+   "action": "26|commence, or recommence, the drilling of a Well",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "27|shall not",
+   "action": "27|abandon any Well",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|ensure compliance with any conditions >> is given",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "29#1|may",
+   "action": "29|from time to time direct that the Well >> Minister’s direction",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|pay to any such person >> Minister may specify",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|plug any of the Licensee’s Wells in that area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|be plugged by the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "32#1|shall",
+   "action": "32|be done in accordance with a specification >> that Well belongs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "32#2|shall",
+   "action": "32|be carried out in an efficient and workmanlike manner",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "34|shall",
+   "action": "34|be drilled or made so that >> boundaries of the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "'No Well shall ... be drilled'."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "36#1|shall",
+   "action": "36|maintain all apparatus >> good repair and condition",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "36#2|shall",
+   "action": "36|execute all operations >> good oilfield practice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "37|to prevent the escape or waste >> Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "38|to conserve the Exploration Area for productive operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "39|to prevent damage to Petroleum-bearing strata",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "40|to prevent the entrance of water >> Petroleum-bearing strata",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "36#3|shall",
+   "action": "41|to prevent the escape of Petroleum into any waters >> Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "42#1|shall",
+   "action": "42|comply with any instructions >> foregoing paragraph",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|refer the matter to arbitration >> clause 21 of this licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "43#1|shall",
+   "action": "43|give notice to the Minister of any event >> Petroleum-bearing strata",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "43#2|shall",
+   "action": "43|give notice of the event to the Chief Inspector of Her Majesty’s Coastguard",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p6"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": "45|shall not",
+   "action": "45|carry out any operations >> living resources of the sea",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "47#1|shall",
+   "action": "47|keep within the United Kingdom accurate records >> casing thereof",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "47#2|shall",
+   "action": "47|contain particulars >> may from time to time direct",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "53|shall",
+   "action": "53|keep in the United Kingdom >> geology of the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|deliver copies of the said records >> to the Minister",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "58#1|shall",
+   "action": "58|furnish to the Minister >> operations in the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "note": "The deadline sits between verb and object."
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "58#2|shall",
+   "action": "58|contain— >> in the course of the said operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "63|shall",
+   "action": "63|furnish to the Minister an annual return >> situation of all Wells",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "64|indicate on the said plan >> searching for Petroleum",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "65|shall",
+   "action": "65|furnish to the Minister such other information >> from time to time require",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "66|shall",
+   "action": "66|not only be exercisable by him >> Chancellor of the Exchequer",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Concurrent exercise of the Minister's functions."
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|comply with any requests for information >> paragraph (3) above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15",
+    "l16"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|correctly label and preserve >> in any such Wells",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "note": "The period sits inside the action."
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "72|shall not",
+   "action": "72|dispose of any sample",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l18",
+    "l19",
+    "l20"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "75|shall be entitled",
+   "action": "76|to inform the Licensee >> delivered to him",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "75|shall be entitled",
+   "action": "77|to inspect and analyse any sample preserved by the Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "78|shall",
+   "action": "78|comply with any request >> provisions of this clause",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "80#1|shall",
+   "action": "80|be supplied at the expense of the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": "80#1|shall not",
+   "action": "80|be disclosed to any person >> employment of the Crown",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "The exception sits between trigger and action."
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "80#2|shall not",
+   "action": "80|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "82|shall be entitled",
+   "action": "82|to make use of any of the specified data >> by law",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": "83|shall be entitled",
+   "action": "83|to furnish any of the specified data >> said Council",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": "84|shall be entitled",
+   "action": "84|to prepare and publish reports >> specified data",
+   "bearers": [
+    "p2",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "trigger": "85|shall be entitled",
+   "action": "85|to publish any of the specified data >> technical kind",
+   "bearers": [
+    "p2",
+    "p5"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22",
+    "l23"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": "87|may",
+   "action": "87#1|determine",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "89|shall",
+   "action": "90|permit any person >> clause 12(3) of this Licence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "89|shall",
+   "action": "91|furnish that person >> in pursuance of this clause",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": "93|shall be entitled",
+   "action": "93|to enter into and upon >> the provisions hereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The right is given to persons authorised by the Minister."
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "97|shall be entitled",
+   "action": "97|to execute any works >> any of them",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "note": "The notice phrase sits between trigger and action."
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "97|shall be entitled",
+   "action": "97|to recover the costs and expenses of so doing from the Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "99|shall",
+   "action": "99|keep the Minister effectually indemnified >> in pursuance thereof",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "prohibition",
+   "trigger": "101|shall not",
+   "action": "101|assign or part with >> Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "prohibition",
+   "trigger": "101|shall not",
+   "action": "101|grant any sub-licence in respect of any such rights",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "right",
+   "trigger": "103|may",
+   "action": "103|revoke this licence",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "115#2|shall",
+   "action": "115|be referred to arbitration as provided by the following paragraph",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "116#1|shall",
+   "action": "116|be by a single arbitrator >> for the time being",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "122|shall",
+   "action": "122|give the Ministry of Defence >> within the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "123|shall",
+   "action": "123|give the Ministry of Defence >> within the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p7"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "124#1|shall",
+   "action": "124|install and maintain underwater sonar beacons >> within the Exploration Area",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "exemption",
+   "trigger": "124|there shall be no requirement",
+   "action": "124|to fit such beacons to fixed and charted installations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p7"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "126#1|shall",
+   "action": "126|appoint a fisheries liaison officer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "126#2|shall",
+   "action": "126|agree suitable arrangements >> various parties",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Duty of the Licensee's liaison officer."
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "127#1|shall",
+   "action": "127|be the responsibility of the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Setting up the arrangements."
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "128|consult the organisations >> employed by the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "129|agree with him measures >> transit times",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l28"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "130|ensure that the agreed sea routes are used",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "127#2|shall",
+   "action": "131|take all reasonable steps >> employed by the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "132#1|shall",
+   "action": "132|make every effort to locate and remove >> licensed activities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l29"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "132#2|shall",
+   "action": "132|consult the relevant fishing organisations on the method of clearance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "132#2|shall",
+   "action": "132|inform the Secretary of State of the result of such consultation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "133|shall",
+   "action": "133|be observed by the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x25"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "134|be dealt with promptly by the Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l30"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "23|Schedule 1 to this licence"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c7(5)",
+    "c7(6)"
+   ],
+   "at": "27|paragraphs (5) and (6) of this clause"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c7(1)",
+    "c7(2)"
+   ],
+   "at": "28|either of the foregoing paragraphs"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c7(1)"
+   ],
+   "at": "29|paragraph (1) of this clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c7(1)",
+    "c7(2)"
+   ],
+   "at": "29|paragraph (1) or paragraph (2) of this clause"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "30|clause 2 of this licence"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c7(5)"
+   ],
+   "at": "31|last foregoing paragraph"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": "36|clause 7 of this licence"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c9(1)"
+   ],
+   "at": "42|foregoing paragraph"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "42|clause 21 of this licence"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c11(1)",
+    "c11(2)"
+   ],
+   "at": "54|two foregoing paragraphs"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c12(3)"
+   ],
+   "at": "66|paragraph (3) of this clause"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c12(3)"
+   ],
+   "at": "67|paragraph (3) above"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": "78|this clause"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ],
+   "at": "80|this clause"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c12",
+    "c13"
+   ],
+   "at": "86|clauses 12 or 13 of this licence"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c14(d)"
+   ],
+   "at": "87|this sub-paragraph"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c12(3)"
+   ],
+   "at": "90|clause 12(3) of this Licence"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c15"
+   ],
+   "at": "91|this clause"
+  },
+  {
+   "id": "r20",
+   "relation": "breach_of",
+   "targets": [
+    "c7",
+    "c9"
+   ],
+   "at": "97|clauses 7 or 9 of this licence"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c20(2)"
+   ],
+   "at": "103|following paragraph"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c20(1)"
+   ],
+   "at": "104|foregoing paragraph"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "105|Schedule 1 hereto"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c20(2)(b)",
+    "c20(2)(c)",
+    "c20(2)(d)",
+    "c20(2)(e)",
+    "c20(2)(f)"
+   ],
+   "at": "113|sub-paragraphs (b) to (f) of this paragraph"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c21(2)"
+   ],
+   "at": "115|following paragraph"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c21(1)"
+   ],
+   "at": "116|foregoing paragraph"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "117#1|this clause"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "117#2|this clause"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "c21(2)"
+   ],
+   "at": "118|paragraph (2) of this clause"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c21(2)"
+   ],
+   "at": "119|paragraph (2)"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "120#1|this clause"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "c21"
+   ],
+   "at": "120#2|this clause"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c21(2)"
+   ],
+   "at": "120|paragraph (2)"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n57",
+   "at": "97|If the Licensee shall at any time fail to perform the obligations"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c9",
+   "norm": "n57",
+   "at": "97|If the Licensee shall at any time fail to perform the obligations"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n58",
+   "at": "97|If the Licensee shall at any time fail to perform the obligations"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c9",
+   "norm": "n58",
+   "at": "97|If the Licensee shall at any time fail to perform the obligations"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n6",
+   "norm": "n62",
+   "at": "105|any consideration specified in Schedule 1 hereto >> ought to have been paid"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n62",
+   "at": "106|any breach or non-observance by the Licensee >> of this licence"
+  }
+ ]
+}

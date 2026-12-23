@@ -1,0 +1,1147 @@
+{
+ "notes": "Template with blanks and bracketed options. Unit 60 prints 'Service Provider' where the Service Recipient's details plainly belong.",
+ "end": "70|IN WITNESS WHEREOF",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Scope of Services",
+   "at": "11|1. Scope of Services"
+  },
+  {
+   "id": "c1.1",
+   "label": "1(1)",
+   "heading": "Academic Support Services",
+   "parent": "c1",
+   "at": "12|(1) Academic"
+  },
+  {
+   "id": "c1.2",
+   "label": "1(2)",
+   "heading": "Enrollment Support Services",
+   "parent": "c1",
+   "at": "14|(2) Enrollment"
+  },
+  {
+   "id": "c1.3",
+   "label": "1(3)",
+   "heading": "Human Resources Support Services",
+   "parent": "c1",
+   "at": "15|(3) [Human"
+  },
+  {
+   "id": "c1.4",
+   "label": "1(4)",
+   "heading": "Financial Management Support Services",
+   "parent": "c1",
+   "at": "16|(4) [Financial"
+  },
+  {
+   "id": "c1.5",
+   "label": "1(5)",
+   "heading": "Legal Support Services",
+   "parent": "c1",
+   "at": "17|(5) [Legal"
+  },
+  {
+   "id": "c1.6",
+   "label": "1(6)",
+   "heading": "Customer Support Services",
+   "parent": "c1",
+   "at": "18|(6) Customer"
+  },
+  {
+   "id": "c1.7",
+   "label": "1(7)",
+   "heading": "Internet Technology Support Services",
+   "parent": "c1",
+   "at": "20|(7) [Internet"
+  },
+  {
+   "id": "c1.8",
+   "label": "1(8)",
+   "heading": "Administrative Support Services",
+   "parent": "c1",
+   "at": "21|(8) [Administrative"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Non-exclusivity",
+   "at": "23|2. Non-exclusivity"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Assignment",
+   "at": "24|3. Assignment"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Service Fee",
+   "at": "26|4. Service Fee"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Payment Methods",
+   "at": "28|5. Payment Methods"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Intellectual Property",
+   "at": "32|6. Intellectual Property"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Representations and Warranties",
+   "at": "35|7. Representations and Warranties"
+  },
+  {
+   "id": "c7.1",
+   "label": "7(1)",
+   "parent": "c7",
+   "at": "35|(1) Service Provider hereby"
+  },
+  {
+   "id": "c7.1a",
+   "label": "7(1)(a)",
+   "parent": "c7.1",
+   "at": "35|(a) Service"
+  },
+  {
+   "id": "c7.1b",
+   "label": "7(1)(b)",
+   "parent": "c7.1",
+   "at": "36|(b) Service"
+  },
+  {
+   "id": "c7.1c",
+   "label": "7(1)(c)",
+   "parent": "c7.1",
+   "at": "37|(c) The"
+  },
+  {
+   "id": "c7.1d",
+   "label": "7(1)(d)",
+   "parent": "c7.1",
+   "at": "38|(d) This"
+  },
+  {
+   "id": "c7.2",
+   "label": "7(2)",
+   "parent": "c7",
+   "at": "38|(2) Service Recipient hereby"
+  },
+  {
+   "id": "c7.2a",
+   "label": "7(2)(a)",
+   "parent": "c7.2",
+   "at": "39|(a) Service"
+  },
+  {
+   "id": "c7.2b",
+   "label": "7(2)(b)",
+   "parent": "c7.2",
+   "at": "39|(b) Service"
+  },
+  {
+   "id": "c7.2c",
+   "label": "7(2)(c)",
+   "parent": "c7.2",
+   "at": "41|(c) The"
+  },
+  {
+   "id": "c7.2d",
+   "label": "7(2)(d)",
+   "parent": "c7.2",
+   "at": "42|(d) This"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Confidentiality",
+   "at": "42|8. Confidentiality"
+  },
+  {
+   "id": "c8.1",
+   "label": "8(1)",
+   "parent": "c8",
+   "at": "44|(1) relevant"
+  },
+  {
+   "id": "c8.2",
+   "label": "8(2)",
+   "parent": "c8",
+   "at": "45|(2) such"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Events of Default",
+   "at": "47|9. Events of Default"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Termination",
+   "at": "51|10. Termination"
+  },
+  {
+   "id": "c10.1",
+   "label": "10(1)",
+   "parent": "c10",
+   "at": "52|(1) The validity"
+  },
+  {
+   "id": "c10.2",
+   "label": "10(2)",
+   "parent": "c10",
+   "at": "52|(2) The Parties"
+  },
+  {
+   "id": "c10.3",
+   "label": "10(3)",
+   "parent": "c10",
+   "at": "52|(3) Service Provider"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Notice",
+   "at": "53|11. Notice"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Dispute Resolution and Governing Law",
+   "at": "62|12. Dispute Resolution and Governing Law"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Renewal",
+   "at": "64|13. Renewal"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Miscellaneous",
+   "at": "66|14. Miscellaneous"
+  },
+  {
+   "id": "c14.1",
+   "label": "14(1)",
+   "parent": "c14",
+   "at": "66|(1) [This"
+  },
+  {
+   "id": "c14.2",
+   "label": "14(2)",
+   "parent": "c14",
+   "at": "67|(2) This"
+  },
+  {
+   "id": "c14.3",
+   "label": "14(3)",
+   "parent": "c14",
+   "at": "68|(3) This"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule 1",
+   "heading": "Service Fees",
+   "at": "76|SCHEDULE 1"
+  },
+  {
+   "id": "cX",
+   "label": "Annex 1",
+   "heading": "Form of the Letter of Confirmation on the Amount of Service Fee",
+   "at": "80|Annex 1"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Rise (Tianjin) Education Information Consulting Co., Ltd.",
+   "kind": "company",
+   "role": "Service Provider",
+   "aliases": [
+    "Service Provider",
+    "Party A"
+   ],
+   "at": "5|Rise (Tianjin) Education Information Consulting Co., Ltd.",
+   "note": "'Service Provider: [•]' in unit 60 is plainly a slip for Service Recipient",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Service Recipient",
+   "kind": "company",
+   "role": "Service Recipient",
+   "aliases": [
+    "Party B"
+   ],
+   "at": "7|Service Recipient",
+   "note": "Name left blank",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#2|Agreement",
+   "meaning": "4|This Service Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "5|Service Provider",
+   "meaning": "5|Rise (Tianjin) Education Information Consulting Co., Ltd.",
+   "party": "p1"
+  },
+  {
+   "id": "d3",
+   "term": "7|Service Recipient",
+   "meaning": "7|[•]",
+   "party": "p2"
+  },
+  {
+   "id": "d4",
+   "term": "11|Party",
+   "meaning": "11|Service Provider and Service Recipient"
+  },
+  {
+   "id": "d5",
+   "term": "11|Parties",
+   "meaning": "11|Service Provider and Service Recipient"
+  },
+  {
+   "id": "d6",
+   "term": "12#1|Services",
+   "meaning": "12|the following operation support services"
+  },
+  {
+   "id": "d7",
+   "term": "27#1|Service Fee",
+   "meaning": "27|the [service fees]/ [commissions and service fees]"
+  },
+  {
+   "id": "d8",
+   "term": "43|confidential information",
+   "meaning": "43|any verbal communications >> relating to this Agreement between the Parties"
+  },
+  {
+   "id": "d9",
+   "term": "48|event of default",
+   "meaning": "48|Failure by a Party to perform >> materially untrue or inaccurate"
+  },
+  {
+   "id": "d10",
+   "term": "63#1|BAC",
+   "meaning": "63|the Beijing Arbitration Commission"
+  },
+  {
+   "id": "d11",
+   "term": "82#2|Agreement",
+   "meaning": "82|the Service Agreement"
+  },
+  {
+   "id": "d12",
+   "term": "82|Service Provider",
+   "meaning": "82|Rise (Tianjin) Education Information Consulting Co., Ltd.",
+   "party": "p1"
+  },
+  {
+   "id": "d13",
+   "term": "82|Service Recipient",
+   "meaning": "82|[•]",
+   "party": "p2"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "25|Unless otherwise provided herein"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "25|without the prior written consent of Service Provider"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "28|in the event that Service Recipient incurs losses"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "44|without prior written consent from the other Party"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "44|except that: (1) >> by the information recipient"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "45|such disclosure is required under >> securities exchanges"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "49|upon any delay by Service Recipient >> to Service Provider"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "50|In the event that such delay in payment is more than fifteen (15) days"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "53|If this Agreement is terminated by Service Provider upon a default by Service Recipient"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "63|In the event that any dispute cannot be resolved through such consultation"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "4|[Date]"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "50|fifteen (15) days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "other",
+   "at": "54|three (3) business days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "65#1|five (5) years"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "renewal",
+   "at": "65#2|five (5) years"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "signature",
+   "at": "72|Date"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": "75|Date"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "agreement",
+   "at": "82|[Date]"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "deadline",
+   "at": "84|[Date]"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "signature",
+   "at": "87|[Date]",
+   "note": "Date of the letter"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "times": [
+    "t2"
+   ],
+   "anchor": "50|such delay in payment",
+   "at": "50|more than fifteen (15) days"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "78|During the term of this Agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "anchor": "79#1|each quarter",
+   "at": "79|after each quarter"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "79|during each quarter"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t9"
+   ],
+   "at": "84|not later than [Date]"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.5",
+   "role": "liquidated damages",
+   "at": "49|0.5 percent (0.5%)",
+   "per": "day",
+   "base": "49|the Service Fee that are due and unpaid"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "price",
+   "at": "78|determined on the basis of the actual costs >> respective revenues",
+   "note": "First bracketed option"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "role": "mark-up",
+   "at": "78|a percentage as agreed upon between both Parties",
+   "note": "Part of the first bracketed option; no figure given"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "role": "price",
+   "at": "78|a percentage (as agreed upon between both Parties)",
+   "note": "Second bracketed option; no figure given",
+   "base": "78|Service Recipient's revenues"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "price",
+   "at": "83#1|RMB [•] ([•][in letters])",
+   "currency": "CNY",
+   "note": "Blank, first option"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "role": "price",
+   "at": "83|[•]%",
+   "base": "83|the revenues booked by Service Recipient during the quarter",
+   "note": "Blank, second option"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "price",
+   "at": "83#2|RMB [•] ([•][in letters])",
+   "currency": "CNY",
+   "note": "Blank, second option"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "13|will",
+   "action": "13|provide Service Recipient with customized academic >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|provide Service Recipient with customized student >> promote student enrollments with Service Recipient",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "16|will",
+   "action": "16|provide Service Recipient with customized human >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17|provide Service Recipient with customized financial >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18|will",
+   "action": "18|provide Service Recipient with customized legal >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|provide Service Recipient with customized customer >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "21|will",
+   "action": "21|provide Service Recipient with customized internet >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|provide Service Recipient with customized administrative >> in its operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": "24|may",
+   "action": "24|use the Services by itself >> or other areas",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "25|shall not",
+   "action": "25|assign or transfer any rights or obligations hereunder to any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "26|may",
+   "action": "26|assign or transfer its rights >> without the consent of Service Recipient",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|pay Service Provider the [service fees]/ >> Services provided by Service Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "28|may",
+   "action": "28|agree to waive the obligations >> to Service Provider",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|make the payment of Service Fee >> designated by Service Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "37#1|will not",
+   "action": "37|violate any provisions of laws >> any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call: a warranty worded as a promise about the future"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "41#1|will not",
+   "action": "41|violate any provisions of laws >> any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Judgement call: a warranty worded as a promise about the future"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "44|may",
+   "action": "44|disclose any confidential information of the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4",
+    "x5",
+    "x6"
+   ],
+   "note": "'Neither' carries the negative"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "45#2|shall",
+   "action": "45|be liable therefor under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "48#2|shall",
+   "action": "48|indemnify the non-defaulting Party >> arising from its default",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "49|must",
+   "action": "49|pay Service Provider liquidated damages >> due and unpaid",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "50|may",
+   "action": "50|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "50|shall be liable for",
+   "action": "50|indemnifying Service Provider in full for the losses it incurred therefrom",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "exemption",
+   "trigger": "53|will not",
+   "action": "53|refund the prepaid Service Fee to Service Recipient",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "55|may",
+   "action": "55|send any notice by email >> in this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "63#1|shall",
+   "action": "63|seek to resolve all the disputes >> friendly consultation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "63#2|shall",
+   "action": "63|be submitted to the Beijing Arbitration Commission >> rules of BAC",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": "65|confirm, in writing, the termination of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Judgement call: stops the automatic renewal, but both parties must confirm it together"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "67#1|shall",
+   "action": "67|be in writing and executed by both Parties hereto",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "67#2|shall",
+   "action": "67|hold one original copy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "78#1|shall",
+   "action": "78|pay to Service Provider the Service Fee on a quarterly basis",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5",
+    "l2"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "78|shall be",
+   "action": "78|confirmed by a letter of confirmation substantially in the form attached hereto",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The annexed letter is signed by both sides"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "79#2|shall",
+   "action": "79|pay the Service Fee for the preceding quarter in accordance with a written payment instruction of Service Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "84|shall",
+   "action": "84|be paid by Service Recipient >> payment instruction of Service Provider",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "27|Schedule 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "46|This clause"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cX"
+   ],
+   "at": "78|form attached hereto"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": "83|Section 4"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "83|Schedule 1"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n16",
+   "norm": "n17",
+   "at": "45|Any employees of one Party disclosing any confidential information"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": "48|Failure by a Party to perform >> materially untrue or inaccurate"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n19",
+   "at": "49|any delay by Service Recipient >> to Service Provider"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n20",
+   "at": "50|such delay in payment is more than fifteen (15) days"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n13",
+   "norm": "n21",
+   "at": "50|such delay in payment is more than fifteen (15) days"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n22",
+   "at": "53|default by Service Recipient"
+  }
+ ]
+}

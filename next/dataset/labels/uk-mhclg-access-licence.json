@@ -381,6 +381,7 @@
     "Developer Address"
    ],
    "note": "Name is blank. Also written as \"you\".",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 227,
@@ -479,6 +480,7 @@
    "not_in": [
     "Building Owner Address"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 166,

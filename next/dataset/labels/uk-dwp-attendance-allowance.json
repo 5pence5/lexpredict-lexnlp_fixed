@@ -957,6 +957,7 @@
    "not_in": [
     "DWP and Scottish Government Joint Communications Framework"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 120,
@@ -1490,6 +1491,7 @@
     "DWP and Scottish Government Joint Communications Framework",
     "Scottish Government Joint Communications Framework"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 471,
@@ -1844,7 +1846,8 @@
     "end": 643,
     "quote": "Social Security Scotland"
    },
-   "note": "Part of the Scottish side (clause 1.2), but given duties by name in 5.7 and 14.1.",
+   "note": "Part of the Scottish side (clause 1.2), but given duties by name in 5.7 and 14.1. Standing was a judgement call: two readers differed.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 231,
@@ -1933,6 +1936,7 @@
     "quote": "Office of the Advocate General"
    },
    "note": "Not a signatory, but given duties in clause 8.",
+   "standing": "other",
    "mentions": [
     {
      "start": 10371,

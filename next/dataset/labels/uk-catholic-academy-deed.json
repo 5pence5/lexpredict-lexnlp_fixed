@@ -1,0 +1,6501 @@
+{
+ "format": "1.0",
+ "id": "uk-catholic-academy-deed",
+ "language": "en",
+ "title": "Catholic academies: church supplemental agreement (deed)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "academy deed",
+ "split": "dev",
+ "group": "catholic-academy-deed",
+ "publisher": "Department for Education",
+ "page": "https://www.gov.uk/government/publications/church-academies-model-documents",
+ "url": "https://assets.publishing.service.gov.uk/media/5c598201e5274a316a7b74b4/Church_Supplemental_Agreement_-_Catholic_-_October_2018.docx",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "67f2e8d9bf721a833b56d6a660066c24ef85fd75049e7ce1633dd8ca94869c85",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "INTRODUCTION",
+   "heading": "INTRODUCTION",
+   "at": {
+    "start": 328,
+    "end": 4187,
+    "quote": "INTRODUCTION\n\n1) This Agreement is being entered into in acknowledgement of the consent hereby given by the Trustees to the conversion of [name of predecessor school] to an academy and the completion of a funding agreement (the “Funding Agreement”) [to be inserted for Single Academy Trust Companies, otherwise delete] [Supplemental Funding Agreement (the “Supplemental Funding Agreement” ) which, with its Master Funding Agreement (the “Master Funding Agreement”), dated [ ] (together (the “Funding Agreement”))[to be inserted for Multi Academy Trust Companies, otherwise delete] made under section 1 of the Academies Act 2010 [each] between the Secretary of State for Education (“the Secretary of State”) and [ ] a company limited by guarantee registered at Companies House with company number [ ] (“the Company”).\n\n2) This Agreement is made between\n\na) the Secretary of State and [[ ]\n\nb) [a [exempt] trust corporation] [an unincorporated charitable trust] [a company limited by guarantee] registered with [Companies House] [the Charity Commission] with number [ ]] of [ ] (“the Trustees).1\n\nc) [The [Archbishop] [Bishop] of [insert diocese] of [insert address ] (the “appropriate diocesan authority” for the Academy for the purposes of the Education Acts (which shall include the Academies Act 2010)) is also a party to this Agreement in recognition of its role in relation to the Academy (“the Diocesan Authority”).2\n\nd) the Company\n\n3) Not used\n\n4) The Company is also a party to this Agreement solely to acknowledge the commitments made by both the Secretary of State and the Trustees to each other and to make the commitments set out in clauses 14 and 28.\n\n5) In this Agreement the following words and expressions shall have the following meanings:-\n\n“Articles of Association” means the Memorandum and Articles of Association of the Company for the time being in force;\n\n“Capital Grant” has the meaning given to it in clause 3.5 of the [Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete];\n\n“DfE” means Department for Education;\n\n“Insurance/cover” means either (i) a commercial insurance policy taken out with a reputable insurance office or (ii) cover through the Risk Protection Arrangement for academy trust companies provided by the Secretary of State (“the Risk Protection Arrangement”) .\n\n“Insured/covered Risks” means fire, lightning, explosion, earthquake, storm, tempest, flood, subsidence, landslip, heave impact, terrorism, bursting or overflowing of water tanks and pipes, earthquake, damage by aircraft and other aerial devices or articles dropped there from, riot and civil commotion, labour disturbance and malicious damage and such other risks as the Trustees or Company (as determined by clause 14) insures against from time to time subject in all cases to any exclusions or limitations as may apply from time to time\n\n“Land” means the land (including for the avoidance of doubt all buildings, structures, standing water, landscaping and other erections) owned by the Trustees situated at and known as [NAME AND ADDRESS] [and registered under title number [xxxxxx]] from which the Academy operates;\n\n“Termination Warning Notice” means any warning notice that may be served under and in accordance with the terms of the Funding Agreement.\n\n6) The Interpretation Act 1978 shall apply for the interpretation of this Agreement as it applies for the interpretation of an Act of Parliament, and references to:\n\n“party” means any party to this Agreement;\n\n“persons” includes a body of persons, corporate or incorporate;\n\n“school” shall where the context so admits be references to the Academy.\n\n7) Expressions defined in this Agreement shall have the same meaning where used in any Annex to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cI",
+   "at": {
+    "start": 342,
+    "end": 1144,
+    "quote": "1) This Agreement is being entered into in acknowledgement of the consent hereby given by the Trustees to the conversion of [name of predecessor school] to an academy and the completion of a funding agreement (the “Funding Agreement”) [to be inserted for Single Academy Trust Companies, otherwise delete] [Supplemental Funding Agreement (the “Supplemental Funding Agreement” ) which, with its Master Funding Agreement (the “Master Funding Agreement”), dated [ ] (together (the “Funding Agreement”))[to be inserted for Multi Academy Trust Companies, otherwise delete] made under section 1 of the Academies Act 2010 [each] between the Secretary of State for Education (“the Secretary of State”) and [ ] a company limited by guarantee registered at Companies House with company number [ ] (“the Company”)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cI",
+   "at": {
+    "start": 1146,
+    "end": 1765,
+    "quote": "2) This Agreement is made between\n\na) the Secretary of State and [[ ]\n\nb) [a [exempt] trust corporation] [an unincorporated charitable trust] [a company limited by guarantee] registered with [Companies House] [the Charity Commission] with number [ ]] of [ ] (“the Trustees).1\n\nc) [The [Archbishop] [Bishop] of [insert diocese] of [insert address ] (the “appropriate diocesan authority” for the Academy for the purposes of the Education Acts (which shall include the Academies Act 2010)) is also a party to this Agreement in recognition of its role in relation to the Academy (“the Diocesan Authority”).2\n\nd) the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 1181,
+    "end": 1215,
+    "quote": "a) the Secretary of State and [[ ]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 1217,
+    "end": 1421,
+    "quote": "b) [a [exempt] trust corporation] [an unincorporated charitable trust] [a company limited by guarantee] registered with [Companies House] [the Charity Commission] with number [ ]] of [ ] (“the Trustees).1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2c",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": {
+    "start": 1423,
+    "end": 1749,
+    "quote": "c) [The [Archbishop] [Bishop] of [insert diocese] of [insert address ] (the “appropriate diocesan authority” for the Academy for the purposes of the Education Acts (which shall include the Academies Act 2010)) is also a party to this Agreement in recognition of its role in relation to the Academy (“the Diocesan Authority”).2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2d",
+   "label": "2(d)",
+   "parent": "c2",
+   "at": {
+    "start": 1751,
+    "end": 1765,
+    "quote": "d) the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cI",
+   "at": {
+    "start": 1767,
+    "end": 1778,
+    "quote": "3) Not used"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cI",
+   "at": {
+    "start": 1780,
+    "end": 1991,
+    "quote": "4) The Company is also a party to this Agreement solely to acknowledge the commitments made by both the Secretary of State and the Trustees to each other and to make the commitments set out in clauses 14 and 28."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cI",
+   "at": {
+    "start": 1993,
+    "end": 3725,
+    "quote": "5) In this Agreement the following words and expressions shall have the following meanings:-\n\n“Articles of Association” means the Memorandum and Articles of Association of the Company for the time being in force;\n\n“Capital Grant” has the meaning given to it in clause 3.5 of the [Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete];\n\n“DfE” means Department for Education;\n\n“Insurance/cover” means either (i) a commercial insurance policy taken out with a reputable insurance office or (ii) cover through the Risk Protection Arrangement for academy trust companies provided by the Secretary of State (“the Risk Protection Arrangement”) .\n\n“Insured/covered Risks” means fire, lightning, explosion, earthquake, storm, tempest, flood, subsidence, landslip, heave impact, terrorism, bursting or overflowing of water tanks and pipes, earthquake, damage by aircraft and other aerial devices or articles dropped there from, riot and civil commotion, labour disturbance and malicious damage and such other risks as the Trustees or Company (as determined by clause 14) insures against from time to time subject in all cases to any exclusions or limitations as may apply from time to time\n\n“Land” means the land (including for the avoidance of doubt all buildings, structures, standing water, landscaping and other erections) owned by the Trustees situated at and known as [NAME AND ADDRESS] [and registered under title number [xxxxxx]] from which the Academy operates;\n\n“Termination Warning Notice” means any warning notice that may be served under and in accordance with the terms of the Funding Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cI",
+   "at": {
+    "start": 3727,
+    "end": 4074,
+    "quote": "6) The Interpretation Act 1978 shall apply for the interpretation of this Agreement as it applies for the interpretation of an Act of Parliament, and references to:\n\n“party” means any party to this Agreement;\n\n“persons” includes a body of persons, corporate or incorporate;\n\n“school” shall where the context so admits be references to the Academy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cI",
+   "at": {
+    "start": 4076,
+    "end": 4187,
+    "quote": "7) Expressions defined in this Agreement shall have the same meaning where used in any Annex to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cL",
+   "label": "LEGAL AGREEMENT FOR USE OF LAND",
+   "heading": "LEGAL AGREEMENT FOR USE OF LAND",
+   "at": {
+    "start": 4189,
+    "end": 5980,
+    "quote": "LEGAL AGREEMENT FOR USE OF LAND\n\n8) In consideration of:\n\na) the Company undertaking to the Secretary of State to establish and maintain, and to carry on or provide for the carrying on of, an independent school in England to be known as the [INSERT] [Academy] (“the Academy”) and having such characteristics as are referred to in [clause 1.13 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1.13 of the Master Funding Agreement] – for Multi Academy Trust Companies – otherwise delete] and in the Articles of Association; and\n\nb) the Secretary of State:\n\ni) agreeing to make payments to the Company in accordance with the conditions and requirements set out in the Funding Agreement, and\n\nii) undertaking to the Trustees and Diocesan Authority as set out in this Agreement;\n\nthe Trustees undertake to the Secretary of State to make the Land available for use by the Company in a manner consistent with any restrictions imposed on the Trustees at law and pursuant to any trust deed governing the Trustees’ ownership of the Land and with the terms of this Agreement.\n\n9) This Agreement shall commence on the date hereof and shall subject to clause 10 (and except in respect of clause 16) continue in force until the earlier of:\n\nc) the termination of the Funding Agreement; and\n\nd) the date upon which any termination of this Agreement arises pursuant to clause 24.\n\n10) The termination of this Agreement howsoever arising is without prejudice to the rights, duties and liabilities of any party hereto accrued prior to termination.\n\n11) Clause 16 of this Agreement shall continue to apply for as long as the Secretary of State has power to exercise any discretion in relation to the Land pursuant to Schedule 1 of the Academies Act 2010."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cL",
+   "at": {
+    "start": 4222,
+    "end": 5309,
+    "quote": "8) In consideration of:\n\na) the Company undertaking to the Secretary of State to establish and maintain, and to carry on or provide for the carrying on of, an independent school in England to be known as the [INSERT] [Academy] (“the Academy”) and having such characteristics as are referred to in [clause 1.13 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1.13 of the Master Funding Agreement] – for Multi Academy Trust Companies – otherwise delete] and in the Articles of Association; and\n\nb) the Secretary of State:\n\ni) agreeing to make payments to the Company in accordance with the conditions and requirements set out in the Funding Agreement, and\n\nii) undertaking to the Trustees and Diocesan Authority as set out in this Agreement;\n\nthe Trustees undertake to the Secretary of State to make the Land available for use by the Company in a manner consistent with any restrictions imposed on the Trustees at law and pursuant to any trust deed governing the Trustees’ ownership of the Land and with the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 4247,
+    "end": 4770,
+    "quote": "a) the Company undertaking to the Secretary of State to establish and maintain, and to carry on or provide for the carrying on of, an independent school in England to be known as the [INSERT] [Academy] (“the Academy”) and having such characteristics as are referred to in [clause 1.13 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1.13 of the Master Funding Agreement] – for Multi Academy Trust Companies – otherwise delete] and in the Articles of Association; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 4772,
+    "end": 5309,
+    "quote": "b) the Secretary of State:\n\ni) agreeing to make payments to the Company in accordance with the conditions and requirements set out in the Funding Agreement, and\n\nii) undertaking to the Trustees and Diocesan Authority as set out in this Agreement;\n\nthe Trustees undertake to the Secretary of State to make the Land available for use by the Company in a manner consistent with any restrictions imposed on the Trustees at law and pursuant to any trust deed governing the Trustees’ ownership of the Land and with the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8bi",
+   "label": "8(b)(i)",
+   "parent": "c8b",
+   "at": {
+    "start": 4800,
+    "end": 4932,
+    "quote": "i) agreeing to make payments to the Company in accordance with the conditions and requirements set out in the Funding Agreement, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8bii",
+   "label": "8(b)(ii)",
+   "parent": "c8b",
+   "at": {
+    "start": 4934,
+    "end": 5309,
+    "quote": "ii) undertaking to the Trustees and Diocesan Authority as set out in this Agreement;\n\nthe Trustees undertake to the Secretary of State to make the Land available for use by the Company in a manner consistent with any restrictions imposed on the Trustees at law and pursuant to any trust deed governing the Trustees’ ownership of the Land and with the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cL",
+   "at": {
+    "start": 5311,
+    "end": 5608,
+    "quote": "9) This Agreement shall commence on the date hereof and shall subject to clause 10 (and except in respect of clause 16) continue in force until the earlier of:\n\nc) the termination of the Funding Agreement; and\n\nd) the date upon which any termination of this Agreement arises pursuant to clause 24."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": {
+    "start": 5472,
+    "end": 5520,
+    "quote": "c) the termination of the Funding Agreement; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": {
+    "start": 5522,
+    "end": 5608,
+    "quote": "d) the date upon which any termination of this Agreement arises pursuant to clause 24."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cL",
+   "at": {
+    "start": 5610,
+    "end": 5774,
+    "quote": "10) The termination of this Agreement howsoever arising is without prejudice to the rights, duties and liabilities of any party hereto accrued prior to termination."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cL",
+   "at": {
+    "start": 5776,
+    "end": 5980,
+    "quote": "11) Clause 16 of this Agreement shall continue to apply for as long as the Secretary of State has power to exercise any discretion in relation to the Land pursuant to Schedule 1 of the Academies Act 2010."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cP",
+   "label": "PARTNERSHIP IN THE PROVISION OF EDUCATION",
+   "heading": "PARTNERSHIP IN THE PROVISION OF EDUCATION",
+   "at": {
+    "start": 5982,
+    "end": 8690,
+    "quote": "PARTNERSHIP IN THE PROVISION OF EDUCATION\n\n12) This Agreement recognises the desire of the parties to foster the development and provision of high quality education in particular at the Academy and in the area which it serves and the parties acknowledge the commitment being made by each to this aim. Recognising the Trustees and the Diocesan Authority’s respective strategic roles in the provision of education through its family of Catholic schools both in relation to the Academy and more generally (which role has been acknowledged in but is not derived from the Education Acts (as defined pursuant to the Education Act 1996)), the Secretary of State acknowledges the value of:\n\ne) maintaining a good working relationship between the parties at all levels, and\n\nf) the support (financial and otherwise) provided to the Company by the Trustees and Diocesan Authority; and\n\nagrees:\n\nA) to consider the use of his termination powers as set out in the Funding Agreement if requested to do so in writing by the Diocesan Authority in consequence of (i) unacceptable standards as measured by the relevant statutory denominational inspection using criteria equivalent to those triggering the right to serve a Termination Warning Notice under the Funding Agreement or (ii) a serious breakdown in the way the Academy is managed or governed such that the ethos requirements of designation or conditions set out in the Funding Agreement are no longer being complied with; and\n\nB) to maintain an open and frank dialogue with the Trustees and Diocesan Authority so that any matters that in the reasonable opinion of the parties may have a significant effect on the running of the Academy as a Catholic school shall be discussed in an appropriate manner recognising each party’s viewpoint.\n\n13) Whilst recognising the desire of the parties to work together in good faith and with mutual respect, nothing in this Agreement shall:\n\na) grant the Company any interest in or control over the Land.\n\nb) interfere with the right of each party to arrange its affairs in whatever manner it considers fit in order to perform its obligations under this Agreement in the manner in which it considers to be the most effective and efficient;\n\nc) oblige any party to incur any additional cost or expense or suffer any undue loss in the proper performance of its obligations under this Agreement;\n\nd) fetter the ability of any party to exercise or fulfil its contractual or statutory powers and duties;\n\ne) prevent the Company from teaching the doctrines of the Catholic Church as received truth notwithstanding that such doctrines are, or may be, matters of faith and may not be susceptible to proof by scientific evidence or enquiry."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cP",
+   "at": {
+    "start": 6025,
+    "end": 7760,
+    "quote": "12) This Agreement recognises the desire of the parties to foster the development and provision of high quality education in particular at the Academy and in the area which it serves and the parties acknowledge the commitment being made by each to this aim. Recognising the Trustees and the Diocesan Authority’s respective strategic roles in the provision of education through its family of Catholic schools both in relation to the Academy and more generally (which role has been acknowledged in but is not derived from the Education Acts (as defined pursuant to the Education Act 1996)), the Secretary of State acknowledges the value of:\n\ne) maintaining a good working relationship between the parties at all levels, and\n\nf) the support (financial and otherwise) provided to the Company by the Trustees and Diocesan Authority; and\n\nagrees:\n\nA) to consider the use of his termination powers as set out in the Funding Agreement if requested to do so in writing by the Diocesan Authority in consequence of (i) unacceptable standards as measured by the relevant statutory denominational inspection using criteria equivalent to those triggering the right to serve a Termination Warning Notice under the Funding Agreement or (ii) a serious breakdown in the way the Academy is managed or governed such that the ethos requirements of designation or conditions set out in the Funding Agreement are no longer being complied with; and\n\nB) to maintain an open and frank dialogue with the Trustees and Diocesan Authority so that any matters that in the reasonable opinion of the parties may have a significant effect on the running of the Academy as a Catholic school shall be discussed in an appropriate manner recognising each party’s viewpoint."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12e",
+   "label": "12(e)",
+   "parent": "c12",
+   "at": {
+    "start": 6665,
+    "end": 6746,
+    "quote": "e) maintaining a good working relationship between the parties at all levels, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12f",
+   "label": "12(f)",
+   "parent": "c12",
+   "at": {
+    "start": 6748,
+    "end": 6865,
+    "quote": "f) the support (financial and otherwise) provided to the Company by the Trustees and Diocesan Authority; and\n\nagrees:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12A",
+   "label": "12(A)",
+   "parent": "c12",
+   "at": {
+    "start": 6867,
+    "end": 7449,
+    "quote": "A) to consider the use of his termination powers as set out in the Funding Agreement if requested to do so in writing by the Diocesan Authority in consequence of (i) unacceptable standards as measured by the relevant statutory denominational inspection using criteria equivalent to those triggering the right to serve a Termination Warning Notice under the Funding Agreement or (ii) a serious breakdown in the way the Academy is managed or governed such that the ethos requirements of designation or conditions set out in the Funding Agreement are no longer being complied with; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12B",
+   "label": "12(B)",
+   "parent": "c12",
+   "at": {
+    "start": 7451,
+    "end": 7760,
+    "quote": "B) to maintain an open and frank dialogue with the Trustees and Diocesan Authority so that any matters that in the reasonable opinion of the parties may have a significant effect on the running of the Academy as a Catholic school shall be discussed in an appropriate manner recognising each party’s viewpoint."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cP",
+   "at": {
+    "start": 7762,
+    "end": 8690,
+    "quote": "13) Whilst recognising the desire of the parties to work together in good faith and with mutual respect, nothing in this Agreement shall:\n\na) grant the Company any interest in or control over the Land.\n\nb) interfere with the right of each party to arrange its affairs in whatever manner it considers fit in order to perform its obligations under this Agreement in the manner in which it considers to be the most effective and efficient;\n\nc) oblige any party to incur any additional cost or expense or suffer any undue loss in the proper performance of its obligations under this Agreement;\n\nd) fetter the ability of any party to exercise or fulfil its contractual or statutory powers and duties;\n\ne) prevent the Company from teaching the doctrines of the Catholic Church as received truth notwithstanding that such doctrines are, or may be, matters of faith and may not be susceptible to proof by scientific evidence or enquiry."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13a",
+   "label": "13(a)",
+   "parent": "c13",
+   "at": {
+    "start": 7901,
+    "end": 7963,
+    "quote": "a) grant the Company any interest in or control over the Land."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13b",
+   "label": "13(b)",
+   "parent": "c13",
+   "at": {
+    "start": 7965,
+    "end": 8198,
+    "quote": "b) interfere with the right of each party to arrange its affairs in whatever manner it considers fit in order to perform its obligations under this Agreement in the manner in which it considers to be the most effective and efficient;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13c",
+   "label": "13(c)",
+   "parent": "c13",
+   "at": {
+    "start": 8200,
+    "end": 8351,
+    "quote": "c) oblige any party to incur any additional cost or expense or suffer any undue loss in the proper performance of its obligations under this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13d",
+   "label": "13(d)",
+   "parent": "c13",
+   "at": {
+    "start": 8353,
+    "end": 8457,
+    "quote": "d) fetter the ability of any party to exercise or fulfil its contractual or statutory powers and duties;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13e",
+   "label": "13(e)",
+   "parent": "c13",
+   "at": {
+    "start": 8459,
+    "end": 8690,
+    "quote": "e) prevent the Company from teaching the doctrines of the Catholic Church as received truth notwithstanding that such doctrines are, or may be, matters of faith and may not be susceptible to proof by scientific evidence or enquiry."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cPP",
+   "label": "PROTECTION OF PUBLIC INVESTMENT IN LAND",
+   "heading": "PROTECTION OF PUBLIC INVESTMENT IN LAND",
+   "at": {
+    "start": 8692,
+    "end": 12261,
+    "quote": "PROTECTION OF PUBLIC INVESTMENT IN LAND\n\n14.1) Whilst the Academy operates from the Land otherwise than pursuant to a lease between the Trustees and the Company and in recognition of the funding provided by the Secretary of State to the Company for the running costs of the Academy, including, but not limited to, grant advanced for the purposes of enabling repairs, servicing, maintenance and arranging for appropriate insurance of any buildings on the Land and its grounds, provided that the Company meets the cost of such repairs, servicing, maintenance and insurance (including all reasonable costs of the Trustees), the Trustees will:\n\na) facilitate any maintenance, upkeep or replacement of any buildings or facilities on the Land by the Company so that the Company may keep the Land clean and tidy and may make good any damage it causes to the Land and / or any deterioration to the condition of the Land consequent upon its use of the same that may arise from the date of this Agreement;\n\nb) keep the Land insured in the joint names of the Trustees and the Company with a reputable insurance office against loss or damage by the Insured Risks in the sum which represents the reinstatement value of the Land from time to time;\n\nc) pay the premiums for insurance promptly as they become due and maintain in force the policies of insurance on the Land;\n\nd) following the incidence of damage to or destruction of the Land and subject to receipt of all necessary consents licences permissions and the like apply the proceeds of the policy of the insurance received for those purposes in rebuilding and reinstating the Land (provided that this clause should be satisfied if the Company and/or the Trustees provide premises not necessarily identical to the Land as the same existing prior to such damage or destruction occurring) as soon as may be reasonably practicable;\n\ne) produce to the Secretary of State a copy of the insurance policy whenever reasonably requested and the receipt for the last or other evidence of renewal and up to date details of the amount of cover (but no more often than once in any period of 12 months in both cases);\n\nf) not knowingly do anything whereby any policy of insurance relating to the Land may become void or voidable; and\n\ng) insure against liability in respect of property owners’ and third party risks including occupiers liability.\n\n14.2) To meet all of their obligations under clause 1(b) to (g) above the Trustees may, at their discretion, consent to the Company becoming a member of the Risk Protection Arrangement.\n\n15) While the Academy operates from the Land or part of it pursuant to a lease between the Trustees and the Company in so far as clause 14 regulates occupation the terms of the lease shall prevail.\n\n16) In the exercise of any discretion that the Secretary of State shall have either in relation to the Land as a consequence of this agreement or pursuant to Schedule 1 of the Academies Act 2010, the Secretary of State agrees to comply with any guidance issued by him in relation to the disposal of publicly funded land that is no longer to be used for the Academy.\n\n17) In relation to any land owned or leased by the Company (excluding any land leased to the Company by the Trustees, the Secretary of State agrees not to give consent to any disposal or grant of security in respect of such land to the Company as envisaged in the Funding Agreement without first consulting the Trustees and the Diocesan Authority and having due regard to any concerns expressed by the Trustees and the Diocesan Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "cPP",
+   "at": {
+    "start": 8733,
+    "end": 11068,
+    "quote": "14.1) Whilst the Academy operates from the Land otherwise than pursuant to a lease between the Trustees and the Company and in recognition of the funding provided by the Secretary of State to the Company for the running costs of the Academy, including, but not limited to, grant advanced for the purposes of enabling repairs, servicing, maintenance and arranging for appropriate insurance of any buildings on the Land and its grounds, provided that the Company meets the cost of such repairs, servicing, maintenance and insurance (including all reasonable costs of the Trustees), the Trustees will:\n\na) facilitate any maintenance, upkeep or replacement of any buildings or facilities on the Land by the Company so that the Company may keep the Land clean and tidy and may make good any damage it causes to the Land and / or any deterioration to the condition of the Land consequent upon its use of the same that may arise from the date of this Agreement;\n\nb) keep the Land insured in the joint names of the Trustees and the Company with a reputable insurance office against loss or damage by the Insured Risks in the sum which represents the reinstatement value of the Land from time to time;\n\nc) pay the premiums for insurance promptly as they become due and maintain in force the policies of insurance on the Land;\n\nd) following the incidence of damage to or destruction of the Land and subject to receipt of all necessary consents licences permissions and the like apply the proceeds of the policy of the insurance received for those purposes in rebuilding and reinstating the Land (provided that this clause should be satisfied if the Company and/or the Trustees provide premises not necessarily identical to the Land as the same existing prior to such damage or destruction occurring) as soon as may be reasonably practicable;\n\ne) produce to the Secretary of State a copy of the insurance policy whenever reasonably requested and the receipt for the last or other evidence of renewal and up to date details of the amount of cover (but no more often than once in any period of 12 months in both cases);\n\nf) not knowingly do anything whereby any policy of insurance relating to the Land may become void or voidable; and\n\ng) insure against liability in respect of property owners’ and third party risks including occupiers liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1a",
+   "label": "14.1(a)",
+   "parent": "c14.1",
+   "at": {
+    "start": 9333,
+    "end": 9687,
+    "quote": "a) facilitate any maintenance, upkeep or replacement of any buildings or facilities on the Land by the Company so that the Company may keep the Land clean and tidy and may make good any damage it causes to the Land and / or any deterioration to the condition of the Land consequent upon its use of the same that may arise from the date of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1b",
+   "label": "14.1(b)",
+   "parent": "c14.1",
+   "at": {
+    "start": 9689,
+    "end": 9925,
+    "quote": "b) keep the Land insured in the joint names of the Trustees and the Company with a reputable insurance office against loss or damage by the Insured Risks in the sum which represents the reinstatement value of the Land from time to time;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1c",
+   "label": "14.1(c)",
+   "parent": "c14.1",
+   "at": {
+    "start": 9927,
+    "end": 10049,
+    "quote": "c) pay the premiums for insurance promptly as they become due and maintain in force the policies of insurance on the Land;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1d",
+   "label": "14.1(d)",
+   "parent": "c14.1",
+   "at": {
+    "start": 10051,
+    "end": 10564,
+    "quote": "d) following the incidence of damage to or destruction of the Land and subject to receipt of all necessary consents licences permissions and the like apply the proceeds of the policy of the insurance received for those purposes in rebuilding and reinstating the Land (provided that this clause should be satisfied if the Company and/or the Trustees provide premises not necessarily identical to the Land as the same existing prior to such damage or destruction occurring) as soon as may be reasonably practicable;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1e",
+   "label": "14.1(e)",
+   "parent": "c14.1",
+   "at": {
+    "start": 10566,
+    "end": 10839,
+    "quote": "e) produce to the Secretary of State a copy of the insurance policy whenever reasonably requested and the receipt for the last or other evidence of renewal and up to date details of the amount of cover (but no more often than once in any period of 12 months in both cases);"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1f",
+   "label": "14.1(f)",
+   "parent": "c14.1",
+   "at": {
+    "start": 10841,
+    "end": 10955,
+    "quote": "f) not knowingly do anything whereby any policy of insurance relating to the Land may become void or voidable; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1g",
+   "label": "14.1(g)",
+   "parent": "c14.1",
+   "at": {
+    "start": 10957,
+    "end": 11068,
+    "quote": "g) insure against liability in respect of property owners’ and third party risks including occupiers liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "cPP",
+   "at": {
+    "start": 11070,
+    "end": 11255,
+    "quote": "14.2) To meet all of their obligations under clause 1(b) to (g) above the Trustees may, at their discretion, consent to the Company becoming a member of the Risk Protection Arrangement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cPP",
+   "at": {
+    "start": 11257,
+    "end": 11454,
+    "quote": "15) While the Academy operates from the Land or part of it pursuant to a lease between the Trustees and the Company in so far as clause 14 regulates occupation the terms of the lease shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cPP",
+   "at": {
+    "start": 11456,
+    "end": 11821,
+    "quote": "16) In the exercise of any discretion that the Secretary of State shall have either in relation to the Land as a consequence of this agreement or pursuant to Schedule 1 of the Academies Act 2010, the Secretary of State agrees to comply with any guidance issued by him in relation to the disposal of publicly funded land that is no longer to be used for the Academy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cPP",
+   "at": {
+    "start": 11823,
+    "end": 12261,
+    "quote": "17) In relation to any land owned or leased by the Company (excluding any land leased to the Company by the Trustees, the Secretary of State agrees not to give consent to any disposal or grant of security in respect of such land to the Company as envisaged in the Funding Agreement without first consulting the Trustees and the Diocesan Authority and having due regard to any concerns expressed by the Trustees and the Diocesan Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cCG",
+   "label": "CAPITAL GRANTS",
+   "heading": "CAPITAL GRANTS",
+   "at": {
+    "start": 12263,
+    "end": 13945,
+    "quote": "CAPITAL GRANTS\n\n18) The Trustees and the Diocesan Authority acknowledge the Secretary of State’s power to pay Capital Grant to the Academy Trust and in recognition of the Trustees’ and the Diocesan Authority’s interest in any Capital Grant paid in relation to expenditure on Land, the Secretary of State commits to the following:\n\na) to acknowledge the Trustees’ and the Diocesan Authority’s right to consent to the carrying out of any works to Land whether or not such works are to be paid for from any Capital Grant;\n\nb) to recognise the Trustees’ and the Diocesan Authority’s interest in ensuring that any works to Land are carried out properly and that the Trustees or Diocesan Authority may be procuring or providing support to the Company in the procurement of such works; and\n\nc) at the Secretary of State’s discretion, to make any Capital Grant to the Trustees or the Diocesan Authority in respect of capital expenditure incurred or to be incurred by them on behalf of the Company.\n\n19) To the extent that the Secretary of State considers it necessary, in order to protect the value of any future public investment in the Land and in recognition of the Trustees and the Diocesan Authority allowing the Land to be used for the purposes of the Academy, then the Secretary of State may require the Company and the Trustees and the Diocesan Authority to enter into a further agreement in relation to such further public investment and Capital Grant. If the Secretary of State determines such further agreement is required, then the parties agree to negotiate in good faith with a view to reaching agreement to enable such Capital Grant, and future public investment, to be paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cCG",
+   "at": {
+    "start": 12279,
+    "end": 13252,
+    "quote": "18) The Trustees and the Diocesan Authority acknowledge the Secretary of State’s power to pay Capital Grant to the Academy Trust and in recognition of the Trustees’ and the Diocesan Authority’s interest in any Capital Grant paid in relation to expenditure on Land, the Secretary of State commits to the following:\n\na) to acknowledge the Trustees’ and the Diocesan Authority’s right to consent to the carrying out of any works to Land whether or not such works are to be paid for from any Capital Grant;\n\nb) to recognise the Trustees’ and the Diocesan Authority’s interest in ensuring that any works to Land are carried out properly and that the Trustees or Diocesan Authority may be procuring or providing support to the Company in the procurement of such works; and\n\nc) at the Secretary of State’s discretion, to make any Capital Grant to the Trustees or the Diocesan Authority in respect of capital expenditure incurred or to be incurred by them on behalf of the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18a",
+   "label": "18(a)",
+   "parent": "c18",
+   "at": {
+    "start": 12594,
+    "end": 12781,
+    "quote": "a) to acknowledge the Trustees’ and the Diocesan Authority’s right to consent to the carrying out of any works to Land whether or not such works are to be paid for from any Capital Grant;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18b",
+   "label": "18(b)",
+   "parent": "c18",
+   "at": {
+    "start": 12783,
+    "end": 13045,
+    "quote": "b) to recognise the Trustees’ and the Diocesan Authority’s interest in ensuring that any works to Land are carried out properly and that the Trustees or Diocesan Authority may be procuring or providing support to the Company in the procurement of such works; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18c",
+   "label": "18(c)",
+   "parent": "c18",
+   "at": {
+    "start": 13047,
+    "end": 13252,
+    "quote": "c) at the Secretary of State’s discretion, to make any Capital Grant to the Trustees or the Diocesan Authority in respect of capital expenditure incurred or to be incurred by them on behalf of the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cCG",
+   "at": {
+    "start": 13254,
+    "end": 13945,
+    "quote": "19) To the extent that the Secretary of State considers it necessary, in order to protect the value of any future public investment in the Land and in recognition of the Trustees and the Diocesan Authority allowing the Land to be used for the purposes of the Academy, then the Secretary of State may require the Company and the Trustees and the Diocesan Authority to enter into a further agreement in relation to such further public investment and Capital Grant. If the Secretary of State determines such further agreement is required, then the parties agree to negotiate in good faith with a view to reaching agreement to enable such Capital Grant, and future public investment, to be paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIS",
+   "label": "INTERVENTION AND SUPPORT",
+   "heading": "INTERVENTION AND SUPPORT",
+   "at": {
+    "start": 13947,
+    "end": 22447,
+    "quote": "INTERVENTION AND SUPPORT\n\n20) The Trustees and the Diocesan Authority acknowledge the Secretary of State’s right to terminate the Funding Agreement in the circumstances envisaged in the Funding Agreement. The Secretary of State agrees with the Trustees and the Diocesan Authority before taking any such action and in particular serving any Termination Warning Notice to notify the Trustees and the Diocesan Authority that he intends to take action giving his reasons for such action and to allow the Trustees and the Diocesan Authority a reasonable opportunity to make representations regarding such action, including any actions that the Trustees and the Diocesan Authority intend to take to remedy any failing of the Academy, which the Secretary of State will have due regard to before finally taking any action.\n\n20A) Without prejudice to the generality of clause 20 above, to the extent the Secretary of State has concerns as to the suitability of any director or member of the Company (the Relevant Appointee), the Secretary of State will notify the Diocesan Authority of his concerns before exercising any available remedies in respect of the Relevant Appointee under the Funding Agreement.\n\n20B) As soon as possible following the Secretary of State providing notification under clause 20A, the Secretary of State and the Diocesan Authority will meet to discuss the Secretary of State’s concerns. The Diocesan Authority agrees to provide any further information on the Relevant Appointee which is reasonably requested by the Secretary of State and:\n\na) the Diocesan Authority acknowledges that the Secretary of State may, in his absolute discretion, carry out any additional due diligence on the Relevant Appointee and agrees to act reasonably in co-operating with any requests for assistance by the Secretary of State; and\n\nb) the Secretary of State agrees to share any information of concern with the Diocesan Authority and to consult with the Diocesan Authority as to what remedial action should be taken in respect of the Relevant Appointee.\n\n20C) To the extent the Diocesan Authority agrees that the Secretary of State’s concerns regarding a Relevant Appointee have merit, the Secretary of State acknowledges that the Diocesan Authority may, in the first instance, determine what remedial action to take in respect of that Relevant Appointee before the Secretary of State exercises any available remedies under the Funding Agreement.\n\n20D) If the Diocesan Authority does not agree with the Secretary of State’s concerns regarding a Relevant Appointee, or the Diocesan Authority (in the Secretary of State’s opinion) unreasonably delays taking remedial action or does not otherwise (in the Secretary of State’s opinion) take appropriate remedial action, the Secretary of State shall issue a notice under the Funding Agreement requesting that the Diocesan Authority reconsiders its approach, together with any further supporting information of concern.\n\n20E) To the extent the Diocesan Authority does not reconsider its approach, or otherwise does not take remedial action to the Secretary of State’s satisfaction, the Secretary of State reserves the right to exercise any available remedies available to him under the Funding Agreement.\n\n20F) Notwithstanding clauses 20D and 20E, the Secretary of State acknowledges and agrees that the decision to remove a Relevant Appointee is the sole responsibility of the Diocesan Authority.\n\n21) Not used.\n\n22) In the spirit of partnership, where the Trustees and/or the Diocesan Authority put forward a school improvement plan, whether or not in the circumstances envisaged in clause 20, the Secretary of State will consider any proposals within it and in good faith will consider any resource or funding implications, without, for the avoidance of doubt, being under any obligation pursuant to this Agreement to agree to fund such proposals.\n\n23) The Secretary of State agrees to meet the costs of any relevant statutory denominational inspection proposed by the Trustees or Diocesan Authority provided these do not occur any more often than once every three years.\n\n[Clauses 23A to 23D should be included for free schools and new provision academies, otherwise these clauses may be omitted]\n\n23A) The parties acknowledge that [clause 1.19 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I of the Supplemental Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] applies to all new free schools and all new provision academies. It constitutes a specific contractual requirement to avoid unlawful discriminatory practice.\n\n23B) The Trustees acknowledge that the Company, as a public authority, is subject to the entirety of the Equality Act 2010 (the “Act”), including the Public Sector Equality Duty (“PSED”) arising under section 149 of the Act. The PSED requires that in exercising its functions, the Company has due regard to the need to:\n\na) eliminate discrimination, harassment, victimisation and any other conduct that is prohibited by or under the Act;\n\nb) advance equality of opportunity between persons who share a relevant protected characteristic and persons who do not share it;\n\nc) foster good relations between persons who share a relevant protected characteristic and persons who do not share it.\n\n23C) The Secretary of State acknowledges that schools designated with a religious character have a number of freedoms in law, enabling them to express their distinctive character. These freedoms cover areas including the provision of religious education, collective worship, admissions and employment of staff.\n\n23D) Notwithstanding the freedoms afforded by law to all schools designated with a religious character, the parties recognise that the Company remains bound by the provisions of the Act. The parties acknowledge that [clause 1.19 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I of the Supplemental Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] means that any new free school or new provision academy that is found to have failed to comply with the Act or to discharge its PSED, as it relates to faith, is likely also to have breached [clause 1.19] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I] [to be inserted for Multi Academy Trust Companies – otherwise delete] and vice versa. For the avoidance of doubt, [clause 1.19] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I] [to be inserted for Multi Academy Trust Companies – otherwise delete] of the Funding Agreement does not in itself change or extend the requirements placed on the Academy Trust by the Act/PSED.\n\n23E) The parties acknowledge that [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] apply to all academies.\n\n23F) The parties recognise that the provisions set out in [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] prohibit the teaching as scientifically proven fact, of theories which are contrary to scientific evidence and ensure that schools teach evolutionary theory. The parties recognise that they apply to church schools as they would to all other schools. The parties also recognise that the requirement on every academy and free school to provide a broad and balanced curriculum, including the provision for the teaching of evolution, does not preclude church academies’ curriculum conforming to, or their teaching being in accordance with, the tenets of the Catholic Church.\n\n23G) The Secretary of State acknowledges that [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete], and clause 23F above, do not prevent discussion of a range of beliefs about the origins of the Earth and living things, as long as it is not presented as a valid alternative to academically defensible scientific facts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cIS",
+   "at": {
+    "start": 13973,
+    "end": 14761,
+    "quote": "20) The Trustees and the Diocesan Authority acknowledge the Secretary of State’s right to terminate the Funding Agreement in the circumstances envisaged in the Funding Agreement. The Secretary of State agrees with the Trustees and the Diocesan Authority before taking any such action and in particular serving any Termination Warning Notice to notify the Trustees and the Diocesan Authority that he intends to take action giving his reasons for such action and to allow the Trustees and the Diocesan Authority a reasonable opportunity to make representations regarding such action, including any actions that the Trustees and the Diocesan Authority intend to take to remedy any failing of the Academy, which the Secretary of State will have due regard to before finally taking any action."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20A",
+   "label": "20A",
+   "parent": "cIS",
+   "at": {
+    "start": 14763,
+    "end": 15143,
+    "quote": "20A) Without prejudice to the generality of clause 20 above, to the extent the Secretary of State has concerns as to the suitability of any director or member of the Company (the Relevant Appointee), the Secretary of State will notify the Diocesan Authority of his concerns before exercising any available remedies in respect of the Relevant Appointee under the Funding Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20B",
+   "label": "20B",
+   "parent": "cIS",
+   "at": {
+    "start": 15145,
+    "end": 15998,
+    "quote": "20B) As soon as possible following the Secretary of State providing notification under clause 20A, the Secretary of State and the Diocesan Authority will meet to discuss the Secretary of State’s concerns. The Diocesan Authority agrees to provide any further information on the Relevant Appointee which is reasonably requested by the Secretary of State and:\n\na) the Diocesan Authority acknowledges that the Secretary of State may, in his absolute discretion, carry out any additional due diligence on the Relevant Appointee and agrees to act reasonably in co-operating with any requests for assistance by the Secretary of State; and\n\nb) the Secretary of State agrees to share any information of concern with the Diocesan Authority and to consult with the Diocesan Authority as to what remedial action should be taken in respect of the Relevant Appointee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20Ba",
+   "label": "20B(a)",
+   "parent": "c20B",
+   "at": {
+    "start": 15503,
+    "end": 15776,
+    "quote": "a) the Diocesan Authority acknowledges that the Secretary of State may, in his absolute discretion, carry out any additional due diligence on the Relevant Appointee and agrees to act reasonably in co-operating with any requests for assistance by the Secretary of State; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20Bb",
+   "label": "20B(b)",
+   "parent": "c20B",
+   "at": {
+    "start": 15778,
+    "end": 15998,
+    "quote": "b) the Secretary of State agrees to share any information of concern with the Diocesan Authority and to consult with the Diocesan Authority as to what remedial action should be taken in respect of the Relevant Appointee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20C",
+   "label": "20C",
+   "parent": "cIS",
+   "at": {
+    "start": 16000,
+    "end": 16391,
+    "quote": "20C) To the extent the Diocesan Authority agrees that the Secretary of State’s concerns regarding a Relevant Appointee have merit, the Secretary of State acknowledges that the Diocesan Authority may, in the first instance, determine what remedial action to take in respect of that Relevant Appointee before the Secretary of State exercises any available remedies under the Funding Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20D",
+   "label": "20D",
+   "parent": "cIS",
+   "at": {
+    "start": 16393,
+    "end": 16908,
+    "quote": "20D) If the Diocesan Authority does not agree with the Secretary of State’s concerns regarding a Relevant Appointee, or the Diocesan Authority (in the Secretary of State’s opinion) unreasonably delays taking remedial action or does not otherwise (in the Secretary of State’s opinion) take appropriate remedial action, the Secretary of State shall issue a notice under the Funding Agreement requesting that the Diocesan Authority reconsiders its approach, together with any further supporting information of concern."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20E",
+   "label": "20E",
+   "parent": "cIS",
+   "at": {
+    "start": 16910,
+    "end": 17193,
+    "quote": "20E) To the extent the Diocesan Authority does not reconsider its approach, or otherwise does not take remedial action to the Secretary of State’s satisfaction, the Secretary of State reserves the right to exercise any available remedies available to him under the Funding Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20F",
+   "label": "20F",
+   "parent": "cIS",
+   "at": {
+    "start": 17195,
+    "end": 17386,
+    "quote": "20F) Notwithstanding clauses 20D and 20E, the Secretary of State acknowledges and agrees that the decision to remove a Relevant Appointee is the sole responsibility of the Diocesan Authority."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cIS",
+   "at": {
+    "start": 17388,
+    "end": 17401,
+    "quote": "21) Not used."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cIS",
+   "at": {
+    "start": 17403,
+    "end": 17839,
+    "quote": "22) In the spirit of partnership, where the Trustees and/or the Diocesan Authority put forward a school improvement plan, whether or not in the circumstances envisaged in clause 20, the Secretary of State will consider any proposals within it and in good faith will consider any resource or funding implications, without, for the avoidance of doubt, being under any obligation pursuant to this Agreement to agree to fund such proposals."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cIS",
+   "at": {
+    "start": 17841,
+    "end": 18189,
+    "quote": "23) The Secretary of State agrees to meet the costs of any relevant statutory denominational inspection proposed by the Trustees or Diocesan Authority provided these do not occur any more often than once every three years.\n\n[Clauses 23A to 23D should be included for free schools and new provision academies, otherwise these clauses may be omitted]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23A",
+   "label": "23A",
+   "parent": "cIS",
+   "at": {
+    "start": 18191,
+    "end": 18612,
+    "quote": "23A) The parties acknowledge that [clause 1.19 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I of the Supplemental Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] applies to all new free schools and all new provision academies. It constitutes a specific contractual requirement to avoid unlawful discriminatory practice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23B",
+   "label": "23B",
+   "parent": "cIS",
+   "at": {
+    "start": 18614,
+    "end": 19303,
+    "quote": "23B) The Trustees acknowledge that the Company, as a public authority, is subject to the entirety of the Equality Act 2010 (the “Act”), including the Public Sector Equality Duty (“PSED”) arising under section 149 of the Act. The PSED requires that in exercising its functions, the Company has due regard to the need to:\n\na) eliminate discrimination, harassment, victimisation and any other conduct that is prohibited by or under the Act;\n\nb) advance equality of opportunity between persons who share a relevant protected characteristic and persons who do not share it;\n\nc) foster good relations between persons who share a relevant protected characteristic and persons who do not share it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23Ba",
+   "label": "23B(a)",
+   "parent": "c23B",
+   "at": {
+    "start": 18935,
+    "end": 19051,
+    "quote": "a) eliminate discrimination, harassment, victimisation and any other conduct that is prohibited by or under the Act;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23Bb",
+   "label": "23B(b)",
+   "parent": "c23B",
+   "at": {
+    "start": 19053,
+    "end": 19182,
+    "quote": "b) advance equality of opportunity between persons who share a relevant protected characteristic and persons who do not share it;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23Bc",
+   "label": "23B(c)",
+   "parent": "c23B",
+   "at": {
+    "start": 19184,
+    "end": 19303,
+    "quote": "c) foster good relations between persons who share a relevant protected characteristic and persons who do not share it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23C",
+   "label": "23C",
+   "parent": "cIS",
+   "at": {
+    "start": 19305,
+    "end": 19615,
+    "quote": "23C) The Secretary of State acknowledges that schools designated with a religious character have a number of freedoms in law, enabling them to express their distinctive character. These freedoms cover areas including the provision of religious education, collective worship, admissions and employment of staff."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23D",
+   "label": "23D",
+   "parent": "cIS",
+   "at": {
+    "start": 19617,
+    "end": 20753,
+    "quote": "23D) Notwithstanding the freedoms afforded by law to all schools designated with a religious character, the parties recognise that the Company remains bound by the provisions of the Act. The parties acknowledge that [clause 1.19 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I of the Supplemental Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] means that any new free school or new provision academy that is found to have failed to comply with the Act or to discharge its PSED, as it relates to faith, is likely also to have breached [clause 1.19] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I] [to be inserted for Multi Academy Trust Companies – otherwise delete] and vice versa. For the avoidance of doubt, [clause 1.19] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1I] [to be inserted for Multi Academy Trust Companies – otherwise delete] of the Funding Agreement does not in itself change or extend the requirements placed on the Academy Trust by the Act/PSED."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23E",
+   "label": "23E",
+   "parent": "cIS",
+   "at": {
+    "start": 20755,
+    "end": 21058,
+    "quote": "23E) The parties acknowledge that [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] apply to all academies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23F",
+   "label": "23F",
+   "parent": "cIS",
+   "at": {
+    "start": 21060,
+    "end": 21934,
+    "quote": "23F) The parties recognise that the provisions set out in [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete] prohibit the teaching as scientifically proven fact, of theories which are contrary to scientific evidence and ensure that schools teach evolutionary theory. The parties recognise that they apply to church schools as they would to all other schools. The parties also recognise that the requirement on every academy and free school to provide a broad and balanced curriculum, including the provision for the teaching of evolution, does not preclude church academies’ curriculum conforming to, or their teaching being in accordance with, the tenets of the Catholic Church."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23G",
+   "label": "23G",
+   "parent": "cIS",
+   "at": {
+    "start": 21936,
+    "end": 22447,
+    "quote": "23G) The Secretary of State acknowledges that [clauses 2.44 and 2.45 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clauses 2.24 and 2.25 of the Master Funding Agreement] [to be inserted for Multi Academy Trust Companies – otherwise delete], and clause 23F above, do not prevent discussion of a range of beliefs about the origins of the Earth and living things, as long as it is not presented as a valid alternative to academically defensible scientific facts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cTE",
+   "label": "TERMINATION",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 22449,
+    "end": 23086,
+    "quote": "TERMINATION\n\n24) The Trustees may give not less than two years written notice to the Company and the Secretary of State to terminate this Agreement.\n\n25) In the event of any termination of the Funding Agreement in circumstances where the Academy would not otherwise be closing, the Secretary of State will have due regard to any wishes of the Trustees and/or the Diocesan Authority with regard to the future of the school as a “voluntary” maintained school for the purposes of the School Standards & Framework Act 1998.\n\n26) Notwithstanding any termination or expiry of this Agreement the provisions of clause 25 shall continue to apply."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cTE",
+   "at": {
+    "start": 22462,
+    "end": 22597,
+    "quote": "24) The Trustees may give not less than two years written notice to the Company and the Secretary of State to terminate this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cTE",
+   "at": {
+    "start": 22599,
+    "end": 22968,
+    "quote": "25) In the event of any termination of the Funding Agreement in circumstances where the Academy would not otherwise be closing, the Secretary of State will have due regard to any wishes of the Trustees and/or the Diocesan Authority with regard to the future of the school as a “voluntary” maintained school for the purposes of the School Standards & Framework Act 1998."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cTE",
+   "at": {
+    "start": 22970,
+    "end": 23086,
+    "quote": "26) Notwithstanding any termination or expiry of this Agreement the provisions of clause 25 shall continue to apply."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cM",
+   "label": "MISCELLANEOUS",
+   "heading": "MISCELLANEOUS",
+   "at": {
+    "start": 23088,
+    "end": 25393,
+    "quote": "MISCELLANEOUS\n\n27) Any notice or other communication concerning this Agreement shall be sent, in the case of a notice or communication from the Secretary of State to the Trustees and Diocesan Authority at their registered offices or such other addressees/addresses as may be notified in writing from time to time by the Trustees and Diocesan Authority and, in the case of a notice or communication from the Trustees and Diocesan Authority to the Secretary of State to Head of Academies Division, Department for Education, Sanctuary Buildings, Great Smith Street, London SW1P 3BT; or such other address as may be notified from time to time by the Secretary of State and where any such notice or communication is sent by post, unless the contrary is proved, it shall be deemed, subject to satisfactory proof of posting, to be effected at the time at which the letter would be received in the ordinary course of post.\n\n28) a) The Company shall not enter into any other agreement with any person, the terms of which are inconsistent with, or contrary to, the terms of this agreement.\n\nb) If the Company, in breach of clause 28(a), enters into such an agreement, then, in so far as any clause or clauses of that agreement are inconsistent with, or contrary to, the terms of this agreement (‘the conflicting clauses’) the parties agree that, to the extent they are lawfully permitted to do so, they will:\n\ni) treat the conflicting clauses as if they were void and of no effect;\n\nii) not rely on or enforce the conflicting clauses; and\n\niii) not act in accordance with the conflicting clauses.\n\n29) No term of this Agreement is intended to give any entitlement as against any party to any person who is not a party to this Agreement and no term of this Agreement may be enforced by any person other than a party under the Contracts (Rights of Third Parties) Act 1999.\n\n30) Save for clause 28 the obligations of the parties are several and for the avoidance of doubt none of the [Company] Trustees or Diocesan Authority] shall be deemed to be liable in respect of the acts or omissions of the other as between these parties and the Secretary of State.\n\n31) For the avoidance of doubt nothing in this Agreement is intended to vary or amend any provision of the Funding Agreement or any obligation arising under it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "parent": "cM",
+   "at": {
+    "start": 23103,
+    "end": 24002,
+    "quote": "27) Any notice or other communication concerning this Agreement shall be sent, in the case of a notice or communication from the Secretary of State to the Trustees and Diocesan Authority at their registered offices or such other addressees/addresses as may be notified in writing from time to time by the Trustees and Diocesan Authority and, in the case of a notice or communication from the Trustees and Diocesan Authority to the Secretary of State to Head of Academies Division, Department for Education, Sanctuary Buildings, Great Smith Street, London SW1P 3BT; or such other address as may be notified from time to time by the Secretary of State and where any such notice or communication is sent by post, unless the contrary is proved, it shall be deemed, subject to satisfactory proof of posting, to be effected at the time at which the letter would be received in the ordinary course of post."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "parent": "cM",
+   "at": {
+    "start": 24004,
+    "end": 24674,
+    "quote": "28) a) The Company shall not enter into any other agreement with any person, the terms of which are inconsistent with, or contrary to, the terms of this agreement.\n\nb) If the Company, in breach of clause 28(a), enters into such an agreement, then, in so far as any clause or clauses of that agreement are inconsistent with, or contrary to, the terms of this agreement (‘the conflicting clauses’) the parties agree that, to the extent they are lawfully permitted to do so, they will:\n\ni) treat the conflicting clauses as if they were void and of no effect;\n\nii) not rely on or enforce the conflicting clauses; and\n\niii) not act in accordance with the conflicting clauses."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28a",
+   "label": "28(a)",
+   "parent": "c28",
+   "at": {
+    "start": 24008,
+    "end": 24167,
+    "quote": "a) The Company shall not enter into any other agreement with any person, the terms of which are inconsistent with, or contrary to, the terms of this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28b",
+   "label": "28(b)",
+   "parent": "c28",
+   "at": {
+    "start": 24169,
+    "end": 24674,
+    "quote": "b) If the Company, in breach of clause 28(a), enters into such an agreement, then, in so far as any clause or clauses of that agreement are inconsistent with, or contrary to, the terms of this agreement (‘the conflicting clauses’) the parties agree that, to the extent they are lawfully permitted to do so, they will:\n\ni) treat the conflicting clauses as if they were void and of no effect;\n\nii) not rely on or enforce the conflicting clauses; and\n\niii) not act in accordance with the conflicting clauses."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28bi",
+   "label": "28(b)(i)",
+   "parent": "c28b",
+   "at": {
+    "start": 24488,
+    "end": 24559,
+    "quote": "i) treat the conflicting clauses as if they were void and of no effect;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28bii",
+   "label": "28(b)(ii)",
+   "parent": "c28b",
+   "at": {
+    "start": 24561,
+    "end": 24616,
+    "quote": "ii) not rely on or enforce the conflicting clauses; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c28biii",
+   "label": "28(b)(iii)",
+   "parent": "c28b",
+   "at": {
+    "start": 24618,
+    "end": 24674,
+    "quote": "iii) not act in accordance with the conflicting clauses."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "parent": "cM",
+   "at": {
+    "start": 24676,
+    "end": 24948,
+    "quote": "29) No term of this Agreement is intended to give any entitlement as against any party to any person who is not a party to this Agreement and no term of this Agreement may be enforced by any person other than a party under the Contracts (Rights of Third Parties) Act 1999."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "parent": "cM",
+   "at": {
+    "start": 24950,
+    "end": 25231,
+    "quote": "30) Save for clause 28 the obligations of the parties are several and for the avoidance of doubt none of the [Company] Trustees or Diocesan Authority] shall be deemed to be liable in respect of the acts or omissions of the other as between these parties and the Secretary of State."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "parent": "cM",
+   "at": {
+    "start": 25233,
+    "end": 25393,
+    "quote": "31) For the avoidance of doubt nothing in this Agreement is intended to vary or amend any provision of the Funding Agreement or any obligation arising under it."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Education",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State"
+   ],
+   "at": {
+    "start": 975,
+    "end": 1007,
+    "quote": "Secretary of State for Education"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 975,
+     "end": 1007,
+     "quote": "Secretary of State for Education"
+    },
+    {
+     "start": 1014,
+     "end": 1032,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1188,
+     "end": 1206,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1884,
+     "end": 1902,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2708,
+     "end": 2726,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4281,
+     "end": 4299,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4779,
+     "end": 4797,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5050,
+     "end": 5068,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5851,
+     "end": 5869,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 6618,
+     "end": 6636,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 8903,
+     "end": 8921,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 10584,
+     "end": 10602,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11503,
+     "end": 11521,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11656,
+     "end": 11674,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11945,
+     "end": 11963,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 12339,
+     "end": 12357,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 12548,
+     "end": 12566,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13057,
+     "end": 13075,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13281,
+     "end": 13299,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13531,
+     "end": 13549,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13724,
+     "end": 13742,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14033,
+     "end": 14051,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14156,
+     "end": 14174,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14685,
+     "end": 14703,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14842,
+     "end": 14860,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14967,
+     "end": 14985,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15184,
+     "end": 15202,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15248,
+     "end": 15266,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15319,
+     "end": 15337,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15478,
+     "end": 15496,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15551,
+     "end": 15569,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15753,
+     "end": 15771,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15785,
+     "end": 15803,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16058,
+     "end": 16076,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16135,
+     "end": 16153,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16311,
+     "end": 16329,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16448,
+     "end": 16466,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16544,
+     "end": 16562,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16647,
+     "end": 16665,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16715,
+     "end": 16733,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17036,
+     "end": 17054,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17075,
+     "end": 17093,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17241,
+     "end": 17259,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17589,
+     "end": 17607,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17849,
+     "end": 17867,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 19314,
+     "end": 19332,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 21945,
+     "end": 21963,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 22550,
+     "end": 22568,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 22731,
+     "end": 22749,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23232,
+     "end": 23250,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23534,
+     "end": 23552,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23734,
+     "end": 23752,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 25212,
+     "end": 25230,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 25965,
+     "end": 25997,
+     "quote": "Secretary of State for Education"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Company",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Academy Trust"
+   ],
+   "not_in": [
+    "Single Academy Trust Companies",
+    "Multi Academy Trust Companies",
+    "academy trust companies"
+   ],
+   "at": {
+    "start": 1134,
+    "end": 1141,
+    "quote": "Company"
+   },
+   "note": "'Academy Trust' is used for the Company in clauses 18 and 23D.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1134,
+     "end": 1141,
+     "quote": "Company"
+    },
+    {
+     "start": 1758,
+     "end": 1765,
+     "quote": "Company"
+    },
+    {
+     "start": 1787,
+     "end": 1794,
+     "quote": "Company"
+    },
+    {
+     "start": 2169,
+     "end": 2176,
+     "quote": "Company"
+    },
+    {
+     "start": 3150,
+     "end": 3157,
+     "quote": "Company"
+    },
+    {
+     "start": 4254,
+     "end": 4261,
+     "quote": "Company"
+    },
+    {
+     "start": 4836,
+     "end": 4843,
+     "quote": "Company"
+    },
+    {
+     "start": 5111,
+     "end": 5118,
+     "quote": "Company"
+    },
+    {
+     "start": 6805,
+     "end": 6812,
+     "quote": "Company"
+    },
+    {
+     "start": 7914,
+     "end": 7921,
+     "quote": "Company"
+    },
+    {
+     "start": 8474,
+     "end": 8481,
+     "quote": "Company"
+    },
+    {
+     "start": 8845,
+     "end": 8852,
+     "quote": "Company"
+    },
+    {
+     "start": 8929,
+     "end": 8936,
+     "quote": "Company"
+    },
+    {
+     "start": 9186,
+     "end": 9193,
+     "quote": "Company"
+    },
+    {
+     "start": 9436,
+     "end": 9443,
+     "quote": "Company"
+    },
+    {
+     "start": 9456,
+     "end": 9463,
+     "quote": "Company"
+    },
+    {
+     "start": 9757,
+     "end": 9764,
+     "quote": "Company"
+    },
+    {
+     "start": 10372,
+     "end": 10379,
+     "quote": "Company"
+    },
+    {
+     "start": 11194,
+     "end": 11201,
+     "quote": "Company"
+    },
+    {
+     "start": 11365,
+     "end": 11372,
+     "quote": "Company"
+    },
+    {
+     "start": 11874,
+     "end": 11881,
+     "quote": "Company"
+    },
+    {
+     "start": 11916,
+     "end": 11923,
+     "quote": "Company"
+    },
+    {
+     "start": 12059,
+     "end": 12066,
+     "quote": "Company"
+    },
+    {
+     "start": 12394,
+     "end": 12407,
+     "quote": "Academy Trust"
+    },
+    {
+     "start": 13000,
+     "end": 13007,
+     "quote": "Company"
+    },
+    {
+     "start": 13244,
+     "end": 13251,
+     "quote": "Company"
+    },
+    {
+     "start": 13566,
+     "end": 13573,
+     "quote": "Company"
+    },
+    {
+     "start": 14929,
+     "end": 14936,
+     "quote": "Company"
+    },
+    {
+     "start": 18653,
+     "end": 18660,
+     "quote": "Company"
+    },
+    {
+     "start": 18895,
+     "end": 18902,
+     "quote": "Company"
+    },
+    {
+     "start": 19752,
+     "end": 19759,
+     "quote": "Company"
+    },
+    {
+     "start": 20723,
+     "end": 20736,
+     "quote": "Academy Trust"
+    },
+    {
+     "start": 22534,
+     "end": 22541,
+     "quote": "Company"
+    },
+    {
+     "start": 24015,
+     "end": 24022,
+     "quote": "Company"
+    },
+    {
+     "start": 24179,
+     "end": 24186,
+     "quote": "Company"
+    },
+    {
+     "start": 25060,
+     "end": 25067,
+     "quote": "Company"
+    },
+    {
+     "start": 25464,
+     "end": 25471,
+     "quote": "Company"
+    },
+    {
+     "start": 26072,
+     "end": 26079,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Trustees",
+   "kind": "company",
+   "role": "Trustees",
+   "at": {
+    "start": 1410,
+    "end": 1418,
+    "quote": "Trustees"
+   },
+   "note": "Blank in the template: a trust corporation, a charitable trust or a company. All are non-profit bodies.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 436,
+     "end": 444,
+     "quote": "Trustees"
+    },
+    {
+     "start": 1410,
+     "end": 1418,
+     "quote": "Trustees"
+    },
+    {
+     "start": 1911,
+     "end": 1919,
+     "quote": "Trustees"
+    },
+    {
+     "start": 3138,
+     "end": 3146,
+     "quote": "Trustees"
+    },
+    {
+     "start": 3456,
+     "end": 3464,
+     "quote": "Trustees"
+    },
+    {
+     "start": 4957,
+     "end": 4965,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5024,
+     "end": 5032,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5179,
+     "end": 5187,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5240,
+     "end": 5248,
+     "quote": "Trustees"
+    },
+    {
+     "start": 6299,
+     "end": 6307,
+     "quote": "Trustees"
+    },
+    {
+     "start": 6820,
+     "end": 6828,
+     "quote": "Trustees"
+    },
+    {
+     "start": 7502,
+     "end": 7510,
+     "quote": "Trustees"
+    },
+    {
+     "start": 8828,
+     "end": 8836,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9302,
+     "end": 9310,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9317,
+     "end": 9325,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9740,
+     "end": 9748,
+     "quote": "Trustees"
+    },
+    {
+     "start": 10391,
+     "end": 10399,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11144,
+     "end": 11152,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11348,
+     "end": 11356,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11931,
+     "end": 11939,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12134,
+     "end": 12142,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12225,
+     "end": 12233,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12287,
+     "end": 12295,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12434,
+     "end": 12442,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12616,
+     "end": 12624,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12803,
+     "end": 12811,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12924,
+     "end": 12932,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13123,
+     "end": 13131,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13424,
+     "end": 13432,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13582,
+     "end": 13590,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13981,
+     "end": 13989,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14191,
+     "end": 14199,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14328,
+     "end": 14336,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14447,
+     "end": 14455,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14586,
+     "end": 14594,
+     "quote": "Trustees"
+    },
+    {
+     "start": 17447,
+     "end": 17455,
+     "quote": "Trustees"
+    },
+    {
+     "start": 17961,
+     "end": 17969,
+     "quote": "Trustees"
+    },
+    {
+     "start": 18623,
+     "end": 18631,
+     "quote": "Trustees"
+    },
+    {
+     "start": 22470,
+     "end": 22478,
+     "quote": "Trustees"
+    },
+    {
+     "start": 22792,
+     "end": 22800,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23258,
+     "end": 23266,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23408,
+     "end": 23416,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23495,
+     "end": 23503,
+     "quote": "Trustees"
+    },
+    {
+     "start": 25069,
+     "end": 25077,
+     "quote": "Trustees"
+    },
+    {
+     "start": 25692,
+     "end": 25700,
+     "quote": "Trustees"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Diocesan Authority",
+   "kind": "other",
+   "role": "Diocesan Authority",
+   "aliases": [
+    "appropriate diocesan authority"
+   ],
+   "at": {
+    "start": 1727,
+    "end": 1745,
+    "quote": "Diocesan Authority"
+   },
+   "note": "Blank in the template: the Archbishop or Bishop of a diocese.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1500,
+     "end": 1530,
+     "quote": "appropriate diocesan authority"
+    },
+    {
+     "start": 1727,
+     "end": 1745,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 4970,
+     "end": 4988,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6316,
+     "end": 6334,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6833,
+     "end": 6851,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6992,
+     "end": 7010,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 7515,
+     "end": 7533,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12151,
+     "end": 12169,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12242,
+     "end": 12260,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12304,
+     "end": 12322,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12452,
+     "end": 12470,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12634,
+     "end": 12652,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12821,
+     "end": 12839,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12936,
+     "end": 12954,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13139,
+     "end": 13157,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13441,
+     "end": 13459,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13599,
+     "end": 13617,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13998,
+     "end": 14016,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14208,
+     "end": 14226,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14345,
+     "end": 14363,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14464,
+     "end": 14482,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14603,
+     "end": 14621,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15002,
+     "end": 15020,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15275,
+     "end": 15293,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15354,
+     "end": 15372,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15510,
+     "end": 15528,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15856,
+     "end": 15874,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15899,
+     "end": 15917,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16023,
+     "end": 16041,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16176,
+     "end": 16194,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16405,
+     "end": 16423,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16517,
+     "end": 16535,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16803,
+     "end": 16821,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16933,
+     "end": 16951,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17367,
+     "end": 17385,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17467,
+     "end": 17485,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17973,
+     "end": 17991,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 22812,
+     "end": 22830,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23271,
+     "end": 23289,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23421,
+     "end": 23439,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23508,
+     "end": 23526,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 25081,
+     "end": 25099,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 25840,
+     "end": 25858,
+     "quote": "Diocesan Authority"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 557,
+    "end": 574,
+    "quote": "Funding Agreement"
+   },
+   "meaning": {
+    "start": 531,
+    "end": 550,
+    "quote": "a funding agreement"
+   },
+   "note": "Single academy alternative.",
+   "uses": [
+    {
+     "start": 557,
+     "end": 574,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 4539,
+     "end": 4556,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 4910,
+     "end": 4927,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 5498,
+     "end": 5515,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 6934,
+     "end": 6951,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 7224,
+     "end": 7241,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 7393,
+     "end": 7410,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 12087,
+     "end": 12104,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 14077,
+     "end": 14094,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 14133,
+     "end": 14150,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 15125,
+     "end": 15142,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 16373,
+     "end": 16390,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 16765,
+     "end": 16782,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 17175,
+     "end": 17192,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 18245,
+     "end": 18262,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 19853,
+     "end": 19870,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 20638,
+     "end": 20655,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 20819,
+     "end": 20836,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 21148,
+     "end": 21165,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 22012,
+     "end": 22029,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 22642,
+     "end": 22659,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 25340,
+     "end": 25357,
+     "quote": "Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 685,
+    "end": 715,
+    "quote": "Supplemental Funding Agreement"
+   },
+   "meaning": {
+    "start": 648,
+    "end": 678,
+    "quote": "Supplemental Funding Agreement"
+   },
+   "note": "Multi academy alternative.",
+   "uses": [
+    {
+     "start": 648,
+     "end": 678,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 685,
+     "end": 715,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 18353,
+     "end": 18383,
+     "quote": "Supplemental Funding Agreement"
+    },
+    {
+     "start": 19961,
+     "end": 19991,
+     "quote": "Supplemental Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 766,
+    "end": 790,
+    "quote": "Master Funding Agreement"
+   },
+   "meaning": {
+    "start": 731,
+    "end": 759,
+    "quote": "its Master Funding Agreement"
+   },
+   "uses": [
+    {
+     "start": 735,
+     "end": 759,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 766,
+     "end": 790,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 2364,
+     "end": 2388,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 4649,
+     "end": 4673,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 20939,
+     "end": 20963,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 21268,
+     "end": 21292,
+     "quote": "Master Funding Agreement"
+    },
+    {
+     "start": 22132,
+     "end": 22156,
+     "quote": "Master Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 820,
+    "end": 837,
+    "quote": "Funding Agreement"
+   },
+   "meaning": {
+    "start": 648,
+    "end": 803,
+    "quote": "Supplemental Funding Agreement (the “Supplemental Funding Agreement” ) which, with its Master Funding Agreement (the “Master Funding Agreement”), dated [ ]"
+   },
+   "note": "Multi academy alternative.",
+   "uses": [
+    {
+     "start": 820,
+     "end": 837,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 2273,
+     "end": 2290,
+     "quote": "Funding Agreement"
+    },
+    {
+     "start": 3707,
+     "end": 3724,
+     "quote": "Funding Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1014,
+    "end": 1032,
+    "quote": "Secretary of State"
+   },
+   "meaning": {
+    "start": 971,
+    "end": 1007,
+    "quote": "the Secretary of State for Education"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 975,
+     "end": 993,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1014,
+     "end": 1032,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1188,
+     "end": 1206,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1884,
+     "end": 1902,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2708,
+     "end": 2726,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4281,
+     "end": 4299,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4779,
+     "end": 4797,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5050,
+     "end": 5068,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5851,
+     "end": 5869,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 6618,
+     "end": 6636,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 8903,
+     "end": 8921,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 10584,
+     "end": 10602,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11503,
+     "end": 11521,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11656,
+     "end": 11674,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 11945,
+     "end": 11963,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 12339,
+     "end": 12357,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 12548,
+     "end": 12566,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13057,
+     "end": 13075,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13281,
+     "end": 13299,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13531,
+     "end": 13549,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13724,
+     "end": 13742,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14033,
+     "end": 14051,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14156,
+     "end": 14174,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14685,
+     "end": 14703,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14842,
+     "end": 14860,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14967,
+     "end": 14985,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15184,
+     "end": 15202,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15248,
+     "end": 15266,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15319,
+     "end": 15337,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15478,
+     "end": 15496,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15551,
+     "end": 15569,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15753,
+     "end": 15771,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15785,
+     "end": 15803,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16058,
+     "end": 16076,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16135,
+     "end": 16153,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16311,
+     "end": 16329,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16448,
+     "end": 16466,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16544,
+     "end": 16562,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16647,
+     "end": 16665,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 16715,
+     "end": 16733,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17036,
+     "end": 17054,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17075,
+     "end": 17093,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17241,
+     "end": 17259,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17589,
+     "end": 17607,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 17849,
+     "end": 17867,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 19314,
+     "end": 19332,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 21945,
+     "end": 21963,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 22550,
+     "end": 22568,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 22731,
+     "end": 22749,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23232,
+     "end": 23250,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23534,
+     "end": 23552,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 23734,
+     "end": 23752,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 25212,
+     "end": 25230,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 25965,
+     "end": 25983,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1134,
+    "end": 1141,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 1039,
+    "end": 1127,
+    "quote": "[ ] a company limited by guarantee registered at Companies House with company number [ ]"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 1134,
+     "end": 1141,
+     "quote": "Company"
+    },
+    {
+     "start": 1758,
+     "end": 1765,
+     "quote": "Company"
+    },
+    {
+     "start": 1787,
+     "end": 1794,
+     "quote": "Company"
+    },
+    {
+     "start": 2169,
+     "end": 2176,
+     "quote": "Company"
+    },
+    {
+     "start": 3150,
+     "end": 3157,
+     "quote": "Company"
+    },
+    {
+     "start": 4254,
+     "end": 4261,
+     "quote": "Company"
+    },
+    {
+     "start": 4836,
+     "end": 4843,
+     "quote": "Company"
+    },
+    {
+     "start": 5111,
+     "end": 5118,
+     "quote": "Company"
+    },
+    {
+     "start": 6805,
+     "end": 6812,
+     "quote": "Company"
+    },
+    {
+     "start": 7914,
+     "end": 7921,
+     "quote": "Company"
+    },
+    {
+     "start": 8474,
+     "end": 8481,
+     "quote": "Company"
+    },
+    {
+     "start": 8845,
+     "end": 8852,
+     "quote": "Company"
+    },
+    {
+     "start": 8929,
+     "end": 8936,
+     "quote": "Company"
+    },
+    {
+     "start": 9186,
+     "end": 9193,
+     "quote": "Company"
+    },
+    {
+     "start": 9436,
+     "end": 9443,
+     "quote": "Company"
+    },
+    {
+     "start": 9456,
+     "end": 9463,
+     "quote": "Company"
+    },
+    {
+     "start": 9757,
+     "end": 9764,
+     "quote": "Company"
+    },
+    {
+     "start": 10372,
+     "end": 10379,
+     "quote": "Company"
+    },
+    {
+     "start": 11194,
+     "end": 11201,
+     "quote": "Company"
+    },
+    {
+     "start": 11365,
+     "end": 11372,
+     "quote": "Company"
+    },
+    {
+     "start": 11874,
+     "end": 11881,
+     "quote": "Company"
+    },
+    {
+     "start": 11916,
+     "end": 11923,
+     "quote": "Company"
+    },
+    {
+     "start": 12059,
+     "end": 12066,
+     "quote": "Company"
+    },
+    {
+     "start": 13000,
+     "end": 13007,
+     "quote": "Company"
+    },
+    {
+     "start": 13244,
+     "end": 13251,
+     "quote": "Company"
+    },
+    {
+     "start": 13566,
+     "end": 13573,
+     "quote": "Company"
+    },
+    {
+     "start": 14929,
+     "end": 14936,
+     "quote": "Company"
+    },
+    {
+     "start": 18653,
+     "end": 18660,
+     "quote": "Company"
+    },
+    {
+     "start": 18895,
+     "end": 18902,
+     "quote": "Company"
+    },
+    {
+     "start": 19752,
+     "end": 19759,
+     "quote": "Company"
+    },
+    {
+     "start": 22534,
+     "end": 22541,
+     "quote": "Company"
+    },
+    {
+     "start": 24015,
+     "end": 24022,
+     "quote": "Company"
+    },
+    {
+     "start": 24179,
+     "end": 24186,
+     "quote": "Company"
+    },
+    {
+     "start": 25060,
+     "end": 25067,
+     "quote": "Company"
+    },
+    {
+     "start": 25464,
+     "end": 25471,
+     "quote": "Company"
+    },
+    {
+     "start": 26072,
+     "end": 26079,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1410,
+    "end": 1418,
+    "quote": "Trustees"
+   },
+   "meaning": {
+    "start": 1220,
+    "end": 1403,
+    "quote": "[a [exempt] trust corporation] [an unincorporated charitable trust] [a company limited by guarantee] registered with [Companies House] [the Charity Commission] with number [ ]] of [ ]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 436,
+     "end": 444,
+     "quote": "Trustees"
+    },
+    {
+     "start": 1410,
+     "end": 1418,
+     "quote": "Trustees"
+    },
+    {
+     "start": 1911,
+     "end": 1919,
+     "quote": "Trustees"
+    },
+    {
+     "start": 3138,
+     "end": 3146,
+     "quote": "Trustees"
+    },
+    {
+     "start": 3456,
+     "end": 3464,
+     "quote": "Trustees"
+    },
+    {
+     "start": 4957,
+     "end": 4965,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5024,
+     "end": 5032,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5179,
+     "end": 5187,
+     "quote": "Trustees"
+    },
+    {
+     "start": 5240,
+     "end": 5248,
+     "quote": "Trustees"
+    },
+    {
+     "start": 6299,
+     "end": 6307,
+     "quote": "Trustees"
+    },
+    {
+     "start": 6820,
+     "end": 6828,
+     "quote": "Trustees"
+    },
+    {
+     "start": 7502,
+     "end": 7510,
+     "quote": "Trustees"
+    },
+    {
+     "start": 8828,
+     "end": 8836,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9302,
+     "end": 9310,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9317,
+     "end": 9325,
+     "quote": "Trustees"
+    },
+    {
+     "start": 9740,
+     "end": 9748,
+     "quote": "Trustees"
+    },
+    {
+     "start": 10391,
+     "end": 10399,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11144,
+     "end": 11152,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11348,
+     "end": 11356,
+     "quote": "Trustees"
+    },
+    {
+     "start": 11931,
+     "end": 11939,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12134,
+     "end": 12142,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12225,
+     "end": 12233,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12287,
+     "end": 12295,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12434,
+     "end": 12442,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12616,
+     "end": 12624,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12803,
+     "end": 12811,
+     "quote": "Trustees"
+    },
+    {
+     "start": 12924,
+     "end": 12932,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13123,
+     "end": 13131,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13424,
+     "end": 13432,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13582,
+     "end": 13590,
+     "quote": "Trustees"
+    },
+    {
+     "start": 13981,
+     "end": 13989,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14191,
+     "end": 14199,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14328,
+     "end": 14336,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14447,
+     "end": 14455,
+     "quote": "Trustees"
+    },
+    {
+     "start": 14586,
+     "end": 14594,
+     "quote": "Trustees"
+    },
+    {
+     "start": 17447,
+     "end": 17455,
+     "quote": "Trustees"
+    },
+    {
+     "start": 17961,
+     "end": 17969,
+     "quote": "Trustees"
+    },
+    {
+     "start": 18623,
+     "end": 18631,
+     "quote": "Trustees"
+    },
+    {
+     "start": 22470,
+     "end": 22478,
+     "quote": "Trustees"
+    },
+    {
+     "start": 22792,
+     "end": 22800,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23258,
+     "end": 23266,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23408,
+     "end": 23416,
+     "quote": "Trustees"
+    },
+    {
+     "start": 23495,
+     "end": 23503,
+     "quote": "Trustees"
+    },
+    {
+     "start": 25069,
+     "end": 25077,
+     "quote": "Trustees"
+    },
+    {
+     "start": 25692,
+     "end": 25700,
+     "quote": "Trustees"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1500,
+    "end": 1530,
+    "quote": "appropriate diocesan authority"
+   },
+   "meaning": {
+    "start": 1426,
+    "end": 1493,
+    "quote": "[The [Archbishop] [Bishop] of [insert diocese] of [insert address ]"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1500,
+     "end": 1530,
+     "quote": "appropriate diocesan authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 1727,
+    "end": 1745,
+    "quote": "Diocesan Authority"
+   },
+   "meaning": {
+    "start": 1426,
+    "end": 1493,
+    "quote": "[The [Archbishop] [Bishop] of [insert diocese] of [insert address ]"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 1727,
+     "end": 1745,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 4970,
+     "end": 4988,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6316,
+     "end": 6334,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6833,
+     "end": 6851,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 6992,
+     "end": 7010,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 7515,
+     "end": 7533,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12151,
+     "end": 12169,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12242,
+     "end": 12260,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12304,
+     "end": 12322,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12452,
+     "end": 12470,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12634,
+     "end": 12652,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12821,
+     "end": 12839,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 12936,
+     "end": 12954,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13139,
+     "end": 13157,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13441,
+     "end": 13459,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13599,
+     "end": 13617,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 13998,
+     "end": 14016,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14208,
+     "end": 14226,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14345,
+     "end": 14363,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14464,
+     "end": 14482,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 14603,
+     "end": 14621,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15002,
+     "end": 15020,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15275,
+     "end": 15293,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15354,
+     "end": 15372,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15510,
+     "end": 15528,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15856,
+     "end": 15874,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 15899,
+     "end": 15917,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16023,
+     "end": 16041,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16176,
+     "end": 16194,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16405,
+     "end": 16423,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16517,
+     "end": 16535,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16803,
+     "end": 16821,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 16933,
+     "end": 16951,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17367,
+     "end": 17385,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17467,
+     "end": 17485,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 17973,
+     "end": 17991,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 22812,
+     "end": 22830,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23271,
+     "end": 23289,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23421,
+     "end": 23439,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 23508,
+     "end": 23526,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 25081,
+     "end": 25099,
+     "quote": "Diocesan Authority"
+    },
+    {
+     "start": 25840,
+     "end": 25858,
+     "quote": "Diocesan Authority"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2088,
+    "end": 2111,
+    "quote": "Articles of Association"
+   },
+   "meaning": {
+    "start": 2119,
+    "end": 2204,
+    "quote": "the Memorandum and Articles of Association of the Company for the time being in force"
+   },
+   "uses": [
+    {
+     "start": 2088,
+     "end": 2111,
+     "quote": "Articles of Association"
+    },
+    {
+     "start": 2138,
+     "end": 2161,
+     "quote": "Articles of Association"
+    },
+    {
+     "start": 4742,
+     "end": 4765,
+     "quote": "Articles of Association"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2208,
+    "end": 2221,
+    "quote": "Capital Grant"
+   },
+   "meaning": {
+    "start": 2227,
+    "end": 2389,
+    "quote": "the meaning given to it in clause 3.5 of the [Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [Master Funding Agreement]"
+   },
+   "note": "Template alternatives; the drafting note after them is left out.",
+   "uses": [
+    {
+     "start": 2208,
+     "end": 2221,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 12373,
+     "end": 12386,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 12489,
+     "end": 12502,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 12767,
+     "end": 12780,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 13102,
+     "end": 13115,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 13702,
+     "end": 13715,
+     "quote": "Capital Grant"
+    },
+    {
+     "start": 13889,
+     "end": 13902,
+     "quote": "Capital Grant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 2463,
+    "end": 2466,
+    "quote": "DfE"
+   },
+   "meaning": {
+    "start": 2474,
+    "end": 2498,
+    "quote": "Department for Education"
+   },
+   "uses": [
+    {
+     "start": 2463,
+     "end": 2466,
+     "quote": "DfE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 2502,
+    "end": 2517,
+    "quote": "Insurance/cover"
+   },
+   "meaning": {
+    "start": 2525,
+    "end": 2726,
+    "quote": "either (i) a commercial insurance policy taken out with a reputable insurance office or (ii) cover through the Risk Protection Arrangement for academy trust companies provided by the Secretary of State"
+   },
+   "uses": [
+    {
+     "start": 2502,
+     "end": 2517,
+     "quote": "Insurance/cover"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2733,
+    "end": 2760,
+    "quote": "Risk Protection Arrangement"
+   },
+   "meaning": {
+    "start": 2632,
+    "end": 2726,
+    "quote": "the Risk Protection Arrangement for academy trust companies provided by the Secretary of State"
+   },
+   "uses": [
+    {
+     "start": 2636,
+     "end": 2663,
+     "quote": "Risk Protection Arrangement"
+    },
+    {
+     "start": 2733,
+     "end": 2760,
+     "quote": "Risk Protection Arrangement"
+    },
+    {
+     "start": 11227,
+     "end": 11254,
+     "quote": "Risk Protection Arrangement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 2767,
+    "end": 2788,
+    "quote": "Insured/covered Risks"
+   },
+   "meaning": {
+    "start": 2796,
+    "end": 3305,
+    "quote": "fire, lightning, explosion, earthquake, storm, tempest, flood, subsidence, landslip, heave impact, terrorism, bursting or overflowing of water tanks and pipes, earthquake, damage by aircraft and other aerial devices or articles dropped there from, riot and civil commotion, labour disturbance and malicious damage and such other risks as the Trustees or Company (as determined by clause 14) insures against from time to time subject in all cases to any exclusions or limitations as may apply from time to time"
+   },
+   "uses": [
+    {
+     "start": 2767,
+     "end": 2788,
+     "quote": "Insured/covered Risks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 3308,
+    "end": 3312,
+    "quote": "Land"
+   },
+   "meaning": {
+    "start": 3320,
+    "end": 3585,
+    "quote": "the land (including for the avoidance of doubt all buildings, structures, standing water, landscaping and other erections) owned by the Trustees situated at and known as [NAME AND ADDRESS] [and registered under title number [xxxxxx]] from which the Academy operates"
+   },
+   "uses": [
+    {
+     "start": 3308,
+     "end": 3312,
+     "quote": "Land"
+    },
+    {
+     "start": 5081,
+     "end": 5085,
+     "quote": "Land"
+    },
+    {
+     "start": 5267,
+     "end": 5271,
+     "quote": "Land"
+    },
+    {
+     "start": 5926,
+     "end": 5930,
+     "quote": "Land"
+    },
+    {
+     "start": 7958,
+     "end": 7962,
+     "quote": "Land"
+    },
+    {
+     "start": 8776,
+     "end": 8780,
+     "quote": "Land"
+    },
+    {
+     "start": 9146,
+     "end": 9150,
+     "quote": "Land"
+    },
+    {
+     "start": 9424,
+     "end": 9428,
+     "quote": "Land"
+    },
+    {
+     "start": 9477,
+     "end": 9481,
+     "quote": "Land"
+    },
+    {
+     "start": 9543,
+     "end": 9547,
+     "quote": "Land"
+    },
+    {
+     "start": 9599,
+     "end": 9603,
+     "quote": "Land"
+    },
+    {
+     "start": 9701,
+     "end": 9705,
+     "quote": "Land"
+    },
+    {
+     "start": 9902,
+     "end": 9906,
+     "quote": "Land"
+    },
+    {
+     "start": 10044,
+     "end": 10048,
+     "quote": "Land"
+    },
+    {
+     "start": 10113,
+     "end": 10117,
+     "quote": "Land"
+    },
+    {
+     "start": 10313,
+     "end": 10317,
+     "quote": "Land"
+    },
+    {
+     "start": 10450,
+     "end": 10454,
+     "quote": "Land"
+    },
+    {
+     "start": 10918,
+     "end": 10922,
+     "quote": "Land"
+    },
+    {
+     "start": 11297,
+     "end": 11301,
+     "quote": "Land"
+    },
+    {
+     "start": 11559,
+     "end": 11563,
+     "quote": "Land"
+    },
+    {
+     "start": 12538,
+     "end": 12542,
+     "quote": "Land"
+    },
+    {
+     "start": 12708,
+     "end": 12712,
+     "quote": "Land"
+    },
+    {
+     "start": 12881,
+     "end": 12885,
+     "quote": "Land"
+    },
+    {
+     "start": 13393,
+     "end": 13397,
+     "quote": "Land"
+    },
+    {
+     "start": 13473,
+     "end": 13477,
+     "quote": "Land"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 3589,
+    "end": 3615,
+    "quote": "Termination Warning Notice"
+   },
+   "meaning": {
+    "start": 3623,
+    "end": 3724,
+    "quote": "any warning notice that may be served under and in accordance with the terms of the Funding Agreement"
+   },
+   "uses": [
+    {
+     "start": 3589,
+     "end": 3615,
+     "quote": "Termination Warning Notice"
+    },
+    {
+     "start": 7187,
+     "end": 7213,
+     "quote": "Termination Warning Notice"
+    },
+    {
+     "start": 14287,
+     "end": 14313,
+     "quote": "Termination Warning Notice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 3894,
+    "end": 3899,
+    "quote": "party"
+   },
+   "meaning": {
+    "start": 3907,
+    "end": 3934,
+    "quote": "any party to this Agreement"
+   },
+   "uses": [
+    {
+     "start": 1643,
+     "end": 1648,
+     "quote": "party"
+    },
+    {
+     "start": 1805,
+     "end": 1810,
+     "quote": "party"
+    },
+    {
+     "start": 3894,
+     "end": 3899,
+     "quote": "party"
+    },
+    {
+     "start": 3911,
+     "end": 3916,
+     "quote": "party"
+    },
+    {
+     "start": 5732,
+     "end": 5737,
+     "quote": "party"
+    },
+    {
+     "start": 7742,
+     "end": 7747,
+     "quote": "party"
+    },
+    {
+     "start": 8001,
+     "end": 8006,
+     "quote": "party"
+    },
+    {
+     "start": 8214,
+     "end": 8219,
+     "quote": "party"
+    },
+    {
+     "start": 8382,
+     "end": 8387,
+     "quote": "party"
+    },
+    {
+     "start": 11026,
+     "end": 11031,
+     "quote": "party"
+    },
+    {
+     "start": 24757,
+     "end": 24762,
+     "quote": "party"
+    },
+    {
+     "start": 24790,
+     "end": 24795,
+     "quote": "party"
+    },
+    {
+     "start": 24887,
+     "end": 24892,
+     "quote": "party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 3938,
+    "end": 3945,
+    "quote": "persons"
+   },
+   "meaning": {
+    "start": 3956,
+    "end": 3999,
+    "quote": "a body of persons, corporate or incorporate"
+   },
+   "uses": [
+    {
+     "start": 3938,
+     "end": 3945,
+     "quote": "persons"
+    },
+    {
+     "start": 3966,
+     "end": 3973,
+     "quote": "persons"
+    },
+    {
+     "start": 19096,
+     "end": 19103,
+     "quote": "persons"
+    },
+    {
+     "start": 19154,
+     "end": 19161,
+     "quote": "persons"
+    },
+    {
+     "start": 19217,
+     "end": 19224,
+     "quote": "persons"
+    },
+    {
+     "start": 19275,
+     "end": 19282,
+     "quote": "persons"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 4003,
+    "end": 4009,
+    "quote": "school"
+   },
+   "meaning": {
+    "start": 4062,
+    "end": 4073,
+    "quote": "the Academy"
+   },
+   "uses": [
+    {
+     "start": 487,
+     "end": 493,
+     "quote": "school"
+    },
+    {
+     "start": 4003,
+     "end": 4009,
+     "quote": "school"
+    },
+    {
+     "start": 4393,
+     "end": 4399,
+     "quote": "school"
+    },
+    {
+     "start": 7674,
+     "end": 7680,
+     "quote": "school"
+    },
+    {
+     "start": 17500,
+     "end": 17506,
+     "quote": "school"
+    },
+    {
+     "start": 20087,
+     "end": 20093,
+     "quote": "school"
+    },
+    {
+     "start": 21688,
+     "end": 21694,
+     "quote": "school"
+    },
+    {
+     "start": 22864,
+     "end": 22870,
+     "quote": "school"
+    },
+    {
+     "start": 22899,
+     "end": 22905,
+     "quote": "school"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 4455,
+    "end": 4462,
+    "quote": "Academy"
+   },
+   "meaning": {
+    "start": 4378,
+    "end": 4448,
+    "quote": "an independent school in England to be known as the [INSERT] [Academy]"
+   },
+   "uses": [
+    {
+     "start": 604,
+     "end": 611,
+     "quote": "Academy"
+    },
+    {
+     "start": 866,
+     "end": 873,
+     "quote": "Academy"
+    },
+    {
+     "start": 1540,
+     "end": 1547,
+     "quote": "Academy"
+    },
+    {
+     "start": 1713,
+     "end": 1720,
+     "quote": "Academy"
+    },
+    {
+     "start": 2319,
+     "end": 2326,
+     "quote": "Academy"
+    },
+    {
+     "start": 2416,
+     "end": 2423,
+     "quote": "Academy"
+    },
+    {
+     "start": 3569,
+     "end": 3576,
+     "quote": "Academy"
+    },
+    {
+     "start": 4066,
+     "end": 4073,
+     "quote": "Academy"
+    },
+    {
+     "start": 4440,
+     "end": 4447,
+     "quote": "Academy"
+    },
+    {
+     "start": 4455,
+     "end": 4462,
+     "quote": "Academy"
+    },
+    {
+     "start": 4585,
+     "end": 4592,
+     "quote": "Academy"
+    },
+    {
+     "start": 4687,
+     "end": 4694,
+     "quote": "Academy"
+    },
+    {
+     "start": 6168,
+     "end": 6175,
+     "quote": "Academy"
+    },
+    {
+     "start": 6457,
+     "end": 6464,
+     "quote": "Academy"
+    },
+    {
+     "start": 7285,
+     "end": 7292,
+     "quote": "Academy"
+    },
+    {
+     "start": 7652,
+     "end": 7659,
+     "quote": "Academy"
+    },
+    {
+     "start": 8750,
+     "end": 8757,
+     "quote": "Academy"
+    },
+    {
+     "start": 8966,
+     "end": 8973,
+     "quote": "Academy"
+    },
+    {
+     "start": 11271,
+     "end": 11278,
+     "quote": "Academy"
+    },
+    {
+     "start": 11813,
+     "end": 11820,
+     "quote": "Academy"
+    },
+    {
+     "start": 12394,
+     "end": 12401,
+     "quote": "Academy"
+    },
+    {
+     "start": 13513,
+     "end": 13520,
+     "quote": "Academy"
+    },
+    {
+     "start": 14666,
+     "end": 14673,
+     "quote": "Academy"
+    },
+    {
+     "start": 18291,
+     "end": 18298,
+     "quote": "Academy"
+    },
+    {
+     "start": 18411,
+     "end": 18418,
+     "quote": "Academy"
+    },
+    {
+     "start": 19899,
+     "end": 19906,
+     "quote": "Academy"
+    },
+    {
+     "start": 20019,
+     "end": 20026,
+     "quote": "Academy"
+    },
+    {
+     "start": 20294,
+     "end": 20301,
+     "quote": "Academy"
+    },
+    {
+     "start": 20376,
+     "end": 20383,
+     "quote": "Academy"
+    },
+    {
+     "start": 20505,
+     "end": 20512,
+     "quote": "Academy"
+    },
+    {
+     "start": 20587,
+     "end": 20594,
+     "quote": "Academy"
+    },
+    {
+     "start": 20723,
+     "end": 20730,
+     "quote": "Academy"
+    },
+    {
+     "start": 20865,
+     "end": 20872,
+     "quote": "Academy"
+    },
+    {
+     "start": 20991,
+     "end": 20998,
+     "quote": "Academy"
+    },
+    {
+     "start": 21194,
+     "end": 21201,
+     "quote": "Academy"
+    },
+    {
+     "start": 21320,
+     "end": 21327,
+     "quote": "Academy"
+    },
+    {
+     "start": 22058,
+     "end": 22065,
+     "quote": "Academy"
+    },
+    {
+     "start": 22184,
+     "end": 22191,
+     "quote": "Academy"
+    },
+    {
+     "start": 22687,
+     "end": 22694,
+     "quote": "Academy"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d26",
+   "term": {
+    "start": 6549,
+    "end": 6563,
+    "quote": "Education Acts"
+   },
+   "meaning": {
+    "start": 6565,
+    "end": 6610,
+    "quote": "as defined pursuant to the Education Act 1996"
+   },
+   "uses": [
+    {
+     "start": 1572,
+     "end": 1586,
+     "quote": "Education Acts"
+    },
+    {
+     "start": 6549,
+     "end": 6563,
+     "quote": "Education Acts"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d22",
+   "term": {
+    "start": 14942,
+    "end": 14960,
+    "quote": "Relevant Appointee"
+   },
+   "meaning": {
+    "start": 14899,
+    "end": 14936,
+    "quote": "any director or member of the Company"
+   },
+   "uses": [
+    {
+     "start": 14942,
+     "end": 14960,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 15096,
+     "end": 15114,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 15422,
+     "end": 15440,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 15649,
+     "end": 15667,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 15979,
+     "end": 15997,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 16100,
+     "end": 16118,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 16281,
+     "end": 16299,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 16490,
+     "end": 16508,
+     "quote": "Relevant Appointee"
+    },
+    {
+     "start": 17314,
+     "end": 17332,
+     "quote": "Relevant Appointee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d23",
+   "term": {
+    "start": 18743,
+    "end": 18746,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 18719,
+    "end": 18736,
+    "quote": "Equality Act 2010"
+   },
+   "uses": [
+    {
+     "start": 947,
+     "end": 950,
+     "quote": "Act"
+    },
+    {
+     "start": 1622,
+     "end": 1625,
+     "quote": "Act"
+    },
+    {
+     "start": 3749,
+     "end": 3752,
+     "quote": "Act"
+    },
+    {
+     "start": 3854,
+     "end": 3857,
+     "quote": "Act"
+    },
+    {
+     "start": 5971,
+     "end": 5974,
+     "quote": "Act"
+    },
+    {
+     "start": 6602,
+     "end": 6605,
+     "quote": "Act"
+    },
+    {
+     "start": 11642,
+     "end": 11645,
+     "quote": "Act"
+    },
+    {
+     "start": 18728,
+     "end": 18731,
+     "quote": "Act"
+    },
+    {
+     "start": 18743,
+     "end": 18746,
+     "quote": "Act"
+    },
+    {
+     "start": 18834,
+     "end": 18837,
+     "quote": "Act"
+    },
+    {
+     "start": 19047,
+     "end": 19050,
+     "quote": "Act"
+    },
+    {
+     "start": 19799,
+     "end": 19802,
+     "quote": "Act"
+    },
+    {
+     "start": 20167,
+     "end": 20170,
+     "quote": "Act"
+    },
+    {
+     "start": 20744,
+     "end": 20747,
+     "quote": "Act"
+    },
+    {
+     "start": 22959,
+     "end": 22962,
+     "quote": "Act"
+    },
+    {
+     "start": 24939,
+     "end": 24942,
+     "quote": "Act"
+    },
+    {
+     "start": 25806,
+     "end": 25809,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d24",
+   "term": {
+    "start": 18794,
+    "end": 18798,
+    "quote": "PSED"
+   },
+   "meaning": {
+    "start": 18764,
+    "end": 18791,
+    "quote": "Public Sector Equality Duty"
+   },
+   "uses": [
+    {
+     "start": 18794,
+     "end": 18798,
+     "quote": "PSED"
+    },
+    {
+     "start": 18843,
+     "end": 18847,
+     "quote": "PSED"
+    },
+    {
+     "start": 20191,
+     "end": 20195,
+     "quote": "PSED"
+    },
+    {
+     "start": 20748,
+     "end": 20752,
+     "quote": "PSED"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d25",
+   "term": {
+    "start": 24378,
+    "end": 24397,
+    "quote": "conflicting clauses"
+   },
+   "meaning": {
+    "start": 24265,
+    "end": 24371,
+    "quote": "any clause or clauses of that agreement are inconsistent with, or contrary to, the terms of this agreement"
+   },
+   "uses": [
+    {
+     "start": 24378,
+     "end": 24397,
+     "quote": "conflicting clauses"
+    },
+    {
+     "start": 24501,
+     "end": 24520,
+     "quote": "conflicting clauses"
+    },
+    {
+     "start": 24592,
+     "end": 24611,
+     "quote": "conflicting clauses"
+    },
+    {
+     "start": 24654,
+     "end": 24673,
+     "quote": "conflicting clauses"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 6952,
+    "end": 7444,
+    "quote": "if requested to do so in writing by the Diocesan Authority in consequence of (i) unacceptable standards as measured by the relevant statutory denominational inspection using criteria equivalent to those triggering the right to serve a Termination Warning Notice under the Funding Agreement or (ii) a serious breakdown in the way the Academy is managed or governed such that the ethos requirements of designation or conditions set out in the Funding Agreement are no longer being complied with"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 8739,
+    "end": 8852,
+    "quote": "Whilst the Academy operates from the Land otherwise than pursuant to a lease between the Trustees and the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 9168,
+    "end": 9311,
+    "quote": "provided that the Company meets the cost of such repairs, servicing, maintenance and insurance (including all reasonable costs of the Trustees)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 10054,
+    "end": 10117,
+    "quote": "following the incidence of damage to or destruction of the Land"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 10122,
+    "end": 10200,
+    "quote": "subject to receipt of all necessary consents licences permissions and the like"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 10634,
+    "end": 10663,
+    "quote": "whenever reasonably requested"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 10773,
+    "end": 10837,
+    "quote": "no more often than once in any period of 12 months in both cases"
+   },
+   "note": "A limit on frequency.",
+   "found_by": "a"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 11460,
+    "end": 11650,
+    "quote": "In the exercise of any discretion that the Secretary of State shall have either in relation to the Land as a consequence of this agreement or pursuant to Schedule 1 of the Academies Act 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 12105,
+    "end": 12260,
+    "quote": "without first consulting the Trustees and the Diocesan Authority and having due regard to any concerns expressed by the Trustees and the Diocesan Authority"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 13258,
+    "end": 13322,
+    "quote": "To the extent that the Secretary of State considers it necessary"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 13717,
+    "end": 13788,
+    "quote": "If the Secretary of State determines such further agreement is required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 14824,
+    "end": 14961,
+    "quote": "to the extent the Secretary of State has concerns as to the suitability of any director or member of the Company (the Relevant Appointee)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 16005,
+    "end": 16129,
+    "quote": "To the extent the Diocesan Authority agrees that the Secretary of State’s concerns regarding a Relevant Appointee have merit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 16398,
+    "end": 16508,
+    "quote": "If the Diocesan Authority does not agree with the Secretary of State’s concerns regarding a Relevant Appointee"
+   },
+   "note": "Any of these.",
+   "found_by": "a"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 16513,
+    "end": 16616,
+    "quote": "the Diocesan Authority (in the Secretary of State’s opinion) unreasonably delays taking remedial action"
+   },
+   "note": "Any of these.",
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 16620,
+    "end": 16709,
+    "quote": "does not otherwise (in the Secretary of State’s opinion) take appropriate remedial action"
+   },
+   "note": "Any of these.",
+   "found_by": "a"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 16915,
+    "end": 16984,
+    "quote": "To the extent the Diocesan Authority does not reconsider its approach"
+   },
+   "note": "Any of these.",
+   "found_by": "a"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 16989,
+    "end": 17069,
+    "quote": "otherwise does not take remedial action to the Secretary of State’s satisfaction"
+   },
+   "note": "Any of these.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 17437,
+    "end": 17523,
+    "quote": "where the Trustees and/or the Diocesan Authority put forward a school improvement plan"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 17992,
+    "end": 18062,
+    "quote": "provided these do not occur any more often than once every three years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 22603,
+    "end": 22725,
+    "quote": "In the event of any termination of the Funding Agreement in circumstances where the Academy would not otherwise be closing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 24172,
+    "end": 24244,
+    "quote": "If the Company, in breach of clause 28(a), enters into such an agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 24424,
+    "end": 24474,
+    "quote": "to the extent they are lawfully permitted to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 24954,
+    "end": 24972,
+    "quote": "Save for clause 28"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": {
+    "start": 83,
+    "end": 96,
+    "quote": "November 2018"
+   },
+   "role": "other",
+   "note": "Date of the template.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": {
+    "start": 800,
+    "end": 803,
+    "quote": "[ ]"
+   },
+   "role": "other",
+   "note": "Blank date of the funding agreements.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 10814,
+    "end": 10823,
+    "quote": "12 months"
+   },
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "note": "Limits how often evidence can be asked for.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 18051,
+    "end": 18062,
+    "quote": "three years"
+   },
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "note": "Limits how often inspections are paid for.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": {
+    "start": 22502,
+    "end": 22511,
+    "quote": "two years"
+   },
+   "value": "2",
+   "unit": "year",
+   "role": "notice",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": {
+    "start": 25436,
+    "end": 25439,
+    "quote": "[ ]"
+   },
+   "role": "agreement",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "anchor": {
+    "start": 9973,
+    "end": 9988,
+    "quote": "they become due"
+   },
+   "at": {
+    "start": 9961,
+    "end": 9988,
+    "quote": "promptly as they become due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 10523,
+    "end": 10563,
+    "quote": "as soon as may be reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": {
+    "start": 14234,
+    "end": 14313,
+    "quote": "taking any such action and in particular serving any Termination Warning Notice"
+   },
+   "at": {
+    "start": 14227,
+    "end": 14313,
+    "quote": "before taking any such action and in particular serving any Termination Warning Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": {
+    "start": 14735,
+    "end": 14760,
+    "quote": "finally taking any action"
+   },
+   "at": {
+    "start": 14728,
+    "end": 14760,
+    "quote": "before finally taking any action"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "anchor": {
+    "start": 15044,
+    "end": 15142,
+    "quote": "exercising any available remedies in respect of the Relevant Appointee under the Funding Agreement"
+   },
+   "at": {
+    "start": 15037,
+    "end": 15142,
+    "quote": "before exercising any available remedies in respect of the Relevant Appointee under the Funding Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "anchor": {
+    "start": 15180,
+    "end": 15242,
+    "quote": "the Secretary of State providing notification under clause 20A"
+   },
+   "at": {
+    "start": 15150,
+    "end": 15242,
+    "quote": "As soon as possible following the Secretary of State providing notification under clause 20A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": {
+    "start": 16307,
+    "end": 16390,
+    "quote": "the Secretary of State exercises any available remedies under the Funding Agreement"
+   },
+   "at": {
+    "start": 16300,
+    "end": 16390,
+    "quote": "before the Secretary of State exercises any available remedies under the Funding Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": {
+    "start": 22488,
+    "end": 22526,
+    "quote": "not less than two years written notice"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "insured sum",
+   "at": {
+    "start": 9850,
+    "end": 9924,
+    "quote": "sum which represents the reinstatement value of the Land from time to time"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 4262,
+    "end": 4273,
+    "quote": "undertaking"
+   },
+   "action": {
+    "start": 4303,
+    "end": 4765,
+    "quote": "establish and maintain, and to carry on or provide for the carrying on of, an independent school in England to be known as the [INSERT] [Academy] (“the Academy”) and having such characteristics as are referred to in [clause 1.13 of the Funding Agreement] [to be inserted for Single Academy Trust Companies – otherwise delete] [clause 1.13 of the Master Funding Agreement] – for Multi Academy Trust Companies – otherwise delete] and in the Articles of Association"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Stated as part of the consideration.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 4803,
+    "end": 4814,
+    "quote": "agreeing to"
+   },
+   "action": {
+    "start": 4815,
+    "end": 4927,
+    "quote": "make payments to the Company in accordance with the conditions and requirements set out in the Funding Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "Stated as part of the consideration.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 5033,
+    "end": 5045,
+    "quote": "undertake to"
+   },
+   "action": {
+    "start": 5072,
+    "end": 5308,
+    "quote": "make the Land available for use by the Company in a manner consistent with any restrictions imposed on the Trustees at law and pursuant to any trust deed governing the Trustees’ ownership of the Land and with the terms of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 6858,
+    "end": 6864,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 6873,
+    "end": 6951,
+    "quote": "consider the use of his termination powers as set out in the Funding Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: duty arises only \"if requested ... in writing by the Diocesan Authority\" / Agreement recites Trustees' and Diocesan Authority's support; SoS agrees with both Should be: Diocesan Authority"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 6858,
+    "end": 6864,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 7457,
+    "end": 7759,
+    "quote": "maintain an open and frank dialogue with the Trustees and Diocesan Authority so that any matters that in the reasonable opinion of the parties may have a significant effect on the running of the Academy as a Catholic school shall be discussed in an appropriate manner recognising each party’s viewpoint"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 7893,
+    "end": 7898,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7968,
+    "end": 8197,
+    "quote": "interfere with the right of each party to arrange its affairs in whatever manner it considers fit in order to perform its obligations under this Agreement in the manner in which it considers to be the most effective and efficient"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "'Nothing shall' interfere. Judgement call: read as the only place that gives this right.",
+   "found_by": "a",
+   "disputed": "Later readers split on real: \"nothing shall interfere with the right\": only place giving it, so a right / \"Nothing shall interfere\" only reads the agreement; rights given elsewhere Should be: yes"
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": {
+    "start": 7893,
+    "end": 7898,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8203,
+    "end": 8350,
+    "quote": "oblige any party to incur any additional cost or expense or suffer any undue loss in the proper performance of its obligations under this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "'Nothing' is printed apart from 'shall'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 7893,
+    "end": 7898,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8462,
+    "end": 8689,
+    "quote": "prevent the Company from teaching the doctrines of the Catholic Church as received truth notwithstanding that such doctrines are, or may be, matters of faith and may not be susceptible to proof by scientific evidence or enquiry"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "'Nothing shall' prevent. The only place that gives this right.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9336,
+    "end": 9443,
+    "quote": "facilitate any maintenance, upkeep or replacement of any buildings or facilities on the Land by the Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9692,
+    "end": 9924,
+    "quote": "keep the Land insured in the joint names of the Trustees and the Company with a reputable insurance office against loss or damage by the Insured Risks in the sum which represents the reinstatement value of the Land from time to time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9930,
+    "end": 9960,
+    "quote": "pay the premiums for insurance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9993,
+    "end": 10048,
+    "quote": "maintain in force the policies of insurance on the Land"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10201,
+    "end": 10317,
+    "quote": "apply the proceeds of the policy of the insurance received for those purposes in rebuilding and reinstating the Land"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10569,
+    "end": 10767,
+    "quote": "produce to the Secretary of State a copy of the insurance policy whenever reasonably requested and the receipt for the last or other evidence of renewal and up to date details of the amount of cover"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x6",
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10848,
+    "end": 10950,
+    "quote": "knowingly do anything whereby any policy of insurance relating to the Land may become void or voidable"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "note": "'Not' is printed apart from 'will'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 9326,
+    "end": 9330,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10960,
+    "end": 11067,
+    "quote": "insure against liability in respect of property owners’ and third party risks including occupiers liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 11153,
+    "end": 11156,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11179,
+    "end": 11254,
+    "quote": "consent to the Company becoming a member of the Risk Protection Arrangement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 11675,
+    "end": 11684,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 11685,
+    "end": 11820,
+    "quote": "comply with any guidance issued by him in relation to the disposal of publicly funded land that is no longer to be used for the Academy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11964,
+    "end": 11977,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 11978,
+    "end": 12104,
+    "quote": "give consent to any disposal or grant of security in respect of such land to the Company as envisaged in the Funding Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 12567,
+    "end": 12577,
+    "quote": "commits to"
+   },
+   "action": {
+    "start": 12600,
+    "end": 12780,
+    "quote": "acknowledge the Trustees’ and the Diocesan Authority’s right to consent to the carrying out of any works to Land whether or not such works are to be paid for from any Capital Grant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 12655,
+    "end": 12663,
+    "quote": "right to"
+   },
+   "action": {
+    "start": 12664,
+    "end": 12712,
+    "quote": "consent to the carrying out of any works to Land"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The right the Secretary of State commits to acknowledge.",
+   "found_by": "a",
+   "disputed": "Later readers split on counterparties: Secretary of State acknowledges the right; Company carries out works under [62] and [76] / Company carries out works too, so consent right holds against both / Clause 4: Company joins solely to acknowledge commitments between Secretary of State and Trustees Should be: Secretary of State for Education + Company"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 12567,
+    "end": 12577,
+    "quote": "commits to"
+   },
+   "action": {
+    "start": 12789,
+    "end": 13040,
+    "quote": "recognise the Trustees’ and the Diocesan Authority’s interest in ensuring that any works to Land are carried out properly and that the Trustees or Diocesan Authority may be procuring or providing support to the Company in the procurement of such works"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 13050,
+    "end": 13088,
+    "quote": "at the Secretary of State’s discretion"
+   },
+   "action": {
+    "start": 13093,
+    "end": 13251,
+    "quote": "make any Capital Grant to the Trustees or the Diocesan Authority in respect of capital expenditure incurred or to be incurred by them on behalf of the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "Listed under 'commits to', but the discretion leaves him free not to pay.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 13550,
+    "end": 13553,
+    "quote": "may"
+   },
+   "action": {
+    "start": 13554,
+    "end": 13715,
+    "quote": "require the Company and the Trustees and the Diocesan Authority to enter into a further agreement in relation to such further public investment and Capital Grant"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 13807,
+    "end": 13815,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 13816,
+    "end": 13944,
+    "quote": "negotiate in good faith with a view to reaching agreement to enable such Capital Grant, and future public investment, to be paid"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 14175,
+    "end": 14181,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 14317,
+    "end": 14429,
+    "quote": "notify the Trustees and the Diocesan Authority that he intends to take action giving his reasons for such action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 14175,
+    "end": 14181,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 14437,
+    "end": 14673,
+    "quote": "allow the Trustees and the Diocesan Authority a reasonable opportunity to make representations regarding such action, including any actions that the Trustees and the Diocesan Authority intend to take to remedy any failing of the Academy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 14704,
+    "end": 14708,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14709,
+    "end": 14727,
+    "quote": "have due regard to"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The object is the representations named earlier in the sentence.",
+   "found_by": "a"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 14986,
+    "end": 14990,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14991,
+    "end": 15036,
+    "quote": "notify the Diocesan Authority of his concerns"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 15294,
+    "end": 15298,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15299,
+    "end": 15348,
+    "quote": "meet to discuss the Secretary of State’s concerns"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 15373,
+    "end": 15382,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15383,
+    "end": 15496,
+    "quote": "provide any further information on the Relevant Appointee which is reasonably requested by the Secretary of State"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 15570,
+    "end": 15573,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15603,
+    "end": 15667,
+    "quote": "carry out any additional due diligence on the Relevant Appointee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 15672,
+    "end": 15681,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15682,
+    "end": 15771,
+    "quote": "act reasonably in co-operating with any requests for assistance by the Secretary of State"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 15804,
+    "end": 15813,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15814,
+    "end": 15874,
+    "quote": "share any information of concern with the Diocesan Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 15804,
+    "end": 15813,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15882,
+    "end": 15997,
+    "quote": "consult with the Diocesan Authority as to what remedial action should be taken in respect of the Relevant Appointee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 16195,
+    "end": 16198,
+    "quote": "may"
+   },
+   "action": {
+    "start": 16223,
+    "end": 16299,
+    "quote": "determine what remedial action to take in respect of that Relevant Appointee"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 16734,
+    "end": 16739,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16740,
+    "end": 16907,
+    "quote": "issue a notice under the Funding Agreement requesting that the Diocesan Authority reconsiders its approach, together with any further supporting information of concern"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x14",
+    "x15",
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 17094,
+    "end": 17115,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 17116,
+    "end": 17192,
+    "quote": "exercise any available remedies available to him under the Funding Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 17333,
+    "end": 17362,
+    "quote": "is the sole responsibility of"
+   },
+   "action": {
+    "start": 17293,
+    "end": 17332,
+    "quote": "decision to remove a Relevant Appointee"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Sole responsibility' is an obligation under the guide, though it also reserves the decision to the Diocesan Authority.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 17608,
+    "end": 17612,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17613,
+    "end": 17645,
+    "quote": "consider any proposals within it"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 17664,
+    "end": 17668,
+    "quote": "will"
+   },
+   "action": {
+    "start": 17669,
+    "end": 17714,
+    "quote": "consider any resource or funding implications"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "trigger": {
+    "start": 17753,
+    "end": 17779,
+    "quote": "being under any obligation"
+   },
+   "action": {
+    "start": 17810,
+    "end": 17838,
+    "quote": "agree to fund such proposals"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "'Without' is printed apart.",
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 17868,
+    "end": 17877,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 17878,
+    "end": 17991,
+    "quote": "meet the costs of any relevant statutory denominational inspection proposed by the Trustees or Diocesan Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": {
+    "start": 22479,
+    "end": 22482,
+    "quote": "may"
+   },
+   "action": {
+    "start": 22483,
+    "end": 22596,
+    "quote": "give not less than two years written notice to the Company and the Secretary of State to terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 22750,
+    "end": 22754,
+    "quote": "will"
+   },
+   "action": {
+    "start": 22755,
+    "end": 22967,
+    "quote": "have due regard to any wishes of the Trustees and/or the Diocesan Authority with regard to the future of the school as a “voluntary” maintained school for the purposes of the School Standards & Framework Act 1998"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 23167,
+    "end": 23172,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 23173,
+    "end": 23439,
+    "quote": "be sent, in the case of a notice or communication from the Secretary of State to the Trustees and Diocesan Authority at their registered offices or such other addressees/addresses as may be notified in writing from time to time by the Trustees and Diocesan Authority"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 23167,
+    "end": 23172,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 23445,
+    "end": 23752,
+    "quote": "in the case of a notice or communication from the Trustees and Diocesan Authority to the Secretary of State to Head of Academies Division, Department for Education, Sanctuary Buildings, Great Smith Street, London SW1P 3BT; or such other address as may be notified from time to time by the Secretary of State"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb 'be sent' is shared with the first half of the sentence.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": {
+    "start": 24023,
+    "end": 24032,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 24033,
+    "end": 24166,
+    "quote": "enter into any other agreement with any person, the terms of which are inconsistent with, or contrary to, the terms of this agreement"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 24481,
+    "end": 24485,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24491,
+    "end": 24558,
+    "quote": "treat the conflicting clauses as if they were void and of no effect"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 24481,
+    "end": 24485,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24569,
+    "end": 24611,
+    "quote": "rely on or enforce the conflicting clauses"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "note": "'Not' is printed in the item.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "trigger": {
+    "start": 24481,
+    "end": 24485,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24627,
+    "end": 24673,
+    "quote": "act in accordance with the conflicting clauses"
+   },
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "note": "'Not' is printed in the item.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": {
+    "start": 25101,
+    "end": 25106,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 25107,
+    "end": 25230,
+    "quote": "be deemed to be liable in respect of the acts or omissions of the other as between these parties and the Secretary of State"
+   },
+   "bearers": [
+    "p4",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "note": "'None of' is printed apart from 'shall'.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2",
+    "c28"
+   ],
+   "at": {
+    "start": 1973,
+    "end": 1990,
+    "quote": "clauses 14 and 28"
+   },
+   "note": "There is no clause 14, only 14.1 and 14.2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2254,
+    "end": 2264,
+    "quote": "clause 3.5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": {
+    "start": 3176,
+    "end": 3185,
+    "quote": "clause 14"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 4163,
+    "end": 4168,
+    "quote": "Annex"
+   },
+   "note": "No annex is attached.",
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4520,
+    "end": 4531,
+    "quote": "clause 1.13"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4630,
+    "end": 4641,
+    "quote": "clause 1.13"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 5384,
+    "end": 5393,
+    "quote": "clause 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": {
+    "start": 5420,
+    "end": 5429,
+    "quote": "clause 16"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c24"
+   ],
+   "at": {
+    "start": 5598,
+    "end": 5607,
+    "quote": "clause 24"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": {
+    "start": 5780,
+    "end": 5789,
+    "quote": "Clause 16"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": {
+    "start": 10333,
+    "end": 10344,
+    "quote": "this clause"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 11115,
+    "end": 11133,
+    "quote": "clause 1(b) to (g)"
+   },
+   "note": "Plainly a misprint for clause 14.1(b) to (g).",
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": {
+    "start": 11386,
+    "end": 11395,
+    "quote": "clause 14"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c20"
+   ],
+   "at": {
+    "start": 14807,
+    "end": 14816,
+    "quote": "clause 20"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c20A"
+   ],
+   "at": {
+    "start": 15232,
+    "end": 15242,
+    "quote": "clause 20A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "notwithstanding",
+   "targets": [
+    "c20D",
+    "c20E"
+   ],
+   "at": {
+    "start": 17216,
+    "end": 17235,
+    "quote": "clauses 20D and 20E"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": {
+    "start": 17574,
+    "end": 17583,
+    "quote": "clause 20"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c23A",
+    "c23B",
+    "c23C",
+    "c23D"
+   ],
+   "at": {
+    "start": 18066,
+    "end": 18084,
+    "quote": "Clauses 23A to 23D"
+   },
+   "note": "Drafting note.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 18226,
+    "end": 18237,
+    "quote": "clause 1.19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 18336,
+    "end": 18345,
+    "quote": "clause 1I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 19834,
+    "end": 19845,
+    "quote": "clause 1.19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 19944,
+    "end": 19953,
+    "quote": "clause 1I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20254,
+    "end": 20265,
+    "quote": "clause 1.19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20339,
+    "end": 20348,
+    "quote": "clause 1I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20465,
+    "end": 20476,
+    "quote": "clause 1.19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20550,
+    "end": 20559,
+    "quote": "clause 1I"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20790,
+    "end": 20811,
+    "quote": "clauses 2.44 and 2.45"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 20910,
+    "end": 20931,
+    "quote": "clauses 2.24 and 2.25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 21119,
+    "end": 21140,
+    "quote": "clauses 2.44 and 2.45"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 21239,
+    "end": 21260,
+    "quote": "clauses 2.24 and 2.25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 21983,
+    "end": 22004,
+    "quote": "clauses 2.44 and 2.45"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 22103,
+    "end": 22124,
+    "quote": "clauses 2.24 and 2.25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c23F"
+   ],
+   "at": {
+    "start": 22233,
+    "end": 22243,
+    "quote": "clause 23F"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": {
+    "start": 23052,
+    "end": 23061,
+    "quote": "clause 25"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "breach_of",
+   "targets": [
+    "c28a"
+   ],
+   "at": {
+    "start": 24201,
+    "end": 24213,
+    "quote": "clause 28(a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "c28"
+   ],
+   "at": {
+    "start": 24963,
+    "end": 24972,
+    "quote": "clause 28"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n49",
+   "at": {
+    "start": 24172,
+    "end": 24244,
+    "quote": "If the Company, in breach of clause 28(a), enters into such an agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n50",
+   "at": {
+    "start": 24172,
+    "end": 24244,
+    "quote": "If the Company, in breach of clause 28(a), enters into such an agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n51",
+   "at": {
+    "start": 24172,
+    "end": 24244,
+    "quote": "If the Company, in breach of clause 28(a), enters into such an agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

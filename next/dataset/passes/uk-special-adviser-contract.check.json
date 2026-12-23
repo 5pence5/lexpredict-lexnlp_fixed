@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 194,
+ "not_shown": [
+  "n22",
+  "n26",
+  "n31",
+  "n38",
+  "n45",
+  "n62",
+  "n63",
+  "n8",
+  "n9",
+  "r5",
+  "r6",
+  "t13",
+  "x11"
+ ],
+ "disputed": {
+  "p7": {
+   "why": "'Head of the Department where you work' and 'Head of the former Department' after leaving may be different office-holders."
+  }
+ }
+}

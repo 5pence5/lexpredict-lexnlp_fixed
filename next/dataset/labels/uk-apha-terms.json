@@ -895,6 +895,7 @@
    },
    "role": "Customer",
    "note": "Template: no name given; may be person(s), firm or company",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 137,
@@ -1208,6 +1209,7 @@
     "Secretary of State"
    ],
    "note": "Contracting party, acting through APHA",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 452,
@@ -1325,6 +1327,7 @@
    "aliases": [
     "APHA"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 76,
@@ -1649,6 +1652,7 @@
     "quote": "Crown"
    },
    "note": "Not a signatory; indemnified and protected by the liability limits",
+   "standing": "other",
    "mentions": [
     {
      "start": 4695,
@@ -1686,6 +1690,7 @@
    "not_in": [
     "National Audit Office Access"
    ],
+   "standing": "other",
    "mentions": [
     {
      "start": 9053,
@@ -1705,6 +1710,7 @@
     "quote": "European Court of Auditors"
    },
    "note": "Not a signatory; given access rights",
+   "standing": "other",
    "mentions": [
     {
      "start": 9078,
@@ -3724,12 +3730,10 @@
     "quote": "be varied"
    },
    "bearers": [
-    "p1",
     "p2"
    ],
    "counterparties": [
-    "p1",
-    "p2"
+    "p1"
    ],
    "conditions": [
     "x1"
@@ -4869,30 +4873,6 @@
    "conditions": [
     "x26"
    ],
-   "found_by": "ab"
-  },
-  {
-   "id": "n47",
-   "type": "obligation",
-   "trigger": {
-    "start": 15849,
-    "end": 15853,
-    "quote": "must"
-   },
-   "action": {
-    "start": 15854,
-    "end": 15895,
-    "quote": "be effected in writing and issued by APHA"
-   },
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ],
-   "note": "Writing binds both parties; only APHA can issue the variation",
    "found_by": "ab"
   },
   {

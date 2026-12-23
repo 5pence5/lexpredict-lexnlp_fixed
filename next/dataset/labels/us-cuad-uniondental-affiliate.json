@@ -451,6 +451,7 @@
     "quote": "Dr. George D. Green"
    },
    "note": "The alias also matches inside \"Business Affiliate Agreement\" and \"Business Affiliate manual\", and the name matches the signature given for UDC.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 76,
@@ -613,6 +614,7 @@
     "end": 309,
     "quote": "UNION DENTAL CORP."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 291,
@@ -2407,11 +2409,7 @@
     "p2"
    ],
    "note": "The negative is in the action: 'agrees to ... retain no copies'",
-   "deadlines": [
-    "l5"
-   ],
-   "found_by": "ab",
-   "disputed": "The 15-day limit times the return or destruction; \"retain no copies or back-up tapes\" is a continuing ban."
+   "found_by": "ab"
   },
   {
    "id": "n12",
@@ -2784,29 +2782,6 @@
    "found_by": "ab"
   },
   {
-   "id": "n27",
-   "type": "right",
-   "trigger": {
-    "start": 9535,
-    "end": 9538,
-    "quote": "may"
-   },
-   "action": {
-    "start": 9539,
-    "end": 9588,
-    "quote": "specify by similar notice      to the other Party"
-   },
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ],
-   "found_by": "ab"
-  },
-  {
    "id": "n28",
    "type": "obligation",
    "trigger": {
@@ -2876,7 +2851,7 @@
   },
   {
    "id": "n31",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": {
     "start": 10930,
     "end": 10949,
@@ -2923,7 +2898,7 @@
   },
   {
    "id": "n33",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": {
     "start": 11430,
     "end": 11438,
@@ -2944,7 +2919,7 @@
   },
   {
    "id": "n34",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": {
     "start": 11430,
     "end": 11438,

@@ -483,6 +483,7 @@
     "end": 138,
     "quote": "General Electric Capital Corporation"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 102,
@@ -751,6 +752,7 @@
     "end": 255,
     "quote": "Duckwall-Alco Stores, Inc."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 229,
@@ -994,6 +996,7 @@
     "quote": "Supplier"
    },
    "note": "Not a signatory. Defined label; the Lessor's payment and the Company's disclosure are owed to it.",
+   "standing": "other",
    "mentions": [
     {
      "start": 1869,
@@ -2478,7 +2481,7 @@
   },
   {
    "id": "l4",
-   "relation": "before",
+   "relation": "by",
    "anchor": {
     "start": 7253,
     "end": 7293,
@@ -2705,29 +2708,6 @@
    ],
    "conditions": [
     "x1"
-   ],
-   "found_by": "ab"
-  },
-  {
-   "id": "n5",
-   "type": "right",
-   "trigger": {
-    "start": 2616,
-    "end": 2619,
-    "quote": "may"
-   },
-   "action": {
-    "start": 2648,
-    "end": 2691,
-    "quote": "enter into Equipment Schedules to the Lease"
-   },
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
    ],
    "found_by": "ab"
   },
@@ -3368,7 +3348,8 @@
     "a1",
     "a4"
    ],
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Later readers split on amounts: Rate Factor is \"To be mutually agreed\", a label without any stated sum / rate factor is \"to be mutually agreed\", no rate stated / Rate Factor is an Economic Term left open, but only a label with no figure or blank Should be: \"$14,500,000.00\" [31]"
   },
   {
    "id": "n33",
@@ -3466,7 +3447,8 @@
     "p1"
    ],
    "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it.",
-   "found_by": "b"
+   "found_by": "b",
+   "disputed": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / the invoices are the Supplier's, so Supplier marks them Should be: Duckwall-Alco Stores, Inc."
   },
   {
    "id": "n38",
@@ -3488,7 +3470,8 @@
     "p1"
    ],
    "note": "Suppliers issue the invoices; read as the Company's duty because the instructions are addressed to it.",
-   "found_by": "b"
+   "found_by": "b",
+   "disputed": "Later readers split on bearers: instructions address the Company as agent; Supplier is not bound by them / Supplier issues and mails the invoices Should be: Duckwall-Alco Stores, Inc."
   },
   {
    "id": "n39",
@@ -3535,7 +3518,8 @@
     "l9"
    ],
    "note": "Read as a duty on the Company to supply it; could be a right of the Lessor to demand it.",
-   "found_by": "ab"
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: General Electric is the one who \"will also require\"; requirer holds the right LATER / \"General Electric Capital Corporation will also require\": its own right / Company must supply the documents; like \"expects X to\", obligation of X LATER Should be: General Electric Capital Corporation"
   }
  ],
  "references": [

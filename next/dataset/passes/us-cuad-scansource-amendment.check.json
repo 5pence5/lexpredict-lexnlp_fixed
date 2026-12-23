@@ -1,0 +1,17 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 64,
+ "not_shown": [
+  "d10",
+  "n13",
+  "n14",
+  "t8"
+ ],
+ "disputed": {
+  "n21": {
+   "why": "'record-keeping obligations ... shall apply equally to' sets the scope of obligations in another provision and can be read as not a separate duty.",
+   "should": "not a norm, or keep as obligation"
+  }
+ }
+}

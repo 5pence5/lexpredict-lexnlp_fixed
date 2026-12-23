@@ -1,0 +1,1229 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": "6|1. DEFINITIONS"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "7|1.1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": "8|1.2"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": "9|1.3"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": "10|1.4"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": "11|1.5"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": "12|1.6"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "COVERAGE AND PAYMENT OF FEES",
+   "at": "13|2. COVERAGE"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "SUPPORT SERVICES",
+   "at": "16|3. SUPPORT"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "17|3.1 XACCT"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "18|3.2 In order"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": "19|(a)"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": "24|(b)"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": "25|(c)"
+  },
+  {
+   "id": "c3.2(d)",
+   "label": "3.2(d)",
+   "parent": "c3.2",
+   "at": "27|(d)"
+  },
+  {
+   "id": "c3.2(e)",
+   "label": "3.2(e)",
+   "parent": "c3.2",
+   "at": "28|(e)"
+  },
+  {
+   "id": "c3.2(f)",
+   "label": "3.2(f)",
+   "parent": "c3.2",
+   "at": "29|(f)"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": "32|3.5 XACCT"
+  },
+  {
+   "id": "c3.5(a)",
+   "label": "3.5(a)",
+   "parent": "c3.5",
+   "at": "33|(a)"
+  },
+  {
+   "id": "c3.5(b)",
+   "label": "3.5(b)",
+   "parent": "c3.5",
+   "at": "34|(b)"
+  },
+  {
+   "id": "c3.5(c)",
+   "label": "3.5(c)",
+   "parent": "c3.5",
+   "at": "36|(c)"
+  },
+  {
+   "id": "c3.5(d)",
+   "label": "3.5(d)",
+   "parent": "c3.5",
+   "at": "37|(d)"
+  },
+  {
+   "id": "c3.5(e)",
+   "label": "3.5(e)",
+   "parent": "c3.5",
+   "at": "38|(e)"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "parent": "c3",
+   "at": "39|3.6 Any"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "PRODUCT MAINTENANCE",
+   "at": "40|4. PRODUCT"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "41|4.1 XACCT"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "42|4.2 From"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": "43|4.3 THE"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "TERM AND TERMINATION",
+   "at": "44|5. TERM"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "45|5.1 The"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": "47|5.2 XACCT"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": "51|5.3 Product"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "REINSTATEMENT OR RENEWAL OF PRODUCT MAINTENANCE AND SUPPORT SERVICES",
+   "at": "52|6. REINSTATEMENT"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "LIMITATION OF LIABILITY",
+   "at": "55|7. LIMITATION"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "heading": "Direct Damages",
+   "parent": "c7",
+   "at": "56|7.1 Direct"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "heading": "Consequential Damages",
+   "parent": "c7",
+   "at": "58|7.2 Consequential"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "GENERAL",
+   "at": "59|8. GENERAL"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "XACCT Technologies, Inc.",
+   "kind": "company",
+   "role": "XACCT",
+   "aliases": [
+    "XACCT",
+    "XACCT TECHNOLOGIES, INC."
+   ],
+   "at": "3|XACCT Technologies, Inc.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Licensee",
+   "kind": "company",
+   "role": "Licensee",
+   "aliases": [
+    "LICENSEE"
+   ],
+   "at": "3|Licensee",
+   "note": "Name is blank in the form",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Designated Support Contact",
+   "kind": "class",
+   "role": "Designated Support Contact",
+   "at": "7|Designated Support Contact",
+   "note": "Licensee's employees, but given duties under a defined label in 3.2(a)",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Agreement",
+   "meaning": "3|This Support and Maintenance Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "3|Effective Date",
+   "meaning": "3|the ____ day of _______________2000"
+  },
+  {
+   "id": "d3",
+   "term": "3#2|XACCT",
+   "meaning": "3|XACCT Technologies, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "3|Licensee",
+   "meaning": "3#1|________________________________",
+   "party": "p2",
+   "note": "The name is blank"
+  },
+  {
+   "id": "d5",
+   "term": "4#2|License Agreement",
+   "meaning": "4|XACCT's End User Software License Agreement"
+  },
+  {
+   "id": "d6",
+   "term": "7|Designated Support Contact",
+   "meaning": "7|Licensee's employee who is authorized to contact the XACCT support center",
+   "party": "p3"
+  },
+  {
+   "id": "d7",
+   "term": "8|Incident",
+   "meaning": "8|a single, discrete, malfunction >> before it is closed"
+  },
+  {
+   "id": "d8",
+   "term": "9|Major Release",
+   "meaning": "9|a version >> 3.x to 4.x"
+  },
+  {
+   "id": "d9",
+   "term": "10|Minor Release",
+   "meaning": "10|a version >> 3.x to 3.x"
+  },
+  {
+   "id": "d10",
+   "term": "10|dot releases",
+   "meaning": "10|Minor Release"
+  },
+  {
+   "id": "d11",
+   "term": "11|Product Maintenance",
+   "meaning": "11|the Product updates >> from time to time"
+  },
+  {
+   "id": "d12",
+   "term": "12|Support Services",
+   "meaning": "12|the software support services >> from time to time"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|In order for Licensee to receive the Support Services referenced above"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "23|upon written notice to XACCT"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "25|Subject to Licensee's applicable security requirements"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "30|If XACCT determines >> error in the Product"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "33|other than as contemplated >> in writing"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "34|other than the current version >> preceding the immediately previous version"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "36|other than as specified in the XACCT documentation"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "38|if XACCT makes >> not furnished by XACCT"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "47|if Licensee fails >> in this Agreement"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "48|if Licensee breaches >> notice of the breach"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "49|provided that XACCT >> previously offered"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "54|If Product Maintenance >> for any reason"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "54|at XACCT's sole option"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "61|except in a writing >> each party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2000-01-12",
+   "role": "other",
+   "at": "2|1/12/00",
+   "note": "Draft date, read as month first (Americas form)"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": "3|____ day of _______________2000"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "15|thirty (30) days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "period",
+   "at": "35|six (6) months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "45|one (1) year"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": "46|one (1) year"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "notice",
+   "at": "46|thirty (30) days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "48|thirty (30) days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "notice",
+   "at": "49|sixty (60) days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "56|12 MONTHS"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": "71#1|-------------------------------"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "role": "signature",
+   "at": "71|---------------------------------"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "15|invoice",
+   "at": "15|within thirty (30) days of invoice"
+  },
+  {
+   "id": "l2",
+   "relation": "before",
+   "anchor": "21|initial contact with the XACCT support center",
+   "at": "21|prior to initial contact with the XACCT support center"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "24|Promptly"
+  },
+  {
+   "id": "l4",
+   "relation": "until",
+   "times": [
+    "t4"
+   ],
+   "anchor": "35|release of the current Major Release of the Product",
+   "at": "35|beyond six (6) months after the release of the current Major Release of the Product"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t7"
+   ],
+   "anchor": "46|anniversary of the Effective Date",
+   "at": "46|thirty (30) days prior to the anniversary of the Effective Date"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": "48|Licensee receives written notice of the breach",
+   "at": "48|within thirty (30) days after Licensee receives written notice of the breach"
+  },
+  {
+   "id": "l7",
+   "relation": "at_least_before",
+   "times": [
+    "t9"
+   ],
+   "anchor": "49|termination of Support Services for such Product",
+   "at": "49|at least sixty (60) days prior to the termination of Support Services for such Product"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "56|AMOUNT PAID BY >> 12 MONTHS"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "14|may",
+   "action": "14|purchase the level >> Attachment 1 to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "14|will",
+   "action": "14|provide the Product Maintenance and Support Services purchased by Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "15#1|shall",
+   "action": "15|be payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "15#2|shall",
+   "action": "15|be the responsibility of Licensee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The taxes on the fees"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17|provide reasonable commercial efforts >> reported Incidents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "19|Appoint Designated Support Contact(s), trained and qualified",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "19#1|will",
+   "action": "19|maintain the integrity of the&sbsp;Product",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "19#2|will",
+   "action": "19|act as Licensee's liaison for all technical communications with XACCT",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "21|must",
+   "action": "21|be provided to XACCT",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": "21|shall",
+   "action": "21|only be made by the Designated Support Contact(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "22|will",
+   "action": "22|be routed to the Designated Support Contact(s)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "23|may",
+   "action": "23|change the Designated Support Contact(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "24|obtain training >> replacing the Designated Support Contact(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "25|provide XACCT with access >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "27|Follow operating instructions >> related to the Product",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "28|Follow procedures >> correct problems",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "29|Notify XACCT of a malfunction >> Attachment 1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "30|will",
+   "action": "30|so notify Licensee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "31|may",
+   "action": "31|charge additional fees >> set forth below",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": "32|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": "33|altered, damaged or Licensee-modified Product >> into other software",
+   "conditions": [
+    "x5"
+   ],
+   "note": "The verb, 'support', is in the lead-in"
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": "32|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": "34|any version of the Product",
+   "conditions": [
+    "x6"
+   ],
+   "note": "The verb, 'support', is in the lead-in"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "trigger": "35|shall not",
+   "action": "35|support the version prior to the immediately previous version",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "exemption",
+   "trigger": "32|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": "36|Product problems caused >> reasonable control of XACCT",
+   "conditions": [
+    "x14"
+   ],
+   "note": "The verb, 'support', is in the lead-in. The exception covers only 'use of Product'"
+  },
+  {
+   "id": "n36",
+   "type": "exemption",
+   "trigger": "32|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": "37|Product installed on any hardware >> supported by XACCT",
+   "note": "The verb, 'support', is in the lead-in"
+  },
+  {
+   "id": "n37",
+   "type": "exemption",
+   "trigger": "32|shall have no obligation to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "action": "38|Incidents",
+   "conditions": [
+    "x7"
+   ],
+   "note": "The verb, 'support', is in the lead-in"
+  },
+  {
+   "id": "n38",
+   "type": "exemption",
+   "trigger": "39|shall",
+   "action": "39|be only as set forth >> to this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call: read as no duty to support custom versions without an amendment"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "41|will",
+   "action": "41|use reasonable commercial efforts >> customers generally",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|develop and provide Major Releases",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "42|will",
+   "action": "42|be made available to Licensee >> in Section 2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "action": "46|gives written notice to XACCT of its intention not to renew",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|suspend or terminate Product Maintenance and Support Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|terminate Support Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "49|shall also have the right",
+   "action": "49|not to renew this Agreement with respect to any Product by providing written notice of such election",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "54|may",
+   "action": "54|reinstate or renew >> reinstatement fees",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": "56|SHALL",
+   "action": "56|BE LIMITED TO >> 12 MONTHS",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "exemption",
+   "trigger": "57|SHALL",
+   "action": "57|BE AS SET FORTH IN THE LICENSE AGREEMENT",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The limit itself is in the License Agreement"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "58|SHALL",
+   "action": "58|BE LIABLE FOR ANY SPECIAL >> PRODUCT AND DOCUMENTATION",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "61|may not",
+   "action": "61|be modified or amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "64#1|shall",
+   "action": "64|be resolved exclusively >> Northern District of California",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "type": "obligation",
+   "trigger": "62|agree to",
+   "action": "62|be bound thereby",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "id": "nnew1"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "5|Section 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "14|Attachment 1",
+   "note": "Attachment is not in the text"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "17|Attachment 1",
+   "note": "Attachment is not in the text"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "29|Attachment 1",
+   "note": "Attachment is not in the text"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "42|Attachment 1",
+   "note": "Attachment is not in the text"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "20|Attachment 1referenced",
+   "note": "Attachment 1, run together with the next word in the text"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "20|Section 2"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "42|Section 2"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "11|the attachments"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "12|the attachments"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "60|the attachments"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "62|attachments"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n26",
+   "at": "47|if Licensee fails >> in this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n27",
+   "at": "48|if Licensee breaches any provision of this Agreement or the License Agreement"
+  }
+ ],
+ "end": "66|IN WITNESS"
+}

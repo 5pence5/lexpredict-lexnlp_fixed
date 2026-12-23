@@ -1,0 +1,39 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 223,
+ "not_shown": [
+  "d4",
+  "d6",
+  "d8",
+  "n1",
+  "n18",
+  "n37",
+  "n41",
+  "n52",
+  "n70",
+  "n72",
+  "n82",
+  "n87",
+  "t16",
+  "t2",
+  "t5",
+  "x47",
+  "x50",
+  "x55"
+ ],
+ "disputed": {
+  "n89": {
+   "why": "\"In accordance with Council Regulation ... the Welsh Government is obliged to publish\" reads as a plain restatement of law.",
+   "should": "not a norm"
+  },
+  "n91": {
+   "why": "Later readers split on counterparties: Welsh Government's promise covers this grant's information; other contracting side is the applicant / Requests come from members of the public; no plain counterparty",
+   "should": "applicant"
+  },
+  "q10": {
+   "why": "Later readers split on duty: \"access to the project site ... denied\" is failure to allow inspection / Access to the project site denied breaches the duty to allow inspection / \"access to the project site or any records\" covers both duties, one each",
+   "should": "n25"
+  }
+ }
+}

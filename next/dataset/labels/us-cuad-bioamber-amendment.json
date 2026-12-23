@@ -1,0 +1,1613 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-bioamber-amendment",
+ "language": "en",
+ "title": "BIOAMBERINC 04 10 2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendment",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "research and development",
+ "split": "dev",
+ "group": "cuad-bioamberinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "59549da8c312d822619526f527abcd108a142d5270a28b0223d69491bbde125e",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 822,
+    "end": 1217,
+    "quote": "1. Section 2.2 of the Development Agreement is hereby amended to allow Cargill at its sole discretion to apply [***] during the period of July 5,  2011, through September 30, 2011, to perform the Work Plan in addition to the [***] specified in the unamended Section 2.2. The terms for  compensation and expenses for these additional FTEs will be as provided for the original FTEs in Section 2.2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1219,
+    "end": 3440,
+    "quote": "2. Other than as expressly modified by this First Amendment, all terms and conditions of the Development Agreement continue without  modification.\n\nCARGILL, INCORPORATED  Bio Technology Development Center     BIOAMBER S.A.S.\n\n/s/ Jack Staboch       /s/ Jim Millis Signature     Signature VP BioTDC     CTO Title     Title 7/14/11     7/18/11\n\n\n\n\n\nAMENDMENTS TO COMMERCIAL LICENSE AGREEMENT AND DEVELOPMENT   AGREEMENT\n\nWHEREAS, Cargill, Incorporated (\"Cargill\") and BioAmber S.A.S. (\"Bioamber\") entered into a Development Agreement having an Effective  Date of April 15 , 2010, as amended on July 5 , 2011 (the \"Development Agreement\");\n\nWHEREAS, Cargill and Bioamber entered into a Commercial License Agreement having an Effective Date of April 15, 2010 (the \"Commercial  License\");\n\nWHEREAS, Bioamber now desires to amend the Development Agreement to allow Bioamber to fund a research project being conducted by  the Biotechnology Research Institute (\"BRI\"), which involves the molecular re-engineering of a Methylotroph owned by BRI and the development  of a lab scale fermentation design for using the re-engineered Methylotroph to make succinic acid or salts thereof from a methanol feedstock (the  \"BRI Project\"). The BRI Project will be co-funded by funds available from the Canadian National Research Council;\n\nWHEREAS, Bioamber further desires to scale-up the production of succinic acid using a Corynebacteria biocatalyst (MCC-17) available from  Mitsubishi Chemical Corporation (\"MCC\") and to possibly produce succinic acid or salts using MCC-17 as an alternative to the E. coli BioAmber  has licensed from the DOE at: (1) Bioamber's existing demonstration-scale succinic acid production facility located at Pomacle, France; and (2) a  succinic acid production facility located at Sarnia, Ontario Canada having a maximum production capacity of 35,000 metric tons of succinic acid per  year (the \"Sarnia Plant\"). Together these scale-up projects will be referred to as the \"Scale-up and Production Project\";\n\nWHEREAS, Cargill is willing to allow Bioamber to fund the BRI Project and to conduct the Scale-up and Production Project, subject to the  following terms and conditions. Now therefore the Parties agree:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement",
+   "label": "Amendment To the Development Agreement",
+   "at": {
+    "start": 3442,
+    "end": 5196,
+    "quote": "Amendment To the Development Agreement\n\nA. Section 13.9 of the Development Agreement is amended to add the following at the end of the Section:   \"Notwithstanding the above, Bioamber may fund the BRI Project up until the Methylotroph (or re-engineered Methylotroph) demonstrates  the ability to produce succinic acid (or salts thereof) from any feedstock at a concentration of [***] grams/liter succinic acid (or salts thereof).  Within thirty (30) days of the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels of succinic acid, Bioamber will  cease any further funding and/or other support for the BRI Project. Further Bioamber will require that any unexpended funds received from  Bioamber be utilized for a project other than the BRI Project.   B. New Section 13.10 is added to the Development Agreement as set forth below:   \"13.10 Notwithstanding the provisions of section 13.9, Bioamber may conduct the Scale-up and Production Project, subject to Bioamber hereby  agreeing to convert the demonstration-scale Pomacle France succinic acid production facility and the Sarnia Plant to solely utilize CB1 as the  biocatalyst for the production of succinic acid (and/or salts thereof). This conversion will be carried out according to the provisions of Section 5.9  of the Commercial License, it being understood that all economic obligations of item (iv) above will be relative to the E. coli strain technology, not  the Mitsubishi strain technology. In order to enable such conversion, Bioamber will put in place agreements with the owners/operators of the  Sarnia Plant that will enable Bioamber to require such conversion of the Sarnia Plant to solely use CB1 for the manufacture of succinic acid as  described above.\""
+   },
+   "heading": "Amendment To the Development Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement.A",
+   "label": "Amendment To the Development Agreement.A",
+   "at": {
+    "start": 3482,
+    "end": 4219,
+    "quote": "A. Section 13.9 of the Development Agreement is amended to add the following at the end of the Section:   \"Notwithstanding the above, Bioamber may fund the BRI Project up until the Methylotroph (or re-engineered Methylotroph) demonstrates  the ability to produce succinic acid (or salts thereof) from any feedstock at a concentration of [***] grams/liter succinic acid (or salts thereof).  Within thirty (30) days of the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels of succinic acid, Bioamber will  cease any further funding and/or other support for the BRI Project. Further Bioamber will require that any unexpended funds received from  Bioamber be utilized for a project other than the BRI Project."
+   },
+   "parent": "cAmendment_To_the_Development_Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAmendment_To_the_Development_Agreement.B",
+   "label": "Amendment To the Development Agreement.B",
+   "at": {
+    "start": 4222,
+    "end": 5196,
+    "quote": "B. New Section 13.10 is added to the Development Agreement as set forth below:   \"13.10 Notwithstanding the provisions of section 13.9, Bioamber may conduct the Scale-up and Production Project, subject to Bioamber hereby  agreeing to convert the demonstration-scale Pomacle France succinic acid production facility and the Sarnia Plant to solely utilize CB1 as the  biocatalyst for the production of succinic acid (and/or salts thereof). This conversion will be carried out according to the provisions of Section 5.9  of the Commercial License, it being understood that all economic obligations of item (iv) above will be relative to the E. coli strain technology, not  the Mitsubishi strain technology. In order to enable such conversion, Bioamber will put in place agreements with the owners/operators of the  Sarnia Plant that will enable Bioamber to require such conversion of the Sarnia Plant to solely use CB1 for the manufacture of succinic acid as  described above.\""
+   },
+   "parent": "cAmendment_To_the_Development_Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.10",
+   "label": "13.10",
+   "at": {
+    "start": 4304,
+    "end": 5196,
+    "quote": "13.10 Notwithstanding the provisions of section 13.9, Bioamber may conduct the Scale-up and Production Project, subject to Bioamber hereby  agreeing to convert the demonstration-scale Pomacle France succinic acid production facility and the Sarnia Plant to solely utilize CB1 as the  biocatalyst for the production of succinic acid (and/or salts thereof). This conversion will be carried out according to the provisions of Section 5.9  of the Commercial License, it being understood that all economic obligations of item (iv) above will be relative to the E. coli strain technology, not  the Mitsubishi strain technology. In order to enable such conversion, Bioamber will put in place agreements with the owners/operators of the  Sarnia Plant that will enable Bioamber to require such conversion of the Sarnia Plant to solely use CB1 for the manufacture of succinic acid as  described above.\""
+   },
+   "parent": "cAmendment_To_the_Development_Agreement.B",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAmendment_To_the_Commercial_License",
+   "label": "Amendment To the Commercial License",
+   "at": {
+    "start": 5198,
+    "end": 6116,
+    "quote": "Amendment To the Commercial License\n\nA. Section 5.9 of the Commercial License is amended to add the following at the end of the Section:\n\n\"Bioamber shall use best efforts to obtain regulatory approvals for the use of the CB1 Strain in all countries where Bioamber and/or a Bioamber  licensee are using any strain other than the CB1 strain for the production of succinic acid and/or salts thereof. Additionally, Bioamber shall use  best efforts to scale up the CB1 Strain and fermentation protocols utilizing the CB1 Strain.\"\n\nNothing in these amendments will reduce Bioamber's obligations to replace MCC-17 and Bioamber's current E. coli strain with CB1 in all the  existing and future succinic acid production facilities of Bioamber and Bioamber licensees, according to the provisions of Section 5.9 of the  Commercial License.      * Confidential treatment requested\n\nth th\n\n\n\n\n\n   * Confidential treatment requested"
+   },
+   "heading": "Amendment To the Commercial License",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAmendment_To_the_Commercial_License.A",
+   "label": "Amendment To the Commercial License.A",
+   "at": {
+    "start": 5235,
+    "end": 6116,
+    "quote": "A. Section 5.9 of the Commercial License is amended to add the following at the end of the Section:\n\n\"Bioamber shall use best efforts to obtain regulatory approvals for the use of the CB1 Strain in all countries where Bioamber and/or a Bioamber  licensee are using any strain other than the CB1 strain for the production of succinic acid and/or salts thereof. Additionally, Bioamber shall use  best efforts to scale up the CB1 Strain and fermentation protocols utilizing the CB1 Strain.\"\n\nNothing in these amendments will reduce Bioamber's obligations to replace MCC-17 and Bioamber's current E. coli strain with CB1 in all the  existing and future succinic acid production facilities of Bioamber and Bioamber licensees, according to the provisions of Section 5.9 of the  Commercial License.      * Confidential treatment requested\n\nth th\n\n\n\n\n\n   * Confidential treatment requested"
+   },
+   "parent": "cAmendment_To_the_Commercial_License",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Cargill, Incorporated",
+   "kind": "company",
+   "role": "Cargill",
+   "aliases": [
+    "Cargill",
+    "CARGILL, INCORPORATED"
+   ],
+   "at": {
+    "start": 189,
+    "end": 210,
+    "quote": "Cargill, Incorporated"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 189,
+     "end": 210,
+     "quote": "Cargill, Incorporated"
+    },
+    {
+     "start": 357,
+     "end": 364,
+     "quote": "Cargill"
+    },
+    {
+     "start": 564,
+     "end": 571,
+     "quote": "Cargill"
+    },
+    {
+     "start": 587,
+     "end": 594,
+     "quote": "Cargill"
+    },
+    {
+     "start": 763,
+     "end": 770,
+     "quote": "Cargill"
+    },
+    {
+     "start": 893,
+     "end": 900,
+     "quote": "Cargill"
+    },
+    {
+     "start": 1367,
+     "end": 1388,
+     "quote": "CARGILL, INCORPORATED"
+    },
+    {
+     "start": 1647,
+     "end": 1668,
+     "quote": "Cargill, Incorporated"
+    },
+    {
+     "start": 1671,
+     "end": 1678,
+     "quote": "Cargill"
+    },
+    {
+     "start": 1866,
+     "end": 1873,
+     "quote": "Cargill"
+    },
+    {
+     "start": 3247,
+     "end": 3254,
+     "quote": "Cargill"
+    },
+    {
+     "start": 6118,
+     "end": 6139,
+     "quote": "CARGILL, INCORPORATED"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "BioAmber S.A.S.",
+   "kind": "company",
+   "role": "BioAmber",
+   "aliases": [
+    "BioAmber",
+    "Bioamber",
+    "BIOAMBER S.A.S.",
+    "BIOAMBER, SAS"
+   ],
+   "at": {
+    "start": 371,
+    "end": 386,
+    "quote": "BioAmber S.A.S."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 371,
+     "end": 386,
+     "quote": "BioAmber S.A.S."
+    },
+    {
+     "start": 466,
+     "end": 474,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 576,
+     "end": 584,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 599,
+     "end": 607,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 1428,
+     "end": 1443,
+     "quote": "BIOAMBER S.A.S."
+    },
+    {
+     "start": 1685,
+     "end": 1700,
+     "quote": "BioAmber S.A.S."
+    },
+    {
+     "start": 1703,
+     "end": 1711,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 1878,
+     "end": 1886,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2013,
+     "end": 2021,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2078,
+     "end": 2086,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2547,
+     "end": 2555,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2809,
+     "end": 2817,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 2853,
+     "end": 2861,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 3275,
+     "end": 3283,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 3616,
+     "end": 3624,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4003,
+     "end": 4011,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4094,
+     "end": 4102,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4157,
+     "end": 4165,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4358,
+     "end": 4366,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4427,
+     "end": 4435,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4962,
+     "end": 4970,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5064,
+     "end": 5072,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5337,
+     "end": 5345,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5453,
+     "end": 5461,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5471,
+     "end": 5479,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5609,
+     "end": 5617,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5764,
+     "end": 5772,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5809,
+     "end": 5817,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5923,
+     "end": 5931,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5936,
+     "end": 5944,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 6278,
+     "end": 6291,
+     "quote": "BIOAMBER, SAS"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 68,
+    "end": 83,
+    "quote": "First Amendment"
+   },
+   "meaning": {
+    "start": 46,
+    "end": 65,
+    "quote": "the First Amendment"
+   },
+   "uses": [
+    {
+     "start": 50,
+     "end": 65,
+     "quote": "First Amendment"
+    },
+    {
+     "start": 68,
+     "end": 83,
+     "quote": "First Amendment"
+    },
+    {
+     "start": 483,
+     "end": 498,
+     "quote": "First Amendment"
+    },
+    {
+     "start": 742,
+     "end": 757,
+     "quote": "First Amendment"
+    },
+    {
+     "start": 1263,
+     "end": 1278,
+     "quote": "First Amendment"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 117,
+    "end": 138,
+    "quote": "Development Agreement"
+   },
+   "meaning": {
+    "start": 141,
+    "end": 171,
+    "quote": "entered into on April 15, 2010"
+   },
+   "uses": [
+    {
+     "start": 93,
+     "end": 114,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 117,
+     "end": 138,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 844,
+     "end": 865,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 3459,
+     "end": 3480,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 3505,
+     "end": 3526,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 4259,
+     "end": 4280,
+     "quote": "Development Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 357,
+    "end": 364,
+    "quote": "Cargill"
+   },
+   "meaning": {
+    "start": 189,
+    "end": 210,
+    "quote": "Cargill, Incorporated"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 189,
+     "end": 196,
+     "quote": "Cargill"
+    },
+    {
+     "start": 357,
+     "end": 364,
+     "quote": "Cargill"
+    },
+    {
+     "start": 564,
+     "end": 571,
+     "quote": "Cargill"
+    },
+    {
+     "start": 587,
+     "end": 594,
+     "quote": "Cargill"
+    },
+    {
+     "start": 763,
+     "end": 770,
+     "quote": "Cargill"
+    },
+    {
+     "start": 893,
+     "end": 900,
+     "quote": "Cargill"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 466,
+    "end": 474,
+    "quote": "BioAmber"
+   },
+   "meaning": {
+    "start": 371,
+    "end": 386,
+    "quote": "BioAmber S.A.S."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 371,
+     "end": 379,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 466,
+     "end": 474,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 576,
+     "end": 584,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 1685,
+     "end": 1693,
+     "quote": "BioAmber"
+    },
+    {
+     "start": 2809,
+     "end": 2817,
+     "quote": "BioAmber"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1671,
+    "end": 1678,
+    "quote": "Cargill"
+   },
+   "meaning": {
+    "start": 1647,
+    "end": 1668,
+    "quote": "Cargill, Incorporated"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 1647,
+     "end": 1654,
+     "quote": "Cargill"
+    },
+    {
+     "start": 1671,
+     "end": 1678,
+     "quote": "Cargill"
+    },
+    {
+     "start": 1866,
+     "end": 1873,
+     "quote": "Cargill"
+    },
+    {
+     "start": 3247,
+     "end": 3254,
+     "quote": "Cargill"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1703,
+    "end": 1711,
+    "quote": "Bioamber"
+   },
+   "meaning": {
+    "start": 1685,
+    "end": 1700,
+    "quote": "BioAmber S.A.S."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 599,
+     "end": 607,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 1703,
+     "end": 1711,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 1878,
+     "end": 1886,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2013,
+     "end": 2021,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2078,
+     "end": 2086,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2547,
+     "end": 2555,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 2853,
+     "end": 2861,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 3275,
+     "end": 3283,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 3616,
+     "end": 3624,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4003,
+     "end": 4011,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4094,
+     "end": 4102,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4157,
+     "end": 4165,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4358,
+     "end": 4366,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4427,
+     "end": 4435,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 4962,
+     "end": 4970,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5064,
+     "end": 5072,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5337,
+     "end": 5345,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5453,
+     "end": 5461,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5471,
+     "end": 5479,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5609,
+     "end": 5617,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5764,
+     "end": 5772,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5809,
+     "end": 5817,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5923,
+     "end": 5931,
+     "quote": "Bioamber"
+    },
+    {
+     "start": 5936,
+     "end": 5944,
+     "quote": "Bioamber"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 1831,
+    "end": 1852,
+    "quote": "Development Agreement"
+   },
+   "meaning": {
+    "start": 1727,
+    "end": 1824,
+    "quote": "a Development Agreement having an Effective  Date of April 15 , 2010, as amended on July 5 , 2011"
+   },
+   "uses": [
+    {
+     "start": 1312,
+     "end": 1333,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 1729,
+     "end": 1750,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 1831,
+     "end": 1852,
+     "quote": "Development Agreement"
+    },
+    {
+     "start": 2047,
+     "end": 2068,
+     "quote": "Development Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1980,
+    "end": 1999,
+    "quote": "Commercial  License"
+   },
+   "meaning": {
+    "start": 1900,
+    "end": 1973,
+    "quote": "a Commercial License Agreement having an Effective Date of April 15, 2010"
+   },
+   "uses": [
+    {
+     "start": 1902,
+     "end": 1920,
+     "quote": "Commercial License"
+    },
+    {
+     "start": 1980,
+     "end": 1999,
+     "quote": "Commercial  License"
+    },
+    {
+     "start": 4747,
+     "end": 4765,
+     "quote": "Commercial License"
+    },
+    {
+     "start": 5215,
+     "end": 5233,
+     "quote": "Commercial License"
+    },
+    {
+     "start": 5257,
+     "end": 5275,
+     "quote": "Commercial License"
+    },
+    {
+     "start": 6007,
+     "end": 6025,
+     "quote": "Commercial License"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2173,
+    "end": 2176,
+    "quote": "BRI"
+   },
+   "meaning": {
+    "start": 2134,
+    "end": 2170,
+    "quote": "the Biotechnology Research Institute"
+   },
+   "uses": [
+    {
+     "start": 2173,
+     "end": 2176,
+     "quote": "BRI"
+    },
+    {
+     "start": 2251,
+     "end": 2254,
+     "quote": "BRI"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 2424,
+    "end": 2435,
+    "quote": "BRI Project"
+   },
+   "meaning": {
+    "start": 2095,
+    "end": 2416,
+    "quote": "a research project being conducted by  the Biotechnology Research Institute (\"BRI\"), which involves the molecular re-engineering of a Methylotroph owned by BRI and the development  of a lab scale fermentation design for using the re-engineered Methylotroph to make succinic acid or salts thereof from a methanol feedstock"
+   },
+   "uses": [
+    {
+     "start": 2424,
+     "end": 2435,
+     "quote": "BRI Project"
+    },
+    {
+     "start": 2443,
+     "end": 2454,
+     "quote": "BRI Project"
+    },
+    {
+     "start": 3296,
+     "end": 3307,
+     "quote": "BRI Project"
+    },
+    {
+     "start": 3638,
+     "end": 3649,
+     "quote": "BRI Project"
+    },
+    {
+     "start": 4073,
+     "end": 4084,
+     "quote": "BRI Project"
+    },
+    {
+     "start": 4207,
+     "end": 4218,
+     "quote": "BRI Project"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 2652,
+    "end": 2658,
+    "quote": "MCC-17"
+   },
+   "meaning": {
+    "start": 2622,
+    "end": 2650,
+    "quote": "a Corynebacteria biocatalyst"
+   },
+   "uses": [
+    {
+     "start": 2652,
+     "end": 2658,
+     "quote": "MCC-17"
+    },
+    {
+     "start": 2769,
+     "end": 2775,
+     "quote": "MCC-17"
+    },
+    {
+     "start": 5798,
+     "end": 5804,
+     "quote": "MCC-17"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 2710,
+    "end": 2713,
+    "quote": "MCC"
+   },
+   "meaning": {
+    "start": 2676,
+    "end": 2707,
+    "quote": "Mitsubishi Chemical Corporation"
+   },
+   "uses": [
+    {
+     "start": 2710,
+     "end": 2713,
+     "quote": "MCC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 3126,
+    "end": 3138,
+    "quote": "Sarnia Plant"
+   },
+   "meaning": {
+    "start": 2963,
+    "end": 3119,
+    "quote": "a  succinic acid production facility located at Sarnia, Ontario Canada having a maximum production capacity of 35,000 metric tons of succinic acid per  year"
+   },
+   "uses": [
+    {
+     "start": 3126,
+     "end": 3138,
+     "quote": "Sarnia Plant"
+    },
+    {
+     "start": 4545,
+     "end": 4557,
+     "quote": "Sarnia Plant"
+    },
+    {
+     "start": 5034,
+     "end": 5046,
+     "quote": "Sarnia Plant"
+    },
+    {
+     "start": 5107,
+     "end": 5119,
+     "quote": "Sarnia Plant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 3203,
+    "end": 3234,
+    "quote": "Scale-up and Production Project"
+   },
+   "meaning": {
+    "start": 3151,
+    "end": 3174,
+    "quote": "these scale-up projects"
+   },
+   "uses": [
+    {
+     "start": 3203,
+     "end": 3234,
+     "quote": "Scale-up and Production Project"
+    },
+    {
+     "start": 3327,
+     "end": 3358,
+     "quote": "Scale-up and Production Project"
+    },
+    {
+     "start": 4383,
+     "end": 4414,
+     "quote": "Scale-up and Production Project"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4416,
+    "end": 4658,
+    "quote": "subject to Bioamber hereby  agreeing to convert the demonstration-scale Pomacle France succinic acid production facility and the Sarnia Plant to solely utilize CB1 as the  biocatalyst for the production of succinic acid (and/or salts thereof)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": {
+    "start": 157,
+    "end": 171,
+    "quote": "April 15, 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "effective",
+   "at": {
+    "start": 523,
+    "end": 535,
+    "quote": "July 5, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "period",
+   "at": {
+    "start": 960,
+    "end": 973,
+    "quote": "July 5,  2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2011-09-30",
+   "role": "period",
+   "at": {
+    "start": 983,
+    "end": 1001,
+    "quote": "September 30, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2011-07-14",
+   "role": "signature",
+   "at": {
+    "start": 1541,
+    "end": 1548,
+    "quote": "7/14/11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2011-07-18",
+   "role": "signature",
+   "at": {
+    "start": 1553,
+    "end": 1560,
+    "quote": "7/18/11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": {
+    "start": 1780,
+    "end": 1795,
+    "quote": "April 15 , 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2011-07-05",
+   "role": "other",
+   "at": {
+    "start": 1811,
+    "end": 1824,
+    "quote": "July 5 , 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2010-04-15",
+   "role": "other",
+   "at": {
+    "start": 1959,
+    "end": 1973,
+    "quote": "April 15, 2010"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3879,
+    "end": 3895,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2011-10-19",
+   "role": "signature",
+   "at": {
+    "start": 6266,
+    "end": 6276,
+    "quote": "10/19/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2011-10-15",
+   "role": "signature",
+   "at": {
+    "start": 6374,
+    "end": 6390,
+    "quote": "October 15, 2011"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t3",
+    "t4"
+   ],
+   "at": {
+    "start": 939,
+    "end": 1001,
+    "quote": "during the period of July 5,  2011, through September 30, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": {
+    "start": 3659,
+    "end": 3869,
+    "quote": "the Methylotroph (or re-engineered Methylotroph) demonstrates  the ability to produce succinic acid (or salts thereof) from any feedstock at a concentration of [***] grams/liter succinic acid (or salts thereof)"
+   },
+   "at": {
+    "start": 3650,
+    "end": 3869,
+    "quote": "up until the Methylotroph (or re-engineered Methylotroph) demonstrates  the ability to produce succinic acid (or salts thereof) from any feedstock at a concentration of [***] grams/liter succinic acid (or salts thereof)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 3899,
+    "end": 4001,
+    "quote": "the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels of succinic acid"
+   },
+   "at": {
+    "start": 3872,
+    "end": 4001,
+    "quote": "Within thirty (30) days of the Methylotroph (or re-engineered Methylotroph) demonstrating such production levels of succinic acid"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 700,
+    "end": 708,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 709,
+    "end": 757,
+    "quote": "the terms and conditions of this First Amendment"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 887,
+    "end": 892,
+    "quote": "allow"
+   },
+   "action": {
+    "start": 927,
+    "end": 1091,
+    "quote": "apply [***] during the period of July 5,  2011, through September 30, 2011, to perform the Work Plan in addition to the [***] specified in the unamended Section 2.2"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "The redacted figures are numbers of FTEs, so they are not amounts",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 1160,
+    "end": 1164,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1165,
+    "end": 1216,
+    "quote": "be as provided for the original FTEs in Section 2.2"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Judgement call. Nothing else here orders the payment for the extra FTEs. The payer isn't named; read as BioAmber because Cargill supplies the FTEs",
+   "found_by": "settling",
+   "disputed": "\"will be as provided for the original FTEs in Section 2.2\" only says how terms are set, the payment is ordered in Section 2.2, and no payer is named here. Should be: not a norm"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 3625,
+    "end": 3628,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3629,
+    "end": 3649,
+    "quote": "fund the BRI Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 4012,
+    "end": 4016,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4018,
+    "end": 4084,
+    "quote": "cease any further funding and/or other support for the BRI Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 4103,
+    "end": 4107,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4108,
+    "end": 4218,
+    "quote": "require that any unexpended funds received from  Bioamber be utilized for a project other than the BRI Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 4367,
+    "end": 4370,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4371,
+    "end": 4414,
+    "quote": "conduct the Scale-up and Production Project"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 4436,
+    "end": 4455,
+    "quote": "hereby  agreeing to"
+   },
+   "action": {
+    "start": 4456,
+    "end": 4658,
+    "quote": "convert the demonstration-scale Pomacle France succinic acid production facility and the Sarnia Plant to solely utilize CB1 as the  biocatalyst for the production of succinic acid (and/or salts thereof)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4676,
+    "end": 4680,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4681,
+    "end": 4765,
+    "quote": "be carried out according to the provisions of Section 5.9  of the Commercial License"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4971,
+    "end": 4975,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4976,
+    "end": 5194,
+    "quote": "put in place agreements with the owners/operators of the  Sarnia Plant that will enable Bioamber to require such conversion of the Sarnia Plant to solely use CB1 for the manufacture of succinic acid as  described above"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 5346,
+    "end": 5351,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5352,
+    "end": 5593,
+    "quote": "use best efforts to obtain regulatory approvals for the use of the CB1 Strain in all countries where Bioamber and/or a Bioamber  licensee are using any strain other than the CB1 strain for the production of succinic acid and/or salts thereof"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5618,
+    "end": 5623,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5624,
+    "end": 5720,
+    "quote": "use  best efforts to scale up the CB1 Strain and fermentation protocols utilizing the CB1 Strain"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 825,
+    "end": 865,
+    "quote": "Section 2.2 of the Development Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1080,
+    "end": 1091,
+    "quote": "Section 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 1205,
+    "end": 1216,
+    "quote": "Section 2.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3485,
+    "end": 3526,
+    "quote": "Section 13.9 of the Development Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3573,
+    "end": 3584,
+    "quote": "the Section"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 4229,
+    "end": 4242,
+    "quote": "Section 13.10"
+   },
+   "external": true,
+   "note": "Printed again in this amendment, but it is a clause of the agreement being changed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "notwithstanding",
+   "external": true,
+   "at": {
+    "start": 4344,
+    "end": 4356,
+    "quote": "section 13.9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4727,
+    "end": 4765,
+    "quote": "Section 5.9  of the Commercial License"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4820,
+    "end": 4835,
+    "quote": "item (iv) above"
+   },
+   "note": "No item (iv) is printed here; it sits in Section 5.9 of the Commercial License",
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5238,
+    "end": 5275,
+    "quote": "Section 5.9 of the Commercial License"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5322,
+    "end": 5333,
+    "quote": "the Section"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5987,
+    "end": 6025,
+    "quote": "Section 5.9 of the  Commercial License"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": []
+}

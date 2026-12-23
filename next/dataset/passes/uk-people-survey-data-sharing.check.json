@@ -1,0 +1,49 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 135,
+ "not_shown": [
+  "l9",
+  "n14",
+  "n15",
+  "n27",
+  "n38",
+  "n49",
+  "n56",
+  "n64",
+  "x12",
+  "x14"
+ ],
+ "disputed": {
+  "x16": {
+   "why": "'Depending on the details of the request' does not clearly switch the duties on or off."
+  },
+  "q1": {
+   "why": "Reporting 'Any breach under relevant data protection legislation' concerns data breaches generally, not clearly failure of the compliance duty n16."
+  },
+  "n19": {
+   "why": "Later readers split on type: \"will\" promise with a limit; \"limited to\" is ruled obligation, no \"not\" / \"will only process\" restricts, like \"may only\": prohibition. LATER",
+   "should": "obligation"
+  },
+  "n21": {
+   "why": "Later readers split on counterparties: Cabinet Office's supplier arrangement, permitted as against participating organisations / Qualtrics holds the data; other side is the joint controllers, both.",
+   "should": "Participating organisations"
+  },
+  "n49": {
+   "why": "Later readers split on deadlines: \"search and respond within one month\" puts both verbs under one limit / \"within one month\" modifies \"respond\", a separate act from the search.",
+   "should": "\"within one month of the original request\" [71]"
+  },
+  "n52": {
+   "why": "Later readers split on counterparties: requestor is a stranger; the memorandum's other side is the participating organisations LATER / Requestor is a stranger; the other side of the MOU is the organisations. / requestor is a stranger, yet the promise is also made to participating organisations",
+   "should": "Participating organisations"
+  },
+  "n69": {
+   "why": "Later readers split on bearers: section 6A has Cabinet Office holding the survey data; compare [82] and [88] / No actor named; organisations also receive data, so not plain.",
+   "should": "Cabinet Office"
+  },
+  "n76": {
+   "why": "Later readers split on counterparties: list covers organisations' managers; organisations are the plain other side LATER / Operator removes on Cabinet Office notice; other side is the organisations. / individuals are strangers and the passive does not show whose duty or to whom",
+   "should": "Participating organisations"
+  }
+ }
+}

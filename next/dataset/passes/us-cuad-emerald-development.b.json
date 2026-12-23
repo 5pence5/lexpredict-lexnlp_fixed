@@ -1,0 +1,1950 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "at": "2|ARTICLE 1",
+   "heading": "PREAMBLE"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "at": "5|ARTICLE 2",
+   "heading": "RESPONSIBILITIES"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "5|2.1 EHS",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "6|2.2 EHS:",
+   "heading": "EHS",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2a",
+   "label": "2.2(a)",
+   "at": "6|(a) Provide",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2b",
+   "label": "2.2(b)",
+   "at": "7|(b) Provide",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2c",
+   "label": "2.2(c)",
+   "at": "7|(c) Provide",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "8|2.3 EHN:",
+   "heading": "EHN",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3a",
+   "label": "2.3(a)",
+   "at": "8|(a) Provide",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3b",
+   "label": "2.3(b)",
+   "at": "9|(b) Dr.",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3c",
+   "label": "2.3(c)",
+   "at": "10|(c) Provide",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "at": "11|ARTICLE 3",
+   "heading": "DEFINITION OF SCOPE"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "11|3.1 Licensing",
+   "heading": "Licensing rights",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "12|3.2 Exclusivity",
+   "heading": "Exclusivity",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "13|3.3 Additional",
+   "heading": "Additional Services",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "at": "14|ARTICLE 4",
+   "heading": "PROPERTY RIGHTS"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "14|4.1 EHS",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "at": "18|ARTICLE 5",
+   "heading": "COMPENSATION"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "18|5.1 Payment",
+   "heading": "Payment for Services",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "19|5.2 Options",
+   "heading": "Options",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "20|5.3 Royalty",
+   "heading": "Royalty/Commission Payments",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "24|5.4 Ownership",
+   "heading": "Ownership in EHN",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "at": "24|5.5 Expenses",
+   "heading": "Expenses and Travel",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "at": "27|5.6 Withholdings",
+   "heading": "Withholdings and Taxes",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "at": "28|5.7 Instructions",
+   "heading": "Instructions for Payment",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "at": "32|5.8. EHS",
+   "heading": "EHS or EHN Benefits",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "at": "33|ARTICLE 6",
+   "heading": "TERM and TERMINATION of AGREEMENT"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "33|6.1 Term",
+   "heading": "Term",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.1a",
+   "label": "6.1(a)",
+   "at": "33|(a) Dr.",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.1b",
+   "label": "6.1(b)",
+   "at": "35|(b) Except",
+   "parent": "c6.1"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "37|6.2 Termination",
+   "heading": "Termination",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "38|6.3 Effect",
+   "heading": "Effect of Termination",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3a",
+   "label": "6.3(a)",
+   "at": "39|(a) If",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c6.3b",
+   "label": "6.3(b)",
+   "at": "40|(b) If",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c6.3c",
+   "label": "6.3(c)",
+   "at": "41|(c) If",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "at": "42|ARTICLE 7",
+   "heading": "CONFIDENTIAL INFORMATION"
+  },
+  {
+   "id": "c7i",
+   "label": "7(i)",
+   "at": "44|(i) is or",
+   "parent": "c7"
+  },
+  {
+   "id": "c7ii",
+   "label": "7(ii)",
+   "at": "44|(ii) is lawfully",
+   "parent": "c7"
+  },
+  {
+   "id": "c7iii",
+   "label": "7(iii)",
+   "at": "45|(iii) was known",
+   "parent": "c7"
+  },
+  {
+   "id": "c7iv",
+   "label": "7(iv)",
+   "at": "48|(iv) is independently",
+   "parent": "c7"
+  },
+  {
+   "id": "c7v",
+   "label": "7(v)",
+   "at": "48|(v) is the subject",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "Article 8",
+   "at": "51|ARTICLE 8",
+   "heading": "NOTICES"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "at": "51|(a) on the same",
+   "parent": "c8"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "at": "51|(b) on the next",
+   "parent": "c8"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "at": "51|(c) within",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "Article 9",
+   "at": "56|ARTICLE 9",
+   "heading": "GENERAL LEGAL MATTERS"
+  },
+  {
+   "id": "c9.1",
+   "label": "9(1)",
+   "at": "56|(1)",
+   "heading": "Governing Law, Venue, Amendments and Merger",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9(2)",
+   "at": "58|(2)",
+   "heading": "Waiver",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.3",
+   "label": "9(3)",
+   "at": "59|(3)",
+   "heading": "Enforceability of Clauses",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.4",
+   "label": "9(4)",
+   "at": "60|(4)",
+   "heading": "Consent Required",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.5",
+   "label": "9(5)",
+   "at": "65|(5)",
+   "heading": "Warranty of Authority",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.6",
+   "label": "9(6)",
+   "at": "66|(6)",
+   "heading": "Disputes",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.7",
+   "label": "9(7)",
+   "at": "70|(7)",
+   "heading": "Entire Agreement",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.8",
+   "label": "9(8)",
+   "at": "71|(8)",
+   "heading": "Force Majeure",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.9",
+   "label": "9(9)",
+   "at": "73|(9)",
+   "heading": "Counterparts",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.10",
+   "label": "9(10)",
+   "at": "74|(10)",
+   "heading": "Electronic Means",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.11",
+   "label": "9(11)",
+   "at": "75|(11)",
+   "heading": "Assignment",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.6i",
+   "label": "9(6)(i)",
+   "at": "68|(i) the AAA",
+   "parent": "c9.6"
+  },
+  {
+   "id": "c9.6ii",
+   "label": "9(6)(ii)",
+   "at": "68|(ii) either",
+   "parent": "c9.6"
+  }
+ ],
+ "end": "76|In witness",
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Emerald Health Sciences Inc.",
+   "kind": "company",
+   "role": "EHS",
+   "aliases": [
+    "EHS"
+   ],
+   "at": "2|Emerald Health Sciences Inc."
+  },
+  {
+   "id": "p2",
+   "name": "Emerald Health Nutraceuticals Inc.",
+   "kind": "company",
+   "role": "EHN",
+   "aliases": [
+    "EHN"
+   ],
+   "at": "3|Emerald Health Nutraceuticals Inc."
+  },
+  {
+   "id": "p3",
+   "name": "Michael T. Murray, N.D.",
+   "kind": "person",
+   "role": "Dr. Murray",
+   "aliases": [
+    "Dr. Murray",
+    "Michael T. Murray, N.D"
+   ],
+   "not_in": [
+    "Dr. Murray Products"
+   ],
+   "at": "3|Michael T. Murray, N.D."
+  },
+  {
+   "id": "p4",
+   "name": "American Arbitration Association",
+   "kind": "company",
+   "role": "AAA",
+   "aliases": [
+    "AAA"
+   ],
+   "at": "67|American Arbitration Association"
+  },
+  {
+   "id": "p5",
+   "name": "Judicial Dispute Resolution of Phoenix, AZ",
+   "kind": "company",
+   "aliases": [
+    "Judicial Dispute Resolution of Phoenix"
+   ],
+   "at": "68|Judicial Dispute Resolution of Phoenix, AZ"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2|Agreement\"",
+   "meaning": "2|Consulting and Licensing Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2|Effective Date",
+   "meaning": "2|1st day of September 2016"
+  },
+  {
+   "id": "d3",
+   "term": "3#1|EHS",
+   "meaning": "2|Emerald Health Sciences Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "3#1|EHN",
+   "meaning": "3|Emerald Health Nutraceuticals Inc.",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "3#1|Dr. Murray",
+   "meaning": "3|Michael T. Murray, N.D.",
+   "party": "p3"
+  },
+  {
+   "id": "d6",
+   "term": "5|Products",
+   "meaning": "5|any product >> which EHS or EHN sells"
+  },
+  {
+   "id": "d7",
+   "term": "34#1|Services Term",
+   "meaning": "34|from the Effective Date until December 31, 2018"
+  },
+  {
+   "id": "d8",
+   "term": "19#2|Options",
+   "meaning": "19|options to purchase 25,000 shares of EHS common stock at their then fair market value"
+  },
+  {
+   "id": "d9",
+   "term": "20|net sales",
+   "meaning": "20|gross sales minus returns"
+  },
+  {
+   "id": "d10",
+   "term": "20#2|Dr. >> Murray Products",
+   "meaning": "20#1|any products >> developed by Dr. Murray for EHN"
+  },
+  {
+   "id": "d11",
+   "term": "43|Confidential Information",
+   "meaning": "43|proprietary information, technical data >> other business information"
+  },
+  {
+   "id": "d12",
+   "term": "67|AAA",
+   "meaning": "67|American Arbitration Association",
+   "party": "p4"
+  },
+  {
+   "id": "d13",
+   "term": "71#2|Force Majeure",
+   "meaning": "71|an event that is beyond >> of the affected party)"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "11|unless specifically approved by Dr. >> of his approval"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "21|for as long as the Dr. Murray Products are being sold"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "25#1|subject to prior approval in each case"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "26|subject to prior approval in each case"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "32|except as set forth in Section 5"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "36|for as long as the Dr. >> Murray Products are being sold"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "38|should Dr. Murray be in breach of this Agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "42|except as required by law"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "49|If the disclosure of any such confidential information >> of this Agreement"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "56|except by a writing signed by both parties"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "60|without the written consent of the party being bound"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "68|if the parties cannot agree upon such mediator or arbitrator"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "72|In such event"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "75|without EHS's written consent"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "2|1st day of September 2016",
+   "value": "2016-09-01"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "period",
+   "at": "18|twelve months",
+   "value": "12",
+   "unit": "month"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "deadline",
+   "at": "22|30st day of January"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "period",
+   "at": "22|12 months",
+   "value": "12",
+   "unit": "month"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "period",
+   "at": "23|12 Months",
+   "value": "12",
+   "unit": "month"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "expiry",
+   "at": "34|December 31, 2018",
+   "value": "2018-12-31"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "renewal",
+   "at": "34|two-year",
+   "value": "2",
+   "unit": "year"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": "34|ninety (90) days",
+   "value": "90",
+   "unit": "day"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "term",
+   "at": "35|ten years",
+   "value": "10",
+   "unit": "year"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "notice",
+   "at": "37|60 days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "period",
+   "at": "51|three (3) days",
+   "value": "3",
+   "unit": "day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "deadline",
+   "at": "67|sixty (60) days",
+   "value": "60",
+   "unit": "day"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "role": "other",
+   "at": "17|2/18/2020",
+   "value": "2020-02-18"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "role": "other",
+   "at": "31|2/18/2020",
+   "value": "2020-02-18"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "role": "other",
+   "at": "47|2/18/2020",
+   "value": "2020-02-18"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "other",
+   "at": "62|2/18/2020",
+   "value": "2020-02-18"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "other",
+   "at": "78|2/18/2020",
+   "value": "2020-02-18"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "role": "other",
+   "at": "83|2/18/2020",
+   "value": "2020-02-18"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "6|During any Services Term",
+   "anchor": "6|Services Term"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "8|During any Services Term",
+   "anchor": "8|Services Term"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": "18|at the end of each month during the first twelve months that this agreement is in effect",
+   "times": [
+    "t2"
+   ],
+   "anchor": "18|end of each month"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "19|Upon execution of this Agreement >> this Agreement is active",
+   "anchor": "19|execution of this Agreement"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "at": "22|no later than the 30st day of January",
+   "times": [
+    "t3"
+   ]
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "24|Upon execution of this agreement",
+   "anchor": "24|execution of this agreement"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "34|from the Effective Date until December 31, 2018",
+   "times": [
+    "t6"
+   ],
+   "anchor": "34|Effective Date"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "at": "34|at least ninety (90) days prior to the end >> any renewed Services Term",
+   "times": [
+    "t8"
+   ],
+   "anchor": "34|end of the initial Services Term or any renewed Services Term"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": "37|60 days written notice",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "38|immediately"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": "50|as a condition to such disclosure",
+   "anchor": "50|such disclosure"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "67|no more than sixty (60) days after written notice from the party requesting such mediation",
+   "times": [
+    "t12"
+   ],
+   "anchor": "67|written notice from the party requesting such mediation"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "72|prompt"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "72|as rapidly as possible"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "fee",
+   "at": "18|$8,333 per month",
+   "value": "8333",
+   "currency": "USD",
+   "per": "month"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "option price",
+   "at": "19|their then fair market value"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "role": "equity",
+   "at": "24|5%",
+   "value": "5",
+   "base": "24|equity ownership in EHN"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$2,000,001",
+   "value": "2000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$3,500,000",
+   "value": "3500000",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$150,000",
+   "value": "150000",
+   "currency": "USD"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$3,500,001",
+   "value": "3500001",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$5,000,000",
+   "value": "5000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$250,000",
+   "value": "250000",
+   "currency": "USD"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$5,000,001",
+   "value": "5000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$10,000,000",
+   "value": "10000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$350,000",
+   "value": "350000",
+   "currency": "USD"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$10,000,001",
+   "value": "10000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$25,000,000",
+   "value": "25000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$500,000",
+   "value": "500000",
+   "currency": "USD"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$25,000,001",
+   "value": "25000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$50,000,000",
+   "value": "50000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$1,000,000",
+   "value": "1000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$50,000,001",
+   "value": "50000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$75,000,000",
+   "value": "75000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$1,500,000",
+   "value": "1500000",
+   "currency": "USD"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23|$75,000,001",
+   "value": "75000001",
+   "currency": "USD"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23#1|$100,000,000",
+   "value": "100000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$2,000,000",
+   "value": "2000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "role": "threshold",
+   "at": "23#2|$100,000,000",
+   "value": "100000000",
+   "currency": "USD"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "role": "royalty",
+   "at": "23|$2,500,000",
+   "value": "2500000",
+   "currency": "USD"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "5|bear all costs >> which EHS or EHN sells",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "5|shall"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "6|Provide guidance and/or lead >> delivery of these compounds",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "6|shall",
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "7#1|Provide guidance >> EHS cannabinoid portfolio",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "6|shall",
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": "7|Provide such other services related to the foregoing as EHS may reasonably request from time to time",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "6|shall",
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": "8|Provide advice >> sales, and product education",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "8|shall",
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "9|act as public and private advocate >> marketing efforts",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "9|will",
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": "10|Provide such other services related to the foregoing as EHN may reasonably request from time to time",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "8|shall",
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "action": "11|use Dr. Murray's name or likeness on its products or product marketing materials",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "11|shall not",
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "action": "12|directly assist in the development >> EHS or EHN",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "12|shall not"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": "18|pay Dr. Murray $8,333 per month",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "18|will",
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "19|grant Dr. Murray options >> (the \"Options\")",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "19|will",
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "20|receive an annual royalty >> for EHN",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "20#2|will",
+   "conditions": [
+    "x2"
+   ],
+   "note": "Phrased from the payee's side; payer read as EHN, whose products these are."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "22|be paid",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "22|will",
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25",
+    "a26"
+   ],
+   "note": "Payer not named; read as EHN."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": "21|be listed on Schedule A attached hereto",
+   "bearers": [],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "21|will",
+   "note": "Who lists them is not said."
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "24|issue to Dr. Murray sufficient shares >> equity ownership in EHN",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "24|will",
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "25|be reimbursed, including but not limited to travel expenses >> hotels and meals",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "25|will",
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "26|reimburse Dr. Murray for all reasonable expenses >> directed activities",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "26|agrees to",
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "27|be responsible for all federal or state withholdings and taxes",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "27#1|shall"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": "27|indemnify EHS or EHN for any actions brought against EHS or EHN with respect thereto",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "27#2|shall"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": "28|be paid to: >> as directed by Dr. Murray",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "28|shall"
+  },
+  {
+   "id": "n21",
+   "type": "exemption",
+   "action": "32|neither Dr. Murray nor >> as a consultant or employee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "32|agree",
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": "34|be performed",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "trigger": "34#1|shall",
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "action": "34|written notice is given by either party >> not to renew the Services Term of this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "36|continue in perpetuity",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "36|shall",
+   "conditions": [
+    "x6"
+   ],
+   "amounts": [
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25",
+    "a26"
+   ],
+   "note": "Royalty payer read as EHN."
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "action": "37|terminate any Services Term >> to the other party",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "37|may",
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "action": "38|terminate the Services Term without notice",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "38|may",
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "action": "42|disclose to any third parties, >> any Confidential Information",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "42|shall",
+   "conditions": [
+    "x8"
+   ],
+   "note": "'Neither ... shall disclose'."
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": "50|cause such third party to enter into a non-disclosure Agreement with EHS and/or Dr. Murray",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": "50|shall",
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": "51|be in writing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "51#1|shall"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": "52|be given to the parties >> notice given hereunder",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "52|shall"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "action": "56|be amended",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "56|may not",
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": "57|to the federal courts located in Arizona >> relating to this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "57|consent"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "action": "60|bind the other party to any agreement or obligation to any third person",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "60|may",
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": "63|be solely responsible for the acts of their respective employees, contractors and agents",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "63#2|shall"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": "64|be made only by a duly authorized officer of that party",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "64#2|shall"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": "66|first attempt to resolve >> conducted in Phoenix, Arizona",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "66|shall",
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": "67|settled by binding arbitration >> American Arbitration Association (AAA)",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "67#2|shall"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "action": "68|mediate or arbitrate the dispute",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "68|shall not"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": "68|select one of its mediators/arbitrators to serve pursuant to this Agreement",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "68#3|shall",
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "action": "68|apply to any court of competent jurisdiction >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "68#1|may"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "action": "69|recover its costs >> as applicable",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "69|shall be entitled to"
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "action": "71|be responsible for any failure to timely perform due to a \"Force Majeure\" event",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "71|shall not"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": "72|give prompt written notice to the other party of the cause",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "72#1|shall",
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": "72|take whatever reasonable steps >> as rapidly as possible",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "trigger": "72#2|shall",
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": "74|be sent by mail to the above address",
+   "bearers": [],
+   "counterparties": [],
+   "trigger": "74|shall",
+   "note": "Who sends the confirming copy is not said."
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "action": "75|assign any of its or his rights or obligations to any other person or entity",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": "75|shall not",
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "action": "75|be withheld or granted in EHS's discretion",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "trigger": "75|may"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "6|Article 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "8|Article 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "21|Schedule A",
+   "note": "Schedule A is not attached."
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "32|Section 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "35|Sections 6.1 (a) or 6.2(b)",
+   "targets": [
+    "c6.1a"
+   ],
+   "note": "There is no 6.2(b); probably 6.3(b) is meant."
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "39|Section 6.2",
+   "targets": [
+    "c6.2"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "40|Sections 2.1, 3.1, >> 8 and 9",
+   "targets": [
+    "c2.1",
+    "c3.1",
+    "c3.2",
+    "c4.1",
+    "c5.2",
+    "c5.3",
+    "c7",
+    "c8",
+    "c9"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "40|Section 6.2",
+   "targets": [
+    "c6.2"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "40|Sections 4, 5 >> 8 and 9",
+   "targets": [
+    "c4",
+    "c5",
+    "c7",
+    "c8",
+    "c9"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "41|Section 6.2",
+   "targets": [
+    "c6.2"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "41|Sections 2.1, 3.1, >> 8 and 9",
+   "targets": [
+    "c2.1",
+    "c3.1",
+    "c3.2",
+    "c4.1",
+    "c5.3",
+    "c7",
+    "c8",
+    "c9"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n26",
+   "at": "38|Dr. Murray be in breach of this Agreement"
+  }
+ ]
+}

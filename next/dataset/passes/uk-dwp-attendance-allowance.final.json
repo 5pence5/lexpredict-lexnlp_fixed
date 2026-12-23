@@ -515,7 +515,8 @@
    "note": "\"SSWP\" is left out as an alias: it is only used inside the title of the MoU.",
    "not_in": [
     "DWP and Scottish Government Joint Communications Framework"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -530,14 +531,16 @@
    "not_in": [
     "DWP and Scottish Government Joint Communications Framework",
     "Scottish Government Joint Communications Framework"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p3",
    "name": "Social Security Scotland",
    "kind": "public_body",
    "at": "9|Social Security Scotland",
-   "note": "Part of the Scottish side (clause 1.2), but given duties by name in 5.7 and 14.1."
+   "note": "Part of the Scottish side (clause 1.2), but given duties by name in 5.7 and 14.1. Standing was a judgement call: two readers differed.",
+   "standing": "contracting"
   },
   {
    "id": "p4",
@@ -548,7 +551,8 @@
     "OAG"
    ],
    "at": "59|Office of the Advocate General",
-   "note": "Not a signatory, but given duties in clause 8."
+   "note": "Not a signatory, but given duties in clause 8.",
+   "standing": "other"
   }
  ],
  "definitions": [

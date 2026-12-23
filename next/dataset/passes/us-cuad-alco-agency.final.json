@@ -259,7 +259,8 @@
     "Lessor",
     "LESSOR"
    ],
-   "at": "3|General Electric Capital Corporation"
+   "at": "3|General Electric Capital Corporation",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -270,7 +271,8 @@
     "Company",
     "COMPANY"
    ],
-   "at": "3|Duckwall-Alco Stores, Inc."
+   "at": "3|Duckwall-Alco Stores, Inc.",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -281,7 +283,8 @@
     "Suppliers"
    ],
    "at": "9#1|Supplier",
-   "note": "Not a signatory. Defined label; the Lessor's payment and the Company's disclosure are owed to it."
+   "note": "Not a signatory. Defined label; the Lessor's payment and the Company's disclosure are owed to it.",
+   "standing": "other"
   }
  ],
  "definitions": [
@@ -467,7 +470,7 @@
   },
   {
    "id": "l4",
-   "relation": "before",
+   "relation": "by",
    "anchor": "27|Lease Commencement Date for any Schedule",
    "at": "27|On or before the Lease Commencement Date for any Schedule"
   },
@@ -595,20 +598,6 @@
    ],
    "conditions": [
     "x1"
-   ]
-  },
-  {
-   "id": "n5",
-   "type": "right",
-   "trigger": "13|may",
-   "action": "13|enter into Equipment Schedules to the Lease",
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
    ]
   },
   {

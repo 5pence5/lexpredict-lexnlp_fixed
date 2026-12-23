@@ -1,0 +1,2141 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "12|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "14|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "15|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "16|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "21|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "31|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "33|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "35|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "39|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "46|10."
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "47|11."
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "48|12."
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "57|13."
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "69|14."
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "78|15."
+  },
+  {
+   "id": "c1(A)",
+   "label": "1(A)",
+   "at": "12|(A)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1(B)",
+   "label": "1(B)",
+   "at": "13|(B)",
+   "parent": "c1"
+  },
+  {
+   "id": "c4(A)",
+   "label": "4(A)",
+   "at": "16|(A)",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(B)",
+   "label": "4(B)",
+   "at": "19|(B)",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(C)",
+   "label": "4(C)",
+   "at": "20|(C)",
+   "parent": "c4"
+  },
+  {
+   "id": "c5(A)",
+   "label": "5(A)",
+   "at": "21|(A)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(B)",
+   "label": "5(B)",
+   "at": "26|(B)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(C)",
+   "label": "5(C)",
+   "at": "29|(C)",
+   "parent": "c5"
+  },
+  {
+   "id": "c5(D)",
+   "label": "5(D)",
+   "at": "30|(D)",
+   "parent": "c5"
+  },
+  {
+   "id": "c6(A)",
+   "label": "6(A)",
+   "at": "31|(A)",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(B)",
+   "label": "6(B)",
+   "at": "32|(B)",
+   "parent": "c6"
+  },
+  {
+   "id": "c7(A)",
+   "label": "7(A)",
+   "at": "33|(A)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7(B)",
+   "label": "7(B)",
+   "at": "34|(B)",
+   "parent": "c7"
+  },
+  {
+   "id": "c8(A)",
+   "label": "8(A)",
+   "at": "35|(A)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(B)",
+   "label": "8(B)",
+   "at": "37|(B)",
+   "parent": "c8"
+  },
+  {
+   "id": "c8(C)",
+   "label": "8(C)",
+   "at": "38|(C)",
+   "parent": "c8"
+  },
+  {
+   "id": "c9(A)",
+   "label": "9(A)",
+   "at": "39|(A)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(B)",
+   "label": "9(B)",
+   "at": "40|(B)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(C)",
+   "label": "9(C)",
+   "at": "41|(C)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(D)",
+   "label": "9(D)",
+   "at": "42|(D)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(E)",
+   "label": "9(E)",
+   "at": "43|(E)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(F)",
+   "label": "9(F)",
+   "at": "44|(F)",
+   "parent": "c9"
+  },
+  {
+   "id": "c9(G)",
+   "label": "9(G)",
+   "at": "45|(G)",
+   "parent": "c9"
+  },
+  {
+   "id": "c12(A)",
+   "label": "12(A)",
+   "at": "48|(A)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(B)",
+   "label": "12(B)",
+   "at": "51|(B)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(C)",
+   "label": "12(C)",
+   "at": "52|(C)",
+   "parent": "c12"
+  },
+  {
+   "id": "c12(D)",
+   "label": "12(D)",
+   "at": "53|(D)",
+   "parent": "c12"
+  },
+  {
+   "id": "c13(A)",
+   "label": "13(A)",
+   "at": "58|(A)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(B)",
+   "label": "13(B)",
+   "at": "60|(B)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(C)",
+   "label": "13(C)",
+   "at": "61|(C)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(D)",
+   "label": "13(D)",
+   "at": "64|(D)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(E)",
+   "label": "13(E)",
+   "at": "65|(E)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(F)",
+   "label": "13(F)",
+   "at": "66|(F)",
+   "parent": "c13"
+  },
+  {
+   "id": "c13(G)",
+   "label": "13(G)",
+   "at": "67|(G)",
+   "parent": "c13"
+  },
+  {
+   "id": "c14(A)",
+   "label": "14(A)",
+   "at": "69|(A)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(B)",
+   "label": "14(B)",
+   "at": "70|(B)",
+   "parent": "c14"
+  },
+  {
+   "id": "c14(C)",
+   "label": "14(C)",
+   "at": "71|(C)",
+   "parent": "c14"
+  },
+  {
+   "id": "c4(A)(1)",
+   "label": "4(A)(1)",
+   "at": "17|(1)",
+   "parent": "c4(A)"
+  },
+  {
+   "id": "c4(A)(2)",
+   "label": "4(A)(2)",
+   "at": "18|(2)",
+   "parent": "c4(A)"
+  },
+  {
+   "id": "c5(A)(1)",
+   "label": "5(A)(1)",
+   "at": "22|(1)",
+   "parent": "c5(A)"
+  },
+  {
+   "id": "c5(A)(2)",
+   "label": "5(A)(2)",
+   "at": "23|(2)",
+   "parent": "c5(A)"
+  },
+  {
+   "id": "c5(A)(3)",
+   "label": "5(A)(3)",
+   "at": "24|(3)",
+   "parent": "c5(A)"
+  },
+  {
+   "id": "c5(A)(4)",
+   "label": "5(A)(4)",
+   "at": "25|(4)",
+   "parent": "c5(A)"
+  },
+  {
+   "id": "c5(B)(1)",
+   "label": "5(B)(1)",
+   "at": "27|(1)",
+   "parent": "c5(B)"
+  },
+  {
+   "id": "c5(B)(2)",
+   "label": "5(B)(2)",
+   "at": "28|(2)",
+   "parent": "c5(B)"
+  },
+  {
+   "id": "c12(D)(1)",
+   "label": "12(D)(1)",
+   "at": "54|(1)",
+   "parent": "c12(D)"
+  },
+  {
+   "id": "c12(D)(2)",
+   "label": "12(D)(2)",
+   "at": "55|(2)",
+   "parent": "c12(D)"
+  },
+  {
+   "id": "c12(D)(3)",
+   "label": "12(D)(3)",
+   "at": "56|(3)",
+   "parent": "c12(D)"
+  },
+  {
+   "id": "c13(C)(1)",
+   "label": "13(C)(1)",
+   "at": "61|(1)",
+   "parent": "c13(C)"
+  },
+  {
+   "id": "c13(C)(2)",
+   "label": "13(C)(2)",
+   "at": "62|(2)",
+   "parent": "c13(C)"
+  },
+  {
+   "id": "c13(C)(3)",
+   "label": "13(C)(3)",
+   "at": "63|(3)",
+   "parent": "c13(C)"
+  },
+  {
+   "id": "c14(C)(1)",
+   "label": "14(C)(1)",
+   "at": "71|(1)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(2)",
+   "label": "14(C)(2)",
+   "at": "72|(2)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(3)",
+   "label": "14(C)(3)",
+   "at": "73|(3)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(4)",
+   "label": "14(C)(4)",
+   "at": "74|(4)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(5)",
+   "label": "14(C)(5)",
+   "at": "75|(5)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(6)",
+   "label": "14(C)(6)",
+   "at": "76|(6)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "c14(C)(7)",
+   "label": "14(C)(7)",
+   "at": "77|(7)",
+   "parent": "c14(C)"
+  },
+  {
+   "id": "cScheduleA",
+   "label": "Schedule A",
+   "at": "96|XYZ Co—Schedule A",
+   "heading": "Eligible Agreement Vessels"
+  },
+  {
+   "id": "cScheduleB",
+   "label": "Schedule B",
+   "at": "118|XYZ Co., Program Objectives"
+  },
+  {
+   "id": "cScheduleB.I",
+   "label": "Schedule B.I",
+   "at": "118|I.",
+   "parent": "cScheduleB"
+  },
+  {
+   "id": "cScheduleB.II",
+   "label": "Schedule B.II",
+   "at": "120|II.",
+   "parent": "cScheduleB"
+  },
+  {
+   "id": "cScheduleB.III",
+   "label": "Schedule B.III",
+   "at": "122|III.",
+   "parent": "cScheduleB"
+  },
+  {
+   "id": "cScheduleC",
+   "label": "Schedule C",
+   "at": "124|XYZ Co., Schedule C",
+   "heading": "Depositories for Capital Construction Fund"
+  },
+  {
+   "id": "cScheduleC.1",
+   "label": "Schedule C.1",
+   "at": "126|1.",
+   "parent": "cScheduleC"
+  },
+  {
+   "id": "cScheduleC.2",
+   "label": "Schedule C.2",
+   "at": "127|2.",
+   "parent": "cScheduleC"
+  },
+  {
+   "id": "cScheduleD",
+   "label": "Schedule D",
+   "at": "128|XYZ Co. Schedule D",
+   "heading": "Minimum Deposits"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "at": "4#1|United States of America",
+   "aliases": [
+    "United States"
+   ],
+   "not_in": [
+    "citizen of the United States",
+    "laws of the United States",
+    "built in the United States",
+    "United States foreign",
+    "United States citizenship",
+    "United States citizen",
+    "Treasury of the United States",
+    "continental United States",
+    "reconstructed in the United States",
+    "trade of the United States",
+    "United States Maritime"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Maritime Administrator",
+   "kind": "public_body",
+   "at": "4#1|Maritime Administrator",
+   "role": "Maritime Administrator",
+   "note": "represents the United States; given duties and rights by name"
+  },
+  {
+   "id": "p3",
+   "name": "Party",
+   "kind": "company",
+   "at": "4|“Party”",
+   "role": "Party",
+   "note": "template blank; duties on affiliates, agents, subsidiaries and holding companies in 9(A) are given to the Party"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "4#2|Agreement",
+   "meaning": "4|This Capital Construction Fund Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "4#2|Maritime Administrator",
+   "meaning": "4#1|Maritime Administrator, Department of Transportation",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "4|Party",
+   "meaning": "4#1|______",
+   "party": "p3"
+  },
+  {
+   "id": "d4",
+   "term": "5#2|Fund",
+   "meaning": "5|a Capital Construction Fund"
+  },
+  {
+   "id": "d5",
+   "term": "5#2|Act",
+   "meaning": "5|the Merchant Marine Act, 1936, as amended"
+  },
+  {
+   "id": "d6",
+   "term": "10#2|rules and regulations",
+   "meaning": "10|such rules and regulations >> vested in them by the Act"
+  },
+  {
+   "id": "d7",
+   "term": "6|eligible vessels",
+   "meaning": "6|as defined in 46 U.S.C. 53501"
+  },
+  {
+   "id": "d8",
+   "term": "7|qualified agreement vessels",
+   "meaning": "7|as defined in 46 U.S.C. 53501"
+  },
+  {
+   "id": "d9",
+   "term": "20|nonqualified withdrawal",
+   "meaning": "20|as that term is defined in the Act and the rules and regulations"
+  },
+  {
+   "id": "d10",
+   "term": "31|qualified withdrawals",
+   "meaning": "31|as that term is defined in the Act and the rules and regulations"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "18|Upon written notice by the Party >> obligations of the Party"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "21|Subject to any restrictions >> or this Agreement"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "30|In the event that any leased >> fund agreement"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "31|except as required by the rules and regulations"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "32|only upon the prior written consent of the Maritime Administrator"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "34|when investing assets held in the Fund"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "35|without the prior written consent of the Maritime Administrator"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "38|without the prior written consent of the Maritime Administrator"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "40|so long as the information >> Maritime Administrator"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "41|upon notice from the Maritime Administrator"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "45|whenever he may deem it necessary or desirable"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "48|In the event that the Party operates >> the rules and regulations"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": "61|except as provided in the Act and the rules and regulations"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "69|If the Maritime Administrator determines >> by the Party"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "69|after the Party has been given notice >> opportunity to be heard"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "78|if the Party shall carry out >> under this Agreement"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": "54|one year",
+   "value": "1",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "54|twenty (20) years",
+   "value": "20",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "55|one year",
+   "value": "1",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "55|ten (10) years",
+   "value": "10",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "56|ten (10) years",
+   "value": "10",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": "56|fifteen (15) years",
+   "value": "15",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": "56|five (5) years",
+   "value": "5",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": "59|thirty (30) days",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "91|Date of Execution",
+   "role": "signature"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": "29|at the time and in >> set forth therein"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "44|promptly"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "54|for a period of twenty >> final delivery",
+   "times": [
+    "t2"
+   ],
+   "anchor": "54|date of such vessel's final delivery"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "at": "55|for a period of ten >> date of such vessel's acquisition",
+   "times": [
+    "t4"
+   ],
+   "anchor": "55|date of such vessel's final delivery >> date of such vessel's acquisition"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "56|for a period of ten >> in regard to such vessel",
+   "times": [
+    "t5"
+   ],
+   "anchor": "56#1|date of the first qualified withdrawal"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": "56|for a period of five >> in regard to such vessel",
+   "times": [
+    "t7"
+   ]
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "51|within the time limits >> rules and regulations"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "58|for the term of this Agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "59|within thirty (30) days >> of its stockholders",
+   "times": [
+    "t8"
+   ],
+   "anchor": "59|annual meeting of its stockholders"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "59|promptly"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "65|promptly"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "29|one hundred percent",
+   "value": "100",
+   "role": "maximum deposit",
+   "base": "29|allowable taxable income attributable to the operation of agreement vessels"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "at": "30|the allowable percentage of the depreciation ceiling",
+   "role": "depreciation limit"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": "49|an amount of liquidated damages >> which the Party has received",
+   "per": "day",
+   "role": "damages"
+  },
+  {
+   "id": "a4",
+   "kind": "rate",
+   "at": "51|the daily rate of liquidated damages",
+   "per": "day",
+   "role": "damages"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "59|five percent",
+   "value": "5",
+   "role": "minimum shareholding",
+   "base": "59|issued and outstanding stock of each class or series"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "at": "98|50 percent",
+   "value": "50",
+   "role": "depreciation share",
+   "base": "98|depreciation ceiling"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "at": "104|100 percent",
+   "value": "100",
+   "role": "depreciation share",
+   "base": "104|depreciation ceiling"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "at": "105|0 percent",
+   "value": "0",
+   "role": "depreciation share",
+   "base": "105|depreciation ceiling"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "at": "130|$3,150",
+   "value": "3150",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "at": "130|$2,400",
+   "value": "2400",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "at": "130|$250",
+   "value": "250",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "at": "130|$5,800",
+   "value": "5800",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "at": "131|2,900",
+   "value": "2900",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "at": "131|1,500",
+   "value": "1500",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "at": "131|325",
+   "value": "325",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "at": "131|4,725",
+   "value": "4725",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "at": "132|3,000",
+   "value": "3000",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "at": "132|350",
+   "value": "350",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "at": "132|85",
+   "value": "85",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "at": "132|3,435",
+   "value": "3435",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "at": "133|2,800",
+   "value": "2800",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "at": "133|74",
+   "value": "74",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "at": "133|125",
+   "value": "125",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "at": "133|3,000",
+   "value": "3000",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "at": "134|2,850",
+   "value": "2850",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "at": "134|90",
+   "value": "90",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a27",
+   "kind": "fixed",
+   "at": "134|60",
+   "value": "60",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a28",
+   "kind": "fixed",
+   "at": "134|3,000",
+   "value": "3000",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "at": "135|2,900",
+   "value": "2900",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "at": "135|100",
+   "value": "100",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "at": "135|3,000",
+   "value": "3000",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "at": "136|3,000",
+   "value": "3000",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "at": "136#1|100",
+   "value": "100",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "at": "136|3,100",
+   "value": "3100",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "at": "137|3,100",
+   "value": "3100",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "at": "137|110",
+   "value": "110",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "at": "137|3,210",
+   "value": "3210",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "at": "138|3,250",
+   "value": "3250",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "at": "138|120",
+   "value": "120",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a40",
+   "kind": "fixed",
+   "at": "138|3,370",
+   "value": "3370",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a41",
+   "kind": "fixed",
+   "at": "139|3,200",
+   "value": "3200",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "at": "139|120",
+   "value": "120",
+   "currency": "USD",
+   "role": "minimum deposit"
+  },
+  {
+   "id": "a43",
+   "kind": "fixed",
+   "at": "139|3,320",
+   "value": "3320",
+   "currency": "USD",
+   "role": "total deposit"
+  },
+  {
+   "id": "a44",
+   "kind": "fixed",
+   "at": "140|35,960",
+   "value": "35960",
+   "currency": "USD",
+   "role": "total deposit"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|be established in the depositories listed in Schedule C hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "14|shall",
+   "action": "14|be utilized to provide >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "16|may",
+   "action": "16|be terminated",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "(1) mutual agreement is not labelled as a norm"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "21|may",
+   "action": "21|deposit, for each taxable year >> amounts representing",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "27|All receipts from the investment or reinvestment of amounts held in the Fund",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "27|shall not be permitted to",
+   "action": "27|deposit more than >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "28|The net proceeds >> have been made",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "29|shall",
+   "action": "29|make the minimum deposits set forth in Schedule D hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25",
+    "a26",
+    "a27",
+    "a28",
+    "a29",
+    "a30",
+    "a31",
+    "a32",
+    "a33",
+    "a34",
+    "a35",
+    "a36",
+    "a37",
+    "a38",
+    "a39",
+    "a40",
+    "a41",
+    "a42",
+    "a43",
+    "a44"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "29|agrees to",
+   "action": "29|deposit up to >> under this paragraph",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be calculated by using >> Schedule A hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "31#1|may",
+   "action": "31|make such qualified withdrawals >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "31#2|may",
+   "action": "31|be made without the consent of the Maritime Administrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "32|shall",
+   "action": "32|be made only >> rules and regulations",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|invest assets held >> rules and regulations",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "34|agrees",
+   "action": "34|to make such investments >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "35|agrees not to",
+   "action": "35|assign, pledge >> any assets in the Fund",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|transfer the assets >> rules and regulations",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "37|shall not",
+   "action": "37|obligate any assets in the Fund as a compensating balance",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "38|may not",
+   "action": "38|sell, transfer >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|keep its books >> rules and regulations",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "also binds affiliates, domestic agents, subsidiaries and holding companies"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "40|agrees not to",
+   "action": "40|require the duplication >> Secretary of the Treasury",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "41|agrees to",
+   "action": "41|file, upon notice >> under this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "42|may",
+   "action": "42|require by regulation >> acceptable to the Maritime Administrator",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|require the Party >> agreement vessel(s)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "44|agrees to",
+   "action": "44|submit promptly >> Schedule B hereof",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "45|is hereby authorized to",
+   "action": "45|examine and audit >> referred to in this Article",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "49#1|shall",
+   "action": "49|pay to the United States >> which the Party has received",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l3",
+    "l4",
+    "l5",
+    "l6"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "51|agrees to",
+   "action": "51|pay the daily rate >> Treasury of the United States",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l7",
+    "l3",
+    "l4",
+    "l5",
+    "l6"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "58|will",
+   "action": "58|continue to be so",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "59#1|shall",
+   "action": "59|file a supplemental affidavit >> United States citizenship",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "59#2|shall",
+   "action": "59|be promptly reported >> Maritime Administrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|be constructed or reconstructed >> in the United States",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "62#1|will",
+   "action": "62|be documented under >> so documented",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "63|Will",
+   "action": "63|be operated in >> the rules and regulations",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|meet its deposit obligations >> of this Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|promptly inform >> under the Agreement",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|faithfully conform to all rules and regulations governing the Agreement and the Fund",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "68|shall have the right",
+   "action": "68|to terminate this Agreement >> United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "69|may",
+   "action": "69|declare a breach >> nonqualified withdrawal",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "70|shall",
+   "action": "70|provide an opportunity >> of this Article 14",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "78|agrees",
+   "action": "78|that the Federal income tax benefits >> available to the Party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "12|Article 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "13|Schedule C",
+   "targets": [
+    "cScheduleC"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "14|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "15|Article 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "19|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "20|paragraphs (A) and/or (B)",
+   "targets": [
+    "c4(A)",
+    "c4(B)"
+   ]
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "22|Schedule A or B",
+   "targets": [
+    "cScheduleA",
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "23|Schedule A or B",
+   "targets": [
+    "cScheduleA",
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "24|Schedule A or B",
+   "targets": [
+    "cScheduleA",
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "25|Schedule A or B",
+   "targets": [
+    "cScheduleA",
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "27|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "28|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "notwithstanding",
+   "at": "29|paragraph (A) or (B)",
+   "targets": [
+    "c5(A)",
+    "c5(B)"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "29|Schedule D",
+   "targets": [
+    "cScheduleD"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "29|this paragraph",
+   "targets": [
+    "c5(C)"
+   ]
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "30#1|Schedule A",
+   "targets": [
+    "cScheduleA"
+   ]
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "30#2|Schedule A",
+   "targets": [
+    "cScheduleA"
+   ]
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "31|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "34|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "38|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "at": "40|paragraph (A)",
+   "targets": [
+    "c9(A)"
+   ]
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": "44|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "at": "45|this Article",
+   "targets": [
+    "c9"
+   ]
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "at": "47|Schedules A, B, C, and D",
+   "targets": [
+    "cScheduleA",
+    "cScheduleB",
+    "cScheduleC",
+    "cScheduleD"
+   ]
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "at": "48|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "at": "52|this Article",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r27",
+   "relation": "notwithstanding",
+   "at": "53|Article 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "at": "53|this Article 12",
+   "targets": [
+    "c12"
+   ]
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "at": "56|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "at": "60|Schedule A",
+   "targets": [
+    "cScheduleA"
+   ]
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "at": "61|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "at": "64|Article 5",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "r33",
+   "relation": "notwithstanding",
+   "at": "68|Article 4",
+   "targets": [
+    "c4"
+   ]
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "at": "70|Paragraph (A) of this Article 14",
+   "targets": [
+    "c14(A)"
+   ]
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "at": "71|Schedule B",
+   "targets": [
+    "cScheduleB"
+   ]
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "at": "73|Schedule D",
+   "targets": [
+    "cScheduleD"
+   ]
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "at": "75|Article 9",
+   "targets": [
+    "c9"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "at": "48|operates any qualified agreement vessel >> the rules and regulations",
+   "norm": "n27",
+   "scope": "duty",
+   "duty": "n34"
+  },
+  {
+   "id": "q2",
+   "at": "68|Breach of this warranty",
+   "norm": "n38",
+   "scope": "clause",
+   "clause": "c13(G)"
+  },
+  {
+   "id": "q3",
+   "at": "69|any substantial obligation >> by the Party",
+   "norm": "n39",
+   "scope": "agreement"
+  },
+  {
+   "id": "q4",
+   "at": "72|Obligating the assets in the Fund as a compensating balance",
+   "norm": "n39",
+   "scope": "duty",
+   "duty": "n18"
+  },
+  {
+   "id": "q5",
+   "at": "73|Failure to make deposits required in Schedule D hereof",
+   "norm": "n39",
+   "scope": "duty",
+   "duty": "n8"
+  },
+  {
+   "id": "q6",
+   "at": "75|Failure to submit reports >> Article 9 hereof",
+   "norm": "n39",
+   "scope": "clause",
+   "clause": "c9"
+  },
+  {
+   "id": "q7",
+   "at": "77|Failure by the Party to comply >> or this Agreement",
+   "norm": "n39",
+   "scope": "agreement"
+  }
+ ],
+ "end": "79|United States of America",
+ "notes": "Sample agreement with blanks. Schedule A, B and D tables are PDF-flattened; \"1\" and \"2\" in Schedule D rows are read as footnote marks."
+}

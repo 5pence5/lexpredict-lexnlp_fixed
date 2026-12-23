@@ -1,0 +1,2500 @@
+{
+ "end": "86|IN WITNESS WHEREOF",
+ "notes": "A sample form with blanks. Paragraph 11 is garbled in the source: the numbered items (1) to (3) mix grounds for payment with full sentences, and unnumbered text that belongs to paragraph 11 follows item (3). The Customer is also called the Principal, the PVO and the Operator, and the Escrow Agent is called the Bank in Annex 1.",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "8|1. Customer has"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. Customer will"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "11|3. Customer will"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "13|4. Customer acknowledges"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "14|5. Customer may"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "15|6. After"
+  },
+  {
+   "id": "c6i",
+   "label": "6(i)",
+   "parent": "c6",
+   "at": "16|(i) the cancellation"
+  },
+  {
+   "id": "c6ii",
+   "label": "6(ii)",
+   "parent": "c6",
+   "at": "17|(ii) the amount"
+  },
+  {
+   "id": "c6iii",
+   "label": "6(iii)",
+   "parent": "c6",
+   "at": "17|(iii) the amount"
+  },
+  {
+   "id": "c6iv",
+   "label": "6(iv)",
+   "parent": "c6",
+   "at": "17|(iv) the amount"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "23|7. Customer shall"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "30|8. At the end"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "36|9. Escrow Agent shall"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": "37|(a) Government"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": "38|(b) Commercial"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": "39|(c) Certificates"
+  },
+  {
+   "id": "c9d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": "40|(d) Corporate"
+  },
+  {
+   "id": "c9e",
+   "label": "9(e)",
+   "parent": "c9",
+   "at": "41|(e) Money"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "42|10. All interest"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "43|11. This Agreement"
+  },
+  {
+   "id": "c111",
+   "label": "11(1)",
+   "parent": "c11",
+   "at": "46|(1) The passenger"
+  },
+  {
+   "id": "c112",
+   "label": "11(2)",
+   "parent": "c11",
+   "at": "47|(2) In the event"
+  },
+  {
+   "id": "c113",
+   "label": "11(3)",
+   "parent": "c11",
+   "at": "50|(3) Valid"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "56|12. Customer agrees"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "57|13. Customer hereby"
+  },
+  {
+   "id": "c13i",
+   "label": "13(i)",
+   "parent": "c13",
+   "at": "58|(i) it possesses"
+  },
+  {
+   "id": "c13ii",
+   "label": "13(ii)",
+   "parent": "c13",
+   "at": "58|(ii) that the"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "59|14. Escrow Agent"
+  },
+  {
+   "id": "c14i",
+   "label": "14(i)",
+   "parent": "c14",
+   "at": "59|(i) it has"
+  },
+  {
+   "id": "c14ii",
+   "label": "14(ii)",
+   "parent": "c14",
+   "at": "59|(ii) that the"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": "60|15. This Agreement"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": "62|16. (a) Customer"
+  },
+  {
+   "id": "c16a",
+   "label": "16(a)",
+   "parent": "c16",
+   "at": "62|(a) Customer"
+  },
+  {
+   "id": "c16b",
+   "label": "16(b)",
+   "parent": "c16",
+   "at": "64|(b) In the"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": "65|17. Escrow Agent"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": "66|18. Customer may"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": "75|19. Neither"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": "76|20. This Agreement"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": "77|21. (a) No"
+  },
+  {
+   "id": "c21a",
+   "label": "21(a)",
+   "parent": "c21",
+   "at": "77|(a) No"
+  },
+  {
+   "id": "c21b",
+   "label": "21(b)",
+   "parent": "c21",
+   "at": "78|(b) No"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": "80|22. The foregoing"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": "81|23. The Commission"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "at": "82|24. All investments"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "at": "83|25. Notices"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "at": "84|26. This agreement"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "at": "85|27. This Agreement"
+  },
+  {
+   "id": "cEA",
+   "label": "Exhibit A",
+   "heading": "Passenger Vessels Owned or Chartered",
+   "at": "91|EXHIBIT A"
+  },
+  {
+   "id": "cA1",
+   "label": "Annex 1",
+   "heading": "RECOMPUTATION CERTIFICATE",
+   "at": "94|ANNEX 1"
+  },
+  {
+   "id": "cA1.I",
+   "label": "Annex 1 I",
+   "parent": "cA1",
+   "at": "99|I. Unearned"
+  },
+  {
+   "id": "cA1.I.a",
+   "label": "Annex 1 I.a",
+   "parent": "cA1.I",
+   "at": "100|a. Additions"
+  },
+  {
+   "id": "cA1.I.a.1",
+   "label": "Annex 1 I.a.1",
+   "parent": "cA1.I.a",
+   "at": "101|1. Passenger"
+  },
+  {
+   "id": "cA1.I.a.2",
+   "label": "Annex 1 I.a.2",
+   "parent": "cA1.I.a",
+   "at": "102|2. Other"
+  },
+  {
+   "id": "cA1.I.a.3",
+   "label": "Annex 1 I.a.3",
+   "parent": "cA1.I.a",
+   "at": "103|3. Total"
+  },
+  {
+   "id": "cA1.I.b",
+   "label": "Annex 1 I.b",
+   "parent": "cA1.I",
+   "at": "104|b. Reductions"
+  },
+  {
+   "id": "cA1.I.b.1",
+   "label": "Annex 1 I.b.1",
+   "parent": "cA1.I.b",
+   "at": "105|1. Completed"
+  },
+  {
+   "id": "cA1.I.b.2",
+   "label": "Annex 1 I.b.2",
+   "parent": "cA1.I.b",
+   "at": "106|2. Refunds"
+  },
+  {
+   "id": "cA1.I.b.3",
+   "label": "Annex 1 I.b.3",
+   "parent": "cA1.I.b",
+   "at": "107|3. Other"
+  },
+  {
+   "id": "cA1.I.b.4",
+   "label": "Annex 1 I.b.4",
+   "parent": "cA1.I.b",
+   "at": "108|4. Total"
+  },
+  {
+   "id": "cA1.II",
+   "label": "Annex 1 II",
+   "parent": "cA1",
+   "at": "109|II. Unearned"
+  },
+  {
+   "id": "cA1.II.a",
+   "label": "Annex 1 II.a",
+   "parent": "cA1.II",
+   "at": "110|a. Excess"
+  },
+  {
+   "id": "cA1.III",
+   "label": "Annex 1 III",
+   "parent": "cA1",
+   "at": "111|III. Plus"
+  },
+  {
+   "id": "cA1.IV",
+   "label": "Annex 1 IV",
+   "parent": "cA1",
+   "at": "112|IV. Total"
+  },
+  {
+   "id": "cA1.V",
+   "label": "Annex 1 V",
+   "parent": "cA1",
+   "at": "113|V. Current"
+  },
+  {
+   "id": "cA1.VI",
+   "label": "Annex 1 VI",
+   "parent": "cA1",
+   "at": "114|VI. Amount"
+  },
+  {
+   "id": "cA1.VII",
+   "label": "Annex 1 VII",
+   "parent": "cA1",
+   "at": "115|VII. Amount"
+  },
+  {
+   "id": "cA1.VIII",
+   "label": "Annex 1 VIII",
+   "parent": "cA1",
+   "at": "116|VIII. I declare"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Customer",
+   "kind": "company",
+   "role": "Customer",
+   "aliases": [
+    "Customers",
+    "Principal",
+    "PVO",
+    "Operator"
+   ],
+   "at": "3#1|Customer",
+   "note": "Name left blank. Principal, PVO and Operator are slips or carry-overs that mean the Customer.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Escrow Agent",
+   "kind": "company",
+   "role": "Escrow Agent",
+   "aliases": [
+    "Bank"
+   ],
+   "at": "3|Escrow Agent",
+   "not_in": [
+    "predecessor Escrow Agent",
+    "U.S. Bank"
+   ],
+   "note": "Name left blank. Called the Bank in Annex 1.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Federal Maritime Commission",
+   "kind": "public_body",
+   "role": "Commission",
+   "aliases": [
+    "Commission"
+   ],
+   "at": "23|Federal Maritime Commission",
+   "note": "Does not sign, but has rights and duties by name.",
+   "standing": "other"
+  },
+  {
+   "id": "p4",
+   "name": "passengers",
+   "kind": "class",
+   "aliases": [
+    "passenger"
+   ],
+   "at": "5#1|passengers",
+   "not_in": [
+    "passenger revenue",
+    "passenger vessel",
+    "passenger names"
+   ],
+   "note": "Not a defined label, but paragraph 11 gives passengers a right to claim, and they belong to no other party.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Customer",
+   "meaning": "3#1|Customer",
+   "party": "p1",
+   "note": "The name is a blank to fill in."
+  },
+  {
+   "id": "d2",
+   "term": "3|Escrow Agent",
+   "meaning": "3|Banking Institution name & address",
+   "party": "p2",
+   "note": "The name is a blank to fill in."
+  },
+  {
+   "id": "d3",
+   "term": "8|Commencement Date",
+   "meaning": "8|(month, & year)"
+  },
+  {
+   "id": "d4",
+   "term": "8#1|Escrow Account",
+   "meaning": "8|an escrow account with the Escrow Agent"
+  },
+  {
+   "id": "d5",
+   "term": "10|Unearned Passenger Revenues",
+   "meaning": "10|that passenger revenue received >> not yet performed"
+  },
+  {
+   "id": "d6",
+   "term": "11|Fixed Amount",
+   "meaning": "11|a cash amount >> prior two fiscal years"
+  },
+  {
+   "id": "d7",
+   "term": "15|Determination Date",
+   "meaning": "15|the close of business on the preceding business day"
+  },
+  {
+   "id": "d8",
+   "term": "23#2|Commission",
+   "meaning": "23|the Federal Maritime Commission",
+   "party": "p3"
+  },
+  {
+   "id": "d9",
+   "term": "36#2|Qualified Investments",
+   "meaning": "36|to the extent permitted by applicable law: >> “AA” by Standard & Poor's Corporation"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "3|______day of (month & year)"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "effective",
+   "at": "8|(month, & year)",
+   "note": "The Commencement Date."
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "11|two fiscal years"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "22|two business days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": "28|fifteen (15) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30|forty-five (45) days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "1",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "35|one Business Day"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "2",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "35|two Business Days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "180",
+   "unit": "day",
+   "role": "deadline",
+   "at": "47|180 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|twenty-one (21) days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "49|twenty-one day"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "50|90 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": "60#1|one (1) year"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "renewal",
+   "at": "60#2|one (1) year"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": "60|90 days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": "66|90 days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": "67|90 days"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": "68|90 days"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "role": "agreement",
+   "at": "92|________"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "role": "agreement",
+   "at": "98|dated",
+   "note": "Nothing is printed for the blank."
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "role": "other",
+   "at": "99|Date",
+   "note": "A label for a date to be filled in."
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "role": "signature",
+   "at": "117|Dated"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "19|If the balance of the Escrow Account >> then applicable"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "20|If the balance in the Escrow Account >> equal to the Fixed Amount"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "22|any time a deposit required >> not timely made"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "27|except upon approval of the Commission"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "32|To the extent that the actual amount >> on deposit in the Escrow Account"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "35|In the event that a required deposit >> Recomputation Certificate"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "45|in the event that: >> ticket contract",
+   "note": "Any of these: written instructions, or one of the events that follow. The drafting is garbled."
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "47|In the event the passenger is unable >> denied by the PVO",
+   "note": "Any of these."
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "49|in the event that such legal liability >> competent jurisdiction"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "49|on receipt of a certified copy of such order"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "54|except as expressly described herein"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "62|not caused by the negligence or willful misconduct of the Escrow Agent"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "64|In the event of any disagreement >> the threat thereof"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "66|if such successor agent is a commercial bank >> terms of this agreement"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "67|Upon giving the written notice to Customer and the Commission"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "68|if no successor escrow agent has been named within 90 days after the giving of such notice"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "68|upon written approval of the Commission"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "69|In the event of any such termination >> payments to the passengers"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "70|On receipt of such list"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "70|excepting only amounts >> paid to Customer"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "71|In the event of termination of this Agreement >> is presented to Escrow Agent"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "72|In the event of any such termination >> presented to Escrow Agent"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "73|On receipt of such list"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "73|excepting only amounts >> paid to Customer"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "74|Upon termination"
+  },
+  {
+   "id": "x26",
+   "kind": "exception",
+   "at": "75|except in accordance with the terms of this Agreement"
+  },
+  {
+   "id": "x27",
+   "kind": "exception",
+   "at": "78|without the prior written consent of the other"
+  },
+  {
+   "id": "x28",
+   "kind": "exception",
+   "at": "78|unless approved in writing by the Commission"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "79|The merger of Customer with another entity >> stock of Customer",
+   "note": "The event that calls for approval."
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": "13|until such time as a cruise >> actions described herein"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": "25|until such time as Escrow Agent receives >> from Customer"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "times": [
+    "t2"
+   ],
+   "anchor": "11|the Commencement Date",
+   "at": "11|on the Commencement Date"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "anchor": "15|the establishment of the Escrow Account",
+   "at": "15|After the establishment of the Escrow Account"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "15|on each (identify day of week), or if >> are open for business",
+   "note": "The day is a blank."
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "at": "15|on such date"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "anchor": "21|the day on which the Recomputation Certificate is received by Escrow Agent",
+   "at": "21|before the close of business on the next business day >> received by Escrow Agent"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "22|promptly"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "at": "22|within two business days"
+  },
+  {
+   "id": "l9",
+   "relation": "before",
+   "anchor": "24|Customer recomputes the amount of Unearned Passenger Revenue",
+   "at": "24|before the close of business on the business day on which >> Unearned Passenger Revenue"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "28|the end of each calendar month",
+   "at": "28|Within fifteen (15) days after the end of each calendar month"
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "anchor": "30|the end of each quarter of Customer's fiscal year",
+   "at": "30|At the end of each quarter of Customer's fiscal year"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "30|the end of such quarter",
+   "at": "30|within forty-five (45) days after the end of such quarter"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "32|immediately"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "anchor": "33|receipt by the Escrow Agent of the auditor's opinion containing the amount of such deficiency",
+   "at": "33|no later than the business day after receipt >> such deficiency"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "35|receipt of an auditor's report or a Recomputation Certificate",
+   "at": "35|within one Business Day after receipt >> Recomputation Certificate"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "at": "35|within the next two Business Days"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "47|nonperformance of transportation occurs",
+   "at": "47|within 180 days, or such shorter >> transportation occurs"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": "49|any such passenger has obtained a final judgment",
+   "at": "49|within twenty-one (21) days after >> competent jurisdiction"
+  },
+  {
+   "id": "l20",
+   "relation": "after",
+   "times": [
+    "t11"
+   ],
+   "at": "49|after such twenty-one day period"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": "50|submission to the Escrow Agent",
+   "at": "50|within 90 days of submission to the Escrow Agent"
+  },
+  {
+   "id": "l22",
+   "relation": "until",
+   "anchor": "53|directed by Customer or a court order to release such funds",
+   "at": "53|until directed by Customer or a court order to release such funds"
+  },
+  {
+   "id": "l23",
+   "relation": "at_least_before",
+   "times": [
+    "t15"
+   ],
+   "anchor": "60|the expiration of the current term of this Agreement",
+   "at": "60|at least 90 days prior to the expiration >> this Agreement"
+  },
+  {
+   "id": "l24",
+   "relation": "during",
+   "at": "64|as long as such disagreement shall continue"
+  },
+  {
+   "id": "l25",
+   "relation": "until",
+   "anchor": "64|such conflicting or adverse demands shall finally terminate",
+   "at": "64|until such conflicting or adverse demands >> competent jurisdiction"
+  },
+  {
+   "id": "l26",
+   "relation": "at_least_before",
+   "times": [
+    "t16"
+   ],
+   "anchor": "66|terminating Escrow Agent",
+   "at": "66|after giving at least 90 days written termination notice >> prior to terminating Escrow Agent"
+  },
+  {
+   "id": "l27",
+   "relation": "after",
+   "times": [
+    "t17"
+   ],
+   "anchor": "67|the date such notice is given",
+   "at": "67|at least 90 days after the date such notice is given"
+  },
+  {
+   "id": "l28",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "anchor": "68|the giving of such notice",
+   "at": "68|within 90 days after the giving of such notice"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "deposit",
+   "at": "11|an amount equal to the amount of Unearned Passenger Revenue determined under Paragraph 2 above"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "10",
+   "role": "deposit",
+   "at": "11|10 percent",
+   "base": "11|the Customer's highest Unearned Passenger Revenue for the prior two fiscal years"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "deposit",
+   "at": "20|an amount equal to such deficiency"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "deposit",
+   "at": "32|an amount of cash into the Escrow Account sufficient >> so required"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "revenue",
+   "at": "99|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "receipts",
+   "at": "101|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "role": "additions",
+   "at": "102|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "role": "total additions",
+   "at": "103|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "role": "reductions",
+   "at": "105|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "role": "refunds",
+   "at": "106|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "role": "reductions",
+   "at": "107|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "role": "total reductions",
+   "at": "108|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "role": "revenue",
+   "at": "109|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "role": "excess",
+   "at": "110|$",
+   "currency": "USD"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "role": "fixed amount",
+   "at": "111|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "role": "total required",
+   "at": "112|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "role": "balance",
+   "at": "113|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "role": "deposit",
+   "at": "114|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "role": "available balance",
+   "at": "115|$ ________",
+   "currency": "USD"
+  },
+  {
+   "id": "a20",
+   "kind": "formula",
+   "role": "pledge",
+   "at": "51|an interest in the Escrow Account equal to such payment"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8#2|shall",
+   "action": "8|maintain the Escrow Account in its name, in its capacity as Escrow Agent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "9|will",
+   "action": "9|determine, as of the date prior >> predecessor Escrow Agent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "10|shall have no duty to",
+   "action": "10|calculate the amount of unearned passenger revenue",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11|will",
+   "action": "11|deposit on the Commencement Date into the Escrow Account cash >> prior two fiscal years",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "12|shall",
+   "action": "12|be determined by the Commission on an annual basis, in accordance with 46 CFR part 540",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "What is set is the Fixed Amount."
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": "13|shall not be entitled",
+   "action": "13|any funds deposited with Escrow Agent >> Unearned Passenger Revenue",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Printed as 'shall not be entitled, nor shall it have any interest in'.",
+   "conditions": [
+    "x30"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "14|may",
+   "action": "14|deposit additional funds consisting >> into the Escrow Account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "14#1|shall",
+   "action": "14|accept all such funds for deposit",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "14#2|shall",
+   "action": "14|manage all such funds pursuant to the terms of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|recompute the amount of Unearned Passenger Revenue as of the close of business on the preceding business day",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|deliver a Recomputation Certificate to Escrow Agent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3",
+    "l5"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "16|shall",
+   "action": "16|calculate the amount by which >> and not yet performed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The four items are parts of one calculation."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "18|be compared with >> in Unearned Passenger Revenue",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Passive. The Customer does the recomputation."
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|make any excess funds in the Escrow Account available to Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "20|shall",
+   "action": "20|deposit an amount equal to such deficiency with the Escrow Agent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|be made in immediately available funds via wire transfer >> U.S. Bank checking account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|notify the Commission",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l7",
+    "l8"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "23|shall",
+   "action": "23|furnish a Recomputation Certificate >> Paragraph 6 above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|mail or fax to the Commission",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "The object, the required Recomputation Certificate, follows the second verb."
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "24|shall",
+   "action": "24|deliver to the Escrow Agent the required Recomputation Certificate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "25|shall not",
+   "action": "25|make any funds available to Customer out of the Escrow Account >> or otherwise",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "note": "A ban on releasing escrow money, which protects the passengers, so not read as the payer's exemption."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "25#2|shall",
+   "action": "25|include the Customer's verification certification in the form attached hereto as Annex 1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be mailed to the Commission at the address provided in Paragraph 25 herein",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": "27|may",
+   "action": "27|be made",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "'No repayment of the Fixed Amount' is printed before 'may'. Passive: the Escrow Agent holds the money."
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|provide to Customer and to the Commission >> statement of the Escrow Account",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "29#1|shall",
+   "action": "29|provide a list of assets >> during the preceding month",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|cause the independent auditors >> deposited in the Escrow Account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|express their opinion >> Paragraph 6 of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "The auditors give the opinion. The Customer must cause them to."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "32|shall",
+   "action": "32|deposit an amount of cash >> to be so required",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l14",
+    "l15"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "34|shall",
+   "action": "34|be furnished by such auditors >> contained in this Agreement",
+   "bearers": [],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p2"
+   ],
+   "note": "The duty is on the independent auditors, who are not a party and have no defined label."
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|send notification to the Commission",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l16",
+    "l17"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|invest the funds in the Escrow Account in Qualified Investments as directed by Customer in its sole and absolute discretion",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|be credited to Escrow Account",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The Escrow Agent keeps the account."
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "44|shall",
+   "action": "44|be held by Escrow Agent >> 46 CFR 540.2(m)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|make indemnification payments pursuant to written instructions from Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "45|may",
+   "action": "45|rely",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "On the Customer's written instructions."
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "47|may",
+   "action": "47|submit a claim against the Escrow Account as per instructions on the Commission website",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|include a copy of the boarding pass >> against the Principal",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "49|must",
+   "action": "49|clearly display the vessel and voyage with scheduled and actual date of sailing",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|make indemnification payments pursuant to written instructions from Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "note": "Repeats the duty printed before item (1)."
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "49|may",
+   "action": "49|rely",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "On the Customer's written instructions."
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "49|is authorized to",
+   "action": "49|pay funds out of the Escrow Account, after >> court of competent jurisdiction",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l19",
+    "l20"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "50|be paid",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "note": "Valid claims. Passive: they are submitted to the Escrow Agent."
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|pledge to each passenger >> equal to such payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "amounts": [
+    "a20"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "53|agrees to",
+   "action": "53|hold funds in the Escrow Account",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "54#1|shall",
+   "action": "54|accept instructions only from Customer, acting on its own behalf or as agent for its passengers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "exemption",
+   "trigger": "54|shall not have any obligations at any time to",
+   "action": "54|act pursuant to instructions of Customer's passengers or any other third parties",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "56|agrees to",
+   "action": "56|provide to the Escrow Agent all information necessary to facilitate the administration of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "56|may",
+   "action": "56|rely upon any information so provided",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "action": "60|notice of intent not to renew is delivered to the other party to this Agreement and to the Commission",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "61#1|shall",
+   "action": "61|be given by certified mail to the parties at the addresses provided in Paragraph 25 below",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "61#2|shall",
+   "action": "61|be given by certified mail to the Commission at the address specified in this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "62|agrees to",
+   "action": "62|indemnify and hold harmless Escrow Agent >> Escrow Agent or Customer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "64|may",
+   "action": "64|refuse to comply with any demands on it with respect thereto",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "exemption",
+   "trigger": "64|need not",
+   "action": "64|make any payment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "exemption",
+   "trigger": "64|shall not be or become liable",
+   "action": "64|in any way to Customer or any third party >> comply with such demands",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "64|shall be entitled to",
+   "action": "64|continue so to refrain from acting and so refuse to act",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "65|shall be entitled to",
+   "action": "65|such compensation for its services >> Escrow Agent and Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|terminate this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|engage a successor escrow agent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "67|may",
+   "action": "67|terminate any and all duties >> by this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "68#1|shall",
+   "action": "68|be turned over to the successor escrow agent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The Escrow Agent holds the funds."
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "68#2|shall",
+   "action": "68|be returned to the person who paid such passage fares",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "deadlines": [
+    "l28"
+   ],
+   "note": "Passive. The Escrow Agent holds the funds."
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "69#2|shall",
+   "action": "69|request from Customer a list >> make refunds",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "70#1|shall",
+   "action": "70|return all passage fares held >> to the passengers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x18",
+    "x19",
+    "x20"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "70#2|shall",
+   "action": "70|be paid to Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18",
+    "x19"
+   ],
+   "note": "What is paid is all interest."
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|release to Customer all passage fares >> specified in the notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "72|shall",
+   "action": "72|request from Customer a list >> make refunds",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "73#1|shall",
+   "action": "73|return all passage fares held >> to the passengers",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23",
+    "x24"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "73#2|shall",
+   "action": "73|be paid to Customer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "note": "What is paid is all interest."
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "74|shall",
+   "action": "74|pay all costs and fees previously earned or incurred by Escrow Agent through the termination date",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "75|Neither Customer nor Escrow Agent shall have the right to",
+   "action": "75|sell, pledge, hypothecate, assign, transfer or encumber funds or assets in the Escrow Account",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x26"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "right",
+   "trigger": "76#2|shall",
+   "action": "76|be enforceable by the Commission",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The only place that lets the Commission enforce."
+  },
+  {
+   "id": "n74",
+   "type": "prohibition",
+   "trigger": "78|No party hereto may",
+   "action": "78|assign its rights or obligations hereunder",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x27",
+    "x28"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "79|is required",
+   "action": "79|prior written approval of the Commission",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "note": "Read as the Customer's duty to get approval before a merger or a transfer of control."
+  },
+  {
+   "id": "n76",
+   "type": "prohibition",
+   "trigger": "79|shall not",
+   "action": "79|be unreasonably withheld",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": "81#1|shall have the right to",
+   "action": "81|inspect the books and records >> related to the Escrow Account",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "right",
+   "trigger": "81#2|shall have the right to",
+   "action": "81|seek copies of annual audited financial statements and other financial related information",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "82|will",
+   "action": "82|be physically located in the United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The Escrow Agent maintains the assets."
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "83#1|shall",
+   "action": "83|be sent to Customer at (address) >> designate in writing",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "83#2|shall",
+   "action": "83|be sent to the following address: >> 20573-0001",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n200",
+   "type": "right",
+   "trigger": "76#1|shall",
+   "action": "76#1|be enforceable by any or each or both of them",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "11|Paragraph 2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "15|Paragraph 1"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": "23|Annex 1"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "23|Paragraph 6"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": "25|Annex 1"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": "26|Paragraph 25"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": "28|Paragraph 25"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "30|Paragraph 6"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cEA"
+   ],
+   "at": "43|Exhibit A"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cEA"
+   ],
+   "at": "51|Exhibit A"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": "61|Paragraph 25"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n15",
+   "norm": "n17",
+   "at": "22|a deposit required by a Recomputation Certificate delivered to the Escrow Agent is not timely made"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n15",
+   "norm": "n31",
+   "at": "35|a required deposit to the Escrow Agent is not made"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n29",
+   "norm": "n31",
+   "at": "35|a required deposit to the Escrow Agent is not made"
+  }
+ ]
+}

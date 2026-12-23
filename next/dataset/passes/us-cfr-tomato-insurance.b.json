@@ -1,0 +1,2119 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Definitions",
+   "at": "11|1. Definitions"
+  },
+  {
+   "id": "c2",
+   "label": "1(1)",
+   "parent": "c1",
+   "at": "23|(1)"
+  },
+  {
+   "id": "c3",
+   "label": "1(2)",
+   "parent": "c1",
+   "at": "24|(2)"
+  },
+  {
+   "id": "c4",
+   "label": "1(3)",
+   "parent": "c1",
+   "at": "25|(3)"
+  },
+  {
+   "id": "c5",
+   "label": "1(4)",
+   "parent": "c1",
+   "at": "26|(4)"
+  },
+  {
+   "id": "c6",
+   "label": "2",
+   "heading": "Unit Division",
+   "at": "37|2. Unit Division"
+  },
+  {
+   "id": "c7",
+   "label": "2(a)",
+   "parent": "c6",
+   "at": "38|(a)"
+  },
+  {
+   "id": "c8",
+   "label": "2(b)",
+   "parent": "c6",
+   "at": "39|(b)"
+  },
+  {
+   "id": "c9",
+   "label": "3",
+   "heading": "Amounts of Insurance and Production Stages",
+   "at": "40|3. Amounts of Insurance and Production Stages"
+  },
+  {
+   "id": "c10",
+   "label": "3(a)",
+   "parent": "c9",
+   "at": "41|(a)"
+  },
+  {
+   "id": "c11",
+   "label": "3(b)",
+   "parent": "c9",
+   "at": "42|(b)"
+  },
+  {
+   "id": "c12",
+   "label": "3(c)",
+   "parent": "c9",
+   "at": "44|(c)"
+  },
+  {
+   "id": "c13",
+   "label": "3(d)",
+   "parent": "c9",
+   "at": "45|(d)"
+  },
+  {
+   "id": "c14",
+   "label": "3(e)",
+   "parent": "c9",
+   "at": "61|(e)"
+  },
+  {
+   "id": "c15",
+   "label": "4",
+   "heading": "Contract Changes",
+   "at": "62|4. Contract Changes"
+  },
+  {
+   "id": "c16",
+   "label": "5",
+   "heading": "Cancellation and Termination Dates",
+   "at": "64|5. Cancellation and Termination Dates"
+  },
+  {
+   "id": "c17",
+   "label": "6",
+   "heading": "Report of Acreage",
+   "at": "66|6. Report of Acreage"
+  },
+  {
+   "id": "c18",
+   "label": "6(a)",
+   "parent": "c17",
+   "at": "68|(a)"
+  },
+  {
+   "id": "c19",
+   "label": "6(b)",
+   "parent": "c17",
+   "at": "69|(b)"
+  },
+  {
+   "id": "c20",
+   "label": "6(c)",
+   "parent": "c17",
+   "at": "70|(c)"
+  },
+  {
+   "id": "c21",
+   "label": "7",
+   "heading": "Annual Premium",
+   "at": "71|7. Annual Premium"
+  },
+  {
+   "id": "c22",
+   "label": "8",
+   "heading": "Insured Crop",
+   "at": "73|8. Insured Crop"
+  },
+  {
+   "id": "c23",
+   "label": "8(a)",
+   "parent": "c22",
+   "at": "75|(a)"
+  },
+  {
+   "id": "c24",
+   "label": "8(b)",
+   "parent": "c22",
+   "at": "76|(b)"
+  },
+  {
+   "id": "c25",
+   "label": "8(b)(1)",
+   "parent": "c24",
+   "at": "77|(1)"
+  },
+  {
+   "id": "c26",
+   "label": "8(b)(2)",
+   "parent": "c24",
+   "at": "78|(2)"
+  },
+  {
+   "id": "c27",
+   "label": "8(b)(3)",
+   "parent": "c24",
+   "at": "79|(3)"
+  },
+  {
+   "id": "c28",
+   "label": "8(b)(4)",
+   "parent": "c24",
+   "at": "80|(4)"
+  },
+  {
+   "id": "c29",
+   "label": "8(b)(5)",
+   "parent": "c24",
+   "at": "81|(5)"
+  },
+  {
+   "id": "c30",
+   "label": "8(b)(5)(i)",
+   "parent": "c29",
+   "at": "82|(i)"
+  },
+  {
+   "id": "c31",
+   "label": "8(b)(5)(ii)",
+   "parent": "c29",
+   "at": "83|(ii)"
+  },
+  {
+   "id": "c32",
+   "label": "8(c)",
+   "parent": "c22",
+   "at": "84|(c)"
+  },
+  {
+   "id": "c33",
+   "label": "8(c)(1)",
+   "parent": "c32",
+   "at": "85|(1)"
+  },
+  {
+   "id": "c34",
+   "label": "8(c)(2)",
+   "parent": "c32",
+   "at": "86|(2)"
+  },
+  {
+   "id": "c35",
+   "label": "8(c)(3)",
+   "parent": "c32",
+   "at": "87|(3)"
+  },
+  {
+   "id": "c36",
+   "label": "8(c)(4)",
+   "parent": "c32",
+   "at": "88|(4)"
+  },
+  {
+   "id": "c37",
+   "label": "9",
+   "heading": "Insurable Acreage",
+   "at": "89|9. Insurable Acreage"
+  },
+  {
+   "id": "c38",
+   "label": "9(a)",
+   "parent": "c37",
+   "at": "90|(a)"
+  },
+  {
+   "id": "c39",
+   "label": "9(b)",
+   "parent": "c37",
+   "at": "91|(b)"
+  },
+  {
+   "id": "c40",
+   "label": "9(b)(1)",
+   "parent": "c39",
+   "at": "92|(1)"
+  },
+  {
+   "id": "c41",
+   "label": "9(b)(1)(i)",
+   "parent": "c40",
+   "at": "93|(i)"
+  },
+  {
+   "id": "c42",
+   "label": "9(b)(1)(ii)",
+   "parent": "c40",
+   "at": "94|(ii)"
+  },
+  {
+   "id": "c43",
+   "label": "9(b)(1)(iii)",
+   "parent": "c40",
+   "at": "95|(iii)"
+  },
+  {
+   "id": "c44",
+   "label": "9(b)(2)",
+   "parent": "c39",
+   "at": "96|(2)"
+  },
+  {
+   "id": "c45",
+   "label": "9(b)(2)(i)",
+   "parent": "c44",
+   "at": "97|(i)"
+  },
+  {
+   "id": "c46",
+   "label": "9(b)(2)(ii)",
+   "parent": "c44",
+   "at": "98|(ii)"
+  },
+  {
+   "id": "c47",
+   "label": "9(b)(3)",
+   "parent": "c39",
+   "at": "99|(3)"
+  },
+  {
+   "id": "c48",
+   "label": "10",
+   "heading": "Insurance Period",
+   "at": "100|10. Insurance Period"
+  },
+  {
+   "id": "c49",
+   "label": "10(a)",
+   "parent": "c48",
+   "at": "102|(a)"
+  },
+  {
+   "id": "c50",
+   "label": "10(b)",
+   "parent": "c48",
+   "at": "103|(b)"
+  },
+  {
+   "id": "c51",
+   "label": "10(c)",
+   "parent": "c48",
+   "at": "104|(c)"
+  },
+  {
+   "id": "c52",
+   "label": "10(d)",
+   "parent": "c48",
+   "at": "105|(d)"
+  },
+  {
+   "id": "c53",
+   "label": "10(e)",
+   "parent": "c48",
+   "at": "106|(e)"
+  },
+  {
+   "id": "c54",
+   "label": "10(f)",
+   "parent": "c48",
+   "at": "107|(f)"
+  },
+  {
+   "id": "c55",
+   "label": "11",
+   "heading": "Causes of Loss",
+   "at": "108|11. Causes of Loss"
+  },
+  {
+   "id": "c56",
+   "label": "11(a)",
+   "parent": "c55",
+   "at": "109|(a)"
+  },
+  {
+   "id": "c57",
+   "label": "11(a)(1)",
+   "parent": "c56",
+   "at": "110|(1)"
+  },
+  {
+   "id": "c58",
+   "label": "11(a)(2)",
+   "parent": "c56",
+   "at": "111|(2)"
+  },
+  {
+   "id": "c59",
+   "label": "11(a)(3)",
+   "parent": "c56",
+   "at": "112|(3)"
+  },
+  {
+   "id": "c60",
+   "label": "11(a)(4)",
+   "parent": "c56",
+   "at": "113|(4)"
+  },
+  {
+   "id": "c61",
+   "label": "11(a)(5)",
+   "parent": "c56",
+   "at": "114|(5)"
+  },
+  {
+   "id": "c62",
+   "label": "11(a)(6)",
+   "parent": "c56",
+   "at": "115|(6)"
+  },
+  {
+   "id": "c63",
+   "label": "11(a)(7)",
+   "parent": "c56",
+   "at": "116|(7)"
+  },
+  {
+   "id": "c64",
+   "label": "11(b)",
+   "parent": "c55",
+   "at": "117|(b)"
+  },
+  {
+   "id": "c65",
+   "label": "11(b)(1)",
+   "parent": "c64",
+   "at": "118|(1)"
+  },
+  {
+   "id": "c66",
+   "label": "11(b)(2)",
+   "parent": "c64",
+   "at": "119|(2)"
+  },
+  {
+   "id": "c67",
+   "label": "12",
+   "heading": "Replanting Payments",
+   "at": "120|12. Replanting Payments"
+  },
+  {
+   "id": "c68",
+   "label": "12(a)",
+   "parent": "c67",
+   "at": "121|(a)"
+  },
+  {
+   "id": "c69",
+   "label": "12(b)",
+   "parent": "c67",
+   "at": "122|(b)"
+  },
+  {
+   "id": "c70",
+   "label": "12(c)",
+   "parent": "c67",
+   "at": "123|(c)"
+  },
+  {
+   "id": "c71",
+   "label": "13",
+   "heading": "Duties in the Event of Damage or Loss",
+   "at": "124|13. Duties in the Event of Damage or Loss"
+  },
+  {
+   "id": "c72",
+   "label": "13(a)",
+   "parent": "c71",
+   "at": "126|(a)"
+  },
+  {
+   "id": "c73",
+   "label": "13(b)",
+   "parent": "c71",
+   "at": "127|(b)"
+  },
+  {
+   "id": "c74",
+   "label": "13(c)",
+   "parent": "c71",
+   "at": "128|(c)"
+  },
+  {
+   "id": "c75",
+   "label": "14",
+   "heading": "Settlement of Claim",
+   "at": "129|14. Settlement of Claim"
+  },
+  {
+   "id": "c76",
+   "label": "14(a)",
+   "parent": "c75",
+   "at": "130|(a)"
+  },
+  {
+   "id": "c77",
+   "label": "14(a)(1)",
+   "parent": "c76",
+   "at": "131|(1)"
+  },
+  {
+   "id": "c78",
+   "label": "14(a)(2)",
+   "parent": "c76",
+   "at": "132|(2)"
+  },
+  {
+   "id": "c79",
+   "label": "14(b)",
+   "parent": "c75",
+   "at": "133|(b)"
+  },
+  {
+   "id": "c80",
+   "label": "14(b)(1)",
+   "parent": "c79",
+   "at": "134|(1)"
+  },
+  {
+   "id": "c81",
+   "label": "14(b)(2)",
+   "parent": "c79",
+   "at": "135|(2)"
+  },
+  {
+   "id": "c82",
+   "label": "14(b)(3)",
+   "parent": "c79",
+   "at": "136|(3)"
+  },
+  {
+   "id": "c83",
+   "label": "14(b)(4)",
+   "parent": "c79",
+   "at": "137|(4)"
+  },
+  {
+   "id": "c84",
+   "label": "14(b)(4)(i)",
+   "parent": "c83",
+   "at": "138|(i)"
+  },
+  {
+   "id": "c85",
+   "label": "14(b)(4)(ii)",
+   "parent": "c83",
+   "at": "139|(ii)"
+  },
+  {
+   "id": "c86",
+   "label": "14(b)(5)",
+   "parent": "c79",
+   "at": "140|(5)"
+  },
+  {
+   "id": "c87",
+   "label": "14(c)",
+   "parent": "c75",
+   "at": "159|(c)"
+  },
+  {
+   "id": "c88",
+   "label": "14(c)(1)",
+   "parent": "c87",
+   "at": "160|(1)"
+  },
+  {
+   "id": "c89",
+   "label": "14(c)(1)(i)",
+   "parent": "c88",
+   "at": "161|(i)"
+  },
+  {
+   "id": "c90",
+   "label": "14(c)(1)(ii)",
+   "parent": "c88",
+   "at": "162|(ii)"
+  },
+  {
+   "id": "c91",
+   "label": "14(c)(1)(iii)",
+   "parent": "c88",
+   "at": "163|(iii)"
+  },
+  {
+   "id": "c92",
+   "label": "14(c)(1)(iv)",
+   "parent": "c88",
+   "at": "164|(iv)"
+  },
+  {
+   "id": "c93",
+   "label": "14(c)(2)",
+   "parent": "c87",
+   "at": "165|(2)"
+  },
+  {
+   "id": "c94",
+   "label": "14(c)(2)(i)",
+   "parent": "c93",
+   "at": "166|(i)"
+  },
+  {
+   "id": "c95",
+   "label": "14(c)(2)(ii)",
+   "parent": "c93",
+   "at": "167|(ii)"
+  },
+  {
+   "id": "c96",
+   "label": "14(c)(2)(iii)",
+   "parent": "c93",
+   "at": "168|(iii)"
+  },
+  {
+   "id": "c97",
+   "label": "14(c)(2)(iv)",
+   "parent": "c93",
+   "at": "169|(iv)"
+  },
+  {
+   "id": "c98",
+   "label": "14(c)(2)(iv)(A)",
+   "parent": "c97",
+   "at": "170|(A)"
+  },
+  {
+   "id": "c99",
+   "label": "14(c)(2)(iv)(B)",
+   "parent": "c97",
+   "at": "171|(B)"
+  },
+  {
+   "id": "c100",
+   "label": "14(c)(3)",
+   "parent": "c87",
+   "at": "172|(3)"
+  },
+  {
+   "id": "c101",
+   "label": "14(c)(4)",
+   "parent": "c87",
+   "at": "173|(4)"
+  },
+  {
+   "id": "c102",
+   "label": "14(c)(5)",
+   "parent": "c87",
+   "at": "174|(5)"
+  },
+  {
+   "id": "c103",
+   "label": "15",
+   "heading": "Late and Prevented Planting",
+   "at": "175|15. Late and Prevented Planting"
+  },
+  {
+   "id": "c104",
+   "label": "16",
+   "heading": "Minimum Value Option",
+   "at": "177|16. Minimum Value Option"
+  },
+  {
+   "id": "c105",
+   "label": "16(a)",
+   "parent": "c104",
+   "at": "178|(a)"
+  },
+  {
+   "id": "c106",
+   "label": "16(a)(1)",
+   "parent": "c105",
+   "at": "179|(1)"
+  },
+  {
+   "id": "c107",
+   "label": "16(a)(2)",
+   "parent": "c105",
+   "at": "180|(2)"
+  },
+  {
+   "id": "c108",
+   "label": "16(b)",
+   "parent": "c104",
+   "at": "181|(b)"
+  },
+  {
+   "id": "c109",
+   "label": "16(b)(1)",
+   "parent": "c108",
+   "at": "182|(1)"
+  },
+  {
+   "id": "c110",
+   "label": "16(b)(2)",
+   "parent": "c108",
+   "at": "183|(2)"
+  },
+  {
+   "id": "c111",
+   "label": "16(c)",
+   "parent": "c104",
+   "at": "184|(c)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Insurance provider",
+   "kind": "company",
+   "aliases": [
+    "Federal Crop Insurance Corporation",
+    "FCIC"
+   ],
+   "not_in": [
+    "FCIC Policies"
+   ],
+   "at": "8|insurance provider",
+   "note": "'we'/'us'; FCIC or the reinsured insurance provider"
+  },
+  {
+   "id": "p2",
+   "name": "Insured",
+   "kind": "person",
+   "at": "14|you",
+   "note": "'you'; the policyholder is never given a label"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "12|Acre",
+   "meaning": "12|43,560 square feet >> not exceed six feet"
+  },
+  {
+   "id": "d2",
+   "term": "13|Allowable cost",
+   "meaning": "13|The dollar amount per carton >> actuarial documents"
+  },
+  {
+   "id": "d3",
+   "term": "14#1|Amount of insurance per acre",
+   "meaning": "14|The dollar amount of insurance per acre obtained >> you elect"
+  },
+  {
+   "id": "d4",
+   "term": "15|Carton",
+   "meaning": "15|Twenty-five (25) pounds of the insured crop"
+  },
+  {
+   "id": "d5",
+   "term": "16#1|Crop year",
+   "meaning": "16|a period of time >> spring planted tomatoes"
+  },
+  {
+   "id": "d6",
+   "term": "17|Direct marketing",
+   "meaning": "17|the sale of the insured crop >> registered handler"
+  },
+  {
+   "id": "d7",
+   "term": "18|Excess rain",
+   "meaning": "18|An amount of precipitation sufficient to directly damage the crop"
+  },
+  {
+   "id": "d8",
+   "term": "19|Freeze",
+   "meaning": "19|The formation of ice >> low air temperatures"
+  },
+  {
+   "id": "d9",
+   "term": "20#1|Fresh market tomatoes",
+   "meaning": "20|Field grown mature green >> or their successors"
+  },
+  {
+   "id": "d10",
+   "term": "21|Harvest",
+   "meaning": "21|The picking of fresh market tomatoes >> salvaged by penhookers"
+  },
+  {
+   "id": "d11",
+   "term": "22|Mature green tomato",
+   "meaning": "22|A tomato that >> no red color"
+  },
+  {
+   "id": "d12",
+   "term": "27#1|Minimum value",
+   "meaning": "27|The dollar amount per carton >> production to count"
+  },
+  {
+   "id": "d13",
+   "term": "28|Penhookers",
+   "meaning": "28|Individuals who purchase >> are completed"
+  },
+  {
+   "id": "d14",
+   "term": "29|Plant stand",
+   "meaning": "29|The number of live plants >> cause of loss"
+  },
+  {
+   "id": "d15",
+   "term": "30#1|Planting period",
+   "meaning": "30|The period of time >> spring-planted tomatoes"
+  },
+  {
+   "id": "d16",
+   "term": "31|Potential production",
+   "meaning": "31|The number of cartons >> insurance period"
+  },
+  {
+   "id": "d17",
+   "term": "32|Price received",
+   "meaning": "32|The gross dollar amount >> allowable costs"
+  },
+  {
+   "id": "d18",
+   "term": "33|Registered handler",
+   "meaning": "33|A person or entity >> packout data to the Florida Tomato Committee"
+  },
+  {
+   "id": "d19",
+   "term": "34|Ripe tomato",
+   "meaning": "34|A tomato that has a definite break >> pink or red"
+  },
+  {
+   "id": "d20",
+   "term": "35|Row width",
+   "meaning": "35|The widest distance >> adjacent row of plants"
+  },
+  {
+   "id": "d21",
+   "term": "36|Tropical depression",
+   "meaning": "36|A system identified >> gales, and hurricanes"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "92|whenever less than 50 percent of the plant stand remains"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "93|It is practical to replant"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "94|If, at the time the crop was damaged >> has not passed"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "95|The damage occurs within 30 days of transplanting"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "96|Whenever tomatoes initially are planted >> are not met"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "99|except for replanted tomatoes in accordance with sections 9(b)(1) and (2)"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "118|unless no effective control measure exists for such disease or insect infestation"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "119|unless such failure is due >> during the insurance period"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "121|if, due to an insured cause of loss >> practical to replant"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "125|if you intend to claim an indemnity on any unit"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "130|In the event you are unable to provide separate acceptable production records"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "131|For any optional unit"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "132|For any basic unit"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "133|In the event of loss or damage covered by this policy"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "169|If agreement on the appraised amount of production is not reached"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "29",
+   "unit": "day",
+   "role": "period",
+   "at": "51|29th day"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "54|30th day"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "period",
+   "at": "57|60th day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "75",
+   "unit": "day",
+   "role": "period",
+   "at": "60|75 days"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": "63|April 30",
+   "note": "contract change date; no year"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "expiry",
+   "at": "65|July 31",
+   "note": "cancellation and termination dates; no year"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "81|three previous crop years"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "at": "90|three previous crop years"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "95|30 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "125",
+   "unit": "day",
+   "role": "term",
+   "at": "107|125 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "72",
+   "unit": "hour",
+   "role": "deadline",
+   "at": "125|72 hours"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "anchor": "67|acreage reporting date contained in the Special Provisions",
+   "at": "67|on or before the acreage reporting date contained in the Special Provisions"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "95|transplanting",
+   "at": "95|within 30 days of transplanting"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": "125|the earliest of",
+   "at": "125|not later than 72 hours after the earliest of"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": "184|cancellation date",
+   "at": "184|on or before the cancellation date preceding the crop year >> to be effective"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "insurance",
+   "at": "14|multiplying the reference maximum dollar amount >> you elect"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "role": "share",
+   "at": "14|coverage level percentage"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "43#1|100 percent"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "43#2|100 percent"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "share",
+   "base": "47|amount of insurance per acre that you selected",
+   "at": "50|50"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "75",
+   "role": "share",
+   "base": "47|amount of insurance per acre that you selected",
+   "at": "53|75"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "90",
+   "role": "share",
+   "base": "47|amount of insurance per acre that you selected",
+   "at": "56|90"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "100",
+   "role": "share",
+   "base": "47|amount of insurance per acre that you selected",
+   "at": "59|100"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "fee",
+   "at": "72|multiplying the final stage amount of insurance per acre >> contained in the actuarial documents",
+   "note": "annual premium"
+  },
+  {
+   "id": "a10",
+   "kind": "rate",
+   "role": "fee",
+   "at": "72|premium rate for the cultural practice"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "value": "50",
+   "role": "threshold",
+   "base": "92|plant stand",
+   "at": "92|50 percent"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "50",
+   "role": "threshold",
+   "base": "121|plant stand",
+   "at": "121|50 percent"
+  },
+  {
+   "id": "a13",
+   "kind": "formula",
+   "role": "expenses",
+   "at": "122|lesser of your actual cost >> by your insured share",
+   "note": "maximum replanting payment per acre"
+  },
+  {
+   "id": "a14",
+   "kind": "formula",
+   "role": "damages",
+   "at": "134|Multiplying the insured acreage >> by your share",
+   "note": "Steps (1) to (5) across units 134-140"
+  },
+  {
+   "id": "a15",
+   "kind": "percent",
+   "role": "share",
+   "base": "139|total value of production to count",
+   "at": "139|percentage contained in the Special Provisions"
+  },
+  {
+   "id": "a16",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "141|100 percent"
+  },
+  {
+   "id": "a17",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": "141|70%"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": "141|$7,500"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "10.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "142|$10.00"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": "142|$4.25"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "142|$5.00"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": "144|$7,500"
+  },
+  {
+   "id": "a23",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": "144|70%"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": "145|$5,250"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "5.75",
+   "currency": "USD",
+   "role": "example",
+   "at": "147|$5.75"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "value": "10",
+   "currency": "USD",
+   "role": "example",
+   "at": "147|$10"
+  },
+  {
+   "id": "a27",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": "147|$4.25"
+  },
+  {
+   "id": "a28",
+   "kind": "fixed",
+   "value": "2875",
+   "currency": "USD",
+   "role": "example",
+   "at": "148|2,875"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "value": "5",
+   "currency": "USD",
+   "role": "example",
+   "at": "150|$5"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "USD",
+   "role": "example",
+   "at": "151|500"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "value": "3375",
+   "currency": "USD",
+   "role": "example",
+   "at": "153|3,375"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": "155|$5,250"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "value": "3375",
+   "currency": "USD",
+   "role": "example",
+   "at": "155|$3,375"
+  },
+  {
+   "id": "a34",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "155|100%"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "value": "1875",
+   "currency": "USD",
+   "role": "example",
+   "at": "156|1,875"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "value": "1875",
+   "currency": "USD",
+   "role": "example",
+   "at": "157|$1,875"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "value": "18750",
+   "currency": "USD",
+   "role": "example",
+   "at": "157|$18,750"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "value": "18750",
+   "currency": "USD",
+   "role": "example",
+   "at": "158|18,750"
+  },
+  {
+   "id": "a39",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "185|100 percent"
+  },
+  {
+   "id": "a40",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": "185|70%"
+  },
+  {
+   "id": "a41",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": "185|$7,500"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "value": "6.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "186|$6.00"
+  },
+  {
+   "id": "a43",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": "186|$4.25"
+  },
+  {
+   "id": "a44",
+   "kind": "fixed",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "186|$5.00"
+  },
+  {
+   "id": "a45",
+   "kind": "fixed",
+   "value": "2.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "186|$2.00"
+  },
+  {
+   "id": "a46",
+   "kind": "fixed",
+   "value": "7500",
+   "currency": "USD",
+   "role": "example",
+   "at": "189|$7,500"
+  },
+  {
+   "id": "a47",
+   "kind": "percent",
+   "value": "70",
+   "role": "example",
+   "at": "189|70%"
+  },
+  {
+   "id": "a48",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": "190|$5,250"
+  },
+  {
+   "id": "a49",
+   "kind": "fixed",
+   "value": "2",
+   "currency": "USD",
+   "role": "example",
+   "at": "192#1|$2"
+  },
+  {
+   "id": "a50",
+   "kind": "fixed",
+   "value": "6",
+   "currency": "USD",
+   "role": "example",
+   "at": "192|$6"
+  },
+  {
+   "id": "a51",
+   "kind": "fixed",
+   "value": "4.25",
+   "currency": "USD",
+   "role": "example",
+   "at": "192|$4.25"
+  },
+  {
+   "id": "a52",
+   "kind": "fixed",
+   "value": "1.75",
+   "currency": "USD",
+   "role": "example",
+   "at": "192#1|$1.75"
+  },
+  {
+   "id": "a53",
+   "kind": "fixed",
+   "value": "2.00",
+   "currency": "USD",
+   "role": "example",
+   "at": "192|$2.00"
+  },
+  {
+   "id": "a54",
+   "kind": "fixed",
+   "value": "1.75",
+   "currency": "USD",
+   "role": "example",
+   "at": "192#2|$1.75"
+  },
+  {
+   "id": "a55",
+   "kind": "fixed",
+   "value": "1000",
+   "currency": "USD",
+   "role": "example",
+   "at": "193|1,000"
+  },
+  {
+   "id": "a56",
+   "kind": "fixed",
+   "value": "5",
+   "currency": "USD",
+   "role": "example",
+   "at": "195|$5"
+  },
+  {
+   "id": "a57",
+   "kind": "fixed",
+   "value": "500",
+   "currency": "USD",
+   "role": "example",
+   "at": "196|500"
+  },
+  {
+   "id": "a58",
+   "kind": "fixed",
+   "value": "1500",
+   "currency": "USD",
+   "role": "example",
+   "at": "198|1,500"
+  },
+  {
+   "id": "a59",
+   "kind": "fixed",
+   "value": "5250",
+   "currency": "USD",
+   "role": "example",
+   "at": "200|$5,250"
+  },
+  {
+   "id": "a60",
+   "kind": "fixed",
+   "value": "1500",
+   "currency": "USD",
+   "role": "example",
+   "at": "200|$1,500"
+  },
+  {
+   "id": "a61",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": "200|$3,750"
+  },
+  {
+   "id": "a62",
+   "kind": "percent",
+   "value": "100",
+   "role": "example",
+   "at": "200|100%"
+  },
+  {
+   "id": "a63",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": "201|3,750"
+  },
+  {
+   "id": "a64",
+   "kind": "fixed",
+   "value": "3750",
+   "currency": "USD",
+   "role": "example",
+   "at": "202|$3,750"
+  },
+  {
+   "id": "a65",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "example",
+   "at": "202|$37,500"
+  },
+  {
+   "id": "a66",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "example",
+   "at": "203|37,500"
+  },
+  {
+   "id": "a67",
+   "kind": "formula",
+   "role": "threshold",
+   "at": "160|Not less than the amount of insurance per acre for the stage",
+   "note": "floor on production value"
+  },
+  {
+   "id": "a68",
+   "kind": "formula",
+   "role": "price",
+   "at": "165|dollar amount obtained by multiplying >> for the planting period",
+   "note": "value of appraised production"
+  },
+  {
+   "id": "a69",
+   "kind": "formula",
+   "role": "price",
+   "at": "172|dollar amount obtained by subtracting >> fresh market tomatoes harvested",
+   "note": "value of sold harvested production"
+  },
+  {
+   "id": "a70",
+   "kind": "formula",
+   "role": "price",
+   "at": "173|dollar amount obtained by multiplying >> for the planting period",
+   "note": "value of unsold harvested production"
+  },
+  {
+   "id": "a71",
+   "kind": "formula",
+   "role": "price",
+   "at": "182|dollar amount obtained by subtracting >> fresh market tomatoes sold",
+   "note": "sold production under Minimum Value Option"
+  },
+  {
+   "id": "a72",
+   "kind": "formula",
+   "role": "price",
+   "at": "183|dollar amount obtained by multiplying >> for the planting period",
+   "note": "unsold production under Minimum Value Option"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "41|may",
+   "action": "41|select only one coverage level >> under this policy",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Limited to one level"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "42|must",
+   "action": "42|have the same percentage relationship >> planting period and practice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "44|do not apply",
+   "action": "44|production reporting requirements contained in section 3 of the Basic Provisions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "67|must",
+   "action": "67|report >> The row width",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "90|will",
+   "action": "90|insure newly cleared land >> fresh market tomatoes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "92|must",
+   "action": "92|replant any acreage of tomatoes >> initial planting took place",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a11"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "96|may",
+   "action": "97|To replant such acreage >> specified in section 12",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "96|may",
+   "action": "98|Not to replant such acreage >> at the time of damage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "exemption",
+   "trigger": "99|will not",
+   "action": "99|insure any acreage >> planting the insured tomatoes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "exemption",
+   "trigger": "117|will not",
+   "action": "118|Disease or insect infestation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "exemption",
+   "trigger": "117|will not",
+   "action": "119|Failure to harvest in a timely manner or failure to sell the tomatoes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "121|is allowed",
+   "action": "121|a replanting payment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": "123|will be made",
+   "action": "123|only one replanting payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Limit of one payment per planting period"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "125|must",
+   "action": "125|also give us notice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "130|will",
+   "action": "130|determine your loss on a unit basis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "131|will",
+   "action": "131|combine all optional units >> were not provided",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "132|will",
+   "action": "132|allocate any commingled production >> for each unit",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11",
+    "x13"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "133|will",
+   "action": "133|settle your claim by >> by your share",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "amounts": [
+    "a14",
+    "a15"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": "170#1|may",
+   "action": "170#1|require you to continue to care for the crop >> determine actual production",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "171|may",
+   "action": "171|elect to continue to care for the crop",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "184|may",
+   "action": "184|be canceled by either you or us >> giving written notice",
+   "bearers": [
+    "p2",
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "17|section 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "38|section 1"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "41|section 3"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "44|section 3"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "63|section 4"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "65|section 2"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "67|section 6"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "external": true,
+   "at": "72|section 7"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "74|section 8"
+  },
+  {
+   "id": "r10",
+   "relation": "notwithstanding",
+   "external": true,
+   "at": "90|section 9"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "91|section 9"
+  },
+  {
+   "id": "r12",
+   "relation": "notwithstanding",
+   "external": true,
+   "at": "101|section 11"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": "109|section 12"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": "117|section 12"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": "121|section 13"
+  },
+  {
+   "id": "r16",
+   "relation": "notwithstanding",
+   "external": true,
+   "at": "123|section 13"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "external": true,
+   "at": "125|section 14"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c42",
+    "c43"
+   ],
+   "at": "96|sections 9(b)(1) (ii) and (iii)"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c67"
+   ],
+   "at": "97|section 12"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "c40",
+    "c44"
+   ],
+   "at": "99|sections 9(b)(1) and (2)"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c80"
+   ],
+   "at": "135|section 14(b)(1)"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": "135|section 3(d)"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c81"
+   ],
+   "at": "136|section 14(b)(2)"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c82"
+   ],
+   "at": "137|section 14(b)(3)"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c87"
+   ],
+   "at": "138|section 14(c)"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c87"
+   ],
+   "at": "139|section 14(c)"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c83"
+   ],
+   "at": "140|section 14(b)(4)"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c100"
+   ],
+   "at": "146|14(c)(3)"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "c101"
+   ],
+   "at": "149|14(c)(4)"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c86"
+   ],
+   "at": "154|14(b)(5)"
+  },
+  {
+   "id": "r31",
+   "relation": "notwithstanding",
+   "targets": [
+    "c100",
+    "c101"
+   ],
+   "at": "181|sections 14(c)(3) and 14(c)(4)"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "c109"
+   ],
+   "at": "191|16(b)(1)"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c110"
+   ],
+   "at": "194|16(b)(2)"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "c108"
+   ],
+   "at": "199|16(b)"
+  }
+ ],
+ "consequences": [],
+ "notes": "Policy written as 'you' (the insured, p2) and 'we' (the insurance provider, p1). No signature block. Sample calculations are amounts with role 'example' and carry no norms."
+}

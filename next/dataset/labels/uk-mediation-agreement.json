@@ -1,0 +1,2479 @@
+{
+ "format": "1.0",
+ "id": "uk-mediation-agreement",
+ "language": "en",
+ "title": "Developer remediation contract: dispute resolution procedure (mediation) agreement",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "mediation",
+ "split": "test",
+ "group": "mediation-agreement",
+ "publisher": "Ministry of Housing, Communities and Local Government",
+ "page": "https://www.gov.uk/government/publications/developer-remediation-contract-dispute-resolution-guidance-and-mediation-agreement",
+ "url": "https://www.gov.uk/government/publications/developer-remediation-contract-dispute-resolution-guidance-and-mediation-agreement/annex-b-dispute-resolution-procedure-agreement",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "b5fc240a977b52e23a463a988ab929208d80c7a1725f7d20455e8ffd09effd9d",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cP",
+   "label": "Purpose",
+   "heading": "Purpose",
+   "at": {
+    "start": 188,
+    "end": 1166,
+    "quote": "Purpose\n\nThis Dispute Resolution Procedure Agreement is for all parties involved in mediation. It sets out the procedure to be followed and adhered to in mediation related to clauses 16.2 and 16.3 of the Self Remediation Terms of the Developer Remediation Contract. By signing this Agreement each Party and all those attending the Mediation on its behalf agrees to be bound by its terms.\n\nThe Mediation is between:\n\n- [name and address of first Party]\n\n- [names and addresses of subsequent parties] (hereafter the “Parties” and each “Party”)\n\n- [name of mediator] (the “Mediator”)\n\n- The Ministry of Housing, Communities and Local Government] reserves the right to attend if appropriate] (hereafter the ‘Ministry’)\n\nThe dispute concerns\n\n- [provide brief details of dispute]\n\nThe Mediation will take place:\n\n- [provide time, date and place]\n\nThe persons attending on behalf of each Party will be as follows:\n\n- [First Party: provide names]\n\n- [Subsequent parties: provide names]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT",
+   "label": "Terms of the Dispute Resolution Procedure Agreement",
+   "heading": "Terms of the Dispute Resolution Procedure Agreement",
+   "at": {
+    "start": 1168,
+    "end": 10039,
+    "quote": "Terms of the Dispute Resolution Procedure Agreement\n\n1. The Parties agree to attempt in good faith to settle their dispute at the Mediation. The Mediator agrees to conduct the Mediation, and the Parties agree to participate in the Mediation in accordance with this Agreement and consistent with the values of fairness, independence, neutrality, proportionality and effectiveness.\n\n2. Parties agree they have chosen a mediator acceptable to both parties that meets the requirements set out below and by signing this document, the Mediator also confirms that he/she:\n\na. has no conflicts of interest\n\nb. agree to remain impartial and neutral\n\nc. have experience in mediating contractual and construction disputes and will provide evidence if required\n\nd. agrees to undertake basic research/reading to understand the Developer Remediation Contract and duties within it, if not known already (Parties should share the Contract with the chosen mediator)\n\ne. has read the guidance provided by MHCLG\n\nf. as far as reasonably possible, encourages the parties to reach any agreement at mediation which does not undermine the Developer Remediation Contract\n\ng. will provide a short form-style report for the Ministry called The Post Mediation Form which includes:\n\ni. a brief statement of the main facts and circumstances\n\nii. confirmation of whether both parties attended and participated\n\niii. whether agreement was reached\n\niv. if agreement was not reached, whether more Mediation would be appropriate, and whether any particular next steps or issues were agreed\n\nThe Post Mediation Form is annexed to the guidance for Mediators. This will help the Ministry to monitor the effectiveness of negotiations and determine whether there has been any conduct which would suggest a lack of good faith.\n\n3. Once a mediator has been agreed and appointed, the Parties agree to adhere to the Mediator’s terms of business. This includes fees and terms of payment. The developer is responsible for the cost of the mediator’s fees. (This may be subject to negotiation, particularly in a case involving more than two parties). Under no circumstances should costs of mediator’s fees be borne by leaseholders. Each Party agrees to bear its own costs and expenses of preparing for and attending the Mediation. For the avoidance of doubt any fees relating to the preparation for or attendance at a Mediation by any Party shall not constitute ‘cost of the Works’ pursuant to clause 6.1 of the Self Remediation Terms.\n\n4. The Mediator will determine procedure ahead of and at the Mediation, in consultation with the Parties. The Mediator facilitates to encourage the Parties to come to an agreement.\n\n5. The extent to which the Parties are legally represented, and the extent of involvement of legal representatives, will be a matter for the Parties to consider individually and each Party agrees to bear its own costs and expenses of appointing such legal representation. Parties should focus on ensuring fairness and equality for all within the Mediation.\n\n6. Parties agree that the Mediator is acting as an independent contractor and cannot give legal advice to any Party. They are not the agent of any of the Parties, nor are they acting for them in any capacity. They cannot be called as a witness in any proceedings related to the dispute which is the subject of the Mediation, and he/she agrees that he/she will not at any time act for any of the Parties individually in connection with any dispute.\n\n7. The inclusion of the Ministry as a Party is at the discretion of the Ministry. Other Parties will not compel nor seek to exclude the Ministry as a Party.\n\n8. The inclusion of a leaseholder as a representative of all leaseholders for the building(s) in question is encouraged to be considered by both parties. If a leaseholder representative does attend Mediation, the mediator, in consultation with the Parties, should make any appropriate amendments to the Dispute Resolution Agreement to account for this.\n\n9. Each Party will have present at the Mediation someone with full authority to settle the dispute without the need to consult anyone not present. If this presents any difficulty for a Party, the Party will inform the Mediator at the earliest opportunity. If a Party needs to consult with persons who will not be at the Mediation, they will ensure that they are able to communicate with those persons throughout the duration of the Mediation.\n\n10. Any agreement reached through Mediation will not seek to contradict what is in the Developer Remediation Contract and/or Self-Remediation Terms, accessible in the public domain Developer remediation contract. At all times, the Participant Developer remains bound by the Contract and any agreement reached will not replace or reduce the obligations contained in the Contract/ Self-Remediation Terms. To the extent that any agreement replaces or reduces the obligations on the parties contained in the Contract/ Self Remediation Terms, that/ those parts of the agreement which do so are invalid and unenforceable.\n\n11. The Mediation is confidential between the Parties and the Ministry (if/where the Ministry is not a formal Party to the agreement). Each Party and those attending the Mediation will keep confidential all information, correspondence and documents arising out of or in connection with the Mediation provided that it shall not be a breach any of the following:\n\na. to make any disclosure required by law or essential to ensuring appropriate safety regulation (including third Party recovery claims)\n\nb. to disclose any information for the purpose of notifying brokers and insurers and in relation to any associated processes\n\nc. to make any necessary disclosure to accountants or auditors or legal advisors\n\nd. to make such disclosure as is necessary for the purpose of enforcing any Settlement Agreed as part of the Mediation\n\n12. Where a Party privately discloses to the Mediator any information in confidence before, during or after the Mediation, the Mediator will not disclose that information to any other Party or person without the consent of the Party disclosing it.\n\n13. Except for information which would have been admissible or disclosable in proceedings if the Mediation had not taken place, and subject to the qualifications set out in paragraph 12 above, all information and communications (whether oral, in writing or otherwise) made in, or in connection with, the Mediation will be without prejudice, privileged and not admissible as evidence or disclosable in any current or subsequent litigation or other proceedings.\n\n14. No formal record or transcript of the Mediation will be made. No evidence (other than that contained in the Mediator’s form of agreement provided at the conclusion of the Mediation) concerning the conduct of the Mediation will be adduced in evidence in any continuing or subsequent litigation, arbitration or other proceedings between the Parties in connection with the Dispute.\n\n15. An agreement can be binding or non-binding. A Non-Binding Agreement is not legally enforceable. If the agreement is set out in a formal Settlement Agreement, then it is legally enforceable in court. The Mediation will terminate upon settlement being concluded (with an agreement in place), the Mediator retiring from the Mediation, or one of the Parties withdrawing (except that, where there are more than two parties, they may agree that the Mediation will continue as between them until terminated).\n\n16. If the Mediation has not been concluded within 60 business days from the point dispute resolution has been instigated by one Party, the parties should write to MHCLG with an update and reasonable timetable for resolution.\n\n17. In order to assist the parties, in the event that a settlement is not reached, the mediator will complete the Post Mediation Form for the Ministry which sets out briefly the context of the Mediation (see paragraph 2g), whether agreement has been reached, or more Mediation would be beneficial, including whether any next steps were agreed (the Post Mediation Form is annexed to the guidance for Mediators), which must be shared with the Ministry.\n\n18. The referral of the dispute to Mediation does not affect any of the Parties’ rights under Article 6 of the European Convention on Human Rights. If the dispute is not settled by the Mediation, the Parties’ rights to a fair trial remain unaffected.\n\n19. This Dispute Resolution Procedure Agreement is subject to English law. In the event of any dispute relating to the interpretation, meaning, effect or enforcement of any agreement reached during the Mediation, the Parties will attempt to settle that dispute by Mediation, failing which the courts of England shall have exclusive jurisdiction to settle any claim, dispute or matter of difference which may arise out of, or in connection with, the Mediation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cT",
+   "at": {
+    "start": 1221,
+    "end": 1547,
+    "quote": "1. The Parties agree to attempt in good faith to settle their dispute at the Mediation. The Mediator agrees to conduct the Mediation, and the Parties agree to participate in the Mediation in accordance with this Agreement and consistent with the values of fairness, independence, neutrality, proportionality and effectiveness."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cT",
+   "at": {
+    "start": 1549,
+    "end": 2954,
+    "quote": "2. Parties agree they have chosen a mediator acceptable to both parties that meets the requirements set out below and by signing this document, the Mediator also confirms that he/she:\n\na. has no conflicts of interest\n\nb. agree to remain impartial and neutral\n\nc. have experience in mediating contractual and construction disputes and will provide evidence if required\n\nd. agrees to undertake basic research/reading to understand the Developer Remediation Contract and duties within it, if not known already (Parties should share the Contract with the chosen mediator)\n\ne. has read the guidance provided by MHCLG\n\nf. as far as reasonably possible, encourages the parties to reach any agreement at mediation which does not undermine the Developer Remediation Contract\n\ng. will provide a short form-style report for the Ministry called The Post Mediation Form which includes:\n\ni. a brief statement of the main facts and circumstances\n\nii. confirmation of whether both parties attended and participated\n\niii. whether agreement was reached\n\niv. if agreement was not reached, whether more Mediation would be appropriate, and whether any particular next steps or issues were agreed\n\nThe Post Mediation Form is annexed to the guidance for Mediators. This will help the Ministry to monitor the effectiveness of negotiations and determine whether there has been any conduct which would suggest a lack of good faith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2a",
+   "label": "2.a",
+   "parent": "c2",
+   "at": {
+    "start": 1734,
+    "end": 1765,
+    "quote": "a. has no conflicts of interest"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2b",
+   "label": "2.b",
+   "parent": "c2",
+   "at": {
+    "start": 1767,
+    "end": 1807,
+    "quote": "b. agree to remain impartial and neutral"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2c",
+   "label": "2.c",
+   "parent": "c2",
+   "at": {
+    "start": 1809,
+    "end": 1916,
+    "quote": "c. have experience in mediating contractual and construction disputes and will provide evidence if required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2d",
+   "label": "2.d",
+   "parent": "c2",
+   "at": {
+    "start": 1918,
+    "end": 2116,
+    "quote": "d. agrees to undertake basic research/reading to understand the Developer Remediation Contract and duties within it, if not known already (Parties should share the Contract with the chosen mediator)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2e",
+   "label": "2.e",
+   "parent": "c2",
+   "at": {
+    "start": 2118,
+    "end": 2160,
+    "quote": "e. has read the guidance provided by MHCLG"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2f",
+   "label": "2.f",
+   "parent": "c2",
+   "at": {
+    "start": 2162,
+    "end": 2314,
+    "quote": "f. as far as reasonably possible, encourages the parties to reach any agreement at mediation which does not undermine the Developer Remediation Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2g",
+   "label": "2.g",
+   "parent": "c2",
+   "at": {
+    "start": 2316,
+    "end": 2954,
+    "quote": "g. will provide a short form-style report for the Ministry called The Post Mediation Form which includes:\n\ni. a brief statement of the main facts and circumstances\n\nii. confirmation of whether both parties attended and participated\n\niii. whether agreement was reached\n\niv. if agreement was not reached, whether more Mediation would be appropriate, and whether any particular next steps or issues were agreed\n\nThe Post Mediation Form is annexed to the guidance for Mediators. This will help the Ministry to monitor the effectiveness of negotiations and determine whether there has been any conduct which would suggest a lack of good faith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2gi",
+   "label": "2.g.i",
+   "parent": "c2g",
+   "at": {
+    "start": 2423,
+    "end": 2479,
+    "quote": "i. a brief statement of the main facts and circumstances"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2gii",
+   "label": "2.g.ii",
+   "parent": "c2g",
+   "at": {
+    "start": 2481,
+    "end": 2547,
+    "quote": "ii. confirmation of whether both parties attended and participated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2giii",
+   "label": "2.g.iii",
+   "parent": "c2g",
+   "at": {
+    "start": 2549,
+    "end": 2583,
+    "quote": "iii. whether agreement was reached"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2giv",
+   "label": "2.g.iv",
+   "parent": "c2g",
+   "at": {
+    "start": 2585,
+    "end": 2954,
+    "quote": "iv. if agreement was not reached, whether more Mediation would be appropriate, and whether any particular next steps or issues were agreed\n\nThe Post Mediation Form is annexed to the guidance for Mediators. This will help the Ministry to monitor the effectiveness of negotiations and determine whether there has been any conduct which would suggest a lack of good faith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cT",
+   "at": {
+    "start": 2956,
+    "end": 3656,
+    "quote": "3. Once a mediator has been agreed and appointed, the Parties agree to adhere to the Mediator’s terms of business. This includes fees and terms of payment. The developer is responsible for the cost of the mediator’s fees. (This may be subject to negotiation, particularly in a case involving more than two parties). Under no circumstances should costs of mediator’s fees be borne by leaseholders. Each Party agrees to bear its own costs and expenses of preparing for and attending the Mediation. For the avoidance of doubt any fees relating to the preparation for or attendance at a Mediation by any Party shall not constitute ‘cost of the Works’ pursuant to clause 6.1 of the Self Remediation Terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cT",
+   "at": {
+    "start": 3658,
+    "end": 3838,
+    "quote": "4. The Mediator will determine procedure ahead of and at the Mediation, in consultation with the Parties. The Mediator facilitates to encourage the Parties to come to an agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cT",
+   "at": {
+    "start": 3840,
+    "end": 4196,
+    "quote": "5. The extent to which the Parties are legally represented, and the extent of involvement of legal representatives, will be a matter for the Parties to consider individually and each Party agrees to bear its own costs and expenses of appointing such legal representation. Parties should focus on ensuring fairness and equality for all within the Mediation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cT",
+   "at": {
+    "start": 4198,
+    "end": 4645,
+    "quote": "6. Parties agree that the Mediator is acting as an independent contractor and cannot give legal advice to any Party. They are not the agent of any of the Parties, nor are they acting for them in any capacity. They cannot be called as a witness in any proceedings related to the dispute which is the subject of the Mediation, and he/she agrees that he/she will not at any time act for any of the Parties individually in connection with any dispute."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cT",
+   "at": {
+    "start": 4647,
+    "end": 4803,
+    "quote": "7. The inclusion of the Ministry as a Party is at the discretion of the Ministry. Other Parties will not compel nor seek to exclude the Ministry as a Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cT",
+   "at": {
+    "start": 4805,
+    "end": 5157,
+    "quote": "8. The inclusion of a leaseholder as a representative of all leaseholders for the building(s) in question is encouraged to be considered by both parties. If a leaseholder representative does attend Mediation, the mediator, in consultation with the Parties, should make any appropriate amendments to the Dispute Resolution Agreement to account for this."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cT",
+   "at": {
+    "start": 5159,
+    "end": 5601,
+    "quote": "9. Each Party will have present at the Mediation someone with full authority to settle the dispute without the need to consult anyone not present. If this presents any difficulty for a Party, the Party will inform the Mediator at the earliest opportunity. If a Party needs to consult with persons who will not be at the Mediation, they will ensure that they are able to communicate with those persons throughout the duration of the Mediation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cT",
+   "at": {
+    "start": 5603,
+    "end": 6218,
+    "quote": "10. Any agreement reached through Mediation will not seek to contradict what is in the Developer Remediation Contract and/or Self-Remediation Terms, accessible in the public domain Developer remediation contract. At all times, the Participant Developer remains bound by the Contract and any agreement reached will not replace or reduce the obligations contained in the Contract/ Self-Remediation Terms. To the extent that any agreement replaces or reduces the obligations on the parties contained in the Contract/ Self Remediation Terms, that/ those parts of the agreement which do so are invalid and unenforceable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cT",
+   "at": {
+    "start": 6220,
+    "end": 7046,
+    "quote": "11. The Mediation is confidential between the Parties and the Ministry (if/where the Ministry is not a formal Party to the agreement). Each Party and those attending the Mediation will keep confidential all information, correspondence and documents arising out of or in connection with the Mediation provided that it shall not be a breach any of the following:\n\na. to make any disclosure required by law or essential to ensuring appropriate safety regulation (including third Party recovery claims)\n\nb. to disclose any information for the purpose of notifying brokers and insurers and in relation to any associated processes\n\nc. to make any necessary disclosure to accountants or auditors or legal advisors\n\nd. to make such disclosure as is necessary for the purpose of enforcing any Settlement Agreed as part of the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11a",
+   "label": "11.a",
+   "parent": "c11",
+   "at": {
+    "start": 6582,
+    "end": 6718,
+    "quote": "a. to make any disclosure required by law or essential to ensuring appropriate safety regulation (including third Party recovery claims)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11b",
+   "label": "11.b",
+   "parent": "c11",
+   "at": {
+    "start": 6720,
+    "end": 6844,
+    "quote": "b. to disclose any information for the purpose of notifying brokers and insurers and in relation to any associated processes"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11c",
+   "label": "11.c",
+   "parent": "c11",
+   "at": {
+    "start": 6846,
+    "end": 6926,
+    "quote": "c. to make any necessary disclosure to accountants or auditors or legal advisors"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11d",
+   "label": "11.d",
+   "parent": "c11",
+   "at": {
+    "start": 6928,
+    "end": 7046,
+    "quote": "d. to make such disclosure as is necessary for the purpose of enforcing any Settlement Agreed as part of the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cT",
+   "at": {
+    "start": 7048,
+    "end": 7295,
+    "quote": "12. Where a Party privately discloses to the Mediator any information in confidence before, during or after the Mediation, the Mediator will not disclose that information to any other Party or person without the consent of the Party disclosing it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cT",
+   "at": {
+    "start": 7297,
+    "end": 7756,
+    "quote": "13. Except for information which would have been admissible or disclosable in proceedings if the Mediation had not taken place, and subject to the qualifications set out in paragraph 12 above, all information and communications (whether oral, in writing or otherwise) made in, or in connection with, the Mediation will be without prejudice, privileged and not admissible as evidence or disclosable in any current or subsequent litigation or other proceedings."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cT",
+   "at": {
+    "start": 7758,
+    "end": 8140,
+    "quote": "14. No formal record or transcript of the Mediation will be made. No evidence (other than that contained in the Mediator’s form of agreement provided at the conclusion of the Mediation) concerning the conduct of the Mediation will be adduced in evidence in any continuing or subsequent litigation, arbitration or other proceedings between the Parties in connection with the Dispute."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cT",
+   "at": {
+    "start": 8142,
+    "end": 8647,
+    "quote": "15. An agreement can be binding or non-binding. A Non-Binding Agreement is not legally enforceable. If the agreement is set out in a formal Settlement Agreement, then it is legally enforceable in court. The Mediation will terminate upon settlement being concluded (with an agreement in place), the Mediator retiring from the Mediation, or one of the Parties withdrawing (except that, where there are more than two parties, they may agree that the Mediation will continue as between them until terminated)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cT",
+   "at": {
+    "start": 8649,
+    "end": 8874,
+    "quote": "16. If the Mediation has not been concluded within 60 business days from the point dispute resolution has been instigated by one Party, the parties should write to MHCLG with an update and reasonable timetable for resolution."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cT",
+   "at": {
+    "start": 8876,
+    "end": 9326,
+    "quote": "17. In order to assist the parties, in the event that a settlement is not reached, the mediator will complete the Post Mediation Form for the Ministry which sets out briefly the context of the Mediation (see paragraph 2g), whether agreement has been reached, or more Mediation would be beneficial, including whether any next steps were agreed (the Post Mediation Form is annexed to the guidance for Mediators), which must be shared with the Ministry."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cT",
+   "at": {
+    "start": 9328,
+    "end": 9578,
+    "quote": "18. The referral of the dispute to Mediation does not affect any of the Parties’ rights under Article 6 of the European Convention on Human Rights. If the dispute is not settled by the Mediation, the Parties’ rights to a fair trial remain unaffected."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cT",
+   "at": {
+    "start": 9580,
+    "end": 10039,
+    "quote": "19. This Dispute Resolution Procedure Agreement is subject to English law. In the event of any dispute relating to the interpretation, meaning, effect or enforcement of any agreement reached during the Mediation, the Parties will attempt to settle that dispute by Mediation, failing which the courts of England shall have exclusive jurisdiction to settle any claim, dispute or matter of difference which may arise out of, or in connection with, the Mediation."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "First Party",
+   "kind": "other",
+   "aliases": [
+    "first Party"
+   ],
+   "at": {
+    "start": 627,
+    "end": 638,
+    "quote": "first Party"
+   },
+   "note": "Blank in the template. Kind can't be told.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 627,
+     "end": 638,
+     "quote": "first Party"
+    },
+    {
+     "start": 1100,
+     "end": 1111,
+     "quote": "First Party"
+    },
+    {
+     "start": 10097,
+     "end": 10108,
+     "quote": "first Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Subsequent parties",
+   "kind": "other",
+   "aliases": [
+    "subsequent parties"
+   ],
+   "at": {
+    "start": 667,
+    "end": 685,
+    "quote": "subsequent parties"
+   },
+   "note": "Blank in the template; one or more parties.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 667,
+     "end": 685,
+     "quote": "subsequent parties"
+    },
+    {
+     "start": 1132,
+     "end": 1150,
+     "quote": "Subsequent parties"
+    },
+    {
+     "start": 10154,
+     "end": 10172,
+     "quote": "subsequent parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Mediator",
+   "kind": "person",
+   "role": "Mediator",
+   "aliases": [
+    "mediator"
+   ],
+   "at": {
+    "start": 734,
+    "end": 750,
+    "quote": "name of mediator"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 742,
+     "end": 750,
+     "quote": "mediator"
+    },
+    {
+     "start": 758,
+     "end": 766,
+     "quote": "Mediator"
+    },
+    {
+     "start": 1313,
+     "end": 1321,
+     "quote": "Mediator"
+    },
+    {
+     "start": 1585,
+     "end": 1593,
+     "quote": "mediator"
+    },
+    {
+     "start": 1697,
+     "end": 1705,
+     "quote": "Mediator"
+    },
+    {
+     "start": 2107,
+     "end": 2115,
+     "quote": "mediator"
+    },
+    {
+     "start": 2966,
+     "end": 2974,
+     "quote": "mediator"
+    },
+    {
+     "start": 3041,
+     "end": 3049,
+     "quote": "Mediator"
+    },
+    {
+     "start": 3161,
+     "end": 3169,
+     "quote": "mediator"
+    },
+    {
+     "start": 3311,
+     "end": 3319,
+     "quote": "mediator"
+    },
+    {
+     "start": 3665,
+     "end": 3673,
+     "quote": "Mediator"
+    },
+    {
+     "start": 3768,
+     "end": 3776,
+     "quote": "Mediator"
+    },
+    {
+     "start": 4224,
+     "end": 4232,
+     "quote": "Mediator"
+    },
+    {
+     "start": 5018,
+     "end": 5026,
+     "quote": "mediator"
+    },
+    {
+     "start": 5377,
+     "end": 5385,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7093,
+     "end": 7101,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7175,
+     "end": 7183,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7870,
+     "end": 7878,
+     "quote": "Mediator"
+    },
+    {
+     "start": 8440,
+     "end": 8448,
+     "quote": "Mediator"
+    },
+    {
+     "start": 8963,
+     "end": 8971,
+     "quote": "mediator"
+    },
+    {
+     "start": 10210,
+     "end": 10218,
+     "quote": "Mediator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Ministry of Housing, Communities and Local Government",
+   "kind": "public_body",
+   "role": "Ministry",
+   "aliases": [
+    "Ministry",
+    "MHCLG"
+   ],
+   "at": {
+    "start": 776,
+    "end": 829,
+    "quote": "Ministry of Housing, Communities and Local Government"
+   },
+   "note": "May attend; is a formal Party only at its own discretion.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 776,
+     "end": 829,
+     "quote": "Ministry of Housing, Communities and Local Government"
+    },
+    {
+     "start": 892,
+     "end": 900,
+     "quote": "Ministry"
+    },
+    {
+     "start": 2155,
+     "end": 2160,
+     "quote": "MHCLG"
+    },
+    {
+     "start": 2366,
+     "end": 2374,
+     "quote": "Ministry"
+    },
+    {
+     "start": 2810,
+     "end": 2818,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4671,
+     "end": 4679,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4719,
+     "end": 4727,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4783,
+     "end": 4791,
+     "quote": "Ministry"
+    },
+    {
+     "start": 6282,
+     "end": 6290,
+     "quote": "Ministry"
+    },
+    {
+     "start": 6305,
+     "end": 6313,
+     "quote": "Ministry"
+    },
+    {
+     "start": 8813,
+     "end": 8818,
+     "quote": "MHCLG"
+    },
+    {
+     "start": 9018,
+     "end": 9026,
+     "quote": "Ministry"
+    },
+    {
+     "start": 9317,
+     "end": 9325,
+     "quote": "Ministry"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Participant Developer",
+   "kind": "company",
+   "aliases": [
+    "developer"
+   ],
+   "at": {
+    "start": 5834,
+    "end": 5855,
+    "quote": "Participant Developer"
+   },
+   "note": "One of the Parties, but the text does not say which. Standing was a judgement call: two readers differed.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3116,
+     "end": 3125,
+     "quote": "developer"
+    },
+    {
+     "start": 5834,
+     "end": 5855,
+     "quote": "Participant Developer"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 703,
+    "end": 710,
+    "quote": "Parties"
+   },
+   "meaning": {
+    "start": 606,
+    "end": 686,
+    "quote": "[name and address of first Party]\n\n- [names and addresses of subsequent parties]"
+   },
+   "uses": [
+    {
+     "start": 703,
+     "end": 710,
+     "quote": "Parties"
+    },
+    {
+     "start": 1228,
+     "end": 1235,
+     "quote": "Parties"
+    },
+    {
+     "start": 1363,
+     "end": 1370,
+     "quote": "Parties"
+    },
+    {
+     "start": 1552,
+     "end": 1559,
+     "quote": "Parties"
+    },
+    {
+     "start": 2057,
+     "end": 2064,
+     "quote": "Parties"
+    },
+    {
+     "start": 3010,
+     "end": 3017,
+     "quote": "Parties"
+    },
+    {
+     "start": 3755,
+     "end": 3762,
+     "quote": "Parties"
+    },
+    {
+     "start": 3806,
+     "end": 3813,
+     "quote": "Parties"
+    },
+    {
+     "start": 3867,
+     "end": 3874,
+     "quote": "Parties"
+    },
+    {
+     "start": 3981,
+     "end": 3988,
+     "quote": "Parties"
+    },
+    {
+     "start": 4112,
+     "end": 4119,
+     "quote": "Parties"
+    },
+    {
+     "start": 4201,
+     "end": 4208,
+     "quote": "Parties"
+    },
+    {
+     "start": 4352,
+     "end": 4359,
+     "quote": "Parties"
+    },
+    {
+     "start": 4593,
+     "end": 4600,
+     "quote": "Parties"
+    },
+    {
+     "start": 4735,
+     "end": 4742,
+     "quote": "Parties"
+    },
+    {
+     "start": 5053,
+     "end": 5060,
+     "quote": "Parties"
+    },
+    {
+     "start": 6266,
+     "end": 6273,
+     "quote": "Parties"
+    },
+    {
+     "start": 8101,
+     "end": 8108,
+     "quote": "Parties"
+    },
+    {
+     "start": 8492,
+     "end": 8499,
+     "quote": "Parties"
+    },
+    {
+     "start": 9400,
+     "end": 9407,
+     "quote": "Parties"
+    },
+    {
+     "start": 9528,
+     "end": 9535,
+     "quote": "Parties"
+    },
+    {
+     "start": 9797,
+     "end": 9804,
+     "quote": "Parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 722,
+    "end": 727,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 606,
+    "end": 686,
+    "quote": "[name and address of first Party]\n\n- [names and addresses of subsequent parties]"
+   },
+   "uses": [
+    {
+     "start": 485,
+     "end": 490,
+     "quote": "Party"
+    },
+    {
+     "start": 633,
+     "end": 638,
+     "quote": "Party"
+    },
+    {
+     "start": 722,
+     "end": 727,
+     "quote": "Party"
+    },
+    {
+     "start": 1070,
+     "end": 1075,
+     "quote": "Party"
+    },
+    {
+     "start": 1106,
+     "end": 1111,
+     "quote": "Party"
+    },
+    {
+     "start": 3358,
+     "end": 3363,
+     "quote": "Party"
+    },
+    {
+     "start": 3556,
+     "end": 3561,
+     "quote": "Party"
+    },
+    {
+     "start": 4023,
+     "end": 4028,
+     "quote": "Party"
+    },
+    {
+     "start": 4308,
+     "end": 4313,
+     "quote": "Party"
+    },
+    {
+     "start": 4685,
+     "end": 4690,
+     "quote": "Party"
+    },
+    {
+     "start": 4797,
+     "end": 4802,
+     "quote": "Party"
+    },
+    {
+     "start": 5167,
+     "end": 5172,
+     "quote": "Party"
+    },
+    {
+     "start": 5344,
+     "end": 5349,
+     "quote": "Party"
+    },
+    {
+     "start": 5355,
+     "end": 5360,
+     "quote": "Party"
+    },
+    {
+     "start": 5420,
+     "end": 5425,
+     "quote": "Party"
+    },
+    {
+     "start": 6330,
+     "end": 6335,
+     "quote": "Party"
+    },
+    {
+     "start": 6360,
+     "end": 6365,
+     "quote": "Party"
+    },
+    {
+     "start": 6696,
+     "end": 6701,
+     "quote": "Party"
+    },
+    {
+     "start": 7060,
+     "end": 7065,
+     "quote": "Party"
+    },
+    {
+     "start": 7232,
+     "end": 7237,
+     "quote": "Party"
+    },
+    {
+     "start": 7275,
+     "end": 7280,
+     "quote": "Party"
+    },
+    {
+     "start": 8778,
+     "end": 8783,
+     "quote": "Party"
+    },
+    {
+     "start": 10103,
+     "end": 10108,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 758,
+    "end": 766,
+    "quote": "Mediator"
+   },
+   "meaning": {
+    "start": 733,
+    "end": 751,
+    "quote": "[name of mediator]"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 758,
+     "end": 766,
+     "quote": "Mediator"
+    },
+    {
+     "start": 1313,
+     "end": 1321,
+     "quote": "Mediator"
+    },
+    {
+     "start": 1697,
+     "end": 1705,
+     "quote": "Mediator"
+    },
+    {
+     "start": 3041,
+     "end": 3049,
+     "quote": "Mediator"
+    },
+    {
+     "start": 3665,
+     "end": 3673,
+     "quote": "Mediator"
+    },
+    {
+     "start": 3768,
+     "end": 3776,
+     "quote": "Mediator"
+    },
+    {
+     "start": 4224,
+     "end": 4232,
+     "quote": "Mediator"
+    },
+    {
+     "start": 5377,
+     "end": 5385,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7093,
+     "end": 7101,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7175,
+     "end": 7183,
+     "quote": "Mediator"
+    },
+    {
+     "start": 7870,
+     "end": 7878,
+     "quote": "Mediator"
+    },
+    {
+     "start": 8440,
+     "end": 8448,
+     "quote": "Mediator"
+    },
+    {
+     "start": 10210,
+     "end": 10218,
+     "quote": "Mediator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 892,
+    "end": 900,
+    "quote": "Ministry"
+   },
+   "meaning": {
+    "start": 772,
+    "end": 829,
+    "quote": "The Ministry of Housing, Communities and Local Government"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 776,
+     "end": 784,
+     "quote": "Ministry"
+    },
+    {
+     "start": 892,
+     "end": 900,
+     "quote": "Ministry"
+    },
+    {
+     "start": 2366,
+     "end": 2374,
+     "quote": "Ministry"
+    },
+    {
+     "start": 2810,
+     "end": 2818,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4671,
+     "end": 4679,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4719,
+     "end": 4727,
+     "quote": "Ministry"
+    },
+    {
+     "start": 4783,
+     "end": 4791,
+     "quote": "Ministry"
+    },
+    {
+     "start": 6282,
+     "end": 6290,
+     "quote": "Ministry"
+    },
+    {
+     "start": 6305,
+     "end": 6313,
+     "quote": "Ministry"
+    },
+    {
+     "start": 9018,
+     "end": 9026,
+     "quote": "Ministry"
+    },
+    {
+     "start": 9317,
+     "end": 9325,
+     "quote": "Ministry"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2386,
+    "end": 2405,
+    "quote": "Post Mediation Form"
+   },
+   "meaning": {
+    "start": 2332,
+    "end": 2374,
+    "quote": "a short form-style report for the Ministry"
+   },
+   "uses": [
+    {
+     "start": 2386,
+     "end": 2405,
+     "quote": "Post Mediation Form"
+    },
+    {
+     "start": 2729,
+     "end": 2748,
+     "quote": "Post Mediation Form"
+    },
+    {
+     "start": 8990,
+     "end": 9009,
+     "quote": "Post Mediation Form"
+    },
+    {
+     "start": 9224,
+     "end": 9243,
+     "quote": "Post Mediation Form"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 860,
+    "end": 874,
+    "quote": "if appropriate"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 1905,
+    "end": 1916,
+    "quote": "if required"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2035,
+    "end": 2055,
+    "quote": "if not known already"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2959,
+    "end": 3004,
+    "quote": "Once a mediator has been agreed and appointed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4959,
+    "end": 5012,
+    "quote": "If a leaseholder representative does attend Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5306,
+    "end": 5349,
+    "quote": "If this presents any difficulty for a Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 5415,
+    "end": 5488,
+    "quote": "If a Party needs to consult with persons who will not be at the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 7052,
+    "end": 7169,
+    "quote": "Where a Party privately discloses to the Mediator any information in confidence before, during or after the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 7248,
+    "end": 7294,
+    "quote": "without the consent of the Party disclosing it"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 7837,
+    "end": 7942,
+    "quote": "other than that contained in the Mediator’s form of agreement provided at the conclusion of the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8526,
+    "end": 8563,
+    "quote": "where there are more than two parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 8653,
+    "end": 8783,
+    "quote": "If the Mediation has not been concluded within 60 business days from the point dispute resolution has been instigated by one Party"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 8912,
+    "end": 8957,
+    "quote": "in the event that a settlement is not reached"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 9655,
+    "end": 9791,
+    "quote": "In the event of any dispute relating to the interpretation, meaning, effect or enforcement of any agreement reached during the Mediation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 9855,
+    "end": 9868,
+    "quote": "failing which"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1013,
+    "end": 1017,
+    "quote": "date"
+   },
+   "note": "Blank date of the Mediation.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "60",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 8700,
+    "end": 8716,
+    "quote": "60 business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 10227,
+    "end": 10261,
+    "quote": "…………………………………………………………………………………………"
+   },
+   "found_by": "a"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 5386,
+    "end": 5413,
+    "quote": "at the earliest opportunity"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "anchor": {
+    "start": 5571,
+    "end": 5600,
+    "quote": "the duration of the Mediation"
+   },
+   "at": {
+    "start": 5560,
+    "end": 5600,
+    "quote": "throughout the duration of the Mediation"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 8722,
+    "end": 8783,
+    "quote": "the point dispute resolution has been instigated by one Party"
+   },
+   "at": {
+    "start": 8693,
+    "end": 8783,
+    "quote": "within 60 business days from the point dispute resolution has been instigated by one Party"
+   },
+   "note": "Sits inside the condition.",
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 543,
+    "end": 552,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 553,
+    "end": 574,
+    "quote": "be bound by its terms"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Also said of those attending on a Party's behalf.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 831,
+    "end": 852,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 853,
+    "end": 859,
+    "quote": "attend"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1236,
+    "end": 1244,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1245,
+    "end": 1307,
+    "quote": "attempt in good faith to settle their dispute at the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1322,
+    "end": 1331,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1332,
+    "end": 1353,
+    "quote": "conduct the Mediation"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1371,
+    "end": 1379,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1380,
+    "end": 1546,
+    "quote": "participate in the Mediation in accordance with this Agreement and consistent with the values of fairness, independence, neutrality, proportionality and effectiveness"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1770,
+    "end": 1778,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1779,
+    "end": 1807,
+    "quote": "remain impartial and neutral"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 1883,
+    "end": 1887,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1888,
+    "end": 1904,
+    "quote": "provide evidence"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 1921,
+    "end": 1930,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1931,
+    "end": 2033,
+    "quote": "undertake basic research/reading to understand the Developer Remediation Contract and duties within it"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2065,
+    "end": 2071,
+    "quote": "should"
+   },
+   "action": {
+    "start": 2072,
+    "end": 2115,
+    "quote": "share the Contract with the chosen mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": {
+    "start": 2196,
+    "end": 2314,
+    "quote": "encourages the parties to reach any agreement at mediation which does not undermine the Developer Remediation Contract"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Present tense, but part of what the Mediator confirms by signing.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 2319,
+    "end": 2323,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2324,
+    "end": 2405,
+    "quote": "provide a short form-style report for the Ministry called The Post Mediation Form"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3018,
+    "end": 3026,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 3027,
+    "end": 3069,
+    "quote": "adhere to the Mediator’s terms of business"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3126,
+    "end": 3144,
+    "quote": "is responsible for"
+   },
+   "action": {
+    "start": 3145,
+    "end": 3176,
+    "quote": "the cost of the mediator’s fees"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "exemption",
+   "trigger": {
+    "start": 3295,
+    "end": 3301,
+    "quote": "should"
+   },
+   "action": {
+    "start": 3302,
+    "end": 3351,
+    "quote": "costs of mediator’s fees be borne by leaseholders"
+   },
+   "note": "'Under no circumstances' is printed apart from 'should'. It protects leaseholders, a loose group who are not a party, so there is no bearer.",
+   "found_by": "a",
+   "disputed": "'Under no circumstances should costs of mediator's fees be borne by leaseholders' bans charging non-parties rather than exempting a party. Should be: prohibition"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 3364,
+    "end": 3373,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3374,
+    "end": 3450,
+    "quote": "bear its own costs and expenses of preparing for and attending the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 3674,
+    "end": 3678,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3679,
+    "end": 3762,
+    "quote": "determine procedure ahead of and at the Mediation, in consultation with the Parties"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": {
+    "start": 3777,
+    "end": 3837,
+    "quote": "facilitates to encourage the Parties to come to an agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Present tense, setting out the Mediator's part.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4029,
+    "end": 4038,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4039,
+    "end": 4110,
+    "quote": "bear its own costs and expenses of appointing such legal representation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 4120,
+    "end": 4126,
+    "quote": "should"
+   },
+   "action": {
+    "start": 4127,
+    "end": 4195,
+    "quote": "focus on ensuring fairness and equality for all within the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4276,
+    "end": 4282,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 4283,
+    "end": 4313,
+    "quote": "give legal advice to any Party"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4412,
+    "end": 4418,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 4419,
+    "end": 4521,
+    "quote": "be called as a witness in any proceedings related to the dispute which is the subject of the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "Passive; the Parties are the ones agreeing.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4553,
+    "end": 4561,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4574,
+    "end": 4644,
+    "quote": "act for any of the Parties individually in connection with any dispute"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 4691,
+    "end": 4714,
+    "quote": "is at the discretion of"
+   },
+   "action": {
+    "start": 4654,
+    "end": 4690,
+    "quote": "inclusion of the Ministry as a Party"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4743,
+    "end": 4751,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 4752,
+    "end": 4802,
+    "quote": "compel nor seek to exclude the Ministry as a Party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 5062,
+    "end": 5068,
+    "quote": "should"
+   },
+   "action": {
+    "start": 5069,
+    "end": 5156,
+    "quote": "make any appropriate amendments to the Dispute Resolution Agreement to account for this"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 5173,
+    "end": 5177,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5178,
+    "end": 5304,
+    "quote": "have present at the Mediation someone with full authority to settle the dispute without the need to consult anyone not present"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 5361,
+    "end": 5365,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5366,
+    "end": 5385,
+    "quote": "inform the Mediator"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 5495,
+    "end": 5499,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5500,
+    "end": 5559,
+    "quote": "ensure that they are able to communicate with those persons"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5647,
+    "end": 5655,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5656,
+    "end": 5750,
+    "quote": "seek to contradict what is in the Developer Remediation Contract and/or Self-Remediation Terms"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Said of the agreement; the Parties would make it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 6400,
+    "end": 6404,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6405,
+    "end": 6519,
+    "quote": "keep confidential all information, correspondence and documents arising out of or in connection with the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Also said of those attending. Items a to d are carved out as exemptions.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": {
+    "start": 6537,
+    "end": 6558,
+    "quote": "shall not be a breach"
+   },
+   "action": {
+    "start": 6588,
+    "end": 6718,
+    "quote": "make any disclosure required by law or essential to ensuring appropriate safety regulation (including third Party recovery claims)"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "exemption",
+   "trigger": {
+    "start": 6537,
+    "end": 6558,
+    "quote": "shall not be a breach"
+   },
+   "action": {
+    "start": 6726,
+    "end": 6844,
+    "quote": "disclose any information for the purpose of notifying brokers and insurers and in relation to any associated processes"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "exemption",
+   "trigger": {
+    "start": 6537,
+    "end": 6558,
+    "quote": "shall not be a breach"
+   },
+   "action": {
+    "start": 6852,
+    "end": 6926,
+    "quote": "make any necessary disclosure to accountants or auditors or legal advisors"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "exemption",
+   "trigger": {
+    "start": 6537,
+    "end": 6558,
+    "quote": "shall not be a breach"
+   },
+   "action": {
+    "start": 6934,
+    "end": 7046,
+    "quote": "make such disclosure as is necessary for the purpose of enforcing any Settlement Agreed as part of the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7184,
+    "end": 7192,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 7193,
+    "end": 7247,
+    "quote": "disclose that information to any other Party or person"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7810,
+    "end": 7814,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7815,
+    "end": 7822,
+    "quote": "be made"
+   },
+   "note": "'No' is printed apart from 'will'. Passive; who is barred is not said.",
+   "found_by": "b"
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7984,
+    "end": 7988,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7989,
+    "end": 8139,
+    "quote": "be adduced in evidence in any continuing or subsequent litigation, arbitration or other proceedings between the Parties in connection with the Dispute"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "note": "'No' is printed apart from 'will'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": {
+    "start": 8570,
+    "end": 8573,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8574,
+    "end": 8645,
+    "quote": "agree that the Mediation will continue as between them until terminated"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 8797,
+    "end": 8803,
+    "quote": "should"
+   },
+   "action": {
+    "start": 8804,
+    "end": 8873,
+    "quote": "write to MHCLG with an update and reasonable timetable for resolution"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 8972,
+    "end": 8976,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8977,
+    "end": 9026,
+    "quote": "complete the Post Mediation Form for the Ministry"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 9293,
+    "end": 9297,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9298,
+    "end": 9325,
+    "quote": "be shared with the Ministry"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 9805,
+    "end": 9809,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9810,
+    "end": 9853,
+    "quote": "attempt to settle that dispute by Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 9891,
+    "end": 9896,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9902,
+    "end": 10038,
+    "quote": "exclusive jurisdiction to settle any claim, dispute or matter of difference which may arise out of, or in connection with, the Mediation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 106,
+    "end": 117,
+    "quote": "Clause 16.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 363,
+    "end": 384,
+    "quote": "clauses 16.2 and 16.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3615,
+    "end": 3625,
+    "quote": "clause 6.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 7470,
+    "end": 7482,
+    "quote": "paragraph 12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2g"
+   ],
+   "at": {
+    "start": 9084,
+    "end": 9096,
+    "quote": "paragraph 2g"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

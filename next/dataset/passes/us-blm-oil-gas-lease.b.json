@@ -1,0 +1,2127 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "4|1. Name"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "5|2. This application"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "7|3. Land included"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "12|4."
+  },
+  {
+   "id": "c4(a)",
+   "label": "4(a)",
+   "at": "12|(a) Undersigned",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b)",
+   "label": "4(b)",
+   "at": "13|(b) For leases",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(b)(1)",
+   "label": "4(b)(1)",
+   "at": "13|(1) the lessee",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(2)",
+   "label": "4(b)(2)",
+   "at": "14|(2) all parties",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(3)",
+   "label": "4(b)(3)",
+   "at": "14|(3) they are",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(4)",
+   "label": "4(b)(4)",
+   "at": "15|(4) the lessee",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(5)",
+   "label": "4(b)(5)",
+   "at": "15|(5) the lessee",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(6)",
+   "label": "4(b)(6)",
+   "at": "16|(6) the lessee",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(b)(7)",
+   "label": "4(b)(7)",
+   "at": "17|(7) the lessee",
+   "parent": "c4(b)"
+  },
+  {
+   "id": "c4(c)",
+   "label": "4(c)",
+   "at": "18|(c) For leases",
+   "parent": "c4"
+  },
+  {
+   "id": "c4(c)(1)",
+   "label": "4(c)(1)",
+   "at": "19|(1) be a citizen",
+   "parent": "c4(c)"
+  },
+  {
+   "id": "c4(c)(2)",
+   "label": "4(c)(2)",
+   "at": "19|(2) certify",
+   "parent": "c4(c)"
+  },
+  {
+   "id": "c4(d)",
+   "label": "4(d)",
+   "at": "20|(d) Undersigned",
+   "parent": "c4"
+  },
+  {
+   "id": "cLEASE TERMS",
+   "label": "LEASE TERMS",
+   "at": "24|LEASE TERMS",
+   "heading": "LEASE TERMS"
+  },
+  {
+   "id": "cSec. 1",
+   "label": "Sec. 1",
+   "at": "25|Sec. 1.",
+   "parent": "cLEASE TERMS",
+   "heading": "Rentals"
+  },
+  {
+   "id": "cSec. 2",
+   "label": "Sec. 2",
+   "at": "25|Sec. 2.",
+   "parent": "cLEASE TERMS",
+   "heading": "Royalties"
+  },
+  {
+   "id": "cSec. 3",
+   "label": "Sec. 3",
+   "at": "41|Sec. 3.",
+   "parent": "cLEASE TERMS",
+   "heading": "Bonds"
+  },
+  {
+   "id": "cSec. 4",
+   "label": "Sec. 4",
+   "at": "41#2|Sec.",
+   "parent": "cLEASE TERMS"
+  },
+  {
+   "id": "cSec. 5",
+   "label": "Sec. 5",
+   "at": "46|Sec. 5.",
+   "parent": "cLEASE TERMS",
+   "heading": "Documents, evidence, and inspection"
+  },
+  {
+   "id": "cSec. 6",
+   "label": "Sec. 6",
+   "at": "35|Sec.",
+   "parent": "cLEASE TERMS"
+  },
+  {
+   "id": "cSec. 7",
+   "label": "Sec. 7",
+   "at": "46|Sec. 7.",
+   "parent": "cLEASE TERMS",
+   "heading": "Mining operations"
+  },
+  {
+   "id": "cSec. 8",
+   "label": "Sec. 8",
+   "at": "47|Sec. 8.",
+   "parent": "cLEASE TERMS",
+   "heading": "Extraction of helium"
+  },
+  {
+   "id": "cSec. 9",
+   "label": "Sec. 9",
+   "at": "48|Sec.",
+   "parent": "cLEASE TERMS"
+  },
+  {
+   "id": "cSec. 10",
+   "label": "Sec. 10",
+   "at": "51|Sec. 10.",
+   "parent": "cLEASE TERMS",
+   "heading": "Protection of diverse interests"
+  },
+  {
+   "id": "cSec. 11",
+   "label": "Sec. 11",
+   "at": "55|Sec. 11.",
+   "parent": "cLEASE TERMS"
+  },
+  {
+   "id": "cSec. 12",
+   "label": "Sec. 12",
+   "at": "58|Sec. 12.",
+   "parent": "cLEASE TERMS",
+   "heading": "Delivery of premises"
+  },
+  {
+   "id": "cSec. 13",
+   "label": "Sec. 13",
+   "at": "60|Sec. 13.",
+   "parent": "cLEASE TERMS",
+   "heading": "Proceedings in case of default"
+  },
+  {
+   "id": "cSec. 14",
+   "label": "Sec. 14",
+   "at": "67|Sec.",
+   "parent": "cLEASE TERMS"
+  },
+  {
+   "id": "cSec. 1(a)",
+   "label": "Sec. 1(a)",
+   "at": "26|(a)",
+   "parent": "cSec. 1"
+  },
+  {
+   "id": "cSec. 1(b)",
+   "label": "Sec. 1(b)",
+   "at": "27|(b) Competitive lease, $3.00",
+   "parent": "cSec. 1"
+  },
+  {
+   "id": "cSec. 1(c)",
+   "label": "Sec. 1(c)",
+   "at": "28#1|(c)",
+   "parent": "cSec. 1"
+  },
+  {
+   "id": "cSec. 2(a)",
+   "label": "Sec. 2(a)",
+   "at": "27|(a)",
+   "parent": "cSec. 2"
+  },
+  {
+   "id": "cSec. 2(b)",
+   "label": "Sec. 2(b)",
+   "at": "27|(b) Competitive lease, 12.5%",
+   "parent": "cSec. 2"
+  },
+  {
+   "id": "cSec. 2(c)",
+   "label": "Sec. 2(c)",
+   "at": "28#2|(c)",
+   "parent": "cSec. 2"
+  },
+  {
+   "id": "cINSTRUCTIONS",
+   "label": "INSTRUCTIONS",
+   "at": "71|INSTRUCTIONS",
+   "heading": "INSTRUCTIONS"
+  },
+  {
+   "id": "cA",
+   "label": "A",
+   "at": "72|A. General",
+   "parent": "cINSTRUCTIONS",
+   "heading": "General"
+  },
+  {
+   "id": "cA.1",
+   "label": "A.1",
+   "at": "55|1. Page 1",
+   "parent": "cA"
+  },
+  {
+   "id": "cA.2",
+   "label": "A.2",
+   "at": "56|2.",
+   "parent": "cA"
+  },
+  {
+   "id": "cA.3",
+   "label": "A.3",
+   "at": "57|3. An application",
+   "parent": "cA"
+  },
+  {
+   "id": "cA.4",
+   "label": "A.4",
+   "at": "58|4. If more",
+   "parent": "cA"
+  },
+  {
+   "id": "cB",
+   "label": "B",
+   "at": "58|B.",
+   "parent": "cINSTRUCTIONS"
+  },
+  {
+   "id": "cB.Item 1",
+   "label": "B.Item 1",
+   "at": "59|Item 1",
+   "parent": "cB"
+  },
+  {
+   "id": "cB.Item 2",
+   "label": "B.Item 2",
+   "at": "60|Item 2",
+   "parent": "cB"
+  },
+  {
+   "id": "cB.Item 3",
+   "label": "B.Item 3",
+   "at": "71|Item 3",
+   "parent": "cB"
+  },
+  {
+   "id": "cB.Payments",
+   "label": "B.Payments",
+   "at": "64|Payments:",
+   "parent": "cB",
+   "heading": "Payments"
+  },
+  {
+   "id": "cNOTICES",
+   "label": "NOTICES",
+   "at": "73|NOTICES",
+   "heading": "NOTICES"
+  },
+  {
+   "id": "cAUTHORITY",
+   "label": "AUTHORITY",
+   "at": "76|AUTHORITY",
+   "parent": "cNOTICES",
+   "heading": "AUTHORITY"
+  },
+  {
+   "id": "cPRINCIPAL PURPOSE",
+   "label": "PRINCIPAL PURPOSE",
+   "at": "77|PRINCIPAL PURPOSE",
+   "parent": "cNOTICES",
+   "heading": "PRINCIPAL PURPOSE"
+  },
+  {
+   "id": "cROUTINE USES",
+   "label": "ROUTINE USES",
+   "at": "78|ROUTINE USES",
+   "parent": "cNOTICES",
+   "heading": "ROUTINE USES"
+  },
+  {
+   "id": "cROUTINE USES(1)",
+   "label": "ROUTINE USES(1)",
+   "at": "78|(1)",
+   "parent": "cROUTINE USES"
+  },
+  {
+   "id": "cROUTINE USES(2)",
+   "label": "ROUTINE USES(2)",
+   "at": "78|(2)",
+   "parent": "cROUTINE USES"
+  },
+  {
+   "id": "cROUTINE USES(3)",
+   "label": "ROUTINE USES(3)",
+   "at": "79|(3)",
+   "parent": "cROUTINE USES"
+  },
+  {
+   "id": "cROUTINE USES(4)(5)",
+   "label": "ROUTINE USES(4)(5)",
+   "at": "79|(4)(5)",
+   "parent": "cROUTINE USES"
+  },
+  {
+   "id": "cEFFECT OF NOT PROVIDING INFORMATION",
+   "label": "EFFECT OF NOT PROVIDING INFORMATION",
+   "at": "80|EFFECT OF NOT PROVIDING INFORMATION",
+   "parent": "cNOTICES",
+   "heading": "EFFECT OF NOT PROVIDING INFORMATION"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "UNITED STATES OF AMERICA",
+   "kind": "public_body",
+   "at": "11|UNITED STATES OF AMERICA",
+   "role": "lessor",
+   "aliases": [
+    "lessor",
+    "Lessor",
+    "UNITED STATES",
+    "BUREAU OF LAND MANAGEMENT",
+    "Bureau of Land Management",
+    "BLM"
+   ],
+   "not_in": [
+    "citizen of the United States",
+    "national of the United States",
+    "laws of the United States",
+    "laws of the State or the United States",
+    "money of the United States",
+    "BLM State Office"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "lessee",
+   "kind": "other",
+   "at": "12|lessee",
+   "role": "lessee",
+   "aliases": [
+    "Lessee",
+    "Undersigned",
+    "undersigned",
+    "applicant"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of the Interior",
+   "kind": "public_body",
+   "at": "9|Secretary of the Interior",
+   "aliases": [
+    "Secretary"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "surety",
+   "kind": "other",
+   "at": "57|surety"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5|BLM",
+   "meaning": "5|Bureau of Land Management",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "13|MLA",
+   "meaning": "13|Mineral Leasing Act"
+  },
+  {
+   "id": "d3",
+   "term": "38|FOGRMA",
+   "meaning": "38|the Federal Oil and >> Act of 1982"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "8|except helium"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "21|if it is not properly completed in accordance with the regulations"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "21|if it is not accompanied by the required payments"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "25|upon a sufficient showing by lessee"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "29|If this lease or a portion >> for allocation of production"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "30|When paid in value"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "31|When paid in kind"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": "31|unless otherwise agreed to by lessor"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "35|if the >> or is otherwise justified"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "39|when such loss or >> or the leasing authority"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "44|if deemed >> these leased lands"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "44|If in the conduct of >> effects are observed"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "46|To the extent that >> normal drilling operations"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "50|when required"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "33|if an audit or investigation is underway"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "53|If lessee operates a >> leased lands"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "58|At such time as >> returned to lessor"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "60|If lessee fails to >> provisions of this lease"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "61|noncompliance continues for 30 days after written notice >> thereof"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": "61|unless or >> substances in paying quantities"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "70|If the offer >> before a lease issues"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "80|If all the information is not provided"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": "1|September 2025"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": "5|_________________",
+   "note": "Blank sale date"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": "11#1|ten years"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "term",
+   "at": "11#2|ten years"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": "11|Date"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "effective",
+   "at": "11|EFFECTIVE DATE OF LEASE ______________________________",
+   "note": "Blank effective date; span takes the label with the blank"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": "22|_______________ day of _________________________, 20____"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "26|2 years"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": "27|2 years"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "44|30 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "46|30 days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "61|30 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": "54|6 years"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": "25|in advance of each lease year",
+   "anchor": "25|each lease year"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "at": "32|on or before the >> anniversary date of this lease",
+   "anchor": "32|anniversary date of this lease"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "at": "29|after giving lessee notice >> to be heard",
+   "anchor": "29|giving lessee notice"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "30|on the last day of the month following >> production occurred",
+   "anchor": "30|production occurred"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "at": "32|beyond the last day >> production occurred",
+   "anchor": "32|production occurred"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": "34|at the end of each lease year >> paying quantities",
+   "anchor": "34|a discovery in paying quantities"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": "34|During existence of this lease",
+   "anchor": "34|existence of this lease"
+  },
+  {
+   "id": "l8",
+   "relation": "before",
+   "at": "41|Prior to disturbing the surface of the leased lands",
+   "anchor": "41|disturbing the surface of the leased lands"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "44|within 30 days of notice",
+   "anchor": "44|notice",
+   "times": [
+    "t10"
+   ]
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "44|immediately"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "46|not later than 30 days after >> effective date thereof",
+   "anchor": "46|effective date thereof",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l12",
+   "relation": "on",
+   "at": "47|At such times and >> may prescribe"
+  },
+  {
+   "id": "l13",
+   "relation": "during",
+   "at": "51|at all reasonable times"
+  },
+  {
+   "id": "l14",
+   "relation": "on",
+   "at": "51|when >> due"
+  },
+  {
+   "id": "l15",
+   "relation": "during",
+   "at": "51|at least twice each month"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "at": "54|for 6 years after they are generated",
+   "anchor": "54|they are generated",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l17",
+   "relation": "until",
+   "at": "33|until released of the obligation >> by lessor",
+   "anchor": "33|released of the obligation"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "58|within a reasonable period of time"
+  },
+  {
+   "id": "l19",
+   "relation": "after",
+   "at": "61|30 days after written notice >> thereof",
+   "anchor": "61|written notice",
+   "times": [
+    "t12"
+   ]
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": "5#1|______",
+   "role": "interest share"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "at": "6|$_______________________",
+   "currency": "USD",
+   "role": "filing fee"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "at": "6#1|$ ___________________",
+   "currency": "USD",
+   "role": "rental"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "at": "6|$ ______________________",
+   "currency": "USD",
+   "role": "total"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "at": "8|$ ____________",
+   "currency": "USD",
+   "role": "rental"
+  },
+  {
+   "id": "a6",
+   "kind": "rate",
+   "at": "26|$3.00",
+   "value": "3.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "at": "26|$5.00",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a8",
+   "kind": "rate",
+   "at": "26|$15.00",
+   "value": "15.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a9",
+   "kind": "rate",
+   "at": "27|$3.00",
+   "value": "3.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a10",
+   "kind": "rate",
+   "at": "27|$5.00",
+   "value": "5.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a11",
+   "kind": "rate",
+   "at": "27|$15.00",
+   "value": "15.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "at": "27#1|12.5%",
+   "value": "12.5",
+   "role": "royalty",
+   "base": "26|production removed or sold"
+  },
+  {
+   "id": "a13",
+   "kind": "percent",
+   "at": "27#2|12.5%",
+   "value": "12.5",
+   "role": "royalty",
+   "base": "26|production removed or sold"
+  },
+  {
+   "id": "a14",
+   "kind": "floor",
+   "at": "34|not less than the rental >> that lease year",
+   "role": "minimum royalty"
+  },
+  {
+   "id": "a15",
+   "kind": "formula",
+   "at": "37|interest charge",
+   "role": "interest"
+  },
+  {
+   "id": "a16",
+   "kind": "formula",
+   "at": "45|compensatory royalty for drainage in amount determined by lessor",
+   "role": "royalty"
+  },
+  {
+   "id": "a17",
+   "kind": "rate",
+   "at": "66|$3.00 per acre or fraction thereof",
+   "value": "3.00",
+   "currency": "USD",
+   "role": "rental",
+   "per": "acre"
+  },
+  {
+   "id": "a18",
+   "kind": "formula",
+   "at": "67|rental based on the total acreage applied for",
+   "role": "rental"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "at": "68|100 percent",
+   "value": "100",
+   "role": "interest share"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "8#1|right to",
+   "action": "8|drill for, mine >> described in Item 3",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "8#2|right to",
+   "action": "8|build and maintain necessary improvements thereupon",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "12#1|will",
+   "action": "12|comply with the Department >> 2 CFR 1400 subpart B",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "12#2|will",
+   "action": "12|communicate the requirement >> contracts and transactions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "19|be a citizen or national >> municipal corporations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "18|must",
+   "action": "19|certify that all parties >> cited herein",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "21#1|will",
+   "action": "21|be rejected and will afford the applicant no priority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "25#1|must",
+   "action": "25#1|be paid to proper office of lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "amounts": [
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": "33|may",
+   "action": "33|be waived, reduced, or",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Column layout splits the sentence; 'suspended by the Secretary' is printed in unit 25"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "25#2|must",
+   "action": "25#2|be paid to proper office of lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a12",
+    "a13"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "25#3|must",
+   "action": "25|be computed in accordance with regulations on",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Columns interleave; the rest of the sentence is in unit 26"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "29|must",
+   "action": "29|be paid on the",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": "29|reserves the right to",
+   "action": "29|specify whether royalty is to be paid >> in value or in kind",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "29#2|right to",
+   "action": "29|establish reasonable minimum >> values on products",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "30#1|must",
+   "action": "30|be due and payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "30#2|must",
+   "action": "30|continue to be due >> (a) or (b)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "31|must",
+   "action": "31|be >> without cost to lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "exemption",
+   "trigger": "32|must not be required to",
+   "action": "32|hold such production in storage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "exemption",
+   "trigger": "32|nor must",
+   "action": "32|be held liable for loss or >> beyond the reasonable control of lessee",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "34|must",
+   "action": "34|be payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "34|will",
+   "action": "34|be closed to inspection by the public >> (5 U.S.C. 552)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "35#1|may",
+   "action": "35|be waived, suspended, or reduced",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "35#2|may",
+   "action": "35|be reduced",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "36|must",
+   "action": "36|conduct operations in >> other land uses or users",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "37|must",
+   "action": "37|take reasonable measures >> intent of this",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": "37|will",
+   "action": "37|be assessed on late royalty payments >> (FOGRMA)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a15"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "39|must",
+   "action": "39|be liable for royalty payments on >> from a lease site",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "39|reserves the right to",
+   "action": "39|continue existing uses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "trigger": "39|reserves the right to",
+   "action": "39|authorize future >> easements or rights-of-way",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "40|must",
+   "action": "40|be conditioned so as >> rights of lessee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "41#1|must",
+   "action": "41|be filed and maintained >> under regulations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "41#2|must",
+   "action": "41|contact lessor to be apprised >> that may be necessary",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "43|may",
+   "action": "43|be >> provided by lessor",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "42#1|must",
+   "action": "42|exercise reasonable diligence in >> developing and producing",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "42#2|must",
+   "action": "42|prevent unnecessary >> leased resources",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "43|reserves right to",
+   "action": "43|specify rates of development and production >> in the public interest",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": "43|reserves right to",
+   "action": "44|require lessee to subscribe to a >> cooperative or unit plan",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "44|must",
+   "action": "44|contact lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "45#2|must",
+   "action": "45|cease any operations >> species or objects",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "45#1|must",
+   "action": "45|drill >> determined by lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a16"
+   ],
+   "note": "Drill or pay compensatory royalty: alternatives taken as one duty"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": "46|reserves the >> right to",
+   "action": "46|deny approval of such operations",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "46|must",
+   "action": "46|file with proper office of lessor >> disposal of production",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "47|reserves the option of",
+   "action": "47|extracting or having extracted >> owner of the gas",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "47|must",
+   "action": "47|furnish >> unavoidably lost",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "48|must",
+   "action": "48|include in any >> of this section",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "right",
+   "trigger": "48|may",
+   "action": "48|be required to provide >> depreciation costs",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "49#1|must",
+   "action": "49|pay lessor for damage >> improvements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "49#2|must",
+   "action": "49|save and hold lessor harmless >> lease operations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "50|keep a daily drilling record >> subsurface investigations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "50|must",
+   "action": "50|furnish copies to lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "51#1|must",
+   "action": "51|keep >> investigations on or in the leased lands",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "51#2|must",
+   "action": "51|pay, when >> or the United States",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "51#2|must",
+   "action": "51|accord all employees complete freedom of >> purchase",
+   "bearers": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "51#2|must",
+   "action": "51|pay all wages >> of the United States",
+   "bearers": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "51#2|must",
+   "action": "51|maintain a safe working environment >> industry practices",
+   "bearers": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "51#2|must",
+   "action": "52|take measures >> of the public",
+   "bearers": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "52|must",
+   "action": "52|maintain copies of all contracts >> transportation",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": "52|reserves the right to",
+   "action": "52|ensure that production is sold at >> reasonable prices",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": "52|reserves the right to",
+   "action": "52|prevent monopoly",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "53|must",
+   "action": "53|be maintained in lessee's >> audit by lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "54#1|must",
+   "action": "54|maintain required records",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16",
+    "l17"
+   ],
+   "note": "The alternative end applies if an audit or investigation is underway",
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "54#2|must",
+   "action": "54|comply with section >> 28 of the MLA",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "55|must",
+   "action": "55|file with >> interest in this",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "56|may",
+   "action": "56|relinquish this lease or any legal >> written relinquishment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "57|obligation of",
+   "action": "57|pay all accrued rentals and royalties",
+   "bearers": [
+    "p2",
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "57#2|must",
+   "action": "57|be filed in the proper BLM State Office",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "58#1|must",
+   "action": "58|place affected wells in >> abandonment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "58#1|must",
+   "action": "58|reclaim the land as specified by lessor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "58#1|must",
+   "action": "58|remove equipment and >> producible wells",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": "61|will be subject to",
+   "action": "61|cancellation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "prohibition",
+   "trigger": "62|may",
+   "action": "62|include both Public Domain and Acquired lands",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "62|must",
+   "action": "62|conform to 43 CFR 3110",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": "63|must",
+   "action": "63|exactly >> Notice of Competitive Lease Sale",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "66|must",
+   "action": "66|include the filing fee >> fraction thereof",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a17"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "67|must",
+   "action": "67|accompany an application",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a18"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "right",
+   "trigger": "68#1|will",
+   "action": "68|be retained as a service >> charge",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "70|will",
+   "action": "70|be returned",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "right",
+   "trigger": "80|may",
+   "action": "80|be rejected",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "2|Item 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "8|Item 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "9|attached stipulations"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "22|attachment"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": "28#1|attachment"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "28#2|attachment"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": "30|(a) or (b)",
+   "targets": [
+    "cSec. 1(a)",
+    "cSec. 1(b)"
+   ]
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": "34#2|this >> section",
+   "targets": [
+    "cSec. 5"
+   ]
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "37|this >> section",
+   "targets": [
+    "cSec. 6"
+   ]
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": "48|this section",
+   "targets": [
+    "cSec. 8"
+   ]
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": "55|Item 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": "59|Item 1",
+   "targets": [
+    "c1"
+   ]
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": "60|Item 2",
+   "targets": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": "71|Item 3",
+   "targets": [
+    "c3"
+   ]
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "64|This provision",
+   "targets": [
+    "cSec. 13"
+   ]
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "at": "60|If lessee fails to >> this lease",
+   "norm": "n70"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "at": "37|late royalty payments >> underpayments",
+   "norm": "n26",
+   "duty": "n15"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "at": "21|if it is not accompanied by the required payments",
+   "norm": "n7",
+   "duty": "n74"
+  }
+ ],
+ "notes": "Two-column form: the text interleaves columns, so some spans include words from the other column. 'lessor' and BLM are treated as aliases of the United States. Fill-in instructions are not labelled as norms; substantive filing requirements are."
+}

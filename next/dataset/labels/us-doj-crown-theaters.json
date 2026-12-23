@@ -715,6 +715,7 @@
     "quote": "UNITED STATES OF AMERICA"
    },
    "note": "'United States' is left out of the aliases because paragraph 2 uses it for the country.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 35,
@@ -749,6 +750,7 @@
     "quote": "CROWN THEATERS"
    },
    "note": "Paragraph 17 once uses 'any Crown Theater' for a cinema.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 66,
@@ -904,6 +906,7 @@
     "end": 2560,
     "quote": "United States Department of Justice"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 139,
@@ -981,6 +984,8 @@
     "Acting Assistant Attorney General",
     "Assistant Attorney General"
    ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed.",
    "mentions": [
     {
      "start": 9573,
@@ -1516,19 +1521,6 @@
    "found_by": "ab"
   },
   {
-   "id": "t6",
-   "kind": "duration",
-   "value": "1",
-   "unit": "business_day",
-   "role": "deadline",
-   "at": {
-    "start": 7421,
-    "end": 7438,
-    "quote": "next business day"
-   },
-   "found_by": "ab"
-  },
-  {
    "id": "t7",
    "kind": "duration",
    "value": "6",
@@ -1702,9 +1694,6 @@
   {
    "id": "l9",
    "relation": "within",
-   "times": [
-    "t6"
-   ],
    "anchor": {
     "start": 7481,
     "end": 7556,
@@ -2293,6 +2282,10 @@
    ],
    "conditions": [
     "x4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
    ],
    "found_by": "ab"
   }

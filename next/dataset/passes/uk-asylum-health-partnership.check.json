@@ -1,0 +1,108 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 102,
+ "not_shown": [
+  "d16",
+  "n2",
+  "n28",
+  "n3",
+  "n30",
+  "n34",
+  "n54"
+ ],
+ "disputed": {
+  "n12": {
+   "why": "Later readers split on counterparties: partners' agreed priority, owed among the four partners / Health outcomes are for asylum seekers; no other side among partners named.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n13": {
+   "why": "Later readers split on counterparties: partners' agreed priority, owed among the four partners / IPC advice goes to settings; no counterparty is plain.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n15": {
+   "why": "Later readers split on counterparties: \"Collectively seek\": shared by the four partners, owed to each other / Addressing access barriers benefits asylum seekers, strangers to the agreement.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n16": {
+   "why": "Later readers split on counterparties: partners' agreed priority, owed among the four partners / Linking information systems serves organisations and providers generally; no partner named.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n21": {
+   "why": "Later readers split on counterparties: \"our safeguarding mechanisms\": shared duty owed among the four partners / Protects children and adults at risk, strangers to the agreement.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n22": {
+   "why": "Later readers split on counterparties: \"we will work\": partners owe each other; other experts are strangers / Work is with outside experts for outcomes; no counterparty is plain.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n24": {
+   "why": "Later readers split on counterparties: partners' agreed priority, owed among the four partners / Aim protects individuals at risk; no partner is the other side.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n28": {
+   "why": "Later readers split on counterparties: \"National agencies will work collaboratively\": the partners owe each other; local bodies are strangers / Support goes to local providers and commissioners, who are strangers.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n29": {
+   "why": "Later readers split on counterparties: \"Work collectively\": shared by the four partners, owed to each other / Priority aimed at services for asylum seekers; no other side named.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n30": {
+   "why": "Later readers split on counterparties: partners' agreed priority, owed among the four partners / Whole-government funding aim for asylum seekers; no counterparty plain.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n38": {
+   "why": "Later readers split on counterparties: \"We will\" list item, owed among partners; local partnerships are strangers / Working with local partnerships, outsiders; no counterparty stated.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n5": {
+   "why": "Later readers split on counterparties: \"We will\": shared duty, each partner owes the others; asylum seekers are strangers / Support is for people seeking asylum, strangers to the agreement.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n51": {
+   "why": "Later readers split on counterparties: \"All teams\" role list: partners' shared duty, owed among them / Partnership with people and communities, who are strangers.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n53": {
+   "why": "Later readers split on counterparties: \"All teams\" role list: partners' shared duty, owed among them / Promoting health actions; no counterparty plain.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n54": {
+   "why": "Later readers split on counterparties: UKHSA's part, owed to fellow partners; \"NHS\" generally is not the party NHS England / Advice goes to the NHS and local authorities generally, not to a partner.",
+   "should": "Home Office + Department of Health and Social Care + NHS England"
+  },
+  "n55": {
+   "why": "Later readers split on counterparties: OHID sits inside DHSC, so the other side is the remaining three partners / Work is \"for government\"; no listed partner is named as owed.",
+   "should": "Home Office + UK Health Security Agency + NHS England"
+  },
+  "n56": {
+   "why": "Later readers split on counterparties: OHID sits inside DHSC, so the other side is the remaining three partners / Describes team support for regional priorities; no counterparty named.",
+   "should": "Home Office + UK Health Security Agency + NHS England"
+  },
+  "n57": {
+   "why": "Later readers split on counterparties: NHSE's role in the deal, owed to other partners; local leaders are strangers / Support is for local decision making and leaders, not other partners.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care"
+  },
+  "n59": {
+   "why": "Later readers split on counterparties: UKHSA's role owed to the other partners; community members are strangers / Protects every member of the community; strangers.",
+   "should": "Home Office + Department of Health and Social Care + NHS England"
+  },
+  "n61": {
+   "why": "Later readers split on counterparties: DHSC's responsibilities, owed to the other three partners / Department's own internal responsibility; no other partner named.",
+   "should": "Home Office + UK Health Security Agency + NHS England"
+  },
+  "n66": {
+   "why": "Later readers split on counterparties: shared objective of the four partners, owed to each other / Beneficiaries are people seeking asylum, strangers to the agreement.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n8": {
+   "why": "Later readers split on counterparties: \"should\" standard for the partners' support, owed among partners; residents are strangers / Standard of support benefits asylum seekers, who are strangers to the agreement.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  },
+  "n9": {
+   "why": "Later readers split on counterparties: services the partnership promises, owed among the four partners / Services are for people seeking asylum, not owed to a partner.",
+   "should": "Home Office + UK Health Security Agency + Department of Health and Social Care + NHS England"
+  }
+ }
+}

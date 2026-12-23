@@ -1,0 +1,1793 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-nyliac-fees",
+ "language": "en",
+ "title": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII 04 10 2020-EX-99.8.KK-SERVICE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "services",
+ "split": "dev",
+ "group": "cuad-nyliacvariableannuityseparateaccountiii",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "dc38b41d2f80af947fb0a6274f2ea46f05d1f8b5e36db81640b6d0a85d59d810",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Information to be Provided to Company",
+   "at": {
+    "start": 1928,
+    "end": 2671,
+    "quote": "1. Information to be Provided to Company. FIIOC agrees to provide to Company, on a periodic basis, directly or through a designee, information about the Funds' investment objectives, investment policies, portfolio holdings, performance, etc. The content and format of such information shall be as FIIOC, in its sole discretion, shall choose. FIIOC may change the format and/or content of such informational reports, and the frequency with which such information is provided. For purposes of Section 4.2 of each of the Company's Participation Agreement(s) with the Funds, FIIOC represents that it is the designee of the Funds, and Company may therefore use the information provided by FIIOC without seeking additional permission from the Funds."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Use of Information by Company",
+   "at": {
+    "start": 2673,
+    "end": 3669,
+    "quote": "2. Use of Information by Company. Company may use the information provided by FIIOC in communications to individuals, plan trustees, or others who have legal title or beneficial interest in the annuity or life insurance products issued by Company, or representatives of any of these parties, and to prospective purchasers of such products or beneficial interests thereunder. If such information is contained as part of larger pieces of sales literature, advertising, etc., such pieces shall be furnished for review to the Funds in accordance with the terms of the Company's Participation Agreements with the Funds. Nothing herein shall give the Company the right to expand upon, alter the appearance of, or otherwise alter the information provided by FIIOC. Company acknowledges that the information provided it by FIIOC may\n\n\n\n\n\nneed to be supplemented with additional qualifying information, regulatory disclaimers, or other information before it may be conveyed to persons outside the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Compensation to Company",
+   "at": {
+    "start": 3671,
+    "end": 5473,
+    "quote": "3. Compensation to Company. In recognition of the fact that Company will respond to inquiries that otherwise would be handled by FIIOC, FIIOC agrees to pay Company a quarterly fee computed as follows:\n\nAt the close of each calendar quarter, FIIOC will determine the Average Daily Assets held in the Funds by the Company. Average Daily Assets shall be the sum of the daily assets for each calendar day in the quarter divided by the number of calendar days in the quarter. The Average Daily Assets shall be multiplied by [ ] ([ ] basis points) and that sum shall be divided by four. The resulting number shall be the quarterly fee for that quarter, which shall be paid to Company during the following month.\n\nShould any Participation Agreement(s) between Company and any Fund(s) be terminated effective before the last day of a quarter, Company shall be entitled to a fee for that portion of the quarter during which the Participation Agreement was still in effect, unless such termination is due to misconduct on the part of the Company. For such a stub quarter, Average Daily Assets shall be the sum of the daily assets for each calendar day in the quarter through and including the date of termination of the Participation Agreement(s), divided by the number of calendar days in that quarter for which the Participation Agreement was in effect. Such Average Daily Assets shall be multiplied by [ ] ([ ] basis points) and that number shall be multiplied by the number of days in such quarter that the Participation Agreement was in effect, then divided by three hundred sixty-five. The resulting number shall be the quarterly fee for the stub quarter, which shall be paid to Company during the following month.\n\nNotwithstanding the foregoing, compensation for each calendar quarter will not exceed [ ]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Termination",
+   "at": {
+    "start": 5475,
+    "end": 6126,
+    "quote": "4. Termination. This Agreement may be terminated by Company at any time upon written notice to FIIOC. FIIOC may terminate this Agreement at any time upon ninety (90) days' written notice to Company. FIIOC may terminate this Agreement immediately upon written notice to Company (1) if required by any applicable law or regulation, (2) if so required by action of the Fund(s) Board of Trustees, or (3) if Company engages in any material breach of this Agreement. This Agreement shall terminate immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4(1)",
+   "label": "4(1)",
+   "parent": "c4",
+   "at": {
+    "start": 5752,
+    "end": 5804,
+    "quote": "(1) if required by any applicable law or regulation,"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c4(2)",
+   "label": "4(2)",
+   "parent": "c4",
+   "at": {
+    "start": 5805,
+    "end": 5870,
+    "quote": "(2) if so required by action of the Fund(s) Board of Trustees, or"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c4(3)",
+   "label": "4(3)",
+   "parent": "c4",
+   "at": {
+    "start": 5871,
+    "end": 6126,
+    "quote": "(3) if Company engages in any material breach of this Agreement. This Agreement shall terminate immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder."
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Applicable Law",
+   "at": {
+    "start": 6128,
+    "end": 6294,
+    "quote": "5. Applicable Law. This Agreement shall be construed and the provisions hereof interpreted under and in accordance with the laws of the Commonwealth of Massachusetts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Assignment",
+   "at": {
+    "start": 6296,
+    "end": 6616,
+    "quote": "6. Assignment. This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "f",
+   "name": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC.",
+   "kind": "company",
+   "role": "FIIOC",
+   "aliases": [
+    "FIIOC"
+   ],
+   "at": {
+    "start": 134,
+    "end": 193,
+    "quote": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 134,
+     "end": 193,
+     "quote": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC."
+    },
+    {
+     "start": 196,
+     "end": 201,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 279,
+     "end": 284,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 517,
+     "end": 522,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1069,
+     "end": 1074,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1340,
+     "end": 1345,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1682,
+     "end": 1687,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1827,
+     "end": 1832,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1870,
+     "end": 1875,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1970,
+     "end": 1975,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2225,
+     "end": 2230,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2270,
+     "end": 2275,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2499,
+     "end": 2504,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2612,
+     "end": 2617,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2751,
+     "end": 2756,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3424,
+     "end": 3429,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3488,
+     "end": 3493,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3800,
+     "end": 3805,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3807,
+     "end": 3812,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3912,
+     "end": 3917,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5570,
+     "end": 5575,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5577,
+     "end": 5582,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5674,
+     "end": 5679,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 6511,
+     "end": 6516,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 6708,
+     "end": 6767,
+     "quote": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "c",
+   "name": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "at": {
+    "start": 208,
+    "end": 255,
+    "quote": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 208,
+     "end": 255,
+     "quote": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION"
+    },
+    {
+     "start": 258,
+     "end": 265,
+     "quote": "Company"
+    },
+    {
+     "start": 734,
+     "end": 741,
+     "quote": "Company"
+    },
+    {
+     "start": 983,
+     "end": 990,
+     "quote": "Company"
+    },
+    {
+     "start": 1094,
+     "end": 1101,
+     "quote": "Company"
+    },
+    {
+     "start": 1203,
+     "end": 1210,
+     "quote": "Company"
+    },
+    {
+     "start": 1350,
+     "end": 1357,
+     "quote": "Company"
+    },
+    {
+     "start": 1370,
+     "end": 1377,
+     "quote": "Company"
+    },
+    {
+     "start": 1521,
+     "end": 1528,
+     "quote": "Company"
+    },
+    {
+     "start": 1611,
+     "end": 1618,
+     "quote": "Company"
+    },
+    {
+     "start": 1692,
+     "end": 1699,
+     "quote": "Company"
+    },
+    {
+     "start": 1715,
+     "end": 1722,
+     "quote": "Company"
+    },
+    {
+     "start": 1961,
+     "end": 1968,
+     "quote": "Company"
+    },
+    {
+     "start": 1997,
+     "end": 2004,
+     "quote": "Company"
+    },
+    {
+     "start": 2446,
+     "end": 2453,
+     "quote": "Company"
+    },
+    {
+     "start": 2558,
+     "end": 2565,
+     "quote": "Company"
+    },
+    {
+     "start": 2698,
+     "end": 2705,
+     "quote": "Company"
+    },
+    {
+     "start": 2707,
+     "end": 2714,
+     "quote": "Company"
+    },
+    {
+     "start": 2912,
+     "end": 2919,
+     "quote": "Company"
+    },
+    {
+     "start": 3237,
+     "end": 3244,
+     "quote": "Company"
+    },
+    {
+     "start": 3318,
+     "end": 3325,
+     "quote": "Company"
+    },
+    {
+     "start": 3431,
+     "end": 3438,
+     "quote": "Company"
+    },
+    {
+     "start": 3661,
+     "end": 3668,
+     "quote": "Company"
+    },
+    {
+     "start": 3690,
+     "end": 3697,
+     "quote": "Company"
+    },
+    {
+     "start": 3731,
+     "end": 3738,
+     "quote": "Company"
+    },
+    {
+     "start": 3827,
+     "end": 3834,
+     "quote": "Company"
+    },
+    {
+     "start": 3983,
+     "end": 3990,
+     "quote": "Company"
+    },
+    {
+     "start": 4341,
+     "end": 4348,
+     "quote": "Company"
+    },
+    {
+     "start": 4424,
+     "end": 4431,
+     "quote": "Company"
+    },
+    {
+     "start": 4506,
+     "end": 4513,
+     "quote": "Company"
+    },
+    {
+     "start": 4699,
+     "end": 4706,
+     "quote": "Company"
+    },
+    {
+     "start": 5346,
+     "end": 5353,
+     "quote": "Company"
+    },
+    {
+     "start": 5527,
+     "end": 5534,
+     "quote": "Company"
+    },
+    {
+     "start": 5665,
+     "end": 5672,
+     "quote": "Company"
+    },
+    {
+     "start": 5744,
+     "end": 5751,
+     "quote": "Company"
+    },
+    {
+     "start": 5878,
+     "end": 5885,
+     "quote": "Company"
+    },
+    {
+     "start": 6021,
+     "end": 6028,
+     "quote": "Company"
+    },
+    {
+     "start": 6774,
+     "end": 6821,
+     "quote": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "v1",
+   "name": "Variable Insurance Products Fund",
+   "kind": "company",
+   "at": {
+    "start": 343,
+    "end": 375,
+    "quote": "Variable Insurance Products Fund"
+   },
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label.",
+   "standing": "other",
+   "not_in": [
+    "Variable Insurance Products Fund II",
+    "Variable Insurance Products Fund III"
+   ],
+   "mentions": [
+    {
+     "start": 343,
+     "end": 375,
+     "quote": "Variable Insurance Products Fund"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "v2",
+   "name": "Variable Insurance Products Fund II",
+   "kind": "company",
+   "at": {
+    "start": 377,
+    "end": 412,
+    "quote": "Variable Insurance Products Fund II"
+   },
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 377,
+     "end": 412,
+     "quote": "Variable Insurance Products Fund II"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "v3",
+   "name": "Variable Insurance Products Fund III",
+   "kind": "company",
+   "at": {
+    "start": 417,
+    "end": 453,
+    "quote": "Variable Insurance Products Fund III"
+   },
+   "note": "Not a signatory. Included because clause 2 gives the Funds the right to receive sales pieces for review; 'Funds' is the group label.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 417,
+     "end": 453,
+     "quote": "Variable Insurance Products Fund III"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d_1",
+   "term": {
+    "start": 196,
+    "end": 201,
+    "quote": "FIIOC"
+   },
+   "meaning": {
+    "start": 134,
+    "end": 193,
+    "quote": "FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC."
+   },
+   "party": "f",
+   "uses": [
+    {
+     "start": 196,
+     "end": 201,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 279,
+     "end": 284,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 517,
+     "end": 522,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1069,
+     "end": 1074,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1340,
+     "end": 1345,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1682,
+     "end": 1687,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1827,
+     "end": 1832,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1870,
+     "end": 1875,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 1970,
+     "end": 1975,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2225,
+     "end": 2230,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2270,
+     "end": 2275,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2499,
+     "end": 2504,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2612,
+     "end": 2617,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 2751,
+     "end": 2756,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3424,
+     "end": 3429,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3488,
+     "end": 3493,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3800,
+     "end": 3805,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3807,
+     "end": 3812,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 3912,
+     "end": 3917,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5570,
+     "end": 5575,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5577,
+     "end": 5582,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 5674,
+     "end": 5679,
+     "quote": "FIIOC"
+    },
+    {
+     "start": 6511,
+     "end": 6516,
+     "quote": "FIIOC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_2",
+   "term": {
+    "start": 258,
+    "end": 265,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 208,
+    "end": 255,
+    "quote": "NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION"
+   },
+   "party": "c",
+   "uses": [
+    {
+     "start": 258,
+     "end": 265,
+     "quote": "Company"
+    },
+    {
+     "start": 734,
+     "end": 741,
+     "quote": "Company"
+    },
+    {
+     "start": 983,
+     "end": 990,
+     "quote": "Company"
+    },
+    {
+     "start": 1094,
+     "end": 1101,
+     "quote": "Company"
+    },
+    {
+     "start": 1203,
+     "end": 1210,
+     "quote": "Company"
+    },
+    {
+     "start": 1350,
+     "end": 1357,
+     "quote": "Company"
+    },
+    {
+     "start": 1370,
+     "end": 1377,
+     "quote": "Company"
+    },
+    {
+     "start": 1521,
+     "end": 1528,
+     "quote": "Company"
+    },
+    {
+     "start": 1611,
+     "end": 1618,
+     "quote": "Company"
+    },
+    {
+     "start": 1692,
+     "end": 1699,
+     "quote": "Company"
+    },
+    {
+     "start": 1715,
+     "end": 1722,
+     "quote": "Company"
+    },
+    {
+     "start": 1961,
+     "end": 1968,
+     "quote": "Company"
+    },
+    {
+     "start": 1997,
+     "end": 2004,
+     "quote": "Company"
+    },
+    {
+     "start": 2446,
+     "end": 2453,
+     "quote": "Company"
+    },
+    {
+     "start": 2558,
+     "end": 2565,
+     "quote": "Company"
+    },
+    {
+     "start": 2698,
+     "end": 2705,
+     "quote": "Company"
+    },
+    {
+     "start": 2707,
+     "end": 2714,
+     "quote": "Company"
+    },
+    {
+     "start": 2912,
+     "end": 2919,
+     "quote": "Company"
+    },
+    {
+     "start": 3237,
+     "end": 3244,
+     "quote": "Company"
+    },
+    {
+     "start": 3318,
+     "end": 3325,
+     "quote": "Company"
+    },
+    {
+     "start": 3431,
+     "end": 3438,
+     "quote": "Company"
+    },
+    {
+     "start": 3661,
+     "end": 3668,
+     "quote": "Company"
+    },
+    {
+     "start": 3690,
+     "end": 3697,
+     "quote": "Company"
+    },
+    {
+     "start": 3731,
+     "end": 3738,
+     "quote": "Company"
+    },
+    {
+     "start": 3827,
+     "end": 3834,
+     "quote": "Company"
+    },
+    {
+     "start": 3983,
+     "end": 3990,
+     "quote": "Company"
+    },
+    {
+     "start": 4341,
+     "end": 4348,
+     "quote": "Company"
+    },
+    {
+     "start": 4424,
+     "end": 4431,
+     "quote": "Company"
+    },
+    {
+     "start": 4506,
+     "end": 4513,
+     "quote": "Company"
+    },
+    {
+     "start": 4699,
+     "end": 4706,
+     "quote": "Company"
+    },
+    {
+     "start": 5346,
+     "end": 5353,
+     "quote": "Company"
+    },
+    {
+     "start": 5527,
+     "end": 5534,
+     "quote": "Company"
+    },
+    {
+     "start": 5665,
+     "end": 5672,
+     "quote": "Company"
+    },
+    {
+     "start": 5744,
+     "end": 5751,
+     "quote": "Company"
+    },
+    {
+     "start": 5878,
+     "end": 5885,
+     "quote": "Company"
+    },
+    {
+     "start": 6021,
+     "end": 6028,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_3",
+   "term": {
+    "start": 469,
+    "end": 474,
+    "quote": "Funds"
+   },
+   "meaning": {
+    "start": 332,
+    "end": 453,
+    "quote": "Fidelity's Variable Insurance Products Fund, Variable Insurance Products Fund II and Variable Insurance Products Fund III"
+   },
+   "uses": [
+    {
+     "start": 469,
+     "end": 474,
+     "quote": "Funds"
+    },
+    {
+     "start": 540,
+     "end": 545,
+     "quote": "Funds"
+    },
+    {
+     "start": 588,
+     "end": 593,
+     "quote": "Funds"
+    },
+    {
+     "start": 643,
+     "end": 648,
+     "quote": "Funds"
+    },
+    {
+     "start": 762,
+     "end": 767,
+     "quote": "Funds"
+    },
+    {
+     "start": 1024,
+     "end": 1029,
+     "quote": "Funds"
+    },
+    {
+     "start": 1125,
+     "end": 1130,
+     "quote": "Funds"
+    },
+    {
+     "start": 1255,
+     "end": 1260,
+     "quote": "Funds"
+    },
+    {
+     "start": 1300,
+     "end": 1305,
+     "quote": "Funds"
+    },
+    {
+     "start": 1420,
+     "end": 1425,
+     "quote": "Funds"
+    },
+    {
+     "start": 2081,
+     "end": 2086,
+     "quote": "Funds"
+    },
+    {
+     "start": 2492,
+     "end": 2497,
+     "quote": "Funds"
+    },
+    {
+     "start": 2547,
+     "end": 2552,
+     "quote": "Funds"
+    },
+    {
+     "start": 2665,
+     "end": 2670,
+     "quote": "Funds"
+    },
+    {
+     "start": 3195,
+     "end": 3200,
+     "quote": "Funds"
+    },
+    {
+     "start": 3281,
+     "end": 3286,
+     "quote": "Funds"
+    },
+    {
+     "start": 3970,
+     "end": 3975,
+     "quote": "Funds"
+    },
+    {
+     "start": 6067,
+     "end": 6072,
+     "quote": "Funds"
+    },
+    {
+     "start": 6524,
+     "end": 6529,
+     "quote": "Funds"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_4",
+   "term": {
+    "start": 3992,
+    "end": 4012,
+    "quote": "Average Daily Assets"
+   },
+   "meaning": {
+    "start": 4022,
+    "end": 4140,
+    "quote": "the sum of the daily assets for each calendar day in the quarter divided by the number of calendar days in the quarter"
+   },
+   "note": "Unit 22 gives another meaning for a stub quarter.",
+   "uses": [
+    {
+     "start": 3937,
+     "end": 3957,
+     "quote": "Average Daily Assets"
+    },
+    {
+     "start": 3992,
+     "end": 4012,
+     "quote": "Average Daily Assets"
+    },
+    {
+     "start": 4146,
+     "end": 4166,
+     "quote": "Average Daily Assets"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_5",
+   "term": {
+    "start": 4733,
+    "end": 4753,
+    "quote": "Average Daily Assets"
+   },
+   "meaning": {
+    "start": 4763,
+    "end": 5015,
+    "quote": "the sum of the daily assets for each calendar day in the quarter through and including the date of termination of the Participation Agreement(s), divided by the number of calendar days in that quarter for which the Participation Agreement was in effect"
+   },
+   "note": "Second meaning, for a stub quarter only.",
+   "uses": [
+    {
+     "start": 4733,
+     "end": 4753,
+     "quote": "Average Daily Assets"
+    },
+    {
+     "start": 5022,
+     "end": 5042,
+     "quote": "Average Daily Assets"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x_1",
+   "kind": "condition",
+   "at": {
+    "start": 3048,
+    "end": 3144,
+    "quote": "If such information is contained as part of larger pieces of sales literature, advertising, etc."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_2",
+   "kind": "condition",
+   "at": {
+    "start": 4378,
+    "end": 4504,
+    "quote": "Should any Participation Agreement(s) between Company and any Fund(s) be terminated effective before the last day of a quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_3",
+   "kind": "exception",
+   "at": {
+    "start": 4635,
+    "end": 4706,
+    "quote": "unless such termination is due to misconduct on the part of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_4",
+   "kind": "condition",
+   "at": {
+    "start": 5547,
+    "end": 5575,
+    "quote": "upon written notice to FIIOC"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x_6",
+   "kind": "condition",
+   "at": {
+    "start": 5721,
+    "end": 5751,
+    "quote": "upon written notice to Company"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x_7",
+   "kind": "condition",
+   "at": {
+    "start": 5756,
+    "end": 5803,
+    "quote": "if required by any applicable law or regulation"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x_8",
+   "kind": "condition",
+   "at": {
+    "start": 5809,
+    "end": 5866,
+    "quote": "if so required by action of the Fund(s) Board of Trustees"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x_5",
+   "kind": "condition",
+   "at": {
+    "start": 5875,
+    "end": 5934,
+    "quote": "if Company engages in any material breach of this Agreement"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x_9",
+   "kind": "condition",
+   "at": {
+    "start": 5997,
+    "end": 6072,
+    "quote": "upon the termination of Company's Participation Agreement(s) with the Funds"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_10",
+   "kind": "exception",
+   "at": {
+    "start": 6346,
+    "end": 6392,
+    "quote": "without the written consent of the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_11",
+   "kind": "exception",
+   "at": {
+    "start": 6444,
+    "end": 6545,
+    "quote": "except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t_1",
+   "kind": "date",
+   "value": "1998-01-01",
+   "role": "effective",
+   "at": {
+    "start": 93,
+    "end": 117,
+    "quote": "1st day of January, 1998"
+   },
+   "note": "Both the date made and the effective date.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t_2",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 5629,
+    "end": 5645,
+    "quote": "ninety (90) days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l_2",
+   "relation": "on",
+   "anchor": {
+    "start": 3880,
+    "end": 3910,
+    "quote": "close of each calendar quarter"
+   },
+   "at": {
+    "start": 3873,
+    "end": 3910,
+    "quote": "At the close of each calendar quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_1",
+   "relation": "during",
+   "at": {
+    "start": 4349,
+    "end": 4375,
+    "quote": "during the following month"
+   },
+   "note": "Counted from the end of the quarter.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l_3",
+   "relation": "during",
+   "at": {
+    "start": 5354,
+    "end": 5380,
+    "quote": "during the following month"
+   },
+   "note": "Counted from the end of the stub quarter.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l_4",
+   "relation": "at_least_before",
+   "times": [
+    "t_2"
+   ],
+   "at": {
+    "start": 5624,
+    "end": 5672,
+    "quote": "upon ninety (90) days' written notice to Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_5",
+   "relation": "within",
+   "at": {
+    "start": 5709,
+    "end": 5720,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a_2",
+   "kind": "formula",
+   "role": "fee",
+   "at": {
+    "start": 4146,
+    "end": 4250,
+    "quote": "Average Daily Assets shall be multiplied by [ ] ([ ] basis points) and that sum shall be divided by four"
+   },
+   "note": "Average Daily Assets is worked out in unit 19.",
+   "cap": "a_5",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_1",
+   "kind": "percent",
+   "base": {
+    "start": 4146,
+    "end": 4166,
+    "quote": "Average Daily Assets"
+   },
+   "role": "fee",
+   "at": {
+    "start": 4190,
+    "end": 4212,
+    "quote": "[ ] ([ ] basis points)"
+   },
+   "note": "Rate left blank.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_4",
+   "kind": "formula",
+   "role": "fee",
+   "at": {
+    "start": 5017,
+    "end": 5251,
+    "quote": "Such Average Daily Assets shall be multiplied by [ ] ([ ] basis points) and that number shall be multiplied by the number of days in such quarter that the Participation Agreement was in effect, then divided by three hundred sixty-five"
+   },
+   "note": "Average Daily Assets for a stub quarter is worked out in unit 22.",
+   "cap": "a_5",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_3",
+   "kind": "percent",
+   "base": {
+    "start": 5022,
+    "end": 5042,
+    "quote": "Average Daily Assets"
+   },
+   "role": "fee",
+   "at": {
+    "start": 5066,
+    "end": 5088,
+    "quote": "[ ] ([ ] basis points)"
+   },
+   "note": "Rate left blank.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_5",
+   "kind": "cap",
+   "role": "fee",
+   "at": {
+    "start": 5469,
+    "end": 5472,
+    "quote": "[ ]"
+   },
+   "note": "Blank. Limits the compensation for each calendar quarter.",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n_1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1976,
+    "end": 1985,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 1986,
+    "end": 2168,
+    "quote": "provide to Company, on a periodic basis, directly or through a designee, information about the Funds' investment objectives, investment policies, portfolio holdings, performance, etc"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_2",
+   "type": "right",
+   "trigger": {
+    "start": 2256,
+    "end": 2261,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2262,
+    "end": 2268,
+    "quote": "choose"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "note": "Content and format of the information, 'in its sole discretion': a power to choose, so a right.",
+   "found_by": "b"
+  },
+  {
+   "id": "n_3",
+   "type": "right",
+   "trigger": {
+    "start": 2276,
+    "end": 2279,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2280,
+    "end": 2401,
+    "quote": "change the format and/or content of such informational reports, and the frequency with which such information is provided"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_4",
+   "type": "right",
+   "trigger": {
+    "start": 2566,
+    "end": 2569,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2580,
+    "end": 2670,
+    "quote": "use the information provided by FIIOC without seeking additional permission from the Funds"
+   },
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "note": "The permission it dispenses with is the Funds', but the right is given by FIIOC as their designee.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_5",
+   "type": "right",
+   "trigger": {
+    "start": 2715,
+    "end": 2718,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2719,
+    "end": 3046,
+    "quote": "use the information provided by FIIOC in communications to individuals, plan trustees, or others who have legal title or beneficial interest in the annuity or life insurance products issued by Company, or representatives of any of these parties, and to prospective purchasers of such products or beneficial interests thereunder"
+   },
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3158,
+    "end": 3163,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3164,
+    "end": 3286,
+    "quote": "be furnished for review to the Funds in accordance with the terms of the Company's Participation Agreements with the Funds"
+   },
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "conditions": [
+    "x_1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3288,
+    "end": 3338,
+    "quote": "Nothing herein shall give the Company the right to"
+   },
+   "action": {
+    "start": 3339,
+    "end": 3429,
+    "quote": "expand upon, alter the appearance of, or otherwise alter the information provided by FIIOC"
+   },
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "note": "Worded as the absence of a right, so read like \"is not entitled to\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3813,
+    "end": 3822,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3823,
+    "end": 3850,
+    "quote": "pay Company a quarterly fee"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_1"
+   ],
+   "amounts": [
+    "a_2",
+    "a_1",
+    "a_5"
+   ],
+   "note": "Payment is stated again in unit 20 with its timing.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3918,
+    "end": 3922,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3923,
+    "end": 3990,
+    "quote": "determine the Average Daily Assets held in the Funds by the Company"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4514,
+    "end": 4534,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 4535,
+    "end": 4633,
+    "quote": "a fee for that portion of the quarter during which the Participation Agreement was still in effect"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "conditions": [
+    "x_2",
+    "x_3"
+   ],
+   "deadlines": [
+    "l_3"
+   ],
+   "amounts": [
+    "a_4",
+    "a_3",
+    "a_5"
+   ],
+   "note": "Entitlement plus payment terms in unit 24, taken as one obligation of the payer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_11",
+   "type": "exemption",
+   "trigger": {
+    "start": 5453,
+    "end": 5461,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5462,
+    "end": 5472,
+    "quote": "exceed [ ]"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "amounts": [
+    "a_5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_12",
+   "type": "right",
+   "trigger": {
+    "start": 5506,
+    "end": 5509,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5510,
+    "end": 5546,
+    "quote": "be terminated by Company at any time"
+   },
+   "bearers": [
+    "c"
+   ],
+   "counterparties": [
+    "f"
+   ],
+   "conditions": [
+    "x_4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_13",
+   "type": "right",
+   "trigger": {
+    "start": 5583,
+    "end": 5586,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5587,
+    "end": 5623,
+    "quote": "terminate this Agreement at any time"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "deadlines": [
+    "l_4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n_14",
+   "type": "right",
+   "trigger": {
+    "start": 5680,
+    "end": 5683,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5684,
+    "end": 5708,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "f"
+   ],
+   "counterparties": [
+    "c"
+   ],
+   "conditions": [
+    "x_6",
+    "x_7",
+    "x_8",
+    "x_5"
+   ],
+   "deadlines": [
+    "l_5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_15",
+   "type": "exemption",
+   "trigger": {
+    "start": 6102,
+    "end": 6106,
+    "quote": "need"
+   },
+   "action": {
+    "start": 6107,
+    "end": 6125,
+    "quote": "be given hereunder"
+   },
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ],
+   "conditions": [
+    "x_9"
+   ],
+   "note": "'no notice need be given'. The negation stands in 'no notice'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6326,
+    "end": 6333,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6334,
+    "end": 6345,
+    "quote": "be assigned"
+   },
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ],
+   "conditions": [
+    "x_10",
+    "x_11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6408,
+    "end": 6417,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 6418,
+    "end": 6442,
+    "quote": "be unreasonably withheld"
+   },
+   "bearers": [
+    "f",
+    "c"
+   ],
+   "counterparties": [
+    "c",
+    "f"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6459,
+    "end": 6464,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6576,
+    "end": 6615,
+    "quote": "be bound by the terms of this Agreement"
+   },
+   "counterparties": [
+    "c"
+   ],
+   "note": "Falls on a future successor to FIIOC as transfer agent, who is not a party.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r_1",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 2419,
+    "end": 2482,
+    "quote": "Section 4.2 of each of the Company's Participation Agreement(s)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q_1",
+   "scope": "agreement",
+   "norm": "n_14",
+   "at": {
+    "start": 5875,
+    "end": 5934,
+    "quote": "if Company engages in any material breach of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

@@ -64,7 +64,8 @@
     "SECRETARY OF STATE",
     "SECRETARY OF STATE FOR TRANSPORT"
    ],
-   "at": "2|Secretary of State for Transport"
+   "at": "2|Secretary of State for Transport",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -76,7 +77,8 @@
     "OPERATOR",
     "TRENITALIA C2C LIMITED"
    ],
-   "at": "3|Trenitalia c2c Limited"
+   "at": "3|Trenitalia c2c Limited",
+   "standing": "contracting"
   }
  ],
  "definitions": [

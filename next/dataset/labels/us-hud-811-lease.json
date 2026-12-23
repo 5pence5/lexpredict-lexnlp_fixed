@@ -1,0 +1,6560 @@
+{
+ "format": "1.0",
+ "id": "us-hud-811-lease",
+ "language": "en",
+ "title": "HUD-90105-D, 811 PRAC Lease, Supportive Housing for Persons with Disabilities",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "lease",
+ "split": "test",
+ "group": "hud-811-lease",
+ "publisher": "US Department of Housing and Urban Development",
+ "page": "https://www.hud.gov/sites/default/files/documents/webpubstandards.pdf",
+ "url": "https://www.hud.gov/sites/default/files/OCHCO/documents/90105d.doc",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "182e264b51401ce420fbb7c0d8838b9e26fe081cb2e5d86c29eecf251dc70a85",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 1313,
+    "end": 1623,
+    "quote": "1. The LANDLORD leases to the TENANT, and the TENANT leases from the LANDLORD dwelling unit in the project known as _____________(D)_______________________ for a term of one year commencing on the _____ day of ________(E)___________________, 20__, and ending on the _____ day of _________(F)____________, 20__."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 1625,
+    "end": 1693,
+    "quote": "2. The total rent (Contract Rent) shall be $___(G)_______ per month."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 1695,
+    "end": 2640,
+    "quote": "3. The total rent specified in Paragraph 2, above, shall include the following utilities:\n\n_________(H)_______________ ____________________________\n\n(If the total rent includes all utilities, enter \"ALL\"; where TENANTS pay some or all utilities, enter the following additional paragraph as 3a.)\n\nThe total rent stipulated herein does not include the cost of the following utility service(s), for which the Utility Allowance is $_(I)___.\n\n____________(J)____________ _____________________________\n\n________________________ _____________________________\n\ncharges for such service(s) are to be paid directly by the TENANT to the utility company/companies providing such service(s). If the Utility Allowance exceeds the required TENANT's share of the total housing expense per HUD-approved schedule and criteria, the LANDLORD shall pay the TENANT the amount of such excess on behalf of the Government upon receipt of funds from HUD for that purpose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 2642,
+    "end": 3250,
+    "quote": "4. Of the total rent, $___(K)______ shall be payable by or at the direction of HUD as project rental assistance payments on behalf of the TENANT, and $______(L)______ shall be payable by the TENANT. These amounts shall be subject to change by reason of changes in requirements, changes in the TENANT's family income, family composition or extent of exceptional medical or other unusual expenses in accordance with HUD-established schedules and criteria; or by reason of adjustment by HUD of any applicable Utility Allowance. Any such change shall be effective as of the date stated in a Notice to the TENANT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 3252,
+    "end": 3515,
+    "quote": "5. The TENANT's share of the rent shall be due and payable on or before the first day of each month at ______(M)_____________________ to the LANDLORD, or to such other person or persons or at such places as the LANDLORD may from time to time designate in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 3517,
+    "end": 4221,
+    "quote": "6. A security deposit in an amount equal to one month's total TENANT payment or $50, whichever is greater, shall be required at the time of execution of this Agreement, Accordingly, TENANT hereby makes a deposit of $____(N)______________ against any damage except reasonable wear done to the premises by the TENANT, his/her family, guests, or agents; and agrees to pay when billed the full amount of any such damage in order that the deposit will remain intact. Upon termination of this Lease, the deposit is to be refunded to the TENANT or to be applied to any such damage or any rent delinquency. The LANDLORD shall comply with all State and local laws regarding interest payments on security deposits."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 4223,
+    "end": 4434,
+    "quote": "7. The LANDLORD shall not discriminate against the TENANT in the provision of services or in any other manner on the grounds of race, color, creed, religion, sex, familial status, national origin, or disability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 4436,
+    "end": 13292,
+    "quote": "8. Unless terminated or modified as provided herein, this Agreement shall be automatically renewed for successive terms of One month each at the aforesaid rental, subject to adjustment as herein provided.\n\n(a) The TENANT may terminate this Agreement at the end of the initial term or any successive term by giving 30 days written notice in advance to the LANDLORD. Whenever the LANDLORD has been in material noncompliance with this Agreement, the TENANT may in accordance with State law terminate this Agreement by so advising the LANDLORD in writing.\n\n(b) The LANDLORD's right to terminate this Agreement is governed by the regulation of the Secretary at 24 CFR 891.430 and Part 247 (herein referred to as the HUD Regulation). The HUD Regulation provides that the LANDLORD may terminate this Agreement only under the following circumstances:\n\n(1) The LANDLORD may terminate, effective at the end of the initial term or any successive term, by giving the TENANT notification in the manner prescribed in paragraph (g)below that the term of this Agreement is not renewed and this Agreement is accordingly terminated. This termination must be based upon either material noncompliance with this Agreement, material failure to carry out obligations under any State landlord or tenant act, or criminal activity that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises; any criminal activity that threatens the health or safety of any on-site project management staff responsible for managing the premises, or any drug-related criminal activity on or near such premises, engaged in by a resident, any member of the resident's household or other person under the resident's control; or other good cause. When the termination of the tenancy is based on other good cause, the termination notice shall so state, at the end of a term and in accordance with the termination provisions of this Agreement, but in no case earlier than 30 days after receipt by the TENANT of the notice. Where the termination notice is based on material noncompliance with this Agreement or material failure to carry out obligations under a State landlord and tenant act, the time of service shall be in accordance with the previous sentence or State law, whichever is later.\n\n(2) Notwithstanding subparagraph (1), whenever the TENANT has been in material noncompliance with this Agreement, the LANDLORD may, in accordance with State law and the HUD Regulation, terminate this Agreement by notifying the TENANT in the manner prescribed in paragraph (g) below.\n\n(c) If the TENANT does not vacate the premises on the effective date of the termination of this Agreement, the LANDLORD may pursue all judicial remedies under State or local law for the eviction of the TENANT, and in accordance with the requirements in the HUD Regulation.\n\n(d) The term \"material noncompliance with this Agreement\" shall, in the case of the TENANT, include (1) one or more substantial violations of this Agreement, (2) repeated minor violations of this Agreement which disrupt the livability of the project, adversely affect the health or safety of any person or the right of any tenant to the quiet enjoyment of the leased premises and related project facilities, interfere with the management of the project or have an adverse financial effect on the project, (3) failure of the TENANT to timely supply all required information on the income and composition, or eligibility factors of the TENANT household (including failure to meet the disclosure and verification requirements for Social Security Numbers, as provided by 24 CFR Part 5, Subpart B or knowingly providing incomplete or inaccurate information). Nonpayment of rent or any other financial obligation due under this Agreement (including any portion thereof) beyond any grace period permitted under State law shall constitute a substantial violation. The payment of rent or any other financial obligation due under this Agreement after the due date but within any grace period permitted under State law shall constitute a minor violation.\n\n(e) The conduct of the TENANT cannot be deemed other good cause unless the LANDLORD has given the TENANT prior notice that said conduct shall henceforth constitute a basis for termination of this Agreement. Said notice shall be served on the TENANT in the manner prescribed in paragraph (g) below.\n\n(f) The LANDLORD's determination to terminate this Agreement shall be in writing and shall (1) state that the Agreement is terminated on a date specified therein, (2) state the reasons for the LANDLORD's action with enough specificity so as to enable the TENANT to prepare a defense, (3) advise the TENANT that is he or she remains in the leased unit on the date specified for termination, the LANDLORD may seek to enforce the termination only by bringing a judicial action at which time the TENANT may present a defense, and (4) be served on the TENANT in the manner prescribed by paragraph (g) below.\n\n(g) The LANDLORD's termination notice shall be accomplished by (1) sending a letter by first class mail, properly stamped and addressed, to the TENANT at his/her address at the project, with a proper return address, and (2) serving a copy of said notice on any adult person answering the door at the leased dwelling unit, or if no adult responds, by placing the notice under or through the door, if possible, or else by affixing the notice to the door. Service shall not be deemed effective until both notices provided for herein have been accomplished. The date on which the notice shall be deemed to be received by the TENANT shall be the date on which the first class letter provided for in clause (1) herein is mailed, or the date on which the notice provided for in clause (2) is properly given, whichever is later.\n\n(h) The LANDLORD may, with the prior approval of HUD, modify the terms and conditions of the Agreement, effective at the end of the initial term or a successive term, by serving an appropriate notice on the TENANT, together with the tender of a revised Agreement or an addendum revising the existing Agreement. Any increase in rent shall, in all cases, be governed by 24 CFR Part 245, and other applicable HUD regulations. This notice and tender shall be served on the TENANT (as defined in paragraph (g)) at least 30 days prior to the last date on which the TENANT has the right to terminate the tenancy without being bound by the codified terms and conditions. The TENANT may accept it by executing the tendered revised agreement or addendum, or may reject it by giving the LANDLORD written notice at least 30 days prior to its effective date that he/she intends to terminate the tenancy. The TENANT's termination notice shall be accomplished by sending a letter by first class mail, properly stamped and addressed to the LANDLORD at his/her address.\n\n(i) The LANDLORD may terminate this Agreement for the following reasons:\n\n1. drug related criminal activity engaged in on or near the premises, by any TENANT, household member, or guest, and any such activity engaged in on the premises by any other person under the tenant’s control;\n\n2. determination made by the LANDLORD that a household member is illegally using a drug;\n\n3. determination made by the LANDLORD that a pattern of illegal use of a drug interferes with the health, safety, or right to peaceful enjoyment of the premises by other residents;\n\n4. criminal activity by a tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control:\n\n(a) that threatens the health, safety, or right to peaceful enjoyment of the premises by other residents (including property management staff residing on the premises); or\n\n(b) that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises;\n\n5. if the TENANT is fleeing to avoid prosecution, or custody or confinement after conviction, for a crime, or attempt to commit a crime, that is a felony under the laws of the place from which the individual flees, or that in the case of the State of New Jersey, is a high misdemeanor; or\n\n6. if the TENANT is violating a condition of probation or parole under Federal or State law;\n\n7. determination made by the LANDLORD that a household member’s abuse or pattern of abuse of alcohol threatens the health, safety, or right to peaceful enjoyment of the premises by other residents;\n\n8. if the LANDLORD determines that the tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control has engaged in criminal activity, regardless of whether the tenant, any member of the tenant’s household, a guest or another person under the tenant’s control has been arrested or convicted for such activity."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "at": {
+    "start": 4642,
+    "end": 4987,
+    "quote": "(a) The TENANT may terminate this Agreement at the end of the initial term or any successive term by giving 30 days written notice in advance to the LANDLORD. Whenever the LANDLORD has been in material noncompliance with this Agreement, the TENANT may in accordance with State law terminate this Agreement by so advising the LANDLORD in writing."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "at": {
+    "start": 4989,
+    "end": 7052,
+    "quote": "(b) The LANDLORD's right to terminate this Agreement is governed by the regulation of the Secretary at 24 CFR 891.430 and Part 247 (herein referred to as the HUD Regulation). The HUD Regulation provides that the LANDLORD may terminate this Agreement only under the following circumstances:\n\n(1) The LANDLORD may terminate, effective at the end of the initial term or any successive term, by giving the TENANT notification in the manner prescribed in paragraph (g)below that the term of this Agreement is not renewed and this Agreement is accordingly terminated. This termination must be based upon either material noncompliance with this Agreement, material failure to carry out obligations under any State landlord or tenant act, or criminal activity that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises; any criminal activity that threatens the health or safety of any on-site project management staff responsible for managing the premises, or any drug-related criminal activity on or near such premises, engaged in by a resident, any member of the resident's household or other person under the resident's control; or other good cause. When the termination of the tenancy is based on other good cause, the termination notice shall so state, at the end of a term and in accordance with the termination provisions of this Agreement, but in no case earlier than 30 days after receipt by the TENANT of the notice. Where the termination notice is based on material noncompliance with this Agreement or material failure to carry out obligations under a State landlord and tenant act, the time of service shall be in accordance with the previous sentence or State law, whichever is later.\n\n(2) Notwithstanding subparagraph (1), whenever the TENANT has been in material noncompliance with this Agreement, the LANDLORD may, in accordance with State law and the HUD Regulation, terminate this Agreement by notifying the TENANT in the manner prescribed in paragraph (g) below."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b1",
+   "label": "8(b)(1)",
+   "at": {
+    "start": 5280,
+    "end": 6768,
+    "quote": "(1) The LANDLORD may terminate, effective at the end of the initial term or any successive term, by giving the TENANT notification in the manner prescribed in paragraph (g)below that the term of this Agreement is not renewed and this Agreement is accordingly terminated. This termination must be based upon either material noncompliance with this Agreement, material failure to carry out obligations under any State landlord or tenant act, or criminal activity that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises; any criminal activity that threatens the health or safety of any on-site project management staff responsible for managing the premises, or any drug-related criminal activity on or near such premises, engaged in by a resident, any member of the resident's household or other person under the resident's control; or other good cause. When the termination of the tenancy is based on other good cause, the termination notice shall so state, at the end of a term and in accordance with the termination provisions of this Agreement, but in no case earlier than 30 days after receipt by the TENANT of the notice. Where the termination notice is based on material noncompliance with this Agreement or material failure to carry out obligations under a State landlord and tenant act, the time of service shall be in accordance with the previous sentence or State law, whichever is later."
+   },
+   "parent": "c8b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b2",
+   "label": "8(b)(2)",
+   "at": {
+    "start": 6770,
+    "end": 7052,
+    "quote": "(2) Notwithstanding subparagraph (1), whenever the TENANT has been in material noncompliance with this Agreement, the LANDLORD may, in accordance with State law and the HUD Regulation, terminate this Agreement by notifying the TENANT in the manner prescribed in paragraph (g) below."
+   },
+   "parent": "c8b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "at": {
+    "start": 7054,
+    "end": 7326,
+    "quote": "(c) If the TENANT does not vacate the premises on the effective date of the termination of this Agreement, the LANDLORD may pursue all judicial remedies under State or local law for the eviction of the TENANT, and in accordance with the requirements in the HUD Regulation."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d",
+   "label": "8(d)",
+   "at": {
+    "start": 7328,
+    "end": 8571,
+    "quote": "(d) The term \"material noncompliance with this Agreement\" shall, in the case of the TENANT, include (1) one or more substantial violations of this Agreement, (2) repeated minor violations of this Agreement which disrupt the livability of the project, adversely affect the health or safety of any person or the right of any tenant to the quiet enjoyment of the leased premises and related project facilities, interfere with the management of the project or have an adverse financial effect on the project, (3) failure of the TENANT to timely supply all required information on the income and composition, or eligibility factors of the TENANT household (including failure to meet the disclosure and verification requirements for Social Security Numbers, as provided by 24 CFR Part 5, Subpart B or knowingly providing incomplete or inaccurate information). Nonpayment of rent or any other financial obligation due under this Agreement (including any portion thereof) beyond any grace period permitted under State law shall constitute a substantial violation. The payment of rent or any other financial obligation due under this Agreement after the due date but within any grace period permitted under State law shall constitute a minor violation."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d1",
+   "label": "8(d)(1)",
+   "at": {
+    "start": 7428,
+    "end": 7485,
+    "quote": "(1) one or more substantial violations of this Agreement,"
+   },
+   "parent": "c8d",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d2",
+   "label": "8(d)(2)",
+   "at": {
+    "start": 7486,
+    "end": 7832,
+    "quote": "(2) repeated minor violations of this Agreement which disrupt the livability of the project, adversely affect the health or safety of any person or the right of any tenant to the quiet enjoyment of the leased premises and related project facilities, interfere with the management of the project or have an adverse financial effect on the project,"
+   },
+   "parent": "c8d",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d3",
+   "label": "8(d)(3)",
+   "at": {
+    "start": 7833,
+    "end": 8571,
+    "quote": "(3) failure of the TENANT to timely supply all required information on the income and composition, or eligibility factors of the TENANT household (including failure to meet the disclosure and verification requirements for Social Security Numbers, as provided by 24 CFR Part 5, Subpart B or knowingly providing incomplete or inaccurate information). Nonpayment of rent or any other financial obligation due under this Agreement (including any portion thereof) beyond any grace period permitted under State law shall constitute a substantial violation. The payment of rent or any other financial obligation due under this Agreement after the due date but within any grace period permitted under State law shall constitute a minor violation."
+   },
+   "parent": "c8d",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8e",
+   "label": "8(e)",
+   "at": {
+    "start": 8573,
+    "end": 8870,
+    "quote": "(e) The conduct of the TENANT cannot be deemed other good cause unless the LANDLORD has given the TENANT prior notice that said conduct shall henceforth constitute a basis for termination of this Agreement. Said notice shall be served on the TENANT in the manner prescribed in paragraph (g) below."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f",
+   "label": "8(f)",
+   "at": {
+    "start": 8872,
+    "end": 9474,
+    "quote": "(f) The LANDLORD's determination to terminate this Agreement shall be in writing and shall (1) state that the Agreement is terminated on a date specified therein, (2) state the reasons for the LANDLORD's action with enough specificity so as to enable the TENANT to prepare a defense, (3) advise the TENANT that is he or she remains in the leased unit on the date specified for termination, the LANDLORD may seek to enforce the termination only by bringing a judicial action at which time the TENANT may present a defense, and (4) be served on the TENANT in the manner prescribed by paragraph (g) below."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f1",
+   "label": "8(f)(1)",
+   "at": {
+    "start": 8963,
+    "end": 9034,
+    "quote": "(1) state that the Agreement is terminated on a date specified therein,"
+   },
+   "parent": "c8f",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f2",
+   "label": "8(f)(2)",
+   "at": {
+    "start": 9035,
+    "end": 9155,
+    "quote": "(2) state the reasons for the LANDLORD's action with enough specificity so as to enable the TENANT to prepare a defense,"
+   },
+   "parent": "c8f",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f3",
+   "label": "8(f)(3)",
+   "at": {
+    "start": 9156,
+    "end": 9397,
+    "quote": "(3) advise the TENANT that is he or she remains in the leased unit on the date specified for termination, the LANDLORD may seek to enforce the termination only by bringing a judicial action at which time the TENANT may present a defense, and"
+   },
+   "parent": "c8f",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f4",
+   "label": "8(f)(4)",
+   "at": {
+    "start": 9398,
+    "end": 9474,
+    "quote": "(4) be served on the TENANT in the manner prescribed by paragraph (g) below."
+   },
+   "parent": "c8f",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8g",
+   "label": "8(g)",
+   "at": {
+    "start": 9476,
+    "end": 10296,
+    "quote": "(g) The LANDLORD's termination notice shall be accomplished by (1) sending a letter by first class mail, properly stamped and addressed, to the TENANT at his/her address at the project, with a proper return address, and (2) serving a copy of said notice on any adult person answering the door at the leased dwelling unit, or if no adult responds, by placing the notice under or through the door, if possible, or else by affixing the notice to the door. Service shall not be deemed effective until both notices provided for herein have been accomplished. The date on which the notice shall be deemed to be received by the TENANT shall be the date on which the first class letter provided for in clause (1) herein is mailed, or the date on which the notice provided for in clause (2) is properly given, whichever is later."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8g1",
+   "label": "8(g)(1)",
+   "at": {
+    "start": 9539,
+    "end": 9695,
+    "quote": "(1) sending a letter by first class mail, properly stamped and addressed, to the TENANT at his/her address at the project, with a proper return address, and"
+   },
+   "parent": "c8g",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8g2",
+   "label": "8(g)(2)",
+   "at": {
+    "start": 9696,
+    "end": 10296,
+    "quote": "(2) serving a copy of said notice on any adult person answering the door at the leased dwelling unit, or if no adult responds, by placing the notice under or through the door, if possible, or else by affixing the notice to the door. Service shall not be deemed effective until both notices provided for herein have been accomplished. The date on which the notice shall be deemed to be received by the TENANT shall be the date on which the first class letter provided for in clause (1) herein is mailed, or the date on which the notice provided for in clause (2) is properly given, whichever is later."
+   },
+   "parent": "c8g",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8h",
+   "label": "8(h)",
+   "at": {
+    "start": 10298,
+    "end": 11350,
+    "quote": "(h) The LANDLORD may, with the prior approval of HUD, modify the terms and conditions of the Agreement, effective at the end of the initial term or a successive term, by serving an appropriate notice on the TENANT, together with the tender of a revised Agreement or an addendum revising the existing Agreement. Any increase in rent shall, in all cases, be governed by 24 CFR Part 245, and other applicable HUD regulations. This notice and tender shall be served on the TENANT (as defined in paragraph (g)) at least 30 days prior to the last date on which the TENANT has the right to terminate the tenancy without being bound by the codified terms and conditions. The TENANT may accept it by executing the tendered revised agreement or addendum, or may reject it by giving the LANDLORD written notice at least 30 days prior to its effective date that he/she intends to terminate the tenancy. The TENANT's termination notice shall be accomplished by sending a letter by first class mail, properly stamped and addressed to the LANDLORD at his/her address."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i",
+   "label": "8(i)",
+   "at": {
+    "start": 11352,
+    "end": 13292,
+    "quote": "(i) The LANDLORD may terminate this Agreement for the following reasons:\n\n1. drug related criminal activity engaged in on or near the premises, by any TENANT, household member, or guest, and any such activity engaged in on the premises by any other person under the tenant’s control;\n\n2. determination made by the LANDLORD that a household member is illegally using a drug;\n\n3. determination made by the LANDLORD that a pattern of illegal use of a drug interferes with the health, safety, or right to peaceful enjoyment of the premises by other residents;\n\n4. criminal activity by a tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control:\n\n(a) that threatens the health, safety, or right to peaceful enjoyment of the premises by other residents (including property management staff residing on the premises); or\n\n(b) that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises;\n\n5. if the TENANT is fleeing to avoid prosecution, or custody or confinement after conviction, for a crime, or attempt to commit a crime, that is a felony under the laws of the place from which the individual flees, or that in the case of the State of New Jersey, is a high misdemeanor; or\n\n6. if the TENANT is violating a condition of probation or parole under Federal or State law;\n\n7. determination made by the LANDLORD that a household member’s abuse or pattern of abuse of alcohol threatens the health, safety, or right to peaceful enjoyment of the premises by other residents;\n\n8. if the LANDLORD determines that the tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control has engaged in criminal activity, regardless of whether the tenant, any member of the tenant’s household, a guest or another person under the tenant’s control has been arrested or convicted for such activity."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i1",
+   "label": "8(i).1",
+   "at": {
+    "start": 11426,
+    "end": 11635,
+    "quote": "1. drug related criminal activity engaged in on or near the premises, by any TENANT, household member, or guest, and any such activity engaged in on the premises by any other person under the tenant’s control;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i2",
+   "label": "8(i).2",
+   "at": {
+    "start": 11637,
+    "end": 11725,
+    "quote": "2. determination made by the LANDLORD that a household member is illegally using a drug;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i3",
+   "label": "8(i).3",
+   "at": {
+    "start": 11727,
+    "end": 11907,
+    "quote": "3. determination made by the LANDLORD that a pattern of illegal use of a drug interferes with the health, safety, or right to peaceful enjoyment of the premises by other residents;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i4",
+   "label": "8(i).4",
+   "at": {
+    "start": 11909,
+    "end": 12361,
+    "quote": "4. criminal activity by a tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control:\n\n(a) that threatens the health, safety, or right to peaceful enjoyment of the premises by other residents (including property management staff residing on the premises); or\n\n(b) that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i4a",
+   "label": "8(i).4(a)",
+   "at": {
+    "start": 12036,
+    "end": 12207,
+    "quote": "(a) that threatens the health, safety, or right to peaceful enjoyment of the premises by other residents (including property management staff residing on the premises); or"
+   },
+   "parent": "c8i4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i4b",
+   "label": "8(i).4(b)",
+   "at": {
+    "start": 12209,
+    "end": 12361,
+    "quote": "(b) that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises;"
+   },
+   "parent": "c8i4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i5",
+   "label": "8(i).5",
+   "at": {
+    "start": 12363,
+    "end": 12651,
+    "quote": "5. if the TENANT is fleeing to avoid prosecution, or custody or confinement after conviction, for a crime, or attempt to commit a crime, that is a felony under the laws of the place from which the individual flees, or that in the case of the State of New Jersey, is a high misdemeanor; or"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i6",
+   "label": "8(i).6",
+   "at": {
+    "start": 12653,
+    "end": 12745,
+    "quote": "6. if the TENANT is violating a condition of probation or parole under Federal or State law;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i7",
+   "label": "8(i).7",
+   "at": {
+    "start": 12747,
+    "end": 12944,
+    "quote": "7. determination made by the LANDLORD that a household member’s abuse or pattern of abuse of alcohol threatens the health, safety, or right to peaceful enjoyment of the premises by other residents;"
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8i8",
+   "label": "8(i).8",
+   "at": {
+    "start": 12946,
+    "end": 13292,
+    "quote": "8. if the LANDLORD determines that the tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control has engaged in criminal activity, regardless of whether the tenant, any member of the tenant’s household, a guest or another person under the tenant’s control has been arrested or convicted for such activity."
+   },
+   "parent": "c8i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 13294,
+    "end": 13718,
+    "quote": "9. TENANT agrees that the family income, family composition and other eligibility requirements shall be deemed substantial and material obligations of his/her tenancy with respect to the amount of rental he/she will be obligated to pay and his/her right of occupancy, and that a recertification of income shall be made to the LANDLORD annually from the date of this lease in accordance with HUD regulations and requirements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 13720,
+    "end": 14199,
+    "quote": "10. TENANT agrees that the TENANT's share of the monthly rental payment is subject to adjustment by the LANDLORD to reflect income changes which are disclosed on any of TENANT's recertification of income, and TENANT agrees to be bound by such adjustment. LANDLORD agrees to give 30 days written notice of any such adjustment to the TENANT, by an addendum to be made a part of this lease, stating the amount of the adjusted monthly rental which the TENANT will be required to pay."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 14201,
+    "end": 14571,
+    "quote": "11. The TENANT shall not assign this lease, sublet the premises, give accommodation to any roomers or-lodgers, or permit the use of the premises for any purpose other than as a private dwelling solely for the TENANT and his/her family. The TENANT agrees to reside in this unit and agrees that this unit shall be the TENANT's and his/her family's only place of residence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 14573,
+    "end": 14925,
+    "quote": "12. TENANT agrees to pay the LANDLORD any rental which should have been paid but for (a) TENANT's misrepresentation in his/her initial income certification or recertification, or in any other information furnished to the LANDLORD or (b) TENANT's failure to supply income recertification when required or to supply information requested by the LANDLORD."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12a",
+   "label": "12(a)",
+   "at": {
+    "start": 14658,
+    "end": 14805,
+    "quote": "(a) TENANT's misrepresentation in his/her initial income certification or recertification, or in any other information furnished to the LANDLORD or"
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12b",
+   "label": "12(b)",
+   "at": {
+    "start": 14806,
+    "end": 14925,
+    "quote": "(b) TENANT's failure to supply income recertification when required or to supply information requested by the LANDLORD."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 14927,
+    "end": 16951,
+    "quote": "13. TENANT for himself/herself and his/her heirs, executors and administrators agrees as follows:\n\n(a) To pay the rent herein stated promptly when due, without any deductions whatsoever, and without any obligation on the part of the LANDLORD to make any demand for the same;\n\n(b) To keep the premises in a clean and sanitary condition, and to comply with all obligations imposed upon TENANTS under applicable provisions of building and housing codes materially affecting health and safety with respect to said premises and appurtenances, and to save the LANDLORD harmless from all fines, penalties and costs for violations or noncompliance by TENANT with any of said laws, requirements or regulations, and from all liability arising out of any such violations or noncompliance.\n\n(c) Not to use premises for any purpose deemed hazardous by insurance companies carrying insurance thereon;\n\n(d) That if any damage to the property shall be caused by his/her acts or neglect, the TENANT shall forthwith repair such damage at his/her own expense, and should the TENANT fall or refuse to make such repairs within a reasonable time after the occurrence of such damage, the LANDLORD may, at his/her option, make such repairs and charge the cost thereof to the TENANT, and the TENANT shall thereupon reimburse the LANDLORD for the total cost of the damages so caused,\n\n(e) To permit the LANDLORD, or his/her agents, or any representative of any holder of a mortgage on the property, or when authorized by the LANDLORD, the employees of any contractor, utility company, municipal agency or others, to enter the premises for the purpose of making reasonable inspections and repairs and replacements,\n\n(f) Not to install a washing machine, clothes dryer, or air conditioning unit in the apartment without the prior approval of the LANDLORD; and\n\n(g) To permit the LANDLORD or his/her agents to bring appropriate legal action in the event of a breach or threatened breach by the TENANT of any of the covenants or provisions of this lease."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13a",
+   "label": "13(a)",
+   "at": {
+    "start": 15026,
+    "end": 15201,
+    "quote": "(a) To pay the rent herein stated promptly when due, without any deductions whatsoever, and without any obligation on the part of the LANDLORD to make any demand for the same;"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13b",
+   "label": "13(b)",
+   "at": {
+    "start": 15203,
+    "end": 15704,
+    "quote": "(b) To keep the premises in a clean and sanitary condition, and to comply with all obligations imposed upon TENANTS under applicable provisions of building and housing codes materially affecting health and safety with respect to said premises and appurtenances, and to save the LANDLORD harmless from all fines, penalties and costs for violations or noncompliance by TENANT with any of said laws, requirements or regulations, and from all liability arising out of any such violations or noncompliance."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13c",
+   "label": "13(c)",
+   "at": {
+    "start": 15706,
+    "end": 15813,
+    "quote": "(c) Not to use premises for any purpose deemed hazardous by insurance companies carrying insurance thereon;"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13d",
+   "label": "13(d)",
+   "at": {
+    "start": 15815,
+    "end": 16284,
+    "quote": "(d) That if any damage to the property shall be caused by his/her acts or neglect, the TENANT shall forthwith repair such damage at his/her own expense, and should the TENANT fall or refuse to make such repairs within a reasonable time after the occurrence of such damage, the LANDLORD may, at his/her option, make such repairs and charge the cost thereof to the TENANT, and the TENANT shall thereupon reimburse the LANDLORD for the total cost of the damages so caused,"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13e",
+   "label": "13(e)",
+   "at": {
+    "start": 16286,
+    "end": 16614,
+    "quote": "(e) To permit the LANDLORD, or his/her agents, or any representative of any holder of a mortgage on the property, or when authorized by the LANDLORD, the employees of any contractor, utility company, municipal agency or others, to enter the premises for the purpose of making reasonable inspections and repairs and replacements,"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13f",
+   "label": "13(f)",
+   "at": {
+    "start": 16616,
+    "end": 16758,
+    "quote": "(f) Not to install a washing machine, clothes dryer, or air conditioning unit in the apartment without the prior approval of the LANDLORD; and"
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13g",
+   "label": "13(g)",
+   "at": {
+    "start": 16760,
+    "end": 16951,
+    "quote": "(g) To permit the LANDLORD or his/her agents to bring appropriate legal action in the event of a breach or threatened breach by the TENANT of any of the covenants or provisions of this lease."
+   },
+   "parent": "c13",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 16953,
+    "end": 19668,
+    "quote": "14. The TENANT is permitted to keep common household pets in his/her dwelling unit or in an independent living facility (subject to the provisions in 24 CFR Part 5, Subpart C) and the pet rules promulgated under 24 CFR 5.315). Project owners may limit the number of common household pets to one pet in each group home. (24 CFR 5.318(b)(ii)). Any pet rules promulgated by the LANDLORD are attached hereto and incorporated hereby. The TENANT agrees to comply with these rules. A violation of these rules may be grounds for removal of the pet or termination of the TENANT's (pet owner's) tenancy (or both), in accordance with the provisions of 24 CFR Part 5, Subpart C, and applicable regulations and State or local law. These regulations include 24 CFR Part 247 (Evictions From Certain Subsidized and HUD-Owned Projects) and provisions governing the termination of tenancy under the Project Rental Assistance Contract.\n\nNote: The Part 5 Pet Rules do not apply to an animal used by a Tenant or visitor that is needed as a reasonable accommodation for the Tenant’s or visitor’s disability.\n\n[Optional] The LANDLORD may after reasonable notice to the TENANT and during reasonable hours, enter and inspect the premises. Entry and inspection is permitted only if the LANDLORD has received a signed, written complaint alleging (or the LANDLORD has reasonable grounds to believe) that the conduct or condition of a pet in the dwelling unit constitutes, under applicable State or local law, a nuisance or a threat to the health or safety of the occupants of the project or other persons in the community where the project is located.\n\nIf there is not State or local authority (or designated agent of such an authority) authorized under applicable State or local law to remove a pet that becomes vicious, displays symptoms of severe illness, or demonstrates other behavior that constitutes an immediate threat to the health or safety of the tenancy as a whole, the LANDLORD may enter the premises (if necessary), remove the pet, and take such action with respect to the pet as may be permissible under State and local law, which may include placing it in a facility that will provide care and shelter for a period not to exceed 30 days. The LANDLORD shall enter the premises and remove the pet or take such other permissible action only if the LANDLORD requests the TENANT (pet owner) to remove the pet from the project immediately, and the TENANT (pet owner) refuses to do so, or if the LANDLORD is unable to contact the TENANT (pet owner) to make a removal request. The cost of the animal care facility shall be paid as provided in 24 CFR 5.363. (NOTE: Paragraph 14 does not apply to individual residents of 811 Group Homes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 19670,
+    "end": 19896,
+    "quote": "15. The LANDLORD agrees to comply with the requirement of all applicable Federal, State, and local laws, including health, housing and building codes and to deliver and maintain the premises in safe, sanitary decent condition."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 19898,
+    "end": 20604,
+    "quote": "16. The TENANT, by the execution of this Agreement, admits that the dwelling unit described herein has been inspected by him/her and meets with his/her approval. The TENANT acknowledges hereby that said premises have been satisfactorily completed and that the LANDLORD will not be required to repaint, replaster, or otherwise perform any other work, labor, or service which it has already performed for the TENANT. The TENANT admits that he/she has inspected the unit and found it to be in good and tenantable condition, and agrees that at the end of the occupancy hereunder to deliver up and surrender said premises to the LANDLORD in as good condition as when received, reasonable wear and tear excepted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": {
+    "start": 20606,
+    "end": 21443,
+    "quote": "17. No alteration, addition, or improvements shall be made in or to the premises without the prior consent of the LANDLORD in writing. The LANDORD agrees to provide reasonable accommodation to an otherwise eligible tenant’s disability, including making changes to rules, policies, or procedures, and making and paying for structural alterations to a unit or common areas. The Landlord is not required to provide accommodations that constitute a fundamental alteration to the Landlord’s program or which would pose a substantial financial and administrative hardship. See the regulations at 24 CFR Part 8. In addition, if a requested structural modification does pose a substantial financial and administrative hardship, the Landlord must then allow the tenant to make and pay for the modification in accordance with the Fair Housing Act."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": {
+    "start": 21445,
+    "end": 21896,
+    "quote": "18. TENANT agrees not to waste utilities furnished by the LANDLORD; not to use utilities or equipment for any improper or unauthorized purpose, and not to place fixtures, signs, or fences in or about the premises without the prior permission of the LANDLORD in writing. If such permission is obtained, TENANT agrees, upon termination of the lease, to remove any fixtures, signs of fences, at the option of the LANDLORD, without damage to the premises."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": {
+    "start": 21898,
+    "end": 22639,
+    "quote": "19. This Agreement shall be subordinate in respect to any mortgages that are now on or that hereafter may be placed against said premises, and the recording of such mortgage or mortgages shall have preference and precedence and be superior and prior in lien to this Agreement, and the TENANT agrees to execute any such instrument without cost, which may be deemed necessary or desirable to further effect the subordination of this Agreement to any such mortgage or mortgages and a refusal to execute such instruments shall entitle the LANDLORD, or the LANDLORD's assigns and legal representatives to the option of canceling this Agreement without incurring any expense or damage, and the term hereby granted is expressly limited accordingly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": {
+    "start": 22641,
+    "end": 23008,
+    "quote": "20. Failure of the LANDLORD to insist upon the strict performance of the terms, covenants, agreements and conditions herein contained, or any of them, shall not constitute or be construed as a waiver or relinquishment of the LANDLORD's right thereafter to enforce any such term, covenant, agreement, or condition, but the same shall continue in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": {
+    "start": 23010,
+    "end": 23284,
+    "quote": "21. In return for the TENANT's continued fulfillment of the terms and conditions of this Agreement, the LANDLORD covenants that the TENANT may at all times, while this Agreement remains in effect, have and enjoy for his/her sole use and benefit the above described property."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Tenant Income Verification",
+   "at": {
+    "start": 23286,
+    "end": 23546,
+    "quote": "22. Tenant Income Verification: The TENANT must promptly provide the LANDLORD with any letter or other notice by HUD to a member of the family that provides information concerning the amount or verification of family income in accordance with HUD requirements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Tenants’ rights to organize",
+   "at": {
+    "start": 23548,
+    "end": 23777,
+    "quote": "23. Tenants’ rights to organize: LANDLORD agrees to allow TENANT organizers to conduct on the property the activities related to the establishment or operation of a TENANT organization set out in accordance with HUD requirements."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "heading": "Interim recertifications",
+   "at": {
+    "start": 23779,
+    "end": 25729,
+    "quote": "24. Interim recertifications:\n\na. The TENANT agrees to advise the LANDLORD immediately if any of the following changes occur.\n\n1. Any household member moves out of the unit.\n\n2. Any adult member of the household who was reported as unemployed on the most recent certification or recertification obtains employment.\n\n3. The household’s income cumulatively increases by $200 or more a month.\n\nb. The TENANT may report any decrease in income or any change in other factors considered in calculating the Tenant’s rent. Unless the LANDLORD has confirmation that the decrease in income or change in other factors will last less than one month, the LANDLORD will verify the information and make the appropriate rent reduction. However, if the TENANT’S income will be partially or fully restored within two months, the LANDLORD may delay the certification process until the new income is known, but the rent reduction will be retroactive and LANDLORD may not evict the TENANT for nonpayment of rent due during the period of the reported decrease and the completion of the certification process. The TENANT has thirty days after receiving written notice of any rent due for the above described time period to pay or the LANDLORD can evict for nonpayment of rent.\n\nc. If the TENANT does not advise the LANDLORD of the interim changes concerning household members or increase in income, the TENANT may be subject to eviction. The LANDLORD may evict TENANT only in accordance with the time frames and administrative procedures set forth in HUD’s regulations, handbooks and instructions on the administration of multifamily subsidy programs.\n\nd. The TENANT may request to meet with the LANDLORD to discuss how any change in income or other factors affected his/her rent or assistance payment, if any. If the TENANT requests such a meeting, the LANDLORD agrees to meet with the TENANT and explain how the TENTANT’S rent or assistance payment, if any, was computed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24a",
+   "label": "24.a",
+   "at": {
+    "start": 23810,
+    "end": 24168,
+    "quote": "a. The TENANT agrees to advise the LANDLORD immediately if any of the following changes occur.\n\n1. Any household member moves out of the unit.\n\n2. Any adult member of the household who was reported as unemployed on the most recent certification or recertification obtains employment.\n\n3. The household’s income cumulatively increases by $200 or more a month."
+   },
+   "parent": "c24",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24a1",
+   "label": "24.a.1",
+   "at": {
+    "start": 23906,
+    "end": 23952,
+    "quote": "1. Any household member moves out of the unit."
+   },
+   "parent": "c24a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24a2",
+   "label": "24.a.2",
+   "at": {
+    "start": 23954,
+    "end": 24093,
+    "quote": "2. Any adult member of the household who was reported as unemployed on the most recent certification or recertification obtains employment."
+   },
+   "parent": "c24a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24a3",
+   "label": "24.a.3",
+   "at": {
+    "start": 24095,
+    "end": 24168,
+    "quote": "3. The household’s income cumulatively increases by $200 or more a month."
+   },
+   "parent": "c24a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24b",
+   "label": "24.b",
+   "at": {
+    "start": 24170,
+    "end": 25032,
+    "quote": "b. The TENANT may report any decrease in income or any change in other factors considered in calculating the Tenant’s rent. Unless the LANDLORD has confirmation that the decrease in income or change in other factors will last less than one month, the LANDLORD will verify the information and make the appropriate rent reduction. However, if the TENANT’S income will be partially or fully restored within two months, the LANDLORD may delay the certification process until the new income is known, but the rent reduction will be retroactive and LANDLORD may not evict the TENANT for nonpayment of rent due during the period of the reported decrease and the completion of the certification process. The TENANT has thirty days after receiving written notice of any rent due for the above described time period to pay or the LANDLORD can evict for nonpayment of rent."
+   },
+   "parent": "c24",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24c",
+   "label": "24.c",
+   "at": {
+    "start": 25034,
+    "end": 25407,
+    "quote": "c. If the TENANT does not advise the LANDLORD of the interim changes concerning household members or increase in income, the TENANT may be subject to eviction. The LANDLORD may evict TENANT only in accordance with the time frames and administrative procedures set forth in HUD’s regulations, handbooks and instructions on the administration of multifamily subsidy programs."
+   },
+   "parent": "c24",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24d",
+   "label": "24.d",
+   "at": {
+    "start": 25409,
+    "end": 25729,
+    "quote": "d. The TENANT may request to meet with the LANDLORD to discuss how any change in income or other factors affected his/her rent or assistance payment, if any. If the TENANT requests such a meeting, the LANDLORD agrees to meet with the TENANT and explain how the TENTANT’S rent or assistance payment, if any, was computed."
+   },
+   "parent": "c24",
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "heading": "Attachments to the Agreement",
+   "at": {
+    "start": 25731,
+    "end": 26197,
+    "quote": "25. Attachments to the Agreement: The Tenant certifies that he/she has received a copy of the Agreement and the following attachments to the Agreement and understands that these attachments are part of the Agreement.\n\na. Attachment No. 1 - Owner’s Certification of Compliance with HUD’s Tenant Eligibility and Rent Procedures, form HUD-50059\n\nb. Attachment No. 2 - Unit Inspection Report.\n\nc. Attachment No. 3 - House Rules (if any).\n\nd. Attachment No. 4 – Pet Rules"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c25a",
+   "label": "25.a",
+   "at": {
+    "start": 25949,
+    "end": 26072,
+    "quote": "a. Attachment No. 1 - Owner’s Certification of Compliance with HUD’s Tenant Eligibility and Rent Procedures, form HUD-50059"
+   },
+   "parent": "c25",
+   "found_by": "ab"
+  },
+  {
+   "id": "c25b",
+   "label": "25.b",
+   "at": {
+    "start": 26074,
+    "end": 26119,
+    "quote": "b. Attachment No. 2 - Unit Inspection Report."
+   },
+   "parent": "c25",
+   "found_by": "ab"
+  },
+  {
+   "id": "c25c",
+   "label": "25.c",
+   "at": {
+    "start": 26121,
+    "end": 26164,
+    "quote": "c. Attachment No. 3 - House Rules (if any)."
+   },
+   "parent": "c25",
+   "found_by": "ab"
+  },
+  {
+   "id": "c25d",
+   "label": "25.d",
+   "at": {
+    "start": 26166,
+    "end": 26197,
+    "quote": "d. Attachment No. 4 – Pet Rules"
+   },
+   "parent": "c25",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "LANDLORD",
+   "kind": "company",
+   "aliases": [
+    "Landlord",
+    "LANDORD"
+   ],
+   "at": {
+    "start": 206,
+    "end": 214,
+    "quote": "LANDLORD"
+   },
+   "role": "LANDLORD",
+   "not_in": [
+    "State landlord"
+   ],
+   "note": "Name is blank. LANDORD in clause 17 is a slip.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 206,
+     "end": 214,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 296,
+     "end": 304,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 678,
+     "end": 686,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 838,
+     "end": 846,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 870,
+     "end": 878,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 1320,
+     "end": 1328,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 1382,
+     "end": 1390,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 2508,
+     "end": 2516,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 3393,
+     "end": 3401,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 3463,
+     "end": 3471,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4120,
+     "end": 4128,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4230,
+     "end": 4238,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4791,
+     "end": 4799,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4814,
+     "end": 4822,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4967,
+     "end": 4975,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4997,
+     "end": 5005,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 5201,
+     "end": 5209,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 5288,
+     "end": 5296,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 6888,
+     "end": 6896,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 7165,
+     "end": 7173,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 8648,
+     "end": 8656,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 8880,
+     "end": 8888,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9065,
+     "end": 9073,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9266,
+     "end": 9274,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9484,
+     "end": 9492,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 10306,
+     "end": 10314,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11074,
+     "end": 11082,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11322,
+     "end": 11330,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11360,
+     "end": 11368,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11666,
+     "end": 11674,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11756,
+     "end": 11764,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 12776,
+     "end": 12784,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 12956,
+     "end": 12964,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13620,
+     "end": 13628,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13824,
+     "end": 13832,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13975,
+     "end": 13983,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14602,
+     "end": 14610,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14794,
+     "end": 14802,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14916,
+     "end": 14924,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 15160,
+     "end": 15168,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 15481,
+     "end": 15489,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16092,
+     "end": 16100,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16231,
+     "end": 16239,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16304,
+     "end": 16312,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16426,
+     "end": 16434,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16745,
+     "end": 16753,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16778,
+     "end": 16786,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 17328,
+     "end": 17336,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18055,
+     "end": 18063,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18213,
+     "end": 18221,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18280,
+     "end": 18288,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18907,
+     "end": 18915,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19183,
+     "end": 19191,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19286,
+     "end": 19294,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19430,
+     "end": 19438,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19678,
+     "end": 19686,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20158,
+     "end": 20166,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20522,
+     "end": 20530,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20720,
+     "end": 20728,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20745,
+     "end": 20752,
+     "quote": "LANDORD"
+    },
+    {
+     "start": 20982,
+     "end": 20990,
+     "quote": "Landlord"
+    },
+    {
+     "start": 21081,
+     "end": 21089,
+     "quote": "Landlord"
+    },
+    {
+     "start": 21330,
+     "end": 21338,
+     "quote": "Landlord"
+    },
+    {
+     "start": 21503,
+     "end": 21511,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 21694,
+     "end": 21702,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 21855,
+     "end": 21863,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22433,
+     "end": 22441,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22450,
+     "end": 22458,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22660,
+     "end": 22668,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22866,
+     "end": 22874,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23114,
+     "end": 23122,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23355,
+     "end": 23363,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23581,
+     "end": 23589,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23845,
+     "end": 23853,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24305,
+     "end": 24313,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24421,
+     "end": 24429,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24590,
+     "end": 24598,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24713,
+     "end": 24721,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24990,
+     "end": 24998,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25071,
+     "end": 25079,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25198,
+     "end": 25206,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25452,
+     "end": 25460,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25610,
+     "end": 25618,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 26242,
+     "end": 26250,
+     "quote": "LANDLORD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Tenant",
+   "kind": "person",
+   "aliases": [
+    "TENANT",
+    "TENTANT"
+   ],
+   "at": {
+    "start": 261,
+    "end": 267,
+    "quote": "Tenant"
+   },
+   "role": "Tenant",
+   "not_in": [
+    "TENANT organizers",
+    "TENANT organization",
+    "Tenant Eligibility and Rent Procedures"
+   ],
+   "note": "Name is blank. TENTANT in clause 24.d is a slip. TENANTS is left out because the text uses it for tenants in general.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 261,
+     "end": 267,
+     "quote": "Tenant"
+    },
+    {
+     "start": 1343,
+     "end": 1349,
+     "quote": "TENANT"
+    },
+    {
+     "start": 1359,
+     "end": 1365,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2307,
+     "end": 2313,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2420,
+     "end": 2426,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2531,
+     "end": 2537,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2780,
+     "end": 2786,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2833,
+     "end": 2839,
+     "quote": "TENANT"
+    },
+    {
+     "start": 2935,
+     "end": 2941,
+     "quote": "TENANT"
+    },
+    {
+     "start": 3243,
+     "end": 3249,
+     "quote": "TENANT"
+    },
+    {
+     "start": 3259,
+     "end": 3265,
+     "quote": "TENANT"
+    },
+    {
+     "start": 3579,
+     "end": 3585,
+     "quote": "TENANT"
+    },
+    {
+     "start": 3699,
+     "end": 3705,
+     "quote": "TENANT"
+    },
+    {
+     "start": 3825,
+     "end": 3831,
+     "quote": "TENANT"
+    },
+    {
+     "start": 4048,
+     "end": 4054,
+     "quote": "TENANT"
+    },
+    {
+     "start": 4274,
+     "end": 4280,
+     "quote": "TENANT"
+    },
+    {
+     "start": 4650,
+     "end": 4656,
+     "quote": "TENANT"
+    },
+    {
+     "start": 4883,
+     "end": 4889,
+     "quote": "TENANT"
+    },
+    {
+     "start": 5391,
+     "end": 5397,
+     "quote": "TENANT"
+    },
+    {
+     "start": 6475,
+     "end": 6481,
+     "quote": "TENANT"
+    },
+    {
+     "start": 6821,
+     "end": 6827,
+     "quote": "TENANT"
+    },
+    {
+     "start": 6997,
+     "end": 7003,
+     "quote": "TENANT"
+    },
+    {
+     "start": 7065,
+     "end": 7071,
+     "quote": "TENANT"
+    },
+    {
+     "start": 7256,
+     "end": 7262,
+     "quote": "TENANT"
+    },
+    {
+     "start": 7412,
+     "end": 7418,
+     "quote": "TENANT"
+    },
+    {
+     "start": 7852,
+     "end": 7858,
+     "quote": "TENANT"
+    },
+    {
+     "start": 7962,
+     "end": 7968,
+     "quote": "TENANT"
+    },
+    {
+     "start": 8596,
+     "end": 8602,
+     "quote": "TENANT"
+    },
+    {
+     "start": 8671,
+     "end": 8677,
+     "quote": "TENANT"
+    },
+    {
+     "start": 8815,
+     "end": 8821,
+     "quote": "TENANT"
+    },
+    {
+     "start": 9127,
+     "end": 9133,
+     "quote": "TENANT"
+    },
+    {
+     "start": 9171,
+     "end": 9177,
+     "quote": "TENANT"
+    },
+    {
+     "start": 9364,
+     "end": 9370,
+     "quote": "TENANT"
+    },
+    {
+     "start": 9419,
+     "end": 9425,
+     "quote": "TENANT"
+    },
+    {
+     "start": 9620,
+     "end": 9626,
+     "quote": "TENANT"
+    },
+    {
+     "start": 10097,
+     "end": 10103,
+     "quote": "TENANT"
+    },
+    {
+     "start": 10505,
+     "end": 10511,
+     "quote": "TENANT"
+    },
+    {
+     "start": 10767,
+     "end": 10773,
+     "quote": "TENANT"
+    },
+    {
+     "start": 10857,
+     "end": 10863,
+     "quote": "TENANT"
+    },
+    {
+     "start": 10965,
+     "end": 10971,
+     "quote": "TENANT"
+    },
+    {
+     "start": 11193,
+     "end": 11199,
+     "quote": "TENANT"
+    },
+    {
+     "start": 11503,
+     "end": 11509,
+     "quote": "TENANT"
+    },
+    {
+     "start": 11961,
+     "end": 11967,
+     "quote": "TENANT"
+    },
+    {
+     "start": 12017,
+     "end": 12023,
+     "quote": "TENANT"
+    },
+    {
+     "start": 12373,
+     "end": 12379,
+     "quote": "TENANT"
+    },
+    {
+     "start": 12663,
+     "end": 12669,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13011,
+     "end": 13017,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13067,
+     "end": 13073,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13297,
+     "end": 13303,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13724,
+     "end": 13730,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13747,
+     "end": 13753,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13889,
+     "end": 13895,
+     "quote": "TENANT"
+    },
+    {
+     "start": 13929,
+     "end": 13935,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14052,
+     "end": 14058,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14168,
+     "end": 14174,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14209,
+     "end": 14215,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14410,
+     "end": 14416,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14441,
+     "end": 14447,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14517,
+     "end": 14523,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14577,
+     "end": 14583,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14662,
+     "end": 14668,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14810,
+     "end": 14816,
+     "quote": "TENANT"
+    },
+    {
+     "start": 14931,
+     "end": 14937,
+     "quote": "TENANT"
+    },
+    {
+     "start": 15570,
+     "end": 15576,
+     "quote": "TENANT"
+    },
+    {
+     "start": 15902,
+     "end": 15908,
+     "quote": "TENANT"
+    },
+    {
+     "start": 15983,
+     "end": 15989,
+     "quote": "TENANT"
+    },
+    {
+     "start": 16178,
+     "end": 16184,
+     "quote": "TENANT"
+    },
+    {
+     "start": 16194,
+     "end": 16200,
+     "quote": "TENANT"
+    },
+    {
+     "start": 16892,
+     "end": 16898,
+     "quote": "TENANT"
+    },
+    {
+     "start": 16961,
+     "end": 16967,
+     "quote": "TENANT"
+    },
+    {
+     "start": 17386,
+     "end": 17392,
+     "quote": "TENANT"
+    },
+    {
+     "start": 17515,
+     "end": 17521,
+     "quote": "TENANT"
+    },
+    {
+     "start": 17934,
+     "end": 17940,
+     "quote": "Tenant"
+    },
+    {
+     "start": 18005,
+     "end": 18011,
+     "quote": "Tenant"
+    },
+    {
+     "start": 18099,
+     "end": 18105,
+     "quote": "TENANT"
+    },
+    {
+     "start": 19308,
+     "end": 19314,
+     "quote": "TENANT"
+    },
+    {
+     "start": 19383,
+     "end": 19389,
+     "quote": "TENANT"
+    },
+    {
+     "start": 19464,
+     "end": 19470,
+     "quote": "TENANT"
+    },
+    {
+     "start": 19906,
+     "end": 19912,
+     "quote": "TENANT"
+    },
+    {
+     "start": 20064,
+     "end": 20070,
+     "quote": "TENANT"
+    },
+    {
+     "start": 20305,
+     "end": 20311,
+     "quote": "TENANT"
+    },
+    {
+     "start": 20317,
+     "end": 20323,
+     "quote": "TENANT"
+    },
+    {
+     "start": 21449,
+     "end": 21455,
+     "quote": "TENANT"
+    },
+    {
+     "start": 21747,
+     "end": 21753,
+     "quote": "TENANT"
+    },
+    {
+     "start": 22183,
+     "end": 22189,
+     "quote": "TENANT"
+    },
+    {
+     "start": 23032,
+     "end": 23038,
+     "quote": "TENANT"
+    },
+    {
+     "start": 23142,
+     "end": 23148,
+     "quote": "TENANT"
+    },
+    {
+     "start": 23290,
+     "end": 23296,
+     "quote": "Tenant"
+    },
+    {
+     "start": 23322,
+     "end": 23328,
+     "quote": "TENANT"
+    },
+    {
+     "start": 23817,
+     "end": 23823,
+     "quote": "TENANT"
+    },
+    {
+     "start": 24177,
+     "end": 24183,
+     "quote": "TENANT"
+    },
+    {
+     "start": 24279,
+     "end": 24285,
+     "quote": "Tenant"
+    },
+    {
+     "start": 24515,
+     "end": 24521,
+     "quote": "TENANT"
+    },
+    {
+     "start": 24740,
+     "end": 24746,
+     "quote": "TENANT"
+    },
+    {
+     "start": 24870,
+     "end": 24876,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25044,
+     "end": 25050,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25159,
+     "end": 25165,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25217,
+     "end": 25223,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25416,
+     "end": 25422,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25574,
+     "end": 25580,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25643,
+     "end": 25649,
+     "quote": "TENANT"
+    },
+    {
+     "start": 25670,
+     "end": 25677,
+     "quote": "TENTANT"
+    },
+    {
+     "start": 25769,
+     "end": 25775,
+     "quote": "Tenant"
+    },
+    {
+     "start": 26355,
+     "end": 26361,
+     "quote": "TENANT"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of Housing and Urban Development",
+   "kind": "public_body",
+   "aliases": [
+    "Secretary",
+    "HUD"
+   ],
+   "at": {
+    "start": 457,
+    "end": 499,
+    "quote": "Secretary of Housing and Urban Development"
+   },
+   "role": "Secretary",
+   "not_in": [
+    "HUD Regulation",
+    "HUD-50059",
+    "HUD-Owned"
+   ],
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 457,
+     "end": 499,
+     "quote": "Secretary of Housing and Urban Development"
+    },
+    {
+     "start": 501,
+     "end": 504,
+     "quote": "HUD"
+    },
+    {
+     "start": 520,
+     "end": 529,
+     "quote": "Secretary"
+    },
+    {
+     "start": 757,
+     "end": 766,
+     "quote": "Secretary"
+    },
+    {
+     "start": 855,
+     "end": 864,
+     "quote": "Secretary"
+    },
+    {
+     "start": 1098,
+     "end": 1101,
+     "quote": "HUD"
+    },
+    {
+     "start": 2468,
+     "end": 2471,
+     "quote": "HUD"
+    },
+    {
+     "start": 2619,
+     "end": 2622,
+     "quote": "HUD"
+    },
+    {
+     "start": 2721,
+     "end": 2724,
+     "quote": "HUD"
+    },
+    {
+     "start": 3056,
+     "end": 3059,
+     "quote": "HUD"
+    },
+    {
+     "start": 3126,
+     "end": 3129,
+     "quote": "HUD"
+    },
+    {
+     "start": 5079,
+     "end": 5088,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10347,
+     "end": 10350,
+     "quote": "HUD"
+    },
+    {
+     "start": 10704,
+     "end": 10707,
+     "quote": "HUD"
+    },
+    {
+     "start": 13685,
+     "end": 13688,
+     "quote": "HUD"
+    },
+    {
+     "start": 23399,
+     "end": 23402,
+     "quote": "HUD"
+    },
+    {
+     "start": 23529,
+     "end": 23532,
+     "quote": "HUD"
+    },
+    {
+     "start": 23760,
+     "end": 23763,
+     "quote": "HUD"
+    },
+    {
+     "start": 25307,
+     "end": 25310,
+     "quote": "HUD"
+    },
+    {
+     "start": 26012,
+     "end": 26015,
+     "quote": "HUD"
+    },
+    {
+     "start": 26491,
+     "end": 26494,
+     "quote": "HUD"
+    },
+    {
+     "start": 26759,
+     "end": 26762,
+     "quote": "HUD"
+    },
+    {
+     "start": 27040,
+     "end": 27043,
+     "quote": "HUD"
+    },
+    {
+     "start": 27163,
+     "end": 27166,
+     "quote": "HUD"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 206,
+    "end": 214,
+    "quote": "LANDLORD"
+   },
+   "meaning": {
+    "start": 171,
+    "end": 201,
+    "quote": "________(B)___________________"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 206,
+     "end": 214,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 296,
+     "end": 304,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 678,
+     "end": 686,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 838,
+     "end": 846,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 870,
+     "end": 878,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 1320,
+     "end": 1328,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 1382,
+     "end": 1390,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 2508,
+     "end": 2516,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 3393,
+     "end": 3401,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 3463,
+     "end": 3471,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4120,
+     "end": 4128,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4230,
+     "end": 4238,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4791,
+     "end": 4799,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4814,
+     "end": 4822,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4967,
+     "end": 4975,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 4997,
+     "end": 5005,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 5201,
+     "end": 5209,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 5288,
+     "end": 5296,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 6888,
+     "end": 6896,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 7165,
+     "end": 7173,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 8648,
+     "end": 8656,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 8880,
+     "end": 8888,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9065,
+     "end": 9073,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9266,
+     "end": 9274,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 9484,
+     "end": 9492,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 10306,
+     "end": 10314,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11074,
+     "end": 11082,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11322,
+     "end": 11330,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11360,
+     "end": 11368,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11666,
+     "end": 11674,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 11756,
+     "end": 11764,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 12776,
+     "end": 12784,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 12956,
+     "end": 12964,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13620,
+     "end": 13628,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13824,
+     "end": 13832,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 13975,
+     "end": 13983,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14602,
+     "end": 14610,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14794,
+     "end": 14802,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 14916,
+     "end": 14924,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 15160,
+     "end": 15168,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 15481,
+     "end": 15489,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16092,
+     "end": 16100,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16231,
+     "end": 16239,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16304,
+     "end": 16312,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16426,
+     "end": 16434,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16745,
+     "end": 16753,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 16778,
+     "end": 16786,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 17328,
+     "end": 17336,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18055,
+     "end": 18063,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18213,
+     "end": 18221,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18280,
+     "end": 18288,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 18907,
+     "end": 18915,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19183,
+     "end": 19191,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19286,
+     "end": 19294,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19430,
+     "end": 19438,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 19678,
+     "end": 19686,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20158,
+     "end": 20166,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20522,
+     "end": 20530,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 20720,
+     "end": 20728,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 21503,
+     "end": 21511,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 21694,
+     "end": 21702,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 21855,
+     "end": 21863,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22433,
+     "end": 22441,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22450,
+     "end": 22458,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22660,
+     "end": 22668,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 22866,
+     "end": 22874,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23114,
+     "end": 23122,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23355,
+     "end": 23363,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23581,
+     "end": 23589,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 23845,
+     "end": 23853,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24305,
+     "end": 24313,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24421,
+     "end": 24429,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24590,
+     "end": 24598,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24713,
+     "end": 24721,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 24990,
+     "end": 24998,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25071,
+     "end": 25079,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25198,
+     "end": 25206,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25452,
+     "end": 25460,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 25610,
+     "end": 25618,
+     "quote": "LANDLORD"
+    },
+    {
+     "start": 26242,
+     "end": 26250,
+     "quote": "LANDLORD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 261,
+    "end": 267,
+    "quote": "Tenant"
+   },
+   "meaning": {
+    "start": 220,
+    "end": 258,
+    "quote": "___________(C)________________________"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 261,
+     "end": 267,
+     "quote": "Tenant"
+    },
+    {
+     "start": 17934,
+     "end": 17940,
+     "quote": "Tenant"
+    },
+    {
+     "start": 18005,
+     "end": 18011,
+     "quote": "Tenant"
+    },
+    {
+     "start": 23290,
+     "end": 23296,
+     "quote": "Tenant"
+    },
+    {
+     "start": 24279,
+     "end": 24285,
+     "quote": "Tenant"
+    },
+    {
+     "start": 25769,
+     "end": 25775,
+     "quote": "Tenant"
+    },
+    {
+     "start": 26018,
+     "end": 26024,
+     "quote": "Tenant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 501,
+    "end": 504,
+    "quote": "HUD"
+   },
+   "meaning": {
+    "start": 457,
+    "end": 499,
+    "quote": "Secretary of Housing and Urban Development"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 501,
+     "end": 504,
+     "quote": "HUD"
+    },
+    {
+     "start": 1098,
+     "end": 1101,
+     "quote": "HUD"
+    },
+    {
+     "start": 2468,
+     "end": 2471,
+     "quote": "HUD"
+    },
+    {
+     "start": 2619,
+     "end": 2622,
+     "quote": "HUD"
+    },
+    {
+     "start": 2721,
+     "end": 2724,
+     "quote": "HUD"
+    },
+    {
+     "start": 3056,
+     "end": 3059,
+     "quote": "HUD"
+    },
+    {
+     "start": 3126,
+     "end": 3129,
+     "quote": "HUD"
+    },
+    {
+     "start": 10347,
+     "end": 10350,
+     "quote": "HUD"
+    },
+    {
+     "start": 10704,
+     "end": 10707,
+     "quote": "HUD"
+    },
+    {
+     "start": 13685,
+     "end": 13688,
+     "quote": "HUD"
+    },
+    {
+     "start": 17752,
+     "end": 17755,
+     "quote": "HUD"
+    },
+    {
+     "start": 23399,
+     "end": 23402,
+     "quote": "HUD"
+    },
+    {
+     "start": 23529,
+     "end": 23532,
+     "quote": "HUD"
+    },
+    {
+     "start": 23760,
+     "end": 23763,
+     "quote": "HUD"
+    },
+    {
+     "start": 25307,
+     "end": 25310,
+     "quote": "HUD"
+    },
+    {
+     "start": 26012,
+     "end": 26015,
+     "quote": "HUD"
+    },
+    {
+     "start": 26063,
+     "end": 26066,
+     "quote": "HUD"
+    },
+    {
+     "start": 26491,
+     "end": 26494,
+     "quote": "HUD"
+    },
+    {
+     "start": 26759,
+     "end": 26762,
+     "quote": "HUD"
+    },
+    {
+     "start": 27040,
+     "end": 27043,
+     "quote": "HUD"
+    },
+    {
+     "start": 27163,
+     "end": 27166,
+     "quote": "HUD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 520,
+    "end": 529,
+    "quote": "Secretary"
+   },
+   "meaning": {
+    "start": 457,
+    "end": 499,
+    "quote": "Secretary of Housing and Urban Development"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 457,
+     "end": 466,
+     "quote": "Secretary"
+    },
+    {
+     "start": 520,
+     "end": 529,
+     "quote": "Secretary"
+    },
+    {
+     "start": 757,
+     "end": 766,
+     "quote": "Secretary"
+    },
+    {
+     "start": 855,
+     "end": 864,
+     "quote": "Secretary"
+    },
+    {
+     "start": 5079,
+     "end": 5088,
+     "quote": "Secretary"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 742,
+    "end": 746,
+    "quote": "PRAC"
+   },
+   "meaning": {
+    "start": 706,
+    "end": 740,
+    "quote": "Project Rental Assistance Contract"
+   },
+   "uses": [
+    {
+     "start": 4,
+     "end": 8,
+     "quote": "PRAC"
+    },
+    {
+     "start": 742,
+     "end": 746,
+     "quote": "PRAC"
+    },
+    {
+     "start": 1277,
+     "end": 1281,
+     "quote": "PRAC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1644,
+    "end": 1657,
+    "quote": "Contract Rent"
+   },
+   "meaning": {
+    "start": 1628,
+    "end": 1642,
+    "quote": "The total rent"
+   },
+   "uses": [
+    {
+     "start": 1644,
+     "end": 1657,
+     "quote": "Contract Rent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 5147,
+    "end": 5161,
+    "quote": "HUD Regulation"
+   },
+   "meaning": {
+    "start": 5057,
+    "end": 5119,
+    "quote": "the regulation of the Secretary at 24 CFR 891.430 and Part 247"
+   },
+   "uses": [
+    {
+     "start": 5147,
+     "end": 5161,
+     "quote": "HUD Regulation"
+    },
+    {
+     "start": 5168,
+     "end": 5182,
+     "quote": "HUD Regulation"
+    },
+    {
+     "start": 6939,
+     "end": 6953,
+     "quote": "HUD Regulation"
+    },
+    {
+     "start": 7311,
+     "end": 7325,
+     "quote": "HUD Regulation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 7342,
+    "end": 7384,
+    "quote": "material noncompliance with this Agreement"
+   },
+   "meaning": {
+    "start": 7428,
+    "end": 8180,
+    "quote": "(1) one or more substantial violations of this Agreement, (2) repeated minor violations of this Agreement which disrupt the livability of the project, adversely affect the health or safety of any person or the right of any tenant to the quiet enjoyment of the leased premises and related project facilities, interfere with the management of the project or have an adverse financial effect on the project, (3) failure of the TENANT to timely supply all required information on the income and composition, or eligibility factors of the TENANT household (including failure to meet the disclosure and verification requirements for Social Security Numbers, as provided by 24 CFR Part 5, Subpart B or knowingly providing incomplete or inaccurate information)"
+   },
+   "note": "Inclusive, and for the TENANT only.",
+   "uses": [
+    {
+     "start": 4835,
+     "end": 4877,
+     "quote": "material noncompliance with this Agreement"
+    },
+    {
+     "start": 5594,
+     "end": 5636,
+     "quote": "material noncompliance with this Agreement"
+    },
+    {
+     "start": 6538,
+     "end": 6580,
+     "quote": "material noncompliance with this Agreement"
+    },
+    {
+     "start": 6840,
+     "end": 6882,
+     "quote": "material noncompliance with this Agreement"
+    },
+    {
+     "start": 7342,
+     "end": 7384,
+     "quote": "material noncompliance with this Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 26794,
+    "end": 26796,
+    "quote": "CA"
+   },
+   "meaning": {
+    "start": 26770,
+    "end": 26792,
+    "quote": "Contract Administrator"
+   },
+   "note": "Defined in the public burden statement after the signatures.",
+   "uses": [
+    {
+     "start": 26794,
+     "end": 26796,
+     "quote": "CA"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2374,
+    "end": 2502,
+    "quote": "If the Utility Allowance exceeds the required TENANT's share of the total housing expense per HUD-approved schedule and criteria"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2592,
+    "end": 2639,
+    "quote": "upon receipt of funds from HUD for that purpose"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x41",
+   "kind": "exception",
+   "at": {
+    "start": 3774,
+    "end": 3796,
+    "quote": "except reasonable wear"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3886,
+    "end": 3897,
+    "quote": "when billed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 3979,
+    "end": 4009,
+    "quote": "Upon termination of this Lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 4801,
+    "end": 4877,
+    "quote": "Whenever the LANDLORD has been in material noncompliance with this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6223,
+    "end": 6287,
+    "quote": "When the termination of the tenancy is based on other good cause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6497,
+    "end": 6663,
+    "quote": "Where the termination notice is based on material noncompliance with this Agreement or material failure to carry out obligations under a State landlord and tenant act"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6808,
+    "end": 6882,
+    "quote": "whenever the TENANT has been in material noncompliance with this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7058,
+    "end": 7159,
+    "quote": "If the TENANT does not vacate the premises on the effective date of the termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 10320,
+    "end": 10350,
+    "quote": "with the prior approval of HUD"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x42",
+   "kind": "condition",
+   "at": {
+    "start": 11429,
+    "end": 11634,
+    "quote": "drug related criminal activity engaged in on or near the premises, by any TENANT, household member, or guest, and any such activity engaged in on the premises by any other person under the tenant’s control"
+   },
+   "note": "Grounds 1 to 8 of clause 8(i) are alternatives: any of these.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x43",
+   "kind": "condition",
+   "at": {
+    "start": 11640,
+    "end": 11724,
+    "quote": "determination made by the LANDLORD that a household member is illegally using a drug"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x44",
+   "kind": "condition",
+   "at": {
+    "start": 11730,
+    "end": 11906,
+    "quote": "determination made by the LANDLORD that a pattern of illegal use of a drug interferes with the health, safety, or right to peaceful enjoyment of the premises by other residents"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x45",
+   "kind": "condition",
+   "at": {
+    "start": 11912,
+    "end": 12360,
+    "quote": "criminal activity by a tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control:\n\n(a) that threatens the health, safety, or right to peaceful enjoyment of the premises by other residents (including property management staff residing on the premises); or\n\n(b) that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 12366,
+    "end": 12647,
+    "quote": "if the TENANT is fleeing to avoid prosecution, or custody or confinement after conviction, for a crime, or attempt to commit a crime, that is a felony under the laws of the place from which the individual flees, or that in the case of the State of New Jersey, is a high misdemeanor"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 12656,
+    "end": 12744,
+    "quote": "if the TENANT is violating a condition of probation or parole under Federal or State law"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x46",
+   "kind": "condition",
+   "at": {
+    "start": 12750,
+    "end": 12943,
+    "quote": "determination made by the LANDLORD that a household member’s abuse or pattern of abuse of alcohol threatens the health, safety, or right to peaceful enjoyment of the premises by other residents"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 12949,
+    "end": 13291,
+    "quote": "if the LANDLORD determines that the tenant, any member of the TENANT’S household, a guest or another person under the TENANT’S control has engaged in criminal activity, regardless of whether the tenant, any member of the tenant’s household, a guest or another person under the tenant’s control has been arrested or convicted for such activity"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 15824,
+    "end": 15896,
+    "quote": "if any damage to the property shall be caused by his/her acts or neglect"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 15972,
+    "end": 16086,
+    "quote": "should the TENANT fall or refuse to make such repairs within a reasonable time after the occurrence of such damage"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 16403,
+    "end": 16434,
+    "quote": "when authorized by the LANDLORD"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": {
+    "start": 16711,
+    "end": 16753,
+    "quote": "without the prior approval of the LANDLORD"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 16839,
+    "end": 16950,
+    "quote": "in the event of a breach or threatened breach by the TENANT of any of the covenants or provisions of this lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 17898,
+    "end": 18037,
+    "quote": "do not apply to an animal used by a Tenant or visitor that is needed as a reasonable accommodation for the Tenant’s or visitor’s disability"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 18201,
+    "end": 18575,
+    "quote": "only if the LANDLORD has received a signed, written complaint alleging (or the LANDLORD has reasonable grounds to believe) that the conduct or condition of a pet in the dwelling unit constitutes, under applicable State or local law, a nuisance or a threat to the health or safety of the occupants of the project or other persons in the community where the project is located"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 18578,
+    "end": 18901,
+    "quote": "If there is not State or local authority (or designated agent of such an authority) authorized under applicable State or local law to remove a pet that becomes vicious, displays symptoms of severe illness, or demonstrates other behavior that constitutes an immediate threat to the health or safety of the tenancy as a whole"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 18940,
+    "end": 18952,
+    "quote": "if necessary"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 19274,
+    "end": 19508,
+    "quote": "only if the LANDLORD requests the TENANT (pet owner) to remove the pet from the project immediately, and the TENANT (pet owner) refuses to do so, or if the LANDLORD is unable to contact the TENANT (pet owner) to make a removal request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x48",
+   "kind": "exception",
+   "at": {
+    "start": 19610,
+    "end": 19667,
+    "quote": "does not apply to individual residents of 811 Group Homes"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x28",
+   "kind": "exception",
+   "at": {
+    "start": 20570,
+    "end": 20603,
+    "quote": "reasonable wear and tear excepted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "exception",
+   "at": {
+    "start": 20687,
+    "end": 20739,
+    "quote": "without the prior consent of the LANDLORD in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 21224,
+    "end": 21324,
+    "quote": "if a requested structural modification does pose a substantial financial and administrative hardship"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x31",
+   "kind": "exception",
+   "at": {
+    "start": 21658,
+    "end": 21713,
+    "quote": "without the prior permission of the LANDLORD in writing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 21715,
+    "end": 21745,
+    "quote": "If such permission is obtained"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "condition",
+   "at": {
+    "start": 21762,
+    "end": 21791,
+    "quote": "upon termination of the lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "condition",
+   "at": {
+    "start": 21834,
+    "end": 21863,
+    "quote": "at the option of the LANDLORD"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x47",
+   "kind": "condition",
+   "at": {
+    "start": 23014,
+    "end": 23108,
+    "quote": "In return for the TENANT's continued fulfillment of the terms and conditions of this Agreement"
+   },
+   "note": "Reads as consideration, but it makes the right depend on continued performance.",
+   "found_by": "b"
+  },
+  {
+   "id": "x35",
+   "kind": "condition",
+   "at": {
+    "start": 23866,
+    "end": 23903,
+    "quote": "if any of the following changes occur"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x36",
+   "kind": "exception",
+   "at": {
+    "start": 24294,
+    "end": 24415,
+    "quote": "Unless the LANDLORD has confirmation that the decrease in income or change in other factors will last less than one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x37",
+   "kind": "condition",
+   "at": {
+    "start": 24508,
+    "end": 24584,
+    "quote": "if the TENANT’S income will be partially or fully restored within two months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x38",
+   "kind": "condition",
+   "at": {
+    "start": 25037,
+    "end": 25153,
+    "quote": "If the TENANT does not advise the LANDLORD of the interim changes concerning household members or increase in income"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x39",
+   "kind": "condition",
+   "at": {
+    "start": 25224,
+    "end": 25406,
+    "quote": "only in accordance with the time frames and administrative procedures set forth in HUD’s regulations, handbooks and instructions on the administration of multifamily subsidy programs"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x40",
+   "kind": "condition",
+   "at": {
+    "start": 25567,
+    "end": 25604,
+    "quote": "If the TENANT requests such a meeting"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 108,
+    "end": 161,
+    "quote": "_____(A)________ day of ______________________, 20___"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "term",
+   "at": {
+    "start": 1483,
+    "end": 1491,
+    "quote": "one year"
+   },
+   "value": "1",
+   "unit": "year",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 1510,
+    "end": 1559,
+    "quote": "_____ day of ________(E)___________________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "expiry",
+   "at": {
+    "start": 1579,
+    "end": 1622,
+    "quote": "_____ day of _________(F)____________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 3561,
+    "end": 3570,
+    "quote": "one month"
+   },
+   "value": "1",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "role": "renewal",
+   "at": {
+    "start": 4559,
+    "end": 4568,
+    "quote": "One month"
+   },
+   "value": "1",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 4750,
+    "end": 4757,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 6446,
+    "end": 6453,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 10813,
+    "end": 10820,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 11107,
+    "end": 11114,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "role": "notice",
+   "at": {
+    "start": 13999,
+    "end": 14006,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 19170,
+    "end": 19177,
+    "quote": "30 days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 24406,
+    "end": 24415,
+    "quote": "one month"
+   },
+   "value": "1",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "role": "period",
+   "at": {
+    "start": 24574,
+    "end": 24584,
+    "quote": "two months"
+   },
+   "value": "2",
+   "unit": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 24881,
+    "end": 24892,
+    "quote": "thirty days"
+   },
+   "value": "30",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 26269,
+    "end": 26273,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 26363,
+    "end": 26367,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l27",
+   "relation": "during",
+   "times": [
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "at": {
+    "start": 1469,
+    "end": 1622,
+    "quote": "for a term of one year commencing on the _____ day of ________(E)___________________, 20__, and ending on the _____ day of _________(F)____________, 20__"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "l1",
+   "relation": "by",
+   "at": {
+    "start": 3311,
+    "end": 3351,
+    "quote": "on or before the first day of each month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": {
+    "start": 3642,
+    "end": 3684,
+    "quote": "at the time of execution of this Agreement"
+   },
+   "anchor": {
+    "start": 3657,
+    "end": 3684,
+    "quote": "execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": {
+    "start": 4686,
+    "end": 4739,
+    "quote": "at the end of the initial term or any successive term"
+   },
+   "anchor": {
+    "start": 4689,
+    "end": 4739,
+    "quote": "the end of the initial term or any successive term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "at": {
+    "start": 4750,
+    "end": 4783,
+    "quote": "30 days written notice in advance"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "at": {
+    "start": 5322,
+    "end": 5375,
+    "quote": "at the end of the initial term or any successive term"
+   },
+   "anchor": {
+    "start": 5325,
+    "end": 5375,
+    "quote": "the end of the initial term or any successive term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "at": {
+    "start": 6328,
+    "end": 6348,
+    "quote": "at the end of a term"
+   },
+   "anchor": {
+    "start": 6331,
+    "end": 6348,
+    "quote": "the end of a term"
+   },
+   "note": "The sentence is garbled. The timing is that of the termination.",
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "at": {
+    "start": 6422,
+    "end": 6495,
+    "quote": "in no case earlier than 30 days after receipt by the TENANT of the notice"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 6460,
+    "end": 6495,
+    "quote": "receipt by the TENANT of the notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "on",
+   "at": {
+    "start": 10412,
+    "end": 10463,
+    "quote": "at the end of the initial term or a successive term"
+   },
+   "anchor": {
+    "start": 10415,
+    "end": 10463,
+    "quote": "the end of the initial term or a successive term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "at_least_before",
+   "at": {
+    "start": 10804,
+    "end": 10959,
+    "quote": "at least 30 days prior to the last date on which the TENANT has the right to terminate the tenancy without being bound by the codified terms and conditions"
+   },
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 10830,
+    "end": 10959,
+    "quote": "the last date on which the TENANT has the right to terminate the tenancy without being bound by the codified terms and conditions"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "at": {
+    "start": 11098,
+    "end": 11142,
+    "quote": "at least 30 days prior to its effective date"
+   },
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 11124,
+    "end": 11142,
+    "quote": "its effective date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 13629,
+    "end": 13665,
+    "quote": "annually from the date of this lease"
+   },
+   "anchor": {
+    "start": 13643,
+    "end": 13665,
+    "quote": "the date of this lease"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l12",
+   "relation": "at_least_before",
+   "at": {
+    "start": 13999,
+    "end": 14044,
+    "quote": "30 days written notice of any such adjustment"
+   },
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 14025,
+    "end": 14044,
+    "quote": "any such adjustment"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l13",
+   "relation": "on",
+   "at": {
+    "start": 15060,
+    "end": 15077,
+    "quote": "promptly when due"
+   },
+   "anchor": {
+    "start": 15074,
+    "end": 15077,
+    "quote": "due"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": {
+    "start": 15915,
+    "end": 15924,
+    "quote": "forthwith"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "at": {
+    "start": 16026,
+    "end": 16086,
+    "quote": "within a reasonable time after the occurrence of such damage"
+   },
+   "anchor": {
+    "start": 16057,
+    "end": 16086,
+    "quote": "the occurrence of such damage"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "after",
+   "at": {
+    "start": 16207,
+    "end": 16216,
+    "quote": "thereupon"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "after",
+   "at": {
+    "start": 18068,
+    "end": 18105,
+    "quote": "after reasonable notice to the TENANT"
+   },
+   "anchor": {
+    "start": 18074,
+    "end": 18105,
+    "quote": "reasonable notice to the TENANT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "during",
+   "at": {
+    "start": 18110,
+    "end": 18133,
+    "quote": "during reasonable hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "during",
+   "at": {
+    "start": 19143,
+    "end": 19177,
+    "quote": "for a period not to exceed 30 days"
+   },
+   "times": [
+    "t12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "on",
+   "at": {
+    "start": 20435,
+    "end": 20472,
+    "quote": "at the end of the occupancy hereunder"
+   },
+   "anchor": {
+    "start": 20438,
+    "end": 20472,
+    "quote": "the end of the occupancy hereunder"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "during",
+   "at": {
+    "start": 23167,
+    "end": 23205,
+    "quote": "while this Agreement remains in effect"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": {
+    "start": 23334,
+    "end": 23342,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "at": {
+    "start": 23854,
+    "end": 23865,
+    "quote": "immediately"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": {
+    "start": 24567,
+    "end": 24584,
+    "quote": "within two months"
+   },
+   "times": [
+    "t14"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "l25",
+   "relation": "until",
+   "at": {
+    "start": 24635,
+    "end": 24664,
+    "quote": "until the new income is known"
+   },
+   "anchor": {
+    "start": 24641,
+    "end": 24664,
+    "quote": "the new income is known"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l26",
+   "relation": "within",
+   "at": {
+    "start": 24881,
+    "end": 24975,
+    "quote": "thirty days after receiving written notice of any rent due for the above described time period"
+   },
+   "times": [
+    "t15"
+   ],
+   "anchor": {
+    "start": 24899,
+    "end": 24975,
+    "quote": "receiving written notice of any rent due for the above described time period"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "rent",
+   "at": {
+    "start": 1668,
+    "end": 1692,
+    "quote": "$___(G)_______ per month"
+   },
+   "currency": "USD",
+   "per": "month",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "utility allowance",
+   "at": {
+    "start": 2122,
+    "end": 2130,
+    "quote": "$_(I)___"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "utility reimbursement",
+   "at": {
+    "start": 2542,
+    "end": 2563,
+    "quote": "amount of such excess"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "role": "assistance payment",
+   "at": {
+    "start": 2664,
+    "end": 2677,
+    "quote": "$___(K)______"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "tenant rent",
+   "at": {
+    "start": 2792,
+    "end": 2808,
+    "quote": "$______(L)______"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "deposit",
+   "at": {
+    "start": 3561,
+    "end": 3622,
+    "quote": "one month's total TENANT payment or $50, whichever is greater"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "floor",
+   "role": "minimum deposit",
+   "at": {
+    "start": 3597,
+    "end": 3600,
+    "quote": "$50"
+   },
+   "value": "50",
+   "currency": "USD",
+   "found_by": "a"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "role": "deposit",
+   "at": {
+    "start": 3732,
+    "end": 3754,
+    "quote": "$____(N)______________"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "damages",
+   "at": {
+    "start": 3902,
+    "end": 3932,
+    "quote": "full amount of any such damage"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "back rent",
+   "at": {
+    "start": 14611,
+    "end": 14649,
+    "quote": "any rental which should have been paid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "role": "damages",
+   "at": {
+    "start": 16248,
+    "end": 16283,
+    "quote": "total cost of the damages so caused"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "rate",
+   "role": "income increase threshold",
+   "at": {
+    "start": 24147,
+    "end": 24167,
+    "quote": "$200 or more a month"
+   },
+   "value": "200",
+   "currency": "USD",
+   "per": "month",
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n99",
+   "type": "right",
+   "trigger": {
+    "start": 1329,
+    "end": 1338,
+    "quote": "leases to"
+   },
+   "action": {
+    "start": 1391,
+    "end": 1468,
+    "quote": "dwelling unit in the project known as _____________(D)_______________________"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l27"
+   ],
+   "note": "Grant of the lease, treated like a licence.",
+   "found_by": "b"
+  },
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": {
+    "start": 2286,
+    "end": 2372,
+    "quote": "paid directly by the TENANT to the utility company/companies providing such service(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 2276,
+    "end": 2285,
+    "quote": "are to be"
+   },
+   "note": "Paid to the utility companies, who are not parties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": {
+    "start": 2523,
+    "end": 2591,
+    "quote": "pay the TENANT the amount of such excess on behalf of the Government"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "trigger": {
+    "start": 2517,
+    "end": 2522,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": {
+    "start": 2684,
+    "end": 2786,
+    "quote": "be payable by or at the direction of HUD as project rental assistance payments on behalf of the TENANT"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "trigger": {
+    "start": 2678,
+    "end": 2683,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": {
+    "start": 2815,
+    "end": 2839,
+    "quote": "be payable by the TENANT"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": {
+    "start": 2809,
+    "end": 2814,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": {
+    "start": 3292,
+    "end": 3514,
+    "quote": "be due and payable on or before the first day of each month at ______(M)_____________________ to the LANDLORD, or to such other person or persons or at such places as the LANDLORD may from time to time designate in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": {
+    "start": 3286,
+    "end": 3291,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "action": {
+    "start": 3494,
+    "end": 3514,
+    "quote": "designate in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 3472,
+    "end": 3475,
+    "quote": "may"
+   },
+   "note": "Designates another payee or place of payment.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": {
+    "start": 3630,
+    "end": 3641,
+    "quote": "be required"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "trigger": {
+    "start": 3624,
+    "end": 3629,
+    "quote": "shall"
+   },
+   "note": "Covers the deposit then made ('hereby makes a deposit').",
+   "found_by": "b"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "action": {
+    "start": 3882,
+    "end": 3932,
+    "quote": "pay when billed the full amount of any such damage"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3",
+    "x41"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "trigger": {
+    "start": 3872,
+    "end": 3881,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": {
+    "start": 4032,
+    "end": 4114,
+    "quote": "refunded to the TENANT or to be applied to any such damage or any rent delinquency"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "trigger": {
+    "start": 4023,
+    "end": 4031,
+    "quote": "is to be"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": {
+    "start": 4135,
+    "end": 4220,
+    "quote": "comply with all State and local laws regarding interest payments on security deposits"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 4129,
+    "end": 4134,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "action": {
+    "start": 4249,
+    "end": 4433,
+    "quote": "discriminate against the TENANT in the provision of services or in any other manner on the grounds of race, color, creed, religion, sex, familial status, national origin, or disability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 4239,
+    "end": 4248,
+    "quote": "shall not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "action": {
+    "start": 4661,
+    "end": 4685,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "trigger": {
+    "start": 4657,
+    "end": 4660,
+    "quote": "may"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "action": {
+    "start": 4894,
+    "end": 4986,
+    "quote": "in accordance with State law terminate this Agreement by so advising the LANDLORD in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "trigger": {
+    "start": 4890,
+    "end": 4893,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "action": {
+    "start": 5301,
+    "end": 5549,
+    "quote": "terminate, effective at the end of the initial term or any successive term, by giving the TENANT notification in the manner prescribed in paragraph (g)below that the term of this Agreement is not renewed and this Agreement is accordingly terminated"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "trigger": {
+    "start": 5297,
+    "end": 5300,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": {
+    "start": 5573,
+    "end": 6221,
+    "quote": "be based upon either material noncompliance with this Agreement, material failure to carry out obligations under any State landlord or tenant act, or criminal activity that threatens the health, safety, or right to peaceful enjoyment of their residences by persons residing in the immediate vicinity of the premises; any criminal activity that threatens the health or safety of any on-site project management staff responsible for managing the premises, or any drug-related criminal activity on or near such premises, engaged in by a resident, any member of the resident's household or other person under the resident's control; or other good cause"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 5568,
+    "end": 5572,
+    "quote": "must"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": {
+    "start": 6318,
+    "end": 6326,
+    "quote": "so state"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "trigger": {
+    "start": 6312,
+    "end": 6317,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": {
+    "start": 6691,
+    "end": 6767,
+    "quote": "be in accordance with the previous sentence or State law, whichever is later"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "trigger": {
+    "start": 6685,
+    "end": 6690,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "action": {
+    "start": 6902,
+    "end": 7051,
+    "quote": "in accordance with State law and the HUD Regulation, terminate this Agreement by notifying the TENANT in the manner prescribed in paragraph (g) below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "trigger": {
+    "start": 6897,
+    "end": 6900,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "action": {
+    "start": 7178,
+    "end": 7325,
+    "quote": "pursue all judicial remedies under State or local law for the eviction of the TENANT, and in accordance with the requirements in the HUD Regulation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "trigger": {
+    "start": 7174,
+    "end": 7177,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": {
+    "start": 8798,
+    "end": 8869,
+    "quote": "be served on the TENANT in the manner prescribed in paragraph (g) below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 8792,
+    "end": 8797,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": {
+    "start": 8939,
+    "end": 8952,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 8933,
+    "end": 8938,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "action": {
+    "start": 8967,
+    "end": 9392,
+    "quote": "state that the Agreement is terminated on a date specified therein, (2) state the reasons for the LANDLORD's action with enough specificity so as to enable the TENANT to prepare a defense, (3) advise the TENANT that is he or she remains in the leased unit on the date specified for termination, the LANDLORD may seek to enforce the termination only by bringing a judicial action at which time the TENANT may present a defense"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 8957,
+    "end": 8962,
+    "quote": "shall"
+   },
+   "note": "Items (1) to (3) are what the notice must contain, so one norm.",
+   "found_by": "ab",
+   "disputed": "One norm merges the separately numbered duties \"(1) state ... (2) state the reasons ... (3) advise the TENANT\" under one \"shall\". Should be: one norm per numbered item"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": {
+    "start": 9402,
+    "end": 9473,
+    "quote": "be served on the TENANT in the manner prescribed by paragraph (g) below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 8957,
+    "end": 8962,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": {
+    "start": 9543,
+    "end": 9690,
+    "quote": "sending a letter by first class mail, properly stamped and addressed, to the TENANT at his/her address at the project, with a proper return address"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 9514,
+    "end": 9519,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": {
+    "start": 9700,
+    "end": 9927,
+    "quote": "serving a copy of said notice on any adult person answering the door at the leased dwelling unit, or if no adult responds, by placing the notice under or through the door, if possible, or else by affixing the notice to the door"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 9514,
+    "end": 9519,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "action": {
+    "start": 10352,
+    "end": 10607,
+    "quote": "modify the terms and conditions of the Agreement, effective at the end of the initial term or a successive term, by serving an appropriate notice on the TENANT, together with the tender of a revised Agreement or an addendum revising the existing Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "trigger": {
+    "start": 10315,
+    "end": 10318,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": {
+    "start": 10750,
+    "end": 10803,
+    "quote": "be served on the TENANT (as defined in paragraph (g))"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "trigger": {
+    "start": 10744,
+    "end": 10749,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "action": {
+    "start": 10976,
+    "end": 11041,
+    "quote": "accept it by executing the tendered revised agreement or addendum"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 10972,
+    "end": 10975,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "action": {
+    "start": 11050,
+    "end": 11187,
+    "quote": "reject it by giving the LANDLORD written notice at least 30 days prior to its effective date that he/she intends to terminate the tenancy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "trigger": {
+    "start": 11046,
+    "end": 11049,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": {
+    "start": 11227,
+    "end": 11349,
+    "quote": "be accomplished by sending a letter by first class mail, properly stamped and addressed to the LANDLORD at his/her address"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 11221,
+    "end": 11226,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "action": {
+    "start": 11373,
+    "end": 11397,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x42",
+    "x43",
+    "x44",
+    "x45",
+    "x15",
+    "x16",
+    "x46",
+    "x17"
+   ],
+   "trigger": {
+    "start": 11369,
+    "end": 11372,
+    "quote": "may"
+   },
+   "note": "Any of these grounds is enough.",
+   "found_by": "a"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "action": {
+    "start": 13605,
+    "end": 13717,
+    "quote": "be made to the LANDLORD annually from the date of this lease in accordance with HUD regulations and requirements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "trigger": {
+    "start": 13599,
+    "end": 13604,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n100",
+   "type": "right",
+   "trigger": {
+    "start": 13792,
+    "end": 13805,
+    "quote": "is subject to"
+   },
+   "action": {
+    "start": 13806,
+    "end": 13923,
+    "quote": "adjustment by the LANDLORD to reflect income changes which are disclosed on any of TENANT's recertification of income"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The power to adjust is given only through the TENANT's agreement to it.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": {
+    "start": 13946,
+    "end": 13973,
+    "quote": "be bound by such adjustment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 13936,
+    "end": 13945,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": {
+    "start": 13994,
+    "end": 14198,
+    "quote": "give 30 days written notice of any such adjustment to the TENANT, by an addendum to be made a part of this lease, stating the amount of the adjusted monthly rental which the TENANT will be required to pay"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "trigger": {
+    "start": 13984,
+    "end": 13993,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "action": {
+    "start": 14226,
+    "end": 14243,
+    "quote": "assign this lease"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14216,
+    "end": 14225,
+    "quote": "shall not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "action": {
+    "start": 14245,
+    "end": 14264,
+    "quote": "sublet the premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14216,
+    "end": 14225,
+    "quote": "shall not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "action": {
+    "start": 14266,
+    "end": 14310,
+    "quote": "give accommodation to any roomers or-lodgers"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14216,
+    "end": 14225,
+    "quote": "shall not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "action": {
+    "start": 14315,
+    "end": 14435,
+    "quote": "permit the use of the premises for any purpose other than as a private dwelling solely for the TENANT and his/her family"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14216,
+    "end": 14225,
+    "quote": "shall not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": {
+    "start": 14458,
+    "end": 14477,
+    "quote": "reside in this unit"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14448,
+    "end": 14457,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "action": {
+    "start": 14510,
+    "end": 14570,
+    "quote": "be the TENANT's and his/her family's only place of residence"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 14504,
+    "end": 14509,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": {
+    "start": 14594,
+    "end": 14924,
+    "quote": "pay the LANDLORD any rental which should have been paid but for (a) TENANT's misrepresentation in his/her initial income certification or recertification, or in any other information furnished to the LANDLORD or (b) TENANT's failure to supply income recertification when required or to supply information requested by the LANDLORD"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "trigger": {
+    "start": 14584,
+    "end": 14593,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": {
+    "start": 15033,
+    "end": 15200,
+    "quote": "pay the rent herein stated promptly when due, without any deductions whatsoever, and without any obligation on the part of the LANDLORD to make any demand for the same"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n101",
+   "type": "exemption",
+   "trigger": {
+    "start": 15118,
+    "end": 15171,
+    "quote": "without any obligation on the part of the LANDLORD to"
+   },
+   "action": {
+    "start": 15172,
+    "end": 15200,
+    "quote": "make any demand for the same"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": {
+    "start": 15210,
+    "end": 15261,
+    "quote": "keep the premises in a clean and sanitary condition"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": {
+    "start": 15270,
+    "end": 15463,
+    "quote": "comply with all obligations imposed upon TENANTS under applicable provisions of building and housing codes materially affecting health and safety with respect to said premises and appurtenances"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": {
+    "start": 15472,
+    "end": 15703,
+    "quote": "save the LANDLORD harmless from all fines, penalties and costs for violations or noncompliance by TENANT with any of said laws, requirements or regulations, and from all liability arising out of any such violations or noncompliance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "action": {
+    "start": 15717,
+    "end": 15812,
+    "quote": "use premises for any purpose deemed hazardous by insurance companies carrying insurance thereon"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 15710,
+    "end": 15716,
+    "quote": "Not to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": {
+    "start": 15925,
+    "end": 15966,
+    "quote": "repair such damage at his/her own expense"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "trigger": {
+    "start": 15909,
+    "end": 15914,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "action": {
+    "start": 16106,
+    "end": 16142,
+    "quote": "at his/her option, make such repairs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "trigger": {
+    "start": 16101,
+    "end": 16104,
+    "quote": "may"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "action": {
+    "start": 16147,
+    "end": 16184,
+    "quote": "charge the cost thereof to the TENANT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "trigger": {
+    "start": 16101,
+    "end": 16104,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "action": {
+    "start": 16217,
+    "end": 16283,
+    "quote": "reimburse the LANDLORD for the total cost of the damages so caused"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "trigger": {
+    "start": 16201,
+    "end": 16206,
+    "quote": "shall"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "action": {
+    "start": 16293,
+    "end": 16613,
+    "quote": "permit the LANDLORD, or his/her agents, or any representative of any holder of a mortgage on the property, or when authorized by the LANDLORD, the employees of any contractor, utility company, municipal agency or others, to enter the premises for the purpose of making reasonable inspections and repairs and replacements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "note": "The condition covers only contractors, utilities, agencies and others.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "action": {
+    "start": 16627,
+    "end": 16710,
+    "quote": "install a washing machine, clothes dryer, or air conditioning unit in the apartment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "trigger": {
+    "start": 16620,
+    "end": 16626,
+    "quote": "Not to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": {
+    "start": 16767,
+    "end": 16838,
+    "quote": "permit the LANDLORD or his/her agents to bring appropriate legal action"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "trigger": {
+    "start": 15006,
+    "end": 15012,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "action": {
+    "start": 16984,
+    "end": 17072,
+    "quote": "keep common household pets in his/her dwelling unit or in an independent living facility"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x48"
+   ],
+   "trigger": {
+    "start": 16968,
+    "end": 16983,
+    "quote": "is permitted to"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n60",
+   "type": "right",
+   "action": {
+    "start": 17199,
+    "end": 17270,
+    "quote": "limit the number of common household pets to one pet in each group home"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x48"
+   ],
+   "trigger": {
+    "start": 17195,
+    "end": 17198,
+    "quote": "may"
+   },
+   "note": "'Project owners' is a general phrase for the landlord.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "action": {
+    "start": 17403,
+    "end": 17426,
+    "quote": "comply with these rules"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23",
+    "x48"
+   ],
+   "trigger": {
+    "start": 17393,
+    "end": 17402,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "action": {
+    "start": 17474,
+    "end": 17555,
+    "quote": "removal of the pet or termination of the TENANT's (pet owner's) tenancy (or both)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x48"
+   ],
+   "trigger": {
+    "start": 17455,
+    "end": 17473,
+    "quote": "may be grounds for"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "action": {
+    "start": 18135,
+    "end": 18165,
+    "quote": "enter and inspect the premises"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24",
+    "x48"
+   ],
+   "deadlines": [
+    "l17",
+    "l18"
+   ],
+   "trigger": {
+    "start": 18064,
+    "end": 18067,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "action": {
+    "start": 18920,
+    "end": 18938,
+    "quote": "enter the premises"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x27",
+    "x26",
+    "x48"
+   ],
+   "trigger": {
+    "start": 18916,
+    "end": 18919,
+    "quote": "may"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "action": {
+    "start": 18955,
+    "end": 18969,
+    "quote": "remove the pet"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26",
+    "x48"
+   ],
+   "trigger": {
+    "start": 18916,
+    "end": 18919,
+    "quote": "may"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n67",
+   "type": "right",
+   "action": {
+    "start": 18975,
+    "end": 19177,
+    "quote": "take such action with respect to the pet as may be permissible under State and local law, which may include placing it in a facility that will provide care and shelter for a period not to exceed 30 days"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x25",
+    "x26",
+    "x48"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "trigger": {
+    "start": 18916,
+    "end": 18919,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "action": {
+    "start": 19198,
+    "end": 19273,
+    "quote": "enter the premises and remove the pet or take such other permissible action"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x26",
+    "x48"
+   ],
+   "trigger": {
+    "start": 19192,
+    "end": 19197,
+    "quote": "shall"
+   },
+   "note": "In effect a limit on the right in the sentence before.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "action": {
+    "start": 19553,
+    "end": 19588,
+    "quote": "be paid as provided in 24 CFR 5.363"
+   },
+   "conditions": [
+    "x48"
+   ],
+   "trigger": {
+    "start": 19547,
+    "end": 19552,
+    "quote": "shall"
+   },
+   "note": "Payer is left to the regulation.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "action": {
+    "start": 19697,
+    "end": 19819,
+    "quote": "comply with the requirement of all applicable Federal, State, and local laws, including health, housing and building codes"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 19687,
+    "end": 19696,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "action": {
+    "start": 19827,
+    "end": 19895,
+    "quote": "deliver and maintain the premises in safe, sanitary decent condition"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 19687,
+    "end": 19696,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "exemption",
+   "action": {
+    "start": 20191,
+    "end": 20311,
+    "quote": "repaint, replaster, or otherwise perform any other work, labor, or service which it has already performed for the TENANT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 20167,
+    "end": 20190,
+    "quote": "will not be required to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "action": {
+    "start": 20476,
+    "end": 20568,
+    "quote": "deliver up and surrender said premises to the LANDLORD in as good condition as when received"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "trigger": {
+    "start": 20423,
+    "end": 20429,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "action": {
+    "start": 20657,
+    "end": 20686,
+    "quote": "be made in or to the premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "trigger": {
+    "start": 20651,
+    "end": 20656,
+    "quote": "shall"
+   },
+   "note": "Negative is in 'No alteration, addition, or improvements'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "action": {
+    "start": 20763,
+    "end": 20976,
+    "quote": "provide reasonable accommodation to an otherwise eligible tenant’s disability, including making changes to rules, policies, or procedures, and making and paying for structural alterations to a unit or common areas"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 20753,
+    "end": 20762,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "exemption",
+   "action": {
+    "start": 21010,
+    "end": 21171,
+    "quote": "provide accommodations that constitute a fundamental alteration to the Landlord’s program or which would pose a substantial financial and administrative hardship"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 20991,
+    "end": 21009,
+    "quote": "is not required to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "action": {
+    "start": 21349,
+    "end": 21442,
+    "quote": "allow the tenant to make and pay for the modification in accordance with the Fair Housing Act"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "trigger": {
+    "start": 21339,
+    "end": 21343,
+    "quote": "must"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "prohibition",
+   "action": {
+    "start": 21470,
+    "end": 21511,
+    "quote": "waste utilities furnished by the LANDLORD"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 21456,
+    "end": 21469,
+    "quote": "agrees not to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "prohibition",
+   "action": {
+    "start": 21520,
+    "end": 21587,
+    "quote": "use utilities or equipment for any improper or unauthorized purpose"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 21513,
+    "end": 21519,
+    "quote": "not to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "action": {
+    "start": 21600,
+    "end": 21657,
+    "quote": "place fixtures, signs, or fences in or about the premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "trigger": {
+    "start": 21593,
+    "end": 21599,
+    "quote": "not to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "action": {
+    "start": 21796,
+    "end": 21895,
+    "quote": "remove any fixtures, signs of fences, at the option of the LANDLORD, without damage to the premises"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x32",
+    "x33",
+    "x34"
+   ],
+   "trigger": {
+    "start": 21754,
+    "end": 21760,
+    "quote": "agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "action": {
+    "start": 22200,
+    "end": 22372,
+    "quote": "execute any such instrument without cost, which may be deemed necessary or desirable to further effect the subordination of this Agreement to any such mortgage or mortgages"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 22190,
+    "end": 22199,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "right",
+   "action": {
+    "start": 22512,
+    "end": 22576,
+    "quote": "canceling this Agreement without incurring any expense or damage"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 22415,
+    "end": 22428,
+    "quote": "shall entitle"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "action": {
+    "start": 23153,
+    "end": 23283,
+    "quote": "at all times, while this Agreement remains in effect, have and enjoy for his/her sole use and benefit the above described property"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x47"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "trigger": {
+    "start": 23149,
+    "end": 23152,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "action": {
+    "start": 23343,
+    "end": 23545,
+    "quote": "provide the LANDLORD with any letter or other notice by HUD to a member of the family that provides information concerning the amount or verification of family income in accordance with HUD requirements"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "trigger": {
+    "start": 23329,
+    "end": 23333,
+    "quote": "must"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "action": {
+    "start": 23600,
+    "end": 23776,
+    "quote": "allow TENANT organizers to conduct on the property the activities related to the establishment or operation of a TENANT organization set out in accordance with HUD requirements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 23590,
+    "end": 23599,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "action": {
+    "start": 23834,
+    "end": 23853,
+    "quote": "advise the LANDLORD"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x35"
+   ],
+   "deadlines": [
+    "l23"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "trigger": {
+    "start": 23824,
+    "end": 23833,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n87",
+   "type": "right",
+   "action": {
+    "start": 24188,
+    "end": 24292,
+    "quote": "report any decrease in income or any change in other factors considered in calculating the Tenant’s rent"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 24184,
+    "end": 24187,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "action": {
+    "start": 24435,
+    "end": 24457,
+    "quote": "verify the information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "trigger": {
+    "start": 24430,
+    "end": 24434,
+    "quote": "will"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "action": {
+    "start": 24462,
+    "end": 24497,
+    "quote": "make the appropriate rent reduction"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x36"
+   ],
+   "trigger": {
+    "start": 24430,
+    "end": 24434,
+    "quote": "will"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n90",
+   "type": "right",
+   "action": {
+    "start": 24603,
+    "end": 24634,
+    "quote": "delay the certification process"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x37"
+   ],
+   "deadlines": [
+    "l24",
+    "l25"
+   ],
+   "trigger": {
+    "start": 24599,
+    "end": 24602,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n91",
+   "type": "prohibition",
+   "action": {
+    "start": 24730,
+    "end": 24864,
+    "quote": "evict the TENANT for nonpayment of rent due during the period of the reported decrease and the completion of the certification process"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x37"
+   ],
+   "trigger": {
+    "start": 24722,
+    "end": 24729,
+    "quote": "may not"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n92",
+   "type": "obligation",
+   "action": {
+    "start": 24979,
+    "end": 24982,
+    "quote": "pay"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "trigger": {
+    "start": 24877,
+    "end": 24880,
+    "quote": "has"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n93",
+   "type": "right",
+   "action": {
+    "start": 25003,
+    "end": 25031,
+    "quote": "evict for nonpayment of rent"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 24999,
+    "end": 25002,
+    "quote": "can"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n94",
+   "type": "right",
+   "action": {
+    "start": 25170,
+    "end": 25192,
+    "quote": "be subject to eviction"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x38"
+   ],
+   "trigger": {
+    "start": 25166,
+    "end": 25169,
+    "quote": "may"
+   },
+   "note": "Written as something that may happen to the TENANT.",
+   "found_by": "a"
+  },
+  {
+   "id": "n95",
+   "type": "right",
+   "action": {
+    "start": 25211,
+    "end": 25223,
+    "quote": "evict TENANT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x39"
+   ],
+   "trigger": {
+    "start": 25207,
+    "end": 25210,
+    "quote": "may"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n96",
+   "type": "right",
+   "action": {
+    "start": 25427,
+    "end": 25565,
+    "quote": "request to meet with the LANDLORD to discuss how any change in income or other factors affected his/her rent or assistance payment, if any"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "trigger": {
+    "start": 25423,
+    "end": 25426,
+    "quote": "may"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "n97",
+   "type": "obligation",
+   "action": {
+    "start": 25629,
+    "end": 25649,
+    "quote": "meet with the TENANT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x40"
+   ],
+   "trigger": {
+    "start": 25619,
+    "end": 25628,
+    "quote": "agrees to"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "n98",
+   "type": "obligation",
+   "action": {
+    "start": 25654,
+    "end": 25728,
+    "quote": "explain how the TENTANT’S rent or assistance payment, if any, was computed"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x40"
+   ],
+   "trigger": {
+    "start": 25619,
+    "end": 25628,
+    "quote": "agrees to"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "at": {
+    "start": 1726,
+    "end": 1737,
+    "quote": "Paragraph 2"
+   },
+   "targets": [
+    "c2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "at": {
+    "start": 5439,
+    "end": 5452,
+    "quote": "paragraph (g)"
+   },
+   "targets": [
+    "c8g"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "notwithstanding",
+   "at": {
+    "start": 6790,
+    "end": 6806,
+    "quote": "subparagraph (1)"
+   },
+   "targets": [
+    "c8b1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 7032,
+    "end": 7045,
+    "quote": "paragraph (g)"
+   },
+   "targets": [
+    "c8g"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "at": {
+    "start": 8850,
+    "end": 8863,
+    "quote": "paragraph (g)"
+   },
+   "targets": [
+    "c8g"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 9454,
+    "end": 9467,
+    "quote": "paragraph (g)"
+   },
+   "targets": [
+    "c8g"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 10170,
+    "end": 10180,
+    "quote": "clause (1)"
+   },
+   "targets": [
+    "c8g1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "at": {
+    "start": 10247,
+    "end": 10257,
+    "quote": "clause (2)"
+   },
+   "targets": [
+    "c8g2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "at": {
+    "start": 10789,
+    "end": 10802,
+    "quote": "paragraph (g)"
+   },
+   "targets": [
+    "c8g"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "at": {
+    "start": 19597,
+    "end": 19609,
+    "quote": "Paragraph 14"
+   },
+   "targets": [
+    "c14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 25952,
+    "end": 25968,
+    "quote": "Attachment No. 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 26077,
+    "end": 26093,
+    "quote": "Attachment No. 2"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 26124,
+    "end": 26140,
+    "quote": "Attachment No. 3"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 26169,
+    "end": 26185,
+    "quote": "Attachment No. 4"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n13",
+   "at": {
+    "start": 4810,
+    "end": 4877,
+    "quote": "the LANDLORD has been in material noncompliance with this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q14",
+   "scope": "agreement",
+   "norm": "n15",
+   "at": {
+    "start": 5594,
+    "end": 5636,
+    "quote": "material noncompliance with this Agreement"
+   },
+   "note": "One of several grounds; the others are not breaches of this lease alone.",
+   "found_by": "settling"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n19",
+   "at": {
+    "start": 6817,
+    "end": 6882,
+    "quote": "the TENANT has been in material noncompliance with this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "norm": "n20",
+   "at": {
+    "start": 7058,
+    "end": 7100,
+    "quote": "If the TENANT does not vacate the premises"
+   },
+   "duty": "n62",
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "norm": "n46",
+   "at": {
+    "start": 14810,
+    "end": 14873,
+    "quote": "TENANT's failure to supply income recertification when required"
+   },
+   "duty": "n37",
+   "found_by": "ab"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "norm": "n50",
+   "at": {
+    "start": 15539,
+    "end": 15627,
+    "quote": "violations or noncompliance by TENANT with any of said laws, requirements or regulations"
+   },
+   "duty": "n49",
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "norm": "n53",
+   "at": {
+    "start": 15972,
+    "end": 16025,
+    "quote": "should the TENANT fall or refuse to make such repairs"
+   },
+   "duty": "n52",
+   "found_by": "a"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "norm": "n54",
+   "at": {
+    "start": 15972,
+    "end": 16025,
+    "quote": "should the TENANT fall or refuse to make such repairs"
+   },
+   "duty": "n52",
+   "found_by": "ab"
+  },
+  {
+   "id": "q8",
+   "scope": "duty",
+   "norm": "n55",
+   "at": {
+    "start": 15972,
+    "end": 16025,
+    "quote": "should the TENANT fall or refuse to make such repairs"
+   },
+   "duty": "n52",
+   "found_by": "ab"
+  },
+  {
+   "id": "q9",
+   "scope": "agreement",
+   "norm": "n58",
+   "at": {
+    "start": 16857,
+    "end": 16950,
+    "quote": "breach or threatened breach by the TENANT of any of the covenants or provisions of this lease"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "norm": "n63",
+   "at": {
+    "start": 17428,
+    "end": 17454,
+    "quote": "A violation of these rules"
+   },
+   "duty": "n61",
+   "found_by": "ab"
+  },
+  {
+   "id": "q11",
+   "scope": "duty",
+   "norm": "n82",
+   "at": {
+    "start": 22377,
+    "end": 22414,
+    "quote": "a refusal to execute such instruments"
+   },
+   "duty": "n81",
+   "found_by": "ab"
+  },
+  {
+   "id": "q12",
+   "scope": "duty",
+   "norm": "n93",
+   "at": {
+    "start": 25013,
+    "end": 25031,
+    "quote": "nonpayment of rent"
+   },
+   "duty": "n92",
+   "found_by": "a"
+  },
+  {
+   "id": "q13",
+   "scope": "duty",
+   "norm": "n94",
+   "at": {
+    "start": 25037,
+    "end": 25079,
+    "quote": "If the TENANT does not advise the LANDLORD"
+   },
+   "duty": "n86",
+   "found_by": "a"
+  }
+ ]
+}

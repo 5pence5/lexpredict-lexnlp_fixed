@@ -1,0 +1,1884 @@
+{
+ "format": "1.0",
+ "id": "uk-ip-assignment",
+ "language": "en",
+ "title": "GOTT Model Agreement: Confirmatory Assignment of Intellectual Property Rights",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "IP assignment",
+ "split": "dev",
+ "group": "ip-assignment",
+ "publisher": "Government Office for Technology Transfer",
+ "page": "https://www.gov.uk/government/publications/model-agreement-confirmatory-assignment",
+ "url": "https://assets.publishing.service.gov.uk/media/6b210a8db13e8be19e32d220/GOTT_Model_Agreement_-_Confirmatory_Assignment.docx",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "a445f444fb8a154402b70f647cbafbd425fe6b696f69cb7653756828249e4ee4",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cda",
+   "label": "(a)",
+   "at": {
+    "start": 2493,
+    "end": 2578,
+    "quote": "(a) [any and all Intellectual Property Rights comprised in or relating to the Works;]"
+   },
+   "note": "Item of the definition of Assigned IPRs, which has no number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "cdb",
+   "label": "(b)",
+   "at": {
+    "start": 2580,
+    "end": 2598,
+    "quote": "(b) [the Patents;]"
+   },
+   "note": "Item of the definition of Assigned IPRs, which has no number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "cdc",
+   "label": "(c)",
+   "at": {
+    "start": 2600,
+    "end": 2618,
+    "quote": "(c) [the Designs;]"
+   },
+   "note": "Item of the definition of Assigned IPRs, which has no number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "cdd",
+   "label": "(d)",
+   "at": {
+    "start": 2620,
+    "end": 6415,
+    "quote": "(d) [the Trade Marks];\n\n[Explanatory Note - Designs: The following definition should only be included if there are registered designs/registered design applications being assigned.]\n\n[\"Designs\" means the registered designs [and registered design applications] [and unregistered designs], particulars of which are set out in Appendix [x];]\n\n[Explanatory Note – Employment Agreement: If the assigning party is an employee, include the following definition and the relevant date of the employment agreement, and delete the definitions “Secondment Agreement” and “Services Agreement” below.]\n\n[\"Employment Agreement\" means your contract of employment with us, dated [Insert Date];]\n\n\"Intellectual Property Rights\" means rights in patents, rights to inventions, copyright and related rights, trade marks, trade names and domain names, rights in get-up, rights in goodwill or to sue for passing off, rights in designs, rights in computer software, database rights, rights in confidential information (including know-how and trade secrets), in each case whether registered or unregistered and including all applications (or rights to apply) for, and renewals or extensions of, these rights and all similar or equivalent rights or forms of protection which may, now or in the future, subsist in any part of the world;\n\n[Explanatory Note – Patents: The following definition should only be included if there are registered patents/patent applications being assigned.]\n\n[\"Patents\" means the patents [and patent applications], particulars of which are set out in Appendix [x];]\n\n[Explanatory Note – Secondment Agreement: If the assigning party is a secondee, and there is a secondment agreement, include the following definition and the relevant date of the secondment agreement, and delete the definitions “Employment Agreement” and “Services Agreement”.]\n\n[\"Secondment Agreement\" means the secondment agreement between [Insert Party] and us pursuant to which you were seconded to us, dated [Insert Date];]\n\n[Explanatory Note – Services Agreement: If the assigning party is a service provider (e.g. contractor or consultant), include the following definition (and add the relevant name of the agreement (e.g. “consultancy”) and the date of the agreement), and delete the definitions “Employment Agreement” and “Secondment Agreement”.]\n\n[\"Services Agreement\" means the [Insert Name of Agreement] agreement between you and us dated [Insert Date]].\n\n[Explanatory Note: The following definition should only be included if there are registered trade marks/registered trade mark applications or unregistered trade marks (e.g. distinctive names or logos in which there may be reputation and goodwill) being assigned.]\n\n[\"Trade Marks\" means the trade marks [and trade mark applications] [and unregistered trade marks], particulars of which are set out in Appendix [x];]\n\n[Explanatory Note: The following definition is intended to capture all intellectual property developed by the assigning party on behalf of or for the Public Sector Body. If the relevant works can be described (e.g. the assigning party wrote some software, developed a system, drafted a report, etc), the wording below includes an option to add a description of such works in an Appendix. If including such Appendix, it should be appropriately detailed to ensure the relevant intellectual property is fully captured.]\n\n\"Works\" means any materials, records, designs, drawings, results, reports, data, documents, papers, photographs, website designs, prints, video, images, graphics, logos, software, and all other works in whatever form, including hard copy and electronic form, created, developed and/or provided by you to us whether prior to, on or after the date of this letter of agreement [which are described in more detail in Appendix 1]."
+   },
+   "note": "Item of the definition of Assigned IPRs, which has no number.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Assignment",
+   "at": {
+    "start": 6417,
+    "end": 10158,
+    "quote": "1. Assignment. [Explanatory Note: In order to ensure this document is enforceable as a contract, it is necessary that the Assigned IPRs are assigned for consideration. As this is a confirmatory assignment, the counterparty will already have received payment, for example their salary as an employee or payment for services as a contractor and so only a nominal consideration (for example £1) is required here. This is a “legal fiction” as you do not actually need to hand over the £1 for the consideration to be effective, but you do need to include in the agreement a statement saying it has been handed over.] In consideration for the payment of one pound (£1) by us to you (receipt of which you hereby acknowledge), and with effect from the date of this letter of agreement you hereby assign to us [Explanatory Note: Include the following wording if this letter of assignment is not just an assignment of existing rights but it is intended to also capture and assign future intellectual property rights that the assigning party develops in the future. It is generally not advised to take a blanket assignment of future rights, and you should consider carefully which party is best placed to own the IP. Please seek independent legal advice if you are unsure about whether a further assignment will be necessary.] [(including by way of present assignment of future rights)] absolutely, with full title guarantee, all right, title and interest in and to:\n\n1.1 the Assigned IPRs; [and]\n\n1.2 [Explanatory Note: This optional wording should only be included if registered rights (e.g. Patents, Designs and/or Trade Marks) are being assigned.][the right to extend to or register in, or in respect of, any country or territory in the world each and any of the Assigned IPRs, and each and any of the applications comprised in the Assigned IPRs or filed, and to extend to or register in or in respect of any country or territory in the world any patent, registered design, trade mark, copyright or like protection granted on any of such applications;]\n\n[Explanatory Note – Clause 1.3 – 1.5 Assignment:\n\nInclude Clause 1.3 wording if any registered designs/design applications are being assigned under the agreement.\n\nInclude Clause 1.4 if any registered trade marks/trade mark applications are being assigned under the agreement.\n\nInclude Clause 1.5 if any patents/patent applications are being assigned under the agreement.]\n\n1.3 [the absolute entitlement to any registered designs granted pursuant to any of the applications comprised in the Designs and, for any and each application, the right to claim priority from and to prosecute and obtain grant of registered design; and]\n\n1.4 [the absolute entitlement to any registered trade marks granted pursuant to any of the applications comprised in the Trade Marks; and]\n\n1.5 [in respect of any and each application comprised in the Patents:\n\n1.5.1 all rights to claim priority, file divisional or continuing applications and prosecute and obtain patent or similar protection in any country or territory in the world: and\n\n1.5.2 the absolute entitlement to any patents granted pursuant to any of the applications comprised in the Patents; and].\n\n1.6 all rights and powers arising or accrued therefrom (whether under statute or common law) including, without limitation the right to file for and obtain registration for any of the Assigned IPRs; and the right to bring, make, oppose, defend, appeal proceedings, claims or actions and obtain relief (and to retain any damages recovered) in respect of any infringement, or any other cause of action (including passing off) arising from ownership, of any of the Assigned IPRs whether occurring before, on or after the date of this letter of agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 7874,
+    "end": 7902,
+    "quote": "1.1 the Assigned IPRs; [and]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 7904,
+    "end": 8836,
+    "quote": "1.2 [Explanatory Note: This optional wording should only be included if registered rights (e.g. Patents, Designs and/or Trade Marks) are being assigned.][the right to extend to or register in, or in respect of, any country or territory in the world each and any of the Assigned IPRs, and each and any of the applications comprised in the Assigned IPRs or filed, and to extend to or register in or in respect of any country or territory in the world any patent, registered design, trade mark, copyright or like protection granted on any of such applications;]\n\n[Explanatory Note – Clause 1.3 – 1.5 Assignment:\n\nInclude Clause 1.3 wording if any registered designs/design applications are being assigned under the agreement.\n\nInclude Clause 1.4 if any registered trade marks/trade mark applications are being assigned under the agreement.\n\nInclude Clause 1.5 if any patents/patent applications are being assigned under the agreement.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 8838,
+    "end": 9091,
+    "quote": "1.3 [the absolute entitlement to any registered designs granted pursuant to any of the applications comprised in the Designs and, for any and each application, the right to claim priority from and to prosecute and obtain grant of registered design; and]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": {
+    "start": 9093,
+    "end": 9231,
+    "quote": "1.4 [the absolute entitlement to any registered trade marks granted pursuant to any of the applications comprised in the Trade Marks; and]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": {
+    "start": 9233,
+    "end": 9605,
+    "quote": "1.5 [in respect of any and each application comprised in the Patents:\n\n1.5.1 all rights to claim priority, file divisional or continuing applications and prosecute and obtain patent or similar protection in any country or territory in the world: and\n\n1.5.2 the absolute entitlement to any patents granted pursuant to any of the applications comprised in the Patents; and]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5.1",
+   "label": "1.5.1",
+   "parent": "c1.5",
+   "at": {
+    "start": 9304,
+    "end": 9482,
+    "quote": "1.5.1 all rights to claim priority, file divisional or continuing applications and prosecute and obtain patent or similar protection in any country or territory in the world: and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.5.2",
+   "label": "1.5.2",
+   "parent": "c1.5",
+   "at": {
+    "start": 9484,
+    "end": 9605,
+    "quote": "1.5.2 the absolute entitlement to any patents granted pursuant to any of the applications comprised in the Patents; and]."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": {
+    "start": 9607,
+    "end": 10158,
+    "quote": "1.6 all rights and powers arising or accrued therefrom (whether under statute or common law) including, without limitation the right to file for and obtain registration for any of the Assigned IPRs; and the right to bring, make, oppose, defend, appeal proceedings, claims or actions and obtain relief (and to retain any damages recovered) in respect of any infringement, or any other cause of action (including passing off) arising from ownership, of any of the Assigned IPRs whether occurring before, on or after the date of this letter of agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Further Assurance",
+   "at": {
+    "start": 10160,
+    "end": 10480,
+    "quote": "2. Further Assurance. You hereby agree and undertake to do all such further things and execute all such other documents, as we may reasonably require in order to give us the full benefit of the Assigned IPRs and provide to us (at our request) all reasonable assistance with any proceedings relating to the Assigned IPRs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Moral Rights",
+   "at": {
+    "start": 10482,
+    "end": 11211,
+    "quote": "3. Moral Rights. [Explanatory Note: Moral rights are rights granted automatically to creators of copyright work and include rights such as the right to be identified as the creator and to not have their works subject to derogatory treatment or destroyed. Moral rights cannot be assigned, but can be waived – this clause provides for this as it means that the Public Sector Body can deal with the Assigned IPR more freely, without having to be concerned with not infringing such rights in the future.] You waive your moral rights arising under the Copyright, Designs and Patents Act 1988 in relation to the Assigned IPRs and, as far as is legally possible, any broadly equivalent rights you may have in any territory of the world."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Warranties [and Indemnity]",
+   "at": {
+    "start": 11213,
+    "end": 13380,
+    "quote": "4. Warranties [and Indemnity]. You warrant to us that:\n\n4.1 you have the right to enter into this letter of agreement and assign the Assigned IPRs to us;\n\n4.2 you are the sole legal and beneficial owner of, and own all the rights and interests in, the Assigned IPRs;\n\n4.3 [Explanatory Note: Whether the following wording is included will be situation dependent, e.g. it may not be appropriate if the Works have been jointly drafted, or are based on prior materials which the Public Sector Body owns.] [the Works are your original works and] the use and/or exploitation of the Assigned IPRs does not and will not infringe the rights (including Intellectual Property Rights) of any third party;\n\n4.4 you have not (i) granted any licence or given any third party permission to use or; (ii) assigned any rights in the Assigned IPRs to any third party in any jurisdiction; and\n\n4.5 you are not aware of any infringement or likely infringement of any of the Assigned IPRs.\n\n[Explanatory Note – Clause 4.6 Indemnity: It will depend on the nature of the assigning party and the Assigned IPRs whether it is appropriate to seek an indemnity from the assigning party. For example, where the assigning party is an employee, it may not be appropriate to seek an indemnity. However, where the assigning party is a consultant or contractor, the following indemnity may be more relevant. It should also be noted that prospective assignees may be reluctant to agree to warranties/indemnities and so it is recommended that you discuss proposed warranties/indemnities with your legal advisors.]\n\n4.6 [You hereby indemnify, and keep indemnified, us and hold us harmless against all or any costs, claims, damages or expenses incurred by us or for which you may become liable arising out of or in connection with any claim or threatened claim that the use and/or exploitation of the Assigned IPRs infringes the rights (including the Intellectual Property Rights) of any third party and/or constitutes passing off.]\n\n[Explanatory Note – Clause 5 Rewards and Incentives: Include this clause if the Public Sector Body has a relevant policy it wants to bring to the attention of the assignee.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 11269,
+    "end": 11366,
+    "quote": "4.1 you have the right to enter into this letter of agreement and assign the Assigned IPRs to us;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 11368,
+    "end": 11479,
+    "quote": "4.2 you are the sole legal and beneficial owner of, and own all the rights and interests in, the Assigned IPRs;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 11481,
+    "end": 11905,
+    "quote": "4.3 [Explanatory Note: Whether the following wording is included will be situation dependent, e.g. it may not be appropriate if the Works have been jointly drafted, or are based on prior materials which the Public Sector Body owns.] [the Works are your original works and] the use and/or exploitation of the Assigned IPRs does not and will not infringe the rights (including Intellectual Property Rights) of any third party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 11907,
+    "end": 12084,
+    "quote": "4.4 you have not (i) granted any licence or given any third party permission to use or; (ii) assigned any rights in the Assigned IPRs to any third party in any jurisdiction; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4i",
+   "label": "4.4(i)",
+   "parent": "c4.4",
+   "at": {
+    "start": 11924,
+    "end": 11994,
+    "quote": "(i) granted any licence or given any third party permission to use or;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4ii",
+   "label": "4.4(ii)",
+   "parent": "c4.4",
+   "at": {
+    "start": 11995,
+    "end": 12084,
+    "quote": "(ii) assigned any rights in the Assigned IPRs to any third party in any jurisdiction; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": {
+    "start": 12086,
+    "end": 12788,
+    "quote": "4.5 you are not aware of any infringement or likely infringement of any of the Assigned IPRs.\n\n[Explanatory Note – Clause 4.6 Indemnity: It will depend on the nature of the assigning party and the Assigned IPRs whether it is appropriate to seek an indemnity from the assigning party. For example, where the assigning party is an employee, it may not be appropriate to seek an indemnity. However, where the assigning party is a consultant or contractor, the following indemnity may be more relevant. It should also be noted that prospective assignees may be reluctant to agree to warranties/indemnities and so it is recommended that you discuss proposed warranties/indemnities with your legal advisors.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "parent": "c4",
+   "at": {
+    "start": 12790,
+    "end": 13380,
+    "quote": "4.6 [You hereby indemnify, and keep indemnified, us and hold us harmless against all or any costs, claims, damages or expenses incurred by us or for which you may become liable arising out of or in connection with any claim or threatened claim that the use and/or exploitation of the Assigned IPRs infringes the rights (including the Intellectual Property Rights) of any third party and/or constitutes passing off.]\n\n[Explanatory Note – Clause 5 Rewards and Incentives: Include this clause if the Public Sector Body has a relevant policy it wants to bring to the attention of the assignee.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Rewards and Incentives",
+   "at": {
+    "start": 13382,
+    "end": 13854,
+    "quote": "5. [Rewards and Incentives. You may be entitled to further remuneration or compensation if applicable under our organisational policy on rewards and incentives. Save as set out in any such policy [Explanatory Note: Include the wording if Patents are being assigned.] [and/or section 40 of the Patents Act 1977, where applicable], you acknowledge that no further remuneration or compensation will become due to you as a consequence of your assignment of the Assigned IPRs.]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Entire Agreement",
+   "at": {
+    "start": 13856,
+    "end": 14152,
+    "quote": "6. Entire Agreement. This letter of agreement, and the documents referred to in it, constitutes the entire agreement and understanding of the parties and supersedes any previous agreement, arrangement or understanding between us and you relating to the subject matter of this letter of agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Governing Law and Jurisdiction",
+   "at": {
+    "start": 14154,
+    "end": 14568,
+    "quote": "7. Governing Law and Jurisdiction. This letter of agreement and any disputes or claims arising out of or in connection with its subject matter are governed by and construed in accordance with the laws of England and Wales. You and we irrevocably agree that the courts of England and Wales have exclusive jurisdiction to settle any dispute or claim that arises out of or in connection with this letter of agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA1",
+   "label": "Appendix 1",
+   "heading": "Works",
+   "at": {
+    "start": 15290,
+    "end": 15414,
+    "quote": "Appendix 1]\n\n[Works]\n\n[Explanatory Note – Appendix: Include if applicable. Refer to the definition of “Works”.]\n\n[Insert]\n\n["
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAx",
+   "label": "Appendix [x]",
+   "at": {
+    "start": 15414,
+    "end": 15427,
+    "quote": "Appendix [x]]"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "[Name]",
+   "kind": "other",
+   "at": {
+    "start": 382,
+    "end": 388,
+    "quote": "[Name]"
+   },
+   "aliases": [
+    "assigning party"
+   ],
+   "note": "Blank name. Labelled only 'you' and 'your'. May be an individual or an organisation.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 317,
+     "end": 323,
+     "quote": "[Name]"
+    },
+    {
+     "start": 382,
+     "end": 388,
+     "quote": "[Name]"
+    },
+    {
+     "start": 598,
+     "end": 613,
+     "quote": "assigning party"
+    },
+    {
+     "start": 1131,
+     "end": 1146,
+     "quote": "assigning party"
+    },
+    {
+     "start": 2326,
+     "end": 2341,
+     "quote": "assigning party"
+    },
+    {
+     "start": 3009,
+     "end": 3024,
+     "quote": "assigning party"
+    },
+    {
+     "start": 4236,
+     "end": 4251,
+     "quote": "assigning party"
+    },
+    {
+     "start": 4664,
+     "end": 4679,
+     "quote": "assigning party"
+    },
+    {
+     "start": 5582,
+     "end": 5597,
+     "quote": "assigning party"
+    },
+    {
+     "start": 5691,
+     "end": 5706,
+     "quote": "assigning party"
+    },
+    {
+     "start": 7432,
+     "end": 7447,
+     "quote": "assigning party"
+    },
+    {
+     "start": 12259,
+     "end": 12274,
+     "quote": "assigning party"
+    },
+    {
+     "start": 12353,
+     "end": 12368,
+     "quote": "assigning party"
+    },
+    {
+     "start": 12393,
+     "end": 12408,
+     "quote": "assigning party"
+    },
+    {
+     "start": 12492,
+     "end": 12507,
+     "quote": "assigning party"
+    },
+    {
+     "start": 15064,
+     "end": 15079,
+     "quote": "assigning party"
+    },
+    {
+     "start": 15157,
+     "end": 15172,
+     "quote": "assigning party"
+    },
+    {
+     "start": 15178,
+     "end": 15184,
+     "quote": "[Name]"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Public Sector Body",
+   "kind": "public_body",
+   "at": {
+    "start": 524,
+    "end": 542,
+    "quote": "Public Sector Body"
+   },
+   "aliases": [
+    "PSB"
+   ],
+   "note": "Labelled 'us' and 'we'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 8,
+     "end": 26,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 524,
+     "end": 542,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 658,
+     "end": 676,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 2368,
+     "end": 2386,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 5622,
+     "end": 5640,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 10841,
+     "end": 10859,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 11688,
+     "end": 11706,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 13287,
+     "end": 13305,
+     "quote": "Public Sector Body"
+    },
+    {
+     "start": 14816,
+     "end": 14819,
+     "quote": "PSB"
+    },
+    {
+     "start": 14934,
+     "end": 14952,
+     "quote": "Public Sector Body"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 391,
+    "end": 394,
+    "quote": "you"
+   },
+   "meaning": {
+    "start": 382,
+    "end": 388,
+    "quote": "[Name]"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 391,
+     "end": 394,
+     "quote": "you"
+    },
+    {
+     "start": 1359,
+     "end": 1362,
+     "quote": "you"
+    },
+    {
+     "start": 1471,
+     "end": 1474,
+     "quote": "you"
+    },
+    {
+     "start": 2017,
+     "end": 2020,
+     "quote": "you"
+    },
+    {
+     "start": 4569,
+     "end": 4572,
+     "quote": "you"
+    },
+    {
+     "start": 5022,
+     "end": 5025,
+     "quote": "you"
+    },
+    {
+     "start": 6287,
+     "end": 6290,
+     "quote": "you"
+    },
+    {
+     "start": 6856,
+     "end": 6859,
+     "quote": "you"
+    },
+    {
+     "start": 6944,
+     "end": 6947,
+     "quote": "you"
+    },
+    {
+     "start": 7089,
+     "end": 7092,
+     "quote": "you"
+    },
+    {
+     "start": 7111,
+     "end": 7114,
+     "quote": "you"
+    },
+    {
+     "start": 7194,
+     "end": 7197,
+     "quote": "you"
+    },
+    {
+     "start": 7551,
+     "end": 7554,
+     "quote": "you"
+    },
+    {
+     "start": 7663,
+     "end": 7666,
+     "quote": "you"
+    },
+    {
+     "start": 11168,
+     "end": 11171,
+     "quote": "you"
+    },
+    {
+     "start": 11273,
+     "end": 11276,
+     "quote": "you"
+    },
+    {
+     "start": 11372,
+     "end": 11375,
+     "quote": "you"
+    },
+    {
+     "start": 11911,
+     "end": 11914,
+     "quote": "you"
+    },
+    {
+     "start": 12090,
+     "end": 12093,
+     "quote": "you"
+    },
+    {
+     "start": 12718,
+     "end": 12721,
+     "quote": "you"
+    },
+    {
+     "start": 12945,
+     "end": 12948,
+     "quote": "you"
+    },
+    {
+     "start": 13712,
+     "end": 13715,
+     "quote": "you"
+    },
+    {
+     "start": 13792,
+     "end": 13795,
+     "quote": "you"
+    },
+    {
+     "start": 14089,
+     "end": 14092,
+     "quote": "you"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 401,
+    "end": 405,
+    "quote": "your"
+   },
+   "meaning": {
+    "start": 382,
+    "end": 388,
+    "quote": "[Name]"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 401,
+     "end": 405,
+     "quote": "your"
+    },
+    {
+     "start": 994,
+     "end": 998,
+     "quote": "your"
+    },
+    {
+     "start": 2088,
+     "end": 2092,
+     "quote": "your"
+    },
+    {
+     "start": 3239,
+     "end": 3243,
+     "quote": "your"
+    },
+    {
+     "start": 10993,
+     "end": 10997,
+     "quote": "your"
+    },
+    {
+     "start": 11729,
+     "end": 11733,
+     "quote": "your"
+    },
+    {
+     "start": 12767,
+     "end": 12771,
+     "quote": "your"
+    },
+    {
+     "start": 13816,
+     "end": 13820,
+     "quote": "your"
+    },
+    {
+     "start": 14629,
+     "end": 14633,
+     "quote": "your"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 546,
+    "end": 548,
+    "quote": "us"
+   },
+   "meaning": {
+    "start": 523,
+    "end": 543,
+    "quote": "[Public Sector Body]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 546,
+     "end": 548,
+     "quote": "us"
+    },
+    {
+     "start": 1636,
+     "end": 1638,
+     "quote": "us"
+    },
+    {
+     "start": 1846,
+     "end": 1848,
+     "quote": "us"
+    },
+    {
+     "start": 3272,
+     "end": 3274,
+     "quote": "us"
+    },
+    {
+     "start": 4548,
+     "end": 4550,
+     "quote": "us"
+    },
+    {
+     "start": 4590,
+     "end": 4592,
+     "quote": "us"
+    },
+    {
+     "start": 5030,
+     "end": 5032,
+     "quote": "us"
+    },
+    {
+     "start": 6294,
+     "end": 6296,
+     "quote": "us"
+    },
+    {
+     "start": 7083,
+     "end": 7085,
+     "quote": "us"
+    },
+    {
+     "start": 7215,
+     "end": 7217,
+     "quote": "us"
+    },
+    {
+     "start": 10327,
+     "end": 10329,
+     "quote": "us"
+    },
+    {
+     "start": 10383,
+     "end": 10385,
+     "quote": "us"
+    },
+    {
+     "start": 11259,
+     "end": 11261,
+     "quote": "us"
+    },
+    {
+     "start": 11363,
+     "end": 11365,
+     "quote": "us"
+    },
+    {
+     "start": 12839,
+     "end": 12841,
+     "quote": "us"
+    },
+    {
+     "start": 12851,
+     "end": 12853,
+     "quote": "us"
+    },
+    {
+     "start": 12929,
+     "end": 12931,
+     "quote": "us"
+    },
+    {
+     "start": 14082,
+     "end": 14084,
+     "quote": "us"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 555,
+    "end": 557,
+    "quote": "we"
+   },
+   "meaning": {
+    "start": 523,
+    "end": 543,
+    "quote": "[Public Sector Body]"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 555,
+     "end": 557,
+     "quote": "we"
+    },
+    {
+     "start": 1677,
+     "end": 1679,
+     "quote": "we"
+    },
+    {
+     "start": 10284,
+     "end": 10286,
+     "quote": "we"
+    },
+    {
+     "start": 14385,
+     "end": 14387,
+     "quote": "we"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1931,
+    "end": 1944,
+    "quote": "Assigned IPRs"
+   },
+   "meaning": {
+    "start": 1952,
+    "end": 2641,
+    "quote": "any and all Intellectual Property Rights created or developed by you [arising under and in connection with [the Services Agreement] OR [your Employment Agreement] OR [the Secondment Agreement]], including: [Explanatory Note: Decide which of these types of intellectual property to include. If the assignment is intended to capture all intellectual property developed by the assigning party on behalf of, or for, the Public Sector Body, but there is no registered intellectual property, (a) should be retained and (b), (c) and (d) deleted.]\n\n(a) [any and all Intellectual Property Rights comprised in or relating to the Works;]\n\n(b) [the Patents;]\n\n(c) [the Designs;]\n\n(d) [the Trade Marks]"
+   },
+   "uses": [
+    {
+     "start": 1688,
+     "end": 1701,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 1829,
+     "end": 1842,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 1931,
+     "end": 1944,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 6539,
+     "end": 6552,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 7882,
+     "end": 7895,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 8173,
+     "end": 8186,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 8242,
+     "end": 8255,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 9791,
+     "end": 9804,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 10069,
+     "end": 10082,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 10354,
+     "end": 10367,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 10466,
+     "end": 10479,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 11088,
+     "end": 11101,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 11346,
+     "end": 11359,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 11465,
+     "end": 11478,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 11789,
+     "end": 11802,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 12027,
+     "end": 12040,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 12165,
+     "end": 12178,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 12283,
+     "end": 12296,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 13074,
+     "end": 13087,
+     "quote": "Assigned IPRs"
+    },
+    {
+     "start": 13839,
+     "end": 13852,
+     "quote": "Assigned IPRs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2805,
+    "end": 2812,
+    "quote": "Designs"
+   },
+   "meaning": {
+    "start": 2820,
+    "end": 2956,
+    "quote": "the registered designs [and registered design applications] [and unregistered designs], particulars of which are set out in Appendix [x]"
+   },
+   "uses": [
+    {
+     "start": 2609,
+     "end": 2616,
+     "quote": "Designs"
+    },
+    {
+     "start": 2664,
+     "end": 2671,
+     "quote": "Designs"
+    },
+    {
+     "start": 2805,
+     "end": 2812,
+     "quote": "Designs"
+    },
+    {
+     "start": 8009,
+     "end": 8016,
+     "quote": "Designs"
+    },
+    {
+     "start": 8955,
+     "end": 8962,
+     "quote": "Designs"
+    },
+    {
+     "start": 11040,
+     "end": 11047,
+     "quote": "Designs"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3211,
+    "end": 3231,
+    "quote": "Employment Agreement"
+   },
+   "meaning": {
+    "start": 3239,
+    "end": 3295,
+    "quote": "your contract of employment with us, dated [Insert Date]"
+   },
+   "uses": [
+    {
+     "start": 999,
+     "end": 1019,
+     "quote": "Employment Agreement"
+    },
+    {
+     "start": 2093,
+     "end": 2113,
+     "quote": "Employment Agreement"
+    },
+    {
+     "start": 2980,
+     "end": 3000,
+     "quote": "Employment Agreement"
+    },
+    {
+     "start": 3211,
+     "end": 3231,
+     "quote": "Employment Agreement"
+    },
+    {
+     "start": 4416,
+     "end": 4436,
+     "quote": "Employment Agreement"
+    },
+    {
+     "start": 4893,
+     "end": 4913,
+     "quote": "Employment Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3300,
+    "end": 3328,
+    "quote": "Intellectual Property Rights"
+   },
+   "meaning": {
+    "start": 3336,
+    "end": 3928,
+    "quote": "rights in patents, rights to inventions, copyright and related rights, trade marks, trade names and domain names, rights in get-up, rights in goodwill or to sue for passing off, rights in designs, rights in computer software, database rights, rights in confidential information (including know-how and trade secrets), in each case whether registered or unregistered and including all applications (or rights to apply) for, and renewals or extensions of, these rights and all similar or equivalent rights or forms of protection which may, now or in the future, subsist in any part of the world"
+   },
+   "uses": [
+    {
+     "start": 352,
+     "end": 380,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 456,
+     "end": 484,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 1594,
+     "end": 1622,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 1964,
+     "end": 1992,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 2510,
+     "end": 2538,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 3300,
+     "end": 3328,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 11856,
+     "end": 11884,
+     "quote": "Intellectual Property Rights"
+    },
+    {
+     "start": 13124,
+     "end": 13152,
+     "quote": "Intellectual Property Rights"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 4081,
+    "end": 4088,
+    "quote": "Patents"
+   },
+   "meaning": {
+    "start": 4096,
+    "end": 4183,
+    "quote": "the patents [and patent applications], particulars of which are set out in Appendix [x]"
+   },
+   "uses": [
+    {
+     "start": 2589,
+     "end": 2596,
+     "quote": "Patents"
+    },
+    {
+     "start": 3951,
+     "end": 3958,
+     "quote": "Patents"
+    },
+    {
+     "start": 4081,
+     "end": 4088,
+     "quote": "Patents"
+    },
+    {
+     "start": 8000,
+     "end": 8007,
+     "quote": "Patents"
+    },
+    {
+     "start": 9294,
+     "end": 9301,
+     "quote": "Patents"
+    },
+    {
+     "start": 9591,
+     "end": 9598,
+     "quote": "Patents"
+    },
+    {
+     "start": 11052,
+     "end": 11059,
+     "quote": "Patents"
+    },
+    {
+     "start": 13620,
+     "end": 13627,
+     "quote": "Patents"
+    },
+    {
+     "start": 13675,
+     "end": 13682,
+     "quote": "Patents"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 4468,
+    "end": 4488,
+    "quote": "Secondment Agreement"
+   },
+   "meaning": {
+    "start": 4496,
+    "end": 4613,
+    "quote": "the secondment agreement between [Insert Party] and us pursuant to which you were seconded to us, dated [Insert Date]"
+   },
+   "uses": [
+    {
+     "start": 1027,
+     "end": 1047,
+     "quote": "Secondment Agreement"
+    },
+    {
+     "start": 2123,
+     "end": 2143,
+     "quote": "Secondment Agreement"
+    },
+    {
+     "start": 3153,
+     "end": 3173,
+     "quote": "Secondment Agreement"
+    },
+    {
+     "start": 4207,
+     "end": 4227,
+     "quote": "Secondment Agreement"
+    },
+    {
+     "start": 4468,
+     "end": 4488,
+     "quote": "Secondment Agreement"
+    },
+    {
+     "start": 4920,
+     "end": 4940,
+     "quote": "Secondment Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 4947,
+    "end": 4965,
+    "quote": "Services Agreement"
+   },
+   "meaning": {
+    "start": 4973,
+    "end": 5052,
+    "quote": "the [Insert Name of Agreement] agreement between you and us dated [Insert Date]"
+   },
+   "uses": [
+    {
+     "start": 972,
+     "end": 990,
+     "quote": "Services Agreement"
+    },
+    {
+     "start": 2064,
+     "end": 2082,
+     "quote": "Services Agreement"
+    },
+    {
+     "start": 3180,
+     "end": 3198,
+     "quote": "Services Agreement"
+    },
+    {
+     "start": 4443,
+     "end": 4461,
+     "quote": "Services Agreement"
+    },
+    {
+     "start": 4637,
+     "end": 4655,
+     "quote": "Services Agreement"
+    },
+    {
+     "start": 4947,
+     "end": 4965,
+     "quote": "Services Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 5323,
+    "end": 5334,
+    "quote": "Trade Marks"
+   },
+   "meaning": {
+    "start": 5342,
+    "end": 5468,
+    "quote": "the trade marks [and trade mark applications] [and unregistered trade marks], particulars of which are set out in Appendix [x]"
+   },
+   "uses": [
+    {
+     "start": 2629,
+     "end": 2640,
+     "quote": "Trade Marks"
+    },
+    {
+     "start": 5323,
+     "end": 5334,
+     "quote": "Trade Marks"
+    },
+    {
+     "start": 8024,
+     "end": 8035,
+     "quote": "Trade Marks"
+    },
+    {
+     "start": 9214,
+     "end": 9225,
+     "quote": "Trade Marks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 5991,
+    "end": 5996,
+    "quote": "Works"
+   },
+   "meaning": {
+    "start": 6004,
+    "end": 6414,
+    "quote": "any materials, records, designs, drawings, results, reports, data, documents, papers, photographs, website designs, prints, video, images, graphics, logos, software, and all other works in whatever form, including hard copy and electronic form, created, developed and/or provided by you to us whether prior to, on or after the date of this letter of agreement [which are described in more detail in Appendix 1]"
+   },
+   "uses": [
+    {
+     "start": 489,
+     "end": 494,
+     "quote": "Works"
+    },
+    {
+     "start": 1627,
+     "end": 1632,
+     "quote": "Works"
+    },
+    {
+     "start": 2571,
+     "end": 2576,
+     "quote": "Works"
+    },
+    {
+     "start": 5991,
+     "end": 5996,
+     "quote": "Works"
+    },
+    {
+     "start": 11613,
+     "end": 11618,
+     "quote": "Works"
+    },
+    {
+     "start": 11719,
+     "end": 11724,
+     "quote": "Works"
+    },
+    {
+     "start": 15304,
+     "end": 15309,
+     "quote": "Works"
+    },
+    {
+     "start": 15393,
+     "end": 15398,
+     "quote": "Works"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 10387,
+    "end": 10401,
+    "quote": "at our request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 13470,
+    "end": 13541,
+    "quote": "if applicable under our organisational policy on rewards and incentives"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 13543,
+    "end": 13710,
+    "quote": "Save as set out in any such policy [Explanatory Note: Include the wording if Patents are being assigned.] [and/or section 40 of the Patents Act 1977, where applicable]"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 46,
+    "end": 58,
+    "quote": "[Date] 20[●]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 3282,
+    "end": 3295,
+    "quote": "[Insert Date]"
+   },
+   "note": "Date of another agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4600,
+    "end": 4613,
+    "quote": "[Insert Date]"
+   },
+   "note": "Date of another agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 5039,
+    "end": 5052,
+    "quote": "[Insert Date]"
+   },
+   "note": "Date of another agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 15271,
+    "end": 15287,
+    "quote": "………………………………………."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": {
+    "start": 6805,
+    "end": 6807,
+    "quote": "£1"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "at": {
+    "start": 6898,
+    "end": 6900,
+    "quote": "£1"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": {
+    "start": 7065,
+    "end": 7079,
+    "quote": "one pound (£1)"
+   },
+   "value": "1",
+   "currency": "GBP",
+   "role": "consideration",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 10193,
+    "end": 10215,
+    "quote": "agree and undertake to"
+   },
+   "action": {
+    "start": 10216,
+    "end": 10367,
+    "quote": "do all such further things and execute all such other documents, as we may reasonably require in order to give us the full benefit of the Assigned IPRs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 10193,
+    "end": 10215,
+    "quote": "agree and undertake to"
+   },
+   "action": {
+    "start": 10372,
+    "end": 10479,
+    "quote": "provide to us (at our request) all reasonable assistance with any proceedings relating to the Assigned IPRs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11816,
+    "end": 11824,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 11825,
+    "end": 11904,
+    "quote": "infringe the rights (including Intellectual Property Rights) of any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Warranty about the future. The present part ('does not') is a statement of fact.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": {
+    "start": 12806,
+    "end": 13203,
+    "quote": "indemnify, and keep indemnified, us and hold us harmless against all or any costs, claims, damages or expenses incurred by us or for which you may become liable arising out of or in connection with any claim or threatened claim that the use and/or exploitation of the Assigned IPRs infringes the rights (including the Intellectual Property Rights) of any third party and/or constitutes passing off"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'Hereby indemnify' has no separate trigger word. The text says 'for which you may become liable'; 'we' was probably meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 13414,
+    "end": 13432,
+    "quote": "may be entitled to"
+   },
+   "action": {
+    "start": 13433,
+    "end": 13469,
+    "quote": "further remuneration or compensation"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "exemption",
+   "trigger": {
+    "start": 13733,
+    "end": 13735,
+    "quote": "no"
+   },
+   "action": {
+    "start": 13736,
+    "end": 13852,
+    "quote": "further remuneration or compensation will become due to you as a consequence of your assignment of the Assigned IPRs"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Framed as your acknowledgement. It frees the Public Sector Body from paying more.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 14388,
+    "end": 14405,
+    "quote": "irrevocably agree"
+   },
+   "action": {
+    "start": 14448,
+    "end": 14567,
+    "quote": "exclusive jurisdiction to settle any dispute or claim that arises out of or in connection with this letter of agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cda"
+   ],
+   "at": {
+    "start": 2438,
+    "end": 2441,
+    "quote": "(a)"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cdb",
+    "cdc",
+    "cdd"
+   ],
+   "at": {
+    "start": 2465,
+    "end": 2481,
+    "quote": "(b), (c) and (d)"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 2944,
+    "end": 2956,
+    "quote": "Appendix [x]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 4171,
+    "end": 4183,
+    "quote": "Appendix [x]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cAx"
+   ],
+   "at": {
+    "start": 5456,
+    "end": 5468,
+    "quote": "Appendix [x]"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cA1"
+   ],
+   "at": {
+    "start": 6403,
+    "end": 6413,
+    "quote": "Appendix 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1.3",
+    "c1.4",
+    "c1.5"
+   ],
+   "at": {
+    "start": 8484,
+    "end": 8500,
+    "quote": "Clause 1.3 – 1.5"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c1.3"
+   ],
+   "at": {
+    "start": 8522,
+    "end": 8532,
+    "quote": "Clause 1.3"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c1.4"
+   ],
+   "at": {
+    "start": 8636,
+    "end": 8646,
+    "quote": "Clause 1.4"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c1.5"
+   ],
+   "at": {
+    "start": 8750,
+    "end": 8760,
+    "quote": "Clause 1.5"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 10790,
+    "end": 10801,
+    "quote": "this clause"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c4.6"
+   ],
+   "at": {
+    "start": 12201,
+    "end": 12211,
+    "quote": "Clause 4.6"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 13227,
+    "end": 13235,
+    "quote": "Clause 5"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 13268,
+    "end": 13279,
+    "quote": "this clause"
+   },
+   "note": "In a drafting note.",
+   "found_by": "settling"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n3",
+   "norm": "n4",
+   "at": {
+    "start": 13039,
+    "end": 13203,
+    "quote": "the use and/or exploitation of the Assigned IPRs infringes the rights (including the Intellectual Property Rights) of any third party and/or constitutes passing off"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

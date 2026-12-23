@@ -282,6 +282,7 @@
     "end": 121,
     "quote": "Co-Diagnostics, Inc."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 101,
@@ -436,6 +437,7 @@
     "quote": "PreCheck Health Services, Inc."
    },
    "note": "'DISTRIBUTOR' is left out because it also sits in the title 'DISTRIBUTOR AGREEMENT'.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 162,

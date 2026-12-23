@@ -194,7 +194,8 @@
     "Developer Remediation Contract",
     "Developer Address"
    ],
-   "note": "Name is blank. Also written as \"you\"."
+   "note": "Name is blank. Also written as \"you\".",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -210,7 +211,8 @@
    "note": "Name is blank and kind is not stated. Also written as \"we\" and \"us\".",
    "not_in": [
     "Building Owner Address"
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [

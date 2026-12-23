@@ -1,0 +1,633 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "8|1. The Electricity Boards"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "9|2. The Electricity Boards"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "10|3. The Electricity Boards"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "11|4. In order"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "12|5. Clauses 2"
+  },
+  {
+   "id": "a1",
+   "label": "Appendix 1",
+   "at": "14|APPENDIX 1"
+  },
+  {
+   "id": "a1a",
+   "label": "Appendix 1(a)",
+   "parent": "a1",
+   "at": "15|(a) Trade"
+  },
+  {
+   "id": "a1b",
+   "label": "Appendix 1(b)",
+   "parent": "a1",
+   "at": "20|(b) Trade"
+  },
+  {
+   "id": "a1c",
+   "label": "Appendix 1(c)",
+   "parent": "a1",
+   "at": "22|(c) Trade"
+  },
+  {
+   "id": "a1d",
+   "label": "Appendix 1(d)",
+   "parent": "a1",
+   "at": "27|(d) Trade"
+  },
+  {
+   "id": "a1e",
+   "label": "Appendix 1(e)",
+   "parent": "a1",
+   "at": "29|(e) Trade"
+  },
+  {
+   "id": "a2",
+   "label": "Appendix 2",
+   "at": "33|APPENDIX 2"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pCO",
+   "name": "The Electricity Council",
+   "kind": "public_body",
+   "role": "Council",
+   "aliases": [
+    "ELECTRICITY COUNCIL",
+    "Electricity Council",
+    "Council"
+   ],
+   "not_in": [
+    "National Joint Industrial Council",
+    "National Joint Council"
+   ],
+   "at": "2|THE ELECTRICITY COUNCIL",
+   "standing": "contracting"
+  },
+  {
+   "id": "pNS",
+   "name": "North of Scotland Hydro-Electric Board",
+   "kind": "public_body",
+   "aliases": [
+    "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+   ],
+   "at": "2|NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD",
+   "standing": "contracting"
+  },
+  {
+   "id": "pSS",
+   "name": "South of Scotland Electricity Board",
+   "kind": "public_body",
+   "aliases": [
+    "SOUTH OF SCOTLAND ELECTRICITY BOARD"
+   ],
+   "at": "2|SOUTH OF SCOTLAND ELECTRICITY BOARD",
+   "standing": "contracting"
+  },
+  {
+   "id": "pCE",
+   "name": "Central Electricity Generating Board",
+   "kind": "public_body",
+   "at": "4|Central Electricity Generating Board",
+   "note": "The Council signs on its behalf (recital 2).",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA36",
+   "name": "London Electricity Board",
+   "kind": "public_body",
+   "at": "36|London Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA37",
+   "name": "South Eastern Electricity Board",
+   "kind": "public_body",
+   "at": "37|South Eastern Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA38",
+   "name": "Southern Electricity Board",
+   "kind": "public_body",
+   "at": "38|Southern Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA39",
+   "name": "South Western Electricity Board",
+   "kind": "public_body",
+   "at": "39|South Western Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA40",
+   "name": "Eastern Electricity Board",
+   "kind": "public_body",
+   "at": "40|Eastern Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "not_in": [
+    "South Eastern Electricity Board",
+    "North Eastern Electricity Board"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "pA41",
+   "name": "East Midlands Electricity Board",
+   "kind": "public_body",
+   "at": "41|East Midlands Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA42",
+   "name": "Midlands Electricity Board",
+   "kind": "public_body",
+   "at": "42|Midlands Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "not_in": [
+    "East Midlands Electricity Board"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "pA43",
+   "name": "South Wales Electricity Board",
+   "kind": "public_body",
+   "at": "43|South Wales Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA44",
+   "name": "Merseyside and North Wales Electricity Board",
+   "kind": "public_body",
+   "at": "44|Merseyside and North Wales Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA45",
+   "name": "Yorkshire Electricity Board",
+   "kind": "public_body",
+   "at": "45|Yorkshire Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA46",
+   "name": "North Eastern Electricity Board",
+   "kind": "public_body",
+   "at": "46|North Eastern Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pA47",
+   "name": "North Western Electricity Board",
+   "kind": "public_body",
+   "at": "47|North Western Electricity Board",
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU16",
+   "name": "Amalgamated Union of Engineering and Foundry Workers",
+   "kind": "company",
+   "at": "16|Amalgamated Union of Engineering and Foundry Workers",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU17",
+   "name": "Electrical, Electronic and Telecommunications Union—Plumbing Trades Union",
+   "kind": "company",
+   "at": "17|Electrical, Electronic and Telecommunications Union—Plumbing Trades Union",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU18",
+   "name": "General and Municipal Workers Union",
+   "kind": "company",
+   "at": "18|General and Municipal Workers Union",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU19",
+   "name": "Transport and General Workers Union",
+   "kind": "company",
+   "at": "19|Transport and General Workers Union",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU21",
+   "name": "National Federation of Construction Unions",
+   "kind": "company",
+   "at": "21|National Federation of Construction Unions",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU23",
+   "name": "Clerical and Administrative Workers Union",
+   "kind": "company",
+   "at": "23|Clerical and Administrative Workers Union",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU24",
+   "name": "National and Local Government Officers Association",
+   "kind": "company",
+   "at": "24|National and Local Government Officers Association",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU28",
+   "name": "Electrical Power Engineers Association",
+   "kind": "company",
+   "at": "28|Electrical Power Engineers Association",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pU30",
+   "name": "Association of Managerial Electrical Executives",
+   "kind": "company",
+   "at": "30|Association of Managerial Electrical Executives",
+   "note": "One of \"the Unions\".",
+   "standing": "contracting"
+  },
+  {
+   "id": "pEM",
+   "name": "Electricity Board employees",
+   "kind": "class",
+   "aliases": [
+    "employees",
+    "employee"
+   ],
+   "at": "7|Electricity Board employees",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|Council",
+   "meaning": "2|THE ELECTRICITY COUNCIL",
+   "party": "pCO"
+  },
+  {
+   "id": "d2",
+   "term": "2|Employers",
+   "meaning": "2|THE ELECTRICITY COUNCIL >> THE SOUTH OF SCOTLAND ELECTRICITY BOARD"
+  },
+  {
+   "id": "d3",
+   "term": "2|Unions",
+   "meaning": "2|TRADE UNIONS whose names are set out in the Appendix 1 to this Agreement",
+   "note": "A label for the nine unions named in Appendix 1, so it has no party of its own."
+  },
+  {
+   "id": "d4",
+   "term": "4#1|Electricity Board",
+   "meaning": "4|the Council, the North of Scotland >> their predecessors",
+   "note": "A label for the sixteen boards named in Appendix 2, so it has no party of its own."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "9|on the termination of their contract of employment for reasons of redundancy"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1970-01-20",
+   "role": "agreement",
+   "at": "2|Twentieth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1969-12-18",
+   "role": "other",
+   "at": "6|eighteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1970-01-14",
+   "role": "other",
+   "at": "6|fourteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1970-01-13",
+   "role": "other",
+   "at": "6|thirteenth day of January One thousand nine hundred and seventy"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1969-12-16",
+   "role": "other",
+   "at": "6|sixteenth day of December One thousand nine hundred and sixty-nine"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1969-12-19",
+   "role": "other",
+   "at": "6|nineteenth day of December One thousand nine hundred and sixty-nine"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "8#1|shall",
+   "action": "8|apply to the First Secretary of State >> to which this Agreement applies",
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "9|shall have a right to",
+   "action": "9|payments on the termination of their contract of employment >> any statutory modification thereof",
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "10|are willing to",
+   "action": "10|submit to such a tribunal >> under Part I of the Redundancy Payments Act 1965",
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "note": "\"Willing to submit\" read as an agreement to submit."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "11#3|shall",
+   "action": "11|be incorporated into each individual contract of employment >> incorporate by reference",
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47"
+   ],
+   "counterparties": [
+    "pEM",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "note": "The Boards are taken as the makers of the employment contracts."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": "2|Appendix 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "a2"
+   ],
+   "at": "4|Appendix 2"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": "6|Appendix 1"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this clause"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "9|this paragraph"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "at": "12|Clauses 2 to 4"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "12|Clause 1"
+  }
+ ],
+ "consequences": [],
+ "end": "13|AS WITNESS",
+ "notes": "\"The Electricity Boards\" and \"the Unions\" are labels for bodies named one by one in the appendices, so duties are linked to each named body."
+}

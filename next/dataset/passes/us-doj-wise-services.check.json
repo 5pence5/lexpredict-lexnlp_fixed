@@ -1,0 +1,37 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 235,
+ "not_shown": [
+  "a18",
+  "a22",
+  "a34",
+  "d16",
+  "d23",
+  "l20",
+  "l6",
+  "l8",
+  "n2",
+  "n38",
+  "r13",
+  "r17",
+  "t12",
+  "t36",
+  "x11",
+  "x17"
+ ],
+ "disputed": {
+  "x12": {
+   "why": "Later readers split on kind: joined by \"and\" to \"If Defendant fails to cure\": a second cumulative condition / \"in the absence of\" works like \"without\": an exception",
+   "should": "condition"
+  },
+  "n14": {
+   "why": "Later readers split on bearers: remaining Settlement Agreement payments are owed by Defendant, [15]-[16], not the wider \"Company\" / Sentence's Company means Wise, WCCI and/or DFA, who owe remaining payments",
+   "should": "Wise Services, Inc."
+  },
+  "n46": {
+   "why": "Later readers split on amounts: $50,000 only identifies the triggering payment; signing and filing involves no sum / \"initial $50,000 payment\" receipt triggers the filing duty",
+   "should": "(none)"
+  }
+ }
+}

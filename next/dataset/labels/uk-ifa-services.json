@@ -1,0 +1,1885 @@
+{
+ "format": "1.0",
+ "id": "uk-ifa-services",
+ "language": "en",
+ "title": "Sample service level agreement with an independent financial adviser",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "services",
+ "split": "dev",
+ "group": "ifa-services",
+ "publisher": "Homes England",
+ "page": "https://www.gov.uk/guidance/capital-funding-guide/1-shared-ownership",
+ "url": "https://assets.publishing.service.gov.uk/media/580769b0e5274a67eb000012/Sample_IFA_SLA.doc",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "7bd1fdca54d21627f2fc849b00c16ec899b41d47a8b67e2330be194d4c59afcf",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cGeneral",
+   "label": "General",
+   "at": {
+    "start": 846,
+    "end": 1868,
+    "quote": "General\n\n(IFA name) agree to: -\n\nMaintain all necessary registrations, licences and other regulatory requirements needed to carry out services as a mortgage arranger and to act within them.\n\nThat they are independent mortgage consultants and will offer impartial advice to all clients that are referred by (RP/LHBA name).\n\nMake clear in an introductory letter given to all applicants before the interview the status of the advice……………………offer, the fact that the services are optional and that is not part of(RP/LHBA name) or employed directly by them but acts on their behalf.\n\nRespond to complaints within the timescales set out in (RP/LHBAs) Complaints Procedure and in the spirit of that procedure.\n\nNo charges will be made to (RP/LHBA name) or the client for any aborted purchases regardless of the amount of work involved. However, a minimal charge, prior agreed with the RP/LHBA, is chargeable on small loans.\n\nOperate with an Equal Opportunities Policy.\n\nTo return all telephone messages within 24 hours of receipt."
+   },
+   "heading": "General",
+   "found_by": "ab"
+  },
+  {
+   "id": "cFinancial_Interviews",
+   "label": "Financial Interviews",
+   "at": {
+    "start": 1870,
+    "end": 5619,
+    "quote": "Financial Interviews\n\nAgree to: -\n\nCarry out detailed financial interviews with all applicants going ahead with a low cost home ownership scheme.\n\nThere are two levels of financial assessment/interview depending on the services required of IFAs by their regional LHBA as follows:\n\n• responsibility for all financial eligibility assessments of applicants for government-funded affordable home ownership products; or\n\n• responsibility for complimentary in-depth financial assessments following an initial headline affordability assessment conducted by the LHBA.\n\n(IFA name) needs to be conversant with the Agency’s affordability calculators. If required to conduct all financial eligibility interviews/assessments this should involve using either the Agency’s affordability calculator and guidance or a methodology of comparable standard.\n\nIf required to produce a more in-depth financial assessment, (insert IFA name) are still required to use income multipliers and percentage of income targets that align with those in the Agency’s affordability calculator and associated guidance. These have been set at levels which reflect the current difficulties for first time buyers in obtaining mortgage finance and with the aim of ensuring applicants can sustain their mortgage commitments long-term.\n\nTo calculate mortgage ability on the basis of a range of income multipliers between 2.5- 4 for joint applications and 3-4 times income for single applications. If using household income, 30 – 45% of household income is considered to be in the acceptable range for housing costs as a percentage of disposable income. For the purpose of income assessment, we assume that disposable income is equivalent to 74% of gross income (this takes account of tax and national insurance commitments less regular debt and outgoings.\n\n(insert IFA name) will endeavour to carry out financial interviews, within an average of four working days and within no more than eight days of request.\n\nRespond to feedback from customer satisfaction surveys on financial interviews raised by (RP/LHBA name).\n\nTo provide credit reference checks for applicants within 24 hours of request and to inform (RP/LHBA name) immediately in writing.\n\nProvide(RSL/HBA name) with a weekly progress report by 1 p.m. every Friday with a list of all applicants who have attended a financial interview and are proceeding with a mortgage application.\n\nFill in the standard Interview form supplied by (RP/LHBA name) to record the outcome of all financial interviews. This will be given to / posted to………………….within 24 hours of the interview, along with all documents collected at the interview.\n\nRSL/LHBA agrees to: -\n\nMaintain quality standards of applicants invited to interview, by checking at application stage for:\n\nIncome/savings\n\nEmployment\n\nResidency\n\nSend out written requests to ensure that applicants bring all the necessary documentation to the interview.\n\nCopy application form and other documentation to…………………..at least two days before the financial interview.\n\nSend out a customer satisfaction form to all interviewed applicants with the offer letter.\n\nOn the basis of the information on the interview query form, decide whether an applicant goes ahead with low cost home ownership and to inform……………………………..of the decision within 48 hours.\n\nIn addition to (and resulting from) the financial assessment, LHBAs are required to provide all applicants with an indicative mortgage level, showing how much they could expect to borrow, as well as estimated mortgage repayment levels. LHBAs are required to ensure that applicants purchase the maximum share they can afford to sustain at the outset.\n\nAny changes to the indicative mortgage level are to be highlighted to RPs selling the units."
+   },
+   "heading": "Financial Interviews",
+   "found_by": "ab"
+  },
+  {
+   "id": "cMortgage_products",
+   "label": "Mortgage products",
+   "at": {
+    "start": 5621,
+    "end": 5745,
+    "quote": "Mortgage products\n\n(IFA Name) agree to:\n\nKeep (RP/LHBA name) Sales Manager regularly updated on mortgage products available."
+   },
+   "heading": "Mortgage products",
+   "found_by": "ab"
+  },
+  {
+   "id": "cMortgage_Arranging",
+   "label": "Mortgage Arranging",
+   "at": {
+    "start": 5747,
+    "end": 6088,
+    "quote": "Mortgage Arranging\n\n‘Package’ mortgages for applicants for low cost homeownership requested by the applicant, obtaining all necessary references and supporting information.\n\nEndeavour to obtain mortgage offers within four weeks of application.\n\nRSL/LHBA name agree to: -\n\nInform……………………………….immediately if an applicant withdraws from a sale."
+   },
+   "heading": "Mortgage Arranging",
+   "found_by": "ab"
+  },
+  {
+   "id": "cLiaison",
+   "label": "Liaison",
+   "at": {
+    "start": 6090,
+    "end": 6566,
+    "quote": "Liaison\n\nAgree to:\n\nAttend regular liaison meetings (at least quarterly) with (RP/LHBA name) staff.\n\nAttend an annual review meeting with the Sales Manager and Sales Team Leader(s) to review terms of business and performance standards.\n\nHave staff available in office to answer basic queries five days a week in office hours.\n\nThe following text, describing our company and services, should be included on the information sheet that (RP/LHBA name) give to prospective clients."
+   },
+   "heading": "Liaison",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "IFA",
+   "kind": "company",
+   "at": {
+    "start": 97,
+    "end": 100,
+    "quote": "IFA"
+   },
+   "role": "IFA",
+   "aliases": [
+    "IFA name",
+    "IFA Name",
+    "IFAs"
+   ],
+   "note": "blank template; name not filled in",
+   "not_in": [
+    "Sample IFA Service Level Agreement"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 97,
+     "end": 105,
+     "quote": "IFA name"
+    },
+    {
+     "start": 160,
+     "end": 168,
+     "quote": "IFA name"
+    },
+    {
+     "start": 695,
+     "end": 699,
+     "quote": "IFAs"
+    },
+    {
+     "start": 736,
+     "end": 739,
+     "quote": "IFA"
+    },
+    {
+     "start": 856,
+     "end": 864,
+     "quote": "IFA name"
+    },
+    {
+     "start": 2110,
+     "end": 2114,
+     "quote": "IFAs"
+    },
+    {
+     "start": 2432,
+     "end": 2440,
+     "quote": "IFA name"
+    },
+    {
+     "start": 2777,
+     "end": 2785,
+     "quote": "IFA name"
+    },
+    {
+     "start": 3693,
+     "end": 3701,
+     "quote": "IFA name"
+    },
+    {
+     "start": 5641,
+     "end": 5649,
+     "quote": "IFA Name"
+    },
+    {
+     "start": 6629,
+     "end": 6637,
+     "quote": "IFA name"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "RP/LHBA",
+   "kind": "company",
+   "at": {
+    "start": 137,
+    "end": 144,
+    "quote": "RP/LHBA"
+   },
+   "role": "RP/LHBA",
+   "aliases": [
+    "RP/LHBA name",
+    "RP/LHBAs",
+    "RSL/LHBA",
+    "RSL/LHBA name",
+    "RSL/HBA name",
+    "LHBA",
+    "LHBAs"
+   ],
+   "note": "blank template; RSL/HBA and RSL/LHBA taken as the same party",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 137,
+     "end": 149,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 231,
+     "end": 243,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 753,
+     "end": 765,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 1153,
+     "end": 1165,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 1354,
+     "end": 1366,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 1480,
+     "end": 1488,
+     "quote": "RP/LHBAs"
+    },
+    {
+     "start": 1577,
+     "end": 1589,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 1723,
+     "end": 1730,
+     "quote": "RP/LHBA"
+    },
+    {
+     "start": 2133,
+     "end": 2137,
+     "quote": "LHBA"
+    },
+    {
+     "start": 2424,
+     "end": 2428,
+     "quote": "LHBA"
+    },
+    {
+     "start": 3930,
+     "end": 3942,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 4038,
+     "end": 4050,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 4085,
+     "end": 4097,
+     "quote": "RSL/HBA name"
+    },
+    {
+     "start": 4320,
+     "end": 4332,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 4514,
+     "end": 4522,
+     "quote": "RSL/LHBA"
+    },
+    {
+     "start": 5238,
+     "end": 5243,
+     "quote": "LHBAs"
+    },
+    {
+     "start": 5412,
+     "end": 5417,
+     "quote": "LHBAs"
+    },
+    {
+     "start": 5668,
+     "end": 5680,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 5992,
+     "end": 6005,
+     "quote": "RSL/LHBA name"
+    },
+    {
+     "start": 6169,
+     "end": 6181,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 6524,
+     "end": 6536,
+     "quote": "RP/LHBA name"
+    },
+    {
+     "start": 6702,
+     "end": 6714,
+     "quote": "RSL/HBA name"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "customer",
+   "kind": "class",
+   "at": {
+    "start": 498,
+    "end": 506,
+    "quote": "customer"
+   },
+   "role": "customer",
+   "aliases": [
+    "customer(s)",
+    "client",
+    "clients",
+    "applicant",
+    "applicants"
+   ],
+   "not_in": [
+    "customer satisfaction"
+   ],
+   "note": "Not a signatory. Listed because unit 4 gives the customer a right. The form says customer, client and applicant for the same people.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 377,
+     "end": 388,
+     "quote": "customer(s)"
+    },
+    {
+     "start": 498,
+     "end": 506,
+     "quote": "customer"
+    },
+    {
+     "start": 640,
+     "end": 648,
+     "quote": "customer"
+    },
+    {
+     "start": 1123,
+     "end": 1130,
+     "quote": "clients"
+    },
+    {
+     "start": 1219,
+     "end": 1229,
+     "quote": "applicants"
+    },
+    {
+     "start": 1598,
+     "end": 1604,
+     "quote": "client"
+    },
+    {
+     "start": 1954,
+     "end": 1964,
+     "quote": "applicants"
+    },
+    {
+     "start": 2213,
+     "end": 2223,
+     "quote": "applicants"
+    },
+    {
+     "start": 3103,
+     "end": 3113,
+     "quote": "applicants"
+    },
+    {
+     "start": 3985,
+     "end": 3995,
+     "quote": "applicants"
+    },
+    {
+     "start": 4171,
+     "end": 4181,
+     "quote": "applicants"
+    },
+    {
+     "start": 4567,
+     "end": 4577,
+     "quote": "applicants"
+    },
+    {
+     "start": 4719,
+     "end": 4729,
+     "quote": "applicants"
+    },
+    {
+     "start": 4952,
+     "end": 4962,
+     "quote": "applicants"
+    },
+    {
+     "start": 5066,
+     "end": 5075,
+     "quote": "applicant"
+    },
+    {
+     "start": 5272,
+     "end": 5282,
+     "quote": "applicants"
+    },
+    {
+     "start": 5446,
+     "end": 5456,
+     "quote": "applicants"
+    },
+    {
+     "start": 5791,
+     "end": 5801,
+     "quote": "applicants"
+    },
+    {
+     "start": 5846,
+     "end": 5855,
+     "quote": "applicant"
+    },
+    {
+     "start": 6056,
+     "end": 6065,
+     "quote": "applicant"
+    },
+    {
+     "start": 6558,
+     "end": 6565,
+     "quote": "clients"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p3",
+   "name": "RPs",
+   "kind": "class",
+   "at": {
+    "start": 5597,
+    "end": 5600,
+    "quote": "RPs"
+   },
+   "note": "Providers selling the units, who are told of changes. Could be read as the RP side of RP/LHBA.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 5597,
+     "end": 5600,
+     "quote": "RPs"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 553,
+    "end": 631,
+    "quote": "as long as the supplier meets guidelines outlined in the Capital Funding Guide"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 633,
+    "end": 726,
+    "quote": "If the customer is interested and makes the choice to use the IFAs mortgage arranging service"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 1701,
+    "end": 1730,
+    "quote": "prior agreed with the RP/LHBA"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 2072,
+    "end": 2137,
+    "quote": "depending on the services required of IFAs by their regional LHBA"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2510,
+    "end": 2581,
+    "quote": "If required to conduct all financial eligibility interviews/assessments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2708,
+    "end": 2767,
+    "quote": "If required to produce a more in-depth financial assessment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6050,
+    "end": 6087,
+    "quote": "if an applicant withdraws from a sale"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": {
+    "start": 1848,
+    "end": 1856,
+    "quote": "24 hours"
+   },
+   "role": "deadline",
+   "value": "24",
+   "unit": "hour",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": {
+    "start": 3774,
+    "end": 3791,
+    "quote": "four working days"
+   },
+   "role": "deadline",
+   "value": "4",
+   "unit": "business_day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": {
+    "start": 3816,
+    "end": 3826,
+    "quote": "eight days"
+   },
+   "role": "deadline",
+   "value": "8",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": {
+    "start": 4003,
+    "end": 4011,
+    "quote": "24 hours"
+   },
+   "role": "deadline",
+   "value": "24",
+   "unit": "hour",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": {
+    "start": 4433,
+    "end": 4441,
+    "quote": "24 hours"
+   },
+   "role": "deadline",
+   "value": "24",
+   "unit": "hour",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "at": {
+    "start": 4853,
+    "end": 4861,
+    "quote": "two days"
+   },
+   "role": "deadline",
+   "value": "2",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "at": {
+    "start": 5165,
+    "end": 5173,
+    "quote": "48 hours"
+   },
+   "role": "deadline",
+   "value": "48",
+   "unit": "hour",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "at": {
+    "start": 5964,
+    "end": 5974,
+    "quote": "four weeks"
+   },
+   "role": "deadline",
+   "value": "4",
+   "unit": "week",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": {
+    "start": 6601,
+    "end": 6613,
+    "quote": "………………………….."
+   },
+   "role": "signature",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": {
+    "start": 6674,
+    "end": 6686,
+    "quote": "………………………….."
+   },
+   "role": "signature",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "before",
+   "at": {
+    "start": 1230,
+    "end": 1250,
+    "quote": "before the interview"
+   },
+   "anchor": {
+    "start": 1241,
+    "end": 1250,
+    "quote": "interview"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 1446,
+    "end": 1510,
+    "quote": "within the timescales set out in (RP/LHBAs) Complaints Procedure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 1841,
+    "end": 1867,
+    "quote": "within 24 hours of receipt"
+   },
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 1860,
+    "end": 1867,
+    "quote": "receipt"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 3753,
+    "end": 3791,
+    "quote": "within an average of four working days"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 3830,
+    "end": 3837,
+    "quote": "request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 3796,
+    "end": 3837,
+    "quote": "within no more than eight days of request"
+   },
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 3830,
+    "end": 3837,
+    "quote": "request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 3996,
+    "end": 4022,
+    "quote": "within 24 hours of request"
+   },
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4015,
+    "end": 4022,
+    "quote": "request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 4052,
+    "end": 4063,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "at": {
+    "start": 4129,
+    "end": 4151,
+    "quote": "by 1 p.m. every Friday"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": {
+    "start": 4426,
+    "end": 4458,
+    "quote": "within 24 hours of the interview"
+   },
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4449,
+    "end": 4458,
+    "quote": "interview"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "at": {
+    "start": 4844,
+    "end": 4892,
+    "quote": "at least two days before the financial interview"
+   },
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 4873,
+    "end": 4892,
+    "quote": "financial interview"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": {
+    "start": 5158,
+    "end": 5173,
+    "quote": "within 48 hours"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 5957,
+    "end": 5989,
+    "quote": "within four weeks of application"
+   },
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 5978,
+    "end": 5989,
+    "quote": "application"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": {
+    "start": 6038,
+    "end": 6049,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "relation": "during",
+   "at": {
+    "start": 6143,
+    "end": 6161,
+    "quote": "at least quarterly"
+   },
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1",
+   "found_by": "settling"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": {
+    "start": 3352,
+    "end": 3360,
+    "quote": "30 – 45%"
+   },
+   "role": "affordability range",
+   "base": {
+    "start": 3334,
+    "end": 3350,
+    "quote": "household income"
+   },
+   "note": "range 30 to 45",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": {
+    "start": 3569,
+    "end": 3572,
+    "quote": "74%"
+   },
+   "value": "74",
+   "role": "income assumption",
+   "base": {
+    "start": 3576,
+    "end": 3588,
+    "quote": "gross income"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 170,
+    "end": 174,
+    "quote": "will"
+   },
+   "action": {
+    "start": 175,
+    "end": 302,
+    "quote": "provide an independent financial assessment service to (RP/LHBA name) to establish the affordability of low cost home ownership"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 507,
+    "end": 510,
+    "quote": "can"
+   },
+   "action": {
+    "start": 511,
+    "end": 552,
+    "quote": "choose where they get their mortgage from"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 740,
+    "end": 744,
+    "quote": "must"
+   },
+   "action": {
+    "start": 745,
+    "end": 766,
+    "quote": "advise (RP/LHBA name)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 879,
+    "end": 1011,
+    "quote": "Maintain all necessary registrations, licences and other regulatory requirements needed to carry out services as a mortgage arranger"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1019,
+    "end": 1034,
+    "quote": "act within them"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 1088,
+    "end": 1092,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1093,
+    "end": 1166,
+    "quote": "offer impartial advice to all clients that are referred by (RP/LHBA name)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1169,
+    "end": 1421,
+    "quote": "Make clear in an introductory letter given to all applicants before the interview the status of the advice……………………offer, the fact that the services are optional and that is not part of(RP/LHBA name) or employed directly by them but acts on their behalf"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "Counterparty is the applicant, who gets the letter.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1424,
+    "end": 1546,
+    "quote": "Respond to complaints within the timescales set out in (RP/LHBAs) Complaints Procedure and in the spirit of that procedure"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 1549,
+    "end": 1564,
+    "quote": "No charges will"
+   },
+   "action": {
+    "start": 1565,
+    "end": 1672,
+    "quote": "be made to (RP/LHBA name) or the client for any aborted purchases regardless of the amount of work involved"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: IFA is the one who would charge and must not / Exemption of those who would pay: RP/LHBA and client LATER Should be: IFA"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 1732,
+    "end": 1745,
+    "quote": "is chargeable"
+   },
+   "action": {
+    "start": 1683,
+    "end": 1760,
+    "quote": "a minimal charge, prior agreed with the RP/LHBA, is chargeable on small loans"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1763,
+    "end": 1805,
+    "quote": "Operate with an Equal Opportunities Policy"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 866,
+    "end": 874,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 1811,
+    "end": 1840,
+    "quote": "return all telephone messages"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 1905,
+    "end": 2014,
+    "quote": "Carry out detailed financial interviews with all applicants going ahead with a low cost home ownership scheme"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No party is printed; the interviews are the IFA's service.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 2153,
+    "end": 2171,
+    "quote": "responsibility for"
+   },
+   "action": {
+    "start": 2172,
+    "end": 2280,
+    "quote": "all financial eligibility assessments of applicants for government-funded affordable home ownership products"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "One of two alternative levels of service. Could be read as description only.",
+   "found_by": "b"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 2288,
+    "end": 2306,
+    "quote": "responsibility for"
+   },
+   "action": {
+    "start": 2307,
+    "end": 2428,
+    "quote": "complimentary in-depth financial assessments following an initial headline affordability assessment conducted by the LHBA"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "One of two alternative levels of service. Could be read as description only.",
+   "found_by": "b"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 2442,
+    "end": 2450,
+    "quote": "needs to"
+   },
+   "action": {
+    "start": 2451,
+    "end": 2508,
+    "quote": "be conversant with the Agency’s affordability calculators"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 2587,
+    "end": 2593,
+    "quote": "should"
+   },
+   "action": {
+    "start": 2594,
+    "end": 2705,
+    "quote": "involve using either the Agency’s affordability calculator and guidance or a methodology of comparable standard"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 2787,
+    "end": 2808,
+    "quote": "are still required to"
+   },
+   "action": {
+    "start": 2809,
+    "end": 2951,
+    "quote": "use income multipliers and percentage of income targets that align with those in the Agency’s affordability calculator and associated guidance"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 3168,
+    "end": 3323,
+    "quote": "calculate mortgage ability on the basis of a range of income multipliers between 2.5- 4 for joint applications and 3-4 times income for single applications"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a4",
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 3703,
+    "end": 3707,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3708,
+    "end": 3751,
+    "quote": "endeavour to carry out financial interviews"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 3840,
+    "end": 3943,
+    "quote": "Respond to feedback from customer satisfaction surveys on financial interviews raised by (RP/LHBA name)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 3949,
+    "end": 3995,
+    "quote": "provide credit reference checks for applicants"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 4030,
+    "end": 4074,
+    "quote": "inform (RP/LHBA name) immediately in writing"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 4077,
+    "end": 4268,
+    "quote": "Provide(RSL/HBA name) with a weekly progress report by 1 p.m. every Friday with a list of all applicants who have attended a financial interview and are proceeding with a mortgage application"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 1892,
+    "end": 1900,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 4271,
+    "end": 4383,
+    "quote": "Fill in the standard Interview form supplied by (RP/LHBA name) to record the outcome of all financial interviews"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 4390,
+    "end": 4394,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4395,
+    "end": 4511,
+    "quote": "be given to / posted to………………….within 24 hours of the interview, along with all documents collected at the interview"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4537,
+    "end": 4676,
+    "quote": "Maintain quality standards of applicants invited to interview, by checking at application stage for:\n\nIncome/savings\n\nEmployment\n\nResidency"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4678,
+    "end": 4784,
+    "quote": "Send out written requests to ensure that applicants bring all the necessary documentation to the interview"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4787,
+    "end": 4844,
+    "quote": "Copy application form and other documentation to………………….."
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 4895,
+    "end": 4984,
+    "quote": "Send out a customer satisfaction form to all interviewed applicants with the offer letter"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5048,
+    "end": 5115,
+    "quote": "decide whether an applicant goes ahead with low cost home ownership"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 4523,
+    "end": 4532,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5123,
+    "end": 5157,
+    "quote": "inform……………………………..of the decision"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 5244,
+    "end": 5259,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 5260,
+    "end": 5410,
+    "quote": "provide all applicants with an indicative mortgage level, showing how much they could expect to borrow, as well as estimated mortgage repayment levels"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 5418,
+    "end": 5433,
+    "quote": "are required to"
+   },
+   "action": {
+    "start": 5434,
+    "end": 5524,
+    "quote": "ensure that applicants purchase the maximum share they can afford to sustain at the outset"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: duty is performed towards applicants, the customer / LHBA's duty; other side of the agreement is IFA Should be: customer"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 5572,
+    "end": 5578,
+    "quote": "are to"
+   },
+   "action": {
+    "start": 5579,
+    "end": 5618,
+    "quote": "be highlighted to RPs selling the units"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "passive; taken as the LHBA's duty",
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 5651,
+    "end": 5659,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 5662,
+    "end": 5744,
+    "quote": "Keep (RP/LHBA name) Sales Manager regularly updated on mortgage products available"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": {
+    "start": 5767,
+    "end": 5918,
+    "quote": "‘Package’ mortgages for applicants for low cost homeownership requested by the applicant, obtaining all necessary references and supporting information"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "trigger": {
+    "start": 5651,
+    "end": 5659,
+    "quote": "agree to"
+   },
+   "note": "No \"agree to\" is printed under this heading; taken from the heading before.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "action": {
+    "start": 5921,
+    "end": 5956,
+    "quote": "Endeavour to obtain mortgage offers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "trigger": {
+    "start": 5651,
+    "end": 5659,
+    "quote": "agree to"
+   },
+   "note": "No \"agree to\" is printed under this heading; taken from the heading before.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 6006,
+    "end": 6014,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 6019,
+    "end": 6038,
+    "quote": "Inform………………………………."
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 6099,
+    "end": 6107,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 6110,
+    "end": 6188,
+    "quote": "Attend regular liaison meetings (at least quarterly) with (RP/LHBA name) staff"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No party is printed; the meetings are with RP/LHBA staff, so the IFA is meant.",
+   "deadlines": [
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 6099,
+    "end": 6107,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 6191,
+    "end": 6324,
+    "quote": "Attend an annual review meeting with the Sales Manager and Sales Team Leader(s) to review terms of business and performance standards"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No party is printed; the meetings are with RP/LHBA staff, so the IFA is meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 6099,
+    "end": 6107,
+    "quote": "Agree to"
+   },
+   "action": {
+    "start": 6327,
+    "end": 6414,
+    "quote": "Have staff available in office to answer basic queries five days a week in office hours"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No party is printed; the meetings are with RP/LHBA staff, so the IFA is meant.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 6474,
+    "end": 6480,
+    "quote": "should"
+   },
+   "action": {
+    "start": 6481,
+    "end": 6565,
+    "quote": "be included on the information sheet that (RP/LHBA name) give to prospective clients"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "\"Our company\" is the IFA.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [],
+ "consequences": []
+}

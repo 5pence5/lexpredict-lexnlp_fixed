@@ -1,0 +1,23 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 58,
+ "not_shown": [
+  "n6",
+  "x4"
+ ],
+ "disputed": {
+  "p5": {
+   "why": "'U.S. Department of Housing and Urban Development' names the department, while the party defined is the Secretary.",
+   "should": "aliases: HUD"
+  },
+  "l1": {
+   "why": "Later readers split on relation: minimum cure period: Surety may assert only once at least 30 days have passed / \"reasonable period ... in which to cure\", at least 30 days from receipt",
+   "should": "after"
+  },
+  "n5": {
+   "why": "Later readers split on real: same norm as \"the penal sum\"; thing before the trigger stays outside the action LATER / \"aggregate liability ... is limited to\": exemption",
+   "should": "no"
+  }
+ }
+}

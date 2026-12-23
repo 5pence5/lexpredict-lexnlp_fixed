@@ -1,0 +1,5356 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-construction-fund",
+ "language": "en",
+ "title": "Sample Capital Construction Fund Agreement, 46 CFR part 390 appendix II",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "fund agreement",
+ "split": "dev",
+ "group": "cfr-construction-fund",
+ "publisher": "US Maritime Administration (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol8/xml/CFR-2025-title46-vol8-part390.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "b8d4acfcf798d6d0a638e2521d0a280493654b0b78186955c2ba92ca51ccd653",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Establishment of a Fund",
+   "at": {
+    "start": 2071,
+    "end": 2382,
+    "quote": "1. Establishment of a Fund: (A) A Fund is hereby established for the purposes set forth in Article 2 hereof, pursuant to such terms and conditions as shall be prescribed in this Agreement, the Act, or the rules and regulations.\n\n(B) The Fund shall be established in the depositories listed in Schedule C hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1A",
+   "label": "1(A)",
+   "parent": "c1",
+   "at": {
+    "start": 2099,
+    "end": 2298,
+    "quote": "(A) A Fund is hereby established for the purposes set forth in Article 2 hereof, pursuant to such terms and conditions as shall be prescribed in this Agreement, the Act, or the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1B",
+   "label": "1(B)",
+   "parent": "c1",
+   "at": {
+    "start": 2300,
+    "end": 2382,
+    "quote": "(B) The Fund shall be established in the depositories listed in Schedule C hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Purpose of the Fund",
+   "at": {
+    "start": 2384,
+    "end": 2802,
+    "quote": "2. Purpose of the Fund: The Fund established hereunder shall be utilized to provide for replacement vessels, additional vessels, or reconstructed vessels, built in the United States and documented under the laws of the United States for operation in the United States foreign, Great Lakes, or noncontiguous domestic trade, and to provide for qualified withdrawals to achieve the program set forth in Schedule B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Term of the Agreement",
+   "at": {
+    "start": 2804,
+    "end": 2971,
+    "quote": "3. Term of the Agreement: This Agreement shall be effective on the date of execution by the Maritime Administrator and shall continue until terminated under Article 4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Termination of Agreement",
+   "at": {
+    "start": 2973,
+    "end": 3717,
+    "quote": "4. Termination of Agreement: (A) This Agreement may be terminated at any time under any of the following circumstances:\n\n(1) Upon written mutual agreement by the parties;\n\n(2) Upon written notice by the Party that a change has been made in the rules and regulations which would have a substantial effect upon the rights or obligations of the Party.\n\n(B) This Agreement shall terminate upon completion of the program as set forth in Schedule B hereof.\n\n(C) Upon termination of this Agreement pursuant to paragraphs (A) and/or (B) hereof all amounts remaining in the Fund shall be treated as if withdrawn in a nonqualified withdrawal (as that term is defined in the Act and the rules and regulations) on the date of termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4A",
+   "label": "4(A)",
+   "parent": "c4",
+   "at": {
+    "start": 3002,
+    "end": 3321,
+    "quote": "(A) This Agreement may be terminated at any time under any of the following circumstances:\n\n(1) Upon written mutual agreement by the parties;\n\n(2) Upon written notice by the Party that a change has been made in the rules and regulations which would have a substantial effect upon the rights or obligations of the Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4A1",
+   "label": "4(A)(1)",
+   "parent": "c4A",
+   "at": {
+    "start": 3094,
+    "end": 3143,
+    "quote": "(1) Upon written mutual agreement by the parties;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4A2",
+   "label": "4(A)(2)",
+   "parent": "c4A",
+   "at": {
+    "start": 3145,
+    "end": 3321,
+    "quote": "(2) Upon written notice by the Party that a change has been made in the rules and regulations which would have a substantial effect upon the rights or obligations of the Party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4B",
+   "label": "4(B)",
+   "parent": "c4",
+   "at": {
+    "start": 3323,
+    "end": 3423,
+    "quote": "(B) This Agreement shall terminate upon completion of the program as set forth in Schedule B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4C",
+   "label": "4(C)",
+   "parent": "c4",
+   "at": {
+    "start": 3425,
+    "end": 3717,
+    "quote": "(C) Upon termination of this Agreement pursuant to paragraphs (A) and/or (B) hereof all amounts remaining in the Fund shall be treated as if withdrawn in a nonqualified withdrawal (as that term is defined in the Act and the rules and regulations) on the date of termination of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Deposits to be made into the Fund",
+   "at": {
+    "start": 3719,
+    "end": 5627,
+    "quote": "5. Deposits to be made into the Fund: (A) Subject to any restrictions contained in the Act, the rules and regulations, or this Agreement, the Party may deposit, for each taxable year to which this Agreement applies, amounts representing:\n\n(1) Taxable income attributable to the operation of the vessels listed in Schedule A or B hereof;\n\n(2) The depreciation allowable under section 167 of the Internal Revenue Code of 1986, on the vessels listed in Schedule A or B hereof;\n\n(3) The net proceeds from the sale or other disposition of any of the vessels listed in Schedule A or B hereof; and\n\n(4) The net proceeds from insurance or indemnity attributable to the vessels listed in Schedule A or B hereof.\n\n(B) The Party shall deposit for each taxable year to which this Agreement applies:\n\n(1) All receipts from the investment or reinvestment of amounts held in the Fund, except that the Party shall not be permitted to deposit more than is necessary to complete its program set out in Schedule B hereof; and\n\n(2) The net proceeds from the mortgage of any vessel listed in Schedule B hereof for which qualified withdrawals from the Fund have been made.\n\n(C) Notwithstanding anything in paragraph (A) or (B) hereof to the contrary, the Party shall make the minimum deposits set forth in Schedule D hereof at the time and in such amounts as may be set forth therein. The Party specifically agrees to deposit up to one hundred percent of allowable taxable income attributable to the operation of agreement vessels in order to meet its obligations under this paragraph.\n\n(D) In the event that any leased vessel listed in Schedule A hereof is included in another capital construction fund agreement, the maximum amount of depreciation which the Party may deposit in respect to that vessel shall be calculated by using the allowable percentage of the depreciation ceiling listed for that vessel in Schedule A hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5A",
+   "label": "5(A)",
+   "parent": "c5",
+   "at": {
+    "start": 3757,
+    "end": 4421,
+    "quote": "(A) Subject to any restrictions contained in the Act, the rules and regulations, or this Agreement, the Party may deposit, for each taxable year to which this Agreement applies, amounts representing:\n\n(1) Taxable income attributable to the operation of the vessels listed in Schedule A or B hereof;\n\n(2) The depreciation allowable under section 167 of the Internal Revenue Code of 1986, on the vessels listed in Schedule A or B hereof;\n\n(3) The net proceeds from the sale or other disposition of any of the vessels listed in Schedule A or B hereof; and\n\n(4) The net proceeds from insurance or indemnity attributable to the vessels listed in Schedule A or B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5A1",
+   "label": "5(A)(1)",
+   "parent": "c5A",
+   "at": {
+    "start": 3958,
+    "end": 4055,
+    "quote": "(1) Taxable income attributable to the operation of the vessels listed in Schedule A or B hereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5A2",
+   "label": "5(A)(2)",
+   "parent": "c5A",
+   "at": {
+    "start": 4057,
+    "end": 4192,
+    "quote": "(2) The depreciation allowable under section 167 of the Internal Revenue Code of 1986, on the vessels listed in Schedule A or B hereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5A3",
+   "label": "5(A)(3)",
+   "parent": "c5A",
+   "at": {
+    "start": 4194,
+    "end": 4309,
+    "quote": "(3) The net proceeds from the sale or other disposition of any of the vessels listed in Schedule A or B hereof; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5A4",
+   "label": "5(A)(4)",
+   "parent": "c5A",
+   "at": {
+    "start": 4311,
+    "end": 4421,
+    "quote": "(4) The net proceeds from insurance or indemnity attributable to the vessels listed in Schedule A or B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5B",
+   "label": "5(B)",
+   "parent": "c5",
+   "at": {
+    "start": 4423,
+    "end": 4869,
+    "quote": "(B) The Party shall deposit for each taxable year to which this Agreement applies:\n\n(1) All receipts from the investment or reinvestment of amounts held in the Fund, except that the Party shall not be permitted to deposit more than is necessary to complete its program set out in Schedule B hereof; and\n\n(2) The net proceeds from the mortgage of any vessel listed in Schedule B hereof for which qualified withdrawals from the Fund have been made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5B1",
+   "label": "5(B)(1)",
+   "parent": "c5B",
+   "at": {
+    "start": 4507,
+    "end": 4725,
+    "quote": "(1) All receipts from the investment or reinvestment of amounts held in the Fund, except that the Party shall not be permitted to deposit more than is necessary to complete its program set out in Schedule B hereof; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5B2",
+   "label": "5(B)(2)",
+   "parent": "c5B",
+   "at": {
+    "start": 4727,
+    "end": 4869,
+    "quote": "(2) The net proceeds from the mortgage of any vessel listed in Schedule B hereof for which qualified withdrawals from the Fund have been made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5C",
+   "label": "5(C)",
+   "parent": "c5",
+   "at": {
+    "start": 4871,
+    "end": 5282,
+    "quote": "(C) Notwithstanding anything in paragraph (A) or (B) hereof to the contrary, the Party shall make the minimum deposits set forth in Schedule D hereof at the time and in such amounts as may be set forth therein. The Party specifically agrees to deposit up to one hundred percent of allowable taxable income attributable to the operation of agreement vessels in order to meet its obligations under this paragraph."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5D",
+   "label": "5(D)",
+   "parent": "c5",
+   "at": {
+    "start": 5284,
+    "end": 5627,
+    "quote": "(D) In the event that any leased vessel listed in Schedule A hereof is included in another capital construction fund agreement, the maximum amount of depreciation which the Party may deposit in respect to that vessel shall be calculated by using the allowable percentage of the depreciation ceiling listed for that vessel in Schedule A hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Withdrawals from the Fund",
+   "at": {
+    "start": 5629,
+    "end": 6161,
+    "quote": "6. Withdrawals from the Fund: (A) The Party may make such qualified withdrawals (as that term is defined in the Act and the rules and regulations) as shall be necessary to fulfill the obligations set forth in Schedule B hereof. Any such qualified withdrawal may be made without the consent of the Maritime Administrator, except as required by the rules and regulations.\n\n(B) Any other withdrawal from the Fund shall be made only upon the prior written consent of the Maritime Administrator, as required by the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6A",
+   "label": "6(A)",
+   "parent": "c6",
+   "at": {
+    "start": 5659,
+    "end": 5998,
+    "quote": "(A) The Party may make such qualified withdrawals (as that term is defined in the Act and the rules and regulations) as shall be necessary to fulfill the obligations set forth in Schedule B hereof. Any such qualified withdrawal may be made without the consent of the Maritime Administrator, except as required by the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6B",
+   "label": "6(B)",
+   "parent": "c6",
+   "at": {
+    "start": 6000,
+    "end": 6161,
+    "quote": "(B) Any other withdrawal from the Fund shall be made only upon the prior written consent of the Maritime Administrator, as required by the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Investment of the Fund",
+   "at": {
+    "start": 6163,
+    "end": 6566,
+    "quote": "7. Investment of the Fund: (A) The Party, at its discretion, may invest assets held in the Fund in accordance with the Act and the rules and regulations.\n\n(B) The Party agrees that when investing assets held in the Fund to make such investments as will insure that sufficient cash is available at the time qualified withdrawals are required in accordance with the program described in Schedule B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7A",
+   "label": "7(A)",
+   "parent": "c7",
+   "at": {
+    "start": 6190,
+    "end": 6316,
+    "quote": "(A) The Party, at its discretion, may invest assets held in the Fund in accordance with the Act and the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7B",
+   "label": "7(B)",
+   "parent": "c7",
+   "at": {
+    "start": 6318,
+    "end": 6566,
+    "quote": "(B) The Party agrees that when investing assets held in the Fund to make such investments as will insure that sufficient cash is available at the time qualified withdrawals are required in accordance with the program described in Schedule B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Pledges, Assignments and Transfers",
+   "at": {
+    "start": 6568,
+    "end": 7321,
+    "quote": "8. Pledges, Assignments and Transfers: (A) The Party agrees not to assign, pledge or otherwise encumber, either directly or indirectly or through any reorganization, merger, or consolidation, all or any part of this Agreement, the Fund, or any assets in the Fund without the prior written consent of the Maritime Administrator; Provided, however, The Party may transfer the assets of the Fund, in whole or in part, to an investment trustee, as provided in the rules and regulations.\n\n(B) The Party shall not obligate any assets in the Fund as a compensating balance.\n\n(C) The Party may not sell, transfer or otherwise dispose of any vessel, or part thereof, described in Schedule B hereof without the prior written consent of the Maritime Administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8A",
+   "label": "8(A)",
+   "parent": "c8",
+   "at": {
+    "start": 6607,
+    "end": 7050,
+    "quote": "(A) The Party agrees not to assign, pledge or otherwise encumber, either directly or indirectly or through any reorganization, merger, or consolidation, all or any part of this Agreement, the Fund, or any assets in the Fund without the prior written consent of the Maritime Administrator; Provided, however, The Party may transfer the assets of the Fund, in whole or in part, to an investment trustee, as provided in the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8B",
+   "label": "8(B)",
+   "parent": "c8",
+   "at": {
+    "start": 7052,
+    "end": 7134,
+    "quote": "(B) The Party shall not obligate any assets in the Fund as a compensating balance."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8C",
+   "label": "8(C)",
+   "parent": "c8",
+   "at": {
+    "start": 7136,
+    "end": 7321,
+    "quote": "(C) The Party may not sell, transfer or otherwise dispose of any vessel, or part thereof, described in Schedule B hereof without the prior written consent of the Maritime Administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Records and Reports",
+   "at": {
+    "start": 7323,
+    "end": 9186,
+    "quote": "9. Records and Reports: (A) The Party and each affiliate, domestic agent, subsidiary or holding company connected with, or directly or indirectly controlling or controlled by the Party shall keep its books, records, and accounts relating to the maintenance, operation, servicing of the vessel(s) and/or service(s) covered by this Agreement in such form as may be prescribed by the Maritime Administrator under the rules and regulations.\n\n(B) The Maritime Administrator agrees not to require the duplication of books, records and accounts required to be kept in some other form by the Interstate Commerce Commission or the Secretary of the Treasury, so long as the information required in paragraph (A) hereof is made available to the Maritime Administrator.\n\n(C) The Party agrees to file, upon notice from the Maritime Administrator, balance sheets, profit and loss statements, and such other statements of financial operations, special reports, charters, ships' logs, memoranda of facts and transactions, as in the opinion of the Maritime Administrator may affect the Party's performance under this Agreement.\n\n(D) The Maritime Administrator may require by regulation that any of such statements, reports and memoranda shall be certified by independent certified public accountants acceptable to the Maritime Administrator.\n\n(E) The Maritime Administrator may require the Party to establish and maintain systems of control of expenses and revenues in connection with the operation of the agreement vessel(s).\n\n(F) The Party agrees to submit promptly to the Maritime Administrator any contract executed in connection with the program described in Schedule B hereof.\n\n(G) The Maritime Administrator is hereby authorized to examine and audit the books, records, and accounts of all persons referred to in this Article whenever he may deem it necessary or desirable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9A",
+   "label": "9(A)",
+   "parent": "c9",
+   "at": {
+    "start": 7347,
+    "end": 7759,
+    "quote": "(A) The Party and each affiliate, domestic agent, subsidiary or holding company connected with, or directly or indirectly controlling or controlled by the Party shall keep its books, records, and accounts relating to the maintenance, operation, servicing of the vessel(s) and/or service(s) covered by this Agreement in such form as may be prescribed by the Maritime Administrator under the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9B",
+   "label": "9(B)",
+   "parent": "c9",
+   "at": {
+    "start": 7761,
+    "end": 8080,
+    "quote": "(B) The Maritime Administrator agrees not to require the duplication of books, records and accounts required to be kept in some other form by the Interstate Commerce Commission or the Secretary of the Treasury, so long as the information required in paragraph (A) hereof is made available to the Maritime Administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9C",
+   "label": "9(C)",
+   "parent": "c9",
+   "at": {
+    "start": 8082,
+    "end": 8433,
+    "quote": "(C) The Party agrees to file, upon notice from the Maritime Administrator, balance sheets, profit and loss statements, and such other statements of financial operations, special reports, charters, ships' logs, memoranda of facts and transactions, as in the opinion of the Maritime Administrator may affect the Party's performance under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9D",
+   "label": "9(D)",
+   "parent": "c9",
+   "at": {
+    "start": 8435,
+    "end": 8647,
+    "quote": "(D) The Maritime Administrator may require by regulation that any of such statements, reports and memoranda shall be certified by independent certified public accountants acceptable to the Maritime Administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9E",
+   "label": "9(E)",
+   "parent": "c9",
+   "at": {
+    "start": 8649,
+    "end": 8832,
+    "quote": "(E) The Maritime Administrator may require the Party to establish and maintain systems of control of expenses and revenues in connection with the operation of the agreement vessel(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9F",
+   "label": "9(F)",
+   "parent": "c9",
+   "at": {
+    "start": 8834,
+    "end": 8988,
+    "quote": "(F) The Party agrees to submit promptly to the Maritime Administrator any contract executed in connection with the program described in Schedule B hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9G",
+   "label": "9(G)",
+   "parent": "c9",
+   "at": {
+    "start": 8990,
+    "end": 9186,
+    "quote": "(G) The Maritime Administrator is hereby authorized to examine and audit the books, records, and accounts of all persons referred to in this Article whenever he may deem it necessary or desirable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Modification and Amendment",
+   "at": {
+    "start": 9188,
+    "end": 9300,
+    "quote": "10. Modification and Amendment: This Agreement may be modified or amended at any time by mutual written consent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Incorporation of Schedules",
+   "at": {
+    "start": 9302,
+    "end": 9428,
+    "quote": "11. Incorporation of Schedules: The attached Schedules A, B, C, and D are incorporated into and made a part of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Liquidated Damages",
+   "at": {
+    "start": 9430,
+    "end": 11709,
+    "quote": "12. Liquidated Damages: (A) In the event that the Party operates any qualified agreement vessel described in Schedule B hereof in geographic trades other than those permitted by 46 U.S.C. 53501 et seq , this Agreement, and/or the rules and regulations, the Party shall pay to the United States an amount of liquidated damages for each day of such impermissible geographic trading which shall constitute the time value of the deferral of Federal income tax which the Party has received. The amount shall be calculated in accordance with the rules and regulations.\n\n(B) The Party agrees to pay the daily rate of liquidated damages to the Maritime Administrator, for deposit in the Treasury of the United States, within the time limits provided for in the rules and regulations.\n\n(C) Nothing in this Article shall in any way be construed to diminish or waive any of the Maritime Administrator's other remedies for breach under the Act, the Agreement, or the rules and regulations.\n\n(D) Notwithstanding the fact that the Agreement may be terminated pursuant to the provisions of Article 4 hereof, or otherwise, the provisions of this Article 12 shall continue in effect as follows:\n\n(1) In the case of a vessel constructed or acquired within one year of final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of twenty (20) years from the date of such vessel's final delivery;\n\n(2) In the case of a vessel reconstructed or acquired more than one year after final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of ten (10) years from the date of such vessel's final delivery from the shipyard after reconstruction or the date of such vessel's acquisition; and\n\n(3) In the case of a vessel included in Schedule B hereof as a qualified agreement vessel in regard to which qualified withdrawals from the Fund have been made to pay existing indebtedness, for a period of ten (10) years from the date of the first qualified withdrawal in regard to such vessel, Provided, however, That if such vessel was more than fifteen (15) years old on the date of the first qualified withdrawal in regard thereto, such conditions shall continue for a period of five (5) years in regard to such vessel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12A",
+   "label": "12(A)",
+   "parent": "c12",
+   "at": {
+    "start": 9454,
+    "end": 9992,
+    "quote": "(A) In the event that the Party operates any qualified agreement vessel described in Schedule B hereof in geographic trades other than those permitted by 46 U.S.C. 53501 et seq , this Agreement, and/or the rules and regulations, the Party shall pay to the United States an amount of liquidated damages for each day of such impermissible geographic trading which shall constitute the time value of the deferral of Federal income tax which the Party has received. The amount shall be calculated in accordance with the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12B",
+   "label": "12(B)",
+   "parent": "c12",
+   "at": {
+    "start": 9994,
+    "end": 10205,
+    "quote": "(B) The Party agrees to pay the daily rate of liquidated damages to the Maritime Administrator, for deposit in the Treasury of the United States, within the time limits provided for in the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12C",
+   "label": "12(C)",
+   "parent": "c12",
+   "at": {
+    "start": 10207,
+    "end": 10407,
+    "quote": "(C) Nothing in this Article shall in any way be construed to diminish or waive any of the Maritime Administrator's other remedies for breach under the Act, the Agreement, or the rules and regulations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12D",
+   "label": "12(D)",
+   "parent": "c12",
+   "at": {
+    "start": 10409,
+    "end": 11709,
+    "quote": "(D) Notwithstanding the fact that the Agreement may be terminated pursuant to the provisions of Article 4 hereof, or otherwise, the provisions of this Article 12 shall continue in effect as follows:\n\n(1) In the case of a vessel constructed or acquired within one year of final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of twenty (20) years from the date of such vessel's final delivery;\n\n(2) In the case of a vessel reconstructed or acquired more than one year after final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of ten (10) years from the date of such vessel's final delivery from the shipyard after reconstruction or the date of such vessel's acquisition; and\n\n(3) In the case of a vessel included in Schedule B hereof as a qualified agreement vessel in regard to which qualified withdrawals from the Fund have been made to pay existing indebtedness, for a period of ten (10) years from the date of the first qualified withdrawal in regard to such vessel, Provided, however, That if such vessel was more than fifteen (15) years old on the date of the first qualified withdrawal in regard thereto, such conditions shall continue for a period of five (5) years in regard to such vessel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12D1",
+   "label": "12(D)(1)",
+   "parent": "c12D",
+   "at": {
+    "start": 10609,
+    "end": 10851,
+    "quote": "(1) In the case of a vessel constructed or acquired within one year of final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of twenty (20) years from the date of such vessel's final delivery;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12D2",
+   "label": "12(D)(2)",
+   "parent": "c12D",
+   "at": {
+    "start": 10853,
+    "end": 11184,
+    "quote": "(2) In the case of a vessel reconstructed or acquired more than one year after final delivery from the shipyard after construction with the aid of qualified withdrawals, for a period of ten (10) years from the date of such vessel's final delivery from the shipyard after reconstruction or the date of such vessel's acquisition; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12D3",
+   "label": "12(D)(3)",
+   "parent": "c12D",
+   "at": {
+    "start": 11186,
+    "end": 11709,
+    "quote": "(3) In the case of a vessel included in Schedule B hereof as a qualified agreement vessel in regard to which qualified withdrawals from the Fund have been made to pay existing indebtedness, for a period of ten (10) years from the date of the first qualified withdrawal in regard to such vessel, Provided, however, That if such vessel was more than fifteen (15) years old on the date of the first qualified withdrawal in regard thereto, such conditions shall continue for a period of five (5) years in regard to such vessel."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Warranties and Representations by the Party",
+   "at": {
+    "start": 11711,
+    "end": 14134,
+    "quote": "13. Warranties and Representations by the Party: The Party hereby warrants and represents that:\n\n(A) The Party is a citizen of the United States within the meaning of section 2 of the Shipping Act, 1916, as amended, and will continue to be so for the term of this Agreement. The Party agrees that, each year, within thirty (30) days after the annual meeting of its stockholders, it shall file a supplemental affidavit as evidence of its continuing United States citizenship, provided that any changes in data last furnished with respect to officers, directors, and stockholders holding five percent or more of the issued and outstanding stock of each class or series which would result in a loss of the Party's status as a United States citizen shall be promptly reported to the Maritime Administrator.\n\n(B) The Party owns, is the lessee, or has contracted for the construction of one or more eligible vessels (within the meaning of 46 U.S.C. 53501) as listed in Schedule A hereof.\n\n(C) The qualified vessels described in Schedule B hereof: (1) Were or will be constructed or reconstructed in the United States, except as provided in the Act and the rules and regulations;\n\n(2) Are or will be documented under the laws of the United States and will continue to remain so documented; and\n\n(3) Will be operated in the foreign, Great Lakes or noncontiguous domestic trade of the United States within the meaning of the Act and the rules and regulations\n\n(D) The Party will meet its deposit obligations as agreed upon in Article 5 of this Agreement.\n\n(E) The Party will promptly inform the Maritime Administrator, in writing, of any change in circumstances which would tend to adversely affect the ability of the Party to carry out its obligations under the Agreement.\n\n(F) The Party will faithfully conform to all rules and regulations governing the Agreement and the Fund.\n\n(G) Nothing of monetary value has been improperly given, promised, or implied for entering into this Agreement. The Party further warrants that no improper personal, political or other activities have been used or attempted in an effort to influence the outcome of the discussions or negotiations leading to the award of this Agreement. Breach of this warranty shall constitute an event of default for which the Maritime Administrator shall have the right, notwithstanding Article 4, to terminate this Agreement without liability to the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13A",
+   "label": "13(A)",
+   "parent": "c13",
+   "at": {
+    "start": 11808,
+    "end": 12513,
+    "quote": "(A) The Party is a citizen of the United States within the meaning of section 2 of the Shipping Act, 1916, as amended, and will continue to be so for the term of this Agreement. The Party agrees that, each year, within thirty (30) days after the annual meeting of its stockholders, it shall file a supplemental affidavit as evidence of its continuing United States citizenship, provided that any changes in data last furnished with respect to officers, directors, and stockholders holding five percent or more of the issued and outstanding stock of each class or series which would result in a loss of the Party's status as a United States citizen shall be promptly reported to the Maritime Administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13B",
+   "label": "13(B)",
+   "parent": "c13",
+   "at": {
+    "start": 12515,
+    "end": 12692,
+    "quote": "(B) The Party owns, is the lessee, or has contracted for the construction of one or more eligible vessels (within the meaning of 46 U.S.C. 53501) as listed in Schedule A hereof."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13C",
+   "label": "13(C)",
+   "parent": "c13",
+   "at": {
+    "start": 12694,
+    "end": 13160,
+    "quote": "(C) The qualified vessels described in Schedule B hereof: (1) Were or will be constructed or reconstructed in the United States, except as provided in the Act and the rules and regulations;\n\n(2) Are or will be documented under the laws of the United States and will continue to remain so documented; and\n\n(3) Will be operated in the foreign, Great Lakes or noncontiguous domestic trade of the United States within the meaning of the Act and the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13C1",
+   "label": "13(C)(1)",
+   "parent": "c13C",
+   "at": {
+    "start": 12752,
+    "end": 12883,
+    "quote": "(1) Were or will be constructed or reconstructed in the United States, except as provided in the Act and the rules and regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13C2",
+   "label": "13(C)(2)",
+   "parent": "c13C",
+   "at": {
+    "start": 12885,
+    "end": 12997,
+    "quote": "(2) Are or will be documented under the laws of the United States and will continue to remain so documented; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13C3",
+   "label": "13(C)(3)",
+   "parent": "c13C",
+   "at": {
+    "start": 12999,
+    "end": 13160,
+    "quote": "(3) Will be operated in the foreign, Great Lakes or noncontiguous domestic trade of the United States within the meaning of the Act and the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13D",
+   "label": "13(D)",
+   "parent": "c13",
+   "at": {
+    "start": 13162,
+    "end": 13256,
+    "quote": "(D) The Party will meet its deposit obligations as agreed upon in Article 5 of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13E",
+   "label": "13(E)",
+   "parent": "c13",
+   "at": {
+    "start": 13258,
+    "end": 13475,
+    "quote": "(E) The Party will promptly inform the Maritime Administrator, in writing, of any change in circumstances which would tend to adversely affect the ability of the Party to carry out its obligations under the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13F",
+   "label": "13(F)",
+   "parent": "c13",
+   "at": {
+    "start": 13477,
+    "end": 13581,
+    "quote": "(F) The Party will faithfully conform to all rules and regulations governing the Agreement and the Fund."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13G",
+   "label": "13(G)",
+   "parent": "c13",
+   "at": {
+    "start": 13583,
+    "end": 14134,
+    "quote": "(G) Nothing of monetary value has been improperly given, promised, or implied for entering into this Agreement. The Party further warrants that no improper personal, political or other activities have been used or attempted in an effort to influence the outcome of the discussions or negotiations leading to the award of this Agreement. Breach of this warranty shall constitute an event of default for which the Maritime Administrator shall have the right, notwithstanding Article 4, to terminate this Agreement without liability to the United States."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Default in Obligations",
+   "at": {
+    "start": 14136,
+    "end": 15618,
+    "quote": "14. Default in Obligations: (A) If the Maritime Administrator determines that any substantial obligation under this Agreement is not being fulfilled by the Party, he may, under the rules and regulations and after the Party has been given notice and an opportunity to be heard, declare a breach and treat the entire Fund, or any portion thereof, as an amount withdrawn in a nonqualified withdrawal.\n\n(B) The Maritime Administrator shall provide an opportunity for the Party to cure a breach declared pursuant to Paragraph (A) of this Article 14.\n\n(C) Events of breach by the Party shall include, but shall not be limited to: (1) Failure in any respect to use due diligence in performing the program set forth in Schedule B hereof;\n\n(2) Obligating the assets in the Fund as a compensating balance;\n\n(3) Failure to make deposits required in Schedule D hereof;\n\n(4) Failure to secure written permission from the Maritime Administrator when such permission is required by the rules and regulations;\n\n(5) Failure to submit reports and/or records on a timely basis as provided in Article 9 hereof;\n\n(6) Any material misrepresentation made by the Party or any failure by the Party to disclose material information in connection with this Agreement whether before or after execution hereof and whether made in an application, report, affidavit, or otherwise; or\n\n(7) Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14A",
+   "label": "14(A)",
+   "parent": "c14",
+   "at": {
+    "start": 14164,
+    "end": 14533,
+    "quote": "(A) If the Maritime Administrator determines that any substantial obligation under this Agreement is not being fulfilled by the Party, he may, under the rules and regulations and after the Party has been given notice and an opportunity to be heard, declare a breach and treat the entire Fund, or any portion thereof, as an amount withdrawn in a nonqualified withdrawal."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14B",
+   "label": "14(B)",
+   "parent": "c14",
+   "at": {
+    "start": 14535,
+    "end": 14680,
+    "quote": "(B) The Maritime Administrator shall provide an opportunity for the Party to cure a breach declared pursuant to Paragraph (A) of this Article 14."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C",
+   "label": "14(C)",
+   "parent": "c14",
+   "at": {
+    "start": 14682,
+    "end": 15618,
+    "quote": "(C) Events of breach by the Party shall include, but shall not be limited to: (1) Failure in any respect to use due diligence in performing the program set forth in Schedule B hereof;\n\n(2) Obligating the assets in the Fund as a compensating balance;\n\n(3) Failure to make deposits required in Schedule D hereof;\n\n(4) Failure to secure written permission from the Maritime Administrator when such permission is required by the rules and regulations;\n\n(5) Failure to submit reports and/or records on a timely basis as provided in Article 9 hereof;\n\n(6) Any material misrepresentation made by the Party or any failure by the Party to disclose material information in connection with this Agreement whether before or after execution hereof and whether made in an application, report, affidavit, or otherwise; or\n\n(7) Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C1",
+   "label": "14(C)(1)",
+   "parent": "c14C",
+   "at": {
+    "start": 14760,
+    "end": 14865,
+    "quote": "(1) Failure in any respect to use due diligence in performing the program set forth in Schedule B hereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C2",
+   "label": "14(C)(2)",
+   "parent": "c14C",
+   "at": {
+    "start": 14867,
+    "end": 14931,
+    "quote": "(2) Obligating the assets in the Fund as a compensating balance;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C3",
+   "label": "14(C)(3)",
+   "parent": "c14C",
+   "at": {
+    "start": 14933,
+    "end": 14992,
+    "quote": "(3) Failure to make deposits required in Schedule D hereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C4",
+   "label": "14(C)(4)",
+   "parent": "c14C",
+   "at": {
+    "start": 14994,
+    "end": 15129,
+    "quote": "(4) Failure to secure written permission from the Maritime Administrator when such permission is required by the rules and regulations;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C5",
+   "label": "14(C)(5)",
+   "parent": "c14C",
+   "at": {
+    "start": 15131,
+    "end": 15226,
+    "quote": "(5) Failure to submit reports and/or records on a timely basis as provided in Article 9 hereof;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C6",
+   "label": "14(C)(6)",
+   "parent": "c14C",
+   "at": {
+    "start": 15228,
+    "end": 15488,
+    "quote": "(6) Any material misrepresentation made by the Party or any failure by the Party to disclose material information in connection with this Agreement whether before or after execution hereof and whether made in an application, report, affidavit, or otherwise; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14C7",
+   "label": "14(C)(7)",
+   "parent": "c14C",
+   "at": {
+    "start": 15490,
+    "end": 15618,
+    "quote": "(7) Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Extension of Federal Income Tax Benefits",
+   "at": {
+    "start": 15620,
+    "end": 15885,
+    "quote": "15. Extension of Federal Income Tax Benefits: The Maritime Administrator agrees that the Federal income tax benefits provided in the Act and the rules and regulations shall be available to the Party if the Party shall carry out its obligations under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cA",
+   "label": "Schedule A",
+   "heading": "Eligible Agreement Vessels",
+   "at": {
+    "start": 16229,
+    "end": 18903,
+    "quote": "XYZ Co—Schedule A—Eligible Agreement Vessels\n\n(a) Name of vessel (b) Specific type (c) Capacity (d) Owned or leased and owner is leased (e) Date and place constructed\n\nSS Smith, official No. 236425. Tanker 56,000 dwt Leased: ABC Ships, Inc., San Diego, Calif., 50 percent of depreciation ceiling 1962, American Steel, San Francisco, Calif.\n\nSS Brown, official No. 325111 ......do 265,000 dwt Owned 1974, Southern Shipyards, Mobile, Ala.\n\nSS Jones, official No. 190528. Container ship 30,000 dwt, 500 400-ft containers ......do 1954, Bond Shipyard, New York, N.Y.\n\nHercules, official No. 256,125 Oceangoing tugboat 105 ft 2,000 hp ......do 1968, Washington Iron Works, Seattle, Wash.\n\nXYZ-1, official No. 257,164 Roll-on, roll-off barge 1,200 gr ton, 45 40-ft containers ......do 1968, Washington Iron Works, Seattle, Wash.\n\nXYZ-2, official No. 260,138 ......do ......do ......do 1969, Washington Iron Works, Seattle, Wash.\n\nOTC-35, official No. 262,170 ......do 1,500 gr ton, 60 40-ft containers Leased; Oregon Towing Co., Portland, Oreg., 100 percent of depreciation ceiling 1969, J. & J. Shipyard, Portland, Oreg.\n\n200 trailers, Nos. 111032-A-10677B-1M through 11032-A-10877B-1M Dry cargo 40 ft Leased; International Leasing Co., New York, N.Y. 0 percent of depreciation ceiling 1968, Acme Container Corp., New York, N.Y.\n\n1,500 containers, Nos. 312 A through 1312 A. Refrigerated dry cargo. ......do Owned 1969, Aluminum Products, Inc., Dallas, Tex.\n\nXYZ Co—Schedule A—Eligible Agreement Vessels (Continued)\n\n(f) Date and place reconstructed (g) Date documented (h) Area of operation (i) Details of service\n\nSS Smith, official No. 236425 Not available 1962 Noncontiguous domestic trade Carriage of crude oil from Valdez, Alaska, to west coast of the continental United States.\n\nSS Brown, official No. 325111 ......do 1974 U.S. foreign trade Worldwide carriage of crude oil.\n\nSS Jones, official No. 190528 1970, Litton Systems, Mississippi 1954 U.S. foreign and noncontiguous trade Container service between Japan and California via Hawaii.\n\nHercules, official No. 256,125 Not available 1968 Domestic Towing roll-on, roll-off barges from Puget Sound to San Francisco.\n\nXYZ-1, official No. 257,164 ......do 1968 ......do Carriage of trailer type containers between Puget Sound and San Francisco.\n\nXYZ-2, official No. 260,138 ......do 1969 ......do Do.\n\nOTC-35, official No. 262,170 ......do 1969 ......do Do.\n\n200 trailers, Nos. 111032-A-10677B-1M through 11032-A-10877B-1M ......do NA ......do For use on Barges XYZ-1, XYZ-2, and OTC-35.\n\n1,500 containers, Nos. 312 A through 1312 A. ......do NA U.S. foreign noncontiguous domestic trade For use as complement of SS Jones."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cB",
+   "label": "Schedule B",
+   "heading": "Program Objectives",
+   "at": {
+    "start": 18905,
+    "end": 19552,
+    "quote": "XYZ Co., Program Objectives—I. Acquisition or Construction of Vessels\n\nVessel name, and official number General characteristics Approximate cost Amount to be withdrawn from fund Approximate date of— Contract Delivery Anticipated area of operation\n\nXYZ Co., Program Objectives—II. Reconstruction of Vessels\n\nVessel name, and official number General characteristics Approximate cost Amount to be withdrawn from fund Approximate date of— Contract Delivery Anticipated area of operation\n\nXYZ Co., Program Objectives—III. Payment of Principal on Existing Indebtedness\n\nVessel name and official number Purpose of indebtedness Amount to be paid from fund"
+   },
+   "note": "Not headed Schedule B, but it is the program that Schedule B is said to describe.",
+   "found_by": "ab"
+  },
+  {
+   "id": "cBI",
+   "label": "Schedule B I",
+   "heading": "Acquisition or Construction of Vessels",
+   "parent": "cB",
+   "at": {
+    "start": 18933,
+    "end": 19181,
+    "quote": "I. Acquisition or Construction of Vessels\n\nVessel name, and official number General characteristics Approximate cost Amount to be withdrawn from fund Approximate date of— Contract Delivery Anticipated area of operation\n\nXYZ Co., Program Objectives—"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBII",
+   "label": "Schedule B II",
+   "heading": "Reconstruction of Vessels",
+   "parent": "cB",
+   "at": {
+    "start": 19181,
+    "end": 19417,
+    "quote": "II. Reconstruction of Vessels\n\nVessel name, and official number General characteristics Approximate cost Amount to be withdrawn from fund Approximate date of— Contract Delivery Anticipated area of operation\n\nXYZ Co., Program Objectives—"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cBIII",
+   "label": "Schedule B III",
+   "heading": "Payment of Principal on Existing Indebtedness",
+   "parent": "cB",
+   "at": {
+    "start": 19417,
+    "end": 19552,
+    "quote": "III. Payment of Principal on Existing Indebtedness\n\nVessel name and official number Purpose of indebtedness Amount to be paid from fund"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC",
+   "label": "Schedule C",
+   "heading": "Depositories for Capital Construction Fund",
+   "at": {
+    "start": 19554,
+    "end": 19880,
+    "quote": "XYZ Co., Schedule C—Depositories for Capital Construction Fund\n\nName Address\n\n1. First American Bank checking account 2001 Park Ave., San Francisco, Calif. 94109.\n\n2. Southern California National Bank investment trustee established pursuant to sec. 390.7 of the SOC regulations 1 Waterfront Place, San Francisco, Calif. 94101."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC1",
+   "label": "Schedule C 1",
+   "parent": "cC",
+   "at": {
+    "start": 19632,
+    "end": 19716,
+    "quote": "1. First American Bank checking account 2001 Park Ave., San Francisco, Calif. 94109."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cC2",
+   "label": "Schedule C 2",
+   "parent": "cC",
+   "at": {
+    "start": 19718,
+    "end": 19880,
+    "quote": "2. Southern California National Bank investment trustee established pursuant to sec. 390.7 of the SOC regulations 1 Waterfront Place, San Francisco, Calif. 94101."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cD",
+   "label": "Schedule D",
+   "heading": "Minimum Deposits",
+   "at": {
+    "start": 19882,
+    "end": 20327,
+    "quote": "XYZ Co. Schedule D—Minimum Deposits\n\nTaxable year Ordinary income Net proceeds Fund interest Depreciation Total\n\n1973 to 1975 $3,150 1 $2,400 $250 $5,800\n\n1976 to 1978 2,900 2 1,500 325 4,725\n\n1979 to 1981 3,000 350 85 3,435\n\n1982 to 1984 2,800 74 125 3,000\n\n1985 to 1987 2,850 90 60 3,000\n\n1988 to 1990 2,900 100 3,000\n\n1991 to 1993 3,000 100 3,100\n\n1994 to 1996 3,100 110 3,210\n\n1997 to 1999 3,250 120 3,370\n\n2000 3,200 120 3,320\n\nTotal 35,960"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United States of America",
+   "kind": "public_body",
+   "at": {
+    "start": 249,
+    "end": 273,
+    "quote": "United States of America"
+   },
+   "not_in": [
+    "citizen of the United States of America",
+    "citizen of the United States",
+    "laws of the United States",
+    "built in the United States",
+    "United States foreign",
+    "United States citizenship",
+    "United States citizen",
+    "Treasury of the United States",
+    "continental United States",
+    "reconstructed in the United States",
+    "trade of the United States",
+    "United States Maritime"
+   ],
+   "note": "'United States' alone is the party only where money or liability is owed to it (12(A), 13(G)). Elsewhere it is the country.",
+   "aliases": [
+    "United States"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 249,
+     "end": 273,
+     "quote": "United States of America"
+    },
+    {
+     "start": 9710,
+     "end": 9723,
+     "quote": "United States"
+    },
+    {
+     "start": 14120,
+     "end": 14133,
+     "quote": "United States"
+    },
+    {
+     "start": 15887,
+     "end": 15911,
+     "quote": "United States of America"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Maritime Administrator",
+   "kind": "public_body",
+   "role": "Maritime Administrator",
+   "at": {
+    "start": 294,
+    "end": 316,
+    "quote": "Maritime Administrator"
+   },
+   "note": "Acts for the United States and is given its duties and rights by name.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 294,
+     "end": 316,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 349,
+     "end": 371,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1054,
+     "end": 1076,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1398,
+     "end": 1420,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1505,
+     "end": 1527,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 2008,
+     "end": 2030,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 2896,
+     "end": 2918,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 5926,
+     "end": 5948,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 6096,
+     "end": 6118,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 6872,
+     "end": 6894,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7298,
+     "end": 7320,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7704,
+     "end": 7726,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7769,
+     "end": 7791,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8057,
+     "end": 8079,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8133,
+     "end": 8155,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8354,
+     "end": 8376,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8443,
+     "end": 8465,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8624,
+     "end": 8646,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8657,
+     "end": 8679,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8881,
+     "end": 8903,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8998,
+     "end": 9020,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 10066,
+     "end": 10088,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 10297,
+     "end": 10319,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 12490,
+     "end": 12512,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 13297,
+     "end": 13319,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 13995,
+     "end": 14017,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 14175,
+     "end": 14197,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 14543,
+     "end": 14565,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15044,
+     "end": 15066,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15670,
+     "end": 15692,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15913,
+     "end": 15935,
+     "quote": "Maritime Administrator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Party",
+   "kind": "company",
+   "role": "Party",
+   "aliases": [
+    "XYZ Co"
+   ],
+   "at": {
+    "start": 464,
+    "end": 469,
+    "quote": "Party"
+   },
+   "note": "Name left blank. The sample schedules use XYZ Co.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 464,
+     "end": 469,
+     "quote": "Party"
+    },
+    {
+     "start": 533,
+     "end": 538,
+     "quote": "Party"
+    },
+    {
+     "start": 693,
+     "end": 698,
+     "quote": "Party"
+    },
+    {
+     "start": 879,
+     "end": 884,
+     "quote": "Party"
+    },
+    {
+     "start": 1085,
+     "end": 1090,
+     "quote": "Party"
+    },
+    {
+     "start": 1445,
+     "end": 1450,
+     "quote": "Party"
+    },
+    {
+     "start": 2039,
+     "end": 2044,
+     "quote": "Party"
+    },
+    {
+     "start": 3176,
+     "end": 3181,
+     "quote": "Party"
+    },
+    {
+     "start": 3315,
+     "end": 3320,
+     "quote": "Party"
+    },
+    {
+     "start": 3861,
+     "end": 3866,
+     "quote": "Party"
+    },
+    {
+     "start": 4431,
+     "end": 4436,
+     "quote": "Party"
+    },
+    {
+     "start": 4605,
+     "end": 4610,
+     "quote": "Party"
+    },
+    {
+     "start": 4952,
+     "end": 4957,
+     "quote": "Party"
+    },
+    {
+     "start": 5086,
+     "end": 5091,
+     "quote": "Party"
+    },
+    {
+     "start": 5457,
+     "end": 5462,
+     "quote": "Party"
+    },
+    {
+     "start": 5667,
+     "end": 5672,
+     "quote": "Party"
+    },
+    {
+     "start": 6198,
+     "end": 6203,
+     "quote": "Party"
+    },
+    {
+     "start": 6326,
+     "end": 6331,
+     "quote": "Party"
+    },
+    {
+     "start": 6615,
+     "end": 6620,
+     "quote": "Party"
+    },
+    {
+     "start": 6919,
+     "end": 6924,
+     "quote": "Party"
+    },
+    {
+     "start": 7060,
+     "end": 7065,
+     "quote": "Party"
+    },
+    {
+     "start": 7144,
+     "end": 7149,
+     "quote": "Party"
+    },
+    {
+     "start": 7355,
+     "end": 7360,
+     "quote": "Party"
+    },
+    {
+     "start": 7502,
+     "end": 7507,
+     "quote": "Party"
+    },
+    {
+     "start": 8090,
+     "end": 8095,
+     "quote": "Party"
+    },
+    {
+     "start": 8392,
+     "end": 8397,
+     "quote": "Party"
+    },
+    {
+     "start": 8696,
+     "end": 8701,
+     "quote": "Party"
+    },
+    {
+     "start": 8842,
+     "end": 8847,
+     "quote": "Party"
+    },
+    {
+     "start": 9480,
+     "end": 9485,
+     "quote": "Party"
+    },
+    {
+     "start": 9687,
+     "end": 9692,
+     "quote": "Party"
+    },
+    {
+     "start": 9896,
+     "end": 9901,
+     "quote": "Party"
+    },
+    {
+     "start": 10002,
+     "end": 10007,
+     "quote": "Party"
+    },
+    {
+     "start": 11753,
+     "end": 11758,
+     "quote": "Party"
+    },
+    {
+     "start": 11764,
+     "end": 11769,
+     "quote": "Party"
+    },
+    {
+     "start": 11816,
+     "end": 11821,
+     "quote": "Party"
+    },
+    {
+     "start": 11990,
+     "end": 11995,
+     "quote": "Party"
+    },
+    {
+     "start": 12414,
+     "end": 12419,
+     "quote": "Party"
+    },
+    {
+     "start": 12523,
+     "end": 12528,
+     "quote": "Party"
+    },
+    {
+     "start": 13170,
+     "end": 13175,
+     "quote": "Party"
+    },
+    {
+     "start": 13266,
+     "end": 13271,
+     "quote": "Party"
+    },
+    {
+     "start": 13420,
+     "end": 13425,
+     "quote": "Party"
+    },
+    {
+     "start": 13485,
+     "end": 13490,
+     "quote": "Party"
+    },
+    {
+     "start": 13699,
+     "end": 13704,
+     "quote": "Party"
+    },
+    {
+     "start": 14292,
+     "end": 14297,
+     "quote": "Party"
+    },
+    {
+     "start": 14353,
+     "end": 14358,
+     "quote": "Party"
+    },
+    {
+     "start": 14603,
+     "end": 14608,
+     "quote": "Party"
+    },
+    {
+     "start": 14710,
+     "end": 14715,
+     "quote": "Party"
+    },
+    {
+     "start": 15275,
+     "end": 15280,
+     "quote": "Party"
+    },
+    {
+     "start": 15303,
+     "end": 15308,
+     "quote": "Party"
+    },
+    {
+     "start": 15509,
+     "end": 15514,
+     "quote": "Party"
+    },
+    {
+     "start": 15813,
+     "end": 15818,
+     "quote": "Party"
+    },
+    {
+     "start": 15826,
+     "end": 15831,
+     "quote": "Party"
+    },
+    {
+     "start": 16229,
+     "end": 16235,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 17683,
+     "end": 17689,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 18905,
+     "end": 18911,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 19153,
+     "end": 19159,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 19389,
+     "end": 19395,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 19554,
+     "end": 19560,
+     "quote": "XYZ Co"
+    },
+    {
+     "start": 19882,
+     "end": 19888,
+     "quote": "XYZ Co"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 177,
+    "end": 186,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 134,
+    "end": 174,
+    "quote": "This Capital Construction Fund Agreement"
+   },
+   "uses": [
+    {
+     "start": 57,
+     "end": 66,
+     "quote": "Agreement"
+    },
+    {
+     "start": 165,
+     "end": 174,
+     "quote": "Agreement"
+    },
+    {
+     "start": 177,
+     "end": 186,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1115,
+     "end": 1124,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1468,
+     "end": 1477,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1559,
+     "end": 1568,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2249,
+     "end": 2258,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2819,
+     "end": 2828,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2835,
+     "end": 2844,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2991,
+     "end": 3000,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3011,
+     "end": 3020,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3332,
+     "end": 3341,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3454,
+     "end": 3463,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3707,
+     "end": 3716,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3846,
+     "end": 3855,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3916,
+     "end": 3925,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4487,
+     "end": 4496,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6784,
+     "end": 6793,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7653,
+     "end": 7662,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8423,
+     "end": 8432,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9225,
+     "end": 9234,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9418,
+     "end": 9427,
+     "quote": "Agreement"
+    },
+    {
+     "start": 9638,
+     "end": 9647,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10367,
+     "end": 10376,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10447,
+     "end": 10456,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11975,
+     "end": 11984,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13246,
+     "end": 13255,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13465,
+     "end": 13474,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13558,
+     "end": 13567,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13684,
+     "end": 13693,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13909,
+     "end": 13918,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14085,
+     "end": 14094,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14252,
+     "end": 14261,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15366,
+     "end": 15375,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15608,
+     "end": 15617,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15875,
+     "end": 15884,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16256,
+     "end": 16265,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17710,
+     "end": 17719,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 349,
+    "end": 371,
+    "quote": "Maritime Administrator"
+   },
+   "meaning": {
+    "start": 294,
+    "end": 316,
+    "quote": "Maritime Administrator"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 294,
+     "end": 316,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 349,
+     "end": 371,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1054,
+     "end": 1076,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1398,
+     "end": 1420,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 1505,
+     "end": 1527,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 2008,
+     "end": 2030,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 2896,
+     "end": 2918,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 5926,
+     "end": 5948,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 6096,
+     "end": 6118,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 6872,
+     "end": 6894,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7298,
+     "end": 7320,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7704,
+     "end": 7726,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 7769,
+     "end": 7791,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8057,
+     "end": 8079,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8133,
+     "end": 8155,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8354,
+     "end": 8376,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8443,
+     "end": 8465,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8624,
+     "end": 8646,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8657,
+     "end": 8679,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8881,
+     "end": 8903,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 8998,
+     "end": 9020,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 10066,
+     "end": 10088,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 10297,
+     "end": 10319,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 12490,
+     "end": 12512,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 13297,
+     "end": 13319,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 13995,
+     "end": 14017,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 14175,
+     "end": 14197,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 14543,
+     "end": 14565,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15044,
+     "end": 15066,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15670,
+     "end": 15692,
+     "quote": "Maritime Administrator"
+    },
+    {
+     "start": 15913,
+     "end": 15935,
+     "quote": "Maritime Administrator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 464,
+    "end": 469,
+    "quote": "Party"
+   },
+   "meaning": {
+    "start": 379,
+    "end": 385,
+    "quote": "______"
+   },
+   "party": "p3",
+   "note": "The name is blank.",
+   "uses": [
+    {
+     "start": 464,
+     "end": 469,
+     "quote": "Party"
+    },
+    {
+     "start": 533,
+     "end": 538,
+     "quote": "Party"
+    },
+    {
+     "start": 693,
+     "end": 698,
+     "quote": "Party"
+    },
+    {
+     "start": 879,
+     "end": 884,
+     "quote": "Party"
+    },
+    {
+     "start": 1085,
+     "end": 1090,
+     "quote": "Party"
+    },
+    {
+     "start": 1445,
+     "end": 1450,
+     "quote": "Party"
+    },
+    {
+     "start": 2039,
+     "end": 2044,
+     "quote": "Party"
+    },
+    {
+     "start": 3176,
+     "end": 3181,
+     "quote": "Party"
+    },
+    {
+     "start": 3315,
+     "end": 3320,
+     "quote": "Party"
+    },
+    {
+     "start": 3861,
+     "end": 3866,
+     "quote": "Party"
+    },
+    {
+     "start": 4431,
+     "end": 4436,
+     "quote": "Party"
+    },
+    {
+     "start": 4605,
+     "end": 4610,
+     "quote": "Party"
+    },
+    {
+     "start": 4952,
+     "end": 4957,
+     "quote": "Party"
+    },
+    {
+     "start": 5086,
+     "end": 5091,
+     "quote": "Party"
+    },
+    {
+     "start": 5457,
+     "end": 5462,
+     "quote": "Party"
+    },
+    {
+     "start": 5667,
+     "end": 5672,
+     "quote": "Party"
+    },
+    {
+     "start": 6198,
+     "end": 6203,
+     "quote": "Party"
+    },
+    {
+     "start": 6326,
+     "end": 6331,
+     "quote": "Party"
+    },
+    {
+     "start": 6615,
+     "end": 6620,
+     "quote": "Party"
+    },
+    {
+     "start": 6919,
+     "end": 6924,
+     "quote": "Party"
+    },
+    {
+     "start": 7060,
+     "end": 7065,
+     "quote": "Party"
+    },
+    {
+     "start": 7144,
+     "end": 7149,
+     "quote": "Party"
+    },
+    {
+     "start": 7355,
+     "end": 7360,
+     "quote": "Party"
+    },
+    {
+     "start": 7502,
+     "end": 7507,
+     "quote": "Party"
+    },
+    {
+     "start": 8090,
+     "end": 8095,
+     "quote": "Party"
+    },
+    {
+     "start": 8392,
+     "end": 8397,
+     "quote": "Party"
+    },
+    {
+     "start": 8696,
+     "end": 8701,
+     "quote": "Party"
+    },
+    {
+     "start": 8842,
+     "end": 8847,
+     "quote": "Party"
+    },
+    {
+     "start": 9480,
+     "end": 9485,
+     "quote": "Party"
+    },
+    {
+     "start": 9687,
+     "end": 9692,
+     "quote": "Party"
+    },
+    {
+     "start": 9896,
+     "end": 9901,
+     "quote": "Party"
+    },
+    {
+     "start": 10002,
+     "end": 10007,
+     "quote": "Party"
+    },
+    {
+     "start": 11753,
+     "end": 11758,
+     "quote": "Party"
+    },
+    {
+     "start": 11764,
+     "end": 11769,
+     "quote": "Party"
+    },
+    {
+     "start": 11816,
+     "end": 11821,
+     "quote": "Party"
+    },
+    {
+     "start": 11990,
+     "end": 11995,
+     "quote": "Party"
+    },
+    {
+     "start": 12414,
+     "end": 12419,
+     "quote": "Party"
+    },
+    {
+     "start": 12523,
+     "end": 12528,
+     "quote": "Party"
+    },
+    {
+     "start": 13170,
+     "end": 13175,
+     "quote": "Party"
+    },
+    {
+     "start": 13266,
+     "end": 13271,
+     "quote": "Party"
+    },
+    {
+     "start": 13420,
+     "end": 13425,
+     "quote": "Party"
+    },
+    {
+     "start": 13485,
+     "end": 13490,
+     "quote": "Party"
+    },
+    {
+     "start": 13699,
+     "end": 13704,
+     "quote": "Party"
+    },
+    {
+     "start": 14292,
+     "end": 14297,
+     "quote": "Party"
+    },
+    {
+     "start": 14353,
+     "end": 14358,
+     "quote": "Party"
+    },
+    {
+     "start": 14603,
+     "end": 14608,
+     "quote": "Party"
+    },
+    {
+     "start": 14710,
+     "end": 14715,
+     "quote": "Party"
+    },
+    {
+     "start": 15275,
+     "end": 15280,
+     "quote": "Party"
+    },
+    {
+     "start": 15303,
+     "end": 15308,
+     "quote": "Party"
+    },
+    {
+     "start": 15509,
+     "end": 15514,
+     "quote": "Party"
+    },
+    {
+     "start": 15813,
+     "end": 15818,
+     "quote": "Party"
+    },
+    {
+     "start": 15826,
+     "end": 15831,
+     "quote": "Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 606,
+    "end": 610,
+    "quote": "Fund"
+   },
+   "meaning": {
+    "start": 576,
+    "end": 603,
+    "quote": "a Capital Construction Fund"
+   },
+   "uses": [
+    {
+     "start": 52,
+     "end": 56,
+     "quote": "Fund"
+    },
+    {
+     "start": 160,
+     "end": 164,
+     "quote": "Fund"
+    },
+    {
+     "start": 599,
+     "end": 603,
+     "quote": "Fund"
+    },
+    {
+     "start": 606,
+     "end": 610,
+     "quote": "Fund"
+    },
+    {
+     "start": 2093,
+     "end": 2097,
+     "quote": "Fund"
+    },
+    {
+     "start": 2105,
+     "end": 2109,
+     "quote": "Fund"
+    },
+    {
+     "start": 2308,
+     "end": 2312,
+     "quote": "Fund"
+    },
+    {
+     "start": 2402,
+     "end": 2406,
+     "quote": "Fund"
+    },
+    {
+     "start": 2412,
+     "end": 2416,
+     "quote": "Fund"
+    },
+    {
+     "start": 3538,
+     "end": 3542,
+     "quote": "Fund"
+    },
+    {
+     "start": 3751,
+     "end": 3755,
+     "quote": "Fund"
+    },
+    {
+     "start": 4583,
+     "end": 4587,
+     "quote": "Fund"
+    },
+    {
+     "start": 4849,
+     "end": 4853,
+     "quote": "Fund"
+    },
+    {
+     "start": 5653,
+     "end": 5657,
+     "quote": "Fund"
+    },
+    {
+     "start": 6034,
+     "end": 6038,
+     "quote": "Fund"
+    },
+    {
+     "start": 6184,
+     "end": 6188,
+     "quote": "Fund"
+    },
+    {
+     "start": 6254,
+     "end": 6258,
+     "quote": "Fund"
+    },
+    {
+     "start": 6378,
+     "end": 6382,
+     "quote": "Fund"
+    },
+    {
+     "start": 6799,
+     "end": 6803,
+     "quote": "Fund"
+    },
+    {
+     "start": 6826,
+     "end": 6830,
+     "quote": "Fund"
+    },
+    {
+     "start": 6956,
+     "end": 6960,
+     "quote": "Fund"
+    },
+    {
+     "start": 7103,
+     "end": 7107,
+     "quote": "Fund"
+    },
+    {
+     "start": 11326,
+     "end": 11330,
+     "quote": "Fund"
+    },
+    {
+     "start": 13576,
+     "end": 13580,
+     "quote": "Fund"
+    },
+    {
+     "start": 14451,
+     "end": 14455,
+     "quote": "Fund"
+    },
+    {
+     "start": 14900,
+     "end": 14904,
+     "quote": "Fund"
+    },
+    {
+     "start": 19612,
+     "end": 19616,
+     "quote": "Fund"
+    },
+    {
+     "start": 19961,
+     "end": 19965,
+     "quote": "Fund"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 678,
+    "end": 681,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 634,
+    "end": 675,
+    "quote": "the Merchant Marine Act, 1936, as amended"
+   },
+   "uses": [
+    {
+     "start": 654,
+     "end": 657,
+     "quote": "Act"
+    },
+    {
+     "start": 678,
+     "end": 681,
+     "quote": "Act"
+    },
+    {
+     "start": 1488,
+     "end": 1491,
+     "quote": "Act"
+    },
+    {
+     "start": 1631,
+     "end": 1634,
+     "quote": "Act"
+    },
+    {
+     "start": 1924,
+     "end": 1927,
+     "quote": "Act"
+    },
+    {
+     "start": 2264,
+     "end": 2267,
+     "quote": "Act"
+    },
+    {
+     "start": 3637,
+     "end": 3640,
+     "quote": "Act"
+    },
+    {
+     "start": 3806,
+     "end": 3809,
+     "quote": "Act"
+    },
+    {
+     "start": 5741,
+     "end": 5744,
+     "quote": "Act"
+    },
+    {
+     "start": 6282,
+     "end": 6285,
+     "quote": "Act"
+    },
+    {
+     "start": 10358,
+     "end": 10361,
+     "quote": "Act"
+    },
+    {
+     "start": 11904,
+     "end": 11907,
+     "quote": "Act"
+    },
+    {
+     "start": 12849,
+     "end": 12852,
+     "quote": "Act"
+    },
+    {
+     "start": 13127,
+     "end": 13130,
+     "quote": "Act"
+    },
+    {
+     "start": 15753,
+     "end": 15756,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 776,
+    "end": 792,
+    "quote": "eligible vessels"
+   },
+   "meaning": {
+    "start": 793,
+    "end": 822,
+    "quote": "as defined in 46 U.S.C. 53501"
+   },
+   "uses": [
+    {
+     "start": 776,
+     "end": 792,
+     "quote": "eligible vessels"
+    },
+    {
+     "start": 12604,
+     "end": 12620,
+     "quote": "eligible vessels"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 938,
+    "end": 965,
+    "quote": "qualified agreement vessels"
+   },
+   "meaning": {
+    "start": 966,
+    "end": 995,
+    "quote": "as defined in 46 U.S.C. 53501"
+   },
+   "uses": [
+    {
+     "start": 938,
+     "end": 965,
+     "quote": "qualified agreement vessels"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 1930,
+    "end": 1951,
+    "quote": "rules and regulations"
+   },
+   "meaning": {
+    "start": 1680,
+    "end": 1927,
+    "quote": "such rules and regulations as shall be prescribed by the Secretary of Transportation or his delegate, either alone or jointly with the Secretary of the Treasury, as necessary to carry out the powers, duties, and functions vested in them by the Act"
+   },
+   "uses": [
+    {
+     "start": 1685,
+     "end": 1706,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 1930,
+     "end": 1951,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 2276,
+     "end": 2297,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 3217,
+     "end": 3238,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 3649,
+     "end": 3670,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 3815,
+     "end": 3836,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 5753,
+     "end": 5774,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 5976,
+     "end": 5997,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 6139,
+     "end": 6160,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 6294,
+     "end": 6315,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 7028,
+     "end": 7049,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 7737,
+     "end": 7758,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 9660,
+     "end": 9681,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 9970,
+     "end": 9991,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 10183,
+     "end": 10204,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 10385,
+     "end": 10406,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 12861,
+     "end": 12882,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 13139,
+     "end": 13160,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 13522,
+     "end": 13543,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 14317,
+     "end": 14338,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 15107,
+     "end": 15128,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 15577,
+     "end": 15598,
+     "quote": "rules and regulations"
+    },
+    {
+     "start": 15765,
+     "end": 15786,
+     "quote": "rules and regulations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3581,
+    "end": 3604,
+    "quote": "nonqualified withdrawal"
+   },
+   "meaning": {
+    "start": 3606,
+    "end": 3670,
+    "quote": "as that term is defined in the Act and the rules and regulations"
+   },
+   "uses": [
+    {
+     "start": 3581,
+     "end": 3604,
+     "quote": "nonqualified withdrawal"
+    },
+    {
+     "start": 14509,
+     "end": 14532,
+     "quote": "nonqualified withdrawal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5687,
+    "end": 5708,
+    "quote": "qualified withdrawals"
+   },
+   "meaning": {
+    "start": 5710,
+    "end": 5774,
+    "quote": "as that term is defined in the Act and the rules and regulations"
+   },
+   "uses": [
+    {
+     "start": 2726,
+     "end": 2747,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 4818,
+     "end": 4839,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 5687,
+     "end": 5708,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 6469,
+     "end": 6490,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 10748,
+     "end": 10769,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 11000,
+     "end": 11021,
+     "quote": "qualified withdrawals"
+    },
+    {
+     "start": 11295,
+     "end": 11316,
+     "quote": "qualified withdrawals"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 14686,
+    "end": 14702,
+    "quote": "Events of breach"
+   },
+   "meaning": {
+    "start": 14760,
+    "end": 15617,
+    "quote": "(1) Failure in any respect to use due diligence in performing the program set forth in Schedule B hereof;\n\n(2) Obligating the assets in the Fund as a compensating balance;\n\n(3) Failure to make deposits required in Schedule D hereof;\n\n(4) Failure to secure written permission from the Maritime Administrator when such permission is required by the rules and regulations;\n\n(5) Failure to submit reports and/or records on a timely basis as provided in Article 9 hereof;\n\n(6) Any material misrepresentation made by the Party or any failure by the Party to disclose material information in connection with this Agreement whether before or after execution hereof and whether made in an application, report, affidavit, or otherwise; or\n\n(7) Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement"
+   },
+   "note": "Given as an open list.",
+   "uses": [
+    {
+     "start": 14686,
+     "end": 14702,
+     "quote": "Events of breach"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3149,
+    "end": 3320,
+    "quote": "Upon written notice by the Party that a change has been made in the rules and regulations which would have a substantial effect upon the rights or obligations of the Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3761,
+    "end": 3855,
+    "quote": "Subject to any restrictions contained in the Act, the rules and regulations, or this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 4589,
+    "end": 4720,
+    "quote": "except that the Party shall not be permitted to deposit more than is necessary to complete its program set out in Schedule B hereof"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 5950,
+    "end": 5997,
+    "quote": "except as required by the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6053,
+    "end": 6118,
+    "quote": "only upon the prior written consent of the Maritime Administrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6344,
+    "end": 6382,
+    "quote": "when investing assets held in the Fund"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "exception",
+   "at": {
+    "start": 6831,
+    "end": 6894,
+    "quote": "without the prior written consent of the Maritime Administrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 7257,
+    "end": 7320,
+    "quote": "without the prior written consent of the Maritime Administrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7972,
+    "end": 8079,
+    "quote": "so long as the information required in paragraph (A) hereof is made available to the Maritime Administrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8112,
+    "end": 8155,
+    "quote": "upon notice from the Maritime Administrator"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 9139,
+    "end": 9185,
+    "quote": "whenever he may deem it necessary or desirable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 9458,
+    "end": 9681,
+    "quote": "In the event that the Party operates any qualified agreement vessel described in Schedule B hereof in geographic trades other than those permitted by 46 U.S.C. 53501 et seq , this Agreement, and/or the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": {
+    "start": 12823,
+    "end": 12882,
+    "quote": "except as provided in the Act and the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 13920,
+    "end": 13943,
+    "quote": "Breach of this warranty"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 14168,
+    "end": 14297,
+    "quote": "If the Maritime Administrator determines that any substantial obligation under this Agreement is not being fulfilled by the Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 14343,
+    "end": 14411,
+    "quote": "after the Party has been given notice and an opportunity to be heard"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 15819,
+    "end": 15884,
+    "quote": "if the Party shall carry out its obligations under this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 10668,
+    "end": 10676,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "20",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 10787,
+    "end": 10804,
+    "quote": "twenty (20) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 10917,
+    "end": 10925,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 11039,
+    "end": 11053,
+    "quote": "ten (10) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 11392,
+    "end": 11406,
+    "quote": "ten (10) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "15",
+   "unit": "year",
+   "role": "other",
+   "at": {
+    "start": 11534,
+    "end": 11552,
+    "quote": "fifteen (15) years"
+   },
+   "note": "The age of a vessel.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 11669,
+    "end": 11683,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12027,
+    "end": 12043,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 16123,
+    "end": 16140,
+    "quote": "Date of Execution"
+   },
+   "note": "A label for a date to be filled in. The blank cannot be told apart from the others.",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l7",
+   "relation": "on",
+   "at": {
+    "start": 5021,
+    "end": 5080,
+    "quote": "at the time and in such amounts as may be set forth therein"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 8865,
+    "end": 8873,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 10140,
+    "end": 10204,
+    "quote": "within the time limits provided for in the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 10771,
+    "end": 10850,
+    "quote": "for a period of twenty (20) years from the date of such vessel's final delivery"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 10814,
+    "end": 10850,
+    "quote": "date of such vessel's final delivery"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 11023,
+    "end": 11179,
+    "quote": "for a period of ten (10) years from the date of such vessel's final delivery from the shipyard after reconstruction or the date of such vessel's acquisition"
+   },
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 11063,
+    "end": 11179,
+    "quote": "date of such vessel's final delivery from the shipyard after reconstruction or the date of such vessel's acquisition"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "at": {
+    "start": 11376,
+    "end": 11479,
+    "quote": "for a period of ten (10) years from the date of the first qualified withdrawal in regard to such vessel"
+   },
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 11416,
+    "end": 11454,
+    "quote": "date of the first qualified withdrawal"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "at": {
+    "start": 11653,
+    "end": 11708,
+    "quote": "for a period of five (5) years in regard to such vessel"
+   },
+   "times": [
+    "t7"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 11954,
+    "end": 11984,
+    "quote": "for the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 12050,
+    "end": 12088,
+    "quote": "the annual meeting of its stockholders"
+   },
+   "at": {
+    "start": 12020,
+    "end": 12088,
+    "quote": "within thirty (30) days after the annual meeting of its stockholders"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 12465,
+    "end": 12473,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 13277,
+    "end": 13285,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "100",
+   "role": "deposit maximum",
+   "at": {
+    "start": 5129,
+    "end": 5148,
+    "quote": "one hundred percent"
+   },
+   "base": {
+    "start": 5152,
+    "end": 5227,
+    "quote": "allowable taxable income attributable to the operation of agreement vessels"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "deposit maximum",
+   "at": {
+    "start": 5530,
+    "end": 5605,
+    "quote": "the allowable percentage of the depreciation ceiling listed for that vessel"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "damages",
+   "at": {
+    "start": 9833,
+    "end": 9914,
+    "quote": "the time value of the deferral of Federal income tax which the Party has received"
+   },
+   "per": "day",
+   "found_by": "a"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "5",
+   "role": "minimum holding",
+   "at": {
+    "start": 12297,
+    "end": 12309,
+    "quote": "five percent"
+   },
+   "base": {
+    "start": 12321,
+    "end": 12377,
+    "quote": "the issued and outstanding stock of each class or series"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "depreciation share",
+   "at": {
+    "start": 16490,
+    "end": 16500,
+    "quote": "50 percent"
+   },
+   "base": {
+    "start": 16504,
+    "end": 16524,
+    "quote": "depreciation ceiling"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "100",
+   "role": "depreciation share",
+   "at": {
+    "start": 17269,
+    "end": 17280,
+    "quote": "100 percent"
+   },
+   "base": {
+    "start": 17284,
+    "end": 17304,
+    "quote": "depreciation ceiling"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "0",
+   "role": "depreciation share",
+   "at": {
+    "start": 17476,
+    "end": 17485,
+    "quote": "0 percent"
+   },
+   "base": {
+    "start": 17489,
+    "end": 17509,
+    "quote": "depreciation ceiling"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "3150",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20008,
+    "end": 20014,
+    "quote": "$3,150"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "2400",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20017,
+    "end": 20023,
+    "quote": "$2,400"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "250",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20024,
+    "end": 20028,
+    "quote": "$250"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "5800",
+   "role": "total",
+   "at": {
+    "start": 20029,
+    "end": 20035,
+    "quote": "$5,800"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "2900",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20050,
+    "end": 20055,
+    "quote": "2,900"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "1500",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20058,
+    "end": 20063,
+    "quote": "1,500"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a14",
+   "kind": "fixed",
+   "value": "325",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20064,
+    "end": 20067,
+    "quote": "325"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a15",
+   "kind": "fixed",
+   "value": "4725",
+   "role": "total",
+   "at": {
+    "start": 20068,
+    "end": 20073,
+    "quote": "4,725"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "3000",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20088,
+    "end": 20093,
+    "quote": "3,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "350",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20094,
+    "end": 20097,
+    "quote": "350"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a18",
+   "kind": "fixed",
+   "value": "85",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20098,
+    "end": 20100,
+    "quote": "85"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a19",
+   "kind": "fixed",
+   "value": "3435",
+   "role": "total",
+   "at": {
+    "start": 20101,
+    "end": 20106,
+    "quote": "3,435"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a20",
+   "kind": "fixed",
+   "value": "2800",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20121,
+    "end": 20126,
+    "quote": "2,800"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a21",
+   "kind": "fixed",
+   "value": "74",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20127,
+    "end": 20129,
+    "quote": "74"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a22",
+   "kind": "fixed",
+   "value": "125",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20130,
+    "end": 20133,
+    "quote": "125"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "value": "3000",
+   "role": "total",
+   "at": {
+    "start": 20134,
+    "end": 20139,
+    "quote": "3,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a24",
+   "kind": "fixed",
+   "value": "2850",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20154,
+    "end": 20159,
+    "quote": "2,850"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a25",
+   "kind": "fixed",
+   "value": "90",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20160,
+    "end": 20162,
+    "quote": "90"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a26",
+   "kind": "fixed",
+   "value": "60",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20163,
+    "end": 20165,
+    "quote": "60"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a27",
+   "kind": "fixed",
+   "value": "3000",
+   "role": "total",
+   "at": {
+    "start": 20166,
+    "end": 20171,
+    "quote": "3,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a28",
+   "kind": "fixed",
+   "value": "2900",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20186,
+    "end": 20191,
+    "quote": "2,900"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a29",
+   "kind": "fixed",
+   "value": "100",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20192,
+    "end": 20195,
+    "quote": "100"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a30",
+   "kind": "fixed",
+   "value": "3000",
+   "role": "total",
+   "at": {
+    "start": 20196,
+    "end": 20201,
+    "quote": "3,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a31",
+   "kind": "fixed",
+   "value": "3000",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20216,
+    "end": 20221,
+    "quote": "3,000"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a32",
+   "kind": "fixed",
+   "value": "100",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20222,
+    "end": 20225,
+    "quote": "100"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a33",
+   "kind": "fixed",
+   "value": "3100",
+   "role": "total",
+   "at": {
+    "start": 20226,
+    "end": 20231,
+    "quote": "3,100"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a34",
+   "kind": "fixed",
+   "value": "3100",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20246,
+    "end": 20251,
+    "quote": "3,100"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a35",
+   "kind": "fixed",
+   "value": "110",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20252,
+    "end": 20255,
+    "quote": "110"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a36",
+   "kind": "fixed",
+   "value": "3210",
+   "role": "total",
+   "at": {
+    "start": 20256,
+    "end": 20261,
+    "quote": "3,210"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a37",
+   "kind": "fixed",
+   "value": "3250",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20276,
+    "end": 20281,
+    "quote": "3,250"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a38",
+   "kind": "fixed",
+   "value": "120",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20282,
+    "end": 20285,
+    "quote": "120"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a39",
+   "kind": "fixed",
+   "value": "3370",
+   "role": "total",
+   "at": {
+    "start": 20286,
+    "end": 20291,
+    "quote": "3,370"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a40",
+   "kind": "fixed",
+   "value": "3200",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20298,
+    "end": 20303,
+    "quote": "3,200"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a41",
+   "kind": "fixed",
+   "value": "120",
+   "role": "minimum deposit",
+   "at": {
+    "start": 20304,
+    "end": 20307,
+    "quote": "120"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a42",
+   "kind": "fixed",
+   "value": "3320",
+   "role": "total",
+   "at": {
+    "start": 20308,
+    "end": 20313,
+    "quote": "3,320"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a43",
+   "kind": "fixed",
+   "value": "35960",
+   "role": "total",
+   "at": {
+    "start": 20321,
+    "end": 20327,
+    "quote": "35,960"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2313,
+    "end": 2318,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2319,
+    "end": 2381,
+    "quote": "be established in the depositories listed in Schedule C hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The Party applied for the Fund and holds it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2439,
+    "end": 2444,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2445,
+    "end": 2801,
+    "quote": "be utilized to provide for replacement vessels, additional vessels, or reconstructed vessels, built in the United States and documented under the laws of the United States for operation in the United States foreign, Great Lakes, or noncontiguous domestic trade, and to provide for qualified withdrawals to achieve the program set forth in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Passive. The Party is the one that uses the Fund.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 3021,
+    "end": 3024,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3025,
+    "end": 3038,
+    "quote": "be terminated"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Item (1), mutual agreement, is not a norm.",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: Mutual agreement is not a norm; only \"written notice by the Party\" gives a right / Mutual agreement gives both parties the right; notice adds the Party Should be: Party"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 3867,
+    "end": 3870,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3871,
+    "end": 4420,
+    "quote": "deposit, for each taxable year to which this Agreement applies, amounts representing:\n\n(1) Taxable income attributable to the operation of the vessels listed in Schedule A or B hereof;\n\n(2) The depreciation allowable under section 167 of the Internal Revenue Code of 1986, on the vessels listed in Schedule A or B hereof;\n\n(3) The net proceeds from the sale or other disposition of any of the vessels listed in Schedule A or B hereof; and\n\n(4) The net proceeds from insurance or indemnity attributable to the vessels listed in Schedule A or B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "The four items describe the amounts of one deposit.",
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 4437,
+    "end": 4442,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4511,
+    "end": 4587,
+    "quote": "All receipts from the investment or reinvestment of amounts held in the Fund"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4611,
+    "end": 4636,
+    "quote": "shall not be permitted to"
+   },
+   "action": {
+    "start": 4637,
+    "end": 4720,
+    "quote": "deposit more than is necessary to complete its program set out in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4437,
+    "end": 4442,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4731,
+    "end": 4868,
+    "quote": "The net proceeds from the mortgage of any vessel listed in Schedule B hereof for which qualified withdrawals from the Fund have been made"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4958,
+    "end": 4963,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4964,
+    "end": 5020,
+    "quote": "make the minimum deposits set forth in Schedule D hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a8",
+    "a9",
+    "a10",
+    "a11",
+    "a12",
+    "a13",
+    "a14",
+    "a15",
+    "a16",
+    "a17",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a22",
+    "a23",
+    "a24",
+    "a25",
+    "a26",
+    "a27",
+    "a28",
+    "a29",
+    "a30",
+    "a31",
+    "a32",
+    "a33",
+    "a34",
+    "a35",
+    "a36",
+    "a37",
+    "a38",
+    "a39",
+    "a40",
+    "a41",
+    "a42",
+    "a43"
+   ],
+   "note": "Times and sums are in Schedule D.",
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 5105,
+    "end": 5114,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5115,
+    "end": 5281,
+    "quote": "deposit up to one hundred percent of allowable taxable income attributable to the operation of agreement vessels in order to meet its obligations under this paragraph"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 5673,
+    "end": 5676,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5677,
+    "end": 5855,
+    "quote": "make such qualified withdrawals (as that term is defined in the Act and the rules and regulations) as shall be necessary to fulfill the obligations set forth in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 5887,
+    "end": 5890,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5891,
+    "end": 5948,
+    "quote": "be made without the consent of the Maritime Administrator"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 6039,
+    "end": 6044,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6045,
+    "end": 6052,
+    "quote": "be made"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "What is made is any withdrawal that is not a qualified one. 'Shall be made only upon consent' is read like 'may only with consent'.",
+   "found_by": "settling",
+   "disputed": "\"Any other withdrawal ... shall be made only upon the prior written consent\" can be read as a ban without consent rather than a right. Should be: prohibition"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 6224,
+    "end": 6227,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6228,
+    "end": 6315,
+    "quote": "invest assets held in the Fund in accordance with the Act and the rules and regulations"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6332,
+    "end": 6338,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 6386,
+    "end": 6565,
+    "quote": "make such investments as will insure that sufficient cash is available at the time qualified withdrawals are required in accordance with the program described in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6621,
+    "end": 6634,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 6635,
+    "end": 6830,
+    "quote": "assign, pledge or otherwise encumber, either directly or indirectly or through any reorganization, merger, or consolidation, all or any part of this Agreement, the Fund, or any assets in the Fund"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 6925,
+    "end": 6928,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6929,
+    "end": 7049,
+    "quote": "transfer the assets of the Fund, in whole or in part, to an investment trustee, as provided in the rules and regulations"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7066,
+    "end": 7075,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7076,
+    "end": 7133,
+    "quote": "obligate any assets in the Fund as a compensating balance"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7150,
+    "end": 7157,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7158,
+    "end": 7256,
+    "quote": "sell, transfer or otherwise dispose of any vessel, or part thereof, described in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7508,
+    "end": 7513,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7514,
+    "end": 7758,
+    "quote": "keep its books, records, and accounts relating to the maintenance, operation, servicing of the vessel(s) and/or service(s) covered by this Agreement in such form as may be prescribed by the Maritime Administrator under the rules and regulations"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Also laid on the Party's affiliates, agents, subsidiaries and holding companies, which are not parties.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7792,
+    "end": 7805,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 7806,
+    "end": 7970,
+    "quote": "require the duplication of books, records and accounts required to be kept in some other form by the Interstate Commerce Commission or the Secretary of the Treasury"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 8096,
+    "end": 8105,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8106,
+    "end": 8432,
+    "quote": "file, upon notice from the Maritime Administrator, balance sheets, profit and loss statements, and such other statements of financial operations, special reports, charters, ships' logs, memoranda of facts and transactions, as in the opinion of the Maritime Administrator may affect the Party's performance under this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 8466,
+    "end": 8469,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8470,
+    "end": 8646,
+    "quote": "require by regulation that any of such statements, reports and memoranda shall be certified by independent certified public accountants acceptable to the Maritime Administrator"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 8680,
+    "end": 8683,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8684,
+    "end": 8831,
+    "quote": "require the Party to establish and maintain systems of control of expenses and revenues in connection with the operation of the agreement vessel(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8848,
+    "end": 8857,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8858,
+    "end": 8987,
+    "quote": "submit promptly to the Maritime Administrator any contract executed in connection with the program described in Schedule B hereof"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 9021,
+    "end": 9044,
+    "quote": "is hereby authorized to"
+   },
+   "action": {
+    "start": 9045,
+    "end": 9138,
+    "quote": "examine and audit the books, records, and accounts of all persons referred to in this Article"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 9693,
+    "end": 9698,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9699,
+    "end": 9914,
+    "quote": "pay to the United States an amount of liquidated damages for each day of such impermissible geographic trading which shall constitute the time value of the deferral of Federal income tax which the Party has received"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "deadlines": [
+    "l8",
+    "l9",
+    "l10",
+    "l11"
+   ],
+   "note": "The deadlines are the periods in 12(D) for which this Article lasts. Which one applies depends on the vessel.",
+   "found_by": "ab",
+   "disputed": "Later readers split on deadlines: [54]-[56] say how long Article 12 survives, not when payment is due / Periods in (D) say how long Article 12 survives, not when to pay / [53] keeps Article 12 in effect for these periods, so they limit this duty's life Should be: (none)"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 10008,
+    "end": 10017,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 10018,
+    "end": 10138,
+    "quote": "pay the daily rate of liquidated damages to the Maritime Administrator, for deposit in the Treasury of the United States"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2",
+    "l8",
+    "l9",
+    "l10",
+    "l11"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "The periods in 12(D) apply here too.",
+   "found_by": "ab",
+   "disputed": "Later readers split on deadlines: Only [51] times payment; [54]-[56] are survival periods of Article 12 / Only \"within the time limits\" times payment; other periods are Article survival / own time limit in [51], plus [53]-[56] periods for which all Article 12 continues Should be: \"within the time limits provided for in the rules and regulations\" [51]"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 11931,
+    "end": 11935,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11936,
+    "end": 11953,
+    "quote": "continue to be so"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "note": "'So' is a citizen of the United States.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 12093,
+    "end": 12098,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12099,
+    "end": 12184,
+    "quote": "file a supplemental affidavit as evidence of its continuing United States citizenship"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 12456,
+    "end": 12461,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12462,
+    "end": 12512,
+    "quote": "be promptly reported to the Maritime Administrator"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Passive. What is reported is any change of data that would cost the Party its citizenship.",
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 12764,
+    "end": 12768,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12769,
+    "end": 12821,
+    "quote": "be constructed or reconstructed in the United States"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "note": "Half of it is a statement of past fact.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 12896,
+    "end": 12900,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12901,
+    "end": 12992,
+    "quote": "be documented under the laws of the United States and will continue to remain so documented"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 13003,
+    "end": 13007,
+    "quote": "Will"
+   },
+   "action": {
+    "start": 13008,
+    "end": 13160,
+    "quote": "be operated in the foreign, Great Lakes or noncontiguous domestic trade of the United States within the meaning of the Act and the rules and regulations"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 13176,
+    "end": 13180,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13181,
+    "end": 13255,
+    "quote": "meet its deposit obligations as agreed upon in Article 5 of this Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 13272,
+    "end": 13276,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13286,
+    "end": 13474,
+    "quote": "inform the Maritime Administrator, in writing, of any change in circumstances which would tend to adversely affect the ability of the Party to carry out its obligations under the Agreement"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 13491,
+    "end": 13495,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13496,
+    "end": 13580,
+    "quote": "faithfully conform to all rules and regulations governing the Agreement and the Fund"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 14018,
+    "end": 14038,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 14070,
+    "end": 14133,
+    "quote": "terminate this Agreement without liability to the United States"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "right",
+   "trigger": {
+    "start": 14302,
+    "end": 14305,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14413,
+    "end": 14429,
+    "quote": "declare a breach"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n41",
+   "type": "right",
+   "trigger": {
+    "start": 14302,
+    "end": 14305,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14434,
+    "end": 14532,
+    "quote": "treat the entire Fund, or any portion thereof, as an amount withdrawn in a nonqualified withdrawal"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 14566,
+    "end": 14571,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14572,
+    "end": 14679,
+    "quote": "provide an opportunity for the Party to cure a breach declared pursuant to Paragraph (A) of this Article 14"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 15693,
+    "end": 15699,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 15705,
+    "end": 15818,
+    "quote": "the Federal income tax benefits provided in the Act and the rules and regulations shall be available to the Party"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 852,
+    "end": 862,
+    "quote": "Schedule A"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 1027,
+    "end": 1037,
+    "quote": "Schedule B"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 2162,
+    "end": 2171,
+    "quote": "Article 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cC"
+   ],
+   "at": {
+    "start": 2364,
+    "end": 2374,
+    "quote": "Schedule C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 2784,
+    "end": 2794,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 2961,
+    "end": 2970,
+    "quote": "Article 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 3405,
+    "end": 3415,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c4A",
+    "c4B"
+   ],
+   "at": {
+    "start": 3476,
+    "end": 3501,
+    "quote": "paragraphs (A) and/or (B)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB"
+   ],
+   "at": {
+    "start": 4032,
+    "end": 4047,
+    "quote": "Schedule A or B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB"
+   ],
+   "at": {
+    "start": 4169,
+    "end": 4184,
+    "quote": "Schedule A or B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB"
+   ],
+   "at": {
+    "start": 4282,
+    "end": 4297,
+    "quote": "Schedule A or B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB"
+   ],
+   "at": {
+    "start": 4398,
+    "end": 4413,
+    "quote": "Schedule A or B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 4703,
+    "end": 4713,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 4790,
+    "end": 4800,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "notwithstanding",
+   "targets": [
+    "c5A",
+    "c5B"
+   ],
+   "at": {
+    "start": 4903,
+    "end": 4923,
+    "quote": "paragraph (A) or (B)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "cD"
+   ],
+   "at": {
+    "start": 5003,
+    "end": 5013,
+    "quote": "Schedule D"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c5C"
+   ],
+   "at": {
+    "start": 5267,
+    "end": 5281,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 5334,
+    "end": 5344,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 5609,
+    "end": 5619,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 5838,
+    "end": 5848,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 6548,
+    "end": 6558,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 7239,
+    "end": 7249,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c9A"
+   ],
+   "at": {
+    "start": 8011,
+    "end": 8024,
+    "quote": "paragraph (A)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 8970,
+    "end": 8980,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 9126,
+    "end": 9138,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "cA",
+    "cB",
+    "cC",
+    "cD"
+   ],
+   "at": {
+    "start": 9347,
+    "end": 9371,
+    "quote": "Schedules A, B, C, and D"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 9539,
+    "end": 9549,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 10222,
+    "end": 10234,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "notwithstanding",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 10505,
+    "end": 10514,
+    "quote": "Article 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 10555,
+    "end": 10570,
+    "quote": "this Article 12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 11226,
+    "end": 11236,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "cA"
+   ],
+   "at": {
+    "start": 12674,
+    "end": 12684,
+    "quote": "Schedule A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 12733,
+    "end": 12743,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 13228,
+    "end": 13237,
+    "quote": "Article 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "notwithstanding",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 14056,
+    "end": 14065,
+    "quote": "Article 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "c14A"
+   ],
+   "at": {
+    "start": 14647,
+    "end": 14679,
+    "quote": "Paragraph (A) of this Article 14"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "targets": [
+    "cB"
+   ],
+   "at": {
+    "start": 14847,
+    "end": 14857,
+    "quote": "Schedule B"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "targets": [
+    "cD"
+   ],
+   "at": {
+    "start": 14974,
+    "end": 14984,
+    "quote": "Schedule D"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 15209,
+    "end": 15218,
+    "quote": "Article 9"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n27",
+   "at": {
+    "start": 9476,
+    "end": 9681,
+    "quote": "the Party operates any qualified agreement vessel described in Schedule B hereof in geographic trades other than those permitted by 46 U.S.C. 53501 et seq , this Agreement, and/or the rules and regulations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c13G",
+   "norm": "n39",
+   "at": {
+    "start": 13920,
+    "end": 13943,
+    "quote": "Breach of this warranty"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n40",
+   "at": {
+    "start": 14214,
+    "end": 14297,
+    "quote": "any substantial obligation under this Agreement is not being fulfilled by the Party"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q8",
+   "scope": "agreement",
+   "norm": "n41",
+   "at": {
+    "start": 14214,
+    "end": 14297,
+    "quote": "any substantial obligation under this Agreement is not being fulfilled by the Party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n40",
+   "at": {
+    "start": 14871,
+    "end": 14930,
+    "quote": "Obligating the assets in the Fund as a compensating balance"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: [72] \"Obligating the assets in the Fund as a compensating balance\" names the duty in [37] / [69] is triggered by \"any substantial obligation under this Agreement\" not fulfilled Should be: n18"
+  },
+  {
+   "id": "q9",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n41",
+   "at": {
+    "start": 14871,
+    "end": 14930,
+    "quote": "Obligating the assets in the Fund as a compensating balance"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on duty: [72] \"Obligating the assets in the Fund as a compensating balance\" names the duty in [37] / [69] is triggered by \"any substantial obligation under this Agreement\" not fulfilled Should be: n18"
+  },
+  {
+   "id": "q10",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n41",
+   "at": {
+    "start": 14937,
+    "end": 14984,
+    "quote": "Failure to make deposits required in Schedule D"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on duty: [73] \"Failure to make deposits required in Schedule D\" names the duty in [29] / [69] is triggered by \"any substantial obligation\"; listed events are only examples Should be: n8"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n8",
+   "norm": "n40",
+   "at": {
+    "start": 14937,
+    "end": 14984,
+    "quote": "Failure to make deposits required in Schedule D"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: [73] \"Failure to make deposits required in Schedule D\" names the duty in [29] / [69] is triggered by \"any substantial obligation\"; listed events are only examples Should be: n8"
+  },
+  {
+   "id": "q11",
+   "scope": "clause",
+   "clause": "c9",
+   "norm": "n41",
+   "at": {
+    "start": 15135,
+    "end": 15193,
+    "quote": "Failure to submit reports and/or records on a timely basis"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on duty: [75] names failure to submit reports \"as provided in Article 9\" / [69] covers any substantial obligation; list \"shall not be limited to\" these Should be: cl:9"
+  },
+  {
+   "id": "q6",
+   "scope": "clause",
+   "clause": "c9",
+   "norm": "n40",
+   "at": {
+    "start": 15135,
+    "end": 15193,
+    "quote": "Failure to submit reports and/or records on a timely basis"
+   },
+   "found_by": "a",
+   "disputed": "Later readers split on duty: [75] names failure to submit reports \"as provided in Article 9\" / [69] covers any substantial obligation; list \"shall not be limited to\" these Should be: cl:9"
+  },
+  {
+   "id": "q12",
+   "scope": "agreement",
+   "norm": "n41",
+   "at": {
+    "start": 15494,
+    "end": 15617,
+    "quote": "Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n40",
+   "at": {
+    "start": 15494,
+    "end": 15617,
+    "quote": "Failure by the Party to comply with any provisions of 46 U.S.C. 53501 et seq , the rules and regulations, or this Agreement"
+   },
+   "found_by": "a"
+  }
+ ]
+}

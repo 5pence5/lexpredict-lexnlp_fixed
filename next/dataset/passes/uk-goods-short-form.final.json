@@ -683,7 +683,8 @@
       "aliases": [
         "Authority"
       ],
-      "at": "4|Secretary of State for the Home Department"
+      "at": "4|Secretary of State for the Home Department",
+      "standing": "contracting"
     },
     {
       "id": "p2",
@@ -691,7 +692,8 @@
       "kind": "company",
       "role": "Supplier",
       "at": "19|Supplier",
-      "note": "Unnamed in the template; may be a person, firm or company."
+      "note": "Unnamed in the template; may be a person, firm or company.",
+      "standing": "contracting"
     }
   ],
   "definitions": [

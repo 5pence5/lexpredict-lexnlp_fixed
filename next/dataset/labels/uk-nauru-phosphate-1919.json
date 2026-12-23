@@ -1,0 +1,1528 @@
+{
+ "format": "1.0",
+ "id": "uk-nauru-phosphate-1919",
+ "language": "en",
+ "title": "Nauru Island Agreement, 2 July 1919 (Schedule to the Nauru Island Agreement Act 1920)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "joint venture",
+ "split": "dev",
+ "group": "nauru-phosphate-1919",
+ "publisher": "The National Archives, legislation.gov.uk (Crown copyright)",
+ "page": "https://www.legislation.gov.uk/ukpga/Geo5/10-11/27/schedule/enacted",
+ "url": "https://www.legislation.gov.uk/ukpga/Geo5/10-11/27/schedule/enacted",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "be4f4a8233a955abbaa48723163953d4778db34b21c00ef31d3e2c607a21a771",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Article 1",
+   "at": {
+    "start": 774,
+    "end": 1507,
+    "quote": "ARTICLE 1.\n\nThe administration of the Island shall be vested in an Administrator.\n\nThe first Administrator shall be appointed for a term of five years by the Australian Government, and thereafter the Administrator shall be appointed in such manner as the three Governments decide.\n\nThe Administrator shall have power to make Ordinances for the peace, order, and good government of the Island, subject to the terms of this Agreement, and particularly (but so as not to limit the generality of the foregoing provisions of this Article) to provide for the education of children on the Island, to establish and maintain the necessary police force, and to establish and appoint courts and magistrates with civil and criminal jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "Article 2",
+   "at": {
+    "start": 1509,
+    "end": 1750,
+    "quote": "ARTICLE 2.\n\nAll the expenses of the administration (including the remuneration of the Administrator and of the Commissioners), so far as they are not met by other revenue, shall be defrayed out of the proceeds of the sales of the phosphates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "Article 3",
+   "at": {
+    "start": 1752,
+    "end": 1911,
+    "quote": "ARTICLE 3.\n\nThere shall be a Board of Commissioners comprising three members, one to be appointed by each of the Governments who are parties to this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "Article 4",
+   "at": {
+    "start": 1913,
+    "end": 2032,
+    "quote": "ARTICLE 4.\n\nEach of the Commissioners shall hold office during the pleasure of the Government by which he is appointed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "Article 5",
+   "at": {
+    "start": 2034,
+    "end": 2170,
+    "quote": "ARTICLE 5.\n\nThe three Governments, or, if they are unable to agree, a majority of them, shall fix the remuneration of the Commissioners."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "Article 6",
+   "at": {
+    "start": 2172,
+    "end": 2393,
+    "quote": "ARTICLE 6.\n\nThe title to the phosphate deposits on the Island of Nauru and to all land, buildings, plant and equipment on the Island used in connexion with the working of the deposits shall be vested in the Commissioners."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "Article 7",
+   "at": {
+    "start": 2395,
+    "end": 2707,
+    "quote": "ARTICLE 7.\n\nAny right, title or interest which the Pacific Phosphate Company or any person may have in the said deposits, land, buildings, plant and equipment (so far as such right, title and interest is not dealt with by the Treaty of Peace) shall be converted into a claim for compensation at a fair valuation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "Article 8",
+   "at": {
+    "start": 2709,
+    "end": 3246,
+    "quote": "ARTICLE 8.\n\nThe amount of the said compensation shall be contributed by the Governments of the United Kingdom, the Commonwealth of Australia, and the Dominion of New Zealand in proportions to be mutually agreed upon, or in the event of their failing to agree within three months of this Agreement coming into force, then in the same proportions as the first allotment of phosphates under Article 14 of this Agreement. Any other capital necessary for working expenses shall be contributed by the three Governments in the same proportions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "Article 9",
+   "at": {
+    "start": 3248,
+    "end": 3611,
+    "quote": "ARTICLE 9.\n\nThe deposits shall be worked and sold under the direction, management and control of the Commissioners, subject to the terms of this Agreement.\n\nIt shall be the duty of the Commissioners to dispose of the phosphates for the purpose of the agricultural requirements of the United Kingdom, Australia and New Zealand, so far as those requirements extend."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "Article 10",
+   "at": {
+    "start": 3613,
+    "end": 3848,
+    "quote": "ARTICLE 10.\n\nThe Commissioners shall not, except with the unanimous consent of the three Commissioners, sell or supply any phosphates to, or for shipment to, any country or place other than the United Kingdom, Australia or New Zealand."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "Article 11",
+   "at": {
+    "start": 3850,
+    "end": 4375,
+    "quote": "ARTICLE 11.\n\nPhosphates shall be supplied to the United Kingdom, Australia and New Zealand at the same f.o.b. price, to be fixed by the Commissioners on a basis which will cover working expenses, cost of management, contribution to administrative expenses, interest on capital, a sinking fund for the redemption of capital, and for other purposes unanimously agreed on by the Commissioners and other charges.\n\nAny phosphates not required by the three Governments may be sold by the Commissioners at the best price obtainable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "Article 12",
+   "at": {
+    "start": 4377,
+    "end": 5005,
+    "quote": "ARTICLE 12.\n\nAll expenses, costs and charges shall be debited against receipts; and if by reason of sales to countries other than the United Kingdom, Australia, or New Zealand, or by other means or circumstances, any surplus funds are accumulated, they shall be credited by the Commissioners to the three Governments in the proportion in which the three Governments have contributed under Article 8 of this Agreement and held by the Commissioners in trust for the three Governments to such uses as those Governments may direct, or, if so directed by the Government for which they are held, shall be paid over to that Government."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "Article 13",
+   "at": {
+    "start": 5007,
+    "end": 5352,
+    "quote": "ARTICLE 13.\n\nThere shall be no interference by any of the three Governments with the direction, management, or control of the business of working, shipping, or selling the phosphates, and each of the three Governments binds itself not to do or to permit any act or thing contrary to or inconsistent with the terms and purposes of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "Article 14",
+   "at": {
+    "start": 5354,
+    "end": 6809,
+    "quote": "ARTICLE 14.\n\nUntil the readjustment hereinafter mentioned, each of the three Governments shall be entitled to an allotment of the following proportions of the phosphates produced or estimated to be produced in each year, namely :—\n\nUnited Kingdom - - - 42 per cent.\n\nAustralia - - - 42 per cent.\n\nNew Zealand - - - 16 per cent.\n\nProvided that such allotment shall be for home consumption for agricultural purposes in the country of allotment, and not for export.\n\nAt the expiration of the period of five years from the coming into force of this Agreement, and every five years thereafter, the basis of allotment shall be readjusted in accordance with the actual requirements of each country.\n\nIf in any year any of the three Governments does not require any portion of its allotment, the other Governments shall be entitled so far as their requirements for home consumption extend, to have that portion allotted among themselves in the proportions of the percentages to which they are entitled as above.\n\nWhere any proportion of the allotment of one of the Governments is not taken up by that Government, that Government shall, when the phosphates are sold, be credited with the amount of the cost price as fixed by the Commissioners under the first paragraph of Article 11; but if such phosphates are sold to a purchaser other than one of the Governments, any profit above the said cost price shall be carried to the surplus fund mentioned in Article 12."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "Article 15",
+   "at": {
+    "start": 6811,
+    "end": 6922,
+    "quote": "ARTICLE 15.\n\nThe Agreement shall come into force on its ratification by the Parliaments of the three countries."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pUK",
+   "name": "His Majesty’s Government in London",
+   "kind": "public_body",
+   "aliases": [
+    "HIS MAJESTY’S GOVERNMENT IN LONDON"
+   ],
+   "at": {
+    "start": 18,
+    "end": 52,
+    "quote": "HIS MAJESTY’S GOVERNMENT IN LONDON"
+   },
+   "note": "Also called the Government of the United Kingdom inside lists of the three.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 18,
+     "end": 52,
+     "quote": "HIS MAJESTY’S GOVERNMENT IN LONDON"
+    },
+    {
+     "start": 589,
+     "end": 623,
+     "quote": "His Majesty’s Government in London"
+    },
+    {
+     "start": 7090,
+     "end": 7124,
+     "quote": "His Majesty’s Government in London"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pAU",
+   "name": "His Majesty’s Government of the Commonwealth of Australia",
+   "kind": "public_body",
+   "aliases": [
+    "HIS MAJESTY’S GOVERNMENT OF THE COMMONWEALTH OF AUSTRALIA",
+    "Australian Government",
+    "Government of the Commonwealth of Australia"
+   ],
+   "at": {
+    "start": 54,
+    "end": 111,
+    "quote": "HIS MAJESTY’S GOVERNMENT OF THE COMMONWEALTH OF AUSTRALIA"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 54,
+     "end": 111,
+     "quote": "HIS MAJESTY’S GOVERNMENT OF THE COMMONWEALTH OF AUSTRALIA"
+    },
+    {
+     "start": 625,
+     "end": 682,
+     "quote": "His Majesty’s Government of the Commonwealth of Australia"
+    },
+    {
+     "start": 932,
+     "end": 953,
+     "quote": "Australian Government"
+    },
+    {
+     "start": 7267,
+     "end": 7310,
+     "quote": "Government of the Commonwealth of Australia"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pNZ",
+   "name": "His Majesty’s Government of the Dominion of New Zealand",
+   "kind": "public_body",
+   "aliases": [
+    "HIS MAJESTY’S GOVERNMENT OF THE DOMINION OF NEW ZEALAND",
+    "Government of the Dominion of New Zealand"
+   ],
+   "at": {
+    "start": 117,
+    "end": 172,
+    "quote": "HIS MAJESTY’S GOVERNMENT OF THE DOMINION OF NEW ZEALAND"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 117,
+     "end": 172,
+     "quote": "HIS MAJESTY’S GOVERNMENT OF THE DOMINION OF NEW ZEALAND"
+    },
+    {
+     "start": 688,
+     "end": 743,
+     "quote": "His Majesty’s Government of the Dominion of New Zealand"
+    },
+    {
+     "start": 7451,
+     "end": 7492,
+     "quote": "Government of the Dominion of New Zealand"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pAD",
+   "name": "Administrator",
+   "kind": "person",
+   "role": "Administrator",
+   "at": {
+    "start": 841,
+    "end": 854,
+    "quote": "Administrator"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 841,
+     "end": 854,
+     "quote": "Administrator"
+    },
+    {
+     "start": 867,
+     "end": 880,
+     "quote": "Administrator"
+    },
+    {
+     "start": 974,
+     "end": 987,
+     "quote": "Administrator"
+    },
+    {
+     "start": 1060,
+     "end": 1073,
+     "quote": "Administrator"
+    },
+    {
+     "start": 1595,
+     "end": 1608,
+     "quote": "Administrator"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pCO",
+   "name": "Board of Commissioners",
+   "kind": "public_body",
+   "role": "Commissioners",
+   "aliases": [
+    "Commissioners"
+   ],
+   "at": {
+    "start": 1781,
+    "end": 1803,
+    "quote": "Board of Commissioners"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1620,
+     "end": 1633,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 1781,
+     "end": 1803,
+     "quote": "Board of Commissioners"
+    },
+    {
+     "start": 1937,
+     "end": 1950,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 2156,
+     "end": 2169,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 2379,
+     "end": 2392,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 3349,
+     "end": 3362,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 3433,
+     "end": 3446,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 3630,
+     "end": 3643,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 3702,
+     "end": 3715,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 3986,
+     "end": 3999,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 4226,
+     "end": 4239,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 4332,
+     "end": 4345,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 4655,
+     "end": 4668,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 4810,
+     "end": 4823,
+     "quote": "Commissioners"
+    },
+    {
+     "start": 6574,
+     "end": 6587,
+     "quote": "Commissioners"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1636,
+    "end": 1679,
+    "quote": "so far as they are not met by other revenue"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x200",
+   "kind": "condition",
+   "at": {
+    "start": 2073,
+    "end": 2100,
+    "quote": "if they are unable to agree"
+   },
+   "note": "Then a majority decides.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2929,
+    "end": 3023,
+    "quote": "in the event of their failing to agree within three months of this Agreement coming into force"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3575,
+    "end": 3610,
+    "quote": "so far as those requirements extend"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 3655,
+    "end": 3715,
+    "quote": "except with the unanimous consent of the three Commissioners"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": {
+    "start": 3792,
+    "end": 3847,
+    "quote": "other than the United Kingdom, Australia or New Zealand"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 4461,
+    "end": 4623,
+    "quote": "if by reason of sales to countries other than the United Kingdom, Australia, or New Zealand, or by other means or circumstances, any surplus funds are accumulated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 4909,
+    "end": 4965,
+    "quote": "if so directed by the Government for which they are held"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 6047,
+    "end": 6136,
+    "quote": "If in any year any of the three Governments does not require any portion of its allotment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 6178,
+    "end": 6234,
+    "quote": "so far as their requirements for home consumption extend"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 6359,
+    "end": 6457,
+    "quote": "Where any proportion of the allotment of one of the Governments is not taken up by that Government"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 6633,
+    "end": 6709,
+    "quote": "if such phosphates are sold to a purchaser other than one of the Governments"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 914,
+    "end": 924,
+    "quote": "five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 2975,
+    "end": 2987,
+    "quote": "three months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5853,
+    "end": 5863,
+    "quote": "five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5920,
+    "end": 5930,
+    "quote": "five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1919-07-02",
+   "role": "agreement",
+   "at": {
+    "start": 6935,
+    "end": 7016,
+    "quote": "second day of July in the year of Our Lord one thousand nine hundred and nineteen"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 2991,
+    "end": 3023,
+    "quote": "this Agreement coming into force"
+   },
+   "at": {
+    "start": 2968,
+    "end": 3023,
+    "quote": "within three months of this Agreement coming into force"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "until",
+   "anchor": {
+    "start": 5377,
+    "end": 5411,
+    "quote": "readjustment hereinafter mentioned"
+   },
+   "at": {
+    "start": 5367,
+    "end": 5411,
+    "quote": "Until the readjustment hereinafter mentioned"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 5873,
+    "end": 5908,
+    "quote": "coming into force of this Agreement"
+   },
+   "at": {
+    "start": 5818,
+    "end": 5908,
+    "quote": "At the expiration of the period of five years from the coming into force of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 5914,
+    "end": 5941,
+    "quote": "every five years thereafter"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 6487,
+    "end": 6510,
+    "quote": "the phosphates are sold"
+   },
+   "at": {
+    "start": 6482,
+    "end": 6510,
+    "quote": "when the phosphates are sold"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "contribution",
+   "at": {
+    "start": 2883,
+    "end": 3125,
+    "quote": "in proportions to be mutually agreed upon, or in the event of their failing to agree within three months of this Agreement coming into force, then in the same proportions as the first allotment of phosphates under Article 14 of this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 3953,
+    "end": 4257,
+    "quote": "f.o.b. price, to be fixed by the Commissioners on a basis which will cover working expenses, cost of management, contribution to administrative expenses, interest on capital, a sinking fund for the redemption of capital, and for other purposes unanimously agreed on by the Commissioners and other charges"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "surplus share",
+   "at": {
+    "start": 4694,
+    "end": 4793,
+    "quote": "in the proportion in which the three Governments have contributed under Article 8 of this Agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "42",
+   "role": "allotment",
+   "base": {
+    "start": 5513,
+    "end": 5573,
+    "quote": "phosphates produced or estimated to be produced in each year"
+   },
+   "at": {
+    "start": 5607,
+    "end": 5618,
+    "quote": "42 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "42",
+   "role": "allotment",
+   "base": {
+    "start": 5513,
+    "end": 5573,
+    "quote": "phosphates produced or estimated to be produced in each year"
+   },
+   "at": {
+    "start": 5637,
+    "end": 5648,
+    "quote": "42 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "16",
+   "role": "allotment",
+   "base": {
+    "start": 5513,
+    "end": 5573,
+    "quote": "phosphates produced or estimated to be produced in each year"
+   },
+   "at": {
+    "start": 5669,
+    "end": 5680,
+    "quote": "16 per cent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "credit",
+   "at": {
+    "start": 6547,
+    "end": 6587,
+    "quote": "cost price as fixed by the Commissioners"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "surplus",
+   "at": {
+    "start": 6715,
+    "end": 6747,
+    "quote": "profit above the said cost price"
+   },
+   "found_by": "b"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 881,
+    "end": 886,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 887,
+    "end": 953,
+    "quote": "be appointed for a term of five years by the Australian Government"
+   },
+   "bearers": [
+    "pAU"
+   ],
+   "counterparties": [
+    "pUK",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 988,
+    "end": 993,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 994,
+    "end": 1053,
+    "quote": "be appointed in such manner as the three Governments decide"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1074,
+    "end": 1093,
+    "quote": "shall have power to"
+   },
+   "action": {
+    "start": 1094,
+    "end": 1506,
+    "quote": "make Ordinances for the peace, order, and good government of the Island, subject to the terms of this Agreement, and particularly (but so as not to limit the generality of the foregoing provisions of this Article) to provide for the education of children on the Island, to establish and maintain the necessary police force, and to establish and appoint courts and magistrates with civil and criminal jurisdiction"
+   },
+   "bearers": [
+    "pAD"
+   ],
+   "note": "The listed purposes only illustrate one power.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1681,
+    "end": 1686,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1687,
+    "end": 1749,
+    "quote": "be defrayed out of the proceeds of the sales of the phosphates"
+   },
+   "conditions": [
+    "x1"
+   ],
+   "note": "The text does not say who pays the expenses out of the proceeds.",
+   "found_by": "ab",
+   "disputed": "Later readers split on bearers: Commissioners sell the phosphates and hold the proceeds [25], [33] / Passive funding rule; sentence names nobody who defrays. Should be: Board of Commissioners"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 1770,
+    "end": 1775,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1776,
+    "end": 1910,
+    "quote": "be a Board of Commissioners comprising three members, one to be appointed by each of the Governments who are parties to this Agreement"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2122,
+    "end": 2127,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2128,
+    "end": 2169,
+    "quote": "fix the remuneration of the Commissioners"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pCO"
+   ],
+   "conditions": [
+    "x200"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2757,
+    "end": 2762,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2763,
+    "end": 3125,
+    "quote": "be contributed by the Governments of the United Kingdom, the Commonwealth of Australia, and the Dominion of New Zealand in proportions to be mutually agreed upon, or in the event of their failing to agree within three months of this Agreement coming into force, then in the same proportions as the first allotment of phosphates under Article 14 of this Agreement"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3176,
+    "end": 3181,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3182,
+    "end": 3245,
+    "quote": "be contributed by the three Governments in the same proportions"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "amounts": [
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3273,
+    "end": 3278,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3279,
+    "end": 3362,
+    "quote": "be worked and sold under the direction, management and control of the Commissioners"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3405,
+    "end": 3428,
+    "quote": "It shall be the duty of"
+   },
+   "action": {
+    "start": 3450,
+    "end": 3573,
+    "quote": "dispose of the phosphates for the purpose of the agricultural requirements of the United Kingdom, Australia and New Zealand"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 3644,
+    "end": 3653,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3717,
+    "end": 3791,
+    "quote": "sell or supply any phosphates to, or for shipment to, any country or place"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x4",
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 3874,
+    "end": 3879,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3880,
+    "end": 3965,
+    "quote": "be supplied to the United Kingdom, Australia and New Zealand at the same f.o.b. price"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 3967,
+    "end": 3972,
+    "quote": "to be"
+   },
+   "action": {
+    "start": 3973,
+    "end": 4257,
+    "quote": "fixed by the Commissioners on a basis which will cover working expenses, cost of management, contribution to administrative expenses, interest on capital, a sinking fund for the redemption of capital, and for other purposes unanimously agreed on by the Commissioners and other charges"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Fixing the price taken as a duty separate from supplying at it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": {
+    "start": 4313,
+    "end": 4316,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4317,
+    "end": 4374,
+    "quote": "be sold by the Commissioners at the best price obtainable"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 4630,
+    "end": 4635,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4636,
+    "end": 4793,
+    "quote": "be credited by the Commissioners to the three Governments in the proportion in which the three Governments have contributed under Article 8 of this Agreement"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 4630,
+    "end": 4635,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4798,
+    "end": 4903,
+    "quote": "held by the Commissioners in trust for the three Governments to such uses as those Governments may direct"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 4967,
+    "end": 4972,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4973,
+    "end": 5004,
+    "quote": "be paid over to that Government"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5026,
+    "end": 5037,
+    "quote": "shall be no"
+   },
+   "action": {
+    "start": 5038,
+    "end": 5189,
+    "quote": "interference by any of the three Governments with the direction, management, or control of the business of working, shipping, or selling the phosphates"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pCO",
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5225,
+    "end": 5244,
+    "quote": "binds itself not to"
+   },
+   "action": {
+    "start": 5245,
+    "end": 5351,
+    "quote": "do or to permit any act or thing contrary to or inconsistent with the terms and purposes of this Agreement"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 5443,
+    "end": 5463,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 5464,
+    "end": 5573,
+    "quote": "an allotment of the following proportions of the phosphates produced or estimated to be produced in each year"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pCO"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 5712,
+    "end": 5717,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5718,
+    "end": 5815,
+    "quote": "be for home consumption for agricultural purposes in the country of allotment, and not for export"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 5966,
+    "end": 5971,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5972,
+    "end": 6044,
+    "quote": "be readjusted in accordance with the actual requirements of each country"
+   },
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Who readjusts is not stated; probably the three Governments together.",
+   "counterparties": [
+    "pAU",
+    "pNZ",
+    "pUK"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 6160,
+    "end": 6177,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 6236,
+    "end": 6356,
+    "quote": "to have that portion allotted among themselves in the proportions of the percentages to which they are entitled as above"
+   },
+   "bearers": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ],
+   "amounts": [
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 6475,
+    "end": 6480,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6512,
+    "end": 6627,
+    "quote": "be credited with the amount of the cost price as fixed by the Commissioners under the first paragraph of Article 11"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 6748,
+    "end": 6753,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6754,
+    "end": 6808,
+    "quote": "be carried to the surplus fund mentioned in Article 12"
+   },
+   "bearers": [
+    "pCO"
+   ],
+   "counterparties": [
+    "pUK",
+    "pAU",
+    "pNZ"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 1294,
+    "end": 1306,
+    "quote": "this Article"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c14"
+   ],
+   "at": {
+    "start": 3097,
+    "end": 3107,
+    "quote": "Article 14"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 4766,
+    "end": 4775,
+    "quote": "Article 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c11"
+   ],
+   "at": {
+    "start": 6598,
+    "end": 6627,
+    "quote": "first paragraph of Article 11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c12"
+   ],
+   "at": {
+    "start": 6798,
+    "end": 6808,
+    "quote": "Article 12"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

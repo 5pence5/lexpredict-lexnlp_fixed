@@ -1,0 +1,1767 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS AND INTERPRETATION",
+   "at": "17|1 DEFINITIONS"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "18|1.1 In"
+  },
+  {
+   "id": "c1.1_a",
+   "label": "1.1(a)",
+   "parent": "c1.1",
+   "at": "19|(a) the"
+  },
+  {
+   "id": "c1.1_b",
+   "label": "1.1(b)",
+   "parent": "c1.1",
+   "at": "20|(b) words"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": "21|1.2 Words"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": "22|1.3 References"
+  },
+  {
+   "id": "c1.3_i",
+   "label": "1.3(i)",
+   "parent": "c1.3",
+   "at": "22|(i) any"
+  },
+  {
+   "id": "c1.3_ii",
+   "label": "1.3(ii)",
+   "parent": "c1.3",
+   "at": "22|(ii) any"
+  },
+  {
+   "id": "c1.3_iii",
+   "label": "1.3(iii)",
+   "parent": "c1.3",
+   "at": "22|(iii) any"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": "23|1.4 References"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "COMMENCEMENT VARIATION AND DURATION",
+   "at": "24|2 COMMENCEMENT"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "25|2.1 The"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "26|2.2 This"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "28|2.3 The"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "OTHER RELATED AGREEMENTS",
+   "at": "29|3 OTHER"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "30|3.1 The"
+  },
+  {
+   "id": "c3.1_a",
+   "label": "3.1(a)",
+   "parent": "c3.1",
+   "at": "31|(a) Agency"
+  },
+  {
+   "id": "c3.1_b",
+   "label": "3.1(b)",
+   "parent": "c3.1",
+   "at": "32|(b) The"
+  },
+  {
+   "id": "c3.1_c",
+   "label": "3.1(c)",
+   "parent": "c3.1",
+   "at": "33|(c) subject"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "FUNDING FOR ENGLAND ONLY SERVICES",
+   "at": "34|4 FUNDING"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "35|4.1 The"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "36|4.2 In"
+  },
+  {
+   "id": "c4.2_a",
+   "label": "4.2(a)",
+   "parent": "c4.2",
+   "at": "37|(a) From"
+  },
+  {
+   "id": "c4.2_b",
+   "label": "4.2(b)",
+   "parent": "c4.2",
+   "at": "38|(b) For"
+  },
+  {
+   "id": "c4.2_c",
+   "label": "4.2(c)",
+   "parent": "c4.2",
+   "at": "39|(c) For"
+  },
+  {
+   "id": "c4.2_d",
+   "label": "4.2(d)",
+   "parent": "c4.2",
+   "at": "39|(d} Any"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "ACCESS CHARGE ADJUSTMENT",
+   "at": "40|5 ACCESS"
+  },
+  {
+   "id": "h1",
+   "label": "Background - Current Franchise Agreement and payment arrangements",
+   "heading": "Background - Current Franchise Agreement and payment arrangements",
+   "parent": "c5",
+   "at": "41|Background"
+  },
+  {
+   "id": "h2",
+   "label": "Arrangements for the next Welsh franchise - Background",
+   "heading": "Arrangements for the next Welsh franchise - Background",
+   "parent": "c5",
+   "at": "52|Arrangements"
+  },
+  {
+   "id": "h3",
+   "label": "Arra ngements for the Welsh franchise - 14th October 2018 - 31st March 2019",
+   "heading": "Arra ngements for the Welsh franchise - 14th October 2018 - 31st March 2019",
+   "parent": "c5",
+   "at": "56|Arra"
+  },
+  {
+   "id": "h4",
+   "label": "Arrangements for the Welsh franchise - 1st April 2019 - 31 st March 2020",
+   "heading": "Arrangements for the Welsh franchise - 1st April 2019 - 31 st March 2020",
+   "parent": "c5",
+   "at": "61|Arrangements"
+  },
+  {
+   "id": "h5",
+   "label": "Arrangements for the Welsh franchise - pt April 2020 to 31st March 2024",
+   "heading": "Arrangements for the Welsh franchise - pt April 2020 to 31st March 2024",
+   "parent": "c5",
+   "at": "70|Arrangements"
+  },
+  {
+   "id": "h6",
+   "label": "Arran gements for the Welsh franchise -1 st April 2024 onwards",
+   "heading": "Arran gements for the Welsh franchise -1 st April 2024 onwards",
+   "parent": "c5",
+   "at": "76|Arran"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "h1",
+   "at": "42|5.1 By"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "h1",
+   "at": "45|5.2 As"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "h1",
+   "at": "46|5.3 Pursuant"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "parent": "h1",
+   "at": "48|5.4 As"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "parent": "h1",
+   "at": "50|5.5 HM"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "parent": "h2",
+   "at": "53|5.6 Bidders"
+  },
+  {
+   "id": "c5.7",
+   "label": "5.7",
+   "parent": "h3",
+   "at": "57|5.7 As"
+  },
+  {
+   "id": "c5.8",
+   "label": "5.8",
+   "parent": "h3",
+   "at": "58|5.8 If"
+  },
+  {
+   "id": "c5.9",
+   "label": "5.9",
+   "parent": "h4",
+   "at": "62|5.9 The"
+  },
+  {
+   "id": "c5.10",
+   "label": "5.10",
+   "parent": "h4",
+   "at": "63|5.10 The"
+  },
+  {
+   "id": "c5.11",
+   "label": "5.11",
+   "parent": "h4",
+   "at": "65|5.11 The"
+  },
+  {
+   "id": "c5.12",
+   "label": "5.12",
+   "parent": "h4",
+   "at": "66|5.1 2 Part"
+  },
+  {
+   "id": "c5.13",
+   "label": "5.13",
+   "parent": "h4",
+   "at": "67|5.13 Any"
+  },
+  {
+   "id": "c5.14",
+   "label": "5.14",
+   "parent": "h4",
+   "at": "68|5.14 Welsh"
+  },
+  {
+   "id": "c5.15",
+   "label": "5.15",
+   "parent": "h4",
+   "at": "69|5.15 The"
+  },
+  {
+   "id": "c5.16",
+   "label": "5.16",
+   "parent": "h5",
+   "at": "71|5.16 From"
+  },
+  {
+   "id": "c5.17",
+   "label": "5.17",
+   "parent": "h5",
+   "at": "72|5.17 The"
+  },
+  {
+   "id": "c5.18",
+   "label": "5.18",
+   "parent": "h5",
+   "at": "73|5.18 It"
+  },
+  {
+   "id": "c5.19",
+   "label": "5.19",
+   "parent": "h5",
+   "at": "75|5.19 Any"
+  },
+  {
+   "id": "c5.20",
+   "label": "5.20",
+   "parent": "h6",
+   "at": "77|5.20 For"
+  },
+  {
+   "id": "c5.21",
+   "label": "5.21",
+   "parent": "h6",
+   "at": "78|5.21 Similar"
+  },
+  {
+   "id": "c5.22",
+   "label": "5.22",
+   "parent": "h6",
+   "at": "79|5.22 If"
+  },
+  {
+   "id": "c5.23",
+   "label": "5.23",
+   "parent": "h6",
+   "at": "80|5.23 Should"
+  },
+  {
+   "id": "c5.8_a",
+   "label": "5.8(a)",
+   "parent": "c5.8",
+   "at": "59|(a) To"
+  },
+  {
+   "id": "c5.8_b",
+   "label": "5.8(b)",
+   "parent": "c5.8",
+   "at": "60|(b) To"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "OTHER PAYMENTS-SECRETARY OF STATE INITIATED VARIATIONS AND FARES CHANGES",
+   "at": "81|6 OTHER"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "82|6.1 Pursuant"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "84|6.2 It"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": "85|6.3 If"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": "86|6.4 It"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "OTHER PAYMENTS-OLR AND OTHER SECRETARY OF STATE SERVICES",
+   "at": "87|7 OTHER"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": "88|7.1 It"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": "90|7.2 Welsh"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "parent": "c7",
+   "at": "91|7.3 As"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "parent": "c7",
+   "at": "92|7.4 Welsh"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "VALLEY LINES",
+   "at": "93|8 VALLEY"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": "94|8.1 The"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": "95|8.2 The"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "OUTPUTS",
+   "at": "96|9 OUTPUTS"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": "97|9.1 In",
+   "note": "Says what the Secretary of State \"is procuring\" in return for the clause 4 money. No words of duty and no named actor, so no norm, though Welsh Ministers may well be meant to deliver these outputs."
+  },
+  {
+   "id": "c9.1_a",
+   "label": "9.1(a)",
+   "parent": "c9.1",
+   "at": "98|(a) the"
+  },
+  {
+   "id": "c9.1_b",
+   "label": "9.1(b)",
+   "parent": "c9.1",
+   "at": "99|(b) to"
+  },
+  {
+   "id": "c9.1_c",
+   "label": "9.1(c)",
+   "parent": "c9.1",
+   "at": "100|(c) the"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "DISPUTES",
+   "at": "101|10 DISPUTES"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "102|10.1 If"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "103|11"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": "104|11 .1 It"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "FURTHER ASSURANCE",
+   "at": "105|12 FURTHER"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": "106|12.1 Each"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "GOVERNING LAW ANO JURISDICTION",
+   "at": "107|13 GOVERNING"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": "108|13.1 This"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "THIRD PARTY RIGHTS",
+   "at": "110|14 THIRD"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": "111|14.1 A"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "COUNTERPARTS",
+   "at": "112|15 COUNTERPARTS"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "parent": "c15",
+   "at": "113|15.1 This"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "NO AGENCY OR PARTNERSHIP",
+   "at": "114|16 NO"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "parent": "c16",
+   "at": "115|16.1 Nothing"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "NO DELEGATION",
+   "at": "117|17 NO"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "parent": "c17",
+   "at": "118|17.1 No"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "LEGALLY BINDING",
+   "at": "119|18 LEGALLY"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "parent": "c18",
+   "at": "120|18.1 The"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "STATUTORY POWERS",
+   "at": "121|19 STATUTORY"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "parent": "c19",
+   "at": "122|19.1 Nothing"
+  },
+  {
+   "id": "c16.2",
+   "label": "16.2",
+   "parent": "c16",
+   "at": "116|16.2 Neither"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "SECRETARY OF STATE FOR TRANSPORT",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "Secretary of State for Transport",
+    "Secretary of state",
+    "Secretary of Slate",
+    "SECRETARY OF STATE"
+   ],
+   "at": "7|SECRETARY OF STATE FOR TRANSPORT",
+   "note": "\"Secretary of Slate\" and \"Secretary of state\" are slips for the label.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "WELSH MINISTERS",
+   "kind": "public_body",
+   "role": "Welsh Ministers",
+   "aliases": [
+    "Welsh Ministers",
+    "Welsh Minsters",
+    "Welsh Government"
+   ],
+   "at": "8|WELSH MINISTERS",
+   "note": "\"Welsh Minsters\" is a slip for the label. \"Welsh Government\" in 5.7 is taken as this party.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "7|Secretary of State",
+   "meaning": "7|THE SECRETARY OF STATE FOR TRANSPORT",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "8#1|Welsh Ministers",
+   "meaning": "8|WELSH MINISTERS",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "9|Party",
+   "meaning": "7|THE SECRETARY OF STATE FOR TRANSPORT >> acting on its behalf"
+  },
+  {
+   "id": "d4",
+   "term": "9|Parties",
+   "meaning": "7|THE SECRETARY OF STATE FOR TRANSPORT >> acting on its behalf"
+  },
+  {
+   "id": "d5",
+   "term": "11|TFO",
+   "meaning": "11|A Transfer of Functions Order >> Wales Act 2006"
+  },
+  {
+   "id": "d6",
+   "term": "11|Railways Acts",
+   "meaning": "11|the Railways Act 1993 >> Railways Act 2005"
+  },
+  {
+   "id": "d7",
+   "term": "13|Agency Agreement no. 3",
+   "meaning": "13|an agency agreement"
+  },
+  {
+   "id": "d8",
+   "term": "13#3|Agreement",
+   "meaning": "13|this Funding and Outputs Agreement"
+  },
+  {
+   "id": "d9",
+   "term": "32|OLR",
+   "meaning": "32|Operator of Last Resort"
+  },
+  {
+   "id": "d10",
+   "term": "33|Wales & Borders Agreements",
+   "meaning": "31|Agency Agreement no. 3 >> (together with the Definitions Agreement)"
+  },
+  {
+   "id": "d11",
+   "term": "38|England only services funding",
+   "meaning": "38|the annual sum of £4,413,045.00 (18/19 prices)"
+  },
+  {
+   "id": "d12",
+   "term": "42|ORR",
+   "meaning": "42|the Office of Rail and Road"
+  },
+  {
+   "id": "d13",
+   "term": "42|ACs",
+   "meaning": "42|track access and other regulated charges"
+  },
+  {
+   "id": "d14",
+   "term": "44|CP2",
+   "meaning": "44|Control Period 2"
+  },
+  {
+   "id": "d15",
+   "term": "47|Access Charge Adjustment",
+   "meaning": "47|any such changes to the subsidy payments to the operator"
+  },
+  {
+   "id": "d16",
+   "term": "47|ACA",
+   "meaning": "47|any such changes to the subsidy payments to the operator"
+  },
+  {
+   "id": "d17",
+   "term": "49|Baseline Access Charge Adjustment",
+   "meaning": "49|the sum of £69.85 million"
+  },
+  {
+   "id": "d18",
+   "term": "50#1|CSR",
+   "meaning": "50|Comprehensive Spending Review"
+  },
+  {
+   "id": "d19",
+   "term": "63|PR18",
+   "meaning": "63|Control Period 6 rates"
+  },
+  {
+   "id": "d20",
+   "term": "66|PR18 Rates Adjustment",
+   "meaning": "66|the impact of the adjustment of CP6 rates (as opposed to volume)"
+  },
+  {
+   "id": "d21",
+   "term": "73#1|CVL",
+   "meaning": "73|Core Valley Lines"
+  },
+  {
+   "id": "d22",
+   "term": "73|CVL PR18 Adjustment",
+   "meaning": "73|an impact on the PR18 Rates Adjustment"
+  },
+  {
+   "id": "d23",
+   "term": "94|VL Payment",
+   "meaning": "94|the sum of £125 million >> Valley Lines scheme"
+  },
+  {
+   "id": "d24",
+   "term": "104#1|CVL Divestment Agreements",
+   "meaning": "104|certain agreements regarding the divestment of CVL infrastructure"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "26|in the event that >> Wales-only services"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "28|provided that any amendment >> both Parties"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "79|If the Franchisee disputes >> Control Period changes"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "80|Should changes be made >> England changes)"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "85|If reasonable extra costs >> identified and agreed"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "102|If either Party disputes >> under this Agreement"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": "116|except where expressly >> no . 3"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "91|depending on the discussions at Clause 7.2"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "agreement",
+   "at": "6|2018",
+   "note": "Day and month missing."
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2018-05-23",
+   "role": "other",
+   "at": "11|23 May 2018"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-03-31",
+   "role": "other",
+   "at": "35|31 March 2006"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2019-03-31",
+   "role": "period",
+   "at": "37|31 March 2019"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "42|five years"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2006-03-31",
+   "role": "other",
+   "at": "46|31 March 2006"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "role": "period",
+   "at": "49|seven Reporting Periods",
+   "note": "Not a listed unit."
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "other",
+   "at": "50|April 2019"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2018-10-14",
+   "role": "effective",
+   "at": "53|14th October 2018"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2019-03-31",
+   "role": "period",
+   "at": "53|31 st March 2019"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2018-10-14",
+   "role": "period",
+   "at": "56|14th October 2018"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2019-03-31",
+   "role": "period",
+   "at": "56|31st March 2019"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2018-10-14",
+   "role": "period",
+   "at": "57|14th October 2018"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2019-03-31",
+   "role": "period",
+   "at": "57|31st March 2019"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2018-10-14",
+   "role": "effective",
+   "at": "58|14th October 2018"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "period",
+   "at": "61|1st April 2019"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2020-03-31",
+   "role": "period",
+   "at": "61|31 st March 2020"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "period",
+   "at": "63|1st April 2019"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2024-03-31",
+   "role": "period",
+   "at": "63|31 st March 2024"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2014-11-20",
+   "role": "other",
+   "at": "64|20 November 2014"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "value": "2020-04-01",
+   "role": "period",
+   "at": "70|pt April 2020",
+   "note": "Scanning error for 1st."
+  },
+  {
+   "id": "t22",
+   "kind": "date",
+   "value": "2024-03-31",
+   "role": "period",
+   "at": "70|31st March 2024"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "value": "2020-04-01",
+   "role": "effective",
+   "at": "71|1st April 2020"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "value": "2024-04-01",
+   "role": "period",
+   "at": "76|1 st April 2024"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "36|the term of the Welsh franchise agreement",
+   "at": "36|during the term of the Welsh franchise agreement"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "anchor": "37|the Start Date of the Welsh franchise agreement",
+   "at": "37|From the Start Date of the Welsh franchise agreement to 31 March 2019"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "anchor": "38|the termination of the Welsh franchise agreement",
+   "at": "38|For the financial year 2019/2020 to the termination of the Welsh franchise agreement"
+  },
+  {
+   "id": "l4",
+   "relation": "during",
+   "at": "39|For subsequent years"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "at": "57|in advance"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "anchor": "72|Control Period 6",
+   "at": "72|for the remainder of Control Period 6"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "anchor": "88|the Start Date of the Welsh franchise agreement",
+   "at": "88|as of the Start Date of the Welsh franchise agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": "62|for the final year of the CSR"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "2043300.28",
+   "currency": "GBP",
+   "role": "funding",
+   "at": "37|£2,043,300.28"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "value": "4413045",
+   "currency": "GBP",
+   "role": "funding",
+   "at": "38|£4,413,045.00",
+   "per": "year"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "funding",
+   "at": "39|the England only services funding, indexed >> in the Welsh franchise agreement"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "69850000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "49|£69.85 million"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "53700000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "49|£53.7 million"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "28890000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "49|£28.89 million"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "24800000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "49|£24.8 million"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "69850000",
+   "currency": "GBP",
+   "role": "subsidy reduction",
+   "at": "54|£69.85 million"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "24800000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "57|£24.8 million"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "53700000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "60|£53.7 million"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "71800000",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "62|£71 .8 million"
+  },
+  {
+   "id": "a12",
+   "kind": "fixed",
+   "value": "44500000",
+   "currency": "GBP",
+   "role": "access charges",
+   "at": "62|£44.5 million"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "116300000",
+   "currency": "GBP",
+   "role": "access charges",
+   "at": "62|£116.3 million"
+  },
+  {
+   "id": "a14",
+   "kind": "formula",
+   "role": "rates adjustment",
+   "at": "68|the amount of the PR18 Rates Adjustment"
+  },
+  {
+   "id": "a15",
+   "kind": "formula",
+   "role": "net adjustment",
+   "at": "69|The net sum of >> PR18 Rates Adjustment"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "125000000",
+   "currency": "GBP",
+   "role": "contribution",
+   "at": "94|£125 million"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "0",
+   "currency": "GBP",
+   "role": "access charge adjustment",
+   "at": "54|nil sum"
+  },
+  {
+   "id": "a18",
+   "kind": "formula",
+   "role": "indexation",
+   "at": "72|indexed in accordance >> Franchisee's payments"
+  },
+  {
+   "id": "a19",
+   "kind": "formula",
+   "role": "rates adjustment",
+   "at": "74|calculated on the same basis >> the Wales Route"
+  },
+  {
+   "id": "a20",
+   "kind": "formula",
+   "role": "subsidy adjustment",
+   "at": "84|the amount of the agreed impact of the Variation"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|be reviewed by the Parties",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "28|shall be entitled to",
+   "action": "28|review and amend this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "37|the sum of £2,043,300.28",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The verb \"pay\" is in the lead-in."
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "38|the annual sum of £4,413,045.00 (18/19 prices)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l3"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "39|the England only services funding, indexed >> in the Welsh franchise agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "39|Any other payments as agreed pursuant to Clauses 6 and 7 and 8 of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "57#1|will",
+   "action": "57|pay the Secretary of State >> 31st March 2019",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "57#2|will",
+   "action": "57|be paid in advance by means of a DEL transfer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "note": "The payer is Welsh Ministers, though the clause goes on to say DEL transfers run from the Secretary of State to Welsh Government."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "62|will",
+   "action": "62|pay the Baseline Access Charge Adjustment of £71 .8 million",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "65#1|will",
+   "action": "65|perform the calculation >> Franchisee subsidy of PR18",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|separately identify the impact >> (as opposed to volume)",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "68#1|will",
+   "action": "68|pay the Secretary of State or >> PR18 Rates Adjustment",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a14"
+   ],
+   "note": "Either this or the reverse payment; the sum is shared."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "68#2|will",
+   "action": "68|pay Welsh Minsters the amount of the PR18 Rates Adjustment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a14"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "69|will",
+   "action": "69|be paid by means of a DEL transfer",
+   "amounts": [
+    "a15"
+   ],
+   "note": "Either party may be the payer, depending on which way the adjustment falls (5.14), so no bearer is given.",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "72|will",
+   "action": "72|continue to be paid >> the Franchisee's payments",
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a14",
+    "a18"
+   ],
+   "note": "Either party may be the payer, depending on which way the adjustment falls (5.14), so no bearer is given.",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "75#3|will",
+   "action": "75|be paid by means of a DEL transfer",
+   "note": "Either party may be the payer, depending on which way the adjustment falls (5.14), so no bearer is given.",
+   "amounts": [
+    "a19"
+   ],
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "79|will",
+   "action": "79|act on instruction >> dispute resolution process",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "80|work to agree >> these principles",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "A duty to work towards agreement, kept because it asks for effort. A bare \"will agree\" would not count."
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "82|may",
+   "action": "82|initiate, agree and implement Variations to the Welsh franchise agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "85|can",
+   "action": "85|be made by means of a DEL transfer",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "Passive; the payment covers costs of Welsh Ministers."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "88|will",
+   "action": "88|continue to undertake >> portfolio of franchises",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "90#1|will",
+   "action": "90|enter into discussions >> and by when",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "91|reserves the right to",
+   "action": "91|do so in future",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "That is, identify the cost of the services and seek reimbursement.",
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "92|will",
+   "action": "92|reimburse the Secretary of State the OLR costs >> Subcontracting Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|pay to Welsh Ministers >> Valley Lines scheme",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a16"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "102#1|shall",
+   "action": "102|be resolved in accordance with >> Agency Agreement no. 3",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "106|agrees to",
+   "action": "106|use all reasonable endeavours >> provisions of this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "109|irrevocably agree",
+   "action": "109|exclusive jurisdiction to settle >> connection with this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "116|Neither Party shall",
+   "action": "116|act or describe itself as the agent of any other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": "116|nor shall",
+   "action": "116|make or represent that >> any other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "at": "39|Clauses 6 and 7 and 8"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "43|Clause 18.1 of the Current Franchise Agreement"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1"
+   ],
+   "at": "45|Clause 5.1"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "46|Clause 18.1 of the Current Franchise Agreement"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c5.5",
+    "c5.7"
+   ],
+   "at": "49|Clauses 5.5 and 5.7"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c5.10"
+   ],
+   "at": "53|Clause 5.10"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5.7"
+   ],
+   "at": "59|5.7"
+  },
+  {
+   "id": "r8",
+   "relation": "subject_to",
+   "targets": [
+    "c5.18"
+   ],
+   "at": "72|Clause 5.18"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "82|paragraph 4.5 to Schedule 3 to Agency Agreement 3"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c6.1",
+    "c6.2",
+    "c6.3"
+   ],
+   "at": "86|6.1, 6.2 and 6.3"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c7.2"
+   ],
+   "at": "91|Clause 7.2"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": "92|Clause 12 of the OLR Subcontracting Agreement"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": "100|paragraph 4 of Schedule 3 to Agency Agreement no . 3"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": "102|Clause 9 (Dispute Resolution Procedure) in Agency Agreement no. 3"
+  },
+  {
+   "id": "r15",
+   "relation": "subject_to",
+   "external": true,
+   "at": "108|Clause 9 of Agency Agreement no. >> 3"
+  }
+ ],
+ "consequences": [],
+ "end": "123|IN WITNESS",
+ "notes": "\"The Parties will agree\" (2.2, 5.8, 8.2) is not a norm. The direct agreements in 6.4 depend on everyone agreeing, so they are not a norm either. The line in 10.1 that a dispute does not affect the duty to pay leaves duties made elsewhere as they are, so it is not a separate norm. Clauses 5.1 to 5.6 are background."
+}
