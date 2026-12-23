@@ -144,6 +144,15 @@ _CITED_COURT_RE = re.compile(
     rf"\(((?=[A-Z\d])(?:[^()\s]|\s(?!\s)){{1,90}}?),?\s(?:{_MONTH}\s(?:\d{{1,2}},\s)?)?{_YEAR}(?!\w)"
 )
 _ABBREVIATED_COURT_RE = re.compile(r"\b(?:Courts?|Cts?|Cir|App|Bankr|Dist|D|Ch|Super)\b|\b[A-Z]\.[A-Z]\.")
+_COURT_PART_RE = re.compile(
+    rf",{_WS}(?:[A-Z][\w-]*{_WS}){{0,2}}(?:District|Circuit|Department|Division)\b(?:{_WS}[IVX]+\b)?"
+    rf"|,{_WS}[A-Z][\w-]+(?:{_WS}[A-Z][\w-]+)?(?:{_WS}[(\[]\d+\w+{_WS}Dist\.[)\]])?"
+)
+_CAPITALIZED_WORDS_RE = re.compile(
+    rf"(?<!\S)(?:(?!(?i:the|an?|and|at|by|for|from|in|of|on|to)\b)[A-Z](?:\w\.|[\w'’-])*"
+    # a longer word with a full stop ends a sentence
+    rf"(?:(?<!\w{{5}})\.)?{_WS}){{1,4}}$"
+)
 _PAGE_RE = re.compile(r"\d\s*$")
 _DECISION_YEAR_RE = re.compile(rf",?\s(?:{_MONTH}\s(?:\d{{1,2}},\s)?)?{_YEAR}(?=[),;\s])")
 
@@ -365,7 +374,7 @@ class EnCourtsParser(UniversalCourtsParser):
         # the circuit court of a district, abolished in 1911, isn't its district court
         found = [f for f in registry_found if f.court[1:] == ("Circuit Court", FEDERAL)] + found + registry_found
         found += self._find_cited_courts(text)
-        for item in _keep_longest(found):
+        for item in _keep_longest([*(self._extend(text, item) for item in found), *found]):
             identity = self._identify(text, item)
             yield CourtAnnotation(
                 name=item.court.name,
@@ -376,6 +385,36 @@ class EnCourtsParser(UniversalCourtsParser):
                 court_type=item.court.court_type,
                 **identity,
             )
+
+    def _extend(self, text: str, item: _Found) -> _Found:
+        """
+        Take in the words before a court, "Cincinnati Superior Court", or the part of a court after its name,
+        "District Court of Appeal of Florida, Second District", if the whole is a more specific known court.
+        """
+        base = _resolve(_normalize(text[item.start : item.end]), None, None)
+        before = None
+        # "District" belongs to the name of a District Court of Appeal
+        if item.court.name == item.court.court_type or text.startswith("District ", max(0, item.start - 9)):
+            before = _CAPITALIZED_WORDS_RE.search(text, max(0, item.start - _CONTEXT_LENGTH), item.start)
+        while before is not None:
+            whole = _normalize(text[before.start() : item.end])
+            resolution = _resolve(whole, None, None)
+            if resolution.candidates and (base.court is not None or resolution.candidates != base.candidates):
+                court = Court(whole, item.court.court_type, item.court.jurisdiction)
+                if resolution.court is not None:
+                    court = resolution.court.row
+                item, base = _Found(before.start(), item.end, court), resolution
+                break
+            before = _CAPITALIZED_WORDS_RE.search(text, before.start() + 1, item.start)
+        part = _COURT_PART_RE.match(text, item.end)
+        if part is not None and base.candidates:
+            court = _resolve(_normalize(text[item.start : part.end()]), None, None).court
+            is_part = court is not None and (
+                court in base.candidates if base.court is None else court.location == base.court.location
+            )
+            if is_part and court != base.court:
+                return _Found(item.start, part.end(), court.row)
+        return item
 
     @cached_property
     def _registry_courts(self) -> dict[str, list[str]]:

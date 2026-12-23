@@ -179,6 +179,24 @@ def test_court_details_are_consistent():
             ),
         ),
         (
+            "the District Court of Appeal of Florida, Second District, reversed",
+            ("Second District Court of Appeal", "Appellate Court", "Florida", "fladistctapp2"),
+        ),
+        (
+            "Smith v. Jones, 5 F.2d 1 (4th Cir. Md. 1990)",
+            ("Fourth Circuit", "Appellate Court", "Federal", "ca4"),
+        ),
+        (
+            "the United States Bankruptcy Appellate Panel for the Ninth Circuit affirmed",
+            (
+                "United States Bankruptcy Appellate Panel of the Ninth Circuit",
+                "Bankruptcy Appellate Panel",
+                "Federal",
+                "bap9",
+            ),
+        ),
+        ("in 5 B.R. 1 (Bankr. D.D.C. 1985)", ("District of D.C.", "Bankruptcy Court", "Washington D.C.", "dcb")),
+        (
             "the Judicial Panel on Multidistrict Litigation ordered",
             ("Judicial Panel on Multidistrict Litigation", "Federal Court", "Federal", "jpml"),
         ),
@@ -225,6 +243,18 @@ def test_ambiguous_court_in_text_claims_no_state():
     assert (court.court_id, court.jurisdiction) == ("", "")
     [court] = get_court_annotation_list("the Marion County Circuit Court, Oregon, entered judgment")
     assert (court.court_id, court.jurisdiction) == ("orccmarion", "Oregon")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("The Cincinnati Superior Court held", ["Cincinnati Superior Court"]),
+        ("the Washington Supreme Court. The Supreme Court", ["Washington Supreme Court", "Supreme Court"]),
+        ("However Superior Court rules apply", ["Superior Court"]),
+    ],
+)
+def test_words_before_a_court_belong_to_it_only_if_they_name_it(text, expected):
+    assert [court.text for court in get_court_annotation_list(text)] == expected
 
 
 def test_dictionaries_only_have_ids_on_request():

@@ -289,6 +289,8 @@ _CIRCUIT_COURT_RE = re.compile(
     r"U\.S\. Circuit Court for the (?:District of (?!Columbia))?(?:(Northern|Southern|Eastern|Western|Middle|Central) )?"
     r"(?:District of (?!Columbia))?(.+)"
 )
+# "4th Cir. Md." is the federal court on appeal from Maryland
+_CIRCUIT_AND_STATE_RE = re.compile(r"(\d{1,2}(?:st|nd|rd|th|d) Cir\.?),? ([A-Z][\w. ]*)")
 _DIVISION_RE = re.compile(r" ?[A-Z][\w.]+(?: [A-Z][\w.]+)? (?:Division|Div\.)")
 
 
@@ -743,7 +745,7 @@ class CourtRegistry:
             if country == "us" and row.jurisdiction != FEDERAL and not row.court_type.startswith(("Federal", "Bankr")):
                 if _is_generic(_get_key(form).words) and row.court_type not in ("Trial Court", "County Court"):
                     form = f"{row.jurisdiction} {row.court_type} {form}"
-            elif row.court_type == "Bankruptcy Court" and not _is_abbreviation(form):
+            elif row.court_type == "Bankruptcy Court" and "Bankr." not in form:
                 form = f"United States Bankruptcy Court for the {form}"
             forms.append(form)
         return forms
@@ -764,7 +766,9 @@ class CourtRegistry:
     def _add(self, record: CourtRecord, forms: Iterable[str]) -> None:
         self.by_id[record.court_id] = record
         if record.citation:
-            _append(self._by_citation, _compact(record.citation), record.court_id)
+            # the citation itself is unambiguous unless other states can have a court of the same name
+            if not record.is_local or _get_key(record.citation).places:
+                _append(self._by_citation, _compact(record.citation), record.court_id)
             self._index(record, record.citation)
         for form in forms:
             self._index(record, form)
@@ -772,7 +776,8 @@ class CourtRegistry:
     def _index(self, record: CourtRecord, form: str) -> None:
         key = _get_key(form)
         if _is_abbreviation(form):
-            _append(self._by_citation, _compact(form), record.court_id)
+            if not record.is_local or key.places:
+                _append(self._by_citation, _compact(form), record.court_id)
         elif form not in self.names[record.court_id]:
             self.names[record.court_id].append(form)
         is_national = record.system == "federal" and record.row.jurisdiction == FEDERAL
@@ -816,6 +821,9 @@ class CourtRegistry:
         """Get the ids of the courts that a name fits, and whether the name is all it takes to tell them apart."""
         if not name:
             return None
+        circuit = _CIRCUIT_AND_STATE_RE.fullmatch(name)
+        if circuit is not None and _get_key(circuit.group(2)).words == set(_get_key(circuit.group(2)).places):
+            name = circuit.group(1)
         court_ids = self._keep_possible(self._by_citation.get(_compact(name), ()), False, jurisdiction)
         if court_ids:
             return court_ids, True
@@ -828,7 +836,7 @@ class CourtRegistry:
         # counties are often left out, as in "Chatham Superior Court"
         other_key = key._replace(words=key.words ^ {"county"})
         for index, loosen in ((self._exact, False), (self._loose, True)):
-            for candidate in (key, other_key):
+            for candidate in (key, other_key) if other_key.words.difference(key.places) else (key,):
                 if loosen:
                     candidate = candidate._replace(words=_loosen(candidate.words))
                 found = self._keep_possible(index.find(candidate, places), key.is_federal, jurisdiction)

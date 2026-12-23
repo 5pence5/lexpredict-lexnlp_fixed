@@ -93,11 +93,12 @@ wvnb,"United States Bankruptcy Court, N.D. West Virginia",,1979-10-01,,,,https:/
 wieb,,,1979-10-01,,,,https://www.mnb.uscourts.gov/node/67
 wiwb,,,1979-10-01,,,,https://www.mnb.uscourts.gov/node/67
 wyb,,,1979-10-01,,,,https://www.mnb.uscourts.gov/node/67
-bap9,,,1979-01-01,,,B.A.P. 9th Cir.,https://www.uscourts.gov/file/12195/download
-bap2,,,1996-07-01,,,,https://www.uscourts.gov/file/12195/download
-bap10,,,1996-07-01,,,,https://www.uscourts.gov/file/12195/download
-bap6,,,1997-01-01,,,,https://www.uscourts.gov/file/12195/download
-bap8,,,1997-01-01,,,,https://www.uscourts.gov/file/12195/download
+bap1,,,,,,United States Bankruptcy Appellate Panel for the First Circuit; Bankruptcy Appellate Panel of the First Circuit; Bankruptcy Appellate Panel for the First Circuit; B.A.P. 1st Cir.,
+bap9,,,1979-01-01,,,United States Bankruptcy Appellate Panel for the Ninth Circuit; Bankruptcy Appellate Panel of the Ninth Circuit; Bankruptcy Appellate Panel for the Ninth Circuit; B.A.P. 9th Cir.,https://www.uscourts.gov/file/12195/download
+bap2,,,1996-07-01,,,United States Bankruptcy Appellate Panel for the Second Circuit; Bankruptcy Appellate Panel of the Second Circuit; Bankruptcy Appellate Panel for the Second Circuit; B.A.P. 2d Cir.,https://www.uscourts.gov/file/12195/download
+bap10,,,1996-07-01,,,United States Bankruptcy Appellate Panel for the Tenth Circuit; Bankruptcy Appellate Panel of the Tenth Circuit; Bankruptcy Appellate Panel for the Tenth Circuit; B.A.P. 10th Cir.,https://www.uscourts.gov/file/12195/download
+bap6,,,1997-01-01,,,United States Bankruptcy Appellate Panel for the Sixth Circuit; Bankruptcy Appellate Panel of the Sixth Circuit; Bankruptcy Appellate Panel for the Sixth Circuit; B.A.P. 6th Cir.,https://www.uscourts.gov/file/12195/download
+bap8,,,1997-01-01,,,United States Bankruptcy Appellate Panel for the Eighth Circuit; Bankruptcy Appellate Panel of the Eighth Circuit; Bankruptcy Appellate Panel for the Eighth Circuit; B.A.P. 8th Cir.,https://www.uscourts.gov/file/12195/download
 scotus,,U.S.,,,,SCOTUS,
 ca1,,,,,,C.A.1; CA1,
 ca2,,2d Cir.,,,,C.A.2; CA2,
@@ -240,6 +241,10 @@ lexnlp:au/commonwealth/federal-court/federal-circuit-and-family-court-of-austral
 lexnlp:au/commonwealth/federal-court/high-court-of-australia,,HCA,,,,,
 nycterr,,,,,,New York Court for the Correction of Errors; Court for the Correction of Errors of New York; Court of Errors of New York; N.Y. Ct. Err.,
 circtddc,United States Circuit Court for the District of Columbia,,,,,United States Circuit Court of the District of Columbia; Circuit Court of the District of Columbia; Circuit Court for the District of Columbia; C.C.D.C.,
+ftpeckctapp,,,,,,Fort Peck Court of Appeals,
+colvctapp,,,,,,Colville Tribal Court of Appeals; Colville Tribal Ct. App.,
+hopiappct,,,,,,Appellate Court of the Hopi Tribe; Hopi Tribe Ct. App.,
+tulalipctapp,,,,,,Tulalip Tribal Court of Appeals; Tulalip Tribal Ct. App.,
 nymarct,,,,,,New York Marine Court; Marine Court of the City of New York; N.Y. Marine Ct.,
 ctappindterr,,,,,,"United States Court of Appeals of Indian Territory; United States Court of Appeals for the Indian Territory; Court of Appeals of Indian Territory, Oklahoma",
 circtny,United States Circuit Court for the District of New York,,,,,,
