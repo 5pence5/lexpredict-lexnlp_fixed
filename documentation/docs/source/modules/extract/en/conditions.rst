@@ -54,6 +54,19 @@ Example ::
     [('upon the occurrence', 'Immediately', '')]
 
 
+The parts of a condition
+------------------------
+.. autofunction:: get_condition_annotations
+
+``kind`` is ``condition``, ``exception``, ``override`` or ``temporal``. ``clause`` is what the trigger
+introduces, and ``governed`` is what depends on it::
+
+    >>> text = "If the Tenant fails to pay, the Landlord may terminate."
+    >>> for ant in lexnlp.extract.en.conditions.get_condition_annotations(text):
+    ...     print((ant.condition, ant.kind, ant.clause, ant.governed))
+    ('if', 'condition', 'the Tenant fails to pay', 'the Landlord may terminate')
+
+
 Customizing conditional statement extraction
 --------------------------------------------
 

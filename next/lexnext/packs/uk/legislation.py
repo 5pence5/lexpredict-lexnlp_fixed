@@ -20,6 +20,8 @@ from lexnext import (
     TextView,
 )
 
+from ..homeland import Home, home
+from .layout import Closed, latest_date
 from .pinpoints import (
     BEFORE_WORK,
     Item,
@@ -151,7 +153,7 @@ _NOT_FIRST = frozenset(
 _COUNTRIES = (
     r"(?:Cth|NSW|Vic|Qld|WA|SA|Tas|ACT|NT|NZ|Ir|Irl|BVI|US|USA|U\.S\.|the\s{1,2}United\s{1,2}States|(?:the\s{1,2})?Republic|"
     r"(?:the\s{1,2}Republic\s{1,2}of\s{1,2})?(?:Ireland|India|South\s{1,2}Africa|Singapore|Zambia|Kenya|Ghana|Malta|Cyprus)|"
-    r"Australia|Canada|New\s{1,2}Zealand|Malaysia|Nigeria|Pakistan|Bangladesh|Sri\s{1,2}Lanka|Uganda|Tanzania|Zimbabwe|"
+    r"Australia|Canada|(?:the\s{1,2})?Northern\s{1,2}Territory|Western\s{1,2}Australia|South\s{1,2}Australia|New\s{1,2}Zealand|Malaysia|Nigeria|Pakistan|Bangladesh|Sri\s{1,2}Lanka|Uganda|Tanzania|Zimbabwe|"
     r"Botswana|Namibia|Jamaica|Barbados|Trinidad(?:\s{1,2}and\s{1,2}Tobago)?|(?:the\s{1,2})?Bahamas|Belize|Bermuda|Mauritius|"
     r"Gibraltar|Jersey|Guernsey|(?:the\s{1,2})?Isle\s{1,2}of\s{1,2}Man|(?:the\s{1,2})?Cayman(?:\s{1,2}Islands)?|"
     r"(?:the\s{1,2})?British\s{1,2}Virgin\s{1,2}Islands|Hong\s{1,2}Kong|Papua\s{1,2}New\s{1,2}Guinea|Fiji|Queensland|"
@@ -179,6 +181,36 @@ _MEANS = re.compile(
     r"""["\u201c\u2018'](?:the\s{1,2})?(?P<name>[^"\u201d\u2019']{2,60})["\u201d\u2019']\s{0,2}(?:means|refers\sto|shall\smean|:|=|\u2013|\u2014|-)"""
     r"""\s{0,2}:?\s{0,2}(?:(?i:part|section|schedule|chapter)s?\s[^"\u201c;.]{1,40}\s(?:of|to)\s{1,2})?(?:the\s{1,2})?$"""
 )
+_MEANS_BARE = re.compile(
+    r"(?:^|\n)\s{0,3}(?P<name>(?:[A-Z][A-Za-z&]*|[12][0-9]{3})(?:\s(?:[A-Z][A-Za-z&]*|of|and|[12][0-9]{3})){0,6})\s{1,3}means:?\s{1,3}(?:the\s{1,3}|The\s{1,3})?$"
+)
+"""A definition without quotation marks, alone at the start of its line."""
+_MEANS_TABLE = re.compile(
+    r"""(?:^|\n)\s{0,3}["\u201c\u2018']?(?:[Tt]he\s{1,2})?(?P<name>(?:[A-Z][A-Za-z&]*\s){0,3}(?:Acts?|Regulations|Rules|Order)|[A-Z][A-Za-z&]*[A-Z](?:\s[12][0-9]{3})?)["\u201d\u2019']?(?:\s{0,2}[:\u2013\u2014-])?\s{1,3}(?:is\s{1,3})?(?:[Tt]he\s{1,3})?$"""
+)
+"""A definition laid out as a table: the term, then the law."""
+_CALLED = re.compile(
+    r"\s{0,2},?\s{0,2}\((?:herein(?:after)?\s{1,2})?(?:called|referred\s{1,2}to\s{1,2}as|known\s{1,2}as|defined\s{1,2}as)\s{1,2}(?:the\s{1,2})?(?P<name>[A-Z][A-Za-z0-9 ]{1,40})\)"
+)
+"""A short name in brackets that has no quotation marks."""
+_NAME_MEANS = re.compile(
+    r"\b((?:[A-Z][A-Za-z]{1,20}\s{1,2}(?:(?:and|of)\s{1,2})?){1,6}(?:Act|Regulations))\s{1,2}means\b"
+)
+_SEVERAL = re.compile(r"\bActs$")
+_AND_ALSO = re.compile(
+    r"\s{0,3}(?:\([^()\n]{1,40}\)\s{0,3})?[,;]?\s{0,3}(?:(?:and|or|&)\s{1,3})?(?:the\s{1,3})?"
+)
+_CORRUPTION = re.compile(
+    r"\b(?:Prevention\s{1,2}of\s{1,2}Corruption\s{1,2}Acts?,?\s{1,2}1889\s?(?:to|and|-|\u2013)\s?1916"
+    r"|1889\s?(?:to|-|\u2013)\s?1916\s{1,2}Acts)\b"
+)
+_CORRUPTION_TITLES = (
+    "public bodies corrupt practices act 1889",
+    "prevention of corruption act 1906",
+    "prevention of corruption act 1916",
+)
+"""The three Acts share one name by law, and many public contracts still use it."""
+_MANY_LAWS = re.compile(r"\b(?:Acts|Laws|Legislation|Requirements)$")
 _ANY_QUOTED = re.compile(
     r"""["\u201c\u2018](?:the\s{1,2})?(?P<name>[A-Z][^"\u201d\u2019\n]{1,40})["\u201d\u2019]"""
 )
@@ -194,10 +226,33 @@ _PROVISION_OF_ACT = re.compile(
 )
 _WORD = re.compile(r"[A-Za-z0-9]+")
 _DATED = re.compile(r",?\s{1,2}[12][0-9]")
+_DATED_LATER = re.compile(
+    r"\s{0,2}(?:\([^()\n]{1,40}\)\s{0,2}){0,2},?\s{0,2}(?:of\s{1,2})?[12][0-9]{3}"
+)
+_DEFINED_HERE = re.compile(r"\s{1,2}means\b")
+_LAW_WORD = re.compile(r"(?<=[A-Za-z.,)][ \n\u00a0])(?:Acts?|Regulations)(?![A-Za-z0-9])")
+_GENERAL = re.compile(r"\bGeneral\s{1,3}$")
+_LEAST_STEM = 3
+_MOST_CANDIDATES = 6
+_LONGER_TITLE = re.compile(
+    r"\s{1,2}(?:\([A-Z][^()\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?\)\s{1,2}){1,3}(?:[A-Z][a-z]+\s{1,2}){0,3}(?:Orders?|Regulations|Rules|Scheme)\s{1,2}(?:19|20)[0-9]{2}\b"
+)
 _BACK_REACH = 3000
 _RELATIVE_REACH = 1500
-_RELATIVE_CLASS = {"regulation": "Regulations", "rule": "Rules", "part": "Rules"}
-_RELATIVE_UNITS = frozenset({"section", "subsection", "regulation", "rule", "part"})
+_RELATIVE_CLASS = {
+    "regulation": "Regulations",
+    "rule": "Rules",
+    "order": "Rules",
+    "article": "Regulation",
+}
+_RELATIVE_UNITS = frozenset(
+    {"section", "subsection", "regulation", "rule", "part", "order", "article"}
+)
+_OTHER_ARTICLES = re.compile(
+    r"\bEU\s{1,2}GDPR\b|\((?:EU|EC|EEC)\)|\bDirective\b|\bTreat(?:y|ies)\b|\bConvention\b|\bTFEU\b|(?i:\barticles\s{1,2}of\s{1,2}association\b)"
+)
+"""Other texts with articles, to which a bare "Article 6" could belong."""
+_ORDER_THEN_RULE = re.compile(r"\s{0,3},?\s{1,3}")
 _OWN_SECTIONS = re.compile(
     r"\b(?:[Tt]his|THIS)\s{1,3}(?i:agreement|contract|deed|lease|plan|policy|guarantee|note|indenture|undertaking|document|charter)\b"
     r"|\b[Ss]ections?\s{1,3}[0-9][0-9.()a-z]{0,12}\s{1,3}(?:above|below|hereof)\b"
@@ -207,8 +262,25 @@ _OWN_SECTIONS = re.compile(
 _FOLLOWED = re.compile(
     r"\s{0,3}(?:of|to|in|under)\s{1,3}(?:the|this|that|any|each|such|an?|its|[A-Z])\b"
 )
-_SHARED_NICKNAME = re.compile(r"(?<![A-Za-z0-9])FOIA(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})")
-_AMERICAN = re.compile(r"\bU\.?\s?S\.?\s?C\b|\bC\.?F\.?R\b|\bUnited\s{1,2}States\b|\bDelaware\b")
+_SHARED_NICKNAME = re.compile(
+    r"(?<![A-Za-z0-9])(?:F[Oo]IA|F[Oo]I\(A\))(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})"
+)
+_SCOTTISH = re.compile(
+    r"\blaws?\s{1,3}of\s{1,3}Scotland\b|\bScots\s{1,3}[Ll]aw\b|\bScottish\s{1,3}[Ll]aw\b|\bF[Oo]I(?:SA|\(S\)A)\b"
+    r"|\bFreedom\s{1,2}of\s{1,2}Information\s{1,2}\(Scotland\)"
+)
+_SCOTTISH_INFORMATION = re.compile(
+    r"\bF[Oo]I(?:SA|\(S\)A)\b|\bFreedom\s{1,2}of\s{1,2}Information\s{1,2}\(Scotland\)"
+)
+_BRITISH_INFORMATION = re.compile(r"\bF[Oo]IA\b|\bFreedom\s{1,2}of\s{1,2}Information\s{1,2}Act\b")
+_EIR = re.compile(r"(?<![A-Za-z0-9])EIRs?(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})")
+_INFORMATION = re.compile(
+    r"\bF[Oo]I(?:S?A|\([AS]\))|\bFreedom\s{1,2}of\s{1,2}Information\b|\bEnvironmental\s{1,2}Information\b"
+)
+_AMERICAN_AFTER = re.compile(
+    r"\s{0,2}(?:[,(\u2013\u2014]\s{0,2}){0,2}(?:codified\s(?:at|in)\s|see\s)?[0-9]{1,2}\s{0,2}U\.?\s?S\.?\s?C"
+)
+"""A citation of the United States Code settles whose law was named before it."""
 _OTHER_LAW = re.compile(r"\s(?:of\s(?:the\s)?)?[A-Z][A-Za-z]*[A-Z]{2,6}(?![A-Za-z])")
 _HEADING = re.compile(r"(?:^|\n)\s{0,3}$")
 _ACT_TYPES = frozenset(
@@ -231,15 +303,21 @@ _ACT_TYPES = frozenset(
     ]
 )
 _IN_SCHEDULE = frozenset({"paragraph", "part", "chapter"})
-_COURT_RULES = frozenset({"uksi/1998/3132", "uksi/2010/2955"})
-_PROCEDURE = re.compile(r"\bProcedure\b.{0,60}\bRules\b|\bRules of the Court\b|\bCourt Rules\b")
+_RULE_BOOK = re.compile(
+    r"\bProcedure\b.{0,90}\bRules\b|\bRules of (?:the (?:Supreme )?Court|Court|Procedure)\b|\bCourts? Rules\b"
+    r"|\bCourt\b.{0,30} Rules\b|\bInsolvency\b.{0,60}\bRules\b|\bOrdinary Cause\b|\bTribunal\b.{0,60} Rules\b"
+    r"|\bCourt of Protection Rules\b"
+)
+"""Titles of the rules that courts and tribunals work by."""
+_WITH_ORDERS = frozenset({"uksi/1965/1776", "uksi/1981/1687", "nisr/1980/346", "nisr/1981/225"})
+"""Rules that are divided into Orders."""
+_WITH_PARTS = frozenset({"uksi/1998/3132", "uksi/2010/2955"})
+_NEEDS_RULE = frozenset({"RSC", "CCR", "OCR", "RCS"})
+"""Short names that count only next to a rule or an Order."""
 _BARE_RULE = re.compile(
-    r"\s{0,2}(?:rr?\.?\s{0,2})?(?P<number>[0-9]{1,2}[A-Z]?(?:\.[0-9]{1,3}[A-Z]{0,2})?)(?P<groups>(?:\([0-9A-Za-z]{1,4}\)){0,5}(?:\s{1,2}(?:and|or|to)\s{1,2}(?:\([0-9A-Za-z]{1,4}\)){1,4})?)(?![0-9A-Za-z.]*[0-9A-Za-z])"
+    r"\s{0,2},?\s{0,2}(?:(?:rr?|[Rr]ules?)\.?\s{0,2})?(?P<number>[0-9]{1,2}[A-Z]?(?:\.[0-9]{1,3}[A-Z]{0,2})?)(?![0-9A-Za-z/]|\.[0-9])"
 )
-_PRACTICE_DIRECTION = re.compile(
-    r"\b(?:CPR\s{1,2})?(?:PD\s{0,2}|Practice\s{1,2}Direction\s{1,2})(?P<number>[0-9]{1,2}[A-Z]{0,2})\b"
-    r"(?:,?\s{0,2}(?:at\s{1,2})?para(?:graph)?s?\.?\s{0,2}(?P<para>[0-9]{1,2}(?:\.[0-9]{1,2}){0,2}))?"
-)
+_LIST_REACH = 120
 
 SCORES = {
     "title-and-number": 1.0,
@@ -252,7 +330,7 @@ SCORES = {
     "undated": 0.85,
     "relative": 0.5,
     "back-reference": 0.7,
-    "practice-direction": 0.9,
+    "without-year": 0.7,
     "undefined-act": 0.5,
     "foreign": 0.0,
 }
@@ -280,6 +358,8 @@ class _Nicknames:
     optional: dict[str, str]
     required: dict[str, list[str]]
     fixed: dict[str, tuple[str, str]]
+    principal: dict[str, tuple[str, ...]]
+    """The titles that an Act named without its year can mean, newest first."""
 
 
 BRITISH = re.compile(
@@ -288,13 +368,15 @@ BRITISH = re.compile(
 )
 """Words that show that a document has to do with the United Kingdom."""
 _RULE_AFTER = re.compile(
-    r",?\s{1,2}(?:(?:rr?|[Rr]ules?|Parts?|Pt|PD|ss?|[Ss]ections?|regs?|[Rr]egulations?|Sch|Schedule)\b\.?\s{0,2}[0-9]"
+    r",?\s{1,2}(?:(?:rr?|[Rr]ules?|Ord(?:ers?)?|Parts?|Pt|PD|ss?|[Ss]ections?|regs?|[Rr]egulations?|Sch|Schedule)\b\.?\s{0,2}[0-9]"
     r"|[0-9]{1,2}\.[0-9])"
 )
 _RULE_BEFORE = re.compile(
-    r"\b(?:rr?|[Rr]ules?|PD|[Pp]ractice\s{1,2}[Dd]irections?|Parts?|ss?|[Ss]ections?|regs?|[Rr]egulations?)\b\.?\s{0,2}[0-9][0-9.()a-zA-Z]{0,14}\s{1,2}"
+    r"\b(?:rr?|[Rr]ules?|Ord(?:er)?|PD|[Pp]ractice\s{1,2}[Dd]irections?|Parts?|ss?|[Ss]ections?|regs?|[Rr]egulations?)\b\.?\s{0,2}[0-9][0-9.()a-zA-Z]{0,14}\s{1,2}"
     r"(?:(?:of|to)\s{1,2}(?:the\s{1,2})?)?$"
 )
+_CRIMINAL_RULES = (2005, 2010, 2011, 2012, 2013, 2014, 2015, 2020, 2025)
+_TODAYS_CRIMINAL_RULES = f"Criminal Procedure Rules {_CRIMINAL_RULES[-1]}"
 _NO_RIVAL = frozenset(
     [
         "TUPE",
@@ -309,14 +391,18 @@ _NO_RIVAL = frozenset(
         "TLATA",
         "HGCRA",
         "FOISA",
+        "FOI(S)A",
+        "FoISA",
+        "FoI(S)A",
         "LASPO",
         "PECR",
     ]
 )
 """Short names that mean nothing else, in any country."""
 _NOT_COURT_RULES = re.compile(
-    r"\s?[0-9]{2,4}/[0-9]|\s{1,2}(?!Parts?\b|Practice\b|Rules?\b|PD)[A-Z][a-z]"
+    r"\s?[0-9]{2,4}/[0-9]|-[0-9]|\s{1,2}(?!Parts?\b|Practice\b|Rules?\b|PD)[A-Z][a-z]"
 )
+_DIRECTION_NEXT = re.compile(r"\s{1,2}(?:PD|Practice\s{1,2}Direction)\s?[0-9]")
 _RESUSCITATION = re.compile(
     r"(?i:cardiopulmonary|conflict\s{1,2}prevention|resuscitat|first\s{1,2}aid|defibrillat)"
 )
@@ -335,6 +421,10 @@ def _load_nicknames() -> _Nicknames:
         raw["optional_year"],
         raw["required_year"],
         {name: (path, title) for name, (path, title) in raw["fixed"].items()},
+        {
+            normalise_title(name): tuple(f"{name} {year}" for year in years)
+            for name, years in raw["principal"].items()
+        },
     )
 
 
@@ -522,6 +612,15 @@ def _guess_start(words: list[tuple[int, str, str]]) -> int | None:
 
 
 def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
+    for match in _CORRUPTION.finditer(text):
+        works = tuple(p for t in _CORRUPTION_TITLES for p in table.by_title(t))
+        yield _Mention(
+            match.start(),
+            match.end(),
+            "title",
+            works,
+            title="Prevention of Corruption Acts 1889 to 1916",
+        )
     done = 0
     for match in _YEAR.finditer(text):
         if match.start() < done:
@@ -551,6 +650,8 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
         if text[words[-1][0] :].startswith(('"', "\u201c")):
             continue
         found = _lookup(words, year, table)
+        if found and _LONGER_TITLE.match(text, match.end()):
+            continue  # "the Financial Services and Markets Act 2000 (X) Order 2001" is the Order
         if found:
             foreign = _is_foreign(text, found[0], match)
             rule = "foreign" if foreign else "title"
@@ -559,29 +660,52 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
             start = _guess_start(words)
             if start is not None:
                 near: tuple[str, ...] = ()
-                if last == "act" and not _is_foreign(text, start, match):
+                if last in {"act", "regulations", "order"} and not _is_foreign(text, start, match):
                     near = table.by_loose_title(normalise_title(text[start : match.end()]))
                 rule = "title-near" if near else "title-unknown"
                 yield _Mention(start, match.end(), rule, near, year=year)
 
 
-def _is_foreign(text: str, start: int, year: re.Match[str]) -> bool:
-    """Say whether the words around a title give it to another country."""
+def _is_foreign_name(text: str, start: int, end: int) -> bool:
     return bool(
-        _FOREIGN.match(text, year.end()) or _FOREIGN_BEFORE.search(text, max(0, start - 45), start)
+        _FOREIGN.match(text, end) or _FOREIGN_BEFORE.search(text, max(0, start - 45), start)
     )
 
 
-def _nicknames(text: str, table: TitleTable, defined: set[str]) -> Iterator[_Mention]:
+def _is_foreign(text: str, start: int, year: re.Match[str]) -> bool:
+    """Say whether the words around a title give it to another country."""
+    return _is_foreign_name(text, start, year.end())
+
+
+def _editions(text: str) -> list[str]:
+    """Return the Criminal Procedure Rules at the latest date in the text.
+
+    New Rules start in the middle of a year, so a document of that year can mean either.
+    """
+    year = latest_date(text)
+    past = [e for e in _CRIMINAL_RULES if year is None or e <= year] or [_CRIMINAL_RULES[-1]]
+    meant = past[-2:] if past[-1] == year else past[-1:]
+    return [f"Criminal Procedure Rules {edition}" for edition in reversed(meant)]
+
+
+def _nicknames(
+    text: str, table: TitleTable, defined: set[str], country: Home | None
+) -> Iterator[_Mention]:
     """Find well-known short names, except those that the document defines itself."""
     names = _NICKNAMES.get()
-    british = BRITISH.search(text) is not None
+    years: dict[str, set[str]] = {}
+    for given in re.finditer(
+        r"\b(Criminal Procedure Rules|Data Protection Act)\s((?:19|20)[0-9]{2})\b", text
+    ):
+        years.setdefault(given[1], set()).add(given[2])
+    british = country == "gb" or (country is None and BRITISH.search(text) is not None)
     for match in names.pattern.finditer(text):
         name = match["free"]
         written = " ".join(match[0].split())
         if written in defined or name in defined:
             continue
-        if name and name.isupper() and name not in _NO_RIVAL and not (match["year"] or british):
+        doubtful = name and name.isupper() and name not in _NO_RIVAL
+        if name in _NEEDS_RULE or (doubtful and not (match["year"] or british)):
             # "FSMA" is an American Act too, and "CPR" is many things.
             low, end = max(0, match.start() - 45), match.end()
             if not (_RULE_AFTER.match(text, end) or _RULE_BEFORE.search(text, low, match.start())):
@@ -591,6 +715,8 @@ def _nicknames(text: str, table: TitleTable, defined: set[str]) -> Iterator[_Men
             or _RESUSCITATION.search(text, max(0, match.start() - 2000), match.end() + 2000)
         ):
             continue
+        if name in {"CPR", "FPR", "CrimPR"} and _DIRECTION_NEXT.match(text, match.end()):
+            continue
         if name == "Bill of Rights" and not _REGNAL.match(text, match.end() + 2):
             continue  # other countries have one too
         if name in names.fixed:
@@ -599,9 +725,13 @@ def _nicknames(text: str, table: TitleTable, defined: set[str]) -> Iterator[_Men
             continue
         if name:
             title = names.optional[name]
+            if not match["year"] and (own := years.get(title[:-5])) and len(own) == 1:
+                title = title[:-4] + min(own)  # the document gives the year elsewhere
             if match["year"] and match["year"] != title[-4:]:
                 title = title[:-4] + match["year"]
             titles = [title]
+            if title == _TODAYS_CRIMINAL_RULES and not match["year"]:
+                titles = _editions(text)
         else:
             titles = [f"{stem} {match['must']}" for stem in names.required[match["dated"]]]
         paths = tuple(dict.fromkeys(p for t in titles for p in table.by_title(normalise_title(t))))
@@ -631,27 +761,67 @@ def _merge_number(text: str, title: _Mention, number: _Mention) -> _Mention | No
     return replace(title, end=end, rule="title-and-number", works=works)
 
 
-def _claim_shared(
-    text: str, kept: list[_Mention], table: TitleTable, defined: set[str]
-) -> list[_Mention]:
-    """Add "FOIA" where the document names other UK law and nothing American.
+@dataclass(frozen=True, slots=True)
+class _Scottish:
+    """Says what a document shows about Scotland. It is read once for the whole document."""
 
-    The United States has an Act of the same name.
-    """
-    if "FOIA" in defined or _AMERICAN.search(text):
-        return kept
-    if not any(m.works and m.rule.startswith(("title", "number")) for m in kept):
+    here: bool
+    information: bool
+    """Only the Scottish freedom of information law is named."""
+
+    @classmethod
+    def of(cls, text: str) -> _Scottish:
+        apart = _SCOTTISH_INFORMATION.search(text) and not _BRITISH_INFORMATION.search(text)
+        return cls(_SCOTTISH.search(text) is not None, bool(apart))
+
+    def add(self, norm: str, paths: tuple[str, ...], table: TitleTable) -> tuple[str, ...]:
+        """Add the Scottish law of the same name, or prefer it, where the document is Scottish.
+
+        "The Environmental Information Regulations" next to "FOISA" are those of Scotland.
+        """
+        name, _, word = norm.rpartition(" ")
+        ours = table.by_stem(f"{name} scotland {word}")[:1] if self.here and paths else ()
+        if "information" in name and self.information and ours:
+            return ours
+        return tuple(dict.fromkeys((*paths, *ours)))
+
+
+def _claim_shared(
+    text: str, kept: list[_Mention], table: TitleTable, defined: set[str], country: Home | None
+) -> list[_Mention]:
+    """Add "FOIA" where the document is British. The United States has an Act of the same name."""
+    if country != "gb":
         return kept
     spans = [(m.start, m.end) for m in kept]
     paths = table.by_title("freedom of information act 2000")
     added = [
         _Mention(m.start(), m.end(), "nickname", paths, "named", year="2000")
         for m in _SHARED_NICKNAME.finditer(text)
+        if m[0] not in defined and not _AMERICAN_AFTER.match(text, m.end())
     ]
+    if _INFORMATION.search(text):
+        paths = table.by_title("environmental information regulations 2004")
+        paths = _Scottish.of(text).add("environmental information regulations", paths, table)
+        added += [
+            _Mention(m.start(), m.end(), "nickname", paths, "named", year="2004")
+            for m in _EIR.finditer(text)
+            if m[0] not in defined and paths
+        ]
     return sorted((*kept, *(m for m in added if not _overlaps(spans, m))), key=lambda m: m.start)
 
 
-def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
+_BRITISH_ALONE = re.compile(
+    r"\b(?:Bribery|Employment\s{1,2}Rights|Unfair\s{1,2}Contract\s{1,2}Terms|Misrepresentation"
+    r"|Contracts\s{1,2}\(Rights\s{1,2}of\s{1,2}Third\s{1,2}Parties\))\s{1,2}Act\b"
+)
+
+
+def _country(text: str) -> Home | None:
+    """Return the country of a document. Some Acts exist in the United Kingdom alone."""
+    return home(text) or ("gb" if _BRITISH_ALONE.search(text) else None)
+
+
+def _full_mentions(text: str, table: TitleTable, country: Home | None) -> list[_Mention]:
     """Return the mentions that stand on their own, in order and without overlaps."""
     known = [*_titles(text, table), *_numbers(text, table)]
     defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
@@ -659,7 +829,7 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
         bare = _BARE.match(text, mention.end)
         if bare:
             defined.add(" ".join(bare["name"].split()))
-    found = [*known, *_nicknames(text, table, defined)]
+    found = [*known, *_nicknames(text, table, defined, country)]
     # Longest first at the same place, so that a title beats a nickname inside it.
     found.sort(key=lambda m: (m.start, -m.end, not m.works))
     kept: list[_Mention] = []
@@ -680,7 +850,7 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
                 kept[-1] = merged
                 continue
         kept.append(mention)
-    kept = _claim_shared(text, kept, table, defined)
+    kept = _claim_shared(text, kept, table, defined, country)
     named = {w for m in kept if m.rule.startswith("title") and len(m.works) == 1 for w in m.works}
     result = []
     for mention in kept:
@@ -735,12 +905,31 @@ def _initials(title: str) -> str:
 
 def _is_name_for(name: str, mention: _Mention) -> bool:
     """Say whether a defined term names the law itself, not a concept from it."""
+    if _MANY_LAWS.search(name):
+        return False  # "Information Acts" means several, and this is only the first
     if _CLASS_NAME.search(name):
         return True
     letters = "".join(c for c in name if c.isalpha())
     if sum(c.isupper() for c in letters) < 2 or " " in name.strip(" 0123456789"):
         return False
-    return letters[0].upper() == _initials(mention.title or "?")[:1]
+    initials = _initials(mention.title or "?")
+    if letters[0].upper() == initials[:1]:
+        return True
+    rest = iter(initials)  # "TA" for the Income and Corporation Taxes Act
+    return letters.isupper() and all(letter in rest for letter in letters)
+
+
+def _together(text: str, full: list[_Mention], first: int) -> _Mention | None:
+    """Join the Acts in '"Railways Acts" means the Railways Act 1993 and the Railways Act 2005'."""
+    members = [full[first]]
+    for mention in full[first + 1 : first + _MOST_CANDIDATES]:
+        if not _AND_ALSO.fullmatch(text, members[-1].end, mention.start):
+            break
+        members.append(mention)
+    if len(members) == 1 or any(not m.works or m.rule == "foreign" for m in members):
+        return None
+    works = tuple(dict.fromkeys(w for m in members for w in m.works))
+    return _Mention(members[0].start, members[-1].end, "defined", works)
 
 
 def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]:
@@ -749,11 +938,22 @@ def _aliases(text: str, full: list[_Mention]) -> list[tuple[str, int, _Mention]]
     for index, mention in enumerate(full):
         before = _MEANS.search(text, max(0, mention.start - 100), mention.start)
         # "Act" means the Companies Act 2006, but "director" does not mean the Act.
+        if before is None:
+            before = _MEANS_BARE.search(text, max(0, mention.start - 100), mention.start)
+        if before is None:
+            before = _MEANS_TABLE.search(text, max(0, mention.start - 60), mention.start)
+        if before and _SEVERAL.search(before["name"]):
+            group = _together(text, full, index)
+            if group:
+                found.append((" ".join(before["name"].split()), -1, group))
+                continue
         if before and _is_name_for(before["name"], mention):
             found.append((" ".join(before["name"].split()), -1, mention))
             continue
         limit = full[index + 1].start if index + 1 < len(full) else len(text)
         after = _QUOTED.match(text, mention.end)
+        if after is None:
+            after = _CALLED.match(text, mention.end)
         bare = None if after else _BARE.match(text, mention.end)
         after = after or bare
         if after and after.end() <= limit and _is_name_for(after["name"], mention):
@@ -790,7 +990,7 @@ def _undated(text: str, full: list[_Mention]) -> Iterator[_Mention]:
             if stem.count(" ") and all(m.works != mention.works for m in known):
                 known.append(mention)
     for match in _find_names(text, stems):
-        if _DATED.match(text, match.end()):
+        if _DATED.match(text, match.end()) or _AMERICAN_AFTER.match(text, match.end()):
             continue
         known = [m for m in stems[" ".join(match[0].split())] if m.start < match.start()]
         if known:
@@ -799,6 +999,80 @@ def _undated(text: str, full: list[_Mention]) -> Iterator[_Mention]:
                 match.start(), match.end(), "undated", works, "short",
                 known[-1].title, known[-1].year, known[0] if len(known) == 1 else None,
             )  # fmt: skip
+
+
+def _works_of_name(
+    norm: str, principal: dict[str, tuple[str, ...]], table: TitleTable
+) -> tuple[str, ...]:
+    """Return the laws that a name without a year can mean, those in force if there are any."""
+    if norm in principal:
+        return tuple(p for t in principal[norm] for p in table.by_title(normalise_title(t)))
+    works = table.by_stem(norm)
+    return tuple(p for p in works if (w := table.get(p)) and not w.ended) or works
+
+
+def _without_year(
+    text: str, full: list[_Mention], table: TitleTable, defined: set[str]
+) -> Iterator[_Mention]:
+    """Find "the Data Protection Act" in a British document that never gives the year.
+
+    More than one Act can fit. Then all of them are candidates.
+    """
+    principal = _NICKNAMES.get().principal
+    scottish = _Scottish.of(text)
+    dated: dict[str, dict[tuple[str, ...], _Mention]] = {}
+    foreign = set()
+    for mention in full:
+        if mention.rule == "foreign" and mention.title and mention.year:
+            foreign.add(normalise_title(mention.title.partition(mention.year)[0]))
+        if mention.title and mention.works and mention.year:
+            stem = normalise_title(mention.title.removesuffix(mention.year))
+            dated.setdefault(stem, {}).setdefault(mention.works, mention)
+    for match in _LAW_WORD.finditer(text):
+        if _DATED_LATER.match(text, match.end()) or _AMERICAN_AFTER.match(text, match.end()):
+            continue
+        words = _words_before(text, match.start())
+        tail = normalise(match[0].removesuffix("s") if match[0] == "Acts" else match[0])
+        best: tuple[int, str] | None = None
+        norm = tail
+        for start, word, reduced in reversed(words):
+            if word[-1] in ".;:" and reduced not in {"no", "etc"}:
+                break
+            if not reduced:
+                continue
+            norm = f"{reduced} {norm}"
+            bare = word.lstrip("(\"'\u201c\u2018[")
+            if bare[:1].isupper() and (norm in dated or norm in principal or table.by_stem(norm)):
+                best = (start + len(word) - len(bare), norm)
+        if best is None:
+            continue
+        start, norm = best
+        if _GENERAL.search(text, max(0, start - 12), start):
+            continue  # "General Data Protection Regulations" is a slip for the EU's Regulation
+        name = " ".join(text[start : match.end()].split())
+        if (
+            norm in foreign
+            or name in defined
+            or _DEFINED_HERE.match(text, match.end())
+            or _is_foreign_name(text, start, match.end())
+        ):
+            continue
+        if len(norm.split(" ")) < _LEAST_STEM and match[0] == "Regulations":
+            continue
+        only: _Mention | None = None
+        if norm in dated:
+            works = tuple(dict.fromkeys(w for key in dated[norm] for w in key))
+            only = next(iter(dated[norm].values())) if len(dated[norm]) == 1 else None
+        else:
+            works = scottish.add(norm, _works_of_name(norm, principal, table), table)
+        if match[0] == "Acts" and norm not in dated:
+            works = tuple(dict.fromkeys((*works, *table.by_stem(norm))))
+        elif not works or len(works) > _MOST_CANDIDATES:
+            continue
+        yield _Mention(
+            start, match.end(), "without-year", works, "short",
+            name if len(works) > 1 else None, only.year if only else None, only,
+        )  # fmt: skip
 
 
 def _find_names(text: str, names: Iterable[str]) -> Iterator[re.Match[str]]:
@@ -927,10 +1201,18 @@ def _undefined_act(text: str, mentions: list[_Mention]) -> list[_Mention]:
     return found
 
 
-def _all_mentions(text: str, table: TitleTable) -> list[_Mention]:
+def _all_mentions(text: str, table: TitleTable, country: Home | None) -> list[_Mention]:
     """Return every mention in order, without overlaps. Full references win."""
-    mentions = _full_mentions(text, table)
-    for step in (_short_mentions, _unknown_laws, _back_references, _undefined_act):
+    mentions = _full_mentions(text, table, country)
+
+    def undated(text: str, mentions: list[_Mention]) -> list[_Mention]:
+        if country != "gb":
+            return []
+        defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
+        defined |= {" ".join(m[1].split()) for m in _NAME_MEANS.finditer(text)}
+        return list(_without_year(text, mentions, table, defined))
+
+    for step in (_short_mentions, undated, _unknown_laws, _back_references, _undefined_act):
         taken = [(m.start, m.end) for m in mentions]
         added: list[_Mention] = []
         for mention in sorted(step(text, mentions), key=lambda m: (m.start, -m.end)):
@@ -992,15 +1274,16 @@ def _value(mention: _Mention, item: Item | None, table: TitleTable) -> Reference
 def _provisions_after(
     text: str, provisions: list[Provision], starts: list[int], mention: _Mention, stop: int
 ) -> list[Item]:
-    if mention.works[:1] == ("uksi/1998/3132",) or mention.works[:1] == ("uksi/2010/2955",):
+    if mention.form in {"named", "short"} and _is_rule_book(mention):
         rule = _BARE_RULE.match(text, mention.end)
         if rule:
+            # "CPR 3.4(2)(a), 3.9 and 24.2"
             unit = "rule" if "." in rule["number"] else "part"
-            found = find_provisions(f"{unit} {rule['number']}{rule['groups']}")
-            shift = rule.start("number") - len(unit) - 1
-            return [
-                replace(i, start=i.start + shift, end=i.end + shift) for i in after_work(found[0])
-            ]
+            begin = rule.start("number")
+            found = find_provisions(f"{unit} {text[begin : min(begin + _LIST_REACH, stop)]}")
+            shift = begin - len(unit) - 1
+            items = [i for i in after_work(found[0]) if _same_style(i, unit)]
+            return [replace(i, start=i.start + shift, end=i.end + shift) for i in items]
     index = bisect_left(starts, mention.end)
     if index == len(provisions):
         return []
@@ -1021,6 +1304,20 @@ def _provisions_after(
     return chain_after(text, provisions, index, stop)
 
 
+def _same_style(item: Item, unit: str) -> bool:
+    """Drop the "2" of "CPR 3.4 and 2 other rules", which is no rule number."""
+    return unit != "rule" or "." in item.path[0][1]
+
+
+def _is_rule_book(mention: _Mention) -> bool:
+    """Say whether a law holds the rules of a court or tribunal."""
+    return bool(mention.works) and (
+        mention.works[0] in _WITH_PARTS
+        or mention.works[0] in _WITH_ORDERS
+        or _RULE_BOOK.search(mention.title or "") is not None
+    )
+
+
 class UKLegislation:
     """Finds UK legislation and links each reference to legislation.gov.uk."""
 
@@ -1039,9 +1336,12 @@ class UKLegislation:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each provision, or for each law named without one."""
-        text = view.text
+        closed = Closed(view.text)
+        return closed.restore(self._find(closed.text))
+
+    def _find(self, text: str) -> Iterator[Candidate]:
         table = TITLES.get()
-        mentions = _all_mentions(text, table)
+        mentions = _all_mentions(text, table, _country(text))
         provisions = _outside(find_provisions(text), mentions)
         starts = [p.start for p in provisions]
         ends = [p.end for p in provisions]
@@ -1069,7 +1369,6 @@ class UKLegislation:
             if mention.rule != "foreign":
                 yield from self._emit(mention, items, start, end, table)
         yield from self._relative(text, provisions, mentions, spans, last, table)
-        yield from self._practice_directions(text, mentions)
 
     @staticmethod
     def _attached(
@@ -1090,9 +1389,7 @@ class UKLegislation:
         if mention.antecedent and mention.antecedent.key and mention.antecedent is not mention:
             links = (Link(kind="citation.antecedent", key=mention.antecedent.key),)
         kind = "citation.legislation"
-        if mention.works and (
-            mention.works[0] in _COURT_RULES or _PROCEDURE.search(mention.title or "")
-        ):
+        if _is_rule_book(mention):
             kind = "citation.rule"
         score = SCORES[mention.rule]
         for index, item in enumerate(items or [Item(start, end, ())]):
@@ -1119,23 +1416,18 @@ class UKLegislation:
         """Attach "section 175" on its own to the law named shortly before it."""
         # A contract has sections of its own, but hardly ever regulations.
         own = _OWN_SECTIONS.search(text) is not None
+        articles = _OTHER_ARTICLES.search(text) is None
         starts = [m.start for m in mentions]
-        for provision in provisions:
+        for nth, provision in enumerate(provisions):
             if provision.unit not in _RELATIVE_UNITS or not provision.items:
                 continue
-            if own and provision.unit != "regulation":
+            if provision.unit == "article" and not articles:
                 continue
-            place = bisect_right(spans, (provision.start, 1 << 60)) - 1
-            if place >= 0 and spans[place][1] > provision.start:
+            if own and provision.unit not in {"regulation", "rule"}:
                 continue
-            if place + 1 < len(spans) and spans[place + 1][0] < provision.end:
+            if _joined(text, provisions, nth) or not _stands_alone(text, provision, spans):
                 continue
-            if _OTHER_LAW.match(text, provision.end):
-                continue
-            if _FOLLOWED.match(text, provision.end) or _HEADING.search(
-                text, max(0, provision.start - 3), provision.start
-            ):
-                continue
+            before = provisions[nth - 1] if nth and _joined(text, provisions, nth - 1) else None
             index = bisect_left(starts, provision.start) - 1
             near: list[int] = []
             while index >= 0 and provision.start - mentions[index].end <= _RELATIVE_REACH:
@@ -1144,7 +1436,7 @@ class UKLegislation:
                     break
                 if (
                     mention.works
-                    and _unit_fits(provision.unit, mention.works[0])
+                    and _unit_fits(provision.unit, mention)
                     and all(mentions[n].works != mention.works for n in near)
                 ):
                     near.append(index)
@@ -1170,43 +1462,57 @@ class UKLegislation:
                 antecedent=(mention.antecedent or mention) if only else None,
                 key="",
             )
+            begin = provision.start
+            if before is not None:
+                parent = after_work(before)[0].path
             items = after_work(provision, parent)
+            if before is not None:
+                begin = before.start
+                items[0] = replace(items[0], start=begin)
             last[near[0]] = items[0].path
-            yield from self._emit(target, items, provision.start, provision.end, table)
-
-    @staticmethod
-    def _practice_directions(text: str, mentions: list[_Mention]) -> Iterator[Candidate]:
-        named = any(m.works[:1] == ("uksi/1998/3132",) for m in mentions)
-        for match in _PRACTICE_DIRECTION.finditer(text):
-            if not named and "CPR" not in match[0]:
-                continue
-            work = f"ukpd:cpr/{match['number'].lower()}"
-            para = match["para"]
-            yield Candidate(
-                kind="citation.rule",
-                start=match.start(),
-                end=match.end(),
-                value=ReferenceValue(
-                    jurisdiction="gb-eaw",
-                    id=f"{work}#paragraph_{para}" if para else work,
-                    work_id=work,
-                    pinpoint=(("paragraph", para),) if para else (),
-                    title=f"Practice Direction {match['number']}",
-                ),
-                raw_score=SCORES["practice-direction"],
-                rule_id="practice-direction",
-            )
+            yield from self._emit(target, items, begin, provision.end, table)
 
 
-def _unit_fits(unit: str, path: str) -> bool:
-    kind = path.partition("/")[0]
+def _joined(text: str, provisions: list[Provision], index: int) -> bool:
+    """Say whether an Order is read together with the rule after it: "Order 14, rule 1"."""
+    if index + 1 >= len(provisions):
+        return False
+    order, rule = provisions[index], provisions[index + 1]
+    return (
+        order.unit == "order"
+        and rule.unit == "rule"
+        and len(order.items) == 1
+        and _ORDER_THEN_RULE.fullmatch(text, order.end, rule.start) is not None
+    )
+
+
+def _stands_alone(text: str, provision: Provision, spans: list[tuple[int, int]]) -> bool:
+    """Say whether a provision is neither part of a reference nor followed by its own law."""
+    place = bisect_right(spans, (provision.start, 1 << 60)) - 1
+    if place >= 0 and spans[place][1] > provision.start:
+        return False
+    if place + 1 < len(spans) and spans[place + 1][0] < provision.end:
+        return False
+    return not (
+        _OTHER_LAW.match(text, provision.end)
+        or _FOLLOWED.match(text, provision.end)
+        or _HEADING.search(text, max(0, provision.start - 3), provision.start)
+    )
+
+
+def _unit_fits(unit: str, mention: _Mention) -> bool:
+    kind = mention.works[0].partition("/")[0]
     if unit == "part":
-        return path in _COURT_RULES
+        return mention.works[0] in _WITH_PARTS
+    if unit == "order":
+        return mention.works[0] in _WITH_ORDERS
     if unit in {"section", "subsection"}:
         return kind in _ACT_TYPES
     if unit == "rule":
-        return path in _COURT_RULES
-    return kind not in _ACT_TYPES and kind != "eur" and path not in _COURT_RULES
+        return _is_rule_book(mention)
+    if unit == "article":
+        return kind == "eur"
+    return kind not in _ACT_TYPES and kind != "eur" and not _is_rule_book(mention)
 
 
 def _overlaps(taken: list[tuple[int, int]], mention: _Mention) -> bool:
