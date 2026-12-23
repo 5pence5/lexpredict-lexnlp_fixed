@@ -422,14 +422,15 @@ def test_line_of_endless_width() -> None:
 
 def test_reading_apart_gives_the_same_document() -> None:
     file = pdf(SIMPLE)
-    assert read_pdf(file, limits=Limits()) == read_pdf(file)
+    assert read_pdf(file) == read_pdf(file, limits=None)
     with pytest.raises(PdfReadError, match="damaged"):
-        read_pdf(b"no pdf", limits=Limits())
+        read_pdf(b"no pdf")
     with pytest.raises(ValueError, match="page numbers"):
-        read_pdf(file, pages=[9], limits=Limits())
+        read_pdf(file, pages=[9])
 
 
-def test_file_that_uses_up_the_memory() -> None:
+def _greedy() -> bytes:
+    """Make a file with forms inside forms, a billion in all."""
     forms = b""
     count = 9
     for i in range(count):
@@ -443,8 +444,40 @@ def test_file_that_uses_up_the_memory() -> None:
     file += b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 99 99] " + page + b" >> endobj\n"
     file += b"4 0 obj << /Length 60 >> stream\n" + b"/A Do " * 10 + b"\nendstream endobj\n"
     file += forms + b"trailer << /Root 1 0 R >>\n%%EOF\n"
+    return file
+
+
+class _Seen:
+    """An engine that notes whether it was used."""
+
+    name = "seen"
+    used = False
+
+    def read(self, picture: Any) -> list[Any]:
+        self.used = True
+        return []
+
+
+def test_file_that_uses_up_the_memory() -> None:
     # Only Linux can limit the memory. Elsewhere the time runs out first.
     seconds = 60 if sys.platform == "linux" else 3
     with pytest.raises(PdfReadError) as caught:
-        read_pdf(file, limits=Limits(seconds=seconds, memory=700_000_000))
+        read_pdf(_greedy(), limits=Limits(page_seconds=seconds, memory=700_000_000))
     assert caught.value.code in {"pdf.crashed", "pdf.too_slow"}
+
+
+def test_file_is_tried_out_before_an_engine_of_the_caller_sees_it() -> None:
+    engine = _Seen()
+    limits = Limits(page_seconds=60 if sys.platform == "linux" else 3, memory=700_000_000)
+    with pytest.raises(PdfReadError):
+        read_pdf(_greedy(), ocr="always", engine=engine, limits=limits)
+    assert not engine.used
+    read_pdf(pdf(SIMPLE), ocr="always", engine=engine)
+    assert engine.used
+
+
+def test_time_limits() -> None:
+    for limits in (Limits(page_seconds=0.001), Limits(seconds=0.001)):
+        with pytest.raises(PdfReadError) as caught:
+            read_pdf(pdf(SIMPLE), limits=limits)
+        assert caught.value.code == "pdf.too_slow"

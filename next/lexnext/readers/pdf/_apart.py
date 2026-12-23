@@ -9,10 +9,14 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
+import queue
 import subprocess
 import sys
+import threading
+import time
 from collections.abc import Sequence
-from typing import Any, Final
+from typing import IO, Any, Final
 
 from lexnext.core.document import Annotation, Block, Document, Label, Origin
 from lexnext.core.model import Issue
@@ -22,8 +26,11 @@ from lexnext.core.model import Issue
 class Limits:
     """What reading one file may use, at most."""
 
-    seconds: float = 120
-    memory: int = 3_000_000_000
+    seconds: float = 3600
+    """For the whole file. A scan can take several seconds a page."""
+    page_seconds: float = 120
+    """For opening the file, and then for each page."""
+    memory: int = 4_000_000_000
     """In bytes. It has no effect on Windows and macOS, which offer no such limit."""
 
 
@@ -33,44 +40,113 @@ _START: Final = (
 )
 
 
+class _Blind:
+    """Stands in for an OCR engine when a file is only tried out."""
+
+    name = "none"
+
+    def read(self, picture: Any) -> list[Any]:  # noqa: ARG002
+        """See nothing."""
+        return []
+
+
 def read_apart(data: bytes, options: dict[str, Any], limits: Limits) -> dict[str, Any]:
     """Send a file to a new process. Return its answer, or the reason why there is none."""
     head = json.dumps({**options, "memory": limits.memory}).encode()
-    command = [sys.executable, "-c", _START, json.dumps(sys.path)]
     try:
-        done = subprocess.run(  # noqa: S603 - our own interpreter and a fixed program
-            command,
-            input=len(head).to_bytes(4) + head + data,
-            capture_output=True,
-            timeout=limits.seconds,
-            check=False,
+        process = subprocess.Popen(  # noqa: S603 - our own interpreter and a fixed program
+            [sys.executable, "-P", "-c", _START, json.dumps(sys.path)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            # Each arena of a thread takes 64 MB of addresses, which count as memory here.
+            env={**os.environ, "MALLOC_ARENA_MAX": "2"},
         )
-    except subprocess.TimeoutExpired:
-        return {"error": "pdf.too_slow"}
-    if done.returncode:
-        return {"error": "pdf.crashed"}
-    answer: dict[str, Any] = json.loads(done.stdout)
-    return answer
+    except (OSError, ValueError) as error:
+        message = "cannot start a process to read the file in; limits=None reads it in this one"
+        raise RuntimeError(message) from error
+    lines: queue.Queue[bytes] = queue.Queue()
+    threads = [
+        threading.Thread(target=_send, args=(process.stdin, len(head).to_bytes(4) + head + data)),
+        threading.Thread(target=_receive, args=(process.stdout, lines)),
+    ]
+    for thread in threads:
+        thread.daemon = True
+        thread.start()
+    try:
+        return _wait(lines, limits)
+    finally:
+        process.kill()
+        process.wait()
+        for thread in threads:
+            thread.join()
+
+
+def _send(pipe: IO[bytes], data: bytes) -> None:
+    try:
+        with pipe:
+            pipe.write(data)
+    except OSError:  # it stopped before it had read everything
+        return
+
+
+def _receive(pipe: IO[bytes], lines: queue.Queue[bytes]) -> None:
+    with pipe:
+        for line in pipe:
+            lines.put(line)
+    lines.put(b"")
+
+
+def _wait(lines: queue.Queue[bytes], limits: Limits) -> dict[str, Any]:
+    """Wait for the answer. An empty line only says that one more page is done."""
+    end = time.monotonic() + limits.seconds
+    while True:
+        left = min(limits.page_seconds, end - time.monotonic())
+        try:
+            line = lines.get(timeout=max(0.0, left))
+        except queue.Empty:
+            return {"error": "pdf.too_slow"}
+        if not line:
+            return {"error": "pdf.crashed"}
+        if line != b"\n":
+            try:
+                answer: dict[str, Any] = json.loads(line)
+            except ValueError:  # it ended in the middle of the line
+                return {"error": "pdf.crashed"}
+            return answer
 
 
 def serve() -> None:
     """Read the file on the standard input, and write the document to the standard output."""
     from .ocr import OcrMissingError  # noqa: PLC0415
-    from .reader import PdfMissingError, PdfReadError, read_pdf  # noqa: PLC0415
+    from .reader import PdfMissingError, PdfReadError, read_here  # noqa: PLC0415
 
+    # A library that prints something must not get in between.
+    out = os.fdopen(os.dup(1), "wb")
+    os.dup2(2, 1)
     size = int.from_bytes(sys.stdin.buffer.read(4))
     options = json.loads(sys.stdin.buffer.read(size))
     _limit_memory(options.pop("memory"))
+    only_try = options.pop("only_try")
+
+    def page_done() -> None:
+        out.write(b"\n")
+        out.flush()
+
     answer: dict[str, Any]
     try:
-        answer = {"document": _as_json(read_pdf(sys.stdin.buffer.read(), **options))}
+        data = sys.stdin.buffer.read()
+        engine = _Blind() if only_try else None
+        document = read_here(data, **options, engine=engine, page_done=page_done)
+        answer = {"tried": True} if only_try else {"document": _as_json(document)}
     except PdfReadError as error:
         answer = {"error": error.code, "message": str(error)}
     except (PdfMissingError, OcrMissingError, ValueError) as error:
         answer = {"error": type(error).__name__, "message": str(error)}
     except MemoryError:
         answer = {"error": "pdf.crashed"}
-    sys.stdout.write(json.dumps(answer))
+    out.write(json.dumps(answer).encode() + b"\n")
+    out.flush()
 
 
 def _limit_memory(size: int) -> None:

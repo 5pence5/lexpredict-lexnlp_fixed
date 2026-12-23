@@ -107,7 +107,7 @@ def _one(job: tuple[Path, Path, str]) -> str:
     begun = time.perf_counter()
     engine = RapidOcr(threads=2) if ocr != "never" and _is_scan(source) else None
     try:
-        doc = read_pdf(source, ocr=ocr, engine=engine)  # type: ignore[arg-type]
+        doc = read_pdf(source, ocr=ocr, engine=engine, limits=None)  # type: ignore[arg-type]
         out = as_prediction(doc)
         out["issues"] = [i.message for i in doc.issues]
     except Exception:
