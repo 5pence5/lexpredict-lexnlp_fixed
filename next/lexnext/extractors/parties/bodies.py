@@ -220,6 +220,15 @@ def defined_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     return sorted(out, key=lambda d: d.start)
 
 
+_JUSTICE_ACTS = re.compile(
+    r"\b[Tt]he\s+((?:U\.S\.\s+)?Department\s+of\s+Justice)\s+(?:shall|will|may|must|agrees)\b"
+)
+# 'the United States Department of Justice, Civil Rights Division ("the Department")'
+_JUSTICE_LABEL = re.compile(
+    r"\b(Department\s+of\s+Justice)\b[^()\"\u201c.;]{0,120}\(\s*[\"\u201c]?(?:the\s+)?(Department)[\"\u201d]?\s*\)"
+)
+
+
 def add_common_names(text: str, drafts: list[Draft]) -> None:
     """Let "the Borough" stand for "the Borough of Alder" when it can mean nobody else."""
     for draft in drafts:
@@ -253,12 +262,11 @@ def add_common_names(text: str, drafts: list[Draft]) -> None:
     # In a settlement the Department of Justice speaks for the United States.
     states = [d for d in drafts if re.match(r"(?i)(?:the\s+)?united\s+states\b", d.name or "")]
     if len(states) == 1 and "justice" not in (states[0].name or "").lower():
-        uses = list(
-            re.finditer(
-                r"\b[Tt]he\s+((?:U\.S\.\s+)?Department\s+of\s+Justice)\s+(?:shall|will|may|must|agrees)\b",
-                text,
-            )
-        )
-        if uses and not any("justice" in (d.name or "").lower() for d in drafts):
-            label = uses[0]
-            states[0].aliases.append(Alias(clean(label[1]), *label.span(1), False))
+        if any("justice" in (d.name or "").lower() for d in drafts):
+            return
+        label = _JUSTICE_LABEL.search(text)
+        acts = _JUSTICE_ACTS.search(text) or label
+        if acts:
+            states[0].aliases.append(Alias(clean(acts[1]), *acts.span(1), False))
+        if label and all(a.text != "Department" for d in drafts for a in d.aliases):
+            states[0].aliases.append(Alias("Department", *label.span(2), True))

@@ -150,6 +150,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
 _COMMON = frozenset(
     [
         "homes",
+        "the united",
         "general",
         "national",
         "american",

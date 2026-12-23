@@ -676,3 +676,29 @@ def test_two_blanks_with_alternatives_are_two_parties():
         "a company\n\n(the Discloser)\n\n1. The Discloser will share data with the Recipient."
     )
     assert [p.role for p in extract_parties(text).parties] == ["Recipient", "Discloser"]
+
+
+def test_department_of_justice_speaks_for_the_united_states():
+    text = (
+        "SETTLEMENT AGREEMENT\n\nBETWEEN\n\nTHE UNITED STATES OF AMERICA\n\nAND\n\n"
+        "THE CITY OF ALDER\n\n1. A complaint was filed with the United States "
+        'Department of Justice, Civil Rights Division ("the Department"). It may inspect. '
+        "The City shall report to the Department."
+    )
+    result = extract_parties(text)
+    assert [p.name for p in result.parties] == ["THE UNITED STATES OF AMERICA", "THE CITY OF ALDER"]
+    spots = [text[m.start : m.end] for m in result.mentions_of(result.parties[0].id)]
+    assert spots.count("Department") >= 2
+
+
+def test_minister_named_only_in_the_definitions():
+    text = (
+        "“Agreement” means the agreement between the Secretary of State and the Customer.\n\n"
+        "“Secretary of State” means the Secretary of State for Transport.\n\nThe Customer shall "
+        "pay. The Customer must insure. The Customer may complain to the Secretary of State."
+    )
+    parties = extract_parties(text).parties
+    assert sorted(p.name or p.role or "" for p in parties) == [
+        "Customer",
+        "Secretary of State for Transport",
+    ]

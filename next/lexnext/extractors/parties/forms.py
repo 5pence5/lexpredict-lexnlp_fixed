@@ -104,6 +104,8 @@ def _body_parties(text: str, least: int = 3) -> list[Draft]:
         counts[name] = counts.get(name, 0) + 1
     out: list[Draft] = []
     top = max((n for k, n in counts.items() if is_body(k) or k.isupper()), default=0)
+    if re.search(r"\bbetween\s+(?:the\s+)?Secretary\s+of\s+State\s+and\b", text):
+        counts["Secretary of State"] = max(top, least, counts.get("Secretary of State", 0))
     for name, count in counts.items():
         initials = re.fullmatch(r"[A-Z]{3,6}", name)
         minister = name == "Secretary of State"

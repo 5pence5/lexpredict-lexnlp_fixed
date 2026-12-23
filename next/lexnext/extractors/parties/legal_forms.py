@@ -55,6 +55,8 @@ ORG_WORDS = frozenset(
         "council",
         "ministry",
         "ministers",
+        "theaters",
+        "theatres",
         "department",
         "commission",
         "cooperative",
