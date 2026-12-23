@@ -34,8 +34,21 @@ def locale_chain(locale: str) -> tuple[str, ...]:
 
 
 def _best_locale(chain: tuple[str, ...], locales: Iterable[str]) -> str | None:
-    lowered = {locale.lower() for locale in locales}
-    return next((locale for locale in chain if locale in lowered), None)
+    """Return the declared locale that fits best, spelled as it was declared."""
+    declared = {locale.lower(): locale for locale in sorted(locales)}
+    return next((declared[locale] for locale in chain if locale in declared), None)
+
+
+def reads(requested: str, kind: str, emitted: Collection[str]) -> bool:
+    """Return whether declaring ``requested`` as a dependency covers ``kind``.
+
+    It covers sub-kinds, unless the plug-in emits one of them itself. An
+    extractor of ``date.effective`` that reads ``date`` means plain dates only.
+    Otherwise two such extractors would wait for each other.
+    """
+    if any(kind_matches(requested, own) for own in emitted):
+        return kind == requested
+    return kind_matches(requested, kind)
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,8 +56,10 @@ class Step:
     """One extractor to run."""
 
     spec: ExtractorSpec
-    locales: dict[str, str]
-    """The kinds wanted from it, each with the declared locale that matched."""
+    locale: str
+    """The declared locale that matched."""
+    kinds: frozenset[str]
+    """The kinds wanted from it."""
     needs: frozenset[str]
     """Ids of the extractors behind its hard dependencies."""
 
@@ -66,14 +81,14 @@ class Plan:
     steps: tuple[Step, ...]
     linkers: tuple[LinkStep, ...]
     layers: dict[str, LayerProvider]
-    returned: frozenset[str]
-    """Exact kinds that belong in the result."""
+    readable: dict[str, frozenset[str]]
+    """Which extractors other plug-ins see results of, for each exact kind."""
+    returned: dict[str, frozenset[str]]
+    """Which extractors the caller gets results of, for each exact kind."""
     requested_relations: frozenset[str]
     """Relation kinds asked for by name. Their ends are returned too."""
     relations: frozenset[str] | None
     """Relation kinds that belong in the result. ``None`` means all."""
-    nested: frozenset[str]
-    producers: dict[str, frozenset[str]]
     issues: tuple[Issue, ...]
 
 
@@ -138,16 +153,21 @@ class _Planning:
         self.chain = locale_chain(locale)
         self.kinds = None if kinds is None else tuple(dict.fromkeys(kinds))
         self.only = None if only is None else frozenset(only)
-        self.issues: list[Issue] = []
-        self.order: list[ExtractorSpec] = []
-        self.state: dict[str, bool | None] = {}
-        self.wanted: dict[str, dict[str, str]] = {}
-        self.pools: dict[str, tuple[list[ExtractorSpec], str]] = {}
+        self.issues: dict[str, Issue] = {}
+        self.missing: dict[str, str | None] = {}
+        self.checking: list[str] = []
+        self.pools: dict[str, tuple[ExtractorSpec, ...]] = {}
+        self.order: dict[str, ExtractorSpec] = {}
+        self.visiting: list[str] = []
+        self.wanted: dict[str, set[str]] = {}
+        self.readable: dict[str, frozenset[str]] = {}
         self.layers = {
             name: provider
             for name in {provider.layer for provider in planner.layer_providers}
             if (provider := self._layer(name)) is not None
         }
+
+    # What is available. This never schedules anything.
 
     def _layer(self, name: str) -> LayerProvider | None:
         fitting = [p for p in self.p.layer_providers if p.layer == name]
@@ -157,81 +177,98 @@ class _Planning:
                 return min(level, key=lambda p: (-p.priority, p.id))
         return None
 
-    def _pool(self, kind: str) -> tuple[list[ExtractorSpec], str]:
-        """Return the extractors that provide an exact kind, at the best locale level."""
+    def _pool(self, kind: str) -> tuple[ExtractorSpec, ...]:
+        """Return the extractors responsible for an exact kind.
+
+        These are the ones for the closest locale that can run, and always the
+        ones for any language.
+        """
         if kind not in self.pools:
-            candidates = self.p.by_kind.get(kind, [])
-            if self.only is not None and any(s.id in self.only for s in candidates):
-                candidates = [s for s in candidates if s.id in self.only]
-            found: tuple[list[ExtractorSpec], str] = ([], "")
+            specs = self.p.by_kind.get(kind, [])
+            chosen: list[ExtractorSpec] = []
             for locale in self.chain:
-                level = [s for s in candidates if locale in {x.lower() for x in s.locales}]
-                if level:
-                    found = (level, locale)
-                    break
-            self.pools[kind] = found
+                if locale == ANY_LANGUAGE or not chosen:
+                    chosen += [
+                        s
+                        for s in specs
+                        if s not in chosen
+                        and locale in {x.lower() for x in s.locales}
+                        and self._missing(s) is None
+                    ]
+            self.pools[kind] = tuple(sorted(chosen, key=lambda s: s.id))
         return self.pools[kind]
 
-    def _problem(self, spec: ExtractorSpec | LinkerSpec) -> str | None:
-        """Visit everything a plug-in reads. Return what is missing, if anything."""
-        for kind in sorted(spec.uses):
-            self._provide(kind)
-        for kind in sorted(spec.depends_on):
-            if not self._provide(kind):
-                return f"kind {kind!r}"
+    def _read_kinds(self, spec: ExtractorSpec | LinkerSpec, requested: str) -> list[str]:
+        emitted = spec.kinds if isinstance(spec, ExtractorSpec) else frozenset[str]()
+        return [kind for kind in self.p.by_kind if reads(requested, kind, emitted)]
+
+    def _missing(self, spec: ExtractorSpec | LinkerSpec) -> str | None:
+        """Return what a plug-in needs but cannot have here, if anything."""
+        if spec.id not in self.missing:
+            if spec.id in self.checking:
+                raise _cycle([*self.checking[self.checking.index(spec.id) :], spec.id])
+            self.checking.append(spec.id)
+            self.missing[spec.id] = self._find_missing(spec)
+            self.checking.pop()
+        return self.missing[spec.id]
+
+    def _find_missing(self, spec: ExtractorSpec | LinkerSpec) -> str | None:
+        missing: str | None = None
         if isinstance(spec, ExtractorSpec):
-            for layer in sorted(spec.layers):
-                if layer not in self.layers:
-                    return f"layer {layer!r}"
-        return None
-
-    def _provide(self, requested: str) -> bool:
-        """Schedule everything that provides a kind. Return whether anything does."""
-        available = False
-        for kind in self.p.expand(requested):
-            available = self._provide_exact(kind) or available
-        return available
-
-    def _visit(self, spec: ExtractorSpec) -> bool:
-        if spec.id in self.state:
-            known = self.state[spec.id]
-            if known is None:
-                raise DependencyCycleError(f"{spec.id} depends on its own results")
-            return known
-        self.state[spec.id] = None
-        missing = self._problem(spec)
+            absent = sorted(spec.layers - self.layers.keys())
+            missing = f"layer {absent[0]!r}" if absent else None
+        for requested in sorted(spec.depends_on):
+            if missing is None and not any(
+                self._pool(kind) for kind in self._read_kinds(spec, requested)
+            ):
+                missing = f"kind {requested!r}"
         if missing is not None:
-            self._report_missing(spec, missing)
-            self.state[spec.id] = False
-            return False
-        self.state[spec.id] = True
-        self.order.append(spec)
-        return True
-
-    def _report_missing(self, spec: ExtractorSpec | LinkerSpec, missing: str) -> None:
-        if self.only is not None and spec.id in self.only:
-            raise UnsupportedLocaleError(
-                f"{spec.id} needs {missing}, which is not available for locale {self.locale!r}"
-            )
-        self.issues.append(
-            Issue(
+            self.issues[spec.id] = Issue(
                 "dependency_unavailable",
                 f"left out: needs {missing}, which is not available for this locale",
                 spec.id,
             )
-        )
+        return missing
+
+    # What runs
+
+    def _read(self, spec: ExtractorSpec | LinkerSpec) -> None:
+        """Schedule everything a plug-in reads."""
+        for requested in sorted(spec.depends_on | spec.uses):
+            for kind in self._read_kinds(spec, requested):
+                pool = self._pool(kind)
+                self.readable[kind] = frozenset(s.id for s in pool)
+                for provider in pool:
+                    self._schedule(provider, kind)
+
+    def _schedule(self, spec: ExtractorSpec, kind: str) -> None:
+        self.wanted.setdefault(spec.id, set()).add(kind)
+        if spec.id in self.order:
+            return
+        if spec.id in self.visiting:
+            raise _cycle([*self.visiting[self.visiting.index(spec.id) :], spec.id])
+        self.visiting.append(spec.id)
+        self._read(spec)
+        self.visiting.pop()
+        self.order[spec.id] = spec
+
+    # Arguments
 
     def _check_names(self) -> None:
-        if self.only is not None:
-            for plugin_id in sorted(self.only):
-                spec = self.p.extractors.get(plugin_id) or self.p.linkers.get(plugin_id)
-                if spec is None:
-                    raise UnknownExtractorError(_unknown("extractor", plugin_id, self.p.extractors))
-                if _best_locale(self.chain, spec.locales) is None:
-                    raise UnsupportedLocaleError(
-                        f"{plugin_id} does not support locale {self.locale!r}; "
-                        f"it supports {', '.join(sorted(spec.locales))}"
-                    )
+        for plugin_id in sorted(self.only or ()):
+            spec = self.p.extractors.get(plugin_id) or self.p.linkers.get(plugin_id)
+            if spec is None:
+                known = [s.id for s in self.p.all_specs]
+                raise UnknownExtractorError(_unknown("extractor", plugin_id, known))
+            if _best_locale(self.chain, spec.locales) is None:
+                raise UnsupportedLocaleError(
+                    f"{plugin_id} does not support locale {self.locale!r}; "
+                    f"it supports {', '.join(sorted(spec.locales))}"
+                )
+            if (missing := self._missing(spec)) is not None:
+                raise UnsupportedLocaleError(
+                    f"{spec.id} needs {missing}, which is not available for locale {self.locale!r}"
+                )
         for kind in self.kinds or ():
             if not self.p.expand(kind) and not self._relations_like(kind):
                 raise UnknownKindError(
@@ -239,144 +276,165 @@ class _Planning:
                 )
 
     def _relations_like(self, kind: str) -> list[str]:
+        """Return the relation kinds a request names.
+
+        A request that matches extraction kinds never means relations, so
+        asking for ``term`` does not pull in what ``term.refers_to`` points to.
+        """
+        if self.p.expand(kind):
+            return []
         return [known for known in sorted(self.p.relation_kinds) if kind_matches(kind, known)]
 
     def _unsupported(self, kind: str) -> UnsupportedLocaleError:
-        locales = {
-            locale
-            for known in self.p.expand(kind)
-            for s in self.p.by_kind[known]
-            for locale in s.locales
-        } | {
-            locale
+        makers = [
+            s
             for s in self.p.all_specs
-            if any(kind_matches(kind, r) for r in s.relations)
-            for locale in s.locales
-        }
+            if any(kind_matches(kind, made) for made in _makes(s))
+            and (self.only is None or s.id in self.only)
+        ]
+        if not makers:
+            return UnsupportedLocaleError(f"none of the chosen extractors makes {kind!r}")
+        for spec in makers:
+            if spec.id in self.issues:
+                return UnsupportedLocaleError(
+                    f"kind {kind!r} is not available for locale {self.locale!r}: "
+                    f"{spec.id} needs {self.missing[spec.id]}"
+                )
+        locales = {locale for s in makers for locale in s.locales}
         return UnsupportedLocaleError(
             f"kind {kind!r} is not available for locale {self.locale!r}; "
             f"it is declared for {', '.join(sorted(locales))}"
         )
 
+    # The plan
+
+    def _targets(self, kind: str) -> tuple[ExtractorSpec, ...]:
+        """Return the extractors whose results of an exact kind go to the caller."""
+        if self.only is None:
+            return self._pool(kind)
+        # Naming an extractor overrides the choice by locale.
+        return tuple(s for s in self.p.by_kind[kind] if s.id in self.only)
+
+    def _link_sources(self, relations: Collection[str]) -> dict[str, tuple[ExtractorSpec, ...]]:
+        """Return the kinds and extractors that make these links themselves."""
+        return {
+            kind: makers
+            for kind in self.p.by_kind
+            if (makers := tuple(s for s in self._targets(kind) if s.relations & set(relations)))
+        }
+
     def run(self) -> Plan:
         self._check_names()
-        returned: set[str] = set()
-        requests = self.kinds if self.kinds is not None else tuple(self.p.by_kind)
+        returned: dict[str, frozenset[str]] = {}
         relations: set[str] = set()
-        for request in requests:
-            exact = [
-                kind
-                for kind in self.p.expand(request)
-                if self.only is None or any(s.id in self.only for s in self.p.by_kind[kind])
-            ]
+        for kind in self.p.by_kind if self.kinds is None else ():
+            if targets := self._targets(kind):
+                returned[kind] = frozenset(s.id for s in targets)
+        if self.kinds is None and self.only is not None:
+            for plugin_id in self.only:
+                spec = self.p.extractors.get(plugin_id) or self.p.linkers[plugin_id]
+                relations |= spec.relations
+        for request in self.kinds or ():
             available = False
-            for kind in exact:
-                if self._provide_exact(kind):
-                    returned.add(kind)
+            for kind in self.p.expand(request):
+                if targets := self._targets(kind):
+                    returned[kind] = frozenset(s.id for s in targets)
                     available = True
-            if self.kinds is not None:
-                linked = self._relations_like(request)
-                relations.update(linked)
-                available = self._link_sources(linked) or available
-                if not available:
-                    raise self._unsupported(request)
-        linkers = self._linkers(None if self.kinds is None else frozenset(relations))
-        producers: dict[str, set[str]] = {}
-        for plugin_id, kinds in self.wanted.items():
-            for kind in kinds:
-                producers.setdefault(kind, set()).add(plugin_id)
-        frozen = {kind: frozenset(ids) for kind, ids in producers.items()}
-        steps = tuple(
-            Step(spec, self.wanted[spec.id], self._needs(spec.depends_on, frozen))
-            for spec in self.order
-            if self.wanted.get(spec.id)
-        )
+            linked = self._relations_like(request)
+            relations.update(linked)
+            if not (available or self._link_sources(linked) or self._linkers(frozenset(linked))):
+                raise self._unsupported(request)
+        for kind, ids in returned.items():
+            for plugin_id in sorted(ids):
+                self._schedule(self.p.extractors[plugin_id], kind)
+        for kind, makers in self._link_sources(relations).items():
+            for maker in makers:
+                self._schedule(maker, kind)
+                self.readable.setdefault(kind, frozenset(s.id for s in self._pool(kind)))
+        everything = self.kinds is None and self.only is None
+        linkers = self._linkers(None if everything else frozenset(relations))
+        for linker, _, _ in linkers:
+            self._read(linker)
+        own = {r for s in self.order.values() for r in s.relations}
         return Plan(
-            steps=steps,
+            steps=tuple(
+                Step(spec, self._locale(spec), frozenset(self.wanted[spec.id]), self._needs(spec))
+                for spec in self.order.values()
+            ),
             linkers=tuple(
-                LinkStep(spec, locale, self._needs(spec.depends_on, frozen), wanted)
+                LinkStep(spec, locale, self._needs(spec), wanted)
                 for spec, locale, wanted in linkers
             ),
             layers=self.layers,
-            returned=frozenset(returned),
+            readable=self.readable,
+            returned=returned,
             requested_relations=frozenset(relations),
-            relations=None if self.kinds is None else self._visible(returned, relations),
-            nested=frozenset(k for s in steps if s.spec.nested for k in s.locales),
-            producers=frozen,
-            issues=tuple(self.issues),
+            # A link an extractor made anyway is shown when both of its ends are.
+            relations=None if everything else frozenset(relations | own),
+            issues=self._relevant_issues(),
         )
 
-    def _visible(self, returned: set[str], relations: set[str]) -> frozenset[str]:
-        # A link an extractor made anyway is shown when both of its ends are.
-        own = {r for s in self.order if s.kinds & returned for r in s.relations}
-        return frozenset(relations | own)
+    def _relevant_issues(self) -> tuple[Issue, ...]:
+        """Return what was left out, if the caller could have expected it."""
+        if self.kinds is None and self.only is None:
+            for spec in self.p.all_specs:
+                if _best_locale(self.chain, spec.locales) is not None:
+                    self._missing(spec)
+        return tuple(self.issues[plugin_id] for plugin_id in sorted(self.issues))
 
-    @staticmethod
-    def _needs(depends_on: frozenset[str], producers: dict[str, frozenset[str]]) -> frozenset[str]:
+    def _locale(self, spec: ExtractorSpec | LinkerSpec) -> str:
+        return _best_locale(self.chain, spec.locales) or ANY_LANGUAGE
+
+    def _needs(self, spec: ExtractorSpec | LinkerSpec) -> frozenset[str]:
         return frozenset(
-            plugin_id
-            for requested in depends_on
-            for kind, ids in producers.items()
-            if kind_matches(requested, kind)
-            for plugin_id in ids
+            provider.id
+            for requested in spec.depends_on
+            for kind in self._read_kinds(spec, requested)
+            for provider in self._pool(kind)
         )
-
-    def _provide_exact(self, kind: str) -> bool:
-        specs, locale = self._pool(kind)
-        available = False
-        for spec in specs:
-            if self._visit(spec):
-                available = True
-                self.wanted.setdefault(spec.id, {})[kind] = locale
-        return available
-
-    def _link_sources(self, relations: list[str]) -> bool:
-        """Schedule the extractors that make these links themselves."""
-        available = False
-        for spec in self.p.extractors.values():
-            if (
-                spec.relations.intersection(relations)
-                and (self.only is None or spec.id in self.only)
-                and _best_locale(self.chain, spec.locales) is not None
-            ):
-                for kind in sorted(spec.kinds):
-                    if spec in self._pool(kind)[0]:
-                        available = self._provide_exact(kind) or available
-        for linker in self.p.linkers.values():
-            if linker.relations.intersection(relations):
-                available = _best_locale(self.chain, linker.locales) is not None or available
-        return available
 
     def _linkers(
         self, requested: frozenset[str] | None
     ) -> list[tuple[LinkerSpec, str, frozenset[str]]]:
-        levels: dict[str, int] = {}
-        fitting: list[tuple[LinkerSpec, int]] = []
-        for spec in self.p.linkers.values():
-            if self.only is not None and spec.id not in self.only:
-                continue
-            locale = _best_locale(self.chain, spec.locales)
-            if locale is None or not (requested is None or spec.relations & requested):
-                continue
-            level = self.chain.index(locale)
-            fitting.append((spec, level))
+        """Return the linkers for these relation kinds, chosen by locale like extractors."""
+        fitting = [
+            (spec, locale)
+            for spec in self.p.linkers.values()
+            if (self.only is None or spec.id in self.only)
+            and (locale := _best_locale(self.chain, spec.locales)) is not None
+            and (requested is None or spec.relations & requested)
+            and self._missing(spec) is None
+        ]
+        closest: dict[str, int] = {}
+        for spec, locale in fitting:
             for kind in spec.relations:
-                levels[kind] = min(level, levels.get(kind, level))
+                level = self.chain.index(locale.lower())
+                closest[kind] = min(level, closest.get(kind, level))
         chosen: list[tuple[LinkerSpec, str, frozenset[str]]] = []
-        for spec, level in fitting:
+        for spec, locale in fitting:
             wanted = frozenset(
                 kind
                 for kind in spec.relations
-                if levels[kind] == level and (requested is None or kind in requested)
+                if (requested is None or kind in requested)
+                and (
+                    self.only is not None
+                    or locale.lower() == ANY_LANGUAGE
+                    or closest[kind] == self.chain.index(locale.lower())
+                )
             )
-            if not wanted:
-                continue
-            missing = self._problem(spec)
-            if missing is None:
-                chosen.append((spec, self.chain[level], wanted))
-            else:
-                self._report_missing(spec, missing)
+            if wanted:
+                chosen.append((spec, locale, wanted))
         return chosen
+
+
+def _makes(spec: ExtractorSpec | LinkerSpec) -> frozenset[str]:
+    return spec.relations | spec.kinds if isinstance(spec, ExtractorSpec) else spec.relations
+
+
+def _cycle(path: list[str]) -> DependencyCycleError:
+    return DependencyCycleError(
+        f"these extractors wait for each other: {' -> '.join(path)}; both depends_on and uses count"
+    )
 
 
 def _unknown(what: str, name: str, known: Iterable[str]) -> str:

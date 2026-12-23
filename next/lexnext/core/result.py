@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+from bisect import bisect_left
 from collections.abc import Iterator, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field, fields
 from typing import Any, Final, cast, overload
 
 from lexnext.core.document import Document
@@ -42,6 +43,7 @@ class ExtractionResult(Sequence[Extraction[object]]):
     relations: tuple[Relation, ...] = ()
     issues: tuple[Issue, ...] = ()
     codec: ValueCodec = _DEFAULT_CODEC
+    _index: dict[str, Any] = field(default_factory=dict, init=False, repr=False)
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, ExtractionResult):
@@ -84,18 +86,27 @@ class ExtractionResult(Sequence[Extraction[object]]):
 
     def get(self, extraction_id: str) -> Extraction[object] | None:
         """Return the extraction with this id."""
-        return next((e for e in self.extractions if e.id == extraction_id), None)
+        found = self._index.get("by_id")
+        if found is None:
+            found = self._index["by_id"] = {e.id: e for e in self.extractions}
+        return cast("Extraction[object] | None", found.get(extraction_id))
 
     def within(self, start: int, end: int) -> tuple[Extraction[object], ...]:
         """Return the extractions that lie completely inside a range."""
-        return tuple(e for e in self.extractions if start <= e.start and e.end <= end)
+        first = bisect_left(self.extractions, start, key=lambda e: e.start)
+        last = bisect_left(self.extractions, end, key=lambda e: e.start)
+        return tuple(e for e in self.extractions[first:last] if e.end <= end)
 
     def relations_from(self, extraction_id: str, kind: str | None = None) -> tuple[Relation, ...]:
         """Return the relations that start at an extraction."""
+        found = self._index.get("from")
+        if found is None:
+            found = {}
+            for relation in self.relations:
+                found.setdefault(relation.source_id, []).append(relation)
+            self._index["from"] = found
         return tuple(
-            r
-            for r in self.relations
-            if r.source_id == extraction_id and (kind is None or kind_matches(kind, r.kind))
+            r for r in found.get(extraction_id, ()) if kind is None or kind_matches(kind, r.kind)
         )
 
     def to_dict(self) -> dict[str, Json]:
@@ -197,21 +208,28 @@ class ExtractionResult(Sequence[Extraction[object]]):
                         for p in item["parts"]
                     ),
                     attributes=freeze_attributes(item["attributes"]),
-                    provenance=Provenance(**item["provenance"]),
+                    provenance=_known(Provenance, item["provenance"]),
                 )
             )
         relations = tuple(
-            Relation(
-                **{
+            _known(
+                Relation,
+                {
                     **item,
                     "evidence": _read_spans(item["evidence"]),
-                    "provenance": Provenance(**item["provenance"]),
-                }
+                    "provenance": _known(Provenance, item["provenance"]),
+                },
             )
             for item in data["relations"]
         )
-        issues = tuple(Issue(**item) for item in data["issues"])
+        issues = tuple(_known(Issue, item) for item in data["issues"])
         return cls(document, tuple(extractions), relations, issues, used)
+
+
+def _known[T](cls: type[T], data: Mapping[str, Any]) -> T:
+    """Build a dataclass, ignoring fields that a later release may have added."""
+    names = {f.name for f in fields(cast("Any", cls))}
+    return cls(**{name: value for name, value in data.items() if name in names})
 
 
 def _spans(spans: tuple[Span, ...]) -> list[Json]:
