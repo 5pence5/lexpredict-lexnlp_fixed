@@ -9,7 +9,10 @@ of personally identifying information from text.  Examples include:
 
  * phone numbers
  * US social security numbers
- * names
+
+With ``extended=True`` it also finds the other personal data types of
+:mod:`lexnlp.extract.en.identifiers`, such as bank accounts, passports, dates of
+birth and e-mail addresses.
 
 The full list of current unit test cases can be found here:
 https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/extract/en/tests/test_pii
@@ -25,12 +28,14 @@ Extracting PII
 Example ::
 
     >>> import lexnlp.extract.en.pii
-    >>> text = "John Doe (999-12-3456)"
+    >>> text = "John Doe (401-33-9876)"
     >>> print(list(lexnlp.extract.en.pii.get_pii(text)))
-    [('ssn', '999-12-3456')]
-    >>> text = "Mary Doe (212-123-4567)"
+    [('ssn', '401-33-9876')]
+    >>> text = "Mary Doe (212-555-0134), born 03/04/1962"
     >>> print(list(lexnlp.extract.en.pii.get_pii(text)))
-    [('us_phone', '(212) 123-4567')]
+    [('us_phone', '(212) 555-0134')]
+    >>> print(list(lexnlp.extract.en.pii.get_pii(text, extended=True)))
+    [('us_phone', '(212) 555-0134'), ('date_of_birth', '1962-03-04')]
 
 
 .. autofunction:: get_ssns
