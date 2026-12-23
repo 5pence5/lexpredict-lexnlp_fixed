@@ -59,4 +59,4 @@ Readers and `lexnext.structure.outline()` describe every document with these.
 | `heading` | A title. The title of a clause is inside the clause |
 | `paragraph` | Running text. A clause's own words are a paragraph inside it, next to its heading |
 | `table`, `table.row`, `table.cell` | Tables |
-| `header`, `footer`, `footnote`, `endnote`, `textbox`, `contents`, `signature` | Text outside the body. `contents` is a table of contents |
+| `header`, `footer`, `footnote`, `endnote`, `textbox`, `contents`, `signature`, `stamp` | Text outside the body. `stamp` is sideways text or a watermark. `contents` is a table of contents |

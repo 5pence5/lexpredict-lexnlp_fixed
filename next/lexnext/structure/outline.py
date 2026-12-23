@@ -27,10 +27,11 @@ KINDS: Final = (
     "textbox",
     "contents",  # a table of contents
     "signature",
+    "stamp",  # sideways text and watermarks
 )
 """The kinds of block that readers and :func:`outline` use."""
 
-OUTSIDE_TEXT: Final = ("header", "footer", "footnote", "endnote", "contents", "table")
+OUTSIDE_TEXT: Final = ("header", "footer", "footnote", "endnote", "contents", "table", "stamp")
 """Clauses are not looked for inside these."""
 
 _GOES_ON: Final = re.compile(r"\s*(?:[,;]|[^\W\d_A-Z])")
