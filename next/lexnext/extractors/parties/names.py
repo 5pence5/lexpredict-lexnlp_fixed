@@ -225,7 +225,7 @@ _POLICY = (
 _OFFICE = r"(?:Agency|Authority|Commission|Administration|Service|Services|Section|Division|Bureau|Office|Council|Executive|Inspectorate|Directorate|Branch)"
 # "Secretary of State for Digital, Culture, Media and Sport", "Homes and Communities Agency"
 _PUBLIC_BODY = re.compile(
-    rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s(?i:and|&)\s(?=(?i:{_POLICY})\b){_LIST}"
+    rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s{{1,3}}(?i:and|&)\s{{1,3}}(?=(?i:{_POLICY})\b){_LIST}"
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
 _NAMED_BODY = re.compile(

@@ -17,7 +17,7 @@ from .places import PLACE
 # Words before a name that belong to the sentence or the heading.
 _LEAD = re.compile(
     r"(?:(?:and|to|for|by|from|with|of|that)\s+(?=[A-Z])"
-    rf"|[A-Z]{{1,2}}\d[\dA-Z]?\s\d[A-Z]{{2}},?\s+(?:{PLACE},?\s+)?and\s+"
+    rf"|[A-Z]{{1,2}}\d[\dA-Z]?\s\d[A-Z]{{2}},?\s+(?:(?i:{PLACE}),?\s+)?and\s+"
     r"|RECITALS?:?\s+(?:[A-Z1]\.\s+)?"
     r"|(?:EXHIBIT|Exhibit)\s+\d[\w.()\-]*\s+"
     r"|(?:(?:FIRST|SECOND|JUNIOR|SENIOR)\s+LIEN\s+)?"

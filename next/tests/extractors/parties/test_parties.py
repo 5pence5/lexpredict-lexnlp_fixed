@@ -492,10 +492,11 @@ def test_third_party_named_in_passing_keeps_its_own_label():
 
 def test_postcode_before_a_company():
     text = (
-        "This Agreement is by and between INSTITUTE OF GRASSLAND AND ENVIRONMENTAL RESEARCH, of "
-        'Mill Road, Leith, EH6 7AB, United Kingdom ("IGER") and TERN, INC. ("TERN").\n\nWHEREAS'
+        "This Agreement is by and between INSTITUTE OF MOORLAND AND  ENVIRONMENTAL RESEARCH "
+        '("IMER"), having an office at Mill Road, Leith, EH6 7AB, United Kingdom '
+        'and TERN, INC. ("TERN").\n\nWHEREAS'
     )
     assert [p.name for p in extract_parties(text).parties] == [
-        "INSTITUTE OF GRASSLAND AND ENVIRONMENTAL RESEARCH",
+        "INSTITUTE OF MOORLAND AND ENVIRONMENTAL RESEARCH",
         "TERN, INC.",
     ]
