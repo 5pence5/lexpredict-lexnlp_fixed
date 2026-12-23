@@ -84,6 +84,8 @@ def find_money(
 def find_percents(
     text: str, language: str, float_digits: int | None = 4, region: str | None = None
 ) -> Iterator[PercentAnnotation]:
+    # 1.234 percent is 0.01234: a fraction needs two decimals more
+    fraction_digits = float_digits + 2 if float_digits else float_digits
     for quantity in _read(text, language, region, PERCENT):
         sign = _PERCENT_SIGNS.get(language, {}).get(quantity.sign, quantity.sign)
         if language == "de" and "prozent" in sign and sign != "prozentpunkte":
@@ -97,7 +99,7 @@ def find_percents(
             text=_source(text, quantity, language),
             amount=amount,
             sign=sign,
-            fraction=round_value(amount * factor / 100, float_digits, language),
+            fraction=round_value(amount * factor / 100, fraction_digits, language),
         )
 
 

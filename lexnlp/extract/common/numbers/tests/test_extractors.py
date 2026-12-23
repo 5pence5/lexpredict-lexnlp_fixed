@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 
 from lexnlp.extract.common.numbers import units
-from lexnlp.extract.common.numbers.extractors import add_unit
+from lexnlp.extract.common.numbers.extractors import add_unit, find_percents
 from lexnlp.extract.en.distances import get_distance_list
 
 
@@ -30,3 +30,10 @@ def test_units_that_contradict_are_refused(unit, kind, form):
     with pytest.raises(ValueError, match=r"none of|already"):
         add_unit("en", unit, kind, [form])
     assert "furlong" not in units.UNITS["en"]
+
+
+@pytest.mark.parametrize("language", ["en", "de", "es", "pt"])
+def test_percent_fractions_keep_their_decimals(language):
+    text = "1.234%, 0.0625% and 112.345%" if language == "en" else "1,234%, 0,0625% / 112,345%"
+    fractions = [annotation.fraction for annotation in find_percents(text, language)]
+    assert fractions == [Decimal("0.01234"), Decimal("0.000625"), Decimal("1.12345")]
