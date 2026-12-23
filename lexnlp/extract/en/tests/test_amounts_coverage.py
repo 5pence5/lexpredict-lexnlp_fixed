@@ -68,8 +68,8 @@ class TestAmountsCoverage:
         text = "I paid 25 dollars and 3.5 tons"
         ants = list(get_amount_annotations(text, extended_sources=False))
         assert [(a.coords, a.value, a.text) for a in ants] == [
-            ((7, 10), Decimal("25.0"), "25 "),
-            ((22, 26), Decimal("3.5"), "3.5 "),
+            ((7, 9), Decimal("25.0"), "25"),
+            ((22, 25), Decimal("3.5"), "3.5"),
         ]
 
     def test_get_amount_annotation_list_wrapper(self) -> None:

@@ -23,6 +23,7 @@ from fractions import Fraction
 import regex as re
 
 from lexnlp.extract.common.annotations.duration_annotation import DurationAnnotation
+from lexnlp.extract.pt.amounts import QUANTITY_PTN, parse_quantity
 
 # Days per unit (matches the convention used in the DE/EN duration parsers).
 _DURATION_DAYS = {
@@ -65,9 +66,6 @@ _PT_UNITS = {
 
 _UNIT_PART = "|".join(sorted(_PT_UNITS.keys(), key=len, reverse=True))
 
-# Brazilian number: optional ``.`` thousands groups, optional ``,`` decimal.
-_PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
-
 # Optional prefix ("aproximadamente", "cerca de", "no mínimo", "no máximo")
 # — note the inner alternation is NOT made optional here: the outer
 # pattern wraps it with ``?`` so an empty prefix never matches while
@@ -82,17 +80,12 @@ DURATION_PTN_RE = re.compile(
     # empty prefix can't silently consume leading whitespace before the
     # number (which would push the ``text`` span back by one char).
     rf"(?P<text>(?:(?P<prefix>{_PREFIX_PTN})\s+)?"
-    rf"(?P<num>{_PT_NUMBER_PTN})\s+(?P<unit>{_UNIT_PART}))",
+    rf"(?P<num>{QUANTITY_PTN})\s+(?P<unit>{_UNIT_PART}))(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
 
 _INNER_CONJUNCTIONS = ("e", "mais", "y")
 _INNER_PUNCT_RE = re.compile(r"[\s,;.]+")
-
-
-def _parse_pt_number(raw: str) -> Decimal:
-    """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
-    return Decimal(raw.replace(".", "").replace(",", "."))
 
 
 def _fraction_to_decimal(value: Fraction) -> Decimal:
@@ -105,11 +98,13 @@ def _fraction_to_decimal(value: Fraction) -> Decimal:
     return Decimal(value.numerator) / Decimal(value.denominator)
 
 
-def _make_simple_annotation(match: "re.Match[str]") -> DurationAnnotation:
+def _make_simple_annotation(match: "re.Match[str]") -> DurationAnnotation | None:
     """Build a single-part DurationAnnotation from one regex match."""
     raw_unit = match.group("unit").lower()
     duration_en = _PT_UNITS[raw_unit]
-    amount = _parse_pt_number(match.group("num"))
+    amount = parse_quantity(match.group("num"))
+    if amount is None:
+        return None
     duration_days = _fraction_to_decimal(_DURATION_DAYS[duration_en]) * amount
     prefix = (match.group("prefix") or "").strip() or None
     return DurationAnnotation(
@@ -158,8 +153,9 @@ def _sum_group(group: list[DurationAnnotation], text: str) -> DurationAnnotation
     merged = DurationAnnotation(coords=coords, locale="pt", is_complex=True)
     merged.duration_days = sum((d.duration_days for d in group), start=Decimal(0))
     merged.amount = merged.duration_days
-    merged.duration_type = group[-1].duration_type
-    merged.duration_type_en = group[-1].duration_type_en
+    # the amount is a number of days, whichever units it was written in
+    merged.duration_type = "dia"
+    merged.duration_type_en = "day"
     merged.text = text[coords[0] : coords[1]]
     value_dict: dict[str, float] = {}
     for ant in group:
@@ -177,7 +173,7 @@ def get_duration_annotations(text: str) -> Iterator[DurationAnnotation]:
     grouped into a single ``is_complex=True`` annotation whose
     ``duration_days`` is the sum of the parts.
     """
-    flat = [_make_simple_annotation(m) for m in DURATION_PTN_RE.finditer(text)]
+    flat = [ant for m in DURATION_PTN_RE.finditer(text) if (ant := _make_simple_annotation(m)) is not None]
     if not flat:
         return
     if len(flat) == 1:

@@ -25,7 +25,7 @@ import pandas
 
 # Project imports
 from lexnlp.ml.model_io import load_bundled_model
-from lexnlp.nlp.en.segments.utils import build_document_distribution, feature_lines_count
+from lexnlp.nlp.en.segments.utils import build_document_distribution, feature_lines_count, normalize_line_endings
 
 # Setup module path
 
@@ -153,7 +153,7 @@ def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generat
     """
 
     # Get document character distribution
-    doc_distribution = build_document_distribution(text)
+    doc_distribution = build_document_distribution(normalize_line_endings(text))
     lines = text.splitlines()
     if not lines:
         return
@@ -199,3 +199,6 @@ def get_pages(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generat
         page = "\n".join(lines[page_breaks[-1] :])
         if len(page.strip()) > 1:
             yield page.strip()
+    elif text.strip():
+        # no page break: the text is a single page
+        yield text

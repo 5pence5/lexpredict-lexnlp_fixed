@@ -57,7 +57,7 @@ def test_get_court_annotation_list() -> None:
     assert isinstance(result[0], CourtAnnotation)
     assert result[0].name == "Supremo Tribunal Federal"
     assert result[0].locale == "pt"
-    assert result[0].coords == (12, 37)
+    assert result[0].coords == (13, 37)
     gen_names = [a.name for a in get_court_annotations(text)]
     assert [a.name for a in result] == gen_names
     assert get_court_annotation_list("") == []

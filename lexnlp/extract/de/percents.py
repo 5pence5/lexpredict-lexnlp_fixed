@@ -13,18 +13,19 @@ import regex as re
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
 from lexnlp.extract.de.amounts import AmountParserDE
+from lexnlp.extract.en.amounts import quantize_by_float_digit
 
 amounts_parser = AmountParserDE()
 get_amounts = amounts_parser.parse
 
 
 PERCENT_UNITS_MAP = {
-    "prozent": Decimal(0.01),
-    "%": Decimal(0.01),
+    "prozent": Decimal("0.01"),
+    "%": Decimal("0.01"),
 }
 
 PERCENT_PTN = rf"""
-(?P<text>(?P<num_text>{amounts_parser.NUM_PTN})\s*(?P<unit_name>\w*prozent|%))(?:\W|$)
+(?P<text>(?P<num_text>{amounts_parser.NUM_PTN})\s*(?P<unit_name>\w*prozent|%))(?!\w)
 """
 PERCENT_PTN_RE = re.compile(PERCENT_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
@@ -69,10 +70,10 @@ def get_percent_annotations(text: str, float_digits: int = 4) -> Generator[Perce
         real_amount = PERCENT_UNITS_MAP.get(unit_name, Decimal(0)) * amount
 
         if float_digits:
-            real_amount = round(amount, float_digits)
+            real_amount = quantize_by_float_digit(amount=real_amount, float_digits=float_digits)
 
         yield PercentAnnotation(
-            coords=match.span(),
+            coords=match.span("text"),
             text="".join(capture.get("text", "")),
             sign=unit_name,
             amount=amount,

@@ -19,7 +19,7 @@ def test_get_ratio_list_returns_ratios():
 
 def test_get_ratio_list_with_sources():
     actual = get_ratio_list("The ratio is 3 to 1.", return_sources=True)
-    assert actual == [(Decimal("3.0"), Decimal("1.0"), Decimal("3"), "3 to 1.")]
+    assert actual == [(Decimal("3.0"), Decimal("1.0"), Decimal("3"), "3 to 1")]
     assert actual == list(get_ratios("The ratio is 3 to 1.", return_sources=True))
 
 
@@ -38,7 +38,7 @@ def test_get_ratio_annotation_list_returns_annotations():
     assert annotation.left == Decimal("3.0")
     assert annotation.right == Decimal("1.0")
     assert annotation.ratio == Decimal("3")
-    assert annotation.coords == (13, 20)
+    assert annotation.coords == (13, 19)
 
 
 def test_get_ratio_annotation_list_empty_without_match():

@@ -86,6 +86,7 @@ STRONG_TRIGGER_LIST = [
     r"shall (?:not\s+)?include",
     "shall for purposes",
     "have meaning",
+    r"ha(?:s|ve) the (?:respective )?meanings?",
     "referred to",
     "known as",
     "refers to",
@@ -326,6 +327,21 @@ SPLIT_SUBDEFINITIONS_PTRN = rf"""["“](?:[^"“”]{{1,{MAX_TERM_CHARS}}})["”
 SPLIT_SUBDEFINITIONS_RE = re.compile(SPLIT_SUBDEFINITIONS_PTRN, re.DOTALL)
 
 
+def _decode_preserving_length(text: str) -> str:
+    """
+    Replace characters by their ASCII equivalents, so long as that is one character too.
+
+    A longer or empty equivalent ("½" is "1/2") would move everything after it away from its place in the document.
+    """
+    if text.isascii():
+        return text
+    decoded = []
+    for character in text:
+        replacement = character if character.isascii() else unidecode.unidecode(character)
+        decoded.append(replacement if len(replacement) == 1 else character if replacement else " ")
+    return "".join(decoded)
+
+
 def get_definition_list_in_sentence(
     sentence_coords: tuple[int, int, str], decode_unicode=True
 ) -> list[DefinitionCaught]:
@@ -350,7 +366,7 @@ def get_definition_list_in_sentence(
 
     # it really transforms string, e.g. replaces “ with "
     if decode_unicode:
-        sentence = unidecode.unidecode(sentence)
+        sentence = _decode_preserving_length(sentence)
         sentence_coords = sentence_coords[0], sentence_coords[1], sentence
 
     # case 1

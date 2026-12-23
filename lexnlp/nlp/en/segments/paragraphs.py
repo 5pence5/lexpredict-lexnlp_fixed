@@ -30,7 +30,7 @@ from pandas import DataFrame
 
 # LexNLP
 from lexnlp.ml.model_io import load_bundled_model
-from lexnlp.nlp.en.segments.utils import build_document_line_distribution
+from lexnlp.nlp.en.segments.utils import build_document_line_distribution, normalize_line_endings
 
 # Setup module path
 
@@ -227,7 +227,7 @@ def get_paragraph_spans(
             to be considered a valid paragraph break.
     """
     # Get document character distribution
-    doc_distribution: dict[str, float] = build_document_line_distribution(text)
+    doc_distribution: dict[str, float] = build_document_line_distribution(normalize_line_endings(text))
     lines, line_spans = splitlines_with_spans(text)
     if not lines:
         return

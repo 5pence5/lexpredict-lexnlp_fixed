@@ -13,7 +13,7 @@ total=3
 0)duration_type=jahr
 0)duration_type_en=year
 0)prefix=lebens
-0)coords=(77, 92)
+0)coords=(77, 91)
 0)text=14.\nLebensjahr
 0)get_cite()=/de/duration/14.0/jahr
 
@@ -22,7 +22,7 @@ total=3
 1)duration_type=jahres
 1)duration_type_en=year
 1)prefix=lebens
-1)coords=(159, 176)
+1)coords=(159, 175)
 1)text=25.\nLebensjahres
 1)get_cite()=/de/duration/25.0/jahres
 
@@ -31,7 +31,7 @@ total=3
 2)duration_type=jahr
 2)duration_type_en=year
 2)prefix=kalender
-2)coords=(525, 538)
+2)coords=(525, 537)
 2)text=Kalenderjahr
 2)get_cite()=/de/duration/1.0/jahr
 
@@ -46,8 +46,8 @@ total=1
 0)duration_type=jahren
 0)duration_type_en=year
 0)prefix=
-0)coords=(4, 27)
-0)text= fünfundzwanzig Jahren
+0)coords=(5, 26)
+0)text=fünfundzwanzig Jahren
 
 
 
@@ -60,7 +60,7 @@ total=1
 0)duration_type=tage
 0)duration_type_en=day
 0)prefix=
-0)coords=(0, 10)
+0)coords=(0, 9)
 0)text=Neun Tage
 
 
@@ -74,7 +74,7 @@ total=1
 0)duration_type=stunden
 0)duration_type_en=hour
 0)prefix=
-0)coords=(0, 20)
+0)coords=(0, 19)
 0)text=viereinhalb Stunden
 
 
@@ -86,5 +86,5 @@ total=1
 0)duration_days=731
 0)duration_type=tag
 0)duration_type_en=day
-0)coords=(32, 58)
+0)coords=(33, 57)
 0)is_complex=True

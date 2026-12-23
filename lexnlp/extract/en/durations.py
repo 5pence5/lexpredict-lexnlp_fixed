@@ -18,7 +18,7 @@ import regex as re
 
 from lexnlp.extract.common.annotations.duration_annotation import DurationAnnotation
 from lexnlp.extract.common.durations.durations_parser import DurationParser
-from lexnlp.extract.en.amounts import NUM_PTN_BEFORE_UNIT, get_amounts, quantize_by_float_digit
+from lexnlp.extract.en.amounts import NUM_CORE_PTN, get_amounts, quantize_by_float_digit
 
 
 class EnDurationParser(DurationParser):
@@ -42,9 +42,19 @@ class EnDurationParser(DurationParser):
     # in future unit keys stay safe.
     _DURATION_KEYS = sorted(DURATION_MAP, key=len, reverse=True)
     _DURATION_ALTS = "|".join(re.escape(k) for k in _DURATION_KEYS)
-    DURATION_PTN = (
-        rf"(({NUM_PTN_BEFORE_UNIT})(?:\s*(?:calendar|business|actual))?[\s-]*({_DURATION_ALTS})s?(?!-))(?:\W|$)"
+    # Words which may stand between the number and the unit without changing the number: "10 business days"
+    _DAY_KINDS = (
+        "calendar|business|actual|banking|working|trading|consecutive|successive|continuous|"
+        "additional|full|complete|whole|entire|fiscal|financial|contract"
     )
+    DURATION_PTN = rf"""
+    (?P<text>
+        (?P<number>{NUM_CORE_PTN})
+        (?:\s*\(\s*(?P<number_in_digits>{NUM_CORE_PTN})\s*\)|\s*\))?      # thirty (30) days
+        (?:[\s-]*(?:{_DAY_KINDS})(?!\w)){{0,2}}
+        [\s-]*(?P<unit>{_DURATION_ALTS})s?
+    )(?!-?\w)
+    """
     DURATION_PTN_RE = re.compile(DURATION_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
 
     INNER_CONJUNCTIONS = ["and", "plus"]
@@ -53,9 +63,11 @@ class EnDurationParser(DurationParser):
     @classmethod
     def get_all_annotations(cls, text: str, float_digits: int = 4) -> list[DurationAnnotation]:
         all_annotations: list[DurationAnnotation] = []
-        for match in cls.DURATION_PTN_RE.finditer(text.lower()):
-            source_text, number_text, duration_type = match.groups()
-            amount = list(get_amounts(number_text, float_digits=float_digits))
+        for match in cls.DURATION_PTN_RE.finditer(text):
+            duration_type: str = match.group("unit").lower()
+            # In "thirty (30) days" the digits are the less ambiguous of the two spellings.
+            number_text: str = match.group("number_in_digits") or match.group("number")
+            amount = list(get_amounts(number_text, extended_sources=False, float_digits=float_digits))
             if len(amount) != 1:
                 continue
             amount = amount[0]
@@ -66,11 +78,11 @@ class EnDurationParser(DurationParser):
             if duration_type == "anniversaries":
                 duration_type = "anniversary"
             ant: DurationAnnotation = DurationAnnotation(
-                coords=match.span(),
+                coords=match.span("text"),
                 amount=amount,
                 duration_type=duration_type,
                 duration_days=duration_days,
-                text=source_text.strip(),
+                text=match.group("text").lower(),
                 value_dict={duration_type: float(amount)},
             )
             all_annotations.append(ant)
