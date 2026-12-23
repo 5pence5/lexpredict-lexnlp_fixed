@@ -63,7 +63,10 @@ def test_values_become_extractions() -> None:
 
 
 def test_doubtful_values_do_not_join_the_results() -> None:
-    result = extract(TEXT, locale="en", engine=engine(Fake(read, blind="unclear")))
+    def blind(request: Request) -> Said:
+        return "unclear" if "is it English law" in request.task else "yes"
+
+    result = extract(TEXT, locale="en", engine=engine(Fake(read, blind=blind)))
     assert {e.kind for e in result} == {"answer.fee", "law.governing"}
 
 

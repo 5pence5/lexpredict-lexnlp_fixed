@@ -136,8 +136,8 @@ class Asker:
             document. Then "not found" means that all of it was read.
         search: What finds the passages for ``closest``. By shared words when not given.
         second_look: Whether a model checks in a second request that the quotes
-            say what the answer says. ``auto`` does this for everything that code
-            cannot check: open answers, yes-or-no and choices.
+            say what the answer says. ``auto`` does this for everything except the
+            values of a field with ``many``, where code has read each value in its quote.
         judge: The model for the second look. The same model when not given.
         look_again: Whether to read the few likeliest passages once more when nothing
             was found, or when what was found failed the checks.
@@ -974,7 +974,8 @@ class Asker:
         judged: list[Verified[Found]] = []
         for item in found:
             look = self.second_look == "always" or (
-                self.second_look == "auto" and item.result.support == "unchecked"
+                self.second_look == "auto"
+                and (item.result.support == "unchecked" or not wanted.many)
             )
             asked = self.mask.hide(wanted.description)
             claim = self._claim(session, asked, item.said, item.proofs) if look else None

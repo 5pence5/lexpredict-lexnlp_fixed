@@ -425,8 +425,13 @@ def test_when_the_second_look_is_made() -> None:
     assert answer.statements[0].support == "unchecked"
     assert model.judged == []
     exact = Fake(gives(fee=[FEE_ITEM]), "no")
-    assert fill(TEXT, [FEE_FIELD], model=exact)["fee"].found[0].support == "stated"
+    # A list is judged only on request. One value is judged always: the words may state it
+    # and still be about something else.
+    every = Field("fee", "every fee", "money", many=True)
+    assert fill(TEXT, [every], model=exact)["fee"].found[0].support == "stated"
     assert exact.judged == []
+    assert fill(TEXT, [FEE_FIELD], model=exact)["fee"].status == "withheld"
+    assert fill(TEXT, [FEE_FIELD], model=Fake(gives(fee=[FEE_ITEM])))["fee"].status == "answered"
     result = fill(TEXT, [FEE_FIELD], model=exact, second_look="always")["fee"]
     assert (result.status, codes(result)) == ("withheld", ["not_supported"])
     unsure = Fake(gives(fee=[FEE_ITEM]), "junk")
@@ -673,7 +678,7 @@ def test_only_the_field_that_failed_is_asked_again() -> None:
     second = gives(law=[("the laws of England", LAW)])
     model = Fake(in_turn(first, second))
     filled = fill(TEXT, [FEE_FIELD, LAW_FIELD], model=model)
-    assert [wanted(r) for r in model.requests] == [["fee", "law"], ["law"]]
+    assert [wanted(r) for r in model.reads] == [["fee", "law"], ["law"]]
     assert is_correction(model.requests[1])
     assert filled["law"].status == filled["fee"].status == "answered"
     assert filled["law"].issues == ()
@@ -709,7 +714,7 @@ def test_a_group_is_split_after_a_broken_reply() -> None:
     assert filled["law"].status == "answered"
     assert filled["a"].status == "not_found"
     assert (filled["b"].status, codes(filled["b"])) == ("failed", ["cut_off", "part_not_read"])
-    assert [len(wanted(r)) for r in model.requests] == [4, 2, 1, 1, 1, 2, 1, 1]
+    assert [len(wanted(r)) for r in model.reads] == [4, 2, 1, 1, 1, 2, 1, 1]
     half = fill(TEXT, fields[:2], model=Fake(gives(a=[])))
     assert (half["a"].status, half["b"].status) == ("not_found", "failed")
 
