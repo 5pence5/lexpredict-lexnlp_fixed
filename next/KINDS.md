@@ -13,7 +13,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `payment.term`, `payment.cap`, `payment.floor` | What an amount means: its formula, purpose and limit. A cap is the most, a floor the least | `payment.term_value` |
 | `measure.term` | The same for percentages that are not payments, such as shares of votes and uptime | `payment.term_value` |
 | `payment.schedule` | Instalments and dated payments | `payment.schedule_value` |
-| `date`, `date.effective`, `date.expiry`, `date.signature` | Calendar dates | `DateValue`, `RangeValue` |
+| `date`, `date.effective`, `date.expiry`, `date.signature`, `date.agreement` | Calendar dates. `date.agreement` is the date a contract gives for itself ("is made on 17 December 2004"), `date.signature` the one next to a signature | `DateValue`, `RangeValue` |
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
 | `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
 | `period.lookback` | A period that is measured and not due, such as "the 12 months before the claim" | `DeadlineRule` |
