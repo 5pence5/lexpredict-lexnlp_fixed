@@ -107,6 +107,14 @@ for _word in [
     "insurer",
     "insured",
     "reinsurer",
+    "respondent",
+    "claimant",
+    "obligee",
+    "leaseholder",
+    "freeholder",
+    "council",
+    "applicant",
+    "registered provider",
 ]:
     ROLE_CAPACITY.setdefault(_word, None)
 

@@ -141,7 +141,7 @@ def signing_parties(text: str, drafts: list[Draft]) -> list[Draft]:
             ):
                 continue
             label = re.match(
-                r"(?:COMPANY|TENANT|LANDLORD|BUYER|SELLER|PURCHASER|BORROWER|LENDER|GUARANTOR|LICENSOR|LICENSEE|EMPLOYER|ADMINISTRATIVE|AGENT|LESSOR|LESSEE)\s+(?=[A-Z][\w.&]+\s)",
+                r"(?:(?:ACCEPTED|ACKNOWLEDGED|AGREED|CONFIRMED|SIGNATURES?|AND|TO|BY|THE)\s+){0,6}(?:SIGNATURES?|AGREED(?:\s+TO)?|ACCEPTED|COMPANY|TENANT|LANDLORD|BUYER|SELLER|PURCHASER|BORROWER|LENDER|GUARANTOR|LICENSOR|LICENSEE|EMPLOYER|ADMINISTRATIVE|AGENT|LESSOR|LESSEE)\s+(?=[A-Z][\w.&,]+\s)",
                 text[a:b],
             )
             if label and has_form(text[a:b]):

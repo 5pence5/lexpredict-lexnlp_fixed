@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 
+from .forms import role_parties
 from .introduction import (
     Draft,
     add_shared_labels,
@@ -150,6 +151,8 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
                 SequenceMatcher(None, strip_form(d.name).lower(), k).ratio() > 0.9 for k in known
             )
         ]
+    if len(drafts) < 2:
+        drafts += role_parties(text, drafts)
     if not drafts:
         return PartyResult(())
     drafts += signing_parties(text, drafts)

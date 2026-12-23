@@ -362,3 +362,42 @@ def test_initials_on_a_form_give_a_clean_span():
     text = 'Employee:M G\nGrant Date: May 1\n\nQuill Foods Inc. (the "Company") grants shares.'
     found = lexnext.extract(text, locale="en-US", kinds={"party"})
     assert len(found.extractions) == 2
+
+
+def test_form_that_only_uses_roles():
+    text = (
+        "PROMISSORY NOTE\n\nBorrower must pay the Loan monthly. Borrower must keep records. "
+        "Borrower will insure the Collateral. Lender may inspect the records. Lender may demand "
+        "payment. Without notice, Lender will not waive a default. An Affiliate may not object."
+    )
+    assert [(p.name, p.role) for p in extract_parties(text).parties] == [
+        (None, "Borrower"),
+        (None, "Lender"),
+    ]
+
+
+def test_blank_where_a_name_goes():
+    text = (
+        "THIS LEASE is entered into by and between the United States of America (Lessor), acting "
+        "through the River Survey Service (RSS), and (Lessee).\n\nWITNESSETH THAT: rent is due."
+    )
+    assert roles(text) == [("United States of America", ["Lessor", "RSS"]), (None, ["Lessee"])]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "SECRETARY OF STATE FOR RIVERS, CULTURE, MEDIA AND SPORT",
+        "Homes and Communities Agency",
+        "National Institute of Standards and Technology",
+        "United States Department of Justice, Civil Rights Division, Employee Rights Section",
+    ],
+)
+def test_long_names_of_public_bodies(name):
+    text = f'{name} ("Agency"), with an office in Dayton'
+    assert text[slice(*read_name(text, 0, len(text)))] == name
+
+
+def test_public_body_and_a_company_stay_apart():
+    text = "Department of Energy and Trade Winds, Inc."
+    assert text[slice(*read_name(text, 0, len(text)))] == "Department of Energy"

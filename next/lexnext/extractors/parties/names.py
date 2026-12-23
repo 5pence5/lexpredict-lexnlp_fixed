@@ -213,8 +213,56 @@ def _form_or_trust(text: str, pos: int, limit: int) -> bool:
     )
 
 
+_CAP = r"[A-Z][\w'’\-]*"
+_LIST = rf"{_CAP}(?:\s{_CAP}){{0,3}}"
+_POLICY = (
+    r"(?:Agriculture|Business|Borders|Budget|Care|Climate|Communit(?:y|ies)|Culture|Customs|Development|Drugs?|Education|Employment|"
+    r"Energy|Environment|Exchange|Families|Firearms|Fisheries|Food|Forestry|Health|Homes|Housing|Human|Immigrant|Immigration|"
+    r"Industr(?:y|ial)|Infrastructure|Innovation|Labou?r|Levelling|Local|Media|Mobility|Natural|Net|Pensions|Records|Revenue|"
+    r"Rural|Science|Security|Skills|Social|Space|Sport|Standards|Technology|Trade|Transport|Urban|Welfare|Wildlife|Work)"
+)
+_OFFICE = r"(?:Agency|Authority|Commission|Administration|Service|Services|Section|Division|Bureau|Office|Council|Executive|Inspectorate|Directorate|Branch)"
+# "Secretary of State for Digital, Culture, Media and Sport", "Homes and Communities Agency"
+_PUBLIC_BODY = re.compile(
+    rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s(?i:and|&)\s(?=(?i:{_POLICY})\b){_LIST}"
+    rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
+)
+_UNIT = re.compile(
+    rf",\s(?:(?:{_CAP}|and|of|for)\s){{1,6}}(?:Division|Section|Bureau|Branch|Directorate)\b"
+)
+
+
+def _public_body(text: str, pos: int, limit: int) -> int | None:
+    match = _PUBLIC_BODY.match(text, pos, min(limit, pos + 220))
+    if match is None:
+        return None
+    # "Department of Energy and Trade Winds, Inc." names two parties.
+    after = text[match.end() : match.end() + 30]
+    return None if FORM_RE.match(after.lstrip(" ,")) or has_form(match[0]) else match.end()
+
+
 def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     """Read a party name that starts at ``pos``; return its range, or ``None``."""
+    pos = _skip_space(text, pos, limit)
+    start = pos + 4 if text.startswith("the ", pos) else pos
+    end = _public_body(text, start, limit)
+    span = (start, end) if end else _read_name(text, pos, limit)
+    if span and not end and has_form(text[slice(*span)]):
+        office = re.compile(r"(?i)(?:\w+\s){0,3}?(?:department|ministry)\sof\s.*?(?=\sand\s)")
+        if two := office.match(text, *span):
+            return span[0], two.end()  # "Department of Energy and Trade Winds, Inc."
+    if span and (end or GOVERNMENT_RE.match(text[slice(*span)].removeprefix("United States "))):
+        end = span[1]
+        comma = text.find(",", span[0], end)
+        if comma > 0 and not _PUBLIC_BODY.match(text, start, limit) and _UNIT.match(text, comma):
+            end = comma
+        while unit := _UNIT.match(text, end, min(limit, end + 90)):
+            end = unit.end()
+        return span[0], end
+    return span
+
+
+def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     pos = _skip_space(text, pos, limit)
     if (
         text[pos : pos + 4].lower() == "the "
