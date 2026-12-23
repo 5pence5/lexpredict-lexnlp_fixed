@@ -25,6 +25,7 @@ import regex as re
 from lexnlp.extract.common.annotations.cusip_annotation import CusipAnnotation
 
 # CINS codes, for issuers outside North America, begin with a letter other than I, O and Z.
+# Text taken from a PDF may lack the space after the code: "CUSIP No. 037833100Maturity Date".
 # Statements of ownership write the code in groups: "75525X 10 5".
 CUSIP_PTN = r"""
 (?<!\w|\d[.,])
@@ -35,7 +36,7 @@ CUSIP_PTN = r"""
     (?(split)[\ \u00A0\-\u2010-\u2013]?)
     (?P<checksum>\d{1})
 )
-(?!\w|[.,]\d|\s?%)"""
+(?:(?P<glued>(?=[A-Z][a-z]{2}))|(?!\w|[.,]\d|\s?%))"""
 CUSIP_PTN_RE = re.compile(CUSIP_PTN, re.VERBOSE | re.DOTALL)
 
 # One in ten numbers of nine digits has a valid check digit, so digits alone and codes in groups are a CUSIP only if
@@ -109,7 +110,9 @@ def get_cusip_annotations(text: str) -> Generator[CusipAnnotation]:
         # validate CUSIP
         if not is_cusip_valid(code):
             continue
-        if (code.isdigit() or match["split"]) and not _is_labelled(text, *match.span("code")):
+        if (code.isdigit() or match["split"] or match["glued"] is not None) and not _is_labelled(
+            text, *match.span("code")
+        ):
             continue
 
         tba = TBA_PTN_RE.fullmatch(code)

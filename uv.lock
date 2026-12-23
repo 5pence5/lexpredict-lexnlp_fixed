@@ -1114,8 +1114,8 @@ requires-dist = [
     { name = "courts-db", specifier = ">=0.10.29,<1" },
     { name = "dateparser", specifier = ">=1.2,<2" },
     { name = "elasticsearch", specifier = ">=8.17,<10" },
-    { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<3" },
-    { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<3" },
+    { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<2.8" },
+    { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<2.8" },
     { name = "gensim", marker = "python_full_version < '3.14' and extra == 'doc2vec-training'", specifier = ">=4.3.3,<5" },
     { name = "gliner2", extras = ["local"], marker = "extra == 'gliner'", specifier = ">=2.2,<3" },
     { name = "huggingface-hub", marker = "extra == 'hub'", specifier = ">=0.25" },
@@ -1166,7 +1166,7 @@ provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "doc
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2.2" },
-    { name = "eyecite", specifier = ">=2.7.8,<3" },
+    { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "memory-profiler", specifier = ">=0.61.0" },
     { name = "pylint", specifier = ">=3.3.0" },
     { name = "pytest", specifier = ">=8.3.0" },
@@ -1182,7 +1182,7 @@ lint = [
     { name = "ty", specifier = ">=0.0.1a5" },
 ]
 test = [
-    { name = "eyecite", specifier = ">=2.7.8,<3" },
+    { name = "eyecite", specifier = ">=2.7.8,<2.8" },
     { name = "pytest", specifier = ">=8.3.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },
     { name = "pytest-xdist", specifier = ">=3.6.0" },
