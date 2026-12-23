@@ -89,6 +89,11 @@ Added
   tenancies, grants, frameworks and data sharing agreements.
 * ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
   openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
+* ``lexnlp.nlp.en.segments.outline``: ``get_outline`` finds the clauses of a contract,
+  their headings and how they nest, and the title, table of contents, signature blocks and
+  attached schedules.  It reads the numbering as a sequence, so it also works where many
+  clauses share one line.  ``segment_document(..., structure_profile="contract")`` builds
+  the lossless hierarchy from it.
 
 Changed
 ~~~~~~~
@@ -104,6 +109,13 @@ Changed
   ``is_contract`` first.
 * The contract-type predictor no longer trains a model on first use when the
   released one cannot be loaded.
+* ``get_titles`` gives the name of the document first, as ``get_outline`` finds it, and
+  gives each title once.
+* ``get_paragraph_spans`` and ``get_pages`` read the layout instead of asking a classifier.
+  Paragraphs are also found where a text has no blank lines, and pages by page numbers,
+  ruled lines and form feeds.  ``get_page_spans`` gives the positions.  The earlier versions
+  remain as ``get_model_paragraph_spans`` and ``get_model_pages``, and are used if
+  ``window_pre``, ``window_post`` or ``score_threshold`` is given.
 * ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
   dependencies of its own) for full stops and LexNLP rules for layout.  Clause
   numbers such as ``8.`` stay with their heading, a sentence continues over a
