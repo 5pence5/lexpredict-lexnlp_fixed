@@ -2,55 +2,16 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 from decimal import Decimal
 from unittest import TestCase
-from unittest.mock import patch
 
-from lexnlp.extract.de.money import money_detector
-
-
-class _FakeMatch:
-    """Minimal stand-in for a ``regex`` match object."""
-
-    def __init__(self, captures: dict[str, list[str]]) -> None:
-        self._captures = captures
-
-    def capturesdict(self) -> dict[str, list[str]]:
-        return self._captures
-
-    def span(self) -> tuple[int, int]:
-        return (0, 3)
-
-
-class _FakeFinder:
-    """Stand-in for the compiled currency pattern; yields canned matches."""
-
-    def __init__(self, matches: list[_FakeMatch]) -> None:
-        self._matches = matches
-
-    def finditer(self, text: str) -> Iterator[_FakeMatch]:
-        return iter(self._matches)
+from lexnlp.extract.de import money as money_detector
 
 
 class TestMoneyDetectorCoverage(TestCase):
-    def test_match_without_currency_info_is_skipped(self) -> None:
-        # The production pattern always captures a prefix, postfix or trigger
-        # word, so line 68 (``continue``) is only reachable with a stubbed
-        # pattern whose match carries none of them. Such a match must yield
-        # no annotations.
-        bare = _FakeMatch(
-            {
-                "text": ["100"],
-                "prefix": [],
-                "postfix": [],
-                "trigger_word": [],
-                "amount": ["100"],
-            }
-        )
-        with patch.object(money_detector, "currency_ptn_re", _FakeFinder([bare])):
-            self.assertEqual([], list(money_detector.get_money_annotations("100")))
-            self.assertEqual([], list(money_detector.get_money("100")))
+    def test_number_without_currency_is_skipped(self) -> None:
+        self.assertEqual([], list(money_detector.get_money_annotations("100")))
+        self.assertEqual([], list(money_detector.get_money("100")))
 
     def test_prefix_symbol_sets_currency(self) -> None:
         annotations = list(money_detector.get_money_annotations("$100"))

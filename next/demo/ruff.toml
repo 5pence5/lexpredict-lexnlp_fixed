@@ -1,0 +1,10 @@
+# The same rules as next/pyproject.toml, so that this folder checks alike with or without it.
+line-length = 100
+target-version = "py313"
+
+[lint]
+select = ["A", "ARG", "B", "C4", "D", "E", "F", "I", "N", "PIE", "PL", "PT", "RET", "RUF", "S", "SIM", "TC", "UP", "W"]
+ignore = ["D105", "D107", "D203", "D205", "D213", "D413", "PLR0911", "PLR0912", "PLR0913", "PLR0917", "PLR2004", "TC001", "TC002", "TC003"]
+
+[lint.per-file-ignores]
+"tests/**" = ["D", "S"]

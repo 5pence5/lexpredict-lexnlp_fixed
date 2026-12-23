@@ -30,12 +30,25 @@ from lexnlp.extract.common.annotations.date_annotation import DateAnnotation
 from lexnlp.extract.common.date_parsing.datefinder import DateFinder
 from lexnlp.extract.common.dates import DateParser
 from lexnlp.extract.common.dates_classifier_model import build_date_model, get_date_features
+from lexnlp.extract.en.date_grammar import DateMention, find_date_mentions
 from lexnlp.extract.en.date_model import DATE_MODEL_CHARS, MODEL_DATE, MODULE_PATH
 
 # Distance in characters to use to merge two date strings
 
 
 DATE_MERGE_WINDOW = 10
+
+# Scores of English dates by the parts which the text leaves out. They rank the kinds of mentions, and are
+# not probabilities: raise ``threshold`` above 0.7 to leave out the dates whose year is a guess.
+MENTION_SCORES: dict[tuple[str, ...], float] = {(): 1.0, ("day",): 0.9, ("year",): 0.7, ("day", "year"): 0.5}
+
+# Later years are parts of numbers
+MAX_YEAR = 2300
+
+# Words in front of and behind a date which DateFinder includes
+FILLERS = rf"(?:{DateFinder.EXTRA_TOKENS_PATTERN})"
+LEADING_FILLERS_RE = re.compile(rf"\s*(?:{FILLERS}(?!\w)[\s,.:\-]*)+(?=\S)", re.IGNORECASE)
+TRAILING_FILLERS_RE = re.compile(rf"(?:[\s,.:\-]+{FILLERS})+$", re.IGNORECASE)
 
 # Maximum date length
 DATE_MAX_LENGTH = 40
@@ -84,7 +97,8 @@ def get_raw_date_list(text, strict=False, base_date=None, return_source=False, l
 
 def get_raw_dates(text, strict=False, base_date=None, return_source=False, locale=None) -> Generator:
     """
-    Yield raw candidate dates found in the input text before classifier-based filtering.
+    Yield the dates of the text: by the grammar for English, or else the candidates of DateFinder before they are
+    filtered by the classifier.
 
     Parameters:
         text (str): Text to search for date-like substrings.
@@ -100,6 +114,27 @@ def get_raw_dates(text, strict=False, base_date=None, return_source=False, local
         locale = Locale(locale)
     elif locale is None:
         locale = Locale("")
+    if _is_english(locale):
+        dates = ((mention.date, mention.coords) for mention in _get_mentions(text, strict, base_date, locale))
+    else:
+        dates = _get_date_finder_dates(text, strict, base_date, locale)
+    yield from dates if return_source else (date for date, _ in dates)
+
+
+def _is_english(locale: Locale) -> bool:
+    return locale.language in ("", "en")
+
+
+def _get_mentions(text: str, strict: bool, base_date, locale: Locale) -> list[DateMention]:
+    day_first = locale.locale_code not in ("", "EN", "US")
+    return find_date_mentions(text, day_first=day_first, base_date=base_date, strict=strict)
+
+
+def _get_date_finder_dates(text: str, strict: bool, base_date, locale: Locale) -> Generator:
+    """
+    Candidates of DateFinder, for the languages without a grammar of their own.
+    :return: tuples of (date, (start_index, end_index))
+    """
     # Setup base date
     if not base_date:
         base_date = datetime.datetime.now().replace(day=1, month=1, hour=0, minute=0, second=0, microsecond=0)
@@ -279,15 +314,15 @@ def get_raw_dates(text, strict=False, base_date=None, return_source=False, local
             except ValueError:
                 possible_matched.append(False)
                 continue
+        # "DS/CS-3957/14/Issue 7" is a file number
+        if not 1000 <= date.year < MAX_YEAR:
+            possible_matched.append(False)
+            continue
         possible_matched.append(True)
 
         if isinstance(date, datetime.datetime) and date.hour == 0 and date.minute == 0:
             date = date.date()
-        # Append
-        if return_source:
-            yield (date, index)
-        else:
-            yield date
+        yield (date, index)
 
 
 def check_date_parts_are_in_date(date: datetime.datetime, date_props: dict[str, list[Any]]) -> bool:
@@ -369,6 +404,16 @@ def get_dates(text: str, strict=False, base_date=None, return_source=False, thre
             yield ant.date
 
 
+def _trim_fillers(text: str, start: int, end: int) -> tuple[int, int]:
+    leading = LEADING_FILLERS_RE.match(text, start, end)
+    if leading:
+        start = leading.end()
+    trailing = TRAILING_FILLERS_RE.search(text, start, end)
+    if trailing:
+        end = trailing.start()
+    return start, end
+
+
 def get_date_annotations(
     text: str,
     strict: bool | None = None,
@@ -382,17 +427,27 @@ def get_date_annotations(
     :param strict: whether to return only complete or strict matches
     :param locale: locale string
     :param base_date: base date to use for implied or partial matches
-    :param threshold: probability threshold to use for false positive classifier
+    :param threshold: lowest score to report, see MENTION_SCORES; for other languages than English the probability
+        given by the false positive classifier
     :return:
     """
+    strict = bool(strict)
+    parsed_locale = Locale(locale or "")
+    if _is_english(parsed_locale):
+        for mention in _get_mentions(text, strict, base_date, parsed_locale):
+            score = MENTION_SCORES[mention.implied_parts]
+            if score >= threshold:
+                yield DateAnnotation(
+                    coords=mention.coords,
+                    text=text[slice(*mention.coords)],
+                    date=mention.date,
+                    score=score,
+                    implied_parts=mention.implied_parts,
+                    time_zone=mention.time_zone,
+                )
+        return
 
-    # Get raw dates
-    strict = strict if strict is not None else False
-    raw_date_results = get_raw_dates(
-        text, strict=strict, base_date=base_date, return_source=True, locale=Locale(locale)
-    )
-
-    for raw_date in raw_date_results:
+    for raw_date in _get_date_finder_dates(text, strict, base_date, parsed_locale):
         feature_row = get_date_features(text, raw_date[1][0], raw_date[1][1], characters=DATE_MODEL_CHARS)
         feature_list = len(feature_row) * [0.0]
         for i, col in enumerate(MODEL_DATE.columns):
@@ -400,6 +455,7 @@ def get_date_annotations(
         date_score = MODEL_DATE.predict_proba([feature_list])
         if date_score[0, 1] >= threshold:
             date, coordinates = raw_date
+            coordinates = _trim_fillers(text, *coordinates)
             annotation = DateAnnotation(
                 coords=coordinates, text=text[slice(*coordinates)], date=date, score=date_score[0, 1]
             )
@@ -776,7 +832,7 @@ def train_default_model(save=True):
     build_date_model(
         examples,
         output_path,
-        lambda date_str: get_raw_date_list(date_str, strict=False, return_source=True),
+        lambda date_str: list(_get_date_finder_dates(date_str, strict=False, base_date=None, locale=Locale(""))),
         characters=DATE_MODEL_CHARS,
     )
     if not save:

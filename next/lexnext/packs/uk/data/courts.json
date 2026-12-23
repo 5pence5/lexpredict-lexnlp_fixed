@@ -1,0 +1,3848 @@
+[
+ {
+  "code": "UKSC",
+  "division": null,
+  "id": "uksc",
+  "name": "United Kingdom Supreme Court",
+  "names": [
+   "Supreme Court of the United Kingdom",
+   "UK Supreme Court",
+   "The Supreme Court"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKSC",
+  "official_site": "https://www.supremecourt.uk/"
+ },
+ {
+  "code": "UKPC",
+  "division": null,
+  "id": "ukpc",
+  "name": "Judicial Committee of the Privy Council",
+  "names": [
+   "Privy Council",
+   "JCPC",
+   "Judicial Committee"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2001,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKPC",
+  "official_site": "https://www.jcpc.uk/"
+ },
+ {
+  "code": "UKPC",
+  "division": "D",
+  "id": "ukpc/devolution",
+  "name": "Judicial Committee of the Privy Council (devolution cases)",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "middle",
+  "start_year": 2001,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKPC",
+  "official_site": "https://www.jcpc.uk/"
+ },
+ {
+  "code": "UKHL",
+  "division": null,
+  "id": "ukhl",
+  "name": "House of Lords",
+  "names": [
+   "Appellate Committee of the House of Lords",
+   "Judicial Committee of the House of Lords",
+   "House of Lords (Appellate Committee)"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2001,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKHL",
+  "official_site": "https://publications.parliament.uk/pa/ld/ldjudgmt.htm"
+ },
+ {
+  "code": "EWCA",
+  "division": "Civ",
+  "id": "ewca/civ",
+  "name": "Court of Appeal (Civil Division)",
+  "names": [
+   "Court of Appeal of England and Wales (Civil Division)",
+   "Civil Division of the Court of Appeal"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "middle",
+  "start_year": 2001,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCA/Civ",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-appeal-civil-division"
+ },
+ {
+  "code": "EWCA",
+  "division": "Crim",
+  "id": "ewca/crim",
+  "name": "Court of Appeal (Criminal Division)",
+  "names": [
+   "Court of Appeal of England and Wales (Criminal Division)",
+   "Criminal Division of the Court of Appeal"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "middle",
+  "start_year": 2001,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCA/Crim",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-appeal-criminal-division"
+ },
+ {
+  "code": "EWHC",
+  "division": "Admin",
+  "id": "ewhc/admin",
+  "name": "High Court (Administrative Court)",
+  "names": [
+   "Administrative Court",
+   "Crown Office List"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Admin",
+  "official_site": "https://www.gov.uk/courts-tribunals/administrative-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Admin",
+  "id": "ewhc/admin/2001-form",
+  "name": "High Court (Administrative Court), 2001 citation form",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2001,
+  "end_year": 2001,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWHC/Admin",
+  "official_site": "https://www.gov.uk/courts-tribunals/administrative-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Admlty",
+  "id": "ewhc/admlty",
+  "name": "High Court (Admiralty Court)",
+  "names": [
+   "Admiralty Court",
+   "Admiralty Division"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Admlty",
+  "official_site": "https://www.gov.uk/courts-tribunals/admiralty-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "BP",
+  "id": "ewhc/bp",
+  "name": "High Court (Business and Property Division)",
+  "names": [
+   "Business and Property Division",
+   "Business and Property Division of the High Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2026,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/BP",
+  "official_site": "https://www.gov.uk/courts-tribunals/business-and-property-division-of-the-high-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Ch",
+  "id": "ewhc/ch",
+  "name": "High Court (Chancery Division)",
+  "names": [
+   "Chancery Division",
+   "Chancery Division of the High Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": 2026,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Ch",
+  "official_site": "https://www.gov.uk/courts-tribunals/chancery-division-of-the-high-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Pat",
+  "id": "ewhc/pat",
+  "name": "High Court (Patents Court)",
+  "names": [
+   "Patents Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Patents",
+  "official_site": "https://www.gov.uk/courts-tribunals/patents-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Comm",
+  "id": "ewhc/comm",
+  "name": "High Court (Commercial Court)",
+  "names": [
+   "Commercial Court",
+   "Circuit Commercial Court",
+   "Circuit Commercial Courts",
+   "London Circuit Commercial Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Comm",
+  "official_site": "https://www.gov.uk/courts-tribunals/commercial-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "TCC",
+  "id": "ewhc/tcc",
+  "name": "High Court (Technology and Construction Court)",
+  "names": [
+   "Technology and Construction Court",
+   "Official Referees' Court",
+   "Official Referee's Business"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/TCC",
+  "official_site": "https://www.gov.uk/courts-tribunals/technology-and-construction-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Fam",
+  "id": "ewhc/fam",
+  "name": "High Court (Family Division)",
+  "names": [
+   "Family Division",
+   "Family Division of the High Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Fam",
+  "official_site": "https://www.gov.uk/courts-tribunals/family-division-of-the-high-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "QB",
+  "id": "ewhc/qb",
+  "name": "High Court (Queen's Bench Division)",
+  "names": [
+   "Queen's Bench Division",
+   "Queen's Bench Division of the High Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2002,
+  "end_year": 2022,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/QB",
+  "official_site": "https://www.gov.uk/courts-tribunals/kings-bench-division-of-the-high-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "KB",
+  "id": "ewhc/kb",
+  "name": "High Court (King's Bench Division)",
+  "names": [
+   "King's Bench Division",
+   "King's Bench Division of the High Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2022,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/KB",
+  "official_site": "https://www.gov.uk/courts-tribunals/kings-bench-division-of-the-high-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "IPEC",
+  "id": "ewhc/ipec",
+  "name": "High Court (Intellectual Property Enterprise Court)",
+  "names": [
+   "Intellectual Property Enterprise Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2013,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/IPEC",
+  "official_site": "https://www.gov.uk/courts-tribunals/intellectual-property-enterprise-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "SCCO",
+  "id": "ewhc/scco",
+  "name": "High Court (Senior Courts Costs Office)",
+  "names": [
+   "Senior Courts Costs Office"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2003,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Costs",
+  "official_site": "https://www.gov.uk/courts-tribunals/senior-courts-costs-office"
+ },
+ {
+  "code": "EWHC",
+  "division": "Costs",
+  "id": "ewhc/costs",
+  "name": "High Court (Supreme Court Costs Office)",
+  "names": [
+   "Supreme Court Costs Office",
+   "Supreme Court Taxing Office"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Costs",
+  "official_site": "https://www.gov.uk/courts-tribunals/senior-courts-costs-office"
+ },
+ {
+  "code": "EWHC",
+  "division": "Mercantile",
+  "id": "ewhc/mercantile",
+  "name": "High Court (Mercantile Court)",
+  "names": [
+   "Mercantile Court",
+   "London Mercantile Court",
+   "Mercantile Courts"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2008,
+  "end_year": 2015,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWHC/Mercantile",
+  "official_site": "https://www.gov.uk/courts-tribunals/commercial-circuit-court"
+ },
+ {
+  "code": "EWHC",
+  "division": "Exch",
+  "id": "ewhc/exch",
+  "name": "Court of Exchequer",
+  "names": [
+   "Exchequer Court",
+   "Exchequer of Pleas",
+   "Exchequer Division"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": null,
+  "end_year": 1880,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWHC/Exch",
+  "official_site": null
+ },
+ {
+  "code": "EWFC",
+  "division": null,
+  "id": "ewfc",
+  "name": "Family Court",
+  "names": [
+   "The Family Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2014,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWFC/HCJ",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/family-law-courts/"
+ },
+ {
+  "code": "EWFC",
+  "division": "B",
+  "id": "ewfc/b",
+  "name": "Family Court (district and circuit judges)",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2014,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWFC/OJ",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/family-law-courts/"
+ },
+ {
+  "code": "EWCOP",
+  "division": null,
+  "id": "ewcop",
+  "name": "Court of Protection",
+  "names": [
+   "The Court of Protection"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCOP",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-protection"
+ },
+ {
+  "code": "EWCOP",
+  "division": "T1",
+  "id": "ewcop/t1",
+  "name": "Court of Protection (Tier 1, district judges)",
+  "names": [
+   "Court of Protection (Tier 1)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCOP",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-protection"
+ },
+ {
+  "code": "EWCOP",
+  "division": "T2",
+  "id": "ewcop/t2",
+  "name": "Court of Protection (Tier 2, circuit judges)",
+  "names": [
+   "Court of Protection (Tier 2)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCOP",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-protection"
+ },
+ {
+  "code": "EWCOP",
+  "division": "T3",
+  "id": "ewcop/t3",
+  "name": "Court of Protection (Tier 3, High Court judges)",
+  "names": [
+   "Court of Protection (Tier 3)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/EWCOP",
+  "official_site": "https://www.gov.uk/courts-tribunals/court-of-protection"
+ },
+ {
+  "code": "EWCC",
+  "division": null,
+  "id": "ewcc",
+  "name": "County Court",
+  "names": [
+   "The County Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2014,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/Misc",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/county-court/"
+ },
+ {
+  "code": "EWCC",
+  "division": "Fam",
+  "id": "ewcc/fam",
+  "name": "County Court (family cases)",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": null,
+  "end_year": 2014,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWCC/Fam",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/county-court/"
+ },
+ {
+  "code": "EWCR",
+  "division": null,
+  "id": "ewcr",
+  "name": "Crown Court",
+  "names": [
+   "The Crown Court",
+   "Central Criminal Court",
+   "Old Bailey"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2020,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "ew/cases/Misc",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/crown-court/"
+ },
+ {
+  "code": "EWPCC",
+  "division": null,
+  "id": "ewpcc",
+  "name": "Patents County Court",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1990,
+  "end_year": 2013,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWPCC",
+  "official_site": null
+ },
+ {
+  "code": "EWMC",
+  "division": "FPC",
+  "id": "ewmc/fpc",
+  "name": "Family Proceedings Court",
+  "names": [
+   "Family Proceedings Courts",
+   "Magistrates' Court (Family)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "suffix",
+  "start_year": null,
+  "end_year": 2014,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWMC/FPC",
+  "official_site": null
+ },
+ {
+  "code": "EW Misc",
+  "division": null,
+  "id": "ew-misc",
+  "name": "England and Wales miscellaneous courts (BAILII-assigned citation)",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "ew/cases/Misc",
+  "official_site": null
+ },
+ {
+  "code": "UKUT",
+  "division": "AAC",
+  "id": "ukut/aac",
+  "name": "Upper Tribunal (Administrative Appeals Chamber)",
+  "names": [
+   "Administrative Appeals Chamber"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "suffix",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKUT/AAC",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-administrative-appeals-chamber"
+ },
+ {
+  "code": "UKUT",
+  "division": "IAC",
+  "id": "ukut/iac",
+  "name": "Upper Tribunal (Immigration and Asylum Chamber)",
+  "names": [
+   "UTIAC"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "suffix",
+  "start_year": 2010,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKUT/IAC",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-immigration-and-asylum-chamber"
+ },
+ {
+  "code": "UKUT",
+  "division": "LC",
+  "id": "ukut/lc",
+  "name": "Upper Tribunal (Lands Chamber)",
+  "names": [
+   "Lands Chamber"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKUT/LC",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-lands-chamber"
+ },
+ {
+  "code": "UKUT",
+  "division": "TCC",
+  "id": "ukut/tcc",
+  "name": "Upper Tribunal (Tax and Chancery Chamber)",
+  "names": [
+   "Tax and Chancery Chamber",
+   "Upper Tribunal (Finance and Tax Chamber)"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKUT/TCC",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-tax-and-chancery-chamber"
+ },
+ {
+  "code": "UKFTT",
+  "division": "TC",
+  "id": "ukftt/tc",
+  "name": "First-tier Tribunal (Tax Chamber)",
+  "names": [
+   "First-tier Tribunal (Tax)",
+   "Tax Chamber",
+   "FTT (Tax)"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKFTT/TC",
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-tax"
+ },
+ {
+  "code": "UKFTT",
+  "division": "GRC",
+  "id": "ukftt/grc",
+  "name": "First-tier Tribunal (General Regulatory Chamber)",
+  "names": [
+   "General Regulatory Chamber",
+   "First-tier Tribunal (Information Rights)",
+   "Information Rights Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKFTT/GRC",
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-general-regulatory-chamber"
+ },
+ {
+  "code": "UKFTT",
+  "division": "PC",
+  "id": "ukftt/pc",
+  "name": "First-tier Tribunal (Property Chamber)",
+  "names": [
+   "Property Chamber",
+   "First-tier Tribunal (Property Chamber) (Residential Property)",
+   "First-tier Tribunal (Property Chamber) Land Registration Division"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2013,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKFTT/PC",
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-property-chamber"
+ },
+ {
+  "code": "UKFTT",
+  "division": "HESC",
+  "id": "ukftt/hesc",
+  "name": "First-tier Tribunal (Health, Education and Social Care Chamber)",
+  "names": [
+   "Health, Education and Social Care Chamber",
+   "First-tier Tribunal (Care Standards)",
+   "First-tier Tribunal (Mental Health)",
+   "First-tier Tribunal (Special Educational Needs and Disability)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 1985,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKFTT/HESC",
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-care-standards"
+ },
+ {
+  "code": "UKFTT",
+  "division": "SEC",
+  "id": "ukftt/sec",
+  "name": "First-tier Tribunal (Social Entitlement Chamber)",
+  "names": [
+   "Social Entitlement Chamber",
+   "First-tier Tribunal (Social Security and Child Support)",
+   "First-tier Tribunal (Asylum Support)",
+   "Social Security and Child Support Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-social-security-and-child-support"
+ },
+ {
+  "code": "UKFTT",
+  "division": "WPAFCC",
+  "id": "ukftt/wpafcc",
+  "name": "First-tier Tribunal (War Pensions and Armed Forces Compensation Chamber)",
+  "names": [
+   "War Pensions and Armed Forces Compensation Chamber"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/first-tier-tribunal-war-pensions-and-armed-forces-compensation"
+ },
+ {
+  "code": "UKFTT",
+  "division": "IAC",
+  "id": "ukftt/iac",
+  "name": "First-tier Tribunal (Immigration and Asylum Chamber)",
+  "names": [
+   "FTTIAC"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "suffix",
+  "start_year": 2010,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKFTT/IAC",
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/tribunals/first-tier-tribunal/first-tier-tribunal-immigration-and-asylum-chamber/"
+ },
+ {
+  "code": "EAT",
+  "division": null,
+  "id": "eat",
+  "name": "Employment Appeal Tribunal",
+  "names": [
+   "The Employment Appeal Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2021,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKEAT",
+  "official_site": "https://www.gov.uk/courts-tribunals/employment-appeal-tribunal"
+ },
+ {
+  "code": "UKEAT",
+  "division": null,
+  "id": "ukeat",
+  "name": "Employment Appeal Tribunal (pre-2022 UKEAT references)",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 1976,
+  "end_year": 2021,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKEAT",
+  "official_site": "https://www.gov.uk/courts-tribunals/employment-appeal-tribunal"
+ },
+ {
+  "code": "UKAIT",
+  "division": null,
+  "id": "ukait",
+  "name": "Asylum and Immigration Tribunal",
+  "names": [
+   "Asylum & Immigration Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": 2010,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKIAT",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-immigration-and-asylum-chamber"
+ },
+ {
+  "code": "UKIAT",
+  "division": null,
+  "id": "ukiat",
+  "name": "Immigration Appeal Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": 2005,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKIAT",
+  "official_site": null
+ },
+ {
+  "code": "UKAITUR",
+  "division": null,
+  "id": "ukaitur",
+  "name": "Immigration and asylum tribunals, unreported determinations (BAILII-assigned citation)",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKAITUR",
+  "official_site": "https://www.gov.uk/courts-tribunals/upper-tribunal-immigration-and-asylum-chamber"
+ },
+ {
+  "code": "UKIPTrib",
+  "division": null,
+  "id": "ukiptrib",
+  "name": "Investigatory Powers Tribunal",
+  "names": [
+   "The Investigatory Powers Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2004,
+  "end_year": null,
+  "fcl": true,
+  "bailii_path": "uk/cases/UKIPTrib",
+  "official_site": "https://investigatorypowerstribunal.org.uk/"
+ },
+ {
+  "code": "CAT",
+  "division": null,
+  "id": "cat",
+  "name": "Competition Appeal Tribunal",
+  "names": [
+   "The Competition Appeal Tribunal",
+   "Competition Commission Appeal Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2001,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/CAT",
+  "official_site": "https://www.catribunal.org.uk/"
+ },
+ {
+  "code": "UKSIAC",
+  "division": null,
+  "id": "siac",
+  "name": "Special Immigration Appeals Commission",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1998,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/SIAC",
+  "official_site": "https://siac.decisions.tribunals.gov.uk/"
+ },
+ {
+  "code": "UKET",
+  "division": null,
+  "id": "uket",
+  "name": "Employment Tribunal decisions (BAILII-assigned citation)",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKET",
+  "official_site": "https://www.gov.uk/employment-tribunal-decisions"
+ },
+ {
+  "code": "PBRA",
+  "division": null,
+  "id": "pbra",
+  "name": "Parole Board for England and Wales",
+  "names": [
+   "Parole Board"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2019,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "ew/cases/PBRA",
+  "official_site": "https://www.gov.uk/government/organisations/parole-board"
+ },
+ {
+  "code": "UKFSM",
+  "division": null,
+  "id": "ukfsmt",
+  "name": "Financial Services and Markets Tribunal",
+  "names": [
+   "Financial Services Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2002,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKFSM",
+  "official_site": null
+ },
+ {
+  "code": "UKIT",
+  "division": null,
+  "id": "ukit",
+  "name": "Information Tribunal",
+  "names": [
+   "Data Protection Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKIT",
+  "official_site": null
+ },
+ {
+  "code": "UKSPC",
+  "division": null,
+  "id": "ukspc",
+  "name": "Special Commissioners of Income Tax",
+  "names": [
+   "Special Commissioners",
+   "Special Commissioners for the Purposes of the Income Tax Acts"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1995,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKSPC",
+  "official_site": null
+ },
+ {
+  "code": "UKVAT",
+  "division": null,
+  "id": "ukvat",
+  "name": "VAT and Duties Tribunal",
+  "names": [
+   "VAT and Duties Tribunals",
+   "Value Added Tax Tribunal",
+   "Value Added Tax and Duties Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1973,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKVAT",
+  "official_site": null
+ },
+ {
+  "code": "UKSSCSC",
+  "division": null,
+  "id": "uksscsc",
+  "name": "Social Security and Child Support Commissioners",
+  "names": [
+   "Social Security Commissioners",
+   "Social Security Commissioner",
+   "Child Support Commissioner"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2008,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKSSCSC",
+  "official_site": null
+ },
+ {
+  "code": "EWLands",
+  "division": null,
+  "id": "ewlands",
+  "name": "Lands Tribunal (England and Wales)",
+  "names": [
+   "Lands Tribunal"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWLands",
+  "official_site": null
+ },
+ {
+  "code": "EWCST",
+  "division": null,
+  "id": "ewcst",
+  "name": "Care Standards Tribunal",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2002,
+  "end_year": 2008,
+  "fcl": false,
+  "bailii_path": "ew/cases/EWCST",
+  "official_site": null
+ },
+ {
+  "code": "ECC",
+  "division": "B&W",
+  "id": "ecc/b-and-w",
+  "name": "Consistory Court of the Diocese of Bath and Wells",
+  "names": [
+   "Bath and Wells Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Bir",
+  "id": "ecc/bir",
+  "name": "Consistory Court of the Diocese of Birmingham",
+  "names": [
+   "Birmingham Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Bla",
+  "id": "ecc/bla",
+  "name": "Consistory Court of the Diocese of Blackburn",
+  "names": [
+   "Blackburn Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Bri",
+  "id": "ecc/bri",
+  "name": "Consistory Court of the Diocese of Bristol",
+  "names": [
+   "Bristol Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Can",
+  "id": "ecc/can",
+  "name": "Commissary Court of the Diocese of Canterbury",
+  "names": [
+   "Canterbury Commissary Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Car",
+  "id": "ecc/car",
+  "name": "Consistory Court of the Diocese of Carlisle",
+  "names": [
+   "Carlisle Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Chd",
+  "id": "ecc/chd",
+  "name": "Consistory Court of the Diocese of Chelmsford",
+  "names": [
+   "Chelmsford Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Chr",
+  "id": "ecc/chr",
+  "name": "Consistory Court of the Diocese of Chester",
+  "names": [
+   "Chester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Chi",
+  "id": "ecc/chi",
+  "name": "Consistory Court of the Diocese of Chichester",
+  "names": [
+   "Chichester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Cov",
+  "id": "ecc/cov",
+  "name": "Consistory Court of the Diocese of Coventry",
+  "names": [
+   "Coventry Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Der",
+  "id": "ecc/der",
+  "name": "Consistory Court of the Diocese of Derby",
+  "names": [
+   "Derby Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Dur",
+  "id": "ecc/dur",
+  "name": "Consistory Court of the Diocese of Durham",
+  "names": [
+   "Durham Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Ely",
+  "id": "ecc/ely",
+  "name": "Consistory Court of the Diocese of Ely",
+  "names": [
+   "Ely Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Exe",
+  "id": "ecc/exe",
+  "name": "Consistory Court of the Diocese of Exeter",
+  "names": [
+   "Exeter Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Glo",
+  "id": "ecc/glo",
+  "name": "Consistory Court of the Diocese of Gloucester",
+  "names": [
+   "Gloucester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Gui",
+  "id": "ecc/gui",
+  "name": "Consistory Court of the Diocese of Guildford",
+  "names": [
+   "Guildford Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Her",
+  "id": "ecc/her",
+  "name": "Consistory Court of the Diocese of Hereford",
+  "names": [
+   "Hereford Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Lee",
+  "id": "ecc/lee",
+  "name": "Consistory Court of the Diocese of Leeds",
+  "names": [
+   "Leeds Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Lei",
+  "id": "ecc/lei",
+  "name": "Consistory Court of the Diocese of Leicester",
+  "names": [
+   "Leicester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Lic",
+  "id": "ecc/lic",
+  "name": "Consistory Court of the Diocese of Lichfield",
+  "names": [
+   "Lichfield Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Lin",
+  "id": "ecc/lin",
+  "name": "Consistory Court of the Diocese of Lincoln",
+  "names": [
+   "Lincoln Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Liv",
+  "id": "ecc/liv",
+  "name": "Consistory Court of the Diocese of Liverpool",
+  "names": [
+   "Liverpool Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Lon",
+  "id": "ecc/lon",
+  "name": "Consistory Court of the Diocese of London",
+  "names": [
+   "London Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Man",
+  "id": "ecc/man",
+  "name": "Consistory Court of the Diocese of Manchester",
+  "names": [
+   "Manchester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "New",
+  "id": "ecc/new",
+  "name": "Consistory Court of the Diocese of Newcastle",
+  "names": [
+   "Newcastle Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Nor",
+  "id": "ecc/nor",
+  "name": "Consistory Court of the Diocese of Norwich",
+  "names": [
+   "Norwich Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Oxf",
+  "id": "ecc/oxf",
+  "name": "Consistory Court of the Diocese of Oxford",
+  "names": [
+   "Oxford Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Pet",
+  "id": "ecc/pet",
+  "name": "Consistory Court of the Diocese of Peterborough",
+  "names": [
+   "Peterborough Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Por",
+  "id": "ecc/por",
+  "name": "Consistory Court of the Diocese of Portsmouth",
+  "names": [
+   "Portsmouth Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Roc",
+  "id": "ecc/roc",
+  "name": "Consistory Court of the Diocese of Rochester",
+  "names": [
+   "Rochester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "StA",
+  "id": "ecc/sta",
+  "name": "Consistory Court of the Diocese of St Albans",
+  "names": [
+   "St Albans Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "SEI",
+  "id": "ecc/sei",
+  "name": "Consistory Court of the Diocese of St Edmundsbury and Ipswich",
+  "names": [
+   "St Edmundsbury and Ipswich Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Sal",
+  "id": "ecc/sal",
+  "name": "Consistory Court of the Diocese of Salisbury",
+  "names": [
+   "Salisbury Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "She",
+  "id": "ecc/she",
+  "name": "Consistory Court of the Diocese of Sheffield",
+  "names": [
+   "Sheffield Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Swk",
+  "id": "ecc/swk",
+  "name": "Consistory Court of the Diocese of Southwark",
+  "names": [
+   "Southwark Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "S&N",
+  "id": "ecc/s-and-n",
+  "name": "Consistory Court of the Diocese of Southwell and Nottingham",
+  "names": [
+   "Southwell and Nottingham Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Tru",
+  "id": "ecc/tru",
+  "name": "Consistory Court of the Diocese of Truro",
+  "names": [
+   "Truro Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "WYD",
+  "id": "ecc/wyd",
+  "name": "Consistory Court of West Yorkshire and the Dales",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": 2016,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Win",
+  "id": "ecc/win",
+  "name": "Consistory Court of the Diocese of Winchester",
+  "names": [
+   "Winchester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Wor",
+  "id": "ecc/wor",
+  "name": "Consistory Court of the Diocese of Worcester",
+  "names": [
+   "Worcester Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECC",
+  "division": "Yor",
+  "id": "ecc/yor",
+  "name": "Consistory Court of the Diocese of York",
+  "names": [
+   "York Consistory Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "EACC",
+  "division": null,
+  "id": "eacc",
+  "name": "Arches Court of Canterbury",
+  "names": [
+   "Court of Arches",
+   "Court of the Arches"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECCY",
+  "division": null,
+  "id": "eccy",
+  "name": "Chancery Court of York",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "ECECR",
+  "division": null,
+  "id": "ececr",
+  "name": "Court of Ecclesiastical Causes Reserved",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "consistory-court",
+  "name": "Consistory Court",
+  "names": [
+   "Consistory Courts"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.ecclesiasticallawassociation.org.uk/"
+ },
+ {
+  "code": "CSIH",
+  "division": null,
+  "id": "csih",
+  "name": "Court of Session (Inner House)",
+  "names": [
+   "Inner House of the Court of Session",
+   "Inner House",
+   "First Division, Inner House, Court of Session",
+   "Second Division, Inner House, Court of Session",
+   "Extra Division, Inner House, Court of Session"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotCS",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/the-supreme-courts/the-court-of-session/"
+ },
+ {
+  "code": "CSOH",
+  "division": null,
+  "id": "csoh",
+  "name": "Court of Session (Outer House)",
+  "names": [
+   "Outer House of the Court of Session",
+   "Outer House",
+   "Commercial Court of the Court of Session"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotCS",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/the-supreme-courts/the-court-of-session/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-session",
+  "name": "Court of Session",
+  "names": [
+   "The Court of Session",
+   "Court of Session in Scotland",
+   "Court of Session, Edinburgh"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1532,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotCS",
+  "official_site": "https://www.scotcourts.gov.uk/"
+ },
+ {
+  "code": "HCJAC",
+  "division": null,
+  "id": "hcjac",
+  "name": "High Court of Justiciary (Appeal Court)",
+  "names": [
+   "Appeal Court, High Court of Justiciary",
+   "Justiciary Appeal Court",
+   "Scottish Court of Criminal Appeal"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotHC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/the-supreme-courts/the-high-court-of-justiciary/"
+ },
+ {
+  "code": "HCJT",
+  "division": null,
+  "id": "hcjt",
+  "name": "High Court of Justiciary (trial court)",
+  "names": [],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotHC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/the-supreme-courts/the-high-court-of-justiciary/"
+ },
+ {
+  "code": "HCJ",
+  "division": null,
+  "id": "hcj",
+  "name": "High Court of Justiciary",
+  "names": [
+   "The High Court of Justiciary"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotHC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/the-supreme-courts/the-high-court-of-justiciary/"
+ },
+ {
+  "code": "SAC",
+  "division": "Civ",
+  "id": "sac/civ",
+  "name": "Sheriff Appeal Court (Civil)",
+  "names": [
+   "Sheriff Appeal Court (Civil Division)",
+   "Sheriff Appeal Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSAC/Civ",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/appeals-courts/"
+ },
+ {
+  "code": "SAC",
+  "division": "Crim",
+  "id": "sac/crim",
+  "name": "Sheriff Appeal Court (Criminal)",
+  "names": [
+   "Sheriff Appeal Court (Criminal Division)"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSAC/Crim",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/appeals-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "EDIN",
+  "id": "sc/edin",
+  "name": "Edinburgh Sheriff Court",
+  "names": [
+   "Sheriff Court at Edinburgh",
+   "Sheriff Court of Edinburgh",
+   "All-Scotland Sheriff Personal Injury Court",
+   "National Personal Injury Court",
+   "Sheriff Personal Injury Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "GLA",
+  "id": "sc/gla",
+  "name": "Glasgow Sheriff Court",
+  "names": [
+   "Sheriff Court at Glasgow",
+   "Sheriff Court of Glasgow"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "AIR",
+  "id": "sc/air",
+  "name": "Airdrie Sheriff Court",
+  "names": [
+   "Sheriff Court at Airdrie",
+   "Sheriff Court of Airdrie"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "ABE",
+  "id": "sc/abe",
+  "name": "Aberdeen Sheriff Court",
+  "names": [
+   "Sheriff Court at Aberdeen",
+   "Sheriff Court of Aberdeen"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "AYR",
+  "id": "sc/ayr",
+  "name": "Ayr Sheriff Court",
+  "names": [
+   "Sheriff Court at Ayr",
+   "Sheriff Court of Ayr"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "DUM",
+  "id": "sc/dum",
+  "name": "Dumfries Sheriff Court",
+  "names": [
+   "Sheriff Court at Dumfries",
+   "Sheriff Court of Dumfries"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "DUMB",
+  "id": "sc/dumb",
+  "name": "Dumbarton Sheriff Court",
+  "names": [
+   "Sheriff Court at Dumbarton",
+   "Sheriff Court of Dumbarton"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "DUN",
+  "id": "sc/dun",
+  "name": "Dundee Sheriff Court",
+  "names": [
+   "Sheriff Court at Dundee",
+   "Sheriff Court of Dundee"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "FAL",
+  "id": "sc/fal",
+  "name": "Falkirk Sheriff Court",
+  "names": [
+   "Sheriff Court at Falkirk",
+   "Sheriff Court of Falkirk"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "HAM",
+  "id": "sc/ham",
+  "name": "Hamilton Sheriff Court",
+  "names": [
+   "Sheriff Court at Hamilton",
+   "Sheriff Court of Hamilton"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "JED",
+  "id": "sc/jed",
+  "name": "Jedburgh Sheriff Court",
+  "names": [
+   "Sheriff Court at Jedburgh",
+   "Sheriff Court of Jedburgh"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "KDY",
+  "id": "sc/kdy",
+  "name": "Kirkcaldy Sheriff Court",
+  "names": [
+   "Sheriff Court at Kirkcaldy",
+   "Sheriff Court of Kirkcaldy"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "PER",
+  "id": "sc/per",
+  "name": "Perth Sheriff Court",
+  "names": [
+   "Sheriff Court at Perth",
+   "Sheriff Court of Perth"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "SC",
+  "division": "STI",
+  "id": "sc/sti",
+  "name": "Stirling Sheriff Court",
+  "names": [
+   "Sheriff Court at Stirling",
+   "Sheriff Court of Stirling"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "middle",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "sheriff-court",
+  "name": "Sheriff Court",
+  "names": [
+   "Sheriff Courts",
+   "Sheriff Court in Scotland"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotSC",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/sheriff-and-justice-of-the-peace-courts/"
+ },
+ {
+  "code": "FAI",
+  "division": null,
+  "id": "fai",
+  "name": "Fatal Accident Inquiry (Sheriff Court determinations)",
+  "names": [
+   "Fatal Accident Inquiry"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2010,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.scotcourts.gov.uk/search-judgments/fatal-accident-inquiries"
+ },
+ {
+  "code": "UT",
+  "division": null,
+  "id": "ut",
+  "name": "Upper Tribunal for Scotland",
+  "names": [
+   "The Upper Tribunal for Scotland"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "scot/cases/ScotUT",
+  "official_site": "https://www.scotcourts.gov.uk/courts-and-tribunals/scottish-tribunals/upper-tribunal-for-scotland/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "fts",
+  "name": "First-tier Tribunal for Scotland",
+  "names": [
+   "First-tier Tribunal for Scotland (Housing and Property Chamber)",
+   "First-tier Tribunal for Scotland (Tax Chamber)",
+   "First-tier Tribunal for Scotland (Health and Education Chamber)",
+   "First-tier Tribunal for Scotland (General Regulatory Chamber)",
+   "First-tier Tribunal for Scotland (Social Security Chamber)",
+   "First-tier Tribunal for Scotland (Local Taxation Chamber)"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2016,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.housingandpropertychamber.scot/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "scottish-land-court",
+  "name": "Scottish Land Court",
+  "names": [
+   "The Scottish Land Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1912,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "http://www.scottish-land-court.org.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "lands-tribunal-for-scotland",
+  "name": "Lands Tribunal for Scotland",
+  "names": [],
+  "jurisdiction": "gb-sct",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1971,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.lands-tribunal-scotland.org.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "justice-of-the-peace-court",
+  "name": "Justice of the Peace Court",
+  "names": [
+   "Justice of the Peace Courts",
+   "JP Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "scottish-district-court",
+  "name": "District Court (Scotland)",
+  "names": [],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1975,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "lyon-court",
+  "name": "Court of the Lord Lyon",
+  "names": [
+   "Lyon Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "lands-valuation-appeal-court",
+  "name": "Lands Valuation Appeal Court",
+  "names": [],
+  "jurisdiction": "gb-sct",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-teinds",
+  "name": "Court of Teinds",
+  "names": [
+   "Teind Court"
+  ],
+  "jurisdiction": "gb-sct",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "mental-health-tribunal-for-scotland",
+  "name": "Mental Health Tribunal for Scotland",
+  "names": [],
+  "jurisdiction": "gb-sct",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": "NICA",
+  "division": null,
+  "id": "nica",
+  "name": "Court of Appeal in Northern Ireland",
+  "names": [
+   "Northern Ireland Court of Appeal",
+   "Court of Appeal of Northern Ireland",
+   "Her Majesty's Court of Appeal in Northern Ireland",
+   "His Majesty's Court of Appeal in Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NICA",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIQB",
+  "division": null,
+  "id": "niqb",
+  "name": "High Court of Justice in Northern Ireland (Queen's Bench Division)",
+  "names": [
+   "High Court of Justice in Northern Ireland, Queen's Bench Division"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": 2022,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/QB",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIKB",
+  "division": null,
+  "id": "nikb",
+  "name": "High Court of Justice in Northern Ireland (King's Bench Division)",
+  "names": [
+   "High Court of Justice in Northern Ireland, King's Bench Division"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2022,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/KB",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NICh",
+  "division": null,
+  "id": "nich",
+  "name": "High Court of Justice in Northern Ireland (Chancery Division)",
+  "names": [
+   "High Court of Justice in Northern Ireland, Chancery Division"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/Ch",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIFam",
+  "division": null,
+  "id": "nifam",
+  "name": "High Court of Justice in Northern Ireland (Family Division)",
+  "names": [
+   "High Court of Justice in Northern Ireland, Family Division"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/Fam",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIDiv",
+  "division": null,
+  "id": "nidiv",
+  "name": "High Court of Justice in Northern Ireland (Divisional Court)",
+  "names": [
+   "High Court of Justice in Northern Ireland, Divisional Court"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2023,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/Div",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIMaster",
+  "division": null,
+  "id": "nimaster",
+  "name": "High Court of Justice in Northern Ireland (Masters)",
+  "names": [
+   "High Court of Justice in Northern Ireland (Masters)"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIHC/Master",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "nihc",
+  "name": "High Court of Justice in Northern Ireland",
+  "names": [
+   "High Court of Northern Ireland",
+   "High Court in Northern Ireland",
+   "High Court of Justice of Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1921,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/"
+ },
+ {
+  "code": "NICC",
+  "division": null,
+  "id": "nicc",
+  "name": "Crown Court in Northern Ireland",
+  "names": [
+   "Crown Court for Northern Ireland",
+   "Crown Court sitting in Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2000,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NICC",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NICty",
+  "division": null,
+  "id": "nicty",
+  "name": "County Court in Northern Ireland",
+  "names": [
+   "County Court for Northern Ireland",
+   "County Courts in Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/Misc",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIMag",
+  "division": null,
+  "id": "nimag",
+  "name": "Magistrates' Court in Northern Ireland",
+  "names": [
+   "Magistrates' Courts in Northern Ireland",
+   "Magistrates' Court for Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/Misc",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NICoroner",
+  "division": null,
+  "id": "nicoroner",
+  "name": "Coroner's Court in Northern Ireland",
+  "names": [
+   "Coroners Court for Northern Ireland",
+   "Coroners Service for Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2002,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/Misc",
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": "NIIT",
+  "division": null,
+  "id": "niit",
+  "name": "Industrial Tribunals (Northern Ireland)",
+  "names": [
+   "Industrial Tribunal (Northern Ireland)",
+   "Industrial Tribunals and the Fair Employment Tribunal"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIIT",
+  "official_site": "https://employmenttribunalsni.co.uk/"
+ },
+ {
+  "code": "NIFET",
+  "division": null,
+  "id": "nifet",
+  "name": "Fair Employment Tribunal (Northern Ireland)",
+  "names": [
+   "Fair Employment Tribunal"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NIFET",
+  "official_site": "https://employmenttribunalsni.co.uk/"
+ },
+ {
+  "code": "NICom",
+  "division": null,
+  "id": "nicom",
+  "name": "Northern Ireland Social Security and Child Support Commissioners",
+  "names": [
+   "Social Security Commissioner for Northern Ireland",
+   "Office of the Social Security Commissioners and Child Support Commissioners"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "nie/cases/NISSCSC",
+  "official_site": "https://www.communities-ni.gov.uk/topics/commissioners-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "lands-tribunal-northern-ireland",
+  "name": "Lands Tribunal for Northern Ireland",
+  "names": [],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "nivt",
+  "name": "Northern Ireland Valuation Tribunal",
+  "names": [],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "charity-tribunal-northern-ireland",
+  "name": "Charity Tribunal for Northern Ireland",
+  "names": [],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "care-tribunal-northern-ireland",
+  "name": "Care Tribunal (Northern Ireland)",
+  "names": [],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/judicial-decisions"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "mental-health-review-tribunal-northern-ireland",
+  "name": "Review Tribunal (Northern Ireland)",
+  "names": [
+   "Mental Health Review Tribunal for Northern Ireland"
+  ],
+  "jurisdiction": "gb-nir",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciaryni.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "high-court",
+  "name": "High Court of Justice",
+  "names": [
+   "High Court",
+   "High Court of England and Wales",
+   "High Court of Justice of England and Wales",
+   "High Court of Justice in England and Wales"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1875,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/high-court/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-appeal",
+  "name": "Court of Appeal",
+  "names": [
+   "Court of Appeal of England and Wales",
+   "Court of Appeal in England"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 1875,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/court-of-appeal/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "senior-courts",
+  "name": "Senior Courts of England and Wales",
+  "names": [
+   "Supreme Court of Judicature",
+   "Supreme Court of England and Wales"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1875,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "divisional-court",
+  "name": "Divisional Court",
+  "names": [
+   "Divisional Court of the King's Bench Division",
+   "Divisional Court of the Queen's Bench Division"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/administrative-court"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "planning-court",
+  "name": "Planning Court",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2014,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/planning-court"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "election-court",
+  "name": "Election Court",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "business-and-property-courts",
+  "name": "Business and Property Courts",
+  "names": [
+   "Business and Property Courts of England and Wales",
+   "Business & Property Courts"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": 2026,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "financial-list",
+  "name": "Financial List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2015,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "business-list",
+  "name": "Business List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "competition-list",
+  "name": "Competition List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "insolvency-and-companies-list",
+  "name": "Insolvency and Companies List",
+  "names": [
+   "Insolvency and Companies Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "companies-court",
+  "name": "Companies Court",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2017,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "bankruptcy-court",
+  "name": "Bankruptcy Court",
+  "names": [
+   "High Court of Justice in Bankruptcy",
+   "Court of Bankruptcy"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2017,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "intellectual-property-list",
+  "name": "Intellectual Property List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "property-trusts-and-probate-list",
+  "name": "Property, Trusts and Probate List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "revenue-list",
+  "name": "Revenue List",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "chancery-appeals",
+  "name": "Chancery Appeals",
+  "names": [
+   "Appeals List (Chancery Division)"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 2017,
+  "end_year": 2026,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/courts-tribunals/the-business-and-property-courts"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "pda-division",
+  "name": "Probate, Divorce and Admiralty Division",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1875,
+  "end_year": 1971,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "county-courts",
+  "name": "County Courts (individual courts before the single County Court)",
+  "names": [
+   "county courts"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1847,
+  "end_year": 2014,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "magistrates-court",
+  "name": "Magistrates' Court",
+  "names": [
+   "Magistrates' Courts",
+   "magistrates' court",
+   "City of Westminster Magistrates' Court",
+   "Westminster Magistrates' Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/magistrates-court/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "youth-court",
+  "name": "Youth Court",
+  "names": [
+   "Juvenile Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "coroners-court",
+  "name": "Coroner's Court",
+  "names": [
+   "Coroners' Court",
+   "Coroners Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/coroners-courts/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-martial",
+  "name": "Court Martial",
+  "names": [
+   "Courts-Martial"
+  ],
+  "jurisdiction": "gb",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "courts-martial-appeal-court",
+  "name": "Court Martial Appeal Court",
+  "names": [
+   "Courts-Martial Appeal Court"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-criminal-appeal",
+  "name": "Court of Criminal Appeal",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 1908,
+  "end_year": 1966,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-for-crown-cases-reserved",
+  "name": "Court for Crown Cases Reserved",
+  "names": [
+   "Court of Crown Cases Reserved"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 1848,
+  "end_year": 1908,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-chancery",
+  "name": "Court of Chancery",
+  "names": [
+   "High Court of Chancery"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-kings-bench",
+  "name": "Court of King's Bench",
+  "names": [
+   "Court of Queen's Bench"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-common-pleas",
+  "name": "Court of Common Pleas",
+  "names": [
+   "Common Pleas Division"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1880,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-exchequer-chamber",
+  "name": "Court of Exchequer Chamber",
+  "names": [
+   "Exchequer Chamber"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "high-court-of-admiralty",
+  "name": "High Court of Admiralty",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "court-of-probate",
+  "name": "Court of Probate",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1858,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "divorce-court",
+  "name": "Court for Divorce and Matrimonial Causes",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1858,
+  "end_year": 1875,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "assizes",
+  "name": "Assizes",
+  "names": [
+   "Courts of Assize",
+   "Assize Court"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1971,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "quarter-sessions",
+  "name": "Quarter Sessions",
+  "names": [
+   "Court of Quarter Sessions"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 1971,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "mayors-and-city-of-london-court",
+  "name": "Mayor's and City of London Court",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "restrictive-practices-court",
+  "name": "Restrictive Practices Court",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1956,
+  "end_year": 2000,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "national-industrial-relations-court",
+  "name": "National Industrial Relations Court",
+  "names": [
+   "NIRC"
+  ],
+  "jurisdiction": "gb",
+  "level": "first-instance",
+  "pattern_style": "plain",
+  "start_year": 1971,
+  "end_year": 1974,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "employment-tribunal",
+  "name": "Employment Tribunal",
+  "names": [
+   "Employment Tribunals",
+   "Industrial Tribunal",
+   "Industrial Tribunals",
+   "Employment Tribunals (England and Wales)",
+   "Employment Tribunals (Scotland)",
+   "Employment Tribunal (Scotland)"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1964,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": "uk/cases/UKET",
+  "official_site": "https://www.gov.uk/courts-tribunals/employment-tribunal"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "first-tier-tribunal",
+  "name": "First-tier Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/tribunals/first-tier-tribunal/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "upper-tribunal",
+  "name": "Upper Tribunal",
+  "names": [
+   "Upper Tribunal of the United Kingdom"
+  ],
+  "jurisdiction": "gb",
+  "level": "appellate",
+  "pattern_style": "plain",
+  "start_year": 2008,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.judiciary.uk/courts-and-tribunals/tribunals/upper-tribunal/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "poac",
+  "name": "Proscribed Organisations Appeal Commission",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/guidance/appeal-to-the-special-immigration-appeals-commission"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "paac",
+  "name": "Pathogens Access Appeal Commission",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/guidance/appeal-to-the-pathogens-access-appeals-commission"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ftt/phl",
+  "name": "First-tier Tribunal (Primary Health Lists)",
+  "names": [
+   "Primary Health Lists Tribunal"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ftt/claims",
+  "name": "Claims Management Services Tribunal",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2006,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ukftt/credit",
+  "name": "Consumer Credit Appeals Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2008,
+  "end_year": 2013,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ukftt/estate",
+  "name": "Estate Agents Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2009,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ukist",
+  "name": "Immigration Services Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2001,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ukprt",
+  "name": "Pensions Regulator Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2005,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "ftt/transport",
+  "name": "Transport Tribunal",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2010,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "general-commissioners",
+  "name": "General Commissioners of Income Tax",
+  "names": [
+   "General Commissioners"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2009,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "leasehold-valuation-tribunal",
+  "name": "Leasehold Valuation Tribunal",
+  "names": [
+   "Leasehold Valuation Tribunals",
+   "Residential Property Tribunal",
+   "Rent Assessment Committee"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "residential-property-tribunal-wales",
+  "name": "Residential Property Tribunal for Wales",
+  "names": [
+   "Residential Property Tribunal Wales"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://residentialpropertytribunal.gov.wales/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "mental-health-review-tribunal-for-wales",
+  "name": "Mental Health Review Tribunal for Wales",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://mentalhealthreviewtribunal.gov.wales/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "education-tribunal-for-wales",
+  "name": "Education Tribunal for Wales",
+  "names": [
+   "Special Educational Needs Tribunal for Wales"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://educationtribunal.gov.wales/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "agricultural-land-tribunal-wales",
+  "name": "Agricultural Land Tribunal for Wales",
+  "names": [
+   "Agricultural Land Tribunal Wales"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://agriculturallandtribunal.gov.wales/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "mental-health-review-tribunal",
+  "name": "Mental Health Review Tribunal",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2008,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "agricultural-land-tribunal",
+  "name": "Agricultural Land Tribunal",
+  "names": [
+   "Agricultural Land Tribunals"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": 2013,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "adjudicator-to-hm-land-registry",
+  "name": "Adjudicator to HM Land Registry",
+  "names": [
+   "Adjudicator to Her Majesty's Land Registry"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2003,
+  "end_year": 2013,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": null
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "valuation-tribunal-for-england",
+  "name": "Valuation Tribunal for England",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2009,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.valuationtribunal.gov.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "valuation-tribunal-for-wales",
+  "name": "Valuation Tribunal for Wales",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 2010,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.valuationtribunal.wales/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "copyright-tribunal",
+  "name": "Copyright Tribunal",
+  "names": [
+   "Performing Right Tribunal"
+  ],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/government/organisations/copyright-tribunal"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "central-arbitration-committee",
+  "name": "Central Arbitration Committee",
+  "names": [],
+  "jurisdiction": "gb",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": 1976,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.gov.uk/government/organisations/central-arbitration-committee"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "solicitors-disciplinary-tribunal",
+  "name": "Solicitors Disciplinary Tribunal",
+  "names": [
+   "Solicitors' Disciplinary Tribunal"
+  ],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://solicitorstribunal.org.uk/"
+ },
+ {
+  "code": null,
+  "division": null,
+  "id": "traffic-penalty-tribunal",
+  "name": "Traffic Penalty Tribunal",
+  "names": [],
+  "jurisdiction": "gb-eaw",
+  "level": "tribunal",
+  "pattern_style": "plain",
+  "start_year": null,
+  "end_year": null,
+  "fcl": false,
+  "bailii_path": null,
+  "official_site": "https://www.trafficpenaltytribunal.gov.uk/"
+ }
+]

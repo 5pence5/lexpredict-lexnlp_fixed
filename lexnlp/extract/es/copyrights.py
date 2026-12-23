@@ -1,5 +1,4 @@
-# pylint: disable=unused-import
-# pylint: enable=unused-import
+"""Copyright extraction for Spanish."""
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
@@ -11,29 +10,48 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
+import regex as re
+
 from lexnlp.extract.common.annotations.copyright_annotation import CopyrightAnnotation
 from lexnlp.extract.common.copyrights.copyright_en_style_parser import CopyrightEnStyleParser
-from lexnlp.extract.es.language_tokens import EsLanguageTokens
-from lexnlp.utils.lines_processing.line_processor import LineProcessor, LineSplitParams
+from lexnlp.extract.es.trademarks import ENTITY_SUFFIX_RE, LEGAL_FORM_PTN
 
 
 class CopyrightEsParser(CopyrightEnStyleParser):
-    line_processor = None  # type:LineProcessor
-
-    @staticmethod
-    def init_parser():
-        split_params = LineSplitParams()
-        split_params.line_breaks = {"\n", ".", ";", "!", "?"}
-        split_params.abbreviations = EsLanguageTokens.abbreviations
-        split_params.abbr_ignore_case = True
-        CopyrightEsParser.line_processor = LineProcessor(line_split_params=split_params)
+    # a phrase ends at a full stop or a wide gap, but not at those of "Telefónica S.L.U." or "Ed. Aranzadi"
+    phrase_re = re.compile(
+        rf"(?:(?<![\p{{L}}\p{{N}}]){LEGAL_FORM_PTN}(?=[\s,;)]|$)|(?<!\w)(?:Ed|Cía|Hnos|Dr|Dra|Inc|Corp|Ltd)\.(?=\s\p{{Lu}})"
+        r"|(?!\s{50})[^\n.;!?]|\.(?=\w))++"
+    )
+    ends_in_legal_form_re = re.compile(rf"(?<![\p{{L}}\p{{N}}]){LEGAL_FORM_PTN}(?=\s++(?!de\s)\p{{L}})")
+    rights_re = re.compile(
+        r"[\s.,;]*+\b(?:todos\s++los\s++derechos(?:\s++reservados)?|reservados\s++todos\s++los\s++derechos)\W*+$",
+        re.IGNORECASE,
+    )
 
     @classmethod
     def extract_phrases_with_coords(cls, sentence: str) -> list[tuple[str, int, int]]:
-        return [(t.text, t.start, t.get_end()) for t in cls.line_processor.split_text_on_line_with_endings(sentence)]
+        phrases: list[tuple[str, int, int]] = []
+        for match in cls.phrase_re.finditer(sentence):
+            start, end = match.span()
+            if "©" in match.group() or "(" in match.group() or "opyright" in match.group():
+                # "© 2020 Iberia S.A. es una empresa": the name ends with its legal form
+                legal_form = cls.ends_in_legal_form_re.search(sentence, start, end)
+                if legal_form and legal_form.group().endswith("."):
+                    phrases.append((sentence[start : legal_form.end()], start, legal_form.end()))
+                    start = legal_form.end()
+                elif rights := cls.rights_re.search(sentence, start, end):
+                    end = rights.start()
+            phrases.append((sentence[start:end], start, end))
+        return phrases
 
-
-CopyrightEsParser.init_parser()
+    @classmethod
+    def derive_company_name(cls, ant: CopyrightAnnotation, phrase: str) -> None:
+        company = ENTITY_SUFFIX_RE.match(ant.name)
+        if company:
+            ant.company = company.group("full")
+            return
+        super().derive_company_name(ant, phrase)
 
 
 def get_copyright_annotations(text: str, return_sources=False) -> Generator[CopyrightAnnotation]:

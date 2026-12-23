@@ -1,0 +1,994 @@
+{
+ "contract": "mutual_nda",
+ "title": "Mutual Non-Disclosure Agreement",
+ "date": "2025-02-10",
+ "clauses": [
+  {
+   "id": "c-1",
+   "label": "1",
+   "heading": "Definitions",
+   "parent": null,
+   "starts": "1. Definitions\n\"Confidential",
+   "ends": "from the Disclosing Party."
+  },
+  {
+   "id": "c-2",
+   "label": "2",
+   "heading": "Core Obligations",
+   "parent": null,
+   "starts": "2. Core Obligations",
+   "ends": "protection of this Agreement."
+  },
+  {
+   "id": "c-2(a)",
+   "label": "2(a)",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "(a) The Receiving",
+   "ends": "at least reasonable care."
+  },
+  {
+   "id": "c-2(b)",
+   "label": "2(b)",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "(b) The Receiving",
+   "ends": "other than the Purpose."
+  },
+  {
+   "id": "c-2(c)",
+   "label": "2(c)",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "(c) The Receiving",
+   "ends": "would breach this Agreement."
+  },
+  {
+   "id": "c-2(d)",
+   "label": "2(d)",
+   "heading": "",
+   "parent": "c-2",
+   "starts": "(d) A Disclosing",
+   "ends": "protection of this Agreement."
+  },
+  {
+   "id": "c-3",
+   "label": "3",
+   "heading": "Exclusions",
+   "parent": null,
+   "starts": "3. Exclusions\nNotwithstanding",
+   "ends": "without using Confidential Information."
+  },
+  {
+   "id": "c-4",
+   "label": "4",
+   "heading": "Disclosure Required by Law",
+   "parent": null,
+   "starts": "4. Disclosure Required",
+   "ends": "obtain a protective order."
+  },
+  {
+   "id": "c-4(a)",
+   "label": "4(a)",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "(a) If a",
+   "ends": "that is legally required."
+  },
+  {
+   "id": "c-4(b)",
+   "label": "4(b)",
+   "heading": "",
+   "parent": "c-4",
+   "starts": "(b) Before making",
+   "ends": "obtain a protective order."
+  },
+  {
+   "id": "c-5",
+   "label": "5",
+   "heading": "Patient Data",
+   "parent": null,
+   "starts": "5. Patient Data",
+   "ends": "harm to Lasker's work."
+  },
+  {
+   "id": "c-5(a)",
+   "label": "5(a)",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "(a) Lasker shall",
+   "ends": "with Meridian or Meridia."
+  },
+  {
+   "id": "c-5(b)",
+   "label": "5(b)",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "(b) Neither Meridian",
+   "ends": "to identify any patient."
+  },
+  {
+   "id": "c-5(c)",
+   "label": "5(c)",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "(c) If a",
+   "ends": "within ten (10) days."
+  },
+  {
+   "id": "c-5(d)",
+   "label": "5(d)",
+   "heading": "",
+   "parent": "c-5",
+   "starts": "(d) A party",
+   "ends": "harm to Lasker's work."
+  },
+  {
+   "id": "c-6",
+   "label": "6",
+   "heading": "Return and Destruction",
+   "parent": null,
+   "starts": "6. Return and",
+   "ends": "days of an invoice."
+  },
+  {
+   "id": "c-6(a)",
+   "label": "6(a)",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "(a) The Receiving",
+   "ends": "it has done so."
+  },
+  {
+   "id": "c-6(b)",
+   "label": "6(b)",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "(b) Notwithstanding Section",
+   "ends": "as the law requires."
+  },
+  {
+   "id": "c-6(c)",
+   "label": "6(c)",
+   "heading": "",
+   "parent": "c-6",
+   "starts": "(c) If Confidential",
+   "ends": "days of an invoice."
+  },
+  {
+   "id": "c-7",
+   "label": "7",
+   "heading": "Publicity and People",
+   "parent": null,
+   "starts": "7. Publicity and",
+   "ends": "breach of this restriction."
+  },
+  {
+   "id": "c-7(a)",
+   "label": "7(a)",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "(a) No party",
+   "ends": "of the other two."
+  },
+  {
+   "id": "c-7(b)",
+   "label": "7(b)",
+   "heading": "",
+   "parent": "c-7",
+   "starts": "(b) For twelve",
+   "ends": "breach of this restriction."
+  },
+  {
+   "id": "c-8",
+   "label": "8",
+   "heading": "Remedies",
+   "parent": null,
+   "starts": "8. Remedies\n(a)",
+   "ends": "due under Section 5(d)."
+  },
+  {
+   "id": "c-8(a)",
+   "label": "8(a)",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "(a) If a",
+   "ends": "without posting a bond."
+  },
+  {
+   "id": "c-8(b)",
+   "label": "8(b)",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "(b) Each party",
+   "ends": "breach of this Agreement."
+  },
+  {
+   "id": "c-8(c)",
+   "label": "8(c)",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "(c) Subject to",
+   "ends": "total under this Agreement."
+  },
+  {
+   "id": "c-8(d)",
+   "label": "8(d)",
+   "heading": "",
+   "parent": "c-8",
+   "starts": "(d) The limit",
+   "ends": "due under Section 5(d)."
+  },
+  {
+   "id": "c-9",
+   "label": "9",
+   "heading": "Term",
+   "parent": null,
+   "starts": "9. Term\n(a)",
+   "ends": "by joint written notice."
+  },
+  {
+   "id": "c-9(a)",
+   "label": "9(a)",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "(a) This Agreement",
+   "ends": "(30) days' written notice."
+  },
+  {
+   "id": "c-9(b)",
+   "label": "9(b)",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "(b) The duties",
+   "ends": "without limit of time."
+  },
+  {
+   "id": "c-9(c)",
+   "label": "9(c)",
+   "heading": "",
+   "parent": "c-9",
+   "starts": "(c) If a",
+   "ends": "by joint written notice."
+  },
+  {
+   "id": "c-10",
+   "label": "10",
+   "heading": "No License; No Commitment",
+   "parent": null,
+   "starts": "10. No License;",
+   "ends": "for errors in it."
+  },
+  {
+   "id": "c-10(a)",
+   "label": "10(a)",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "(a) All Confidential",
+   "ends": "into any further agreement."
+  },
+  {
+   "id": "c-10(b)",
+   "label": "10(b)",
+   "heading": "",
+   "parent": "c-10",
+   "starts": "(b) Confidential Information",
+   "ends": "for errors in it."
+  },
+  {
+   "id": "c-11",
+   "label": "11",
+   "heading": "General",
+   "parent": null,
+   "starts": "11. General\n(a)",
+   "ends": "effect as an original."
+  },
+  {
+   "id": "c-11(a)",
+   "label": "11(a)",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "(a) The law",
+   "ends": "York governs this Agreement."
+  },
+  {
+   "id": "c-11(b)",
+   "label": "11(b)",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "(b) Notices must",
+   "ends": "the next business day."
+  },
+  {
+   "id": "c-11(c)",
+   "label": "11(c)",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "(c) No party",
+   "ends": "of the other two."
+  },
+  {
+   "id": "c-11(d)",
+   "label": "11(d)",
+   "heading": "",
+   "parent": "c-11",
+   "starts": "(d) This Agreement",
+   "ends": "effect as an original."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Meridian Biologics, Inc.",
+   "aliases": ["Meridian"],
+   "forms": ["Meridian Biologics, Inc.", "Meridian"],
+   "count": 6,
+   "at": {
+    "clause": null,
+    "quote": "Meridian Biologics, Inc., a Massachusetts corporation (\"Meridian\")"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Meridia Diagnostics Corp.",
+   "aliases": ["Meridia"],
+   "forms": ["Meridia Diagnostics Corp.", "Meridia"],
+   "count": 6,
+   "at": {"clause": null, "quote": "Meridia Diagnostics Corp., a Delaware corporation (\"Meridia\")"}
+  },
+  {
+   "id": "p3",
+   "name": "Lasker Institute for Medical Research",
+   "aliases": ["Lasker"],
+   "forms": ["Lasker Institute for Medical Research", "Lasker"],
+   "count": 8,
+   "at": {
+    "clause": null,
+    "quote": "Lasker Institute for Medical Research, a New York not-for-profit corporation (\"Lasker\")"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "id": "t1",
+   "term": "Agreement",
+   "forms": ["Agreement"],
+   "count": 11,
+   "at": {
+    "clause": null,
+    "quote": "This Mutual Non-Disclosure Agreement (\"Agreement\") is made effective as of February 10, 2025"
+   }
+  },
+  {
+   "id": "t2",
+   "term": "Meridian",
+   "forms": ["Meridian"],
+   "count": 3,
+   "at": {
+    "clause": null,
+    "quote": "Meridian Biologics, Inc., a Massachusetts corporation (\"Meridian\")"
+   }
+  },
+  {
+   "id": "t3",
+   "term": "Meridia",
+   "forms": ["Meridia"],
+   "count": 3,
+   "at": {"clause": null, "quote": "Meridia Diagnostics Corp., a Delaware corporation (\"Meridia\")"}
+  },
+  {
+   "id": "t4",
+   "term": "Lasker",
+   "forms": ["Lasker"],
+   "count": 5,
+   "at": {
+    "clause": null,
+    "quote": "Lasker Institute for Medical Research, a New York not-for-profit corporation (\"Lasker\")"
+   }
+  },
+  {
+   "id": "t5",
+   "term": "Confidential Information",
+   "forms": ["Confidential Information"],
+   "count": 12,
+   "at": {
+    "clause": "1",
+    "quote": "\"Confidential Information\" means all non-public information about the Purpose that a Disclosing Party gives to a Receiving Party in any form, including assay designs, patient data, prices and business plans."
+   }
+  },
+  {
+   "id": "t6",
+   "term": "Disclosing Party",
+   "forms": ["Disclosing Party"],
+   "count": 10,
+   "at": {
+    "clause": "1",
+    "quote": "\"Disclosing Party\" means the party that gives Confidential Information in a particular case."
+   }
+  },
+  {
+   "id": "t7",
+   "term": "Purpose",
+   "forms": ["Purpose"],
+   "count": 4,
+   "at": {
+    "clause": "1",
+    "quote": "\"Purpose\" means deciding whether to carry out the joint study and planning it."
+   }
+  },
+  {
+   "id": "t8",
+   "term": "Receiving Party",
+   "forms": ["Receiving Party"],
+   "count": 12,
+   "at": {
+    "clause": "1",
+    "quote": "\"Receiving Party\" means the party that gets Confidential Information in a particular case."
+   }
+  },
+  {
+   "id": "t9",
+   "term": "Representatives",
+   "forms": ["Representatives"],
+   "count": 2,
+   "at": {
+    "clause": "1",
+    "quote": "\"Representatives\" means a party's directors, employees, professional advisers and, in the case of Lasker, its fellows."
+   }
+  },
+  {
+   "id": "t10",
+   "term": "Return Period",
+   "forms": ["Return Period"],
+   "count": 1,
+   "at": {
+    "clause": "1",
+    "quote": "\"Return Period\" means twenty (20) business days after a written request from the Disclosing Party."
+   }
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "targets": ["2"],
+   "relation": "notwithstanding",
+   "at": {"clause": "3", "quote": "Notwithstanding Section 2"}
+  },
+  {
+   "id": "r2",
+   "targets": ["5(b)"],
+   "relation": "breach_of",
+   "at": {"clause": "5(d)", "quote": "Section 5(b)"}
+  },
+  {
+   "id": "r3",
+   "targets": ["6(a)"],
+   "relation": "notwithstanding",
+   "at": {"clause": "6(b)", "quote": "Notwithstanding Section 6(a)"}
+  },
+  {
+   "id": "r4",
+   "targets": ["2"],
+   "relation": "breach_of",
+   "at": {"clause": "8(a)", "quote": "Section 2"}
+  },
+  {
+   "id": "r5",
+   "targets": ["8(d)"],
+   "relation": "subject_to",
+   "at": {"clause": "8(c)", "quote": "Subject to Section 8(d)"}
+  },
+  {
+   "id": "r6",
+   "targets": ["8(c)"],
+   "relation": "refers_to",
+   "at": {"clause": "8(d)", "quote": "Section 8(c)"}
+  },
+  {
+   "id": "r7",
+   "targets": ["5(d)"],
+   "relation": "refers_to",
+   "at": {"clause": "8(d)", "quote": "Section 5(d)"}
+  },
+  {
+   "id": "r8",
+   "targets": ["2"],
+   "relation": "refers_to",
+   "at": {"clause": "9(b)", "quote": "Section 2"}
+  },
+  {
+   "id": "r9",
+   "targets": ["5"],
+   "relation": "refers_to",
+   "at": {"clause": "9(b)", "quote": "Section 5"}
+  }
+ ],
+ "norms": [
+  {
+   "id": "n-2(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2(a)",
+    "quote": "The Receiving Party shall hold the Disclosing Party's Confidential Information in strict confidence, using at least reasonable care."
+   },
+   "bearer": {"clause": "2(a)", "quote": "Receiving Party"},
+   "action": {
+    "clause": "2(a)",
+    "quote": "hold the Disclosing Party's Confidential Information in strict confidence, using at least reasonable care"
+   },
+   "counterparties": [{"clause": "2(a)", "quote": "Disclosing Party"}]
+  },
+  {
+   "id": "n-2(b)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "2(b)",
+    "quote": "The Receiving Party shall not use Confidential Information for anything other than the Purpose."
+   },
+   "bearer": {"clause": "2(b)", "quote": "Receiving Party"},
+   "action": {"clause": "2(b)", "quote": "use Confidential Information for anything other than the Purpose"}
+  },
+  {
+   "id": "n-2(c)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "2(c)",
+    "quote": "The Receiving Party may share Confidential Information with those of its Representatives who need it for the Purpose, provided each of them is bound by similar duties of confidence."
+   },
+   "bearer": {"clause": "2(c)", "quote": "Receiving Party"},
+   "action": {
+    "clause": "2(c)",
+    "quote": "share Confidential Information with those of its Representatives who need it for the Purpose"
+   },
+   "conditions": [{"clause": "2(c)", "quote": "provided each of them is bound by similar duties of confidence"}]
+  },
+  {
+   "id": "n-2(c)-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "2(c)",
+    "quote": "It is responsible for any act of its Representatives that would breach this Agreement."
+   },
+   "bearer": {"clause": "2(c)", "quote": "It"},
+   "action": {"clause": "2(c)", "quote": "responsible for any act of its Representatives"},
+   "conditions": [{"clause": "2(c)", "quote": "that would breach this Agreement"}]
+  },
+  {
+   "id": "n-2(d)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "2(d)",
+    "quote": "A Disclosing Party shall mark written Confidential Information as confidential"
+   },
+   "bearer": {"clause": "2(d)", "quote": "Disclosing Party"},
+   "action": {"clause": "2(d)", "quote": "mark written Confidential Information as confidential"}
+  },
+  {
+   "id": "n-2(d)-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "2(d)",
+    "quote": "a failure to mark it does not remove it from the protection of this Agreement"
+   },
+   "action": {"clause": "2(d)", "quote": "remove it from the protection of this Agreement"},
+   "conditions": [{"clause": "2(d)", "quote": "a failure to mark it"}]
+  },
+  {
+   "id": "n-3-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "3",
+    "quote": "Notwithstanding Section 2, the Receiving Party has no obligation of confidence for information that (i) is or becomes public through no fault of its own, (ii) it already held lawfully, (iii) it receives from a third party free to disclose it, or (iv) it develops without using Confidential Information."
+   },
+   "bearer": {"clause": "3", "quote": "Receiving Party"},
+   "action": {"clause": "3", "quote": "no obligation of confidence"},
+   "conditions": [
+    {
+     "clause": "3",
+     "quote": "for information that (i) is or becomes public through no fault of its own, (ii) it already held lawfully, (iii) it receives from a third party free to disclose it, or (iv) it develops without using Confidential Information"
+    }
+   ]
+  },
+  {
+   "id": "n-4(a)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "4(a)",
+    "quote": "If a court or regulator orders the Receiving Party to disclose Confidential Information, it may disclose only the part that is legally required."
+   },
+   "bearer": {"clause": "4(a)", "quote": "it"},
+   "action": {"clause": "4(a)", "quote": "disclose only the part that is legally required"},
+   "conditions": [
+    {
+     "clause": "4(a)",
+     "quote": "If a court or regulator orders the Receiving Party to disclose Confidential Information"
+    }
+   ]
+  },
+  {
+   "id": "n-4(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "4(b)",
+    "quote": "Before making a disclosure of that kind, the Receiving Party shall notify the Disclosing Party within three (3) business days after receiving the order, unless the law forbids it"
+   },
+   "bearer": {"clause": "4(b)", "quote": "Receiving Party"},
+   "action": {"clause": "4(b)", "quote": "notify the Disclosing Party"},
+   "counterparties": [{"clause": "4(b)", "quote": "Disclosing Party"}],
+   "conditions": [{"clause": "4(b)", "quote": "Before making a disclosure of that kind"}],
+   "exceptions": [{"clause": "4(b)", "quote": "unless the law forbids it"}],
+   "timing": [{"clause": "4(b)", "quote": "within three (3) business days after receiving the order"}]
+  },
+  {
+   "id": "n-4(b)-2",
+   "kind": "obligation",
+   "at": {"clause": "4(b)", "quote": "shall cooperate in any effort to obtain a protective order"},
+   "bearer": {"clause": "4(b)", "quote": "Receiving Party"},
+   "action": {"clause": "4(b)", "quote": "cooperate in any effort to obtain a protective order"},
+   "conditions": [{"clause": "4(b)", "quote": "Before making a disclosure of that kind"}]
+  },
+  {
+   "id": "n-5(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5(a)",
+    "quote": "Lasker shall remove names, addresses and record numbers from patient data before sharing it with Meridian or Meridia."
+   },
+   "bearer": {"clause": "5(a)", "quote": "Lasker"},
+   "action": {"clause": "5(a)", "quote": "remove names, addresses and record numbers from patient data"},
+   "timing": [{"clause": "5(a)", "quote": "before sharing it with Meridian or Meridia"}]
+  },
+  {
+   "id": "n-5(b)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "5(b)",
+    "quote": "Neither Meridian nor Meridia shall attempt to identify any patient."
+   },
+   "bearer": {"clause": "5(b)", "quote": "Meridian nor Meridia"},
+   "action": {"clause": "5(b)", "quote": "attempt to identify any patient"}
+  },
+  {
+   "id": "n-5(c)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5(c)",
+    "quote": "If a party learns that patient data has been lost or seen by someone without authority, it shall notify Lasker within forty-eight (48) hours"
+   },
+   "bearer": {"clause": "5(c)", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5(c)", "quote": "notify Lasker"},
+   "counterparties": [{"clause": "5(c)", "quote": "Lasker"}],
+   "conditions": [
+    {
+     "clause": "5(c)",
+     "quote": "If a party learns that patient data has been lost or seen by someone without authority"
+    }
+   ],
+   "timing": [{"clause": "5(c)", "quote": "within forty-eight (48) hours"}]
+  },
+  {
+   "id": "n-5(c)-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "5(c)",
+    "quote": "shall deliver a written account of the cause within ten (10) days"
+   },
+   "bearer": {"clause": "5(c)", "quote": "it", "in": "it shall"},
+   "action": {"clause": "5(c)", "quote": "deliver a written account of the cause"},
+   "conditions": [
+    {
+     "clause": "5(c)",
+     "quote": "If a party learns that patient data has been lost or seen by someone without authority"
+    }
+   ],
+   "timing": [{"clause": "5(c)", "quote": "within ten (10) days"}]
+  },
+  {
+   "id": "n-5(d)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "5(d)",
+    "quote": "A party that breaches Section 5(b) shall pay Lasker $50,000 for each patient identified, as a reasonable estimate of the harm to Lasker's work."
+   },
+   "bearer": {"clause": "5(d)", "quote": "A party"},
+   "action": {"clause": "5(d)", "quote": "pay Lasker $50,000 for each patient identified"},
+   "counterparties": [{"clause": "5(d)", "quote": "Lasker", "in": "Lasker $50,000"}],
+   "conditions": [{"clause": "5(d)", "quote": "that breaches Section 5(b)"}]
+  },
+  {
+   "id": "n-6(a)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "6(a)",
+    "quote": "The Receiving Party shall return or destroy all Confidential Information of the Disclosing Party within the Return Period"
+   },
+   "bearer": {"clause": "6(a)", "quote": "Receiving Party"},
+   "action": {
+    "clause": "6(a)",
+    "quote": "return or destroy all Confidential Information of the Disclosing Party"
+   },
+   "counterparties": [{"clause": "6(a)", "quote": "Disclosing Party"}],
+   "timing": [{"clause": "6(a)", "quote": "within the Return Period"}]
+  },
+  {
+   "id": "n-6(a)-2",
+   "kind": "obligation",
+   "at": {"clause": "6(a)", "quote": "if asked, shall certify in writing that it has done so"},
+   "bearer": {"clause": "6(a)", "quote": "Receiving Party"},
+   "action": {"clause": "6(a)", "quote": "certify in writing that it has done so"},
+   "conditions": [{"clause": "6(a)", "quote": "if asked"}]
+  },
+  {
+   "id": "n-6(b)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6(b)",
+    "quote": "Notwithstanding Section 6(a), the Receiving Party may keep one archival copy in its legal department for as long as the law requires."
+   },
+   "bearer": {"clause": "6(b)", "quote": "Receiving Party"},
+   "action": {"clause": "6(b)", "quote": "keep one archival copy in its legal department"},
+   "timing": [{"clause": "6(b)", "quote": "for as long as the law requires"}]
+  },
+  {
+   "id": "n-6(c)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "6(c)",
+    "quote": "If Confidential Information is not returned or destroyed on time, the Disclosing Party may enter the Receiving Party's premises on two (2) days' notice to collect it"
+   },
+   "bearer": {"clause": "6(c)", "quote": "Disclosing Party"},
+   "action": {
+    "clause": "6(c)",
+    "quote": "enter the Receiving Party's premises on two (2) days' notice to collect it"
+   },
+   "conditions": [
+    {
+     "clause": "6(c)",
+     "quote": "If Confidential Information is not returned or destroyed on time"
+    }
+   ],
+   "timing": [{"clause": "6(c)", "quote": "two (2) days' notice"}]
+  },
+  {
+   "id": "n-6(c)-2",
+   "kind": "obligation",
+   "at": {
+    "clause": "6(c)",
+    "quote": "the Receiving Party shall reimburse the reasonable cost of doing so within thirty (30) days of an invoice"
+   },
+   "bearer": {"clause": "6(c)", "quote": "Receiving Party", "in": "Receiving Party shall"},
+   "action": {"clause": "6(c)", "quote": "reimburse the reasonable cost of doing so"},
+   "conditions": [
+    {
+     "clause": "6(c)",
+     "quote": "If Confidential Information is not returned or destroyed on time"
+    }
+   ],
+   "timing": [{"clause": "6(c)", "quote": "within thirty (30) days of an invoice"}]
+  },
+  {
+   "id": "n-7(a)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7(a)",
+    "quote": "No party shall announce the discussions between the parties without the prior written approval of the other two."
+   },
+   "bearer": {"clause": "7(a)", "quote": "No party"},
+   "action": {"clause": "7(a)", "quote": "announce the discussions between the parties"},
+   "exceptions": [{"clause": "7(a)", "quote": "without the prior written approval of the other two"}]
+  },
+  {
+   "id": "n-7(b)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "7(b)",
+    "quote": "For twelve (12) months after the date of this Agreement, Meridia shall not solicit for employment any scientist employed by Meridian."
+   },
+   "bearer": {"clause": "7(b)", "quote": "Meridia", "in": "Meridia shall"},
+   "action": {"clause": "7(b)", "quote": "solicit for employment any scientist employed by Meridian"},
+   "counterparties": [{"clause": "7(b)", "quote": "Meridian"}],
+   "timing": [{"clause": "7(b)", "quote": "For twelve (12) months after the date of this Agreement"}]
+  },
+  {
+   "id": "n-7(b)-2",
+   "kind": "exemption",
+   "at": {"clause": "7(b)", "quote": "A general advertisement is not a breach of this restriction."},
+   "action": {"clause": "7(b)", "quote": "is not a breach of this restriction"},
+   "conditions": [{"clause": "7(b)", "quote": "A general advertisement"}]
+  },
+  {
+   "id": "n-8(a)-1",
+   "kind": "right",
+   "at": {
+    "clause": "8(a)",
+    "quote": "If a Receiving Party breaches or threatens to breach Section 2, the Disclosing Party is entitled to seek an injunction without posting a bond."
+   },
+   "bearer": {"clause": "8(a)", "quote": "Disclosing Party"},
+   "action": {"clause": "8(a)", "quote": "seek an injunction without posting a bond"},
+   "conditions": [{"clause": "8(a)", "quote": "If a Receiving Party breaches or threatens to breach Section 2"}]
+  },
+  {
+   "id": "n-8(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "8(b)",
+    "quote": "Each party shall indemnify the others against third-party claims arising from its breach of this Agreement."
+   },
+   "bearer": {"clause": "8(b)", "quote": "Each party"},
+   "action": {"clause": "8(b)", "quote": "indemnify the others against third-party claims"},
+   "conditions": [{"clause": "8(b)", "quote": "arising from its breach of this Agreement"}]
+  },
+  {
+   "id": "n-8(c)-1",
+   "kind": "exemption",
+   "at": {
+    "clause": "8(c)",
+    "quote": "no party will be liable for more than $2,000,000 in total under this Agreement"
+   },
+   "bearer": {"clause": "8(c)", "quote": "no party"},
+   "action": {"clause": "8(c)", "quote": "liable for more than $2,000,000 in total under this Agreement"}
+  },
+  {
+   "id": "n-9(a)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9(a)",
+    "quote": "Any party may withdraw earlier by giving the others thirty (30) days' written notice."
+   },
+   "bearer": {"clause": "9(a)", "quote": "Any party"},
+   "action": {
+    "clause": "9(a)",
+    "quote": "withdraw earlier by giving the others thirty (30) days' written notice"
+   },
+   "timing": [{"clause": "9(a)", "quote": "thirty (30) days' written notice"}]
+  },
+  {
+   "id": "n-9(c)-1",
+   "kind": "permission",
+   "at": {
+    "clause": "9(c)",
+    "quote": "If a party materially breaches this Agreement, the other two parties may remove it from the discussions by joint written notice."
+   },
+   "bearer": {"clause": "9(c)", "quote": "other two parties"},
+   "action": {"clause": "9(c)", "quote": "remove it from the discussions by joint written notice"},
+   "conditions": [{"clause": "9(c)", "quote": "If a party materially breaches this Agreement"}]
+  },
+  {
+   "id": "n-10(a)-1",
+   "kind": "exemption",
+   "at": {"clause": "10(a)", "quote": "No party is obliged to enter into any further agreement."},
+   "bearer": {"clause": "10(a)", "quote": "No party"},
+   "action": {"clause": "10(a)", "quote": "obliged to enter into any further agreement"}
+  },
+  {
+   "id": "n-10(b)-1",
+   "kind": "exemption",
+   "at": {"clause": "10(b)", "quote": "A Disclosing Party has no liability for errors in it."},
+   "bearer": {"clause": "10(b)", "quote": "Disclosing Party"},
+   "action": {"clause": "10(b)", "quote": "has no liability for errors in it"}
+  },
+  {
+   "id": "n-11(b)-1",
+   "kind": "obligation",
+   "at": {
+    "clause": "11(b)",
+    "quote": "Notices must be sent by courier or by email with confirmation of receipt"
+   },
+   "action": {"clause": "11(b)", "quote": "sent by courier or by email with confirmation of receipt"}
+  },
+  {
+   "id": "n-11(c)-1",
+   "kind": "prohibition",
+   "at": {
+    "clause": "11(c)",
+    "quote": "No party may transfer this Agreement without the written consent of the other two."
+   },
+   "bearer": {"clause": "11(c)", "quote": "No party"},
+   "action": {"clause": "11(c)", "quote": "transfer this Agreement"},
+   "exceptions": [{"clause": "11(c)", "quote": "without the written consent of the other two"}]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "d-1-1",
+   "relation": "within",
+   "value": 20.0,
+   "unit": "business_day",
+   "at": {
+    "clause": "1",
+    "quote": "twenty (20) business days after a written request from the Disclosing Party"
+   },
+   "trigger": {"clause": "1", "quote": "a written request from the Disclosing Party"}
+  },
+  {
+   "id": "d-4(b)-1",
+   "relation": "within",
+   "value": 3.0,
+   "unit": "business_day",
+   "at": {"clause": "4(b)", "quote": "within three (3) business days after receiving the order"},
+   "trigger": {"clause": "4(b)", "quote": "receiving the order"}
+  },
+  {
+   "id": "d-5(a)-1",
+   "relation": "before",
+   "at": {"clause": "5(a)", "quote": "before sharing it with Meridian or Meridia"},
+   "trigger": {"clause": "5(a)", "quote": "sharing it with Meridian or Meridia"}
+  },
+  {
+   "id": "d-5(c)-1",
+   "relation": "within",
+   "value": 48.0,
+   "unit": "hour",
+   "at": {"clause": "5(c)", "quote": "within forty-eight (48) hours"}
+  },
+  {
+   "id": "d-5(c)-2",
+   "relation": "within",
+   "value": 10.0,
+   "unit": "day",
+   "at": {"clause": "5(c)", "quote": "within ten (10) days"}
+  },
+  {
+   "id": "d-6(c)-1",
+   "relation": "at_least_before",
+   "value": 2.0,
+   "unit": "day",
+   "at": {"clause": "6(c)", "quote": "two (2) days' notice"}
+  },
+  {
+   "id": "d-6(c)-2",
+   "relation": "within",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "6(c)", "quote": "within thirty (30) days of an invoice"},
+   "trigger": {"clause": "6(c)", "quote": "an invoice"}
+  },
+  {
+   "id": "d-7(b)-1",
+   "relation": "during",
+   "value": 12.0,
+   "unit": "month",
+   "at": {"clause": "7(b)", "quote": "For twelve (12) months after the date of this Agreement"},
+   "trigger": {"clause": "7(b)", "quote": "the date of this Agreement"}
+  },
+  {
+   "id": "d-9(a)-1",
+   "relation": "during",
+   "value": 2.0,
+   "unit": "year",
+   "at": {"clause": "9(a)", "quote": "for two (2) years from its effective date"},
+   "trigger": {"clause": "9(a)", "quote": "its effective date"}
+  },
+  {
+   "id": "d-9(a)-2",
+   "relation": "at_least_before",
+   "value": 30.0,
+   "unit": "day",
+   "at": {"clause": "9(a)", "quote": "thirty (30) days' written notice"}
+  },
+  {
+   "id": "d-9(b)-1",
+   "relation": "during",
+   "value": 5.0,
+   "unit": "year",
+   "at": {"clause": "9(b)", "quote": "for five (5) years after this Agreement ends"},
+   "trigger": {"clause": "9(b)", "quote": "this Agreement ends"}
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a-5(d)-1",
+   "kind": "fixed",
+   "value": "50000",
+   "currency": "USD",
+   "at": {"clause": "5(d)", "quote": "$50,000"}
+  },
+  {
+   "id": "a-8(c)-1",
+   "kind": "cap",
+   "value": "2000000",
+   "currency": "USD",
+   "at": {"clause": "8(c)", "quote": "$2,000,000"}
+  }
+ ]
+}

@@ -1,3 +1,8 @@
+"""Percentages in German text: "5 %", "zehn Prozent", "5 v. H.".
+
+``amount`` is in the unit that was written, ``fraction`` is what to multiply with: 25 and 0.0025 for 25 basis points.
+"""
+
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
 __license__ = "https://github.com/LexPredict/lexpredict-lexnlp/blob/2.3.0/LICENSE"
@@ -5,88 +10,43 @@ __version__ = "2.3.0"
 __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
-
-from collections.abc import Generator
-from decimal import Decimal
-
-import regex as re
+from collections.abc import Iterator
 
 from lexnlp.extract.common.annotations.percent_annotation import PercentAnnotation
-from lexnlp.extract.de.amounts import AmountParserDE
-
-amounts_parser = AmountParserDE()
-get_amounts = amounts_parser.parse
+from lexnlp.extract.common.numbers.extractors import find_percents
 
 
-PERCENT_UNITS_MAP = {
-    "prozent": Decimal(0.01),
-    "%": Decimal(0.01),
-}
-
-PERCENT_PTN = rf"""
-(?P<text>(?P<num_text>{amounts_parser.NUM_PTN})\s*(?P<unit_name>\w*prozent|%))(?:\W|$)
-"""
-PERCENT_PTN_RE = re.compile(PERCENT_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
-
-
-def get_percents(text: str, float_digits: int = 4) -> Generator[dict]:
+def get_percent_annotations(text: str, float_digits: int = 4, region: str | None = None) -> Iterator[PercentAnnotation]:
     """
-    Get percent usages within text.
-    :param text:
-    :param return_sources:
-    :param float_digits:
-    :return:
+    :param float_digits: decimals kept of a number that does not end, such as 1/3
+    :param region: country of the text, such as "CH", if known
     """
+    yield from find_percents(text, "de", float_digits, region)
+
+
+def get_percent_annotation_list(text: str, float_digits: int = 4, region: str | None = None) -> list[PercentAnnotation]:
+    return list(get_percent_annotations(text, float_digits, region))
+
+
+def get_percents(text: str, float_digits: int = 4) -> Iterator[dict]:
     for ant in get_percent_annotations(text, float_digits):
-        yield dict(
-            location_start=ant.coords[0],
-            location_end=ant.coords[1],
-            source_text=ant.text,
-            unit_name=ant.sign,
-            amount=ant.amount,
-            real_amount=ant.fraction,
-        )
-
-
-def get_percent_annotations(text: str, float_digits: int = 4) -> Generator[PercentAnnotation]:
-    """
-    Get percent usages within text.
-    :param text:
-    :param return_sources:
-    :param float_digits:
-    :return:
-    """
-    for match in PERCENT_PTN_RE.finditer(text):
-        capture = match.capturesdict()
-        amount_text = "".join(capture.get("num_text", ""))
-        unit_name = "".join(capture.get("unit_name", ""))
-        amount = list(get_amounts(amount_text, float_digits=float_digits))
-        if len(amount) != 1:
-            continue
-        amount = amount[0]
-        if "prozent" in unit_name.lower():
-            unit_name = "prozent"
-        real_amount = PERCENT_UNITS_MAP.get(unit_name, Decimal(0)) * amount
-
-        if float_digits:
-            real_amount = round(amount, float_digits)
-
-        yield PercentAnnotation(
-            coords=match.span(),
-            text="".join(capture.get("text", "")),
-            sign=unit_name,
-            amount=amount,
-            fraction=real_amount,
-            locale="de",
-        )
+        yield {
+            "location_start": ant.coords[0],
+            "location_end": ant.coords[1],
+            "source_text": ant.text,
+            "unit_name": ant.sign,
+            "amount": ant.amount,
+            "real_amount": ant.fraction,
+        }
 
 
 def get_percent_list(text: str, float_digits: int = 4) -> list[dict]:
     return list(get_percents(text, float_digits))
 
 
-def get_percent_annotation_list(
-    text: str,
-    float_digits: int = 4,
-) -> list[PercentAnnotation]:
-    return list(get_percent_annotations(text, float_digits))
+__all__ = [
+    "get_percent_annotation_list",
+    "get_percent_annotations",
+    "get_percent_list",
+    "get_percents",
+]

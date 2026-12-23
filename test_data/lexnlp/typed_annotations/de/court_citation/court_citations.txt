@@ -5,8 +5,9 @@ Bundesministeriums der Finanzen (BMF) vom 27.3.2003 IV A 6-S 2140-8/03 (BStBl I 
 aus Billigkeitsgründen abweichend festzusetzen.
 -------------------------------------------------------------------------------
 total=1
-0)locale=de
+..)locale=de
 0)coords=(217, 234)
+0)name=Bundessteuerblatt (sonstige gebräuchliche Verwendung)
 0)short_name=BStBl I 2003
 0)text=BStBl I 2003, 240
 0)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl I 2003
@@ -19,18 +20,42 @@ Wertungen des Gesetzes zuwiderläuft (vgl. Urteile des Bundesfinanzhofs - BFH -
 vom 4.6.2014 I R 21/13, BFHE 246, 130, BStBl II 2015, 293, Rz 10; BFH-Beschluss
 vom 12.7.2017 VI R 36/15, BFHE 258, 151, BStBl II 2017, 979)
 -------------------------------------------------------------------------------
-total=2
-0)coords=(198, 304)
-0)short_name=
-0)text=vgl. Urteile des Bundesfinanzhofs - BFH -\nvom 4.6.2014 I R 21/13, BFHE 246, 130, BStBl II 2015, 293, Rz 10
-0)get_cite()=/de/court citation/Deutschland, Rechtswesen: Bundesfinanzhof
+total=6
+0)coords=(253, 262)
+0)name=Bundesfinanzhof
+0)short_name=I R 21/13
+0)text=I R 21/13
+0)get_cite()=/de/court citation/Bundesfinanzhof/I R 21/13
 
-1)coords=(306, 379)
-1)short_name=BFH-Beschluss\nvom 12.7.2017 VI R 36/15
-1)text=BFH-Beschluss\nvom 12.7.2017 VI R 36/15, BFHE 258, 151, BStBl II 2017, 979
-1)get_cite()=/de/court citation/Deutschland, Rechtswesen: Bundesfinanzhof/BFH-Beschluss\nvom 12.7.2017 VI R 36/15
+1)coords=(264, 277)
+1)name=Sammlung der Entscheidungen des BFH
+1)short_name=BFHE 246
+1)text=BFHE 246, 130
+1)get_cite()=/de/court citation/Sammlung der Entscheidungen des BFH/BFHE 246
 
+2)coords=(279, 297)
+2)name=Bundessteuerblatt (sonstige gebräuchliche Verwendung)
+2)short_name=BStBl II 2015
+2)text=BStBl II 2015, 293
+2)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl II 2015
 
+3)coords=(334, 344)
+3)name=Bundesfinanzhof
+3)short_name=VI R 36/15
+3)text=VI R 36/15
+3)get_cite()=/de/court citation/Bundesfinanzhof/VI R 36/15
+
+4)coords=(346, 359)
+4)name=Sammlung der Entscheidungen des BFH
+4)short_name=BFHE 258
+4)text=BFHE 258, 151
+4)get_cite()=/de/court citation/Sammlung der Entscheidungen des BFH/BFHE 258
+
+5)coords=(361, 379)
+5)name=Bundessteuerblatt (sonstige gebräuchliche Verwendung)
+5)short_name=BStBl II 2017
+5)text=BStBl II 2017, 979
+5)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl II 2017
 
 
 -------------------------------------------------------------------------------
@@ -40,15 +65,17 @@ dortige Gewinn auf einem Forderungsverzicht beruhte, durch den der dortigen
 Klägerin keine Liquidität zugeflossen war.
 -------------------------------------------------------------------------------
 total=2
-0)coords=(18, 38)
-0)short_name=
-0)text=BFH hat im Urteil in
-0)get_cite()=/de/court citation/Deutschland, Rechtswesen: Bundesfinanzhof
+0)coords=(39, 52)
+0)name=Sammlung der Entscheidungen des BFH
+0)short_name=BFHE 238
+0)text=BFHE 238, 518
+0)get_cite()=/de/court citation/Sammlung der Entscheidungen des BFH/BFHE 238
 
-1)coords=(54, 265)
+1)coords=(54, 72)
+1)name=Bundessteuerblatt (sonstige gebräuchliche Verwendung)
 1)short_name=BStBl II 2013
+1)text=BStBl II 2013, 505
 1)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl II 2013
-
 
 
 -------------------------------------------------------------------------------
@@ -60,6 +87,7 @@ aus Billigkeitsgründen abweichend festzusetzen.
 -------------------------------------------------------------------------------
 total=1
 0)coords=(217, 234)
+0)name=Bundessteuerblatt (sonstige gebräuchliche Verwendung)
 0)short_name=BStBl I 2003
 0)text=BStBl I 2003, 240
 0)get_cite()=/de/court citation/Bundessteuerblatt (sonstige gebräuchliche Verwendung)/BStBl I 2003

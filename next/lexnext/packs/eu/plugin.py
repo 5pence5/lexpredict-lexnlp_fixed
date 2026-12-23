@@ -1,0 +1,193 @@
+"""Connects the pack to the core: one set of extractors for each language."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import Final
+
+from lexnext import Candidate, Context, ExtractorSpec, Link, Registry, TextView
+
+from .entities import companies, identifiers
+from .references import references
+from .rules import languages, rules
+from .values import values
+
+VERSION: Final = "1.0.0"
+_CITATIONS: Final = ("case", "legislation", "treaty", "rule", "court", "other")
+_IDENTIFIERS: Final = ("company", "tax", "bank", "security", "person", "other")
+_EVERYDAY: Final = "everyday"
+"""Data files may set ``everyday = false`` to leave money, dates, companies
+and clauses without a law to other extractors."""
+
+
+@dataclass(frozen=True, slots=True)
+class CompanyName:
+    """A company as the text names it."""
+
+    name: str
+    """The name without its legal form."""
+    form: str
+    """The legal form in its short spelling, such as ``GmbH``."""
+    form_code: str | None = None
+    """ISO 20275 (ELF) code of the legal form, when the pack knows it."""
+
+
+class References:
+    """Laws, cases, treaties, gazettes and courts."""
+
+    def __init__(self, language: str) -> None:
+        self._language = language
+        self.spec = ExtractorSpec(
+            id=f"eu.references.{language}",
+            version=VERSION,
+            kinds=frozenset(f"citation.{kind}" for kind in _CITATIONS),
+            locales=frozenset({language}),
+            relations=frozenset({"citation.antecedent"}),
+        )
+
+    def load(self) -> None:
+        """Read the rules and tables before the first document."""
+        references(self._language)
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield every reference and every court named."""
+        del context
+        reader = references(self._language)
+        # In a language shared with other packs, a bare "Section 5" is theirs to explain.
+        shared = not rules(self._language).data["language"].get(_EVERYDAY, True)
+        for number, mention in enumerate(reader.find(view.text)):
+            if shared and mention.value.form == "relative" and mention.value.work_id is None:
+                continue
+            links: tuple[Link, ...] = ()
+            if mention.antecedent is not None:
+                links = (Link(kind="citation.antecedent", key=str(mention.antecedent)),)
+            yield Candidate(
+                kind=f"citation.{mention.kind}",
+                start=mention.start,
+                end=mention.end,
+                value=mention.value,
+                raw_score=mention.raw_score,
+                rule_id=mention.rule_id,
+                key=str(number),
+                links=links,
+            )
+        for court in reader.courts(view.text):
+            yield Candidate(
+                kind="citation.court",
+                start=court.start,
+                end=court.end,
+                value=reader.court_value(court, view.text),
+                raw_score=0.95,
+                rule_id="court",
+            )
+
+
+class Amounts:
+    """Money, percentages and dates."""
+
+    def __init__(self, language: str) -> None:
+        self._language = language
+        self.spec = ExtractorSpec(
+            id=f"eu.values.{language}",
+            version=VERSION,
+            kinds=frozenset({"money", "percent", "date"}),
+            locales=frozenset({language}),
+        )
+
+    def load(self) -> None:
+        """Build the patterns before the first document."""
+        values(self._language)
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield amounts of money, percentages and dates."""
+        del context
+        reader = values(self._language)
+        for kind, find in (
+            ("money", reader.money),
+            ("percent", reader.percents),
+            ("date", reader.dates),
+        ):
+            for found in find(view.text):
+                yield Candidate(
+                    kind=kind,
+                    start=found.start,
+                    end=found.end,
+                    value=found.value,
+                    raw_score=0.95,
+                    rule_id=found.rule,
+                )
+
+
+class Companies:
+    """Companies named with their legal form."""
+
+    def __init__(self, language: str) -> None:
+        self._language = language
+        self.spec = ExtractorSpec(
+            id=f"eu.companies.{language}",
+            version=VERSION,
+            kinds=frozenset({"organization"}),
+            locales=frozenset({language}),
+        )
+
+    def load(self) -> None:
+        """Build the patterns before the first document."""
+        companies(self._language)
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield each company."""
+        del context
+        for found in companies(self._language).find(view.text):
+            yield Candidate(
+                kind="organization",
+                start=found.start,
+                end=found.end,
+                value=CompanyName(found.name, found.form, found.form_code),
+                raw_score=0.85,
+                rule_id=found.rule,
+            )
+
+
+class Identifiers:
+    """Company, tax and bank numbers: those of one language, or those of any."""
+
+    def __init__(self, language: str | None = None) -> None:
+        self._language = language
+        self.spec = ExtractorSpec(
+            id=f"eu.identifiers.{language or 'any'}",
+            version=VERSION,
+            kinds=frozenset(f"identifier.{what}" for what in _IDENTIFIERS),
+            locales=frozenset({language or "und"}),
+        )
+
+    def load(self) -> None:
+        """Build the patterns before the first document."""
+        identifiers(self._language)
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield each number."""
+        del context
+        for found in identifiers(self._language).find(view.text):
+            yield Candidate(
+                kind=f"identifier.{found.what}",
+                start=found.start,
+                end=found.end,
+                value=found.value,
+                raw_score=found.raw_score,
+                rule_id=found.rule_id,
+            )
+
+
+def register(registry: Registry) -> None:
+    """Add the extractors of every language that has a data file."""
+    registry.add_value("eu.company", CompanyName)
+    registry.add(Identifiers())
+    for language in languages():
+        data = rules(language).data
+        registry.add(References(language))
+        if data.get("identifier"):
+            registry.add(Identifiers(language))
+        if data["language"].get(_EVERYDAY, True):
+            registry.add(Amounts(language))
+            registry.add(Companies(language))

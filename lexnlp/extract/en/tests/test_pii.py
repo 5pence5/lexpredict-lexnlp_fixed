@@ -97,3 +97,20 @@ class TestPII:
         lexnlp_tests.test_extraction_func_on_test_data(
             get_pii, return_sources=True, test_data_path=self.test_path + "test_pii_list_source.csv"
         )
+
+
+def test_phones_after_zip_codes_and_before_notes():
+    cases = {
+        "Denver, CO80206 (303) 555-0135 (Name of agent)": ["(303) 555-0135"],
+        "Austin, Texas 78746 (512) 555-0135 Telephone (512) 555-0136 FAX": ["(512) 555-0135", "(512) 555-0136"],
+        "New York, NY 10118\n1-415-555-0155 (US)": ["(415) 555-0155"],
+        "Fax: +1 412 555-0190": ["(412) 555-0190"],
+        "Tel: 412 555 0190": ["(412) 555-0190"],
+    }
+    for text, phones in cases.items():
+        assert list(get_us_phones(text)) == phones, text
+
+
+def test_rows_of_numbers_are_not_phones():
+    for text in ("this lease;\n\n253\n254 1968, No. 15]", "Category D | 460 840 1300 | 460"):
+        assert list(get_us_phones(text)) == [], text

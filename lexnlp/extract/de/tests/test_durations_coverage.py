@@ -18,7 +18,7 @@ def test_get_duration_annotations_list_simple() -> None:
     assert len(actual) == 1
     ant = actual[0]
     assert isinstance(ant, DurationAnnotation)
-    assert ant.coords == (4, 26)
+    assert ant.coords == (5, 26)
     assert ant.duration_type == "jahren"
     assert ant.duration_type_en == "year"
     assert ant.amount == Decimal(25)
@@ -39,8 +39,8 @@ def test_get_duration_annotations_list_complex() -> None:
     ant = actual[0]
     assert ant.duration_days == Decimal("31.0017")
     assert ant.is_complex is True
-    assert ant.duration_type_en == "second"
-    assert ant.duration_type == "sekunden"
+    assert ant.duration_type_en == "day"
+    assert ant.duration_type == "tag"
     assert ant.value_dict == {"wochen": 4.0, "tage": 3.0, "sekunden": 151.0}
 
 
@@ -63,7 +63,7 @@ def test_unicode_lookalike_unit_match_is_skipped() -> None:
 def test_unicode_lookalike_dotted_capital_i_match_is_skipped() -> None:
     # U+0130 matches "i" case-insensitively, but lower() yields "i" + a
     # combining dot, which the case-sensitive lookup does not contain.
-    text = "Mİnute"
+    text = "3 Mİnuten"
     assert len(list(DeDurationParser.DURATION_PTN_RE.finditer(text))) == 1
     assert DeDurationParser.get_annotations(text) == []
 

@@ -17,41 +17,24 @@ from lexnlp.tests.typed_annotations_tests import TypedAnnotationsTester
 class TestGetDurations(AssertionMixin):
     def test_duration_prefix(self):
         text = """zur kurzfristigen Betreuung von Kindern im Sinne des § 32 Absatz 1,  die das 14. Lebensjahr noch nicht vollendet haben oder die wegen einer vor Vollendung des 25. Lebensjahres eingetretenen körperlichen, geistigen oder seelischen Behinderung außerstande sind, sich selbst zu unterhalten oder pflegebedürftigen Angehörigen des Arbeitnehmers, wenn die Betreuung aus zwingenden und beruflich veranlassten Gründen notwendig ist, auch wenn sie im privaten Haushalt des Arbeitnehmers stattfindet, soweit die Leistungen 600 Euro im Kalenderjahr nicht übersteigen;"""
-        res = get_duration_list(text=text)
-        self.assertCountEqual(
-            res,
+        # ages ("das 14. Lebensjahr") and a unit without a quantity ("im Kalenderjahr") are no durations
+        self.assertEqual([], get_duration_list(text=text))
+
+        res = get_duration_list("Die Vereinbarung gilt für zwei Kalenderjahre.")
+        self.assertEqual(
             [
                 {
-                    "location_start": 77,
-                    "location_end": 92,
-                    "source_text": "14. Lebensjahr",
-                    "unit_name_local": "jahr",
-                    "unit_name": "year",
-                    "unit_prefix": "lebens",
-                    "amount": 14.0,
-                    "amount_days": 5110.0,
-                },
-                {
-                    "location_start": 159,
-                    "location_end": 176,
-                    "source_text": "25. Lebensjahres",
-                    "unit_name_local": "jahres",
-                    "unit_name": "year",
-                    "unit_prefix": "lebens",
-                    "amount": 25.0,
-                    "amount_days": 9125.0,
-                },
-                {
-                    "location_start": 525,
-                    "location_end": 538,
-                    "source_text": "Kalenderjahr",
-                    "unit_name_local": "jahr",
+                    "location_start": 26,
+                    "location_end": 44,
+                    "source_text": "zwei Kalenderjahre",
+                    "unit_name_local": "jahre",
                     "unit_name": "year",
                     "unit_prefix": "kalender",
-                    "amount": 1,
-                    "amount_days": 365,
-                },
+                    "amount": 2,
+                    "amount_days": 730,
+                }
             ],
+            res,
         )
 
     def test_written_duration(self):
@@ -61,9 +44,9 @@ class TestGetDurations(AssertionMixin):
             res,
             [
                 {
-                    "location_start": 4,
+                    "location_start": 5,
                     "location_end": 26,
-                    "source_text": " fünfundzwanzig Jahren",
+                    "source_text": "fünfundzwanzig Jahren",
                     "unit_name_local": "jahren",
                     "unit_name": "year",
                     "unit_prefix": "",
@@ -74,7 +57,7 @@ class TestGetDurations(AssertionMixin):
         )
 
         ants = list(get_duration_annotations(text=text))
-        self.assertEqual((4, 26), ants[0].coords)
+        self.assertEqual((5, 26), ants[0].coords)
         self.assertEqual("fünfundzwanzig Jahren", ants[0].text.strip())
         self.assertEqual("jahren", ants[0].duration_type)
         self.assertEqual("year", ants[0].duration_type_en)
@@ -88,8 +71,8 @@ class TestGetDurations(AssertionMixin):
         self.assertEqual(1, len(ants))
         self.assertEqual(Decimal("31.0017"), ants[0].duration_days)
         self.assertTrue(ants[0].is_complex)
-        self.assertEqual("second", ants[0].duration_type_en)
-        self.assertEqual("sekunden", ants[0].duration_type)
+        self.assertEqual("day", ants[0].duration_type_en)
+        self.assertEqual("tag", ants[0].duration_type)
 
     def test_file_samples(self):
         tester = TypedAnnotationsTester()

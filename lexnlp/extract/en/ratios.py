@@ -1,10 +1,4 @@
-"""Ratio extraction for English.
-
-This module implements ratio extraction functionality in English.
-
-Todo:
-  * Improved unit tests and case coverage
-"""
+"""Ratios and multiples in English text: "3:1", "3.50 to 1.00", "2.5x"."""
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
@@ -13,68 +7,42 @@ __version__ = "2.3.0"
 __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
-
-from collections.abc import Generator
+from collections.abc import Iterator
 from decimal import Decimal
 
-import regex as re
-
 from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
-from lexnlp.extract.en.amounts import NUM_PTN, get_amounts
+from lexnlp.extract.common.numbers.extractors import find_ratios
 
-RATIO_PTN = r"""
-(({num_ptn_1})\s*
-(?:to|\:|/)\s*
-({num_ptn_2}))(?!\s*[ap].?m(?:\W|$))
-""".format(
-    num_ptn_1=NUM_PTN.replace("(?:(?:no|\\d{1,2})/100)?", "").replace("(?:\\W|$)", ""),
-    num_ptn_2=NUM_PTN.replace("(?:(?:no|\\d{1,2})/100)?", ""),
-)
-RATIO_PTN_RE = re.compile(RATIO_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
+
+def get_ratio_annotations(text: str, float_digits: int = 4, region: str | None = None) -> Iterator[RatioAnnotation]:
+    """
+    :param float_digits: decimals kept of a number that does not end, such as 1/3
+    :param region: country of the text, such as "CA", if known
+    """
+    yield from find_ratios(text, "en", float_digits, region)
+
+
+def get_ratio_annotation_list(text: str, float_digits: int = 4, region: str | None = None) -> list[RatioAnnotation]:
+    return list(get_ratio_annotations(text, float_digits, region))
 
 
 def get_ratios(
-    text: str,
-    return_sources: bool = False,
-    float_digits: int = 4,
-) -> Generator[tuple[Decimal, Decimal, Decimal] | tuple[Decimal, Decimal, Decimal, str]]:
-    for ant in get_ratio_annotations(text, float_digits=float_digits):
-        if return_sources:
-            yield ant.left, ant.right, ant.ratio, ant.text
-        else:
-            yield ant.left, ant.right, ant.ratio
+    text: str, return_sources: bool = False, float_digits: int = 4
+) -> Iterator[tuple[Decimal, Decimal, Decimal] | tuple[Decimal, Decimal, Decimal, str]]:
+    """Yield (left, right, ratio), with ``return_sources`` also the text."""
+    for ant in get_ratio_annotations(text, float_digits):
+        yield (ant.left, ant.right, ant.ratio, ant.text) if return_sources else (ant.left, ant.right, ant.ratio)
 
 
 def get_ratio_list(
-    text: str,
-    return_sources: bool = False,
-    float_digits: int = 4,
+    text: str, return_sources: bool = False, float_digits: int = 4
 ) -> list[tuple[Decimal, Decimal, Decimal] | tuple[Decimal, Decimal, Decimal, str]]:
-    """ """
     return list(get_ratios(text, return_sources, float_digits))
 
 
-def get_ratio_annotations(
-    text: str,
-    float_digits: int = 4,
-) -> Generator[RatioAnnotation]:
-    for match in RATIO_PTN_RE.finditer(text.lower()):
-        source_text, ratio_1_text, ratio_2_text = match.groups()
-        amount_1: list[Decimal] = list(get_amounts(ratio_1_text, float_digits=float_digits))
-        amount_2: list[Decimal] = list(get_amounts(ratio_2_text, float_digits=float_digits))
-        if len(amount_1) != 1 or len(amount_2) != 1:
-            continue
-        amount_1: Decimal = amount_1[0]
-        amount_2: Decimal = amount_2[0]
-        if amount_1 == 0 or amount_2 == 0:
-            continue
-        total = amount_1 / amount_2
-        ant = RatioAnnotation(coords=match.span(), text=source_text.strip(), left=amount_1, right=amount_2, ratio=total)
-        yield ant
-
-
-def get_ratio_annotation_list(
-    text: str,
-    float_digits: int = 4,
-) -> list[RatioAnnotation]:
-    return list(get_ratio_annotations(text, float_digits))
+__all__ = [
+    "get_ratio_annotation_list",
+    "get_ratio_annotations",
+    "get_ratio_list",
+    "get_ratios",
+]

@@ -1,0 +1,2578 @@
+# Dutch, for the Netherlands and for Belgium. README.md in the pack explains every field. Sources: SOURCES-nl.md.
+
+[language]
+name = "Dutch"
+country = "nl"
+capital_names = true
+
+# The two countries share names such as "Grondwet" and "Burgerlijk Wetboek": the text shows which is meant.
+[countries]
+nl = '(?<!\w)(?:Hoge Raad|HR \d|Awb|[Gg]erechtshof|CRvB|Centrale Raad van Beroep|Afdeling bestuursrechtspraak|ABRvS|Stb\.|Stcrt\.|Staatscourant|ECLI:NL:|Nederlandse?|Nederland|\d:\d{1,3}[a-z]? (?:lid \d |aanhef |onder [a-z] )?BW|Tweede Kamer|KvK|[Kk]antonrechter)'
+be = '(?<!\w)(?:Grondwettelijk Hof|GwH|Arbitragehof|Hof van [Cc]assatie|Belgisch(?:e)?|België|B\.S\.|ECLI:BE:|Gerechtelijk Wetboek|Ger\. ?W\.|[Hh]of van beroep|[Aa]rbeidshof|[Aa]rbeidsrechtbank|[Oo]ndernemingsrechtbank|Vlaamse?|Waalse?|Brusselse?|KBO|ordonnantie|[Pp]rejudiciële vraag gesteld door|(?:arrest )?nr\. \d{1,3}/(?:19|20)\d{2}(?= van| \)|\.| \()|[AB]\.\d{1,2}(?:\.\d{1,2}){0,3}\.|artikel(?:en)? 10(?:,| en) 11(?:,| en| van de Grondwet)|artikel(?:en)? (?:14[3-9]|1[5-9]\d)(?: en \d{1,3})? van de Grondwet|[Hh]et verwijzende rechtscollege|bestreden (?:wet|decreet|artikelen|bepaling(?:en)?) (?:schend|is|zijn)|wet van \d{1,2} <month> \d{4} «|gecoördineerde wetten|besluit van de Regent|koninklijk besluit van \d{1,2} <month> \d{4}|[Aa]rtikel \d{1,4}(?:bis|ter|quater)?(?:/\d{1,2})?,? § ?\d|RvV|Vreemdelingenwet van|Dienst Vreemdelingenzaken|gewest|BVBA|bvba|CVBA|RPR|Antwerpen|Gent|Brussel(?=,? (?:is|heeft|\d{4}|,))|btw BE|wegcode|parket|CAO nr\. \d{1,3}|NAR)(?!\w)'
+
+[ordinals]
+1 = ["eerste", "1e", "1ste"]
+2 = ["tweede", "2e", "2de"]
+3 = ["derde", "3e", "3de"]
+4 = ["vierde", "4e", "4de"]
+5 = ["vijfde", "5e", "5de"]
+6 = ["zesde", "6e", "6de"]
+7 = ["zevende", "7e", "7de"]
+8 = ["achtste", "8e", "8ste"]
+9 = ["negende", "9e", "9de"]
+10 = ["tiende", "10e", "10de"]
+11 = ["elfde", "11e", "11de"]
+12 = ["twaalfde", "12e", "12de"]
+13 = ["dertiende", "13e", "13de"]
+14 = ["veertiende", "14e", "14de"]
+15 = ["vijftiende", "15e", "15de"]
+16 = ["zestiende", "16e", "16de"]
+17 = ["zeventiende"]
+18 = ["achttiende"]
+19 = ["negentiende"]
+20 = ["twintigste"]
+
+[macros]
+nr = '(?:zaak ?(?:nummers?|nrs?\.?)|rolnummers?|rolnrs?\.?|nummers?|nrs?\.|nr|no\.|n°|A\.?R\.?(?: nr\.)?|rep\.nr\.)'
+ruling = '(?:arrest(?:en)?|vonnis(?:sen)?|uitspra(?:ak|ken)|beschikking(?:en)?|conclusie|tussenarrest|tussenvonnis|tussenuitspraak)'
+point = '(?:rov\.|r\. ?o\.|r\.ov\.|ro\.?|rechtsoverweging(?:en)?|overweging(?:en)?|punt(?:en)?|par\.|nrs?\.) ?(?P<point>[AB]?\.?\d{1,3}(?:\.\d{1,3}){0,4})'
+suffix = '(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies|undecies|duodecies|terdecies)'
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " ", "'", "’"]
+compound = true
+links = ["en", "ën"]
+articles = ["een", "één", "eén", "'n"]
+
+[numbers.words]
+0 = ["nul"]
+1 = ["een", "één", "eén"]
+2 = ["twee"]
+3 = ["drie"]
+4 = ["vier"]
+5 = ["vijf"]
+6 = ["zes"]
+7 = ["zeven"]
+8 = ["acht"]
+9 = ["negen"]
+10 = ["tien"]
+11 = ["elf"]
+12 = ["twaalf"]
+13 = ["dertien"]
+14 = ["veertien"]
+15 = ["vijftien"]
+16 = ["zestien"]
+17 = ["zeventien"]
+18 = ["achttien"]
+19 = ["negentien"]
+20 = ["twintig"]
+30 = ["dertig"]
+40 = ["veertig"]
+50 = ["vijftig"]
+60 = ["zestig"]
+70 = ["zeventig"]
+80 = ["tachtig"]
+90 = ["negentig"]
+
+[numbers.multipliers]
+100 = ["honderd"]
+1000 = ["duizend"]
+1000000 = ["miljoen(|en)"]
+1000000000 = ["miljard(|en)"]
+
+[money]
+cents = ["cent(|en)", "eurocent(|en)"]
+cents_link = ["en"]
+not_after = '(?<=[€ƒ$£f.]) ?\d|(?<=NLG|EUR|USD|GBP) ?\d|(?<=\df)|(?<=\d\sf)'   # "2024 € 211": the sign belongs to what follows
+
+[money.currencies]
+EUR = ["euro(|'s)", "EUR", "€", "Euro"]
+NLG = ["NLG", "ƒ", "Hfl.", "hfl.", "Hfl", "f", "f.", "fl.", "gulden"]
+BEF = ["BEF", "Belgische frank(|en)", "BF", "Bfr.", "frank"]
+USD = ["USD", "US$", "$", "Amerikaanse dollar(|s)", "US dollar(|s)", "dollar(|s)"]
+GBP = ["GBP", "£", "Britse pond(|en)", "pond(|en) sterling", "Engelse ponden"]
+CHF = ["CHF", "Zwitserse frank(|en)"]
+DEM = ["DEM", "DM", "Duitse mark(|en)"]
+SEK = ["SEK", "Zweedse kro(on|nen)"]
+DKK = ["DKK", "Deense kro(on|nen)"]
+PLN = ["PLN"]
+JPY = ["JPY"]
+AWG = ["AWG", "Afl."]
+ANG = ["ANG", "NAf"]
+
+[money.scales]
+3 = ["k", "duizend"]
+6 = ["miljoen", "mln.", "mln", "mio.", "mio", "M"]
+9 = ["miljard", "mld.", "mld", "mrd."]
+
+[percent]
+words = ["procent", "pct.", "pct", "ten honderd", "t.h.", "procentpunt(|en)", "%-punt(|en)"]
+
+[dates]
+months = [
+  ["januari", "jan."], ["februari", "feb.", "febr."], ["maart", "mrt.", "mrt"], ["april", "apr."], ["mei"], ["juni", "jun."],
+  ["juli", "jul."], ["augustus", "aug."], ["september", "sept.", "sep."], ["oktober", "okt."], ["november", "nov."], ["december", "dec."],
+]
+written = ['\d{1,2} <month> \d{4}']
+patterns = [
+  '(?<!\w)(?:(?P<day>\d{1,2}) ?)?(?P<month><month>)(?: van het jaar)? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<day>[a-zé]{3,20}) (?P<month><month>) (?P<year_words>tweeduizend(?: ?(?:en|ën))?\w*|negentienhonderd\w*)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+said = '(?<!\w)(?:dat|datzelfde|dit|voormelde?|voornoemde?|genoemde?|bedoelde?|laatstgenoemde?) (?:[Aa]rtikel|[Aa]rt\.)'
+# "Gemeentewet:" before a list, "In artikel 5 van de wet … worden de volgende wijzigingen aangebracht:"
+amends = '(?:(?:wordt|worden) (?:als volgt gewijzigd|de volgende wijzigingen aangebracht) ?:|(?:[Ww]et(?:|boek)|[Bb]esluit|[Rr]egeling|[Dd]ecreet|[A-Z][A-Za-z]?[wbv])(?: \d{4})? ?:[ \t]{0,8}\n(?=\s{0,40}(?:(?:[a-z]{1,2}|\d{1,3})[.)°]|[-–•*])))'
+amends_end = '\n[^\S\n]{0,40}\n(?!\s{0,60}(?:(?:[a-z]{1,2}|\d{1,3})[.)°]|[-–•*„“"§]|[A-Z]{1,2}\.?\s|(?:(?:[Aa]an|[Ii]n|[Nn]a|[Vv]oor|[Oo]nder) )?[Aa]rtikel))|(?:\n| {3})(?:[Aa]rtikel|ARTIKEL|Art\.) (?:\d{1,3}|[IVXL]{1,7})(?:\.? ?\n| {2})'
+suffix_join = ""
+suffixes = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "nonies", "decies", "undecies", "duodecies", "terdecies"]
+strip = "°º)"
+trim = '(?<=\d)o(?!\w)'
+separator = '(?:, ?)?(?:en/of|en|of|dan wel|alsmede|alsook|evenals|respectievelijk|resp\.|onderscheidenlijk|noch|juncto|jo\.?|j°|jis\.?|j[oº]\.?)(?!\w)(?: (?:het|de|van|van het|van de|in|aan|met)(?!\w))?|,(?: (?:het|de|van|van het)(?!\w)(?= ?(?:\w{3,12} lid|art)))?'
+range = '(?:tot en met|t/m|t\.e\.m\.|tot|tem)(?!\w)(?: (?:het|de|artikel|art\.)(?!\w))?|[-–—](?=\d|[a-z]\b)'
+joiner = '(?:,? ?(?:juncto|jo\.?|jº\.?|j°|jis\.?|in samenhang (?:gelezen |bezien )?met|(?:gelezen )?in (?:samenhang|verbinding|combinatie) met|in verband met|i\.v\.m\.|jcto\.?))(?: (?:het bepaalde in |het )?(?=art))'
+following = '(?:(?:en )?(?:e\.v\.|ev\.?|vv\.|v\.|volgende|verder))(?!\w)'
+outward = ',? ?van (?:het |de |dat |dit |genoemd |voornoemd |datzelfde |hetzelfde |het genoemde )?'
+outward_next = 'van (?:het |de |dat |dit |genoemd |voornoemd |datzelfde |hetzelfde |het genoemde )?'
+link = '(?: ?(?:e\.v\.|ev\.|vv?\.))?(?:,? (?:(?:voor)?laatste) (?:lid|volzin|zin|alinea|zinsnede|gedachtestreepje|streepje))?,?(?:,? ?\(?(?:van|uit|in|bij|der|ingevolge|krachtens|volgens)(?: (?:de|het|dit|deze|die|dat|genoemde?|voornoemde?|voormelde?))?(?: (?:genoemde?|voornoemde?|voormelde?|hiervoor genoemde?|Belgisch(?:e)?|Nederlandse?|huidige?|nieuwe?|oude?|toenmalige?|vroegere?|gewijzigde?|gecoördineerde?))?)?(?: ?\((?:oud|nieuw|oude tekst|nieuwe tekst)\))?(?: (?:oud|nieuw)(?= [A-Z]))?'
+link_back = '(?: (?:wordt|worden) (?:in|na|aan|onder|voor) |:?\s{1,3}[a-z]\.\s{1,3}|[\s,:(]{1,3})'
+unknown_law = '(?:(?:de )?[Cc]ao(?! ?nr)|CAO(?! ?nr)|APV|[Aa]lgemene (?:[Pp]laatselijke [Vv]erordening|voorwaarden)|[Bb]estemmingsplan|[Ss]tatuten|[Pp]lanregels|[Pp]lanvoorschriften|[Bb]eleidsregels?|Vc 2000|Vreemdelingencirculaire(?: 2000)?|[Hh]uishoudelijk reglement|[Ss]plitsingsreglement|[Mm]odelreglement|[Pp]rocesreglement|wetgevend koninklijk besluit)(?!\w)'
+foreign_law = '(?:Verdrag|[Vv]erdrag) (?:van(?! Aarhus| Århus)|inzake|betreffende|tussen|over|nopens) (?:de |het )?\w{2,40}|(?<!\w)(?:Spaanse|Duitse|Franse|Italiaanse|Poolse|Portugese|Oostenrijkse|Griekse|Hongaarse|Turkse|Marokkaanse|Engelse) (?:[Gg]rondwet|[Bb]urgerlijk [Ww]etboek|[Ww]etboek van \w{3,20}|wet(?!\w))'
+
+[[provisions.unit]]
+name = "annex"
+words = ["bijlage(|n)"]
+plural = ["bijlagen"]
+patterns = ['[IVXLCDM]{1,7}(?:[A-Z]|-\d{1,2})?(?!\w)', '\d{1,3}[a-z]?(?!\w)', '[A-Z](?![\w\x27’])']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "title"
+words = ["(t|T)itel"]
+patterns = ['\d{1,2}(?:\.\d{1,2}[A-Za-z]?){0,2}(?!\w)', '[IVXL]{1,6}(?!\w)[a-z]?(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "chapter"
+words = ["(h|H)oofdstuk(|ken)"]
+plural = ["hoofdstukken"]
+patterns = ['\d{1,2}[a-zA-Z]?(?:\.\d{1,2})?(?!\w)', '[IVXL]{1,6}[a-zA-Z]?(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "section"
+words = ["(a|A)fdeling(|en)"]
+plural = ["afdelingen"]
+patterns = ['\d{1,2}[A-Za-z]?(?:[.:]\d{1,2}[A-Za-z]?){0,3}(?!\w)', '[IVXL]{1,6}(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "article"
+lettered = true
+words = ["artikel(en|s|)", "art.", "artt.", "art", "artt", "arts."]
+plural = ["artikelen", "artikels", "artt.", "artt", "arts."]
+patterns = [
+  '\d{1,2}[aA]?:\d{1,4}(?:\.\d{1,3})?[a-z]{0,3}(?!\w)',
+  '[IVX]{1,5}\.\d{1,3}(?:[./]\d{1,2}){0,2}(?!\w)',
+  '\d{1,4}[a-z]{0,2}(?:\.\d{1,4}){1,4}[a-z]{0,2}(?!\w)',
+  '\d{1,4}(?:[a-z]{1,2}(?!\w)|(?:[ -]?<suffix>)?(?:/\d{1,3}(?:<suffix>)?){0,3}(?!\w))[°º]?',
+  '[IVXLCDM]{1,7}(?![\w.])',
+  '[RLD]\.? ?\d{3}(?:-\d{1,3}){1,2}',
+]
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["(considerans|considerans,) overweging(|en)", "overweging(|en)"]
+plural = ["overwegingen"]
+patterns = ['\(?\d{1,3}\)?(?![\w.])(?! (?:tot en met|t/m|en|tot) \d{1,2}\.\d)']
+shapes = []
+opens = true
+
+# "artikel 26, § 2, tweede lid" (Belgium): a lid inside a paragraph is a subparagraph
+[[provisions.unit]]
+name = "paragraph"
+words = ["§", "§§", "paragra(af|fen)", "par."]
+plural = ["§§", "paragrafen"]
+patterns = ['\d{1,3}(?:[ -]?<suffix>)?(?:/\d{1,2})?(?!\w)(?!\.\d)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "paragraph"
+again = "subparagraph"
+words = ["lid", "leden"]
+plural = ["leden"]
+patterns = ['\(?\d{1,3}(?:[a-z]{1,2}(?!\w)|[ -]?<suffix>(?!\w))?\)?(?!\w)(?!\.\d)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["alinea(|'s)"]
+plural = ["alinea's"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+# Belgium counts "1°, 2°" first and letters inside: "artikel 4, 3°, b)"
+[[provisions.unit]]
+name = "number"
+words = ["ten"]
+patterns = ['\d{1,3}[°º](?:[ /]?<suffix>)?']
+shapes = []
+alone = '(\d{1,3}[°º](?:[ /]?<suffix>)?)'
+
+[[provisions.unit]]
+name = "letter"
+words = ["(aanhef|aanhef,) (en |)(onder|sub|onderdeel|letter|onderdelen)", "onder", "sub", "onderde(el|len)", "letter(|s)", "lit."]
+plural = ["onderdelen", "letters", "aanhef en onderdelen"]
+patterns = ['\(?[a-z]{1,2}(?:[ -]?<suffix>)?(?:\.\d{1,2})?\)', '(?:[a-z]|aa|bb|cc|dd|ee|ff|gg|hh|ii|jj|kk|ll|mm|nn|oo|pp|qq|rr|ss|tt|a[b-kmo-z])(?:\d{1,2})?(?![\w\x27’]|\.\w)', '[A-Z](?![\w\x27’.])\)?', '"[a-z]"']
+shapes = []
+alone = '([a-h]\))'
+
+[[provisions.unit]]
+name = "number"
+words = ["(aanhef|aanhef,) (en |)(onder|sub|onderdeel)", "onder", "sub", "onderdeel", "nummer", "ten"]
+patterns = ['\d{1,3}(?:[°ºo]|e(?!\w)|\))?(?![\w:]|\.\d)']
+shapes = []
+alone = '(\d{1,3}[°º](?:[ /]?<suffix>)?)'
+
+[[provisions.unit]]
+name = "point"
+words = ["onder", "sub"]
+patterns = ['\(?(?:x{0,2}(?:ix|iv|v?i{0,3}))(?<=[ivx])\)']
+shapes = []
+
+[[provisions.unit]]
+name = "point"
+words = ["punt(|en)"]
+plural = ["punten"]
+patterns = ['\(?(?:x{0,2}(?:ix|iv|v?i{0,3}))(?<=[ivx])\)', '\d{1,3}(?:\.\d{1,3}){0,3}\)?(?!\w)', '\(?[a-z]\)', '[a-z](?![\w\x27’]|\.\w)']
+shapes = []
+
+[[provisions.unit]]
+name = "indent"
+words = ["gedachtestreepje(|s)", "streepje(|s)"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "sentence"
+words = ["volzin(|nen)", "zin(|nen)", "zinsnede"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+# "artikel 5, onder d), i), ii) en v)": the roman number sits inside the letter
+[[provisions.tight]]
+after = "letter"
+unit = "point"
+pattern = ',?\s{0,2}((?:x{0,2}(?:ix|iv|v?i{1,3}|v))\))'
+
+# "artikel 7(1)(a)", mostly after English models
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '\s?\((\d{1,2})\)'
+
+[pointing]
+stand_ins = { "hiervan" = ["wet", "richtlijn", "verordening", "besluit", "decreet", "verdrag", "wetboek"], "ervan" = ["wet", "richtlijn", "verordening", "besluit", "decreet", "verdrag", "wetboek"] }
+own = '(?:van |in |bij |ingevolge |krachtens )?(?:deze|dit|onderhavige?|de onderhavige) (?:verordening|richtlijn|beschikking|wet|wetboek|besluit|regeling|overeenkomst|contract|akte|reglement|verdrag|statuten|algemene voorwaarden|decreet|ordonnantie)(?!\w)'
+same = '(?:dezelfde|die|diezelfde|datzelfde|hetzelfde|genoemde?|voornoemde?|voormelde?|eerdergenoemde?|bovengenoemde?|bedoelde?|dat) (?P<what>verordening|richtlijn|beschikking|kaderbesluit|besluit|wetboek|wet|decreet|verdrag)(?!\w)(?! (?:van \d|\d|nr))|(?P<what_e>hiervan|ervan)(?!\w)'
+amending = '(?:gewijzigd|vervangen|ingevoegd|ingetrokken|opgeheven|vernietigd|hersteld|toegevoegd|aangevuld|genummerd|laatstelijk gewijzigd) (?:bij|door) (?:de |het )?(?:artikel \d{1,3} van (?:de|het) )?'
+same_inside = true
+# "(hierna : de Wegverkeerswet)", "(hierna: het algemeen procedurereglement)"
+alias = '\((?:hierna|verder|voortaan)(?: (?:ook|verkort|te noemen|genoemd|aangeduid als|kortweg|telkens|gezamenlijk)){0,2} ?[:,]? ?(?:(?:de|het) )?["“”„‘’\x27«]? ?(?P<alias>W[A-Z][A-Za-z]{0,3}|[A-Z]{1,5}[wb]|(?:(?:[Aa]lgemeen|[Nn]ieuwe?|[Oo]ude) )?[\w-]{0,40}(?:wet|[Ww]etboek|[Dd]ecreet|[Bb]esluit|[Rr]ichtlijn|[Vv]erordening|[Rr]eglement|[Rr]egeling|[Vv]erdrag|[Cc]onventie|[Oo]rdonnantie|[Cc]odex))["“”‘’\x27»]? ?\)'
+alias_form = '(?:A[A-Z]?[Wwv]|W[A-Za-z]|[A-Z][a-z]?[Ww]|U?AVG|GDPR|B[A-Za-z]*b|WvS|DSA|DMA|[A-Z]\w*wet|[A-Z]\w*besluit).{0,12}'
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["EU", "EG", "EEG", "EGKS", "Euratom", "EGA", "JBZ", "GBVB"]
+number = '(?:nrs?\.?|nummers?|no\.|n°)'
+and = '(?:en|of|alsmede|dan wel|respectievelijk)'
+bare = "RLD"
+issuer = '(?:van (?:de Raad|de Commissie|het Europees Parlement en de Raad)|EU|EG|EEG)'
+
+[eu.words]
+R = ["(|uitvoerings|raads|basis)verordening(|en)", "gedelegeerde verordening(|en)", "Vo.", "Vo"]
+L = ["(|kader|uitvoerings)richtlijn(|en)", "gedelegeerde richtlijn(|en)", "RL", "Rl.", "Rl"]
+D = ["(|uitvoerings|kader)besluit(|en)", "gedelegeerd besluit", "beschikking(|en)"]
+E = ["gemeenschappelijk optreden", "gemeenschappelijk standpunt"]
+H = ["aanbeveling(|en)"]
+
+[eu_cases]
+prefix = '(?:in )?(?:de )?(?:gevoegde )?za(?:ak|ken)(?: nrs?\.)?'
+pinpoint = 'punt(?:en)?|§§?|rechtsoverweging(?:en)?'
+lead = '(?:(?:HvJ|Hof van Justitie)(?: ?(?:van de )?(?:EU|EG|EEG|Europese Unie))?|arrest(?:en)?|beschikking(?:en)?|conclusie|advies)(?: van het Hof)?,?(?: van| d\.d\.)? ?<date>,?(?: [^;\n]{0,200}?)?[ ,(]{0,3}(?<!artikel\s)(?<!artikelen\s)(?<!art\.\s)'
+lead_next = '(?<=van\s)<date>,(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
+joined = 'gevoegde'
+range = 'tot en met|t/m|tot|[-–]'
+tail = '(?:,? ?\(?(?:Jurispr\.?|Jur\.) ?(?:\d{4},? )?(?:blz\. ?|p\. ?)?(?:I{1,2} ?[-–‑] ?)?(?:A-)?\d{1,5}\)?)'
+
+# ---------------------------------------------------------------- courts of the Netherlands
+
+[[court]]
+id = "hr"
+name = "Hoge Raad"
+names = ["Hoge Raad(| der Nederlanden)"]
+abbr = ["HR"]
+
+[[court]]
+id = "rvs"
+name = "Raad van State"
+names = ["Afdeling bestuursrechtspraak van de Raad van State", "Afdeling bestuursrechtspraak", "Afdeling rechtspraak van de Raad van State", "Raad van State"]
+abbr = ["ABRvS", "ABRS", "AbRvS", "ABRvSt", "RvS", "R.v.St.", "RvSt"]
+
+[[court]]
+id = "crvb"
+name = "Centrale Raad van Beroep"
+names = ["Centrale Raad van Beroep"]
+abbr = ["CRvB"]
+
+[[court]]
+id = "cbb"
+name = "College van Beroep voor het bedrijfsleven"
+names = ["College van Beroep voor het (b|B)edrijfsleven"]
+abbr = ["CBb", "CBB"]
+
+[[court]]
+id = "tariefcommissie"
+name = "Tariefcommissie"
+names = ["Tariefcommissie"]
+
+[[court]]
+id = "gerechtshof"
+name = "Gerechtshof"
+names = ["Gerechtshof(| te)", "Hof(| te)"]
+place = true
+link = 'te|in'
+places = '(?:Amsterdam|Arnhem[- ]Leeuwarden|Arnhem|Leeuwarden|Den Haag|[\x27’‘]s[- ]Gravenhage|[\x27’‘]s[- ]Hertogenbosch|Den Bosch|AMSTERDAM|ARNHEM[- ]LEEUWARDEN|ARNHEM|LEEUWARDEN|DEN HAAG|[\x27’‘][Ss][- ]GRAVENHAGE|[\x27’‘][Ss][- ]HERTOGENBOSCH)'
+
+[[court]]
+id = "ondernemingskamer"
+name = "Ondernemingskamer van het Gerechtshof Amsterdam"
+names = ["Ondernemingskamer(| van het gerechtshof (te |)Amsterdam)"]
+
+[[court]]
+id = "rechtbank"
+name = "Rechtbank"
+names = ["Rechtbank", "Arrondissementsrechtbank", "Kantonrechter", "voorzieningenrechter van de rechtbank", "Kantongerecht"]
+abbr = ["Rb.", "Rb", "Ktr.", "Vzr.", "Vzr. Rb.", "Pres. Rb.", "Rechtb."]
+place = true
+link = 'te|in'
+places = '(?:Alkmaar|Almelo|Amsterdam|Arnhem|Assen|Breda|Den Haag|Den Bosch|Dordrecht|Gelderland|Groningen|Haarlem|[\x27’‘]s[- ]Gravenhage|[\x27’‘]s[- ]Hertogenbosch|Leeuwarden|Limburg|Maastricht|Middelburg|Midden[- ]Nederland|Noord[- ]Holland|Noord[- ]Nederland|Oost[- ]Brabant|Oost[- ]Nederland|Overijssel|Roermond|Rotterdam|Utrecht|Zeeland[- ]West[- ]Brabant|Zutphen|Zwolle(?:[- ]Lelystad)?|Eindhoven|Tilburg|Nijmegen|Enschede|Hilversum|Leiden|Lelystad|Almere|AMSTERDAM|DEN HAAG|GELDERLAND|LIMBURG|MIDDEN[- ]NEDERLAND|NOORD[- ]HOLLAND|NOORD[- ]NEDERLAND|OOST[- ]BRABANT|OVERIJSSEL|ROTTERDAM|ZEELAND[- ]WEST[- ]BRABANT|UTRECHT|ARNHEM|HAARLEM|BREDA|[\x27’‘][Ss][- ]GRAVENHAGE|[\x27’‘][Ss][- ]HERTOGENBOSCH|MAASTRICHT|ROERMOND|GRONINGEN|LEEUWARDEN|ASSEN|ZUTPHEN|ALKMAAR|DORDRECHT|MIDDELBURG)'
+
+[[court]]
+id = "gem-hof"
+name = "Gemeenschappelijk Hof van Justitie van Aruba, Curaçao, Sint Maarten en van Bonaire, Sint Eustatius en Saba"
+names = ["Gemeenschappelijk Hof van Justitie(| van Aruba, Curaçao, Sint Maarten en van Bonaire, Sint Eustatius en Saba)", "Gemeenschappelijk Hof van Justitie van de Nederlandse Antillen en Aruba"]
+abbr = ["GHvJ"]
+
+[[court]]
+id = "gea"
+name = "Gerecht in eerste aanleg van"
+names = ["Gerecht in (e|E)erste (a|A)anleg"]
+place = true
+link = 'van|te'
+places = '(?:Aruba|Curaçao|Sint Maarten|Bonaire(?:, Sint Eustatius en Saba)?)'
+
+[[court]]
+id = "ctg"
+name = "Centraal Tuchtcollege voor de Gezondheidszorg"
+names = ["Centraal Tuchtcollege voor de Gezondheidszorg"]
+abbr = ["CTG"]
+
+[[court]]
+id = "hof-discipline"
+name = "Hof van Discipline"
+names = ["Hof van Discipline"]
+
+[[court]]
+id = "raad-discipline"
+name = "Raad van Discipline"
+names = ["Raad van Discipline"]
+
+[[court]]
+id = "benelux-hof"
+name = "Benelux-Gerechtshof"
+names = ["Benelux(-| )Gerechtshof"]
+abbr = ["BenGH", "BenGerH"]
+
+# ---------------------------------------------------------------- courts of Belgium
+
+[[court]]
+id = "gwh"
+name = "Grondwettelijk Hof"
+names = ["Grondwettelijk Hof", "Arbitragehof"]
+abbr = ["GwH", "Arbitragehof"]
+
+[[court]]
+id = "cass"
+name = "Hof van Cassatie"
+names = ["Hof van (c|C)assatie"]
+abbr = ["Cass."]
+
+[[court]]
+id = "hvb"
+name = "Hof van beroep te"
+names = ["Hof van (b|B)eroep"]
+place = true
+link = 'te|van|in'
+places = '(?:Antwerpen|Brussel|Gent|Luik|Bergen|ANTWERPEN|BRUSSEL|GENT|LUIK|BERGEN)'
+
+[[court]]
+id = "arbeidshof"
+name = "Arbeidshof te"
+names = ["Arbeidshof", "Arbh."]
+place = true
+link = 'te|van|in'
+places = '(?:Antwerpen|Brussel|Gent|Luik|Bergen)'
+
+[[court]]
+id = "marktenhof"
+name = "Marktenhof"
+names = ["Marktenhof"]
+
+[[court]]
+id = "hof-assisen"
+name = "Hof van assisen van de provincie"
+names = ["Hof van (a|A)ssisen"]
+place = true
+link = 'van(?: de provincie)?|te'
+
+[[court]]
+id = "rea"
+name = "Rechtbank van eerste aanleg te"
+names = ["(Nederlandstalige |Franstalige |)Rechtbank van (e|E)erste (a|A)anleg"]
+place = true
+link = 'te|van|in'
+
+[[court]]
+id = "ondernemingsrechtbank"
+name = "Ondernemingsrechtbank te"
+names = ["(Nederlandstalige |Franstalige |)Ondernemingsrechtbank", "Rechtbank van (k|K)oophandel"]
+abbr = ["Orb.", "Kh."]
+place = true
+link = 'te|van|in'
+
+[[court]]
+id = "arbeidsrechtbank"
+name = "Arbeidsrechtbank te"
+names = ["(Nederlandstalige |Franstalige |)Arbeidsrechtbank"]
+abbr = ["Arbrb."]
+place = true
+link = 'te|van|in'
+
+[[court]]
+id = "correctionele-rechtbank"
+name = "Correctionele rechtbank te"
+names = ["Correctionele rechtbank"]
+abbr = ["Corr."]
+place = true
+link = 'te|van|in'
+
+[[court]]
+id = "politierechtbank"
+name = "Politierechtbank te"
+names = ["(Nederlandstalige |Franstalige |)Politierechtbank"]
+abbr = ["Pol."]
+place = true
+link = 'te|van|in'
+
+[[court]]
+id = "vredegerecht"
+name = "Vredegerecht van"
+names = ["Vredegerecht"]
+abbr = ["Vred."]
+place = true
+link = 'van het kanton|van|te'
+
+[[court]]
+id = "rvv"
+name = "Raad voor Vreemdelingenbetwistingen"
+names = ["Raad voor Vreemdelingenbetwistingen"]
+abbr = ["RvV", "RVV"]
+
+[[court]]
+id = "rvvb"
+name = "Raad voor Vergunningsbetwistingen"
+names = ["Raad voor Vergunningsbetwistingen"]
+abbr = ["RvVb"]
+
+# ---------------------------------------------------------------- international courts
+
+[[court]]
+id = "cjeu"
+name = "Hof van Justitie van de Europese Unie"
+names = ["Hof van Justitie van de Europese (Unie|Gemeenschappen)", "Hof van Justitie(| EU| EG)", "Europees Hof van Justitie", "Hof van Justitie van de EU"]
+abbr = ["HvJ EU", "HvJEU", "HvJ EG", "HvJEG", "HvJ", "HvJ EEG"]
+
+[[court]]
+id = "eugc"
+name = "Gerecht van de Europese Unie"
+names = ["Gerecht van de Europese Unie", "Gerecht van (e|E)erste aanleg van de Europese Gemeenschappen", "Gerecht EU"]
+abbr = ["GvEA"]
+
+[[court]]
+id = "ecthr"
+name = "Europees Hof voor de Rechten van de Mens"
+names = ["Europe(se|es) Hof voor de (R|r)echten van de (M|m)ens"]
+abbr = ["EHRM"]
+
+# ---------------------------------------------------------------- cases
+
+# "HR 19 juni 2009, ECLI:NL:HR:2009:BI8771, rov. 2.4.1", "20 januari 2025 (ECLI:NL:RVS:2025:159)"
+[[case]]
+name = "nl.ecli"
+ignore_case = false
+id = "ecli:{code}"
+pattern = '''(?<![\w.])(?:(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:van |d\.d\. |op )?)?(?P<date><date>),? ?(?:(?:<nr>:? ?)?[A-Z\d][\w./-]{3,20}(?: [A-Z]{2,5})?,? ?)?\(?(?:ook |met )?ECLI: ?(?P<code>(?:NL|BE):[A-Z]{2,12}:\d{4}:[A-Z0-9.]{1,30}[A-Z0-9])(?P<point_part>\)?,? ?\(?<point>)?'''
+
+[[case]]
+name = "nl.ecli.bare"
+ignore_case = false
+id = "ecli:{code}"
+pattern = '''(?<![\w.:])ECLI: ?(?P<code>(?:NL|BE):(?P<court>[A-Z]{2,12}):(?P<year>\d{4}):[A-Z0-9.]{1,30}[A-Z0-9])(?P<point_part>\)?,? ?\(?<point>)?'''
+
+# LJN numbers live on in ECLI: ECLI:NL:HR:2009:BI8771. Before 2003 some courts stand there under other codes.
+[[case]]
+name = "nl.ljn.hr"
+ignore_case = false
+id = "ecli:NL:HR:{year}:{la}{lb}"
+pattern = '''(?<![\w.])(?P<court>HR|(?i:Hoge Raad)),? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?(?:(?:<nr>:? ?)?[A-Z\d][\w./-]{3,20},? ?)?\(?LJN(?:[- ]?(?:nummer|nr\.?))?:? ?(?P<la>[A-Z]{2}) ?(?P<lb>\d{4})(?!\d)(?P<point_part>\)?,? ?\(?<point>)?'''
+
+[[case]]
+name = "nl.ljn.crvb"
+ignore_case = false
+id = "ecli:NL:CRVB:{year}:{la}{lb}"
+pattern = '''(?<![\w.])(?P<court>CRvB|(?i:Centrale Raad van Beroep)),? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?(?:(?:<nr>:? ?)?[A-Z\d][\w./-]{3,20}(?: [A-Z]{2,5})?,? ?)?\(?LJN(?:[- ]?(?:nummer|nr\.?))?:? ?(?P<la>[A-Z]{2}) ?(?P<lb>\d{4})(?!\d)(?P<point_part>\)?,? ?\(?<point>)?'''
+
+[[case]]
+name = "nl.ljn.rvs"
+ignore_case = false
+id = "ecli:NL:RVS:{year}:{la}{lb}"
+pattern = '''(?<![\w.])(?P<court>AB?RvS|ABRS|(?i:Afdeling bestuursrechtspraak van de Raad van State)),? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?(?:(?:<nr>:? ?)?[A-Z\d][\w./-]{3,20},? ?)?\(?LJN(?:[- ]?(?:nummer|nr\.?))?:? ?(?P<la>[A-Z]{2}) ?(?P<lb>\d{4})(?!\d)(?P<point_part>\)?,? ?\(?<point>)?'''
+
+[[case]]
+name = "nl.ljn"
+ignore_case = false
+id = "nlcase:ljn/{la}{lb}"
+pattern = '''(?<![\w.])(?:(?:(?P<court><court>),? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?)?(?P<date><date>),? ?\(?)?LJN(?:[- ]?(?:nummer|nr\.?))?:? ?(?P<la>[A-Z]{2}) ?(?P<lb>\d{4})(?!\d)(?P<point_part>\)?,? ?\(?<point>)?'''
+
+# Law reports: "NJ 1981, 635", "NJ 2009/123", "JAR 2010/12", "BNB 2005/337"
+[[case]]
+name = "nl.report"
+ignore_case = false
+slugged = ["journal"]
+id = "nlcase:{journal}/{year}/{number}"
+pattern = '''(?<![\w.])(?:(?P<court><court>),? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?:(?P<date><date>),? ?)?\(?)?(?P<journal>NJ|NJB|NJF|JAR|JOR|JIN|JBPr|JB|AB|RvdW|BNB|V-N|VN|FED|USZ|RSV|JV|RAR|RI|BR|TBR|JM|GJ|JGR|SES|S&S|KG|PRG|Prg\.|WR|JHV|JA|NTFR|IER|JAAN|Gst\.),? (?P<year>(?:19|20)\d\d)(?:, ?(?:nr\. ?|afl\. \d{1,2}, ?(?:nr\. ?)?)?|/)(?P<number>\d{1,4}(?:[./]\d{1,3})?)(?![\d.]\d)'''
+
+# "Centrale Raad van Beroep van 9 december 2004, nr. 03/5369 MPW"
+[[case]]
+name = "nl.docket"
+ignore_case = false
+id = "nlcase:{court}/{docket}"
+pattern = '''(?<![\w.])(?!EHRM|Europees|HvJ|GwH|Grondwettelijk|Arbitragehof|RvV|RVV|RvVb|Cass|Arbh|Arbrb|Arbeids|Orb|Ondernemingsrechtbank|Kh\.|Corr|Pol\.|Vred|Marktenhof|Hof van (?:[Bb]eroep|[Cc]assatie))(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:van |d\.d\. )?(?P<date><date>),? ?\(?(?:(?i:met |in )?<nr>:? ?)(?P<docket>(?!\d{2,3}\.\d{3}(?![\d.]\d))(?:[A-Z]{1,3} ?)?\d[\w./-]{2,20}\w(?: [A-Z]{2,5}(?!\w))?)(?!\w)(?P<point_part>\)?,? ?\(?<point>)?'''
+
+# "de uitspraak van 23 juni 2010 in zaak nr. 200908558/1/V6": these numbers are those of the Council of State
+[[case]]
+name = "nl.docket.rvs"
+ignore_case = false
+court = "rvs"
+id = "nlcase:rvs/{docket}"
+pattern = '''(?<![\w.])(?:<ruling> van )?(?P<date><date>),? ?\(?(?:in )?<nr>:? ?(?P<docket>20\d{7}/\d{1,2}(?:/[A-Z]\d)?)(?!\w)'''
+
+# Belgium. "arrest nr. 135/2017 van 30 november 2017", "GwH 14 juni 2018, nr. 74/2018"
+[[case]]
+name = "be.gwh"
+jurisdiction = "be"
+court = "gwh"
+ignore_case = false
+id = "becase:gwh/{number}/{year}"
+pattern = '''(?<![\w.])(?:(?:Grondwettelijk Hof|GwH|Arbitragehof),? ?(?:(?P<date><date>),? ?)?(?:(?i:arrest) )?(?:nr\. ?)?|(?:[Aa]rrest(?:en)?|[Ii]n zijn arrest) (?:van het (?:Grondwettelijk Hof|Arbitragehof|Hof) )?nrs?\. ?)(?P<number>\d{1,3})/(?P<year>(?:19|20)\d\d)(?!\d)(?: van \d{1,2} <month> \d{4})?(?P<point_part>,? ?\(?(?:overweging(?:en)?|punt|considerans)? ?(?P<point>B\.\d{1,3}(?:\.\d{1,3}){0,4}))?'''
+more = '''(?:,|,? en) ?(?:nr\. ?)?(?P<item>(?P<number>\d{1,3})/(?P<year>(?:19|20)\d\d)(?: van \d{1,2} (?i:<month>) \d{4})?)(?!\d)'''
+
+[[case]]
+name = "be.cass"
+jurisdiction = "be"
+court = "cass"
+ignore_case = false
+id = "becase:cass/{docket}"
+pattern = '''(?<!\w)(?:Cass\.|(?i:Hof van Cassatie)|[Aa]rrest)(?: \([^()\n]{1,20}\))?,? ?(?:(?i:arrest) )?(?:van )?(?P<date><date>),? ?\(?(?:(?:A\.?R\.?|<nr>) ?(?:nr\. ?)?)?(?P<docket>[CDFGHPS]\.\d{2}\.\d{4}\.[FN])'''
+
+# "Arbh. Gent 3 maart 2019, AR 2018/AG/123", "RvV 3 mei 2021, nr. 254.123": the courts of Belgium below the highest
+[[case]]
+name = "be.docket"
+jurisdiction = "be"
+ignore_case = false
+id = "becase:{court}/{docket}"
+pattern = '''(?<![\w.])(?=RvV|RVV|Raad voor V|Arb|Orb|Ondern|(?:Neder|Frans)|Kh\.|Corr|Pol|Vred|Marktenhof|Hof van [Bb]eroep|Rechtbank van)(?P<court><court>)(?: \([^()\n]{1,40}\))?,? ?(?:(?i:<ruling>) )?(?:(?:van |d\.d\. )?(?P<date><date>),? ?\(?)?(?:<nr>:? ?(?:nr\. ?)?)(?P<docket>\d[\w./-]{2,20}\w)(?!\w)'''
+
+[[case]]
+name = "be.rvs"
+jurisdiction = "be"
+court = "rvs"
+ignore_case = false
+id = "becase:rvs/{number}"
+pattern = '''(?<!\w)(?:RvS|R\.v\.St\.|Raad van State),? ?(?:(?i:arrest) )?(?:(?:van )?(?P<date><date>),? ?)?(?:(?i:arrest) )?(?:met )?nr\. ?(?P<number>\d{2,3}\.\d{3})(?![\d.]\d)'''
+
+[[case]]
+name = "echr.case"
+jurisdiction = "int"
+court = "ecthr"
+ignore_case = false
+id = "echr:{docket}"
+pattern = '''(?<!\w)(?:EHRM|Europees Hof voor de Rechten van de Mens)[^;\n]{0,120}?(?:<nr>|appl\. ?(?:no|nr)\.|verzoekschrift(?:nummer)?(?: nr\.)?|klacht(?:nummer|nr\.)) ?(?P<docket>\d{1,5}/\d\d)(?![\d/])(?P<point_part>\)?,? ?\(?(?:§§?|par\.|punt|r\.o\.) ?(?P<point>\d{1,4}))?'''
+more = '''(?:,|,? en) ?(?:nr\. ?)?(?P<docket>\d{1,5}/\d\d)(?![\d/])'''
+
+# ---------------------------------------------------------------- laws by number or date
+
+# "Wet van 6 november 1997, Stb. 1997, 510". The Bulletin of Acts names it.
+[[act]]
+name = "nl.wet.stb"
+ignore_case = false
+pattern = '''(?<!\w)(?:[Rr]ijkswet|[Ww]et|[Bb]esluit|[Kk]oninklijk besluit) van (?P<date><date>)[^;.\n]{0,20}?,? ?\(?Stb\.? ?(?P<year>\d{4}),? ?(?:nr\. ?)?(?P<number>\d{1,4})(?!\d)'''
+id = "nlstb:{year}/{number}"
+url = "https://zoek.officielebekendmakingen.nl/stb-{year}-{number}.html"
+
+# Belgium cites acts by date. Several acts can have one date, so the id is a first guess.
+[[act]]
+name = "be.act"
+jurisdiction = "be"
+home = true
+pattern = '''(?<!\w)(?P<rank>(?:bijzondere |gewone |organieke |algemene |gecoördineerde |besluit|samenordenings|programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd|kader|faillissements|loonbeschermings|arbeids|pacht|handelshuur|hypotheek|antiracisme|antidiscriminatie|gender|welzijns|ziekteverzekerings|verzekerings|overheidsopdrachten|taal|wapen|drug|kinderbijslag|pensioen|herstel|mededingings|elektriciteits|gas|camera|voetbal|wegverkeers|basis|internerings|provincie|gemeente)?wet(?: \([IVX]{1,4}\))?|(?:bijzonder |programma|tegemoetkomings)?decreet|(?:Vlaams|Waals) decreet|ordonnantie|koninklijk besluit|ministerieel besluit|besluit van de Regent|besluit van het Verenigd College|K\.B\.|KB|M\.B\.|MB|besluit van de (?:Vlaamse|Waalse|Brusselse Hoofdstedelijke) Regering|samenwerkingsakkoord)(?: van (?:de Vlaamse (?:Gemeenschap|Raad)|het (?:Vlaamse|Waalse) Gewest|de Franse Gemeenschap|de Duitstalige Gemeenschap))? van (?P<date><date>)(?!,? ?\(?Stb)'''
+id = "beleg:{rank}/{date}"
+
+# The agreements of the National Labour Council have numbers: "CAO nr. 109 betreffende de motivering van het ontslag"
+[[act]]
+name = "be.cao"
+jurisdiction = "be"
+pattern = '''(?<!\w)(?:cao|c\.a\.o\.|collectieve arbeidsovereenkomst) (?:nr\.?|n°|nummer) ?(?P<number>\d{1,3}(?: ?(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies))?)(?![\w/]|\.\d)'''
+id = "beleg:cao/{number}"
+
+[ranks]
+wet = ["(bijzondere |gewone |algemene |organieke |gecoördineerde |besluit|programma|domein|vreemdelingen|jeugdbeschermings|arbeidsongevallen|jeugd|kader|faillissements|loonbeschermings|arbeids|pacht|handelshuur|hypotheek|antiracisme|antidiscriminatie|gender|welzijns|ziekteverzekerings|verzekerings|overheidsopdrachten|taal|wapen|drug|kinderbijslag|pensioen|herstel|mededingings|elektriciteits|gas|camera|voetbal|wegverkeers|basis|internerings|provincie|gemeente|)wet"]
+decreet = ["(bijzonder |programma|Vlaams |Waals |)decreet"]
+ordonnantie = ["ordonnantie"]
+kb = ["koninklijk besluit", "K.B.", "KB"]
+mb = ["ministerieel besluit", "M.B.", "MB"]
+rb = ["besluit van de Regent"]
+bvr = ["besluit van de Vlaamse Regering"]
+bwr = ["besluit van de Waalse Regering"]
+bbhr = ["besluit van de Brusselse Hoofdstedelijke Regering"]
+
+# ---------------------------------------------------------------- gazettes
+
+[[other]]
+name = "eu.oj"
+pattern = '(?<!\w)(?:PB|Pb|PbEU|PbEG|PbEEG|Pb\.EU|Publicatieblad)(?: ?(?:EU|EG|EEG|van de Europese (?:Unie|Gemeenschappen)))?,? ?(?:(?P<year>\d{4}),? ?)?(?:nr\. ?)?(?P<series>[LC]) ?(?P<number>\d{1,3})(?!\w)(?:,? ?(?:van )?(?P<date><date>))?(?:,? ?(?:blz|p)\. ?(?P<page>\d{1,4}))?'
+id = "oj:{series}/{year}/{number}"
+
+[[other]]
+name = "nl.stb"
+pattern = '(?<!\w)(?:Stb\.?|Staatsblad),? ?(?P<year>(?:18|19|20)\d\d)(?:,? ?(?:nr\. ?)?|/)(?P<number>\d{1,4})(?![\d.]\d)(?! ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december))'
+id = "nlstb:{year}/{number}"
+url = "https://zoek.officielebekendmakingen.nl/stb-{year}-{number}.html"
+
+[[other]]
+name = "nl.stcrt"
+pattern = '(?<!\w)(?:Stcrt\.?|Staatscourant),? ?(?P<year>(?:18|19|20)\d\d)(?:,? ?(?:nr\. ?)?|/)(?P<number>\d{1,5})(?![\d.]\d)'
+id = "nlstcrt:{year}/{number}"
+url = "https://zoek.officielebekendmakingen.nl/stcrt-{year}-{number}.html"
+
+[[other]]
+name = "nl.trb"
+kind = "treaty"
+pattern = '(?<!\w)(?:Trb\.?|Tractatenblad),? ?(?P<year>(?:19|20)\d\d)(?:,? ?(?:nr\. ?)?|/)(?P<number>\d{1,3})(?![\d.]\d)'
+id = "nltrb:{year}/{number}"
+url = "https://zoek.officielebekendmakingen.nl/trb-{year}-{number}.html"
+
+[[other]]
+name = "be.bs"
+jurisdiction = "be"
+pattern = '(?<!\w)(?:B\.S\.|BS|Belgisch Staatsblad)(?: van)? (?P<date><date>)'
+id = "bebs:{date}"
+
+# "Kamerstukken II 1999/2000, 26 855, nr. 3, p. 12"
+[[other]]
+name = "nl.kamerstuk"
+pattern = '(?<!\w)(?:Kamerstukken|Kamerst\.|TK|EK)(?: (?P<chamber>II|I))?,? ?\d{4}[/-]\d{2,4},? ?(?P<fa>\d{2}) ?(?P<fb>\d{3})(?: ?(?:\([^()\n]{1,8}\)|[A-Z]|[IVXL]{1,6}))?,? ?(?:nr\. ?|, ?)(?P<docket>\d{1,3}|[A-Z])(?!\w)(?:,? ?(?:p|blz)\. ?(?P<page>\d{1,3}))?'
+id = "nlkst:{fa}{fb}/{docket}"
+url = "https://zoek.officielebekendmakingen.nl/kst-{fa}{fb}-{docket}.html"
+
+# ---------------------------------------------------------------- laws of the Netherlands (the ids of the table are in same_as)
+
+[[law]]
+id = "nlleg:bw"
+title = "Burgerlijk Wetboek"
+names = ["Burgerlijk Wetboek", "Nieuw Burgerlijk Wetboek", "Burgerlijk Wetboek (Nederland|van Nederland)", "Boek (1|2|3|4|5|6|7|7A|7a|8|10) (|van het )(BW|Burgerlijk Wetboek)"]
+ambiguous = ["BW", "B.W.", "NBW"]
+same_as = ["nlleg:bwbr0002656", "nlleg:bwbr0002761", "nlleg:bwbr0003045", "nlleg:bwbr0005034", "nlleg:bwbr0005288", "nlleg:bwbr0005289", "nlleg:bwbr0005290", "nlleg:bwbr0005291", "nlleg:bwbr0006000", "nlleg:bwbr0030068"]
+
+[[law]]
+id = "nlleg:awb"
+title = "Algemene wet bestuursrecht"
+names = ["Algemene wet bestuursrecht"]
+ambiguous = ["Awb", "AWB"]
+same_as = ["nlleg:bwbr0005537"]
+url = "https://wetten.overheid.nl/BWBR0005537/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0018472"
+title = "Algemene wet inkomensafhankelijke regelingen"
+names = ["Algemene wet inkomensafhankelijke regelingen"]
+ambiguous = ["Awir"]
+url = "https://wetten.overheid.nl/BWBR0018472/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:awr"
+title = "Algemene wet inzake rijksbelastingen"
+names = ["Algemene wet inzake rijksbelastingen"]
+ambiguous = ["AWR"]
+same_as = ["nlleg:bwbr0002320"]
+url = "https://wetten.overheid.nl/BWBR0002320/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002614"
+title = "Algemene wet bijzondere ziektekosten"
+names = ["Algemene wet bijzondere ziektekosten"]
+ambiguous = ["AWBZ"]
+url = "https://wetten.overheid.nl/BWBR0002614/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:aow"
+title = "Algemene Ouderdomswet"
+names = ["Algemene Ouderdomswet"]
+ambiguous = ["AOW"]
+same_as = ["nlleg:bwbr0002221"]
+url = "https://wetten.overheid.nl/BWBR0002221/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0007795"
+title = "Algemene nabestaandenwet"
+names = ["Algemene nabestaandenwet"]
+ambiguous = ["ANW", "Anw"]
+url = "https://wetten.overheid.nl/BWBR0007795/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002368"
+title = "Algemene Kinderbijslagwet"
+names = ["Algemene Kinderbijslagwet"]
+ambiguous = ["AKW"]
+url = "https://wetten.overheid.nl/BWBR0002368/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0006502"
+title = "Algemene wet gelijke behandeling"
+names = ["Algemene wet gelijke behandeling"]
+ambiguous = ["AWGB"]
+url = "https://wetten.overheid.nl/BWBR0006502/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0006763"
+title = "Algemene wet op het binnentreden"
+names = ["Algemene wet op het binnentreden"]
+ambiguous = ["Awbi"]
+url = "https://wetten.overheid.nl/BWBR0006763/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:sr"
+title = "Wetboek van Strafrecht"
+names = ["Wetboek van Strafrecht"]
+ambiguous = ["Sr", "Sr."]
+same_as = ["nlleg:bwbr0001854"]
+url = "https://wetten.overheid.nl/BWBR0001854/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:sv"
+title = "Wetboek van Strafvordering"
+names = ["Wetboek van Strafvordering"]
+ambiguous = ["Sv", "Sv."]
+same_as = ["nlleg:bwbr0001903"]
+url = "https://wetten.overheid.nl/BWBR0001903/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:rv"
+title = "Wetboek van Burgerlijke Rechtsvordering"
+names = ["Wetboek van Burgerlijke Rechtsvordering"]
+ambiguous = ["Rv", "Rv."]
+same_as = ["nlleg:bwbr0001827"]
+url = "https://wetten.overheid.nl/BWBR0001827/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wvk"
+title = "Wetboek van Koophandel"
+names = ["Wetboek van Koophandel"]
+ambiguous = ["WvK", "K"]
+same_as = ["nlleg:bwbr0001838"]
+url = "https://wetten.overheid.nl/BWBR0001838/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:gw"
+title = "Grondwet"
+names = ["Grondwet"]
+ambiguous = ["Gw"]
+same_as = ["nlleg:bwbr0001840"]
+url = "https://wetten.overheid.nl/BWBR0001840/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:gemw"
+title = "Gemeentewet"
+names = ["Gemeentewet"]
+ambiguous = ["Gemw", "Gemw."]
+same_as = ["nlleg:bwbr0005416"]
+url = "https://wetten.overheid.nl/BWBR0005416/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wm"
+title = "Wet milieubeheer"
+names = ["Wet milieubeheer"]
+ambiguous = ["Wm", "WMB"]
+same_as = ["nlleg:bwbr0003245"]
+url = "https://wetten.overheid.nl/BWBR0003245/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wao"
+title = "Wet op de arbeidsongeschiktheidsverzekering"
+names = ["Wet op de arbeidsongeschiktheidsverzekering"]
+ambiguous = ["WAO"]
+same_as = ["nlleg:bwbr0002524"]
+url = "https://wetten.overheid.nl/BWBR0002524/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:beroepswet"
+title = "Beroepswet"
+names = ["Beroepswet"]
+same_as = ["nlleg:bwbr0002170"]
+url = "https://wetten.overheid.nl/BWBR0002170/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:onteigeningswet"
+title = "Onteigeningswet"
+names = ["Onteigeningswet", "onteigeningswet"]
+ambiguous = ["Ow", "OW"]
+same_as = ["nlleg:bwbr0001842"]
+url = "https://wetten.overheid.nl/BWBR0001842/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:vw-2000"
+title = "Vreemdelingenwet 2000"
+names = ["Vreemdelingenwet 2000", "Vreemdelingenwet"]
+ambiguous = ["Vw 2000", "Vw", "VW 2000"]
+same_as = ["nlleg:bwbr0011823"]
+url = "https://wetten.overheid.nl/BWBR0011823/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:vb-2000"
+title = "Vreemdelingenbesluit 2000"
+names = ["Vreemdelingenbesluit 2000", "Vreemdelingenbesluit"]
+ambiguous = ["Vb 2000", "Vb"]
+same_as = ["nlleg:bwbr0011825"]
+url = "https://wetten.overheid.nl/BWBR0011825/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wet-woz"
+title = "Wet waardering onroerende zaken"
+names = ["Wet waardering onroerende zaken"]
+ambiguous = ["Wet WOZ", "WOZ"]
+same_as = ["nlleg:bwbr0007119"]
+url = "https://wetten.overheid.nl/BWBR0007119/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:ro"
+title = "Wet op de rechterlijke organisatie"
+names = ["Wet op de rechterlijke organisatie"]
+ambiguous = ["RO", "Wet RO"]
+same_as = ["nlleg:bwbr0001830"]
+url = "https://wetten.overheid.nl/BWBR0001830/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002367"
+title = "Wet op de Raad van State"
+names = ["Wet op de Raad van State"]
+ambiguous = ["Wet RvS"]
+url = "https://wetten.overheid.nl/BWBR0002367/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:ww"
+title = "Werkloosheidswet"
+names = ["Werkloosheidswet"]
+ambiguous = ["WW"]
+same_as = ["nlleg:bwbr0004045"]
+url = "https://wetten.overheid.nl/BWBR0004045/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0001888"
+title = "Ziektewet"
+names = ["Ziektewet"]
+ambiguous = ["ZW"]
+url = "https://wetten.overheid.nl/BWBR0001888/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:zvw"
+title = "Zorgverzekeringswet"
+names = ["Zorgverzekeringswet"]
+ambiguous = ["Zvw"]
+same_as = ["nlleg:bwbr0018450"]
+url = "https://wetten.overheid.nl/BWBR0018450/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0035917"
+title = "Wet langdurige zorg"
+names = ["Wet langdurige zorg"]
+ambiguous = ["Wlz"]
+url = "https://wetten.overheid.nl/BWBR0035917/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0015703"
+title = "Participatiewet"
+names = ["Participatiewet"]
+ambiguous = ["PW", "Pw", "WWB", "Wwb"]
+url = "https://wetten.overheid.nl/BWBR0015703/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0035362"
+title = "Wet maatschappelijke ondersteuning 2015"
+names = ["Wet maatschappelijke ondersteuning 2015"]
+ambiguous = ["Wmo 2015", "Wmo"]
+url = "https://wetten.overheid.nl/BWBR0035362/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0019057"
+title = "Wet werk en inkomen naar arbeidsvermogen"
+names = ["Wet werk en inkomen naar arbeidsvermogen"]
+ambiguous = ["Wet WIA", "WIA"]
+url = "https://wetten.overheid.nl/BWBR0019057/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0008656"
+title = "Wet arbeidsongeschiktheidsverzekering zelfstandigen"
+names = ["Wet arbeidsongeschiktheidsverzekering zelfstandigen"]
+ambiguous = ["WAZ"]
+url = "https://wetten.overheid.nl/BWBR0008656/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0008657"
+title = "Wet arbeidsongeschiktheidsvoorziening jonggehandicapten"
+names = ["Wet arbeidsongeschiktheidsvoorziening jonggehandicapten"]
+ambiguous = ["Wajong", "Wet Wajong"]
+url = "https://wetten.overheid.nl/BWBR0008657/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0013060"
+title = "Wet structuur uitvoeringsorganisatie werk en inkomen"
+names = ["Wet structuur uitvoeringsorganisatie werk en inkomen"]
+ambiguous = ["Wet SUWI"]
+url = "https://wetten.overheid.nl/BWBR0013060/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004043"
+title = "Toeslagenwet"
+names = ["Toeslagenwet"]
+ambiguous = ["TW"]
+url = "https://wetten.overheid.nl/BWBR0004043/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0034925"
+title = "Jeugdwet"
+names = ["Jeugdwet"]
+ambiguous = ["Jw"]
+url = "https://wetten.overheid.nl/BWBR0034925/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:fw"
+title = "Faillissementswet"
+names = ["Faillissementswet"]
+ambiguous = ["Fw", "Fw."]
+same_as = ["nlleg:bwbr0001860"]
+url = "https://wetten.overheid.nl/BWBR0001860/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:aw"
+title = "Auteurswet"
+names = ["Auteurswet"]
+ambiguous = ["Aw"]
+same_as = ["nlleg:bwbr0001886"]
+url = "https://wetten.overheid.nl/BWBR0001886/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0005921"
+title = "Wet op de naburige rechten"
+names = ["Wet op de naburige rechten"]
+ambiguous = ["WNR", "Wnr"]
+url = "https://wetten.overheid.nl/BWBR0005921/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0007118"
+title = "Rijksoctrooiwet 1995"
+names = ["Rijksoctrooiwet 1995", "Rijksoctrooiwet"]
+ambiguous = ["ROW 1995", "ROW"]
+url = "https://wetten.overheid.nl/BWBR0007118/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:mw"
+title = "Mededingingswet"
+names = ["Mededingingswet"]
+ambiguous = ["Mw"]
+same_as = ["nlleg:bwbr0008691"]
+url = "https://wetten.overheid.nl/BWBR0008691/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wft"
+title = "Wet op het financieel toezicht"
+names = ["Wet op het financieel toezicht"]
+ambiguous = ["Wft"]
+same_as = ["nlleg:bwbr0020368"]
+url = "https://wetten.overheid.nl/BWBR0020368/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0020809"
+title = "Pensioenwet"
+names = ["Pensioenwet"]
+ambiguous = ["PW", "Pw"]
+url = "https://wetten.overheid.nl/BWBR0020809/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0024282"
+title = "Wet ter voorkoming van witwassen en financieren van terrorisme"
+names = ["Wet ter voorkoming van witwassen en financieren van terrorisme"]
+ambiguous = ["Wwft"]
+url = "https://wetten.overheid.nl/BWBR0024282/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:opw"
+title = "Opiumwet"
+names = ["Opiumwet"]
+ambiguous = ["Opw"]
+same_as = ["nlleg:bwbr0001941"]
+url = "https://wetten.overheid.nl/BWBR0001941/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0008804"
+title = "Wet wapens en munitie"
+names = ["Wet wapens en munitie"]
+ambiguous = ["WWM"]
+url = "https://wetten.overheid.nl/BWBR0008804/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wvw-1994"
+title = "Wegenverkeerswet 1994"
+names = ["Wegenverkeerswet 1994", "Wegenverkeerswet"]
+ambiguous = ["WVW 1994", "WVW"]
+same_as = ["nlleg:bwbr0006622"]
+url = "https://wetten.overheid.nl/BWBR0006622/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004825"
+title = "Reglement verkeersregels en verkeerstekens 1990"
+names = ["Reglement verkeersregels en verkeerstekens 1990"]
+ambiguous = ["RVV 1990", "RVV"]
+url = "https://wetten.overheid.nl/BWBR0004825/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004581"
+title = "Wet administratiefrechtelijke handhaving verkeersvoorschriften"
+names = ["Wet administratiefrechtelijke handhaving verkeersvoorschriften"]
+ambiguous = ["WAHV", "Wahv"]
+url = "https://wetten.overheid.nl/BWBR0004581/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wed"
+title = "Wet op de economische delicten"
+names = ["Wet op de economische delicten"]
+ambiguous = ["WED"]
+same_as = ["nlleg:bwbr0002063"]
+url = "https://wetten.overheid.nl/BWBR0002063/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009709"
+title = "Penitentiaire beginselenwet"
+names = ["Penitentiaire beginselenwet"]
+ambiguous = ["Pbw"]
+url = "https://wetten.overheid.nl/BWBR0009709/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0016664"
+title = "Overleveringswet"
+names = ["Overleveringswet"]
+ambiguous = ["OLW", "Olw"]
+url = "https://wetten.overheid.nl/BWBR0016664/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002559"
+title = "Uitleveringswet"
+names = ["Uitleveringswet"]
+ambiguous = ["UW"]
+url = "https://wetten.overheid.nl/BWBR0002559/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0006368"
+title = "Wet op de rechtsbijstand"
+names = ["Wet op de rechtsbijstand"]
+ambiguous = ["Wrb"]
+url = "https://wetten.overheid.nl/BWBR0006368/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0028899"
+title = "Wet griffierechten burgerlijke zaken"
+names = ["Wet griffierechten burgerlijke zaken"]
+ambiguous = ["Wgbz", "WGBZ"]
+url = "https://wetten.overheid.nl/BWBR0028899/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0010346"
+title = "Arbeidsomstandighedenwet"
+names = ["Arbeidsomstandighedenwet"]
+ambiguous = ["Arbowet"]
+url = "https://wetten.overheid.nl/BWBR0010346/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0007671"
+title = "Arbeidstijdenwet"
+names = ["Arbeidstijdenwet"]
+ambiguous = ["ATW", "Atw"]
+url = "https://wetten.overheid.nl/BWBR0007671/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wor"
+title = "Wet op de ondernemingsraden"
+names = ["Wet op de ondernemingsraden"]
+ambiguous = ["WOR"]
+same_as = ["nlleg:bwbr0002747"]
+url = "https://wetten.overheid.nl/BWBR0002747/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0001937"
+title = "Wet op de collectieve arbeidsovereenkomst"
+names = ["Wet op de collectieve arbeidsovereenkomst"]
+ambiguous = ["Wet CAO", "WCAO"]
+url = "https://wetten.overheid.nl/BWBR0001937/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002638"
+title = "Wet minimumloon en minimumvakantiebijslag"
+names = ["Wet minimumloon en minimumvakantiebijslag"]
+ambiguous = ["WML", "Wml"]
+url = "https://wetten.overheid.nl/BWBR0002638/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wav"
+title = "Wet arbeid vreemdelingen"
+names = ["Wet arbeid vreemdelingen"]
+same_as = ["nlleg:bwbr0007149"]
+url = "https://wetten.overheid.nl/BWBR0007149/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0032249"
+title = "Wet normering topinkomens"
+names = ["Wet normering topinkomens"]
+ambiguous = ["WNT"]
+url = "https://wetten.overheid.nl/BWBR0032249/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0013008"
+title = "Wet arbeid en zorg"
+names = ["Wet arbeid en zorg"]
+ambiguous = ["WAZO", "Wazo"]
+url = "https://wetten.overheid.nl/BWBR0013008/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009616"
+title = "Wet allocatie arbeidskrachten door intermediairs"
+names = ["Wet allocatie arbeidskrachten door intermediairs"]
+ambiguous = ["Waadi"]
+url = "https://wetten.overheid.nl/BWBR0009616/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wet-ib-2001"
+title = "Wet inkomstenbelasting 2001"
+names = ["Wet inkomstenbelasting 2001", "Wet inkomstenbelasting"]
+ambiguous = ["Wet IB 2001", "IB 2001"]
+same_as = ["nlleg:bwbr0011353"]
+url = "https://wetten.overheid.nl/BWBR0011353/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wet-lb-1964"
+title = "Wet op de loonbelasting 1964"
+names = ["Wet op de loonbelasting 1964"]
+ambiguous = ["Wet LB 1964", "Wet LB"]
+same_as = ["nlleg:bwbr0002471"]
+url = "https://wetten.overheid.nl/BWBR0002471/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wet-vpb-1969"
+title = "Wet op de vennootschapsbelasting 1969"
+names = ["Wet op de vennootschapsbelasting 1969"]
+ambiguous = ["Wet Vpb 1969", "Wet VPB 1969", "Wet Vpb"]
+same_as = ["nlleg:bwbr0002672"]
+url = "https://wetten.overheid.nl/BWBR0002672/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wet-ob-1968"
+title = "Wet op de omzetbelasting 1968"
+names = ["Wet op de omzetbelasting 1968"]
+ambiguous = ["Wet OB 1968", "Wet OB"]
+same_as = ["nlleg:bwbr0002629"]
+url = "https://wetten.overheid.nl/BWBR0002629/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002740"
+title = "Wet op belastingen van rechtsverkeer"
+names = ["Wet op belastingen van rechtsverkeer"]
+ambiguous = ["WBR", "Wet BRV", "Wbr"]
+url = "https://wetten.overheid.nl/BWBR0002740/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:sw-1956"
+title = "Successiewet 1956"
+names = ["Successiewet 1956", "Successiewet"]
+ambiguous = ["SW 1956", "SW"]
+same_as = ["nlleg:bwbr0002226"]
+url = "https://wetten.overheid.nl/BWBR0002226/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002515"
+title = "Wet op de dividendbelasting 1965"
+names = ["Wet op de dividendbelasting 1965"]
+ambiguous = ["Wet DB 1965", "Wet DB"]
+url = "https://wetten.overheid.nl/BWBR0002515/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:iw-1990"
+title = "Invorderingswet 1990"
+names = ["Invorderingswet 1990", "Invorderingswet"]
+ambiguous = ["IW 1990", "Iw 1990"]
+same_as = ["nlleg:bwbr0004770"]
+url = "https://wetten.overheid.nl/BWBR0004770/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0006324"
+title = "Wet op de motorrijtuigenbelasting 1994"
+names = ["Wet op de motorrijtuigenbelasting 1994"]
+ambiguous = ["Wet MRB 1994"]
+url = "https://wetten.overheid.nl/BWBR0006324/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wob"
+title = "Wet openbaarheid van bestuur"
+names = ["Wet openbaarheid van bestuur"]
+ambiguous = ["Wob", "WOB"]
+same_as = ["nlleg:bwbr0005252"]
+url = "https://wetten.overheid.nl/BWBR0005252/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:woo"
+title = "Wet open overheid"
+names = ["Wet open overheid"]
+ambiguous = ["Woo"]
+same_as = ["nlleg:bwbr0045754"]
+url = "https://wetten.overheid.nl/BWBR0045754/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:uavg"
+title = "Uitvoeringswet Algemene verordening gegevensbescherming"
+names = ["Uitvoeringswet Algemene verordening gegevensbescherming"]
+ambiguous = ["UAVG"]
+same_as = ["nlleg:bwbr0040940"]
+url = "https://wetten.overheid.nl/BWBR0040940/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wbp"
+title = "Wet bescherming persoonsgegevens"
+names = ["Wet bescherming persoonsgegevens"]
+ambiguous = ["Wbp", "WBP"]
+same_as = ["nlleg:bwbr0011468"]
+url = "https://wetten.overheid.nl/BWBR0011468/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wro"
+title = "Wet ruimtelijke ordening"
+names = ["Wet ruimtelijke ordening"]
+ambiguous = ["Wro"]
+same_as = ["nlleg:bwbr0020449"]
+url = "https://wetten.overheid.nl/BWBR0020449/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002375"
+title = "Wet op de Ruimtelijke Ordening"
+names = ["Wet op de Ruimtelijke Ordening"]
+ambiguous = ["WRO"]
+url = "https://wetten.overheid.nl/BWBR0002375/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:wabo"
+title = "Wet algemene bepalingen omgevingsrecht"
+names = ["Wet algemene bepalingen omgevingsrecht"]
+ambiguous = ["Wabo"]
+same_as = ["nlleg:bwbr0024779"]
+url = "https://wetten.overheid.nl/BWBR0024779/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:omgevingswet"
+title = "Omgevingswet"
+names = ["Omgevingswet"]
+ambiguous = ["Ow"]
+same_as = ["nlleg:bwbr0037885"]
+url = "https://wetten.overheid.nl/BWBR0037885/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041278"
+title = "Omgevingsbesluit"
+names = ["Omgevingsbesluit"]
+ambiguous = ["Ob"]
+url = "https://wetten.overheid.nl/BWBR0041278/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041297"
+title = "Besluit bouwwerken leefomgeving"
+names = ["Besluit bouwwerken leefomgeving"]
+ambiguous = ["Bbl"]
+url = "https://wetten.overheid.nl/BWBR0041297/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041330"
+title = "Besluit activiteiten leefomgeving"
+names = ["Besluit activiteiten leefomgeving"]
+ambiguous = ["Bal"]
+url = "https://wetten.overheid.nl/BWBR0041330/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041313"
+title = "Besluit kwaliteit leefomgeving"
+names = ["Besluit kwaliteit leefomgeving"]
+ambiguous = ["Bkl"]
+url = "https://wetten.overheid.nl/BWBR0041313/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0027464"
+title = "Besluit omgevingsrecht"
+names = ["Besluit omgevingsrecht"]
+ambiguous = ["Bor"]
+url = "https://wetten.overheid.nl/BWBR0027464/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0023798"
+title = "Besluit ruimtelijke ordening"
+names = ["Besluit ruimtelijke ordening"]
+ambiguous = ["Bro"]
+url = "https://wetten.overheid.nl/BWBR0023798/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0027431"
+title = "Crisis- en herstelwet"
+names = ["Crisis- en herstelwet"]
+ambiguous = ["Chw"]
+url = "https://wetten.overheid.nl/BWBR0027431/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0037552"
+title = "Wet natuurbescherming"
+names = ["Wet natuurbescherming"]
+ambiguous = ["Wnb"]
+url = "https://wetten.overheid.nl/BWBR0037552/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009641"
+title = "Natuurbeschermingswet 1998"
+names = ["Natuurbeschermingswet 1998"]
+ambiguous = ["Nbw 1998", "Nbw"]
+url = "https://wetten.overheid.nl/BWBR0009641/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009640"
+title = "Flora- en faunawet"
+names = ["Flora- en faunawet"]
+ambiguous = ["Ffw"]
+url = "https://wetten.overheid.nl/BWBR0009640/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0005181"
+title = "Woningwet"
+names = ["Woningwet"]
+ambiguous = ["Wonw"]
+url = "https://wetten.overheid.nl/BWBR0005181/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0025458"
+title = "Waterwet"
+names = ["Waterwet"]
+ambiguous = ["Wtw"]
+url = "https://wetten.overheid.nl/BWBR0025458/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0003227"
+title = "Wet geluidhinder"
+names = ["Wet geluidhinder"]
+ambiguous = ["Wgh"]
+url = "https://wetten.overheid.nl/BWBR0003227/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0003994"
+title = "Wet bodembescherming"
+names = ["Wet bodembescherming"]
+ambiguous = ["Wbb"]
+url = "https://wetten.overheid.nl/BWBR0003994/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004471"
+title = "Monumentenwet 1988"
+names = ["Monumentenwet 1988"]
+ambiguous = ["Mw 1988"]
+url = "https://wetten.overheid.nl/BWBR0004471/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bibob"
+title = "Wet bevordering integriteitsbeoordelingen door het openbaar bestuur"
+names = ["Wet bevordering integriteitsbeoordelingen door het openbaar bestuur"]
+ambiguous = ["Wet Bibob", "Wet BIBOB"]
+same_as = ["nlleg:bwbr0013798"]
+url = "https://wetten.overheid.nl/BWBR0013798/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0006251"
+title = "Wet op de beroepen in de individuele gezondheidszorg"
+names = ["Wet op de beroepen in de individuele gezondheidszorg"]
+ambiguous = ["Wet BIG"]
+url = "https://wetten.overheid.nl/BWBR0006251/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0037173"
+title = "Wet kwaliteit, klachten en geschillen zorg"
+names = ["Wet kwaliteit, klachten en geschillen zorg"]
+ambiguous = ["Wkkgz"]
+url = "https://wetten.overheid.nl/BWBR0037173/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0040635"
+title = "Wet verplichte geestelijke gezondheidszorg"
+names = ["Wet verplichte geestelijke gezondheidszorg"]
+ambiguous = ["Wvggz"]
+url = "https://wetten.overheid.nl/BWBR0040635/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0040632"
+title = "Wet zorg en dwang psychogeriatrische en verstandelijk gehandicapte cliënten"
+names = ["Wet zorg en dwang psychogeriatrische en verstandelijk gehandicapte cliënten"]
+ambiguous = ["Wzd"]
+url = "https://wetten.overheid.nl/BWBR0040632/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0005700"
+title = "Wet bijzondere opnemingen in psychiatrische ziekenhuizen"
+names = ["Wet bijzondere opnemingen in psychiatrische ziekenhuizen"]
+ambiguous = ["Wet Bopz", "Wet BOPZ", "BOPZ", "Bopz"]
+url = "https://wetten.overheid.nl/BWBR0005700/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0021505"
+title = "Geneesmiddelenwet"
+names = ["Geneesmiddelenwet"]
+ambiguous = ["Gnw"]
+url = "https://wetten.overheid.nl/BWBR0021505/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:rwn"
+title = "Rijkswet op het Nederlanderschap"
+names = ["Rijkswet op het Nederlanderschap"]
+ambiguous = ["RWN"]
+same_as = ["nlleg:bwbr0003738"]
+url = "https://wetten.overheid.nl/BWBR0003738/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0020611"
+title = "Wet inburgering"
+names = ["Wet inburgering"]
+ambiguous = ["Wi"]
+url = "https://wetten.overheid.nl/BWBR0020611/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004627"
+title = "Kieswet"
+names = ["Kieswet"]
+ambiguous = ["Kw"]
+url = "https://wetten.overheid.nl/BWBR0004627/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0003740"
+title = "Wet gemeenschappelijke regelingen"
+names = ["Wet gemeenschappelijke regelingen"]
+ambiguous = ["Wgr", "WGR"]
+url = "https://wetten.overheid.nl/BWBR0003740/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0033715"
+title = "Wet basisregistratie personen"
+names = ["Wet basisregistratie personen"]
+ambiguous = ["Wet BRP"]
+url = "https://wetten.overheid.nl/BWBR0033715/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009950"
+title = "Telecommunicatiewet"
+names = ["Telecommunicatiewet"]
+ambiguous = ["Tw"]
+url = "https://wetten.overheid.nl/BWBR0009950/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002093"
+title = "Advocatenwet"
+names = ["Advocatenwet"]
+ambiguous = ["Advw"]
+url = "https://wetten.overheid.nl/BWBR0002093/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0010388"
+title = "Wet op het notarisambt"
+names = ["Wet op het notarisambt"]
+ambiguous = ["Wna"]
+url = "https://wetten.overheid.nl/BWBR0010388/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0012197"
+title = "Gerechtsdeurwaarderswet"
+names = ["Gerechtsdeurwaarderswet"]
+ambiguous = ["Gdw"]
+url = "https://wetten.overheid.nl/BWBR0012197/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:aw-2012"
+title = "Aanbestedingswet 2012"
+names = ["Aanbestedingswet 2012", "Aanbestedingswet"]
+ambiguous = ["Aw 2012"]
+same_as = ["nlleg:bwbr0032203"]
+url = "https://wetten.overheid.nl/BWBR0032203/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0005682"
+title = "Wet op het hoger onderwijs en wetenschappelijk onderzoek"
+names = ["Wet op het hoger onderwijs en wetenschappelijk onderzoek"]
+ambiguous = ["WHW"]
+url = "https://wetten.overheid.nl/BWBR0005682/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0011453"
+title = "Wet studiefinanciering 2000"
+names = ["Wet studiefinanciering 2000"]
+ambiguous = ["Wsf 2000", "WSF 2000"]
+url = "https://wetten.overheid.nl/BWBR0011453/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0044212"
+title = "Wet voortgezet onderwijs 2020"
+names = ["Wet voortgezet onderwijs 2020"]
+ambiguous = ["WVO 2020"]
+url = "https://wetten.overheid.nl/BWBR0044212/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0007952"
+title = "Winkeltijdenwet"
+names = ["Winkeltijdenwet"]
+ambiguous = ["Wtw"]
+url = "https://wetten.overheid.nl/BWBR0007952/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041459"
+title = "Wet bescherming bedrijfsgeheimen"
+names = ["Wet bescherming bedrijfsgeheimen"]
+ambiguous = ["Wbb"]
+url = "https://wetten.overheid.nl/BWBR0041459/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0014315"
+title = "Uitvoeringswet huurprijzen woonruimte"
+names = ["Uitvoeringswet huurprijzen woonruimte"]
+ambiguous = ["UHW"]
+url = "https://wetten.overheid.nl/BWBR0014315/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bpb"
+title = "Besluit proceskosten bestuursrecht"
+names = ["Besluit proceskosten bestuursrecht"]
+ambiguous = ["Bpb"]
+same_as = ["nlleg:bwbr0006358"]
+url = "https://wetten.overheid.nl/BWBR0006358/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002469"
+title = "Wet op de kansspelen"
+names = ["Wet op de kansspelen"]
+ambiguous = ["Wok", "WOK"]
+url = "https://wetten.overheid.nl/BWBR0002469/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004054"
+title = "Meststoffenwet"
+names = ["Meststoffenwet"]
+ambiguous = ["Msw"]
+url = "https://wetten.overheid.nl/BWBR0004054/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0009755"
+title = "Elektriciteitswet 1998"
+names = ["Elektriciteitswet 1998"]
+ambiguous = ["E-wet"]
+url = "https://wetten.overheid.nl/BWBR0009755/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0011470"
+title = "Wet personenvervoer 2000"
+names = ["Wet personenvervoer 2000"]
+ambiguous = ["Wp 2000"]
+url = "https://wetten.overheid.nl/BWBR0011470/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002267"
+title = "Luchtvaartwet"
+names = ["Luchtvaartwet"]
+ambiguous = ["LVW"]
+url = "https://wetten.overheid.nl/BWBR0002267/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0005555"
+title = "Wet luchtvaart"
+names = ["Wet luchtvaart"]
+ambiguous = ["Wlv"]
+url = "https://wetten.overheid.nl/BWBR0005555/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0004364"
+title = "Scheepvaartverkeerswet"
+names = ["Scheepvaartverkeerswet"]
+ambiguous = ["SVW"]
+url = "https://wetten.overheid.nl/BWBR0004364/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0014168"
+title = "Mijnbouwwet"
+names = ["Mijnbouwwet"]
+ambiguous = ["Mbw"]
+url = "https://wetten.overheid.nl/BWBR0014168/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0002402"
+title = "Kernenergiewet"
+names = ["Kernenergiewet"]
+ambiguous = ["Kew"]
+url = "https://wetten.overheid.nl/BWBR0002402/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0041583"
+title = "Wet toezicht trustkantoren 2018"
+names = ["Wet toezicht trustkantoren 2018"]
+ambiguous = ["Wtt 2018"]
+url = "https://wetten.overheid.nl/BWBR0041583/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0019468"
+title = "Wet toezicht accountantsorganisaties"
+names = ["Wet toezicht accountantsorganisaties"]
+ambiguous = ["Wta"]
+url = "https://wetten.overheid.nl/BWBR0019468/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0014194"
+title = "Wet justitiële en strafvorderlijke gegevens"
+names = ["Wet justitiële en strafvorderlijke gegevens"]
+ambiguous = ["Wjsg"]
+url = "https://wetten.overheid.nl/BWBR0014194/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0022463"
+title = "Wet politiegegevens"
+names = ["Wet politiegegevens"]
+ambiguous = ["Wpg"]
+url = "https://wetten.overheid.nl/BWBR0022463/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0039896"
+title = "Wet op de inlichtingen- en veiligheidsdiensten 2017"
+names = ["Wet op de inlichtingen- en veiligheidsdiensten 2017"]
+ambiguous = ["Wiv 2017"]
+url = "https://wetten.overheid.nl/BWBR0039896/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0033004"
+title = "Wet financiering politieke partijen"
+names = ["Wet financiering politieke partijen"]
+ambiguous = ["Wfpp"]
+url = "https://wetten.overheid.nl/BWBR0033004/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0014915"
+title = "Wet gelijke behandeling op grond van handicap of chronische ziekte"
+names = ["Wet gelijke behandeling op grond van handicap of chronische ziekte"]
+ambiguous = ["WGBH/CZ"]
+url = "https://wetten.overheid.nl/BWBR0014915/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0011173"
+title = "Wet flexibel werken"
+names = ["Wet flexibel werken"]
+ambiguous = ["Wfw"]
+url = "https://wetten.overheid.nl/BWBR0011173/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0042307"
+title = "Wet arbeidsmarkt in balans"
+names = ["Wet arbeidsmarkt in balans"]
+ambiguous = ["WAB"]
+url = "https://wetten.overheid.nl/BWBR0042307/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0035254"
+title = "Wet werk en zekerheid"
+names = ["Wet werk en zekerheid"]
+ambiguous = ["Wwz"]
+url = "https://wetten.overheid.nl/BWBR0035254/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:bwbr0044337"
+title = "Tijdelijke wet maatregelen covid-19"
+names = ["Tijdelijke wet maatregelen covid-19"]
+ambiguous = ["Twm"]
+url = "https://wetten.overheid.nl/BWBR0044337/[#Artikel{article}]"
+
+[[law]]
+id = "nlleg:statuut"
+title = "Statuut voor het Koninkrijk der Nederlanden"
+names = ["Statuut voor het Koninkrijk der Nederlanden"]
+same_as = ["nlleg:bwbr0002154"]
+url = "https://wetten.overheid.nl/BWBR0002154/[#Artikel{article}]"
+
+# ---------------------------------------------------------------- laws of Belgium: codes by name
+
+[[law]]
+id = "beleg:gw"
+title = "Grondwet"
+jurisdiction = "be"
+names = ["Grondwet", "Gecoördineerde Grondwet"]
+ambiguous = ["Gw.", "GW", "G.W."]
+
+[[law]]
+id = "beleg:sw"
+title = "Strafwetboek"
+jurisdiction = "be"
+names = ["Strafwetboek"]
+ambiguous = ["Sw.", "Sw", "S.W."]
+
+[[law]]
+id = "beleg:bw"
+title = "Burgerlijk Wetboek"
+jurisdiction = "be"
+names = ["Burgerlijk Wetboek"]
+ambiguous = ["BW", "B.W."]
+
+[[law]]
+id = "beleg:oud-bw"
+title = "Oud Burgerlijk Wetboek"
+jurisdiction = "be"
+names = ["(oud|Oud) Burgerlijk Wetboek"]
+ambiguous = ["oud BW", "Oud BW"]
+
+[[law]]
+id = "beleg:sv"
+title = "Wetboek van strafvordering"
+jurisdiction = "be"
+names = ["Wetboek van strafvordering"]
+ambiguous = ["Sv.", "Sv"]
+
+[[law]]
+id = "beleg:gerw"
+title = "Gerechtelijk Wetboek"
+jurisdiction = "be"
+names = ["Gerechtelijk Wetboek"]
+ambiguous = ["Ger.W.", "Ger. W.", "Ger.Wb."]
+
+[[law]]
+id = "beleg:wvv"
+title = "Wetboek van vennootschappen en verenigingen"
+jurisdiction = "be"
+names = ["Wetboek van vennootschappen en verenigingen"]
+ambiguous = ["WVV"]
+
+[[law]]
+id = "beleg:w-venn"
+title = "Wetboek van vennootschappen"
+jurisdiction = "be"
+names = ["Wetboek van vennootschappen"]
+ambiguous = ["W.Venn.", "W. Venn."]
+
+[[law]]
+id = "beleg:wer"
+title = "Wetboek van economisch recht"
+jurisdiction = "be"
+names = ["Wetboek (van |)economisch recht"]
+ambiguous = ["WER"]
+
+[[law]]
+id = "beleg:wib-92"
+title = "Wetboek van de inkomstenbelastingen 1992"
+jurisdiction = "be"
+names = ["Wetboek van (de |)(i|I)nkomstenbelastingen(| 1992)"]
+ambiguous = ["WIB", "WIB 92", "WIB 1992", "WIB92"]
+
+[[law]]
+id = "beleg:wbtw"
+title = "Wetboek van de belasting over de toegevoegde waarde"
+jurisdiction = "be"
+names = ["Wetboek van de belasting over de toegevoegde waarde", "(Btw|BTW)-(w|W)etboek"]
+ambiguous = ["WBTW"]
+
+[[law]]
+id = "beleg:w-reg"
+title = "Wetboek der registratie-, hypotheek- en griffierechten"
+jurisdiction = "be"
+names = ["Wetboek (der|van de) registratie-, hypotheek- en griffierechten"]
+ambiguous = ["W.Reg."]
+
+[[law]]
+id = "beleg:w-succ"
+title = "Wetboek der successierechten"
+jurisdiction = "be"
+names = ["Wetboek (der|van de) successierechten"]
+ambiguous = ["W.Succ."]
+
+[[law]]
+id = "beleg:vcf"
+title = "Vlaamse Codex Fiscaliteit"
+jurisdiction = "be"
+names = ["Vlaamse Codex Fiscaliteit"]
+ambiguous = ["VCF"]
+
+[[law]]
+id = "beleg:vcro"
+title = "Vlaamse Codex Ruimtelijke Ordening"
+jurisdiction = "be"
+names = ["Vlaamse Codex Ruimtelijke Ordening"]
+ambiguous = ["VCRO"]
+
+[[law]]
+id = "beleg:kieswetboek"
+title = "Kieswetboek"
+jurisdiction = "be"
+names = ["Kieswetboek"]
+
+[[law]]
+id = "beleg:socsw"
+title = "Sociaal Strafwetboek"
+jurisdiction = "be"
+names = ["Sociaal Strafwetboek"]
+ambiguous = ["Soc.Sw.", "Soc. Sw."]
+
+[[law]]
+id = "beleg:wet/1968-03-16"
+title = "Wegverkeerswet"
+jurisdiction = "be"
+names = ["Wegverkeerswet", "(w|W)et betreffende de politie over het wegverkeer"]
+
+[[law]]
+id = "beleg:wet/1992-08-05"
+title = "Wet op het politieambt"
+jurisdiction = "be"
+names = ["(w|W)et op het politieambt"]
+
+[[law]]
+id = "beleg:nieuwe-gemeentewet"
+title = "Nieuwe Gemeentewet"
+jurisdiction = "be"
+names = ["Nieuwe (G|g)emeentewet"]
+
+[[law]]
+id = "beleg:arbeidsovereenkomstenwet"
+title = "Arbeidsovereenkomstenwet"
+jurisdiction = "be"
+names = ["Arbeidsovereenkomstenwet"]
+
+[[law]]
+id = "beleg:jeugdbeschermingswet"
+title = "Jeugdbeschermingswet"
+jurisdiction = "be"
+names = ["Jeugdbeschermingswet"]
+
+[[law]]
+id = "beleg:gemeentedecreet"
+title = "Gemeentedecreet"
+jurisdiction = "be"
+names = ["Gemeentedecreet"]
+
+[[law]]
+id = "beleg:decreet-lokaal-bestuur"
+title = "Decreet over het lokaal bestuur"
+jurisdiction = "be"
+names = ["(d|D)ecreet over het lokaal bestuur"]
+
+[[law]]
+id = "beleg:bijz-wet-gwh"
+title = "Bijzondere wet op het Grondwettelijk Hof"
+jurisdiction = "be"
+names = ["bijzondere wet op het Grondwettelijk Hof"]
+
+[[law]]
+id = "beleg:codex-welzijn"
+title = "Codex over het welzijn op het werk"
+jurisdiction = "be"
+names = ["(c|C)odex over het welzijn op het werk"]
+
+[[law]]
+id = "beleg:w-strafproces"
+title = "Voorafgaande Titel van het Wetboek van strafvordering"
+jurisdiction = "be"
+names = ["(v|V)oorafgaande (t|T)itel van het Wetboek van strafvordering"]
+ambiguous = ["V.T.Sv."]
+
+# ---------------------------------------------------------------- treaties and EU acts
+
+[[law]]
+id = "celex:12016M/TXT"
+names = ["Verdrag betreffende de Europese Unie", "EU-Verdrag"]
+ambiguous = ["VEU"]
+
+[[law]]
+id = "celex:12016E/TXT"
+names = ["Verdrag betreffende de werking van de Europese Unie", "Werkingsverdrag", "EU-Werkingsverdrag"]
+ambiguous = ["VWEU"]
+
+[[law]]
+id = "celex:12016P/TXT"
+names = ["Handvest van de grondrechten van de Europese Unie", "Handvest van de (|EU-)(G|g)rondrechten(| van de EU)", "EU-Handvest", "EU-Grondrechtenhandvest"]
+ambiguous = ["Handvest"]
+
+[[law]]
+id = "celex:12002E/TXT"
+names = ["Verdrag tot oprichting van de Europese Gemeenschap(|pen)", "EG-Verdrag", "EEG-Verdrag"]
+ambiguous = ["EG"]
+
+[[law]]
+id = "celex:32016R0679"
+names = ["(a|A)lgemene (v|V)erordening (g|G)egevensbescherming", "AVG", "GDPR"]
+
+[[law]]
+id = "celex:32002L0058"
+names = ["ePrivacyrichtlijn", "e-Privacyrichtlijn", "richtlijn betreffende privacy en elektronische communicatie", "ePrivacy-richtlijn"]
+
+[[law]]
+id = "celex:31995L0046"
+names = ["(p|P)rivacyrichtlijn"]
+
+[[law]]
+id = "celex:32016L0680"
+names = ["(r|R)ichtlijn gegevensbescherming (opsporing en vervolging|bij rechtshandhaving)"]
+
+[[law]]
+id = "celex:32022R2065"
+names = ["(d|D)igitaledienstenverordening", "Digital Services Act"]
+ambiguous = ["DSA"]
+
+[[law]]
+id = "celex:32022R1925"
+names = ["(d|D)igitalemarktenverordening", "Digital Markets Act"]
+ambiguous = ["DMA"]
+
+[[law]]
+id = "celex:32024R1689"
+names = ["AI-verordening", "AI-Verordening", "AI Act", "verordening artificiële intelligentie"]
+
+[[law]]
+id = "celex:32023R2854"
+names = ["(d|D)ataverordening", "Data Act"]
+
+[[law]]
+id = "celex:32022R0868"
+names = ["(d|D)atagovernanceverordening", "Data Governance Act"]
+
+[[law]]
+id = "celex:32022R2554"
+names = ["DORA", "DORA-verordening"]
+
+[[law]]
+id = "celex:32022L2555"
+names = ["NIS2-richtlijn", "NIS 2-richtlijn"]
+ambiguous = ["NIS2"]
+
+[[law]]
+id = "celex:32014R0910"
+names = ["eIDAS-verordening", "eIDAS-Verordening"]
+ambiguous = ["eIDAS"]
+
+[[law]]
+id = "celex:32011L0083"
+names = ["(r|R)ichtlijn consumentenrechten"]
+
+[[law]]
+id = "celex:31993L0013"
+names = ["(r|R)ichtlijn oneerlijke bedingen(| in consumentenovereenkomsten)"]
+
+[[law]]
+id = "celex:32005L0029"
+names = ["(r|R)ichtlijn oneerlijke handelspraktijken"]
+
+[[law]]
+id = "celex:32000L0031"
+names = ["(r|R)ichtlijn elektronische handel", "(r|R)ichtlijn inzake elektronische handel"]
+
+[[law]]
+id = "celex:32019L0790"
+names = ["DSM-richtlijn"]
+
+[[law]]
+id = "celex:32001L0029"
+names = ["(a|A)uteursrechtrichtlijn"]
+
+[[law]]
+id = "celex:32004L0048"
+names = ["(h|H)andhavingsrichtlijn"]
+
+[[law]]
+id = "celex:32012R1215"
+names = ["Brussel I bis(|-verordening|-Verordening|-Vo)", "Brussel I-bis(|-verordening|-Verordening|-Vo)", "Brussel Ibis", "verordening Brussel I bis", "herschikte EEX-verordening", "EEX II-Vo", "EEX-Vo II"]
+
+[[law]]
+id = "celex:32001R0044"
+names = ["Brussel I-verordening", "Brussel I-Vo", "EEX-verordening", "EEX-Verordening", "EEX-Vo"]
+
+[[law]]
+id = "celex:32008R0593"
+names = ["Rome I(|-verordening|-Verordening|-Vo)", "verordening Rome I"]
+
+[[law]]
+id = "celex:32007R0864"
+names = ["Rome II(|-verordening|-Verordening|-Vo)", "verordening Rome II"]
+
+[[law]]
+id = "celex:32003R2201"
+names = ["Brussel II bis(|-verordening|-Verordening|-Vo)", "Brussel II-bis(|-verordening|-Verordening|-Vo)", "verordening Brussel II bis"]
+
+[[law]]
+id = "celex:32019R1111"
+names = ["Brussel II ter(|-verordening|-Verordening|-Vo)", "Brussel II-ter(|-verordening|-Verordening|-Vo)"]
+
+[[law]]
+id = "celex:32015R0848"
+names = ["(i|I)nsolventieverordening", "EU-insolventieverordening", "herschikte Insolventieverordening"]
+
+[[law]]
+id = "celex:32012R0650"
+names = ["(e|E)rfrechtverordening", "(e|E)uropese Erfrechtverordening"]
+
+[[law]]
+id = "celex:32009R0004"
+names = ["(a|A)limentatieverordening"]
+
+[[law]]
+id = "celex:32007R1393"
+names = ["(b|B)etekeningsverordening"]
+
+[[law]]
+id = "celex:32014R0596"
+names = ["(v|V)erordening marktmisbruik", "(m|M)arktmisbruikverordening"]
+ambiguous = ["MAR"]
+
+[[law]]
+id = "celex:32014L0065"
+names = ["MiFID II", "MiFID II-richtlijn"]
+
+[[law]]
+id = "celex:32014R0600"
+names = ["MiFIR"]
+
+[[law]]
+id = "celex:32012R0648"
+names = ["EMIR", "EMIR-verordening"]
+
+[[law]]
+id = "celex:32013R0575"
+names = ["(v|V)erordening kapitaalvereisten"]
+ambiguous = ["CRR"]
+
+[[law]]
+id = "celex:32014L0059"
+names = ["(r|R)ichtlijn herstel en afwikkeling(| van banken)"]
+ambiguous = ["BRRD"]
+
+[[law]]
+id = "celex:32015L2366"
+names = ["PSD2", "PSD 2", "PSD II"]
+
+[[law]]
+id = "celex:32017R1129"
+names = ["(p|P)rospectusverordening"]
+
+[[law]]
+id = "celex:32023R1114"
+names = ["MiCAR", "MiCA-verordening"]
+ambiguous = ["MiCA"]
+
+[[law]]
+id = "celex:32015L0849"
+names = ["(v|V)ierde anti-witwasrichtlijn", "vierde antiwitwasrichtlijn"]
+
+[[law]]
+id = "celex:32004R0139"
+names = ["(c|C)oncentratieverordening", "EG-concentratieverordening", "EU-concentratieverordening"]
+
+[[law]]
+id = "celex:32014L0024"
+names = ["(a|A)anbestedingsrichtlijn"]
+
+[[law]]
+id = "celex:32014L0023"
+names = ["(c|C)oncessierichtlijn"]
+
+[[law]]
+id = "celex:32006L0123"
+names = ["(d|D)ienstenrichtlijn"]
+
+[[law]]
+id = "celex:32006L0112"
+names = ["(b|B)tw-richtlijn", "BTW-richtlijn(| 2006)"]
+
+[[law]]
+id = "celex:32003L0088"
+names = ["(a|A)rbeidstijdenrichtlijn"]
+
+[[law]]
+id = "celex:32008L0104"
+names = ["(u|U)itzendrichtlijn"]
+
+[[law]]
+id = "celex:32001L0023"
+names = ["(r|R)ichtlijn overgang (van |)onderneming(|en)"]
+
+[[law]]
+id = "celex:31996L0071"
+names = ["(d|D)etacheringsrichtlijn"]
+
+[[law]]
+id = "celex:32000L0078"
+names = ["(k|K)aderrichtlijn gelijke behandeling"]
+
+[[law]]
+id = "celex:32004L0038"
+names = ["(v|V)erblijfsrichtlijn", "(b|B)urgerschapsrichtlijn"]
+
+[[law]]
+id = "celex:32013R0604"
+names = ["Dublinverordening", "Dublin III-verordening", "Dublin III", "Verordening Dublin III", "Dublin-verordening"]
+
+[[law]]
+id = "celex:32011L0095"
+names = ["(k|K)walificatierichtlijn", "(d|D)efinitierichtlijn"]
+
+[[law]]
+id = "celex:32013L0032"
+names = ["(p|P)rocedurerichtlijn"]
+
+[[law]]
+id = "celex:32013L0033"
+names = ["(o|O)pvangrichtlijn"]
+
+[[law]]
+id = "celex:32008L0115"
+names = ["(t|T)erugkeerrichtlijn"]
+
+[[law]]
+id = "celex:32016R0399"
+names = ["Schengengrenscode"]
+
+[[law]]
+id = "celex:32002F0584"
+names = ["(k|K)aderbesluit EAB", "Kaderbesluit (betreffende|inzake) het Europees aanhoudingsbevel"]
+
+[[law]]
+id = "celex:32019L1937"
+names = ["(k|K)lokkenluidersrichtlijn"]
+
+[[law]]
+id = "celex:32006R1907"
+names = ["REACH", "REACH-verordening"]
+
+[[law]]
+id = "celex:31992L0043"
+names = ["(h|H)abitatrichtlijn"]
+
+[[law]]
+id = "celex:32009L0147"
+names = ["(v|V)ogelrichtlijn"]
+
+[[law]]
+id = "celex:32011L0092"
+names = ["(m|M)er-richtlijn", "MER-richtlijn"]
+
+[[law]]
+id = "celex:32000L0060"
+names = ["(k|K)aderrichtlijn (w|W)ater"]
+ambiguous = ["KRW"]
+
+[[law]]
+id = "celex:32008L0098"
+names = ["(k|K)aderrichtlijn afvalstoffen"]
+
+[[law]]
+id = "celex:32004R0261"
+names = ["(p|P)assagiersverordening"]
+
+[[law]]
+id = "celex:32017R1001"
+names = ["Uniemerkenverordening", "(v|V)erordening Uniemerk"]
+ambiguous = ["UMVo"]
+
+[[law]]
+id = "celex:32016L0943"
+names = ["(b|B)edrijfsgeheimenrichtlijn"]
+
+[[law]]
+id = "celex:32019L0771"
+names = ["(r|R)ichtlijn verkoop goederen"]
+
+[[law]]
+id = "celex:32020L1828"
+names = ["(r|R)ichtlijn representatieve vorderingen"]
+
+[[law]]
+id = "celex:32022L2464"
+names = ["CSRD"]
+
+[[law]]
+id = "celex:32011L0007"
+names = ["(r|R)ichtlijn betalingsachterstand(|en)"]
+
+[[law]]
+id = "celex:31985L0374"
+names = ["(r|R)ichtlijn productaansprakelijkheid"]
+
+[[law]]
+id = "beleg:wbn"
+title = "Wetboek van de Belgische nationaliteit"
+jurisdiction = "be"
+names = ["Wetboek van de Belgische (n|N)ationaliteit"]
+ambiguous = ["WBN"]
+
+[[law]]
+id = "beleg:wet/1980-12-15"
+title = "Wet van 15 december 1980 betreffende de toegang tot het grondgebied, het verblijf, de vestiging en de verwijdering van vreemdelingen"
+jurisdiction = "be"
+names = ["Vreemdelingenwet"]
+ambiguous = ["Vw."]
+
+[[law]]
+id = "beleg:wet/1973-01-12"
+title = "Wetten op de Raad van State, gecoördineerd op 12 januari 1973"
+jurisdiction = "be"
+names = ["(gecoördineerde |)(w|W)etten op de Raad van State(|, gecoördineerd op 12 januari 1973)", "RvS-(w|W)et"]
+
+[[law]]
+id = "beleg:wet/1965-04-12"
+title = "Wet van 12 april 1965 betreffende de bescherming van het loon der werknemers"
+jurisdiction = "be"
+names = ["Loonbeschermingswet(| van 12 april 1965)"]
+
+[[law]]
+id = "beleg:wet/1969-06-27"
+title = "Wet van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders"
+jurisdiction = "be"
+names = ["RSZ-(w|W)et"]
+
+[[law]]
+id = "int:aarhus"
+title = "Verdrag van Aarhus betreffende toegang tot informatie, inspraak in besluitvorming en toegang tot de rechter inzake milieuaangelegenheden"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Verdrag van (Aarhus|Århus)", "Aarhus(-verdrag|verdrag)"]
+
+[[law]]
+id = "int:echr"
+title = "Europees Verdrag tot bescherming van de rechten van de mens en de fundamentele vrijheden"
+jurisdiction = "int"
+kind = "treaty"
+names = ["(Europees |)Verdrag tot bescherming van de rechten van de mens en de fundamentele vrijheden", "Europees Verdrag (voor|over|inzake) de (r|R)echten van de (m|M)ens", "EVRM"]
+
+[[law]]
+id = "int:echr/protocol-1"
+title = "Eerste Protocol bij het EVRM"
+jurisdiction = "int"
+kind = "treaty"
+names = ["(e|E)erste (aanvullend |)(p|P)rotocol(| bij het EVRM| EVRM)", "(e|E)erste Aanvullend Protocol bij het (EVRM|Europees Verdrag voor de Rechten van de Mens)"]
+ambiguous = ["EP EVRM", "EP", "Protocol nr. 1 bij het EVRM"]
+
+[[law]]
+id = "int:echr/protocol-7"
+title = "Zevende Protocol bij het EVRM"
+jurisdiction = "int"
+kind = "treaty"
+names = ["(z|Z)evende (p|P)rotocol(| bij het EVRM| EVRM)"]
+
+[[law]]
+id = "int:iccpr"
+title = "Internationaal Verdrag inzake burgerrechten en politieke rechten"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Internationaal (V|v)erdrag inzake (B|b)urgerrechten en (P|p)olitieke (R|r)echten", "IVBPR"]
+ambiguous = ["BUPO"]
+
+[[law]]
+id = "int:crc"
+title = "Verdrag inzake de rechten van het kind"
+jurisdiction = "int"
+kind = "treaty"
+names = ["(Internationaal |)Verdrag inzake de (R|r)echten van het (K|k)ind", "IVRK", "Kinderrechtenverdrag"]
+
+[[law]]
+id = "int:refugees"
+title = "Verdrag betreffende de status van vluchtelingen"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Verdrag betreffende de status van vluchtelingen", "Vluchtelingenverdrag"]
+
+[[law]]
+id = "int:epc"
+title = "Europees Octrooiverdrag"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Europees Octrooiverdrag"]
+ambiguous = ["EOV"]
+
+[[law]]
+id = "int:haccc"
+title = "Haags Kinderontvoeringsverdrag"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Haags Kinderontvoeringsverdrag", "HKOV"]
+
+[[law]]
+id = "int:cisg"
+title = "Weens Koopverdrag"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Weens Koopverdrag"]
+ambiguous = ["CISG"]
+
+[[law]]
+id = "int:bvie"
+title = "Benelux-verdrag inzake de intellectuele eigendom"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Benelux-(V|v)erdrag inzake de (I|i)ntellectuele (E|e)igendom"]
+ambiguous = ["BVIE"]
+
+[[law]]
+id = "int:cmr"
+title = "Verdrag betreffende de overeenkomst tot internationaal vervoer van goederen over de weg"
+jurisdiction = "int"
+kind = "treaty"
+names = ["CMR-verdrag", "CMR-Verdrag"]
+ambiguous = ["CMR"]
+
+[[law]]
+id = "int:gats"
+title = "Algemene Overeenkomst betreffende de handel in diensten"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Algemene Overeenkomst betreffende de handel in diensten"]
+ambiguous = ["GATS"]
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+inside_name = ["en", "van", "de", "der", "den", "het", "voor", "te", "in", "'t", "'s", "of", "and", "the", "for", "op", "aan", "tot", "bij", "ter", "ten", "et", "des"]
+before_name = ["Stichting", "STICHTING", "Vereniging", "VERENIGING", "Coöperatie", "VZW", "vzw", "BVBA", "bvba", "NV", "nv", "CVBA", "BV", "VOF", "V.O.F.", "v.o.f.", "Maatschap", "maatschap"]
+not_in_name = ["De", "Het", "Een", "Aan", "Bij", "Door", "Voor", "Met", "Tussen", "Tegen", "In", "Op", "Naar", "Uit", "Over", "Dat", "Die", "Deze", "Dit", "Eiseres", "Gedaagde", "Verweerster", "Appellante", "Verzoekster", "Belanghebbende", "Werkgever", "Werkgeefster", "Vennootschap", "Curator", "Zowel", "Ook", "Als", "Toen", "Indien", "Namens", "Ten", "Omdat", "Wanneer", "Na", "Volgens", "Hierna", "Partij", "Partijen", "Enkel", "En", "Advocaat", "Vergunninghouder", "Aangezien", "Terwijl", "Vervolgens", "Daarna", "Nu", "Maar", "1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9.", "10."]
+
+[[companies.form]]
+short = "B.V."
+names = ["BV", "b.v.", "B.v.", "Bv", "B.V", "besloten vennootschap met beperkte aansprakelijkheid", "besloten vennootschap"]
+elf = "54M6"
+
+[[companies.form]]
+short = "N.V."
+names = ["NV", "n.v.", "N.v.", "N.V", "naamloze vennootschap"]
+elf = "B5PM"
+
+[[companies.form]]
+short = "V.O.F."
+names = ["VOF", "v.o.f.", "V.o.f.", "vof", "Vof", "vennootschap onder firma"]
+elf = "62Y3"
+
+[[companies.form]]
+short = "C.V."
+names = ["CV", "c.v.", "commanditaire vennootschap"]
+elf = "CODH"
+
+[[companies.form]]
+short = "B.V. i.o."
+names = ["BV i.o."]
+
+[[companies.form]]
+short = "Coöperatie U.A."
+names = ["U.A.", "UA", "Coöperatie(f|) U.A."]
+elf = "NFFH"
+
+[[companies.form]]
+short = "B.A."
+names = []
+elf = "NFFH"
+
+[[companies.form]]
+short = "W.A."
+names = []
+elf = "NFFH"
+
+[[companies.form]]
+short = "SE"
+names = ["Europese vennootschap"]
+elf = "BBEB"
+
+[[companies.form]]
+short = "SCE"
+names = []
+elf = "Y3ZB"
+
+[[companies.form]]
+short = "EESV"
+names = ["Europees Economisch Samenwerkingsverband"]
+elf = "5WU6"
+
+[[companies.form]]
+short = "BVBA"
+names = ["B.V.B.A.", "bvba", "besloten vennootschap met beperkte aansprakelijkheid (bvba)"]
+elf = "N5NT"
+
+[[companies.form]]
+short = "EBVBA"
+names = ["E.B.V.B.A."]
+elf = "C609"
+
+[[companies.form]]
+short = "CVBA"
+names = ["C.V.B.A.", "cvba", "coöperatieve vennootschap met beperkte aansprakelijkheid"]
+elf = "8E2A"
+
+[[companies.form]]
+short = "CVOA"
+names = ["C.V.O.A.", "cvoa"]
+elf = "LWHF"
+
+[[companies.form]]
+short = "CommV"
+names = ["Comm.V", "Comm. V.", "Comm.V.", "commV"]
+elf = "MQH3"
+
+[[companies.form]]
+short = "Comm.VA"
+names = ["Comm. VA", "Comm.V.A."]
+elf = "U2PN"
+
+[[companies.form]]
+short = "GCV"
+names = ["G.C.V."]
+elf = "LWV6"
+
+[[companies.form]]
+short = "VZW"
+names = ["V.Z.W.", "vzw", "v.z.w.", "vereniging zonder winstoogmerk"]
+elf = "W3WH"
+
+[[companies.form]]
+short = "IVZW"
+names = ["I.V.Z.W.", "ivzw"]
+elf = "V03J"
+
+[[companies.form]]
+short = "Stichting"
+names = ["STICHTING"]
+elf = "V44D"
+
+[[companies.form]]
+short = "Vereniging"
+names = ["VERENIGING"]
+elf = "33MN"
+
+[[companies.form]]
+short = "Coöperatie"
+names = ["Coöperatieve vereniging"]
+elf = "NFFH"
+
+[[companies.form]]
+short = "Maatschap"
+names = ["maatschap"]
+elf = "9AAK"
+
+[[companies.form]]
+short = "GmbH"
+names = []
+
+[[companies.form]]
+short = "GmbH & Co. KG"
+names = []
+
+[[companies.form]]
+short = "AG"
+names = []
+
+[[companies.form]]
+short = "Ltd"
+names = ["Ltd.", "Limited", "LTD"]
+
+[[companies.form]]
+short = "LLC"
+names = []
+
+[[companies.form]]
+short = "LLP"
+names = []
+
+[[companies.form]]
+short = "Inc."
+names = ["Inc", "INC."]
+
+[[companies.form]]
+short = "PLC"
+names = ["plc", "Plc"]
+
+[[companies.form]]
+short = "SA"
+names = ["S.A."]
+
+[[companies.form]]
+short = "SAS"
+names = ["S.A.S."]
+
+[[companies.form]]
+short = "SARL"
+names = ["S.à r.l.", "Sàrl", "S.a.r.l.", "S.à.r.l.", "SARL"]
+
+[[companies.form]]
+short = "SRL"
+names = ["S.R.L.", "S.r.l."]
+
+[[companies.form]]
+short = "S.p.A."
+names = ["SpA"]
+
+[[companies.form]]
+short = "A/S"
+names = []
+
+[[companies.form]]
+short = "AB"
+names = []
+
+[[companies.form]]
+short = "Corp."
+names = ["Corporation"]
+
+[[companies.form]]
+short = "Sp. z o.o."
+names = ["sp. z o.o."]

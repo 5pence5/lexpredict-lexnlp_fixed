@@ -5,7 +5,8 @@ single-document rule-based extractors:
 
 * :mod:`lexnlp.extract.batch.async_extract` uses ``asyncio.TaskGroup``
   (PEP 654 / Python 3.11+, with 3.13 performance improvements) to run
-  many single-threaded extractors concurrently via a bounded thread pool.
+  an extractor over many documents, across CPU cores with
+  ``executor="process"``.
 * :mod:`lexnlp.extract.batch.pandas_output` exposes an Arrow-backed
   ``pandas.DataFrame`` view over extraction results so downstream code
   can benefit from Copy-on-Write semantics and PyArrow-native dtypes.
@@ -13,8 +14,7 @@ single-document rule-based extractors:
   the ``regex`` fuzzy-matching backend (``{e<=n}``) that became available
   with the ``>=2024`` pin in ``pyproject.toml``.
 
-All helpers are lazy imports so that users who do not opt in pay no
-startup cost.
+Heavy packages such as pandas are imported when a helper first needs them.
 """
 
 from __future__ import annotations

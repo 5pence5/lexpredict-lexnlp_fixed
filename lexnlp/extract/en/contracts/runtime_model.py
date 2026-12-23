@@ -14,7 +14,7 @@ __email__ = "support@contraxsuite.com"
 import logging
 import tarfile
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 # third-party imports
@@ -22,12 +22,18 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
+from lexnlp.ml.calibration import scale_scores
+from lexnlp.ml.document_windows import HeadText
 from lexnlp.ml.model_io import OWN_ARTIFACT_EXTRA_TRUSTED, dump_model, load_model
 
 LOGGER = logging.getLogger(__name__)
 
 LEGACY_CONTRACT_TYPE_TAG = "pipeline/contract-type/0.1"
 RUNTIME_CONTRACT_TYPE_TAG = "pipeline/contract-type/0.2-runtime"
+#: Characters read from the start of each document, in training and prediction.
+CONTRACT_TYPE_HEAD_CHARACTERS = 4000
+#: Fitted on documents left out of training, by five-fold cross-validation.
+RUNTIME_SCORE_SCALE = 3.98
 CONTRACT_TYPE_CORPUS_TAG = "corpus/contract-types/0.1"
 CONTRACT_TYPE_MODEL_FILENAME = "pipeline_contract_type_classifier.skops"
 # Legacy filename kept for backwards-compatible catalog lookups of
@@ -54,6 +60,20 @@ def load_pipeline_for_tag(tag: str) -> Pipeline:
     return load_model(path, trusted=True, extra_trusted=OWN_ARTIFACT_EXTRA_TRUSTED)
 
 
+def correct_released_pipeline(pipeline: Pipeline) -> Pipeline:
+    """Fix the two faults of a ``0.2-runtime`` model without retraining it.
+
+    That model was trained on the first 4,000 characters of each document but
+    read whole documents, and its probabilities were far too low: it stated 10%
+    where it was right most of the time, so callers were told "unknown".
+    """
+    if any(isinstance(step, HeadText) for _, step in pipeline.steps):
+        head_first = pipeline
+    else:
+        head_first = Pipeline(steps=[("head", HeadText(CONTRACT_TYPE_HEAD_CHARACTERS)), *pipeline.steps])
+    return scale_scores(head_first, RUNTIME_SCORE_SCALE)
+
+
 def _extract_label(member_name: str) -> str:
     # Expected shape: CONTRACT_TYPES/<LABEL>/<filename>.txt
     parts: Sequence[str] = Path(member_name).parts
@@ -77,31 +97,28 @@ def collect_contract_type_samples(
     labels: list[str] = []
     counts: dict[str, int] = defaultdict(int)
 
+    # Read in archive order. The corpus is one compressed stream, so jumping back
+    # to an earlier member decompresses everything before it again.
+    payloads: dict[str, bytes] = {}
     with tarfile.open(archive_path, mode="r:*") as archive:
-        # Sort member names for deterministic sampling across environments.
-        members: Iterable[tarfile.TarInfo] = sorted(
-            archive.getmembers(),
-            key=lambda item: item.name,
-        )
-        for member in members:
+        for member in archive.getmembers():
             if not member.isfile() or not member.name.lower().endswith(".txt"):
                 continue
-
-            label = _extract_label(member.name)
-            if counts[label] >= max_docs_per_label:
-                continue
-
             file_obj = archive.extractfile(member)
-            if file_obj is None:
-                continue
-            payload = file_obj.read(head_character_n * 2)
-            text = payload.decode("utf-8", errors="ignore").strip()
-            if not text:
-                continue
+            if file_obj is not None:
+                payloads[member.name] = file_obj.read(head_character_n * 2)
 
-            texts.append(text[:head_character_n])
-            labels.append(label)
-            counts[label] += 1
+    # Choose by name for deterministic sampling across environments.
+    for name in sorted(payloads):
+        label = _extract_label(name)
+        if counts[label] >= max_docs_per_label:
+            continue
+        text = payloads[name].decode("utf-8", errors="ignore").strip()
+        if not text:
+            continue
+        texts.append(text[:head_character_n])
+        labels.append(label)
+        counts[label] += 1
 
     if not texts:
         raise RuntimeError(f"No samples collected from {archive_path}")
@@ -122,6 +139,7 @@ def train_contract_type_pipeline(
 
     pipeline = Pipeline(
         steps=[
+            ("head", HeadText(CONTRACT_TYPE_HEAD_CHARACTERS)),
             (
                 "tfidf",
                 TfidfVectorizer(
@@ -189,7 +207,7 @@ def ensure_runtime_contract_type_model(
     target_tag: str = RUNTIME_CONTRACT_TYPE_TAG,
     force: bool = False,
     max_docs_per_label: int = 120,
-    head_character_n: int = 4000,
+    head_character_n: int = CONTRACT_TYPE_HEAD_CHARACTERS,
     random_state: int = 7,
 ) -> Path:
     from lexnlp.ml.catalog import get_path_from_catalog

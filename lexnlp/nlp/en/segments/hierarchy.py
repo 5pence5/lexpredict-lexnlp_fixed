@@ -413,10 +413,28 @@ _PAGE_MARKER_RE = re.compile(
     r"^[^\S\r\n]*+(?:<PAGE>(?:[^\S\r\n]++\d+)?|PAGE[^\S\r\n]++\d+(?:[^\S\r\n]++OF[^\S\r\n]++\d+)?)[^\S\r\n]*+(?:\r\n|\n\r|\r|\n|$)",
     re.IGNORECASE | re.MULTILINE,
 )
+# One component of a heading number: digits, a Roman numeral or a letter. Capitals tell "TITLE I" and "PART A" from the
+# words of "Title to the Goods" and "Part a of the plan".
+_HEADING_NUMBER_PART = r"(?:\d+[A-Za-z]{0,3}|[IVXLCDM]+|[ivxlc]+|[A-Z])"
+_HEADING_NUMBER_WORDS = (
+    "ZERO|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|ELEVEN|TWELVE|THIRTEEN|FOURTEEN|FIFTEEN|SIXTEEN|SEVENTEEN|"
+    "EIGHTEEN|NINETEEN|TWENTY|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH"
+)
 _EXPLICIT_HEADING_RE = re.compile(
-    r"^\s*(?P<kind>SCHEDULE|EXHIBIT|APPENDIX|PART|TITLE|SUBTITLE|CHAPTER|ARTICLE|SECTION)"
-    r"\s+(?P<number>[A-Z0-9IVXLCDM]+(?:[-.][A-Z0-9IVXLCDM]+)*(?:\([A-Z0-9IVXLCDM]+\))*)"
+    r"^\s*(?P<kind>(?i:SCHEDULE|EXHIBIT|ANNEX|APPENDIX|PART|TITLE|SUBTITLE|CHAPTER|ARTICLE|SECTION|SEC(?=\.)))\.?"
+    rf"\s+(?P<number>(?:{_HEADING_NUMBER_PART}(?:[-.]{_HEADING_NUMBER_PART})*(?:\([A-Za-z0-9]+\))*"
+    rf"|(?i:{_HEADING_NUMBER_WORDS}))(?!\w))"
+    r"(?P<terminal>\.(?=\s|$))?"
     r"(?:(?:\s*[—–:-]\s*|\s+)(?P<title>.*?))?\s*$",
+)
+# "SCHEDULE OF FEES": in capitals the heading of an attachment needs no number.
+_UNNUMBERED_HEADING_RE = re.compile(
+    r"^\s*(?P<kind>SCHEDULE|EXHIBIT|ANNEX|APPENDIX)(?P<number>(?!))?(?P<terminal>(?!))?\s+(?P<title>[^a-z.;]{1,100}?)\s*$"
+)
+_RUNNING_TEXT_RE = re.compile(r"(?:\([A-Za-z0-9]+\)\s*)*[a-z]")
+# A line which ends so runs on into the next one: "in accordance with / Section 5.1".
+_UNFINISHED_LINE_RE = re.compile(
+    r"(?:,|\b(?:and|or|of|to|in|with|under|by|per|from|see|at|on|for|the|this|that|such|than|through|pursuant))$",
     re.IGNORECASE,
 )
 _NUMERIC_HEADING_RE = re.compile(
@@ -527,6 +545,20 @@ def _is_initial_document_title(text: str) -> bool:
     return len(words) >= 2 and _is_upper_heading(text)
 
 
+def _is_cross_reference(match: re.Match[str], previous: _Line | None) -> bool:
+    """
+    Tell a sentence which happens to break before "Section 5.1 of this Agreement shall survive" from a heading.
+    """
+    title = match.group("title") or ""
+    if _RUNNING_TEXT_RE.match(title) and match.group("terminal") is None:
+        return True
+    return (
+        previous is not None
+        and _UNFINISHED_LINE_RE.search(previous.stripped) is not None
+        and not _is_upper_heading(match.string)
+    )
+
+
 def _ordinal(value: str) -> tuple[str, int] | None:
     if value.isdigit():
         return ("number", int(value))
@@ -592,15 +624,17 @@ def _heading_candidates(
         None,
     )
 
+    previous_line: _Line | None = None
     for line in lines:
+        line_before, previous_line = previous_line, line
         if not line.stripped:
             continue
         # Table evidence is classified before headings so a leading cell such
         # as "2." or "SECTION 2" cannot acquire a competing structural scope.
         if line.index in table_lines:
             continue
-        explicit = _EXPLICIT_HEADING_RE.match(line.content)
-        if explicit:
+        explicit = _EXPLICIT_HEADING_RE.match(line.content) or _UNNUMBERED_HEADING_RE.match(line.content)
+        if explicit and not _is_cross_reference(explicit, line_before):
             explicit_matches[line.index] = explicit
             continue
         match = _NUMERIC_HEADING_RE.match(line.content)
@@ -622,6 +656,8 @@ def _heading_candidates(
         explicit = explicit_matches.get(line.index)
         if explicit is not None:
             heading_type = explicit.group("kind").upper()
+            if heading_type == "SEC":
+                heading_type = "SECTION"
             number = explicit.group("number")
             headings.append(
                 _Heading(
@@ -631,7 +667,7 @@ def _heading_candidates(
                     line.stripped,
                     heading_type,
                     number,
-                    _number_parts(number) if heading_type == "SECTION" else (),
+                    _number_parts(number) if number and heading_type == "SECTION" else (),
                 )
             )
             heading_lines.add(line.index)
@@ -678,7 +714,7 @@ def _heading_candidates(
 
 
 _COMPATIBLE_PARENTS: dict[str, tuple[str, ...]] = {
-    "PART": ("SCHEDULE", "EXHIBIT", "APPENDIX"),
+    "PART": ("SCHEDULE", "EXHIBIT", "ANNEX", "APPENDIX"),
     "SUBTITLE": ("TITLE",),
     "CHAPTER": ("SUBTITLE", "TITLE", "PART"),
     "ARTICLE": ("PART", "TITLE", "CHAPTER", "SCHEDULE"),
@@ -690,6 +726,7 @@ _COMPATIBLE_PARENTS: dict[str, tuple[str, ...]] = {
         "PART",
         "SCHEDULE",
         "EXHIBIT",
+        "ANNEX",
         "APPENDIX",
     ),
     "NUMBERED": (
@@ -701,6 +738,7 @@ _COMPATIBLE_PARENTS: dict[str, tuple[str, ...]] = {
         "PART",
         "SCHEDULE",
         "EXHIBIT",
+        "ANNEX",
         "APPENDIX",
     ),
 }

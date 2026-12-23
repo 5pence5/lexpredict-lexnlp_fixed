@@ -83,10 +83,42 @@ lexnlp.extract.common.language\_dictionary\_reader module
    :undoc-members:
    :show-inheritance:
 
-lexnlp.extract.common.money\_detector module
---------------------------------------------
+lexnlp.extract.common.numbers.extractors module
+-----------------------------------------------
 
-.. automodule:: lexnlp.extract.common.money_detector
+.. automodule:: lexnlp.extract.common.numbers.extractors
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+lexnlp.extract.common.numbers.expressions module
+------------------------------------------------
+
+.. automodule:: lexnlp.extract.common.numbers.expressions
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+lexnlp.extract.common.numbers.reader module
+-------------------------------------------
+
+.. automodule:: lexnlp.extract.common.numbers.reader
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+lexnlp.extract.common.numbers.currencies module
+-----------------------------------------------
+
+.. automodule:: lexnlp.extract.common.numbers.currencies
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+lexnlp.extract.common.numbers.units module
+------------------------------------------
+
+.. automodule:: lexnlp.extract.common.numbers.units
    :members:
    :undoc-members:
    :show-inheritance:

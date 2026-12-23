@@ -8,8 +8,10 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
+from lexnlp.config.en.geoentities_config import MIN_ALIAS_LEN
 from lexnlp.extract.all_locales.languages import DEFAULT_LANGUAGE, LANG_DE, LANG_EN, Locale
 from lexnlp.extract.common.annotations.geo_annotation import GeoAnnotation
+from lexnlp.extract.common.geoentity_detector import GeoEntityLocator
 from lexnlp.extract.de.geoentities import get_geoentity_annotations as get_geoentity_annotations_de
 from lexnlp.extract.en.dict_entities import DictionaryEntry
 from lexnlp.extract.en.geoentities import get_geoentity_annotations as get_geoentity_annotations_en
@@ -45,7 +47,22 @@ def get_geoentity_annotations(
     Returns:
         Generator[GeoAnnotation]: An iterator yielding GeoAnnotation objects for each detected geographic entity.
     """
-    routine = ROUTINE_BY_LOCALE.get(Locale(locale).language, ROUTINE_BY_LOCALE[DEFAULT_LANGUAGE.code])
+    language = Locale(locale).language or DEFAULT_LANGUAGE.code
+    routine = ROUTINE_BY_LOCALE.get(language)
+    if routine is None:
+        # Matching is driven by the caller's dictionary, not by grammar, so any language works as long as aliases
+        # are looked up in that language.
+        yield from GeoEntityLocator(
+            language,
+            geo_config_list,
+            prepared_alias_ban_list,
+            conflict_resolving_field=conflict_resolving_field,
+            priority_direction=priority_direction,
+            text_languages=text_languages,
+            min_alias_len=min_alias_len or MIN_ALIAS_LEN,
+            simplified_normalization=simplified_normalization,
+        ).get_geoentity_annotations(text)
+        return
     yield from routine(
         text,
         geo_config_list,

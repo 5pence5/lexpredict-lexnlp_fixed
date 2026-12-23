@@ -9,6 +9,7 @@ __email__ = "support@contraxsuite.com"
 import datetime
 from types import SimpleNamespace
 
+from lexnlp.extract.all_locales.languages import Locale
 from lexnlp.extract.common.date_parsing.datefinder import DateFinder
 from lexnlp.extract.en import dates as dates_mod
 from lexnlp.extract.en.dates import (
@@ -39,13 +40,16 @@ def _props(**overrides):
     return props
 
 
-def _run_with_candidates(monkeypatch, text, candidates, **kwargs):
+def _get_date_finder_dates(text):
+    return [date for date, _ in dates_mod._get_date_finder_dates(text, False, BASE, Locale(""))]
+
+
+def _run_with_candidates(monkeypatch, text, candidates):
     def fake_extract(self, _text, strict=False):
         yield from candidates
 
     monkeypatch.setattr(DateFinder, "extract_date_strings", fake_extract)
-    kwargs.setdefault("base_date", BASE)
-    return get_raw_date_list(text, **kwargs)
+    return _get_date_finder_dates(text)
 
 
 class TestLocale_epi:
@@ -55,7 +59,7 @@ class TestLocale_epi:
 
 class TestRawDateFilters:
     def test_double_month_rejected(self) -> None:
-        assert get_raw_date_list("June July 2017", base_date=BASE) == []
+        assert _get_date_finder_dates("June July 2017") == []
 
     def test_month_glued_to_word_rejected(self, monkeypatch) -> None:
         candidates = [
@@ -109,7 +113,7 @@ class TestRawDateFilters:
         assert _run_with_candidates(monkeypatch, date_string, candidates) == []
 
     def test_to_token_left_in_place_while_others_stripped(self) -> None:
-        assert get_raw_date_list("June 1 to June 5, 2017", base_date=BASE) == [
+        assert _get_date_finder_dates("June 1 to June 5, 2017") == [
             datetime.date(2019, 6, 1),
             datetime.date(2017, 6, 5),
         ]
@@ -135,7 +139,7 @@ class TestRawDateFilters:
             raise RuntimeError("parser exploded")
 
         monkeypatch.setattr(DateFinder, "parse_date_string", boom)
-        assert get_raw_date_list("June 5, 2017", base_date=BASE) == []
+        assert _get_date_finder_dates("June 2017") == []
 
     def test_date_parts_mismatch_yields_no_date(self, monkeypatch) -> None:
         candidates = [
@@ -145,7 +149,7 @@ class TestRawDateFilters:
                 _props(months=["July"], digits=["5", "2017"], delimiters=["", ","]),
             ),
         ]
-        assert _run_with_candidates(monkeypatch, "June 5, 2017", candidates) == []
+        assert _run_with_candidates(monkeypatch, "x" * 12, candidates) == []
 
     def test_broken_tzinfo_date_rejected(self, monkeypatch) -> None:
         from dateutil.tz import tzoffset

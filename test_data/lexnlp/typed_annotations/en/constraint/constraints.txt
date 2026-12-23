@@ -10,9 +10,9 @@ represented by Margin Stock.
 total=1
 0)constraint=less than
 0)pre=following the\napplication of the proceeds of the loans,
-0)post=
+0)post=25% of the value (as\ndetermined by any reasonable method) of the assets of the borrower and its\nsubsidiaries which are subject to any limitation on sale, pledge, or other\nrestriction hereunder taken as a whole have been, and will continue to be,\nrepresented by margin stock.
 0)locale=en
-0)coords=(0, 66)
+0)coords=(193, 258)
 
 
 
@@ -27,7 +27,7 @@ will hold its ratable proportion of Loans.
 -------------------------------------------------------------------------------
 total=2
 0)constraint=greater
-0)coords.0=0
+0)coords.0=25
 0)coords.1>1
 
 1)constraint=after
@@ -44,7 +44,7 @@ Exchange Act) of not less than 5.5%.
 -------------------------------------------------------------------------------
 total=2
 0)constraint=after
-1)constraint=less than
+1)constraint=not less than
 
 
 -------------------------------------------------------------------------------

@@ -41,7 +41,7 @@ class TestPtDurations(TestCase):
         self.assertEqual(1, len(ants))
         ant = ants[0]
         self.assertTrue(ant.is_complex)
-        self.assertEqual("month", ant.duration_type_en)  # last unit
+        self.assertEqual("day", ant.duration_type_en)  # the amount is in days
         # 2*365 + 6*30 = 730 + 180 = 910
         self.assertEqual(Decimal("910"), ant.duration_days)
 
@@ -71,8 +71,10 @@ class TestPtDurations(TestCase):
     def test_quinzena_recognized(self):
         ants = get_duration_annotation_list("Pagamento a cada 2 quinzenas.")
         self.assertEqual(1, len(ants))
-        self.assertEqual("fortnight", ants[0].duration_type_en)
-        self.assertEqual(Decimal("28"), ants[0].duration_days)
+        # A quinzena is fifteen days, not the fourteen of an English fortnight.
+        self.assertEqual("quinzenas", ants[0].duration_type)
+        self.assertEqual("day", ants[0].duration_type_en)
+        self.assertEqual(Decimal("30"), ants[0].duration_days)
 
     def test_compound_text_preserves_separators(self):
         """``2 anos e 6 meses`` keeps the full surface (incl. connector ``e``)."""

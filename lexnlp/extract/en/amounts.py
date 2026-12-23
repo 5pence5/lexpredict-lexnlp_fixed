@@ -37,13 +37,20 @@ __email__ = "support@contraxsuite.com"
 
 import string
 from collections.abc import Generator
-from decimal import Decimal, DecimalTuple, InvalidOperation
+from decimal import Decimal
 
 import nltk
 import regex as re
 from num2words import num2words
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.numbers.fraction_symbols import (  # noqa: F401 (other modules import them from here)
+    fraction_smb_to_string,
+    fraction_smb_to_value,
+    fraction_symbols,
+)
+from lexnlp.extract.common.numbers.reader import read_numbers
+from lexnlp.extract.common.numbers.rounding import quantize_by_float_digit
 from lexnlp.utils.amount_delimiting import infer_delimiters
 from lexnlp.utils.nltk_models import pos_tag
 
@@ -64,11 +71,17 @@ MAGNITUDE_MAP: dict[str, int] = {
     "mm": 1000000,
     "million": 1000000,
     "b": 1000000000,
+    "bn": 1000000000,
     "bil": 1000000000,
     "billion": 1000000000,
+    "tn": 1000000000000,
     "trill": 1000000000000,
     "trillion": 1000000000000,
 }
+
+# Abbreviated magnitudes only make sense right after digits ("5 mm"); on their
+# own they are ordinary words or units.
+MAGNITUDE_ABBREVIATIONS: list[str] = ["k", "m", "mm", "b", "bn", "bil", "tn", "trill"]
 
 small_numbers = list(SMALL_NUMBERS_MAP.keys())
 small_numbers.sort(key=len, reverse=True)
@@ -93,66 +106,68 @@ CURRENCY_SYMBOL_MAP = {
 CURRENCY_PREFIX_MAP = {
     "chf": "CHF",
     "rmb": "CNY",
+    "us$": "USD",
+    "u.s.$": "USD",
+    "a$": "AUD",
+    "au$": "AUD",
+    "c$": "CAD",
+    "ca$": "CAD",
+    "hk$": "HKD",
+    "nz$": "NZD",
+    "s$": "SGD",
+    "r$": "BRL",
+    "rs": "INR",
+    "rs.": "INR",
 }
 allowed_prev_units = list(CURRENCY_SYMBOL_MAP) + list(CURRENCY_PREFIX_MAP)
 
-fraction_smb_to_value = {
-    "½": 1.0 / 2,
-    "⅓": 1.0 / 3,
-    "⅔": 2.0 / 3,
-    "¼": 1.0 / 4,
-    "¾": 3.0 / 4,
-    "⅕": 1.0 / 5,
-    "⅖": 2.0 / 5,
-    "⅗": 3.0 / 5,
-    "⅘": 4.0 / 5,
-    "⅙": 1.0 / 6,
-    "⅚": 5.0 / 6,
-    "⅐": 1.0 / 7,
-    "⅛": 1.0 / 8,
-    "⅜": 3.0 / 8,
-    "⅝": 5.0 / 8,
-    "⅞": 7.0 / 8,
-    "⅑": 1.0 / 9,
-    "⅒": 1.0 / 10,
-}
-fraction_smb_to_string = {k: str(fraction_smb_to_value[k])[1:] for k in fraction_smb_to_value}
+FRACTION_TAIL = rf"\s{{0,2}}[{fraction_symbols}]"
 
-fraction_symbols = "".join(fraction_smb_to_value)
-FRACTION_TAIL = rf"\s{{0,2}}[{fraction_symbols}]+"
-FRACTION_TAIL_RE = re.compile(FRACTION_TAIL, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
-
-# Possessive quantifiers (``*+``) below only stop the engine from retrying
-# shorter prefixes that cannot match: number words never start with a digit, a
-# delimiter or a space. Without them a long run of digits or dots is quadratic.
-_DIGIT_RUN = r"[\.\d][\d\.,'/]*"
-NUM_PTN = (
-    rf"(?:(?:(?:(?:(?:[\.\d][\d\.,]*+\s*+|\W|^)(?:(?:{'|'.join(small_numbers)}|{'|'.join(big_numbers)}|hundred"
-    rf"(?:th(?:s)?)?|dozen|and|a\s+half|quarters?)[\s-]*)+)(?:(?:no|\d{{1,2}})/100)?)|(?<=\W|^)"
-    rf"(?:{_DIGIT_RUN}))(?:\W|$))(?:{FRACTION_TAIL})*"
+_CARDINALS = "|".join(sorted((num2words(n) for n in SMALL_NUMBERS), key=len, reverse=True))
+_FRACTION_DENOMINATORS = "|".join(
+    sorted(
+        [*(f"{num2words(n, ordinal=True)}s?" for n in SMALL_NUMBERS[3:]), "hundredths?", "thousandths?"],
+        key=len,
+        reverse=True,
+    )
 )
-
-# ``NUM_PTN`` for use directly in front of a unit ("days", "%", "miles", ...).
-# A unit cannot start inside a digit run, so the only positions worth trying are
-# the end of the run and one character earlier, where the run's last delimiter
-# serves as the ``\W`` that closes the number. Trying every position made long
-# runs, such as the dot leaders of a table of contents, take minutes.
-NUM_PTN_BEFORE_UNIT = NUM_PTN.replace(
-    _DIGIT_RUN,
-    r"[\.\d](?:[\d\.,'/]*+|(?>[\d\.,'/]*(?=[\d\.,'/](?![\d\.,'/]))))",
+_FULL_MAGNITUDES = "|".join(m for m in big_numbers if m not in MAGNITUDE_ABBREVIATIONS)
+_NUMBER_WORDS = rf"(?:{'|'.join(small_numbers)}|{_FULL_MAGNITUDES}|hundred(?:ths?)?|dozen|quarters?)"
+_DIGIT_FRACTION = r"(?:no|\d{1,2})/\d{1,3}(?![\d/])"
+_HALF = r"(?:a|one)[\s-]+half"
+# What may follow "and" to complete a mixed number: "and 5/100", "and a half", "and one-third"
+_FRACTION_START = (
+    rf"(?:{_DIGIT_FRACTION}|{_HALF}\b|(?:one|two|three)[\s-]+quarters?\b|"
+    rf"(?:(?:{_CARDINALS})[\s-]+){{1,2}}(?:{_FRACTION_DENOMINATORS})\b)"
 )
+# "and" joins two parts of one number only after a hundred/thousand/... or before a fraction.
+# Otherwise it separates two numbers ("$1,000 and $2,000", "first and second").
+_NUMBER_AND = (
+    rf"(?:(?<=(?:hundred|dozen|{_FULL_MAGNITUDES})[\s-]*)and(?=[\s-]+{_NUMBER_WORDS})|"
+    rf"(?:and|&)(?=[\s-]+{_FRACTION_START}))"
+)
+# The digits are atomic, so that "2.5xyz" is never cut down to "2" and dates such as "1/1/2010" stay whole.
+_DIGITS = rf"(?>(?:\.?\d+(?:[.,'/]\d+)*(?:\s+\d{{1,2}}/\d{{1,3}}(?![\d/]))?(?:{FRACTION_TAIL})?|[{fraction_symbols}]))"
+_DIGIT_MAGNITUDES = rf"(?:{'|'.join(big_numbers)})(?![^\W\d_])"
+# No number has more words than this, and a cap keeps "one one one ..." from taking forever.
+_WORD_TAIL = rf"(?:[\s-]*(?:{_NUMBER_AND}[\s-]+)?(?:{_HALF}|{_DIGIT_FRACTION}|{_NUMBER_WORDS})){{0,30}}"
 
-NUM_PTN_RE = re.compile(NUM_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | re.VERBOSE)
+# A number without any boundary checks and without capturing groups. Extractors that look for
+# "number + unit" embed this one, so that the unit can follow directly: "5km", "30-day".
+NUM_CORE_PTN = (
+    rf"(?:(?<!\w)(?<!\d[.,'/])(?<!\d\.\.){_DIGITS}(?:\s*{_DIGIT_MAGNITUDES})?{_WORD_TAIL}|"
+    rf"(?<!\w)(?:{_HALF}|{_NUMBER_WORDS}){_WORD_TAIL})"
+)
 
 NON_WRIT_RE = re.compile(r"[\d\.]+")
 ONLY_DIGITS_AND_DELIMITERS_RE = re.compile(r"[\d.,']+")
 BIG_NUMBERS_RE = re.compile(rf"\b({'|'.join(big_numbers)})\b")
 MIXED_WRIT_RE = re.compile(r"(^[\d\.,]*)(.+)", re.DOTALL)
 ONLY_BIG_WRIT_RE = re.compile(r"^\s*(?:{}|hundred|dozen)".format("|".join(MAGNITUDE_MAP)))
-NUM_FRACTION_RE = re.compile(r"(\s+no|\d{1,2})/(\d{1,3}[^/])")
-NUM_FRACTION_SUB_RE = re.compile(r"(?:\s*and)?(?:\s+no|\s*\d{1,2})/\d{1,3}")
-HALF_RE = re.compile(r"\s*and\s+a\s+half")
-QUARTER_RE = re.compile(r"(?:\s*and\s+)?(one|two|three)[\s-]+quarters?")
+NUM_FRACTION_RE = re.compile(r"(?:\band\s+)?(?<![\d/.,])(\bno|\d{1,2})/(\d{1,3})(?![\d/])")
+HALF_RE = re.compile(r"(?:\band\s+)?\b(?:a|one)\s+half\b")
+QUARTER_RE = re.compile(r"(?:\band\s+)?\b(one|two|three)\s+quarters?\b")
+MAGNITUDE_START_RE = re.compile(rf"\s*({'|'.join(big_numbers)}|hundred|dozen)\b(.*)", re.DOTALL)
 AND_RE = re.compile(r"\W*and\W*", re.IGNORECASE | re.MULTILINE | re.DOTALL)
 
 FRACTION_PTN = (
@@ -200,7 +215,9 @@ chunker = nltk.RegexpParser(grammar)
 def cleanup(text) -> str:
     punctuation_and_whitespace: str = string.punctuation + string.whitespace
 
-    text = text.lower().replace("-", " ").strip(string.whitespace).rstrip(punctuation_and_whitespace)
+    text = (
+        text.lower().replace("-", " ").replace("&", " and ").strip(string.whitespace).rstrip(punctuation_and_whitespace)
+    )
 
     text = re.sub(r"\s+and\s*$|^\s*and\s+", "", text)
 
@@ -208,23 +225,63 @@ def cleanup(text) -> str:
         text = text.lstrip(punctuation_and_whitespace)
 
     # TODO: do not hardcode 'en_US'! This should come from a locale string
-    try:
-        next(re.finditer(BIG_NUMBERS_RE, text))
-        only_digits_and_delimiters: str = next(re.finditer(ONLY_DIGITS_AND_DELIMITERS_RE, text)).captures()[0]
-        delimiters: dict | None = infer_delimiters(only_digits_and_delimiters, "en_US")
-    except StopIteration:
-        delimiters: dict | None = infer_delimiters(text, "en_US")
+    digits = ONLY_DIGITS_AND_DELIMITERS_RE.match(text)
+    delimiters: dict | None = infer_delimiters(digits.group(), "en_US") if digits else None
 
     if delimiters is None:
         return text
 
+    number, rest = digits.group(), text[digits.end() :]
     group_delimiter = delimiters.get("group_delimiter", False)
     decimal_delimiter = delimiters.get("decimal_delimiter", False)
     if group_delimiter:
-        text = text.replace(group_delimiter, "")
+        number = number.replace(group_delimiter, "")
     if decimal_delimiter:
-        text = text.replace(decimal_delimiter, ".")
-    return text
+        number = number.replace(decimal_delimiter, ".")
+    return number + rest
+
+
+def _number_or_zero(text: str) -> Decimal:
+    text = text.strip()
+    if not text or text in ("a", "and"):
+        return Decimal(0)
+    return text2num(text, search_fraction=False) or Decimal(0)
+
+
+def _find_fraction(s: str, search_written: bool) -> tuple[Decimal | None, str, str]:
+    """
+    Locate a fraction inside a cleaned-up number.
+    :param s: cleaned-up number, e.g. "twenty one and 5/100"
+    :param search_written: look for "one-third" as well
+    :return: value of the fraction or None, text before the fraction, text after it
+    """
+    match = QUARTER_RE.search(s)
+    if match:
+        return SMALL_NUMBERS_MAP[match.group(1)] / Decimal(4), s[: match.start()], s[match.end() :]
+
+    match = HALF_RE.search(s)
+    if match:
+        return Decimal("0.5"), s[: match.start()], s[match.end() :]
+
+    match = NUM_FRACTION_RE.search(s)
+    if match:
+        numerator, denominator = match.groups()
+        if numerator != "no" and not int(denominator):
+            raise ValueError(f"Zero denominator: {s}")
+        value = Decimal(0) if numerator == "no" else Decimal(numerator) / Decimal(denominator)
+        return value, s[: match.start()], s[match.end() :]
+
+    match = FRACTION_PTN_RE.search(s) if search_written else None
+    if match:
+        value = Decimal(0)
+        try:
+            numerator, denominator = FRACTION_EXTRACT_PTN_RE.search(match.group()).groups()
+            value = text2num(numerator, search_fraction=False) / text2num(denominator, search_fraction=False)
+        except (AttributeError, ValueError, TypeError, ZeroDivisionError):
+            pass
+        return value, s[: match.start()], s[match.end() :]
+
+    return None, s, ""
 
 
 def text2num(
@@ -251,45 +308,29 @@ def text2num(
     if NON_WRIT_RE.fullmatch(s):
         return Decimal(s)
 
+    # A fraction may stand anywhere: "3/4", "twenty one and 5/100", "5 and one-quarter million"
+    fraction, left, right = _find_fraction(s, search_fraction)
+    if fraction is not None:
+        base: Decimal = _number_or_zero(left)
+        magnitude = MAGNITUDE_START_RE.fullmatch(right)
+        # "one and one-half million": the magnitude applies to the fraction as well
+        if magnitude:
+            word, right = magnitude.groups()
+            multiplier = {"hundred": 100, "dozen": 12}.get(word) or MAGNITUDE_MAP[word]
+            return (base + fraction) * multiplier + _number_or_zero(right)
+        # "a million and a half": half of the magnitude which has just been named
+        if fraction == Decimal("0.5") and HALF_RE.search(s) and left.split()[-1:]:
+            fraction *= MAGNITUDE_MAP.get(left.split()[-1], 1)
+        return base + fraction + _number_or_zero(right)
+
     # if written number has integer/float prefix: "25 million", "2.035 thousand tons"
-    if not NUM_FRACTION_RE.fullmatch(s):
-        p, s = MIXED_WRIT_RE.search(s).groups()
-        if p:
-            prefix = Decimal(p)
+    p, s = MIXED_WRIT_RE.search(s).groups()
+    if p:
+        prefix = Decimal(p)
 
     # if written big number has no prefix: "lovely million", "a dozen"
     if ONLY_BIG_WRIT_RE.search(s) and not prefix:
         s: str = f"one {s}"
-
-    d: Decimal = Decimal(0)
-    dnd = NUM_FRACTION_RE.search(s)
-    fs = FRACTION_PTN_RE.search(s)
-    q = QUARTER_RE.search(s)
-
-    # convert quarters
-    if q:
-        s: str = QUARTER_RE.sub("", s)
-        nu = q.groups()[0]
-        d = text2num(nu) / 4
-
-    # if text has a fraction, like 1/33 or 87/100 or 1/100
-    elif dnd:
-        dn, dd = dnd.groups()
-        if dn.isdigit():
-            d: Decimal = Decimal(dn) / Decimal(dd)
-        s: str = NUM_FRACTION_SUB_RE.sub("", s)
-
-    # extract written fractions
-    elif fs and search_fraction:
-        try:
-            s: str = FRACTION_PTN_RE.sub("", s)
-            fe = fs.group(0)
-            fn, fd = FRACTION_EXTRACT_PTN_RE.search(fe).groups()
-            fn = text2num(fn, search_fraction=False)
-            fd = text2num(fd, search_fraction=False)
-            d = fn / fd
-        except (ValueError, TypeError, ZeroDivisionError):
-            pass
 
     # process
     s_split: list[str] = s.split()
@@ -317,7 +358,7 @@ def text2num(
                 prefix = Decimal(0)
             else:
                 raise RuntimeError(f"Unknown number: {token}")
-    return Decimal(n + prefix + d)
+    return Decimal(n + prefix)
 
 
 def get_np(text) -> Generator[str]:
@@ -347,26 +388,6 @@ def following_text(text: str, start: int) -> str:
 def preceding_text(text: str, end: int) -> str:
     """Return the text before ``end`` that can hold an amount's unit."""
     return text[max(0, end - _UNIT_CONTEXT_LENGTH) : end]
-
-
-def quantize_by_float_digit(amount: Decimal, float_digits: int) -> Decimal:
-    amount_as_tuple: DecimalTuple = amount.as_tuple()
-    exponent: int = amount_as_tuple.exponent
-    abs_exponent: int = abs(exponent)
-    try:
-        if abs_exponent == 0:
-            return amount.quantize(Decimal("0.0"))
-        if abs_exponent > float_digits:
-            if any(amount_as_tuple.digits[exponent:]):
-                return amount.quantize(Decimal(f"0.{'0' * float_digits}"))
-            return amount.quantize(Decimal("0.0"))
-        return amount
-    except InvalidOperation:
-        # TODO: fix this problem in a better way later
-        # raise InvalidOperation(
-        #     f'{amount=}, {float_digits=}, {getcontext().prec=}'
-        # ) from invalid_operation
-        return amount
 
 
 def get_amounts(
@@ -427,32 +448,16 @@ def get_amount_annotations(
     :param float_digits: round float to N digits, don't round if None
     :return: list of amounts
     """
-    for match in NUM_PTN_RE.finditer(text):  # type: re.Match
-        found_item = match.group()
-        fraction_tail_items = FRACTION_TAIL_RE.finditer(found_item)
-        for fraction_tail in fraction_tail_items:  # type: re.Match
-            fraction_tail_smb = fraction_tail.group().strip(" ")
-            if fraction_tail_smb in fraction_smb_to_string:
-                fraction_ending = fraction_smb_to_string[fraction_tail_smb]
-                found_item = found_item[: fraction_tail.span()[0]]
-                found_item += fraction_ending
-            break
-
-        if AND_RE.fullmatch(found_item):
-            continue
-        try:
-            amount: Decimal | None = text2num(found_item)
-        except:
-            continue
-        if amount is None:
-            continue
+    for number in read_numbers(text, "en"):
+        start, end, amount = number.start, number.end, number.value
+        found_item = text[start:end]
 
         if float_digits:
             amount: Decimal = quantize_by_float_digit(amount=amount, float_digits=float_digits)
 
         if extended_sources:
             unit = ""
-            next_text = following_text(text, match.end())
+            next_text = following_text(text, end + 1)  # skip the character which delimits the number
             if next_text:
                 for np in get_np(next_text):
                     if next_text.startswith(np):
@@ -461,15 +466,15 @@ def get_amount_annotations(
                 if unit:
                     found_item = " ".join([found_item.strip(), unit])
             if not unit:
-                prev_text = preceding_text(text, match.start())
+                prev_text = preceding_text(text, start)
                 prev_text_tags = nltk.word_tokenize(prev_text)
                 if prev_text_tags and prev_text_tags[-1].lower() in allowed_prev_units:
-                    sep = " " if text[match.span()[0] - 1] == " " else ""
+                    sep = " " if text[start - 1] == " " else ""
                     found_item = sep.join([prev_text_tags[-1], found_item.rstrip()])
 
-            yield AmountAnnotation(coords=match.span(), value=amount, text=found_item.strip())
+            yield AmountAnnotation(coords=(start, end), value=amount, text=found_item.strip())
         else:
-            yield AmountAnnotation(coords=match.span(), value=amount, text=match.group())
+            yield AmountAnnotation(coords=(start, end), value=amount, text=found_item)
 
 
 def get_amount_annotation_list(

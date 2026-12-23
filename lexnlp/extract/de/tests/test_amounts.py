@@ -133,10 +133,10 @@ class TestGetAmounts(AssertionMixin):
         ants = list(get_amount_annotations(text))
         self.assertEqual(2, len(ants))
         self.assertEqual(10, ants[0].value)
-        self.assertEqual((21, 24), ants[0].coords)
+        self.assertEqual((21, 23), ants[0].coords)
 
         self.assertEqual(30, ants[1].value)
-        self.assertEqual(text.find(" dreißig"), ants[1].coords[0])
+        self.assertEqual(text.find("dreißig"), ants[1].coords[0])
 
     def test_one_spelled_number(self):
         """

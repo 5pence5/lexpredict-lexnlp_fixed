@@ -28,6 +28,7 @@ from decimal import Decimal, InvalidOperation
 import regex as re
 
 from lexnlp.extract.common.annotations.amount_annotation import AmountAnnotation
+from lexnlp.extract.common.numbers.reader import read_numbers
 
 # ---------------------------------------------------------------------------
 # pt-BR cardinal vocabulary (up to ``trilhão`` / ``trilhões``)
@@ -135,35 +136,41 @@ _FRACTIONS = {
     "metade": Decimal("0.5"),
     "terço": Decimal("1") / Decimal("3"),
     "terco": Decimal("1") / Decimal("3"),
+    "terços": Decimal("1") / Decimal("3"),
+    "tercos": Decimal("1") / Decimal("3"),
     "quarto": Decimal("0.25"),
     "quartos": Decimal("0.25"),
 }
 
+# These count parts only after a numerator ("dois terços"); alone they are ordinals or other words ("o quarto dia").
+_COUNTED_FRACTIONS = frozenset(["terço", "terco", "terços", "tercos", "quarto", "quartos"])
+
 # Combined word list, longest-first so the regex prefers ``trezentos`` over
-# ``trez`` etc. The regex also matches the connector ``e`` between parts.
+# ``trez`` etc.
 _WORD_TOKENS = sorted(
-    set(_SMALL) | set(_MULTIPLIERS) | set(_FRACTIONS) | {"e"},
+    set(_SMALL) | set(_MULTIPLIERS) | set(_FRACTIONS),
     key=len,
     reverse=True,
 )
 _WORD_PTN = "|".join(re.escape(t) for t in _WORD_TOKENS)
 # Recognises a contiguous run of pt-BR number words with optional ``e``
 # connectors and inter-token whitespace / hyphens (``vinte-e-um``).
-_WORD_NUMBER_RE = re.compile(
-    rf"(?<!\w)(?:{_WORD_PTN})(?:[\s-]+(?:{_WORD_PTN}))*(?!\w)",
-    re.UNICODE | re.IGNORECASE,
-)
+_WORD_NUMBER_PTN = rf"(?<!\w)(?:{_WORD_PTN})(?!\w)(?:[\s-]+(?:e[\s-]+)?(?:{_WORD_PTN})(?!\w)){{0,30}}"
 
 # Brazilian-numeric fragment, optionally followed by a multiplier word
 # ("2,5 milhões", "1.234,56 mil"). We match this *before* the bare
 # word-only matcher so the multiplier is consumed only once.
 _PT_NUMBER_PTN = r"\d{1,3}(?:\.\d{3})*(?:,\d++)?|\d++(?:,\d++)?"
 _MULT_RE_PART = "|".join(re.escape(t) for t in sorted(_MULTIPLIERS, key=len, reverse=True))
-_NUM_WITH_MULT_RE = re.compile(
-    rf"(?<![\w.])(?P<num>{_PT_NUMBER_PTN})\s+(?P<mult>{_MULT_RE_PART})(?!\w)",
-    re.UNICODE | re.IGNORECASE,
+# A quantity in front of a unit or a currency, in digits, in words or in both: "5 milhões", "trinta", "30 (trinta)".
+QUANTITY_PTN = (
+    rf"(?:(?<![\w.,])(?:{_PT_NUMBER_PTN})(?!\d)(?:\s+(?:{_MULT_RE_PART})(?!\w)(?:\s+e\s+mei[oa](?!\w))?)?"
+    rf"(?:\s*\({_WORD_NUMBER_PTN}\))?"
+    rf"|{_WORD_NUMBER_PTN}(?:\s*\((?:{_PT_NUMBER_PTN})\))?)"
 )
-_PLAIN_NUMBER_RE = re.compile(rf"(?<![\w.,])(?P<num>{_PT_NUMBER_PTN})(?!\d)")
+_QUANTITY_IN_DIGITS_RE = re.compile(
+    rf"(?P<num>{_PT_NUMBER_PTN})(?:\s+(?P<mult>{_MULT_RE_PART})(?P<half>\s+e\s+mei[oa])?)?$", re.UNICODE | re.IGNORECASE
+)
 
 
 # ---------------------------------------------------------------------------
@@ -174,6 +181,21 @@ _PLAIN_NUMBER_RE = re.compile(rf"(?<![\w.,])(?P<num>{_PT_NUMBER_PTN})(?!\d)")
 def _parse_pt_number(raw: str) -> Decimal:
     """Convert a Brazilian-formatted numeric string to :class:`Decimal`."""
     return Decimal(raw.replace(".", "").replace(",", "."))
+
+
+def parse_quantity(raw: str) -> Decimal | None:
+    """
+    Convert text matched by :data:`QUANTITY_PTN` to a number. A repetition in brackets is left out.
+    """
+    written = raw.split("(")[0].strip()
+    match = _QUANTITY_IN_DIGITS_RE.match(written)
+    if match is None:
+        return text_to_number(written)
+    number = _parse_pt_number(match.group("num"))
+    if not match.group("mult"):
+        return number  # as written: a multiplication would round a very long number
+    multiplier = Decimal(_MULTIPLIERS[match.group("mult").lower()])
+    return (number + Decimal("0.5") if match.group("half") else number) * multiplier
 
 
 def round_amount(amount: Decimal, float_digits: int) -> Decimal:
@@ -228,6 +250,13 @@ def text_to_number(text: str) -> Decimal | None:
             saw_anything = True
         elif tok in _FRACTIONS:
             frac = _FRACTIONS[tok]
+            if tok in _COUNTED_FRACTIONS:
+                if current == 0 or tokens[i - 1] not in _SMALL:
+                    return None
+                # "dois terços": the number before is the numerator
+                current *= frac
+                i += 1
+                continue
             # Look ahead one token (skipping a connector "e") for a
             # multiplier so "meio milhão" / "meia bilhão" resolve to
             # 500_000 / 500_000_000 instead of 0.5 (which would be the
@@ -266,54 +295,14 @@ def text_to_number(text: str) -> Decimal | None:
 
 
 def get_amount_annotations(text: str, float_digits: int = 4) -> Iterator[AmountAnnotation]:
-    """Yield :class:`AmountAnnotation` for every numeric/word amount in *text*.
-
-    Order: numeric-with-multiplier matches first (``2,5 milhões``), then
-    plain numerics, then word-only phrases. Spans already covered by an
-    earlier match are skipped to avoid duplicates.
-    """
-    seen_spans: list[tuple[int, int]] = []
-
-    def _is_dup(span: tuple[int, int]) -> bool:
-        return any(s <= span[0] and span[1] <= e for s, e in seen_spans)
-
-    # 1) "<number> <multiplier>"
-    for match in _NUM_WITH_MULT_RE.finditer(text):
-        span = match.span()
-        seen_spans.append(span)
-        amount = _parse_pt_number(match.group("num")) * Decimal(_MULTIPLIERS[match.group("mult").lower()])
-        if float_digits:
-            amount = round_amount(amount, float_digits)
-        yield AmountAnnotation(coords=span, text=match.group(), value=amount, locale="pt")
-
-    # 2) word-only phrases ("cento e vinte e cinco")
-    for match in _WORD_NUMBER_RE.finditer(text):
-        span = match.span()
-        if _is_dup(span):
-            continue
-        # Reject single-token "e" matches (the regex allows leading "e"
-        # because it appears in the alternation; just skip those).
-        phrase = match.group()
-        stripped = phrase.strip()
-        if stripped.lower() == "e":
-            continue
-        value = text_to_number(stripped)
-        if value is None:
-            continue
-        seen_spans.append(span)
-        if float_digits:
-            value = round_amount(value, float_digits)
-        yield AmountAnnotation(coords=span, text=phrase, value=value, locale="pt")
-
-    # 3) plain numerics
-    for match in _PLAIN_NUMBER_RE.finditer(text):
-        span = match.span("num")
-        if _is_dup(span):
-            continue
-        amount = _parse_pt_number(match.group("num"))
-        if float_digits:
-            amount = round_amount(amount, float_digits)
-        yield AmountAnnotation(coords=span, text=match.group("num"), value=amount, locale="pt")
+    """Yield :class:`AmountAnnotation` for every number in *text*, in digits or in words."""
+    for number in read_numbers(text, "pt"):
+        yield AmountAnnotation(
+            coords=(number.start, number.end),
+            text=text[number.start : number.end],
+            value=round_amount(number.value, float_digits) if float_digits else number.value,
+            locale="pt",
+        )
 
 
 def get_amounts(text: str, float_digits: int = 4) -> Iterator[Decimal]:
@@ -338,9 +327,11 @@ NUM_PTN: str = _PT_NUMBER_PTN
 
 __all__ = [
     "NUM_PTN",
+    "QUANTITY_PTN",
     "get_amount_annotation_list",
     "get_amount_annotations",
     "get_amount_list",
     "get_amounts",
+    "parse_quantity",
     "text_to_number",
 ]
