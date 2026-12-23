@@ -83,6 +83,8 @@ class Word:
     raised: bool = False
     soft_hyphen: bool = False
     confidence: float | None = None
+    other: str | None = None
+    """What a second reader wrote here, if it differs."""
 
 
 @dataclass(slots=True, eq=False)

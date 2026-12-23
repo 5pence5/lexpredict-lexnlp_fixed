@@ -125,6 +125,8 @@ class _Writer:
         }
         if word.confidence is not None:
             where["confidence"] = round(word.confidence, 3)
+        if word.other is not None:
+            where["other_reading"] = word.other
         self.origins.append(
             Origin(self.size, self.size + len(text), f"pdf:page={word.page}", tuple(where.items()))
         )

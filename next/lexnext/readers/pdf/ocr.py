@@ -16,11 +16,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import pairwise
-from typing import TYPE_CHECKING, Any, Final, Protocol, cast
+from typing import TYPE_CHECKING, Any, Final, Protocol, cast, runtime_checkable
 from unicodedata import combining, normalize
 
 from lexnext.core.model import Issue
 
+from ._amounts import mend
 from ._bent import Bend, Unbent, find_bend, flatten
 from ._digital import _joined, _underline, open_page
 from ._page import Affine, Box, Page, Rule, Word, middle
@@ -58,6 +59,8 @@ class OcrWord:
     """Top left, top right, bottom right, bottom left, as the word is read."""
     line: int
     """Words that were read as one line share this number."""
+    other: str | None = None
+    """What a second reader wrote here, if it differs."""
 
 
 class OcrEngine(Protocol):
@@ -67,6 +70,15 @@ class OcrEngine(Protocol):
 
     def read(self, picture: Picture) -> list[OcrWord]:
         """Return the words of an RGB picture, line by line."""
+        ...
+
+
+@runtime_checkable
+class Reviewer(Protocol):
+    """What an engine may offer as well: a second look, once the page is upright."""
+
+    def review(self, picture: Picture, words: Sequence[OcrWord]) -> Sequence[OcrWord]:
+        """Return the words, corrected."""
         ...
 
 
@@ -140,7 +152,7 @@ class RapidOcr:
             half = wide / columns
             x0 = max(0.0, (places[0] - 0.5) / columns * wide - half)
             x1 = min(float(wide), (places[-1] + 0.5) / columns * wide + half)
-            box = [_between(corners, x / wide, y) for x, y in ((x0, 0), (x1, 0), (x1, 1), (x0, 1))]
+            box = [between(corners, x / wide, y) for x, y in ((x0, 0), (x1, 0), (x1, 1), (x0, 1))]
             out.append(OcrWord("".join(letters), float(min(sure)), tuple(box), line))
         return out
 
@@ -230,6 +242,9 @@ def read_scan(sheet: Sheet, index: int, engine: OcrEngine, issues: list[Issue]) 
     if bend:
         picture = flatten(picture, bend)
     picture, words, turn = _upright(picture, engine)
+    words = mend(words)
+    if isinstance(engine, Reviewer):
+        words = list(engine.review(picture, words))
     out = read_picture(picture, words, sheet.scale, index + 1)
     shown = cast("Affine", out.shown).then(_turn_back(turn, sheet.width, sheet.height))
     if bend:
@@ -342,7 +357,7 @@ def _unread_strips(picture: Picture, words: Sequence[OcrWord]) -> list[tuple[Cor
     return [(corners, beside) for _, corners, beside in out]
 
 
-def _between(corners: Corners, x: float, y: float) -> tuple[float, float]:
+def between(corners: Corners, x: float, y: float) -> tuple[float, float]:
     """Return the point at these shares of the width and height of a slanted box."""
     (ax, ay), (bx, by), _, (dx, dy) = corners
     return ax + x * (bx - ax) + y * (dx - ax), ay + x * (by - ay) + y * (dy - ay)
@@ -499,6 +514,7 @@ def _line_words(line: Sequence[OcrWord], level: Affine, scale: float, number: in
             size,
             number,
             confidence=word.confidence,
+            other=word.other,
         )
         for word, p in zip(line, placed, strict=True)
     ]
