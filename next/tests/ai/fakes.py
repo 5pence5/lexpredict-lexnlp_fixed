@@ -19,6 +19,7 @@ class Fake:
     """Answers from functions. Records every request.
 
     ``read`` answers requests that show the document, ``judge`` those of the second look.
+    ``adds`` answers what was left out. By default nothing was.
     ``blind`` answers the look that does not see the claim. By default it agrees with ``judge``.
     """
 
@@ -28,6 +29,7 @@ class Fake:
         judge: Script | Said = "yes",
         *,
         blind: Script | Said | None = None,
+        adds: Script | Said | None = None,
         name: str = "fake",
         context_tokens: int = 8192,
         destination: Destination = HERE,
@@ -40,6 +42,7 @@ class Fake:
         self.requests: list[Request] = []
         self._read = read
         self._judge = judge
+        self._adds = says() if adds is None else adds
         self._blind = blind
         self._lock = threading.Lock()
 
@@ -49,7 +52,7 @@ class Fake:
         if request.system in BLINDS:
             return self._answer_blind(request)
         judging = request.system == prompts.JUDGE
-        script = self._judge if judging else self._read
+        script = self._judge if judging else self._adds if is_completing(request) else self._read
         said = script(request) if callable(script) else script
         if judging and said in ("yes", "no", "unclear"):
             said = {"verdicts": [said] * request.document.count("Asked: ")}
@@ -83,7 +86,12 @@ class Fake:
 
     @property
     def reads(self) -> list[Request]:
-        return [r for r in self.requests if r.system not in (prompts.JUDGE, *BLINDS)]
+        others = (prompts.JUDGE, *BLINDS)
+        return [r for r in self.requests if r.system not in others and not is_completing(r)]
+
+    @property
+    def completed(self) -> list[Request]:
+        return [r for r in self.requests if is_completing(r)]
 
     @property
     def judged(self) -> list[Request]:
@@ -152,6 +160,10 @@ def wanted(request: Request) -> list[str]:
 
 def is_correction(request: Request) -> bool:
     return "An earlier attempt was thrown away" in request.task
+
+
+def is_completing(request: Request) -> bool:
+    return "This answer was given:" in request.task
 
 
 def filler(topic: str, characters: int = 700) -> str:

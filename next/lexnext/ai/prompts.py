@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 from lexnext.ai.fields import Field, describe, value_schema
+from lexnext.ai.quotes import heading_before
 from lexnext.ai.reading import Window
 from lexnext.core.model import Span
 
@@ -35,7 +36,8 @@ that appears inside it."""
 
 POINTING: Final = """\
 You answer a question from one legal document and from nothing else. You are shown the parts of \
-it that matter most, cut into numbered pieces such as [12].
+it that matter most, cut into numbered pieces such as [12]. A line such as "(in: 7. Notices)" \
+names the clause that the next pieces stand in.
 
 Rules:
 1. Say only what the pieces say. Do not calculate, guess or use general legal knowledge.
@@ -125,11 +127,19 @@ def answer_task(question: str) -> str:
 
 
 def show_pieces(text: str, pieces: Sequence[Span], seal: str) -> str:
-    """Return the document part of a request, with a number before each sentence."""
+    """Return the document part of a request, with a number before each sentence.
+
+    Where something was left out, the heading that applies to what follows is given.
+    """
     lines = [f"<<<DOCUMENT {seal}"]
     end = None
     for number, piece in enumerate(pieces, 1):
-        if end is not None and text.count("\n", end, piece.start) > 1:
+        between = "" if end is None else text[end : piece.start]
+        if end is None or between.strip():
+            heading = heading_before(text, piece.start)
+            lines += [""] if end is not None else []
+            lines += [f"(in: {heading})"] if heading else []
+        elif between.count("\n") > 1:
             lines.append("")
         lines.append(f"[{number}] {' '.join(text[piece.start : piece.end].split())}")
         end = piece.end
@@ -156,10 +166,25 @@ def pointing_task(question: str) -> str:
     """Return the instructions for an open question about numbered pieces."""
     return (
         f"Question: {question}\n\n"
-        "Answer in one short, plain sentence, or in one for each person or item when there are "
-        "several. Say what the clause means for the question instead of repeating it. Reply as "
+        "Answer every part of the question. Use one short, plain sentence, or one for each person, "
+        "duty or item when there are several. Say what the clause means for the question instead "
+        "of repeating it. Reply as "
         'JSON: {"statements": [{"pieces": [12, 13], "statement": "..."}]}. If the pieces do not '
         'answer the question, reply {"statements": []}.'
+    )
+
+
+def completing_task(question: str, said: Sequence[str]) -> str:
+    """Return the instructions for finding what a first answer left out."""
+    lines = "\n".join(f"- {one}" for one in said)
+    return (
+        f"Question: {question}\n\n"
+        f"This answer was given:\n{lines}\n\n"
+        "Go through all the pieces again. Does the answer leave out something that the question "
+        "asks for: a part of the question, another person, another item of a list, an amount, a "
+        "date, a rate or a condition? Give only what is left out, in short, plain sentences. Do "
+        'not repeat the answer. Reply as JSON: {"statements": [{"pieces": [12, 13], "statement": '
+        '"..."}]}. If nothing is left out, reply {"statements": []}.'
     )
 
 

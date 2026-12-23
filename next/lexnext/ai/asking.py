@@ -26,7 +26,7 @@ from lexnext.ai.fields import Field, FieldValue, check_fields
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
 from lexnext.ai.prompts import Claim, Item
-from lexnext.ai.quotes import merge_spans, sentences
+from lexnext.ai.quotes import heading_before, merge_spans, sentences
 from lexnext.ai.reading import Mask, Window, make_windows, most_relevant, split_passages
 from lexnext.ai.results import (
     Answer,
@@ -54,6 +54,7 @@ _LARGEST_WINDOW: Final = 100_000
 _FIRST_ROUND: Final = 2000
 """Tokens read first. A small model reads this much well, and quickly."""
 _LATER_ROUND: Final = 3000
+_MOST_ADDED: Final = 8
 
 _MESSAGES: Final[Mapping[str, str]] = {
     "not_in_text": "a quote was not in the document word for word",
@@ -141,6 +142,7 @@ class Asker:
         judge: The model for the second look. The same model when not given.
         look_again: Whether to read the few likeliest passages once more when nothing
             was found, or when what was found failed the checks.
+        complete: Whether to ask once more for what a first answer left out. For ``closest``.
         correct: How often the model may try again after failing the checks.
         window_tokens: The most document text in one request.
         fields_at_once: How many fields go into one request.
@@ -160,6 +162,7 @@ class Asker:
         second_look: SecondLook = "auto",
         judge: Model | None = None,
         look_again: bool = True,
+        complete: bool = True,
         correct: int = 1,
         window_tokens: int | None = None,
         fields_at_once: int = 6,
@@ -182,6 +185,7 @@ class Asker:
         self.search: Final[ClauseSearch] = WordSearch() if search is None else search
         self.second_look: Final = second_look
         self.look_again: Final = look_again
+        self.complete: Final = complete
         self.correct: Final = correct
         self.fields_at_once: Final = fields_at_once
         self.max_requests: Final = max_requests
@@ -539,6 +543,8 @@ class Asker:
             found = _once(s for o in now if not o.problems for s in o.good)
             if not found:
                 continue
+            # Asked before anything else, while the server still has the passages in mind.
+            more = self._left_out(session, hidden, window, found) if self.complete else ()
             notes: list[str] = []
             settled = self._settle_statements(session, hidden, found, notes)
             if settled is None:
@@ -547,7 +553,7 @@ class Asker:
             codes += notes
             if settled:
                 # Also when it is doubtful. Reading on then seldom finds a better answer.
-                kept = settled
+                kept = settled + self._sound(session, hidden, more)
                 break
         read, read_all = _coverage(replace(session, complete=True), outcomes)
         # What was planned but not needed was not read.
@@ -577,6 +583,44 @@ class Asker:
             document_sha256=session.document.sha256,
             prompt_version=prompts.PROMPT_VERSION,
         )
+
+    def _left_out(
+        self,
+        session: _Session,
+        hidden: str,
+        window: Window,
+        found: Sequence[Verified[Statement]],
+    ) -> tuple[Verified[Statement], ...]:
+        """Ask what an answer left out."""
+        if all(is_empty_field(s.said) for s in found):
+            return ()
+        said = [self.mask.hide(s.said) for s in found]
+        request = self._pointing_request(session, window, prompts.completing_task(hidden, said))
+        try:
+            reply = self._send(session, self.model, request, "complete")
+            if reply.finish != "done":
+                return ()
+            outcome = self._examine_pointed(session, hidden, reply.text, window)
+        except ModelError as error:
+            if error.fatal:
+                raise
+            return ()
+        except ValueError:
+            return ()
+        old = {s.said for s in found}
+        more = [s for s in outcome.good if s.said not in old and not is_empty_field(s.said)]
+        return tuple(more[:_MOST_ADDED])
+
+    def _sound(
+        self, session: _Session, hidden: str, more: Sequence[Verified[Statement]]
+    ) -> tuple[Statement, ...]:
+        """Check each addition by itself, so that a wrong one cannot spoil the answer."""
+        kept: list[Statement] = []
+        for statement in more:
+            settled = self._settle_statements(session, hidden, [statement], [])
+            if settled and settled[0].support in ("judged", "unchecked"):
+                kept += settled
+        return tuple(kept)
 
     def _settle_statements(
         self,
@@ -759,8 +803,8 @@ class Asker:
         return Claim(
             asked,
             self.mask.hide(said),
-            tuple(text[s.start : s.end] for s in spans),
-            tuple(text[s.start : s.end] for s in clauses),
+            tuple(_with_heading(text, s) for s in spans),
+            tuple(_with_heading(text, s) for s in clauses),
         )
 
     def _judge(
@@ -1053,6 +1097,12 @@ _LEAD_WEIGHT: Final = 0.5
 
 def _kinds_in(span: Span, useful: Sequence[Lead]) -> int:
     return min(2, len({f.kind.split(".")[0] for f in useful if span.overlaps(f.span)}))
+
+
+def _with_heading(text: str, span: Span) -> str:
+    heading = heading_before(text, span.start)
+    words = text[span.start : span.end]
+    return f"(in: {heading})\n{words}" if heading else words
 
 
 def _pieces(text: str, window: Window) -> tuple[Span, ...]:

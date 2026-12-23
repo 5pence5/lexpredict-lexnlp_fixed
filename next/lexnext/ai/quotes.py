@@ -669,6 +669,25 @@ def _items_of(text: str, sentence: Span) -> Iterable[Span]:
         start = after
 
 
+_HEADING: Final = re.compile(
+    r"^[^\S\n]*((?:(?:ARTICLE|SECTION|CLAUSE|SCHEDULE|EXHIBIT|ANNEX|APPENDIX|PART)[^\S\n]+)?"
+    r"(?:\d{1,3}(?:\.\d{1,3}){0,3}|(?<=[^\S\n])[A-Z\d]{1,5})(?!\w)[.):]?)(?:[^\S\n]*[-:\u2013\u2014])?"
+    r"\s{0,40}([A-Z\"\u201c][^\n.;:]{2,60})",
+    re.IGNORECASE | re.MULTILINE,
+)
+_LONGEST_WAY: Final = 6000
+
+
+def heading_before(text: str, position: int) -> str | None:
+    """Return the last line before a position that looks like a numbered heading."""
+    found = None
+    for match in _HEADING.finditer(text, max(0, position - _LONGEST_WAY), position):
+        number, title = match.groups()
+        if title[0].isupper() or not title[0].isalpha():
+            found = " ".join(f"{number} {title}".split())
+    return found
+
+
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:
     """Return whether the rest of the sentence could change what the quote says."""
     for cue in _CUES.finditer(text, sentence.start, sentence.end):

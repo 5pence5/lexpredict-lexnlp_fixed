@@ -45,8 +45,9 @@ type Status = Literal[
     The model could not be used or its replies could not be read. ``issues`` says why.
 """
 
-type Purpose = Literal["read", "correct", "again", "combine", "judge", "blind"]
-"""Why a request was sent. ``judge`` and ``blind`` are the two checks of support."""
+type Purpose = Literal["read", "correct", "again", "complete", "combine", "judge", "blind"]
+"""Why a request was sent. ``complete`` asks what an answer left out.
+``judge`` and ``blind`` are the two checks of support."""
 
 type Support = Literal["stated", "judged", "doubtful", "unchecked"]
 """How it was checked that the quotes say what the answer says.

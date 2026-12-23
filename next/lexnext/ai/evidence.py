@@ -14,6 +14,7 @@ from lexnext.ai.quotes import (
     Failure,
     Match,
     QuoteFinder,
+    heading_before,
     merge_spans,
     near,
     omits_a_condition,
@@ -145,7 +146,11 @@ class Checker:
         spans = sorted({pieces[number - 1] for number in item.pieces}, key=lambda s: s.start)
         proofs = tuple(self._prove(Match(span, exact=True), 1) for span in spans)
         said = " ".join(item.said.split())
-        evidence = "\n\n".join(self.view.text[p.sentence.start : p.sentence.end] for p in proofs)
+        text = self.view.text
+        # The number of the clause may be in the answer, and stands above the quote.
+        headings = {heading_before(text, p.shown.start) or "" for p in proofs}
+        parts = [text[p.sentence.start : p.sentence.end] for p in proofs]
+        evidence = "\n\n".join((*sorted(headings), *parts))
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
         statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")

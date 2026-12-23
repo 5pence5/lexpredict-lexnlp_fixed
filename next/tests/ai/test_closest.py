@@ -88,7 +88,7 @@ def test_the_quote_is_the_sentence_pointed_at() -> None:
     (quote,) = answer.quotes
     assert (quote.text, quote.exact, TEXT[quote.start : quote.end]) == (FEE, True, FEE)
     assert answer.statements[0].support == "judged"
-    assert purposes(answer) == ["read", "judge", "blind"]
+    assert purposes(answer) == ["read", "complete", "judge", "blind"]
     assert answer.read_all
     assert answer.issues == ()
 
@@ -105,7 +105,7 @@ def test_several_statements_are_checked_as_one_answer() -> None:
     model = Fake(points(("The fee is $5,000.", FEE), ("It is due within 30 days.", FEE)))
     answer = ask(TEXT, "What must be paid, and when?", model=model)
     assert answer.text == "The fee is $5,000. It is due within 30 days."
-    assert purposes(answer) == ["read", "judge", "blind"]
+    assert purposes(answer) == ["read", "complete", "judge", "blind"]
     assert len(answer.quotes) == 1
 
 
@@ -162,7 +162,63 @@ def test_the_checks_decide(first: str, blind: str, status: str) -> None:
 
 def test_no_check_when_none_is_wanted() -> None:
     answer = ask(TEXT, "What is the fee?", model=Fake(FEE_ANSWER), second_look="never")
-    assert (answer.statements[0].support, purposes(answer)) == ("unchecked", ["read"])
+    assert (answer.statements[0].support, purposes(answer)) == ("unchecked", ["read", "complete"])
+
+
+# What was left out
+
+BOTH = "Which law governs it, and what is the fee?"
+LAW_ONLY = points(("English law governs it.", LAW))
+
+
+def test_what_was_left_out_is_added_after_its_own_check() -> None:
+    model = Fake(LAW_ONLY, adds=FEE_ANSWER)
+    answer = ask(TEXT, BOTH, model=model)
+    assert answer.text == "English law governs it. The fee is $5,000."
+    assert purposes(answer) == ["read", "complete", *["judge", "blind"] * 2]
+    (request,) = model.completed
+    assert "- English law governs it." in request.task
+    assert request.document == model.reads[0].document
+
+
+@pytest.mark.parametrize(
+    "adds",
+    [
+        LAW_ONLY,
+        points(("The fee is $6,000.", FEE)),
+        points(("[date]", FEE)),
+        "Hm.",
+        ModelError("timeout", ""),
+        Reply("{", "fake-1", "length"),
+    ],
+)
+def test_a_useless_addition_leaves_the_answer_as_it_was(adds: Said) -> None:
+    answer = ask(TEXT, BOTH, model=Fake(LAW_ONLY, adds=adds))
+    assert (answer.status, answer.text) == ("answered", "English law governs it.")
+    assert "6,000" not in answer.to_json()
+
+
+def test_a_doubtful_addition_is_dropped() -> None:
+    def judge(request: Request) -> Said:
+        return "no" if "The fee is" in request.document else "yes"
+
+    answer = ask(TEXT, BOTH, model=Fake(LAW_ONLY, judge, adds=FEE_ANSWER))
+    assert (answer.status, answer.text) == ("answered", "English law governs it.")
+
+
+def test_completing_can_be_turned_off() -> None:
+    model = Fake(LAW_ONLY, adds=FEE_ANSWER)
+    assert ask(TEXT, BOTH, model=model, complete=False).text == "English law governs it."
+    assert model.completed == []
+
+
+def test_the_heading_is_shown_and_its_number_may_be_in_the_answer() -> None:
+    parts = [f"{n}. {t}\n\n{filler(t, 2500)}" for n, t in enumerate(("Gardens", "Rivers"), 1)]
+    text = "\n\n".join([*parts, "3. Assignment", filler("lanterns", 2500), FEE])
+    model = Fake(points(("Clause 3 deals with the fee.", FEE)))
+    answer = ask(text, "Which clause deals with the fee?", model=model, rounds=1, search=First(FEE))
+    assert "(in: 3. Assignment)" in model.reads[0].document
+    assert answer.status == "answered"
 
 
 # Spaces left open
@@ -206,7 +262,7 @@ def test_it_reads_on_after_a_miss() -> None:
     answer = ask(text, "What is the fee?", model=model, search=First(LAW, "gardens 0", FEE))
     assert FEE not in model.reads[0].document
     assert answer.status == "answered"
-    assert purposes(answer) == ["read", "again", "judge", "blind"]
+    assert purposes(answer) == ["read", "again", "complete", "judge", "blind"]
 
 
 def test_it_reads_on_after_an_answer_was_refused_but_not_after_a_doubtful_one() -> None:
