@@ -38,7 +38,7 @@ RE_SSN_CONTEXT = re.compile(
 SSN_CONTEXT_LENGTH = 80
 
 US_PHONE_PATTERN = r"""
-(?<![\w\-.(]|\d[\s)])
+(?<![\w\-.]|\d[\s)]|\d\()
 (?:\+?1[\-.\s]{1,2}\K)?
 (?:\((?P<area_code>[2-9][0-9]{2})\)[\-\s]*|(?P<area_code>[2-9][0-9]{2})(?:\s*[\-\u2010-\u2013.]\s*|\s))
 (?P<exchange>[2-9][0-9]{2})

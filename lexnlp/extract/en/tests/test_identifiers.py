@@ -3,11 +3,14 @@
 All numbers are published examples or made up.
 """
 
+import json
+import os
 import time
 
 import pytest
 
 from lexnlp.extract.common.annotations.identifier_annotation import IdentifierAnnotation
+from lexnlp.extract.common.base_path import lexnlp_test_path
 from lexnlp.extract.en.cusip import get_cusip_list
 from lexnlp.extract.en.identifiers import (
     get_identifier_annotation_list,
@@ -43,6 +46,7 @@ def find(text: str, *args, **kwargs) -> list[tuple[str, str]]:
         ("to Jane.Roe@Example.com.", ("email", "Jane.Roe@example.com")),
         ("Tel. (212) 555-0134 ext. 45", ("phone", "+12125550134;ext=45")),
         ("SC 29401 843-555-0160 fax", ("phone", "+18435550160")),
+        ("Mary Doe (212-555-0134)", ("phone", "+12125550134")),
         ("London +44 (0)20 7946 0958", ("phone", "+442079460958")),
         ("CUSIP G0177J108", ("cusip", "G0177J108")),
         ("CUSIP No. 037833 10 0", ("cusip", "037833100")),
@@ -78,6 +82,21 @@ def test_types(text, expected):
         "The passport requirements of 2008 apply to 123456789.",
         "The SWIFT TRANSFER rules apply.",
         "taken into account 12345 items",
+        "Key BBG000BLNNH7 is void",
+        "EIN: 1234567890",
+        "EIN 401 33 9876",
+        "CUSIP 0378 33 105",
+        "CUSIP 0378/33100",
+        "IBAN is new, 12345",
+        "Card No. 12",
+        "IBAN GB82-WEST-1234-5698-7654-33",
+        "Account code GB82 is new",
+        "DOB: 01/02/2999",
+        "Publication No. 12345",
+        "Patent No. D12345678",
+        "Copyright Reg. No. TXu0001234567",
+        "xxxx-1234",
+        "Rate   CUSIP   Due\n\n\nA   037833100",
         "born from a merger; on March 4, 1962 it closed",
         "DOB: 02/30/1980",
         "compressor Serial No. 88123456",
@@ -136,6 +155,21 @@ def test_itin_groups():
     valid = {*range(50, 66), *range(70, 89), *range(90, 93), *range(94, 100)}
     found = {g for g in range(100) if find(f"it is 900-{g:02d}-1234") == [("itin", f"900-{g:02d}-1234")]}
     assert found == valid
+
+
+def test_values_that_contradict_their_label():
+    def describe(text):
+        (found,) = get_identifier_annotation_list(text)
+        return found.identifier_type, found.value, found.check, found.confidence
+
+    assert describe("SSN: 912-70-1234") == ("itin", "912-70-1234", "none", "medium")
+    assert describe("ABA 500000005") == ("routing_number", "500000005", "passed", "low")
+    assert describe("Phone: 200-300-4000") == ("phone", "+12003004000", "none", "low")
+    assert describe("Card: 9999 9999 9999 9995") == ("payment_card", "9999999999999995", "passed", "low")
+
+
+def test_masked_card_without_a_label():
+    assert find("paid with xxxx-xxxx-xxxx-1111") == [("partial_account", "****1111")]
 
 
 def test_unassigned_ssn_is_reported_only_with_a_label():
@@ -233,6 +267,7 @@ def test_older_functions():
         "Y2573F102",
     ]
     assert get_ssn_list("401\u201133\u20119876") == ["401-33-9876"]
+    assert get_us_phone_list("Mary Doe (212-555-0134)") == ["(212) 555-0134"]
     assert get_us_phone_list("212\u2011555\u20110134") == ["(212) 555-0134"]
 
 
@@ -272,3 +307,21 @@ def test_time_grows_with_length(unit):
 
     # Eight times the text takes eight times as long, or 64 times if the time is quadratic.
     assert seconds(80_000) < 24 * max(seconds(10_000), 0.002)
+
+
+def test_probe():
+    """
+    The probe was written before the extractor. It guards against regressions, and says little about real contracts.
+    """
+    path = os.path.join(lexnlp_test_path, "lexnlp/extract/en/identifiers/probe.jsonl")
+    wrong = []
+    with open(path, encoding="utf-8") as probe:
+        for line in probe:
+            case = json.loads(line)
+            found = [
+                [a.identifier_type, *a.coords, "failed" if a.check == "failed" else ""]
+                for a in get_identifier_annotation_list(case["text"])
+            ]
+            if found != case["expected"]:
+                wrong.append((case["text"], found))
+    assert wrong == []

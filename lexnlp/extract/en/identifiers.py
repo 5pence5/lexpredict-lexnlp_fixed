@@ -248,7 +248,7 @@ RE_EMAIL = re.compile(
 )
 PHONE_JOIN = r"(?:\s{0,2}[\-–.\u2010-\u2012]\s{0,2}|\s)"
 RE_US_PHONE_FORM = re.compile(
-    rf"(?<![\w\-.(+$]|\d[)/])(?:(?:\+|00|011{PHONE_JOIN}?)?1{PHONE_JOIN})?"
+    rf"(?<![\w\-.+$]|\d[(/)])(?:(?:\+|00|011{PHONE_JOIN}?)?1{PHONE_JOIN})?"
     rf"(?:\([2-9]\d\d\)\s{{0,2}}(?:[\-–]\s?)?|[2-9]\d\d(?P<join>{PHONE_JOIN}))[2-9]\d\d{PHONE_JOIN}\d{{4}}"
     r"(?![\w]|[\-–.,\u2010-\u2012]\d)"
 )
@@ -705,8 +705,6 @@ def _is_count(text: str, start: int, end: int) -> bool:
     """
     Tell whether plain digits are an amount of something: "500000000 shares".
     """
-    if start and text[start - 1] in "$€£¥":
-        return True
     return text[start:end].replace(",", "").isdigit() and RE_UNIT.match(text, end) is not None
 
 
@@ -864,6 +862,9 @@ def _unlabelled_hits(text: str, labels: list[Label]) -> Generator[Hit]:
         for kind in ("isin", "figi", "lei", "cusip"):
             length, form, is_valid = CODES[kind]
             if len(token) != length or not form.fullmatch(token) or not is_valid(token):
+                continue
+            # A mistyped FIGI may pass as an ISIN of Barbados.
+            if kind == "isin" and token.startswith("BBG"):
                 continue
             # One in ten nine-digit numbers passes as a CUSIP.
             if kind == "cusip" and (token.isdigit() or not RE_CUSIP_FORM.fullmatch(token)):
