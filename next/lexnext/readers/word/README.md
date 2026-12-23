@@ -61,4 +61,5 @@ Files may come from strangers. The reader limits size and depth, refuses XML ent
 - Pictures are not read. A file that is nearly all pictures gets the issue `word.pictures_only`.
 - Watermarks and the small reading aids above Japanese characters are left out.
 - A title that begins a paragraph is a block of its own only when its look sets it apart, as in "**Payment.** The Buyer shall pay".
-- For clauses numbered by hand, the tree is worked out from the numbers and the indents, so it can be wrong where a contract numbers oddly.
+- For clauses numbered by hand, the tree is worked out from the numbers, from what follows them and from the indents. On 14 contracts that were never looked at while building, 92.9% of 2,382 paragraphs were put in the right clause (96.0% of numbered clauses, 86.6% of other text). The answer key was made by Claude models that did not see this code, two for each contract. No person has checked it, and the two agree so often (99.8%) that they may share mistakes.
+- A paragraph with two numbers, such as `25. (1)`, becomes two clauses, one in the other.

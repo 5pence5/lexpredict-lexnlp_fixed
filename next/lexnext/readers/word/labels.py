@@ -12,14 +12,26 @@ type Numeral = Literal["decimal", "letter", "roman", "LETTER", "ROMAN", "word"]
 
 ATTACHMENT_WORDS: Final = (
     "schedule|exhibit|annex|annexe|annexure|appendix|attachment|addendum|"
-    "anlage|anhang|bijlage|anexo|allegato|bilaga|bilag|vedlegg|liite|załącznik|příloha|anexa"
+    "anlage|anhang|bijlage|anexo|allegato|bilaga|bilag|vedlegg|liite|załącznik|příloha|príloha|anexa|"
+    "apéndice|apêndice|appendice|приложение|додаток|прилог|prilog|priloga|priedas|pielikums|lisa|"
+    "παράρτημα"
 )
 _DIVISIONS: Final = {
     "part": 1, "teil": 1, "deel": 1, "parte": 1, "partie": 1, "title": 1, "titre": 1,
     "chapter": 2, "kapitel": 2, "hoofdstuk": 2, "capítulo": 2, "chapitre": 2,
     "article": 3, "artikel": 3, "artículo": 3, "articolo": 3, "artigo": 3, "art.": 3, "§": 3,
     "section": 4, "clause": 4, "paragraph": 4, "abschnitt": 4, "cláusula": 4, "sección": 4,
-    "seção": 4, "ziffer": 4,
+    "seção": 4, "ziffer": 4, "titel": 1, "título": 1, "titolo": 1, "tytuł": 1, "část": 1,
+    "część": 1, "rész": 1, "часть": 1, "част": 1, "частина": 1, "μέρος": 1, "dio": 1, "del": 1,
+    "partea": 1, "titlul": 1, "capitolo": 2, "capitolul": 2, "cap.": 2, "kapittel": 2,
+    "rozdział": 2, "kapitola": 2, "hlava": 2, "fejezet": 2, "глава": 2, "раздел": 2,
+    "розділ": 2, "κεφάλαιο": 2, "poglavlje": 2, "poglavje": 2, "luku": 2, "bölüm": 2,
+    "articolul": 3, "artykuł": 3, "článek": 3, "článok": 3, "čl.": 3, "статья": 3, "стаття": 3,
+    "член": 3, "чл.": 3, "ст.": 3, "άρθρο": 3, "članak": 3, "člen": 3, "madde": 3, "pasal": 3,
+    "straipsnis": 3, "pants": 3, "artikkel": 3, "artikla": 3,
+    "secção": 4, "secţiunea": 4, "secțiunea": 4, "sezione": 4, "avsnitt": 4, "afsnit": 4,
+    "punkt": 4, "пункт": 4, "clausola": 4, "clausula": 4, "subclause": 5, "sub-clause": 5,
+    "subcláusula": 5, "subclausula": 5, "parágrafo": 5,
 }  # fmt: skip
 _ORDINALS: Final = {
     word: number
@@ -41,6 +53,31 @@ _ORDINALS: Final = {
         1,
     )
 }
+_TENS: Final = {"": 0, "décima": 10, "décimo": 10, "vigésima": 20, "vigésimo": 20}
+_ONES: Final = {
+    "única": 1, "único": 1, "primeira": 1, "primeiro": 1, "primera": 1, "primero": 1,
+    "segunda": 2, "segundo": 2, "terceira": 3, "terceiro": 3, "tercera": 3, "tercero": 3,
+    "quarta": 4, "quarto": 4, "cuarta": 4, "cuarto": 4, "quinta": 5, "quinto": 5,
+    "sexta": 6, "sexto": 6, "sétima": 7, "sétimo": 7, "séptima": 7, "séptimo": 7,
+    "oitava": 8, "oitavo": 8, "octava": 8, "octavo": 8, "nona": 9, "nono": 9,
+    "novena": 9, "noveno": 9,
+}  # fmt: skip
+_CARDINALS: Final = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+}  # fmt: skip
+_SPELLED: Final = {
+    **_ORDINALS,
+    **_CARDINALS,
+    **{
+        f"{tens} {word}".strip(): ten + one
+        for tens, ten in _TENS.items()
+        for word, one in _ONES.items()
+    },
+    "décima": 10, "décimo": 10, "vigésima": 20, "vigésimo": 20,
+}  # fmt: skip
+"""Numbers written as words, as in ``Article One`` and ``Cláusula Primeira``."""
 _UNIT: Final = re.compile(
     r"\s*(?:%|per\s?cent\b|(?:million|billion|m|bn|days?|months?|years?|hours?)\b)"
 )
@@ -53,29 +90,50 @@ _DATE: Final = re.compile(
 _TYPED: Final = re.compile(
     r"""(?:
         (?P<dotted>[0-9]{1,3}(?:\.[0-9]{1,3}){1,6}\.?)(?=\s|$)
-      | (?P<single>[0-9]{1,3}[.)])(?=\s|$)
+      | (?P<single>[0-9]{1,3}(?:[.)]|\.\.))(?=\s|$)
       | (?P<bare>[0-9]{1,3})(?=\t|$)
-      | (?P<paren>\((?:[a-z]|[A-Z]|([a-z])\5|[ivxlc]{1,7}|[IVXLC]{1,7}|[0-9]{1,3})\))(?=\s|$)
-      | (?P<alpha>(?:[a-z]|[ivxlc]{1,7})[.)])(?=\s|$)
-      | (?P<capital>(?:[A-Z]|[IVXLC]{1,7})\.)(?=\t|\s{2,}|$)
+      | (?P<coded>[A-Z][1-9][0-9]?)(?=\t\s*[^\W\d_])
+      | (?P<paren>\((?:[a-zа-щα-ω]|[A-ZА-ЩΑ-Ω]|(?P<twice>[a-z])(?P=twice)|[ivxlc]{1,7}|[IVXLC]{1,7}
+            |[0-9]{1,3})\))(?=\s|$)
+      | (?P<alpha>(?:[a-z]|[ivxlc]{1,7})[.)]|[а-щα-ω]\))(?=\s|$)
+      | (?P<capital>(?:[A-ZА-ЩΑ-Ω]|[IVXLC]{1,7})\.)(?=\t|\s{2,}|$)
     )""",
     re.VERBOSE,
 )
+_LOOSE: Final = re.compile(
+    r"""(?:
+        (?P<dotted>[0-9]{1,3}(?:\.[0-9]{1,3}){1,6}\.?)(?=\s*[:–—-]|[^\W\d_](?![.)\s]))
+      | (?P<single>[0-9]{1,3}[.)])(?=[^\W\d_])
+      | (?P<bare>[0-9]{1,2})(?=\s+[^\W\d_a-z])
+      | (?P<paren>\(\s?(?:[a-zA-Zа-щА-Щα-ωΑ-Ω]|[ivxlc]{1,7}|[IVXLC]{1,7}
+            |[0-9]{1,3})\s?\)\.?)(?=\s*\S)
+      | (?P<alpha>[a-zа-щα-ω][.)](?=[^\W\d_](?!\.))|[а-щα-ω]\.(?=\s)|[a-z](?=\t\s*[^\W\d_]))
+      | (?P<capital>(?:[A-ZА-ЩΑ-Ω]|[IVXLC]{1,7})[.)])(?=\s?[^\W\d_])
+      | \[(?:[A-Z]\.|[0-9]{1,3}\.|\([a-z]\))(?=\s)
+    )""",
+    re.VERBOSE,
+)
+"""Numbers glued to the text after them, or with a slip in them. Only a neighbour proves them."""
 _HEADED: Final = re.compile(r"[0-9]{1,2}(?= [^\W\d_])")
 _DIVISION: Final = re.compile(
+    r"(?:\[[^\]]{1,20}\]\s*)?"
     rf"(?P<word>{'|'.join(re.escape(w) for w in sorted(_DIVISIONS, key=len, reverse=True))})"
-    r"(?:\s*(?P<number>[0-9]{1,3}(?:\.[0-9]{1,3}){0,5})|\s+(?P<letters>[IVXLC]{1,7}|[A-Z]))"
-    r"(?P<dot>\.)?(?:(?=\t|\n|\s{2,}|\s*[:.–—-]\s|\s*$)|(?P<title>(?=\s[^\W\d_])))",
+    r"(?:\s*(?P<number>[0-9]{1,3}(?:\.[0-9]{1,3}){0,5})[ªº°]?|\s+(?:"
+    rf"(?P<spelled>{'|'.join(sorted(_SPELLED, key=len, reverse=True))})\b"
+    r"|(?P<letters>[IVXLC]{1,7}|[A-Z])))"
+    r"(?P<dot>\.)?(?:(?=\t|\n|\s{2,}|\s*[:.–—-]\s|\s*[–—]|(?<=\.)\s?[^\W\d_]|(?<=\.)\s?\(|\s*$|\s*\[[^\]]{1,30}\]\s*[:.–—-])|(?P<title>(?=\s[^\W\d_])))",
     re.IGNORECASE,
 )
 _ATTACHMENT: Final = re.compile(
     rf"(?:the\s+)?(?:(?P<ordinal>{'|'.join(_ORDINALS)})\s+(?:schedule)"
     rf"|(?P<word>{ATTACHMENT_WORDS})"
-    r"(?:\s*(?:(?:no\.?|nr\.?)\s*)?(?P<number>[0-9]{1,3}(?:[.-][0-9A-Z]{1,3})?[A-Z]?)"
-    r"|\s+(?:(?:no\.?|nr\.?)\s*)?(?P<letters>[IVXLC]{1,7}|([A-Z])\5?))?"
+    r"(?:\s*(?:(?:no\.?|nr\.?|№|č\.|n[º°.]|бр\.)\s*)?(?P<number>[0-9]{1,3}(?:[.-][0-9A-Z]{1,3})?[A-Z]?)"
+    r"|\s+(?:(?:no\.?|nr\.?|№|č\.|n[º°.]|бр\.)\s*)?(?P<letters>[IVXLC]{1,7}|([A-Z])\5?))?"
     r")(?![\w])",
     re.IGNORECASE,
 )
+_ALPHABETS: Final = ("абвгдежзиклмнопрстуфхцчшщ", "αβγδεζηθικλμνξοπρστυφχψω")
+"""Letters that number lists in Cyrillic and Greek. Lists leave out some of the alphabet."""
 _ROMAN_DIGITS: Final = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
 
 
@@ -125,6 +183,9 @@ def roman_value(text: str) -> int | None:
 def letter_value(text: str) -> int | None:
     """Return 1 for ``a``, 26 for ``z`` and 27 for ``aa``."""
     low = text.lower()
+    for alphabet in _ALPHABETS:
+        if len(low) == 1 and low in alphabet:
+            return alphabet.index(low) + 1
     if not low or len(set(low)) != 1 or not "a" <= low[0] <= "z":
         return None
     return ord(low[0]) - 96 + 26 * (len(low) - 1)
@@ -165,6 +226,7 @@ def read_typed(text: str, *, strong: bool = False, heading: bool = False) -> Typ
     and not the beginning of a sentence about one. ``heading`` says that it is one by its style,
     so that ``1 Definitions`` counts too.
     """
+    text = text.replace("\u0406", "I", 5)  # Cyrillic keyboards have an I of their own.
     match = _TYPED.match(text) or (_HEADED.match(text) if heading else None)
     if match is None:
         return _read_division(text, strong=strong)
@@ -177,7 +239,36 @@ def read_typed(text: str, *, strong: bool = False, heading: bool = False) -> Typ
             return None
         shape = Shape("decimal", dress_of(label), len(numbers))
         return TypedLabel(match.end(), (Reading(shape, numbers),))
+    if match.re is _TYPED and match["coded"]:
+        value = 100 * (ord(label[0]) - 64) + int(label[1:])
+        return TypedLabel(match.end(), (Reading(Shape("LETTER", "#"), (value,)),))
     readings = _single_readings(label.strip("()."), dress_of(label))
+    return TypedLabel(match.end(), readings) if readings else None
+
+
+def read_loose(text: str) -> TypedLabel | None:
+    """Find what is a number only if the one before or after it is there too."""
+    text = text.replace("\u0406", "I", 5)
+    match = _LOOSE.match(text)
+    if match is None:
+        titled = _DIVISION.match(text)
+        if titled is None or titled["title"] is None:
+            return None
+        if not text[titled.end() :].lstrip()[:1].isupper():
+            return None
+        return _read_division(text, strong=True)
+    if _UNIT.match(text, match.end()) or _DATE.match(text, match.end()):
+        return None
+    label = "".join(match[0].split())
+    if match["dotted"]:
+        numbers = tuple(int(part) for part in label.strip(".").split("."))
+        if len(numbers) == 3 and _is_date(label, numbers):
+            return None
+        shape = Shape("decimal", dress_of(label), len(numbers))
+        return TypedLabel(match.end(), (Reading(shape, numbers),))
+    label = label.strip("[")
+    dress = "()" if match["paren"] else dress_of(label)
+    readings = _single_readings(label.strip("()."), dress)
     return TypedLabel(match.end(), readings) if readings else None
 
 
@@ -193,10 +284,13 @@ def _read_division(text: str, *, strong: bool) -> TypedLabel | None:
         return None
     if match["title"] is not None and not strong:
         return None
+    after = re.match(r"\s?([^\W\d_])", text[match.end() :])
+    if match["dot"] and after is not None and after[1].islower():
+        return None  # ``Section 5. of the Act`` goes on in the middle of a sentence.
     rank = _DIVISIONS.get(_word(match["word"]))
     if rank is None:
         return None
-    number = match["number"] or match["letters"]
+    number = match["number"] or match["letters"] or str(_SPELLED[_word(match["spelled"])])
     dress = "." if match["dot"] else ""
     if "." in number:
         numbers = tuple(int(part) for part in number.split("."))

@@ -5,8 +5,10 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, insort
+from collections import Counter
 from dataclasses import dataclass, field, replace
-from itertools import groupby
+from itertools import groupby, pairwise
 from typing import Final
 
 from lexnext import Annotation, Block, Label, Origin
@@ -17,13 +19,15 @@ from lexnext.readers.word.labels import (
     Numeral,
     Reading,
     Shape,
+    TypedLabel,
     division_rank,
     dress_of,
     read_attachment,
+    read_loose,
     read_typed,
 )
 from lexnext.readers.word.numbering import ListItem
-from lexnext.readers.word.outline import Entry, Open, Outline
+from lexnext.readers.word.outline import Entry, Open, Outline, is_alike, is_small
 from lexnext.readers.word.properties import Look
 from lexnext.readers.word.story import (
     Change,
@@ -44,24 +48,49 @@ _CONTENTS_STYLE: Final = re.compile(
     r"(?:toc (?:\d|heading)|table of (?:figures|authorities)|index \d)$", re.IGNORECASE
 )
 _CLOSING: Final = re.compile(
-    r"\s*(?:in witness|as witness|signed\b|executed (?:as|by|on)|this (?:agreement|deed|contract)"
-    r" (?:has been|is) (?:entered|executed|signed)|en foi de quoi|zu urkund|en fe de lo cual)",
+    r"\W*(?:in witness|as witness|signed\b|executed (?:as|by|on)|this (?:agreement|deed|contract)"
+    r" (?:has been|is) (?:entered|executed|signed)|sign(?:ature|ing)s?(?: pages?)?\W*$"
+    r"|signatures? (?:page|begin|follow)"
+    r"|done (?:at|in)\b|en foi de quoi|fait [àa]\b|zu urkund|en fe de lo cual|en prueba de"
+    r"|aldus overeengekomen|in fede|drept pentru care|p[ăa]r[țţt]ile au [îi]n[țţt]eles"
+    r"|e,? por estarem|(?:por|y) estar(?:em)?\b|assim ajustad|w dowód czego)",
     re.IGNORECASE,
 )
 _OPENING: Final = re.compile(
-    r"\W*(?:the )?(?:parties|recitals?|background|whereas|preamble|agreed terms|operative "
-    r"(?:provisions|part|terms))\W*",
+    r"\W*(?:the )?(?:between|parties|recitals?|background|whereas|preamble|agreed terms|operative "
+    r"(?:provisions|part|terms)|overwegende(?: dat)?|partijen|präambel|vorbemerkung(?:en)?"
+    r"|considerando(?: que)?|exponen|manifiestan|attendu que|préambule|premesso che|premesse"
+    r"|bakgrunn|bakgrund|preambul)\W*",
     re.IGNORECASE,
 )
 """Headings of the parts of a contract that come before its clauses."""
 _AGREED: Final = re.compile(
-    r"\W*(?:now,? therefore|it is (?:hereby )?agreed|(?:the parties )?(?:have |hereby )*agreed? as "
-    r"follows)\b.{0,80}$",
+    r"\W*(?:now,? therefore|(?:now,? )?it is (?:hereby )?agreed|"
+    r"(?:the parties )?(?:have |hereby )*agreed? as follows)\b.{0,80}$",
     re.IGNORECASE,
 )
+_BETWEEN: Final = re.compile(r"\W*(?:and|en|und|et|y|e|och|og|ja|i|a|și|şi)\W*", re.IGNORECASE)
+"""What stands on a line of its own between two parties."""
+_TOGETHER: Final = re.compile(
+    r"\W*(?:together|each|collectively|jointly|hereinafter|\(?the)\b.{0,60}\bpart(?:y|ies)\W*$",
+    re.IGNORECASE,
+)
+_DEFINITION: Final = re.compile(
+    r"[“\"‘']?[A-Z][^.;:]{0,70}[”\"’']?:?\s+(?:means?|has the (?:same )?meaning|shall mean)\b"
+)
+_EMPTY: Final = re.compile(
+    r"\W*(?:not used|reserved|omitted|deleted|(?:intentionally|deliberately) (?:left )?"
+    r"(?:blank|omitted|deleted))\W*",
+    re.IGNORECASE,
+)
+"""What stands in a clause whose text was taken out."""
+_LIST_END: Final = re.compile(r"[a-z]|(?:Then|In each case|Provided that|In either case)\b")
+"""How the words begin that end a sentence after its list."""
 _SENTENCE_END: Final = re.compile(r"[.;:,]\s*$")
 _ATTACHMENT_LABEL: Final = re.compile(rf"\s*(?:{ATTACHMENT_WORDS})\b", re.IGNORECASE)
-_BREAK_AFTER_TITLE: Final = re.compile(r"\s*(?:$|\n|\t|[:–—(\[-]|\s{2,})")
+_BREAK_AFTER_TITLE: Final = re.compile(r"\s*(?:$|\n|\t|[:–—(\[-]|\.\s|\s{2,})")
+_NEAR: Final = 40
+"""How many paragraphs away the neighbour of an unsure number may be."""
 _DOTTED: Final = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4})+")
 _EMPHASIS: Final = ("bold", "italic", "underline")
 _CROSS_REFERENCES: Final = frozenset({"REF", "PAGEREF", "NOTEREF", "HYPERLINK"})
@@ -88,9 +117,16 @@ class Plan:
     text: str
     entry: Entry | None = None
     typed_end: int = 0
+    weak: bool = False
+    """Whether the loose number may be a mere amount, so that only a sure neighbour proves it."""
+    loose: TypedLabel | None = None
+    """A number that counts only if a neighbour of it is found."""
     attachment: AttachmentTitle | None = None
     number: ListItem | None = None
     bullet: str = ""
+    inner: Entry | None = None
+    """A second number right after the first, as in ``25. (1)``."""
+    inner_end: int = 0
     contents: bool = False
     heading: bool = False
     outline: int | None = None
@@ -194,12 +230,30 @@ class Assembler:
         ``context`` is the clause around a cell, whose number belongs before those in the cell.
         """
         outline = Outline(context=context)
-        plans = [i if isinstance(i, Grid) else self._plan(i, in_cell) for i in shown]
+        idle = _idle_levels(shown)
+        plans = [i if isinstance(i, Grid) else self._plan(i, in_cell, idle) for i in shown]
+        written = [plan for plan in plans if isinstance(plan, Plan)]
+        _drop_wrapped_references(written)
+        _prove_loose_numbers(written)
+        _find_inner_numbers(written)
         if in_cell and len(plans) == 1 and isinstance(only := plans[0], Plan):
             _drop_lone_number(only)
         for plan in plans if in_margin else ():
             if isinstance(plan, Plan):
                 _drop_typed_number(plan)  # Headers and footers number pages, not clauses.
+        titled = False
+        for plan in plans:
+            if not isinstance(plan, Plan):
+                continue
+            titled = titled or plan.heading
+            if plan.entry is not None:
+                plan.entry.titled, titled = titled, False
+                plan.entry.look = (plan.line.style_name, _is_strong(plan))
+                plan.entry.order = len(outline.entries)
+                outline.entries.append(plan.entry)
+                if plan.inner is not None:
+                    plan.inner.order = len(outline.entries)
+                    outline.entries.append(plan.inner)
         for position, plan in enumerate(plans):
             if isinstance(plan, Grid) and plan.is_gone():
                 self._gone_rows(plan)
@@ -214,13 +268,14 @@ class Assembler:
 
     # Understanding a paragraph
 
-    def _plan(self, line: Line, in_cell: bool) -> Plan:
+    def _plan(self, line: Line, in_cell: bool, idle: frozenset[int] = frozenset()) -> Plan:
         pieces = _trim(_visible(line))
         text = "".join(p.text for p in pieces if isinstance(p, Text))
         plan = Plan(line, pieces, text)
         properties = line.properties
         outline = properties.outline
-        plan.outline = outline if outline is not None and 0 <= outline <= 8 else None
+        if outline is not None and 0 <= outline <= 8 and outline not in idle:
+            plan.outline = outline
         # Contents pages without a field are known by their style. A list number means that the
         # style was borrowed for real headings.
         plan.contents = line.source.in_contents or (
@@ -249,23 +304,22 @@ class Assembler:
                 found is not None
                 and (found.value or strong)
                 and len(text) < 200
-                and _BREAK_AFTER_TITLE.match(text, found.end)
-                and (strong or properties.new_page or len(text) < found.end + 3)
+                and (_BREAK_AFTER_TITLE.match(text, found.end) or _is_named(plan, found))
+                and (
+                    strong
+                    or properties.new_page
+                    or len(text) < found.end + 3
+                    or text[: found.end].isupper()
+                )
             ):
                 plan.attachment = found
             else:
                 typed = read_typed(text, strong=strong, heading=plan.outline is not None)
                 if typed is not None:
-                    plan.typed_end = typed.end
-                    plan.entry = Entry(
-                        text[: typed.end],
-                        typed.readings,
-                        complete=typed.readings[0].shape.depth > 1
-                        or typed.readings[0].shape.rank > 0,
-                        number_left=line.left + line.first,
-                        text_left=line.left,
-                        outline=plan.outline,
-                    )
+                    _number_by_hand(plan, typed)
+                else:
+                    plan.loose = read_loose(text)
+                    plan.weak = not strong and text[:1].isdigit() and "." not in text[:3]
         plan.heading = (
             plan.entry is None
             and plan.attachment is None
@@ -342,7 +396,7 @@ class Assembler:
         shown = " ".join(shown.split())
         self.nodes[node].label = Label(shown, _tidy(shown), title.value, origin)
         self._write_number(plan, node)
-        outline.attach(title.word, title.value, node, keep)
+        outline.attach(title.word, title.value, node, keep, plan.outline)
         return node
 
     def _open_clause(
@@ -365,8 +419,16 @@ class Assembler:
             self.nodes[node].attributes["level"] = plan.number.level + 1
         self._write_number(plan, node)
         if plan.typed_end:
-            content = self._write_typed_number(plan)
+            content = self._write_typed_number(plan.pieces, plan.typed_end)
         outline.push(entry, placement, node)
+        if plan.inner is not None:
+            within = outline.place(plan.inner)
+            node = self.open("clause", node)
+            self.nodes[node].label = Label(
+                plan.inner.text.strip(), within.full, within.value, "typed"
+            )
+            content = self._write_typed_number(content, plan.inner_end)
+            outline.push(plan.inner, within, node)
         return node, content
 
     def _last_parent(self, outline: Outline, container: int | None) -> int | None:
@@ -375,20 +437,38 @@ class Assembler:
 
     def _keep(self, plan: Plan, plans: list[Plan | Grid], position: int, outline: Outline) -> int:
         everything = len(outline.stack)
-        if plan.bullet:
+        if plan.bullet or (everything and _EMPTY.fullmatch(plan.text)):
             return everything
-        if _CLOSING.match(plan.text):
+        if _CLOSING.match(plan.text) or plan.text.startswith("SIGNATURES"):
             return outline.keep_for_heading(None)
         if _OPENING.fullmatch(plan.text) or _AGREED.match(plan.text):
             return outline.keep_for_heading(None)
         if plan.heading:
             following = _next(plans, position)
+            above = outline.keep_for_heading(plan.outline)
+            if plan.outline is not None and above < outline.attached():
+                return above
+            for later in plans[position + 1 : position + 5]:
+                if not isinstance(later, Plan) or later.heading or later.attachment is not None:
+                    break
+                if later.entry is not None:
+                    following = later
+                    break
             if following is not None and following.entry is not None:
+                if is_small(following.entry.readings[0].shape):
+                    return min(outline.keep_for_subheading(), everything)
                 # A heading belongs beside the clause it introduces.
                 return min(everything, outline.place(following.entry).keep)
             if plan.outline is not None or plan.line.properties.centred:
                 return outline.keep_for_heading(plan.outline)
-        return outline.keep_for_text(plan.line.left)
+        if len(outline.stack) == 1 and _BETWEEN.fullmatch(plan.text):
+            return outline.keep_for_heading(None)
+        if len(outline.stack) == 1 and _TOGETHER.match(plan.text):
+            return outline.keep_for_heading(None)
+        if _DEFINITION.match(plan.text):
+            return min(outline.keep_for_subheading(), outline.keep_for_text(plan.line.left))
+        closes = bool(_LIST_END.match(plan.text)) and not plan.heading
+        return outline.keep_for_text(plan.line.left, closes_list=closes)
 
     def _history(self, plan: Plan, node: int) -> None:
         source = plan.line.lead
@@ -416,13 +496,14 @@ class Assembler:
         if plan.text:
             self._write("\t")
 
-    def _write_typed_number(self, plan: Plan) -> list[Text | Mark]:
+    def _write_typed_number(self, pieces: list[Text | Mark], end: int) -> list[Text | Mark]:
         """Write a number that is part of the text, and return what follows it."""
-        head, rest = _split(plan.pieces, plan.typed_end)
+        text = "".join(p.text for p in pieces if isinstance(p, Text))
+        head, rest = _split(pieces, end)
         self._pieces(head)
         separator: list[Text | Mark] = []
         body = list(rest)
-        gap = len(plan.text) - plan.typed_end - len(plan.text[plan.typed_end :].lstrip())
+        gap = len(text) - end - len(text[end:].lstrip())
         if gap:
             separator, body = _split(rest, gap)
             for piece in separator:
@@ -1025,6 +1106,135 @@ def _entry_from_list(plan: Plan) -> Entry:
         text_left=plan.line.left,
         outline=plan.outline,
     )
+
+
+def _is_named(plan: Plan, title: AttachmentTitle) -> bool:
+    """Return whether this is a title such as ``ANNEX Contacts``, with a name but no number."""
+    rest = plan.text[title.end :].strip()
+    marked = plan.outline is not None or bool(plan.line.properties.new_page)
+    return (
+        not title.value
+        and (marked or plan.text[: title.end].isupper())
+        and rest[:1].isupper()
+        and len(rest.split()) <= 12
+    )
+
+
+def _number_by_hand(plan: Plan, typed: TypedLabel) -> None:
+    """Take the start of a paragraph for its clause number."""
+    first = typed.readings[0]
+    plan.typed_end = typed.end
+    plan.entry = Entry(
+        plan.text[: typed.end],
+        typed.readings,
+        complete=first.shape.depth > 1 or first.shape.rank > 0,
+        number_left=plan.line.left + plan.line.first,
+        text_left=plan.line.left,
+        outline=plan.outline,
+    )
+
+
+def _idle_levels(shown: list[Shown]) -> frozenset[int]:
+    """Return the outline levels that a file gives to ordinary text, so that they mean nothing."""
+    counts: Counter[int] = Counter()
+    for line in shown:
+        if isinstance(line, Grid) or line.number is not None or line.source.in_contents:
+            continue
+        level = line.properties.outline
+        if level is None:
+            continue
+        text = "".join(i.text for i in line.items if isinstance(i, Text)).strip()
+        if len(text) > 200 and read_typed(text) is None:
+            counts[level] += 1
+    return frozenset(level for level, count in counts.items() if count > 2)
+
+
+def _prove_loose_numbers(plans: list[Plan]) -> None:
+    """Accept ``(c)Title`` or ``3 Title`` where the number before or after it is near."""
+    found = [
+        (at, plan, plan.entry.readings if plan.entry else plan.loose.readings if plan.loose else ())
+        for at, plan in enumerate(plans)
+        if plan.entry is not None or plan.loose is not None
+    ]
+    seen: dict[tuple[object, ...], list[int]] = {}
+    sure: dict[tuple[object, ...], list[int]] = {}
+    parents: dict[tuple[int, ...], list[int]] = {}
+    for at, plan, readings in found:
+        for reading in readings:
+            seen.setdefault(_count_of(reading, 0), []).append(at)
+            if plan.entry is not None:
+                sure.setdefault(_count_of(reading, 0), []).append(at)
+            if len(reading.value) == 2:
+                parents.setdefault(reading.value[:1], []).append(at)
+    for at, plan, readings in found:
+        if plan.entry is not None or plan.loose is None:
+            continue
+        for reading in readings:
+            wanted = (_count_of(reading, -1), _count_of(reading, 1))
+            places = parents.get(reading.value, []) if reading.shape.numeral == "decimal" else []
+            begins = any(at < place <= at + 3 for place in places)
+            proof = sure if plan.weak else seen
+            reach = 10 * _NEAR if _is_strong(plan) else _NEAR
+            if begins or any(_is_near(proof.get(key, []), at, reach) for key in wanted):
+                _number_by_hand(plan, plan.loose)
+                insort(sure.setdefault(_count_of(reading, 0), []), at)
+                plan.heading = False
+                break
+
+
+def _drop_wrapped_references(plans: list[Plan]) -> None:
+    """Forget ``Section 22.`` where it is the end of a sentence that begins on the line above."""
+    for before, plan in pairwise(plans):
+        if plan.entry is None or not plan.typed_end or not plan.entry.readings[0].shape.rank:
+            continue
+        alone = not plan.text[plan.typed_end :].strip(" .;,") and not _is_strong(plan)
+        if alone and len(before.text) > 60 and before.text[-1].isalnum():
+            plan.entry, plan.typed_end = None, 0
+
+
+def _find_inner_numbers(plans: list[Plan]) -> None:
+    """Find the ``(1)`` of ``25. (1)``, where a later ``(2)`` shows that it is a number."""
+    waiting: list[tuple[int, Plan, TypedLabel]] = []
+    for at, plan in enumerate(plans):
+        if plan.entry is None:
+            continue
+        first = plan.entry.readings
+        for item in waiting:
+            _, opener, typed = item
+            reading = next((r for r in typed.readings if r.value == (1,)), None)
+            if reading is not None and any(
+                is_alike(other.shape, reading.shape) and other.value == (2,) for other in first
+            ):
+                opener.inner_end = typed.end
+                opener.inner = Entry(
+                    opener.text[opener.typed_end :].lstrip()[: typed.end],
+                    (reading,),
+                    number_left=opener.line.left,
+                    text_left=opener.line.left,
+                )
+                waiting.remove(item)
+                break
+        waiting = [item for item in waiting if at - item[0] < _NEAR][-8:]
+        rest = plan.text[plan.typed_end :].lstrip()
+        inner = read_typed(rest) or read_loose(rest)
+        if (
+            inner is not None
+            and any(r.value == (1,) and is_small(r.shape) for r in inner.readings)
+            and not any(is_alike(r.shape, inner.readings[0].shape) for r in first)
+        ):
+            waiting.append((at, plan, inner))
+
+
+def _count_of(reading: Reading, step: int) -> tuple[object, ...]:
+    """Return what the number before or after this one looks like, apart from its full stop."""
+    shape = reading.shape
+    value = (*reading.value[:-1], reading.value[-1] + step)
+    return shape.numeral, shape.dress in {"()", ")"}, shape.rank, value
+
+
+def _is_near(places: list[int], at: int, reach: int) -> bool:
+    index = bisect_left(places, at - reach)
+    return index < len(places) and places[index] <= at + reach
 
 
 def _is_generated(plan: Plan) -> bool:
