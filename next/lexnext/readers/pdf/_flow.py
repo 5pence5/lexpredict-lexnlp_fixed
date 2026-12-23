@@ -137,6 +137,7 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
                 (line.x0 - line.left) / max(1.0, line.size),
                 _stands_out(line, body_size),
                 scanned=line.words[0].confidence is not None,
+                introduced=index > 0 and lines[index - 1].text.endswith((":", ":-")),
                 fenced=index in contents,
             )
         )
@@ -150,7 +151,12 @@ def _body_size(lines: Sequence[Line]) -> float:
     sizes: list[float] = []
     for line in lines:
         sizes += [round(line.size, 1)] * len(line.words)
-    return middle(sizes) or 10.0
+    if not sizes:
+        return 10.0
+    # Long footnotes can have more words than the text above them.
+    usual = middle(sizes)
+    large = [s for s in set(sizes) if s > usual and sizes.count(s) > 0.2 * len(sizes)]
+    return max(large, default=usual)
 
 
 def _share_leading(regions: Sequence[Sequence[Line | Table]]) -> None:
@@ -256,8 +262,7 @@ def _joined_tables(stream: list[Line | Table]) -> list[Line | Table]:
             isinstance(item, Table)
             and isinstance(last, Table)
             and item.page > last.page
-            and len(item.columns) == len(last.columns)
-            and all(abs(a - b) < 8 for a, b in zip(item.columns, last.columns, strict=True))
+            and _same_columns(item, last)
         ):
             rows = item.rows
             if _row_text(rows[0]) == _row_text(last.rows[0]) and any(_row_text(rows[0])):
@@ -272,6 +277,16 @@ def _joined_tables(stream: list[Line | Table]) -> list[Line | Table]:
             continue
         out.append(item)
     return out
+
+
+def _same_columns(a: Table, b: Table) -> bool:
+    if len(a.columns) != len(b.columns):
+        return False
+    apart = [abs(x - y) > 8 for x, y in zip(a.columns, b.columns, strict=True)]
+    if a.ruled or b.ruled:
+        return not any(apart)
+    # Without borders, only the text shows the edges: the left one, or the right one for figures.
+    return not any(apart[:-2]) and not (apart[-2] and apart[-1])
 
 
 def _row_text(row: list[list[Line]]) -> list[str]:
@@ -389,6 +404,13 @@ def _chance(before: Line | None, line: Line) -> float:
         score += min(0.85, 0.4 + 1.2 * (gap - 1.18))
     if _fits(before, line):
         score += 0.55
+        if (
+            not closed
+            and gap < 1.1
+            and not readings(line.text)
+            and before.x1 - before.left > 0.72 * (before.right - before.left)
+        ):
+            score -= 0.25  # one very long line can make all others look short
     if closed:
         score += 0.3 if readings(line.text) else 0.2
     elif ends.endswith(","):
@@ -403,17 +425,25 @@ def _chance(before: Line | None, line: Line) -> float:
     if line.centred != before.centred and (gap > 1.05 or line.centred):
         score += 0.15
     look, look_before = _emphasis(line.words), _emphasis(before.words)
-    if look != look_before and {look, look_before} & {"bold", "caps", "underline"}:
+    settled = closed or gap > 1.1 or look_before in _LOUD
+    if look != look_before and settled and {look, look_before} & {"bold", "caps", "underline"}:
         score += 0.3
     if abs(line.size - before.size) > 0.12 * line.size:
         score += 0.4
     if _BULLET.match(line.text):
         score += 0.4
+    if _FILING_STAMP.fullmatch(before.text):
+        return 1.0
     if _SIGNED.search(line.text):
         score += 0.5
     if len(line.words) == 1 and _COMPANY.fullmatch(line.text) and not closed:
         score -= 0.6  # the end of a company name
+    if lower and not closed and ends[-1:] not in {":", "-", "\u2014"} and look == look_before == "":
+        score = min(score, 0.4)  # the middle of a sentence, whatever stood between the lines
     return min(1.0, max(0.0, score))
+
+
+_FILING_STAMP: Final = re.compile(r"exhibit \d+\.\d+", re.IGNORECASE)
 
 
 def _fits(before: Line, line: Line) -> bool:
@@ -561,7 +591,7 @@ def _is_heading(paragraph: Paragraph, body_size: float, *, after_label: bool = F
         return False
     if text.endswith((",", ";")) or _SIGNED.search(text) or _BULLET.match(text):
         return False
-    if _COMPANY.search(text) or (text[0].islower() and len(words) < 3):
+    if _COMPANY.search(text) or text[0].islower():
         return False
     if _CAPTION.fullmatch(text):
         return True
@@ -602,6 +632,9 @@ def _title_case(words: Sequence[Word]) -> bool:
     return bool(main) and all(w[0].isupper() for w in main)
 
 
+_LOUD: Final = frozenset({"bold", "underline", "caps"})
+
+
 def _own_title(paragraph: Paragraph, after: Paragraph | Table | None) -> None:
     """Find the heading of a clause, on its own line or at the start of the text."""
     label = paragraph.labels[-1]
@@ -622,8 +655,14 @@ def _own_title(paragraph: Paragraph, after: Paragraph | Table | None) -> None:
     }
     top = label.found.reading.style in {"1", "section", "I.", "A."}
     short = len(words) <= 16
-    if short and not text.endswith((";", ",", ":")) and not _NOT_TITLE.search(text):
-        if whole in {"bold", "underline", "caps"} or attachment:
+    if (
+        short
+        and not text.endswith((";", ","))
+        and (whole in _LOUD or text[-1:] != ":")
+        and not _NOT_TITLE.search(text)
+    ):
+        sentence = text.endswith(".") and len(words) > 7 and whole != "caps"
+        if (whole in _LOUD and not sentence) or attachment:
             paragraph.title = len(_rest(paragraph))
             return
         plain = len(words) <= 9 and _title_case(words) and not text.endswith(".")

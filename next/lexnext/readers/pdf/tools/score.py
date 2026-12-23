@@ -98,6 +98,12 @@ def label_key(label: str | None) -> str:
     """Comparable form of a label.  Case is kept for letters and numerals: (A) is not (a)."""
     s = re.sub(r"\s+", " ", clean(label)).strip().rstrip(".:;,- ")
     s = re.sub(r"^(?:section|clause|§)\s*", "", s, flags=re.I)
+    s = re.sub(
+        r"^(?:schedule|exhibit|annex\w*|appendix|attachment)\b",
+        lambda m: m[0].lower(),
+        s,
+        flags=re.I,
+    )
     s = re.sub(r"^([A-Za-z]{4,})\b", lambda m: m.group(1).casefold(), s)  # ARTICLE = Article
     s = re.sub(r"(?<![(A-Za-z])([A-Za-z]{1,5})\)", r"(\1)", s)  # a) = (a)
     return s.replace(" ", "")

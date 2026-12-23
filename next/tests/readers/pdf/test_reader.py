@@ -221,8 +221,9 @@ def test_blank_page() -> None:
 
 @pytest.mark.parametrize("data", [b"", b"not a pdf", pdf(SIMPLE)[:300]])
 def test_damaged_file(data: bytes) -> None:
-    with pytest.raises(PdfReadError):
+    with pytest.raises(PdfReadError) as caught:
         read_pdf(data)
+    assert caught.value.code == "pdf.damaged"
 
 
 def test_same_file_gives_the_same_document() -> None:

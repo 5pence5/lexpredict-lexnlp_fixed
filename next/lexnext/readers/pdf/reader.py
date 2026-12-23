@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, Literal
@@ -29,14 +30,22 @@ class PdfMissingError(RuntimeError):
 
 
 class PdfReadError(ValueError):
-    """The file is damaged, is not a PDF, or needs a password."""
+    """The file cannot be opened. ``code`` is ``pdf.damaged`` or ``pdf.password``."""
 
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+_PASSWORD_ERROR: Final = 4
+_PDFIUM: Final = threading.Lock()
+"""PDFium must not be called by two threads at once. Use processes to read files side by side."""
 
 type OcrMode = Literal["auto", "never", "always"]
 
 _LABEL_LIKE: Final = re.compile(
-    r"(?:(?:article|section|clause|part|schedule|exhibit|annex|appendix)\s+)?"
-    r"(?:\(?[A-Za-z0-9]{1,5}\)|[\dA-Za-z]{1,4}\.?|\d+(?:\s?\.\s?\d+)+\.?|[\u2022\u25cf\u25aa\u2013*-])",
+    r"(?:(?:article|section|clause|part|schedule|exhibit|annex|appendix|stage|phase|step|item|lot|option)\s+)?"
+    r"(?:\(?[A-Za-z0-9]{1,5}\)|[\dA-Za-z]{1,4}\.?|(?:[A-Za-z]\.?)?\d+(?:\s?\.\s?\d+)*[.:]?|[\u2022\u25cf\u25aa\u2013*-])",
     re.IGNORECASE,
 )
 
@@ -71,19 +80,22 @@ def read_pdf(
 
     data = source if isinstance(source, bytes) else Path(source).read_bytes()
     name = None if isinstance(source, bytes) else Path(source).name
-    try:
-        document = pypdfium2.PdfDocument(data, password=password)
-    except pypdfium2.PdfiumError as error:
-        raise PdfReadError(f"cannot open the file as a PDF: {error}") from error
-    try:
-        wanted = range(len(document)) if pages is None else [n - 1 for n in pages]
-        if any(not 0 <= n < len(document) for n in wanted):
-            raise ValueError(f"page numbers must be from 1 to {len(document)}")
-        issues: list[Issue] = []
-        read = [_read_page(document, n, ocr, engine, issues) for n in wanted]
-        count = len(document)
-    finally:
-        document.close()
+    with _PDFIUM:
+        try:
+            document = pypdfium2.PdfDocument(data, password=password)
+        except pypdfium2.PdfiumError as error:
+            if getattr(error, "err_code", None) == _PASSWORD_ERROR:
+                raise PdfReadError("pdf.password", "the file needs a password") from error
+            raise PdfReadError("pdf.damaged", "the file is damaged or is not a PDF") from error
+        try:
+            wanted = range(len(document)) if pages is None else [n - 1 for n in pages]
+            if any(not 0 <= n < len(document) for n in wanted):
+                raise ValueError(f"page numbers must be from 1 to {len(document)}")
+            issues: list[Issue] = []
+            read = [_read_page(document, n, ocr, engine, issues) for n in wanted]
+            count = len(document)
+        finally:
+            document.close()
     return assemble(read, issues, source_id=name, page_count=count)
 
 
@@ -136,7 +148,8 @@ def assemble(
         regions += [open_tables(r.items, _LABEL_LIKE) for r in read_regions(page.words, tables)]
     flow = read_flow(regions)
     left_out = {
-        k: sorted({f.page for f in furniture if f.kind == k}) for k in ("stamp", "line_number")
+        k: sorted({f.page for f in furniture if f.kind == k})
+        for k in ("stamp", "line_number", "typed_rule")
     }
     for kind, where in left_out.items():
         if where:

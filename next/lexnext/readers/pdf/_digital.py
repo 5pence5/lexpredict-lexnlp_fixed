@@ -5,16 +5,18 @@ from __future__ import annotations
 
 import ctypes
 import math
+import re
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Final
 
 from ._page import Affine, Box, Page, Rule, Word
 
 _MAX_OBJECTS = 20_000
 _MAX_DEPTH = 8
 _THIN = 2.5
+_BULLETS: Final = {"\uf0b7": "\u2022", "\uf0a7": "\u25aa", "\uf0d8": "\u27a2", "\uf0a8": "\u25a1"}
 _LIGATURES = str.maketrans(
     {
         "\ufb00": "ff",
@@ -58,6 +60,8 @@ class PageFacts:
     broken_share: float
     """How much of the text has no usable character codes."""
     characters: int
+    covered: bool = False
+    """Whether a picture lies on top of all text, as in some scans with an OCR layer."""
 
 
 def display_map(raw: Any, page: Any, width: float, height: float) -> Affine:
@@ -86,7 +90,7 @@ def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
         width, height = page.get_size()
         shown = display_map(raw, page.raw, width, height)
         chars = _read_chars(raw, page.raw, shown, Box(0, 0, width, height))
-        rules, image_area = _read_objects(raw, page.raw, shown)
+        rules, image_area, covered = _read_objects(raw, page.raw, shown)
     finally:
         page.close()
 
@@ -109,8 +113,9 @@ def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
         hidden_share=sum(c.style.hidden for c in visible) / total,
         broken_share=sum(_is_broken(c.text) for c in visible) / total,
         characters=len(visible),
+        covered=covered and image_area > 0.9 * width * height,
     )
-    if facts.image_share > 0.5 and facts.hidden_share > 0.5:
+    if facts.covered or (facts.image_share > 0.5 and facts.hidden_share > 0.5):
         out.source = "text-layer"
     return out, facts
 
@@ -174,7 +179,7 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
             if code in {0, 0x0A, 0x0D} or raw.FPDFText_IsGenerated(text, i) == 1:
                 spaced = True
                 continue
-            letters = "-" if hyphen else chr(code).translate(_LIGATURES)
+            letters = "-" if hyphen else _BULLETS.get(chr(code), chr(code).translate(_LIGATURES))
             raw.FPDFText_GetLooseCharBox(text, i, rect)
             box = shown.box(rect.left, rect.top, rect.right, rect.bottom)
             if box.x1 < limits.x0 or box.x0 > limits.x1 or box.y1 < 0 or box.y0 > limits.y1:
@@ -277,23 +282,47 @@ def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
                 close()
         run.append(char)
     close()
-    return words
+    return _with_raised_ends(words)
 
 
-def _read_objects(raw: Any, page: Any, shown: Affine) -> tuple[list[Rule], float]:
+_ORDINAL: Final = re.compile(r"(?:st|nd|rd|th)\b.*")
+_UNIT: Final = re.compile(r".*(?:^|\d)(?:[kcm]?m|ft|in)")
+
+
+def _with_raised_ends(words: list[Word]) -> list[Word]:
+    """Put back the raised letters of ``15th`` and ``km²``, which are not footnote marks."""
+    out: list[Word] = []
+    for word in words:
+        last = out[-1] if out else None
+        if last and word.size < 0.8 * last.size and abs(word.x0 - last.x1) < 0.2 * last.size:
+            ordinal = last.text[-1].isdigit() and _ORDINAL.fullmatch(word.text)
+            power = word.text in {"2", "3"} and _UNIT.fullmatch(last.text)
+            if ordinal or power:
+                last.text += {"2": "\u00b2", "3": "\u00b3"}.get(word.text, word.text)
+                last.x1 = word.x1
+                continue
+        out.append(word)
+    return out
+
+
+def _read_objects(raw: Any, page: Any, shown: Affine) -> tuple[list[Rule], float, bool]:
     rules: list[Rule] = []
     pictures = 0.0
+    covered = False
     for item, place in _objects(raw, page, shown):
         kind = raw.FPDFPageObj_GetType(item)
-        if kind == raw.FPDF_PAGEOBJ_PATH:
+        if kind == raw.FPDF_PAGEOBJ_TEXT:
+            covered = False
+        elif kind == raw.FPDF_PAGEOBJ_PATH:
             rules += _path_rules(raw, item, place)
         elif kind == raw.FPDF_PAGEOBJ_IMAGE:
             box = _bounds(raw, item, place)
             if box:
+                covered = True
                 pictures += max(0.0, box.x1 - box.x0) * max(0.0, box.y1 - box.y0)
                 if min(box.x1 - box.x0, box.y1 - box.y0) < _THIN:
                     rules.append(Rule(*box))
-    return _joined(rules), pictures
+    return _joined(rules), pictures, covered
 
 
 def _objects(raw: Any, page: Any, shown: Affine) -> Iterator[tuple[Any, Affine]]:

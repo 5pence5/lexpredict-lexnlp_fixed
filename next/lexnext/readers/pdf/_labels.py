@@ -24,7 +24,10 @@ _NUMBER_WORDS: Final = (
 )
 _WORDS: Final = {word: value for value, word in enumerate(_NUMBER_WORDS.split(), 1)}
 _ATTACHMENTS: Final = "schedule|exhibit|annexure|annex|appendix|attachment"
-_NUMBER: Final = r"(?:\d{1,3}(?:\s?\.\s?\d{1,3}){0,5}|[ivxlcIVXLC]{1,7}|[A-Za-z]|[A-Za-z]+)"
+_NUMBER: Final = (
+    r"(?:[A-Z]\.?\d{1,2}(?:\.\d{1,2}){0,4}|"
+    r"\d{1,3}(?:\s?\.\s?\d{1,3}){0,5}|[ivxlcIVXLC]{1,7}|[A-Za-z]|[A-Za-z]+)"
+)
 _NAMED: Final = re.compile(
     rf"(?P<word>article|section|clause|part|chapter|paragraph|{_ATTACHMENTS})\s+"
     rf"(?P<number>{_NUMBER}(?:\s?[-.]\s?\d{{1,2}})?)(?P<close>\s*[.:)]|\s*(?=[-\u2013\u2014])|(?=\s|$))",
@@ -37,6 +40,10 @@ _SIGN: Final = re.compile(r"\u00a7\s*(?P<number>\d{1,3}(?:\.\d{1,3}){0,4})(?P<cl
 _DECIMAL: Final = re.compile(
     r"(?P<number>\d{1,3}(?:\s?\.\s?\d{1,3}){1,5})(?P<close>[.:)\u00b7]?)(?=\s|$|[A-Za-z(\"\u201c\u2018])"
 )
+_LETTER_DECIMAL: Final = re.compile(
+    r"(?P<letter>[A-Z])\.?(?P<number>\d{1,2}(?:\.\d{1,3}){0,4})(?P<close>[.:]?)(?=\s|$)"
+)
+_ROMAN_DASH: Final = re.compile(r"(?P<number>[IVXL]{1,7})\s+[-\u2013\u2014]+(?=\s+[A-Z]{2})")
 _MIXED: Final = re.compile(
     r"(?P<number>\d{1,3}(?:\.\d{1,3}){0,4})(?P<tail>(?:\([A-Za-z0-9]{1,5}\))+)(?=\s|$|[A-Z])"
 )
@@ -46,13 +53,15 @@ _BRACKET: Final = re.compile(
     r"\(\s?(?P<number>\d{1,2}[a-zA-Z]?|[A-Za-z]{1,2}|[ivxlcIVXLC]{1,7})\s?\)(?P<close>\.?)"
 )
 _LETTER: Final = re.compile(
-    r"(?P<number>[A-Za-z]{1,2}|[ivxlcIVXLC]{1,7})(?P<close>[.)])(?=\s|$|[A-Z])"
+    r"(?P<number>[A-Za-z]{1,2}|[ivxlcIVXLC]{1,7})(?P<close>\)\.|[.)])(?=\s|$|[A-Z])"
 )
 _CONTINUES: Final = re.compile(
     r"[,;)\]]|(?:above|below|of|and|or|to|shall|hereof|herein|hereto|thereof|will|is|are|"
     r"in|for|per|percent|days?|months?|years?|by|with|which|has|have|may|must|does|"
     r"sets?|applies|apply|hereunder|inclusive)\b"
 )
+_LETTERED: Final = 1000
+"""Added to the first number of ``B.1``, to keep it apart from ``2.1``."""
 _CAPS_ROMAN: Final = re.compile(r"[IVXLC]+$")
 
 
@@ -87,6 +96,8 @@ class Hint:
     """Whether the line looks like a heading."""
     scanned: bool = False
     """Whether letters may have been misread, such as ``1`` for ``I``."""
+    introduced: bool = False
+    """Whether the line before ends with a colon, so that a list is likely to start inside it."""
     fenced: bool = False
     """Whether the line cannot carry a label, as on a contents page."""
 
@@ -151,7 +162,7 @@ def readings(text: str, *, heading: bool = False) -> list[Reading]:  # noqa: PLR
     elif m := _BARE_ATTACHMENT.match(text):
         word = m["word"]
         if word[0].isupper():
-            found.append(Reading("attachment", (), word, m.end(), word, 0.4))
+            found.append(Reading("attachment", (), word, m.end(), word.capitalize(), 0.4))
     if m := _SIGN.match(text):
         number = re.sub(r"\s", "", m["number"])
         value = _digits(number)
@@ -173,6 +184,13 @@ def readings(text: str, *, heading: bool = False) -> list[Reading]:  # noqa: PLR
             found.append(
                 Reading("1.1", (above, _letter(m["second"]) or 0), shown, m.end(), shown, 0.3)
             )
+    if m := _LETTER_DECIMAL.match(text):  # "B.1.2" or "C1.4", below "Part C" if there is one
+        shown = text[: m.end("number")]
+        value = (_LETTERED + ord(m["letter"]) - 64, *_digits(m["number"]))
+        cost = (0.2 if len(value) > 2 or m["close"] else 0.8) + _continues(text[m.end() :].lstrip())
+        found.append(Reading("1.1", value, shown, m.end(), shown, cost))
+    if m := _ROMAN_DASH.match(text):
+        found += _lettered(m["number"], m["number"], m.end(), "{}.", 0.2)
     if m := _MIXED.match(text):
         shown = m[0]
         inner = [_value(p) for p in re.findall(r"\(([^)]+)\)", m["tail"])]
@@ -210,10 +228,12 @@ def readings(text: str, *, heading: bool = False) -> list[Reading]:  # noqa: PLR
         initials = re.match(r"[A-Z]\.\s?(?:[A-Z]\.|[A-Z][a-z]+\s+(?:Inc|Ltd|LLC|Corp))", text)
         cost = 0.3 if len(number) == 1 or roman(number) else 1.0
         cost += 2.0 if initials else 0.0
-        printed = number + (")" if close == ")" else "")
-        pattern = "{})" if close == ")" else "{}."
+        printed = number + close.rstrip(".")
+        pattern = "{}." if close == "." else "{})"
         found += _lettered(number, printed, m.end(), pattern, cost)
-    elif (m := re.match(r"([IVX]{1,6})(?=\s+\S|$)", text)) and heading and roman(m[1]):
+    elif m := re.match(r"([B-HJ-Z])(?=\s+[A-Z][a-z])", text):  # the full stop was forgotten
+        found += _lettered(m[1], m[1], m.end(), "{}.", 2.4)
+    if (m := re.match(r"([IVX]{1,6})(?=\s+\S|$)", text)) and heading and roman(m[1]):
         found += _lettered(m[1], m[1], m.end(), "{}.", 1.0)
     return found
 
@@ -231,6 +251,7 @@ _MISREAD: Final = (
 
 
 _MISREAD_DECIMAL: Final = re.compile(r"[\dlIOoS]{1,3}(?:\.[\dlIOoS]{1,3})+(?=[.:)\s])")
+_GLUED_PART: Final = re.compile(r"(?P<word>PART|ARTICLE|SECTION)(?P<number>[IVXl]{1,5}|\d{1,2}|S)")
 _DIGIT_FOR: Final = str.maketrans("lIOoS", "11005")
 
 
@@ -244,9 +265,18 @@ def scanned_readings(text: str, *, heading: bool = False) -> list[Reading]:
             for r in readings(fixed, heading=heading)
             if fixed != text and r.style == "1.1" and r.end >= m.end()
         ]
+    if m := _GLUED_PART.fullmatch(text):
+        number = m["number"].replace("S", "3").replace("l", "I")
+        fixed = f"{m['word']} {number}"
+        found += [
+            replace(r, text=text, end=len(text), cost=r.cost + 0.4, repaired=True)
+            for r in readings(fixed, heading=True)
+        ]
     m = re.match(r"\(?([A-Za-z0-9]{1,4})[).]", text)
     if m is None:
         return found
+    # "1)" is more likely to be a new list than a misread "I)".
+    doubt = 0.8 if any(r.value == (1,) for r in found) else 0.35
     known = {(r.style, r.value) for r in found}
     for wrong, right in _MISREAD:
         if wrong in m[1]:
@@ -255,7 +285,7 @@ def scanned_readings(text: str, *, heading: bool = False) -> list[Reading]:
                 if (r.style, r.value) not in known and r.end == m.end():
                     known.add((r.style, r.value))
                     found.append(
-                        replace(r, text=text[: len(r.text)], cost=r.cost + 0.35, repaired=True)
+                        replace(r, text=text[: len(r.text)], cost=r.cost + doubt, repaired=True)
                     )
     return found
 
@@ -286,6 +316,8 @@ def _named(m: re.Match[str], text: str, *, heading: bool) -> Iterator[Reading]:
     printed = text[: m.end("number")]
     spelled = _WORDS.get(number.casefold())
     if re.fullmatch(_ATTACHMENTS, kind):
+        if kind == "exhibit" and re.fullmatch(r"\d+\.\d+", number):
+            return  # a stamp from the public filing of the contract
         joined = re.fullmatch(r"([A-Za-z]|\d+|[IVXLC]+)[-.](\d+)", number)
         value: tuple[int, ...]
         if spelled:
@@ -298,7 +330,7 @@ def _named(m: re.Match[str], text: str, *, heading: bool) -> Iterator[Reading]:
             return
         if not heading:
             cost += 1.5 if rest else 2.0 * m["close"].strip().startswith(".")
-        yield Reading("attachment", value, printed, m.end(), printed, cost)
+        yield Reading("attachment", value, printed, m.end(), f"{kind.capitalize()} {number}", cost)
         return
     if kind in {"article", "part", "chapter"}:
         options = {spelled or (int(number) if number.isdigit() else 0), roman(number) or 0}
@@ -320,6 +352,9 @@ def _named(m: re.Match[str], text: str, *, heading: bool) -> Iterator[Reading]:
         yield Reading("section" if len(value) == 1 else "1.1", value, printed, m.end(), shown, cost)
     elif spelled or (number.isupper() and roman(number)):
         yield Reading("section", (spelled or roman(number) or 0,), printed, m.end(), number, cost)
+    if kind == "section" and len(number) == 1 and number.isupper() and not number.isdigit():
+        value = (ord(number) - 64,)
+        yield Reading("section A", value, printed, m.end(), printed, cost + 0.1)
 
 
 def _lettered(number: str, printed: str, end: int, pattern: str, cost: float) -> Iterator[Reading]:
@@ -373,7 +408,7 @@ class _Step:
 
 type _Stack = tuple[_Open, ...]
 _TOP: Final = frozenset(
-    {"1", "section", "article", "I.", "A.", "part I", "part A", "part", "chapter"}
+    {"1", "section", "section A", "article", "I.", "A.", "part I", "part A", "part", "chapter"}
 )
 _LISTS: Final = frozenset({"(1)", "(A)", "(a)", "(i)", "(I)", "1)", "a)", "a.", "A.", "(1a)"})
 
@@ -519,12 +554,11 @@ def _moves(  # noqa: PLR0915
         holder = stack[depth - 1]
         extra = start + 0.6 * rank
         if style in {"article", "chapter"} or style.startswith("part"):
-            if holder.style != "attachment" and not (
-                style == "article" and holder.style.startswith("part")
-            ):
+            pair = {style[:4], holder.style[:4]}
+            if holder.style != "attachment" and pair != {"arti", "part"}:
                 continue
         elif (
-            style in {"section"}
+            style in {"section", "section A"}
             and holder.style not in {"attachment", "article", "chapter"}
             and not holder.style.startswith("part")
         ):
@@ -533,6 +567,8 @@ def _moves(  # noqa: PLR0915
             extra += 1.0
         elif style in _LISTS and holder.style in _LISTS and line.x < holder.x + 0.8:
             extra += 0.3
+        if style == "1" and holder.style == "(1)":
+            extra += 1.2  # numbers after a numbered list of parties start again at the top
         if style == "1" and holder.style in {"1.1", "1"}:
             extra += 1.5  # possible, but rare in contracts
         yield go(stack[:depth], extra)
@@ -551,7 +587,7 @@ def _moves(  # noqa: PLR0915
     elif style in _TOP and lists_only:
         yield go(stack[:floor], start - 0.1)
     elif lists_only and line.x < stack[floor].x + 1.0:
-        yield go(stack[:floor], start)
+        yield go(stack[:floor], start + (1.0 if line.introduced else 0.0))
     else:
         yield go(stack[:floor], start + (2.2 if style in _TOP else 3.0))
 
@@ -572,6 +608,10 @@ def _decimal_moves(
         } or entry.style.startswith("part")
         if whole and entry.value == value[:-1]:
             holder = depth
+        lettered = len(value) == 2 and value[0] > _LETTERED
+        above = entry.style in {"section A", "part A", "A."}
+        if lettered and above and entry.value == (value[0] - _LETTERED,):
+            holder = depth
         if (
             entry.style == "1.1"
             and len(entry.value) == len(value)
@@ -580,7 +620,7 @@ def _decimal_moves(
             sibling = depth
     floor = 0
     for depth, entry in enumerate(stack):
-        if entry.style in {"attachment", "article"} or entry.style.startswith("part"):
+        if entry.style in {"attachment", "article", "section A"} or entry.style.startswith("part"):
             floor = depth + 1
     if sibling is not None:
         jump = value[-1] - stack[sibling].value[-1]
@@ -593,7 +633,7 @@ def _decimal_moves(
         previous = next((e for e in reversed(stack) if e.style == "1.1"), None)
         if previous is None:
             extra = 0.6 if len(stack) <= floor else 2.0
-        elif value[-1] == 1 and value[0] == previous.value[0] + 1:
+        elif value[-1] == 1 and value[0] in {previous.value[0] + 1, _LETTERED + 1}:
             extra = 0.5
         elif value > previous.value:
             extra = 1.6 if value[0] <= previous.value[0] + 1 else 3.5
@@ -650,10 +690,18 @@ def _collect(last: _Step | None, margins: dict[int, float]) -> list[Found]:
 
 def _full(reading: Reading, parent: Found | None) -> str:
     shown = reading.shown
-    if parent is None or reading.style in {"1.1", "section", "attachment", "article", "chapter"}:
+    if parent is None or reading.style in {
+        "1.1",
+        "section",
+        "section A",
+        "attachment",
+        "article",
+        "chapter",
+    }:
         return shown
     if parent.reading.style in {
         "attachment",
+        "section A",
         "article",
         "chapter",
     } or parent.reading.style.startswith("part"):

@@ -80,6 +80,7 @@ def take_furniture(pages: Sequence[Page]) -> list[Furniture]:
     body_size = middle([w.size for p in pages for w in p.words])
     for page in pages:
         found += _watermarks(page, body_size)
+        found += _typed_rules(page)
     counted = {p.number: _line_numbers(p) for p in pages}
     edges = [middle([w.x1 for w in words]) for words in counted.values() if words]
     for page in pages:
@@ -96,8 +97,68 @@ def take_furniture(pages: Sequence[Page]) -> list[Furniture]:
             for row in edge:
                 found.append(Furniture(kind, page.number, row.words))
                 _drop(page, row.words)
+    found += _loose_numbers(pages, rows)
     found.sort(key=lambda f: (f.page, f.kind != "header"))
     return found
+
+
+_DASHES: Final = re.compile(r"[-=\u2013\u2014]{3,}")
+_LOOSE: Final = re.compile(r"(?:page )?[-\u2013\u2014~\s]*(\d{1,3})[-\u2013\u2014~.\s]*")
+_DASHED: Final = re.compile(r"[-\u2013\u2014~]\s*\d{1,3}\s*[-\u2013\u2014~]")
+
+
+def _loose_numbers(pages: Sequence[Page], rows: dict[int, list[Row]]) -> list[Furniture]:
+    """Find page numbers inside a page, left by a contract that was typed on other sheets."""
+    seen: list[tuple[int, Page, Row]] = []
+    for page in pages:
+        here = {id(w) for w in page.words}
+        left = [r for r in rows[page.number] if id(r.words[0]) in here]
+        if not left:
+            continue
+        edge = min(r.words[0].x0 for r in left)
+        far = max(r.words[-1].x1 for r in left)
+        for before, row, after in zip([None, *left], left, [*left[1:], None], strict=False):
+            number = _LOOSE.fullmatch(row.text)
+            if number is None or row.words[0].x0 < edge + 0.25 * (far - edge):
+                continue
+            size = row.words[0].size
+            alone = all(abs(r.base - row.base) > 1.05 * size for r in (before, after) if r)
+            if alone:
+                seen.append((int(number[1]), page, row))
+    # Numbers that rise by one are page numbers. So is a single one between dashes.
+    best: list[tuple[int, Page, Row]] = []
+    for start in range(len(seen)):
+        run = [seen[start]]
+        for item in seen[start + 1 :]:
+            if item[0] == run[-1][0] + 1:
+                run.append(item)
+        if len(run) > len(best):
+            best = run
+    kept = best if len(best) > 1 else []
+    kept += [s for s in seen if s not in kept and _DASHED.fullmatch(s[2].text)]
+    for _, page, row in kept:
+        _drop(page, row.words)
+    return [Furniture("footer", page.number, row.words) for _, page, row in kept]
+
+
+def _typed_rules(page: Page) -> list[Furniture]:
+    """Read rows of typed dashes below words as underlines, and take them off the page."""
+    if not any(_DASHES.fullmatch(w.text) for w in page.words):
+        return []
+    dashes: list[Word] = []
+    rows = rows_of(page.words)
+    for above, row in zip([None, *rows], rows, strict=False):
+        if not all(_DASHES.fullmatch(w.text) for w in row.words):
+            continue
+        dashes += row.words
+        if above and row.base - above.base < 1.6 * row.words[0].size:
+            for word in above.words:
+                middle_x = (word.x0 + word.x1) / 2
+                word.underline |= any(d.x0 - 1 < middle_x < d.x1 + 1 for d in row.words)
+    if not dashes:
+        return []
+    _drop(page, dashes)
+    return [Furniture("typed_rule", page.number, dashes)]
 
 
 def _drop(page: Page, words: Sequence[Word]) -> None:
@@ -209,6 +270,8 @@ def _is_furniture(
     place = row.base if header else page.height - row.base
     hits = 0
     shift = 14.0 if page.source == "ocr" else 6.0  # sheets move in a scanner
+    named = _NAMED_ROW.match(row.text)
+    same = 0
     for other in others:
         theirs = rows[other.number]
         edge = theirs[:_EDGE_ROWS] if header else theirs[-_EDGE_ROWS:]
@@ -217,6 +280,9 @@ def _is_furniture(
             apart = abs(there - place)
             # Two long lines of a contract are easily alike, two short ones are not.
             limit = 0.9 if len(shape) > 60 else 0.6 if apart < 2 else 0.82
+            if named and row.text != candidate.text:
+                continue  # "Schedule 2" and "Schedule 3" at the top of two pages
+            same += candidate.text == row.text and depth < 3 and len(row.text) > 12
             if apart < shift and _alike(shape, _shape(candidate.text), limit):
                 hits += 1
                 break
@@ -232,6 +298,19 @@ def _is_furniture(
             return True
     if number and depth == 0 and _counts_up(row, page, others, rows, header=header):
         return True
+    if others and same >= max(1, len(others) // 2):
+        return True  # the sheet is smaller than the page, or ends early
+    if others and _lonely(row, depth, order) and header is False:
+        close = [
+            theirs
+            for theirs in (rows[o.number][::-1] for o in others)
+            if len(theirs) > 2
+            and abs(theirs[0].base - row.base) < 12
+            and abs(theirs[0].words[0].x0 - row.words[0].x0) < 12
+            and _lonely(theirs[0], 0, theirs)
+        ]
+        if len(close) >= max(1, len(others) // 2):
+            return True
     if len(others) < 1 or not outside:
         return False
     need = 1 if len(others) <= 4 else max(2, len(others) // 8)
@@ -239,6 +318,21 @@ def _is_furniture(
         # "1." alone at the top of two pages is a clause number, not a header.
         return hits >= need and not re.fullmatch(r"\W*#?\W*", shape)
     return hits >= need
+
+
+_NAMED_ROW: Final = re.compile(
+    r"(?:schedule|exhibit|annex\w*|appendix|attachment|article|part)\s+\w{1,4}\b", re.IGNORECASE
+)
+
+
+def _lonely(row: Row, depth: int, order: Sequence[Row]) -> bool:
+    """Return whether a short row, such as a document number, stands far below the text."""
+    if depth or len(row.words) > 3 or len(row.text) > 24 or len(order) < 3:
+        return False
+    if not any(c.isdigit() for c in row.text):
+        return False
+    gap = abs(order[1].base - row.base)
+    return gap > max(2.6 * row.words[0].size, 1.8 * abs(order[2].base - order[1].base))
 
 
 def _counts_up(

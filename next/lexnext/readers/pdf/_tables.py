@@ -136,9 +136,12 @@ def _floor(across: Sequence[Rule], y: float, x0: float, x1: float) -> bool:
 
 def _pieces(line: Line) -> list[list[Word]]:
     """Split a line where the space is much wider than between words."""
+    space = middle([b.x0 - a.x1 for a, b in pairwise(line.words)]) if len(line.words) > 5 else 0.0
+    least = max(0.8 * line.size, min(2.3 * space, 1.8 * line.size))
     pieces = [[line.words[0]]]
     for before, word in zip(line.words, line.words[1:], strict=False):
-        if word.x0 - before.x1 > 0.8 * line.size:
+        blank = before.text.endswith("[") or word.text.startswith("]")  # "[     ]" to fill in
+        if word.x0 - before.x1 > least and not blank:
             pieces.append([])
         pieces[-1].append(word)
     return pieces
@@ -163,7 +166,8 @@ def _is_row(item: Line | Table, label_like: re.Pattern[str]) -> list[list[Word]]
     if isinstance(item, Table) or _LEADERS.search(item.text):
         return None
     pieces = _pieces(item)
-    if len(pieces) >= 2 and label_like.fullmatch(" ".join(w.text for w in pieces[0])):
+    value = len(pieces) == 2 and re.fullmatch(r"\W*[\d.,]+\W*", " ".join(w.text for w in pieces[1]))
+    if len(pieces) >= 2 and not value and label_like.fullmatch(" ".join(w.text for w in pieces[0])):
         pieces = [pieces[0] + pieces[1], *pieces[2:]] if len(pieces) > 2 else []
     return pieces if len(pieces) >= 2 else None
 
@@ -180,6 +184,8 @@ def _open_table(
     last_good = 0
     for item in items[start + 1 :]:
         if isinstance(item, Table) or item.base - lines[-1].base > 3.2 * item.leading:
+            break
+        if len(lines) > 2 and _is_new_header(item, lines[-1]):
             break
         merged = _fit(spans, [(p[0].x0, p[-1].x1) for p in _pieces(item)])
         if merged is None:
@@ -201,7 +207,7 @@ def _open_table(
     if split < (2 if len(spans) > 2 else 3) or split < 0.34 * len(lines):
         return None
     starts = [s for s, _ in spans]
-    if len(starts) == 2 and _reads_on(lines, starts[1]):
+    if len(starts) == 2 and _reads_on(lines, starts[1]) and not _short_values(lines, starts[1]):
         return None
     rows = _rows(lines, starts)
     rows, starts = _merged_columns(rows, starts)
@@ -213,9 +219,18 @@ def _open_table(
     return Table(lines[0].page, box, edges, cells, ruled=False, keep_open=True), start + len(lines)
 
 
+def _is_new_header(line: Line, before: Line) -> bool:
+    """Return whether a bold row after a gap starts the next table."""
+    gap = line.base - before.base > 1.5 * line.leading
+    return gap and all(w.bold for w in line.words) and not any(w.bold for w in before.words)
+
+
 def _refined(lines: list[Line], spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
     """Split columns at narrow gaps that all lines share."""
     size = middle([row.size for row in lines])
+    # Between typed letters, or in justified lines, every space is wide.
+    space = middle([b.x0 - a.x1 for row in lines for a, b in pairwise(row.words)])
+    least = max(0.4 * size, 1.6 * space if space < 0.9 * size else 0.0)
     out: list[tuple[float, float]] = []
     for left, right in spans:
         words = sorted(
@@ -224,7 +239,7 @@ def _refined(lines: list[Line], spans: list[tuple[float, float]]) -> list[tuple[
         )
         start = reach = left
         for word in words:
-            if word.x0 - reach > 0.4 * size:
+            if word.x0 - reach > least:
                 cut = (reach + word.x0) / 2
                 both = sum(
                     any(start <= w.x0 < cut for w in row.words)
@@ -281,6 +296,14 @@ def _is_contents(rows: list[list[list[Word]]]) -> bool:
         return False
     numbers = [int(t) for t in last]
     return numbers == sorted(numbers)
+
+
+def _short_values(lines: list[Line], edge: float) -> bool:
+    """Return whether the right side holds single figures, not text that belongs to numbers."""
+    right = [" ".join(w.text for w in row.words if w.x0 >= edge - 2) for row in lines]
+    values = [t for t in right if t]
+    figures = sum(any(c.isdigit() for c in t) and len(t) < 14 for t in values)
+    return len(values) >= 3 and figures >= 0.7 * len(values)
 
 
 def _reads_on(lines: list[Line], edge: float) -> bool:
