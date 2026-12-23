@@ -321,7 +321,10 @@ def build(folder: Path) -> dict[str, Any]:
             "length": len(text),
         },
         "sample": {
-            "note": "Hand-made sample. No extractor produced these facts and the confidence numbers are illustrative.",
+            "note": (
+                "Hand-made sample. No extractor produced these facts "
+                "and the confidence numbers are illustrative."
+            ),
             "title": source["title"],
             "summary": source["summary"],
             "source": source["source"],
