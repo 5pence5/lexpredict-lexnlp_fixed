@@ -11,14 +11,24 @@ from lexnext.ai.fields import FieldValue
 from lexnext.core.model import Issue, Span
 from lexnext.core.values import ValueCodec
 
-SCHEMA: Final = "answers/1"
+SCHEMA: Final = "answers/2"
 
 type Status = Literal[
-    "answered", "not_found", "not_found_in_part_read", "conflict", "withheld", "failed"
+    "answered",
+    "check_the_text",
+    "not_found",
+    "not_found_in_part_read",
+    "conflict",
+    "withheld",
+    "failed",
 ]
 """``answered``
     There is an answer, and all of its quotes are in the document. Look at ``read_all``
     and at the issue ``withheld_in_part`` to see whether it may be incomplete.
+``check_the_text``
+    There is an answer and all of its quotes are in the document, but the two checks of
+    whether they support it disagree. Read the quotes before you use it. An answer with
+    this status is false in ``if answer:``.
 ``not_found``
     The whole document was read and nothing was found.
 ``not_found_in_part_read``
@@ -31,16 +41,19 @@ type Status = Literal[
     The model could not be used or its replies could not be read. ``issues`` says why.
 """
 
-type Purpose = Literal["read", "correct", "again", "combine", "judge"]
-"""Why a request was sent."""
+type Purpose = Literal["read", "correct", "again", "combine", "judge", "blind"]
+"""Why a request was sent. ``judge`` and ``blind`` are the two checks of support."""
 
-type Support = Literal["stated", "judged", "unchecked"]
+type Support = Literal["stated", "judged", "doubtful", "unchecked"]
 """How it was checked that the quotes say what the answer says.
 
 ``stated``
     By code: the quote itself states the value.
 ``judged``
-    By a model, in a second request that saw only the quotes.
+    By a model, twice. Once it compared the answer with the quotes. Once it answered the
+    question from the clause alone, without seeing the answer. Both times it agreed.
+``doubtful``
+    Only one of those two agreed.
 ``unchecked``
     Not checked. Only the quotes were.
 """
@@ -205,13 +218,14 @@ class FieldResult:
 
     @property
     def value(self) -> FieldValue | None:
-        """The value of a single field, or ``None``."""
-        return self.found[0].value if len(self.found) == 1 else None
+        """The value of a single field, or ``None``. Doubtful values are only in ``found``."""
+        values = self.values
+        return values[0] if len(self.found) == 1 and values else None
 
     @property
     def values(self) -> tuple[FieldValue, ...]:
-        """All values."""
-        return tuple(f.value for f in self.found)
+        """All values that are not doubtful."""
+        return tuple(f.value for f in self.found if f.support != "doubtful")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a form for JSON."""

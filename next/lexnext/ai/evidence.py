@@ -14,11 +14,12 @@ from lexnext.ai.quotes import (
     Failure,
     Match,
     QuoteFinder,
+    merge_spans,
     near,
     omits_a_condition,
     sentence_around,
 )
-from lexnext.ai.reading import Mask
+from lexnext.ai.reading import Mask, Passage
 from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
     readings_date,
@@ -205,6 +206,30 @@ class Checker:
         first = self._prove(chosen, len(places[number]))
         rest = (self._prove(m[0], len(m)) for i, m in enumerate(places) if i != number)
         return (first, *rest)
+
+
+_CLAUSE_ROOM: Final = 900
+
+
+def clauses_around(
+    text: str, passages: Iterable[Passage], quotes: Sequence[Span]
+) -> tuple[Span, ...]:
+    """Return the passages that hold the quotes, cut to a readable length around them.
+
+    What stands next to a quote often changes it: "for the first year, however, ...".
+    """
+    clauses = merge_spans(p.span for p in passages if any(p.span.overlaps(q) for q in quotes))
+    found = []
+    for clause in clauses:
+        inside = [q for q in quotes if q.overlaps(clause)]
+        start = max(clause.start, min(q.start for q in inside) - _CLAUSE_ROOM)
+        end = min(clause.end, max(q.end for q in inside) + _CLAUSE_ROOM)
+        while clause.start < start < inside[0].start and not text[start - 1].isspace():
+            start += 1
+        while inside[-1].end < end < clause.end and not text[end].isspace():
+            end -= 1
+        found.append(Span(start, end))
+    return tuple(found)
 
 
 def _in_words(value: FieldValue) -> str:

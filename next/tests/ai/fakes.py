@@ -18,6 +18,7 @@ class Fake:
     """Answers from functions. Records every request.
 
     ``read`` answers requests that show the document, ``judge`` those of the second look.
+    ``blind`` answers the look that does not see the claim. By default it agrees with ``judge``.
     """
 
     def __init__(
@@ -25,6 +26,7 @@ class Fake:
         read: Script | Said,
         judge: Script | Said = "yes",
         *,
+        blind: Script | Said | None = None,
         name: str = "fake",
         context_tokens: int = 8192,
         destination: Destination = HERE,
@@ -37,11 +39,14 @@ class Fake:
         self.requests: list[Request] = []
         self._read = read
         self._judge = judge
+        self._blind = blind
         self._lock = threading.Lock()
 
     def generate(self, request: Request) -> Reply:
         with self._lock:
             self.requests.append(request)
+        if request.system == prompts.BLIND:
+            return self._answer_blind(request)
         judging = request.system == prompts.JUDGE
         script = self._judge if judging else self._read
         said = script(request) if callable(script) else script
@@ -53,13 +58,39 @@ class Fake:
             return said
         return Reply(said if isinstance(said, str) else json.dumps(said), f"{self.name}-1")
 
+    def _answer_blind(self, request: Request) -> Reply:
+        said = self._blind(request) if callable(self._blind) else self._blind
+        if said is None:
+            said = self._judge if self._judge in ("no", "unclear") else self._agreeing(request)
+            said = "unclear" if said == "no" else said
+        if said in ("yes", "no", "unclear"):
+            said = {"reason": "Because.", "answer": said}
+        if isinstance(said, Exception):
+            raise said
+        if isinstance(said, Reply):
+            return said
+        return Reply(said if isinstance(said, str) else json.dumps(said), f"{self.name}-1")
+
+    def _agreeing(self, request: Request) -> str:
+        """The answer that fits what was claimed about this clause."""
+        for judged in self.judged:
+            for item in judged.document.split("Item ")[1:]:
+                asked, said = item.split("Asked: ")[1].split("\nSaid: ")
+                if asked in request.task and said.lower().startswith("no\n"):
+                    return "no"
+        return "yes"
+
     @property
     def reads(self) -> list[Request]:
-        return [r for r in self.requests if r.system != prompts.JUDGE]
+        return [r for r in self.requests if r.system not in (prompts.JUDGE, prompts.BLIND)]
 
     @property
     def judged(self) -> list[Request]:
         return [r for r in self.requests if r.system == prompts.JUDGE]
+
+    @property
+    def blinded(self) -> list[Request]:
+        return [r for r in self.requests if r.system == prompts.BLIND]
 
 
 def in_turn(*replies: Script | Said) -> Script:

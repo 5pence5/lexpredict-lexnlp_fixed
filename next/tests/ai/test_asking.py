@@ -67,7 +67,10 @@ def check_sound(answer: Answer, text: str) -> None:
     """What must hold for every answer, whatever the model did."""
     data = json.loads(answer.to_json())
     assert data["status"] == answer.status
-    assert bool(answer) == (answer.status == "answered") == bool(answer.statements)
+    assert bool(answer) == (answer.status == "answered")
+    assert (answer.status in ("answered", "check_the_text")) == bool(answer.statements)
+    doubtful = any(s.support == "doubtful" for s in answer.statements)
+    assert doubtful == (answer.status == "check_the_text") == ("check_the_text" in codes(answer))
     assert (answer.text is None) == (not answer.statements)
     for statement in answer.statements:
         assert statement.quotes
@@ -94,7 +97,7 @@ def test_a_quoted_answer_is_returned() -> None:
     assert [q.text for q in answer.quotes] == [FEE]
     assert answer.statements[0].support == "judged"
     assert answer.issues == ()
-    assert purposes(answer) == ["read", "judge"]
+    assert purposes(answer) == ["read", "judge", "blind"]
     assert answer.read_all
 
 
@@ -103,7 +106,7 @@ def test_an_invented_quote_is_sent_back_and_the_second_try_counts() -> None:
     answer = ask(TEXT, "What is the fee?", model=model)
     assert answer.status == "answered"
     assert answer.text == "The fee is $5,000."
-    assert purposes(answer) == ["read", "correct", "judge"]
+    assert purposes(answer) == ["read", "correct", "judge", "blind"]
     assert not is_correction(model.requests[0])
     assert is_correction(model.requests[1])
     assert INVENTED in model.requests[1].task
@@ -336,6 +339,50 @@ def test_a_second_look_that_fails_is_reported(verdict: Said) -> None:
     assert len(model.judged) == 2
 
 
+@pytest.mark.parametrize(
+    ("first", "blind", "status", "support"),
+    [
+        ("yes", "yes", "answered", "judged"),
+        ("yes", "unclear", "check_the_text", "doubtful"),
+        ("yes", "no", "check_the_text", "doubtful"),
+        ("no", "yes", "check_the_text", "doubtful"),
+        ("no", "junk", "check_the_text", "doubtful"),
+        ("junk", "unclear", "check_the_text", "doubtful"),
+        ("junk", "yes", "answered", "unchecked"),
+        ("no", "unclear", "withheld", None),
+    ],
+)
+def test_two_checks_that_disagree_make_an_answer_doubtful(
+    first: str, blind: str, status: str, support: str | None
+) -> None:
+    answer = ask(TEXT, "What is the fee?", model=Fake(GOOD, first, blind=blind))
+    check_sound(answer, TEXT)
+    assert answer.status == status
+    assert [s.support for s in answer.statements] == ([support] if support else [])
+
+
+def test_the_blind_check_sees_the_clause_but_not_the_answer() -> None:
+    clause = f"In the first year the fee is waived. {FEE}"
+    text = f"{clause}\n\n{filler('gardens', 3000)}"
+    model = Fake(says(("Yes, there is a fee.", FEE)))
+    assert ask(text, "Is there a fee?", model=model)
+    (request,) = model.blinded
+    assert clause in request.document
+    assert len(request.document) < 2000
+    assert "Is there a fee?" in request.task
+    assert "there is a fee" not in request.task + request.document
+
+
+@pytest.mark.parametrize(("value", "blind"), [(True, "no"), (False, "yes"), (False, "unclear")])
+def test_a_doubtful_value_must_be_asked_for(value: bool, blind: str) -> None:
+    field = Field("fee_due", "whether the Buyer pays a fee", "yes_no")
+    model = Fake(gives(fee_due=[(value, FEE)]), blind=blind)
+    result = fill(TEXT, [field], model=model)["fee_due"]
+    assert (result.status, codes(result)) == ("check_the_text", ["check_the_text"])
+    assert (result.value, result.values) == (None, ())
+    assert result.found[0].value is value
+
+
 def test_claims_are_judged_one_by_one_when_all_at_once_fails() -> None:
     both = says(("The fee is $5,000.", FEE), ("English law applies.", LAW))
 
@@ -349,13 +396,13 @@ def test_claims_are_judged_one_by_one_when_all_at_once_fails() -> None:
     assert [s.support for s in answer.statements] == ["judged", "unchecked"]
     assert codes(answer) == ["second_look_failed"]
     assert len(model.judged) == 4
-    assert ask(TEXT, "Fee and law?", model=Fake(both, lambda r: "no")).status == "withheld"
+    assert ask(TEXT, "Fee and law?", model=Fake(both, "no")).status == "withheld"
 
 
 def test_another_model_can_judge() -> None:
     reader, judge = Fake(GOOD, name="reader"), Fake("", name="judge")
     answer = ask(TEXT, "Fee?", model=reader, judge=judge)
-    assert [c.model for c in answer.calls] == ["reader-1", "judge-1"]
+    assert [c.model for c in answer.calls] == ["reader-1", "judge-1", "judge-1"]
     assert reader.judged == judge.reads == []
 
 
@@ -392,7 +439,7 @@ def test_answers_from_two_windows_are_combined() -> None:
     assert len(model.reads) > 3
     assert answer.text == "The Buyer pays $5,000, and English law applies."
     assert answer.issues == ()
-    assert purposes(answer)[-2:] == ["combine", "judge"]
+    assert purposes(answer)[-3:] == ["combine", "judge", "blind"]
     # Only the passages with the quotes are sent again.
     assert "gardens on" not in model.reads[-1].document
 
@@ -552,7 +599,7 @@ def test_reading_only_the_relevant_part() -> None:
     answer = ask(text, question, model=model, read="relevant", **SMALL)
     check_sound(answer, text)
     assert answer.status == "answered"
-    assert purposes(answer) == ["read", "judge"]
+    assert purposes(answer) == ["read", "judge", "blind"]
     assert not answer.read_all
     assert codes(answer) == ["read_in_part"]
     silent = ask(text, question, model=Fake(NOTHING), read="relevant", **SMALL)
@@ -710,9 +757,13 @@ def test_values_left_out_of_a_list_are_reported() -> None:
     assert (result.status, result.values) == ("answered", (DateValue(2027, 3, 1),))
     assert codes(result) == ["not_in_text", "withheld_in_part"]
     flags = Field("flags", "every party that pays", "choice", choices=("A", "B"), many=True)
-    text = "Party A pays the fee.\n\nParty B pays the rent."
+    text = f"Party A pays the fee.\n\n{filler('rent')}\n\nParty B pays the rent."
     reply = gives(flags=[("A", "Party A pays the fee."), ("B", "Party B pays the rent.")])
-    model = Fake(reply, lambda r: "yes" if "Party A" in r.document else "no")
+    model = Fake(
+        reply,
+        lambda r: "yes" if "Party A" in r.document else "no",
+        blind=lambda r: "yes" if "Party A" in r.document else "unclear",
+    )
     result = fill(text, [flags], model=model)["flags"]
     assert (result.values, codes(result)) == (("A",), ["not_supported", "withheld_in_part"])
 
@@ -795,7 +846,7 @@ def test_what_the_first_reading_missed_is_looked_for_again() -> None:
     answer = ask(LONG, "Which fee shall the Buyer pay?", model=model)
     check_sound(answer, LONG)
     assert (answer.status, codes(answer)) == ("answered", ["found_on_second_reading"])
-    assert purposes(answer) == ["read", "again", "judge"]
+    assert purposes(answer) == ["read", "again", "judge", "blind"]
     assert answer.read_all
     off = ask(LONG, "Which fee shall the Buyer pay?", model=model, look_again=False)
     assert off.status == "not_found"
@@ -1091,7 +1142,7 @@ def test_whatever_the_model_does_the_answer_is_sound(
     replies: list, verdicts: list, read: str, correct: int, window: int
 ) -> None:
     text = long_document(FEE, LAW)
-    count = [0, 0]
+    count = [0, 0, 0]
 
     def script(which: int, choices: list) -> object:
         def give(request: Request) -> Said:
@@ -1100,7 +1151,7 @@ def test_whatever_the_model_does_the_answer_is_sound(
 
         return give
 
-    model = Fake(script(0, replies), script(1, verdicts))
+    model = Fake(script(0, replies), script(1, verdicts), blind=script(2, verdicts))
     answer = ask(
         text, "What is the fee?", model=model, read=read, correct=correct, window_tokens=window
     )

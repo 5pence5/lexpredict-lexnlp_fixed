@@ -13,7 +13,14 @@ from typing import Any, Final, Literal
 
 from lexnext.ai import prompts
 from lexnext.ai.errors import ContextOverflowError, ModelError
-from lexnext.ai.evidence import Checker, Problem, Proof, Verified, says_absent
+from lexnext.ai.evidence import (
+    Checker,
+    Problem,
+    Proof,
+    Verified,
+    clauses_around,
+    says_absent,
+)
 from lexnext.ai.fields import Field, FieldValue, check_fields
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
@@ -54,6 +61,7 @@ _MESSAGES: Final[Mapping[str, str]] = {
     "bad_reply": "the model's reply could not be read",
     "cut_off": "the model's reply was cut off",
     "not_supported": "the quotes do not say what the answer said",
+    "check_the_text": "the checks disagree on whether the quotes support this, so read them",
     "withheld_in_part": "something more was said that failed the checks, so this may be incomplete",
     "retracted": "a first answer failed the checks, and the model then found nothing",
     "found_on_second_reading": "the first reading missed this; a closer look at the likeliest "
@@ -506,6 +514,9 @@ class Asker:
             codes.append("not_supported")
         read, read_all = _coverage(session, outcomes)
         status = _status(outcomes, bool(kept), bool(statements) and not kept, read_all)
+        if any(s.support == "doubtful" for s in kept):
+            status = "check_the_text"
+            codes.append("check_the_text")
         if kept and not again and any(o.problems for o in outcomes):
             codes.append("withheld_in_part")
         if self.read == "relevant" and not session.complete:
@@ -579,21 +590,63 @@ class Asker:
         text = session.checker.view.text
         # The judge sees whole sentences, so that nothing left out can hide from it.
         spans = merge_spans(proof.sentence for proof in proofs)
+        clauses = clauses_around(text, split_passages(text), spans)
         # The model may have written a name that was hidden from it, so hide it again.
-        return Claim(asked, self.mask.hide(said), tuple(text[s.start : s.end] for s in spans))
+        return Claim(
+            asked,
+            self.mask.hide(said),
+            tuple(text[s.start : s.end] for s in spans),
+            tuple(text[s.start : s.end] for s in clauses),
+        )
 
     def _judge(
         self, session: _Session, claims: Sequence[Claim | None], codes: list[str]
     ) -> tuple[Support | None, ...] | None:
-        """Return the support of each claim, or ``None`` if any claim is not supported."""
-        verdicts = self._verdicts(session, [c for c in claims if c is not None], codes)
-        if any(v not in ("yes", "unchecked") for v in verdicts):
-            return None
-        remaining = iter(verdicts)
-        return tuple(
-            None if claim is None else ("judged" if next(remaining) == "yes" else "unchecked")
-            for claim in claims
+        """Return the support of each claim, or ``None`` if any claim is not supported.
+
+        Two looks that see different things make different mistakes. When neither
+        supports a claim it is refused, and when only one does it is doubtful.
+        """
+        verdicts = iter(self._verdicts(session, [c for c in claims if c is not None], codes))
+        supports: list[Support | None] = []
+        for claim in claims:
+            if claim is None:
+                supports.append(None)
+                continue
+            first = next(verdicts)
+            agrees = self._blind(session, claim, codes)
+            if first == "unchecked" or agrees is None:
+                known = agrees if first == "unchecked" else first == "yes"
+                supports.append("doubtful" if known is False else "unchecked")
+            elif first == "yes" and agrees:
+                supports.append("judged")
+            elif first == "yes" or agrees:
+                supports.append("doubtful")
+            else:
+                return None
+        return tuple(supports)
+
+    def _blind(self, session: _Session, claim: Claim, codes: list[str]) -> bool | None:
+        """Have the question answered from the clause alone. ``None`` if that failed."""
+        request = Request(
+            prompts.BLIND,
+            prompts.blind_document(claim, session.seal),
+            prompts.blind_task(claim),
+            prompts.BLIND_SCHEMA,
+            _ANSWER_TOKENS,
         )
+        for _ in range(2):
+            try:
+                reply = self._send(session, self.judge, request, "blind")
+                if reply.finish == "done":
+                    return prompts.read_blind(reply.text, claim)
+            except ModelError as error:
+                if error.fatal:
+                    raise
+            except ValueError:
+                pass
+        codes.append("second_look_failed")
+        return None
 
     def _verdicts(
         self, session: _Session, claims: Sequence[Claim], codes: list[str]
@@ -765,7 +818,9 @@ class Asker:
             if verdict is None:
                 codes.append("not_supported")
                 continue
-            support = verdict[0] if item.result.support == "unchecked" else None
+            # Doubt counts even when code has read the value in the quote.
+            changes = item.result.support == "unchecked" or verdict[0] == "doubtful"
+            support = verdict[0] if changes else None
             judged.append(
                 replace(item, result=replace(item.result, support=support or item.result.support))
             )
@@ -774,6 +829,9 @@ class Asker:
         status = _status(outcomes, bool(judged), refused, read_all)
         if others and not found:
             status = "conflict"
+        if any(v.result.support == "doubtful" for v in judged):
+            status = "check_the_text"
+            codes.append("check_the_text")
         if (judged or status == "conflict") and (
             len(judged) < len(found) or any(o.problems for o in outcomes)
         ):
