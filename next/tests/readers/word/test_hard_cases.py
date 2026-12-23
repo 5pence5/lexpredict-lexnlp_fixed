@@ -132,6 +132,16 @@ def test_number_before_the_changes_follows_its_paragraph() -> None:
     assert dict(both.attributes)["label_before"] == "1."
 
 
+def test_last_mark_decides_what_joined_paragraphs_become() -> None:
+    """A comparison made by Word prints 1. here, across a deleted table."""
+    row = f"<w:tr><w:trPr>{GONE}</w:trPr><w:tc>{para(deleted('Old'))}</w:tc></w:tr>"
+    data = docx(
+        para(inserted(run("Definitions")), mark=GONE), f"<w:tbl>{row}</w:tbl>",
+        para(num=1, level=0, mark=NEW), numbering=LEGAL,
+    )  # fmt: skip
+    assert read_docx(data).text == "1.\tDefinitions\n"
+
+
 # Clauses
 
 

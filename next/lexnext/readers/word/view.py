@@ -58,7 +58,8 @@ class Line:
     properties: ParagraphProperties
     """Direct properties over those of the style."""
     source: Paragraph
-    sources: list[Paragraph]
+    lead: Paragraph
+    """The first of the sources that still has text."""
     style_name: str = ""
     style_id: str | None = None
     number: ListItem | None = None
@@ -164,12 +165,13 @@ class View:
         waiting: Line | None = None
         for item in items:
             if isinstance(item, Table):
-                if waiting is not None:
+                grid = self._show_table(item)
+                if waiting is not None and not grid.is_gone():
                     # A deleted paragraph mark cannot join its text to a table.
                     out.append(waiting)
                     waiting.ghost = waiting.is_empty()
                     waiting = None
-                out.append(self._show_table(item))
+                out.append(grid)
                 continue
             line = self._show_paragraph(item)
             if waiting is not None:
@@ -184,16 +186,18 @@ class View:
             waiting.ghost = waiting.is_empty()
         return out
 
-    def _merge(self, first: Line, second: Line) -> Line:
-        """Join two paragraphs whose dividing mark is not in this view."""
-        keep_first = not first.is_empty() and self._revisions == "final"
-        base = first if keep_first else second
+    @staticmethod
+    def _merge(first: Line, second: Line) -> Line:
+        """Join two paragraphs whose dividing mark is not in this view.
+
+        The mark that is left holds the properties, so the last paragraph gives its style and
+        number to the whole.
+        """
+        second.lead = first.lead if first.filled else second.lead
         first.items.extend(second.items)  # In place, because redlines can join thousands.
-        first.sources.extend(second.sources)
-        base.items, base.sources = first.items, first.sources
-        base.mark_hidden = second.mark_hidden
-        base.filled = first.filled or second.filled
-        return base
+        second.items = first.items
+        second.filled = first.filled or second.filled
+        return second
 
     def _show_paragraph(self, item: Paragraph) -> Line:
         direct = item.properties
@@ -209,7 +213,7 @@ class View:
             .over(base)
             .over(self._styles.default_paragraph),
             source=replace(item, properties=direct) if direct is not item.properties else item,
-            sources=[item],
+            lead=item,
             style_name=style.name if style else "",
             style_id=style.id if style else None,
             mark_hidden=bool(item.mark_look.hidden),

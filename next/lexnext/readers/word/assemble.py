@@ -391,7 +391,7 @@ class Assembler:
         return outline.keep_for_text(plan.line.left)
 
     def _history(self, plan: Plan, node: int) -> None:
-        source = plan.line.source
+        source = plan.line.lead
         before = self.before.get((source.part, source.index))
         now = plan.number.text.strip() if plan.number else None
         if before is not None and before != now and (now is not None or plan.line.gone):
