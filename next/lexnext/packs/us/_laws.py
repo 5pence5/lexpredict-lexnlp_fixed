@@ -354,7 +354,7 @@ _HOME_AFTER = re.compile(r"(?P<name>[A-Z][\w.]*(?:\s(?:(?:of|and|&)\s)?[A-Z][\w.
 _HOME_BEFORE = re.compile(
     r"(?P<name>\b[A-Z][\w.]*(?:,?\s(?:(?:of|and|&)\s)?[A-Z][\w.]*){0,5}),?[\s\xa0]*$"
 )
-_NEXT_SECTION = re.compile(r"\s*,?\s*(?:§|[Ss]ections?\s\d)")
+_NEXT_SECTION = re.compile(r"\s*,?\s*(?:§|(?:[Ss]ections?|[Aa]rt(?:icles?|s?\.))\s\d)")
 _CODE_SECTION = re.compile(r"\s+(?:[Ss]ections?\s|§§?\s?)\s*\d{2,4}[A-Z]?\b(?!\.\d)")
 _PART_OF_NAME = re.compile(
     r"\b(?!(?:Under|See|The|Any|With|Pursuant|Of|To|In|By|And|Or|Per)\s)[A-Z][\w.&’']*\s+$"

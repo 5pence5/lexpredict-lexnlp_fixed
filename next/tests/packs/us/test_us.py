@@ -375,3 +375,11 @@ def test_unclear_country_gives_both_acts() -> None:
     value = meanings("Requests under FOIA shall be passed on within five days.")["FOIA"]
     assert value.status == "ambiguous"
     assert value.candidates == ("uslm:/us/usc/t5/s552", "ukleg:ukpga/2000/36")
+
+
+def test_article_is_not_given_to_the_next_code() -> None:
+    found = ids(
+        "the Texas Deceptive Trade Practices Act, art. 17.41, Louisiana Civil Code art. 2520"
+    )
+    assert found["Louisiana Civil Code art. 2520"] == "usstate:us-la-cc/s2520"
+    assert "usstate:us-la-cc/s17.41" not in found.values()
