@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Working out what each citation points at."""
 
 from __future__ import annotations
@@ -81,9 +82,16 @@ _ACT_AFTER = re.compile(
     rf"(?:Act|Regulations|Order|Rules){_G}(?:19|20)\d\d\b)"
 )
 _LAW_BEFORE = re.compile(
-    r"(?:\b(?:U\.\s?S\.\s?C\.|U\.?S\.?C\.?|C\.\s?F\.\s?R\.|C\.?F\.?R\.?|USC|CFR|Code|Act"
+    r"(?:\b(?:Treas\.\s+Reg\.(?:\s+Section)?|Reg\.|U\.\s?S\.\s?C\.|U\.?S\.?C\.?|C\.\s?F\.\s?R\."
+    r"|C\.?F\.?R\.?|USC|CFR|Code|Act"
     r"|Act of \d{4}|Statutes?|Stat\.|Law|Laws|Regulations?|Rev\.|Ann\.|Title \d+|GDPR|FAR|DFARS"
     r"|Regulation S-K|S-K)|\bAct,?\s+\d{4})[\s,]*(?:at\s+|\()?$"
+)
+# An amendment: "Section 9.5 is hereby amended", "Section 2 of the Plan shall be restated"
+_CHANGED = re.compile(
+    rf"[^.;\n]{{0,60}}?\b(?:is|are|shall{_G}be){_G}(?:hereby{_G})?(?:further{_G})?"
+    r"(?:amended|deleted|replaced|restated|modified)\b",
+    re.IGNORECASE,
 )
 _LAW_AFTER = re.compile(
     r"[\s\xa0]*(?:,[\s\xa0]*)?(?:\([^()]{1,30}\)[\s\xa0]*)?(?:et\.?[\s\xa0]+seq"
@@ -130,6 +138,13 @@ _RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
 )
 
 
+# One of these is in everything the patterns above can match.
+_HINTS = (
+    *("withstand", "despite", "spite", "respect", "regard", "subject", "except", "save", "without"),
+    *("breach", "violat", "default", "fail", "contraven", "complian", "defin", "meaning"),
+)
+
+
 @dataclass(slots=True)
 class Resolution:
     """What a label turned out to name."""
@@ -168,6 +183,8 @@ class Resolver:
 
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
+        # What a number means to one clause does not change from line to line.
+        self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
         # The schedule to a standard master agreement cites the sections of that agreement.
@@ -582,7 +599,7 @@ def _is_title(text: str, mention: Mention) -> bool:
 
 
 def _scope(
-    text: str, mention: Mention, own: frozenset[str], foreign: frozenset[str]
+    text: str, mention: Mention, own: frozenset[str], foreign: frozenset[str], *, amends: bool
 ) -> tuple[ReferenceScope, str]:
     """Whether a citation is to this contract, from the words around it."""
     if mention.this:
@@ -613,6 +630,8 @@ def _scope(
         name = m["name"] or m["other"]
         if " ".join(name.split()).lower() in foreign:
             return "external", name
+    if amends and _CHANGED.match(after):
+        return "external", ""
     if m := _OTHER_AFTER.match(after):
         name = m["name"].strip(" .,)")
         if owner := _OWNER.match(name):
@@ -711,8 +730,9 @@ def _scopes(
 ) -> dict[int, tuple[ReferenceScope, str]]:
     """Decide for each mention, by ``id``, whether it cites this contract or another text."""
     scopes: dict[int, tuple[ReferenceScope, str]] = {}
+    amends = re.search(r"\bamendment\b", text[:1500], re.I) is not None
     for mention in reversed(mentions):
-        scope = _scope(text, mention, own, foreign)
+        scope = _scope(text, mention, own, foreign, amends=amends)
         box = mention.container
         if box is not None and id(box) in scopes and box.start > mention.start:
             outer = scopes[id(box)]
@@ -748,7 +768,12 @@ def _fill(
     if scope == "external":
         result = Resolution("external", [])
     else:
-        result = _resolve(resolver, mention, item, mention.start)
+        plain = mention.container is None and item.label[:1] != "("
+        at = (mention.keyword, item.label, blank.clause, mention.main)
+        found = resolver.known.get(at) if plain else None
+        result = found or _resolve(resolver, mention, item, mention.start)
+        if plain:
+            resolver.known[at] = result
     status = result.status
     targets = tuple(c.id for c in result.clauses)
     if mention.of_term is not None:
@@ -818,6 +843,9 @@ def _between(outline: Outline, first: tuple[str, ...], last: tuple[str, ...]) ->
 
 def _relation(text: str, pos: int) -> ReferenceRelation:
     before = text[max(0, pos - 110) : pos]
+    low = before.lower()
+    if not any(hint in low for hint in _HINTS):
+        return "refers_to"
     for name, pattern in _RELATIONS:
         if pattern.search(before):
             return name

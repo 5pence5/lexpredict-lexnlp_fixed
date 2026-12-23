@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Linking every use of a defined term to the definition that governs it."""
 
 from __future__ import annotations

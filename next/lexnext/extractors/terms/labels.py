@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 _ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
 _ROMAN_FORM = re.compile(r"(?=[ivxlc])(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})")
@@ -72,6 +73,7 @@ def readings(mark: str) -> list[tuple[str, int]]:
     return out
 
 
+@lru_cache(maxsize=4096)
 def number(text: str) -> tuple[int, ...] | None:
     """Read "5.01", "IV", "FIVE" or "5" as a tuple of integers."""
     text = text.strip().rstrip(".")

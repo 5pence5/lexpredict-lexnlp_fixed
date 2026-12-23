@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Drafting faults that follow from the links.
 
 A finding is a prompt for a person, not a verdict. Each check stays quiet when
@@ -492,11 +493,24 @@ _REFERS_BACK = re.compile(
 )
 
 
+_AMENDS = re.compile(
+    r"\b(?:is|are|shall\s+be)\s+(?:hereby\s+)?(?:amended|deleted|replaced"
+    r"|restated)\b",
+    re.IGNORECASE,
+)
+_SIGNED = re.compile(r"\bIN\s+WITNESS\s+WHEREOF\b|\bSIGNED\s+(?:by|for)\b")
+_PAPER = re.compile(
+    r"\b(?:agreement|contract|amendment|lease|part(?:y|ies)|note|plan)\b", re.IGNORECASE
+)
+
+
 class _Support:
     """Decides which findings the text supports well enough to show without being asked.
 
-    The rules come from reading some 140 findings on real contracts. What was
-    wrong was mostly a misread layout, a redaction, or an ordinary name.
+    The rules come from reading some 220 findings on real contracts. Most of the
+    wrong ones came from a misread layout, a form or an amendment that belongs to
+    another document, a redaction, or an ordinary name. So a likely finding is
+    about the body of the contract and has no such explanation in the text.
     """
 
     def __init__(self, text: str, outline: Outline, definitions: Sequence[Definition]) -> None:
@@ -504,11 +518,18 @@ class _Support:
         self.outline = outline
         self.low = " ".join(text.lower().split())
         self.definitions = {d.start: d for d in definitions}
-        self.first = {key(d.term)[0] for d in definitions if key(d.term)}
+        self.amends = (
+            len(_AMENDS.findall(text)) > 2
+            or re.search(r"\bamendment\b", text[:600], re.I) is not None
+        )
+        signed = _SIGNED.search(text, len(text) // 3)
+        self.end = signed.start() if signed else len(text)
 
     def likely(self, f: Finding) -> bool:
         """Whether a person should see this finding by default."""
-        if f.severity == "info":
+        if f.severity == "info" or self.amends or f.start > self.end:
+            return False
+        if self.outline.container(self.outline.at(f.start)) is not None:
             return False
         for start, _ in f.related[:2]:
             clause = self.outline.at(start)
@@ -517,53 +538,69 @@ class _Support:
         check = getattr(self, f"_{f.kind}", None)
         return check is None or bool(check(f))
 
-    def _missing_attachment(self, f: Finding) -> bool:
-        return bool(_LEADS_IN.search(self.text[max(0, f.start - 40) : f.start])) and (
-            "list of attachments" not in f.message
+    def _opens_line(self, words: str) -> bool:
+        """Whether some line starts with these words, as the heading of the thing would."""
+        return (
+            re.search(
+                rf"(?:^|\s{{2}})[ \t]*{re.escape(words)}\b(?!\s*[,;)]|[ \t]+(?:of|and|or|is)\b)",
+                self.text,
+                re.IGNORECASE | re.MULTILINE,
+            )
+            is not None
         )
 
-    def _undefined_term(self, f: Finding) -> bool:
-        before = self.text[max(0, f.start - 14) : f.start].lower()
+    def _missing_attachment(self, f: Finding) -> bool:
         return (
-            len(f.related) >= 4
-            and not re.search(r"\bof\s+(?:the\s+)?$|\(s\)", before)
-            and f.subject.split()[0] not in self.first
-            and " of " not in f.subject
-            and "similar term" not in f.message
+            _LEADS_IN.search(self.text[max(0, f.start - 40) : f.start]) is not None
+            and "list of attachments" not in f.message
+            and not self._opens_line(f.subject)
         )
+
+    def _undefined_term(self, _: Finding) -> bool:
+        """Never: of some 40 that were read, most were names or were defined in an unusual way."""
+        return False
 
     def _unused_term(self, f: Finding) -> bool:
-        term = " ".join(f.subject.lower().split())
         here = self.definitions.get(f.start)
-        if here is not None and here.kind == "row":
+        if here is None or here.kind == "row" or "." in f.subject:
             return False
-        if here is not None and here.kind == "pointer" and _REDACTED.search(self.text):
+        if here.kind == "pointer" and _REDACTED.search(self.text):
             return False
-        return self.low.count(term) == 1
+        return self.low.count(" ".join(f.subject.lower().split())) == 1
 
     def _duplicate_definition(self, f: Finding) -> bool:
-        spots = [f.start, *(a for a, _ in f.related)]
-        if any(
-            _REFERS_BACK.search(self.text[max(0, at - 90) : at + len(f.subject) + 90])
-            for at in spots
-        ):
+        """At least one says "means", neither points back, and the wordings differ."""
+        both = [self.definitions.get(at) for at in (f.start, f.related[0][0])]
+        if any(d is None or d.kind not in {"means", "inline"} for d in both):
             return False
-        return all(
-            d is None or d.kind in {"means", "inline"} for d in map(self.definitions.get, spots)
-        )
+        a, b = (d for d in both if d is not None)
+        if a.kind == b.kind == "inline" or _PAPER.search(f.subject):
+            return False
+        if any(_REFERS_BACK.search(self.text[max(0, d.start - 90) : d.end + 90]) for d in (a, b)):
+            return False
+        one, two = (set(re.findall(r"\w+", self.text[slice(*d.body)].lower())) for d in (a, b))
+        return len(one & two) < 0.6 * min(len(one), len(two))
 
     def _wrong_self_reference(self, f: Finding) -> bool:
-        clause = self.outline.at(f.start)
-        while clause is not None and clause.marks:
-            clause = self.outline.by_id.get(clause.parent or "")
+        """Only next to the clause it names, where a number was most likely left unchanged."""
+        here = self.outline.at(f.start)
+        while here is not None and here.marks:
+            here = self.outline.by_id.get(here.parent or "")
+        cited = self.outline.at(f.related[0][0])
         return (
-            clause is not None
-            and clause.confidence >= 0.8
-            and not re.match(r"\s*%", self.text[clause.label_end : clause.label_end + 6])
+            here is not None
+            and cited is not None
+            and here.confidence >= 0.8
+            and len(here.number) == len(cited.number) > 0
+            and here.number[:-1] == cited.number[:-1]
+            and here.number[-1] - cited.number[-1] == 1
+            and here.heading is not None
         )
 
     def _misplaced_definition(self, f: Finding) -> bool:
-        return not re.search(r"\bdefined\s+as\b", self.text[max(0, f.start - 100) : f.start])
+        return "does not appear there" in f.message and not re.search(
+            r"\bdefined\s+as\b", self.text[max(0, f.start - 100) : f.start]
+        )
 
     def _duplicate_number(self, f: Finding) -> bool:
         """Both must open with a title or a sentence, not with the rest of a broken line."""
@@ -571,6 +608,8 @@ class _Support:
         shapes = {re.sub(r"\w+", "9", self.text[a:b]) for a, b in [(f.start, f.end), *f.related]}
         if len(shapes) > 1:
             return False  # "10" at a page break and "10." at a clause
+        if re.fullmatch(r"\d+", self.text[f.start : f.end]):
+            return False  # it may be a page number
         return all(
             re.match(r"[\s.:)]*[\"“(]?[A-Z][\w’'-]*[\s,.:]+\S+", self.text[e : e + 60])
             and not re.match(r"[\s.:)]*(?:\w{1,3}[.)]\s*){2}", self.text[e : e + 20])
@@ -578,15 +617,14 @@ class _Support:
         )
 
     def _broken_reference(self, f: Finding) -> bool:
-        label = re.escape(f.subject)
-        if "does not exist" in f.message and re.search(
-            rf"^[ \t]*(?:article|section|clause)?[ \t]*{label}\b(?!\s*[,;)]|[ \t]+(?:of|and|or)\b)",
-            self.text,
-            re.IGNORECASE | re.MULTILINE,
-        ):
-            return False  # it stands at the start of a line, so it may only have been misread
-        return f.severity == "error" and not re.match(
-            r"\s*(?:of|to|in)\s+(?:the|an?|its|their|such)\s+[A-Z]", self.text[f.end : f.end + 24]
+        return (
+            f.severity == "error"
+            and "does not exist" in f.message
+            and not self._opens_line(f.subject)
+            and not re.match(
+                r"\s*(?:of|to|in)\s+(?:the|an?|its|their|such)\s+[A-Z]",
+                self.text[f.end : f.end + 24],
+            )
         )
 
     def _reference_title_mismatch(self, f: Finding) -> bool:
@@ -623,7 +661,7 @@ def _definitions(
 
     @cache
     def squashed(at: Range) -> str:
-        return _squash(text[slice(*at)])
+        return _squash(text[at[0] : min(at[1], at[0] + 600)])
 
     for group in by_term.values():
         real = [d for d in group if d.kind != "pointer"]
@@ -646,6 +684,7 @@ def _definitions(
                 if _clash(text, outline, earlier, d):
                     same = squashed(earlier.body) == squashed(d.body)
                     # "If A is sued, A is the "Lead Party". If B is sued, B is."
+                    same = same or "includes" in {d.kind, earlier.kind}
                     cases = d.rule == earlier.rule == "called" and _close(outline, d, earlier)
                     report.add(
                         "duplicate_definition",
@@ -842,7 +881,7 @@ def _circles(report: _Report, definitions: Sequence[Definition], uses: Sequence[
             i += 1
         k = i
         while k < len(uses) and uses[k].start < high:
-            if uses[k].definition != id_:
+            if uses[k].definition != id_ and not uses[k].embedded:
                 inner[id_].add(uses[k].definition)
             k += 1
     where = {d.id: d for d in definitions}

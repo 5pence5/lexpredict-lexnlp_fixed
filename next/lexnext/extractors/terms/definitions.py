@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Finding where a contract gives a term its meaning."""
 
 from __future__ import annotations
 
 import re
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import pairwise, zip_longest
 
 from .model import DefinitionKind, Range
@@ -183,7 +186,11 @@ def _quotes(text: str) -> list[_Quote]:
         while tail > lead and (inner[tail - 1].isspace() or inner[tail - 1] in ",;:_*"):
             tail -= 1
         if tail > lead:
-            if inner[lead:tail].endswith(".") and inner[lead:tail].count(".") == 1:
+            if (
+                inner[lead:tail].endswith(".")
+                and inner[lead:tail].count(".") == 1
+                and not _ABBREVIATION.search(inner[lead : tail - 1])
+            ):
                 tail -= 1
             out.append(_Quote(start + lead, start + tail, m.start(), m.end()))
     return out
@@ -203,16 +210,23 @@ def _is_term(term: str) -> bool:
     )
 
 
+@lru_cache(maxsize=2)
+def _breaks(text: str) -> list[int]:
+    """Return every place where a sentence ends."""
+    return [
+        m.end()
+        for m in _SENTENCE_END.finditer(text)
+        if text[m.start()] != "."
+        or not _ABBREVIATION.search(text, max(0, m.start() - 6), m.start())
+    ]
+
+
 def sentence_start(text: str, pos: int, floor: int = 0) -> int:
     """Where the sentence that contains ``pos`` begins, but not before ``floor``."""
     low = max(floor, pos - 1500)
-    found = low
-    for m in _SENTENCE_END.finditer(text, low, pos):
-        if text[m.start()] == "." and _ABBREVIATION.search(
-            text, max(low, m.start() - 6), m.start()
-        ):
-            continue
-        found = m.end()
+    ends = _breaks(text)
+    i = bisect_right(ends, pos) - 1
+    found = max(low, ends[i]) if i >= 0 else low
     while found < pos and text[found].isspace():
         found += 1
     return found
@@ -377,6 +391,18 @@ class _Finder:
                 )
 
 
+def _names_a_part(text: str, pos: int) -> bool:
+    """Whether the words before a bracket cite an attachment or a clause."""
+    return bool(
+        re.search(
+            r"\b(?:exhibit|schedule|annex|appendix|attachment|section|clause|article|paragraph)"
+            r"\s+[\w.()-]{1,14}\s*\(\s*[\"“'‘]\s*$",
+            text[max(0, pos - 50) : pos],
+            re.I,
+        )
+    )
+
+
 def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()) -> list[Found]:
     """Return every definition in the text, in order.
 
@@ -393,6 +419,13 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
     found.sort(key=lambda f: (f.start, f.end))
     out: list[Found] = []
     bodies = {f.term: f.body for f in found if f.kind == "means"}
+    known = Counter(f.term for f in found)
+    # Exhibit 3 ("Price List") gives the title of the exhibit, if the term is defined elsewhere.
+    found = [
+        f
+        for f in found
+        if not (f.rule == "bracket" and known[f.term] > 1 and _names_a_part(text, f.start))
+    ]
     for item in found:
         low, high = bodies.get(item.term, (0, 0))
         if item.rule == "called" and low <= item.start < high:

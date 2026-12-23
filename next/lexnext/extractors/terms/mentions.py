@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Finding the words that cite a provision, before working out what they point at."""
 
 from __future__ import annotations
@@ -6,6 +7,7 @@ from __future__ import annotations
 import bisect
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import zip_longest
 
 from .labels import NUMBER_WORDS, readings
@@ -33,6 +35,7 @@ _KEYWORD = re.compile(
 )
 
 _GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
+_ANY_GAP = re.compile(_GAP)
 _MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
@@ -134,6 +137,7 @@ def _clean(label: str) -> str:
     return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
 
 
+@lru_cache(maxsize=4096)
 def split_label(label: str) -> tuple[str, tuple[str, ...]]:
     """Split "5.1(b)(ii)" into "5.1" and ("b", "ii")."""
     label = _clean(label)
@@ -177,7 +181,7 @@ def _is_plural(word: str) -> bool:
 
 
 def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int, str] | None:
-    gap = re.compile(_GAP).match(text, pos)
+    gap = _ANY_GAP.match(text, pos)
     at = gap.end() if gap else pos
     if at == pos and not word.endswith((".", "§")) and text[pos : pos + 1] != "(":
         return None
@@ -273,16 +277,47 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
         mention.end = span[1]
 
 
+_FOOTER = re.compile(
+    r"\b(?:exhibit|schedule|annex|appendix)[ \t]+(?P<name>[A-Z0-9]{1,3})-(?P<page>\d{1,3})\b"
+    r"(?P<alone>[ \t\r]*(?:\n|$))?",
+    re.IGNORECASE,
+)
+
+
+def page_footers(text: str) -> frozenset[int]:
+    """Return where page numbers such as "Exhibit A-6", page 6 of Exhibit A, start.
+
+    They count up from page to page and always end their line, while a real
+    Exhibit A-6 is also named inside a sentence.
+    """
+    groups: dict[str, list[re.Match[str]]] = {}
+    for m in _FOOTER.finditer(text):
+        groups.setdefault(m["name"].upper(), []).append(m)
+    out: set[int] = set()
+    for group in groups.values():
+        pages = [int(m["page"]) for m in group]
+        if (
+            len(pages) > 2
+            and pages == sorted(set(pages))
+            and all(m["alone"] is not None for m in group)
+        ):
+            out.update(m.start() for m in group)
+    return frozenset(out)
+
+
 def find_mentions(text: str) -> list[Mention]:
     """Every place that cites a provision by number, by letter or as "this Section"."""
     out: list[Mention] = []
+    footers = page_footers(text)
     done = 0
     for m in _KEYWORD.finditer(text):
         if m.start() < done:
             continue
+        if text.startswith("§", m.end()):
+            continue
         keyword, word = _keyword_of(m), m[0]
         before = text[max(0, m.start() - 24) : m.start()]
-        this = re.search(r"\bthis\s+$", before, re.IGNORECASE)
+        this = before[-1:].isspace() and before.lower().split()[-1:] == ["this"]
         first = _first_label(text, m.end(), keyword, word)
         if first is None:
             if blank := _BLANK.match(text, m.end()):
@@ -294,6 +329,8 @@ def find_mentions(text: str) -> list[Mention]:
                 out.append(Mention(m.start(), m.end(), keyword, this=True, bare=True))
             continue
         start, end, label = first
+        if m.start() in footers:
+            continue
         if keyword in {"part", "item"} and not word[0].isupper() and not re.match(r"[\d(]", label):
             continue
         if keyword == "recital" and word.isupper() and text[end : end + 1] == ".":

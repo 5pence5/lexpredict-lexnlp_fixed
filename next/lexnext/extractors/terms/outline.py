@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """The numbered structure of a contract, from plain text or from a reader's document.
 
 Plain text says nothing about structure except the numbers themselves, and many
@@ -18,7 +19,7 @@ from itertools import pairwise, zip_longest
 from typing import Any, Literal
 
 from .labels import letters, number, readings
-from .mentions import ATTACHMENTS, NOT_IDS, Mention, split_label
+from .mentions import ATTACHMENTS, NOT_IDS, Mention, page_footers, split_label
 from .model import Clause, ClauseKind, Range
 
 _ATTACHMENT = re.compile(
@@ -204,11 +205,14 @@ class _Collector:
 
     def _attachments(self) -> None:
         text = self.text
+        footers = page_footers(text)
         for m in _ATTACHMENT.finditer(text):
             if (
                 re.search(r"\b(?:hereto|attached) as\s*$", text[max(0, m.start() - 20) : m.start()])
                 or m["id"] in NOT_IDS
             ):
+                continue
+            if m.start() in footers:
                 continue
             line = _line_start(text, m.start()) or _after_page_number(text, m)
             upper = m["word"].isupper()

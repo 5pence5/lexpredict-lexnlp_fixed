@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
 """Putting the steps together."""
 
 from __future__ import annotations
@@ -188,7 +189,8 @@ class _Scopes:
         text = self.text
         chain = self.outline.chain(self.outline.at(d.start))
         low = sentence_start(text, d.start, chain[0].label_end if chain else 0)
-        m = _limit(text, low, d.start, opening=True)
+        near = max(low, d.start - 250)
+        m = _limit(text, near, d.start, opening=near == low)
         if m is None:
             high = sentence_end(text, d.end, min(len(text), d.end + 70))
             m = _limit(text, d.end, high, opening=False)
