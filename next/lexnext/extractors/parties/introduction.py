@@ -844,6 +844,14 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         )
     if (job := AS_ROLE.match(text, b, min(end, b + 90))) and is_role(clean(job["role"])):
         score += 2.5
+    # "..., and Ann Reed and Bo Lee."
+    if (
+        separated
+        and re.fullmatch(r"[A-Z][a-z]+\s(?:[A-Z]\.\s?|[A-Z][a-z]+\s){1,2}[A-Z][a-z]+", name)
+        and not looks_organisational(name)
+        and re.match(r"(?:,?\s+and\s+[A-Z]|\.\s|,?\s*$)", after)
+    ):
+        score += 2
     if labels and not _COLLECTIVE.match(labels[0][0]):
         score += 2.5 + 0.5 * bool(PERSON_RE.fullmatch(name))
     elif paren and (bare := _BARE_ALIAS.match(text, b + paren.end() - 1, end)):

@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 
 from .legal_forms import FORM_RE, GOVERNMENT_RE, OPEN_FORMS, ORG_WORDS
+from .places import PLACE
 
 _WORD = re.compile(r"[^\s,;:()\[\]\"“”]+")
 _JOINERS = frozenset(
@@ -227,6 +228,10 @@ _PUBLIC_BODY = re.compile(
     rf"(?i:the\s+)?(?:(?:{_CAP}\s){{0,4}}?(?i:secretary|minister|department|ministry|office|institute|board)\s(?i:of(?:\sstate)?|for)(?i:\sfor)?\s(?i:the\s)?{_LIST}(?:,\s{_LIST}){{0,4}},?\s(?i:and|&)\s(?=(?i:{_POLICY})\b){_LIST}"
     rf"|{_CAP}(?:\s{_CAP})?\s(?i:and)\s(?=(?i:{_POLICY}|employee|consumer|public)\b)(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b)"
 )
+_OF_PLACE = re.compile(
+    rf"(?i:of)\s+(?:(?i:the)\s+)?(?=[A-Z])(?i:{PLACE})(?!\s+(?i:inc|corp|ltd|llc))"
+)
+_BRANCH = re.compile(r",?\s(?:[A-Z][A-Za-z.]+\s){1,3}(?:Branch|BRANCH)\b")
 _UNIT = re.compile(
     rf",\s(?:(?:{_CAP}|and|of|for)\s){{1,6}}(?:Division|Section|Bureau|Branch|Directorate)\b"
 )
@@ -259,6 +264,12 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         while unit := _UNIT.match(text, end, min(limit, end + 90)):
             end = unit.end()
         return span[0], end
+    if span and re.search(r"(?i)\btrust\s+company$", text[slice(*span)]):
+        after = _skip_space(text, span[1], min(limit, span[1] + 60))
+        if place := _OF_PLACE.match(text, after, limit):
+            span = span[0], place.end()  # "Morgan Guaranty Trust Company of New York"
+    if span and (branch := _BRANCH.match(text, span[1], min(limit, span[1] + 50))):
+        return span[0], branch.end()
     return span
 
 

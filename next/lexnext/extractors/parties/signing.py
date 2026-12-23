@@ -20,7 +20,9 @@ from .roles import is_role, only_role
 from .signatures import _ANNEX, _same_person, find_zones
 
 _MARK = re.compile(r"(?<!\w)(?:By|BY|Per)\s*:|(?<!\w)/[sS]/|(?m:^\s*(?:By|BY)\s*_{3,})")
-_LINE = re.compile(r"(?m)^[ \t]*(?:(?:for|FOR|For)\s+)?(?=[A-Z0-9])")
+_LINE = re.compile(
+    r"(?m)^[ \t]*(?:[A-Z]{5,}(?:[ ][A-Z]+)?:[ \t]+)?(?:(?:for|FOR|For)\s+)?(?=[A-Z0-9])"
+)
 _TWO = re.compile(
     r"(?P<first>.{4,60}?,?\s(?:INC\.?|LLC|L\.L\.C\.|LTD\.?|LIMITED|CORP(?:ORATION|\.)?|L\.?P\.?|N\.A\.|S\.?A\.?|Inc\.|LLC|Ltd\.?|Corp\.))\s+(?P<second>(?!OF\b|CO\b|COMPANY)[A-Z][\w&.'’\-]+,?\s.{3,70})$",
     re.S,
@@ -60,8 +62,10 @@ def _lines(text: str, start: int, end: int) -> list[tuple[int, int, int]]:
             continue
         stop = text.find("\n", match.end(), end)
         stop = end if stop < 0 else stop
-        span = read_name(text, match.end(), min(end, stop + 60))
-        if span is None or not 3 < span[1] - span[0] < 110:
+        # A long name may go on in the next line, which can be far to the right.
+        follow = re.compile(r"\s*[^\n]{0,80}").match(text, stop, min(end, stop + 200))
+        span = read_name(text, match.end(), max(stop, follow.end() if follow else stop))
+        if span is None or not 3 < len(clean(text[slice(*span)])) < 110:
             continue
         inner = _TWO.match(text, *span)
         if inner:  # "ACME, INC. BETA SUPPLY, LLC" stand side by side

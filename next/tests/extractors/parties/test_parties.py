@@ -401,3 +401,54 @@ def test_long_names_of_public_bodies(name):
 def test_public_body_and_a_company_stay_apart():
     text = "Department of Energy and Trade Winds, Inc."
     assert text[slice(*read_name(text, 0, len(text)))] == "Department of Energy"
+
+
+def test_lenders_with_similar_names_all_count():
+    text = (
+        'This Loan Agreement is between Quill Foods Inc. (the "Borrower") and the lenders party '
+        'hereto (the "Lenders").\n\nIN WITNESS WHEREOF, the parties sign.\n\nQUILL FOODS INC.\n\n'
+        "By: /s/ Ann Reed\nName: Ann Reed\nTitle: Chairman & CEO\n\n"
+        "TERN HARBOR HOLDINGS LLC\n\nTERN HILL HOLDINGS LLC\n\nTULIP HOLDINGS LLC\n\n"
+        "By: /s/ Bo Lee\nName: Bo Lee\n"
+    )
+    assert [p.name for p in extract_parties(text).parties] == [
+        "Quill Foods Inc.",
+        "TERN HARBOR HOLDINGS LLC",
+        "TERN HILL HOLDINGS LLC",
+        "TULIP HOLDINGS LLC",
+    ]
+
+
+def test_place_of_residence_is_not_a_party():
+    assert roles(
+        'This Agreement is between Quill Foods Inc., a Florida corporation (the "Company"), and '
+        'Linda Reed, an individual resident in the State of Florida (the "Executive").\n\nWHEREAS'
+    ) == [("Quill Foods Inc.", ["Company"]), ("Linda Reed", ["Executive"])]
+
+
+def test_letter_to_a_nickname():
+    text = (
+        "QUILL FOODS INC.\n\nJune 30, 2003\n\nMr. Robert P. Reed\n\n20 Mill Road\n\nDear Bob:\n\n"
+        'You are an employee of Quill Foods Inc. (the "Company"). We agree as follows.'
+    )
+    assert {p.name for p in extract_parties(text).parties} == {
+        "Robert P. Reed",
+        "Quill Foods Inc.",
+    }
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "HARBOR GUARANTY TRUST COMPANY OF NEW YORK",
+        "HARBOR BANK TRUST COMPANY AMERICAS",
+        "HARBOR BANK LIMITED, MACAU BRANCH",
+        "Quill (2010) Inc.",
+        "SEVENTH STREET PROPERTIES II",
+    ],
+)
+def test_names_that_were_cut_short(name):
+    assert roles(f'This Lease is between {name} (the "Lessor") and Tern Ltd. ("Tern").')[0] == (
+        name,
+        ["Lessor"],
+    )

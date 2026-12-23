@@ -11,8 +11,9 @@ from __future__ import annotations
 import re
 
 from .introduction import _NOT_A_NAME, Draft, _labels, _paren_end, clean, kind_of
-from .legal_forms import FORM_RE, same_name
+from .legal_forms import FORM_RE, GOVERNMENT_RE, same_name
 from .names import PERSON_RE, has_form, looks_organisational, read_name
+from .places import place_code
 from .records import Alias
 from .roles import is_role
 
@@ -62,6 +63,10 @@ def _name_before(text: str, start: int, end: int) -> tuple[int, int] | None:
         if span is None:
             continue
         name = clean(text[slice(*span)])
+        if re.search(r"(?i)\b(?:in|of|under)\s+(?:the\s+)?$", text[max(start, at - 12) : at]) and (
+            GOVERNMENT_RE.match(name) or place_code(name)
+        ):
+            continue  # "resident in the State of Florida"
         person = PERSON_RE.fullmatch(name) and not _NOT_PEOPLE.search(name)
         if not (looks_organisational(name) or person) or _NOT_A_NAME.match(name):
             continue

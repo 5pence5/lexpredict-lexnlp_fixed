@@ -28,21 +28,26 @@ _TITLES = (
     r"director|managing|manager|secretary|treasurer|general|counsel|partner|member|board|authori[sz]ed|"
     r"signatory|assistant|associate|financial|operating|legal|compliance|corporate|founder|sole|co)"
 )
+_JOB_LEAD = re.compile(rf"(?i:(?:{_TITLES}|portfolio)\s+(?:and\s+|of\s+the\s+)?){{2,}}(?=[A-Z])")
 _JUNK = re.compile(
     rf"(?i)(?:{_TITLES}(?:[\s,&/\-]+(?:and\s+|of\s+the\s+)?|$))+$"
     r"|(?:on\s+)?behalf\s+of\b"
     r"|(?:please|pursuant|total|clawback|guarantees|registrant|whereas|sincerely|regards|"
     r"notwithstanding)\b(?!\s+(?:inc|llc|corp|ltd|limited|holdings|group|energy))"
-    r"|(?:initial\s+purchasers|financial\s+institutions?\s+(?:listed|party)|the\s+company|the\s+bank|"
+    r"|(?:initial\s+purchasers|financial\s+institutions?\s+(?:listed|party)|the\s+(?:company|bank)$|"
+    r"the$|"
     r"will\s+be\s|to\s+be\s|shall\s|code\s+of\s|the\s+termination|general\s+release|fixture\s+filing|"
     r"deed\s+of\s+trust|table\s+of\s+contents|signature\s+page)"
+    r"|.*['\u2019]s\s+(?:social|series|common|preferred|board|obligations|successors)\b"
     r"|(?:[\w\-]+\s+){0,4}(?:agreement|amendment|indenture|supplement|certificate|address|proxy)$"
     rf"|{PLACE}\s+(?:limited\s+liability\s+company|(?:limited\s+|general\s+)?partnership|"
     r"corporation|limited\s+partnership|banking\s+corporation)$"
     r"|(?:(?:one|two|three|four|five|\d+)\s+[\w\s]{2,25}\s(?:center|centre|plaza|square|place|park|"
     r"tower|towers|street|avenue)$)"
-    r"|[\w\s]{2,30}\s+[A-Z]{2}\d[\w\-]*$"
+    r"|(?!.*\b(?:trust|fund|series)\b)[\w\s]{2,30}\s+[a-z]{2}\d[\w\-]*$"
 )
+# "New Hyde Park, New York 11042"
+_IN_ADDRESS = re.compile(rf",?\s{{1,20}}(?:{PLACE}|[A-Z]{{2}})\s{{1,20}}\d{{5}}\b")
 _LAW_FIRM = re.compile(
     r"(?i)(?:\bcop(?:y|ies)\b[^.;]{0,60}\bto\b|\breturn\s+to\b|\bprepared\s+by\b)[\s\S]{0,60}$"
 )
@@ -54,7 +59,9 @@ _WITHIN = re.compile(
 
 def _is_junk(text: str, draft: Draft) -> bool:
     name = draft.name or ""
-    before = text[max(0, draft.start - 120) : draft.start]
+    before = re.sub(r"\s+", " ", text[max(0, draft.start - 400) : draft.start])[-120:]
+    if not has_form(name) and _IN_ADDRESS.match(text, draft.end):
+        return True
     if GOVERNMENT_RE.match(name) or re.match(r"(?i)united\s+states\s+of\s+america$", name):
         return bool(_WITHIN.search(before)) and not has_form(name)
     if _JUNK.match(name) and not re.match(rf"(?i){_TITLES}\b.*\b(?:inc|llc|ltd)\b", name):
@@ -73,7 +80,9 @@ def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
     out: list[Draft] = []
     for draft in drafts:
         if draft.name:
-            lead = _LEAD.match(draft.name)
+            lead = _LEAD.match(draft.name) or (
+                _JOB_LEAD.match(draft.name) if draft.source == "signature" else None
+            )
             rest = draft.name[lead.end() :] if lead else ""
             if lead and len(rest) > 3 and looks_organisational(rest):
                 at = text.find(rest.split()[0], draft.start, draft.end)
